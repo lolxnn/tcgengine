@@ -1,0 +1,10 @@
+name: Timely Reinforcements
+set: M12 #40 (uncommon)
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  If you have less life than an opponent, you gain 6 life. If you control fewer creatures than an opponent, create three 1/1 white Soldier creature tokens.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "If you have less life than an opponent, you gain 6 life. If you control fewer creatures than an opponent, create three 1/1 white Soldier creature tokens."

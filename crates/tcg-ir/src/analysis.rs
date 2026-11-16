@@ -13,6 +13,7 @@ pub fn selector_reads(s: &Selector) -> FieldSet {
         Selector::Spell => FieldSet::ZONES | FieldSet::STACK,
         Selector::Type(_) => FieldSet::TYPES,
         Selector::ControlledBy(p) => FieldSet::CONTROL | player_reads(p),
+        Selector::Is(p) => FieldSet::PLAYERS | player_reads(p),
         Selector::Not(x) => selector_reads(x),
         Selector::And(v) | Selector::Or(v) => v.iter().fold(FieldSet::EMPTY, |a, x| a | selector_reads(x)),
     }

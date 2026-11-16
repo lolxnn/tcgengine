@@ -1,0 +1,12 @@
+name: Jace's Erasure
+set: M12 #60 (common)
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you draw a card, you may have target player mill a card.
+keywords: Mill
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `mill` (CR 702)
+  needs triggered ability: "Whenever you draw a card, you may have target player mill a card."

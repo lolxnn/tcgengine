@@ -1,0 +1,13 @@
+name: Rune-Scarred Demon
+set: M12 #106 (rare)
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this creature enters, search your library for a card, put it into your hand, then shuffle.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, search your library for a card, put it into your hand, then shuffle."

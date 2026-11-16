@@ -1,0 +1,10 @@
+name: Titanic Growth
+set: M12 #198 (common)
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Target creature gets +4/+4 until end of turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

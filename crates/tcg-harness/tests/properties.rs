@@ -1,5 +1,6 @@
 //! Property tests (§12) driven by random agents.
 
+use tcg_assist as _;
 use tcg_engine::{DecisionKind, Game, Response, Status};
 use tcg_harness::*;
 
@@ -193,7 +194,8 @@ fn snapshots_resume_mid_procedure() {
         let r = agent.choose(&p, &legal);
         if i % 7 == 0 || matches!(p.kind, DecisionKind::PayCost { .. } | DecisionKind::DeclareBlocker) {
             #[cfg(feature = "serde")]
-            let snap: tcg_engine::Snapshot = serde_json::from_str(&serde_json::to_string(&g.snapshot()).unwrap()).unwrap();
+            let snap: tcg_engine::Snapshot =
+                serde_json::from_str(&serde_json::to_string(&g.snapshot()).unwrap()).unwrap();
             #[cfg(not(feature = "serde"))]
             let snap = g.snapshot();
             let mut h = Game::resume(db.clone(), snap).unwrap();
@@ -221,7 +223,7 @@ fn event_retention() {
     assert_eq!(g.event_cursor(), end);
     let kept: Vec<_> = g.events(Default::default(), tcg_engine::Audience::Omniscient).collect();
     assert_eq!(kept.len(), 10);
-    assert_eq!(kept[0].0 .0, end.0 - 10);
+    assert_eq!(kept[0].0.0, end.0 - 10);
 }
 
 /// Golden hash: pins the canonical encoding, the hash, the PRNG and the rules together. The same
@@ -234,4 +236,126 @@ fn golden_hash() {
     assert_eq!(g.state_hash().to_string(), GOLDEN_GAME);
 }
 const GOLDEN_DB: &str = "0f135ac2ea685f560863ba8f64ee4541";
-const GOLDEN_GAME: &str = "8b93bf6b469d913c10cd8beb3679461d";
+const GOLDEN_GAME: &str = "2458f29ad950c7ebb7b43e25dbeba6be";
+
+/// Every cast offered by `legal()` can be paid (engine's Hall check vs. tcg-assist's matching).
+#[test]
+fn every_offered_cast_is_payable() {
+    let db = mvp_db();
+    let mut paid = 0;
+    for seed in 0..40 {
+        let mut g = Game::new(db.clone(), setup(&db, MIXED, OTHER, seed)).unwrap();
+        let mut agent = RandomAgent::new(seed);
+        let mut legal = Vec::new();
+        for _ in 0..20_000 {
+            let Status::Pending(p) = g.status() else { break };
+            let p = p.clone();
+            g.legal(&mut legal);
+            let r = agent.choose(&p, &legal);
+            g.respond(p.id, r).unwrap();
+            if matches!(r, Response::Cast(_)) {
+                // Choose targets, then pay entirely with the assistant.
+                while let Status::Pending(q) = g.status() {
+                    let q = q.clone();
+                    match q.kind {
+                        DecisionKind::ChooseTarget { .. } => {
+                            g.legal(&mut legal);
+                            g.respond(q.id, legal[0]).unwrap();
+                        }
+                        DecisionKind::PayCost { .. } => {
+                            tcg_assist::auto_pay(&mut g)
+                                .unwrap_or_else(|e| panic!("seed {seed}: offered cast not payable: {e:?}"));
+                            paid += 1;
+                        }
+                        _ => break,
+                    }
+                }
+            }
+        }
+    }
+    assert!(paid > 200, "{paid}");
+}
+
+const PROBE_A: &[(&str, u32)] = &[
+    ("Island", 6),
+    ("Forest", 6),
+    ("Mountain", 6),
+    ("Lantern Owl", 4),
+    ("Surge of Vigor", 4),
+    ("Bramble Bear", 4),
+    ("Ember Bolt", 4),
+    ("Hard No", 2),
+    ("Hill Ogre", 4),
+];
+const PROBE_B: &[(&str, u32)] = &[
+    ("Plains", 7),
+    ("Swamp", 7),
+    ("Forest", 4),
+    ("Stoneward Sigil", 3),
+    ("Mournful Herald", 6),
+    ("Surge of Vigor", 3),
+    ("Grave Verdict", 3),
+    ("Cliffside Roc", 3),
+    ("Bramble Bear", 4),
+];
+
+/// M5 gate: triggers, durations, replacement and LKI under random play, all oracles on.
+#[test]
+fn probe_cards_under_random_play() {
+    let db = full_db();
+    let mut seen = [0u32; 5];
+    for seed in 0..60 {
+        let s = setup(&db, PROBE_A, PROBE_B, seed);
+        let g = play_random(db.clone(), s, seed, 30_000, |g| {
+            g.check_invariants().unwrap_or_else(|e| panic!("seed {seed}: {e}"));
+        });
+        assert!(matches!(g.status(), Status::Over(_)), "seed {seed} unfinished");
+        for (_, e) in g.events(Default::default(), tcg_engine::Audience::Omniscient) {
+            match e {
+                tcg_engine::Event::AbilityTriggered { .. } => seen[0] += 1,
+                tcg_engine::Event::EffectCreated { .. } => seen[1] += 1,
+                tcg_engine::Event::EffectsEnded => seen[2] += 1,
+                tcg_engine::Event::DamagePrevented { .. } => seen[3] += 1,
+                tcg_engine::Event::AbilityRemoved { .. } => seen[4] += 1,
+                _ => {}
+            }
+        }
+        // Replays and snapshots still round-trip with triggers and effects in play.
+        let r = g.replay();
+        assert_eq!(Game::from_replay(db.clone(), &r).unwrap().state_hash(), g.state_hash());
+    }
+    assert!(seen.iter().all(|&n| n > 20), "{seen:?}");
+}
+
+#[test]
+fn probe_rollback_and_snapshots() {
+    let db = full_db();
+    for seed in 0..15 {
+        let mut g = Game::new(db.clone(), setup(&db, PROBE_A, PROBE_B, seed)).unwrap();
+        let mut agent = RandomAgent::new(seed);
+        let mut legal = Vec::new();
+        let mut before_cast = None;
+        for i in 0..30_000 {
+            let Status::Pending(p) = g.status() else { break };
+            let p = p.clone();
+            g.legal(&mut legal);
+            let r = agent.choose(&p, &legal);
+            if matches!(r, Response::Cast(_)) {
+                before_cast = Some(g.state_hash());
+            }
+            if matches!(p.kind, DecisionKind::ChooseTarget { .. } | DecisionKind::PayCost { .. }) {
+                let mut c = g.clone();
+                c.respond(p.id, Response::Cancel).unwrap();
+                assert_eq!(Some(c.state_hash()), before_cast, "seed {seed}");
+            }
+            if i % 11 == 0 || matches!(p.kind, DecisionKind::OrderTriggers { .. }) {
+                let mut h = Game::resume(db.clone(), g.snapshot()).unwrap();
+                h.respond(p.id, r).unwrap();
+                let mut g2 = g.clone();
+                g2.respond(p.id, r).unwrap();
+                assert_eq!(h.state_hash(), g2.state_hash());
+            }
+            g.respond(p.id, r).unwrap();
+        }
+    }
+}

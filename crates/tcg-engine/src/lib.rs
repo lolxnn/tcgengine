@@ -22,7 +22,7 @@ pub mod util;
 mod view;
 
 pub use chars::{Chars, Layer};
-pub use db::{CardDb, Capabilities, DbError, Unsupported, capabilities};
+pub use db::{Capabilities, CardDb, DbError, Unsupported, capabilities};
 pub use event::{Audience, Event, EventCursor, Events, LossReason, MoveCause, Retention, Step, ZoneKind};
 pub use game::{Game, REPLAY_FORMAT, RULES_VERSION, Replay, ReplayError, Snapshot};
 pub use ids::{CardInstanceId, DecisionId, ObjectId, PlayerId, PlayerSet, TargetRef};

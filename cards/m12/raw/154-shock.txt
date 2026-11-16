@@ -1,0 +1,10 @@
+name: Shock
+set: M12 #154 (common)
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Shock deals 2 damage to any target.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

@@ -1,0 +1,10 @@
+name: Sorin's Thirst
+set: M12 #110 (common)
+layout: normal
+mana_cost: {B}{B}
+type_line: Instant
+oracle_text:
+  Sorin's Thirst deals 2 damage to target creature and you gain 2 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "~ deals 2 damage to target creature and you gain 2 life."

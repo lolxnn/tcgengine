@@ -1,0 +1,11 @@
+name: Goblin Grenade
+set: M12 #140 (uncommon)
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a Goblin.
+  Goblin Grenade deals 5 damage to any target.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "As an additional cost to cast ~, sacrifice a Goblin."

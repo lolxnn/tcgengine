@@ -1,0 +1,17 @@
+name: Sorin Markov
+set: M12 #109 (mythic)
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Legendary Planeswalker — Sorin
+loyalty: 4
+oracle_text:
+  +2: Sorin Markov deals 2 damage to any target and you gain 2 life.
+  −3: Target opponent's life total becomes 10.
+  −7: You control target player during that player's next turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs legendary (legend rule, CR 704.5j)
+  needs card type `planeswalker`
+  needs static or other ability: "+2: ~ deals 2 damage to any target and you gain 2 life."
+  needs static or other ability: "−3: Target opponent's life total becomes 10."
+  needs static or other ability: "−7: You control target player during that player's next turn."

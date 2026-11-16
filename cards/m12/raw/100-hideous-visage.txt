@@ -1,0 +1,10 @@
+name: Hideous Visage
+set: M12 #100 (common)
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Creatures you control gain intimidate until end of turn. (Each of those creatures can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Creatures you control gain intimidate until end of turn."

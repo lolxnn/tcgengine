@@ -1,0 +1,10 @@
+name: Naturalize
+set: M12 #185 (common)
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Destroy target artifact or enchantment.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Destroy target artifact or enchantment."

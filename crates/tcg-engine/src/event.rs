@@ -100,31 +100,124 @@ pub enum LossReason {
 #[non_exhaustive]
 pub enum Event {
     GameStarted,
-    StartingPlayerChosen { player: PlayerId },
-    Shuffled { player: PlayerId },
-    Mulliganed { player: PlayerId, count: u32 },
-    ZoneChanged { old: ObjectId, new: ObjectId, from: ZoneKind, to: ZoneKind, cause: MoveCause },
-    Drew { player: PlayerId, old: ObjectId, new: ObjectId },
-    DrewFromEmpty { player: PlayerId },
-    LifeChanged { player: PlayerId, delta: i32 },
-    DamageDealt { source: ObjectId, to: TargetRef, amount: u32, combat: bool },
-    DamageRemoved { obj: ObjectId },
-    Tapped { obj: ObjectId },
-    Untapped { obj: ObjectId },
-    ManaAdded { player: PlayerId, mana: ManaType, source: ObjectId },
-    ManaSpent { player: PlayerId, unit: u32, on: ObjectId },
-    ManaEmptied { player: PlayerId },
-    LandPlayed { player: PlayerId, land: ObjectId },
-    SpellCast { player: PlayerId, spell: ObjectId },
-    TargetChosen { spell: ObjectId, slot: u16, target: TargetRef },
-    TurnBegan { player: PlayerId, turn: u32 },
-    StepBegan { step: Step },
-    AttackerDeclared { attacker: ObjectId, defender: PlayerId },
-    BlockerDeclared { blocker: ObjectId, attacker: ObjectId },
+    StartingPlayerChosen {
+        player: PlayerId,
+    },
+    Shuffled {
+        player: PlayerId,
+    },
+    Mulliganed {
+        player: PlayerId,
+        count: u32,
+    },
+    ZoneChanged {
+        old: ObjectId,
+        new: ObjectId,
+        from: ZoneKind,
+        to: ZoneKind,
+        cause: MoveCause,
+    },
+    Drew {
+        player: PlayerId,
+        old: ObjectId,
+        new: ObjectId,
+    },
+    DrewFromEmpty {
+        player: PlayerId,
+    },
+    LifeChanged {
+        player: PlayerId,
+        delta: i32,
+    },
+    DamageDealt {
+        source: ObjectId,
+        to: TargetRef,
+        amount: u32,
+        combat: bool,
+    },
+    DamageRemoved {
+        obj: ObjectId,
+    },
+    Tapped {
+        obj: ObjectId,
+    },
+    Untapped {
+        obj: ObjectId,
+    },
+    ManaAdded {
+        player: PlayerId,
+        mana: ManaType,
+        source: ObjectId,
+    },
+    ManaSpent {
+        player: PlayerId,
+        unit: u32,
+        on: ObjectId,
+    },
+    ManaEmptied {
+        player: PlayerId,
+    },
+    LandPlayed {
+        player: PlayerId,
+        land: ObjectId,
+    },
+    SpellCast {
+        player: PlayerId,
+        spell: ObjectId,
+    },
+    TargetChosen {
+        spell: ObjectId,
+        slot: u16,
+        target: TargetRef,
+    },
+    TurnBegan {
+        player: PlayerId,
+        turn: u32,
+    },
+    StepBegan {
+        step: Step,
+    },
+    AttackerDeclared {
+        attacker: ObjectId,
+        defender: PlayerId,
+    },
+    BlockerDeclared {
+        blocker: ObjectId,
+        attacker: ObjectId,
+    },
     CombatEnded,
-    PlayerLost { player: PlayerId, reason: LossReason },
-    GameEnded { winner: Option<PlayerId> },
-    PriorityPassed { player: PlayerId },
+    PlayerLost {
+        player: PlayerId,
+        reason: LossReason,
+    },
+    GameEnded {
+        winner: Option<PlayerId>,
+    },
+    PriorityPassed {
+        player: PlayerId,
+    },
+    /// A triggered ability was put on the stack (603.3).
+    AbilityTriggered {
+        ability: ObjectId,
+        source: ObjectId,
+    },
+    /// An ability left the stack (resolved, or removed because its targets were illegal).
+    AbilityRemoved {
+        ability: ObjectId,
+    },
+    /// A continuous effect began (611.2), affecting `affected`.
+    EffectCreated {
+        source: ObjectId,
+        affected: ObjectId,
+    },
+    /// "Until end of turn" effects ended (514.2).
+    EffectsEnded,
+    /// Damage was prevented by a prevention effect (615).
+    DamagePrevented {
+        source: ObjectId,
+        to: TargetRef,
+        amount: u32,
+    },
 }
 
 const _: () = assert!(core::mem::size_of::<Event>() <= 32);
@@ -159,6 +252,11 @@ impl Event {
             Event::PlayerLost { .. } => K::PlayerLost,
             Event::GameEnded { .. } => K::GameEnded,
             Event::PriorityPassed { .. } => K::PriorityPassed,
+            Event::AbilityTriggered { .. } => K::AbilityTriggered,
+            Event::AbilityRemoved { .. } => K::AbilityRemoved,
+            Event::EffectCreated { .. } => K::EffectCreated,
+            Event::EffectsEnded => K::EffectsEnded,
+            Event::DamagePrevented { .. } => K::DamagePrevented,
         }
     }
 }
@@ -180,7 +278,9 @@ pub fn write_set(k: EventKind) -> FieldSet {
         K::LandPlayed => FieldSet::TURN,
         K::SpellCast | K::TargetChosen => FieldSet::STACK,
         K::AttackerDeclared | K::BlockerDeclared | K::CombatEnded => FieldSet::COMBAT,
-        K::PriorityPassed => FieldSet::EMPTY,
+        K::PriorityPassed | K::DamagePrevented => FieldSet::EMPTY,
+        K::AbilityTriggered | K::AbilityRemoved => FieldSet::STACK | FieldSet::ZONES,
+        K::EffectCreated | K::EffectsEnded => FieldSet::PT | FieldSet::ABILITIES,
     }
 }
 

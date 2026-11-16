@@ -1,0 +1,11 @@
+name: Phantasmal Bear
+set: M12 #70 (common)
+layout: normal
+mana_cost: {U}
+type_line: Creature — Bear Illusion
+power/toughness: 2/2
+oracle_text:
+  When this creature becomes the target of a spell or ability, sacrifice it.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ becomes the target of a spell or ability, sacrifice it."

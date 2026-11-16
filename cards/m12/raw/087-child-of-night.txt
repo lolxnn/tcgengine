@@ -1,0 +1,12 @@
+name: Child of Night
+set: M12 #87 (common)
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire
+power/toughness: 2/1
+oracle_text:
+  Lifelink
+keywords: Lifelink
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `lifelink` (CR 702)

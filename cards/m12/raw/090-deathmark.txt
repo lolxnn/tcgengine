@@ -1,0 +1,10 @@
+name: Deathmark
+set: M12 #90 (uncommon)
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Destroy target green or white creature.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Destroy target green or white creature."

@@ -16,6 +16,8 @@ use crate::ids::{CardInstanceId, ObjectId, PlayerId, PlayerSet, TargetRef};
 use crate::util::{Bitset, Pcg64};
 
 pub(crate) const NONE: u32 = u32::MAX;
+/// `Object::ability` for card objects (anything that isn't an ability on the stack).
+pub(crate) const NOT_ABILITY: u16 = u16::MAX;
 
 pub(crate) mod status {
     pub const TAPPED: u8 = 1 << 0;
@@ -28,6 +30,8 @@ pub(crate) struct Object {
     /// Definition: card + face. (Tokens, abilities and copies get their own variants later.)
     pub def: CardId,
     pub face: u8,
+    /// For a triggered ability on the stack: index into the card's triggered abilities.
+    pub ability: u16,
     pub card: CardInstanceId,
     pub owner: PlayerId,
     /// Base controller (layer 2 may differ once control-changing effects exist).
@@ -57,6 +61,18 @@ pub(crate) struct Slot {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub(crate) struct Cold {
     pub targets: Vec<Option<TargetRef>>,
+    /// For an ability on the stack: its source (possibly no longer in play; then LKI applies).
+    pub source: Option<ObjectId>,
+}
+
+/// A triggered ability waiting to be put on the stack (603.3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub(crate) struct PendingTrigger {
+    pub source: ObjectId,
+    pub def: CardId,
+    pub ability: u16,
+    pub controller: PlayerId,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -127,6 +143,17 @@ pub(crate) struct Lki {
 pub(crate) struct ListenerRef {
     pub source: ObjectId,
     pub ability: u16,
+    /// For triggers: 0 = enters, 1 = dies.
+    pub when: u8,
+}
+
+/// A leaves-the-battlefield listener captured before its object left (603.10a look-back).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub(crate) struct LookBack {
+    pub l: ListenerRef,
+    pub def: CardId,
+    pub controller: PlayerId,
 }
 
 /// Battlefield indices (§5.7): bitsets over arena slots.
@@ -178,9 +205,12 @@ pub(crate) struct State {
     refs: Vec<u32>,
     lki: Vec<Lki>,
     effects: Vec<ContinuousEffect>,
+    triggers: Vec<PendingTrigger>,
     listeners: Vec<Vec<ListenerRef>>,
     replacements: Vec<Vec<ListenerRef>>,
     sba: SbaCandidates,
+    /// Transient: leave-listeners of the object currently changing zones (empty between events).
+    lookback: Vec<LookBack>,
     // ---- derived data (not hashed; restored by re-derivation) ----
     chars: Vec<Chars>,
     bf_pos: Vec<u32>,
@@ -196,7 +226,13 @@ pub(crate) struct State {
 impl State {
     pub fn new(num_players: u8, starting_life: i32, seed: u64) -> State {
         let player = PlayerState {
-            s: PlayerScalars { life: starting_life, land_drops: 0, lost: None, drew_from_empty: false, last_turn_started: 0 },
+            s: PlayerScalars {
+                life: starting_life,
+                land_drops: 0,
+                lost: None,
+                drew_from_empty: false,
+                last_turn_started: 0,
+            },
             pool: Vec::new(),
             library: Vec::new(),
             hand: Vec::new(),
@@ -220,9 +256,11 @@ impl State {
             refs: Vec::new(),
             lki: Vec::new(),
             effects: Vec::new(),
+            triggers: Vec::new(),
             listeners: alloc::vec![Vec::new(); EventKind::COUNT],
             replacements: alloc::vec![Vec::new(); EventKind::COUNT],
             sba: SbaCandidates::default(),
+            lookback: Vec::new(),
             chars: Vec::new(),
             bf_pos: Vec::new(),
             index: BfIndex { by_type: alloc::vec![Default::default(); n], by_kw: Default::default() },
@@ -295,6 +333,12 @@ impl State {
     pub fn effects(&self) -> &[ContinuousEffect] {
         &self.effects
     }
+    pub fn pending_triggers(&self) -> &[PendingTrigger] {
+        &self.triggers
+    }
+    pub fn is_ability(&self, id: ObjectId) -> bool {
+        self.get(id).is_some_and(|o| o.ability != NOT_ABILITY)
+    }
     pub fn listeners(&self, k: EventKind) -> &[ListenerRef] {
         &self.listeners[k as usize]
     }
@@ -361,6 +405,7 @@ impl State {
                     s.u8(1);
                     s.u32(o.def.0);
                     s.u8(o.face);
+                    s.u16(o.ability);
                     s.u32(o.card.0);
                     s.u8(o.owner.0);
                     s.u8(o.controller.0);
@@ -389,6 +434,7 @@ impl State {
                     for t in &c.targets {
                         t.canon(s);
                     }
+                    c.source.canon(s);
                 }
             }
         }
@@ -448,6 +494,20 @@ impl State {
             s.u8(l.controller.0);
         }
         s.len(self.effects.len());
+        for e in &self.effects {
+            s.u32(e.timestamp);
+            e.source.canon(s);
+            ids(s, &e.affected);
+            e.modification.canon(s);
+            s.bool(e.until_end_of_turn);
+        }
+        s.len(self.triggers.len());
+        for t in &self.triggers {
+            t.source.canon(s);
+            s.u32(t.def.0);
+            s.u16(t.ability);
+            s.u8(t.controller.0);
+        }
         s.u64(self.sba.players.0);
         ids(s, &self.sba.objects);
     }

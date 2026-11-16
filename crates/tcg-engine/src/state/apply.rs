@@ -28,9 +28,11 @@ pub(crate) enum Dest {
 }
 
 /// Fields the characteristics cache reads when no continuous effects are active (§5.2).
-const CHARS_READS: FieldSet = FieldSet(FieldSet::ZONES.0 | FieldSet::CONTROL.0 | FieldSet::TYPES.0 | FieldSet::COUNTERS.0);
+const CHARS_READS: FieldSet =
+    FieldSet(FieldSet::ZONES.0 | FieldSet::CONTROL.0 | FieldSet::TYPES.0 | FieldSet::COUNTERS.0);
 /// Fields the affordability cache reads (§5.6).
-const AFFORD_READS: FieldSet = FieldSet(FieldSet::TAPPED.0 | FieldSet::ZONES.0 | FieldSet::MANA.0 | FieldSet::CONTROL.0);
+const AFFORD_READS: FieldSet =
+    FieldSet(FieldSet::TAPPED.0 | FieldSet::ZONES.0 | FieldSet::MANA.0 | FieldSet::CONTROL.0);
 
 impl State {
     // ---------------------------------------------------------------------------------------
@@ -41,7 +43,10 @@ impl State {
     /// through unchanged. With exactly one applicable effect it would be applied; with more, the
     /// affected player chooses (616.1) via `DecisionKind::ChooseReplacement`.
     fn replace(&self, ev: Event) -> Event {
-        debug_assert!(self.replacements(ev.kind()).is_empty(), "replacement effects are gated out");
+        debug_assert!(
+            ev.kind() == EventKind::DamageDealt || self.replacements(ev.kind()).is_empty(),
+            "only damage-prevention replacements exist"
+        );
         ev
     }
 
@@ -51,14 +56,19 @@ impl State {
         // Invalidation (§5.2): characteristics depend on effects whose read sets intersect the
         // write set. With an empty registry nothing beyond the touched objects (re-derived at
         // mutation time) can change.
-        if w.intersects(CHARS_READS) && !self.effects.is_empty() {
-            debug_assert!(false, "continuous effects are gated out");
-        }
+        // The only effects are locked-in "until end of turn" effects (611.2c): their affected
+        // sets never change, so zone/control/type writes can't change who they apply to. The
+        // objects they touch are re-derived when they are created or end.
+        let _ = CHARS_READS;
         if w.intersects(AFFORD_READS) {
             self.afford_dirty = PlayerSet::ALL;
         }
         self.mark_sba(&ev);
-        self.dispatch(ev.kind());
+        self.dispatch(&ev);
+        // LKI kept only for a possible leave-trigger that didn't trigger is dropped now.
+        if self.lki.iter().any(|l| l.refs == 0) {
+            self.p_lki(|l| l.retain(|x| x.refs > 0));
+        }
     }
 
     /// SBA candidate marking (§5.4).
@@ -70,13 +80,78 @@ impl State {
             Event::DamageDealt { to: TargetRef::Player(p), .. } => self.p_sba(|s| s.players = s.players.with(p)),
             Event::DamageDealt { to: TargetRef::Object(o), .. } => self.p_sba(|s| s.objects.push(o)),
             Event::ZoneChanged { new, to: ZoneKind::Battlefield, .. } => self.p_sba(|s| s.objects.push(new)),
+            Event::EffectCreated { affected, .. } => self.p_sba(|s| s.objects.push(affected)),
             _ => {}
         }
     }
 
-    /// Trigger dispatch (603): O(listeners for this kind). Empty in the MVP.
-    fn dispatch(&mut self, k: EventKind) {
-        debug_assert!(self.listeners[k as usize].is_empty(), "triggered abilities are gated out");
+    /// Trigger dispatch (603.2): O(listeners for this event kind), plus the look-back listeners
+    /// of the object that just left the battlefield (603.10a).
+    fn dispatch(&mut self, ev: &Event) {
+        let k = ev.kind();
+        let lookback = core::mem::take(&mut self.lookback);
+        let Event::ZoneChanged { old, new, from, to, .. } = *ev else {
+            debug_assert!(self.listeners[k as usize].is_empty(), "only zone-change triggers exist");
+            return;
+        };
+        let mut fired: Vec<PendingTrigger> = Vec::new();
+        if to == ZoneKind::Battlefield {
+            // 603.6a: enters-the-battlefield abilities of the entering object itself.
+            for l in &self.listeners[k as usize] {
+                if l.when == 0 && l.source == new {
+                    let Some(o) = self.get(new) else { continue };
+                    fired.push(PendingTrigger {
+                        source: new,
+                        def: o.def,
+                        ability: l.ability,
+                        controller: o.controller,
+                    });
+                }
+            }
+        }
+        if from == ZoneKind::Battlefield && to == ZoneKind::Graveyard {
+            // 700.4: "dies" = put into a graveyard from the battlefield. The controller is the
+            // one the source had as it last existed (LKI).
+            for lb in &lookback {
+                if lb.l.when == 1 && lb.l.source == old {
+                    fired.push(PendingTrigger {
+                        source: old,
+                        def: lb.def,
+                        ability: lb.l.ability,
+                        controller: lb.controller,
+                    });
+                }
+            }
+        }
+        fired.sort_by_key(|t| (t.source, t.ability));
+        for t in fired {
+            self.add_ref(t.source);
+            self.p_triggers(|v| v.push(t));
+        }
+    }
+
+    /// Take a reference to an object, live or known only through LKI.
+    fn add_ref(&mut self, id: ObjectId) {
+        if self.is_live(id) {
+            let r = self.refs[id.slot as usize] + 1;
+            self.p_refs(id.slot, r);
+        } else if let Some(i) = self.lki.iter().position(|l| l.id == id) {
+            self.p_lki(|l| l[i].refs += 1);
+        }
+    }
+
+    fn release_ref(&mut self, id: ObjectId) {
+        if self.is_live(id) {
+            let r = self.refs[id.slot as usize].saturating_sub(1);
+            self.p_refs(id.slot, r);
+        } else if let Some(i) = self.lki.iter().position(|l| l.id == id) {
+            self.p_lki(|l| {
+                l[i].refs -= 1;
+                if l[i].refs == 0 {
+                    l.remove(i);
+                }
+            });
+        }
     }
 
     // ---------------------------------------------------------------------------------------
@@ -87,6 +162,7 @@ impl State {
         let obj = Object {
             def,
             face: 0,
+            ability: NOT_ABILITY,
             card,
             owner,
             controller: owner,
@@ -162,8 +238,18 @@ impl State {
         if o.cold != NONE {
             self.p_cold_free(o.cold);
         }
+        // Capture leave-the-battlefield listeners before the object is gone (603.10a).
+        let mut has_leave_listener = false;
+        if o.zone == ZoneKind::Battlefield {
+            for l in &self.listeners[EventKind::ZoneChanged as usize] {
+                if l.source == id && l.when == 1 {
+                    self.lookback.push(LookBack { l: *l, def: o.def, controller: o.controller });
+                    has_leave_listener = true;
+                }
+            }
+        }
         let refs = self.refs[id.slot as usize];
-        if refs > 0 {
+        if refs > 0 || has_leave_listener {
             let lki = Lki { id, refs, chars: self.chars[id.slot as usize], controller: o.controller };
             self.p_lki(|l| l.push(lki));
             self.p_refs(id.slot, 0);
@@ -200,13 +286,14 @@ impl State {
         let timestamp = self.p_next_timestamp();
         let cold = if zone == ZoneKind::Stack {
             let n = db.info(o.def).spell.as_ref().map_or(0, |s| s.targets.len());
-            self.p_cold_alloc(Cold { targets: alloc::vec![None; n] })
+            self.p_cold_alloc(Cold { targets: alloc::vec![None; n], source: None })
         } else {
             NONE
         };
         let new_obj = Object {
             def: o.def,
             face: o.face,
+            ability: NOT_ABILITY,
             card: o.card,
             owner: o.owner,
             controller,
@@ -237,7 +324,8 @@ impl State {
         let vis = if o.zone.is_public() || zone.is_public() {
             Visibility::Public
         } else {
-            let redacted = Event::ZoneChanged { old: ObjectId::HIDDEN, new: ObjectId::HIDDEN, from: o.zone, to: zone, cause };
+            let redacted =
+                Event::ZoneChanged { old: ObjectId::HIDDEN, new: ObjectId::HIDDEN, from: o.zone, to: zone, cause };
             Visibility::Private { to: PlayerSet::only(o.owner), redacted }
         };
         self.commit(ev, vis);
@@ -288,11 +376,30 @@ impl State {
 
     /// 120.3: damage to a player causes life loss; damage to a creature is marked on it.
     /// 120.8: a source that would deal 0 damage deals no damage.
-    pub fn ev_damage(&mut self, source: ObjectId, to: TargetRef, amount: u32, combat: bool) {
+    pub fn ev_damage(&mut self, db: &CardDb, source: ObjectId, to: TargetRef, amount: u32, combat: bool) {
         if amount == 0 {
             return;
         }
-        let ev = self.replace(Event::DamageDealt { source, to, amount, combat });
+        // 615: prevention shields, found through the replacement index (§5.5). Each applies once
+        // to the event (614.5). Fixed-amount prevention effects commute, so their order (616.1)
+        // can't change the result and no choice is asked.
+        let mut prevent = 0u32;
+        for l in &self.replacements[EventKind::DamageDealt as usize] {
+            let Some(src) = self.get(l.source) else { continue };
+            let shield = &db.info(src.def).shields[l.ability as usize];
+            if crate::select::matches(self, &shield.to, to, src.controller) {
+                prevent = prevent.saturating_add(shield.n);
+            }
+        }
+        let prevented = prevent.min(amount);
+        if prevented > 0 {
+            self.commit(Event::DamagePrevented { source, to, amount: prevented }, Visibility::Public);
+        }
+        let amount = amount - prevented;
+        if amount == 0 {
+            return;
+        }
+        let ev = Event::DamageDealt { source, to, amount, combat };
         match to {
             TargetRef::Player(p) => {
                 if self.players[p.index()].s.lost.is_some() {
@@ -386,30 +493,100 @@ impl State {
         }
         self.p_cold_set(o.cold, Some(c));
         if let TargetRef::Object(t) = target
-            && self.is_live(t) {
-                let r = self.refs[t.slot as usize] + 1;
-                self.p_refs(t.slot, r);
-            }
+            && self.is_live(t)
+        {
+            let r = self.refs[t.slot as usize] + 1;
+            self.p_refs(t.slot, r);
+        }
         self.commit(Event::TargetChosen { spell, slot, target }, Visibility::Public);
     }
 
-    /// Drop the references a stack object holds on its targets (and LKI that nobody needs).
+    /// Drop the references a stack object holds on its targets and source.
     fn release_targets(&mut self, spell: ObjectId) {
         let Some(c) = self.cold(spell).cloned() else { return };
         for t in c.targets.into_iter().flatten() {
-            let TargetRef::Object(t) = t else { continue };
-            if self.is_live(t) {
-                let r = self.refs[t.slot as usize].saturating_sub(1);
-                self.p_refs(t.slot, r);
-            } else if let Some(i) = self.lki.iter().position(|l| l.id == t) {
-                self.p_lki(|l| {
-                    l[i].refs -= 1;
-                    if l[i].refs == 0 {
-                        l.remove(i);
-                    }
-                });
+            if let TargetRef::Object(t) = t {
+                self.release_ref(t);
             }
         }
+        if let Some(src) = c.source {
+            self.release_ref(src);
+        }
+    }
+
+    /// 603.3: put a pending triggered ability on the stack. Its reference to the source moves
+    /// from the pending list to the stack object.
+    pub fn ev_trigger_to_stack(&mut self, db: &CardDb, i: usize) -> Option<ObjectId> {
+        if i >= self.triggers.len() {
+            return None;
+        }
+        let t = self.p_triggers(|v| v.remove(i));
+        let timestamp = self.p_next_timestamp();
+        let cold = self.p_cold_alloc(Cold { targets: Vec::new(), source: Some(t.source) });
+        let obj = Object {
+            def: t.def,
+            face: 0,
+            ability: t.ability,
+            card: CardInstanceId(u32::MAX),
+            owner: t.controller,
+            controller: t.controller,
+            zone: ZoneKind::Stack,
+            status: 0,
+            damage: 0,
+            timestamp,
+            control_since: self.turn.number,
+            counters: NONE,
+            cold,
+            known_to: PlayerSet::ALL,
+        };
+        let id = self.p_alloc(obj);
+        self.rederive(db, id.slot);
+        self.p_zone_push(Loc::Stack, id);
+        self.commit(Event::AbilityTriggered { ability: id, source: t.source }, Visibility::Public);
+        Some(id)
+    }
+
+    /// An ability leaves the stack and ceases to exist.
+    pub fn ev_ability_removed(&mut self, db: &CardDb, id: ObjectId) {
+        if self.leave_zone(db, id).is_some() {
+            self.commit(Event::AbilityRemoved { ability: id }, Visibility::Public);
+        }
+    }
+
+    /// 611.2a/c: a resolving spell creates "gets +P/+T until end of turn" (layer 7c) with its
+    /// affected set locked in.
+    pub fn ev_pump(&mut self, db: &CardDb, source: ObjectId, target: ObjectId, power: i32, toughness: i32) {
+        if self.get(target).is_none_or(|o| o.zone != ZoneKind::Battlefield) {
+            return;
+        }
+        let timestamp = self.p_next_timestamp();
+        let e = ContinuousEffect {
+            timestamp,
+            source,
+            affected: alloc::vec![target],
+            modification: tcg_ir::Modification::PtDelta { power, toughness },
+            until_end_of_turn: true,
+        };
+        self.p_effects(|v| v.push(e));
+        self.rederive(db, target.slot);
+        self.commit(Event::EffectCreated { source, affected: target }, Visibility::Public);
+    }
+
+    /// 514.2: "until end of turn" effects end.
+    pub fn ev_end_eot_effects(&mut self, db: &CardDb) {
+        if !self.effects.iter().any(|e| e.until_end_of_turn) {
+            return;
+        }
+        let affected: Vec<ObjectId> =
+            self.effects.iter().filter(|e| e.until_end_of_turn).flat_map(|e| e.affected.iter().copied()).collect();
+        self.p_effects(|v| v.retain(|e| !e.until_end_of_turn));
+        for o in affected {
+            if self.is_live(o) {
+                self.rederive(db, o.slot);
+                self.p_sba(|s| s.objects.push(o));
+            }
+        }
+        self.commit(Event::EffectsEnded, Visibility::Public);
     }
 
     pub fn ev_turn_began(&mut self, p: PlayerId) {

@@ -1,53 +1,66 @@
 # Implementation status vs SPEC v0.3
 
-Milestones **M0–M3 are implemented**. M4 (DSL toolchain) and M5 (architecture probe) are not started.
-Cards are currently written in Rust through `tcg_ir::build`.
+| Milestone | State |
+|---|---|
+| M0 Skeleton | Done. Arena + generational IDs, frames, `apply()` choke point, undo journal, read/write sets, PCG64 + shuffle + hash (pinned by vectors), replay, decision protocol, views, `checked` oracles. |
+| M1 Game flow | Done. 103 setup + London mulligan, TurnPlan, 117 priority loop, SBA registry with candidates, basic lands, mana pool, land drop, concession, decking. |
+| M2 Casting & stack | Done. 601.2a–i with journal rollback, Hall-condition affordability, 608 resolution + target re-check, bytecode. |
+| M3 Combat | Done. Restriction checker, multiple blockers, free damage division (510.1c), flying/reach/haste/vigilance/defender. |
+| M4 DSL toolchain | Done, without a lossless CST (see below). Lexer, parser, prelude macros, name resolution, type checker with spans, read-set analysis, formatter, capability report (`tcg check`). |
+| **M5 Architecture probe** | **Passed**, with `checked` on: ETB trigger (Lantern Owl), until-end-of-turn +3/+3 in layer 7c (Surge of Vigor), damage-prevention shield via the replacement index (Stoneward Sigil), dies trigger reading LKI (Mournful Herald), plus APNAP trigger ordering. See `crates/tcg-harness/tests/probe.rs` and `probe_cards_under_random_play`. |
 
 ## Crates
 
-| Crate | State |
+| Crate | Contents |
 |---|---|
-| `tcg-ir` | IR types, canonical encoding, in-tree 128-bit hash (pinned by test vectors), read-set/listener analysis, Rust builders. `no_std`, zero deps (optional `serde`). |
-| `tcg-engine` | Rules kernel: M0–M3. `no_std + alloc`, `forbid(unsafe_code)`, zero deps (optional `serde`), builds for `wasm32-unknown-unknown`. |
-| `tcg-harness` | MVP card pool, random agent, scripted `Driver`, property tests, CR scenarios, stats example. |
-| `tcg-assist`, `tcg-dsl`, `tcg-cli` | Not started. The harness `Driver` has a greedy auto-payer; the real one (optimal, via the §5.6 structure) belongs in `tcg-assist`. |
+| `tcg-ir` | IR, canonical encoding, hash, analysis, Rust builders. `no_std`, zero deps (opt. `serde`). |
+| `tcg-engine` | Rules kernel. `no_std + alloc`, `forbid(unsafe_code)`, zero deps (opt. `serde`). Builds for wasm32. |
+| `tcg-dsl` | Card language → IR. `cards/{prelude,mvp,probe,gated}.card`. |
+| `tcg-assist` | Optimal auto-pay (max-matching of pips to lands), pass policy, attack/block composites. Public protocol only. |
+| `tcg-cli` | `tcg check | fmt | run | replay | bench`. |
+| `tcg-harness` | Card pools, random agent, scripted `Driver`, CR scenarios, property tests, stats example. |
+| `tcg-wasm-golden` | Cross-platform determinism probe; `scripts/wasm-golden.mjs` runs it under Node. |
+
+## Verified
+
+- 60 tests: CR scenarios (`docs/cr/coverage.md`, generated), property tests (termination, every legal
+  response accepted, invalid responses leave state unchanged, replays round-trip, tamper detection,
+  rollback restores the exact hash, snapshots resume mid-procedure via JSON, card conservation,
+  hidden information, every offered cast is payable), DSL tests (Rust pool ≡ DSL source, gating,
+  formatter idempotence, type errors with spans, a 20k-case mutation fuzz, deep-nesting guard).
+- **Cross-platform determinism**: the golden game hash is identical natively (aarch64) and as
+  wasm32 under Node (`node scripts/wasm-golden.mjs`). CI runs x86-64, aarch64 and wasm32.
+- MVP behaviour is unchanged by M5 (identical 200-game statistics before and after).
+- ~520 random games/s, ~780k decisions/s single-threaded (`tcg bench`, Apple Silicon, random agent included).
 
 ## Departures from the spec (deliberate)
 
-1. **103.1**: the CR has a randomly chosen player *choose* who starts, so there is a
-   `DecisionKind::ChooseStartingPlayer`.
-2. **Player count**: setup rejects anything other than 2 players (`UnsupportedPlayerCount`) until
-   800.4 (leaving the game) is implemented. The model is N-player throughout; `PlayerSet` caps at 64.
-3. **`external_entropy`**: rejected at setup; it needs a host-entropy decision kind.
-4. **Rollback and decision IDs**: IDs stay monotonic across a rollback; `state_hash` excludes them.
-5. **Casting**: every casting decision offers `Cancel` (illegal-action reversal through the journal).
-   `PayCost` finishes automatically once the cost is paid; there is no explicit "finish".
-6. **Single-option declarations are skipped**: a `DeclareAttacker`/`DeclareBlocker` whose only
-   legal response would be `Done` is not asked.
-7. **Damage division** (510.1c, current CR): a sequence of `AssignCombatDamage` decisions, one per
-   blocker except the last, any split allowed.
-8. **Cleanup discard** uses `ChooseObjects { reason: DiscardToHandSize }`, one card at a time.
-9. **Replays** store `Response` values, not legal-list indices, so the "≤ 8 B per response" budget
-   is not met yet. Concessions are recorded as `Response::Concede`.
-10. **Oracle cadence**: `checked` runs every oracle after every *kernel step* (each applies a small
-    batch of events) rather than inside `apply()`, because the characteristics oracle needs the
-    `CardDb`, which `State` does not hold.
-11. **`View`** is an owned struct rather than `View<'_>`.
-12. **`EngineFault`** carries a `Cow<'static, str>` (to be deserializable), not a reproducing
-    replay yet; `Game::replay()` gives one.
+1. **103.1**: `DecisionKind::ChooseStartingPlayer` — the randomly chosen player decides who starts.
+2. **Player count**: setup rejects anything but 2 players until 800.4 is implemented. `PlayerSet` caps at 64.
+3. **`external_entropy`**: rejected at setup (needs a host-entropy decision kind).
+4. **Decision IDs** stay monotonic across rollback; `state_hash` excludes them.
+5. **Casting**: every casting decision offers `Cancel`; `PayCost` finishes automatically and exposes
+   `remaining`.
+6. **Single-option declarations are skipped** (`DeclareAttacker`/`DeclareBlocker` with only `Done`).
+7. **Damage division** (510.1c): one `AssignCombatDamage` per blocker except the last.
+8. **Cleanup discard**: `ChooseObjects { reason: DiscardToHandSize }`, one card at a time.
+9. **Replays** store `Response` values (not legal-list indices), so not ≤ 8 B/response yet.
+10. **Oracle cadence**: after every kernel step rather than inside `apply()` (the characteristics
+    oracle needs the `CardDb`, which `State` doesn't hold).
+11. **`View`** is owned; **`EngineFault`** carries a `Cow<'static, str>`.
+12. **Replacement ordering (616.1)**: only fixed-amount damage prevention exists; such effects commute,
+    so they're applied without a `ChooseReplacement` decision. The decision is needed with the first
+    non-commuting replacement.
+13. **Trigger ordering**: `OrderTriggers { ids }` answered with `Number(i)` = put the i-th next.
+14. **DSL**: AST with spans, not a lossless CST; the formatter keeps whole-line comments and paragraph
+    breaks but drops trailing comments inside cards.
 
-## Known gaps (to do)
+## Gaps / next
 
-- Target enumeration and selectors scan players + battlefield + stack (O(P + S)); compiling
-  selectors to index intersections (§5.7) is not done. The indices exist and are verified by the oracle.
-- The affordability cache is invalidated for all players on any `{Tapped, Zones, Mana, Control}` write.
-- Hand and graveyard removal are linear in zone size (battlefield removal is O(1)).
-- No benches, fuzzing, or CI (cross-platform golden-hash run) yet. `golden_hash` exists; CI needs
-  to run it on x86-64, aarch64 and wasm32.
-- Event redaction hides object IDs of library↔hand moves from other players; nothing else is
-  private in the MVP.
-
-## Numbers
-
-- Hot object row: ≤ 64 B (compile-time assert). `Event`: ≤ 32 B (compile-time assert).
-- 200 random games (~48 turns each) in ~0.6 s release on Apple Silicon, single-threaded, without `checked`.
+- Selectors scan players + battlefield + stack; compiling them to index intersections (§5.7) is not done.
+- Affordability cache invalidates all players on any `{Tapped, Zones, Mana, Control}` write.
+- Hand/graveyard removal is linear in zone size; listener-index maintenance is O(listeners) per zone change.
+- No complexity-scaling benches yet (§12).
+- Not yet supported (gated): event-based and targeted triggers, intervening-if, static continuous effects
+  (anthems: need layer dependency handling and affected-set maintenance), non-prevention replacements,
+  activated abilities, mana abilities beyond basic lands, X, modes, other keywords, tokens, multiplayer.

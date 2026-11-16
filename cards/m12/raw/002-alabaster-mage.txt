@@ -1,0 +1,11 @@
+name: Alabaster Mage
+set: M12 #2 (uncommon)
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  {1}{W}: Target creature you control gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{1}{W}: Target creature you control gains lifelink until end of turn."

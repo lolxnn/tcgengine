@@ -1,0 +1,11 @@
+name: Lord of the Unreal
+set: M12 #62 (rare)
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Illusion creatures you control get +1/+1 and have hexproof. (They can't be the targets of spells or abilities your opponents control.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "Illusion creatures you control get +1/+1 and have hexproof."

@@ -1,0 +1,10 @@
+name: Angel's Mercy
+set: M12 #4 (common)
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Instant
+oracle_text:
+  You gain 7 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

@@ -1,0 +1,16 @@
+# Expressible in the DSL but gated out of the engine (§10.3). Mournful Herald and Stoneward
+# Sigil graduated to cards/probe.card with M5.
+card "Banner of the Grove" {
+    cost {2}{G}
+    type enchantment
+    static { creatures you control get +1/+1 }
+}
+
+card "Kiln Keeper" {
+    cost {1}{R}
+    type creature — goblin
+    pt 1/1
+    activated {T}: add {R}
+}
+
+card "Gale Strider" { cost {2}{U}  type creature — elemental  pt 2/2  flying  ward {2} }

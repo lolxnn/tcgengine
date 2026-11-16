@@ -1,0 +1,12 @@
+name: Rites of Flourishing
+set: M12 #192 (rare)
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each player's draw step, that player draws an additional card.
+  Each player may play an additional land on each of their turns.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "At the beginning of each player's draw step, that player draws an additional card."
+  needs static or other ability: "Each player may play an additional land on each of their turns."

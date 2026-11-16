@@ -1,0 +1,35 @@
+# M5 architecture probe (§14): one card per risky subsystem.
+
+# Triggered ability: enters-the-battlefield (603.6a).
+card "Lantern Owl" {
+    cost {2}{U}
+    type creature — bird
+    pt 1/1
+    flying
+    triggered when this enters: draw 1
+}
+
+# Continuous effect with a duration: layer 7c, ends in cleanup (611.2, 613.4c, 514.2).
+card "Surge of Vigor" {
+    cost {G}
+    type instant
+    spell {
+        target t: permanent & creature
+        t gets +3/+3 until end of turn
+    }
+}
+
+# Replacement effect: a damage-prevention shield (614, 615).
+card "Stoneward Sigil" {
+    cost {1}{W}
+    type enchantment
+    static replace damage d to you { prevent 1 of d }
+}
+
+# Leaves-the-battlefield trigger reading last known information (603.10a, 608.2h).
+card "Mournful Herald" {
+    cost {2}{B}
+    type creature — spirit
+    pt 2/2
+    triggered when this dies: draw 1
+}

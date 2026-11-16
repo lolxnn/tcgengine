@@ -1,0 +1,14 @@
+name: Chandra's Phoenix
+set: M12 #126 (rare)
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Phoenix
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  Whenever an opponent is dealt damage by a red instant or sorcery spell you control or by a red planeswalker you control, return this card from your graveyard to your hand.
+keywords: Flying, Haste
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever an opponent is dealt damage by a red instant or sorcery spell you control or by a red planeswalker you control, return this card from your graveyard to your hand."

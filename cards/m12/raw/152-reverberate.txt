@@ -1,0 +1,10 @@
+name: Reverberate
+set: M12 #152 (rare)
+layout: normal
+mana_cost: {R}{R}
+type_line: Instant
+oracle_text:
+  Copy target instant or sorcery spell. You may choose new targets for the copy.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Copy target instant or sorcery spell. You may choose new targets for the copy."

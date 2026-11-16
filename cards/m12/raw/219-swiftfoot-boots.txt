@@ -1,0 +1,15 @@
+name: Swiftfoot Boots
+set: M12 #219 (uncommon)
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs Equipment (CR 301.5)
+  needs keyword `equip` (CR 702)
+  needs static or other ability: "Equipped creature has hexproof and haste."

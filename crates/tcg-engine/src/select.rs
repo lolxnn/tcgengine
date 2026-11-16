@@ -11,9 +11,12 @@ use crate::state::State;
 pub(crate) fn matches(st: &State, sel: &Selector, t: TargetRef, you: PlayerId) -> bool {
     match sel {
         Selector::Anything => true,
-        Selector::Player => matches!(t, TargetRef::Player(p) if p.0 < st.num_players() && st.player(p).s.lost.is_none()),
+        Selector::Player => {
+            matches!(t, TargetRef::Player(p) if p.0 < st.num_players() && st.player(p).s.lost.is_none())
+        }
         Selector::Permanent => obj_in(st, t, ZoneKind::Battlefield),
-        Selector::Spell => obj_in(st, t, ZoneKind::Stack),
+        // An ability on the stack is not a spell.
+        Selector::Spell => obj_in(st, t, ZoneKind::Stack) && matches!(t, TargetRef::Object(o) if !st.is_ability(o)),
         Selector::Type(ty) => match t {
             TargetRef::Object(o) => st.chars(o).is_some_and(|c| c.is(*ty)),
             TargetRef::Player(_) => false,
@@ -22,6 +25,8 @@ pub(crate) fn matches(st: &State, sel: &Selector, t: TargetRef, you: PlayerId) -
             (TargetRef::Object(o), PlayerRef::You) => st.get(o).is_some_and(|x| x.controller == you),
             _ => false,
         },
+        Selector::Is(PlayerRef::You) => t == TargetRef::Player(you),
+        Selector::Is(_) => false,
         Selector::Not(x) => !matches(st, x, t, you),
         Selector::And(v) => v.iter().all(|x| matches(st, x, t, you)),
         Selector::Or(v) => v.iter().any(|x| matches(st, x, t, you)),

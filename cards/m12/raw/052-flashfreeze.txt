@@ -1,0 +1,10 @@
+name: Flashfreeze
+set: M12 #52 (uncommon)
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target red or green spell.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Counter target red or green spell."

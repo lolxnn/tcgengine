@@ -1,0 +1,11 @@
+name: Master Thief
+set: M12 #64 (uncommon)
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, gain control of target artifact for as long as you control this creature.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, gain control of target artifact for as long as you control ~."

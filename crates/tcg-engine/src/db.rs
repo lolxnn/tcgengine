@@ -5,8 +5,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use tcg_ir::{
-    AbilityDef, Action, Canon, CardId, CardSet, CardType, Hash128, Keyword, Layout, PlayerRef, PtValue,
-    Quantity, Ref, Selector, Stmt, Supertype,
+    AbilityDef, Action, Canon, CardId, CardSet, CardType, Hash128, Keyword, Layout, PlayerRef, PtValue, Quantity, Ref,
+    Selector, Stmt, Supertype,
 };
 
 use crate::chars::{Chars, kw};
@@ -27,8 +27,16 @@ pub fn capabilities() -> Capabilities {
     Capabilities {
         allow_unsupported: false,
         keywords: &["flying", "reach", "haste", "vigilance", "defender"],
-        actions: &["deal damage", "counter", "draw", "destroy", "gain life", "lose life"],
-        card_types: &["land", "creature", "instant", "sorcery"],
+        actions: &[
+            "deal damage",
+            "counter",
+            "draw",
+            "destroy",
+            "gain life",
+            "lose life",
+            "gets +P/+T until end of turn",
+        ],
+        card_types: &["land", "creature", "instant", "sorcery", "enchantment (non-Aura)"],
     }
 }
 
@@ -50,10 +58,20 @@ pub struct Unsupported {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum DbError {
-    Unsupported { card: String, feature: String, rule: &'static str },
+    Unsupported {
+        card: String,
+        feature: String,
+        rule: &'static str,
+    },
     /// The read-set/listener info attached by the front-end does not match the engine's analysis.
-    AnalysisMismatch { card: String, ability: u32 },
-    Malformed { card: String, reason: String },
+    AnalysisMismatch {
+        card: String,
+        ability: u32,
+    },
+    Malformed {
+        card: String,
+        reason: String,
+    },
     TooManyCards,
 }
 
@@ -69,12 +87,56 @@ pub(crate) enum Who {
 /// Flat bytecode for a spell's effect body (§5.8).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Op {
-    DealDamage { amount: u32, to: u16 },
-    Counter { what: u16 },
-    Destroy { what: u16 },
-    Draw { who: Who, n: u32 },
-    GainLife { who: Who, n: u32 },
-    LoseLife { who: Who, n: u32 },
+    DealDamage {
+        amount: u32,
+        to: u16,
+    },
+    Counter {
+        what: u16,
+    },
+    Destroy {
+        what: u16,
+    },
+    Draw {
+        who: Who,
+        n: u32,
+    },
+    GainLife {
+        who: Who,
+        n: u32,
+    },
+    LoseLife {
+        who: Who,
+        n: u32,
+    },
+    /// "gets +P/+T until end of turn" (611.2, layer 7c).
+    Pump {
+        what: u16,
+        power: i32,
+        toughness: i32,
+    },
+}
+
+/// When a supported triggered ability triggers.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum When {
+    /// 603.6a: "When this enters"
+    Enters,
+    /// 603.6c / 700.4: "When this dies" (leaves-the-battlefield trigger; looks back in time, 603.10a)
+    Dies,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct TriggerProg {
+    pub when: When,
+    pub prog: SpellProg,
+}
+
+/// A static prevention shield: prevent `n` of each damage event to matching recipients (615).
+#[derive(Clone, Debug)]
+pub(crate) struct Shield {
+    pub to: Selector,
+    pub n: u32,
 }
 
 #[derive(Clone, Debug)]
@@ -88,6 +150,15 @@ pub(crate) struct CardInfo {
     pub unsupported: Option<Unsupported>,
     pub base: Chars,
     pub spell: Option<SpellProg>,
+    pub triggers: Vec<TriggerProg>,
+    pub shields: Vec<Shield>,
+}
+
+#[derive(Default)]
+struct Lowered {
+    spell: Option<SpellProg>,
+    triggers: Vec<TriggerProg>,
+    shields: Vec<Shield>,
 }
 
 #[derive(Debug)]
@@ -103,15 +174,20 @@ impl CardDb {
             return Err(DbError::TooManyCards);
         }
         if let Err((card, ability)) = tcg_ir::analysis::verify(&set) {
-            return Err(DbError::AnalysisMismatch { card: set.cards[card.0 as usize].name.clone(), ability: ability as u32 });
+            return Err(DbError::AnalysisMismatch {
+                card: set.cards[card.0 as usize].name.clone(),
+                ability: ability as u32,
+            });
         }
         let mut info = Vec::with_capacity(set.cards.len());
         for (i, card) in set.cards.iter().enumerate() {
-            let ci = lower(&set, CardId(i as u32)).map_err(|reason| DbError::Malformed { card: card.name.clone(), reason })?;
+            let ci = lower(&set, CardId(i as u32))
+                .map_err(|reason| DbError::Malformed { card: card.name.clone(), reason })?;
             if let Some(u) = &ci.unsupported
-                && !caps.allow_unsupported {
-                    return Err(DbError::Unsupported { card: card.name.clone(), feature: u.feature.clone(), rule: u.rule });
-                }
+                && !caps.allow_unsupported
+            {
+                return Err(DbError::Unsupported { card: card.name.clone(), feature: u.feature.clone(), rule: u.rule });
+            }
             info.push(ci);
         }
         let hash = set.hash128();
@@ -153,11 +229,11 @@ fn lower(set: &CardSet, id: CardId) -> Result<CardInfo, String> {
     let card = &set.cards[id.0 as usize];
     let face = card.faces.first().ok_or_else(|| String::from("card has no faces"))?;
     let base = base_chars(face);
-    let (unsupported, spell) = match check(card) {
-        Ok(spell) => (None, spell),
-        Err(u) => (Some(u), None),
+    let (unsupported, l) = match check(card) {
+        Ok(l) => (None, l),
+        Err(u) => (Some(u), Lowered::default()),
     };
-    Ok(CardInfo { unsupported, base, spell })
+    Ok(CardInfo { unsupported, base, spell: l.spell, triggers: l.triggers, shields: l.shields })
 }
 
 #[allow(clippy::field_reassign_with_default)]
@@ -196,15 +272,28 @@ fn base_chars(face: &tcg_ir::FaceDef) -> Chars {
     c
 }
 
-/// Capability gate (§10.6). Returns the lowered spell program if the card is supported.
-fn check(card: &tcg_ir::CardDef) -> Result<Option<SpellProg>, Unsupported> {
+fn lower_effect(e: &tcg_ir::Effect) -> Result<SpellProg, Unsupported> {
+    if e.modes.is_some() {
+        return unsup("modal spells", "700.2");
+    }
+    if e.targets.len() > u16::MAX as usize {
+        return unsup("too many targets", "115");
+    }
+    let mut ops = Vec::new();
+    for s in &e.body {
+        ops.push(lower_stmt(s, &e.targets)?);
+    }
+    Ok(SpellProg { targets: e.targets.iter().map(|t| t.selector.clone()).collect(), ops })
+}
+
+/// Capability gate (§10.6). Returns the lowered programs if the card is supported.
+fn check(card: &tcg_ir::CardDef) -> Result<Lowered, Unsupported> {
     if card.layout != Layout::Normal || card.faces.len() != 1 {
         return unsup("multi-face layouts", "709-712");
     }
     let f = &card.faces[0];
     for (t, rule) in [
         (CardType::Artifact, "301"),
-        (CardType::Enchantment, "303"),
         (CardType::Planeswalker, "306"),
         (CardType::Battle, "310"),
         (CardType::Kindred, "308"),
@@ -215,6 +304,9 @@ fn check(card: &tcg_ir::CardDef) -> Result<Option<SpellProg>, Unsupported> {
     }
     if f.types.0 == 0 {
         return unsup("card with no card type", "300");
+    }
+    if f.subtypes.iter().any(|s| matches!(s, tcg_ir::Subtype::Other(n) if n == "aura")) {
+        return unsup("Auras", "303.4");
     }
     for (s, rule) in [(Supertype::Legendary, "704.5j"), (Supertype::Snow, "205.4g"), (Supertype::World, "704.5k")] {
         if f.supertypes.has_super(s) {
@@ -231,7 +323,9 @@ fn check(card: &tcg_ir::CardDef) -> Result<Option<SpellProg>, Unsupported> {
     match (&f.power, &f.toughness) {
         (Some(PtValue::Fixed(_)), Some(PtValue::Fixed(_))) if creature => {}
         (None, None) if !creature => {}
-        (Some(PtValue::Cda(_)), _) | (_, Some(PtValue::Cda(_))) => return unsup("characteristic-defining abilities", "604.3"),
+        (Some(PtValue::Cda(_)), _) | (_, Some(PtValue::Cda(_))) => {
+            return unsup("characteristic-defining abilities", "604.3");
+        }
         _ => return unsup("power/toughness inconsistent with card type", "208"),
     }
     let is_spell_card = f.types.has(CardType::Instant) || f.types.has(CardType::Sorcery);
@@ -241,44 +335,72 @@ fn check(card: &tcg_ir::CardDef) -> Result<Option<SpellProg>, Unsupported> {
     if f.types.has(CardType::Land) && f.mana_cost.is_some() {
         return unsup("land with a mana cost", "305");
     }
-    let mut spell = None;
+    let mut out = Lowered::default();
     for a in &f.abilities {
         match a {
             AbilityDef::Keyword(k) => match k.keyword {
                 Keyword::Flying | Keyword::Reach | Keyword::Haste | Keyword::Vigilance | Keyword::Defender => {}
-                ref other => return unsup(format!("keyword {other:?}"), "702"),
+                Keyword::Ward(_) => return unsup("keyword ward", "702.21"),
+                ref other => {
+                    return unsup(
+                        format!("keyword {}", alloc::string::ToString::to_string(&format!("{other:?}")).to_lowercase()),
+                        "702",
+                    );
+                }
             },
             AbilityDef::Spell(e) => {
                 if !is_spell_card {
                     return unsup("spell ability on a permanent card", "113.3a");
                 }
-                if spell.is_some() {
+                if out.spell.is_some() {
                     return unsup("multiple spell abilities", "113.3a");
                 }
-                if e.modes.is_some() {
-                    return unsup("modal spells", "700.2");
-                }
-                if e.targets.len() > u16::MAX as usize {
-                    return unsup("too many targets", "115");
-                }
-                let mut ops = Vec::new();
-                for s in &e.body {
-                    ops.push(lower_stmt(s, &e.targets)?);
-                }
-                spell = Some(SpellProg { targets: e.targets.iter().map(|t| t.selector.clone()).collect(), ops });
+                out.spell = Some(lower_effect(e)?);
             }
             AbilityDef::Activated { mana: true, .. } => return unsup("non-intrinsic mana abilities", "605"),
             AbilityDef::Activated { .. } => return unsup("activated abilities", "602"),
-            AbilityDef::Triggered { .. } => return unsup("triggered abilities", "603"),
-            AbilityDef::Static(tcg_ir::StaticSpec::Continuous { .. }) => return unsup("continuous effects", "611, 613"),
+            AbilityDef::Triggered { trigger, condition, effect } => {
+                if is_spell_card {
+                    return unsup("triggered abilities on instants and sorceries", "603.6");
+                }
+                let when = match trigger {
+                    tcg_ir::TriggerSpec::ThisEnters => When::Enters,
+                    tcg_ir::TriggerSpec::ThisDies => When::Dies,
+                    tcg_ir::TriggerSpec::Whenever { .. } => return unsup("event-based triggers", "603.2"),
+                };
+                if condition.is_some() {
+                    return unsup("intervening-if conditions", "603.4");
+                }
+                if !effect.targets.is_empty() {
+                    return unsup("targeted triggered abilities", "603.3d");
+                }
+                if out.triggers.len() >= u16::MAX as usize {
+                    return unsup("too many triggered abilities", "603");
+                }
+                out.triggers.push(TriggerProg { when, prog: lower_effect(effect)? });
+            }
+            AbilityDef::Static(tcg_ir::StaticSpec::Continuous { .. }) => {
+                return unsup("continuous effects", "611, 613");
+            }
+            AbilityDef::Static(tcg_ir::StaticSpec::Replacement {
+                event: tcg_ir::EventKind::DamageDealt,
+                to,
+                replacement: tcg_ir::Replacement::PreventDamage { n },
+                ..
+            }) => {
+                if is_spell_card {
+                    return unsup("static abilities on instants and sorceries", "113.6");
+                }
+                out.shields.push(Shield { to: to.clone(), n: *n });
+            }
             AbilityDef::Static(tcg_ir::StaticSpec::Replacement { .. }) => return unsup("replacement effects", "614"),
             AbilityDef::Static(tcg_ir::StaticSpec::RuleMod(_)) => return unsup("rule-modifying effects", "604"),
         }
     }
-    if is_spell_card && spell.is_none() {
-        spell = Some(SpellProg { targets: Vec::new(), ops: Vec::new() });
+    if is_spell_card && out.spell.is_none() {
+        out.spell = Some(SpellProg { targets: Vec::new(), ops: Vec::new() });
     }
-    Ok(spell)
+    Ok(out)
 }
 
 fn konst(q: &Quantity) -> Result<u32, Unsupported> {
@@ -369,7 +491,13 @@ fn lower_stmt(s: &Stmt, targets: &[tcg_ir::TargetSpec]) -> Result<Op, Unsupporte
         Action::GainLife { who: w, n } => Op::GainLife { who: who(w, targets)?, n: konst(n)? },
         Action::LoseLife { who: w, n } => Op::LoseLife { who: who(w, targets)?, n: konst(n)? },
         Action::AddMana { .. } => return unsup("mana-producing spells", "106.3"),
-        Action::PumpUntilEndOfTurn { .. } => return unsup("continuous effects from resolving spells", "611.2"),
+        Action::PumpUntilEndOfTurn { what, power, toughness } => {
+            let (i, s) = sel(what)?;
+            if !implies(s, &Selector::Permanent) {
+                return unsup("pump of a non-permanent reference", "611.2c");
+            }
+            Op::Pump { what: i, power: *power, toughness: *toughness }
+        }
         Action::Native(_) => return unsup("native effects", "n/a (§10.7)"),
         _ => return unsup("unknown action", "n/a"),
     })

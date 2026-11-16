@@ -1,0 +1,14 @@
+name: Solemn Simulacrum
+set: M12 #217 (rare)
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  When this creature dies, you may draw a card.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs triggered ability: "When ~ enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+  needs triggered ability: "When ~ dies, you may draw a card."

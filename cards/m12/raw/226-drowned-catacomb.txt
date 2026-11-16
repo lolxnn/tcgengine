@@ -1,0 +1,11 @@
+name: Drowned Catacomb
+set: M12 #226 (rare)
+layout: normal
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control an Island or a Swamp.
+  {T}: Add {U} or {B}.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "This land enters tapped unless you control an Island or a Swamp."
+  needs activated ability: "{T}: Add {U} or {B}."

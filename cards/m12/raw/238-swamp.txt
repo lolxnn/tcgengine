@@ -1,0 +1,9 @@
+name: Swamp
+set: M12 #238 (common)
+layout: normal
+type_line: Basic Land — Swamp
+oracle_text:
+  ({T}: Add {B}.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

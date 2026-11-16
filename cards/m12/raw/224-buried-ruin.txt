@@ -1,0 +1,11 @@
+name: Buried Ruin
+set: M12 #224 (uncommon)
+layout: normal
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{T}: Add {C}."
+  needs activated ability: "{2}, {T}, Sacrifice ~: Return target artifact card from your graveyard to your hand."

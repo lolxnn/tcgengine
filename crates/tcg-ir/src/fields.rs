@@ -97,6 +97,11 @@ event_kinds! {
     GameEnded,
     PriorityPassed,
     TargetChosen,
+    AbilityTriggered,
+    AbilityRemoved,
+    EffectCreated,
+    EffectsEnded,
+    DamagePrevented,
 }
 
 impl Canon for EventKind {

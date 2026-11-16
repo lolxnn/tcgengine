@@ -1,0 +1,10 @@
+name: Hunter's Insight
+set: M12 #180 (uncommon)
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Choose target creature you control. Whenever that creature deals combat damage to a player or planeswalker this turn, draw that many cards.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Choose target creature you control. Whenever that creature deals combat damage to a player or planeswalker this turn, draw that many cards."

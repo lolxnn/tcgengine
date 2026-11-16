@@ -9,6 +9,7 @@ use alloc::vec::Vec;
 
 use super::*;
 use crate::db::CardDb;
+use tcg_ir::EventKind;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -46,6 +47,8 @@ pub(super) enum Undo {
     Refs { slot: u32, prev: u32 },
     Lki(Vec<Lki>),
     Sba(SbaCandidates),
+    Effects(Vec<ContinuousEffect>),
+    Triggers(Vec<PendingTrigger>),
 }
 
 #[derive(Clone, Debug)]
@@ -132,6 +135,13 @@ impl State {
                 Undo::Refs { slot, prev } => self.refs[slot as usize] = prev,
                 Undo::Lki(l) => self.lki = l,
                 Undo::Sba(s) => self.sba = s,
+                Undo::Effects(e) => {
+                    for x in self.effects.iter().chain(&e) {
+                        touched.extend(x.affected.iter().map(|o| o.slot));
+                    }
+                    self.effects = e;
+                }
+                Undo::Triggers(t) => self.triggers = t,
             }
         }
         touched.sort_unstable();
@@ -334,6 +344,22 @@ impl State {
         f(&mut self.lki)
     }
 
+    pub(super) fn p_effects(&mut self, f: impl FnOnce(&mut Vec<ContinuousEffect>)) {
+        if self.journal.is_some() {
+            let prev = self.effects.clone();
+            self.rec(Undo::Effects(prev));
+        }
+        f(&mut self.effects)
+    }
+
+    pub(super) fn p_triggers<R>(&mut self, f: impl FnOnce(&mut Vec<PendingTrigger>) -> R) -> R {
+        if self.journal.is_some() {
+            let prev = self.triggers.clone();
+            self.rec(Undo::Triggers(prev));
+        }
+        f(&mut self.triggers)
+    }
+
     pub(super) fn p_sba(&mut self, f: impl FnOnce(&mut SbaCandidates)) {
         if self.journal.is_some() {
             let prev = self.sba.clone();
@@ -356,12 +382,44 @@ impl State {
         for b in &mut self.index.by_kw {
             b.set(slot, false);
         }
+        for l in self.listeners.iter_mut().chain(self.replacements.iter_mut()) {
+            if l.iter().any(|x| x.source.slot == slot) {
+                l.retain(|x| x.source.slot != slot);
+            }
+        }
         let Some(o) = s.obj else {
             self.chars[slot as usize] = Chars::default();
             return;
         };
         let id = ObjectId { slot, generation: s.generation };
-        let c = crate::chars::compute(id, &db.info(o.def).base, &self.effects);
+        if o.ability != NOT_ABILITY {
+            // Abilities on the stack have no characteristics of their own.
+            self.chars[slot as usize] = Chars::default();
+            return;
+        }
+        let info = db.info(o.def);
+        if o.zone == ZoneKind::Battlefield {
+            // Listener and replacement indices (§5.5), keyed by event kind.
+            for (i, t) in info.triggers.iter().enumerate() {
+                let when = match t.when {
+                    crate::db::When::Enters => 0,
+                    crate::db::When::Dies => 1,
+                };
+                self.listeners[EventKind::ZoneChanged as usize].push(ListenerRef {
+                    source: id,
+                    ability: i as u16,
+                    when,
+                });
+            }
+            for i in 0..info.shields.len() {
+                self.replacements[EventKind::DamageDealt as usize].push(ListenerRef {
+                    source: id,
+                    ability: i as u16,
+                    when: 0,
+                });
+            }
+        }
+        let c = crate::chars::compute(id, &info.base, &self.effects);
         self.chars[slot as usize] = c;
         if o.zone == ZoneKind::Battlefield {
             for t in CardType::ALL {

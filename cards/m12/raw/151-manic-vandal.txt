@@ -1,0 +1,11 @@
+name: Manic Vandal
+set: M12 #151 (common)
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, destroy target artifact.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, destroy target artifact."

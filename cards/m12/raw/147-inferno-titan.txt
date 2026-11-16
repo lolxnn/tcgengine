@@ -1,0 +1,13 @@
+name: Inferno Titan
+set: M12 #147 (mythic)
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.
+  Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{R}: ~ gets +1/+0 until end of turn."
+  needs triggered ability: "Whenever ~ enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets."

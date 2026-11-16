@@ -1,0 +1,11 @@
+name: Arbalest Elite
+set: M12 #5 (uncommon)
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Archer
+power/toughness: 2/3
+oracle_text:
+  {2}{W}, {T}: This creature deals 3 damage to target attacking or blocking creature. This creature doesn't untap during your next untap step.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{2}{W}, {T}: ~ deals 3 damage to target attacking or blocking creature. ~ doesn't untap during your next untap step."

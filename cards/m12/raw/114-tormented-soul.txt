@@ -1,0 +1,11 @@
+name: Tormented Soul
+set: M12 #114 (common)
+layout: normal
+mana_cost: {B}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  This creature can't block and can't be blocked.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "~ can't block and can't be blocked."

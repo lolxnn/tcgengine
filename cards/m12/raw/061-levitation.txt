@@ -1,0 +1,10 @@
+name: Levitation
+set: M12 #61 (uncommon)
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have flying.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "Creatures you control have flying."

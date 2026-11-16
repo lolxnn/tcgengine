@@ -1,0 +1,13 @@
+name: Sphinx of Uthuun
+set: M12 #76 (rare)
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 5/6
+oracle_text:
+  Flying
+  When this creature enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard."

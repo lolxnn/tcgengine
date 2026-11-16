@@ -1,0 +1,14 @@
+name: Carnage Wurm
+set: M12 #168 (uncommon)
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Wurm
+power/toughness: 6/6
+oracle_text:
+  Bloodthirst 3 (If an opponent was dealt damage this turn, this creature enters with three +1/+1 counters on it.)
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Bloodthirst, Trample
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `bloodthirst` (CR 702)
+  needs keyword `trample` (CR 702)

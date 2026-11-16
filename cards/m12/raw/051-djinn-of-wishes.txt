@@ -1,0 +1,15 @@
+name: Djinn of Wishes
+set: M12 #51 (rare)
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Djinn
+power/toughness: 4/4
+oracle_text:
+  Flying
+  This creature enters with three wish counters on it.
+  {2}{U}{U}, Remove a wish counter from this creature: Reveal the top card of your library. You may play that card without paying its mana cost. If you don't, exile it.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "~ enters with three wish counters on it."
+  needs activated ability: "{2}{U}{U}, Remove a wish counter from ~: Reveal the top card of your library. You may play that card without paying its mana cost. If you don't, exile it."

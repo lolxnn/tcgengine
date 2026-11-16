@@ -1,0 +1,10 @@
+name: Day of Judgment
+set: M12 #12 (rare)
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Destroy all creatures."

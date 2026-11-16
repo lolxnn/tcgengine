@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/tcg-ir", "crates/tcg-engine", "crates/tcg-harness"]
+members = ["crates/tcg-ir", "crates/tcg-engine", "crates/tcg-harness", "crates/tcg-dsl", "crates/tcg-cli", "crates/tcg-assist", "crates/tcg-wasm-golden", "crates/tcg-scryfall"]
 
 [workspace.package]
 version = "0.1.0"

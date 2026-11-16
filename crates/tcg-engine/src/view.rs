@@ -26,6 +26,8 @@ pub struct KnownObj {
     pub damage: u32,
     pub power: i32,
     pub toughness: i32,
+    /// A triggered ability on the stack (`card` is its source's card).
+    pub ability: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -73,6 +75,7 @@ fn obj(st: &State, a: Audience, id: ObjectId) -> ObjView {
         damage: o.damage,
         power: c.power,
         toughness: c.toughness,
+        ability: st.is_ability(id),
     })
 }
 

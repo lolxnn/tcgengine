@@ -1,0 +1,11 @@
+name: Ponder
+set: M12 #73 (common)
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Look at the top three cards of your library, then put them back in any order. You may shuffle.
+  Draw a card.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Look at the top three cards of your library, then put them back in any order. You may shuffle."

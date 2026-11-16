@@ -1,0 +1,14 @@
+name: Lure
+set: M12 #183 (uncommon)
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  All creatures able to block enchanted creature do so.
+keywords: Enchant
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs Auras (CR 303.4)
+  needs keyword `enchant` (CR 702)
+  needs static or other ability: "All creatures able to block enchanted creature do so."

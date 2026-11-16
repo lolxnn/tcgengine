@@ -1,0 +1,13 @@
+name: Frost Titan
+set: M12 #55 (mythic)
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  Whenever this creature becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.
+  Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever ~ becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}."
+  needs triggered ability: "Whenever ~ enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step."

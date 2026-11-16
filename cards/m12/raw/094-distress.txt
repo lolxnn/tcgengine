@@ -1,0 +1,10 @@
+name: Distress
+set: M12 #94 (common)
+layout: normal
+mana_cost: {B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player reveals their hand. You choose a nonland card from it. That player discards that card.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Target player reveals their hand. You choose a nonland card from it. That player discards that card."

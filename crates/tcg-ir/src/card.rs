@@ -77,9 +77,10 @@ impl ManaCost {
         let mut c = ColorSet(0);
         for (i, &n) in self.pips.iter().enumerate() {
             if n > 0
-                && let Some(col) = ManaType::ALL[i].color() {
-                    c = c.with(col);
-                }
+                && let Some(col) = ManaType::ALL[i].color()
+            {
+                c = c.with(col);
+            }
         }
         c
     }
@@ -212,6 +213,8 @@ pub enum Selector {
     Spell,
     Type(CardType),
     ControlledBy(PlayerRef),
+    /// Exactly the referenced player (e.g. "you").
+    Is(PlayerRef),
     Not(Box<Selector>),
     And(Vec<Selector>),
     Or(Vec<Selector>),
@@ -501,6 +504,10 @@ impl Canon for Selector {
             Selector::Or(v) => {
                 s.u8(8);
                 v.canon(s)
+            }
+            Selector::Is(p) => {
+                s.u8(9);
+                p.canon(s)
             }
         }
     }

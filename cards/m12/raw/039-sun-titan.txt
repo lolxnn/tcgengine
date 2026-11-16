@@ -1,0 +1,13 @@
+name: Sun Titan
+set: M12 #39 (mythic)
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  Vigilance
+  Whenever this creature enters or attacks, you may return target permanent card with mana value 3 or less from your graveyard to the battlefield.
+keywords: Vigilance
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever ~ enters or attacks, you may return target permanent card with mana value 3 or less from your graveyard to the battlefield."

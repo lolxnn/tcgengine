@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use tcg_engine::{
-    CardDb, DecisionKind, Game, GameSetup, ObjView, Pending, Pip, PlayerId, PlayerSetup, Response, Status, TargetRef,
+    CardDb, DecisionKind, Game, GameSetup, ObjView, Pending, PlayerId, PlayerSetup, Response, Status, TargetRef,
     capabilities, util::Pcg64,
 };
 use tcg_ir::build::*;
@@ -26,7 +26,12 @@ pub fn mvp_cards() -> Vec<CardDef> {
             vec![target("t", any_target())],
             vec![act(Action::DealDamage { amount: tcg_ir::Quantity::Const(3), to: Ref::Target(0) })],
         ),
-        instant("Hard No", "{U}{U}", vec![target("t", Selector::Spell)], vec![act(Action::Counter { what: Ref::Target(0) })]),
+        instant(
+            "Hard No",
+            "{U}{U}",
+            vec![target("t", Selector::Spell)],
+            vec![act(Action::Counter { what: Ref::Target(0) })],
+        ),
         instant(
             "Snuff the Spark",
             "{1}{U}",
@@ -66,6 +71,57 @@ pub fn mvp_cards() -> Vec<CardDef> {
         basic_land("Mountain", Subtype::Mountain),
         basic_land("Forest", Subtype::Forest),
     ]
+}
+
+/// The M5 architecture-probe cards (§14), as in `cards/probe.card`.
+pub fn probe_cards() -> Vec<CardDef> {
+    use tcg_ir::*;
+    let draw1 = || Effect {
+        body: vec![act(Action::Draw { who: PlayerRef::You, n: Quantity::Const(1) })],
+        ..Default::default()
+    };
+    let mut owl = creature("Lantern Owl", "{2}{U}", "bird", 1, 1, &[Keyword::Flying]);
+    owl.faces[0].abilities.push(AbilityDef::Triggered {
+        trigger: TriggerSpec::ThisEnters,
+        condition: None,
+        effect: draw1(),
+    });
+    let surge = instant(
+        "Surge of Vigor",
+        "{G}",
+        vec![target("t", creature_permanent())],
+        vec![act(Action::PumpUntilEndOfTurn { what: Ref::Target(0), power: 3, toughness: 3 })],
+    );
+    let mut sigil = basic_land("Stoneward Sigil", Subtype::Plains);
+    {
+        let f = &mut sigil.faces[0];
+        f.supertypes = TypeBits::EMPTY;
+        f.types = TypeBits::of(CardType::Enchantment);
+        f.subtypes = vec![];
+        f.mana_cost = Some(mana("{1}{W}").unwrap());
+        f.abilities = vec![AbilityDef::Static(StaticSpec::Replacement {
+            event: EventKind::DamageDealt,
+            to: Selector::Is(PlayerRef::You),
+            replacement: Replacement::PreventDamage { n: 1 },
+            info: EffectInfo::default(),
+        })];
+    }
+    let mut herald = creature("Mournful Herald", "{2}{B}", "spirit", 2, 2, &[]);
+    herald.faces[0].abilities.push(AbilityDef::Triggered {
+        trigger: TriggerSpec::ThisDies,
+        condition: None,
+        effect: draw1(),
+    });
+    let mut set = CardSet::new(vec![owl, surge, sigil, herald]);
+    analysis::finalize(&mut set);
+    set.cards
+}
+
+/// MVP pool plus the probe cards.
+pub fn full_db() -> Arc<CardDb> {
+    let mut cards = mvp_cards();
+    cards.extend(probe_cards());
+    Arc::new(CardDb::from_ir(CardSet::new(cards), &capabilities()).expect("pool is supported"))
 }
 
 pub fn mvp_db() -> Arc<CardDb> {
@@ -190,7 +246,7 @@ impl Driver {
                 DecisionKind::Priority | DecisionKind::DeclareAttacker | DecisionKind::DeclareBlocker => {
                     if p.kind == DecisionKind::Priority { Response::Pass } else { Response::Done }
                 }
-                DecisionKind::ChooseObjects { .. } => self.legal()[0],
+                DecisionKind::ChooseObjects { .. } | DecisionKind::OrderTriggers { .. } => self.legal()[0],
                 DecisionKind::AssignCombatDamage { remaining, .. } => Response::Number(remaining),
                 ref k => panic!("advance_until can't answer {k:?}"),
             };
@@ -202,7 +258,10 @@ impl Driver {
     pub fn at(&self, player: u8, step: tcg_engine::Step) -> bool {
         let v = self.g.view(tcg_engine::Audience::Omniscient);
         let p = self.pending();
-        v.step == step && p.player == PlayerId(player) && p.kind == DecisionKind::Priority && v.active == PlayerId(player)
+        v.step == step
+            && p.player == PlayerId(player)
+            && p.kind == DecisionKind::Priority
+            && v.active == PlayerId(player)
     }
 
     pub fn card_name(&self, r: &Response) -> Option<String> {
@@ -211,7 +270,8 @@ impl Driver {
             _ => return None,
         };
         let v = self.g.view(tcg_engine::Audience::Omniscient);
-        let all = v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)).chain(&v.battlefield).chain(&v.stack);
+        let all =
+            v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)).chain(&v.battlefield).chain(&v.stack);
         all.filter_map(|o| match o {
             ObjView::Known(k) if k.id == id => Some(self.g.db().name(k.card).to_string()),
             _ => None,
@@ -221,7 +281,10 @@ impl Driver {
 
     /// Play a land with the given name from hand.
     pub fn play_named_land(&mut self, name: &str) -> bool {
-        let r = self.legal().into_iter().find(|r| matches!(r, Response::PlayLand(_)) && self.card_name(r).as_deref() == Some(name));
+        let r = self
+            .legal()
+            .into_iter()
+            .find(|r| matches!(r, Response::PlayLand(_)) && self.card_name(r).as_deref() == Some(name));
         match r {
             Some(r) => {
                 self.respond(r);
@@ -245,7 +308,10 @@ impl Driver {
     /// Cast the first card in hand named `name`, choosing targets with `target` and paying
     /// automatically. Returns false if not castable.
     pub fn cast(&mut self, name: &str, target: impl Fn(&TargetRef) -> bool) -> bool {
-        let Some(r) = self.legal().into_iter().find(|r| matches!(r, Response::Cast(_)) && self.card_name(r).as_deref() == Some(name))
+        let Some(r) = self
+            .legal()
+            .into_iter()
+            .find(|r| matches!(r, Response::Cast(_)) && self.card_name(r).as_deref() == Some(name))
         else {
             return false;
         };
@@ -263,17 +329,10 @@ impl Driver {
         }
     }
 
-    /// One greedy payment step: spend a typed pip if possible, else generic, else tap a land.
+    /// One step of an optimal payment (tcg-assist).
     fn pay_step(&mut self) {
-        let legal = self.legal();
-        let pick = legal
-            .iter()
-            .find(|r| matches!(r, Response::Spend { pip: Pip::Typed(_), .. }))
-            .or_else(|| legal.iter().find(|r| matches!(r, Response::Spend { pip: Pip::Generic, .. })))
-            .or_else(|| legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })))
-            .copied()
-            .expect("payable");
-        self.respond(pick);
+        let r = tcg_assist::next_payment_step(&self.g).expect("payable");
+        self.respond(r);
     }
 
     pub fn life(&self, p: u8) -> i32 {
@@ -289,6 +348,18 @@ impl Driver {
                 _ => None,
             })
             .collect()
+    }
+
+    pub fn hand_len(&self, p: u8) -> usize {
+        self.g.view(tcg_engine::Audience::Omniscient).players[p as usize].hand.len()
+    }
+
+    /// (power, toughness, damage) of a battlefield object.
+    pub fn pt(&self, id: tcg_engine::ObjectId) -> Option<(i32, i32, u32)> {
+        self.g.view(tcg_engine::Audience::Omniscient).battlefield.iter().find_map(|o| match o {
+            ObjView::Known(k) if k.id == id => Some((k.power, k.toughness, k.damage)),
+            _ => None,
+        })
     }
 
     pub fn graveyard_names(&self, owner: u8) -> Vec<String> {

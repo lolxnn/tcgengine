@@ -78,6 +78,8 @@ pub struct ContinuousEffect {
     pub source: ObjectId,
     pub affected: Vec<ObjectId>,
     pub modification: Modification,
+    /// Ends in the cleanup step (514.2).
+    pub until_end_of_turn: bool,
 }
 
 impl ContinuousEffect {
@@ -151,7 +153,13 @@ mod tests {
     fn layers_apply_in_order() {
         let base = Chars { power: 2, toughness: 2, ..Chars::default() };
         let id = ObjectId { slot: 0, generation: 0 };
-        let e = |m| ContinuousEffect { timestamp: 1, source: id, affected: alloc::vec![id], modification: m };
+        let e = |m| ContinuousEffect {
+            timestamp: 1,
+            source: id,
+            affected: alloc::vec![id],
+            modification: m,
+            until_end_of_turn: true,
+        };
         let effs = [e(Modification::PtDelta { power: 1, toughness: 1 }), e(Modification::AddKeyword(Keyword::Flying))];
         let c = compute(id, &base, &effs);
         assert_eq!((c.power, c.toughness), (3, 3));

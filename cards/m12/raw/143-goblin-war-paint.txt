@@ -1,0 +1,14 @@
+name: Goblin War Paint
+set: M12 #143 (common)
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and has haste.
+keywords: Enchant
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs Auras (CR 303.4)
+  needs keyword `enchant` (CR 702)
+  needs static or other ability: "Enchanted creature gets +2/+2 and has haste."

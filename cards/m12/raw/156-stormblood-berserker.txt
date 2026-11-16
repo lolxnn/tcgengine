@@ -1,0 +1,14 @@
+name: Stormblood Berserker
+set: M12 #156 (uncommon)
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Berserker
+power/toughness: 1/1
+oracle_text:
+  Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Bloodthirst, Menace
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `bloodthirst` (CR 702)
+  needs keyword `menace` (CR 702)

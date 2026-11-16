@@ -1,0 +1,10 @@
+name: Bonebreaker Giant
+set: M12 #123 (common)
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Giant
+power/toughness: 4/4
+oracle_text: (none)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

@@ -31,25 +31,52 @@ pub enum DecisionKind {
     /// 103.5. Responses: `Keep` | `Mulligan`.
     Mulligan,
     /// 103.5 (London mulligan): put `n` more cards on the bottom, one `Object` at a time.
-    PutOnBottom { n: u32 },
+    PutOnBottom {
+        n: u32,
+    },
     /// 117: `Pass` | `PlayLand` | `Cast` | `ActivateMana`.
     Priority,
-    ChooseMode { of: ObjectId },
+    ChooseMode {
+        of: ObjectId,
+    },
     /// 601.2c. `Target` | `Cancel`.
-    ChooseTarget { of: ObjectId, slot: u16 },
+    ChooseTarget {
+        of: ObjectId,
+        slot: u16,
+    },
     /// 601.2g–h. `ActivateMana` | `Spend` | `Cancel`. Finishes automatically once paid.
-    PayCost { of: ObjectId },
+    /// `remaining` is what is still unpaid.
+    PayCost {
+        of: ObjectId,
+        remaining: tcg_ir::ManaCost,
+    },
     /// 508.1. `Attack` | `Done`.
     DeclareAttacker,
     /// 509.1. `Block` | `Done`.
     DeclareBlocker,
     /// 510.1c: how much of `attacker`'s remaining damage goes to `blocker`. `Number`.
-    AssignCombatDamage { attacker: ObjectId, blocker: ObjectId, remaining: u32 },
-    OrderTriggers { ids: Vec<ObjectId> },
-    ChooseReplacement { event: u32 },
+    AssignCombatDamage {
+        attacker: ObjectId,
+        blocker: ObjectId,
+        remaining: u32,
+    },
+    OrderTriggers {
+        ids: Vec<ObjectId>,
+    },
+    ChooseReplacement {
+        event: u32,
+    },
     /// One `Object` at a time; `n` still to choose.
-    ChooseObjects { reason: ChoiceReason, min: u32, max: u32 },
-    ChooseNumber { reason: ChoiceReason, min: u32, max: u32 },
+    ChooseObjects {
+        reason: ChoiceReason,
+        min: u32,
+        max: u32,
+    },
+    ChooseNumber {
+        reason: ChoiceReason,
+        min: u32,
+        max: u32,
+    },
 }
 
 /// Which part of a cost a mana unit pays.
@@ -71,12 +98,24 @@ pub enum Response {
     Pass,
     PlayLand(ObjectId),
     Cast(ObjectId),
-    ActivateMana { source: ObjectId, mana: ManaType },
+    ActivateMana {
+        source: ObjectId,
+        mana: ManaType,
+    },
     Target(TargetRef),
     /// Spend pool unit `unit` (index into the pool) on `pip`.
-    Spend { unit: u32, pip: Pip },
-    Attack { attacker: ObjectId, defender: PlayerId },
-    Block { blocker: ObjectId, attacker: ObjectId },
+    Spend {
+        unit: u32,
+        pip: Pip,
+    },
+    Attack {
+        attacker: ObjectId,
+        defender: PlayerId,
+    },
+    Block {
+        blocker: ObjectId,
+        attacker: ObjectId,
+    },
     Number(u32),
     Done,
     Cancel,

@@ -1,0 +1,13 @@
+name: Goblin Chieftain
+set: M12 #138 (rare)
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Goblin
+power/toughness: 2/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  Other Goblin creatures you control get +1/+1 and have haste.
+keywords: Haste
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "Other Goblin creatures you control get +1/+1 and have haste."

@@ -1,0 +1,8 @@
+[package]
+name = "tcg-assist"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tcg-ir = { workspace = true }
+tcg-engine = { workspace = true }

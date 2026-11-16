@@ -1,0 +1,11 @@
+name: Goblin Tunneler
+set: M12 #142 (common)
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 1/1
+oracle_text:
+  {T}: Target creature with power 2 or less can't be blocked this turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{T}: Target creature with power 2 or less can't be blocked this turn."

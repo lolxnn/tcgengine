@@ -1,0 +1,10 @@
+name: Redirect
+set: M12 #74 (rare)
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  You may choose new targets for target spell.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "You may choose new targets for target spell."

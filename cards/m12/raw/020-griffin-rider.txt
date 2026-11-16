@@ -1,0 +1,11 @@
+name: Griffin Rider
+set: M12 #20 (common)
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Knight
+power/toughness: 1/1
+oracle_text:
+  As long as you control a Griffin creature, this creature gets +3/+3 and has flying.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "As long as you control a Griffin creature, ~ gets +3/+3 and has flying."

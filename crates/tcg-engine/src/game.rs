@@ -196,7 +196,12 @@ impl Game {
                 inst += 1;
             }
         }
-        let start = Start { stage: StartStage::Init, mulligans: alloc::vec![0; n], kept: alloc::vec![false; n], declared: alloc::vec![None; n] };
+        let start = Start {
+            stage: StartStage::Init,
+            mulligans: alloc::vec![0; n],
+            kept: alloc::vec![false; n],
+            declared: alloc::vec![None; n],
+        };
         let mut g = Game {
             db,
             setup,
@@ -262,7 +267,9 @@ impl Game {
                     if matches!(self.pending.as_ref().map(|p| &p.kind), Some(DecisionKind::Priority))
                         && !sba::full_scan(&self.st).is_empty()
                     {
-                        self.fault = Some(EngineFault { what: Cow::Borrowed("a player received priority while an SBA applies") });
+                        self.fault = Some(EngineFault {
+                            what: Cow::Borrowed("a player received priority while an SBA applies"),
+                        });
                         continue;
                     }
                     if self.checkpoint_due {
@@ -425,13 +432,38 @@ impl Game {
                 Flow::Continue
             }
             Frame::Priority(mut p) => {
-                if !p.checked {
-                    sba::fixpoint(st, db);
-                    p.checked = true;
-                    if st.players_in_game().count() <= 1 {
-                        self.frames.push(Frame::Priority(p));
-                        return Flow::Continue;
+                // 117.5: SBAs, then triggered abilities to the stack, repeated until neither
+                // happens; only then does a player receive priority.
+                loop {
+                    if !p.checked {
+                        sba::fixpoint(st, db);
+                        p.checked = true;
+                        if st.players_in_game().count() <= 1 {
+                            self.frames.push(Frame::Priority(p));
+                            return Flow::Continue;
+                        }
                     }
+                    if st.pending_triggers().is_empty() {
+                        break;
+                    }
+                    // 603.3b: APNAP order. Each player puts theirs on the stack in the order they
+                    // choose; a choice is asked only when a player has more than one.
+                    let Some(who) = turn_order_from(st, st.turn().active)
+                        .into_iter()
+                        .find(|q| st.pending_triggers().iter().any(|t| t.controller == *q))
+                    else {
+                        break;
+                    };
+                    let mine: Vec<usize> = (0..st.pending_triggers().len())
+                        .filter(|&i| st.pending_triggers()[i].controller == who)
+                        .collect();
+                    if mine.len() > 1 {
+                        let ids = mine.iter().map(|&i| st.pending_triggers()[i].source).collect();
+                        self.frames.push(Frame::Priority(p));
+                        return Flow::Decide(who, DecisionKind::OrderTriggers { ids });
+                    }
+                    st.ev_trigger_to_stack(db, mine[0]);
+                    p.checked = false;
                 }
                 st.refresh_afford(p.holder);
                 let holder = p.holder;
@@ -482,9 +514,9 @@ impl Game {
                         }
                         return Flow::Continue;
                     }
-                    let (of, player) = (c.spell, c.player);
+                    let (of, player, remaining) = (c.spell, c.player, c.remaining);
                     self.frames.push(Frame::Cast(c));
-                    Flow::Decide(player, DecisionKind::PayCost { of })
+                    Flow::Decide(player, DecisionKind::PayCost { of, remaining })
                 }
             },
             Frame::Resolve => {
@@ -555,7 +587,7 @@ impl Game {
                 }
                 // 510.2: all combat damage is dealt simultaneously.
                 for &(src, to, n) in &d.assigned {
-                    st.ev_damage(src, to, n, true);
+                    st.ev_damage(db, src, to, n, true);
                 }
                 Flow::Continue
             }
@@ -568,14 +600,22 @@ impl Game {
                         if hand > max {
                             self.frames.push(Frame::Cleanup { stage: 0 });
                             let n = hand - max;
-                            return Flow::Decide(active, DecisionKind::ChooseObjects { reason: ChoiceReason::DiscardToHandSize, min: n, max: n });
+                            return Flow::Decide(
+                                active,
+                                DecisionKind::ChooseObjects { reason: ChoiceReason::DiscardToHandSize, min: n, max: n },
+                            );
                         }
                         self.frames.push(Frame::Cleanup { stage: 1 });
                     }
                     1 => {
-                        // 514.2: remove damage; "until end of turn" effects end (none exist yet).
-                        let damaged: Vec<ObjectId> =
-                            st.battlefield().iter().copied().filter(|&o| st.get(o).is_some_and(|x| x.damage > 0)).collect();
+                        // 514.2: remove damage and end "until end of turn" effects, simultaneously.
+                        st.ev_end_eot_effects(db);
+                        let damaged: Vec<ObjectId> = st
+                            .battlefield()
+                            .iter()
+                            .copied()
+                            .filter(|&o| st.get(o).is_some_and(|x| x.damage > 0))
+                            .collect();
                         for o in damaged {
                             st.ev_remove_damage(o);
                         }
@@ -584,7 +624,7 @@ impl Game {
                     _ => {
                         // 514.3a: if SBAs would be performed, they are, players get priority, and
                         // there is another cleanup step.
-                        if sba::would_apply(st) {
+                        if sba::would_apply(st) || !st.pending_triggers().is_empty() {
                             st.plan_insert_next(Step::Cleanup);
                             self.frames.push(Frame::Priority(Prio { holder: active, passes: 0, checked: false }));
                         }
@@ -654,6 +694,16 @@ impl Game {
                     *left -= 1;
                 }
                 self.frames.push(Frame::Start(s));
+            }
+            (Frame::Priority(mut pr), Response::Number(i)) if matches!(p.kind, DecisionKind::OrderTriggers { .. }) => {
+                // The i-th of this player's pending triggers goes on the stack next.
+                let mine: Vec<usize> =
+                    (0..st.pending_triggers().len()).filter(|&j| st.pending_triggers()[j].controller == who).collect();
+                if let Some(&j) = mine.get(i as usize) {
+                    st.ev_trigger_to_stack(db, j);
+                }
+                pr.checked = false;
+                self.frames.push(Frame::Priority(pr));
             }
             (Frame::Priority(mut pr), r) => {
                 match r {
@@ -865,7 +915,10 @@ impl Game {
                 block_options(st, who, declared, out);
                 out.push(Response::Done);
             }
-            (DecisionKind::AssignCombatDamage { remaining, .. }, _) => out.extend((0..=*remaining).map(Response::Number)),
+            (DecisionKind::OrderTriggers { ids }, _) => out.extend((0..ids.len() as u32).map(Response::Number)),
+            (DecisionKind::AssignCombatDamage { remaining, .. }, _) => {
+                out.extend((0..=*remaining).map(Response::Number))
+            }
             _ => {}
         }
     }
@@ -995,7 +1048,9 @@ impl Game {
     /// Run every oracle now (P11). Always available, for tests and fuzzing.
     pub fn check_invariants(&self) -> Result<(), &'static str> {
         self.st.oracle_check(&self.db)?;
-        if matches!(self.pending.as_ref().map(|p| &p.kind), Some(DecisionKind::Priority)) && !sba::full_scan(&self.st).is_empty() {
+        if matches!(self.pending.as_ref().map(|p| &p.kind), Some(DecisionKind::Priority))
+            && !sba::full_scan(&self.st).is_empty()
+        {
             return Err("a player has priority while an SBA applies");
         }
         Ok(())
@@ -1026,9 +1081,10 @@ fn canon_kind<S: Sink>(k: &DecisionKind, s: &mut S) {
             of.canon(s);
             s.u16(*slot)
         }
-        DecisionKind::PayCost { of } => {
+        DecisionKind::PayCost { of, remaining } => {
             s.u8(6);
-            of.canon(s)
+            of.canon(s);
+            remaining.canon(s)
         }
         DecisionKind::DeclareAttacker => s.u8(7),
         DecisionKind::DeclareBlocker => s.u8(8),
@@ -1060,6 +1116,12 @@ static NO_DECISION: EngineFault = EngineFault { what: Cow::Borrowed("no pending 
 
 // ---------------------------------------------------------------------------------------------
 // Helpers
+
+/// Players still in the game, in turn order starting from `first`.
+fn turn_order_from(st: &State, first: PlayerId) -> Vec<PlayerId> {
+    let n = st.num_players();
+    (0..n).map(|i| PlayerId((first.0 + i) % n)).filter(|&p| st.player(p).s.lost.is_none()).collect()
+}
 
 fn turn_order(st: &State) -> Vec<PlayerId> {
     let start = st.turn().starting_player.unwrap_or(PlayerId(0));
@@ -1117,7 +1179,8 @@ fn attack_options(st: &State, active: PlayerId, declared: &[(ObjectId, PlayerId)
     for &o in st.battlefield() {
         let Some(x) = st.get(o) else { continue };
         let Some(c) = st.chars(o) else { continue };
-        if x.controller != active || !c.is(CardType::Creature) || st.is_tapped(o) || c.has(kw::DEFENDER) || sick(st, o) {
+        if x.controller != active || !c.is(CardType::Creature) || st.is_tapped(o) || c.has(kw::DEFENDER) || sick(st, o)
+        {
             continue;
         }
         if declared.iter().any(|d| d.0 == o) {
@@ -1134,7 +1197,11 @@ fn block_options(st: &State, defender: PlayerId, declared: &[(ObjectId, ObjectId
     for &b in st.battlefield() {
         let Some(x) = st.get(b) else { continue };
         let Some(bc) = st.chars(b) else { continue };
-        if x.controller != defender || !bc.is(CardType::Creature) || st.is_tapped(b) || declared.iter().any(|d| d.0 == b) {
+        if x.controller != defender
+            || !bc.is(CardType::Creature)
+            || st.is_tapped(b)
+            || declared.iter().any(|d| d.0 == b)
+        {
             continue;
         }
         for &(a, d) in &st.combat().attackers {
@@ -1163,7 +1230,8 @@ fn plan_damage(st: &State, d: &mut Dmg) {
             d.assigned.push((a, TargetRef::Player(def), power)); // 510.1b
             continue;
         }
-        let blockers: Vec<ObjectId> = combat.blocks.iter().filter(|x| x.1 == a && st.is_live(x.0)).map(|x| x.0).collect();
+        let blockers: Vec<ObjectId> =
+            combat.blocks.iter().filter(|x| x.1 == a && st.is_live(x.0)).map(|x| x.0).collect();
         match blockers.len() {
             0 => {} // 510.1c: blocked, but no creatures blocking it: no damage.
             1 => d.assigned.push((a, TargetRef::Object(blockers[0]), power)),
@@ -1181,7 +1249,9 @@ fn plan_damage(st: &State, d: &mut Dmg) {
 }
 
 fn who_of(st: &State, w: Who, controller: PlayerId, targets: &[Option<TargetRef>], legal: &[bool]) -> Option<PlayerId> {
-    let tgt = |i: u16| -> Option<TargetRef> { if *legal.get(i as usize)? { targets.get(i as usize).copied().flatten() } else { None } };
+    let tgt = |i: u16| -> Option<TargetRef> {
+        if *legal.get(i as usize)? { targets.get(i as usize).copied().flatten() } else { None }
+    };
     match w {
         Who::You => Some(controller),
         Who::Target(i) => match tgt(i)? {
@@ -1204,7 +1274,13 @@ fn resolve_top(st: &mut State, db: &CardDb) {
     let Some(&spell) = st.stack().last() else { return };
     let Some(obj) = st.get(spell).copied() else { return };
     let controller = obj.controller;
-    let Some(prog) = db.info(obj.def).spell.as_ref() else {
+    let is_ability = obj.ability != crate::state::NOT_ABILITY;
+    let prog = if is_ability {
+        db.info(obj.def).triggers.get(obj.ability as usize).map(|t| &t.prog)
+    } else {
+        db.info(obj.def).spell.as_ref()
+    };
+    let Some(prog) = prog else {
         // 608.3: a permanent spell enters the battlefield under its controller's control.
         st.ev_move(db, spell, Dest::Battlefield(controller), MoveCause::Resolve);
         return;
@@ -1221,7 +1297,11 @@ fn resolve_top(st: &mut State, db: &CardDb) {
         })
         .collect();
     if !legal.is_empty() && legal.iter().all(|&l| !l) {
-        st.ev_move(db, spell, Dest::Graveyard, MoveCause::Fizzled);
+        if is_ability {
+            st.ev_ability_removed(db, spell);
+        } else {
+            st.ev_move(db, spell, Dest::Graveyard, MoveCause::Fizzled);
+        }
         return;
     }
     let tgt = |i: u16| -> Option<TargetRef> { if legal[i as usize] { targets[i as usize] } else { None } };
@@ -1229,7 +1309,7 @@ fn resolve_top(st: &mut State, db: &CardDb) {
         match *op {
             Op::DealDamage { amount, to } => {
                 if let Some(t) = tgt(to) {
-                    st.ev_damage(spell, t, amount, false);
+                    st.ev_damage(db, spell, t, amount, false);
                 }
             }
             Op::Counter { what } => {
@@ -1240,6 +1320,11 @@ fn resolve_top(st: &mut State, db: &CardDb) {
             Op::Destroy { what } => {
                 if let Some(TargetRef::Object(o)) = tgt(what) {
                     st.ev_move(db, o, Dest::Graveyard, MoveCause::Destroyed); // 701.8a
+                }
+            }
+            Op::Pump { what, power, toughness } => {
+                if let Some(TargetRef::Object(o)) = tgt(what) {
+                    st.ev_pump(db, spell, o, power, toughness);
                 }
             }
             Op::Draw { who, n } => {
@@ -1260,6 +1345,11 @@ fn resolve_top(st: &mut State, db: &CardDb) {
                 }
             }
         }
+    }
+    if is_ability {
+        // 608.2n: an ability is removed from the stack and ceases to exist.
+        st.ev_ability_removed(db, spell);
+        return;
     }
     // 608.2n: an instant or sorcery is put into its owner's graveyard.
     st.ev_move(db, spell, Dest::Graveyard, MoveCause::Resolve);

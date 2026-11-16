@@ -1,0 +1,11 @@
+name: Fiery Hellhound
+set: M12 #130 (common)
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Elemental Dog
+power/toughness: 2/2
+oracle_text:
+  {R}: This creature gets +1/+0 until end of turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{R}: ~ gets +1/+0 until end of turn."

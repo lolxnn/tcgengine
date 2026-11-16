@@ -1,0 +1,11 @@
+name: Goblin Bangchuckers
+set: M12 #137 (uncommon)
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  {T}: Flip a coin. If you win the flip, this creature deals 2 damage to any target. If you lose the flip, this creature deals 2 damage to itself.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{T}: Flip a coin. If you win the flip, ~ deals 2 damage to any target. If you lose the flip, ~ deals 2 damage to itself."

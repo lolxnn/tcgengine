@@ -1,0 +1,11 @@
+name: Jade Mage
+set: M12 #181 (uncommon)
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Shaman
+power/toughness: 2/1
+oracle_text:
+  {2}{G}: Create a 1/1 green Saproling creature token.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{2}{G}: Create a 1/1 green Saproling creature token."

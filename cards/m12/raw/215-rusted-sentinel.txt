@@ -1,0 +1,12 @@
+name: Rusted Sentinel
+set: M12 #215 (uncommon)
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: 3/4
+oracle_text:
+  This creature enters tapped.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs static or other ability: "~ enters tapped."

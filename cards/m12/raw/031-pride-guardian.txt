@@ -1,0 +1,13 @@
+name: Pride Guardian
+set: M12 #31 (common)
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat Monk
+power/toughness: 0/3
+oracle_text:
+  Defender
+  Whenever this creature blocks, you gain 3 life.
+keywords: Defender
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever ~ blocks, you gain 3 life."

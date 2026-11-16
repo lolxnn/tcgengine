@@ -1,0 +1,17 @@
+name: Garruk, Primal Hunter
+set: M12 #174 (mythic)
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Legendary Planeswalker — Garruk
+loyalty: 3
+oracle_text:
+  +1: Create a 3/3 green Beast creature token.
+  −3: Draw cards equal to the greatest power among creatures you control.
+  −6: Create a 6/6 green Wurm creature token for each land you control.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs legendary (legend rule, CR 704.5j)
+  needs card type `planeswalker`
+  needs static or other ability: "+1: Create a 3/3 green Beast creature token."
+  needs static or other ability: "−3: Draw cards equal to the greatest power among creatures you control."
+  needs static or other ability: "−6: Create a 6/6 green Wurm creature token for each land you control."

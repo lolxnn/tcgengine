@@ -1,0 +1,13 @@
+name: Aven Fleetwing
+set: M12 #44 (common)
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Soldier
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Flying, Hexproof
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `hexproof` (CR 702)

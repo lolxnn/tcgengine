@@ -76,9 +76,9 @@ fn second_bolt_fizzles_when_its_target_is_gone() {
     // Holding priority (117.3c), cast a second one at the same bear: it resolves first (405.5).
     assert!(d.cast("Ember Bolt", |t| *t == TargetRef::Object(bear)));
     resolve(&mut d);
-    let fizzled = d.g.events(Default::default(), Audience::Omniscient).any(|(_, e)| {
-        matches!(e, tcg_engine::Event::ZoneChanged { cause: tcg_engine::MoveCause::Fizzled, .. })
-    });
+    let fizzled =
+        d.g.events(Default::default(), Audience::Omniscient)
+            .any(|(_, e)| matches!(e, tcg_engine::Event::ZoneChanged { cause: tcg_engine::MoveCause::Fizzled, .. }));
     assert!(fizzled, "the first bolt's only target became a new object; it must not resolve");
     assert_eq!(d.graveyard_names(0), ["Ember Bolt", "Ember Bolt"]);
 }
@@ -109,7 +109,10 @@ fn hard_no_counters_a_bolt() {
 fn snuff_only_targets_creature_spells() {
     let db = mvp_db();
     let p1: &[(&str, u32)] = &[("Island", 20), ("Snuff the Spark", 20)];
-    let mut d = Driver::start(db.clone(), setup(&db, &[("Mountain", 10), ("Forest", 10), ("Ember Bolt", 10), ("Bramble Bear", 10)], p1, 3));
+    let mut d = Driver::start(
+        db.clone(),
+        setup(&db, &[("Mountain", 10), ("Forest", 10), ("Ember Bolt", 10), ("Bramble Bear", 10)], p1, 3),
+    );
     for t in 0..4 {
         to_main(&mut d, (t % 2) as u8);
         d.play_land();
@@ -158,13 +161,22 @@ fn haste_and_summoning_sickness() {
     resolve(&mut d);
     to_attack(&mut d);
     let pup = d.find("Ashen Pup", 0).unwrap();
-    assert_eq!(attackers(&mut d), [Response::Attack { attacker: pup, defender: PlayerId(1) }], "haste lets the pup attack");
+    assert_eq!(
+        attackers(&mut d),
+        [Response::Attack { attacker: pup, defender: PlayerId(1) }],
+        "haste lets the pup attack"
+    );
     let a = attackers(&mut d)[0];
     d.respond(a);
     d.done_declaring();
     d.advance_until(|d| d.life(1) < 20);
     assert_eq!(d.life(1), 19);
-    assert!(d.g.view(Audience::Omniscient).battlefield.iter().any(|o| matches!(o, tcg_engine::ObjView::Known(k) if k.id == pup && k.tapped)));
+    assert!(
+        d.g.view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .any(|o| matches!(o, tcg_engine::ObjView::Known(k) if k.id == pup && k.tapped))
+    );
 
     // A bear cast this turn can't attack (302.6), but can next turn.
     to_main(&mut d, 0);
@@ -208,20 +220,33 @@ fn flying_reach_defender_vigilance() {
     to_attack(&mut d);
     let sentry = d.find("Brinewatch Sentry", 1);
     assert!(sentry.is_some(), "seed must give player 1 a sentry");
-    assert!(!attackers(&mut d).iter().any(|r| matches!(r, Response::Attack { attacker, .. } if Some(*attacker) == sentry)));
+    assert!(
+        !attackers(&mut d).iter().any(|r| matches!(r, Response::Attack { attacker, .. } if Some(*attacker) == sentry))
+    );
     d.respond(Response::Done);
     to_main(&mut d, 0);
     to_attack(&mut d);
     d.respond(Response::Attack { attacker: roc, defender: PlayerId(1) });
     d.done_declaring();
     // Vigilance: the Roc doesn't tap.
-    assert!(!d.g.view(Audience::Omniscient).battlefield.iter().any(|o| matches!(o, tcg_engine::ObjView::Known(k) if k.id == roc && k.tapped)));
+    assert!(
+        !d.g.view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .any(|o| matches!(o, tcg_engine::ObjView::Known(k) if k.id == roc && k.tapped))
+    );
     d.advance_until(|d| matches!(d.pending().kind, DecisionKind::DeclareBlocker));
     let blocks: Vec<_> = d.legal().into_iter().filter(|r| matches!(r, Response::Block { .. })).collect();
     let bear = d.find("Bramble Bear", 1);
-    assert!(blocks.iter().any(|r| matches!(r, Response::Block { blocker, .. } if Some(*blocker) == sentry)), "reach blocks flying");
+    assert!(
+        blocks.iter().any(|r| matches!(r, Response::Block { blocker, .. } if Some(*blocker) == sentry)),
+        "reach blocks flying"
+    );
     let bear = bear.expect("seed must give player 1 a bear");
-    assert!(!blocks.iter().any(|r| matches!(r, Response::Block { blocker, .. } if *blocker == bear)), "no reach, no block");
+    assert!(
+        !blocks.iter().any(|r| matches!(r, Response::Block { blocker, .. } if *blocker == bear)),
+        "no reach, no block"
+    );
 }
 
 /// CR: 510.1c, 510.2, 704.5g
@@ -332,7 +357,10 @@ fn cleanup_discards_to_hand_size() {
     d.advance_until(|d| matches!(d.pending().kind, DecisionKind::ChooseObjects { .. }));
     let p = d.pending();
     assert_eq!(p.player, PlayerId(1), "P0 skipped its draw; P1 has 8 cards at its first cleanup");
-    assert_eq!(p.kind, DecisionKind::ChooseObjects { reason: tcg_engine::ChoiceReason::DiscardToHandSize, min: 1, max: 1 });
+    assert_eq!(
+        p.kind,
+        DecisionKind::ChooseObjects { reason: tcg_engine::ChoiceReason::DiscardToHandSize, min: 1, max: 1 }
+    );
     let r = d.legal()[0];
     d.respond(r);
     assert_eq!(d.g.view(Audience::Omniscient).players[1].hand.len(), 7);
@@ -378,18 +406,32 @@ fn unsupported_cards_are_rejected_loudly() {
     let mut kiln = build::creature("Kiln Keeper", "{1}{R}", "goblin", 1, 1, &[]);
     kiln.faces[0].abilities.push(AbilityDef::Activated {
         cost: Cost { mana: None, tap: true },
-        effect: Effect { body: vec![build::act(Action::AddMana { mana: build::mana("{R}").unwrap() })], ..Default::default() },
+        effect: Effect {
+            body: vec![build::act(Action::AddMana { mana: build::mana("{R}").unwrap() })],
+            ..Default::default()
+        },
         timing: Timing::Instant,
         mana: true,
     });
-    let mut herald = build::creature("Mournful Herald", "{2}{B}", "spirit", 2, 2, &[]);
+    // Event-based triggers ("whenever a creature dies") are still gated.
+    let mut herald = build::creature("Grim Witness", "{2}{B}", "spirit", 2, 2, &[]);
     herald.faces[0].abilities.push(AbilityDef::Triggered {
-        trigger: TriggerSpec::ThisDies,
+        trigger: TriggerSpec::Whenever { event: EventKind::ZoneChanged, subject: Selector::Type(CardType::Creature) },
         condition: None,
-        effect: Effect { body: vec![build::act(Action::Draw { who: PlayerRef::You, n: Quantity::Const(1) })], ..Default::default() },
+        effect: Effect {
+            body: vec![build::act(Action::Draw { who: PlayerRef::You, n: Quantity::Const(1) })],
+            ..Default::default()
+        },
     });
-    let gale = build::creature("Gale Strider", "{2}{U}", "elemental", 2, 2, &[Keyword::Flying, Keyword::Ward(Cost { mana: Some(build::mana("{2}").unwrap()), tap: false })]);
-    for (card, rule) in [(kiln, "605"), (herald, "603"), (gale, "702")] {
+    let gale = build::creature(
+        "Gale Strider",
+        "{2}{U}",
+        "elemental",
+        2,
+        2,
+        &[Keyword::Flying, Keyword::Ward(Cost { mana: Some(build::mana("{2}").unwrap()), tap: false })],
+    );
+    for (card, rule) in [(kiln, "605"), (herald, "603.2"), (gale, "702.21")] {
         let mut set = CardSet::new(vec![card.clone()]);
         analysis::finalize(&mut set);
         match tcg_engine::CardDb::from_ir(set.clone(), &tcg_engine::capabilities()) {
@@ -397,7 +439,9 @@ fn unsupported_cards_are_rejected_loudly() {
             other => panic!("{} should be rejected, got {other:?}", card.name),
         }
         // With --allow-unsupported the db builds, but decks containing the card are rejected.
-        let db = std::sync::Arc::new(tcg_engine::CardDb::from_ir(set, &tcg_engine::capabilities().allowing_unsupported()).unwrap());
+        let db = std::sync::Arc::new(
+            tcg_engine::CardDb::from_ir(set, &tcg_engine::capabilities().allowing_unsupported()).unwrap(),
+        );
         let s = GameSetup::new(vec![PlayerSetup::new(vec![tcg_ir::CardId(0)]), PlayerSetup::new(vec![])], 0);
         assert!(matches!(Game::new(db, s), Err(SetupError::UnplayableCard(_))));
     }

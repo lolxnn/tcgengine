@@ -1,0 +1,10 @@
+name: Manabarbs
+set: M12 #150 (rare)
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever a player taps a land for mana, ~ deals 1 damage to that player."

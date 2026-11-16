@@ -1,0 +1,9 @@
+name: Forest
+set: M12 #246 (common)
+layout: normal
+type_line: Basic Land — Forest
+oracle_text:
+  ({T}: Add {G}.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

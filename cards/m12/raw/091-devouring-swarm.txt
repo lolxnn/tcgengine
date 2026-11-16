@@ -1,0 +1,13 @@
+name: Devouring Swarm
+set: M12 #91 (common)
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Insect
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Sacrifice a creature: This creature gets +1/+1 until end of turn.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "Sacrifice a creature: ~ gets +1/+1 until end of turn."

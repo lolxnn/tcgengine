@@ -1,0 +1,14 @@
+name: Primeval Titan
+set: M12 #188 (mythic)
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Whenever this creature enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.
+keywords: Trample
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `trample` (CR 702)
+  needs triggered ability: "Whenever ~ enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle."
