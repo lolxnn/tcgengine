@@ -1,0 +1,15 @@
+[package]
+name = "tcg-harness"
+version.workspace = true
+edition.workspace = true
+
+[features]
+checked = ["tcg-engine/checked"]
+serde = ["tcg-engine/serde"]
+
+[dependencies]
+tcg-ir = { workspace = true }
+tcg-engine = { workspace = true }
+
+[dev-dependencies]
+serde_json = "1"

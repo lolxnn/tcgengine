@@ -1,0 +1,14 @@
+[package]
+name = "tcg-engine"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = []
+serde = ["dep:serde", "tcg-ir/serde"]
+# Compare every incremental structure against its from-scratch oracle after every apply() (P11).
+checked = []
+
+[dependencies]
+tcg-ir = { workspace = true }
+serde = { workspace = true, optional = true }
