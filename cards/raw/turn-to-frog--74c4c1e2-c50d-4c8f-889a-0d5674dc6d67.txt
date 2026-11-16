@@ -1,0 +1,10 @@
+name: Turn to Frog
+oracle_id: 74c4c1e2-c50d-4c8f-889a-0d5674dc6d67
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1."

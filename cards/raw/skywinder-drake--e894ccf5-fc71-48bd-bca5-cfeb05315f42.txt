@@ -1,0 +1,13 @@
+name: Skywinder Drake
+oracle_id: e894ccf5-fc71-48bd-bca5-cfeb05315f42
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Drake
+power/toughness: 3/1
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "~ can block only creatures with flying."

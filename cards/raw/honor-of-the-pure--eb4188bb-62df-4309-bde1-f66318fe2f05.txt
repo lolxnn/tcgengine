@@ -1,0 +1,10 @@
+name: Honor of the Pure
+oracle_id: eb4188bb-62df-4309-bde1-f66318fe2f05
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  White creatures you control get +1/+1.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "White creatures you control get +1/+1."

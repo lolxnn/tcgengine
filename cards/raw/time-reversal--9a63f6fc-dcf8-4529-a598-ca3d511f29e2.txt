@@ -1,0 +1,10 @@
+name: Time Reversal
+oracle_id: 9a63f6fc-dcf8-4529-a598-ca3d511f29e2
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile Time Reversal.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile ~."

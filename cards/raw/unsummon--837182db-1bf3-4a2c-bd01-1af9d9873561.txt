@@ -1,0 +1,10 @@
+name: Unsummon
+oracle_id: 837182db-1bf3-4a2c-bd01-1af9d9873561
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Return target creature to its owner's hand.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Return target creature to its owner's hand."

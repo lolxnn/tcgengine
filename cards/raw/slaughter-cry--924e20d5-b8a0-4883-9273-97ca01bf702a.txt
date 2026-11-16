@@ -1,0 +1,10 @@
+name: Slaughter Cry
+oracle_id: 924e20d5-b8a0-4883-9273-97ca01bf702a
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Target creature gets +3/+0 and gains first strike until end of turn."

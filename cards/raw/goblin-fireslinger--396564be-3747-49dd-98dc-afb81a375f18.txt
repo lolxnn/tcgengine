@@ -1,0 +1,11 @@
+name: Goblin Fireslinger
+oracle_id: 396564be-3747-49dd-98dc-afb81a375f18
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  {T}: This creature deals 1 damage to target player or planeswalker.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{T}: ~ deals 1 damage to target player or planeswalker."

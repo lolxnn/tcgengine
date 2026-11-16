@@ -1,9 +1,0 @@
-name: Island
-set: M12 #234 (common)
-layout: normal
-type_line: Basic Land — Island
-oracle_text:
-  ({T}: Add {U}.)
-
-engine triage (heuristic; `tcg check` is authoritative):
-  candidate: every line maps to a supported DSL construct

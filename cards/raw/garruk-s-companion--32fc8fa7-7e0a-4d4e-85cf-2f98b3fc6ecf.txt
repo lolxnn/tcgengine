@@ -1,0 +1,12 @@
+name: Garruk's Companion
+oracle_id: 32fc8fa7-7e0a-4d4e-85cf-2f98b3fc6ecf
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Beast
+power/toughness: 3/2
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+keywords: Trample
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `trample` (CR 702)

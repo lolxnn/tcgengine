@@ -1,0 +1,13 @@
+name: Serra Angel
+oracle_id: 4b7ac066-e5c7-43e6-9e7e-2739b24a905d
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Flying, Vigilance
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

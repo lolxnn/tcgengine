@@ -1,0 +1,10 @@
+name: Amphin Cutthroat
+oracle_id: e766a5eb-684b-4939-b164-6093d15600c9
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Salamander Rogue
+power/toughness: 2/4
+oracle_text: (none)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

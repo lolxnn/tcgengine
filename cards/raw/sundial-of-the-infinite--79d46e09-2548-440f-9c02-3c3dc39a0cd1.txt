@@ -1,0 +1,11 @@
+name: Sundial of the Infinite
+oracle_id: 79d46e09-2548-440f-9c02-3c3dc39a0cd1
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: End the turn. Activate only during your turn. (Exile all spells and abilities from the stack. Discard down to your maximum hand size. Damage wears off, and "this turn" and "until end of turn" effects end.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs activated ability: "{1}, {T}: End the turn. Activate only during your turn."

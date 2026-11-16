@@ -1,0 +1,9 @@
+name: Forest
+oracle_id: b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6
+layout: normal
+type_line: Basic Land — Forest
+oracle_text:
+  ({T}: Add {G}.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

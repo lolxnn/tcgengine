@@ -1,0 +1,11 @@
+name: Goblin Arsonist
+oracle_id: c1177f22-a1cf-4da3-a68d-ff954e878403
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Shaman
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, you may have it deal 1 damage to any target.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ dies, you may have it deal 1 damage to any target."

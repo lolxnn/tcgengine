@@ -1,0 +1,10 @@
+name: Deathmark
+oracle_id: cf09b0af-3cf1-4486-8f65-8cfd2410314a
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Destroy target green or white creature.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Destroy target green or white creature."

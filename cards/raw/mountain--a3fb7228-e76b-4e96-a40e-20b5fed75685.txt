@@ -1,0 +1,9 @@
+name: Mountain
+oracle_id: a3fb7228-e76b-4e96-a40e-20b5fed75685
+layout: normal
+type_line: Basic Land — Mountain
+oracle_text:
+  ({T}: Add {R}.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

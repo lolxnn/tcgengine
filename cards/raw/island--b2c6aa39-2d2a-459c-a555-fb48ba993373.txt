@@ -1,0 +1,9 @@
+name: Island
+oracle_id: b2c6aa39-2d2a-459c-a555-fb48ba993373
+layout: normal
+type_line: Basic Land — Island
+oracle_text:
+  ({T}: Add {U}.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

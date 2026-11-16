@@ -1,0 +1,11 @@
+name: Alluring Siren
+oracle_id: 5f358544-7319-4f8e-9d60-a410c4feb774
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Siren
+power/toughness: 1/1
+oracle_text:
+  {T}: Target creature an opponent controls attacks you this turn if able.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{T}: Target creature an opponent controls attacks you this turn if able."

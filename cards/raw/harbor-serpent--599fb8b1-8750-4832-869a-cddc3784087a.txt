@@ -1,0 +1,15 @@
+name: Harbor Serpent
+oracle_id: 599fb8b1-8750-4832-869a-cddc3784087a
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Serpent
+power/toughness: 5/5
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  This creature can't attack unless there are five or more Islands on the battlefield.
+keywords: Landwalk, Islandwalk
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `landwalk` (CR 702)
+  needs keyword `islandwalk` (CR 702)
+  needs static or other ability: "~ can't attack unless there are five or more Islands on the battlefield."

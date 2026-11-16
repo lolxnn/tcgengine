@@ -1,0 +1,13 @@
+name: Duskhunter Bat
+oracle_id: 6082f84a-3af2-4007-ab88-7b4b59b5c154
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Bat
+power/toughness: 1/1
+oracle_text:
+  Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  Flying
+keywords: Flying, Bloodthirst
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `bloodthirst` (CR 702)

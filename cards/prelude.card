@@ -1,7 +1,7 @@
-# Standard prelude (§10.5): named selectors.
-# Built-ins: anything, player, permanent, spell, you, card types (creature, land, ...)
-# and their plurals (creatures = creature permanents).
+; Standard prelude: named selectors.
+; Built-in selectors: anything player permanent spell you, and the card types
+; (artifact battle creature enchantment instant kindred land planeswalker sorcery).
+; 115.4: "any target" is a creature, player, planeswalker or battle.
+(selector any (or player (and permanent (or creature planeswalker battle))))
 
-# 115.4: "any target" is a creature, player, planeswalker or battle.
-selector any = player | permanent & (creature | planeswalker | battle)
-selector creature_spell = spell & creature
+(selector creature-permanent (and permanent creature))

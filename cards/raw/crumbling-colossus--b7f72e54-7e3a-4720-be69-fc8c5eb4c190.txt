@@ -1,0 +1,15 @@
+name: Crumbling Colossus
+oracle_id: b7f72e54-7e3a-4720-be69-fc8c5eb4c190
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 7/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  When this creature attacks, sacrifice it at end of combat.
+keywords: Trample
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs keyword `trample` (CR 702)
+  needs triggered ability: "When ~ attacks, sacrifice it at end of combat."

@@ -1,0 +1,14 @@
+name: Mind Control
+oracle_id: 5912546a-acc2-448c-b042-64bdac5ec129
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  You control enchanted creature.
+keywords: Enchant
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs Auras (CR 303.4)
+  needs keyword `enchant` (CR 702)
+  needs static or other ability: "You control enchanted creature."

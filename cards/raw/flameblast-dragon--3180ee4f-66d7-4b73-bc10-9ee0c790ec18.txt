@@ -1,0 +1,13 @@
+name: Flameblast Dragon
+oracle_id: 3180ee4f-66d7-4b73-bc10-9ee0c790ec18
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever ~ attacks, you may pay {X}{R}. If you do, it deals X damage to any target."

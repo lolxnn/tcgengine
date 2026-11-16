@@ -1,0 +1,11 @@
+name: Elixir of Immortality
+oracle_id: 204b71fc-4d5f-40dd-903d-56c733171d84
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs activated ability: "{2}, {T}: You gain 5 life. Shuffle ~ and your graveyard into their owner's library."

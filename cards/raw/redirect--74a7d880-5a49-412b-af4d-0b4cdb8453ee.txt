@@ -1,0 +1,10 @@
+name: Redirect
+oracle_id: 74a7d880-5a49-412b-af4d-0b4cdb8453ee
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  You may choose new targets for target spell.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "You may choose new targets for target spell."

@@ -1,0 +1,11 @@
+name: Merfolk Looter
+oracle_id: 67362406-b1ca-49e2-800d-9050bfe8742a
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Rogue
+power/toughness: 1/1
+oracle_text:
+  {T}: Draw a card, then discard a card.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{T}: Draw a card, then discard a card."

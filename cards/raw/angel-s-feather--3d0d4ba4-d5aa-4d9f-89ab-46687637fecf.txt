@@ -1,0 +1,11 @@
+name: Angel's Feather
+oracle_id: 3d0d4ba4-d5aa-4d9f-89ab-46687637fecf
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a player casts a white spell, you may gain 1 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs triggered ability: "Whenever a player casts a white spell, you may gain 1 life."

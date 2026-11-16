@@ -1,0 +1,10 @@
+name: Overrun
+oracle_id: 204f9afe-c20b-4933-b5cd-aa572784762a
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +3/+3 and gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Creatures you control get +3/+3 and gain trample until end of turn."

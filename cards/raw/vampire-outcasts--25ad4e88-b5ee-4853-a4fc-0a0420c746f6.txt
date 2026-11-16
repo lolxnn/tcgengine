@@ -1,0 +1,14 @@
+name: Vampire Outcasts
+oracle_id: 25ad4e88-b5ee-4853-a4fc-0a0420c746f6
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 2/2
+oracle_text:
+  Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink, Bloodthirst
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `lifelink` (CR 702)
+  needs keyword `bloodthirst` (CR 702)

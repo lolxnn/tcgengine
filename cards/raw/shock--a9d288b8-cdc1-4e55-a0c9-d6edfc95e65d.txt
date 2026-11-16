@@ -1,0 +1,10 @@
+name: Shock
+oracle_id: a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Shock deals 2 damage to any target.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

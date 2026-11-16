@@ -1,0 +1,12 @@
+name: Gorehorn Minotaurs
+oracle_id: be8ad29c-2232-426d-bda9-a289dcc6c265
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Minotaur Warrior
+power/toughness: 3/3
+oracle_text:
+  Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)
+keywords: Bloodthirst
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `bloodthirst` (CR 702)

@@ -1,0 +1,12 @@
+name: Lightning Elemental
+oracle_id: 58aee5cb-7b88-446e-ab10-9f83c10d7227
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental
+power/toughness: 4/1
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+keywords: Haste
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

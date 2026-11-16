@@ -1,0 +1,15 @@
+name: Lurking Crocodile
+oracle_id: b0df3389-5959-4ee2-a921-9324732f7ce8
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Crocodile
+power/toughness: 2/2
+oracle_text:
+  Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+keywords: Landwalk, Bloodthirst, Islandwalk
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `landwalk` (CR 702)
+  needs keyword `bloodthirst` (CR 702)
+  needs keyword `islandwalk` (CR 702)

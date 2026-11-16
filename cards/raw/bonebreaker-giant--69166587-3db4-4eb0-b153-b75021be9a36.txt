@@ -1,0 +1,10 @@
+name: Bonebreaker Giant
+oracle_id: 69166587-3db4-4eb0-b153-b75021be9a36
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Giant
+power/toughness: 4/4
+oracle_text: (none)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

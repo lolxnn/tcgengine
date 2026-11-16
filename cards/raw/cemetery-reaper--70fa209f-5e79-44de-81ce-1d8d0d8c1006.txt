@@ -1,0 +1,13 @@
+name: Cemetery Reaper
+oracle_id: 70fa209f-5e79-44de-81ce-1d8d0d8c1006
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  Other Zombie creatures you control get +1/+1.
+  {2}{B}, {T}: Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "Other Zombie creatures you control get +1/+1."
+  needs activated ability: "{2}{B}, {T}: Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token."

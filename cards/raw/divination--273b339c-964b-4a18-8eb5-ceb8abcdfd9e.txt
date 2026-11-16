@@ -1,0 +1,10 @@
+name: Divination
+oracle_id: 273b339c-964b-4a18-8eb5-ceb8abcdfd9e
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Draw two cards.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

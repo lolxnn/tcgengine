@@ -1,0 +1,11 @@
+name: Mesa Enchantress
+oracle_id: 8f4b8a19-72f4-48ed-ac05-62a7c7525797
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Druid
+power/toughness: 0/2
+oracle_text:
+  Whenever you cast an enchantment spell, you may draw a card.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever you cast an enchantment spell, you may draw a card."

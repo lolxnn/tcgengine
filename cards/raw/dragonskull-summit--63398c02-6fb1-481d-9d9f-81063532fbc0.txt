@@ -1,0 +1,11 @@
+name: Dragonskull Summit
+oracle_id: 63398c02-6fb1-481d-9d9f-81063532fbc0
+layout: normal
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Swamp or a Mountain.
+  {T}: Add {B} or {R}.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "This land enters tapped unless you control a Swamp or a Mountain."
+  needs activated ability: "{T}: Add {B} or {R}."

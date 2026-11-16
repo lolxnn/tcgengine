@@ -1,0 +1,13 @@
+name: Consume Spirit
+oracle_id: 861fa80d-99e0-4332-a2b8-5aa959fd41a4
+layout: normal
+mana_cost: {X}{1}{B}
+type_line: Sorcery
+oracle_text:
+  Spend only black mana on X.
+  Consume Spirit deals X damage to any target and you gain X life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs X costs (CR 107.3)
+  needs spell effect: "Spend only black mana on X."
+  needs spell effect: "~ deals X damage to any target and you gain X life."

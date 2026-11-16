@@ -1,0 +1,11 @@
+name: Aether Adept
+oracle_id: e076067c-77b7-4a37-a62d-51434392dd53
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, return target creature to its owner's hand.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, return target creature to its owner's hand."

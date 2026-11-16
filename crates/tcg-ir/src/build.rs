@@ -47,7 +47,7 @@ fn face(name: &str) -> FaceDef {
 }
 
 fn card(f: FaceDef) -> CardDef {
-    CardDef { name: f.name.clone(), layout: Layout::Normal, faces: vec![f], meta: Meta::default() }
+    CardDef { name: f.name.clone(), oracle_id: None, layout: Layout::Normal, faces: vec![f], meta: Meta::default() }
 }
 
 pub fn creature(name: &str, cost: &str, subtype: &str, p: i32, t: i32, keywords: &[Keyword]) -> CardDef {

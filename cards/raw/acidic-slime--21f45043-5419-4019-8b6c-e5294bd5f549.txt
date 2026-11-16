@@ -1,0 +1,14 @@
+name: Acidic Slime
+oracle_id: 21f45043-5419-4019-8b6c-e5294bd5f549
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Ooze
+power/toughness: 2/2
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  When this creature enters, destroy target artifact, enchantment, or land.
+keywords: Deathtouch
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `deathtouch` (CR 702)
+  needs triggered ability: "When ~ enters, destroy target artifact, enchantment, or land."

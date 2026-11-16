@@ -1,0 +1,10 @@
+name: Frost Breath
+oracle_id: 382097b3-f753-493c-bde4-101c0538feb4
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Tap up to two target creatures. Those creatures don't untap during their controller's next untap step."

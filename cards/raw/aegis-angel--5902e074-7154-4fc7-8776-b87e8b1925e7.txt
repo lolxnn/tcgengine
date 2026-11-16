@@ -1,0 +1,13 @@
+name: Aegis Angel
+oracle_id: 5902e074-7154-4fc7-8776-b87e8b1925e7
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  When this creature enters, another target permanent gains indestructible for as long as you control this creature. (Effects that say "destroy" don't destroy it. A creature with indestructible can't be destroyed by damage.)
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, another target permanent gains indestructible for as long as you control ~."

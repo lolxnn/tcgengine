@@ -1,0 +1,10 @@
+name: Diabolic Tutor
+oracle_id: 14589b6b-1814-46f9-a364-83cc15dacac2
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, put that card into your hand, then shuffle.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Search your library for a card, put that card into your hand, then shuffle."

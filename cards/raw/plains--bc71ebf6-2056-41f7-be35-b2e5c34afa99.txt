@@ -1,0 +1,9 @@
+name: Plains
+oracle_id: bc71ebf6-2056-41f7-be35-b2e5c34afa99
+layout: normal
+type_line: Basic Land — Plains
+oracle_text:
+  ({T}: Add {W}.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

@@ -1,0 +1,10 @@
+name: Stave Off
+oracle_id: c77c23bc-efde-43ce-bf6f-7a8531d81d89
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Target creature gains protection from the color of your choice until end of turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Target creature gains protection from the color of your choice until end of turn."

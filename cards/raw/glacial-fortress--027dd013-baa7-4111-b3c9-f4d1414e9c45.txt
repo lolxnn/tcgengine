@@ -1,0 +1,11 @@
+name: Glacial Fortress
+oracle_id: 027dd013-baa7-4111-b3c9-f4d1414e9c45
+layout: normal
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Plains or an Island.
+  {T}: Add {W} or {U}.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "This land enters tapped unless you control a Plains or an Island."
+  needs activated ability: "{T}: Add {W} or {U}."

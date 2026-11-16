@@ -339,7 +339,15 @@ pub struct FaceDef {
 pub struct Meta(pub Vec<u8>);
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
-pub struct CardDef { pub name: Name, pub layout: Layout, pub faces: Vec<FaceDef>, pub meta: Meta }
+pub struct CardDef {
+    pub name: Name,
+    /// Scryfall Oracle ID (lowercase UUID): the identity of a real card across all printings.
+    /// `None` for invented cards. Cards are tracked by this, never by name.
+    pub oracle_id: Option<String>,
+    pub layout: Layout,
+    pub faces: Vec<FaceDef>,
+    pub meta: Meta,
+}
 
 /// Index of a card in its `CardSet`.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
@@ -358,8 +366,12 @@ impl CardSet {
     pub fn new(cards: Vec<CardDef>) -> CardSet {
         CardSet { ir_version: IR_VERSION, cards }
     }
+    /// Find by name. For invented/test cards; real cards are looked up by Oracle ID.
     pub fn find(&self, name: &str) -> Option<CardId> {
         self.cards.iter().position(|c| c.name == name).map(|i| CardId(i as u32))
+    }
+    pub fn find_oracle(&self, oracle_id: &str) -> Option<CardId> {
+        self.cards.iter().position(|c| c.oracle_id.as_deref() == Some(oracle_id)).map(|i| CardId(i as u32))
     }
 }
 
@@ -752,6 +764,7 @@ impl Canon for FaceDef {
 impl Canon for CardDef {
     fn canon<S: Sink>(&self, s: &mut S) {
         s.str(&self.name);
+        self.oracle_id.canon(s);
         s.u8(self.layout as u8);
         self.faces.canon(s);
         s.len(self.meta.0.len());
@@ -770,4 +783,14 @@ impl Canon for CardSet {
         self.ir_version.canon(s);
         self.cards.canon(s)
     }
+}
+
+/// True if `s` is a lowercase hyphenated UUID, the form Scryfall uses for Oracle IDs.
+pub fn is_oracle_id(s: &str) -> bool {
+    let b = s.as_bytes();
+    b.len() == 36
+        && b.iter().enumerate().all(|(i, &c)| match i {
+            8 | 13 | 18 | 23 => c == b'-',
+            _ => c.is_ascii_digit() || (b'a'..=b'f').contains(&c),
+        })
 }

@@ -1,0 +1,12 @@
+name: Bloodrage Vampire
+oracle_id: b1b6a840-2dc6-4af3-869a-b3bfe64ff7c0
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire
+power/toughness: 3/1
+oracle_text:
+  Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+keywords: Bloodthirst
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `bloodthirst` (CR 702)

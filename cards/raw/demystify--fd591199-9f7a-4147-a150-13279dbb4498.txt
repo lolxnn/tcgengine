@@ -1,0 +1,10 @@
+name: Demystify
+oracle_id: fd591199-9f7a-4147-a150-13279dbb4498
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Destroy target enchantment.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Destroy target enchantment."

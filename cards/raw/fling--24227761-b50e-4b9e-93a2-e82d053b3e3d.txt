@@ -1,0 +1,12 @@
+name: Fling
+oracle_id: 24227761-b50e-4b9e-93a2-e82d053b3e3d
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Fling deals damage equal to the sacrificed creature's power to any target.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "As an additional cost to cast ~, sacrifice a creature."
+  needs spell effect: "~ deals damage equal to the sacrificed creature's power to any target."

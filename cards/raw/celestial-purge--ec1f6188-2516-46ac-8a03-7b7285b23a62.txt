@@ -1,0 +1,10 @@
+name: Celestial Purge
+oracle_id: ec1f6188-2516-46ac-8a03-7b7285b23a62
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Exile target black or red permanent.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Exile target black or red permanent."

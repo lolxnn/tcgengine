@@ -16,9 +16,10 @@ usage:
   tcg replay R.json [--cards F ...]              re-run a saved replay and verify checkpoints
   tcg bench  [--games N] [--cards F ...]         random games per second
   tcg scryfall fetch QUERY --out CACHE.json       download a Scryfall search (e.g. \"set:m12\")
-  tcg scryfall extract CACHE.json --out DIR       write one raw description per card + INDEX.md
+  tcg scryfall extract CACHE.json --out DIR       DIR/raw/<slug>--<oracle_id>.txt + DIR/sets/<set>.{tsv,md}
 
-SPEC is a decklist such as \"Mountain:20,Ember Bolt:20\".
+SPEC is a decklist such as \"Mountain:20,Ember Bolt:20\"; entries may be names or Oracle IDs.
+FILE arguments may be directories (all .card files inside, recursively).
 Without FILE/--cards, cards/mvp.card and cards/probe.card from the current directory are used.";
 
 fn main() -> ExitCode {
@@ -79,11 +80,37 @@ impl Opts {
     }
 }
 
+/// Expand directories into the `.card` files they contain (recursively, sorted). The prelude is
+/// always compiled in, so `prelude.card` files are skipped.
+fn expand(paths: &[String]) -> Result<Vec<String>, String> {
+    let mut out = Vec::new();
+    for p in paths {
+        let path = std::path::Path::new(p);
+        if path.is_dir() {
+            let mut entries: Vec<String> = std::fs::read_dir(path)
+                .map_err(|e| format!("{p}: {e}"))?
+                .filter_map(|e| e.ok().map(|e| e.path().to_string_lossy().into_owned()))
+                .collect();
+            entries.sort();
+            for e in expand(&entries)? {
+                out.push(e);
+            }
+        } else if p.ends_with(".card") && !p.ends_with("prelude.card") || !path.is_dir() && paths.len() == 1 {
+            out.push(p.clone());
+        }
+    }
+    Ok(out)
+}
+
 fn load(files: &[String]) -> Result<CardSet, String> {
     let files = if files.is_empty() {
-        vec!["cards/mvp.card".to_string(), "cards/probe.card".to_string()]
+        let mut d = vec!["cards/mvp.card".to_string(), "cards/probe.card".to_string()];
+        if std::path::Path::new("cards/oracle").is_dir() {
+            d.push("cards/oracle".to_string());
+        }
+        expand(&d)?
     } else {
-        files.to_vec()
+        expand(files)?
     };
     let mut srcs = Vec::new();
     for f in &files {
@@ -145,7 +172,9 @@ fn deck(db: &CardDb, spec: &str) -> Result<Vec<tcg_ir::CardId>, String> {
     let mut d = Vec::new();
     for part in spec.split(',').map(str::trim).filter(|s| !s.is_empty()) {
         let (name, n) = part.rsplit_once(':').ok_or_else(|| format!("bad deck entry {part:?}, want Name:count"))?;
-        let id = db.find(name.trim()).ok_or_else(|| format!("unknown card {name:?}"))?;
+        let key = name.trim();
+        let id = if tcg_ir::is_oracle_id(key) { db.find_oracle(key) } else { db.find(key) }
+            .ok_or_else(|| format!("unknown card {key:?} (use a name or an Oracle ID)"))?;
         let n: usize = n.trim().parse().map_err(|_| format!("bad count in {part:?}"))?;
         d.extend(std::iter::repeat_n(id, n));
     }
@@ -235,19 +264,41 @@ fn scryfall(args: &[String]) -> Result<(), String> {
             Ok(())
         }
         Some("extract") => {
+            // Writes OUT/raw/<slug>--<oracle_id>.txt (one per Oracle card, shared across sets)
+            // and OUT/sets/<set>.tsv + OUT/sets/<set>.md (membership and triage index).
             let path = o.files.first().ok_or("tcg scryfall extract: no cache file")?;
             let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
             let cache: tcg_scryfall::Cache = serde_json::from_str(&text).map_err(|e| format!("{path}: {e}"))?;
             let raws = tcg_scryfall::extract(cache.parsed()?);
-            std::fs::create_dir_all(out).map_err(|e| format!("{out}: {e}"))?;
+            let raw_dir = format!("{out}/raw");
+            let sets_dir = format!("{out}/sets");
+            std::fs::create_dir_all(&raw_dir).map_err(|e| format!("{raw_dir}: {e}"))?;
+            std::fs::create_dir_all(&sets_dir).map_err(|e| format!("{sets_dir}: {e}"))?;
+            let mut missing = 0;
             for r in &raws {
-                let file = format!("{out}/{}.txt", tcg_scryfall::slug(&r.card));
+                if tcg_scryfall::oracle_id(&r.card).is_none() {
+                    missing += 1;
+                    continue;
+                }
+                let file = format!("{raw_dir}/{}.txt", tcg_scryfall::slug(&r.card));
                 std::fs::write(&file, tcg_scryfall::render(r)).map_err(|e| format!("{file}: {e}"))?;
             }
-            let title = format!("Scryfall: {}", cache.query);
-            std::fs::write(format!("{out}/INDEX.md"), tcg_scryfall::index(&raws, &title)).map_err(|e| e.to_string())?;
+            let mut sets: Vec<String> = raws.iter().map(|r| r.card.set.clone()).collect();
+            sets.sort();
+            sets.dedup();
+            for set in sets {
+                let of_set: Vec<tcg_scryfall::Raw> = raws.iter().filter(|r| r.card.set == set).cloned().collect();
+                let tsv = format!("{sets_dir}/{set}.tsv");
+                std::fs::write(&tsv, tcg_scryfall::set_list(&of_set)).map_err(|e| format!("{tsv}: {e}"))?;
+                let md = format!("{sets_dir}/{set}.md");
+                let title = format!("{} (Scryfall: {})", set.to_uppercase(), cache.query);
+                std::fs::write(&md, tcg_scryfall::index(&of_set, &title)).map_err(|e| format!("{md}: {e}"))?;
+            }
             let cands = raws.iter().filter(|r| r.triage == tcg_scryfall::Triage::Candidate).count();
-            println!("{} descriptions written to {out}/ ({cands} candidates)", raws.len());
+            println!("{} cards: descriptions in {raw_dir}/, set lists in {sets_dir}/ ({cands} candidates)", raws.len());
+            if missing > 0 {
+                println!("warning: {missing} cards had no oracle_id and were skipped");
+            }
             Ok(())
         }
         _ => Err("usage: tcg scryfall fetch QUERY --out FILE | tcg scryfall extract FILE --out DIR".into()),

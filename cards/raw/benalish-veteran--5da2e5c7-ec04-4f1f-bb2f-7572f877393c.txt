@@ -1,0 +1,11 @@
+name: Benalish Veteran
+oracle_id: 5da2e5c7-ec04-4f1f-bb2f-7572f877393c
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature attacks, it gets +1/+1 until end of turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever ~ attacks, it gets +1/+1 until end of turn."

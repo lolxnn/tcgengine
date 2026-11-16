@@ -1,0 +1,10 @@
+name: Warpath Ghoul
+oracle_id: 17ae652c-b1c7-4dde-ae9e-50b9e286776c
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 3/2
+oracle_text: (none)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

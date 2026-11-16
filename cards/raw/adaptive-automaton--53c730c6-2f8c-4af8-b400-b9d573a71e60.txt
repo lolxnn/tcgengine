@@ -1,0 +1,16 @@
+name: Adaptive Automaton
+oracle_id: 53c730c6-2f8c-4af8-b400-b9d573a71e60
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 2/2
+oracle_text:
+  As this creature enters, choose a creature type.
+  This creature is the chosen type in addition to its other types.
+  Other creatures you control of the chosen type get +1/+1.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs static or other ability: "As ~ enters, choose a creature type."
+  needs static or other ability: "~ is the chosen type in addition to its other types."
+  needs static or other ability: "Other creatures you control of the chosen type get +1/+1."

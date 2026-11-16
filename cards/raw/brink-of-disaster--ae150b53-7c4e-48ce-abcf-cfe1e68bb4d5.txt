@@ -1,0 +1,14 @@
+name: Brink of Disaster
+oracle_id: ae150b53-7c4e-48ce-abcf-cfe1e68bb4d5
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature or land
+  When enchanted permanent becomes tapped, destroy it.
+keywords: Enchant
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs Auras (CR 303.4)
+  needs keyword `enchant` (CR 702)
+  needs triggered ability: "When enchanted permanent becomes tapped, destroy it."

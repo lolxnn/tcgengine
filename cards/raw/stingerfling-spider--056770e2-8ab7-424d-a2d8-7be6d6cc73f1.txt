@@ -1,0 +1,13 @@
+name: Stingerfling Spider
+oracle_id: 056770e2-8ab7-424d-a2d8-7be6d6cc73f1
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Spider
+power/toughness: 2/5
+oracle_text:
+  Reach
+  When this creature enters, you may destroy target creature with flying.
+keywords: Reach
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, you may destroy target creature with flying."

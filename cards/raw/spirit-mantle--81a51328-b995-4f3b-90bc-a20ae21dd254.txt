@@ -1,0 +1,14 @@
+name: Spirit Mantle
+oracle_id: 81a51328-b995-4f3b-90bc-a20ae21dd254
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and has protection from creatures.
+keywords: Enchant
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs Auras (CR 303.4)
+  needs keyword `enchant` (CR 702)
+  needs static or other ability: "Enchanted creature gets +1/+1 and has protection from creatures."

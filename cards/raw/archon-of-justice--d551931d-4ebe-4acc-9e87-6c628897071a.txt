@@ -1,0 +1,13 @@
+name: Archon of Justice
+oracle_id: d551931d-4ebe-4acc-9e87-6c628897071a
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Archon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  When this creature dies, exile target permanent.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ dies, exile target permanent."

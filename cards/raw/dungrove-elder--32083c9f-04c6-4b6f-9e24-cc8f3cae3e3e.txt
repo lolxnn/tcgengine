@@ -1,0 +1,15 @@
+name: Dungrove Elder
+oracle_id: 32083c9f-04c6-4b6f-9e24-cc8f3cae3e3e
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Treefolk
+power/toughness: */*
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  Dungrove Elder's power and toughness are each equal to the number of Forests you control.
+keywords: Hexproof
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs characteristic-defining P/T (CR 604.3)
+  needs keyword `hexproof` (CR 702)
+  needs static or other ability: "~'s power and toughness are each equal to the number of Forests you control."

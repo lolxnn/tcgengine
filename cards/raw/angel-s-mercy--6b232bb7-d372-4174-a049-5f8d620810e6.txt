@@ -1,0 +1,10 @@
+name: Angel's Mercy
+oracle_id: 6b232bb7-d372-4174-a049-5f8d620810e6
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Instant
+oracle_text:
+  You gain 7 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

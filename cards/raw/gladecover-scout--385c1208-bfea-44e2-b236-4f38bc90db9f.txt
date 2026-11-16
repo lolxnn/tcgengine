@@ -1,0 +1,12 @@
+name: Gladecover Scout
+oracle_id: 385c1208-bfea-44e2-b236-4f38bc90db9f
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Scout
+power/toughness: 1/1
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `hexproof` (CR 702)

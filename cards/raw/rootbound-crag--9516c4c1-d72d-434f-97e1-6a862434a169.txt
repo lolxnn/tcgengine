@@ -1,0 +1,11 @@
+name: Rootbound Crag
+oracle_id: 9516c4c1-d72d-434f-97e1-6a862434a169
+layout: normal
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Mountain or a Forest.
+  {T}: Add {R} or {G}.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "This land enters tapped unless you control a Mountain or a Forest."
+  needs activated ability: "{T}: Add {R} or {G}."

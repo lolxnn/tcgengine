@@ -1,0 +1,10 @@
+name: Visions of Beyond
+oracle_id: c68964df-51ae-43b0-abea-74735016c13f
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Draw a card. If a graveyard has twenty or more cards in it, draw three cards instead.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Draw a card. If a graveyard has twenty or more cards in it, draw three cards instead."

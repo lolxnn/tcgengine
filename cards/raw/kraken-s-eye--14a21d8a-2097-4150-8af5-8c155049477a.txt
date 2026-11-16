@@ -1,0 +1,11 @@
+name: Kraken's Eye
+oracle_id: 14a21d8a-2097-4150-8af5-8c155049477a
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a player casts a blue spell, you may gain 1 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs triggered ability: "Whenever a player casts a blue spell, you may gain 1 life."

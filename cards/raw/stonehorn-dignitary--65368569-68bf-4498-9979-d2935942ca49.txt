@@ -1,0 +1,11 @@
+name: Stonehorn Dignitary
+oracle_id: 65368569-68bf-4498-9979-d2935942ca49
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Rhino Soldier
+power/toughness: 1/4
+oracle_text:
+  When this creature enters, target opponent skips their next combat phase.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, target opponent skips their next combat phase."

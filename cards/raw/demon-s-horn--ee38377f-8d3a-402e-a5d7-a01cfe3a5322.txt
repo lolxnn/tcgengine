@@ -1,0 +1,11 @@
+name: Demon's Horn
+oracle_id: ee38377f-8d3a-402e-a5d7-a01cfe3a5322
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a player casts a black spell, you may gain 1 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs triggered ability: "Whenever a player casts a black spell, you may gain 1 life."

@@ -1,76 +1,55 @@
-# MVP card pool (§10.2) plus invented cards using the other MVP actions.
+; MVP card pool (SPEC §10.2) plus invented cards using the other MVP actions.
+(card "Bramble Bear" (cost {1}{G}) (types creature) (subtypes bear) (pt 2 2))
 
-card "Bramble Bear" { cost {1}{G}  type creature — bear  pt 2/2 }
-card "Cliffside Roc" { cost {3}{W}  type creature — bird  pt 2/3  flying  vigilance }
-card "Ashen Pup" { cost {R}  type creature — dog  pt 1/1  haste }
-card "Brinewatch Sentry" { cost {1}{U}  type creature — wall  pt 0/4  defender  reach }
-card "Hill Ogre" { cost {2}{R}  type creature — ogre  pt 3/3 }
-card "Mossback Wurm" { cost {4}{G}{G}  type creature — wurm  pt 6/6 }
+(card "Cliffside Roc"
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 3)
+  (keywords flying vigilance))
 
-card "Ember Bolt" {
-    cost {R}
-    type instant
-    spell {
-        target t: any
-        deal 3 damage to t
-    }
-}
+(card "Ashen Pup" (cost {R}) (types creature) (subtypes dog) (pt 1 1) (keywords haste))
 
-card "Hard No" {
-    cost {U}{U}
-    type instant
-    spell {
-        target t: spell
-        counter t
-    }
-}
+(card "Brinewatch Sentry"
+  (cost {1}{U})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  (keywords defender reach))
 
-card "Snuff the Spark" {
-    cost {1}{U}
-    type instant
-    spell {
-        target t: spell & creature
-        counter t
-    }
-}
+(card "Hill Ogre" (cost {2}{R}) (types creature) (subtypes ogre) (pt 3 3))
 
-card "Tidal Insight" {
-    cost {2}{U}
-    type sorcery
-    spell {
-        draw 2
-    }
-}
+(card "Mossback Wurm" (cost {4}{G}{G}) (types creature) (subtypes wurm) (pt 6 6))
 
-card "Grave Verdict" {
-    cost {2}{B}
-    type sorcery
-    spell {
-        target t: permanent & creature
-        destroy t
-    }
-}
+(card "Ember Bolt" (cost {R}) (types instant) (spell (target t any) (deal 3 t)))
 
-card "Dawn Mending" {
-    cost {W}
-    type instant
-    spell {
-        gain 4 life
-    }
-}
+(card "Hard No" (cost {U}{U}) (types instant) (spell (target t spell) (counter t)))
 
-card "Soul Siphon" {
-    cost {1}{B}
-    type sorcery
-    spell {
-        target p: player
-        p loses 2 life
-        gain 2 life
-    }
-}
+(card "Snuff the Spark"
+  (cost {1}{U})
+  (types instant)
+  (spell (target t (and spell creature)) (counter t)))
 
-card "Plains" { type basic land — plains }
-card "Island" { type basic land — island }
-card "Swamp" { type basic land — swamp }
-card "Mountain" { type basic land — mountain }
-card "Forest" { type basic land — forest }
+(card "Tidal Insight" (cost {2}{U}) (types sorcery) (spell (draw 2)))
+
+(card "Grave Verdict"
+  (cost {2}{B})
+  (types sorcery)
+  (spell (target t creature-permanent) (destroy t)))
+
+(card "Dawn Mending" (cost {W}) (types instant) (spell (gain-life 4)))
+
+(card "Soul Siphon"
+  (cost {1}{B})
+  (types sorcery)
+  (spell (target p player) (lose-life 2 p) (gain-life 2)))
+
+(card "Plains" (types basic land) (subtypes plains))
+
+(card "Island" (types basic land) (subtypes island))
+
+(card "Swamp" (types basic land) (subtypes swamp))
+
+(card "Mountain" (types basic land) (subtypes mountain))
+
+(card "Forest" (types basic land) (subtypes forest))

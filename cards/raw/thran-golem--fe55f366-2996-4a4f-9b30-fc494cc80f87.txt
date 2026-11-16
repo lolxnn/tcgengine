@@ -1,0 +1,12 @@
+name: Thran Golem
+oracle_id: fe55f366-2996-4a4f-9b30-fc494cc80f87
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 3/3
+oracle_text:
+  As long as this creature is enchanted, it gets +2/+2 and has flying, first strike, and trample.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs static or other ability: "As long as ~ is enchanted, it gets +2/+2 and has flying, first strike, and trample."

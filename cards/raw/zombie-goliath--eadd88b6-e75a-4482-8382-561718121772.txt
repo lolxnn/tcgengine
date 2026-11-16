@@ -1,0 +1,10 @@
+name: Zombie Goliath
+oracle_id: eadd88b6-e75a-4482-8382-561718121772
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie Giant
+power/toughness: 4/3
+oracle_text: (none)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

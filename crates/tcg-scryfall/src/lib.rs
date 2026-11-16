@@ -19,6 +19,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct Face {
     pub name: String,
+    /// Present on faces of reversible cards, where the card itself has none.
+    #[serde(default)]
+    pub oracle_id: Option<String>,
     #[serde(default)]
     pub mana_cost: Option<String>,
     #[serde(default)]
@@ -40,6 +43,9 @@ pub struct Face {
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct Card {
     pub name: String,
+    /// Scryfall's Oracle ID: the identity of the card across all printings.
+    #[serde(default)]
+    pub oracle_id: Option<String>,
     pub layout: String,
     #[serde(default)]
     pub set: String,
@@ -296,17 +302,28 @@ pub fn extract(cards: Vec<Card>) -> Vec<Raw> {
     cards.into_iter().map(|card| Raw { triage: triage(&card), card }).collect()
 }
 
-/// File-name slug: `182-llanowar-elves`.
-pub fn slug(c: &Card) -> String {
+/// The card's Oracle ID (from the first face for reversible cards).
+pub fn oracle_id(c: &Card) -> Option<&str> {
+    c.oracle_id.as_deref().or_else(|| c.card_faces.iter().find_map(|f| f.oracle_id.as_deref()))
+}
+
+/// Lowercase ASCII slug of a card name: `Jace, Memory Adept` → `jace-memory-adept`.
+pub fn name_slug(name: &str) -> String {
     let mut s = String::new();
-    for ch in c.name.to_lowercase().chars() {
+    for ch in name.to_lowercase().chars() {
         if ch.is_ascii_alphanumeric() {
             s.push(ch);
-        } else if !s.ends_with('-') {
+        } else if !s.is_empty() && !s.ends_with('-') {
             s.push('-');
         }
     }
-    format!("{:0>3}-{}", c.collector_number, s.trim_end_matches('-'))
+    s.trim_end_matches('-').to_string()
+}
+
+/// File stem for an Oracle card: `<name-slug>--<oracle_id>`. Unique per Oracle card, so reprints
+/// in other sets map to the same file; the name keeps it greppable.
+pub fn slug(c: &Card) -> String {
+    format!("{}--{}", name_slug(&c.name), oracle_id(c).unwrap_or("no-oracle-id"))
 }
 
 fn field(out: &mut String, k: &str, v: &Option<String>) {
@@ -319,13 +336,15 @@ fn field(out: &mut String, k: &str, v: &Option<String>) {
 pub fn render(r: &Raw) -> String {
     let c = &r.card;
     let mut out = String::new();
+    // Set-independent on purpose: one description per Oracle card, shared by every printing.
     let _ = writeln!(out, "name: {}", c.name);
-    let _ = writeln!(out, "set: {} #{} ({})", c.set.to_uppercase(), c.collector_number, c.rarity);
+    let _ = writeln!(out, "oracle_id: {}", oracle_id(c).unwrap_or("(none)"));
     let _ = writeln!(out, "layout: {}", c.layout);
     let mut faces = vec![];
     if c.card_faces.is_empty() {
         faces.push(Face {
             name: c.name.clone(),
+            oracle_id: c.oracle_id.clone(),
             mana_cost: c.mana_cost.clone(),
             type_line: c.type_line.clone(),
             oracle_text: c.oracle_text.clone(),
@@ -379,6 +398,15 @@ pub fn render(r: &Raw) -> String {
     out
 }
 
+/// Set membership: `collector_number<TAB>oracle_id<TAB>name`, one printing per line.
+pub fn set_list(raws: &[Raw]) -> String {
+    let mut out = String::from("# collector_number\toracle_id\tname\n");
+    for r in raws {
+        let _ = writeln!(out, "{}\t{}\t{}", r.card.collector_number, oracle_id(&r.card).unwrap_or(""), r.card.name);
+    }
+    out
+}
+
 /// Markdown index of a set: one row per card.
 pub fn index(raws: &[Raw], title: &str) -> String {
     let cands = raws.iter().filter(|r| r.triage == Triage::Candidate).count();
@@ -392,7 +420,8 @@ pub fn index(raws: &[Raw], title: &str) -> String {
             Triage::Candidate => "**candidate**".to_string(),
             Triage::Needs(n) => n.join("; ").replace('|', "\\|"),
         };
-        let _ = writeln!(out, "| {} | [{}]({}.txt) | {t} |", r.card.collector_number, r.card.name, slug(&r.card));
+        let _ =
+            writeln!(out, "| {} | [{}](../raw/{}.txt) | {t} |", r.card.collector_number, r.card.name, slug(&r.card));
     }
     out
 }
@@ -404,6 +433,7 @@ mod tests {
     fn card(name: &str, cost: &str, ty: &str, text: &str, kws: &[&str]) -> Card {
         Card {
             name: name.into(),
+            oracle_id: Some("00000000-0000-0000-0000-000000000001".into()),
             layout: "normal".into(),
             set: "tst".into(),
             collector_number: "1".into(),
@@ -450,7 +480,8 @@ mod tests {
     #[test]
     fn slugs_and_encoding() {
         let c = card("Jace, Memory Adept", "", "", "", &[]);
-        assert_eq!(slug(&c), "001-jace-memory-adept");
+        assert_eq!(slug(&c), "jace-memory-adept--00000000-0000-0000-0000-000000000001");
+        assert_eq!(name_slug("Gideon's Lawkeeper"), "gideon-s-lawkeeper");
         assert_eq!(encode("set:m12 t:creature"), "set%3Am12%20t%3Acreature");
     }
 }

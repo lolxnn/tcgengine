@@ -1,0 +1,16 @@
+name: Garruk's Horde
+oracle_id: b9da511e-a57f-43c2-aa97-902f3b4c55fb
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Beast
+power/toughness: 7/7
+oracle_text:
+  Trample
+  Play with the top card of your library revealed.
+  You may cast creature spells from the top of your library. (Do this only any time you could cast that creature spell. You still pay the spell's costs.)
+keywords: Trample
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `trample` (CR 702)
+  needs static or other ability: "Play with the top card of your library revealed."
+  needs static or other ability: "You may cast creature spells from the top of your library."

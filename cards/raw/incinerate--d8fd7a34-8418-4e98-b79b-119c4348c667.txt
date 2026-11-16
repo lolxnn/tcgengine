@@ -1,0 +1,10 @@
+name: Incinerate
+oracle_id: d8fd7a34-8418-4e98-b79b-119c4348c667
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Incinerate deals 3 damage to any target. A creature dealt damage this way can't be regenerated this turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "~ deals 3 damage to any target. A creature dealt damage this way can't be regenerated this turn."

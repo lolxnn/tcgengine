@@ -2,6 +2,7 @@ use tcg_dsl::*;
 use tcg_ir::Canon;
 
 const MVP: &str = include_str!("../../../cards/mvp.card");
+const PROBE: &str = include_str!("../../../cards/probe.card");
 const GATED: &str = include_str!("../../../cards/gated.card");
 
 #[test]
@@ -17,10 +18,17 @@ fn mvp_source_compiles_to_the_same_ir_as_the_rust_pool() {
 }
 
 #[test]
+fn probe_source_matches_the_rust_probe_cards() {
+    let set = compile_with_prelude(&[("probe.card", PROBE)]).unwrap_or_else(|e| panic!("{}", e[0]));
+    assert_eq!(set.cards, tcg_harness::probe_cards());
+    tcg_engine::CardDb::from_ir(set, &tcg_engine::capabilities()).expect("probe cards pass the gate");
+}
+
+#[test]
 fn gated_cards_compile_but_the_engine_rejects_them() {
     let set = compile_with_prelude(&[("gated.card", GATED)]).unwrap_or_else(|e| panic!("{}", e[0]));
-    assert_eq!(set.cards.len(), 3);
     let expect = [("Banner of the Grove", "611, 613"), ("Kiln Keeper", "605"), ("Gale Strider", "702.21")];
+    assert_eq!(set.cards.len(), expect.len());
     for (card, (name, rule)) in set.cards.iter().zip(expect) {
         assert_eq!(card.name, name);
         let one = tcg_ir::CardSet::new(vec![card.clone()]);
@@ -37,22 +45,16 @@ fn gated_cards_compile_but_the_engine_rejects_them() {
 }
 
 #[test]
-fn formatter_is_idempotent_and_meaning_preserving() {
-    for src in [MVP, GATED, PRELUDE] {
+fn card_files_are_formatted_and_formatting_preserves_meaning() {
+    for (name, src) in [("mvp", MVP), ("probe", PROBE), ("gated", GATED), ("prelude", PRELUDE)] {
         let once = format(src).unwrap();
-        let twice = format(&once).unwrap();
-        assert_eq!(once, twice);
-        if src != PRELUDE {
-            let a = compile_with_prelude(&[("a", src)]).unwrap();
-            let b = compile_with_prelude(&[("b", &once)]).unwrap();
-            assert_eq!(a, b);
-        }
+        assert_eq!(once, src, "cards/{name}.card is not in canonical format (run `tcg fmt`)");
+        assert_eq!(format(&once).unwrap(), once);
     }
-    let ugly = "card \"X\"{cost {R} type instant spell{target t:any;deal 3 damage to t}} # tail\n";
-    assert_eq!(
-        format(ugly).unwrap(),
-        "card \"X\" {\n    cost {R}\n    type instant\n    spell {\n        target t: any\n        deal 3 damage to t\n    }\n}\n\n# tail\n"
-    );
+    let ugly = "; c\n(card \"X\"(cost {R})\n (types instant)(spell (target t any)(deal 3 t)))";
+    let pretty = format(ugly).unwrap();
+    assert_eq!(pretty, "; c\n(card \"X\" (cost {R}) (types instant) (spell (target t any) (deal 3 t)))\n");
+    assert_eq!(compile_with_prelude(&[("a", ugly)]).unwrap(), compile_with_prelude(&[("b", &pretty)]).unwrap());
 }
 
 fn err(src: &str) -> String {
@@ -64,76 +66,78 @@ fn err(src: &str) -> String {
 
 #[test]
 fn type_errors_have_spans_and_reasons() {
-    let e = err(
-        "card \"A\" {\n  cost {U}\n  type instant\n  spell {\n    target t: creature & permanent\n    counter t\n  }\n}",
+    let e =
+        err("(card \"A\"\n  (cost {U})\n  (types instant)\n  (spell (target t creature-permanent)\n    (counter t)))");
+    assert!(e.starts_with("t.card:5:14: in \"A\": `counter` needs a target limited to spells"), "{e}");
+    assert!(
+        err("(card \"B\" (cost {R}) (types instant) (spell (target t spell) (deal 2 t)))")
+            .contains("can't be dealt damage")
     );
-    assert!(e.starts_with("t.card:6:5: in \"A\": `counter` needs a StackObject"), "{e}");
-    let e = err("card \"B\" { cost {R} type instant spell { target t: spell  deal 2 damage to t } }");
-    assert!(e.contains("can't be dealt damage"), "{e}");
-    let e = err("card \"C\" { cost {R} type instant spell { deal 2 damage to t } }");
-    assert!(e.contains("not a declared target"), "{e}");
-    let e = err("card \"D\" { cost {B} type sorcery spell { target t: spell  destroy t } }");
-    assert!(e.contains("needs a Permanent"), "{e}");
-    let e = err("card \"E\" { cost {1} type creature — x }");
-    assert!(e.contains("needs `pt`"), "{e}");
-    let e = err("card \"F\" { cost {1} type instant spell { target t: frobs  counter t } }");
-    assert!(e.contains("unknown selector `frobs`"), "{e}");
-    let e = err("card \"G\" { cost {B} type sorcery spell { target t: creature & permanent  t loses 1 life } }");
-    assert!(e.contains("not a player target"), "{e}");
-    let e = err("card \"H\" { cost {X}{R} type sorcery }");
-    assert!(e.contains("X costs"), "{e}");
-    let e = err("card \"I\" { type creature pt 1/1 shimmer }");
-    assert!(e.contains("unknown card item `shimmer`"), "{e}");
-    let e = err("card \"J\" { type land }\ncard \"J\" { type land }");
-    assert!(e.contains("duplicate card name"), "{e}");
+    assert!(err("(card \"C\" (cost {R}) (types instant) (spell (deal 2 t)))").contains("not a declared target"));
+    assert!(
+        err("(card \"D\" (cost {B}) (types sorcery) (spell (target t spell) (destroy t)))")
+            .contains("limited to permanents")
+    );
+    assert!(err("(card \"E\" (cost {1}) (types creature))").contains("needs (pt P T)"));
+    assert!(
+        err("(card \"F\" (cost {1}) (types instant) (spell (target t frobs) (counter t)))")
+            .contains("unknown selector `frobs`")
+    );
+    assert!(
+        err("(card \"G\" (cost {B}) (types sorcery) (spell (target t creature-permanent) (lose-life 1 t)))")
+            .contains("not a player target")
+    );
+    assert!(err("(card \"H\" (cost {X}{R}) (types sorcery))").contains("X costs"));
+    assert!(err("(card \"I\" (types creature) (pt 1 1) (shimmer))").contains("unknown card property `shimmer`"));
+    assert!(err("(card \"J\" (types land))\n(card \"J\" (types land))").contains("duplicate card name"));
+    assert!(err("(card \"K\" (types land) (bogus").contains("unclosed"));
+    assert!(err("(card \"L\" (cost {R}) (types instant) (spell (deal 3)))").contains("expected (deal AMOUNT TARGET)"));
 }
 
 #[test]
 fn prelude_cycles_are_rejected() {
     let r = compile(&[(
         "p",
-        "selector a = b\nselector b = a\ncard \"Z\" { cost {U} type instant spell { target t: a counter t } }",
+        "(selector a b)\n(selector b a)\n(card \"Z\" (cost {U}) (types instant) (spell (target t a) (counter t)))",
     )]);
-    let e = r.unwrap_err();
-    assert!(e[0].msg.contains("in terms of itself"), "{}", e[0]);
+    assert!(r.unwrap_err()[0].msg.contains("in terms of itself"));
 }
 
-/// §12: the DSL compiler never panics. Mutates real sources byte- and token-wise.
+#[test]
+fn deep_nesting_is_an_error_not_a_crash() {
+    let src = format!("(selector a {}player{})", "(not ".repeat(100_000), ")".repeat(100_000));
+    assert!(parse(&src).unwrap_err().msg.contains("too deeply"));
+}
+
+/// §12: the compiler never panics. Mutates real sources character- and token-wise.
 #[test]
 fn fuzz_never_panics() {
-    let corpus = [MVP, GATED, PRELUDE];
+    let corpus = [MVP, PROBE, GATED, PRELUDE];
     let pieces = [
-        "{",
-        "}",
+        "(",
+        ")",
         "{T}",
         "{X}",
-        ":",
-        "—",
+        "\"",
+        ";",
         "target",
         "t",
         "deal",
         "-5",
-        "999999999999999999999",
-        "\"",
-        "#",
-        "&",
-        "|",
-        "!",
-        "(",
-        ")",
-        "you control",
+        "99999999999999999999",
         "card",
         "selector",
-        "=",
         "pt",
-        "1/1",
         "spell",
-        "ward",
+        "(ward {2})",
         "static",
-        "get",
-        "+1/+1",
+        "gets",
+        "you",
+        "(and)",
+        "(not",
+        "triggered",
     ];
-    let mut x: u64 = 0x9e3779b97f4a7c15;
+    let mut x: u64 = 0x9e37_79b9_7f4a_7c15;
     let mut rnd = |n: usize| {
         x ^= x << 13;
         x ^= x >> 7;
@@ -141,8 +145,7 @@ fn fuzz_never_panics() {
         (x % n as u64) as usize
     };
     for i in 0..20_000 {
-        let base = corpus[i % corpus.len()];
-        let mut s: Vec<char> = base.chars().collect();
+        let mut s: Vec<char> = corpus[i % corpus.len()].chars().collect();
         for _ in 0..1 + rnd(4) {
             let at = rnd(s.len() + 1);
             match rnd(3) {
@@ -160,9 +163,7 @@ fn fuzz_never_panics() {
         let src: String = s.into_iter().collect();
         let _ = format(&src);
         if let Ok(set) = compile_with_prelude(&[("f", &src)]) {
-            // Anything that compiles is either accepted by the engine or rejected cleanly.
             let _ = tcg_engine::CardDb::from_ir(set, &tcg_engine::capabilities());
-            // And formatting it preserves meaning.
             let f = format(&src).unwrap();
             assert_eq!(compile_with_prelude(&[("f", &f)]).ok(), compile_with_prelude(&[("f", &src)]).ok(), "{src}");
         }
@@ -170,19 +171,23 @@ fn fuzz_never_panics() {
 }
 
 #[test]
-fn deep_nesting_is_an_error_not_a_crash() {
-    let src = format!("selector a = {}player{}", "(".repeat(100_000), ")".repeat(100_000));
-    assert!(parse(&src).unwrap_err().msg.contains("too deeply"));
-    let src = format!("selector a = {}player", "!".repeat(100_000));
-    assert!(parse(&src).is_err());
-}
-
-#[test]
-fn probe_source_matches_the_rust_probe_cards() {
-    let src = include_str!("../../../cards/probe.card");
-    let set = compile_with_prelude(&[("probe.card", src)]).unwrap_or_else(|e| panic!("{}", e[0]));
-    let rust = tcg_harness::probe_cards();
-    assert_eq!(set.cards, rust);
-    tcg_engine::CardDb::from_ir(set, &tcg_engine::capabilities()).expect("probe cards pass the gate");
-    assert_eq!(format(src).unwrap(), src, "probe.card is formatted");
+fn cards_are_identified_by_oracle_id() {
+    let id = "68954295-54e3-4303-a6bc-fc4547a4e3a3";
+    let src = format!(
+        "(card \"Llanowar Elves\" (oracle-id \"{id}\") (cost {{G}}) (types creature) (subtypes elf druid) (pt 1 1))"
+    );
+    let set = compile_with_prelude(&[("e", &src)]).unwrap();
+    assert_eq!(set.cards[0].oracle_id.as_deref(), Some(id));
+    assert_eq!(set.find_oracle(id), Some(tcg_ir::CardId(0)));
+    let dup = format!("{src}\n(card \"Other Name\" (oracle-id \"{id}\") (types land))");
+    let e = compile_with_prelude(&[("d", &dup)]).unwrap_err();
+    assert!(e[0].msg.contains("already used"), "{}", e[0]);
+    assert!(err("(card \"X\" (oracle-id \"Not-A-UUID\") (types land))").contains("Oracle ID"));
+    // The engine rejects duplicate Oracle IDs from any front-end, too.
+    let mut cards = set.cards.clone();
+    let mut copy = cards[0].clone();
+    copy.name = "Renamed".into();
+    cards.push(copy);
+    let r = tcg_engine::CardDb::from_ir(tcg_ir::CardSet::new(cards), &tcg_engine::capabilities());
+    assert!(matches!(r, Err(tcg_engine::DbError::Malformed { .. })));
 }

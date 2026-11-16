@@ -1,0 +1,11 @@
+name: Reassembling Skeleton
+oracle_id: 9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Skeleton Warrior
+power/toughness: 1/1
+oracle_text:
+  {1}{B}: Return this card from your graveyard to the battlefield tapped.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{1}{B}: Return this card from your graveyard to the battlefield tapped."

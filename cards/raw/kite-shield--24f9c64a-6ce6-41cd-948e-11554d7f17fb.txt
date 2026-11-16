@@ -1,0 +1,15 @@
+name: Kite Shield
+oracle_id: 24f9c64a-6ce6-41cd-948e-11554d7f17fb
+layout: normal
+mana_cost: {0}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +0/+3.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs Equipment (CR 301.5)
+  needs keyword `equip` (CR 702)
+  needs static or other ability: "Equipped creature gets +0/+3."

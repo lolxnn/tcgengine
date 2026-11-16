@@ -1,0 +1,15 @@
+name: Worldslayer
+oracle_id: 31be715f-9ad3-435c-9e52-e108fe96b969
+layout: normal
+mana_cost: {5}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage to a player, destroy all permanents other than this Equipment.
+  Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs Equipment (CR 301.5)
+  needs keyword `equip` (CR 702)
+  needs triggered ability: "Whenever equipped creature deals combat damage to a player, destroy all permanents other than this Equipment."

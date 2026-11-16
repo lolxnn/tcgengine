@@ -1,0 +1,10 @@
+name: Act of Treason
+oracle_id: 9d08af23-9f4a-4097-9abc-3b17475ab744
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."

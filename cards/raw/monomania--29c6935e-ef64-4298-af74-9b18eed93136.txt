@@ -1,0 +1,10 @@
+name: Monomania
+oracle_id: 29c6935e-ef64-4298-af74-9b18eed93136
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player chooses a card in their hand and discards the rest.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Target player chooses a card in their hand and discards the rest."

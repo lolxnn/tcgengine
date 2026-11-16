@@ -1,0 +1,17 @@
+name: Sutured Ghoul
+oracle_id: 8b4715b0-63d9-4ff8-a667-21a762518687
+layout: normal
+mana_cost: {4}{B}{B}{B}
+type_line: Creature — Zombie
+power/toughness: */*
+oracle_text:
+  Trample
+  As this creature enters, exile any number of creature cards from your graveyard.
+  Sutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.
+keywords: Trample
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs characteristic-defining P/T (CR 604.3)
+  needs keyword `trample` (CR 702)
+  needs static or other ability: "As ~ enters, exile any number of creature cards from your graveyard."
+  needs static or other ability: "~'s power is equal to the total power of the exiled cards and its toughness is equal to their total toughness."

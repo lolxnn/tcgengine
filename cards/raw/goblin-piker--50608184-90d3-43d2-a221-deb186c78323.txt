@@ -1,0 +1,10 @@
+name: Goblin Piker
+oracle_id: 50608184-90d3-43d2-a221-deb186c78323
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/1
+oracle_text: (none)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

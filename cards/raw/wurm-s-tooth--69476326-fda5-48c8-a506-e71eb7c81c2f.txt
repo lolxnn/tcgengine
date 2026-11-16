@@ -1,0 +1,11 @@
+name: Wurm's Tooth
+oracle_id: 69476326-fda5-48c8-a506-e71eb7c81c2f
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a player casts a green spell, you may gain 1 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs triggered ability: "Whenever a player casts a green spell, you may gain 1 life."

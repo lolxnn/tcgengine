@@ -1,0 +1,13 @@
+name: Peregrine Griffin
+oracle_id: f8848065-7075-41d8-82f6-67ace390625a
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Griffin
+power/toughness: 2/4
+oracle_text:
+  Flying
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: Flying, First strike
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `first strike` (CR 702)

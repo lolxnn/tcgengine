@@ -1,0 +1,10 @@
+name: Doom Blade
+oracle_id: 59e7f2ae-4535-4191-98be-3e65b6b2befa
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Destroy target nonblack creature.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Destroy target nonblack creature."

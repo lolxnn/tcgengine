@@ -1,0 +1,13 @@
+name: Phantasmal Dragon
+oracle_id: 7f32c581-4d4a-4873-8e4b-b95e13790481
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Dragon Illusion
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature becomes the target of a spell or ability, sacrifice it.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ becomes the target of a spell or ability, sacrifice it."

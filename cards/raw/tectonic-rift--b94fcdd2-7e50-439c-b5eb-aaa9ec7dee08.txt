@@ -1,0 +1,10 @@
+name: Tectonic Rift
+oracle_id: b94fcdd2-7e50-439c-b5eb-aaa9ec7dee08
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land. Creatures without flying can't block this turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Destroy target land. Creatures without flying can't block this turn."

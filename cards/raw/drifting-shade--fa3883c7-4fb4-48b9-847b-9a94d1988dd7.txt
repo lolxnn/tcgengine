@@ -1,0 +1,13 @@
+name: Drifting Shade
+oracle_id: fa3883c7-4fb4-48b9-847b-9a94d1988dd7
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Shade
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{B}: ~ gets +1/+1 until end of turn."

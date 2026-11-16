@@ -1,0 +1,10 @@
+name: Vastwood Gorger
+oracle_id: a17a86a3-9f9c-4e09-93e6-e543a70733bc
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Wurm
+power/toughness: 5/6
+oracle_text: (none)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  candidate: every line maps to a supported DSL construct

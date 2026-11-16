@@ -1,0 +1,13 @@
+name: Chasm Drake
+oracle_id: e0f44bb8-f07b-416c-b767-87b9fe6461aa
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Drake
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever this creature attacks, target creature you control gains flying until end of turn.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever ~ attacks, target creature you control gains flying until end of turn."

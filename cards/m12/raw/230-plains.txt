@@ -1,9 +1,0 @@
-name: Plains
-set: M12 #230 (common)
-layout: normal
-type_line: Basic Land — Plains
-oracle_text:
-  ({T}: Add {W}.)
-
-engine triage (heuristic; `tcg check` is authoritative):
-  candidate: every line maps to a supported DSL construct

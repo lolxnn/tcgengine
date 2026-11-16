@@ -179,6 +179,23 @@ impl CardDb {
                 ability: ability as u32,
             });
         }
+        let mut seen = alloc::collections::BTreeMap::new();
+        for card in &set.cards {
+            if let Some(id) = &card.oracle_id {
+                if !tcg_ir::is_oracle_id(id) {
+                    return Err(DbError::Malformed {
+                        card: card.name.clone(),
+                        reason: format!("bad oracle id {id:?}"),
+                    });
+                }
+                if seen.insert(id.clone(), ()).is_some() {
+                    return Err(DbError::Malformed {
+                        card: card.name.clone(),
+                        reason: format!("duplicate oracle id {id}"),
+                    });
+                }
+            }
+        }
         let mut info = Vec::with_capacity(set.cards.len());
         for (i, card) in set.cards.iter().enumerate() {
             let ci = lower(&set, CardId(i as u32))
@@ -209,8 +226,12 @@ impl CardDb {
     pub fn name(&self, c: CardId) -> &str {
         &self.set.cards[c.0 as usize].name
     }
+    /// Find by name (invented/test cards). Real cards: use [`CardDb::find_oracle`].
     pub fn find(&self, name: &str) -> Option<CardId> {
         self.set.find(name)
+    }
+    pub fn find_oracle(&self, oracle_id: &str) -> Option<CardId> {
+        self.set.find_oracle(oracle_id)
     }
     /// Why a card is unplayable, if it is.
     pub fn unsupported(&self, c: CardId) -> Option<&Unsupported> {

@@ -1,0 +1,11 @@
+name: Crown of Empires
+oracle_id: b1298ce8-b318-4d5b-83f2-e274726dfca5
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {3}, {T}: Tap target creature. Gain control of that creature instead if you control artifacts named Scepter of Empires and Throne of Empires.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs activated ability: "{3}, {T}: Tap target creature. Gain control of that creature instead if you control artifacts named Scepter of Empires and Throne of Empires."

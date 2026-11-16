@@ -1,0 +1,14 @@
+name: Vengeful Pharaoh
+oracle_id: 7e465cfe-d2ee-4420-87f4-945728f58f87
+layout: normal
+mana_cost: {2}{B}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 5/4
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Whenever combat damage is dealt to you or a planeswalker you control, if this card is in your graveyard, destroy target attacking creature, then put this card on top of your library.
+keywords: Deathtouch
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `deathtouch` (CR 702)
+  needs triggered ability: "Whenever combat damage is dealt to you or a planeswalker you control, if this card is in your graveyard, destroy target attacking creature, then put this card on top of your library."

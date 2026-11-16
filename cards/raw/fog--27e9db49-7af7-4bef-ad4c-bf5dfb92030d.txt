@@ -1,0 +1,10 @@
+name: Fog
+oracle_id: 27e9db49-7af7-4bef-ad4c-bf5dfb92030d
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Prevent all combat damage that would be dealt this turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Prevent all combat damage that would be dealt this turn."

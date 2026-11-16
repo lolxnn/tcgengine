@@ -1,0 +1,11 @@
+name: Throne of Empires
+oracle_id: 12afe8e6-eaf0-45c9-8086-4c658db7cb7e
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Create a 1/1 white Soldier creature token. Create five of those tokens instead if you control artifacts named Crown of Empires and Scepter of Empires.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs activated ability: "{1}, {T}: Create a 1/1 white Soldier creature token. Create five of those tokens instead if you control artifacts named Crown of Empires and Scepter of Empires."

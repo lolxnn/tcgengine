@@ -1,0 +1,11 @@
+name: Brindle Boar
+oracle_id: 1c4f6893-4e83-4756-b324-1de0d06ea2c4
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Boar
+power/toughness: 2/2
+oracle_text:
+  Sacrifice this creature: You gain 4 life.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "Sacrifice ~: You gain 4 life."

@@ -6,7 +6,7 @@
 | M1 Game flow | Done. 103 setup + London mulligan, TurnPlan, 117 priority loop, SBA registry with candidates, basic lands, mana pool, land drop, concession, decking. |
 | M2 Casting & stack | Done. 601.2a–i with journal rollback, Hall-condition affordability, 608 resolution + target re-check, bytecode. |
 | M3 Combat | Done. Restriction checker, multiple blockers, free damage division (510.1c), flying/reach/haste/vigilance/defender. |
-| M4 DSL toolchain | Done, without a lossless CST (see below). Lexer, parser, prelude macros, name resolution, type checker with spans, read-set analysis, formatter, capability report (`tcg check`). |
+| M4 DSL toolchain | Done. Card language is S-expressions (for the LLM and the interpreter, not for humans): reader with spans, prelude selectors, name resolution, type checker, read-set analysis, comment-preserving formatter, capability report (`tcg check`). Grammar: `docs/card-authoring.md`. |
 | **M5 Architecture probe** | **Passed**, with `checked` on: ETB trigger (Lantern Owl), until-end-of-turn +3/+3 in layer 7c (Surge of Vigor), damage-prevention shield via the replacement index (Stoneward Sigil), dies trigger reading LKI (Mournful Herald), plus APNAP trigger ordering. See `crates/tcg-harness/tests/probe.rs` and `probe_cards_under_random_play`. |
 
 ## Crates
@@ -52,8 +52,8 @@
     so they're applied without a `ChooseReplacement` decision. The decision is needed with the first
     non-commuting replacement.
 13. **Trigger ordering**: `OrderTriggers { ids }` answered with `Number(i)` = put the i-th next.
-14. **DSL**: AST with spans, not a lossless CST; the formatter keeps whole-line comments and paragraph
-    breaks but drops trailing comments inside cards.
+14. **DSL**: S-expressions instead of a natural-language syntax with a lossless CST; the formatter keeps
+    comments. Real cards are identified by Scryfall Oracle ID (`CardDef::oracle_id`), one file per card.
 
 ## Gaps / next
 

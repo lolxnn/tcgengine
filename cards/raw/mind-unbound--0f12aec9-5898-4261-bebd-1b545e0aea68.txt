@@ -1,0 +1,10 @@
+name: Mind Unbound
+oracle_id: 0f12aec9-5898-4261-bebd-1b545e0aea68
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, put a lore counter on this enchantment, then draw a card for each lore counter on this enchantment.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "At the beginning of your upkeep, put a lore counter on ~, then draw a card for each lore counter on ~."

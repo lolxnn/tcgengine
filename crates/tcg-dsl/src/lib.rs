@@ -1,12 +1,12 @@
-//! `tcg-dsl`: the card language front-end (§10). Source → tokens → AST → prelude expansion and
-//! name resolution → type check → IR → read-set/listener analysis. The engine's capability gate
-//! runs afterwards, in `CardDb::from_ir`.
+//! `tcg-dsl`: the card language front-end (§10). Cards are S-expressions, chosen to be trivial to
+//! parse and completely regular for an LLM to write; see `docs/card-authoring.md`.
+//!
+//! Pipeline: source → S-expressions (with spans) → prelude expansion and name resolution → type
+//! check → IR → read-set/listener analysis. The engine's capability gate runs afterwards, in
+//! `CardDb::from_ir`.
 
-pub mod ast;
 pub mod compile;
-pub mod fmt;
-pub mod lexer;
-pub mod parser;
+pub mod sexpr;
 
 use tcg_ir::CardSet;
 
@@ -46,20 +46,21 @@ impl std::fmt::Display for Error {
 
 impl std::error::Error for Error {}
 
-pub fn parse(src: &str) -> Result<ast::File, Error> {
-    parser::Parser::new(lexer::lex(src)?).file()
+/// Read source into top-level forms.
+pub fn parse(src: &str) -> Result<Vec<sexpr::Node>, Error> {
+    sexpr::read(src)
 }
 
-/// Reformat source canonically.
+/// Reformat source canonically (comments are preserved).
 pub fn format(src: &str) -> Result<String, Error> {
-    Ok(fmt::file(&parse(src)?))
+    Ok(sexpr::print(&parse(src)?))
 }
 
 /// The standard prelude (named selectors).
 pub const PRELUDE: &str = include_str!("../../../cards/prelude.card");
 
-/// Compile labelled sources into one `CardSet`. Selectors from every source (including the
-/// prelude if passed) are visible to every card. All errors are reported, not just the first.
+/// Compile labelled sources into one `CardSet`. Selectors from every source are visible to every
+/// card. All errors are reported, not just the first.
 pub fn compile(sources: &[(&str, &str)]) -> Result<CardSet, Vec<Error>> {
     let mut errors = Vec::new();
     let mut files = Vec::new();
@@ -73,31 +74,58 @@ pub fn compile(sources: &[(&str, &str)]) -> Result<CardSet, Vec<Error>> {
         }
     }
     let mut env = compile::Env::default();
-    for (label, f) in &files {
+    for (label, forms) in &files {
         let mut errs = Vec::new();
-        env.add_file(f, &mut errs);
+        env.add_forms(forms, &mut errs);
         errors.extend(errs.into_iter().map(|mut e| {
             e.file = Some(label.to_string());
             e
         }));
     }
-    let mut cards = Vec::new();
+    let mut cards: Vec<tcg_ir::CardDef> = Vec::new();
     let mut names = std::collections::BTreeSet::new();
-    for (label, f) in &files {
-        for item in &f.items {
-            let ast::TopItem::Card(c) = item else { continue };
-            if !names.insert(c.name.clone()) {
-                let mut e = Error::new(c.span, "duplicate card name");
+    let mut oracle_ids = std::collections::BTreeMap::new();
+    for (label, forms) in &files {
+        for form in forms {
+            match form.head() {
+                Some("card") => {}
+                Some("selector") => continue,
+                _ if matches!(form, sexpr::Node::Comment(..)) => continue,
+                _ => {
+                    let mut e = Error::new(form.span(), "expected (card ...) or (selector ...)");
+                    e.file = Some(label.to_string());
+                    errors.push(e);
+                    continue;
+                }
+            }
+            let name = match form.items().and_then(|i| i.get(1).cloned().cloned()) {
+                Some(sexpr::Node::Str(s, _)) => Some(s),
+                _ => None,
+            };
+            if let Some(n) = &name
+                && !names.insert(n.clone())
+            {
+                let mut e = Error::new(form.span(), "duplicate card name");
                 e.file = Some(label.to_string());
-                e.card = Some(c.name.clone());
+                e.card = name.clone();
                 errors.push(e);
                 continue;
             }
-            match compile::card(&env, c) {
-                Ok(def) => cards.push(def),
+            match compile::card(&env, form) {
+                Ok(def) => {
+                    if let Some(id) = &def.oracle_id
+                        && let Some(prev) = oracle_ids.insert(id.clone(), def.name.clone())
+                    {
+                        let mut e = Error::new(form.span(), format!("oracle-id {id} is already used by \"{prev}\""));
+                        e.file = Some(label.to_string());
+                        e.card = Some(def.name.clone());
+                        errors.push(e);
+                    }
+                    cards.push(def)
+                }
                 Err(mut e) => {
                     e.file = Some(label.to_string());
-                    e.card = Some(c.name.clone());
+                    e.card = name;
                     errors.push(e);
                 }
             }

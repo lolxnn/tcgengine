@@ -1,0 +1,10 @@
+name: Flashfreeze
+oracle_id: eaf98e03-729b-4145-b2af-c910c415c15d
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target red or green spell.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Counter target red or green spell."

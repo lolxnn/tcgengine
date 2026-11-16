@@ -1,0 +1,14 @@
+name: Firebreathing
+oracle_id: 8603bf74-faab-4910-8e45-0f2e3b318efb
+layout: normal
+mana_cost: {R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  {R}: Enchanted creature gets +1/+0 until end of turn.
+keywords: Enchant
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs Auras (CR 303.4)
+  needs keyword `enchant` (CR 702)
+  needs activated ability: "{R}: Enchanted creature gets +1/+0 until end of turn."

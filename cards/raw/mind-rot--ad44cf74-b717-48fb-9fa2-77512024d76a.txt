@@ -1,0 +1,10 @@
+name: Mind Rot
+oracle_id: ad44cf74-b717-48fb-9fa2-77512024d76a
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Target player discards two cards.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Target player discards two cards."

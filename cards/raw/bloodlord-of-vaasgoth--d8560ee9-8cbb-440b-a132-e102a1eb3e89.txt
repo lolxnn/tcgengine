@@ -1,0 +1,15 @@
+name: Bloodlord of Vaasgoth
+oracle_id: d8560ee9-8cbb-440b-a132-e102a1eb3e89
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Warrior
+power/toughness: 3/3
+oracle_text:
+  Bloodthirst 3 (If an opponent was dealt damage this turn, this creature enters with three +1/+1 counters on it.)
+  Flying
+  Whenever you cast a Vampire creature spell, it gains bloodthirst 3.
+keywords: Flying, Bloodthirst
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `bloodthirst` (CR 702)
+  needs triggered ability: "Whenever you cast a Vampire creature spell, it gains bloodthirst 3."

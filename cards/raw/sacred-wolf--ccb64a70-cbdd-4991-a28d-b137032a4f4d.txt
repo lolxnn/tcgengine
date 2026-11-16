@@ -1,0 +1,12 @@
+name: Sacred Wolf
+oracle_id: ccb64a70-cbdd-4991-a28d-b137032a4f4d
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Wolf
+power/toughness: 3/1
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+keywords: Hexproof
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `hexproof` (CR 702)

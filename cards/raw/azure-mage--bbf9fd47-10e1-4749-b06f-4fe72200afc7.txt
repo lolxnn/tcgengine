@@ -1,0 +1,11 @@
+name: Azure Mage
+oracle_id: bbf9fd47-10e1-4749-b06f-4fe72200afc7
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  {3}{U}: Draw a card.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{3}{U}: Draw a card."
