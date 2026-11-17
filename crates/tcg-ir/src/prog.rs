@@ -92,6 +92,8 @@ pub enum Pred {
     SharesColorWith(Box<Expr>),
     /// Shares a card type with the object (205.2a).
     SharesTypeWith(Box<Expr>),
+    /// 115.10: a spell or ability with a chosen target matching the predicate.
+    Targets(Box<Pred>),
     /// An Aura or Equipment is attached to it.
     Enchanted,
     /// 506.4: attacking / blocking.
@@ -173,6 +175,9 @@ pub enum Expr {
     DefendingPlayer,
     /// 508.1b: what an attacking creature attacks: a player or a planeswalker.
     AttackTarget(Box<Expr>),
+    /// 701.20 ("reveal cards until …"): the cards of a player's library from the top down to and
+    /// including the first one matching the predicate (all of them if none matches).
+    LibraryUntil(Box<Expr>, Pred),
     /// At least as much mana as the player could have now: the pool plus one activation of each
     /// mana ability they can activate (106.4, 605). A bound for "you may pay {X}" (107.3):
     /// an X they can't pay is simply not paid.
@@ -410,6 +415,8 @@ pub enum Stmt {
         bind: Bind,
         domain: ValueDomain,
         by: Expr,
+        /// For card names: only cards whose types match (201.3, "a nonland card name").
+        of: Option<Pred>,
     },
     /// `this` remembers a value (an as-enters choice, 614.12a).
     Remember(Expr),
@@ -664,6 +671,8 @@ pub enum Mod {
     MustAttack(Option<Expr>),
     /// 509.1c: blocks this attacker if able.
     MustBlock(Expr),
+    /// 613.1f: has all activated abilities of these objects (their printed cards).
+    ActivatedAbilitiesOf(Expr),
     /// Players: may cast spells matching from the top of their library (and it's revealed).
     PlayFromTop(Pred),
     /// Players (402.2)
@@ -718,6 +727,8 @@ pub enum EventKind {
     BlockedBy,
     /// 509.3c: an attacking creature became blocked (once, however many creatures block it).
     AttackerBlocked,
+    /// A player lost control of a permanent (its control changed away from them; 108.4).
+    ControlLost,
     /// 701.3: became unattached from a permanent (unattached, attached elsewhere, or left the
     /// battlefield while attached); the permanent binds as the source.
     Unattached,

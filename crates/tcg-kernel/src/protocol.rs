@@ -42,8 +42,8 @@ pub enum Reason {
     LegendRule,
     /// Choose a color: W U B R G = 0..5 (105.1).
     ChooseColor,
-    /// Choose a card name: the index of a card in the database (201.3).
-    CardName,
+    /// Choose a card name (201.3): the answer is an index into `cards`.
+    CardName { cards: Vec<crate::db::CardId> },
     /// 603.3b: which of your triggered abilities to put on the stack next, answered with the
     /// index into `sources` (the object each ability comes from).
     TriggerOrder { sources: Vec<ObjectId> },

@@ -1,0 +1,12 @@
+(card "Memoricide"
+  (oracle-id "deeb942b-cf50-43f7-90a9-bdce4e42123a")
+  (cost {3}{B})
+  (types sorcery)
+  ; Choose a nonland card name. Search target player's graveyard, hand, and library for any number of cards with that name and exile them. Then that player shuffles.
+  (spell
+    (target p (players))
+    (choose-card-name n :by you :of (not land))
+    (let found (union (cards-in p graveyard (named n)) (cards-in p hand (named n)) (cards-in p library (named n))))
+    (choose cs found :by you :up-to (count found) :hidden)
+    (exile cs)
+    (shuffle p)))

@@ -226,7 +226,12 @@ impl Driver {
             }
             let r = match self.pending() {
                 DecisionKind::Priority => Response::Pass,
-                DecisionKind::Declare(_) => Response::Done,
+                // An attack required "if able" (508.1d) when the declaration can't be left empty.
+                DecisionKind::Declare(_) => {
+                    let mut legal = Vec::new();
+                    self.game.legal(&mut legal);
+                    if legal.contains(&Response::Done) { Response::Done } else { legal[0].clone() }
+                }
                 DecisionKind::YesNo { .. } => Response::Bool(false),
                 // 514.1: discard the first card offered.
                 DecisionKind::ChooseObject { reason: tcg_kernel::Reason::DiscardToHandSize, from, .. } => {

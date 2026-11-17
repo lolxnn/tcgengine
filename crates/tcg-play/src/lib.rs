@@ -860,8 +860,8 @@ impl Session {
                 DecisionKind::ChooseNumber { reason: Reason::ChooseColor, .. } => {
                     ["White", "Blue", "Black", "Red", "Green"].get(*n as usize).unwrap_or(&"?").to_string()
                 }
-                DecisionKind::ChooseNumber { reason: Reason::CardName, .. } => {
-                    g.db().get(CardId(*n)).map_or("?".into(), |d| d.name.clone())
+                DecisionKind::ChooseNumber { reason: Reason::CardName { cards }, .. } => {
+                    cards.get(*n as usize).and_then(|c| g.db().get(*c)).map_or("?".into(), |d| d.name.clone())
                 }
                 DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
                     g.db().creature_types().get(*n as usize).cloned().unwrap_or_default()
@@ -896,7 +896,7 @@ impl Session {
                 Reason::TriggerOrder { .. } => "Which triggered ability goes on the stack next?".into(),
                 Reason::ChooseX => "Choose X".into(),
                 Reason::ChooseColor => "Choose a color".into(),
-                Reason::CardName => "Choose a card name".into(),
+                Reason::CardName { .. } => "Choose a card name".into(),
                 Reason::CreatureType => "Choose a creature type".into(),
                 Reason::Mode => "Choose a mode".into(),
                 Reason::LegendRule => "Legend rule: keep which one?".into(),

@@ -150,7 +150,7 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 23] = [
+const BINDERS: [&str; 24] = [
     "dies",
     "untaps",
     "becomes-target",
@@ -161,6 +161,7 @@ const BINDERS: [&str; 23] = [
     "blocked-by",
     "sacrificed",
     "unattached",
+    "loses-control",
     "becomes-blocked",
     "casts",
     "as",
@@ -904,6 +905,16 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         // (gains-control NAME [PRED]): a permanent's controller changed (to the ability's controller
         // when it's this permanent's own ability).
         "gains-control" => object_kind(EventPattern::new(EventKind::ControlChanged), cx)?,
+        // (loses-control NAME [PRED] :by PLAYERS): those players stopped controlling it.
+        "loses-control" => {
+            let mut p = object_kind(EventPattern::new(EventKind::ControlLost), cx)?;
+            if let Some(by) = named.get("by").copied().flatten() {
+                let (e, t) = expr(by, cx)?;
+                expect(by, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+            }
+            p
+        }
         // (counters-put NAME [PRED] [:kind K] [:amount N])
         "counters-put" => {
             let mut p = object_kind(EventPattern::new(EventKind::PutCounters), cx)?;
@@ -1149,6 +1160,14 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 Mod::MustAttack(Some(e))
             }
         },
+        // (activated-abilities-of OBJECTS) (613.1f): Necrotic Ooze.
+        "activated-abilities-of" => {
+            let a =
+                l.get(1).ok_or_else(|| Error { message: "(activated-abilities-of OBJECTS)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Object, Ty::Objects], "objects")?;
+            Mod::ActivatedAbilitiesOf(e)
+        }
         // (must-block ATTACKER) (509.1c)
         "must-block" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(must-block ATTACKER)".into(), span: x.span() })?;
@@ -1494,8 +1513,14 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 "choose-card-name" => ValueDomain::CardName,
                 _ => ValueDomain::CreatureType,
             };
+            // (choose-card-name NAME :by P [:of PRED]): PRED on card types ("a nonland card name").
+            let of = match named.get("of").copied().flatten() {
+                Some(p) if head == "choose-card-name" => Some(pred(p, cx)?),
+                Some(p) => return err(p, ":of is for choose-card-name"),
+                None => None,
+            };
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
-            Stmt::ChooseValue { bind, domain, by }
+            Stmt::ChooseValue { bind, domain, by, of }
         }
         // 700.2: (choose-one (mode BODY…) …): the mode is chosen as it's cast or activated.
         "choose-one" => {
@@ -1951,6 +1976,13 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "active-player" => (Expr::ActivePlayer, Ty::Player),
         "your-turn" => (Expr::YourTurn, Ty::Bool),
         "defending-player" => (Expr::DefendingPlayer, Ty::Player),
+        // (library-until P PRED): from the top of P's library down to the first card matching PRED.
+        "library-until" => {
+            let p = one(cx, &[Ty::Player])?;
+            let q =
+                pred(l.get(2).ok_or_else(|| Error { message: "(library-until P PRED)".into(), span: x.span() })?, cx)?;
+            (Expr::LibraryUntil(b(p), q), Ty::Objects)
+        }
         // (this-turn PATTERN): the number of this turn's events matching a trigger pattern; its
         // names are local to it.
         "this-turn" => {
@@ -2165,6 +2197,8 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             Some(Sx::Str(n, _)) => Pred::NameIs(n.clone()),
             _ => return err(x, "(name \"Card Name\")"),
         },
+        // (targets PRED): a spell or ability that targets an object matching PRED (115.10).
+        "targets" => Pred::Targets(Box::new(pred(arg(1)?, cx)?)),
         "shares-type-with" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;

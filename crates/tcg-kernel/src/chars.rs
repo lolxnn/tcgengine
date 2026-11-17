@@ -145,7 +145,11 @@ fn layer_of(m: &Mod) -> Option<Layer> {
         }
         Mod::CdaPt(..) => Layer::PtCda,
         Mod::SetColors(_) | Mod::AddColors(_) => Layer::Color,
-        Mod::AddAbility(_) | Mod::LoseAbility(_) | Mod::LoseAllAbilities | Mod::GrantOwn(_) => Layer::Ability,
+        Mod::AddAbility(_)
+        | Mod::LoseAbility(_)
+        | Mod::LoseAllAbilities
+        | Mod::GrantOwn(_)
+        | Mod::ActivatedAbilitiesOf(_) => Layer::Ability,
         Mod::SetBasePt(..) => Layer::PtSet,
         Mod::ModifyPt(..) => Layer::PtModify,
         Mod::SwitchPt => Layer::PtSwitch,
@@ -606,6 +610,20 @@ impl Game {
                         _ => (None, None, 0, 0),
                     }
                 };
+                // The cards whose activated abilities this gains (613.1f).
+                let lend: Vec<CardId> = match m {
+                    Mod::ActivatedAbilitiesOf(e) => {
+                        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+                        self.eval_in(&view, ctx, &inst.env, e)
+                            .objects()
+                            .into_iter()
+                            .filter_map(|o| self.state.object(o).map(|x| x.card))
+                            // Only cards the engine supports lend abilities (the capability gate).
+                            .filter(|&card| self.db.support(card).is_some_and(|r| r.is_ok()))
+                            .collect()
+                    }
+                    _ => Vec::new(),
+                };
                 // The card of the effect's source, for `GrantOwn`.
                 let own_card = self.state.object(inst.ctx.this).map(|o| o.card);
                 let Some(c) = partial.get_mut(&id) else { continue };
@@ -633,6 +651,23 @@ impl Game {
                                             c.abilities.push(AbilityRef::Card { card, index: *i });
                                         }
                                     }
+                                    // "except it's 7/7": the copy's power and toughness; 707.9d: a
+                                    // characteristic-defining P/T ability isn't copied.
+                                    Mod::SetBasePt(tcg_ir::Expr::Int(p), tcg_ir::Expr::Int(t)) => {
+                                        c.power = Some(*p as i32);
+                                        c.toughness = Some(*t as i32);
+                                        let db = &self.db;
+                                        c.abilities.retain(|a| match a {
+                                            AbilityRef::Card { card, index } => {
+                                                !db.def(*card).abilities.get(*index as usize).is_some_and(|ab| {
+                                                    matches!(ab.unhidden(), tcg_ir::Ability::Static { rules, .. }
+                                                        if rules.iter().any(|r| matches!(r, tcg_ir::Rule::Affect { mods, .. }
+                                                            if mods.iter().any(|m| matches!(m, Mod::CdaPt(..))))))
+                                                })
+                                            }
+                                            AbilityRef::Keyword(_) => true,
+                                        });
+                                    }
                                     _ => {}
                                 }
                             }
@@ -641,6 +676,16 @@ impl Game {
                     Mod::GrantOwn(i) => {
                         if let Some(card) = own_card {
                             c.abilities.push(AbilityRef::Card { card, index: *i });
+                        }
+                    }
+                    Mod::ActivatedAbilitiesOf(_) => {
+                        for card in &lend {
+                            for (index, a) in self.db.def(*card).abilities.iter().enumerate() {
+                                let r = AbilityRef::Card { card: *card, index: index as u16 };
+                                if matches!(a, tcg_ir::Ability::Activated { .. }) && !c.abilities.contains(&r) {
+                                    c.abilities.push(r);
+                                }
+                            }
                         }
                     }
                     Mod::Control(_) => {

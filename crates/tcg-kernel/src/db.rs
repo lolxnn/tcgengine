@@ -186,9 +186,15 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
                     }
                     // 707.9b: only the exceptions the projection applies (chars.rs, CopyOf).
                     if let Mod::CopyOf(_, except) = m
-                        && except
-                            .iter()
-                            .any(|x| !matches!(x, Mod::AddSubtypes(_) | Mod::AddTypes(_) | Mod::GrantOwn(..)))
+                        && except.iter().any(|x| {
+                            !matches!(
+                                x,
+                                Mod::AddSubtypes(_)
+                                    | Mod::AddTypes(_)
+                                    | Mod::GrantOwn(..)
+                                    | Mod::SetBasePt(tcg_ir::Expr::Int(_), tcg_ir::Expr::Int(_))
+                            )
+                        })
                     {
                         return Err("a copy exception other than added types, subtypes or abilities".into());
                     }

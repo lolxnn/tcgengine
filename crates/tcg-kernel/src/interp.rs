@@ -107,6 +107,8 @@ enum Wait {
         bind: u16,
         domain: tcg_ir::ValueDomain,
         by: PlayerId,
+        /// For card names: the names that may be chosen.
+        cards: Vec<CardId>,
     },
 }
 
@@ -271,6 +273,18 @@ impl Game {
                     self.state.combat().and_then(|c| c.attackers.iter().find(|a| a.0 == ctx.this).map(|a| a.1));
                 let nonactive = self.state.turn_order_from(self.state.active()).into_iter().nth(1);
                 attacked.or(nonactive).map_or(Value::None, Value::Player)
+            }
+            Expr::LibraryUntil(p, q) => {
+                let Some(&pl) = ev(p).players().first() else { return Value::Objects(Vec::new()) };
+                let mut out = Vec::new();
+                // The top of a library is its last element.
+                for &o in self.state.player(pl).library.iter().rev() {
+                    out.push(o);
+                    if self.matches(ctx, env, o, q) {
+                        break;
+                    }
+                }
+                Value::Objects(out)
             }
             Expr::AttackTarget(o) => {
                 let Some(&a) = ev(o).objects().first() else { return Value::None };
@@ -590,6 +604,12 @@ impl Game {
                 self.casting_probe.get() == Some(id)
                     || self.state.object(id).is_some_and(|x| x.zone == Zone::Stack && x.instance != NO_INSTANCE)
             }
+            Pred::Targets(q) => self.state.stack_data(id).is_some_and(|d| {
+                d.targets.iter().flatten().any(|t| match t {
+                    crate::protocol::TargetChoice::Object(o) => self.matches_in(cv, ctx, env, *o, q),
+                    crate::protocol::TargetChoice::Player(_) => false,
+                })
+            }),
             Pred::SharesTypeWith(o) => ev(o)
                 .objects()
                 .iter()
@@ -827,9 +847,21 @@ impl Game {
                 }
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
-            Stmt::ChooseValue { bind, domain, by } => {
+            Stmt::ChooseValue { bind, domain, by, of } => {
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
-                f.wait = Some(Wait::Value { bind: bind.0, domain: *domain, by });
+                // 201.3: the names of real cards (not token definitions), of the given types.
+                let cards: Vec<CardId> = if *domain == tcg_ir::ValueDomain::CardName {
+                    (0..self.db.len())
+                        .map(CardId)
+                        .filter(|&c| {
+                            let d = self.db.def(c);
+                            d.oracle_id.is_some() && of.as_ref().is_none_or(|p| def_matches(d, p))
+                        })
+                        .collect()
+                } else {
+                    Vec::new()
+                };
+                f.wait = Some(Wait::Value { bind: bind.0, domain: *domain, by, cards });
                 Some(self.ask_wait(f))
             }
             Stmt::ChoosePlayer { bind, from, by } => {
@@ -907,10 +939,13 @@ impl Game {
                 let kind = DecisionKind::ChooseObject { reason: Reason::Effect, from: left, remaining, can_stop };
                 Next::Ask(Frame::Program(f.clone()), by, kind)
             }
-            Some(Wait::Value { domain, by, .. }) => {
+            Some(Wait::Value { domain, by, cards, .. }) => {
                 let (reason, max) = match domain {
                     tcg_ir::ValueDomain::Color => (Reason::ChooseColor, 4),
-                    tcg_ir::ValueDomain::CardName => (Reason::CardName, self.db.len().saturating_sub(1)),
+                    tcg_ir::ValueDomain::CardName => {
+                        let max = (cards.len() as u32).saturating_sub(1);
+                        (Reason::CardName { cards }, max)
+                    }
                     tcg_ir::ValueDomain::CreatureType => {
                         (Reason::CreatureType, (self.db.creature_types().len() as u32).saturating_sub(1))
                     }
@@ -1520,8 +1555,11 @@ impl Game {
                 f.env[bind as usize] = Value::Int(i64::from(n));
                 Next::Keep(Frame::Program(f))
             }
-            (Some(Wait::Value { bind, .. }), Response::Number(n)) => {
-                f.env[bind as usize] = Value::Int(i64::from(n));
+            (Some(Wait::Value { bind, domain, cards, .. }), Response::Number(n)) => {
+                // A card name is stored as its card id.
+                let v =
+                    if domain == tcg_ir::ValueDomain::CardName { cards.get(n as usize).map_or(0, |c| c.0) } else { n };
+                f.env[bind as usize] = Value::Int(i64::from(v));
                 Next::Keep(Frame::Program(f))
             }
             (Some(Wait::Color { who, colors }), Response::Number(i)) => {
@@ -1651,4 +1689,19 @@ impl Game {
 /// 122.1: the counters of `kind` in a counter list; `any` counts every kind.
 fn count_kind(counters: &[(alloc::string::String, u32)], kind: &str) -> u32 {
     counters.iter().filter(|(k, _)| kind == "any" || k == kind).map(|(_, n)| *n).sum()
+}
+
+/// A type predicate on a card definition (card names, 201.3): types, supertypes, subtypes and
+/// their combinations; anything else doesn't match.
+fn def_matches(d: &tcg_ir::CardDef, p: &Pred) -> bool {
+    match p {
+        Pred::Any => true,
+        Pred::Type(t) => d.types.contains(t),
+        Pred::Supertype(s) => d.supertypes.contains(s),
+        Pred::Subtype(s) => d.subtypes.iter().any(|x| x == s),
+        Pred::Not(q) => !def_matches(d, q),
+        Pred::And(ps) => ps.iter().all(|q| def_matches(d, q)),
+        Pred::Or(ps) => ps.iter().any(|q| def_matches(d, q)),
+        _ => false,
+    }
 }

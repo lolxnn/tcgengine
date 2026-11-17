@@ -1,0 +1,12 @@
+(card "Ogre Geargrabber"
+  (oracle-id "a483b1fd-751a-447e-8e4f-a54b1c194d2c")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 4 4)
+  ; Whenever this creature attacks, gain control of target Equipment an opponent controls until end of turn. Attach it to this creature. When you lose control of that Equipment, unattach it.
+  (triggered (attacks a (is this))
+    (target t (permanents (and (subtype equipment) (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (control you)))
+    (attach t this)
+    (delayed (loses-control e (is t) :by you) :once (unattach t))))

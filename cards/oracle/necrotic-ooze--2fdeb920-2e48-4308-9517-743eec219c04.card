@@ -1,0 +1,8 @@
+(card "Necrotic Ooze"
+  (oracle-id "2fdeb920-2e48-4308-9517-743eec219c04")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes ooze)
+  (pt 4 3)
+  ; As long as this creature is on the battlefield, it has all activated abilities of all creature cards in all graveyards.
+  (static (affect this (activated-abilities-of (objects graveyard creature)))))

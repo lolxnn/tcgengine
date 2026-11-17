@@ -262,6 +262,18 @@
       "text_hash": "0ff8cf2d6cf25f29"
     },
     {
+      "rule": "115.10",
+      "status": "implemented",
+      "reasoning": "(targets PRED): a spell or ability whose chosen targets include an object matching PRED (Turn Aside).",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "5b6cdc7a2ff3fff6"
+    },
+    {
       "rule": "116.2a",
       "status": "partial",
       "reasoning": "Playing a land: active player, main phase, empty stack, land drop left. K1 plays only from hand (no other permissions exist).",
@@ -559,13 +571,14 @@
     },
     {
       "rule": "201.3",
-      "status": "partial",
-      "reasoning": "A chosen card name is a card id of the database; (named V) compares names.",
+      "status": "implemented",
+      "reasoning": "Card-name choices offer the names of real cards (not token definitions), optionally filtered by type (:of PRED, \"a nonland card name\"); the answer is an index into the list offered.",
       "code": [
         "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "112745ad88866f7f"
     },
@@ -1702,6 +1715,18 @@
       "text_hash": "152b4f6f7a88ec14"
     },
     {
+      "rule": "613.1f",
+      "status": "implemented",
+      "reasoning": "Layer 6 includes (activated-abilities-of OBJECTS): the activated abilities of their printed cards, only from supported cards (Necrotic Ooze).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "981a7f8764f05cfe"
+    },
+    {
       "rule": "613.4",
       "status": "partial",
       "reasoning": "7b set, 7c modify, 7d switch; 7a (CDAs) and counters later.",
@@ -2726,6 +2751,18 @@
         "k4"
       ],
       "text_hash": "5f7cacd60c13c0ef"
+    },
+    {
+      "rule": "707.9d",
+      "status": "implemented",
+      "reasoning": "A copy exception setting power and toughness drops the copied object's characteristic-defining P/T abilities (Quicksilver Gargantuan).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "bedebc1ad70783f1"
     },
     {
       "rule": "707.10",

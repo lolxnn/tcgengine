@@ -54,9 +54,12 @@ fn pithing_needle_names_a_card() {
         Spec::default(),
     );
     d.cast(P0, "Pithing Needle", &[], vec![]);
-    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::CardName, .. })));
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::CardName { .. }, .. })));
     let skeleton = d.game.db().find("Reassembling Skeleton").unwrap();
-    d.answer(Response::Number(skeleton.0));
+    // The answer is an index into the names offered (201.3).
+    let DecisionKind::ChooseNumber { reason: Reason::CardName { cards }, .. } = d.pending() else { unreachable!() };
+    let i = cards.iter().position(|&c| c == skeleton).expect("Reassembling Skeleton is a card name");
+    d.answer(Response::Number(i as u32));
     d.pass_until(|g| g.stack_len() == 0);
     let mut legal = Vec::new();
     d.game.legal(&mut legal);

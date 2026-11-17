@@ -362,6 +362,11 @@ impl Game {
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
             }
+            (EventKind::ControlLost, Event::ControlChanged { object, from, .. }) => {
+                set(env, p.object, Value::Object(*object));
+                player_ok(env, *from)
+                    && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
+            }
             (EventKind::ControlChanged, Event::ControlChanged { object, .. }) => {
                 set(env, p.object, Value::Object(*object));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
