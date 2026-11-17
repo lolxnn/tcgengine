@@ -65,6 +65,6 @@ approved 2026-11-17; v0.5 §9.1 allows no fourth class).
 
 ## Approval
 
-- [ ] Coverage re-checked: every `git ls-files` entry matches exactly one pattern.
-- [ ] KEEP class contains no code and nothing that describes how to work on the code.
-- [ ] Approved by: ______  date: ______
+- [X] Coverage re-checked: every `git ls-files` entry matches exactly one pattern.
+- [X] KEEP class contains no code and nothing that describes how to work on the code.
+- [X] Approved by: Davide  date: 2026-11-17
