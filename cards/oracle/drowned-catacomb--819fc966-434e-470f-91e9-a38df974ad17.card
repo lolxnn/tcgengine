@@ -1,0 +1,5 @@
+(card "Drowned Catacomb"
+  (oracle-id "819fc966-434e-470f-91e9-a38df974ad17")
+  (types land)
+  (static (enters-tapped-unless (you-control (or island swamp))))
+  (activated {T} (add-one-of {U}{B})))

@@ -8,6 +8,7 @@
 
 extern crate alloc;
 
+mod abilities;
 mod chars;
 mod combat;
 mod db;

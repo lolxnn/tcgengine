@@ -1,0 +1,7 @@
+(card "Rusted Sentinel"
+  (oracle-id "bab28608-b388-4c48-92a4-689943bbbf4a")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 4)
+  (static enters-tapped))

@@ -1,0 +1,7 @@
+(card "Fiery Hellhound"
+  (oracle-id "ab71c8ba-c7ac-4ad2-a6db-29d903bbca78")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 2 2)
+  (activated {R} (pump-until-eot this 1 0)))

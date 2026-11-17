@@ -1,0 +1,16 @@
+(card "Roc Egg"
+  (oracle-id "16dfd80a-9847-45b8-954f-2af9b7cfa21d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bird egg)
+  (pt 0 3)
+  (keywords defender)
+  (triggered
+    (when dies)
+    (create-tokens 1
+      (token "Bird Token"
+        (colors white)
+        (types creature)
+        (subtypes bird)
+        (pt 3 3)
+        (keywords flying)))))

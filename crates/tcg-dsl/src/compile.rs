@@ -107,6 +107,12 @@ fn builtin(n: &str) -> Option<Selector> {
         "permanent" => Selector::Permanent,
         "spell" => Selector::Spell,
         "you" => Selector::Is(PlayerRef::You),
+        "tapped" => Selector::Tapped,
+        "plains" => Selector::Subtype(Subtype::Plains),
+        "island" => Selector::Subtype(Subtype::Island),
+        "swamp" => Selector::Subtype(Subtype::Swamp),
+        "mountain" => Selector::Subtype(Subtype::Mountain),
+        "forest" => Selector::Subtype(Subtype::Forest),
         "white" => Selector::Color(Color::White),
         "blue" => Selector::Color(Color::Blue),
         "black" => Selector::Color(Color::Black),
@@ -181,9 +187,11 @@ fn subtype(w: &str) -> Subtype {
 fn keyword(n: &Node) -> R<Keyword> {
     if let Some(items) = n.items() {
         return match (n.head(), items.len()) {
-            (Some("ward"), 2) => {
-                Ok(Keyword::Ward(Cost { mana: Some(mana_cost(items[1], mana_syms(items[1])?)?), tap: false }))
-            }
+            (Some("ward"), 2) => Ok(Keyword::Ward(Cost {
+                mana: Some(mana_cost(items[1], mana_syms(items[1])?)?),
+                tap: false,
+                sacrifice_self: false,
+            })),
             (Some("protection"), 2) => {
                 let from = match sym(items[1], "a color or `creatures`")? {
                     "white" => ProtectionFrom::Color(Color::White),
@@ -235,6 +243,10 @@ struct Targets {
 impl Targets {
     /// An object reference: a declared target, or `it` inside a for-each.
     fn obj(&self, n: &Node) -> R<(Ref, Selector)> {
+        if n.sym() == Some("this") {
+            // The permanent the ability belongs to.
+            return Ok((Ref::This, Selector::Permanent));
+        }
         if n.sym() == Some("it") {
             return match &self.each {
                 Some(s) => Ok((Ref::It, s.clone())),
@@ -377,6 +389,49 @@ fn action(env: &Env, t: &mut Targets, p: &Node) -> R<tcg_ir::Stmt> {
                     toughness: int(items[3])?,
                 }));
             }
+            Some(h @ ("tap" | "untap" | "bounce" | "exile" | "regenerate" | "cant-be-regenerated")) => {
+                arity(p, &items, 1, 1, &format!("({h} TARGET)"))?;
+                let (r, s) = t.obj(items[1])?;
+                if !implies(&s, &Selector::Permanent) {
+                    return err(items[1], format!("`{h}` needs a target limited to permanents"));
+                }
+                body.push(act(match h {
+                    "tap" => Action::Tap { what: r },
+                    "untap" => Action::Untap { what: r },
+                    "bounce" => Action::ReturnToHand { what: r },
+                    "exile" => Action::Exile { what: r },
+                    "regenerate" => Action::Regenerate { what: r },
+                    _ => Action::CantBeRegenerated { what: r },
+                }));
+            }
+            Some("mill") => {
+                arity(p, &items, 1, 2, "(mill AMOUNT [PLAYER])")?;
+                body.push(act(Action::Mill { who: t.player(items.get(2))?, n: Quantity::Const(nat(items[1])?) }));
+            }
+            Some("create-tokens") => {
+                arity(p, &items, 2, 2, "(create-tokens AMOUNT (token ...))")?;
+                body.push(act(Action::CreateTokens { n: Quantity::Const(nat(items[1])?), token: token(items[2])? }));
+            }
+            Some("add-one-of") => {
+                arity(p, &items, 1, 1, "(add-one-of MANA)  e.g. (add-one-of {B}{R})")?;
+                let syms = mana_syms(items[1])?;
+                let mut choices = Vec::new();
+                for s in syms {
+                    let ty = match s.as_str() {
+                        "W" => ManaType::W,
+                        "U" => ManaType::U,
+                        "B" => ManaType::B,
+                        "R" => ManaType::R,
+                        "G" => ManaType::G,
+                        "C" => ManaType::C,
+                        _ => return err(items[1], "add-one-of takes mana type symbols like {B}{R}"),
+                    };
+                    if !choices.contains(&ty) {
+                        choices.push(ty);
+                    }
+                }
+                body.push(act(Action::AddManaOneOf { choices }));
+            }
             Some("grant-until-eot") => {
                 arity(p, &items, 2, 2, "(grant-until-eot TARGET KEYWORD)")?;
                 let (r, s) = t.obj(items[1])?;
@@ -392,16 +447,116 @@ fn action(env: &Env, t: &mut Targets, p: &Node) -> R<tcg_ir::Stmt> {
     Ok(body.pop().expect("one action"))
 }
 
+/// An activation cost: mana symbols (possibly with {T}), or `(cost PART...)` where a part is
+/// mana symbols or `sacrifice-this`.
+fn activation_cost(c: &Node) -> R<Cost> {
+    let mut syms: Vec<String> = Vec::new();
+    let mut sacrifice_self = false;
+    match c {
+        Node::Mana(v, _) => syms.extend(v.iter().cloned()),
+        _ if c.head() == Some("cost") => {
+            for &part in &c.items().unwrap_or_default()[1..] {
+                match part {
+                    Node::Mana(v, _) => syms.extend(v.iter().cloned()),
+                    _ if part.sym() == Some("sacrifice-this") => sacrifice_self = true,
+                    _ => return err(part, "expected mana symbols or sacrifice-this"),
+                }
+            }
+        }
+        _ => return err(c, "expected an activation cost: mana symbols like {2}{T}, or (cost {T} sacrifice-this)"),
+    }
+    let tap = syms.iter().any(|s| s == "T");
+    let rest: Vec<String> = syms.iter().filter(|s| *s != "T").cloned().collect();
+    let mana = if rest.is_empty() { None } else { Some(mana_cost(c, &rest)?) };
+    Ok(Cost { mana, tap, sacrifice_self })
+}
+
+fn color(n: &Node) -> R<Color> {
+    Ok(match sym(n, "a color")? {
+        "white" => Color::White,
+        "blue" => Color::Blue,
+        "black" => Color::Black,
+        "red" => Color::Red,
+        "green" => Color::Green,
+        _ => return err(n, "expected white, blue, black, red or green"),
+    })
+}
+
+/// `(token "NAME" (colors ...) (types ...) (subtypes ...) (pt P T) (keywords ...))` (111.4).
+fn token(n: &Node) -> R<TokenDef> {
+    let items = n.items().unwrap_or_default();
+    let (Some("token"), Some(Node::Str(name, _))) = (n.head(), items.get(1)) else {
+        return err(n, "expected (token \"NAME\" (colors ...) (types ...) (subtypes ...) (pt P T))");
+    };
+    let mut t = TokenDef {
+        name: name.clone(),
+        colors: ColorSet(0),
+        types: TypeBits::EMPTY,
+        subtypes: Vec::new(),
+        power: 0,
+        toughness: 0,
+        keywords: Vec::new(),
+    };
+    let mut pt = false;
+    for &p in &items[2..] {
+        let parts = p.items().unwrap_or_default();
+        match p.head() {
+            Some("colors") => {
+                for &c in &parts[1..] {
+                    t.colors = t.colors.with(color(c)?);
+                }
+            }
+            Some("types") => {
+                for &w in &parts[1..] {
+                    let word = sym(w, "a card type")?;
+                    t.types = t.types.with(
+                        card_type(word).ok_or_else(|| Error::new(w.span(), format!("unknown card type `{word}`")))?,
+                    );
+                }
+            }
+            Some("subtypes") => {
+                for &w in &parts[1..] {
+                    t.subtypes.push(subtype(sym(w, "a subtype")?));
+                }
+            }
+            Some("pt") => {
+                arity(p, &parts, 2, 2, "(pt POWER TOUGHNESS)")?;
+                t.power = int(parts[1])?;
+                t.toughness = int(parts[2])?;
+                pt = true;
+            }
+            Some("keywords") => {
+                for &k in &parts[1..] {
+                    t.keywords.push(keyword(k)?);
+                }
+            }
+            _ => return err(p, "expected (colors ...), (types ...), (subtypes ...), (pt P T) or (keywords ...)"),
+        }
+    }
+    if t.types.has(CardType::Creature) != pt {
+        return err(n, "a creature token needs (pt P T), and only creature tokens have one");
+    }
+    if t.types.0 == 0 {
+        return err(n, "a token needs (types ...)");
+    }
+    Ok(t)
+}
+
 fn static_ability(env: &Env, n: &Node) -> R<StaticSpec> {
     match n.sym() {
         Some("cant-block") => return Ok(StaticSpec::Restriction(Restriction::CantBlock)),
         Some("cant-be-blocked") => return Ok(StaticSpec::Restriction(Restriction::CantBeBlocked)),
         Some("can-block-only-flying") => return Ok(StaticSpec::Restriction(Restriction::CanBlockOnlyFlying)),
+        Some("enters-tapped") => return Ok(StaticSpec::EntersTapped),
         Some(other) => return err(n, format!("unknown static ability `{other}`")),
         None => {}
     }
     let Some(items) = n.items() else { return err(n, "expected (gets SEL P T) or (prevent-damage N SEL)") };
     match n.head() {
+        Some("enters-tapped-unless") => {
+            arity(n, &items, 1, 1, "(enters-tapped-unless SELECTOR)")?;
+            Ok(StaticSpec::EntersTappedUnless(env.selector(items[1])?))
+        }
         Some("gets") => {
             arity(n, &items, 3, 3, "(gets SELECTOR POWER TOUGHNESS)")?;
             Ok(StaticSpec::Continuous {
@@ -496,21 +651,16 @@ pub fn card(env: &Env, form: &Node) -> R<CardDef> {
             }
             Some("activated") => {
                 let Some(c) = parts.get(1) else { return err(it, "expected (activated COST ACTION...)") };
-                let syms = mana_syms(c)?;
-                let tap = syms.iter().any(|s| s == "T");
-                let rest: Vec<String> = syms.iter().filter(|s| *s != "T").cloned().collect();
-                let mana_part = if rest.is_empty() { None } else { Some(mana_cost(c, &rest)?) };
+                let cost = activation_cost(c)?;
                 let effect = effect(env, &parts[2..])?;
                 // 605.1a: no target and could add mana → mana ability.
                 let mana = effect.targets.is_empty()
                     && !effect.body.is_empty()
-                    && effect.body.iter().all(|s| matches!(s, tcg_ir::Stmt::Act(Action::AddMana { .. })));
-                abilities.push(AbilityDef::Activated {
-                    cost: Cost { mana: mana_part, tap },
-                    effect,
-                    timing: Timing::Instant,
-                    mana,
-                });
+                    && effect
+                        .body
+                        .iter()
+                        .all(|s| matches!(s, tcg_ir::Stmt::Act(Action::AddMana { .. } | Action::AddManaOneOf { .. })));
+                abilities.push(AbilityDef::Activated { cost, effect, timing: Timing::Instant, mana });
             }
             Some("static") => {
                 arity(it, &parts, 1, 1, "(static ABILITY)")?;

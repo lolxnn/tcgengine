@@ -51,6 +51,17 @@ games with oracles on.
   `(protection red)`, `(protection creatures)`.
 - Targets are declared before any action, in Oracle order.
 
+- Activated abilities: `(activated {U}{T} (target p player) (mill 2 p))`; mana abilities:
+  `(activated {T} (add {G}))`, "one mana of any color" → `(add-one-of {W}{U}{B}{R}{G})`.
+- Token names follow 111.4: unnamed tokens are "<subtypes> Token" (`"Saproling Token"`).
+- "Target creature you control" → `(you-control creature-permanent)`. An ability may target its
+  own source (only a spell or ability *on the stack* can't target itself, 115.5).
+- Check lands: `(static (enters-tapped-unless (you-control (or swamp mountain))))` plus
+  `(activated {T} (add-one-of {B}{R}))`.
+- Partial matches stay unwritten: Incinerate's "a creature dealt damage this way can't be
+  regenerated" needs a "dealt damage this way" condition, not an unconditional
+  `cant-be-regenerated`.
+
 ## Common mistakes seen so far
 
 - Forgetting `(oracle-id …)` or copying the wrong one. Always use the tsv/raw file.

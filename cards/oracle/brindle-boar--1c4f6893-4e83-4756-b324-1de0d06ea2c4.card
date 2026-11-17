@@ -1,0 +1,7 @@
+(card "Brindle Boar"
+  (oracle-id "1c4f6893-4e83-4756-b324-1de0d06ea2c4")
+  (cost {2}{G})
+  (types creature)
+  (subtypes boar)
+  (pt 2 2)
+  (activated (cost sacrifice-this) (gain-life 4)))

@@ -1,0 +1,7 @@
+(card "Onyx Mage"
+  (oracle-id "8a398777-2fa5-4cac-adee-4582e59d410d")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  (activated {1}{B} (target t (you-control creature-permanent)) (grant-until-eot t deathtouch)))

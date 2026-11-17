@@ -100,6 +100,11 @@ pub enum Response {
     Pass,
     PlayLand(ObjectId),
     Cast(ObjectId),
+    /// 602: activate non-mana activated ability `ability` of `source`.
+    Activate {
+        source: ObjectId,
+        ability: u16,
+    },
     ActivateMana {
         source: ObjectId,
         mana: ManaType,

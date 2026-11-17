@@ -19,6 +19,8 @@ pub(crate) enum Action {
     LethalDamage(ObjectId),
     /// 704.5h: dealt damage by a deathtouch source → destroy.
     Deathtouch(ObjectId),
+    /// 704.5d: a token in a zone other than the battlefield ceases to exist.
+    TokenCeases(ObjectId),
 }
 
 fn check_player(st: &State, p: PlayerId, out: &mut Vec<Action>) {
@@ -36,6 +38,9 @@ fn check_player(st: &State, p: PlayerId, out: &mut Vec<Action>) {
 fn check_object(st: &State, o: ObjectId, out: &mut Vec<Action>) {
     let Some(obj) = st.get(o) else { return };
     if obj.zone != ZoneKind::Battlefield {
+        if obj.card.0 == u32::MAX && obj.ability == crate::state::NOT_ABILITY {
+            out.push(Action::TokenCeases(o));
+        }
         return;
     }
     let Some(c) = st.chars(o) else { return };
@@ -79,6 +84,12 @@ pub(crate) fn full_scan(st: &State) -> Vec<Action> {
         check_player(st, p, &mut out);
     }
     let mut bf: Vec<ObjectId> = st.battlefield().to_vec();
+    // Tokens can be in any zone (briefly), so the oracle scans every zone.
+    for p in st.players() {
+        let ps = st.player(p);
+        bf.extend(ps.library.iter().chain(&ps.hand).chain(&ps.graveyard).copied());
+    }
+    bf.extend(st.stack().iter().chain(st.exile()).copied());
     bf.sort_unstable();
     for o in bf {
         check_object(st, o, &mut out);
@@ -119,6 +130,7 @@ pub(crate) fn check_once(st: &mut State, db: &CardDb) -> bool {
             Action::LethalDamage(o) | Action::Deathtouch(o) => {
                 st.ev_destroy(db, o);
             }
+            Action::TokenCeases(o) => st.ev_cease(db, o),
         }
     }
     true

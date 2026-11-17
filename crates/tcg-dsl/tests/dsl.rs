@@ -37,7 +37,7 @@ fn probe_source_matches_the_rust_probe_cards() {
 #[test]
 fn gated_cards_compile_but_the_engine_rejects_them() {
     let set = compile_with_prelude(&[("gated.card", GATED)]).unwrap_or_else(|e| panic!("{}", e[0]));
-    let expect = [("Banner of the Grove", "611, 613"), ("Kiln Keeper", "605"), ("Gale Strider", "702.21")];
+    let expect = [("Banner of the Grove", "611, 613"), ("Gale Strider", "702.21")];
     assert_eq!(set.cards.len(), expect.len());
     for (card, (name, rule)) in set.cards.iter().zip(expect) {
         assert_eq!(card.name, name);
@@ -47,10 +47,18 @@ fn gated_cards_compile_but_the_engine_rejects_them() {
             other => panic!("{name}: {other:?}"),
         }
     }
-    // Kiln Keeper's ability is recognised as a mana ability (605.1a).
+    // A {T}: Add ability is recognised as a mana ability (605.1a), and sacrifice costs parse.
+    let src = "(card \"K\" (cost {1}{R}) (types creature) (subtypes goblin) (pt 1 1) (activated {T} (add {R}))
+               (activated (cost {1} sacrifice-this) (gain-life 4)))";
+    let k = compile_with_prelude(&[("k", src)]).unwrap();
+    let ab = &k.cards[0].faces[0].abilities;
     assert!(matches!(
-        set.cards[1].faces[0].abilities[0],
-        tcg_ir::AbilityDef::Activated { mana: true, cost: tcg_ir::Cost { tap: true, mana: None }, .. }
+        ab[0],
+        tcg_ir::AbilityDef::Activated { mana: true, cost: tcg_ir::Cost { tap: true, mana: None, .. }, .. }
+    ));
+    assert!(matches!(
+        ab[1],
+        tcg_ir::AbilityDef::Activated { mana: false, cost: tcg_ir::Cost { sacrifice_self: true, .. }, .. }
     ));
 }
 

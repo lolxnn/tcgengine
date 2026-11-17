@@ -405,7 +405,8 @@ fn unsupported_cards_are_rejected_loudly() {
     use tcg_ir::*;
     let mut kiln = build::creature("Kiln Keeper", "{1}{R}", "goblin", 1, 1, &[]);
     kiln.faces[0].abilities.push(AbilityDef::Activated {
-        cost: Cost { mana: None, tap: true },
+        // A mana ability with a mana cost is still gated (605).
+        cost: Cost { mana: Some(build::mana("{1}").unwrap()), tap: true, sacrifice_self: false },
         effect: Effect {
             body: vec![build::act(Action::AddMana { mana: build::mana("{R}").unwrap() })],
             ..Default::default()
@@ -429,7 +430,10 @@ fn unsupported_cards_are_rejected_loudly() {
         "elemental",
         2,
         2,
-        &[Keyword::Flying, Keyword::Ward(Cost { mana: Some(build::mana("{2}").unwrap()), tap: false })],
+        &[
+            Keyword::Flying,
+            Keyword::Ward(Cost { mana: Some(build::mana("{2}").unwrap()), tap: false, sacrifice_self: false }),
+        ],
     );
     for (card, rule) in [(kiln, "605"), (herald, "603.2"), (gale, "702.21")] {
         let mut set = CardSet::new(vec![card.clone()]);

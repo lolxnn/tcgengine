@@ -129,7 +129,7 @@ fn dies_trigger_uses_last_known_information() {
     d.respond(Response::Pass);
     d.respond(Response::Pass); // Bolt resolves; SBA kills the Herald; its trigger goes on the stack
     let trig = events(&d).into_iter().find_map(|e| match e {
-        Event::AbilityTriggered { ability, source } => Some((ability, source)),
+        Event::AbilityTriggered { ability, source, .. } => Some((ability, source)),
         _ => None,
     });
     let (_, source) = trig.expect("the dies trigger triggered");

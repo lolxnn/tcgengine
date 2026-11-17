@@ -53,6 +53,6 @@ mod tests {
     fn native_golden_matches_pinned_values() {
         let (db, game) = super::golden();
         assert_eq!(format!("{db:032x}"), "9e02cd620aafbf7ffcf85a7ae714e81e");
-        assert_eq!(format!("{game:032x}"), "1f4a25cdacd40903521ef61e119e20d0");
+        assert_eq!(format!("{game:032x}"), "70c9890907e80405ba8c1fcdb2f8c9ca");
     }
 }

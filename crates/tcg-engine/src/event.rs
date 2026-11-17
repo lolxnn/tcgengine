@@ -1,7 +1,7 @@
 //! Events, static write sets (§5.2) and the visibility-tagged event log (§4.3, P8).
 
 use alloc::collections::VecDeque;
-use tcg_ir::{Canon, EventKind, FieldSet, ManaType, Sink};
+use tcg_ir::{Canon, CardId, EventKind, FieldSet, ManaType, Sink};
 
 use crate::ids::{ObjectId, PlayerId, PlayerSet, TargetRef};
 
@@ -77,6 +77,10 @@ pub enum MoveCause {
     Fizzled,
     Destroyed,
     StateBased,
+    Sacrificed,
+    Bounced,
+    Exiled,
+    Milled,
     Discard,
     Mulligan,
     BottomOfLibrary,
@@ -148,6 +152,8 @@ pub enum Event {
         player: PlayerId,
         mana: ManaType,
         source: ObjectId,
+        /// The source's card, so hosts can name it after it's gone.
+        card: CardId,
     },
     ManaSpent {
         player: PlayerId,
@@ -200,6 +206,7 @@ pub enum Event {
     AbilityTriggered {
         ability: ObjectId,
         source: ObjectId,
+        card: CardId,
     },
     /// An ability left the stack (resolved, or removed because its targets were illegal).
     AbilityRemoved {
@@ -217,6 +224,26 @@ pub enum Event {
         source: ObjectId,
         to: TargetRef,
         amount: u32,
+    },
+    /// 602.2i: an ability became activated.
+    AbilityActivated {
+        player: PlayerId,
+        ability: ObjectId,
+        source: ObjectId,
+        card: CardId,
+    },
+    /// 701.19: a regeneration shield replaced destruction.
+    Regenerated {
+        obj: ObjectId,
+    },
+    /// A token ceased to exist (704.5d).
+    Ceased {
+        obj: ObjectId,
+    },
+    /// 111.1: a token was created on the battlefield.
+    TokenCreated {
+        obj: ObjectId,
+        controller: PlayerId,
     },
 }
 
@@ -257,6 +284,10 @@ impl Event {
             Event::EffectCreated { .. } => K::EffectCreated,
             Event::EffectsEnded => K::EffectsEnded,
             Event::DamagePrevented { .. } => K::DamagePrevented,
+            Event::AbilityActivated { .. } => K::AbilityActivated,
+            Event::Regenerated { .. } => K::Regenerated,
+            Event::Ceased { .. } => K::Ceased,
+            Event::TokenCreated { .. } => K::TokenCreated,
         }
     }
 }
@@ -279,7 +310,9 @@ pub fn write_set(k: EventKind) -> FieldSet {
         K::SpellCast | K::TargetChosen => FieldSet::STACK,
         K::AttackerDeclared | K::BlockerDeclared | K::CombatEnded => FieldSet::COMBAT,
         K::PriorityPassed | K::DamagePrevented => FieldSet::EMPTY,
-        K::AbilityTriggered | K::AbilityRemoved => FieldSet::STACK | FieldSet::ZONES,
+        K::AbilityTriggered | K::AbilityRemoved | K::AbilityActivated => FieldSet::STACK | FieldSet::ZONES,
+        K::Regenerated => FieldSet::DAMAGE | FieldSet::TAPPED | FieldSet::COMBAT,
+        K::Ceased | K::TokenCreated => FieldSet::ZONES,
         K::EffectCreated | K::EffectsEnded => FieldSet::PT | FieldSet::ABILITIES,
     }
 }

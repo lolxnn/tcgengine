@@ -3,12 +3,13 @@
 use alloc::vec::Vec;
 use tcg_ir::{PlayerRef, Selector};
 
+use crate::db::CardDb;
 use crate::event::ZoneKind;
 use crate::ids::{ObjectId, PlayerId, TargetRef};
 use crate::state::State;
 
 /// Does `t` match `sel`, from the point of view of `you` (the controller of the effect)?
-pub(crate) fn matches(st: &State, sel: &Selector, t: TargetRef, you: PlayerId) -> bool {
+pub(crate) fn matches(st: &State, db: &CardDb, sel: &Selector, t: TargetRef, you: PlayerId) -> bool {
     match sel {
         Selector::Anything => true,
         Selector::Player => {
@@ -30,6 +31,20 @@ pub(crate) fn matches(st: &State, sel: &Selector, t: TargetRef, you: PlayerId) -
             TargetRef::Object(o) => st.chars(o).is_some_and(|c| c.colors.contains(*col)),
             TargetRef::Player(_) => false,
         },
+        Selector::Tapped => matches!(t, TargetRef::Object(o) if st.is_tapped(o)),
+        Selector::Subtype(sub) => match t {
+            // Basic land types are cached in the characteristics; other subtypes come from the
+            // definition (no subtype-changing effects exist yet).
+            TargetRef::Object(o) => {
+                let bit = crate::chars::basic_type_bit(sub);
+                if bit != 0 {
+                    st.chars(o).is_some_and(|c| c.basic_types & bit != 0)
+                } else {
+                    st.get(o).is_some_and(|x| db.set().cards[x.def.0 as usize].faces[0].subtypes.contains(sub))
+                }
+            }
+            TargetRef::Player(_) => false,
+        },
         Selector::Keyword(k) => match t {
             TargetRef::Object(o) => st.chars(o).is_some_and(|c| {
                 let mut probe = crate::chars::Chars::default();
@@ -41,9 +56,9 @@ pub(crate) fn matches(st: &State, sel: &Selector, t: TargetRef, you: PlayerId) -
             TargetRef::Player(_) => false,
         },
         Selector::Is(_) => false,
-        Selector::Not(x) => !matches(st, x, t, you),
-        Selector::And(v) => v.iter().all(|x| matches(st, x, t, you)),
-        Selector::Or(v) => v.iter().any(|x| matches(st, x, t, you)),
+        Selector::Not(x) => !matches(st, db, x, t, you),
+        Selector::And(v) => v.iter().all(|x| matches(st, db, x, t, you)),
+        Selector::Or(v) => v.iter().any(|x| matches(st, db, x, t, you)),
     }
 }
 
@@ -58,8 +73,10 @@ fn obj_in(st: &State, t: TargetRef, z: ZoneKind) -> bool {
 /// Hexproof: not by opponents. Protection: not by sources with the stated quality.
 pub(crate) fn targetable(st: &State, t: TargetRef, source: ObjectId, you: PlayerId) -> bool {
     let TargetRef::Object(o) = t else { return true };
-    if o == source {
-        return false; // 115.5: a spell or ability can't target itself
+    // 115.5: a spell or ability on the stack can't target itself. (Before activation, `source`
+    // is the permanent, which its own abilities may target.)
+    if o == source && st.get(source).is_some_and(|x| x.zone == crate::event::ZoneKind::Stack) {
+        return false;
     }
     let (Some(obj), Some(c)) = (st.get(o), st.chars(o)) else { return false };
     if c.has(crate::chars::kw::HEXPROOF) && obj.controller != you {
@@ -90,29 +107,36 @@ pub(crate) fn source_quality(st: &State, source: ObjectId) -> (u8, bool) {
 }
 
 /// A legal target: matches the predicate and can be targeted by this source.
-pub(crate) fn legal(st: &State, sel: &Selector, t: TargetRef, source: ObjectId, you: PlayerId) -> bool {
-    matches(st, sel, t, you) && targetable(st, t, source, you)
+pub(crate) fn legal(st: &State, db: &CardDb, sel: &Selector, t: TargetRef, source: ObjectId, you: PlayerId) -> bool {
+    matches(st, db, sel, t, you) && targetable(st, t, source, you)
 }
 
 /// Legal targets for a target slot, in canonical order: players, then permanents in battlefield
 /// order, then stack objects bottom to top. `source` is the spell or ability (or, before casting,
 /// the card that will become the spell).
-pub(crate) fn legal_targets(st: &State, sel: &Selector, source: ObjectId, you: PlayerId, out: &mut Vec<TargetRef>) {
+pub(crate) fn legal_targets(
+    st: &State,
+    db: &CardDb,
+    sel: &Selector,
+    source: ObjectId,
+    you: PlayerId,
+    out: &mut Vec<TargetRef>,
+) {
     for p in st.players() {
         let t = TargetRef::Player(p);
-        if legal(st, sel, t, source, you) {
+        if legal(st, db, sel, t, source, you) {
             out.push(t);
         }
     }
     for &o in st.battlefield().iter().chain(st.stack()) {
         let t = TargetRef::Object(o);
-        if legal(st, sel, t, source, you) {
+        if legal(st, db, sel, t, source, you) {
             out.push(t);
         }
     }
 }
 
-pub(crate) fn has_legal_target(st: &State, sel: &Selector, source: ObjectId, you: PlayerId) -> bool {
-    st.players().any(|p| legal(st, sel, TargetRef::Player(p), source, you))
-        || st.battlefield().iter().chain(st.stack()).any(|&o| legal(st, sel, TargetRef::Object(o), source, you))
+pub(crate) fn has_legal_target(st: &State, db: &CardDb, sel: &Selector, source: ObjectId, you: PlayerId) -> bool {
+    st.players().any(|p| legal(st, db, sel, TargetRef::Player(p), source, you))
+        || st.battlefield().iter().chain(st.stack()).any(|&o| legal(st, db, sel, TargetRef::Object(o), source, you))
 }

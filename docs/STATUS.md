@@ -11,13 +11,14 @@
 
 ## M12 progress (branch `m12`)
 
-`tcg set-status cards/sets/m12.tsv` reports progress. After wave 2: **57 / 234 playable**.
+`tcg set-status cards/sets/m12.tsv` reports progress. After wave 3a: **82 / 234 playable**.
 
 | Wave | Content | State |
 |---|---|---|
 | 1 | S-expression card language, Oracle-ID identity, per-card extraction | done |
 | 2 | First/double strike, trample, deathtouch, lifelink, menace, intimidate, landwalk, hexproof, protection, indestructible, block restrictions; for-each, grant-until-eot, color/keyword selectors | done |
-| 3 | Activated & mana abilities, costs, tokens, counters, regeneration, bloodthirst, more actions | next |
+| 3a | Activated & mana abilities ({T}, mana, sacrifice-this costs), tokens (704.5d), regeneration, enters-tapped (incl. check lands), tap/untap/bounce/exile/mill, plain artifacts | done |
+| 3b | Choices during resolution (discard, sacrifice-a, search), graveyard targets, counters, bloodthirst, conditionals | next |
 | 4 | Triggers on other events, delayed triggers, targeted/optional triggers | |
 | 5 | Statics and full layers, control change, copy, Auras, Equipment, attack/block requirements | |
 | 6 | Planeswalkers | |

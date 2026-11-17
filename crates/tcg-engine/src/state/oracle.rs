@@ -121,7 +121,7 @@ impl State {
         }
         // Affordability cache.
         for p in self.players() {
-            if self.afford_is_fresh(p) && self.compute_afford(p) != self.afford[p.index()] {
+            if self.afford_is_fresh(p) && crate::abilities::profile(self, db, p, None) != self.afford[p.index()] {
                 return Err("affordability cache is stale");
             }
         }

@@ -7,6 +7,8 @@
 use alloc::vec::Vec;
 use tcg_ir::{CardId, CardType, EventKind, FieldSet, ManaType};
 
+use crate::state::ACTIVATED;
+
 use super::journal::Loc;
 use super::*;
 use crate::db::CardDb;
@@ -31,8 +33,9 @@ pub(crate) enum Dest {
 const CHARS_READS: FieldSet =
     FieldSet(FieldSet::ZONES.0 | FieldSet::CONTROL.0 | FieldSet::TYPES.0 | FieldSet::COUNTERS.0);
 /// Fields the affordability cache reads (§5.6).
+/// (TURN: summoning sickness of creature mana sources changes when a turn begins.)
 const AFFORD_READS: FieldSet =
-    FieldSet(FieldSet::TAPPED.0 | FieldSet::ZONES.0 | FieldSet::MANA.0 | FieldSet::CONTROL.0);
+    FieldSet(FieldSet::TAPPED.0 | FieldSet::ZONES.0 | FieldSet::MANA.0 | FieldSet::CONTROL.0 | FieldSet::TURN.0);
 
 impl State {
     // ---------------------------------------------------------------------------------------
@@ -80,6 +83,9 @@ impl State {
             Event::DamageDealt { to: TargetRef::Player(p), .. } => self.p_sba(|s| s.players = s.players.with(p)),
             Event::DamageDealt { to: TargetRef::Object(o), .. } => self.p_sba(|s| s.objects.push(o)),
             Event::ZoneChanged { new, to: ZoneKind::Battlefield, .. } => self.p_sba(|s| s.objects.push(new)),
+            Event::ZoneChanged { new, .. } if self.get(new).is_some_and(|o| o.card.0 == u32::MAX) => {
+                self.p_sba(|s| s.objects.push(new)) // 704.5d candidate: a token left the battlefield
+            }
             Event::EffectCreated { affected, .. } => self.p_sba(|s| s.objects.push(affected)),
             _ => {}
         }
@@ -226,6 +232,12 @@ impl State {
     /// Remove `id` from its zone and free it, keeping LKI if anything references it.
     fn leave_zone(&mut self, db: &CardDb, id: ObjectId) -> Option<Object> {
         let o = *self.get(id)?;
+        if self.regen.iter().any(|r| r.0 == id) || self.no_regen.contains(&id) {
+            self.p_regen(|r, n| {
+                r.retain(|x| x.0 != id);
+                n.retain(|x| *x != id);
+            });
+        }
         match self.loc_of(&o) {
             Some(loc) => {
                 self.p_zone_remove(loc, id);
@@ -290,6 +302,16 @@ impl State {
         } else {
             NONE
         };
+        // 614.1c/d: "enters tapped" (checked as the permanent would enter).
+        let enters_tapped = zone == ZoneKind::Battlefield
+            && match &db.info(o.def).enters_tapped {
+                crate::db::EntersTapped::No => false,
+                crate::db::EntersTapped::Yes => true,
+                crate::db::EntersTapped::UnlessYouControl(sel) => !self.battlefield.iter().any(|&p| {
+                    crate::select::matches(self, db, sel, TargetRef::Object(p), controller)
+                        && self.get(p).is_some_and(|x| x.controller == controller)
+                }),
+            };
         let new_obj = Object {
             def: o.def,
             face: o.face,
@@ -298,7 +320,7 @@ impl State {
             owner: o.owner,
             controller,
             zone,
-            status: 0,
+            status: if enters_tapped { status::TAPPED } else { 0 },
             damage: 0,
             timestamp,
             control_since: self.turn.number,
@@ -387,7 +409,7 @@ impl State {
         for l in &self.replacements[EventKind::DamageDealt as usize] {
             let Some(src) = self.get(l.source) else { continue };
             let shield = &db.info(src.def).shields[l.ability as usize];
-            if crate::select::matches(self, &shield.to, to, src.controller) {
+            if crate::select::matches(self, db, &shield.to, to, src.controller) {
                 prevent = prevent.saturating_add(shield.n);
             }
         }
@@ -477,7 +499,8 @@ impl State {
 
     pub fn ev_add_mana(&mut self, p: PlayerId, kind: ManaType, source: ObjectId) {
         self.p_pool(p, |pool| pool.push(ManaUnit { kind, source }));
-        self.commit(Event::ManaAdded { player: p, mana: kind, source }, Visibility::Public);
+        let card = self.get(source).map_or(CardId(u32::MAX), |o| o.def);
+        self.commit(Event::ManaAdded { player: p, mana: kind, source, card }, Visibility::Public);
     }
 
     pub fn ev_spend_mana(&mut self, p: PlayerId, unit: u32, on: ObjectId) -> Option<ManaUnit> {
@@ -572,7 +595,7 @@ impl State {
         let id = self.p_alloc(obj);
         self.rederive(db, id.slot);
         self.p_zone_push(Loc::Stack, id);
-        self.commit(Event::AbilityTriggered { ability: id, source: t.source }, Visibility::Public);
+        self.commit(Event::AbilityTriggered { ability: id, source: t.source, card: t.def }, Visibility::Public);
         Some(id)
     }
 
@@ -592,7 +615,125 @@ impl State {
         if self.get(o).is_none_or(|x| x.zone != ZoneKind::Battlefield) {
             return None;
         }
+        // 701.19a: a regeneration shield replaces the destruction (unless 701.19c applies).
+        if !self.no_regen.contains(&o)
+            && let Some(i) = self.regen.iter().position(|r| r.0 == o)
+        {
+            self.p_regen(|r, _| {
+                r[i].1 -= 1;
+                if r[i].1 == 0 {
+                    r.remove(i);
+                }
+            });
+            self.p_obj(o, |x| {
+                x.damage = 0;
+                x.status &= !status::DEATHTOUCHED;
+            });
+            self.ev_tap(o);
+            if self.combat.attackers.iter().any(|a| a.0 == o) || self.combat.blocks.iter().any(|b| b.0 == o) {
+                self.p_combat(|c| {
+                    c.attackers.retain(|a| a.0 != o);
+                    c.blocks.retain(|b| b.0 != o);
+                });
+            }
+            self.commit(Event::Regenerated { obj: o }, Visibility::Public);
+            return None;
+        }
         self.ev_move(db, o, Dest::Graveyard, MoveCause::Destroyed)
+    }
+
+    /// 701.19a: add a regeneration shield.
+    pub fn ev_regen_shield(&mut self, o: ObjectId) {
+        if self.get(o).is_none_or(|x| x.zone != ZoneKind::Battlefield) {
+            return;
+        }
+        self.p_regen(|r, _| match r.iter_mut().find(|x| x.0 == o) {
+            Some(x) => x.1 += 1,
+            None => r.push((o, 1)),
+        });
+    }
+
+    /// 701.19c: "can't be regenerated this turn".
+    pub fn ev_no_regen(&mut self, o: ObjectId) {
+        if self.is_live(o) && !self.no_regen.contains(&o) {
+            self.p_regen(|_, n| n.push(o));
+        }
+    }
+
+    /// 701.7 / 111: create `n` tokens of `def` under `controller`'s control.
+    pub fn ev_create_tokens(&mut self, db: &CardDb, def: CardId, controller: PlayerId, n: u32) {
+        for _ in 0..n {
+            let timestamp = self.p_next_timestamp();
+            let obj = Object {
+                def,
+                face: 0,
+                ability: NOT_ABILITY,
+                card: CardInstanceId(u32::MAX),
+                owner: controller, // 111.2
+                controller,
+                zone: ZoneKind::Battlefield,
+                status: 0,
+                damage: 0,
+                timestamp,
+                control_since: self.turn.number,
+                counters: NONE,
+                cold: NONE,
+                known_to: PlayerSet::ALL,
+            };
+            let id = self.p_alloc(obj);
+            self.p_bf_push(id);
+            self.rederive(db, id.slot);
+            self.p_sba(|s| s.objects.push(id));
+            self.commit(Event::TokenCreated { obj: id, controller }, Visibility::Public);
+        }
+    }
+
+    /// 704.5d: a token outside the battlefield ceases to exist.
+    pub fn ev_cease(&mut self, db: &CardDb, o: ObjectId) {
+        if self.leave_zone(db, o).is_some() {
+            self.commit(Event::Ceased { obj: o }, Visibility::Public);
+        }
+    }
+
+    /// 602.2a: create an activated ability on the stack. It references its source (for LKI).
+    pub fn ev_activation_begins(
+        &mut self,
+        db: &CardDb,
+        source: ObjectId,
+        idx: u16,
+        controller: PlayerId,
+    ) -> Option<ObjectId> {
+        let def = self.get(source)?.def;
+        let n = db.info(def).activated.get(idx as usize)?.prog.targets.len();
+        let timestamp = self.p_next_timestamp();
+        let cold = self.p_cold_alloc(Cold { targets: alloc::vec![None; n], source: Some(source) });
+        let obj = Object {
+            def,
+            face: 0,
+            ability: ACTIVATED | idx,
+            card: CardInstanceId(u32::MAX),
+            owner: controller,
+            controller,
+            zone: ZoneKind::Stack,
+            status: 0,
+            damage: 0,
+            timestamp,
+            control_since: self.turn.number,
+            counters: NONE,
+            cold,
+            known_to: PlayerSet::ALL,
+        };
+        let id = self.p_alloc(obj);
+        self.rederive(db, id.slot);
+        self.p_zone_push(Loc::Stack, id);
+        self.add_ref(source);
+        Some(id)
+    }
+
+    pub fn ev_ability_activated(&mut self, player: PlayerId, ability: ObjectId) {
+        let source = self.cold(ability).and_then(|c| c.source).unwrap_or(ObjectId::HIDDEN);
+        let card = self.get(ability).map_or(CardId(u32::MAX), |o| o.def);
+        self.commit(Event::AbilityActivated { player, ability, source, card }, Visibility::Public);
     }
 
     /// 611.2a/c: a resolving spell creates an "until end of turn" effect on one object, with its
@@ -622,6 +763,12 @@ impl State {
 
     /// 514.2: "until end of turn" effects end.
     pub fn ev_end_eot_effects(&mut self, db: &CardDb) {
+        if !self.regen.is_empty() || !self.no_regen.is_empty() {
+            self.p_regen(|r, n| {
+                r.clear();
+                n.clear();
+            });
+        }
         if !self.effects.iter().any(|e| e.until_end_of_turn) {
             return;
         }
@@ -732,27 +879,12 @@ impl State {
     }
 
     /// Refresh the affordability profile of `p` if stale (§5.6). O(lands `p` controls).
-    pub fn refresh_afford(&mut self, p: PlayerId) {
+    pub fn refresh_afford(&mut self, db: &CardDb, p: PlayerId) {
         if !self.afford_dirty.contains(p) {
             return;
         }
-        self.afford[p.index()] = self.compute_afford(p);
+        self.afford[p.index()] = crate::abilities::profile(self, db, p, None);
         self.afford_dirty = PlayerSet(self.afford_dirty.0 & !PlayerSet::only(p).0);
-    }
-
-    /// From-scratch affordability profile (also the oracle).
-    pub fn compute_afford(&self, p: PlayerId) -> ManaProfile {
-        let mut prof = ManaProfile::default();
-        for land in self.bf_of_type(p, CardType::Land) {
-            if self.is_tapped(land) {
-                continue;
-            }
-            let m = self.chars[land.slot as usize].land_mana;
-            if m != 0 {
-                prof.by_mask[m as usize & 63] += 1;
-            }
-        }
-        prof
     }
 
     pub fn set_retention(&mut self, r: Retention) {

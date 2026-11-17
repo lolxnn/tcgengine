@@ -16,6 +16,8 @@ pub fn selector_reads(s: &Selector) -> FieldSet {
         Selector::Is(p) => FieldSet::PLAYERS | player_reads(p),
         Selector::Color(_) => FieldSet::TYPES,
         Selector::Keyword(_) => FieldSet::ABILITIES,
+        Selector::Tapped => FieldSet::TAPPED,
+        Selector::Subtype(_) => FieldSet::TYPES,
         Selector::Not(x) => selector_reads(x),
         Selector::And(v) | Selector::Or(v) => v.iter().fold(FieldSet::EMPTY, |a, x| a | selector_reads(x)),
     }
@@ -43,9 +45,18 @@ fn action_reads(a: &Action) -> FieldSet {
         Action::Draw { who, n } | Action::GainLife { who, n } | Action::LoseLife { who, n } => {
             player_reads(who) | quantity_reads(n)
         }
-        Action::AddMana { .. } | Action::PumpUntilEndOfTurn { .. } | Action::GrantUntilEndOfTurn { .. } => {
-            FieldSet::EMPTY
-        }
+        Action::AddMana { .. }
+        | Action::AddManaOneOf { .. }
+        | Action::PumpUntilEndOfTurn { .. }
+        | Action::GrantUntilEndOfTurn { .. }
+        | Action::Tap { .. }
+        | Action::Untap { .. }
+        | Action::ReturnToHand { .. }
+        | Action::Exile { .. }
+        | Action::Regenerate { .. }
+        | Action::CantBeRegenerated { .. } => FieldSet::EMPTY,
+        Action::Mill { who, n } => player_reads(who) | quantity_reads(n),
+        Action::CreateTokens { n, .. } => quantity_reads(n),
     }
 }
 
@@ -101,7 +112,10 @@ pub fn ability_with_info(a: &AbilityDef) -> AbilityDef {
         AbilityDef::Static(StaticSpec::Replacement { event, to, info, .. }) => {
             *info = EffectInfo { reads: selector_reads(to), listens: EventKindSet::EMPTY.with(*event) };
         }
-        AbilityDef::Static(StaticSpec::RuleMod(_)) | AbilityDef::Static(StaticSpec::Restriction(_)) => {}
+        AbilityDef::Static(StaticSpec::RuleMod(_))
+        | AbilityDef::Static(StaticSpec::Restriction(_))
+        | AbilityDef::Static(StaticSpec::EntersTapped) => {}
+        AbilityDef::Static(StaticSpec::EntersTappedUnless(_)) => {}
     }
     a
 }

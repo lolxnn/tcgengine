@@ -236,7 +236,7 @@ fn golden_hash() {
     assert_eq!(g.state_hash().to_string(), GOLDEN_GAME);
 }
 const GOLDEN_DB: &str = "9e02cd620aafbf7ffcf85a7ae714e81e";
-const GOLDEN_GAME: &str = "1f4a25cdacd40903521ef61e119e20d0";
+const GOLDEN_GAME: &str = "70c9890907e80405ba8c1fcdb2f8c9ca";
 
 /// Every cast offered by `legal()` can be paid (engine's Hall check vs. tcg-assist's matching).
 #[test]

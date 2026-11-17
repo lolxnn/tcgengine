@@ -102,6 +102,10 @@ event_kinds! {
     EffectCreated,
     EffectsEnded,
     DamagePrevented,
+    AbilityActivated,
+    Regenerated,
+    Ceased,
+    TokenCreated,
 }
 
 impl Canon for EventKind {

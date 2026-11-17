@@ -18,6 +18,8 @@ use crate::util::{Bitset, Pcg64};
 pub(crate) const NONE: u32 = u32::MAX;
 /// `Object::ability` for card objects (anything that isn't an ability on the stack).
 pub(crate) const NOT_ABILITY: u16 = u16::MAX;
+/// `Object::ability` flag for activated abilities (otherwise: index of a triggered ability).
+pub(crate) const ACTIVATED: u16 = 0x4000;
 
 pub(crate) mod status {
     pub const TAPPED: u8 = 1 << 0;
@@ -211,6 +213,10 @@ pub(crate) struct State {
     lki: Vec<Lki>,
     effects: Vec<ContinuousEffect>,
     triggers: Vec<PendingTrigger>,
+    /// 701.19a: regeneration shields (object, count), until end of turn.
+    regen: Vec<(ObjectId, u32)>,
+    /// 701.19c: objects that can't be regenerated this turn.
+    no_regen: Vec<ObjectId>,
     listeners: Vec<Vec<ListenerRef>>,
     replacements: Vec<Vec<ListenerRef>>,
     sba: SbaCandidates,
@@ -262,6 +268,8 @@ impl State {
             lki: Vec::new(),
             effects: Vec::new(),
             triggers: Vec::new(),
+            regen: Vec::new(),
+            no_regen: Vec::new(),
             listeners: alloc::vec![Vec::new(); EventKind::COUNT],
             replacements: alloc::vec![Vec::new(); EventKind::COUNT],
             sba: SbaCandidates::default(),
@@ -528,6 +536,12 @@ impl State {
             s.u16(t.ability);
             s.u8(t.controller.0);
         }
+        s.len(self.regen.len());
+        for (o, n) in &self.regen {
+            o.canon(s);
+            s.u32(*n);
+        }
+        ids(s, &self.no_regen);
         s.u64(self.sba.players.0);
         ids(s, &self.sba.objects);
     }

@@ -49,6 +49,7 @@ pub(super) enum Undo {
     Sba(SbaCandidates),
     Effects(Vec<ContinuousEffect>),
     Triggers(Vec<PendingTrigger>),
+    Regen(Vec<(ObjectId, u32)>, Vec<ObjectId>),
 }
 
 #[derive(Clone, Debug)]
@@ -142,6 +143,10 @@ impl State {
                     self.effects = e;
                 }
                 Undo::Triggers(t) => self.triggers = t,
+                Undo::Regen(r, n) => {
+                    self.regen = r;
+                    self.no_regen = n;
+                }
             }
         }
         touched.sort_unstable();
@@ -358,6 +363,14 @@ impl State {
             self.rec(Undo::Triggers(prev));
         }
         f(&mut self.triggers)
+    }
+
+    pub(super) fn p_regen(&mut self, f: impl FnOnce(&mut Vec<(ObjectId, u32)>, &mut Vec<ObjectId>)) {
+        if self.journal.is_some() {
+            let prev = (self.regen.clone(), self.no_regen.clone());
+            self.rec(Undo::Regen(prev.0, prev.1));
+        }
+        f(&mut self.regen, &mut self.no_regen)
     }
 
     pub(super) fn p_sba(&mut self, f: impl FnOnce(&mut SbaCandidates)) {

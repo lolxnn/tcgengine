@@ -1,0 +1,5 @@
+(card "Glacial Fortress"
+  (oracle-id "027dd013-baa7-4111-b3c9-f4d1414e9c45")
+  (types land)
+  (static (enters-tapped-unless (you-control (or plains island))))
+  (activated {T} (add-one-of {W}{U})))

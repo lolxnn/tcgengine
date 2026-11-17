@@ -4,13 +4,6 @@
   (types enchantment)
   (static (gets (you-control creature-permanent) 1 1)))
 
-(card "Kiln Keeper"
-  (cost {1}{R})
-  (types creature)
-  (subtypes goblin)
-  (pt 1 1)
-  (activated {T} (add {R})))
-
 (card "Gale Strider"
   (cost {2}{U})
   (types creature)

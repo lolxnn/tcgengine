@@ -7,6 +7,7 @@ use alloc::vec::Vec;
 
 use tcg_ir::{CardType, Hash128, Hasher128, ManaCost, ManaType, Sink};
 
+use crate::abilities;
 use crate::chars::kw;
 use crate::combat;
 use crate::db::{CardDb, Op, Who};
@@ -62,6 +63,10 @@ struct Cast {
     spell: ObjectId,
     stage: CastStage,
     remaining: ManaCost,
+    /// Activating an ability (602.2) instead of casting: (source, activated ability index).
+    ability: Option<(ObjectId, u16)>,
+    /// Non-mana costs ({T}, sacrifice) have been paid.
+    costs_paid: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -440,16 +445,21 @@ impl Game {
                     st.ev_trigger_to_stack(db, mine[0]);
                     p.checked = false;
                 }
-                st.refresh_afford(p.holder);
+                st.refresh_afford(db, p.holder);
                 let holder = p.holder;
                 self.frames.push(Frame::Priority(p));
                 Flow::Decide(holder, DecisionKind::Priority)
             }
             Frame::Cast(mut c) => match c.stage {
                 CastStage::Announce => {
-                    // 601.2a: move the card to the stack. Everything until 601.2i is journaled.
+                    // 601.2a / 602.2a: put the spell or ability on the stack. Everything until
+                    // 601.2i is journaled, so an illegal action can be undone (734).
                     st.journal_begin();
-                    let Some(spell) = st.ev_move(db, c.card, Dest::Stack(c.player), MoveCause::Cast) else {
+                    let created = match c.ability {
+                        None => st.ev_move(db, c.card, Dest::Stack(c.player), MoveCause::Cast),
+                        Some((source, idx)) => st.ev_activation_begins(db, source, idx, c.player),
+                    };
+                    let Some(spell) = created else {
                         st.journal_rollback(db);
                         return Flow::Continue;
                     };
@@ -460,11 +470,11 @@ impl Game {
                 }
                 CastStage::Target(i) => {
                     let def = st.get(c.spell).map(|o| o.def);
-                    let prog = def.and_then(|d| db.info(d).spell.as_ref());
+                    let prog = abilities::prog_of(st, db, c.spell);
                     let n = prog.map_or(0, |p| p.targets.len());
                     if (i as usize) < n {
                         let sel = &prog.expect("n > 0").targets[i as usize];
-                        if !select::has_legal_target(st, sel, c.spell, c.player) {
+                        if !select::has_legal_target(st, db, sel, c.spell, c.player) {
                             st.journal_rollback(db); // 601.2c cannot be completed
                             return Flow::Continue;
                         }
@@ -472,17 +482,46 @@ impl Game {
                         self.frames.push(Frame::Cast(c));
                         return Flow::Decide(player, DecisionKind::ChooseTarget { of, slot: i });
                     }
-                    // 601.2f: total cost. MVP: the mana cost, no additions or reductions.
-                    c.remaining = def.and_then(|d| db.set().cards[d.0 as usize].faces[0].mana_cost).unwrap_or_default();
+                    // 601.2f: total cost: the mana cost, or the activation cost (602.2b).
+                    c.remaining = match c.ability {
+                        None => def.and_then(|d| db.set().cards[d.0 as usize].faces[0].mana_cost).unwrap_or_default(),
+                        Some((source, idx)) => st
+                            .get(source)
+                            .and_then(|o| db.info(o.def).activated.get(idx as usize))
+                            .map_or_else(ManaCost::default, |a| a.cost.mana),
+                    };
                     c.stage = CastStage::Pay;
                     self.frames.push(Frame::Cast(c));
                     Flow::Continue
                 }
                 CastStage::Pay => {
+                    if !c.costs_paid {
+                        // 601.2h: non-mana costs ({T}, sacrifice) are paid first, so a source
+                        // tapped for its own cost can't also produce mana for it.
+                        c.costs_paid = true;
+                        if let Some((source, idx)) = c.ability {
+                            let cost = st
+                                .get(source)
+                                .and_then(|o| db.info(o.def).activated.get(idx as usize))
+                                .map(|a| a.cost.clone());
+                            if let Some(cost) = cost {
+                                if cost.tap && !st.ev_tap(source) {
+                                    st.journal_rollback(db);
+                                    return Flow::Continue;
+                                }
+                                if cost.sacrifice_self {
+                                    st.ev_move(db, source, Dest::Graveyard, MoveCause::Sacrificed);
+                                }
+                            }
+                        }
+                    }
                     if mana::is_zero(&c.remaining) {
-                        // 601.2i: the spell becomes cast.
+                        // 601.2i / 602.2i: the spell becomes cast, or the ability activated.
                         st.journal_commit();
-                        st.ev_spell_cast(c.player, c.spell);
+                        match c.ability {
+                            None => st.ev_spell_cast(c.player, c.spell),
+                            Some(_) => st.ev_ability_activated(c.player, c.spell),
+                        }
                         if let Some(Frame::Priority(p)) = self.frames.last_mut() {
                             p.passes = 0;
                             p.checked = false;
@@ -703,13 +742,27 @@ impl Game {
                             spell: c,
                             stage: CastStage::Announce,
                             remaining: ManaCost::default(),
+                            ability: None,
+                            costs_paid: false,
+                        }));
+                        return;
+                    }
+                    Response::Activate { source, ability } => {
+                        self.frames.push(Frame::Priority(pr));
+                        self.frames.push(Frame::Cast(Cast {
+                            player: who,
+                            card: source,
+                            spell: source,
+                            stage: CastStage::Announce,
+                            remaining: ManaCost::default(),
+                            ability: Some((source, ability)),
+                            costs_paid: false,
                         }));
                         return;
                     }
                     Response::ActivateMana { source, mana } => {
                         // 605.3a: mana abilities can be activated whenever the player has priority.
-                        st.ev_tap(source);
-                        st.ev_add_mana(who, mana, source);
+                        abilities::activate_mana(st, db, who, source, mana);
                         pr.passes = 0;
                         pr.checked = false;
                     }
@@ -731,8 +784,7 @@ impl Game {
                         }
                     }
                     Response::ActivateMana { source, mana } => {
-                        st.ev_tap(source);
-                        st.ev_add_mana(who, mana, source);
+                        abilities::activate_mana(st, db, who, source, mana);
                     }
                     Response::Spend { unit, pip } => {
                         if st.ev_spend_mana(who, unit, c.spell).is_some() {
@@ -841,18 +893,19 @@ impl Game {
                         out.push(Response::Cast(c));
                     }
                 }
-                mana_options(st, who, out);
+                abilities::activation_options(st, db, who, out);
+                abilities::mana_options(st, db, who, out);
             }
             (DecisionKind::ChooseTarget { of, slot }, _) => {
-                if let Some(prog) = st.get(*of).and_then(|o| db.info(o.def).spell.as_ref()) {
+                if let Some(prog) = abilities::prog_of(st, db, *of) {
                     let mut ts = Vec::new();
-                    select::legal_targets(st, &prog.targets[*slot as usize], *of, who, &mut ts);
+                    select::legal_targets(st, db, &prog.targets[*slot as usize], *of, who, &mut ts);
                     out.extend(ts.into_iter().map(Response::Target));
                 }
                 out.push(Response::Cancel);
             }
             (DecisionKind::PayCost { .. }, Some(Frame::Cast(c))) => {
-                mana_options(st, who, out);
+                abilities::mana_options(st, db, who, out);
                 let pool = &st.player(who).pool;
                 for m in ManaType::ALL {
                     let Some(unit) = pool.iter().position(|u| u.kind == m) else { continue };
@@ -1107,24 +1160,8 @@ fn castable(st: &State, db: &CardDb, who: PlayerId, c: ObjectId, sorcery_speed: 
         return false;
     }
     match &db.info(o.def).spell {
-        Some(p) => p.targets.iter().all(|sel| select::has_legal_target(st, sel, c, who)),
+        Some(p) => p.targets.iter().all(|sel| select::has_legal_target(st, db, sel, c, who)),
         None => true,
-    }
-}
-
-/// Mana abilities of untapped lands `who` controls: one response per producible mana type.
-fn mana_options(st: &State, who: PlayerId, out: &mut Vec<Response>) {
-    for &l in st.battlefield() {
-        let Some(o) = st.get(l) else { continue };
-        if o.controller != who || st.is_tapped(l) {
-            continue;
-        }
-        let m = st.chars(l).map_or(0, |c| c.land_mana);
-        for t in ManaType::ALL {
-            if m & (1 << t as u8) != 0 {
-                out.push(Response::ActivateMana { source: l, mana: t });
-            }
-        }
     }
 }
 
@@ -1152,6 +1189,9 @@ fn who_of(st: &State, w: Who, controller: PlayerId, targets: &[Option<TargetRef>
 /// What a resolving effect knows: its own object, its controller, and its (re-checked) targets.
 struct Cx<'a> {
     spell: ObjectId,
+    /// The source of the effect's damage and `this`: the spell itself, or an ability's source
+    /// (which may only exist as LKI by now).
+    source: ObjectId,
     controller: PlayerId,
     targets: &'a [Option<TargetRef>],
     legal: &'a [bool],
@@ -1165,6 +1205,7 @@ impl Cx<'_> {
         match o {
             crate::db::Operand::Target(i) => self.target(i),
             crate::db::Operand::It => it.map(TargetRef::Object),
+            crate::db::Operand::This => Some(TargetRef::Object(self.source)),
         }
     }
 }
@@ -1176,7 +1217,7 @@ fn run_ops(st: &mut State, db: &CardDb, cx: &Cx, ops: &[Op], it: Option<ObjectId
         match op {
             Op::DealDamage { amount, to } => {
                 if let Some(t) = cx.operand(*to, it) {
-                    st.ev_damage(db, spell, t, *amount, false);
+                    st.ev_damage(db, cx.source, t, *amount, false);
                 }
             }
             Op::Counter { what } => {
@@ -1200,13 +1241,56 @@ fn run_ops(st: &mut State, db: &CardDb, cx: &Cx, ops: &[Op], it: Option<ObjectId
                     st.ev_until_eot(db, spell, o, tcg_ir::Modification::AddKeyword(keyword.clone()));
                 }
             }
+            Op::Tap { what } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it) {
+                    st.ev_tap(o);
+                }
+            }
+            Op::Untap { what } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it) {
+                    st.ev_untap(o);
+                }
+            }
+            Op::Bounce { what } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it)
+                    && st.get(o).is_some_and(|x| x.zone == crate::event::ZoneKind::Battlefield)
+                {
+                    st.ev_move(db, o, Dest::Hand, MoveCause::Bounced);
+                }
+            }
+            Op::Exile { what } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it)
+                    && st.get(o).is_some_and(|x| x.zone == crate::event::ZoneKind::Battlefield)
+                {
+                    st.ev_move(db, o, Dest::Exile, MoveCause::Exiled);
+                }
+            }
+            Op::Mill { who, n } => {
+                if let Some(p) = who_of(st, *who, cx.controller, cx.targets, cx.legal) {
+                    for _ in 0..*n {
+                        let Some(&top) = st.player(p).library.last() else { break };
+                        st.ev_move(db, top, Dest::Graveyard, MoveCause::Milled);
+                    }
+                }
+            }
+            Op::CreateTokens { n, def } => st.ev_create_tokens(db, *def, cx.controller, *n),
+            Op::Regenerate { what } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it) {
+                    st.ev_regen_shield(o);
+                }
+            }
+            Op::NoRegen { what } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it) {
+                    st.ev_no_regen(o);
+                }
+            }
             Op::Each { over, body } => {
                 // The set of affected objects is determined once, as the instruction starts.
                 let set: Vec<ObjectId> = st
                     .battlefield()
                     .iter()
                     .copied()
-                    .filter(|&o| select::matches(st, over, TargetRef::Object(o), cx.controller))
+                    .filter(|&o| select::matches(st, db, over, TargetRef::Object(o), cx.controller))
                     .collect();
                 for o in set {
                     run_ops(st, db, cx, body, Some(o));
@@ -1239,11 +1323,7 @@ fn resolve_top(st: &mut State, db: &CardDb) {
     let Some(obj) = st.get(spell).copied() else { return };
     let controller = obj.controller;
     let is_ability = obj.ability != crate::state::NOT_ABILITY;
-    let prog = if is_ability {
-        db.info(obj.def).triggers.get(obj.ability as usize).map(|t| &t.prog)
-    } else {
-        db.info(obj.def).spell.as_ref()
-    };
+    let prog = abilities::prog_of(st, db, spell);
     let Some(prog) = prog else {
         // 608.3: a permanent spell enters the battlefield under its controller's control.
         st.ev_move(db, spell, Dest::Battlefield(controller), MoveCause::Resolve);
@@ -1256,7 +1336,7 @@ fn resolve_top(st: &mut State, db: &CardDb) {
         .iter()
         .enumerate()
         .map(|(i, sel)| match targets.get(i).copied().flatten() {
-            Some(t) => select::legal(st, sel, t, spell, controller),
+            Some(t) => select::legal(st, db, sel, t, spell, controller),
             None => false,
         })
         .collect();
@@ -1268,7 +1348,8 @@ fn resolve_top(st: &mut State, db: &CardDb) {
         }
         return;
     }
-    let cx = Cx { spell, controller, targets: &targets, legal: &legal };
+    let source = if is_ability { st.cold(spell).and_then(|c| c.source).unwrap_or(spell) } else { spell };
+    let cx = Cx { spell, source, controller, targets: &targets, legal: &legal };
     run_ops(st, db, &cx, &prog.ops, None);
     if is_ability {
         // 608.2n: an ability is removed from the stack and ceases to exist.

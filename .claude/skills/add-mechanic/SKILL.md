@@ -71,7 +71,27 @@ counts damage already assigned this step (702.19b).
   pay for every wanted card.
 - Convert newly expressible real cards (`convert-card` skill) and run the M12 gate.
 
+## Where things live (wave 3a)
+
+- `abilities.rs`: `prog_of` (program of any stack object), mana abilities (`mana_options`,
+  `activate_mana`, `contribution`/`profile` for affordability), `can_activate`.
+- Activation reuses the `Cast` frame (`Cast.ability = Some((source, idx))`): announce →
+  targets → non-mana costs ({T}, sacrifice) → mana → `AbilityActivated`. Stack objects encode
+  ability kind in `Object.ability` (`NOT_ABILITY`, trigger index, or `ACTIVATED | idx`).
+- Tokens: `CardDb::from_ir` derives a synthetic card per distinct `TokenDef` (`info.token`, never
+  in decks). 704.5d is an SBA candidate on any token zone change.
+- Selector evaluation takes the `CardDb` (`select::matches(st, db, …)`) for definition data
+  such as subtypes.
+- Events that name a source carry its `card: CardId` (hosts and coverage tests need names after
+  the object is gone).
+
 ## Pitfalls hit before
+
+- 115.5 is about objects *on the stack*. Before activation the "source" passed to targeting is a
+  permanent, which its own abilities may target.
+- In scenario tests, a player's lands untap only in *their* untap step. If they spent mana on
+  their turn, play another round before expecting instant-speed activations on the opponent's turn.
+- zsh: `"$r[ .]"` is an array subscript. Write `"${r}[ .]"` in `grep` loops over rule numbers.
 
 - Python `str.replace` edits silently no-op after rustfmt reflows code. Use `assert old in s`,
   or Edit with exact text.

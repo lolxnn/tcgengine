@@ -5,8 +5,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use tcg_ir::{
-    AbilityDef, Action, Canon, CardId, CardSet, CardType, Hash128, Keyword, Layout, PlayerRef, PtValue, Quantity, Ref,
-    Selector, Stmt, Supertype,
+    AbilityDef, Action, Canon, CardId, CardSet, CardType, Hash128, Keyword, Layout, ManaCost, PlayerRef, PtValue,
+    Quantity, Ref, Selector, Stmt, Supertype,
 };
 
 use crate::chars::{Chars, kw};
@@ -89,6 +89,8 @@ pub(crate) enum Who {
 pub(crate) enum Operand {
     Target(u16),
     It,
+    /// The source of the ability (or the spell itself).
+    This,
 }
 
 /// Bytecode for an effect body (§5.8).
@@ -126,6 +128,32 @@ pub(crate) enum Op {
     Grant {
         what: Operand,
         keyword: Keyword,
+    },
+    Tap {
+        what: Operand,
+    },
+    Untap {
+        what: Operand,
+    },
+    Bounce {
+        what: Operand,
+    },
+    Exile {
+        what: Operand,
+    },
+    Mill {
+        who: Who,
+        n: u32,
+    },
+    CreateTokens {
+        n: u32,
+        def: CardId,
+    },
+    Regenerate {
+        what: Operand,
+    },
+    NoRegen {
+        what: Operand,
     },
     /// "each/all SELECTOR": run `body` for every matching permanent; the set is fixed as the
     /// statement starts (611.2c locks affected sets of resolving effects in).
@@ -170,6 +198,10 @@ pub(crate) struct CardInfo {
     pub spell: Option<SpellProg>,
     pub triggers: Vec<TriggerProg>,
     pub shields: Vec<Shield>,
+    pub activated: Vec<ActivatedProg>,
+    pub enters_tapped: EntersTapped,
+    /// A token definition (derived from a `CreateTokens` action), not a card: never in a deck.
+    pub token: bool,
 }
 
 #[derive(Default)]
@@ -177,6 +209,78 @@ struct Lowered {
     spell: Option<SpellProg>,
     triggers: Vec<TriggerProg>,
     shields: Vec<Shield>,
+    activated: Vec<ActivatedProg>,
+    enters_tapped: EntersTapped,
+}
+
+/// 614.1c/d: "enters tapped" and "enters tapped unless you control …".
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) enum EntersTapped {
+    #[default]
+    No,
+    Yes,
+    UnlessYouControl(Selector),
+}
+
+/// An activation cost (602.1, 118).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct CostProg {
+    pub mana: ManaCost,
+    pub tap: bool,
+    pub sacrifice_self: bool,
+}
+
+/// What a mana ability adds (605).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum ManaOut {
+    /// Exactly this mana.
+    Fixed(ManaCost),
+    /// One mana of any one of these types (bitmask over `ManaType`).
+    OneOf(u8),
+}
+
+impl ManaOut {
+    /// Mana types this ability can produce, as a bitmask.
+    pub fn mask(&self) -> u8 {
+        match self {
+            ManaOut::OneOf(m) => *m,
+            ManaOut::Fixed(c) => c.pips.iter().enumerate().fold(0, |m, (i, &n)| if n > 0 { m | 1 << i } else { m }),
+        }
+    }
+    /// Units produced per activation (each unit can be any of `mask` for `OneOf`).
+    pub fn units(&self) -> u32 {
+        match self {
+            ManaOut::OneOf(_) => 1,
+            ManaOut::Fixed(c) => c.pips.iter().sum(),
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct ActivatedProg {
+    pub cost: CostProg,
+    /// `Some` for a mana ability (605.1a): resolves immediately, never on the stack.
+    pub mana: Option<ManaOut>,
+    pub prog: SpellProg,
+}
+
+/// Tokens created by the cards being loaded get synthetic `CardId`s after the real cards.
+struct TokenReg {
+    base: u32,
+    defs: Vec<tcg_ir::TokenDef>,
+}
+
+impl TokenReg {
+    fn id(&mut self, t: &tcg_ir::TokenDef) -> CardId {
+        let i = match self.defs.iter().position(|d| d == t) {
+            Some(i) => i,
+            None => {
+                self.defs.push(t.clone());
+                self.defs.len() - 1
+            }
+        };
+        CardId(self.base + i as u32)
+    }
 }
 
 #[derive(Debug)]
@@ -214,9 +318,12 @@ impl CardDb {
                 }
             }
         }
+        let hash = set.hash128();
+        let mut set = set;
+        let mut reg = TokenReg { base: set.cards.len() as u32, defs: Vec::new() };
         let mut info = Vec::with_capacity(set.cards.len());
         for (i, card) in set.cards.iter().enumerate() {
-            let ci = lower(&set, CardId(i as u32))
+            let ci = lower(&set, CardId(i as u32), &mut reg)
                 .map_err(|reason| DbError::Malformed { card: card.name.clone(), reason })?;
             if let Some(u) = &ci.unsupported
                 && !caps.allow_unsupported
@@ -225,7 +332,44 @@ impl CardDb {
             }
             info.push(ci);
         }
-        let hash = set.hash128();
+        // 111.4: token definitions become derived card entries (not part of the hash input).
+        for t in core::mem::take(&mut reg.defs) {
+            let face = tcg_ir::FaceDef {
+                name: t.name.clone(),
+                mana_cost: None,
+                color_indicator: Some(t.colors),
+                supertypes: tcg_ir::TypeBits::EMPTY,
+                types: t.types,
+                subtypes: t.subtypes.clone(),
+                power: Some(PtValue::Fixed(t.power)),
+                toughness: Some(PtValue::Fixed(t.toughness)),
+                loyalty: None,
+                defense: None,
+                abilities: t
+                    .keywords
+                    .iter()
+                    .map(|k| AbilityDef::Keyword(tcg_ir::KeywordInstance { keyword: k.clone() }))
+                    .collect(),
+            };
+            let base = base_chars(&face);
+            set.cards.push(tcg_ir::CardDef {
+                name: t.name.clone(),
+                oracle_id: None,
+                layout: Layout::Normal,
+                faces: alloc::vec![face],
+                meta: tcg_ir::Meta::default(),
+            });
+            info.push(CardInfo {
+                unsupported: None,
+                base,
+                spell: None,
+                triggers: Vec::new(),
+                shields: Vec::new(),
+                activated: Vec::new(),
+                enters_tapped: EntersTapped::No,
+                token: true,
+            });
+        }
         Ok(CardDb { set, hash, info })
     }
 
@@ -255,6 +399,10 @@ impl CardDb {
     pub fn unsupported(&self, c: CardId) -> Option<&Unsupported> {
         self.info.get(c.0 as usize).and_then(|i| i.unsupported.as_ref())
     }
+    /// Is this a derived token definition rather than a card?
+    pub fn is_token(&self, c: CardId) -> bool {
+        self.info.get(c.0 as usize).is_some_and(|i| i.token)
+    }
     pub(crate) fn info(&self, c: CardId) -> &CardInfo {
         &self.info[c.0 as usize]
     }
@@ -264,15 +412,24 @@ fn unsup<T>(feature: impl Into<String>, rule: &'static str) -> Result<T, Unsuppo
     Err(Unsupported { feature: feature.into(), rule })
 }
 
-fn lower(set: &CardSet, id: CardId) -> Result<CardInfo, String> {
+fn lower(set: &CardSet, id: CardId, reg: &mut TokenReg) -> Result<CardInfo, String> {
     let card = &set.cards[id.0 as usize];
     let face = card.faces.first().ok_or_else(|| String::from("card has no faces"))?;
     let base = base_chars(face);
-    let (unsupported, l) = match check(card) {
+    let (unsupported, l) = match check(card, reg) {
         Ok(l) => (None, l),
         Err(u) => (Some(u), Lowered::default()),
     };
-    Ok(CardInfo { unsupported, base, spell: l.spell, triggers: l.triggers, shields: l.shields })
+    Ok(CardInfo {
+        unsupported,
+        base,
+        spell: l.spell,
+        triggers: l.triggers,
+        shields: l.shields,
+        activated: l.activated,
+        enters_tapped: l.enters_tapped,
+        token: false,
+    })
 }
 
 #[allow(clippy::field_reassign_with_default)]
@@ -317,7 +474,20 @@ fn base_chars(face: &tcg_ir::FaceDef) -> Chars {
     c
 }
 
-fn lower_effect(e: &tcg_ir::Effect) -> Result<SpellProg, Unsupported> {
+fn push_activated(
+    v: &mut Vec<ActivatedProg>,
+    cost: CostProg,
+    mana: Option<ManaOut>,
+    prog: SpellProg,
+) -> Result<(), Unsupported> {
+    if v.len() >= 0x3fff {
+        return unsup("too many activated abilities", "602");
+    }
+    v.push(ActivatedProg { cost, mana, prog });
+    Ok(())
+}
+
+fn lower_effect(e: &tcg_ir::Effect, reg: &mut TokenReg) -> Result<SpellProg, Unsupported> {
     if e.modes.is_some() {
         return unsup("modal spells", "700.2");
     }
@@ -326,23 +496,18 @@ fn lower_effect(e: &tcg_ir::Effect) -> Result<SpellProg, Unsupported> {
     }
     let mut ops = Vec::new();
     for s in &e.body {
-        lower_stmt(s, &e.targets, false, &mut ops)?;
+        lower_stmt_in(s, &e.targets, false, None, reg, &mut ops)?;
     }
     Ok(SpellProg { targets: e.targets.iter().map(|t| t.selector.clone()).collect(), ops })
 }
 
 /// Capability gate (§10.6). Returns the lowered programs if the card is supported.
-fn check(card: &tcg_ir::CardDef) -> Result<Lowered, Unsupported> {
+fn check(card: &tcg_ir::CardDef, reg: &mut TokenReg) -> Result<Lowered, Unsupported> {
     if card.layout != Layout::Normal || card.faces.len() != 1 {
         return unsup("multi-face layouts", "709-712");
     }
     let f = &card.faces[0];
-    for (t, rule) in [
-        (CardType::Artifact, "301"),
-        (CardType::Planeswalker, "306"),
-        (CardType::Battle, "310"),
-        (CardType::Kindred, "308"),
-    ] {
+    for (t, rule) in [(CardType::Planeswalker, "306"), (CardType::Battle, "310"), (CardType::Kindred, "308")] {
         if f.types.has(t) {
             return unsup(format!("card type {t:?}"), rule);
         }
@@ -352,6 +517,11 @@ fn check(card: &tcg_ir::CardDef) -> Result<Lowered, Unsupported> {
     }
     if f.subtypes.iter().any(|s| matches!(s, tcg_ir::Subtype::Other(n) if n == "aura")) {
         return unsup("Auras", "303.4");
+    }
+    for (sub, rule) in [("equipment", "301.5"), ("fortification", "301.6"), ("vehicle", "301.7")] {
+        if f.subtypes.iter().any(|s| matches!(s, tcg_ir::Subtype::Other(n) if n == sub)) {
+            return unsup(format!("{sub} artifacts"), rule);
+        }
     }
     for (s, rule) in [(Supertype::Legendary, "704.5j"), (Supertype::Snow, "205.4g"), (Supertype::World, "704.5k")] {
         if f.supertypes.has_super(s) {
@@ -397,10 +567,47 @@ fn check(card: &tcg_ir::CardDef) -> Result<Lowered, Unsupported> {
                 if out.spell.is_some() {
                     return unsup("multiple spell abilities", "113.3a");
                 }
-                out.spell = Some(lower_effect(e)?);
+                out.spell = Some(lower_effect(e, reg)?);
             }
-            AbilityDef::Activated { mana: true, .. } => return unsup("non-intrinsic mana abilities", "605"),
-            AbilityDef::Activated { .. } => return unsup("activated abilities", "602"),
+            AbilityDef::Activated { cost, effect, timing, mana } => {
+                if is_spell_card {
+                    return unsup("activated abilities on instants and sorceries", "602.1");
+                }
+                if *timing != tcg_ir::Timing::Instant {
+                    return unsup("activation timing restrictions", "602.5d");
+                }
+                let costp = CostProg {
+                    mana: cost.mana.unwrap_or_default(),
+                    tap: cost.tap,
+                    sacrifice_self: cost.sacrifice_self,
+                };
+                if *mana {
+                    // 605.1a mana abilities: exactly one "add" action, paid by {T} only.
+                    if cost.mana.is_some() || cost.sacrifice_self || !cost.tap {
+                        return unsup("mana abilities with costs other than {T}", "605");
+                    }
+                    let m = match effect.body.as_slice() {
+                        [Stmt::Act(Action::AddMana { mana })] if mana.generic == 0 => ManaOut::Fixed(*mana),
+                        [Stmt::Act(Action::AddManaOneOf { choices })] if !choices.is_empty() => {
+                            ManaOut::OneOf(choices.iter().fold(0, |m, c| m | 1 << *c as u8))
+                        }
+                        _ => return unsup("mana abilities with other effects", "605"),
+                    };
+                    push_activated(
+                        &mut out.activated,
+                        costp,
+                        Some(m),
+                        SpellProg { targets: Vec::new(), ops: Vec::new() },
+                    )?;
+                } else {
+                    let prog = lower_effect(effect, reg)?;
+                    push_activated(&mut out.activated, costp, None, prog)?;
+                }
+            }
+            AbilityDef::Static(tcg_ir::StaticSpec::EntersTapped) => out.enters_tapped = EntersTapped::Yes,
+            AbilityDef::Static(tcg_ir::StaticSpec::EntersTappedUnless(sel)) => {
+                out.enters_tapped = EntersTapped::UnlessYouControl(sel.clone())
+            }
             AbilityDef::Triggered { trigger, condition, effect } => {
                 if is_spell_card {
                     return unsup("triggered abilities on instants and sorceries", "603.6");
@@ -419,7 +626,7 @@ fn check(card: &tcg_ir::CardDef) -> Result<Lowered, Unsupported> {
                 if out.triggers.len() >= u16::MAX as usize {
                     return unsup("too many triggered abilities", "603");
                 }
-                out.triggers.push(TriggerProg { when, prog: lower_effect(effect)? });
+                out.triggers.push(TriggerProg { when, prog: lower_effect(effect, reg)? });
             }
             AbilityDef::Static(tcg_ir::StaticSpec::Continuous { .. }) => {
                 return unsup("continuous effects", "611, 613");
@@ -506,6 +713,8 @@ fn operand(
     match r {
         Ref::It if in_each => Ok((Operand::It, each_sel.cloned().unwrap_or(Selector::Permanent))),
         Ref::It => unsup("`it` outside a for-each", "608.2c"),
+        // `this`: the permanent the ability comes from (or the spell itself).
+        Ref::This => Ok((Operand::This, Selector::Permanent)),
         _ => {
             let i = slot(r, targets)?;
             Ok((Operand::Target(i), targets[i as usize].selector.clone()))
@@ -517,15 +726,12 @@ fn granted_keyword_supported(k: &Keyword) -> bool {
     !matches!(k, Keyword::Ward(_) | Keyword::Prowess | Keyword::Landwalk(tcg_ir::Subtype::Other(_)))
 }
 
-fn lower_stmt(s: &Stmt, targets: &[tcg_ir::TargetSpec], in_each: bool, out: &mut Vec<Op>) -> Result<(), Unsupported> {
-    lower_stmt_in(s, targets, in_each, None, out)
-}
-
 fn lower_stmt_in(
     s: &Stmt,
     targets: &[tcg_ir::TargetSpec],
     in_each: bool,
     each_sel: Option<&Selector>,
+    reg: &mut TokenReg,
     out: &mut Vec<Op>,
 ) -> Result<(), Unsupported> {
     let a = match s {
@@ -540,7 +746,7 @@ fn lower_stmt_in(
             }
             let mut inner = Vec::new();
             for st in body {
-                lower_stmt_in(st, targets, true, Some(over), &mut inner)?;
+                lower_stmt_in(st, targets, true, Some(over), reg, &mut inner)?;
             }
             out.push(Op::Each { over: over.clone(), body: inner });
             return Ok(());
@@ -573,7 +779,6 @@ fn lower_stmt_in(
         Action::Draw { who: w, n } => Op::Draw { who: who(w, targets)?, n: konst(n)? },
         Action::GainLife { who: w, n } => Op::GainLife { who: who(w, targets)?, n: konst(n)? },
         Action::LoseLife { who: w, n } => Op::LoseLife { who: who(w, targets)?, n: konst(n)? },
-        Action::AddMana { .. } => return unsup("mana-producing spells", "106.3"),
         Action::PumpUntilEndOfTurn { what, power, toughness } => {
             let (o, s) = obj(what)?;
             if !implies(&s, &Selector::Permanent) {
@@ -591,6 +796,34 @@ fn lower_stmt_in(
             }
             Op::Grant { what: o, keyword: keyword.clone() }
         }
+        Action::Tap { what } => Op::Tap { what: obj(what)?.0 },
+        Action::Untap { what } => Op::Untap { what: obj(what)?.0 },
+        Action::ReturnToHand { what } => {
+            let (o, s) = obj(what)?;
+            if !implies(&s, &Selector::Permanent) {
+                return unsup("returning non-permanents to hand", "400.7");
+            }
+            Op::Bounce { what: o }
+        }
+        Action::Exile { what } => {
+            let (o, s) = obj(what)?;
+            if !implies(&s, &Selector::Permanent) {
+                return unsup("exiling non-permanents", "701.13");
+            }
+            Op::Exile { what: o }
+        }
+        Action::Mill { who: w, n } => Op::Mill { who: who(w, targets)?, n: konst(n)? },
+        Action::CreateTokens { n, token } => {
+            for k in &token.keywords {
+                if !granted_keyword_supported(k) {
+                    return unsup(format!("token with {k:?}"), "702");
+                }
+            }
+            Op::CreateTokens { n: konst(n)?, def: reg.id(token) }
+        }
+        Action::Regenerate { what } => Op::Regenerate { what: obj(what)?.0 },
+        Action::CantBeRegenerated { what } => Op::NoRegen { what: obj(what)?.0 },
+        Action::AddMana { .. } | Action::AddManaOneOf { .. } => return unsup("mana-producing spells", "106.3"),
         Action::Native(_) => return unsup("native effects", "n/a (§10.7)"),
         _ => return unsup("unknown action", "n/a"),
     });

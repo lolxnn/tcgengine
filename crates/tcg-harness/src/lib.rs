@@ -125,6 +125,15 @@ pub fn probe_cards() -> Vec<CardDef> {
 
 /// Every real card under `cards/oracle/` plus the MVP and probe sources, compiled by the DSL.
 pub fn oracle_db() -> Arc<CardDb> {
+    oracle_db_with(Vec::new())
+}
+
+/// `oracle_db` plus the lab test creatures.
+pub fn oracle_lab_db() -> Arc<CardDb> {
+    oracle_db_with(lab_cards())
+}
+
+fn oracle_db_with(extra: Vec<CardDef>) -> Arc<CardDb> {
     let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../cards");
     let mut files: Vec<String> = std::fs::read_dir(format!("{root}/oracle"))
         .expect("cards/oracle exists")
@@ -137,7 +146,8 @@ pub fn oracle_db() -> Arc<CardDb> {
     let srcs: Vec<(String, String)> =
         files.iter().map(|f| (f.clone(), std::fs::read_to_string(f).expect("readable"))).collect();
     let refs: Vec<(&str, &str)> = srcs.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
-    let set = tcg_dsl::compile_with_prelude(&refs).unwrap_or_else(|e| panic!("{}", e[0]));
+    let mut set = tcg_dsl::compile_with_prelude(&refs).unwrap_or_else(|e| panic!("{}", e[0]));
+    set.cards.extend(extra);
     Arc::new(CardDb::from_ir(set, &capabilities()).expect("all card sources are supported"))
 }
 
@@ -490,6 +500,38 @@ impl Driver {
                 _ => return true,
             }
         }
+    }
+
+    /// Activate the first activatable ability of a permanent named `name` controlled by the
+    /// deciding player, choosing targets with `target` and paying automatically.
+    pub fn activate(&mut self, name: &str, target: impl Fn(&TargetRef) -> bool) -> bool {
+        let who = self.pending().player.0;
+        let Some(src) = self.find(name, who) else { return false };
+        let Some(r) =
+            self.legal().into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == src))
+        else {
+            return false;
+        };
+        self.respond(r);
+        loop {
+            let p = self.pending();
+            match p.kind {
+                DecisionKind::ChooseTarget { .. } => {
+                    let t = self.legal().into_iter().find(|r| matches!(r, Response::Target(t) if target(t)));
+                    self.respond(t.expect("a matching target"));
+                }
+                DecisionKind::PayCost { .. } => self.pay_step(),
+                _ => return true,
+            }
+        }
+    }
+
+    /// Pass priority until the stack is empty again.
+    pub fn resolve_stack(&mut self) {
+        self.respond(Response::Pass);
+        self.advance_until(|d| {
+            d.g.view(tcg_engine::Audience::Omniscient).stack.is_empty() && d.pending().kind == DecisionKind::Priority
+        });
     }
 
     /// One step of an optimal payment (tcg-assist).

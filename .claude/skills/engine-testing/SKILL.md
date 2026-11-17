@@ -32,9 +32,12 @@ refs, SBA candidates) after every kernel step. `Game::check_invariants()` runs t
 
 ## Real-card gate (per-card tests don't scale)
 
-`crates/tcg-harness/tests/m12.rs` builds two-color decks from every converted M12 card, plays
-random games with invariants checked after every response, verifies replays, and **fails if any
-converted card was never played**. Add an equivalent file for each new set.
+`crates/tcg-harness/tests/m12.rs` builds two-color decks (rotated per seed, with colorless cards
+and nonbasic lands) from every converted M12 card, plays random games with invariants checked
+after every response, verifies replays, and **fails if any converted card was never played, any
+activated ability never activated, or any triggered ability never triggered**. Add an equivalent
+file for each new set. When it reports a never-played card, check the deck builder first:
+colorless cards, lands and deck-slot limits caused every miss so far.
 
 ## When the golden hash fails
 

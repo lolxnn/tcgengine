@@ -180,6 +180,18 @@ pub enum Keyword {
     Protection(ProtectionFrom),
 }
 
+/// What a token is created as (111.3, 111.4).
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub struct TokenDef {
+    pub name: Name,
+    pub colors: ColorSet,
+    pub types: TypeBits,
+    pub subtypes: Vec<Subtype>,
+    pub power: i32,
+    pub toughness: i32,
+    pub keywords: Vec<Keyword>,
+}
+
 /// Qualities protection can be from.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ProtectionFrom { Color(Color), Creatures }
@@ -245,6 +257,10 @@ pub enum Selector {
     Color(Color),
     /// An object with this keyword ability ("creature with flying").
     Keyword(Keyword),
+    /// A tapped permanent (701.26).
+    Tapped,
+    /// An object with this subtype (e.g. a land with the basic land type Swamp, 205.3i).
+    Subtype(Subtype),
     Not(Box<Selector>),
     And(Vec<Selector>),
     Or(Vec<Selector>),
@@ -266,6 +282,23 @@ pub enum Action {
     PumpUntilEndOfTurn { what: Ref, power: i32, toughness: i32 },
     /// "gains KEYWORD until end of turn" (611.2, layer 6).
     GrantUntilEndOfTurn { what: Ref, keyword: Keyword },
+    /// "Add one mana of any of these types" (a single choice on resolution).
+    AddManaOneOf { choices: Vec<ManaType> },
+    /// 701.26
+    Tap { what: Ref },
+    Untap { what: Ref },
+    /// "Return … to its owner's hand"
+    ReturnToHand { what: Ref },
+    /// 701.13
+    Exile { what: Ref },
+    /// 701.17: the player mills `n` cards.
+    Mill { who: PlayerRef, n: Quantity },
+    /// 701.7 / 111: create `n` tokens under your control.
+    CreateTokens { n: Quantity, token: TokenDef },
+    /// 701.19a: regeneration shield until end of turn.
+    Regenerate { what: Ref },
+    /// "… can't be regenerated this turn" (701.19c).
+    CantBeRegenerated { what: Ref },
     Native(u32),
 }
 
@@ -299,7 +332,12 @@ pub struct Effect {
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
-pub struct Cost { pub mana: Option<ManaCost>, pub tap: bool }
+pub struct Cost {
+    pub mana: Option<ManaCost>,
+    pub tap: bool,
+    /// "Sacrifice this …" as part of the cost (701.21).
+    pub sacrifice_self: bool,
+}
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Timing { Instant, Sorcery }
@@ -333,6 +371,10 @@ pub enum StaticSpec {
     Replacement { event: EventKind, to: Selector, replacement: Replacement, info: EffectInfo },
     RuleMod(u32),
     Restriction(Restriction),
+    /// "This permanent enters tapped" (614.1c).
+    EntersTapped,
+    /// "This permanent enters tapped unless you control a SELECTOR" (614.1c, 614.1d).
+    EntersTappedUnless(Selector),
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
@@ -574,6 +616,11 @@ impl Canon for Selector {
                 s.u8(11);
                 k.canon(s)
             }
+            Selector::Tapped => s.u8(12),
+            Selector::Subtype(t) => {
+                s.u8(13);
+                t.canon(s)
+            }
         }
     }
 }
@@ -628,6 +675,47 @@ impl Canon for Action {
                 s.u8(9);
                 what.canon(s);
                 keyword.canon(s)
+            }
+            Action::AddManaOneOf { choices } => {
+                s.u8(10);
+                s.len(choices.len());
+                for c in choices {
+                    s.u8(*c as u8);
+                }
+            }
+            Action::Tap { what } => {
+                s.u8(11);
+                what.canon(s)
+            }
+            Action::Untap { what } => {
+                s.u8(12);
+                what.canon(s)
+            }
+            Action::ReturnToHand { what } => {
+                s.u8(13);
+                what.canon(s)
+            }
+            Action::Exile { what } => {
+                s.u8(14);
+                what.canon(s)
+            }
+            Action::Mill { who, n } => {
+                s.u8(15);
+                who.canon(s);
+                n.canon(s)
+            }
+            Action::CreateTokens { n, token } => {
+                s.u8(16);
+                n.canon(s);
+                token.canon(s)
+            }
+            Action::Regenerate { what } => {
+                s.u8(17);
+                what.canon(s)
+            }
+            Action::CantBeRegenerated { what } => {
+                s.u8(18);
+                what.canon(s)
             }
             Action::Native(id) => {
                 s.u8(8);
@@ -699,7 +787,8 @@ impl Canon for Effect {
 impl Canon for Cost {
     fn canon<S: Sink>(&self, s: &mut S) {
         self.mana.canon(s);
-        s.bool(self.tap)
+        s.bool(self.tap);
+        s.bool(self.sacrifice_self)
     }
 }
 impl Canon for TriggerSpec {
@@ -759,6 +848,11 @@ impl Canon for StaticSpec {
             StaticSpec::Restriction(r) => {
                 s.u8(3);
                 s.u8(*r as u8)
+            }
+            StaticSpec::EntersTapped => s.u8(4),
+            StaticSpec::EntersTappedUnless(sel) => {
+                s.u8(5);
+                sel.canon(s)
             }
         }
     }
@@ -855,4 +949,16 @@ pub fn is_oracle_id(s: &str) -> bool {
             8 | 13 | 18 | 23 => c == b'-',
             _ => c.is_ascii_digit() || (b'a'..=b'f').contains(&c),
         })
+}
+
+impl Canon for TokenDef {
+    fn canon<S: Sink>(&self, s: &mut S) {
+        s.str(&self.name);
+        self.colors.canon(s);
+        self.types.canon(s);
+        self.subtypes.canon(s);
+        s.i32(self.power);
+        s.i32(self.toughness);
+        self.keywords.canon(s)
+    }
 }

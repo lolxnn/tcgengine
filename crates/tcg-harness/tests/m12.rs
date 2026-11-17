@@ -22,7 +22,9 @@ fn m12_pool(db: &CardDb) -> Vec<(String, u8, bool)> {
     out
 }
 
-fn deck_for(pool: &[(String, u8, bool)], colors: [Color; 2]) -> Vec<(String, u32)> {
+/// A 40-card two-color deck: nonbasic lands plus basics (17 lands), then 23 spells from the cards
+/// whose colors fit (colorless included), rotated by `rot` so every card shows up across seeds.
+fn deck_for(pool: &[(String, u8, bool)], colors: [Color; 2], rot: usize) -> Vec<(String, u32)> {
     let mask = (1u8 << colors[0] as u8) | (1u8 << colors[1] as u8);
     let basic = |c: Color| match c {
         Color::White => "Plains",
@@ -31,20 +33,23 @@ fn deck_for(pool: &[(String, u8, bool)], colors: [Color; 2]) -> Vec<(String, u32
         Color::Red => "Mountain",
         Color::Green => "Forest",
     };
-    let spells: Vec<&String> =
-        pool.iter().filter(|(_, c, land)| !land && *c != 0 && c & !mask == 0).map(|(n, ..)| n).collect();
-    let mut deck = vec![(basic(colors[0]).to_string(), 9), (basic(colors[1]).to_string(), 8)];
-    let mut n = 0;
-    while n < 23 {
-        for s in &spells {
-            if n == 23 {
-                break;
-            }
-            match deck.iter_mut().find(|x| &x.0 == *s) {
-                Some(x) => x.1 += 1,
-                None => deck.push(((*s).clone(), 1)),
-            }
-            n += 1;
+    let basics = ["Plains", "Island", "Swamp", "Mountain", "Forest"];
+    let nonbasic: Vec<&String> =
+        pool.iter().filter(|(n, _, land)| *land && !basics.contains(&n.as_str())).map(|(n, ..)| n).collect();
+    let mut deck: Vec<(String, u32)> = Vec::new();
+    let mut lands = 0;
+    for n in nonbasic.iter().cycle().skip(rot % nonbasic.len().max(1)).take(nonbasic.len().min(3)) {
+        deck.push(((*n).clone(), 2));
+        lands += 2;
+    }
+    let rest = 17 - lands;
+    deck.push((basic(colors[0]).to_string(), rest - rest / 2));
+    deck.push((basic(colors[1]).to_string(), rest / 2));
+    let spells: Vec<&String> = pool.iter().filter(|(_, c, land)| !land && c & !mask == 0).map(|(n, ..)| n).collect();
+    for s in spells.iter().cycle().skip((rot * 7) % spells.len().max(1)).take(if spells.is_empty() { 0 } else { 23 }) {
+        match deck.iter_mut().find(|x| &x.0 == *s) {
+            Some(x) => x.1 += 1,
+            None => deck.push(((*s).clone(), 1)),
         }
     }
     deck
@@ -69,12 +74,15 @@ fn m12_random_games_hold_invariants_and_cover_every_card() {
         [Green, Blue],
     ];
     let mut played: BTreeSet<String> = BTreeSet::new();
+    // Abilities that actually happened: activations (incl. mana abilities) and triggers.
+    let mut activated: BTreeSet<String> = BTreeSet::new();
+    let mut triggered: BTreeSet<String> = BTreeSet::new();
     for (i, pair) in pairs.iter().enumerate() {
-        let a = deck_for(&pool, *pair);
-        let b = deck_for(&pool, pairs[(i + 3) % pairs.len()]);
-        let a: Vec<(&str, u32)> = a.iter().map(|(n, c)| (n.as_str(), *c)).collect();
-        let b: Vec<(&str, u32)> = b.iter().map(|(n, c)| (n.as_str(), *c)).collect();
-        for seed in 0..8 {
+        for seed in 0..8u64 {
+            let a = deck_for(&pool, *pair, seed as usize);
+            let b = deck_for(&pool, pairs[(i + 3) % pairs.len()], seed as usize + 3);
+            let a: Vec<(&str, u32)> = a.iter().map(|(n, c)| (n.as_str(), *c)).collect();
+            let b: Vec<(&str, u32)> = b.iter().map(|(n, c)| (n.as_str(), *c)).collect();
             let s = setup(&db, &a, &b, seed * 31 + i as u64);
             let g = play_random(db.clone(), s, seed, 40_000, |g| {
                 g.check_invariants().unwrap_or_else(|e| panic!("pair {pair:?} seed {seed}: {e}"));
@@ -87,10 +95,37 @@ fn m12_random_games_hold_invariants_and_cover_every_card() {
                     played.insert(g.db().name(k.card).to_string());
                 }
             }
+            for (_, e) in g.events(Default::default(), Audience::Omniscient) {
+                match e {
+                    tcg_engine::Event::AbilityActivated { card, .. } | tcg_engine::Event::ManaAdded { card, .. } => {
+                        activated.insert(g.db().name(card).to_string());
+                    }
+                    tcg_engine::Event::AbilityTriggered { card, .. } => {
+                        triggered.insert(g.db().name(card).to_string());
+                    }
+                    _ => {}
+                }
+            }
             let r = g.replay();
             assert_eq!(tcg_engine::Game::from_replay(db.clone(), &r).unwrap().state_hash(), g.state_hash());
         }
     }
     let missing: Vec<&String> = pool.iter().map(|(n, ..)| n).filter(|n| !played.contains(*n)).collect();
     assert!(missing.is_empty(), "never played: {missing:?}");
+    let has = |name: &str, f: fn(&tcg_ir::AbilityDef) -> bool| {
+        let id = db.find(name).unwrap();
+        db.set().cards[id.0 as usize].faces[0].abilities.iter().any(f)
+    };
+    let never_activated: Vec<&String> = pool
+        .iter()
+        .map(|(n, ..)| n)
+        .filter(|n| has(n, |a| matches!(a, tcg_ir::AbilityDef::Activated { .. })) && !activated.contains(*n))
+        .collect();
+    assert!(never_activated.is_empty(), "abilities never activated: {never_activated:?}");
+    let never_triggered: Vec<&String> = pool
+        .iter()
+        .map(|(n, ..)| n)
+        .filter(|n| has(n, |a| matches!(a, tcg_ir::AbilityDef::Triggered { .. })) && !triggered.contains(*n))
+        .collect();
+    assert!(never_triggered.is_empty(), "abilities never triggered: {never_triggered:?}");
 }

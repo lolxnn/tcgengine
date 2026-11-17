@@ -51,9 +51,11 @@ and `{T}` (activation costs only).
 | `(spell PART...)` | The spell ability of an instant or sorcery. |
 | `(triggered (when enters) PART...)` | "When this enters, …" (603.6a) |
 | `(triggered (when dies) PART...)` | "When this dies, …" (700.4, looks back in time 603.10a) |
-| `(activated COST PART...)` | "COST: effect". COST is mana symbols, possibly with `{T}`. If the ability has no target and only adds mana, it's a mana ability (605.1a). |
+| `(activated COST PART...)` | "COST: effect". COST is mana symbols, possibly with `{T}` (e.g. `{2}{G}`, `{U}{T}`, `{T}`), or `(cost PART...)` where a part is mana symbols or `sacrifice-this` ("Sacrifice this creature: …" → `(cost sacrifice-this)`). If the ability has no target and only adds mana, it's a mana ability (605.1a). |
 | `(static (gets SELECTOR P T))` | "SELECTOR get +P/+T" (layer 7c; negative numbers allowed) |
 | `(static (prevent-damage N RECIPIENTS))` | "Prevent N of each damage event dealt to RECIPIENTS" |
+| `(static enters-tapped)` | "This permanent enters tapped." |
+| `(static (enters-tapped-unless SELECTOR))` | "… enters tapped unless you control a X or a Y" → `(enters-tapped-unless (you-control (or swamp mountain)))` |
 | `(static cant-block)` | "This creature can't block." |
 | `(static cant-be-blocked)` | "This creature can't be blocked." |
 | `(static can-block-only-flying)` | "This creature can block only creatures with flying." |
@@ -71,7 +73,15 @@ A creature with "can't block and can't be blocked" gets both statics.
 | `(draw N [P])` | "P draws N" (default: you). P is `you` or a player target. |
 | `(gain-life N [P])` | "P gains N life" |
 | `(lose-life N [P])` | "P loses N life" |
-| `(add MANA)` | "Add MANA" |
+| `(add MANA)` | "Add MANA" (e.g. `(add {G})`) |
+| `(add-one-of MANA)` | "Add {B} or {R}" → `(add-one-of {B}{R})`; "one mana of any color" → `(add-one-of {W}{U}{B}{R}{G})` |
+| `(tap T)` / `(untap T)` | "Tap/Untap T" |
+| `(bounce T)` | "Return T to its owner's hand" (T limited to permanents) |
+| `(exile T)` | "Exile T" (T limited to permanents) |
+| `(mill N [P])` | "P mills N cards" (default: you) |
+| `(create-tokens N (token "NAME" (colors C...) (types T...) (subtypes S...) (pt P T) [(keywords K...)]))` | "Create N P/T COLOR SUBTYPE creature token(s) [with K]". NAME follows 111.4: if the Oracle text doesn't name the token, it's the subtypes + "Token", e.g. `"Saproling Token"`. |
+| `(regenerate T)` | "Regenerate T" (a shield until end of turn, 701.19a) |
+| `(cant-be-regenerated T)` | "T can't be regenerated this turn" |
 | `(pump-until-eot T P T)` | "T gets +P/+T until end of turn" (negative numbers for -P/-T) |
 | `(grant-until-eot T KEYWORD)` | "T gains KEYWORD until end of turn" |
 | `(for-each SELECTOR ACTION...)` | "each/all SELECTOR …": the actions run once per matching permanent, with `it` naming the current one. The set is fixed when the effect starts (611.2c). Not nestable. SELECTOR must be limited to permanents. |
@@ -80,12 +90,17 @@ A creature with "can't block and can't be blocked" gets both statics.
 target: `(pump-until-eot t 2 2) (grant-until-eot t flying)`. "Creatures you control get +3/+3 and
 gain trample until end of turn" is `(for-each (you-control creature-permanent) (pump-until-eot it 3 3)
 (grant-until-eot it trample))`. "Destroy all creatures" is `(for-each creature-permanent (destroy it))`.
-`deal`, `destroy`, `pump-until-eot` and `grant-until-eot` accept `it` inside a `for-each`.
+`deal`, `destroy`, `pump-until-eot`, `grant-until-eot`, `tap`, `untap`, `bounce`, `exile`,
+`regenerate` accept `it` inside a `for-each`, and `this` (the permanent the ability belongs to:
+"This creature gets +1/+1 until end of turn" → `(pump-until-eot this 1 1)`; "Regenerate this
+creature" → `(regenerate this)`). "This creature deals 1 damage to …" in an activated ability →
+`(deal 1 t)`: the source is automatically the permanent.
 
 ## Selectors
 
-Built-in: `anything player permanent spell you`, every card type (`creature`, `land`, …), the
-colors `white blue black red green`.
+Built-in: `anything player permanent spell you tapped`, every card type (`creature`, `land`, …),
+the colors `white blue black red green`, the basic land types `plains island swamp mountain forest`
+("target tapped creature" = `(and creature-permanent tapped)`).
 Combinators: `(and S...)`, `(or S...)`, `(not S)`, `(you-control S)`, `(has KEYWORD)`
 ("creature with flying" = `(and creature-permanent (has flying))`).
 Prelude (`cards/prelude.card`): `any` (115.4: creature, player, planeswalker or battle),
