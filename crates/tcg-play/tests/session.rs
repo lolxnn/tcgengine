@@ -78,3 +78,41 @@ fn auto_pay_pays_colors() {
         assert!(casts > 0, "seed {seed}: nothing was cast");
     }
 }
+
+/// Auto-pass never skips a turn: every turn stops for the active player in their first main
+/// phase, even when they have nothing to play.
+#[test]
+fn auto_pass_shows_every_turn() {
+    let mut s = Session::new(pool());
+    let (d0, d1) = (deck(&mut s, 5), deck(&mut s, 6));
+    s.command(&format!("new 3\n{d0}\n---\n{d1}"));
+    let num = |st: &str, key: &str| -> u32 {
+        st.split(key).nth(1).and_then(|r| r.split([',', '}']).next()).and_then(|x| x.parse().ok()).unwrap_or(0)
+    };
+    let mut seen = std::collections::BTreeSet::new();
+    let mut st = s.command("auto 1 1");
+    for _ in 0..1500 {
+        if st.contains("\"pending\":null") {
+            break;
+        }
+        let (turn, active) = (num(&st, "\"turn\":"), num(&st, "\"active\":"));
+        if st.contains("\"step\":\"PrecombatMain\"") && num(&st, "\"pending\":{\"decider\":") == active {
+            seen.insert(turn);
+        }
+        // Only pass or confirm: the emptiest possible turns.
+        let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
+        let pick = opts
+            .iter()
+            .find(|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\""))
+            .or(opts.first())
+            .map(|o| o.split(',').next().unwrap().to_string())
+            .unwrap();
+        s.command(&format!("respond {pick} -"));
+        st = s.command("auto 1 1");
+    }
+    let last = num(&st, "\"turn\":");
+    assert!(last > 5, "the game went on");
+    for t in 1..last {
+        assert!(seen.contains(&t), "turn {t} was skipped by auto-pass");
+    }
+}

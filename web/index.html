@@ -356,8 +356,9 @@ function renderDecision() {
   const loose = opts.filter(o => !onBoard(o) && o !== primary);
   const boardActs = opts.filter(o => onBoard(o) && o.cat !== 'mana');
   const forWhom = p.for !== p.decider ? ` (for Player ${p.for + 1})` : '';
+  const idle = p.type === 'priority' && opts.every(o => o.cat === 'pass' || o.cat === 'mana');
   d.innerHTML = `
-    <div class="banner p${p.decider}">Player ${p.decider + 1}${forWhom}: ${esc(p.kind)}<small>${s.paying && $('autopay').checked && (p.type === 'mana' || p.type === 'pay') ? 'Auto-pay can\'t pay this cost with the mana available: Cancel, or tap other sources.' : p.type === 'choose' && !boardActs.length ? 'Choose below.' : HINT[p.type] || ''}</small></div>
+    <div class="banner p${p.decider}">Player ${p.decider + 1}${forWhom}: ${esc(p.kind)}<small>${idle ? (s.active === p.decider ? 'Nothing you can play right now. Pass to continue the turn.' : 'Nothing you can do right now. Pass.') : s.paying && $('autopay').checked && (p.type === 'mana' || p.type === 'pay') ? 'Auto-pay can\'t pay this cost with the mana available: Cancel, or tap other sources.' : p.type === 'choose' && !boardActs.length ? 'Choose below.' : HINT[p.type] || ''}</small></div>
     ${loose.length ? `<div class="choices">${loose.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div>` : ''}
     ${primary ? `<button id="primary" onclick="respond(${primary.i})" title="Space">${esc(PRIMARY[p.type] || primary.label)} <span class="hint">␣</span></button>` : ''}
     ${boardActs.length && p.type === 'priority' ? `<div class="hint">${boardActs.length} action(s) available on glowing cards.</div>` : ''}

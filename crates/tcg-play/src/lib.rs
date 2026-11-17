@@ -294,7 +294,11 @@ impl Session {
             if pass {
                 let g = self.game()?;
                 let Some(p) = g.pending() else { break };
-                if matches!(p.kind, DecisionKind::Priority) {
+                // Every turn gets seen: the active player's priority in their first main phase
+                // with an empty stack is never passed automatically.
+                let own_main =
+                    p.decider == g.active_player() && g.step() == Some(Step::PrecombatMain) && g.stack_len() == 0;
+                if matches!(p.kind, DecisionKind::Priority) && !own_main {
                     let mut legal = Vec::new();
                     g.legal(&mut legal);
                     if legal.iter().all(|r| matches!(r, Response::Pass | Response::ActivateMana { .. })) {
