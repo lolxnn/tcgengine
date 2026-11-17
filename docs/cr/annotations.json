@@ -460,6 +460,18 @@
       "text_hash": "096df965275fd340"
     },
     {
+      "rule": "201.3",
+      "status": "partial",
+      "reasoning": "A chosen card name is a card id of the database; (named V) compares names.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "112745ad88866f7f"
+    },
+    {
       "rule": "202.2",
       "status": "implemented",
       "reasoning": "Colors from the mana cost; color-setting effects in layer 5.",
@@ -933,6 +945,18 @@
         "k2"
       ],
       "text_hash": "93f706154ab1e400"
+    },
+    {
+      "rule": "602.5",
+      "status": "partial",
+      "reasoning": "cant-activate :non-mana on objects in any zone (Pithing Needle, split second).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "0172b7da330c188d"
     },
     {
       "rule": "603.2",
@@ -1492,6 +1516,18 @@
       "text_hash": "68226dc0ff814950"
     },
     {
+      "rule": "614.12a",
+      "status": "implemented",
+      "reasoning": "as-enters programs run before the permanent enters (choices, copy effects); what the object remembers and the effects on it carry to the permanent.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "15f3e8a4fe4d9a09"
+    },
+    {
       "rule": "615.1",
       "status": "partial",
       "reasoning": "Prevention as a replacement action on Damage (all, or up to an amount). Amount shields that decrease (UpdateEffect) later.",
@@ -1552,7 +1588,7 @@
     {
       "rule": "616.1e",
       "status": "implemented",
-      "reasoning": "Any applicable effect may be chosen.",
+      "reasoning": "Any applicable effect may be chosen (Harsh Judgment's redirect vs Circle of Protection's prevention, both orders).",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
@@ -1887,6 +1923,18 @@
         "k3"
       ],
       "text_hash": "304a1346ec682406"
+    },
+    {
+      "rule": "707.9b",
+      "status": "implemented",
+      "reasoning": "copy-of :except mods are part of the copiable values (subtypes, an own hidden ability via grant-own); a copy of the copy gets them too.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "5f7cacd60c13c0ef"
     },
     {
       "rule": "724.1",

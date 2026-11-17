@@ -88,6 +88,12 @@ enum Wait {
         who: PlayerId,
         colors: Vec<u8>,
     },
+    /// `choose-value`: a number in the domain.
+    Value {
+        bind: u16,
+        domain: tcg_ir::ValueDomain,
+        by: PlayerId,
+    },
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -137,6 +143,11 @@ impl ProgFrame {
         }
     }
 
+    /// A rule's program (an as-enters body), with nothing inherited.
+    pub fn rule(prog: Prog, ctx: Ctx, env: Vec<Value>) -> ProgFrame {
+        ProgFrame { prog, ..ProgFrame::new(ProgKey { card: CardId(0), ability: 0 }, ctx, env) }
+    }
+
     pub fn with_inherit(prog: Prog, ctx: Ctx, env: Vec<Value>, inherit: Inherit) -> ProgFrame {
         ProgFrame { prog, inherit: Some(inherit), ..ProgFrame::new(ProgKey { card: CardId(0), ability: 0 }, ctx, env) }
     }
@@ -156,10 +167,12 @@ fn prog_of<'a>(g: &'a Game, p: &'a Prog) -> &'a Program {
 
 /// The program of an ability.
 pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
-    match &g.db.def(key.card).abilities[key.ability as usize] {
+    match g.db.def(key.card).abilities[key.ability as usize].unhidden() {
         Ability::Spell(p) => p,
         Ability::Activated { program, .. } | Ability::Triggered { program, .. } => program,
-        Ability::Static { .. } | Ability::Keyword(_) | Ability::Enchant(_) => unreachable!("not a program"),
+        Ability::Static { .. } | Ability::Keyword(_) | Ability::Enchant(_) | Ability::Hidden(_) => {
+            unreachable!("not a program")
+        }
     }
 }
 
@@ -204,6 +217,7 @@ impl Game {
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).
+            Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
             Expr::X => Value::Int(i64::from(self.state.stack_data(ctx.this).map_or(0, |d| d.x))),
             Expr::Counters(o, k) => {
                 Value::Int(ev(o).objects().first().map_or(0, |&id| i64::from(self.counters_on(id, k))))
@@ -364,6 +378,14 @@ impl Game {
             Pred::Has(k) => c.has(k),
             Pred::Color(i) => c.colors & (1 << i) != 0,
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
+            Pred::ColorIs(v) => match ev(v) {
+                Value::Int(i @ 0..=4) => c.colors & (1 << i) != 0,
+                _ => false,
+            },
+            Pred::Named(v) => match ev(v) {
+                Value::Int(i) if i >= 0 => self.db.get(crate::db::CardId(i as u32)).is_some_and(|d| d.name == c.name),
+                _ => false,
+            },
             Pred::Counters(k, op, n) => cmp(*op, i64::from(self.counters_on(id, k)), ev(n).int()),
             Pred::And(ps) => ps.iter().all(|q| self.matches_in(cv, ctx, env, id, q)),
             Pred::Or(ps) => ps.iter().any(|q| self.matches_in(cv, ctx, env, id, q)),
@@ -558,6 +580,16 @@ impl Game {
                 }
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
+            Stmt::ChooseValue { bind, domain, by } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                f.wait = Some(Wait::Value { bind: bind.0, domain: *domain, by });
+                Some(self.ask_wait(f))
+            }
+            Stmt::Remember(v) => {
+                let value = self.eval(ctx, &env, v);
+                let e = Event::Remember { object: ctx.this, value };
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
+            }
             Stmt::Verb(v) => self.verb(f, v, capture),
         }
     }
@@ -568,6 +600,13 @@ impl Game {
                 let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
                 let kind = DecisionKind::ChooseObject { reason: Reason::Effect, from: left, remaining, can_stop };
                 Next::Ask(Frame::Program(f.clone()), by, kind)
+            }
+            Some(Wait::Value { domain, by, .. }) => {
+                let (reason, max) = match domain {
+                    tcg_ir::ValueDomain::Color => (Reason::ChooseColor, 4),
+                    tcg_ir::ValueDomain::CardName => (Reason::CardName, self.db.len().saturating_sub(1)),
+                };
+                Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseNumber { reason, min: 0, max })
             }
             Some(Wait::Color { who, colors }) => {
                 let max = colors.len() as u32 - 1;
@@ -907,6 +946,10 @@ impl Game {
                 let env = f.env.clone();
                 let by = self.eval(ctx, &env, &by).players().first().copied().unwrap_or(ctx.you);
                 self.start_pay(&mut f, at, capture, by)
+            }
+            (Some(Wait::Value { bind, .. }), Response::Number(n)) => {
+                f.env[bind as usize] = Value::Int(i64::from(n));
+                Next::Keep(Frame::Program(f))
             }
             (Some(Wait::Color { who, colors }), Response::Number(i)) => {
                 let color = colors[i as usize];

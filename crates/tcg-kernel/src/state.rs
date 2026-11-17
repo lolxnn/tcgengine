@@ -205,6 +205,8 @@ pub(crate) struct Core {
     triggered_this_turn: Vec<(ObjectId, u16)>,
     /// 400.7f: (old, new) for zone changes this turn.
     successors: Vec<(ObjectId, ObjectId)>,
+    /// 614.12a: what objects remember (as-enters choices).
+    memory: Vec<(ObjectId, Value)>,
     turn_number: u32,
     active: PlayerId,
     step: Option<Step>,
@@ -258,6 +260,7 @@ impl State {
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
                 successors: Vec::new(),
+                memory: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
                 step: None,
@@ -314,6 +317,9 @@ impl State {
     /// 400.7f: the object `id` became by its most recent zone change, if that object still exists.
     pub fn successor(&self, id: ObjectId) -> Option<ObjectId> {
         self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b).filter(|b| self.object(*b).is_some())
+    }
+    pub fn memory(&self, id: ObjectId) -> Option<&Value> {
+        self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
     }
     pub fn drawn_this_turn(&self, id: ObjectId) -> bool {
         self.core.drawn_this_turn.contains(&id)
@@ -550,6 +556,29 @@ impl State {
                 let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
                 *new = Some(moved);
                 self.core.successors.push((*object, moved));
+                // 614.12a: what was chosen or set up as it entered belongs to the permanent.
+                let old = *object;
+                if *to == Zone::Battlefield {
+                    for m in &mut self.core.memory {
+                        if m.0 == old {
+                            m.0 = moved;
+                        }
+                    }
+                    for e in &mut self.core.effects {
+                        if e.ctx.this == old {
+                            e.ctx.this = moved;
+                            for set in &mut e.sets {
+                                for x in set.iter_mut() {
+                                    if *x == old {
+                                        *x = moved;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    self.core.memory.retain(|(o, _)| *o != old);
+                }
                 let owner = self.core.objects.get(moved.0).map(|o| o.owner).unwrap_or(PlayerId(0));
                 if let Cause::PlayLand = env.cause {
                     self.core.players[owner.0 as usize].lands_played += 1;
@@ -719,6 +748,10 @@ impl State {
             Event::Link { source, object } => self.core.links.push((*source, *object)),
             Event::Attach { object, to } => self.object_mut(*object).attached = Some(*to),
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
+            Event::Remember { object, value } => {
+                self.core.memory.retain(|(o, _)| o != object);
+                self.core.memory.push((*object, value.clone()));
+            }
             // 122.6: counters put on an object entering in the same batch go on what it became.
             Event::PutCounters { object, kind, amount } => {
                 let id =
@@ -1027,6 +1060,11 @@ impl State {
             t.env.canon(s);
         }
         c.drawn_this_turn.canon(s);
+        s.len(c.memory.len());
+        for (o, v) in &c.memory {
+            o.canon(s);
+            v.canon(s);
+        }
         s.len(c.successors.len());
         for (a, b) in &c.successors {
             a.canon(s);

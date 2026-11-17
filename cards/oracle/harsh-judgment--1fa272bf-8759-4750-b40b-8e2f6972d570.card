@@ -1,0 +1,11 @@
+(card "Harsh Judgment"
+  (oracle-id "1fa272bf-8759-4750-b40b-8e2f6972d570")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; As this enchantment enters, choose a color.
+  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember c))))
+  ; If an instant or sorcery spell of the chosen color would deal damage to you, it deals that
+  ; damage to its controller instead.
+  (static
+    (replace (dealt-damage :source (s (and (or instant sorcery) (color-is (chosen)))) :to-player (p you))
+      (modify (to-player (controller-of s))))))

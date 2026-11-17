@@ -84,7 +84,7 @@ impl Game {
                 let Some(c) = p.chars.get(&id) else { continue };
                 for a in &c.abilities {
                     if let crate::chars::AbilityRef::Card { card, index } = a
-                        && matches!(db.def(*card).abilities[*index as usize], Ability::Triggered { .. })
+                        && matches!(db.def(*card).abilities[*index as usize].unhidden(), Ability::Triggered { .. })
                     {
                         out.push(Listener { source: id, card: *card, ability: *index, controller: c.controller });
                     }
@@ -132,7 +132,8 @@ impl Game {
             let look_back = matches!(e, Event::Move { from: Zone::Battlefield, .. });
             let listeners = if look_back { &before.listeners } else { &after };
             for l in listeners {
-                let Ability::Triggered { pattern, opts, program } = &db.def(l.card).abilities[l.ability as usize]
+                let Ability::Triggered { pattern, opts, program } =
+                    db.def(l.card).abilities[l.ability as usize].unhidden()
                 else {
                     continue;
                 };

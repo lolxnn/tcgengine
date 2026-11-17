@@ -211,6 +211,14 @@ impl Game {
                         }
                         _ => 0,
                     };
+                    // 614.1: redirection.
+                    if let Change::DamageToPlayer(e) = c {
+                        let who = self.eval(rule.ctx, &env, e).players().first().copied();
+                        if let (Event::Damage { to, .. }, Some(p)) = (&mut f.queue[0].event, who) {
+                            *to = DamageTarget::Player(p);
+                        }
+                        continue;
+                    }
                     // 122.6, S5: a companion event in the same batch, through this step too.
                     if let (Event::Move { object, .. }, Change::WithCounters(kind, _)) = (&f.queue[0].event, c) {
                         if amount > 0 {
@@ -260,6 +268,13 @@ impl Game {
                     f.queue.remove(0);
                 }
                 None
+            }
+            // 614.12a: the choices are made, then the permanent enters.
+            ReplaceAction::AsEnters(program) => {
+                let mut prog_env = env;
+                prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
+                let pf = ProgFrame::rule(Prog::Rule(program.clone()), rule.ctx, prog_env);
+                Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
             }
             ReplaceAction::Instead(program) => {
                 let p = f.queue.remove(0);

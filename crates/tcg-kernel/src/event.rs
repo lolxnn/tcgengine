@@ -246,6 +246,11 @@ pub enum Event {
         controller: PlayerId,
         env: Vec<Value>,
     },
+    /// 614.12a: `object` remembers a choice (it carries to the permanent it becomes).
+    Remember {
+        object: ObjectId,
+        value: Value,
+    },
     /// 601.2b: the value of X of a spell being cast.
     ChooseX {
         object: ObjectId,

@@ -1,0 +1,9 @@
+(card "Pithing Needle"
+  (oracle-id "a188fe7e-68de-4c7c-806c-bfe8fc7b44bf")
+  (cost {1})
+  (types artifact)
+  ; As this artifact enters, choose a card name.
+  (static (replace (enters h (is this)) (as-enters (choose-card-name n :by you) (remember n))))
+  ; Activated abilities of sources with the chosen name can't be activated unless they're mana
+  ; abilities.
+  (static (affect (objects any (named (chosen))) (cant-activate :non-mana))))

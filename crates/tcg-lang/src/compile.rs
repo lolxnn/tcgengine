@@ -240,6 +240,8 @@ struct Cx<'p> {
     depth: u32,
     /// Inside `affect`: the type `it` has.
     it: Option<Ty>,
+    /// The card's hidden abilities by name, for `grant-own`.
+    hidden: HashMap<String, u16>,
 }
 
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
@@ -326,6 +328,20 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         colors: Vec::new(),
         abilities: Vec::new(),
     };
+    // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
+    let mut hidden: HashMap<String, u16> = HashMap::new();
+    let mut n = 0u16;
+    for f in &items[2..] {
+        match f.head() {
+            Some("spell" | "activated" | "static" | "keyword" | "triggered" | "enchant") => n += 1,
+            Some("hidden") => {
+                let name = f.list().and_then(|l| l.get(1)).and_then(Sx::atom).unwrap_or("");
+                hidden.insert(name.to_string(), n);
+                n += 1;
+            }
+            _ => {}
+        }
+    }
     for f in &items[2..] {
         let fl = list(f, "a card field or ability")?;
         let rest = &fl[1..];
@@ -367,7 +383,14 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             }
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
             "activated" | "static" | "keyword" | "triggered" | "enchant" => {
-                card.abilities.push(ability(f, prelude)?.expect("an ability form"));
+                card.abilities.push(ability_with(f, prelude, &hidden)?.expect("an ability form"));
+            }
+            // (hidden NAME ABILITY): only a `grant-own` effect of the card gives it (707.9b).
+            "hidden" => {
+                let a = rest.get(1).ok_or_else(|| Error { message: "(hidden NAME ABILITY)".into(), span: f.span() })?;
+                let ab = ability_with(a, prelude, &hidden)?
+                    .ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?;
+                card.abilities.push(Ability::Hidden(Box::new(ab)));
             }
             other => {
                 return err(
@@ -383,9 +406,14 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
 
 /// An ability form other than `spell` (ir-v2 §5); `None` if `f` isn't one.
 fn ability(f: &Sx, prelude: &Prelude) -> Result<Option<Ability>, Error> {
+    ability_with(f, prelude, &HashMap::new())
+}
+
+fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Result<Option<Ability>, Error> {
     let fl = list(f, "an ability")?;
     let rest = &fl[1..];
-    let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None };
+    let mut cx =
+        Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None, hidden: hidden.clone() };
     Ok(Some(match f.head().unwrap_or("") {
         "activated" => {
             let cost_form =
@@ -569,6 +597,14 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                                 expect(a, t, &[Ty::Int], "a number")?;
                                 Change::Amount(e)
                             }
+                            (_, Some("to-player")) => {
+                                let a = list(c, "(to-player P)")?
+                                    .get(1)
+                                    .ok_or_else(|| Error { message: "(to-player P)".into(), span: c.span() })?;
+                                let (e, t) = expr(a, cx)?;
+                                expect(a, t, &[Ty::Player], "a player")?;
+                                Change::DamageToPlayer(e)
+                            }
                             (_, Some("with-counters")) => {
                                 let cl = list(c, "(with-counters KIND Q)")?;
                                 let k = atom(
@@ -590,6 +626,14 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                         });
                     }
                     ReplaceAction::Modify(changes)
+                }
+                "as-enters" => {
+                    let body = nested(&al[1..], cx)?;
+                    ReplaceAction::AsEnters(std::sync::Arc::new(Program {
+                        header: Header::default(),
+                        body,
+                        binds: cx.kinds.clone(),
+                    }))
                 }
                 "instead" => {
                     let body = nested(&al[1..], cx)?;
@@ -868,10 +912,25 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
     };
     Ok(match head {
         "copy-of" => {
-            let a = l.get(1).ok_or_else(|| Error { message: "(copy-of OBJECT)".into(), span: x.span() })?;
+            let a = l
+                .get(1)
+                .ok_or_else(|| Error { message: "(copy-of OBJECT [:except MOD…])".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Object], "an object")?;
-            Mod::CopyOf(e)
+            let except = match l.get(2).and_then(Sx::atom) {
+                Some(":except") => l[3..].iter().map(|m| modification(m, cx)).collect::<Result<Vec<_>, _>>()?,
+                _ => Vec::new(),
+            };
+            Mod::CopyOf(e, except)
+        }
+        "grant-own" => {
+            let n =
+                atom(l.get(1).ok_or_else(|| Error { message: "(grant-own NAME)".into(), span: x.span() })?, "name")?;
+            Mod::GrantOwn(
+                *cx.hidden
+                    .get(n)
+                    .ok_or_else(|| Error { message: format!("no hidden ability `{n}`"), span: x.span() })?,
+            )
         }
         "control" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(control PLAYER)".into(), span: x.span() })?;
@@ -921,7 +980,8 @@ fn mana(x: &Sx) -> Result<ManaCost, Error> {
 }
 
 fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Program, Error> {
-    let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None };
+    let mut cx =
+        Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None, hidden: HashMap::new() };
     program_in(items, &mut cx)
 }
 
@@ -1130,6 +1190,20 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
             Stmt::Yield(v)
         }
         "together" => Stmt::Together(nested(&l[1..], cx)?),
+        // 614.12a: (choose-color NAME :by P), (choose-card-name NAME :by P)
+        "choose-color" | "choose-card-name" => {
+            let [name] = pos[..] else { return err(x, format!("({head} NAME :by P)")) };
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let domain = if head == "choose-color" { ValueDomain::Color } else { ValueDomain::CardName };
+            let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
+            Stmt::ChooseValue { bind, domain, by }
+        }
+        "remember" => {
+            let [v] = pos[..] else { return err(x, "(remember VALUE)") };
+            let (e, t) = expr(v, cx)?;
+            expect(v, t, &[Ty::Int], "a value")?;
+            Stmt::Remember(e)
+        }
         "effect" => {
             let d = l.get(1).ok_or_else(|| Error { message: "(effect DURATION RULE…)".into(), span: x.span() })?;
             let duration = match (d.atom(), d.head()) {
@@ -1380,9 +1454,23 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         // Objects in a zone, every player's (ir-v2 §7.3 `objects`).
         "objects" => {
-            let z = zone(l.get(1).ok_or_else(|| Error { message: "(objects ZONE [PRED])".into(), span: x.span() })?)?;
-            (Expr::Objects { zones: vec![z], owner: None, pred: pred_opt(l.get(2), cx)? }, Ty::Objects)
+            let zs = l.get(1).ok_or_else(|| Error { message: "(objects ZONE|any [PRED])".into(), span: x.span() })?;
+            // `any`: every zone (a rule that applies "in every zone", e.g. Pithing Needle).
+            let zones = if zs.atom() == Some("any") {
+                vec![
+                    ZoneName::Battlefield,
+                    ZoneName::Stack,
+                    ZoneName::Hand,
+                    ZoneName::Graveyard,
+                    ZoneName::Exile,
+                    ZoneName::Library,
+                ]
+            } else {
+                vec![zone(zs)?]
+            };
+            (Expr::Objects { zones, owner: None, pred: pred_opt(l.get(2), cx)? }, Ty::Objects)
         }
+        "chosen" => (Expr::Chosen, Ty::Int),
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
@@ -1550,6 +1638,11 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             Pred::Has(k.to_string())
         }
         "color" => Pred::Color(colors(&l[1..2])?[0]),
+        "color-is" | "named" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Int], "a value")?;
+            if head == "color-is" { Pred::ColorIs(b(e)) } else { Pred::Named(b(e)) }
+        }
         other => return err(x, format!("unknown predicate `{other}`")),
     })
 }

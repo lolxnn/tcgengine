@@ -136,11 +136,11 @@ const LAYERS: [Layer; 8] = [
 
 fn layer_of(m: &Mod) -> Option<Layer> {
     Some(match m {
-        Mod::CopyOf(_) => Layer::Copy,
+        Mod::CopyOf(..) => Layer::Copy,
         Mod::Control(_) => Layer::Control,
         Mod::SetTypes(_) | Mod::AddTypes(_) | Mod::SetSubtypes(_) | Mod::AddSubtypes(_) => Layer::Type,
         Mod::SetColors(_) | Mod::AddColors(_) => Layer::Color,
-        Mod::AddAbility(_) | Mod::LoseAbility(_) | Mod::LoseAllAbilities => Layer::Ability,
+        Mod::AddAbility(_) | Mod::LoseAbility(_) | Mod::LoseAllAbilities | Mod::GrantOwn(_) => Layer::Ability,
         Mod::SetBasePt(..) => Layer::PtSet,
         Mod::ModifyPt(..) => Layer::PtModify,
         Mod::SwitchPt => Layer::PtSwitch,
@@ -212,9 +212,11 @@ impl Game {
             d.abilities
                 .iter()
                 .enumerate()
-                .map(|(i, a)| match a {
-                    Ability::Keyword(k) => AbilityRef::Keyword(k.clone()),
-                    _ => AbilityRef::Card { card: o.card, index: i as u16 },
+                .filter_map(|(i, a)| match a {
+                    Ability::Keyword(k) => Some(AbilityRef::Keyword(k.clone())),
+                    // A hidden ability is only granted by an effect of the card (`GrantOwn`).
+                    Ability::Hidden(_) => None,
+                    _ => Some(AbilityRef::Card { card: o.card, index: i as u16 }),
                 })
                 .collect()
         };
@@ -547,7 +549,7 @@ impl Game {
                     let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
                     let num = |e: &tcg_ir::Expr| self.eval_in(&view, ctx, &inst.env, e).int() as i32;
                     match m {
-                        Mod::CopyOf(e) => (
+                        Mod::CopyOf(e, _) => (
                             self.eval_in(&view, ctx, &inst.env, e).objects().first().and_then(|&o| view(o)),
                             None,
                             0,
@@ -560,13 +562,41 @@ impl Game {
                         _ => (None, None, 0, 0),
                     }
                 };
+                // The card of the effect's source, for `GrantOwn`.
+                let own_card = self.state.object(inst.ctx.this).map(|o| o.card);
                 let Some(c) = partial.get_mut(&id) else { continue };
                 match m {
                     // 707.2: the copiable values; controller and status aren't copied.
-                    Mod::CopyOf(_) => {
+                    Mod::CopyOf(_, except) => {
                         if let Some(src) = copy {
                             let controller = c.controller;
                             *c = Chars { controller, ..src };
+                            // 707.9b: exceptions are part of the copiable values.
+                            for x in except {
+                                match x {
+                                    Mod::AddSubtypes(v) => {
+                                        c.subtypes.extend(v.iter().cloned());
+                                        c.subtypes.sort();
+                                        c.subtypes.dedup();
+                                    }
+                                    Mod::AddTypes(v) => {
+                                        c.types.extend(v.iter().copied());
+                                        c.types.sort();
+                                        c.types.dedup();
+                                    }
+                                    Mod::GrantOwn(i) => {
+                                        if let Some(card) = own_card {
+                                            c.abilities.push(AbilityRef::Card { card, index: *i });
+                                        }
+                                    }
+                                    _ => {}
+                                }
+                            }
+                        }
+                    }
+                    Mod::GrantOwn(i) => {
+                        if let Some(card) = own_card {
+                            c.abilities.push(AbilityRef::Card { card, index: *i });
                         }
                     }
                     Mod::Control(_) => {

@@ -70,6 +70,10 @@ pub enum Pred {
     Color(ColorIndex),
     /// A card drawn this turn (turn history, ir-v2 §7.7; Sylvan Library, S8).
     DrawnThisTurn,
+    /// Has the color given by a value (W U B R G = 0..5), e.g. a chosen color.
+    ColorIs(Box<Expr>),
+    /// Has the name of the card with this id (a chosen card name, 201.3).
+    Named(Box<Expr>),
     /// Has a number of counters of a kind (122).
     Counters(alloc::string::String, Cmp, Box<Expr>),
     And(Vec<Pred>),
@@ -125,6 +129,8 @@ pub enum Expr {
     It,
     /// 107.3: the value of X of `this` spell (0 elsewhere).
     X,
+    /// The value `this` remembers from an as-enters choice (614.12a).
+    Chosen,
     /// The number of counters of a kind on an object (122).
     Counters(Box<Expr>, alloc::string::String),
     /// The object `this` (an Aura) is attached to (303.4).
@@ -283,6 +289,14 @@ pub enum Stmt {
         by: Expr,
         optional: bool,
     },
+    /// A choice of a value from a domain (a color, a card name), bound as a number.
+    ChooseValue {
+        bind: Bind,
+        domain: ValueDomain,
+        by: Expr,
+    },
+    /// `this` remembers a value (an as-enters choice, 614.12a).
+    Remember(Expr),
     /// Create a recorded continuous effect (611.2); sets fixed when it begins (611.2c).
     Effect {
         duration: Duration,
@@ -327,6 +341,25 @@ pub struct Target {
     pub from: Expr,
 }
 
+impl Ability {
+    /// The ability itself, also when hidden (granted by `GrantOwn`).
+    pub fn unhidden(&self) -> &Ability {
+        match self {
+            Ability::Hidden(a) => a.unhidden(),
+            a => a,
+        }
+    }
+}
+
+/// Domains of `choose-value` (v0.5 §5.10).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ValueDomain {
+    /// W U B R G = 0..5 (105.1).
+    Color,
+    /// A card id of the database: its name (201.3).
+    CardName,
+}
+
 /// What is chosen as the ability is put on the stack (ir-v2 §5.1).
 #[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
 pub struct Header {
@@ -365,6 +398,9 @@ pub enum Ability {
         opts: StaticOpts,
         rules: Vec<Rule>,
     },
+    /// An ability the card doesn't have; only an effect of its own can grant it (`GrantOwn`, e.g.
+    /// a copy exception, 707.9b).
+    Hidden(Box<Ability>),
     /// 702.5, 303.4: "Enchant [quality]": what an Aura spell targets and can be attached to.
     Enchant(Pred),
     /// 603: "when/whenever/at …": a pattern and a program put on the stack when it triggers.
@@ -388,8 +424,11 @@ pub type ColorIndex = u8;
 /// variant (613.1), never authored.
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Mod {
-    /// Layer 1 (707.2): become a copy of an object's copiable values.
-    CopyOf(Expr),
+    /// Layer 1 (707.2): become a copy of an object's copiable values, with exceptions that are
+    /// part of the copiable values (707.9b).
+    CopyOf(Expr, Vec<Mod>),
+    /// Layer 6: gain one of the effect source's card's own hidden abilities (by index).
+    GrantOwn(u16),
     /// Layer 2
     Control(Expr),
     /// Layer 4 (205.1a): replaces card types (instant/sorcery kept).
@@ -547,6 +586,8 @@ pub enum Change {
     Tapped,
     /// Damage, life gained or lost, mana, counters, tokens: the new amount.
     Amount(Expr),
+    /// Damage is dealt to this player instead (redirection, 614.1).
+    DamageToPlayer(Expr),
     /// 614.1c, 122.6: the permanent enters with counters (a companion `PutCounters` in the same
     /// batch, S5).
     WithCounters(alloc::string::String, Expr),
@@ -560,6 +601,9 @@ pub enum ReplaceAction {
     Instead(alloc::sync::Arc<Program>),
     /// 615.1: prevent the damage (all of it, or up to the amount).
     Prevent(Option<Expr>),
+    /// 614.12a: "as ~ enters": the program runs (choices are made) before it enters; the event
+    /// then happens, and what `this` remembers or is affected by carries to the new object.
+    AsEnters(alloc::sync::Arc<Program>),
 }
 
 /// A rule template (ir-v2 §8; v0.5 §5.5.1).
