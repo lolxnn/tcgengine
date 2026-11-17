@@ -355,10 +355,13 @@ pub enum Event {
     Attach {
         object: ObjectId,
         to: ObjectId,
+        /// What it was attached to before (it becomes unattached from it).
+        from: Option<ObjectId>,
     },
     /// 701.3d: no longer attached to anything; it stays on the battlefield.
     Unattach {
         object: ObjectId,
+        from: ObjectId,
     },
     /// 705: a coin flip; `won` is filled in when applied (random).
     CoinFlip {

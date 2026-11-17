@@ -267,7 +267,7 @@ impl Game {
     }
 
     /// Match a pattern against an applied event, binding its names into `env`.
-    fn trigger_matches(
+    pub(crate) fn trigger_matches(
         &self,
         p: &EventPattern,
         ctx: Ctx,
@@ -333,6 +333,20 @@ impl Game {
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *blocker, q))
                     && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
             }
+            (EventKind::Unattached, Event::Unattach { object, from })
+            | (EventKind::Unattached, Event::Attach { object, from: Some(from), .. }) => {
+                set(env, p.object, Value::Object(*object));
+                set(env, p.source, Value::Object(*from));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
+                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *from, q))
+            }
+            (EventKind::Unattached, Event::Move { object, from: Zone::Battlefield, .. }) => {
+                let Some(host) = self.state.lki(*object).and_then(|l| l.attached_to) else { return false };
+                set(env, p.object, Value::Object(*object));
+                set(env, p.source, Value::Object(host));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
+                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, host, q))
+            }
             (EventKind::AttackerBlocked, Event::AttackerBlocked { attacker }) => {
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
@@ -367,6 +381,7 @@ impl Game {
                 match p.cause {
                     Some(PatCause::Discard) if cause != Cause::Discard => return false,
                     Some(PatCause::Destroy) if cause != Cause::Destroy => return false,
+                    Some(PatCause::Sacrifice) if cause != Cause::Sacrifice => return false,
                     _ => {}
                 }
                 // Leaving the battlefield: the object as it last existed there (603.10a); otherwise

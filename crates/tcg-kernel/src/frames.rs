@@ -585,7 +585,7 @@ impl Game {
             let Some(to) = self.state.object(id).and_then(|o| o.attached) else { continue };
             let equipment = self.chars(id).is_some_and(|c| c.subtypes.iter().any(|s| s == "equipment"));
             if equipment && !self.attachment_legal(id, to) {
-                out.push((Cause::Sba, Event::Unattach { object: id }));
+                out.push((Cause::Sba, Event::Unattach { object: id, from: to }));
             }
         }
         // 704.5i: a planeswalker with loyalty 0.
@@ -1176,6 +1176,7 @@ impl Game {
                     power: c.power,
                     toughness: c.toughness,
                     mana_value: c.mana_value,
+                    attached_to: o.attached,
                     attachments: self
                         .state
                         .battlefield()

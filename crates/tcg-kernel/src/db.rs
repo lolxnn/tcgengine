@@ -216,10 +216,6 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     for a in &c.abilities {
         match a {
             Ability::Activated { cost, program, .. } => {
-                // 602.2b, 107.3: X in an activation cost isn't announced yet (it would read as 0).
-                if cost.mana.as_ref().is_some_and(|m| m.x > 0) {
-                    return Err("X in an activated ability's cost (602.2b)".into());
-                }
                 if crate::cast::is_mana_ability(program) && (cost.mana.is_some() || cost.parts != [CostPart::Tap]) {
                     return Err("mana abilities with costs other than {T} (K4+)".into());
                 }

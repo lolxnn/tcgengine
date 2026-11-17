@@ -39,7 +39,7 @@ pub(crate) struct CastFrame {
     /// For an activated ability: its index on the source's card.
     ability: Option<u16>,
     key: ProgKey,
-    object: Option<ObjectId>,
+    pub(crate) object: Option<ObjectId>,
     stage: u8,
     slot: u16,
     /// A triggered ability being put on the stack (603.3): its pending index and the bindings
@@ -326,7 +326,12 @@ impl Game {
                     continue;
                 }
                 let ctx = Ctx { this: o, you: p, it: None };
-                if program.header.targets.iter().any(|t| target_candidates(self, ctx, &[], &t.from).is_empty()) {
+                // With X in the cost the targets may depend on X, unknown before it's announced
+                // (602.2b): their existence is checked when they're chosen.
+                let x_cost = cost.mana.as_ref().is_some_and(|m| m.x > 0);
+                if !x_cost
+                    && program.header.targets.iter().any(|t| target_candidates(self, ctx, &[], &t.from).is_empty())
+                {
                     continue;
                 }
                 if self.afford(p, ctx, cost, Some(o)) != Afford::Unpayable {
@@ -784,8 +789,13 @@ impl Game {
                         DecisionKind::ChooseNumber { reason: Reason::Mode, min: 1, max },
                     );
                 }
-                // 601.2b: announce the value of X.
-                if c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0) {
+                // 601.2b, 602.2b: announce the value of X (a spell's mana cost, or an activation
+                // cost).
+                let ability_x = c.ability.is_some_and(|i| {
+                    matches!(self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden),
+                        Some(Ability::Activated { cost, .. }) if cost.mana.as_ref().is_some_and(|m| m.x > 0))
+                });
+                if ability_x || (c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0)) {
                     let pool: u32 = self.state.player(c.player).pool.iter().sum();
                     let sources = self.mana_abilities(c.player).len() as u32;
                     let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };
@@ -897,6 +907,13 @@ impl Game {
                 // A computed generic amount (Prototype Portal's X = a mana value) is mana: it's
                 // fixed now and added to the generic part (601.2f).
                 let mut cost = cost;
+                // 107.3: each {X} of an activation cost is the announced value.
+                if let Some(m) = cost.mana.as_mut()
+                    && m.x > 0
+                {
+                    m.generic += m.x * self.state.stack_data(object).map_or(0, |d| d.x);
+                    m.x = 0;
+                }
                 let extra: u32 = cost
                     .parts
                     .iter()
@@ -1241,8 +1258,10 @@ impl Game {
                     controller: None,
                     new: None,
                 }));
-                let _ = cause;
-                Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                // 701.21a: sacrificing as a cost is sacrificing ("whenever you sacrifice"); other
+                // cost moves keep the Cost cause.
+                let cause = if cause == Cause::Sacrifice { Cause::Sacrifice } else { Cause::Cost };
+                Next::Call(Frame::Pay(f), propose(cause, events))
             }
             other => unreachable!("pay response {other:?}"),
         }
@@ -1291,7 +1310,7 @@ impl Game {
             });
             return match (self.state.successor(object), target) {
                 (Some(aura), Some(to)) if self.state.object(aura).is_some_and(|a| a.zone == Zone::Battlefield) => {
-                    Next::Then(propose(Cause::Resolve, vec![Event::Attach { object: aura, to }]))
+                    Next::Then(propose(Cause::Resolve, vec![Event::Attach { object: aura, to, from: None }]))
                 }
                 _ => Next::Pop,
             };

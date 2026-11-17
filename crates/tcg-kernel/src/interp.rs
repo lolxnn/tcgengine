@@ -245,6 +245,27 @@ impl Game {
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::ThisTurn(p) => {
+                let log = self.state.log();
+                let start =
+                    log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+                // An object that left the battlefield is read as the card it became (a stand-in for
+                // its last known characteristics, 608.2h, which aren't kept for history).
+                let n = log[start..]
+                    .iter()
+                    .filter(|e| {
+                        let mut before = alloc::collections::BTreeMap::new();
+                        if let Event::Move { object, new: Some(n), from: Zone::Battlefield, .. } = e.env.event
+                            && let Some(c) = self.chars(n)
+                        {
+                            before.insert(object, c);
+                        }
+                        let mut env2 = env.to_vec();
+                        self.trigger_matches(p, ctx, &mut env2, e.env.cause, &e.env.event, &before)
+                    })
+                    .count();
+                Value::Int(n as i64)
+            }
             Expr::DefendingPlayer => {
                 let attacked =
                     self.state.combat().and_then(|c| c.attackers.iter().find(|a| a.0 == ctx.this).map(|a| a.1));
@@ -304,7 +325,35 @@ impl Game {
                 Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
             }
             Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
-            Expr::X => Value::Int(i64::from(self.state.stack_data(ctx.this).map_or(0, |d| d.x))),
+            // 107.3: the announced X of this spell; for an ability (whose `this` is its source),
+            // of the ability resolving now, else of its topmost ability on the stack (the one
+            // being activated, 601.2a: its targets may depend on X).
+            Expr::X => {
+                let resolving = self.frames.iter().rev().find_map(|f| match f {
+                    crate::frames::Frame::Resolve { object, .. } => Some(*object),
+                    _ => None,
+                });
+                let own_ability = || {
+                    self.state.stack().iter().rev().copied().find(|&o| {
+                        self.state.stack_data(o).is_some_and(|d| d.ability.is_some_and(|(src, _)| src == ctx.this))
+                    })
+                };
+                let x = self
+                    .state
+                    .stack_data(ctx.this)
+                    .map(|d| d.x)
+                    .or_else(|| {
+                        resolving
+                            .filter(|&o| {
+                                self.state.stack_data(o).is_some_and(|d| d.ability.is_some_and(|(s, _)| s == ctx.this))
+                            })
+                            .or_else(own_ability)
+                            .and_then(|o| self.state.stack_data(o))
+                            .map(|d| d.x)
+                    })
+                    .unwrap_or(0);
+                Value::Int(i64::from(x))
+            }
             Expr::Counters(o, k) => {
                 let v = ev(o);
                 let n = match v.players().first() {
@@ -1062,8 +1111,8 @@ impl Game {
                 Cause::Effect,
                 live(self, x)
                     .into_iter()
-                    .filter(|&o| self.state.object(o).is_some_and(|ob| ob.attached.is_some()))
-                    .map(|object| Event::Unattach { object })
+                    .filter_map(|o| self.state.object(o).and_then(|ob| ob.attached).map(|from| (o, from)))
+                    .map(|(object, from)| Event::Unattach { object, from })
                     .collect(),
                 Capture::Moved,
             ),
@@ -1073,7 +1122,8 @@ impl Game {
                 // 701.3b: an attachment that wouldn't be legal doesn't happen.
                 let e = match (w, t) {
                     (Some(object), Some(to)) if object != to && self.attachment_legal(object, to) => {
-                        vec![Event::Attach { object, to }]
+                        let from = self.state.object(object).and_then(|o| o.attached);
+                        vec![Event::Attach { object, to, from }]
                     }
                     _ => Vec::new(),
                 };

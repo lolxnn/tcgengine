@@ -150,7 +150,7 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 21] = [
+const BINDERS: [&str; 23] = [
     "dies",
     "untaps",
     "becomes-target",
@@ -159,6 +159,8 @@ const BINDERS: [&str; 21] = [
     "attacks",
     "blocks",
     "blocked-by",
+    "sacrificed",
+    "unattached",
     "becomes-blocked",
     "casts",
     "as",
@@ -859,6 +861,14 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.to = Some(ZoneName::Battlefield);
             p
         }
+        // 701.21a: (sacrificed NAME [PRED]): a permanent was sacrificed; "you sacrifice" is
+        // (controlled-by you) on it as it last existed.
+        "sacrificed" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
+            (p.from, p.to, p.cause) =
+                (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Sacrifice));
+            p
+        }
         // 701.9a: discarded by an effect (a cost's discard has cause Cost).
         "discarded" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
@@ -951,6 +961,15 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             let mut p = object_kind(EventPattern::new(kind), cx)?;
             let other = if head == "blocks" { "attacker" } else { "blocker" };
             if let Some((n, f)) = named_pair(other, cx)? {
+                p.source_pred = Some(pred(f, cx)?);
+                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+            }
+            p
+        }
+        // (unattached NAME [PRED] [:host (H PRED)]) (701.3): it became unattached from H.
+        "unattached" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Unattached), cx)?;
+            if let Some((n, f)) = named_pair("host", cx)? {
                 p.source_pred = Some(pred(f, cx)?);
                 p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
             }
@@ -1932,6 +1951,13 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "active-player" => (Expr::ActivePlayer, Ty::Player),
         "your-turn" => (Expr::YourTurn, Ty::Bool),
         "defending-player" => (Expr::DefendingPlayer, Ty::Player),
+        // (this-turn PATTERN): the number of this turn's events matching a trigger pattern; its
+        // names are local to it.
+        "this-turn" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(this-turn PATTERN)".into(), span: x.span() })?;
+            let p = cx.scoped(|cx| pattern(pat, cx))?;
+            (Expr::ThisTurn(Box::new(p)), Ty::Int)
+        }
         "attack-target" => (Expr::AttackTarget(b(one(cx, &[Ty::Object])?)), Ty::Target),
         "mana-potential" => (Expr::ManaPotential(b(one(cx, &[Ty::Player])?)), Ty::Int),
         // (during STEP): the current step is STEP.

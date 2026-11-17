@@ -1,0 +1,9 @@
+(card "Furnace Celebration"
+  (oracle-id "af6d6844-c612-4731-86da-59a8fa02956b")
+  (cost {1}{R}{R})
+  (types enchantment)
+  ; Whenever you sacrifice another permanent, you may pay {2}. If you do, this enchantment deals 2 damage to any target.
+  (triggered (sacrificed s (and other (controlled-by you)))
+    (target t any-target)
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (damage this 2 t))))

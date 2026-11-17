@@ -176,6 +176,8 @@ pub(crate) struct Lki {
     pub mana_value: u32,
     /// What was attached to it (Auras, Equipment) when it left (Kemba, Kha Regent).
     pub attachments: Vec<ObjectId>,
+    /// What it was attached to when it left (it became unattached from it).
+    pub attached_to: Option<ObjectId>,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -978,8 +980,8 @@ impl State {
                 self.core.phased.retain(|x| x != object);
                 self.core.battlefield.push(*object);
             }
-            Event::Attach { object, to } => self.object_mut(*object).attached = Some(*to),
-            Event::Unattach { object } => self.object_mut(*object).attached = None,
+            Event::Attach { object, to, .. } => self.object_mut(*object).attached = Some(*to),
+            Event::Unattach { object, .. } => self.object_mut(*object).attached = None,
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
             Event::LoyaltyActivated { object } => self.core.loyalty_used.push(*object),
             Event::RemoveCounters { object, kind, amount } => {
@@ -1325,6 +1327,7 @@ impl State {
             for a in &l.attachments {
                 a.canon(s);
             }
+            l.attached_to.canon(s);
         }
         s.len(c.effects.len());
         for e in &c.effects {

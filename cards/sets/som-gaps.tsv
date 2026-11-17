@@ -2,22 +2,15 @@
 cf082161-47ff-46b9-926d-3fa5e5727861	Abuna Acolyte	prevention shield for the next N damage, remainder kept across events (615.7)	prevent the next (?:[2-9]|\d\d|x) damage that would be dealt	62	general
 94ab7d13-bcd7-419f-9e68-bd8e7ef66d42	Clone Shell	face-down exile and turning face up (406.3, 708)	exile[^.]*face down	137	general
 17134950-fdb3-48d0-b541-419db673f4c9	Echo Circlet	can block additional creatures (509.1a); a blocker blocking several attackers divides its damage (510.1d)	can block (?:an additional|any number of)	38	general
-bd3ce6a2-9efc-4dab-a357-9f2aa0a4c0c6	Flesh Allergy	turn-history count of events (this-turn PATTERN)	(?:died|drawn|been cast|entered the battlefield[^.]*|was put into [^.]*) this turn	175	general
-af6d6844-c612-4731-86da-59a8fa02956b	Furnace Celebration	sacrificed event pattern (701.21a)	whenever you sacrifice	79	general
-d2310103-ec84-49df-bb12-0f0f175ee801	Geth, Lord of the Vault	X in an activated ability's cost (602.2b, 107.3)	(?:^|\n)[^\n:]*\{X\}[^\n:]*:	156	general
-f4350c4e-7e53-4401-b889-14bed27bee9c	Grafted Exoskeleton	becomes-unattached pattern binding the former host (701.3)	becomes unattached	4	recurring
 7af1d7f9-058a-4ccb-96b7-fc391b615c09	Grand Architect	mana with spending restrictions (106.6)	spend this mana only	169	general
 589186e0-3ebe-46a3-a9e7-798b1712fa93	Koth of the Hammer	emblems (114.1)	you get an emblem	83	general
 a33f6070-590c-4be8-9180-b1ac2608cbc4	Leonin Arbiter	forbid searching libraries (701.23); per-player payment exempting until end of turn	can't search libraries	4	recurring
 deeb942b-cf50-43f7-90a9-bdce4e42123a	Memoricide	choose a card name matching a predicate (201.3)	choose a (?:nonland|nonbasic|creature|noncreature)[^.]*card name	24	general
-6f98c1eb-0f52-4d21-a266-e8d52f98c1b3	Molten Psyche	turn-history count of events (this-turn PATTERN)	(?:died|drawn|been cast|entered the battlefield[^.]*|was put into [^.]*) this turn	175	general
 82b327c6-5cd9-4bee-bef4-860522bded9c	Myr Reservoir	mana with spending restrictions (106.6)	spend this mana only	169	general
 2fdeb920-2e48-4308-9517-743eec219c04	Necrotic Ooze	gain the activated abilities of other objects (613.1f)	has all activated abilities of	19	general
 a483b1fd-751a-447e-8e4f-a54b1c194d2c	Ogre Geargrabber	lose-control event pattern; unattach verb (701.3d)	when you lose control of	9	recurring
 668fc293-1b8f-4870-9784-4ac660925e30	Precursor Golem	copy a spell for each other legal target, one target each (707.10c)	cop(?:y|ies) (?:that|the) spell for each	5	recurring
 c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3	Quicksilver Gargantuan	copy exception setting power/toughness (707.9b)	copy of [^.]*except (?:it's|its power and toughness are|it is) 	112	general
 21b7cf4f-1c86-4700-be71-68c974d143b0	Shape Anew	reveal until (701.20), binding the hit and the rest	reveals? cards from the top of [^.]* library until	114	general
-6e64f1e0-ddd6-4ee7-8797-086e234b02e8	Steel Hellkite	player dealt combat damage by SOURCE this turn (120)	dealt combat damage by [^.]* this turn	7	recurring
-41353001-eba4-45b5-8dd2-09d49b63b6b1	Tunnel Ignus	turn-history count of events (this-turn PATTERN)	(?:died|drawn|been cast|entered the battlefield[^.]*|was put into [^.]*) this turn	175	general
 4325ae73-af43-4a7d-a552-9909f0dc77db	Turn Aside	predicate on a spell's targets (115.10)	(?:spell|ability) that targets	130	general
 a8bf8ff8-d924-4fd2-b5ed-05b38f55325a	Venser, the Sojourner	emblems (114.1); effect whose affected set isn't locked (611.2c exception)	you get an emblem	83	general

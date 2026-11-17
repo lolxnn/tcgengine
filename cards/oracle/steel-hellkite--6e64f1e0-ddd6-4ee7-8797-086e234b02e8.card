@@ -1,0 +1,16 @@
+(card "Steel Hellkite"
+  (oracle-id "6e64f1e0-ddd6-4ee7-8797-086e234b02e8")
+  (cost {6})
+  (types artifact creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; {2}: This creature gets +1/+0 until end of turn.
+  (activated (cost {2}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; {X}: Destroy each nonland permanent with mana value X whose controller was dealt combat damage by this creature this turn. Activate only once each turn.
+  (activated (cost {X}) :once-each-turn
+    (together
+      (for-each p (players)
+        (if (> (this-turn (dealt-damage :source (s (is this)) :to-player (q p) :combat)) 0)
+          (destroy (permanents (and (not land) (mana-value = x) (controlled-by p)))))))))

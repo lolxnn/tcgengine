@@ -1224,6 +1224,19 @@
       "text_hash": "93f706154ab1e400"
     },
     {
+      "rule": "602.2b",
+      "status": "implemented",
+      "reasoning": "X in an activation cost is announced like a spell's (ChooseX on the ability object); targets that depend on X are checked when chosen, not before; (x) in an ability reads its stack object's X.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "f0a7f8791dafb967"
+    },
+    {
       "rule": "602.5",
       "status": "partial",
       "reasoning": "cant-activate :non-mana on objects in any zone (Pithing Needle, split second).",
@@ -2156,12 +2169,14 @@
     {
       "rule": "701.21a",
       "status": "implemented",
-      "reasoning": "Sacrifice: permanents moved to their owner's graveyard, as an effect or a cost.",
+      "reasoning": "Sacrifices keep the Sacrifice cause, as costs too; pattern (sacrificed X PRED).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp.rs",
+        "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k7"
       ],
       "text_hash": "14d5f763adaa828f"
     },

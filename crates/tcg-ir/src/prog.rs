@@ -165,6 +165,9 @@ pub enum Expr {
     YourTurn,
     /// The current step is STEP (500.1).
     During(StepName),
+    /// How many events this turn matched the pattern (turn history: "creatures that died this
+    /// turn", "cards drawn this turn", "another land entered this turn").
+    ThisTurn(Box<EventPattern>),
     /// 506.2: the defending player: the player an attacking `this` attacks (or whose planeswalker
     /// it attacks); otherwise, in a two-player game, the nonactive player.
     DefendingPlayer,
@@ -715,6 +718,9 @@ pub enum EventKind {
     BlockedBy,
     /// 509.3c: an attacking creature became blocked (once, however many creatures block it).
     AttackerBlocked,
+    /// 701.3: became unattached from a permanent (unattached, attached elsewhere, or left the
+    /// battlefield while attached); the permanent binds as the source.
+    Unattached,
     /// 601.2i: a spell becomes cast (triggers only).
     Cast,
     Untap,
@@ -778,6 +784,8 @@ pub enum PatCause {
     UntapStep,
     /// 106.12: tapping a permanent for mana (the tap cost of a mana ability, and its mana).
     TapForMana,
+    /// 701.21a: sacrificed (as a cost or by an effect).
+    Sacrifice,
 }
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.
