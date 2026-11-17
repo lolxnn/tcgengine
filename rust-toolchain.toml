@@ -1,0 +1,5 @@
+# One compiler and clippy for local work and CI (v0.5 Q21). Upgrading is a deliberate commit.
+[toolchain]
+channel = "1.100.0"
+components = ["clippy", "rustfmt"]
+targets = ["wasm32-unknown-unknown"]
