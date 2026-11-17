@@ -377,6 +377,8 @@ impl Game {
                             .and_then(|o| self.state.stack_data(o))
                             .map(|d| d.x)
                     })
+                    // 611.2d: an effect the spell or ability created keeps the X it had then.
+                    .or_else(|| self.state.effects().iter().rev().find(|e| e.ctx.this == ctx.this).map(|e| e.x))
                     .unwrap_or(0);
                 Value::Int(i64::from(x))
             }
@@ -866,6 +868,7 @@ impl Game {
                     sets,
                     players,
                     env: env.clone(),
+                    x: self.eval(ctx, &env, &Expr::X).int().max(0) as u32,
                     id: None,
                 };
                 if let Some(buf) = f.together.last_mut() {

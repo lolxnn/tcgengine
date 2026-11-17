@@ -1752,12 +1752,14 @@
     {
       "rule": "611.2d",
       "status": "implemented",
-      "reasoning": "A recorded effect keeps the bindings its program had when it began.",
+      "reasoning": "Recorded effects keep the program's bindings and the value of X when they began (RecordedEffect.x); X evaluated for an effect whose spell has left the stack reads it (Untamed Might).",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
-        "k3"
+        "k3",
+        "k7"
       ],
       "text_hash": "7339b22fdf3522a3"
     },

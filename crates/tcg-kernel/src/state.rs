@@ -167,6 +167,8 @@ pub(crate) struct RecordedEffect {
     pub started: bool,
     /// 615.7: damage a prevention shield has already prevented.
     pub used: u32,
+    /// 611.2d: X as it was when the effect began.
+    pub x: u32,
 }
 
 /// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
@@ -948,7 +950,7 @@ impl State {
                 }
                 d.env[i] = value.clone();
             }
-            Event::CreateEffect { source, controller, duration, rules, sets, players, env, id } => {
+            Event::CreateEffect { source, controller, duration, rules, sets, players, env, x, id } => {
                 let ts = self.timestamp();
                 self.core.next_effect += 1;
                 let eid = self.core.next_effect;
@@ -964,6 +966,7 @@ impl State {
                     started: false,
                     used: 0,
                     env: env.clone(),
+                    x: *x,
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
@@ -1456,6 +1459,7 @@ impl State {
             e.env.canon(s);
             s.bool(e.started);
             s.u32(e.used);
+            s.u32(e.x);
         }
         s.u32(c.next_effect);
         s.len(c.triggers.len());

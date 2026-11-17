@@ -412,3 +412,26 @@ fn copy_for_each_other_golem() {
         assert_eq!(v.battlefield.iter().find(|o| o.id == g).map(|o| o.damage), Some(2), "each Golem is shocked");
     }
 }
+
+/// "Target creature gets +X/+X until end of turn": the effect keeps X after the spell is gone.
+/// CR: 611.2d, 107.3
+#[test]
+fn effect_keeps_x() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Forest", "Forest", "Forest"],
+            hand: vec!["Untamed Might"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let card = d.find(P0, "Untamed Might", false);
+    d.answer(Response::Cast(card));
+    d.answer(Response::Number(2));
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let c = d.game.chars(bear).expect("bear");
+    assert_eq!((c.power, c.toughness), (Some(4), Some(4)));
+}
