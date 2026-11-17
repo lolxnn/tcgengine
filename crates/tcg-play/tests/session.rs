@@ -164,3 +164,71 @@ fn auto_pass_stops_are_predictable() {
         }
     }
 }
+
+/// Rewinds are exact (P3, P4): undo returns to the state before the person's last answer, redo
+/// comes back to the same state, a different answer makes a branch, and jumping to a node of
+/// the old branch restores it, also across snapshots.
+#[test]
+fn rewinds_are_exact() {
+    let mut s = Session::new(pool());
+    let (d0, d1) = (deck(&mut s, 21), deck(&mut s, 22));
+    s.command(&format!("new 9\n{d0}\n---\n{d1}"));
+    let hash = |s: &mut Session| {
+        let d = s.command("debug");
+        d.split("\"hash\":").nth(1).unwrap().split(',').next().unwrap().to_string()
+    };
+    // Play a while: the person answers (index 0), auto-pass and auto-pay fill in.
+    let mut history = Vec::new();
+    for _ in 0..120 {
+        let st = s.command("state");
+        if st.contains("\"pending\":null") {
+            break;
+        }
+        history.push(hash(&mut s));
+        let r = s.command("respond 0 -");
+        assert!(!r.contains("\"error\""), "{r}");
+        s.command("auto 1 1 -");
+    }
+    let end = hash(&mut s);
+    // Undo all the way back, checking each step against the recorded hashes.
+    for h in history.iter().rev() {
+        let r = s.command("undo");
+        assert!(!r.contains("\"error\""), "{r}");
+        assert_eq!(&hash(&mut s), h, "undo restores the state before the answer");
+    }
+    assert!(s.command("undo").contains("nothing to undo"));
+    // Redo all the way forward.
+    for _ in 0..history.len() {
+        assert!(!s.command("redo").contains("\"error\""));
+    }
+    assert_eq!(hash(&mut s), end, "redo comes back to the same state");
+    // Branch: go back 10 answers and answer differently where possible.
+    for _ in 0..10 {
+        s.command("undo");
+    }
+    let tree = s.command("tree");
+    let before_branch = tree.matches("],[").count();
+    let r = s.command("state");
+    let n_opts = r.matches("{\"i\":").count();
+    s.command(&format!("respond {} -", n_opts - 1));
+    let tree2 = s.command("tree");
+    assert!(tree2.matches("],[").count() >= before_branch, "the old branch is kept");
+    // Jump to the last node of the old branch: the end state again.
+    let last_old = tree
+        .split("[[")
+        .nth(1)
+        .unwrap()
+        .split("],[")
+        .last()
+        .unwrap()
+        .split(',')
+        .next()
+        .unwrap()
+        .parse::<usize>()
+        .unwrap();
+    let r = s.command(&format!("jump {last_old}"));
+    assert!(!r.contains("\"error\""), "{r}");
+    s.command("auto 1 1 -");
+    // The person's last answer on the old branch, then what auto-pass did: the end state.
+    assert_eq!(hash(&mut s), end, "the old branch is restored exactly");
+}

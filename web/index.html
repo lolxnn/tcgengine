@@ -120,6 +120,33 @@
   #alloptions .opts { display:flex; flex-direction:column; gap:3px; max-height:220px; overflow:auto; margin-top:4px; }
   #alloptions button { text-align:left; font-size:12px; padding:3px 7px; }
 
+  /* engine panel (debugger) */
+  #engine { position:fixed; left:230px; right:220px; bottom:0; height:44vh; z-index:28; display:none; flex-direction:column;
+            background:#0b0f0e; border-top:2px solid #6b4ea0; box-shadow:0 -10px 30px rgba(0,0,0,.6); font-size:12px; }
+  #engine.open { display:flex; }
+  #engine .bar { display:flex; gap:14px; align-items:center; padding:5px 10px; background:#14121c; border-bottom:1px solid #2c2540; color:var(--muted); flex-wrap:wrap; }
+  #engine .bar b { color:#c9b6ff; letter-spacing:.08em; }
+  #engine .bar code { color:var(--text); }
+  #engine .cols4 { flex:1; display:grid; grid-template-columns:1.2fr 1fr 1.5fr 1.2fr; min-height:0; }
+  #engine .col { overflow:auto; border-right:1px solid #1f2622; padding:6px 8px; min-height:0; }
+  #engine h4 { margin:0 0 5px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#9d8ad8; position:sticky; top:-6px; background:#0b0f0e; padding:3px 0; }
+  .tl { display:flex; gap:6px; padding:1px 4px; border-radius:4px; cursor:pointer; white-space:nowrap; }
+  .tl:hover { background:#1d2421; }
+  .tl.off { opacity:.55; } .tl.cur { background:#2a2440; outline:1px solid #6b4ea0; }
+  .tl .tn { color:var(--muted); min-width:28px; }
+  .tlnow { color:#c9b6ff; font-weight:700; padding:1px 4px; }
+  .frame { padding:3px 5px; border-left:3px solid #6b4ea0; margin-bottom:3px; background:#121816; cursor:pointer; }
+  .frame:first-child { border-left-color:var(--pick); }
+  .frame pre, .ev2 pre { margin:3px 0 0; white-space:pre-wrap; word-break:break-all; color:var(--muted); font:11px/1.35 ui-monospace, monospace; display:none; }
+  .frame.x pre, .ev2.x pre { display:block; }
+  .batch { margin-bottom:6px; border:1px solid #1f2622; border-radius:5px; }
+  .batch .bh { padding:1px 6px; background:#121816; color:var(--muted); font-size:10px; letter-spacing:.1em; }
+  .ev2 { padding:2px 6px; cursor:pointer; } .ev2:hover { background:#141b18; }
+  .ev2 .cause { color:#9d8ad8; font-size:10px; margin-left:4px; }
+  .ev2 .id { color:#56615c; font-size:10px; }
+  .ev2 .rep { color:var(--pick); font-size:11px; }
+  #inspect pre { white-space:pre-wrap; font:11px/1.35 ui-monospace, monospace; color:#cfd5d0; margin:0; }
+  #inspect .two { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   /* overlays */
   #arrows { position:fixed; left:0; top:0; width:100vw; height:100vh; pointer-events:none; z-index:25; overflow:visible; }
   #zoom { position:fixed; pointer-events:none; z-index:30; display:none; width:290px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; box-shadow:0 8px 30px rgba(0,0,0,.5); }
@@ -148,6 +175,7 @@
       <label title="Pay mana costs automatically from your lands"><input type="checkbox" id="autopay" checked> Auto-pay mana</label>
       <label title="Pass priority automatically. Stops: both main phases of the active player; when the other player can respond to something on the stack; and steps marked with a red dot on the phase track (click a step)."><input type="checkbox" id="autopass" checked> Auto-pass (stops: ● on phases)</label>
       <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" id="flip" onchange="refresh()"> Active player at bottom</label>
+      <label title="Ctrl+Z undoes your last decision, Ctrl+Shift+Z redoes; the engine panel's timeline jumps anywhere. Rewinding shows you the future: the library order and coin flips are fixed by the seed."><input type="checkbox" id="rewinds" onchange="saveSetting(this)"> Allow rewinds (Ctrl+Z)</label>
       <label>Show <select id="view" onchange="refresh()">
         <option value="all">both hands</option><option value="">deciding player's view</option>
         <option value="p1">Player 1's view</option><option value="p2">Player 2's view</option>
@@ -157,6 +185,7 @@
         <button onclick="downloadReplay()" title="Save this game as a replay file (send it with bug reports)">Save replay</button>
         <button onclick="document.getElementById('rf').click()">Load replay</button>
         <button onclick="cmd('agent 1')" title="The random agent answers the current decision">Random move</button>
+        <button onclick="toggleEngine()" title="Engine panel: timeline, continuation stack, event trace, inspector (key D)" style="border-color:#6b4ea0">Engine ⚙</button>
       </div>
       <input type="file" id="rf" style="display:none" onchange="loadReplay(this)">
     </div>
@@ -176,6 +205,16 @@
   <marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff5a4a"/></marker>
   <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5aa0ff"/></marker>
 </defs><g id="arrowlayer"></g></svg>
+<div id="engine">
+  <div class="bar"><b>ENGINE</b><span id="enginestats"></span><span class="grow"></span>
+    <span>right-click a card to inspect · click the timeline to rewind</span><button onclick="toggleEngine()">Close</button></div>
+  <div class="cols4">
+    <div class="col"><h4>Timeline (your decisions)</h4><div id="timeline"></div></div>
+    <div class="col"><h4>Continuation stack (top first)</h4><div id="frames"></div></div>
+    <div class="col"><h4>Trace: events of the last action</h4><div id="trace"></div></div>
+    <div class="col" id="inspect"><h4>Inspector</h4><div class="hint">Right-click a card.</div></div>
+  </div>
+</div>
 <div id="zoom"></div>
 <div id="menu"></div>
 <div id="error"></div>
@@ -266,21 +305,26 @@ function toggleStop(step) {
 const autos = () => `auto ${$('autopay').checked ? 1 : 0} ${$('autopass').checked ? 1 : 0} ${[...stops].join(',') || '-'}`;
 
 // Every answer goes through here: answer, let the automations run, then draw.
+let engineMs = 0;
 function run(command) {
   if (!wasm) return;
+  const t0 = performance.now();
+  const rewind = /^(undo|redo|jump|before)/.test(command);
   if (!/^(state|replay)/.test(command)) call('mark');
   let r = call(command);
   if (r.error) return showError(r.error);
   showError('');
-  if (!/^(state|replay)/.test(command)) {
+  if (rewind) recent = [];
+  else if (!/^(state|replay)/.test(command)) {
     const a = call(autos());
     if (!a.error) r = a;
   }
+  engineMs = performance.now() - t0;
   if (view()) r = call('state ' + view());
   // What happened since this answer joins the short history shown in the middle.
   if (r.recent && r.recent.length) recent = recent.concat(r.recent).slice(-12);
   state = r; hideMenu(); render();
-  if (r.steps && r.steps.length > 1) animatePhases(r.steps, r.step);
+  if (r.steps && r.steps.length > 1 && !rewind) animatePhases(r.steps, r.step);
 }
 const respond = i => run('respond ' + i);
 const cmd = c => run(c);
@@ -456,6 +500,7 @@ function render() {
   rightHtml();
   renderLog();
   drawArrows();
+  if (engineOpen) renderEngine();
 }
 const PRIMARY = { priority: 'Pass priority', attackers: 'Confirm attackers', blockers: 'Confirm blockers', mana: 'Done with mana', pay: 'Done', target: 'Done choosing targets', choose: 'Done' };
 const HINT = {
@@ -498,7 +543,7 @@ function renderLog() {
     const last = lines[lines.length - 1];
     if (last && last.text === l) last.n++; else lines.push({ text: l, n: 1 });
   }
-  log.innerHTML = lines.map(({ text: l, n }) => l.startsWith('—') ? `<div class="turn ${/Player 1/.test(l) ? 'c0' : 'c1'}">${esc(l.replace(/—/g, '').trim())}</div>`
+  log.innerHTML = lines.map(({ text: l, n }) => l.startsWith('—') ? `<div class="turn ${/Player 1/.test(l) ? 'c0' : 'c1'}" style="cursor:pointer" title="Rewind to the start of this turn" onclick="rewindTurn(${parseInt(l.match(/Turn (\d+)/)?.[1] ?? 0)})">${esc(l.replace(/—/g, '').trim())}</div>`
     : stepNames.has(l) ? `<div class="step">${esc(STEPS.find(x => x[0] === l)[1])}</div>` : `<div class="ev">${esc(l)}${n > 1 ? ` <span class="hint">×${n}</span>` : ''}</div>`).join('');
   log.scrollTop = log.scrollHeight;
 }
@@ -539,6 +584,64 @@ function drawArrows() {
 }
 (function tick() { drawArrows(); requestAnimationFrame(tick); })();
 
+// ---- engine panel: timeline, continuation stack, trace, inspector ----
+let engineOpen = false;
+function saveSetting(el) { try { localStorage.setItem('tcg-' + el.id, el.checked ? '1' : ''); } catch {} }
+try { $('rewinds').checked = localStorage.getItem('tcg-rewinds') === '1'; } catch {}
+function toggleEngine() { engineOpen = !engineOpen; $('engine').classList.toggle('open', engineOpen); if (engineOpen) renderEngine(); }
+function renderEngine() {
+  if (!state || !engineOpen) return;
+  const d = call('debug'), t = call('tree');
+  $('enginestats').innerHTML = `hash <code>${esc(d.hash)}</code> · ${d.events} events · ${d.answers} answers · ${d.nodes} nodes · ${d.snapshots} snapshots · last action <code>${engineMs.toFixed(1)} ms</code>`;
+  // Timeline: depth-first, the current path straight down, other branches indented under the
+  // decision they branch from.
+  const kids = {};
+  for (const n of t.nodes) (kids[n[1]] ||= []).push(n);
+  const lines = [];
+  (function walk(parent, indent) {
+    const list = (kids[parent] || []).sort((a, b) => (b[4] - a[4]) || (a[0] - b[0]));
+    // The first child continues the line; any other child starts a branch, indented once.
+    list.forEach((n, k) => {
+      const [id, , turn, who, onPath, label] = n;
+      const ind = indent + (k > 0 ? 1 : 0);
+      lines.push(`<div class="tl${onPath ? '' : ' off'}${id === t.current ? ' cur' : ''}" style="padding-left:${4 + ind * 14}px" onclick="rewindTo(${id})"
+        title="Rewind to just before this decision"><span class="tn">T${turn}</span><span class="c${who}">P${who + 1}</span><span>${k > 0 ? '⎇ ' : ''}${esc(label)}</span></div>`);
+      if (id === t.current) lines.push(`<div class="tlnow" style="padding-left:${4 + ind * 14}px">▶ now</div>`);
+      walk(id, ind);
+    });
+  })(0, 0);
+  if (t.current === 0) lines.unshift('<div class="tlnow">▶ now (start)</div>');
+  const tl = $('timeline');
+  tl.innerHTML = lines.join('') || '<div class="hint">No decisions yet.</div>';
+  const cur = tl.querySelector('.tlnow'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  $('frames').innerHTML = d.frames.map(f => `<div class="frame" onclick="this.classList.toggle('x')"><b>${esc(f.name)}</b><pre>${esc(f.detail)}</pre></div>`).join('') || '<div class="hint">empty (game over)</div>';
+  $('trace').innerHTML = d.batches.map(b => `<div class="batch"><div class="bh">BATCH ${esc(b.batch)}</div>${b.events.map(e =>
+    `<div class="ev2" onclick="this.classList.toggle('x')"><span class="id">#${e.id}</span> ${e.private ? '🔒 ' : ''}${esc(e.text)}<span class="cause">${esc(e.cause)}</span>
+      ${e.lineage !== e.id ? `<div class="rep">↳ replaces #${e.lineage} (614)</div>` : ''}<pre>${esc(e.raw)}</pre></div>`).join('')}</div>`).join('') || '<div class="hint">No events since the last action.</div>';
+}
+// The first decision of a turn on the current path.
+function rewindTurn(turn) {
+  const n = call('tree').nodes.find(x => x[4] && x[2] === turn);
+  if (n) rewindTo(n[0]); else showError('No decision of yours in that turn.');
+}
+function rewindTo(node) {
+  if (!$('rewinds').checked) return showError('Rewinds are off: turn on "Allow rewinds" in the settings.');
+  run('before ' + node);
+}
+function inspect(id) {
+  const r = call('inspect ' + id);
+  if (r.error) return showError(r.error);
+  $('inspect').innerHTML = `<h4>Inspector · ${esc(r.name)}</h4><div class="two"><div><div class="hint">Printed (card definition)</div><pre>${esc(r.printed)}</pre></div>
+    <div><div class="hint">Projected (613 layers applied)</div><pre>${esc(r.projected)}</pre></div></div><div class="hint">View</div><pre>${esc(r.view)}</pre>`;
+}
+document.addEventListener('contextmenu', e => {
+  const c = e.target.closest('.card');
+  if (!c || !c.dataset.id || !state) return;
+  e.preventDefault();
+  if (!engineOpen) toggleEngine();
+  inspect(c.dataset.id);
+});
+
 // ---- interaction ----
 function clickObj(ev, id) {
   ev.stopPropagation();
@@ -564,6 +667,12 @@ document.addEventListener('click', e => { if (!e.target.closest('#menu')) hideMe
 document.addEventListener('keydown', e => {
   if (e.target.closest('textarea, input, select')) return;
   if (e.key === ' ' && $('primary')) { e.preventDefault(); $('primary').click(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && state) {
+    e.preventDefault();
+    if (!$('rewinds').checked) return showError('Rewinds are off: turn on "Allow rewinds" in the settings.');
+    run(e.shiftKey ? 'redo' : 'undo');
+  }
+  if (e.key.toLowerCase() === 'd' && !e.ctrlKey && !e.metaKey) toggleEngine();
   if (e.key === 'Escape') hideMenu();
 });
 document.addEventListener('mouseover', e => {

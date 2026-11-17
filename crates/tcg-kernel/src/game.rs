@@ -282,6 +282,12 @@ impl Game {
         visible_to(self.state.log(), self.viewer(a))
     }
 
+    /// The continuation stack, bottom first, as debug text (v0.5 §5.1), for host debuggers.
+    /// Omniscient: it shows what every frame holds, hidden information included.
+    pub fn debug_frames(&self) -> Vec<alloc::string::String> {
+        self.frames.iter().map(|f| alloc::format!("{f:?}")).collect()
+    }
+
     pub fn log(&self) -> &[LogEntry] {
         self.state.log()
     }

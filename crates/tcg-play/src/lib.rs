@@ -133,13 +133,40 @@ fn deck_text(pool: &Pool, deck: &[CardId]) -> String {
     counts.iter().map(|(n, k)| format!("{k} {n}")).collect::<Vec<_>>().join("\n")
 }
 
+/// One answer in the decision tree. Answering differently after a rewind makes a branch; every
+/// node stays reachable (P4: a node is its path of answers from the start).
+struct Node {
+    parent: usize,
+    answer: u32,
+    label: String,
+    /// Answered by the person (not auto-pass, auto-pay or the agent).
+    human: bool,
+    turn: u32,
+    decider: u8,
+    /// The child last visited, for redo.
+    last_child: Option<usize>,
+    children: Vec<usize>,
+}
+
+/// A snapshot every this many answers along a path (P3: a snapshot is a clone), so a jump
+/// replays at most this many answers.
+const SNAPSHOT_EVERY: usize = 32;
+
 /// One game in progress, with what's needed to replay it.
 pub struct Session {
     pub pool: Pool,
     game: Option<Game>,
     seed: u64,
     decks: [String; 2],
+    /// The answers on the current path (the replay).
     answers: Vec<u32>,
+    /// The decision tree (node 0 is the start), the current path of node ids (`path[k]` is the
+    /// node after `k` answers), and snapshots by node id.
+    nodes: Vec<Node>,
+    path: Vec<usize>,
+    snapshots: BTreeMap<usize, Game>,
+    /// Whether the answer being made comes from the person (set by the `respond` command).
+    human: bool,
     names: BTreeMap<ObjectId, String>,
     /// Who controlled each object when last seen (for "Player 2 casts …" after it moved on).
     controllers: BTreeMap<ObjectId, PlayerId>,
@@ -181,6 +208,10 @@ impl Session {
             seed: 0,
             decks: [String::new(), String::new()],
             answers: Vec::new(),
+            nodes: Vec::new(),
+            path: Vec::new(),
+            snapshots: BTreeMap::new(),
+            human: false,
             names: BTreeMap::new(),
             controllers: BTreeMap::new(),
             mark: 0,
@@ -201,9 +232,40 @@ impl Session {
                 Ok("{\"ok\":true}".into())
             }
             "respond" => match rest.split_whitespace().next().unwrap_or("").parse::<u32>() {
-                Ok(i) => self.respond(i).and_then(|_| self.state(cmd_view(rest))),
+                Ok(i) => {
+                    self.human = true;
+                    let r = self.respond(i);
+                    self.human = false;
+                    r.and_then(|_| self.state(cmd_view(rest)))
+                }
                 Err(_) => Err("respond N".into()),
             },
+            "undo" => self.undo().and_then(|_| self.state(rest.trim())),
+            "redo" => self.redo().and_then(|_| self.state(rest.trim())),
+            "jump" => {
+                let mut f = rest.split_whitespace();
+                match f.next().and_then(|x| x.parse::<usize>().ok()) {
+                    Some(n) => self.jump(n).and_then(|_| self.state(f.next().unwrap_or(""))),
+                    None => Err("jump NODE".into()),
+                }
+            }
+            // Just before answer N was made (to change it); redo replays it.
+            "before" => {
+                let mut f = rest.split_whitespace();
+                match f.next().and_then(|x| x.parse::<usize>().ok()).filter(|&n| n > 0 && n < self.nodes.len()) {
+                    Some(n) => {
+                        let parent = self.nodes[n].parent;
+                        self.jump(parent).and_then(|_| {
+                            self.nodes[parent].last_child = Some(n);
+                            self.state(f.next().unwrap_or(""))
+                        })
+                    }
+                    None => Err("before NODE".into()),
+                }
+            }
+            "tree" => Ok(self.tree_json()),
+            "debug" => self.debug_json(),
+            "inspect" => self.inspect(rest.trim()),
             "pass-step" => self.pass_until(false).and_then(|_| self.state("")),
             "pass-turn" => self.pass_until(true).and_then(|_| self.state("")),
             "auto-pay" => self.auto_pay().and_then(|_| self.state("")),
@@ -283,6 +345,19 @@ impl Session {
         self.seed = seed;
         self.decks = [d0.to_string(), d1.to_string()];
         self.answers.clear();
+        self.nodes = vec![Node {
+            parent: 0,
+            answer: 0,
+            label: "Start".into(),
+            human: true,
+            turn: 0,
+            decider: 0,
+            last_child: None,
+            children: Vec::new(),
+        }];
+        self.path = vec![0];
+        self.snapshots.clear();
+        self.snapshots.insert(0, g_snapshot(&self.game));
         self.names.clear();
         self.controllers.clear();
         self.agent = Pcg64::new(u128::from(seed), 7);
@@ -291,6 +366,45 @@ impl Session {
     }
 
     fn respond(&mut self, i: u32) -> Result<(), String> {
+        let g = self.game.as_ref().ok_or("no game")?;
+        let Some(p) = g.pending().cloned() else { return Err("the game is over".into()) };
+        let mut legal = Vec::new();
+        g.legal(&mut legal);
+        let r = legal.get(i as usize).cloned().ok_or("no such response")?;
+        let label = self.label(g, &p.kind, &r);
+        let turn = g.turn_number();
+        self.apply(i)?;
+        // The tree: an existing child with the same answer, or a new branch.
+        let cur = *self.path.last().expect("root");
+        let child = match self.nodes[cur].children.iter().copied().find(|&c| self.nodes[c].answer == i) {
+            Some(c) => c,
+            None => {
+                self.nodes.push(Node {
+                    parent: cur,
+                    answer: i,
+                    label,
+                    human: self.human,
+                    turn,
+                    decider: p.decider.0,
+                    last_child: None,
+                    children: Vec::new(),
+                });
+                let c = self.nodes.len() - 1;
+                self.nodes[cur].children.push(c);
+                c
+            }
+        };
+        self.nodes[child].human |= self.human;
+        self.nodes[cur].last_child = Some(child);
+        self.path.push(child);
+        if self.answers.len().is_multiple_of(SNAPSHOT_EVERY) && !self.snapshots.contains_key(&child) {
+            self.snapshots.insert(child, g_snapshot(&self.game));
+        }
+        Ok(())
+    }
+
+    /// Apply one answer to the game (no bookkeeping beyond the replay path and names).
+    fn apply(&mut self, i: u32) -> Result<(), String> {
         let g = self.game.as_mut().ok_or("no game")?;
         let Some(p) = g.pending().cloned() else { return Err("the game is over".into()) };
         let mut legal = Vec::new();
@@ -300,6 +414,158 @@ impl Session {
         self.answers.push(i);
         self.remember_names();
         Ok(())
+    }
+
+    /// Go to any node of the tree: restore the nearest snapshot on its path and replay from there.
+    fn jump(&mut self, node: usize) -> Result<(), String> {
+        if node >= self.nodes.len() {
+            return Err("no such node".into());
+        }
+        let mut path = vec![node];
+        while let Some(&n) = path.last() {
+            if n == 0 {
+                break;
+            }
+            path.push(self.nodes[n].parent);
+        }
+        path.reverse();
+        let k = (0..path.len()).rev().find(|&k| self.snapshots.contains_key(&path[k])).expect("the root has one");
+        self.game = Some(self.snapshots[&path[k]].clone());
+        self.answers = path[1..=k].iter().map(|&n| self.nodes[n].answer).collect();
+        for &n in &path[k + 1..] {
+            self.apply(self.nodes[n].answer)?;
+        }
+        for w in path.windows(2) {
+            self.nodes[w[0]].last_child = Some(w[1]);
+        }
+        self.path = path;
+        Ok(())
+    }
+
+    /// Back to just before the last answer the person made.
+    fn undo(&mut self) -> Result<(), String> {
+        let Some(&h) = self.path[1..].iter().rev().find(|&&n| self.nodes[n].human) else {
+            return Err("nothing to undo".into());
+        };
+        self.jump(self.nodes[h].parent)
+    }
+
+    /// Forward along the last visited branch: the next answer the person made and what auto-pass
+    /// did after it.
+    fn redo(&mut self) -> Result<(), String> {
+        let cur = *self.path.last().expect("root");
+        let Some(mut n) = self.nodes[cur].last_child else { return Err("nothing to redo".into()) };
+        while let Some(c) = self.nodes[n].last_child {
+            if self.nodes[c].human {
+                break;
+            }
+            n = c;
+        }
+        self.jump(n)
+    }
+
+    /// The engine panel: the continuation stack (top first), the events since the mark grouped
+    /// by batch with their envelopes (id, lineage, cause; v0.5 §5.3.3), and the state hash.
+    /// Omniscient by design: it is a debugger.
+    fn debug_json(&self) -> Result<String, String> {
+        let g = self.game()?;
+        let short = |t: &str, n: usize| -> String {
+            let t: String = t.chars().filter(|c| *c != '\n').collect();
+            if t.chars().count() > n { format!("{}…", t.chars().take(n).collect::<String>()) } else { t }
+        };
+        let frames: Vec<String> = g
+            .debug_frames()
+            .iter()
+            .rev()
+            .map(|f| {
+                let name: String = f.chars().take_while(|c| c.is_alphanumeric()).collect();
+                format!("{{\"name\":{},\"detail\":{}}}", esc(&name), esc(&short(f, 600)))
+            })
+            .collect();
+        let log = g.log();
+        // The mark counts events visible to everyone; the log has them all, so map by event id.
+        let seen = g.events(Audience::Omniscient).len();
+        let from =
+            log.len().saturating_sub(seen.saturating_sub(self.mark.min(seen))).max(log.len().saturating_sub(400));
+        let mut batches: Vec<(String, Vec<String>)> = Vec::new();
+        for e in &log[from..] {
+            let env = &e.env;
+            let batch = format!("{:?}", env.batch);
+            let text = self.event_text(&env.event);
+            let raw = format!("{:?}", env.event);
+            let ev = format!(
+                "{{\"id\":{},\"lineage\":{},\"cause\":{},\"text\":{},\"raw\":{},\"private\":{}}}",
+                esc(&digits(&format!("{:?}", env.id))),
+                esc(&digits(&format!("{:?}", env.lineage))),
+                esc(&format!("{:?}", env.cause)),
+                esc(&if text.is_empty() { raw.split([' ', '{', '(']).next().unwrap_or("").to_string() } else { text }),
+                esc(&short(&raw, 300)),
+                !matches!(e.visibility, Visibility::Public)
+            );
+            match batches.last_mut() {
+                Some((b, list)) if *b == batch => list.push(ev),
+                _ => batches.push((batch, vec![ev])),
+            }
+        }
+        let batches: Vec<String> = batches
+            .iter()
+            .map(|(b, l)| format!("{{\"batch\":{},\"events\":[{}]}}", esc(&digits(b)), l.join(",")))
+            .collect();
+        Ok(format!(
+            "{{\"frames\":[{}],\"batches\":[{}],\"hash\":{},\"events\":{},\"answers\":{},\"nodes\":{},\"snapshots\":{}}}",
+            frames.join(","),
+            batches.join(","),
+            esc(&g.state_hash().to_string()),
+            log.len(),
+            self.answers.len(),
+            self.nodes.len(),
+            self.snapshots.len()
+        ))
+    }
+
+    /// One object: the printed card and the projected characteristics (613), as debug text.
+    fn inspect(&self, id: &str) -> Result<String, String> {
+        let g = self.game()?;
+        let obj = self.names.keys().copied().find(|&o| oid(o) == id).ok_or("unknown object")?;
+        let v = g.view(Audience::Omniscient);
+        let ov = v
+            .battlefield
+            .iter()
+            .chain(&v.stack)
+            .chain(&v.exile)
+            .chain(v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)))
+            .find(|o| o.id == obj)
+            .ok_or("not in a visible zone")?;
+        let printed = ov.card.and_then(|c| self.pool.db.get(c)).map_or(String::new(), |d| format!("{d:#?}"));
+        let projected = g.chars(obj).map_or("(no characteristics)".into(), |c| format!("{c:#?}"));
+        Ok(format!(
+            "{{\"name\":{},\"printed\":{},\"projected\":{},\"view\":{}}}",
+            esc(&self.name(obj)),
+            esc(&printed.chars().take(6000).collect::<String>()),
+            esc(&projected.chars().take(6000).collect::<String>()),
+            esc(&format!("{ov:#?}"))
+        ))
+    }
+
+    /// The person's answers as a tree: id, parent (nearest answer by the person), turn, decider,
+    /// label; with the current node and the nodes on the current path.
+    fn tree_json(&self) -> String {
+        let human_parent = |mut n: usize| loop {
+            n = self.nodes[n].parent;
+            if n == 0 || self.nodes[n].human {
+                return n;
+            }
+        };
+        let on_path: std::collections::BTreeSet<usize> = self.path.iter().copied().collect();
+        let nodes: Vec<String> = (1..self.nodes.len())
+            .filter(|&n| self.nodes[n].human)
+            .map(|n| {
+                let x = &self.nodes[n];
+                format!("[{n},{},{},{},{},{}]", human_parent(n), x.turn, x.decider, on_path.contains(&n), esc(&x.label))
+            })
+            .collect();
+        let cur = self.path.iter().rev().copied().find(|&n| n == 0 || self.nodes[n].human).unwrap_or(0);
+        format!("{{\"nodes\":[{}],\"current\":{cur},\"depth\":{}}}", nodes.join(","), self.answers.len())
     }
 
     /// Pass priority (for whoever has it) until the step changes, or with `turn` the turn, or a
@@ -478,7 +744,11 @@ impl Session {
     }
 
     pub fn replay_text(&self) -> String {
-        let answers: Vec<String> = self.answers.iter().map(u32::to_string).collect();
+        // Answers made automatically are marked `*` (undo skips them after loading).
+        let answers: Vec<String> = self.path[1..]
+            .iter()
+            .map(|&n| format!("{}{}", if self.nodes[n].human { "" } else { "*" }, self.nodes[n].answer))
+            .collect();
         format!(
             "tcg-replay 1\nseed {}\ndeck0\n{}\ndeck1\n{}\nanswers {}\n",
             self.seed,
@@ -499,9 +769,11 @@ impl Session {
         let (d1, answers) = rest.split_once("\nanswers").ok_or("answers")?;
         self.start(seed, d0, d1)?;
         for a in answers.split_whitespace() {
-            let i: u32 = a.parse().map_err(|_| "answer")?;
+            self.human = !a.starts_with('*');
+            let i: u32 = a.trim_start_matches('*').parse().map_err(|_| "answer")?;
             self.respond(i)?;
         }
+        self.human = false;
         Ok(())
     }
 
@@ -965,6 +1237,14 @@ impl Session {
         );
         Ok(o)
     }
+}
+
+fn digits(s: &str) -> String {
+    s.chars().filter(char::is_ascii_digit).collect()
+}
+
+fn g_snapshot(g: &Option<Game>) -> Game {
+    g.clone().expect("a game")
 }
 
 fn cmd_view(rest: &str) -> &str {
