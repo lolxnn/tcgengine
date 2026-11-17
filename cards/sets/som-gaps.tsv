@@ -1,37 +1,37 @@
-# oracle_id	name	vocabulary gap (what the card needs; v0.5 §7: rejected until it exists)
-cf082161-47ff-46b9-926d-3fa5e5727861	Abuna Acolyte	prevention shield for the next N damage, remainder kept across events (615.7)
-94ab7d13-bcd7-419f-9e68-bd8e7ef66d42	Clone Shell	face-down exile and turning face up (406.3, 708)
-4893a301-29a8-4a0e-845c-8ddb5cb8db25	Darksteel Juggernaut	attacks each combat if able, any defender (508.1d)
-17134950-fdb3-48d0-b541-419db673f4c9	Echo Circlet	can block additional creatures (509.1a)
-0340cfcb-fc96-40d2-8175-31a0093615bb	Engulfing Slagwurm	block event patterns binding both creatures (509.3c, 509.3d)
-bcaf3f32-c4e5-4d39-be98-bfc00327021b	Ezuri's Archers	blocks pattern filtering the blocked attacker (509.3c)
-47d4da1e-b1a2-4a23-9b96-c85d5d20e3ef	Flameborn Hellion	attacks each combat if able, any defender (508.1d)
-bd3ce6a2-9efc-4dab-a357-9f2aa0a4c0c6	Flesh Allergy	turn-history count of events (this-turn PATTERN)
-af6d6844-c612-4731-86da-59a8fa02956b	Furnace Celebration	sacrificed event pattern (701.21a)
-d2310103-ec84-49df-bb12-0f0f175ee801	Geth, Lord of the Vault	X in an activated ability's cost (602.2b, 107.3)
-f4350c4e-7e53-4401-b889-14bed27bee9c	Grafted Exoskeleton	becomes-unattached pattern binding the former host (701.3)
-7af1d7f9-058a-4ccb-96b7-fc391b615c09	Grand Architect	mana with spending restrictions (106.6)
-8462a2fa-944b-4fff-a161-10345690b56f	Ichorclaw Myr	becomes-blocked pattern (509.3c)
-72dfd729-ebba-4bb1-83eb-54c2051fea3b	Infiltration Lens	becomes-blocked-by pattern, once per blocker (509.3d)
-589186e0-3ebe-46a3-a9e7-798b1712fa93	Koth of the Hammer	emblems (114.1)
-a33f6070-590c-4be8-9180-b1ac2608cbc4	Leonin Arbiter	forbid searching libraries (701.23); per-player payment exempting until end of turn
-deeb942b-cf50-43f7-90a9-bdce4e42123a	Memoricide	choose a card name matching a predicate (201.3)
-6ebdc9f3-6b23-4716-8011-48f00d7e30c8	Mimic Vat	token that's a copy of an object (707.2, 111.10)
-6f98c1eb-0f52-4d21-a266-e8d52f98c1b3	Molten Psyche	turn-history count of events (this-turn PATTERN)
-c53ba31a-ba27-4e17-9a92-311acb1cab29	Myr Battlesphere	defending player / what an attacker attacks (508.1b)
-d071e2fc-3be8-4168-afa9-ba34edad18b9	Myr Propagator	token that's a copy of an object (707.2, 111.10)
-82b327c6-5cd9-4bee-bef4-860522bded9c	Myr Reservoir	mana with spending restrictions (106.6)
-2fdeb920-2e48-4308-9517-743eec219c04	Necrotic Ooze	gain the activated abilities of other objects (613.1f)
-a483b1fd-751a-447e-8e4f-a54b1c194d2c	Ogre Geargrabber	lose-control event pattern; unattach verb (701.3d)
-668fc293-1b8f-4870-9784-4ac660925e30	Precursor Golem	copy a spell for each other legal target, one target each (707.10c)
-7f3b6c25-b855-4ea5-a8ad-d954a6cdffb7	Prototype Portal	token that's a copy of an object (707.2, 111.10)
-c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3	Quicksilver Gargantuan	copy exception setting power/toughness (707.9b)
-6f45ac24-e153-4ec1-a41f-989f9547d409	Scrapdiver Serpent	defending player expression (506.2, 509.1b)
-bbd0c406-c995-46e0-898d-375fdbede203	Semblance Anvil	cost reduction (601.2f); shares a card type predicate
-21b7cf4f-1c86-4700-be71-68c974d143b0	Shape Anew	reveal until (701.20), binding the hit and the rest
-6e64f1e0-ddd6-4ee7-8797-086e234b02e8	Steel Hellkite	player dealt combat damage by SOURCE this turn (120)
-6dd5782d-2d1a-4d6b-8381-e15d0d5be24f	Stoic Rebuttal	conditional cost reduction for the spell itself (601.2f)
-887a9f2f-17b4-4a20-a464-9665cde6f293	Tangle Angler	must-block requirement (509.1c)
-41353001-eba4-45b5-8dd2-09d49b63b6b1	Tunnel Ignus	turn-history count of events (this-turn PATTERN)
-4325ae73-af43-4a7d-a552-9909f0dc77db	Turn Aside	predicate on a spell's targets (115.10)
-a8bf8ff8-d924-4fd2-b5ed-05b38f55325a	Venser, the Sojourner	emblems (114.1); effect whose affected set isn't locked (611.2c exception)
+# oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (all of Magic)	class
+cf082161-47ff-46b9-926d-3fa5e5727861	Abuna Acolyte	prevention shield for the next N damage, remainder kept across events (615.7)	prevent the next (?:[2-9]|\d\d|x) damage that would be dealt	62	general
+94ab7d13-bcd7-419f-9e68-bd8e7ef66d42	Clone Shell	face-down exile and turning face up (406.3, 708)	exile[^.]*face down	137	general
+4893a301-29a8-4a0e-845c-8ddb5cb8db25	Darksteel Juggernaut	attacks each combat if able, any defender (508.1d)	attacks each (?:combat|turn) if able	124	general
+17134950-fdb3-48d0-b541-419db673f4c9	Echo Circlet	can block additional creatures (509.1a)	can block (?:an additional|any number of)	38	general
+0340cfcb-fc96-40d2-8175-31a0093615bb	Engulfing Slagwurm	block event patterns binding both creatures (509.3c, 509.3d)	blocks or becomes blocked by	41	general
+bcaf3f32-c4e5-4d39-be98-bfc00327021b	Ezuri's Archers	blocks pattern filtering the blocked attacker (509.3c)	whenever [^.]*\bblocks an? (?:creature|[a-z]+ creature|creature with)	25	general
+47d4da1e-b1a2-4a23-9b96-c85d5d20e3ef	Flameborn Hellion	attacks each combat if able, any defender (508.1d)	attacks each (?:combat|turn) if able	124	general
+bd3ce6a2-9efc-4dab-a357-9f2aa0a4c0c6	Flesh Allergy	turn-history count of events (this-turn PATTERN)	(?:died|drawn|been cast|entered the battlefield[^.]*|was put into [^.]*) this turn	175	general
+af6d6844-c612-4731-86da-59a8fa02956b	Furnace Celebration	sacrificed event pattern (701.21a)	whenever you sacrifice	79	general
+d2310103-ec84-49df-bb12-0f0f175ee801	Geth, Lord of the Vault	X in an activated ability's cost (602.2b, 107.3)	(?:^|\n)[^\n:]*\{X\}[^\n:]*:	156	general
+f4350c4e-7e53-4401-b889-14bed27bee9c	Grafted Exoskeleton	becomes-unattached pattern binding the former host (701.3)	becomes unattached	4	recurring
+7af1d7f9-058a-4ccb-96b7-fc391b615c09	Grand Architect	mana with spending restrictions (106.6)	spend this mana only	169	general
+8462a2fa-944b-4fff-a161-10345690b56f	Ichorclaw Myr	becomes-blocked pattern (509.3c)	becomes blocked(?! by)	165	general
+72dfd729-ebba-4bb1-83eb-54c2051fea3b	Infiltration Lens	becomes-blocked-by pattern, once per blocker (509.3d)	becomes blocked by	72	general
+589186e0-3ebe-46a3-a9e7-798b1712fa93	Koth of the Hammer	emblems (114.1)	you get an emblem	83	general
+a33f6070-590c-4be8-9180-b1ac2608cbc4	Leonin Arbiter	forbid searching libraries (701.23); per-player payment exempting until end of turn	can't search libraries	4	recurring
+deeb942b-cf50-43f7-90a9-bdce4e42123a	Memoricide	choose a card name matching a predicate (201.3)	choose a (?:nonland|nonbasic|creature|noncreature)[^.]*card name	24	general
+6ebdc9f3-6b23-4716-8011-48f00d7e30c8	Mimic Vat	token that's a copy of an object (707.2, 111.10)	create a token that's a copy of	291	general
+6f98c1eb-0f52-4d21-a266-e8d52f98c1b3	Molten Psyche	turn-history count of events (this-turn PATTERN)	(?:died|drawn|been cast|entered the battlefield[^.]*|was put into [^.]*) this turn	175	general
+c53ba31a-ba27-4e17-9a92-311acb1cab29	Myr Battlesphere	defending player / what an attacker attacks (508.1b)	defending player|player or planeswalker it's attacking	591	general
+d071e2fc-3be8-4168-afa9-ba34edad18b9	Myr Propagator	token that's a copy of an object (707.2, 111.10)	create a token that's a copy of	291	general
+82b327c6-5cd9-4bee-bef4-860522bded9c	Myr Reservoir	mana with spending restrictions (106.6)	spend this mana only	169	general
+2fdeb920-2e48-4308-9517-743eec219c04	Necrotic Ooze	gain the activated abilities of other objects (613.1f)	has all activated abilities of	19	general
+a483b1fd-751a-447e-8e4f-a54b1c194d2c	Ogre Geargrabber	lose-control event pattern; unattach verb (701.3d)	when you lose control of	9	recurring
+668fc293-1b8f-4870-9784-4ac660925e30	Precursor Golem	copy a spell for each other legal target, one target each (707.10c)	cop(?:y|ies) (?:that|the) spell for each	5	recurring
+7f3b6c25-b855-4ea5-a8ad-d954a6cdffb7	Prototype Portal	token that's a copy of an object (707.2, 111.10)	create a token that's a copy of	291	general
+c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3	Quicksilver Gargantuan	copy exception setting power/toughness (707.9b)	copy of [^.]*except (?:it's|its power and toughness are|it is) 	112	general
+6f45ac24-e153-4ec1-a41f-989f9547d409	Scrapdiver Serpent	defending player expression (506.2, 509.1b)	defending player|player or planeswalker it's attacking	591	general
+bbd0c406-c995-46e0-898d-375fdbede203	Semblance Anvil	cost reduction (601.2f); shares a card type predicate	costs? \{\d+\} less to cast	521	general
+21b7cf4f-1c86-4700-be71-68c974d143b0	Shape Anew	reveal until (701.20), binding the hit and the rest	reveals? cards from the top of [^.]* library until	114	general
+6e64f1e0-ddd6-4ee7-8797-086e234b02e8	Steel Hellkite	player dealt combat damage by SOURCE this turn (120)	dealt combat damage by [^.]* this turn	7	recurring
+6dd5782d-2d1a-4d6b-8381-e15d0d5be24f	Stoic Rebuttal	conditional cost reduction for the spell itself (601.2f)	costs? \{\d+\} less to cast	521	general
+887a9f2f-17b4-4a20-a464-9665cde6f293	Tangle Angler	must-block requirement (509.1c)	blocks? [^.]* this turn if able	23	general
+41353001-eba4-45b5-8dd2-09d49b63b6b1	Tunnel Ignus	turn-history count of events (this-turn PATTERN)	(?:died|drawn|been cast|entered the battlefield[^.]*|was put into [^.]*) this turn	175	general
+4325ae73-af43-4a7d-a552-9909f0dc77db	Turn Aside	predicate on a spell's targets (115.10)	(?:spell|ability) that targets	130	general
+a8bf8ff8-d924-4fd2-b5ed-05b38f55325a	Venser, the Sojourner	emblems (114.1); effect whose affected set isn't locked (611.2c exception)	you get an emblem	83	general

@@ -20,7 +20,10 @@ card. Scryfall etiquette (https://scryfall.com/docs/api): a generic User-Agent a
 header, 120 ms between requests, no personal data sent.
 Card data and images (c) Wizards of the Coast, served by Scryfall.
 """
-import gzip, json, os, re, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scryfall_bulk  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEADERS = {'User-Agent': 'tcg-engine-importer/0.1', 'Accept': 'application/json'}
@@ -40,32 +43,10 @@ def get(url):
 
 
 def rulings_by_oracle_id():
-    """The rulings bulk file: gzipped JSON Lines on Scryfall's data CDN, downloaded once and
-    cached by its publication time. The bulk metadata itself is cached for a day."""
-    cache_dir = os.path.join(ROOT, 'target/scryfall')
-    os.makedirs(cache_dir, exist_ok=True)
-    meta_path = os.path.join(cache_dir, 'bulk-data.json')
-    if not (os.path.exists(meta_path) and time.time() - os.path.getmtime(meta_path) < 86400):
-        json.dump(get('https://api.scryfall.com/bulk-data'), open(meta_path, 'w'))
-    meta = next(b for b in json.load(open(meta_path))['data'] if b['type'] == 'rulings')
-    stamp = re.sub(r'[^0-9]', '', meta['updated_at'])[:14]
-    path = os.path.join(cache_dir, f'rulings-{stamp}.jsonl.gz')
-    if not os.path.exists(path):
-        for old in os.listdir(cache_dir):
-            if old.startswith('rulings-'):
-                os.remove(os.path.join(cache_dir, old))
-        print(f'downloading the rulings bulk file ({meta.get("compressed_size", 0) // 1_000_000} MB, one request)', file=sys.stderr)
-        req = urllib.request.Request(meta['jsonl_download_uri'], headers=HEADERS)
-        with urllib.request.urlopen(req) as r, open(path + '.part', 'wb') as f:
-            while chunk := r.read(1 << 20):
-                f.write(chunk)
-        os.rename(path + '.part', path)
+    """The rulings bulk file (scryfall_bulk: one download, cached)."""
     out = {}
-    with gzip.open(path, 'rt') as f:
-        for line in f:
-            if line.strip():
-                r = json.loads(line)
-                out.setdefault(r['oracle_id'], []).append(r)
+    for r in scryfall_bulk.records('rulings'):
+        out.setdefault(r['oracle_id'], []).append(r)
     return out
 
 

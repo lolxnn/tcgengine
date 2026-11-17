@@ -1,2 +1,3 @@
 /target
+# Scryfall bulk downloads are cached in target/scryfall/ (scripts/scryfall_bulk.py).
 /data
