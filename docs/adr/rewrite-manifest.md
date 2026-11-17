@@ -1,6 +1,6 @@
 # Rewrite manifest
 
-Status: **draft, awaiting approval by a person** (K0 deliverable 4 of
+Status: **approved** by the project owner (2026-11-17) (K0 deliverable 4 of
 `docs/architectures/v0.5.md` §9.1). Once approved, implementing agents read it and never add,
 remove or move entries (§9.2 rule 1).
 
