@@ -1,0 +1,10 @@
+(card "Lord of the Unreal"
+  (oracle-id "cc60181a-5eeb-4d66-9876-3194bac1e7a7")
+  (cost {U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Illusion creatures you control get +1/+1 and have hexproof. (They can't be the targets of spells or abilities your opponents control.)
+  (static
+    (affect (permanents (and creature (subtype illusion) (controlled-by you)))
+      (modify-pt 1 1) (add-ability (keyword hexproof)))))

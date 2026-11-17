@@ -1,0 +1,6 @@
+(card "Dragon's Claw"
+  (oracle-id "bd8d707d-1201-42c6-bce6-fbda12ce5ea8")
+  (cost {2})
+  (types artifact)
+  ; Whenever a player casts a red spell, you may gain 1 life.
+  (triggered (casts s (color red) :by (players)) (may :by you (gain-life you 1))))

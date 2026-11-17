@@ -1,0 +1,9 @@
+(card "Griffin Rider"
+  (oracle-id "af8aa11b-34be-42a3-a8a2-3cad38f29f66")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 1 1)
+  ; As long as you control a Griffin creature, this creature gets +3/+3 and has flying.
+  (static :if (exists (permanents (and creature (subtype griffin) (controlled-by you))))
+    (affect this (modify-pt 3 3) (add-ability (keyword flying)))))

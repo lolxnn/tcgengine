@@ -1,0 +1,6 @@
+(card "Kraken's Eye"
+  (oracle-id "14a21d8a-2097-4150-8af5-8c155049477a")
+  (cost {2})
+  (types artifact)
+  ; Whenever a player casts a blue spell, you may gain 1 life.
+  (triggered (casts s (color blue) :by (players)) (may :by you (gain-life you 1))))

@@ -150,13 +150,15 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 17] = [
+const BINDERS: [&str; 19] = [
     "dies",
     "untaps",
     "becomes-target",
     "becomes-tapped",
     "gains-control",
     "attacks",
+    "blocks",
+    "casts",
     "as",
     "let",
     "choose",
@@ -459,10 +461,19 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
         "static" => {
             let mut opts = StaticOpts::default();
             let mut i = 0;
-            if rest.first().and_then(Sx::atom) == Some(":zone") {
-                opts.zone =
-                    Some(zone(rest.get(1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?)?);
-                i = 2;
+            while let Some(k) = rest.get(i).and_then(Sx::atom) {
+                let v = rest.get(i + 1).ok_or_else(|| Error { message: format!("{k} VALUE"), span: f.span() })?;
+                match k {
+                    ":zone" => opts.zone = Some(zone(v)?),
+                    // 611.3: (static :if COND RULE…)
+                    ":if" => {
+                        let (e, t) = expr(v, &mut cx)?;
+                        expect(v, t, &[Ty::Bool], "a condition")?;
+                        opts.cond = Some(e);
+                    }
+                    _ => return err(&rest[i], "expected :zone or :if"),
+                }
+                i += 2;
             }
             let rules = rest[i..].iter().map(|r| rule(r, &mut cx)).collect::<Result<Vec<_>, _>>()?;
             Ability::Static { opts, rules }
@@ -708,7 +719,7 @@ fn head_is(x: &Sx, h: &str) -> bool {
 fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let l = list(x, "an event pattern")?;
     let head = x.head().unwrap_or("");
-    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana"]);
+    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana", "combat"]);
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
         let (name, set) = match pos[..] {
@@ -870,6 +881,18 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Destroy));
             p
         }
+        // (blocks NAME [PRED]) (509.1, 509.3)
+        "blocks" => object_kind(EventPattern::new(EventKind::BlockerDeclared), cx)?,
+        // (casts NAME [PRED] [:by PLAYERS]) (601.2i)
+        "casts" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Cast), cx)?;
+            if let Some(by) = named.get("by").copied().flatten() {
+                let (e, t) = expr(by, cx)?;
+                expect(by, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+            }
+            p
+        }
         "dealt-damage" => {
             let mut p = EventPattern::new(EventKind::Damage);
             if let Some((n, f)) = named_pair("source", cx)? {
@@ -889,6 +912,7 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             if p.players.is_some() && p.object_pred.is_some() {
                 return err(x, ":to-player and :to-object are exclusive");
             }
+            p.combat = named.contains_key("combat");
             if let Some(a) = named.get("amount").copied().flatten() {
                 p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
             }
@@ -994,6 +1018,29 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
         "cant-activate" => Mod::CantActivate { non_mana: l.get(1).and_then(Sx::atom) == Some(":non-mana") },
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        "hexproof" => Mod::Hexproof,
+        "indestructible" => Mod::Indestructible,
+        "unblockable" => Mod::Unblockable,
+        "cant-be-regenerated" => Mod::CantBeRegenerated,
+        "cant-be-countered" => Mod::CantBeCountered,
+        "landwalk" => Mod::Landwalk(
+            atom(l.get(1).ok_or_else(|| Error { message: "(landwalk SUBTYPE)".into(), span: x.span() })?, "subtype")?
+                .to_lowercase(),
+        ),
+        "can-block-only" => Mod::CanBlockOnly(pred(
+            l.get(1).ok_or_else(|| Error { message: "(can-block-only PRED)".into(), span: x.span() })?,
+            cx,
+        )?),
+        "protection" => Mod::Protection(pred(
+            l.get(1).ok_or_else(|| Error { message: "(protection PRED)".into(), span: x.span() })?,
+            cx,
+        )?),
+        "extra-land-drops" => Mod::ExtraLandDrops(
+            l.get(1)
+                .and_then(Sx::atom)
+                .and_then(|n| n.parse().ok())
+                .ok_or_else(|| Error { message: "(extra-land-drops N)".into(), span: x.span() })?,
+        ),
         "lure" => Mod::MustBeBlockedByAll,
         "min-blockers" => Mod::MinBlockers(
             l.get(1)
@@ -1135,7 +1182,7 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         cx.depth -= 1;
         return Ok(());
     }
-    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate"]);
+    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate", "unpreventable"]);
     let s = match head {
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
@@ -1259,6 +1306,14 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 (Some(":end-of-turn"), _) => Duration::EndOfTurn,
                 (Some(":forever"), _) => Duration::Forever,
                 (Some(":until-your-next-turn"), _) => Duration::UntilYourNextTurn,
+                (_, Some(":through-next-untap-of")) => {
+                    let p = list(d, "(:through-next-untap-of P)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(:through-next-untap-of P)".into(), span: d.span() })?;
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Duration::ThroughNextUntapOf(e)
+                }
                 (_, Some(":next-time")) => Duration::NextTime {
                     this_turn: list(d, "(:next-time)")?[1..].iter().any(|a| a.atom() == Some(":this-turn")),
                 },
@@ -1411,7 +1466,10 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             source: typed(0, &[Ty::Object], cx)?,
             amount: typed(1, &[Ty::Int], cx)?,
             to: typed(2, &[Ty::Object, Ty::Player, Ty::Target], cx)?,
+            unpreventable: named.contains_key("unpreventable"),
         },
+        "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
+        "exile-linked" => Verb::ExileLinked(objs(0, cx)?),
         "gain-life" => Verb::GainLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         "lose-life" => Verb::LoseLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         "shuffle" => Verb::Shuffle(typed(0, &[Ty::Player], cx)?),
@@ -1437,7 +1495,15 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
                 }
                 _ => ManaSpec::Exactly(mana(m)?),
             };
-            Verb::AddMana { who, mana }
+            let times = match named.get("times").copied().flatten() {
+                Some(q) => {
+                    let (e, t) = expr(q, cx)?;
+                    expect(q, t, &[Ty::Int], "a number")?;
+                    Some(e)
+                }
+                None => None,
+            };
+            Verb::AddMana { who, mana, times }
         }
         other => return err(x, format!("unknown statement `{other}`")),
     })
@@ -1526,7 +1592,26 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::Objects { zones, owner: None, pred: pred_opt(l.get(2), cx)? }, Ty::Objects)
         }
         "chosen" => (Expr::Chosen, Ty::Int),
+        "linked" => (Expr::Linked, Ty::Objects),
+        // (some-player NAME PLAYERS COND), (max-over NAME PLAYERS EXPR)
+        "some-player" | "max-over" => {
+            let [_, n, set, body] = l else { return err(x, format!("({head} NAME PLAYERS EXPR)")) };
+            let (over, t) = expr(set, cx)?;
+            expect(set, t, &[Ty::Players], "players")?;
+            cx.scoped(|cx| {
+                let bind = cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result);
+                let (e, t) = expr(body, cx)?;
+                if head == "some-player" {
+                    expect(body, t, &[Ty::Bool], "a condition")?;
+                    Ok((Expr::SomePlayer { bind, over: b(over), cond: b(e) }, Ty::Bool))
+                } else {
+                    expect(body, t, &[Ty::Int], "a number")?;
+                    Ok((Expr::MaxOver { bind, over: b(over), value: b(e) }, Ty::Int))
+                }
+            })?
+        }
         "active-player" => (Expr::ActivePlayer, Ty::Player),
+        "your-turn" => (Expr::YourTurn, Ty::Bool),
         "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
@@ -1634,6 +1719,9 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "untapped" => Pred::Untapped,
             "drawn-this-turn" => Pred::DrawnThisTurn,
             "other" => Pred::Other,
+            "enchanted" => Pred::Enchanted,
+            "attacking" => Pred::Attacking,
+            "blocking" => Pred::Blocking,
             "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
                 Pred::Type(CardType::parse(a).expect("known type"))
             }
@@ -1661,7 +1749,7 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         }
         "is" | "same-name-as" => {
             let (e, t) = expr(arg(1)?, cx)?;
-            expect(arg(1)?, t, &[Ty::Object], "an object")?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Target], "an object")?;
             if head == "is" { Pred::Is(b(e)) } else { Pred::SameNameAs(b(e)) }
         }
         "power" | "toughness" | "mana-value" => {
@@ -1695,6 +1783,15 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             Pred::Has(k.to_string())
         }
         "color" => Pred::Color(colors(&l[1..2])?[0]),
+        "name" => match l.get(1) {
+            Some(Sx::Str(n, _)) => Pred::NameIs(n.clone()),
+            _ => return err(x, "(name \"Card Name\")"),
+        },
+        "shares-color-with" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object], "an object")?;
+            Pred::SharesColorWith(b(e))
+        }
         "color-is" | "named" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Int], "a value")?;

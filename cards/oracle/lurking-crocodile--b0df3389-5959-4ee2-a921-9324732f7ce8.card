@@ -1,0 +1,10 @@
+(card "Lurking Crocodile"
+  (oracle-id "b0df3389-5959-4ee2-a921-9324732f7ce8")
+  (cost {2}{G})
+  (types creature)
+  (subtypes crocodile)
+  (pt 2 2)
+  ; Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (static (replace (enters h (is this)) :if (dealt-damage-this-turn (opponents)) (modify (with-counters +1/+1 1))))
+  (keyword islandwalk))

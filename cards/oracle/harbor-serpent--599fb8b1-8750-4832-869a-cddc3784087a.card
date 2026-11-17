@@ -1,0 +1,10 @@
+(card "Harbor Serpent"
+  (oracle-id "599fb8b1-8750-4832-869a-cddc3784087a")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 5 5)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  ; This creature can't attack unless there are five or more Islands on the battlefield.
+  (keyword islandwalk)
+  (static :if (< (count (permanents (subtype island))) 5) (affect this (cant-attack))))

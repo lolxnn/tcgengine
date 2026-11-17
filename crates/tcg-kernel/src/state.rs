@@ -204,7 +204,7 @@ pub(crate) struct Core {
     /// 702.26: phased-out permanents (zone battlefield, not in `battlefield`).
     phased: Vec<ObjectId>,
     /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
-    links: Vec<(ObjectId, ObjectId)>,
+    links: Vec<(ObjectId, ObjectId, bool)>,
     /// Kept for the current turn (bindings never outlive a turn in K2).
     lki: Vec<(ObjectId, Lki)>,
     effects: Vec<RecordedEffect>,
@@ -330,7 +330,7 @@ impl State {
     pub fn phased(&self) -> &[ObjectId] {
         &self.core.phased
     }
-    pub fn links(&self) -> &[(ObjectId, ObjectId)] {
+    pub fn links(&self) -> &[(ObjectId, ObjectId, bool)] {
         &self.core.links
     }
     pub fn stack_data(&self, id: ObjectId) -> Option<&StackData> {
@@ -573,7 +573,7 @@ impl State {
                         self.core.drawn_this_turn.push(new);
                         visibility = Visibility::Private {
                             to: PlayerSet::only(*player),
-                            redacted: Event::Draw { player: *player, card: None },
+                            redacted: alloc::boxed::Box::new(Event::Draw { player: *player, card: None }),
                         };
                     }
                 }
@@ -582,7 +582,7 @@ impl State {
                 let o = self.core.objects.get(object.0).expect("proposed move of a live object");
                 // 610.3: a linked object that moves is no longer linked; nor is a leaving source's.
                 let gone = *object;
-                self.core.links.retain(|(_, x)| *x != gone);
+                self.core.links.retain(|(_, x, _)| *x != gone);
                 *card = Some(o.card);
                 *from = o.zone;
                 let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
@@ -833,7 +833,7 @@ impl State {
                     env: env.clone(),
                 });
             }
-            Event::Link { source, object } => self.core.links.push((*source, *object)),
+            Event::Link { source, object, auto } => self.core.links.push((*source, *object, *auto)),
             // 702.26b: treated as though it doesn't exist; no zone change.
             Event::EndTurn => self.core.ending = true,
             Event::CoinFlip { won, .. } => *won = Some(self.core.rng.below(2) == 0),
@@ -946,7 +946,7 @@ impl State {
             if let Event::Move { card, .. } = &mut redacted {
                 *card = None;
             }
-            visibility = Visibility::Private { to: PlayerSet::only(owner), redacted };
+            visibility = Visibility::Private { to: PlayerSet::only(owner), redacted: alloc::boxed::Box::new(redacted) };
         }
         self.log.push(LogEntry { env, visibility });
         Ok(())
@@ -1110,9 +1110,10 @@ impl State {
             t.canon(s);
         }
         s.len(c.links.len());
-        for (a, b) in &c.links {
+        for (a, b, auto) in &c.links {
             a.canon(s);
             b.canon(s);
+            s.bool(*auto);
         }
         s.len(c.stack_data.len());
         for (id, d) in &c.stack_data {

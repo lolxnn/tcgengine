@@ -1,0 +1,11 @@
+(card "Thran Golem"
+  (oracle-id "fe55f366-2996-4a4f-9b30-fc494cc80f87")
+  (cost {5})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 3)
+  ; As long as this creature is enchanted, it gets +2/+2 and has flying, first strike, and trample.
+  (static :if (exists (permanents (and (is this) enchanted)))
+    (affect this
+      (modify-pt 2 2) (add-ability (keyword flying)) (add-ability (keyword first-strike))
+      (add-ability (keyword trample)))))

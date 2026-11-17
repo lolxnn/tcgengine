@@ -1,0 +1,10 @@
+(card "Elvish Archdruid"
+  (oracle-id "6e2c2423-d854-4478-99e6-64f29851f026")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 2)
+  ; Other Elf creatures you control get +1/+1.
+  ; {T}: Add {G} for each Elf you control.
+  (static (affect (permanents (and creature (subtype elf) (controlled-by you) other)) (modify-pt 1 1)))
+  (activated (cost (tap)) (add-mana you {G} :times (count (permanents (and (subtype elf) (controlled-by you)))))))

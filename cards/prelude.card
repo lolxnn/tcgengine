@@ -58,3 +58,19 @@
 ; 702.3b: can't attack.
 (defkeyword defender ()
   (static (affect this (cant-attack))))
+
+; 702.11b: can't be the target of spells or abilities your opponents control.
+(defkeyword hexproof ()
+  (static (affect this (hexproof))))
+
+; 702.12b: isn't destroyed by lethal damage or effects that say "destroy".
+(defkeyword indestructible ()
+  (static (affect this (indestructible))))
+
+; 702.14c: can't be blocked as long as the defending player controls an Island.
+(defkeyword islandwalk ()
+  (static (affect this (landwalk island))))
+
+; 702.13b: can't be blocked except by artifact creatures and/or creatures that share a color.
+(defkeyword intimidate ()
+  (static (affect this (block-restriction (or artifact (shares-color-with this))))))

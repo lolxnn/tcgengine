@@ -1,0 +1,11 @@
+(card "Arbalest Elite"
+  (oracle-id "1d79b7a8-2b4c-4893-afdb-879c74957288")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human archer)
+  (pt 2 3)
+  ; {2}{W}, {T}: This creature deals 3 damage to target attacking or blocking creature. This creature doesn't untap during your next untap step.
+  (activated (cost {2}{W} (tap))
+    (target t (permanents (and creature (or attacking blocking))))
+    (damage this 3 t)
+    (effect (:through-next-untap-of you) (forbid (untaps x (is this) :untap-step)))))

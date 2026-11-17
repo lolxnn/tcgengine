@@ -308,6 +308,14 @@ impl Game {
                         continue;
                     }
                     let ctx = Ctx { this: id, you: c.controller, it: None };
+                    // 611.3: a static ability whose condition is false generates no effect.
+                    if let Some(cond) = &opts.cond
+                        && !self
+                            .eval_in(&|o| partial.get(&o).cloned().or_else(|| self.base_chars(o)), ctx, &[], cond)
+                            .truthy()
+                    {
+                        continue;
+                    }
                     for (ri, r) in rules.iter().enumerate() {
                         // Only evaluate what this pass needs.
                         let wanted = match (which, r) {

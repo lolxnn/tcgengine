@@ -1,0 +1,8 @@
+(card "Mesa Enchantress"
+  (oracle-id "8f4b8a19-72f4-48ed-ac05-62a7c7525797")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human druid)
+  (pt 0 2)
+  ; Whenever you cast an enchantment spell, you may draw a card.
+  (triggered (casts s enchantment :by you) (may :by you (draw you 1))))

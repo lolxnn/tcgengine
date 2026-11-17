@@ -1,0 +1,6 @@
+(card "Angel's Feather"
+  (oracle-id "3d0d4ba4-d5aa-4d9f-89ab-46687637fecf")
+  (cost {2})
+  (types artifact)
+  ; Whenever a player casts a white spell, you may gain 1 life.
+  (triggered (casts s (color white) :by (players)) (may :by you (gain-life you 1))))

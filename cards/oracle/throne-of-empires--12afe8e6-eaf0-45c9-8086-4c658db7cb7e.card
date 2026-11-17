@@ -1,0 +1,10 @@
+(card "Throne of Empires"
+  (oracle-id "12afe8e6-eaf0-45c9-8086-4c658db7cb7e")
+  (cost {4})
+  (types artifact)
+  ; {1}, {T}: Create a 1/1 white Soldier creature token. Create five of those tokens instead if you control artifacts named Crown of Empires and Scepter of Empires.
+  (activated (cost {1} (tap))
+    (if (and (exists (permanents (and artifact (controlled-by you) (name "Crown of Empires"))))
+             (exists (permanents (and artifact (controlled-by you) (name "Scepter of Empires")))))
+      (create-tokens 5 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))
+      :else (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))))

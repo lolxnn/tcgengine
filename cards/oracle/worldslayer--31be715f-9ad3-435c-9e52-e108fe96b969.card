@@ -1,0 +1,10 @@
+(card "Worldslayer"
+  (oracle-id "31be715f-9ad3-435c-9e52-e108fe96b969")
+  (cost {5})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage to a player, destroy all permanents other than this Equipment.
+  ; Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (destroy (permanents (not (is this)))))
+  (activated (cost {5}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

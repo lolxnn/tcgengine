@@ -1,0 +1,9 @@
+(card "Visions of Beyond"
+  (oracle-id "c68964df-51ae-43b0-abea-74735016c13f")
+  (cost {U})
+  (types instant)
+  ; Draw a card. If a graveyard has twenty or more cards in it, draw three cards instead.
+  (spell
+    (if (some-player p (players) (>= (count (cards-in p graveyard)) 20))
+      (draw you 3)
+      :else (draw you 1))))

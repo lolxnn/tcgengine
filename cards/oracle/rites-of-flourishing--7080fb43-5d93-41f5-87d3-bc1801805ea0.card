@@ -1,0 +1,8 @@
+(card "Rites of Flourishing"
+  (oracle-id "7080fb43-5d93-41f5-87d3-bc1801805ea0")
+  (cost {2}{G})
+  (types enchantment)
+  ; At the beginning of each player's draw step, that player draws an additional card.
+  ; Each player may play an additional land on each of their turns.
+  (triggered (step-begins draw) (draw (active-player) 1))
+  (static (affect (players) (extra-land-drops 1))))

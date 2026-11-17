@@ -1,0 +1,9 @@
+(card "Spirit Mantle"
+  (oracle-id "81a51328-b995-4f3b-90bc-a20ae21dd254")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature gets +1/+1 and has protection from creatures.
+  (enchant creature)
+  (static (affect (enchanted) (modify-pt 1 1) (protection creature))))

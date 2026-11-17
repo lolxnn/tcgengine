@@ -555,8 +555,9 @@ impl Game {
             if toughness <= 0 {
                 // 704.5f: put into its owner's graveyard (not destroyed: regeneration can't help).
                 out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));
-            } else if (damage > 0 && i64::from(damage) >= i64::from(toughness))
-                || self.state.object(id).is_some_and(|o| o.deathtouched)
+            } else if ((damage > 0 && i64::from(damage) >= i64::from(toughness))
+                || self.state.object(id).is_some_and(|o| o.deathtouched))
+                && !self.has_mod(id, &Mod::Indestructible)
             {
                 // 704.5g lethal damage, 704.5h damage from a deathtouch source: destroyed (701.8;
                 // regeneration can replace it).
@@ -623,10 +624,23 @@ impl Game {
             if self.legal_mods(Subject::Object(id)).iter().any(|(m, _)| *m == Mod::CantBlock) {
                 continue;
             }
+            let own = self.legal_mods(Subject::Object(id));
             for &(attacker, to) in &combat.attackers {
-                // 509.1b: restrictions on what can block the attacker (flying, 702.9b).
+                // 509.1b: restrictions on what can block the attacker (flying 702.9b, protection
+                // 702.16, landwalk 702.14, unblockable) and on what the blocker can block.
+                let defender_lands = |t: &str| {
+                    self.state.battlefield().iter().any(|&l| {
+                        self.chars(l).is_some_and(|c| c.controller == defender && c.subtypes.iter().any(|s| s == t))
+                    })
+                };
                 let allowed = self.legal_mods(Subject::Object(attacker)).iter().all(|(m, ctx)| match m {
                     Mod::BlockRestriction(p) => self.matches(*ctx, &[], id, p),
+                    Mod::Protection(p) => !self.matches(*ctx, &[], id, p),
+                    Mod::Unblockable => false,
+                    Mod::Landwalk(t) => !defender_lands(t),
+                    _ => true,
+                }) && own.iter().all(|(m, ctx)| match m {
+                    Mod::CanBlockOnly(p) => self.matches(*ctx, &[], attacker, p),
                     _ => true,
                 });
                 if to == defender && self.state.object(attacker).is_some() && allowed {
@@ -724,6 +738,7 @@ impl Game {
                 amount,
                 combat: true,
                 deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+                unpreventable: false,
             })
             .collect();
         if events.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, events)) }
@@ -968,7 +983,16 @@ impl Game {
     fn playable_lands(&self, p: PlayerId) -> Vec<ObjectId> {
         let st = &self.state;
         let main = st.step().is_some_and(Step::is_main);
-        if p != st.active() || !main || !st.stack().is_empty() || st.player(p).lands_played >= 1 {
+        // 305.2: one land per turn, plus additional land plays from effects.
+        let extra: u32 = self
+            .legal_mods(Subject::Player(p))
+            .iter()
+            .map(|(m, _)| match m {
+                Mod::ExtraLandDrops(n) => *n,
+                _ => 0,
+            })
+            .sum();
+        if p != st.active() || !main || !st.stack().is_empty() || st.player(p).lands_played > extra {
             return Vec::new();
         }
         st.player(p)
@@ -1095,8 +1119,8 @@ impl Game {
                 _ => None,
             })
             .collect();
-        for (src, obj) in self.state.links().to_vec() {
-            if left.contains(&src) && self.state.object(obj).is_some_and(|o| o.zone == Zone::Exile) {
+        for (src, obj, auto) in self.state.links().to_vec() {
+            if auto && left.contains(&src) && self.state.object(obj).is_some_and(|o| o.zone == Zone::Exile) {
                 self.follow_up.push(move_to(obj, Zone::Battlefield, Position::Top));
             }
         }
@@ -1107,6 +1131,21 @@ impl Game {
                 && to != from
             {
                 out.push((Cause::Procedure, Event::ControlChanged { object: id, from, to }, None));
+            }
+        }
+        // "Doesn't untap during its controller's next untap step": over once that step is.
+        let upkeep_of: Vec<PlayerId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::StepBegan { step: Step::Upkeep } => Some(self.state.active()),
+                _ => None,
+            })
+            .collect();
+        for e in self.state.effects().to_vec() {
+            if let tcg_ir::Duration::ThroughNextUntapOf(p) = &e.duration
+                && self.eval(e.ctx, &e.env, p).players().iter().any(|p| upkeep_of.contains(p))
+            {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
             }
         }
         // "Until your next turn": ends as that turn begins.
@@ -1173,5 +1212,12 @@ impl Game {
         if !out.is_empty() {
             self.apply_events(out);
         }
+    }
+}
+
+impl Game {
+    /// Whether an object has this legality modification.
+    pub(crate) fn has_mod(&self, id: ObjectId, m: &Mod) -> bool {
+        self.legal_mods(Subject::Object(id)).iter().any(|(x, _)| x == m)
     }
 }

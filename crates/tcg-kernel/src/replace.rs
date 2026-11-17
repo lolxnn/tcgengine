@@ -126,9 +126,25 @@ impl Game {
             {
                 *to = Zone::Exile;
             }
-            // 702.16e: damage to a player with protection from everything is prevented.
-            if let Event::Damage { to: DamageTarget::Player(p), .. } = f.queue[0].event
-                && self.protected(p)
+            // 702.16e: damage to a player with protection from everything, or to an object with
+            // protection from its source, is prevented (unless it can't be, 615.12).
+            if let Event::Damage { source, to, unpreventable: false, .. } = f.queue[0].event {
+                let prevented = match to {
+                    DamageTarget::Player(p) => self.protected(p),
+                    DamageTarget::Object(o) => self
+                        .legal_mods(crate::chars::Subject::Object(o))
+                        .iter()
+                        .any(|(m, ctx)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, &[], source, p))),
+                };
+                if prevented {
+                    f.queue.remove(0);
+                    continue;
+                }
+            }
+            // 702.12b: an indestructible permanent isn't destroyed.
+            if let Event::Move { object, .. } = f.queue[0].event
+                && matches!(f.queue[0].cause, Cause::Destroy | Cause::DestroyNoRegen)
+                && self.has_mod(object, &tcg_ir::Mod::Indestructible)
             {
                 f.queue.remove(0);
                 continue;
@@ -275,6 +291,8 @@ impl Game {
                 }
                 None
             }
+            // 615.12: damage that can't be prevented.
+            ReplaceAction::Prevent(_) if matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. }) => None,
             ReplaceAction::Prevent(up_to) => {
                 let n = up_to.as_ref().map(|e| self.eval(rule.ctx, &env, e).int().max(0) as u32);
                 if let Event::Damage { amount, .. } = &mut f.queue[0].event {
@@ -410,7 +428,12 @@ impl Game {
                 }
                 match p.cause {
                     Some(PatCause::Discard) if cause != Cause::Discard => return None,
-                    Some(PatCause::Destroy) if cause != Cause::Destroy => return None,
+                    // 701.19c: a destruction that can't be regenerated, or of something that can't be.
+                    Some(PatCause::Destroy)
+                        if cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>
+                    {
+                        return None;
+                    }
                     _ => {}
                 }
                 set(&mut env, p.object, Value::Object(*object));
@@ -437,7 +460,10 @@ impl Game {
                 set(&mut env, p.object, Value::Object(*object));
                 object_ok(&env, *object, &p.object_pred).then_some(env)
             }
-            (EventKind::Damage, Event::Damage { source, to, amount, .. }) => {
+            (EventKind::Damage, Event::Damage { source, to, amount, combat, .. }) => {
+                if p.combat && !*combat {
+                    return None;
+                }
                 set(&mut env, p.source, Value::Object(*source));
                 set(&mut env, p.amount, Value::Int(i64::from(*amount)));
                 if !object_ok(&env, *source, &p.source_pred) {

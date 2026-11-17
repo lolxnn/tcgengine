@@ -1,0 +1,10 @@
+(card "Pride Guardian"
+  (oracle-id "6b2d396f-802d-4b49-8418-5a96b8a12226")
+  (cost {W})
+  (types creature)
+  (subtypes cat monk)
+  (pt 0 3)
+  ; Defender
+  ; Whenever this creature blocks, you gain 3 life.
+  (keyword defender)
+  (triggered (blocks x (is this)) (gain-life you 3)))

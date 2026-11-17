@@ -2,6 +2,7 @@
 //! (§5.3.1). Proposed events are wrapped in an [`EventEnv`] and applied in batches by the
 //! `Propose` frame.
 
+use alloc::boxed::Box;
 use alloc::vec::Vec;
 
 use tcg_base::{Canon, Sink};
@@ -131,6 +132,8 @@ pub enum Event {
         combat: bool,
         /// 702.2b: the source had deathtouch.
         deathtouch: bool,
+        /// 615.12: can't be prevented.
+        unpreventable: bool,
     },
     /// 119.3, 120.3a
     LifeLoss {
@@ -314,6 +317,8 @@ pub enum Event {
     Link {
         source: ObjectId,
         object: ObjectId,
+        /// 610.3 (`exile-until`): returned when the source leaves; else 607 (`(linked)` only).
+        auto: bool,
     },
     /// 613.1b, v0.5 §5.3.5: the projected controller changed (from the projection diff; not
     /// replaceable).
@@ -358,7 +363,7 @@ pub struct EventEnv {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Visibility {
     Public,
-    Private { to: PlayerSet, redacted: Event },
+    Private { to: PlayerSet, redacted: Box<Event> },
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -393,7 +398,7 @@ pub(crate) fn visible_to(entries: &[LogEntry], viewer: Option<PlayerSet>) -> Vec
     entries
         .iter()
         .map(|e| match (&e.visibility, viewer) {
-            (Visibility::Private { to, redacted }, Some(v)) if to.0 & v.0 == 0 => redacted.clone(),
+            (Visibility::Private { to, redacted }, Some(v)) if to.0 & v.0 == 0 => (**redacted).clone(),
             _ => e.env.event.clone(),
         })
         .collect()

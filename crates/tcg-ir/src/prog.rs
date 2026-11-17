@@ -74,6 +74,15 @@ pub enum Pred {
     ColorIs(Box<Expr>),
     /// Has the name of the card with this id (a chosen card name, 201.3).
     Named(Box<Expr>),
+    /// Has this name (201.3).
+    NameIs(alloc::string::String),
+    /// Shares a color with the object (intimidate, 702.13b).
+    SharesColorWith(Box<Expr>),
+    /// An Aura or Equipment is attached to it.
+    Enchanted,
+    /// 506.4: attacking / blocking.
+    Attacking,
+    Blocking,
     /// Has a number of counters of a kind (122).
     Counters(alloc::string::String, Cmp, Box<Expr>),
     And(Vec<Pred>),
@@ -131,14 +140,30 @@ pub enum Expr {
     X,
     /// 102.1: the player whose turn it is.
     ActivePlayer,
+    /// It is `you`'s turn ("during your turn").
+    YourTurn,
     /// Turn history: whether any of these players was dealt damage this turn (bloodthirst, 702.54a).
     DealtDamageThisTurn(Box<Expr>),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).
     Counters(Box<Expr>, alloc::string::String),
-    /// The object `this` (an Aura) is attached to (303.4).
+    /// The object `this` (an Aura or Equipment) is attached to (303.4, 301.5).
     Enchanted,
+    /// 607: the objects `this` exiled with a linked ability.
+    Linked,
+    /// Some player of the set satisfies the condition (`some-player`), binding the player.
+    SomePlayer {
+        bind: Bind,
+        over: Box<Expr>,
+        cond: Box<Expr>,
+    },
+    /// The greatest value of an expression over a set of players (`max-over`).
+    MaxOver {
+        bind: Bind,
+        over: Box<Expr>,
+        value: Box<Expr>,
+    },
     /// 400.7f: the new object an object became by its most recent zone change, if it is still
     /// that object.
     NewObject(Box<Expr>),
@@ -232,7 +257,16 @@ pub enum Verb {
         source: Expr,
         amount: Expr,
         to: Expr,
+        /// 615.12: "the damage can't be prevented".
+        unpreventable: bool,
     },
+    /// 701.3: attach this (an Equipment) to an object.
+    Attach {
+        what: Expr,
+        to: Expr,
+    },
+    /// 607: exile, linked to this object's other abilities (`(linked)`), with no automatic return.
+    ExileLinked(Expr),
     GainLife {
         who: Expr,
         n: Expr,
@@ -245,6 +279,8 @@ pub enum Verb {
     AddMana {
         who: Expr,
         mana: ManaSpec,
+        /// "Add {G} for each …": the mana is added this many times.
+        times: Option<Expr>,
     },
     Tap(Expr),
     Untap(Expr),
@@ -495,6 +531,26 @@ pub enum Mod {
     MustBeBlockedByAll,
     /// Players (402.2)
     NoMaxHandSize,
+    /// 702.11: hexproof: can't be the target of spells or abilities opponents control.
+    Hexproof,
+    /// 702.12: indestructible.
+    Indestructible,
+    /// 509.1b: can't be blocked.
+    Unblockable,
+    /// 702.14: landwalk: can't be blocked while the defending player controls a land of this
+    /// subtype.
+    Landwalk(alloc::string::String),
+    /// 509.1b: this creature can block only creatures matching.
+    CanBlockOnly(Pred),
+    /// 702.16: protection from objects matching (damage prevented; can't be blocked, targeted,
+    /// enchanted or equipped by them).
+    Protection(Pred),
+    /// 701.19c: can't be regenerated.
+    CantBeRegenerated,
+    /// 101.2: this spell can't be countered.
+    CantBeCountered,
+    /// Players (305.2): may play this many additional lands each turn.
+    ExtraLandDrops(u32),
     /// Players: life total can't change (life gain and loss are forbidden, 119.10).
     LifeCantChange,
     /// Players (702.16j): protection from everything: can't be targeted; damage is prevented.
@@ -515,6 +571,10 @@ pub enum EventKind {
     StepBegan,
     /// 508.1: a creature is declared as an attacker (triggers only).
     AttackerDeclared,
+    /// 509.1: a creature is declared as a blocker (triggers only).
+    BlockerDeclared,
+    /// 601.2i: a spell becomes cast (triggers only).
+    Cast,
     Untap,
     Tap,
     AddMana,
@@ -593,6 +653,8 @@ pub struct EventPattern {
     pub to: Option<ZoneName>,
     pub cause: Option<PatCause>,
     pub step: Option<StepName>,
+    /// Damage: only combat damage (510.2).
+    pub combat: bool,
     /// The kind of counters (`PutCounters`).
     pub counter: Option<alloc::string::String>,
 }
@@ -613,6 +675,7 @@ impl EventPattern {
             cause: None,
             step: None,
             counter: None,
+            combat: false,
         }
     }
 }
@@ -669,6 +732,8 @@ pub enum Rule {
 pub struct StaticOpts {
     /// `None`: the battlefield for permanents, the stack for spells (113.6).
     pub zone: Option<ZoneName>,
+    /// 611.3: "as long as …", "during your turn": the rules exist only while this holds.
+    pub cond: Option<Expr>,
 }
 
 /// Durations of recorded effects (ir-v2 §8.6). K3: end of turn and forever.
@@ -682,6 +747,9 @@ pub enum Duration {
     },
     /// "Until your next turn": ends as the controller's next turn begins.
     UntilYourNextTurn,
+    /// "… doesn't untap during its controller's next untap step": ends when that player's next
+    /// untap step is over.
+    ThroughNextUntapOf(Expr),
     /// 611.2b "for as long as": one-way; watched from when the ability is put on the stack (S4);
     /// never resumes once it fails.
     While(Expr),

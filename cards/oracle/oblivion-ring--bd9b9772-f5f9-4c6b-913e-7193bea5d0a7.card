@@ -1,0 +1,8 @@
+(card "Oblivion Ring"
+  (oracle-id "bd9b9772-f5f9-4c6b-913e-7193bea5d0a7")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile another target nonland permanent.
+  ; When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.
+  (triggered (enters x (is this)) (target t (permanents (and (not land) other))) (exile-linked t))
+  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))

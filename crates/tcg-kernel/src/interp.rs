@@ -112,6 +112,8 @@ enum Capture {
     Link(ObjectId),
     /// The copy a `copy-spell` put on the stack.
     Copied,
+    /// The moved objects, linked to this source without automatic return (607).
+    LinkedOnly(ObjectId),
     /// Whether the coin flip was won.
     Flip,
     Moved,
@@ -236,6 +238,38 @@ impl Game {
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
+            Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::Linked => Value::Objects(
+                self.state
+                    .links()
+                    .iter()
+                    .filter(|l| l.0 == ctx.this && self.state.object(l.1).is_some())
+                    .map(|l| l.1)
+                    .collect(),
+            ),
+            Expr::SomePlayer { bind, over, cond } => Value::Bool(ev(over).players().into_iter().any(|p| {
+                let mut e = env.to_vec();
+                if e.len() <= bind.0 as usize {
+                    e.resize(bind.0 as usize + 1, Value::None);
+                }
+                e[bind.0 as usize] = Value::Player(p);
+                self.eval_in(cv, ctx, &e, cond).truthy()
+            })),
+            Expr::MaxOver { bind, over, value } => Value::Int(
+                ev(over)
+                    .players()
+                    .into_iter()
+                    .map(|p| {
+                        let mut e = env.to_vec();
+                        if e.len() <= bind.0 as usize {
+                            e.resize(bind.0 as usize + 1, Value::None);
+                        }
+                        e[bind.0 as usize] = Value::Player(p);
+                        self.eval_in(cv, ctx, &e, value).int()
+                    })
+                    .max()
+                    .unwrap_or(0),
+            ),
             Expr::DealtDamageThisTurn(ps) => {
                 Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
             }
@@ -400,6 +434,15 @@ impl Game {
             Pred::Has(k) => c.has(k),
             Pred::Color(i) => c.colors & (1 << i) != 0,
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
+            Pred::NameIs(n) => c.name == *n,
+            Pred::SharesColorWith(o) => {
+                ev(o).objects().first().and_then(|&x| cv(x)).is_some_and(|other| other.colors & c.colors != 0)
+            }
+            Pred::Enchanted => {
+                self.state.battlefield().iter().any(|&a| self.state.object(a).is_some_and(|x| x.attached == Some(id)))
+            }
+            Pred::Attacking => self.state.combat().is_some_and(|k| k.attackers.iter().any(|a| a.0 == id)),
+            Pred::Blocking => self.state.combat().is_some_and(|k| k.blocks.iter().any(|b| b.0 == id)),
             Pred::ColorIs(v) => match ev(v) {
                 Value::Int(i @ 0..=4) => c.colors & (1 << i) != 0,
                 _ => false,
@@ -700,13 +743,18 @@ impl Game {
 
     fn capture(&mut self, kind: Capture, log_from: usize) -> Value {
         match kind {
-            Capture::Link(source) => {
+            Capture::Link(_) | Capture::LinkedOnly(_) => {
+                let (source, auto) = match kind {
+                    Capture::Link(s) => (s, true),
+                    Capture::LinkedOnly(s) => (s, false),
+                    _ => unreachable!(),
+                };
                 let moved = self.capture(Capture::Moved, log_from);
                 let links: Vec<_> = moved
                     .objects()
                     .into_iter()
                     .filter(|o| self.state.object(*o).is_some_and(|x| x.zone == Zone::Exile))
-                    .map(|object| (Cause::Procedure, Event::Link { source, object }, None))
+                    .map(|object| (Cause::Procedure, Event::Link { source, object, auto }, None))
                     .collect();
                 if !links.is_empty() {
                     self.apply_events(links);
@@ -810,14 +858,34 @@ impl Game {
                 Capture::Moved,
             ),
             // 701.6a: a countered spell goes to its owner's graveyard.
+            // 701.6a; an ability is removed from the stack (701.6b); 101.2: "can't be countered".
             Verb::Counter(x) => (
                 Cause::Counter,
                 live(self, x)
                     .into_iter()
-                    .filter(|&o| on(self, o, Zone::Stack))
-                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .filter(|&o| on(self, o, Zone::Stack) && !self.has_mod(o, &tcg_ir::Mod::CantBeCountered))
+                    .map(|o| match self.state.stack_data(o).and_then(|d| d.ability) {
+                        Some(_) => Event::AbilityRemoved { object: o },
+                        None => mv(o, Zone::Graveyard, Place::Top, false, None),
+                    })
                     .collect(),
                 Capture::Moved,
+            ),
+            // 701.3
+            Verb::Attach { what, to } => {
+                let w = ev(self, what).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
+                let t = ev(self, to).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
+                let e = match (w, t) {
+                    (Some(object), Some(to)) if object != to => vec![Event::Attach { object, to }],
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 607: exiled and linked to this object's other abilities.
+            Verb::ExileLinked(x) => (
+                Cause::Exile,
+                live(self, x).into_iter().map(|o| mv(o, Zone::Exile, Place::Top, false, None)).collect(),
+                Capture::LinkedOnly(ctx.this),
             ),
             Verb::Draw { who, n } => {
                 let n = ev(self, n).int().max(0);
@@ -828,7 +896,7 @@ impl Game {
                     Capture::Moved,
                 )
             }
-            Verb::Damage { source, amount, to } => {
+            Verb::Damage { source, amount, to, unpreventable } => {
                 let amount = ev(self, amount).int().max(0) as u32;
                 let src = ev(self, source).objects().first().copied();
                 let to = match ev(self, to) {
@@ -843,6 +911,7 @@ impl Game {
                         amount,
                         combat: false,
                         deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+                        unpreventable: *unpreventable,
                     }],
                     _ => Vec::new(), // 120.8: 0 damage isn't dealt
                 };
@@ -992,18 +1061,19 @@ impl Game {
                 live(self, x).into_iter().map(|object| Event::Untap { object }).collect(),
                 Capture::Moved,
             ),
-            Verb::AddMana { who, mana } => {
+            Verb::AddMana { who, mana, times } => {
                 let p = player(self, who)?;
+                let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
                 match mana {
                     ManaSpec::Exactly(c) => {
                         let e = c.colored.iter().enumerate().filter(|(_, n)| **n > 0).map(|(i, n)| Event::AddMana {
                             player: p,
                             color: i as u8,
-                            amount: *n,
+                            amount: *n * k,
                         });
-                        let mut e: Vec<Event> = e.collect();
-                        if c.generic > 0 {
-                            e.push(Event::AddMana { player: p, color: 5, amount: c.generic });
+                        let mut e: Vec<Event> = e.filter(|x| !matches!(x, Event::AddMana { amount: 0, .. })).collect();
+                        if c.generic > 0 && k > 0 {
+                            e.push(Event::AddMana { player: p, color: 5, amount: c.generic * k });
                         }
                         (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
                     }
@@ -1026,7 +1096,7 @@ impl Game {
             return None;
         }
         // A link is recorded after the move even when nothing binds the result.
-        let bind = capture.or(matches!(kind, Capture::Link(_)).then_some(u16::MAX));
+        let bind = capture.or(matches!(kind, Capture::Link(_) | Capture::LinkedOnly(_)).then_some(u16::MAX));
         if let Some(b) = bind {
             f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len() });
         }
@@ -1169,6 +1239,16 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
     }
     // 115.5: a spell or ability on the stack is an illegal target for itself.
     out.retain(|t| *t != TargetChoice::Object(ctx.this));
+    // 702.11b hexproof (opponents' spells and abilities); 702.16b protection from the source.
+    let source = g.chars(ctx.this);
+    out.retain(|t| match t {
+        TargetChoice::Object(o) => g.legal_mods(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx)| match m {
+            tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
+            tcg_ir::Mod::Protection(p) => source.is_none() || !g.matches(*mctx, &[], ctx.this, p),
+            _ => true,
+        }),
+        _ => true,
+    });
     // 702.16j: a player with protection from everything can't be targeted.
     out.retain(|t| match t {
         TargetChoice::Player(p) => !g.protected(*p),

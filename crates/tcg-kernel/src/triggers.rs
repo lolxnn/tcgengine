@@ -275,6 +275,17 @@ impl Game {
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 player_ok(env, *player)
             }
+            (EventKind::BlockerDeclared, Event::BlockerDeclared { blocker, .. }) => {
+                set(env, p.object, Value::Object(*blocker));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *blocker, q))
+            }
+            // 601.2i: the spell's controller is the player who cast it.
+            (EventKind::Cast, Event::Cast { spell }) => {
+                set(env, p.object, Value::Object(*spell));
+                let caster = self.chars(*spell).map(|c| c.controller);
+                caster.is_some_and(|c| player_ok(env, c))
+                    && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *spell, q))
+            }
             (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, .. }) => {
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
@@ -307,7 +318,10 @@ impl Game {
                 set(env, p.object, Value::Object(id));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(cv, ctx, env, id, q))
             }
-            (EventKind::Damage, Event::Damage { source, to, amount, .. }) => {
+            (EventKind::Damage, Event::Damage { source, to, amount, combat, .. }) => {
+                if p.combat && !*combat {
+                    return false;
+                }
                 set(env, p.source, Value::Object(*source));
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 if !p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *source, q)) {

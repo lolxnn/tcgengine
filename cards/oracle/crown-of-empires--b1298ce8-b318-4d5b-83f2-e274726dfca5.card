@@ -1,0 +1,11 @@
+(card "Crown of Empires"
+  (oracle-id "b1298ce8-b318-4d5b-83f2-e274726dfca5")
+  (cost {2})
+  (types artifact)
+  ; {3}, {T}: Tap target creature. Gain control of that creature instead if you control artifacts named Scepter of Empires and Throne of Empires.
+  (activated (cost {3} (tap))
+    (target t creature-permanent)
+    (if (and (exists (permanents (and artifact (controlled-by you) (name "Scepter of Empires"))))
+             (exists (permanents (and artifact (controlled-by you) (name "Throne of Empires")))))
+      (effect :forever (affect t (control you)))
+      :else (tap t))))

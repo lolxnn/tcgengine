@@ -532,6 +532,18 @@
       "text_hash": "c7413568d5624f3e"
     },
     {
+      "rule": "301.5",
+      "status": "partial",
+      "reasoning": "Equipment: equip is an activated sorcery-speed ability attaching it; (enchanted) reads what it's attached to. 704.5n unattachment later.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "ea99e1513b2f7ec5"
+    },
+    {
       "rule": "302.6",
       "status": "implemented",
       "reasoning": "A projected control change (projection diff) restarts 'controlled since the turn began'; haste exempts.",
@@ -570,12 +582,13 @@
     {
       "rule": "305.2",
       "status": "implemented",
-      "reasoning": "One land per turn (lands_played reset at TurnBegan).",
+      "reasoning": "Additional land plays from extra-land-drops player mods.",
       "code": [
         "crates/tcg-kernel/src/frames.rs"
       ],
       "tags": [
-        "k1"
+        "k1",
+        "k6"
       ],
       "text_hash": "28a4489bc366d4c4"
     },
@@ -1021,12 +1034,14 @@
     {
       "rule": "601.2i",
       "status": "partial",
-      "reasoning": "Becomes cast: scope committed, Cast event. Cast triggers arrive with triggers (K4).",
+      "reasoning": "casts patterns trigger on Cast events, with the caster as the player.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k6"
       ],
       "text_hash": "1814fbb2b7976a28"
     },
@@ -1281,6 +1296,18 @@
       "text_hash": "b9d1b524cd929da1"
     },
     {
+      "rule": "607.2a",
+      "status": "implemented",
+      "reasoning": "Linked abilities: exile-linked records a non-returning link read by (linked) in the card's other ability (Oblivion Ring).",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "6829c99ddb72bfcb"
+    },
+    {
       "rule": "608.2b",
       "status": "implemented",
       "reasoning": "Targets rechecked against their target sets; all illegal: the spell doesn't resolve (to the graveyard); illegal ones are unbound (actions do nothing).",
@@ -1420,6 +1447,18 @@
         "k3"
       ],
       "text_hash": "7339b22fdf3522a3"
+    },
+    {
+      "rule": "611.3a",
+      "status": "implemented",
+      "reasoning": "Static abilities with :if conditions ('as long as', 'during your turn') generate no effect while false.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "e05e2c68cc119bb6"
     },
     {
       "rule": "613.1",
@@ -1664,6 +1703,18 @@
         "lifetimes"
       ],
       "text_hash": "cf42af31d29106aa"
+    },
+    {
+      "rule": "615.12",
+      "status": "implemented",
+      "reasoning": "Unpreventable damage skips prevention (Combust).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "cdbe51dd0a2b191c"
     },
     {
       "rule": "616.1",
@@ -1921,6 +1972,66 @@
         "k4"
       ],
       "text_hash": "c7ac84163dc3f65b"
+    },
+    {
+      "rule": "702.11b",
+      "status": "implemented",
+      "reasoning": "Hexproof: a prelude keyword; target candidates exclude it for spells and abilities an opponent controls.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "51a2538ca998e789"
+    },
+    {
+      "rule": "702.12b",
+      "status": "implemented",
+      "reasoning": "Indestructible: destroy moves are dropped in the replacement step; SBA lethal/deathtouch destruction skips it.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "dd3b42e797583358"
+    },
+    {
+      "rule": "702.13b",
+      "status": "implemented",
+      "reasoning": "Intimidate: a prelude block restriction (artifact or shares a color).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "b1fec78577b4a9ef"
+    },
+    {
+      "rule": "702.14c",
+      "status": "implemented",
+      "reasoning": "Landwalk: can't be blocked while the defending player controls a land of the subtype (islandwalk keyword).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "98bf95a07878c52e"
+    },
+    {
+      "rule": "702.16b",
+      "status": "partial",
+      "reasoning": "Protection on objects: can't be targeted by matching sources, blocked by matching creatures, damage from them is prevented (702.16e). Enchant/equip by matching objects later.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "34a1cb5fd8aee323"
     },
     {
       "rule": "702.16j",

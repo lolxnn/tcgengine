@@ -1,0 +1,6 @@
+(card "Fog"
+  (oracle-id "27e9db49-7af7-4bef-ad4c-bf5dfb92030d")
+  (cost {G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell (effect :end-of-turn (prevent (dealt-damage :combat)))))
