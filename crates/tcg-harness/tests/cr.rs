@@ -283,8 +283,8 @@ fn attacker_divides_damage_among_blockers() {
     d.respond(second);
     d.done_declaring();
     d.advance_until(|d| matches!(d.pending().kind, DecisionKind::AssignCombatDamage { .. }));
-    let DecisionKind::AssignCombatDamage { remaining, .. } = d.pending().kind else { unreachable!() };
-    assert_eq!(remaining, 3);
+    let DecisionKind::AssignCombatDamage { min, max, .. } = d.pending().kind else { unreachable!() };
+    assert_eq!((min, max), (0, 3));
     assert_eq!(d.legal(), (0..=3).map(Response::Number).collect::<Vec<_>>(), "free division, no lethal ordering");
     d.respond(Response::Number(2)); // 2 to the first bear, 1 to the second
     d.advance_until(|d| d.pending().kind == DecisionKind::Priority);

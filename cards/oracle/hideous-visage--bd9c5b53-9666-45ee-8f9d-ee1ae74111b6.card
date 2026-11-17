@@ -1,0 +1,5 @@
+(card "Hideous Visage"
+  (oracle-id "bd9c5b53-9666-45ee-8f9d-ee1ae74111b6")
+  (cost {2}{B})
+  (types sorcery)
+  (spell (for-each (you-control creature-permanent) (grant-until-eot it intimidate))))

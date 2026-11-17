@@ -63,10 +63,11 @@ impl Env {
             Some("and") if items.len() >= 2 => Ok(Selector::And(args()?)),
             Some("or") if items.len() >= 2 => Ok(Selector::Or(args()?)),
             Some("not") if items.len() == 2 => Ok(Selector::Not(Box::new(self.resolve(items[1], stack)?))),
+            Some("has") if items.len() == 2 => Ok(Selector::Keyword(keyword(items[1])?)),
             Some("you-control") if items.len() == 2 => {
                 Ok(Selector::And(vec![self.resolve(items[1], stack)?, Selector::ControlledBy(PlayerRef::You)]))
             }
-            _ => err(n, "expected a selector: NAME, (and S...), (or S...), (not S) or (you-control S)"),
+            _ => err(n, "expected a selector: NAME, (and S...), (or S...), (not S), (has KEYWORD) or (you-control S)"),
         }
     }
 }
@@ -106,6 +107,11 @@ fn builtin(n: &str) -> Option<Selector> {
         "permanent" => Selector::Permanent,
         "spell" => Selector::Spell,
         "you" => Selector::Is(PlayerRef::You),
+        "white" => Selector::Color(Color::White),
+        "blue" => Selector::Color(Color::Blue),
+        "black" => Selector::Color(Color::Black),
+        "red" => Selector::Color(Color::Red),
+        "green" => Selector::Color(Color::Green),
         _ => return None,
     })
 }
@@ -178,7 +184,19 @@ fn keyword(n: &Node) -> R<Keyword> {
             (Some("ward"), 2) => {
                 Ok(Keyword::Ward(Cost { mana: Some(mana_cost(items[1], mana_syms(items[1])?)?), tap: false }))
             }
-            _ => err(n, "expected a keyword, or (ward COST)"),
+            (Some("protection"), 2) => {
+                let from = match sym(items[1], "a color or `creatures`")? {
+                    "white" => ProtectionFrom::Color(Color::White),
+                    "blue" => ProtectionFrom::Color(Color::Blue),
+                    "black" => ProtectionFrom::Color(Color::Black),
+                    "red" => ProtectionFrom::Color(Color::Red),
+                    "green" => ProtectionFrom::Color(Color::Green),
+                    "creatures" => ProtectionFrom::Creatures,
+                    _ => return err(items[1], "expected white, blue, black, red, green or creatures"),
+                };
+                Ok(Keyword::Protection(from))
+            }
+            _ => err(n, "expected a keyword, (ward COST) or (protection QUALITY)"),
         };
     }
     Ok(match sym(n, "a keyword")? {
@@ -195,6 +213,13 @@ fn keyword(n: &Node) -> R<Keyword> {
         "first-strike" => Keyword::FirstStrike,
         "double-strike" => Keyword::DoubleStrike,
         "prowess" => Keyword::Prowess,
+        "intimidate" => Keyword::Intimidate,
+        "hexproof" => Keyword::Hexproof,
+        "plainswalk" => Keyword::Landwalk(Subtype::Plains),
+        "islandwalk" => Keyword::Landwalk(Subtype::Island),
+        "swampwalk" => Keyword::Landwalk(Subtype::Swamp),
+        "mountainwalk" => Keyword::Landwalk(Subtype::Mountain),
+        "forestwalk" => Keyword::Landwalk(Subtype::Forest),
         other => return err(n, format!("unknown keyword `{other}`")),
     })
 }
@@ -203,9 +228,23 @@ fn keyword(n: &Node) -> R<Keyword> {
 struct Targets {
     names: Vec<String>,
     sels: Vec<Selector>,
+    /// Inside `(for-each SEL ...)`: the selector `it` ranges over.
+    each: Option<Selector>,
 }
 
 impl Targets {
+    /// An object reference: a declared target, or `it` inside a for-each.
+    fn obj(&self, n: &Node) -> R<(Ref, Selector)> {
+        if n.sym() == Some("it") {
+            return match &self.each {
+                Some(s) => Ok((Ref::It, s.clone())),
+                None => err(n, "`it` is only meaningful inside (for-each ...)"),
+            };
+        }
+        let (i, s) = self.get(n)?;
+        Ok((Ref::Target(i), s.clone()))
+    }
+
     fn get(&self, n: &Node) -> R<(u16, &Selector)> {
         let name = sym(n, "a target name")?;
         match self.names.iter().position(|x| x == name) {
@@ -233,37 +272,68 @@ fn arity(n: &Node, items: &[&Node], min: usize, max: usize, form: &str) -> R<()>
 
 /// An effect body: `(target NAME SEL)` declarations, then actions.
 fn effect(env: &Env, parts: &[&Node]) -> R<Effect> {
-    let mut t = Targets { names: Vec::new(), sels: Vec::new() };
+    let mut t = Targets { names: Vec::new(), sels: Vec::new(), each: None };
     let mut specs = Vec::new();
     let mut body = Vec::new();
     for &p in parts {
+        if p.head() == Some("target") {
+            let Some(items) = p.items() else { unreachable!() };
+            arity(p, &items, 2, 2, "(target NAME SELECTOR)")?;
+            if !body.is_empty() {
+                return err(p, "targets must be declared before any action (601.2c)");
+            }
+            let name = sym(items[1], "a target name")?.to_string();
+            if t.names.contains(&name) || name == "it" || name == "you" {
+                return err(p, format!("target name `{name}` is already taken"));
+            }
+            let sel = env.selector(items[2])?;
+            t.names.push(name.clone());
+            t.sels.push(sel.clone());
+            specs.push(TargetSpec { name, selector: sel });
+            continue;
+        }
+        body.push(action(env, &mut t, p)?);
+    }
+    Ok(Effect { modes: None, targets: specs, body, info: EffectInfo::default() })
+}
+
+/// One action (or `for-each`).
+fn action(env: &Env, t: &mut Targets, p: &Node) -> R<tcg_ir::Stmt> {
+    let mut body = Vec::new();
+    {
         let Some(items) = p.items() else { return err(p, "expected an action like (draw 1)") };
         let act = tcg_ir::Stmt::Act;
         match p.head() {
-            Some("target") => {
-                arity(p, &items, 2, 2, "(target NAME SELECTOR)")?;
-                if !body.is_empty() {
-                    return err(p, "targets must be declared before any action (601.2c)");
+            Some("target") => return err(p, "targets must be declared before any action (601.2c)"),
+            Some("for-each") => {
+                if items.len() < 3 {
+                    return err(p, "expected (for-each SELECTOR ACTION...)");
                 }
-                let name = sym(items[1], "a target name")?.to_string();
-                if t.names.contains(&name) {
-                    return err(p, format!("target `{name}` declared twice"));
+                if t.each.is_some() {
+                    return err(p, "for-each can't be nested");
                 }
-                let sel = env.selector(items[2])?;
-                t.names.push(name.clone());
-                t.sels.push(sel.clone());
-                specs.push(TargetSpec { name, selector: sel });
+                let over = env.selector(items[1])?;
+                if !implies(&over, &Selector::Permanent) {
+                    return err(
+                        items[1],
+                        "for-each ranges over permanents: its selector must be limited to permanents",
+                    );
+                }
+                t.each = Some(over.clone());
+                let inner = items[2..].iter().map(|x| action(env, t, x)).collect::<R<Vec<_>>>();
+                t.each = None;
+                return Ok(tcg_ir::Stmt::ForEach { over, body: inner? });
             }
             Some("deal") => {
                 arity(p, &items, 2, 2, "(deal AMOUNT TARGET)")?;
-                let (i, s) = t.get(items[2])?;
-                if !damageable(s) {
+                let (r, s) = t.obj(items[2])?;
+                if !damageable(&s) {
                     return err(
                         items[2],
                         "this target can't be dealt damage: its selector isn't limited to players and permanents (120.1)",
                     );
                 }
-                body.push(act(Action::DealDamage { amount: Quantity::Const(nat(items[1])?), to: Ref::Target(i) }));
+                body.push(act(Action::DealDamage { amount: Quantity::Const(nat(items[1])?), to: r }));
             }
             Some("counter") => {
                 arity(p, &items, 1, 1, "(counter TARGET)")?;
@@ -275,11 +345,11 @@ fn effect(env: &Env, parts: &[&Node]) -> R<Effect> {
             }
             Some("destroy") => {
                 arity(p, &items, 1, 1, "(destroy TARGET)")?;
-                let (i, s) = t.get(items[1])?;
-                if !implies(s, &Selector::Permanent) {
+                let (r, s) = t.obj(items[1])?;
+                if !implies(&s, &Selector::Permanent) {
                     return err(items[1], "`destroy` needs a target limited to permanents (701.8)");
                 }
-                body.push(act(Action::Destroy { what: Ref::Target(i) }));
+                body.push(act(Action::Destroy { what: r }));
             }
             Some(h @ ("draw" | "gain-life" | "lose-life")) => {
                 arity(p, &items, 1, 2, &format!("({h} AMOUNT [PLAYER])"))?;
@@ -297,24 +367,39 @@ fn effect(env: &Env, parts: &[&Node]) -> R<Effect> {
             }
             Some("pump-until-eot") => {
                 arity(p, &items, 3, 3, "(pump-until-eot TARGET POWER TOUGHNESS)")?;
-                let (i, s) = t.get(items[1])?;
-                if !implies(s, &Selector::Permanent) {
+                let (r, s) = t.obj(items[1])?;
+                if !implies(&s, &Selector::Permanent) {
                     return err(items[1], "`pump-until-eot` needs a target limited to permanents (611.2c)");
                 }
                 body.push(act(Action::PumpUntilEndOfTurn {
-                    what: Ref::Target(i),
+                    what: r,
                     power: int(items[2])?,
                     toughness: int(items[3])?,
                 }));
+            }
+            Some("grant-until-eot") => {
+                arity(p, &items, 2, 2, "(grant-until-eot TARGET KEYWORD)")?;
+                let (r, s) = t.obj(items[1])?;
+                if !implies(&s, &Selector::Permanent) {
+                    return err(items[1], "`grant-until-eot` needs a target limited to permanents (611.2c)");
+                }
+                body.push(act(Action::GrantUntilEndOfTurn { what: r, keyword: keyword(items[2])? }));
             }
             Some(other) => return err(p, format!("unknown action `{other}`")),
             None => return err(p, "expected an action like (draw 1)"),
         }
     }
-    Ok(Effect { modes: None, targets: specs, body, info: EffectInfo::default() })
+    Ok(body.pop().expect("one action"))
 }
 
 fn static_ability(env: &Env, n: &Node) -> R<StaticSpec> {
+    match n.sym() {
+        Some("cant-block") => return Ok(StaticSpec::Restriction(Restriction::CantBlock)),
+        Some("cant-be-blocked") => return Ok(StaticSpec::Restriction(Restriction::CantBeBlocked)),
+        Some("can-block-only-flying") => return Ok(StaticSpec::Restriction(Restriction::CanBlockOnlyFlying)),
+        Some(other) => return err(n, format!("unknown static ability `{other}`")),
+        None => {}
+    }
     let Some(items) = n.items() else { return err(n, "expected (gets SEL P T) or (prevent-damage N SEL)") };
     match n.head() {
         Some("gets") => {

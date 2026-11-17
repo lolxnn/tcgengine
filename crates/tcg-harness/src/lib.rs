@@ -65,12 +65,18 @@ pub fn mvp_cards() -> Vec<CardDef> {
                 act(Action::GainLife { who: PlayerRef::You, n: tcg_ir::Quantity::Const(2) }),
             ],
         ),
-        basic_land("Plains", Subtype::Plains),
-        basic_land("Island", Subtype::Island),
-        basic_land("Swamp", Subtype::Swamp),
-        basic_land("Mountain", Subtype::Mountain),
-        basic_land("Forest", Subtype::Forest),
+        basic("Plains", Subtype::Plains),
+        basic("Island", Subtype::Island),
+        basic("Swamp", Subtype::Swamp),
+        basic("Mountain", Subtype::Mountain),
+        basic("Forest", Subtype::Forest),
     ]
+}
+
+fn basic(name: &str, t: Subtype) -> CardDef {
+    let mut c = basic_land(name, t);
+    c.oracle_id = BASIC_ORACLE_IDS.iter().find(|b| b.0 == name).map(|b| b.1.to_string());
+    c
 }
 
 /// The M5 architecture-probe cards (§14), as in `cards/probe.card`.
@@ -117,12 +123,79 @@ pub fn probe_cards() -> Vec<CardDef> {
     set.cards
 }
 
+/// Every real card under `cards/oracle/` plus the MVP and probe sources, compiled by the DSL.
+pub fn oracle_db() -> Arc<CardDb> {
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../cards");
+    let mut files: Vec<String> = std::fs::read_dir(format!("{root}/oracle"))
+        .expect("cards/oracle exists")
+        .filter_map(|e| e.ok().map(|e| e.path().to_string_lossy().into_owned()))
+        .filter(|p| p.ends_with(".card"))
+        .collect();
+    files.sort();
+    files.push(format!("{root}/mvp.card"));
+    files.push(format!("{root}/probe.card"));
+    let srcs: Vec<(String, String)> =
+        files.iter().map(|f| (f.clone(), std::fs::read_to_string(f).expect("readable"))).collect();
+    let refs: Vec<(&str, &str)> = srcs.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
+    let set = tcg_dsl::compile_with_prelude(&refs).unwrap_or_else(|e| panic!("{}", e[0]));
+    Arc::new(CardDb::from_ir(set, &capabilities()).expect("all card sources are supported"))
+}
+
+/// One-mana test creatures, one per combat keyword, for scenario tests ("lab" cards are not
+/// real cards and have no Oracle ID).
+pub fn lab_cards() -> Vec<CardDef> {
+    use Keyword::*;
+    use tcg_ir::*;
+    let mut v = vec![
+        creature("Lab Bear", "{G}", "bear", 2, 2, &[]),
+        creature("Lab Red Bear", "{R}", "bear", 2, 2, &[]),
+        creature("Lab Blue Bear", "{U}", "bear", 2, 2, &[]),
+        creature("Lab Wall", "{W}", "wall", 0, 4, &[]),
+        creature("Lab First Striker", "{W}", "soldier", 2, 1, &[FirstStrike]),
+        creature("Lab Double Striker", "{W}", "soldier", 2, 2, &[DoubleStrike]),
+        creature("Lab Trampler", "{G}", "beast", 4, 4, &[Trample]),
+        creature("Lab Deathtoucher", "{B}", "snake", 1, 1, &[Deathtouch]),
+        creature("Lab Trample Deathtoucher", "{G}", "beast", 3, 3, &[Trample, Deathtouch]),
+        creature("Lab Lifelinker", "{W}", "cleric", 2, 2, &[Lifelink]),
+        creature("Lab Menace", "{R}", "devil", 2, 2, &[Menace]),
+        creature("Lab Indestructible", "{W}", "golem", 1, 1, &[Indestructible]),
+        creature("Lab Pro Red", "{W}", "knight", 2, 2, &[Protection(ProtectionFrom::Color(Color::Red))]),
+        creature("Lab Islandwalker", "{U}", "merfolk", 2, 2, &[Landwalk(Subtype::Island)]),
+        creature("Lab Hexproof", "{G}", "elf", 1, 1, &[Hexproof]),
+    ];
+    v.push(instant(
+        "Lab Shock",
+        "{R}",
+        vec![target("t", any_target())],
+        vec![act(Action::DealDamage { amount: Quantity::Const(2), to: Ref::Target(0) })],
+    ));
+    let mut set = CardSet::new(v);
+    analysis::finalize(&mut set);
+    set.cards
+}
+
+/// MVP pool, basics and lab cards.
+pub fn lab_db() -> Arc<CardDb> {
+    let mut cards = mvp_cards();
+    cards.extend(lab_cards());
+    Arc::new(CardDb::from_ir(CardSet::new(cards), &capabilities()).expect("lab pool is supported"))
+}
+
 /// MVP pool plus the probe cards.
 pub fn full_db() -> Arc<CardDb> {
     let mut cards = mvp_cards();
     cards.extend(probe_cards());
     Arc::new(CardDb::from_ir(CardSet::new(cards), &capabilities()).expect("pool is supported"))
 }
+
+/// Oracle IDs of the basic lands (Scryfall).
+pub const BASIC_ORACLE_IDS: [(&str, &str); 5] = [
+    ("Plains", "bc71ebf6-2056-41f7-be35-b2e5c34afa99"),
+    ("Island", "b2c6aa39-2d2a-459c-a555-fb48ba993373"),
+    ("Swamp", "56719f6a-1a6c-4c0a-8d21-18f7d7350b68"),
+    ("Mountain", "a3fb7228-e76b-4e96-a40e-20b5fed75685"),
+    ("Forest", "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6"),
+];
 
 pub fn mvp_db() -> Arc<CardDb> {
     Arc::new(CardDb::from_ir(CardSet::new(mvp_cards()), &capabilities()).expect("MVP pool is supported"))
@@ -192,6 +265,96 @@ pub struct Driver {
 }
 
 impl Driver {
+    /// Set up a board: each player gets the listed creatures onto the battlefield by playing
+    /// lands and casting them normally (decks are lands plus copies of the wanted cards; seeds are
+    /// searched until both opening hands contain what's needed). Stops at player 0's first main
+    /// phase once every wanted creature is on the battlefield and player 0's can attack.
+    pub fn board(db: Arc<CardDb>, want: [&[&str]; 2], lands: [&str; 2]) -> Driver {
+        let decks: Vec<Vec<(&str, u32)>> = (0..2)
+            .map(|p| {
+                let mut d = vec![(lands[p], 20u32)];
+                for &w in want[p] {
+                    match d.iter_mut().find(|x| x.0 == w) {
+                        Some(x) => x.1 += 4,
+                        None => d.push((w, 4)),
+                    }
+                }
+                d
+            })
+            .collect();
+        let need = |p: usize, d: &Driver| -> bool {
+            let v = d.g.view(tcg_engine::Audience::Omniscient);
+            let names: Vec<String> = v.players[p]
+                .hand
+                .iter()
+                .filter_map(|o| match o {
+                    ObjView::Known(k) => Some(d.g.db().name(k.card).to_string()),
+                    _ => None,
+                })
+                .collect();
+            let lands_in_hand = names.iter().filter(|n| *n == lands[p]).count();
+            let mut left = names.clone();
+            want[p].iter().all(|w| match left.iter().position(|n| n == w) {
+                Some(i) => {
+                    left.remove(i);
+                    true
+                }
+                None => false,
+            }) && lands_in_hand >= 2
+        };
+        let mut d = (0..5000u64)
+            .map(|seed| Driver::start(db.clone(), setup(&db, &decks[0], &decks[1], seed)))
+            .find(|d| need(0, d) && need(1, d))
+            .expect("some seed deals the wanted cards");
+        // Instants and sorceries in `want` only have to be in the opening hand.
+        let permanent = |w: &str| {
+            let id = db.find(w).unwrap_or_else(|| panic!("unknown card {w}"));
+            db.set().cards[id.0 as usize].faces[0].types.is_permanent()
+        };
+        let want_bf: [Vec<&str>; 2] = [
+            want[0].iter().copied().filter(|w| permanent(w)).collect(),
+            want[1].iter().copied().filter(|w| permanent(w)).collect(),
+        ];
+        let on_bf = |d: &Driver, p: u8| -> bool {
+            let mut have = d.battlefield_names(p);
+            want_bf[p as usize].iter().all(|w| match have.iter().position(|n| n == w) {
+                Some(i) => {
+                    have.remove(i);
+                    true
+                }
+                None => false,
+            })
+        };
+        let mut p0_ready_turn = u32::MAX;
+        for _ in 0..40 {
+            let p = d.pending().player.0;
+            d.advance_until(|d| d.at(p, tcg_engine::Step::Main1));
+            d.play_named_land(lands[p as usize]);
+            for &w in &want_bf[p as usize] {
+                if d.battlefield_names(p).iter().filter(|n| *n == w).count()
+                    < want_bf[p as usize].iter().filter(|x| **x == w).count()
+                    && d.cast(w, |_| true)
+                {
+                    d.respond(Response::Pass);
+                    d.advance_until(|d| {
+                        d.g.view(tcg_engine::Audience::Omniscient).stack.is_empty()
+                            && d.pending().kind == DecisionKind::Priority
+                    });
+                }
+            }
+            if p == 0 && on_bf(&d, 0) && p0_ready_turn == u32::MAX {
+                p0_ready_turn = d.g.turn_number();
+            }
+            if on_bf(&d, 0) && on_bf(&d, 1) && p == 0 && d.g.turn_number() > p0_ready_turn {
+                return d;
+            }
+            d.respond(Response::Pass);
+            let next = 1 - p;
+            d.advance_until(|d| d.at(next, tcg_engine::Step::Main1));
+        }
+        panic!("board not reached");
+    }
+
     /// Start a game where player 0 takes the first turn and both players keep.
     pub fn start(db: Arc<CardDb>, setup: GameSetup) -> Driver {
         let mut d = Driver { g: Game::new(db, setup).expect("valid setup"), legal: Vec::new() };
@@ -247,7 +410,7 @@ impl Driver {
                     if p.kind == DecisionKind::Priority { Response::Pass } else { Response::Done }
                 }
                 DecisionKind::ChooseObjects { .. } | DecisionKind::OrderTriggers { .. } => self.legal()[0],
-                DecisionKind::AssignCombatDamage { remaining, .. } => Response::Number(remaining),
+                DecisionKind::AssignCombatDamage { max, .. } => Response::Number(max),
                 ref k => panic!("advance_until can't answer {k:?}"),
             };
             self.respond(r);

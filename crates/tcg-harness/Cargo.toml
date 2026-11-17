@@ -11,6 +11,7 @@ serde = ["tcg-engine/serde"]
 tcg-ir = { workspace = true }
 tcg-engine = { workspace = true }
 tcg-assist = { path = "../tcg-assist" }
+tcg-dsl = { path = "../tcg-dsl" }
 
 [dev-dependencies]
 serde_json = "1"

@@ -1,0 +1,5 @@
+(card "Wring Flesh"
+  (oracle-id "45bb536c-c173-4b6e-a5a8-354c74fd93a1")
+  (cost {B})
+  (types instant)
+  (spell (target t creature-permanent) (pump-until-eot t -3 -1)))

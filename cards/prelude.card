@@ -5,3 +5,6 @@
 (selector any (or player (and permanent (or creature planeswalker battle))))
 
 (selector creature-permanent (and permanent creature))
+
+; "target player or planeswalker"
+(selector player-or-planeswalker (or player (and permanent planeswalker)))

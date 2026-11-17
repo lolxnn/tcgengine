@@ -1,0 +1,6 @@
+(card "Overrun"
+  (oracle-id "204f9afe-c20b-4933-b5cd-aa572784762a")
+  (cost {2}{G}{G}{G})
+  (types sorcery)
+  (spell
+    (for-each (you-control creature-permanent) (pump-until-eot it 3 3) (grant-until-eot it trample))))

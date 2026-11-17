@@ -1,0 +1,5 @@
+(card "Demystify"
+  (oracle-id "fd591199-9f7a-4147-a150-13279dbb4498")
+  (cost {W})
+  (types instant)
+  (spell (target t (and permanent enchantment)) (destroy t)))

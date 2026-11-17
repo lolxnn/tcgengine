@@ -54,6 +54,11 @@ and `{T}` (activation costs only).
 | `(activated COST PART...)` | "COST: effect". COST is mana symbols, possibly with `{T}`. If the ability has no target and only adds mana, it's a mana ability (605.1a). |
 | `(static (gets SELECTOR P T))` | "SELECTOR get +P/+T" (layer 7c; negative numbers allowed) |
 | `(static (prevent-damage N RECIPIENTS))` | "Prevent N of each damage event dealt to RECIPIENTS" |
+| `(static cant-block)` | "This creature can't block." |
+| `(static cant-be-blocked)` | "This creature can't be blocked." |
+| `(static can-block-only-flying)` | "This creature can block only creatures with flying." |
+
+A creature with "can't block and can't be blocked" gets both statics.
 
 `PART` is a target declaration or an action. Declare all targets first, in Oracle order:
 
@@ -67,14 +72,29 @@ and `{T}` (activation costs only).
 | `(gain-life N [P])` | "P gains N life" |
 | `(lose-life N [P])` | "P loses N life" |
 | `(add MANA)` | "Add MANA" |
-| `(pump-until-eot T P T)` | "T gets +P/+T until end of turn" |
+| `(pump-until-eot T P T)` | "T gets +P/+T until end of turn" (negative numbers for -P/-T) |
+| `(grant-until-eot T KEYWORD)` | "T gains KEYWORD until end of turn" |
+| `(for-each SELECTOR ACTION...)` | "each/all SELECTOR …": the actions run once per matching permanent, with `it` naming the current one. The set is fixed when the effect starts (611.2c). Not nestable. SELECTOR must be limited to permanents. |
+
+"Target creature gets +2/+2 and gains flying until end of turn" is two actions on the same
+target: `(pump-until-eot t 2 2) (grant-until-eot t flying)`. "Creatures you control get +3/+3 and
+gain trample until end of turn" is `(for-each (you-control creature-permanent) (pump-until-eot it 3 3)
+(grant-until-eot it trample))`. "Destroy all creatures" is `(for-each creature-permanent (destroy it))`.
+`deal`, `destroy`, `pump-until-eot` and `grant-until-eot` accept `it` inside a `for-each`.
 
 ## Selectors
 
-Built-in: `anything player permanent spell you`, every card type (`creature`, `land`, …).
-Combinators: `(and S...)`, `(or S...)`, `(not S)`, `(you-control S)`.
-Prelude (`cards/prelude.card`): `any` (115.4: creature, player, planeswalker or battle) and
-`creature-permanent`.
+Built-in: `anything player permanent spell you`, every card type (`creature`, `land`, …), the
+colors `white blue black red green`.
+Combinators: `(and S...)`, `(or S...)`, `(not S)`, `(you-control S)`, `(has KEYWORD)`
+("creature with flying" = `(and creature-permanent (has flying))`).
+Prelude (`cards/prelude.card`): `any` (115.4: creature, player, planeswalker or battle),
+`creature-permanent`, `player-or-planeswalker`.
+
+Oracle phrasing → selector: "nonblack creature" = `(and creature-permanent (not black))`;
+"green or white creature" = `(and creature-permanent (or green white))`; "noncreature spell" =
+`(and spell (not creature))`; "white creatures you control" =
+`(you-control (and creature-permanent white))`.
 
 "target creature" means a creature permanent: `creature-permanent`. Bare `creature` also matches
 creature *spells* and is right only for things like "counter target creature spell"
@@ -83,7 +103,8 @@ creature *spells* and is right only for things like "counter target creature spe
 ## Keywords
 
 Bare symbols: `flying reach haste vigilance defender trample deathtouch lifelink menace
-indestructible first-strike double-strike prowess`; and `(ward COST)`. The compiler accepts all
+indestructible first-strike double-strike intimidate hexproof prowess plainswalk islandwalk
+swampwalk mountainwalk forestwalk`; and `(ward COST)`, `(protection white|blue|black|red|green|creatures)`. The compiler accepts all
 of them, but the engine plays only those whose rules exist. `tcg check` says which.
 
 ## Examples

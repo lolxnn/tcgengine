@@ -7,7 +7,17 @@ const GATED: &str = include_str!("../../../cards/gated.card");
 
 #[test]
 fn mvp_source_compiles_to_the_same_ir_as_the_rust_pool() {
-    let set = compile_with_prelude(&[("mvp.card", MVP)]).unwrap_or_else(|e| panic!("{}", e[0]));
+    let basics: Vec<(String, String)> = tcg_harness::BASIC_ORACLE_IDS
+        .iter()
+        .map(|(n, id)| {
+            let f = format!("../../cards/oracle/{}--{id}.card", n.to_lowercase());
+            let src = std::fs::read_to_string(&f).unwrap_or_else(|e| panic!("{f}: {e}"));
+            (f, src)
+        })
+        .collect();
+    let mut srcs = vec![("mvp.card", MVP)];
+    srcs.extend(basics.iter().map(|(a, b)| (a.as_str(), b.as_str())));
+    let set = compile_with_prelude(&srcs).unwrap_or_else(|e| panic!("{}", e[0]));
     let mut rust = tcg_ir::CardSet::new(tcg_harness::mvp_cards());
     tcg_ir::analysis::finalize(&mut rust);
     for (a, b) in set.cards.iter().zip(&rust.cards) {

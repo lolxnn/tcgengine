@@ -1,0 +1,5 @@
+(card "Taste of Blood"
+  (oracle-id "8e5026da-4859-4f30-824c-a49ac308e91a")
+  (cost {B})
+  (types sorcery)
+  (spell (target t player-or-planeswalker) (deal 1 t) (gain-life 1)))

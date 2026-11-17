@@ -1,0 +1,5 @@
+(card "Sorin's Vengeance"
+  (oracle-id "75d9c036-4f0d-4b55-b0a4-096ca84748ca")
+  (cost {4}{B}{B}{B})
+  (types sorcery)
+  (spell (target t player-or-planeswalker) (deal 10 t) (gain-life 10)))

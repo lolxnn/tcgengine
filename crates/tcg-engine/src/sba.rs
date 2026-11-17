@@ -17,6 +17,8 @@ pub(crate) enum Action {
     ZeroToughness(ObjectId),
     /// 704.5g: lethal damage → destroy.
     LethalDamage(ObjectId),
+    /// 704.5h: dealt damage by a deathtouch source → destroy.
+    Deathtouch(ObjectId),
 }
 
 fn check_player(st: &State, p: PlayerId, out: &mut Vec<Action>) {
@@ -40,10 +42,14 @@ fn check_object(st: &State, o: ObjectId, out: &mut Vec<Action>) {
     if !c.is(CardType::Creature) {
         return;
     }
+    // 702.12b: indestructible permanents ignore 704.5g and aren't destroyed by 704.5h.
+    let indestructible = c.has(crate::chars::kw::INDESTRUCTIBLE);
     if c.toughness <= 0 {
         out.push(Action::ZeroToughness(o));
-    } else if obj.damage as i64 >= c.toughness as i64 {
+    } else if obj.damage as i64 >= c.toughness as i64 && !indestructible {
         out.push(Action::LethalDamage(o));
+    } else if obj.status & crate::state::status::DEATHTOUCHED != 0 && !indestructible {
+        out.push(Action::Deathtouch(o));
     }
 }
 
@@ -94,7 +100,10 @@ pub(crate) fn check_once(st: &mut State, db: &CardDb) -> bool {
         let oracle = full_scan(st);
         assert_eq!(actions, oracle, "SBA candidates missed or invented an action");
     }
-    st.take_sba_candidates();
+    let checked = st.take_sba_candidates();
+    for o in checked.objects {
+        st.clear_deathtouched(o);
+    }
     for p in st.players().collect::<Vec<_>>() {
         st.clear_drew_from_empty(p);
     }
@@ -107,8 +116,8 @@ pub(crate) fn check_once(st: &mut State, db: &CardDb) -> bool {
             Action::ZeroToughness(o) => {
                 st.ev_move(db, o, Dest::Graveyard, MoveCause::StateBased);
             }
-            Action::LethalDamage(o) => {
-                st.ev_move(db, o, Dest::Graveyard, MoveCause::Destroyed);
+            Action::LethalDamage(o) | Action::Deathtouch(o) => {
+                st.ev_destroy(db, o);
             }
         }
     }

@@ -9,6 +9,20 @@
 | M4 DSL toolchain | Done. Card language is S-expressions (for the LLM and the interpreter, not for humans): reader with spans, prelude selectors, name resolution, type checker, read-set analysis, comment-preserving formatter, capability report (`tcg check`). Grammar: `docs/card-authoring.md`. |
 | **M5 Architecture probe** | **Passed**, with `checked` on: ETB trigger (Lantern Owl), until-end-of-turn +3/+3 in layer 7c (Surge of Vigor), damage-prevention shield via the replacement index (Stoneward Sigil), dies trigger reading LKI (Mournful Herald), plus APNAP trigger ordering. See `crates/tcg-harness/tests/probe.rs` and `probe_cards_under_random_play`. |
 
+## M12 progress (branch `m12`)
+
+`tcg set-status cards/sets/m12.tsv` reports progress. After wave 2: **57 / 234 playable**.
+
+| Wave | Content | State |
+|---|---|---|
+| 1 | S-expression card language, Oracle-ID identity, per-card extraction | done |
+| 2 | First/double strike, trample, deathtouch, lifelink, menace, intimidate, landwalk, hexproof, protection, indestructible, block restrictions; for-each, grant-until-eot, color/keyword selectors | done |
+| 3 | Activated & mana abilities, costs, tokens, counters, regeneration, bloodthirst, more actions | next |
+| 4 | Triggers on other events, delayed triggers, targeted/optional triggers | |
+| 5 | Statics and full layers, control change, copy, Auras, Equipment, attack/block requirements | |
+| 6 | Planeswalkers | |
+| 7 | The few genuine one-offs | |
+
 ## Crates
 
 | Crate | Contents |

@@ -15,6 +15,7 @@ usage:
                                                  play a game between random agents
   tcg replay R.json [--cards F ...]              re-run a saved replay and verify checkpoints
   tcg bench  [--games N] [--cards F ...]         random games per second
+  tcg set-status SET.tsv [--cards F ...]         which cards of a set are converted and playable
   tcg scryfall fetch QUERY --out CACHE.json       download a Scryfall search (e.g. \"set:m12\")
   tcg scryfall extract CACHE.json --out DIR       DIR/raw/<slug>--<oracle_id>.txt + DIR/sets/<set>.{tsv,md}
 
@@ -31,6 +32,7 @@ fn main() -> ExitCode {
         Some("replay") => replay(&args[1..]),
         Some("bench") => bench(&args[1..]),
         Some("scryfall") => scryfall(&args[1..]),
+        Some("set-status") => set_status(&args[1..]),
         _ => Err(USAGE.to_string()),
     };
     match res {
@@ -303,4 +305,31 @@ fn scryfall(args: &[String]) -> Result<(), String> {
         }
         _ => Err("usage: tcg scryfall fetch QUERY --out FILE | tcg scryfall extract FILE --out DIR".into()),
     }
+}
+
+fn set_status(args: &[String]) -> Result<(), String> {
+    let o = opts(args, &["cards"]);
+    let path = o.files.first().ok_or("tcg set-status: no set list (cards/sets/<set>.tsv)")?;
+    let tsv = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+    let set = load(&o.all("cards"))?;
+    let db = CardDb::from_ir(set, &capabilities().allowing_unsupported()).map_err(|e| format!("{e:?}"))?;
+    let (mut total, mut playable, mut gated) = (0, 0, 0);
+    let mut missing = Vec::new();
+    for line in tsv.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
+        let mut f = line.split('\t');
+        let (num, oracle, name) = (f.next().unwrap_or(""), f.next().unwrap_or(""), f.next().unwrap_or(""));
+        total += 1;
+        match db.find_oracle(oracle) {
+            Some(id) if db.unsupported(id).is_none() => playable += 1,
+            Some(_) => gated += 1,
+            None => missing.push(format!("{num:>4} {name}")),
+        }
+    }
+    if o.has("missing") {
+        for m in &missing {
+            println!("{m}");
+        }
+    }
+    println!("{path}: {total} cards, {playable} playable, {gated} written but gated, {} not written", missing.len());
+    Ok(())
 }

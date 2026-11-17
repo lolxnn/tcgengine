@@ -1,0 +1,5 @@
+(card "Plummet"
+  (oracle-id "85bde6ac-3dd4-4946-8b57-24f57e3eae2b")
+  (cost {1}{G})
+  (types instant)
+  (spell (target t (and creature-permanent (has flying))) (destroy t)))

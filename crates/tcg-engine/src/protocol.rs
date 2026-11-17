@@ -54,11 +54,13 @@ pub enum DecisionKind {
     DeclareAttacker,
     /// 509.1. `Block` | `Done`.
     DeclareBlocker,
-    /// 510.1c: how much of `attacker`'s remaining damage goes to `blocker`. `Number`.
+    /// 510.1c / 702.19b: how much of `attacker`'s remaining damage goes to `blocker`:
+    /// `Number(n)` with `min <= n <= max`.
     AssignCombatDamage {
         attacker: ObjectId,
         blocker: ObjectId,
-        remaining: u32,
+        min: u32,
+        max: u32,
     },
     OrderTriggers {
         ids: Vec<ObjectId>,

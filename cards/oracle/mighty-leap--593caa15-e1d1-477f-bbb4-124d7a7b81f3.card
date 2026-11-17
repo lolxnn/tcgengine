@@ -1,0 +1,5 @@
+(card "Mighty Leap"
+  (oracle-id "593caa15-e1d1-477f-bbb4-124d7a7b81f3")
+  (cost {1}{W})
+  (types instant)
+  (spell (target t creature-permanent) (pump-until-eot t 2 2) (grant-until-eot t flying)))

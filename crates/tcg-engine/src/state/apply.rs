@@ -391,6 +391,17 @@ impl State {
                 prevent = prevent.saturating_add(shield.n);
             }
         }
+        // 702.16e: damage from a source with a quality the recipient has protection from.
+        let src = self.chars_or_lki(source);
+        if let (TargetRef::Object(o), Some((sc, _))) = (to, src)
+            && let Some(rc) = self.chars(o)
+        {
+            let from_color = rc.protection & sc.colors.0 & 0x1f != 0;
+            let from_creatures = rc.protection & crate::chars::prot::CREATURES != 0 && sc.is(CardType::Creature);
+            if from_color || from_creatures {
+                prevent = u32::MAX;
+            }
+        }
         let prevented = prevent.min(amount);
         if prevented > 0 {
             self.commit(Event::DamagePrevented { source, to, amount: prevented }, Visibility::Public);
@@ -413,10 +424,29 @@ impl State {
                 if !ok || !self.chars(o).is_some_and(|c| c.is(CardType::Creature)) {
                     return;
                 }
-                self.p_obj(o, |x| x.damage = x.damage.saturating_add(amount));
+                let deathtouch = src.is_some_and(|(c, _)| c.has(crate::chars::kw::DEATHTOUCH));
+                self.p_obj(o, |x| {
+                    x.damage = x.damage.saturating_add(amount);
+                    if deathtouch {
+                        x.status |= status::DEATHTOUCHED;
+                    }
+                });
             }
         }
         self.commit(ev, Visibility::Public);
+        // 120.3f / 702.15b: lifelink is part of the damage event.
+        if let Some((c, controller)) = src
+            && c.has(crate::chars::kw::LIFELINK)
+        {
+            self.ev_life(controller, amount.min(i32::MAX as u32) as i32);
+        }
+    }
+
+    /// SBA bookkeeping: forget "dealt deathtouch damage" once SBAs have looked at it (704.5h).
+    pub fn clear_deathtouched(&mut self, o: ObjectId) {
+        if self.get(o).is_some_and(|x| x.status & status::DEATHTOUCHED != 0) {
+            self.p_obj(o, |x| x.status &= !status::DEATHTOUCHED);
+        }
     }
 
     pub fn ev_remove_damage(&mut self, o: ObjectId) {
@@ -553,9 +583,27 @@ impl State {
         }
     }
 
-    /// 611.2a/c: a resolving spell creates "gets +P/+T until end of turn" (layer 7c) with its
-    /// affected set locked in.
-    pub fn ev_pump(&mut self, db: &CardDb, source: ObjectId, target: ObjectId, power: i32, toughness: i32) {
+    /// 701.8: destroy a permanent (moved to its owner's graveyard). Indestructible permanents
+    /// can't be destroyed (702.12b).
+    pub fn ev_destroy(&mut self, db: &CardDb, o: ObjectId) -> Option<ObjectId> {
+        if self.chars(o).is_some_and(|c| c.has(crate::chars::kw::INDESTRUCTIBLE)) {
+            return None;
+        }
+        if self.get(o).is_none_or(|x| x.zone != ZoneKind::Battlefield) {
+            return None;
+        }
+        self.ev_move(db, o, Dest::Graveyard, MoveCause::Destroyed)
+    }
+
+    /// 611.2a/c: a resolving spell creates an "until end of turn" effect on one object, with its
+    /// affected set locked in. The layer follows from the modification (613).
+    pub fn ev_until_eot(
+        &mut self,
+        db: &CardDb,
+        source: ObjectId,
+        target: ObjectId,
+        modification: tcg_ir::Modification,
+    ) {
         if self.get(target).is_none_or(|o| o.zone != ZoneKind::Battlefield) {
             return;
         }
@@ -564,7 +612,7 @@ impl State {
             timestamp,
             source,
             affected: alloc::vec![target],
-            modification: tcg_ir::Modification::PtDelta { power, toughness },
+            modification,
             until_end_of_turn: true,
         };
         self.p_effects(|v| v.push(e));
@@ -637,6 +685,13 @@ impl State {
             }
         });
         self.commit(Event::BlockerDeclared { blocker, attacker }, Visibility::Public);
+    }
+
+    /// 702.4b: this is the first of two combat damage steps; remember who had first/double strike
+    /// and add the second step to the TurnPlan.
+    pub fn first_strike_step(&mut self, had: Vec<ObjectId>) {
+        self.p_combat(|c| c.first_strike = Some(had));
+        self.plan_insert_next(Step::CombatDamage);
     }
 
     pub fn ev_combat_ended(&mut self) {

@@ -26,6 +26,20 @@ pub(crate) fn matches(st: &State, sel: &Selector, t: TargetRef, you: PlayerId) -
             _ => false,
         },
         Selector::Is(PlayerRef::You) => t == TargetRef::Player(you),
+        Selector::Color(col) => match t {
+            TargetRef::Object(o) => st.chars(o).is_some_and(|c| c.colors.contains(*col)),
+            TargetRef::Player(_) => false,
+        },
+        Selector::Keyword(k) => match t {
+            TargetRef::Object(o) => st.chars(o).is_some_and(|c| {
+                let mut probe = crate::chars::Chars::default();
+                crate::chars::apply_keyword(&mut probe, k, true)
+                    && c.keywords & probe.keywords == probe.keywords
+                    && c.landwalk & probe.landwalk == probe.landwalk
+                    && c.protection & probe.protection == probe.protection
+            }),
+            TargetRef::Player(_) => false,
+        },
         Selector::Is(_) => false,
         Selector::Not(x) => !matches(st, x, t, you),
         Selector::And(v) => v.iter().all(|x| matches(st, x, t, you)),
@@ -40,31 +54,65 @@ fn obj_in(st: &State, t: TargetRef, z: ZoneKind) -> bool {
     }
 }
 
-/// Legal targets for a spell's target slot, in canonical order: players, then permanents in
-/// battlefield order, then stack objects bottom to top. A spell can't target itself (115.5).
-pub(crate) fn legal_targets(st: &State, sel: &Selector, spell: ObjectId, you: PlayerId, out: &mut Vec<TargetRef>) {
+/// 115.10 / 702.11b / 702.16b: can `source` (controlled by `you`) target `t` at all?
+/// Hexproof: not by opponents. Protection: not by sources with the stated quality.
+pub(crate) fn targetable(st: &State, t: TargetRef, source: ObjectId, you: PlayerId) -> bool {
+    let TargetRef::Object(o) = t else { return true };
+    if o == source {
+        return false; // 115.5: a spell or ability can't target itself
+    }
+    let (Some(obj), Some(c)) = (st.get(o), st.chars(o)) else { return false };
+    if c.has(crate::chars::kw::HEXPROOF) && obj.controller != you {
+        return false;
+    }
+    if c.protection != 0 {
+        let (colors, creature_source) = source_quality(st, source);
+        if c.protection & colors & 0x1f != 0 {
+            return false;
+        }
+        if c.protection & crate::chars::prot::CREATURES != 0 && creature_source {
+            return false;
+        }
+    }
+    true
+}
+
+/// The colors of a spell or ability's source, and whether it is a creature (702.16b: "abilities
+/// from a source with the stated quality"). For an ability, its source as it currently exists or
+/// last existed.
+pub(crate) fn source_quality(st: &State, source: ObjectId) -> (u8, bool) {
+    let c = if st.is_ability(source) {
+        st.cold(source).and_then(|cd| cd.source).and_then(|s| st.chars_or_lki(s)).map(|(c, _)| c)
+    } else {
+        st.chars(source).copied()
+    };
+    c.map_or((0, false), |c| (c.colors.0, c.is(tcg_ir::CardType::Creature)))
+}
+
+/// A legal target: matches the predicate and can be targeted by this source.
+pub(crate) fn legal(st: &State, sel: &Selector, t: TargetRef, source: ObjectId, you: PlayerId) -> bool {
+    matches(st, sel, t, you) && targetable(st, t, source, you)
+}
+
+/// Legal targets for a target slot, in canonical order: players, then permanents in battlefield
+/// order, then stack objects bottom to top. `source` is the spell or ability (or, before casting,
+/// the card that will become the spell).
+pub(crate) fn legal_targets(st: &State, sel: &Selector, source: ObjectId, you: PlayerId, out: &mut Vec<TargetRef>) {
     for p in st.players() {
         let t = TargetRef::Player(p);
-        if matches(st, sel, t, you) {
+        if legal(st, sel, t, source, you) {
             out.push(t);
         }
     }
     for &o in st.battlefield().iter().chain(st.stack()) {
-        if o == spell {
-            continue;
-        }
         let t = TargetRef::Object(o);
-        if matches(st, sel, t, you) {
+        if legal(st, sel, t, source, you) {
             out.push(t);
         }
     }
 }
 
-pub(crate) fn has_legal_target(st: &State, sel: &Selector, spell: Option<ObjectId>, you: PlayerId) -> bool {
-    st.players().any(|p| matches(st, sel, TargetRef::Player(p), you))
-        || st
-            .battlefield()
-            .iter()
-            .chain(st.stack())
-            .any(|&o| Some(o) != spell && matches(st, sel, TargetRef::Object(o), you))
+pub(crate) fn has_legal_target(st: &State, sel: &Selector, source: ObjectId, you: PlayerId) -> bool {
+    st.players().any(|p| legal(st, sel, TargetRef::Player(p), source, you))
+        || st.battlefield().iter().chain(st.stack()).any(|&o| legal(st, sel, TargetRef::Object(o), source, you))
 }

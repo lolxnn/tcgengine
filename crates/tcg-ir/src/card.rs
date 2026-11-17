@@ -172,6 +172,27 @@ pub enum Keyword {
     FirstStrike, DoubleStrike, Trample, Deathtouch, Lifelink, Menace, Indestructible,
     Ward(Cost),
     Prowess,
+    Intimidate,
+    Hexproof,
+    /// Landwalk for a basic land type (702.14), e.g. islandwalk.
+    Landwalk(Subtype),
+    /// Protection from a quality (702.16).
+    Protection(ProtectionFrom),
+}
+
+/// Qualities protection can be from.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum ProtectionFrom { Color(Color), Creatures }
+
+/// Combat restrictions printed as static abilities (509.1b, 509.1c).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Restriction {
+    /// "can't block"
+    CantBlock,
+    /// "can't be blocked"
+    CantBeBlocked,
+    /// "can block only creatures with flying"
+    CanBlockOnlyFlying,
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
@@ -189,7 +210,12 @@ pub enum Quantity {
 
 /// Reference to an object or player an action affects.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Ref { Target(u16), This }
+pub enum Ref {
+    Target(u16),
+    This,
+    /// The object currently being iterated by an enclosing `Stmt::ForEach`.
+    It,
+}
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum PlayerRef {
@@ -215,6 +241,10 @@ pub enum Selector {
     ControlledBy(PlayerRef),
     /// Exactly the referenced player (e.g. "you").
     Is(PlayerRef),
+    /// An object of this color (105.2).
+    Color(Color),
+    /// An object with this keyword ability ("creature with flying").
+    Keyword(Keyword),
     Not(Box<Selector>),
     And(Vec<Selector>),
     Or(Vec<Selector>),
@@ -234,6 +264,8 @@ pub enum Action {
     LoseLife { who: PlayerRef, n: Quantity },
     AddMana { mana: ManaCost },
     PumpUntilEndOfTurn { what: Ref, power: i32, toughness: i32 },
+    /// "gains KEYWORD until end of turn" (611.2, layer 6).
+    GrantUntilEndOfTurn { what: Ref, keyword: Keyword },
     Native(u32),
 }
 
@@ -300,6 +332,7 @@ pub enum StaticSpec {
     Continuous { affected: Selector, modification: Modification, info: EffectInfo },
     Replacement { event: EventKind, to: Selector, replacement: Replacement, info: EffectInfo },
     RuleMod(u32),
+    Restriction(Restriction),
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
@@ -433,10 +466,21 @@ impl Canon for Keyword {
             Keyword::Indestructible => 11,
             Keyword::Ward(_) => 12,
             Keyword::Prowess => 13,
+            Keyword::Intimidate => 14,
+            Keyword::Hexproof => 15,
+            Keyword::Landwalk(_) => 16,
+            Keyword::Protection(_) => 17,
         };
         s.u8(tag);
-        if let Keyword::Ward(c) = self {
-            c.canon(s);
+        match self {
+            Keyword::Ward(c) => c.canon(s),
+            Keyword::Landwalk(t) => t.canon(s),
+            Keyword::Protection(ProtectionFrom::Color(c)) => {
+                s.u8(0);
+                s.u8(*c as u8)
+            }
+            Keyword::Protection(ProtectionFrom::Creatures) => s.u8(1),
+            _ => {}
         }
     }
 }
@@ -468,6 +512,7 @@ impl Canon for Ref {
                 s.u16(*i)
             }
             Ref::This => s.u8(1),
+            Ref::It => s.u8(2),
         }
     }
 }
@@ -521,6 +566,14 @@ impl Canon for Selector {
                 s.u8(9);
                 p.canon(s)
             }
+            Selector::Color(c) => {
+                s.u8(10);
+                s.u8(*c as u8)
+            }
+            Selector::Keyword(k) => {
+                s.u8(11);
+                k.canon(s)
+            }
         }
     }
 }
@@ -570,6 +623,11 @@ impl Canon for Action {
                 what.canon(s);
                 s.i32(*power);
                 s.i32(*toughness)
+            }
+            Action::GrantUntilEndOfTurn { what, keyword } => {
+                s.u8(9);
+                what.canon(s);
+                keyword.canon(s)
             }
             Action::Native(id) => {
                 s.u8(8);
@@ -697,6 +755,10 @@ impl Canon for StaticSpec {
             StaticSpec::RuleMod(id) => {
                 s.u8(2);
                 s.u32(*id)
+            }
+            StaticSpec::Restriction(r) => {
+                s.u8(3);
+                s.u8(*r as u8)
             }
         }
     }

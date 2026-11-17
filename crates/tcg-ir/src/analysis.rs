@@ -14,6 +14,8 @@ pub fn selector_reads(s: &Selector) -> FieldSet {
         Selector::Type(_) => FieldSet::TYPES,
         Selector::ControlledBy(p) => FieldSet::CONTROL | player_reads(p),
         Selector::Is(p) => FieldSet::PLAYERS | player_reads(p),
+        Selector::Color(_) => FieldSet::TYPES,
+        Selector::Keyword(_) => FieldSet::ABILITIES,
         Selector::Not(x) => selector_reads(x),
         Selector::And(v) | Selector::Or(v) => v.iter().fold(FieldSet::EMPTY, |a, x| a | selector_reads(x)),
     }
@@ -41,7 +43,9 @@ fn action_reads(a: &Action) -> FieldSet {
         Action::Draw { who, n } | Action::GainLife { who, n } | Action::LoseLife { who, n } => {
             player_reads(who) | quantity_reads(n)
         }
-        Action::AddMana { .. } | Action::PumpUntilEndOfTurn { .. } => FieldSet::EMPTY,
+        Action::AddMana { .. } | Action::PumpUntilEndOfTurn { .. } | Action::GrantUntilEndOfTurn { .. } => {
+            FieldSet::EMPTY
+        }
     }
 }
 
@@ -97,7 +101,7 @@ pub fn ability_with_info(a: &AbilityDef) -> AbilityDef {
         AbilityDef::Static(StaticSpec::Replacement { event, to, info, .. }) => {
             *info = EffectInfo { reads: selector_reads(to), listens: EventKindSet::EMPTY.with(*event) };
         }
-        AbilityDef::Static(StaticSpec::RuleMod(_)) => {}
+        AbilityDef::Static(StaticSpec::RuleMod(_)) | AbilityDef::Static(StaticSpec::Restriction(_)) => {}
     }
     a
 }

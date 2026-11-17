@@ -84,18 +84,25 @@ pub(crate) enum Who {
     OwnerOf(u16),
 }
 
-/// Flat bytecode for a spell's effect body (§5.8).
+/// An object operand: a target slot, or the object of the enclosing `Each`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Operand {
+    Target(u16),
+    It,
+}
+
+/// Bytecode for an effect body (§5.8).
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) enum Op {
     DealDamage {
         amount: u32,
-        to: u16,
+        to: Operand,
     },
     Counter {
         what: u16,
     },
     Destroy {
-        what: u16,
+        what: Operand,
     },
     Draw {
         who: Who,
@@ -111,9 +118,20 @@ pub(crate) enum Op {
     },
     /// "gets +P/+T until end of turn" (611.2, layer 7c).
     Pump {
-        what: u16,
+        what: Operand,
         power: i32,
         toughness: i32,
+    },
+    /// "gains KEYWORD until end of turn" (611.2, layer 6).
+    Grant {
+        what: Operand,
+        keyword: Keyword,
+    },
+    /// "each/all SELECTOR": run `body` for every matching permanent; the set is fixed as the
+    /// statement starts (611.2c locks affected sets of resolving effects in).
+    Each {
+        over: Selector,
+        body: Vec<Op>,
     },
 }
 
@@ -278,16 +296,22 @@ fn base_chars(face: &tcg_ir::FaceDef) -> Chars {
             c.land_mana |= 1 << m as u8;
         }
     }
+    for st in &face.subtypes {
+        c.basic_types |= crate::chars::basic_type_bit(st);
+    }
     for a in &face.abilities {
-        if let AbilityDef::Keyword(k) = a {
-            c.keywords |= match k.keyword {
-                Keyword::Flying => kw::FLYING,
-                Keyword::Reach => kw::REACH,
-                Keyword::Haste => kw::HASTE,
-                Keyword::Vigilance => kw::VIGILANCE,
-                Keyword::Defender => kw::DEFENDER,
-                _ => 0,
-            };
+        match a {
+            AbilityDef::Keyword(k) => {
+                crate::chars::apply_keyword(&mut c, &k.keyword, true);
+            }
+            AbilityDef::Static(tcg_ir::StaticSpec::Restriction(r)) => {
+                c.keywords |= match r {
+                    tcg_ir::Restriction::CantBlock => kw::CANT_BLOCK,
+                    tcg_ir::Restriction::CantBeBlocked => kw::CANT_BE_BLOCKED,
+                    tcg_ir::Restriction::CanBlockOnlyFlying => kw::BLOCKS_ONLY_FLYING,
+                };
+            }
+            _ => {}
         }
     }
     c
@@ -302,7 +326,7 @@ fn lower_effect(e: &tcg_ir::Effect) -> Result<SpellProg, Unsupported> {
     }
     let mut ops = Vec::new();
     for s in &e.body {
-        ops.push(lower_stmt(s, &e.targets)?);
+        lower_stmt(s, &e.targets, false, &mut ops)?;
     }
     Ok(SpellProg { targets: e.targets.iter().map(|t| t.selector.clone()).collect(), ops })
 }
@@ -360,15 +384,12 @@ fn check(card: &tcg_ir::CardDef) -> Result<Lowered, Unsupported> {
     for a in &f.abilities {
         match a {
             AbilityDef::Keyword(k) => match k.keyword {
-                Keyword::Flying | Keyword::Reach | Keyword::Haste | Keyword::Vigilance | Keyword::Defender => {}
                 Keyword::Ward(_) => return unsup("keyword ward", "702.21"),
-                ref other => {
-                    return unsup(
-                        format!("keyword {}", alloc::string::ToString::to_string(&format!("{other:?}")).to_lowercase()),
-                        "702",
-                    );
-                }
+                Keyword::Prowess => return unsup("keyword prowess", "702.108"),
+                Keyword::Landwalk(tcg_ir::Subtype::Other(_)) => return unsup("nonbasic landwalk", "702.14"),
+                _ => {}
             },
+            AbilityDef::Static(tcg_ir::StaticSpec::Restriction(_)) => {}
             AbilityDef::Spell(e) => {
                 if !is_spell_card {
                     return unsup("spell ability on a permanent card", "113.3a");
@@ -437,6 +458,7 @@ fn slot(r: &Ref, targets: &[tcg_ir::TargetSpec]) -> Result<u16, Unsupported> {
         Ref::Target(i) if (*i as usize) < targets.len() => Ok(*i),
         Ref::Target(_) => unsup("reference to an undeclared target", "115.1"),
         Ref::This => unsup("self-referential actions", "201.5"),
+        Ref::It => unsup("`it` outside a for-each", "608.2c"),
     }
 }
 
@@ -475,51 +497,102 @@ fn damageable(s: &Selector) -> bool {
     }
 }
 
-fn lower_stmt(s: &Stmt, targets: &[tcg_ir::TargetSpec]) -> Result<Op, Unsupported> {
+fn operand(
+    r: &Ref,
+    targets: &[tcg_ir::TargetSpec],
+    in_each: bool,
+    each_sel: Option<&Selector>,
+) -> Result<(Operand, Selector), Unsupported> {
+    match r {
+        Ref::It if in_each => Ok((Operand::It, each_sel.cloned().unwrap_or(Selector::Permanent))),
+        Ref::It => unsup("`it` outside a for-each", "608.2c"),
+        _ => {
+            let i = slot(r, targets)?;
+            Ok((Operand::Target(i), targets[i as usize].selector.clone()))
+        }
+    }
+}
+
+fn granted_keyword_supported(k: &Keyword) -> bool {
+    !matches!(k, Keyword::Ward(_) | Keyword::Prowess | Keyword::Landwalk(tcg_ir::Subtype::Other(_)))
+}
+
+fn lower_stmt(s: &Stmt, targets: &[tcg_ir::TargetSpec], in_each: bool, out: &mut Vec<Op>) -> Result<(), Unsupported> {
+    lower_stmt_in(s, targets, in_each, None, out)
+}
+
+fn lower_stmt_in(
+    s: &Stmt,
+    targets: &[tcg_ir::TargetSpec],
+    in_each: bool,
+    each_sel: Option<&Selector>,
+    out: &mut Vec<Op>,
+) -> Result<(), Unsupported> {
     let a = match s {
         Stmt::Act(a) => a,
         Stmt::If { .. } => return unsup("conditional effects", "608.2c"),
-        Stmt::ForEach { .. } => return unsup("for-each effects", "608.2c"),
+        Stmt::ForEach { over, body } => {
+            if in_each {
+                return unsup("nested for-each", "608.2c");
+            }
+            if !implies(over, &Selector::Permanent) {
+                return unsup("for-each over non-permanents", "608.2c");
+            }
+            let mut inner = Vec::new();
+            for st in body {
+                lower_stmt_in(st, targets, true, Some(over), &mut inner)?;
+            }
+            out.push(Op::Each { over: over.clone(), body: inner });
+            return Ok(());
+        }
         Stmt::Choose { .. } => return unsup("choices during resolution", "608.2d"),
     };
-    let sel = |r: &Ref| -> Result<(u16, &Selector), Unsupported> {
-        let i = slot(r, targets)?;
-        Ok((i, &targets[i as usize].selector))
-    };
-    Ok(match a {
+    let obj = |r: &Ref| operand(r, targets, in_each, each_sel);
+    out.push(match a {
         Action::DealDamage { amount, to } => {
-            let (i, s) = sel(to)?;
-            if !damageable(s) {
+            let (o, s) = obj(to)?;
+            if !damageable(&s) {
                 return unsup("damage to a non-damageable reference", "120.1");
             }
-            Op::DealDamage { amount: konst(amount)?, to: i }
+            Op::DealDamage { amount: konst(amount)?, to: o }
         }
         Action::Counter { what } => {
-            let (i, s) = sel(what)?;
-            if !implies(s, &Selector::Spell) {
+            let i = slot(what, targets)?;
+            if !implies(&targets[i as usize].selector, &Selector::Spell) {
                 return unsup("counter of a non-stack reference", "701.6");
             }
             Op::Counter { what: i }
         }
         Action::Destroy { what } => {
-            let (i, s) = sel(what)?;
-            if !implies(s, &Selector::Permanent) {
+            let (o, s) = obj(what)?;
+            if !implies(&s, &Selector::Permanent) {
                 return unsup("destroy of a non-permanent reference", "701.8");
             }
-            Op::Destroy { what: i }
+            Op::Destroy { what: o }
         }
         Action::Draw { who: w, n } => Op::Draw { who: who(w, targets)?, n: konst(n)? },
         Action::GainLife { who: w, n } => Op::GainLife { who: who(w, targets)?, n: konst(n)? },
         Action::LoseLife { who: w, n } => Op::LoseLife { who: who(w, targets)?, n: konst(n)? },
         Action::AddMana { .. } => return unsup("mana-producing spells", "106.3"),
         Action::PumpUntilEndOfTurn { what, power, toughness } => {
-            let (i, s) = sel(what)?;
-            if !implies(s, &Selector::Permanent) {
+            let (o, s) = obj(what)?;
+            if !implies(&s, &Selector::Permanent) {
                 return unsup("pump of a non-permanent reference", "611.2c");
             }
-            Op::Pump { what: i, power: *power, toughness: *toughness }
+            Op::Pump { what: o, power: *power, toughness: *toughness }
+        }
+        Action::GrantUntilEndOfTurn { what, keyword } => {
+            let (o, s) = obj(what)?;
+            if !implies(&s, &Selector::Permanent) {
+                return unsup("ability grant to a non-permanent reference", "611.2c");
+            }
+            if !granted_keyword_supported(keyword) {
+                return unsup(format!("granting {keyword:?}"), "702");
+            }
+            Op::Grant { what: o, keyword: keyword.clone() }
         }
         Action::Native(_) => return unsup("native effects", "n/a (§10.7)"),
         _ => return unsup("unknown action", "n/a"),
-    })
+    });
+    Ok(())
 }

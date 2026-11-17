@@ -457,6 +457,7 @@ version = "0.1.0"
 dependencies = [
  "serde_json",
  "tcg-assist",
+ "tcg-dsl",
  "tcg-engine",
  "tcg-ir",
 ]

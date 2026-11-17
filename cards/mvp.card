@@ -1,4 +1,5 @@
 ; MVP card pool (SPEC §10.2) plus invented cards using the other MVP actions.
+; Basic lands are real cards: see cards/oracle/.
 (card "Bramble Bear" (cost {1}{G}) (types creature) (subtypes bear) (pt 2 2))
 
 (card "Cliffside Roc"
@@ -43,13 +44,3 @@
   (cost {1}{B})
   (types sorcery)
   (spell (target p player) (lose-life 2 p) (gain-life 2)))
-
-(card "Plains" (types basic land) (subtypes plains))
-
-(card "Island" (types basic land) (subtypes island))
-
-(card "Swamp" (types basic land) (subtypes swamp))
-
-(card "Mountain" (types basic land) (subtypes mountain))
-
-(card "Forest" (types basic land) (subtypes forest))

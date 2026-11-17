@@ -21,6 +21,8 @@ pub(crate) const NOT_ABILITY: u16 = u16::MAX;
 
 pub(crate) mod status {
     pub const TAPPED: u8 = 1 << 0;
+    /// Dealt damage by a source with deathtouch since SBAs were last checked (702.2b, 704.5h).
+    pub const DEATHTOUCHED: u8 = 1 << 1;
 }
 
 /// Hot arena row (§4.1). Target ≤ 64 B.
@@ -125,6 +127,9 @@ pub(crate) struct Combat {
     pub blocks: Vec<(ObjectId, ObjectId)>,
     /// Attackers that became blocked (509.1h); they stay blocked even if the blockers leave.
     pub blocked: Vec<ObjectId>,
+    /// Set by a first combat damage step (702.4b): the creatures that had first or double strike
+    /// as it began.
+    pub first_strike: Option<Vec<ObjectId>>,
 }
 
 /// Last known information about an object that left its zone while referenced (§4.3).
@@ -388,6 +393,14 @@ impl State {
         self.index.by_type[p.index()][t as usize].iter().filter_map(|s| self.id_at(s))
     }
 
+    /// Characteristics and controller of an object, live or as last known (LKI).
+    pub fn chars_or_lki(&self, id: ObjectId) -> Option<(Chars, PlayerId)> {
+        if let Some(o) = self.get(id) {
+            return Some((self.chars[id.slot as usize], o.controller));
+        }
+        self.lki.iter().find(|l| l.id == id).map(|l| (l.chars, l.controller))
+    }
+
     pub fn is_tapped(&self, id: ObjectId) -> bool {
         self.get(id).is_some_and(|o| o.status & status::TAPPED != 0)
     }
@@ -480,6 +493,13 @@ impl State {
             a.canon(s);
         }
         ids(s, &self.combat.blocked);
+        match &self.combat.first_strike {
+            None => s.u8(0),
+            Some(v) => {
+                s.u8(1);
+                ids(s, v);
+            }
+        }
         s.u32(self.timestamp);
         self.rng.canon(s);
         s.len(self.refs.len());

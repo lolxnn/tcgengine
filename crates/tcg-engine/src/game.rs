@@ -8,8 +8,9 @@ use alloc::vec::Vec;
 use tcg_ir::{CardType, Hash128, Hasher128, ManaCost, ManaType, Sink};
 
 use crate::chars::kw;
+use crate::combat;
 use crate::db::{CardDb, Op, Who};
-use crate::event::{Audience, EventCursor, Events, LossReason, MoveCause, Retention, Step, ZoneKind};
+use crate::event::{Audience, EventCursor, Events, LossReason, MoveCause, Retention, Step};
 use crate::ids::{CardInstanceId, DecisionId, ObjectId, PlayerId, PlayerSet, TargetRef};
 use crate::mana;
 use crate::protocol::*;
@@ -65,25 +66,6 @@ struct Cast {
 
 #[derive(Clone, Debug)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-struct Division {
-    attacker: ObjectId,
-    blockers: Vec<ObjectId>,
-    power: u32,
-}
-
-#[derive(Clone, Debug)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-struct Dmg {
-    planned: bool,
-    divisions: Vec<Division>,
-    i: usize,
-    j: usize,
-    remaining: u32,
-    assigned: Vec<(ObjectId, TargetRef, u32)>,
-}
-
-#[derive(Clone, Debug)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 enum Frame {
     Start(Start),
     Turns,
@@ -93,7 +75,7 @@ enum Frame {
     Resolve,
     Attack { declared: Vec<(ObjectId, PlayerId)> },
     Block { defenders: Vec<PlayerId>, idx: usize, declared: Vec<(ObjectId, ObjectId)> },
-    Damage(Dmg),
+    Damage(combat::Dmg),
     Cleanup { stage: u8 },
 }
 
@@ -403,14 +385,7 @@ impl Game {
                                 }
                                 self.frames.push(Frame::Block { defenders, idx: 0, declared: Vec::new() });
                             }
-                            Step::CombatDamage => self.frames.push(Frame::Damage(Dmg {
-                                planned: false,
-                                divisions: Vec::new(),
-                                i: 0,
-                                j: 0,
-                                remaining: 0,
-                                assigned: Vec::new(),
-                            })),
+                            Step::CombatDamage => self.frames.push(Frame::Damage(combat::Dmg::default())),
                             Step::Cleanup => self.frames.push(Frame::Cleanup { stage: 0 }),
                             _ => {}
                         }
@@ -489,7 +464,7 @@ impl Game {
                     let n = prog.map_or(0, |p| p.targets.len());
                     if (i as usize) < n {
                         let sel = &prog.expect("n > 0").targets[i as usize];
-                        if !select::has_legal_target(st, sel, Some(c.spell), c.player) {
+                        if !select::has_legal_target(st, sel, c.spell, c.player) {
                             st.journal_rollback(db); // 601.2c cannot be completed
                             return Flow::Continue;
                         }
@@ -526,7 +501,7 @@ impl Game {
             Frame::Attack { declared } => {
                 let active = st.turn().active;
                 let mut opts = Vec::new();
-                attack_options(st, active, &declared, &mut opts);
+                combat::attack_options(st, active, &declared, &mut opts);
                 if opts.is_empty() {
                     // 508.1f: tap attackers without vigilance; then they are attacking.
                     for &(a, d) in &declared {
@@ -551,8 +526,8 @@ impl Game {
                     return Flow::Continue;
                 };
                 let mut opts = Vec::new();
-                block_options(st, d, &declared, &mut opts);
-                if opts.is_empty() {
+                combat::block_options(st, d, &declared, &mut opts);
+                if opts.is_empty() && combat::blocks_valid(st, &declared) {
                     self.frames.push(Frame::Block { defenders, idx: idx + 1, declared });
                     return Flow::Continue;
                 }
@@ -561,29 +536,17 @@ impl Game {
             }
             Frame::Damage(mut d) => {
                 if !d.planned {
-                    plan_damage(st, &mut d);
+                    let (who, first) = combat::participants(st);
+                    if let Some(had) = first {
+                        st.first_strike_step(had); // 702.4b: a second combat damage step follows
+                    }
+                    combat::plan(st, &who, &mut d);
                     d.planned = true;
                 }
-                // 510.1c: divide among multiple blockers, one blocker at a time.
-                while d.i < d.divisions.len() {
-                    let div = &d.divisions[d.i];
-                    if d.j == 0 && d.remaining == 0 {
-                        d.remaining = div.power;
-                    }
-                    if d.remaining == 0 || d.j + 1 >= div.blockers.len() {
-                        if d.remaining > 0 {
-                            let last = div.blockers[div.blockers.len() - 1];
-                            d.assigned.push((div.attacker, TargetRef::Object(last), d.remaining));
-                        }
-                        d.i += 1;
-                        d.j = 0;
-                        d.remaining = 0;
-                        continue;
-                    }
-                    let (attacker, blocker, remaining) = (div.attacker, div.blockers[d.j], d.remaining);
+                if let Some((attacker, blocker, min, max)) = combat::next_decision(st, &mut d) {
                     let ctrl = st.get(attacker).map_or(st.turn().active, |o| o.controller);
                     self.frames.push(Frame::Damage(d));
-                    return Flow::Decide(ctrl, DecisionKind::AssignCombatDamage { attacker, blocker, remaining });
+                    return Flow::Decide(ctrl, DecisionKind::AssignCombatDamage { attacker, blocker, min, max });
                 }
                 // 510.2: all combat damage is dealt simultaneously.
                 for &(src, to, n) in &d.assigned {
@@ -806,19 +769,14 @@ impl Game {
                 match r {
                     Response::Block { blocker, attacker } => declared.push((blocker, attacker)),
                     Response::Done => idx += 1,
+                    // Start this player's declaration over (734: an illegal declaration is undone).
+                    Response::Cancel => declared.retain(|&(b, _)| st.get(b).is_some_and(|o| o.controller != who)),
                     _ => self.fault = Some(EngineFault { what: Cow::Borrowed("unexpected block response") }),
                 }
                 self.frames.push(Frame::Block { defenders, idx, declared });
             }
             (Frame::Damage(mut d), Response::Number(n)) => {
-                let div = &d.divisions[d.i];
-                d.assigned.push((div.attacker, TargetRef::Object(div.blockers[d.j]), n));
-                d.remaining -= n;
-                d.j += 1;
-                if d.remaining == 0 {
-                    d.i += 1;
-                    d.j = 0;
-                }
+                combat::assign(st, &mut d, n);
                 self.frames.push(Frame::Damage(d));
             }
             (Frame::Cleanup { stage }, Response::Object(c)) => {
@@ -908,17 +866,20 @@ impl Game {
                 out.push(Response::Cancel);
             }
             (DecisionKind::DeclareAttacker, Some(Frame::Attack { declared })) => {
-                attack_options(st, who, declared, out);
+                combat::attack_options(st, who, declared, out);
                 out.push(Response::Done);
             }
             (DecisionKind::DeclareBlocker, Some(Frame::Block { declared, .. })) => {
-                block_options(st, who, declared, out);
-                out.push(Response::Done);
+                combat::block_options(st, who, declared, out);
+                if combat::blocks_valid(st, declared) {
+                    out.push(Response::Done);
+                }
+                if declared.iter().any(|&(b, _)| st.get(b).is_some_and(|o| o.controller == who)) {
+                    out.push(Response::Cancel);
+                }
             }
             (DecisionKind::OrderTriggers { ids }, _) => out.extend((0..ids.len() as u32).map(Response::Number)),
-            (DecisionKind::AssignCombatDamage { remaining, .. }, _) => {
-                out.extend((0..=*remaining).map(Response::Number))
-            }
+            (DecisionKind::AssignCombatDamage { min, max, .. }, _) => out.extend((*min..=*max).map(Response::Number)),
             _ => {}
         }
     }
@@ -1088,11 +1049,12 @@ fn canon_kind<S: Sink>(k: &DecisionKind, s: &mut S) {
         }
         DecisionKind::DeclareAttacker => s.u8(7),
         DecisionKind::DeclareBlocker => s.u8(8),
-        DecisionKind::AssignCombatDamage { attacker, blocker, remaining } => {
+        DecisionKind::AssignCombatDamage { attacker, blocker, min, max } => {
             s.u8(9);
             attacker.canon(s);
             blocker.canon(s);
-            s.u32(*remaining)
+            s.u32(*min);
+            s.u32(*max)
         }
         DecisionKind::OrderTriggers { ids } => {
             s.u8(10);
@@ -1145,7 +1107,7 @@ fn castable(st: &State, db: &CardDb, who: PlayerId, c: ObjectId, sorcery_speed: 
         return false;
     }
     match &db.info(o.def).spell {
-        Some(p) => p.targets.iter().all(|sel| select::has_legal_target(st, sel, None, who)),
+        Some(p) => p.targets.iter().all(|sel| select::has_legal_target(st, sel, c, who)),
         None => true,
     }
 }
@@ -1162,88 +1124,6 @@ fn mana_options(st: &State, who: PlayerId, out: &mut Vec<Response>) {
             if m & (1 << t as u8) != 0 {
                 out.push(Response::ActivateMana { source: l, mana: t });
             }
-        }
-    }
-}
-
-/// 302.6: summoning sickness.
-fn sick(st: &State, o: ObjectId) -> bool {
-    let Some(x) = st.get(o) else { return true };
-    let since_turn_start = x.control_since < st.player(x.controller).s.last_turn_started;
-    !since_turn_start && !st.chars(o).is_some_and(|c| c.has(kw::HASTE))
-}
-
-/// 508.1a–c with restrictions only (linear check, §4.7).
-fn attack_options(st: &State, active: PlayerId, declared: &[(ObjectId, PlayerId)], out: &mut Vec<Response>) {
-    let defenders: Vec<PlayerId> = st.players_in_game().filter(|&p| p != active).collect();
-    for &o in st.battlefield() {
-        let Some(x) = st.get(o) else { continue };
-        let Some(c) = st.chars(o) else { continue };
-        if x.controller != active || !c.is(CardType::Creature) || st.is_tapped(o) || c.has(kw::DEFENDER) || sick(st, o)
-        {
-            continue;
-        }
-        if declared.iter().any(|d| d.0 == o) {
-            continue;
-        }
-        for &d in &defenders {
-            out.push(Response::Attack { attacker: o, defender: d });
-        }
-    }
-}
-
-/// 509.1a–c with restrictions only. Flying: blockable only by flying or reach (702.9b, 702.17b).
-fn block_options(st: &State, defender: PlayerId, declared: &[(ObjectId, ObjectId)], out: &mut Vec<Response>) {
-    for &b in st.battlefield() {
-        let Some(x) = st.get(b) else { continue };
-        let Some(bc) = st.chars(b) else { continue };
-        if x.controller != defender
-            || !bc.is(CardType::Creature)
-            || st.is_tapped(b)
-            || declared.iter().any(|d| d.0 == b)
-        {
-            continue;
-        }
-        for &(a, d) in &st.combat().attackers {
-            if d != defender {
-                continue;
-            }
-            let flying = st.chars(a).is_some_and(|c| c.has(kw::FLYING));
-            if flying && !bc.has(kw::FLYING) && !bc.has(kw::REACH) {
-                continue;
-            }
-            out.push(Response::Block { blocker: b, attacker: a });
-        }
-    }
-}
-
-/// 510.1: work out combat damage assignment; divisions among several blockers become decisions.
-fn plan_damage(st: &State, d: &mut Dmg) {
-    let combat = st.combat();
-    for &(a, def) in &combat.attackers {
-        let Some(c) = st.chars(a) else { continue };
-        let power = c.power.max(0) as u32; // 510.1a
-        if power == 0 {
-            continue;
-        }
-        if !combat.blocked.contains(&a) {
-            d.assigned.push((a, TargetRef::Player(def), power)); // 510.1b
-            continue;
-        }
-        let blockers: Vec<ObjectId> =
-            combat.blocks.iter().filter(|x| x.1 == a && st.is_live(x.0)).map(|x| x.0).collect();
-        match blockers.len() {
-            0 => {} // 510.1c: blocked, but no creatures blocking it: no damage.
-            1 => d.assigned.push((a, TargetRef::Object(blockers[0]), power)),
-            _ => d.divisions.push(Division { attacker: a, blockers, power }),
-        }
-    }
-    // 510.1d: each blocking creature assigns its damage to the creature it blocks.
-    for &(b, a) in &combat.blocks {
-        let Some(c) = st.chars(b) else { continue };
-        let power = c.power.max(0) as u32;
-        if power > 0 && st.get(a).is_some_and(|x| x.zone == ZoneKind::Battlefield) {
-            d.assigned.push((b, TargetRef::Object(a), power));
         }
     }
 }
@@ -1266,6 +1146,90 @@ fn who_of(st: &State, w: Who, controller: PlayerId, targets: &[Option<TargetRef>
             TargetRef::Object(o) => st.get(o).map(|x| x.owner),
             TargetRef::Player(_) => None,
         },
+    }
+}
+
+/// What a resolving effect knows: its own object, its controller, and its (re-checked) targets.
+struct Cx<'a> {
+    spell: ObjectId,
+    controller: PlayerId,
+    targets: &'a [Option<TargetRef>],
+    legal: &'a [bool],
+}
+
+impl Cx<'_> {
+    fn target(&self, i: u16) -> Option<TargetRef> {
+        if *self.legal.get(i as usize)? { self.targets.get(i as usize).copied().flatten() } else { None }
+    }
+    fn operand(&self, o: crate::db::Operand, it: Option<ObjectId>) -> Option<TargetRef> {
+        match o {
+            crate::db::Operand::Target(i) => self.target(i),
+            crate::db::Operand::It => it.map(TargetRef::Object),
+        }
+    }
+}
+
+/// 608.2c: perform the instructions in order. Illegal targets are not affected (608.2b).
+fn run_ops(st: &mut State, db: &CardDb, cx: &Cx, ops: &[Op], it: Option<ObjectId>) {
+    let spell = cx.spell;
+    for op in ops {
+        match op {
+            Op::DealDamage { amount, to } => {
+                if let Some(t) = cx.operand(*to, it) {
+                    st.ev_damage(db, spell, t, *amount, false);
+                }
+            }
+            Op::Counter { what } => {
+                if let Some(TargetRef::Object(o)) = cx.target(*what) {
+                    st.ev_move(db, o, Dest::Graveyard, MoveCause::Countered); // 701.6a
+                }
+            }
+            Op::Destroy { what } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it) {
+                    st.ev_destroy(db, o);
+                }
+            }
+            Op::Pump { what, power, toughness } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it) {
+                    let m = tcg_ir::Modification::PtDelta { power: *power, toughness: *toughness };
+                    st.ev_until_eot(db, spell, o, m);
+                }
+            }
+            Op::Grant { what, keyword } => {
+                if let Some(TargetRef::Object(o)) = cx.operand(*what, it) {
+                    st.ev_until_eot(db, spell, o, tcg_ir::Modification::AddKeyword(keyword.clone()));
+                }
+            }
+            Op::Each { over, body } => {
+                // The set of affected objects is determined once, as the instruction starts.
+                let set: Vec<ObjectId> = st
+                    .battlefield()
+                    .iter()
+                    .copied()
+                    .filter(|&o| select::matches(st, over, TargetRef::Object(o), cx.controller))
+                    .collect();
+                for o in set {
+                    run_ops(st, db, cx, body, Some(o));
+                }
+            }
+            Op::Draw { who, n } => {
+                if let Some(p) = who_of(st, *who, cx.controller, cx.targets, cx.legal) {
+                    for _ in 0..*n {
+                        st.ev_draw(db, p);
+                    }
+                }
+            }
+            Op::GainLife { who, n } => {
+                if let Some(p) = who_of(st, *who, cx.controller, cx.targets, cx.legal) {
+                    st.ev_life(p, (*n).min(i32::MAX as u32) as i32);
+                }
+            }
+            Op::LoseLife { who, n } => {
+                if let Some(p) = who_of(st, *who, cx.controller, cx.targets, cx.legal) {
+                    st.ev_life(p, -((*n).min(i32::MAX as u32) as i32));
+                }
+            }
+        }
     }
 }
 
@@ -1292,7 +1256,7 @@ fn resolve_top(st: &mut State, db: &CardDb) {
         .iter()
         .enumerate()
         .map(|(i, sel)| match targets.get(i).copied().flatten() {
-            Some(t) => t != TargetRef::Object(spell) && select::matches(st, sel, t, controller),
+            Some(t) => select::legal(st, sel, t, spell, controller),
             None => false,
         })
         .collect();
@@ -1304,48 +1268,8 @@ fn resolve_top(st: &mut State, db: &CardDb) {
         }
         return;
     }
-    let tgt = |i: u16| -> Option<TargetRef> { if legal[i as usize] { targets[i as usize] } else { None } };
-    for op in &prog.ops {
-        match *op {
-            Op::DealDamage { amount, to } => {
-                if let Some(t) = tgt(to) {
-                    st.ev_damage(db, spell, t, amount, false);
-                }
-            }
-            Op::Counter { what } => {
-                if let Some(TargetRef::Object(o)) = tgt(what) {
-                    st.ev_move(db, o, Dest::Graveyard, MoveCause::Countered); // 701.6a
-                }
-            }
-            Op::Destroy { what } => {
-                if let Some(TargetRef::Object(o)) = tgt(what) {
-                    st.ev_move(db, o, Dest::Graveyard, MoveCause::Destroyed); // 701.8a
-                }
-            }
-            Op::Pump { what, power, toughness } => {
-                if let Some(TargetRef::Object(o)) = tgt(what) {
-                    st.ev_pump(db, spell, o, power, toughness);
-                }
-            }
-            Op::Draw { who, n } => {
-                if let Some(p) = who_of(st, who, controller, &targets, &legal) {
-                    for _ in 0..n {
-                        st.ev_draw(db, p);
-                    }
-                }
-            }
-            Op::GainLife { who, n } => {
-                if let Some(p) = who_of(st, who, controller, &targets, &legal) {
-                    st.ev_life(p, n.min(i32::MAX as u32) as i32);
-                }
-            }
-            Op::LoseLife { who, n } => {
-                if let Some(p) = who_of(st, who, controller, &targets, &legal) {
-                    st.ev_life(p, -(n.min(i32::MAX as u32) as i32));
-                }
-            }
-        }
-    }
+    let cx = Cx { spell, controller, targets: &targets, legal: &legal };
+    run_ops(st, db, &cx, &prog.ops, None);
     if is_ability {
         // 608.2n: an ability is removed from the stack and ceases to exist.
         st.ev_ability_removed(db, spell);

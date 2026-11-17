@@ -9,6 +9,7 @@
 extern crate alloc;
 
 mod chars;
+mod combat;
 mod db;
 mod event;
 mod game;
