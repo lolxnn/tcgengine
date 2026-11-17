@@ -141,6 +141,8 @@ pub struct Session {
     decks: [String; 2],
     answers: Vec<u32>,
     names: BTreeMap<ObjectId, String>,
+    /// Who controlled each object when last seen (for "Player 2 casts …" after it moved on).
+    controllers: BTreeMap<ObjectId, PlayerId>,
     /// Events before this index are not "recent" (the page marks before each answer).
     mark: usize,
     agent: Pcg64,
@@ -180,6 +182,7 @@ impl Session {
             decks: [String::new(), String::new()],
             answers: Vec::new(),
             names: BTreeMap::new(),
+            controllers: BTreeMap::new(),
             mark: 0,
             agent: Pcg64::new(1, 7),
         }
@@ -273,6 +276,7 @@ impl Session {
         self.decks = [d0.to_string(), d1.to_string()];
         self.answers.clear();
         self.names.clear();
+        self.controllers.clear();
         self.agent = Pcg64::new(u128::from(seed), 7);
         self.remember_names();
         Ok(())
@@ -496,6 +500,7 @@ impl Session {
             if let Some(n) = self.obj_name(g, o) {
                 self.names.insert(o.id, n);
             }
+            self.controllers.insert(o.id, o.controller);
         }
     }
 
@@ -708,7 +713,12 @@ impl Session {
             ids.extend(t.iter().map(|x| x.1.clone()));
             (format!("{text} → {}", names.join(", ")), ids)
         };
-        let who = |o: &ObjectId| g.chars(*o).map_or(String::new(), |c| format!("Player {} ", c.controller.0 + 1));
+        let who = |o: &ObjectId| {
+            g.chars(*o)
+                .map(|c| c.controller)
+                .or_else(|| self.controllers.get(o).copied())
+                .map_or(String::new(), |p| format!("Player {} ", p.0 + 1))
+        };
         for e in events.iter().skip(self.mark.min(events.len())) {
             let n = |o: &ObjectId| self.name(*o);
             let entry = match e {
@@ -724,7 +734,8 @@ impl Session {
                 )),
                 Event::AbilityTriggered { source, .. } => Some((format!("{} triggers", n(source)), vec![oid(*source)])),
                 Event::Move { object, from: Zone::Hand, to: Zone::Battlefield, controller, new, .. } => {
-                    let player = controller.map_or(String::new(), |p| format!("Player {} ", p.0 + 1));
+                    let player =
+                        controller.map_or_else(|| who(&new.unwrap_or(*object)), |p| format!("Player {} ", p.0 + 1));
                     Some((format!("{player}plays {}", n(object)), vec![oid(new.unwrap_or(*object))]))
                 }
                 Event::Move { object, from: Zone::Stack, to, .. } => Some((

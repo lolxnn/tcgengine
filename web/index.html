@@ -6,162 +6,170 @@
 <title>tcg-engine simulator</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { --bg:#10201a; --panel:#1a2e25; --panel2:#213a2e; --line:#2f4f3d; --text:#e8efe9; --muted:#93a99b;
-          --accent:#f0c050; --p0:#58a6e8; --p1:#e8735a; --act:#5ee07a; --pick:#f0c050; --atk:#ff5a4a; --blk:#5aa0ff; }
-  * { box-sizing: border-box; }
+  /* Player 1 is gold, Player 2 is blue (as seat colors, everywhere). */
+  :root { --bg:#0d1110; --panel:#151b19; --panel2:#1c2421; --line:#2c3833; --text:#ece8df; --muted:#8f9a94;
+          --p0:#e2b45a; --p1:#7fa8d8; --act:#5ee07a; --pick:#f4d06f; --atk:#ff5a4a; --blk:#5aa0ff; }
+  * { box-sizing:border-box; }
   html, body { height:100%; }
   body { margin:0; background:var(--bg); color:var(--text); font:13px/1.35 system-ui, sans-serif; overflow:hidden; }
-  button { background:#2a4637; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; }
-  button:hover { background:#355a46; }
-  select, input, textarea { background:#0c1813; color:var(--text); border:1px solid var(--line); border-radius:5px; font:inherit; padding:4px 6px; }
-  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; height:42px; padding:0 12px; background:var(--panel); border-bottom:1px solid var(--line); }
-  header .title { font-weight:700; letter-spacing:.02em; }
-  header .grow { flex:1; }
-  header label { color:var(--muted); display:flex; gap:4px; align-items:center; }
-  main { display:grid; grid-template-columns:minmax(0,1fr) 330px; height:calc(100vh - 42px); }
-  #board { display:flex; flex-direction:column; min-height:0; overflow:auto; padding:6px 10px; gap:6px; }
-  #board > * { flex-shrink:0; }
-  #side { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; background:var(--panel); }
+  button { background:#24302b; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; }
+  button:hover { background:#2f3e38; }
+  select, input, textarea { background:#0b0f0e; color:var(--text); border:1px solid var(--line); border-radius:5px; font:inherit; padding:4px 6px; }
+  .hint { color:var(--muted); font-size:12px; }
+  .c0 { color:var(--p0); } .c1 { color:var(--p1); }
 
-  /* players */
-  .player { border:1px solid var(--line); border-radius:10px; padding:6px 8px; background:rgba(0,0,0,.14); display:flex; flex-direction:column; gap:4px; }
-  .player.p0 { border-left:4px solid var(--p0); } .player.p1 { border-left:4px solid var(--p1); }
-  .player { transition:opacity .2s, filter .2s; }
-  .player.waiting { opacity:.72; filter:saturate(.7); }
-  .player.deciding.p0 { box-shadow:0 0 0 2px var(--p0), 0 0 22px rgba(88,166,232,.25); }
-  .player.deciding.p1 { box-shadow:0 0 0 2px var(--p1), 0 0 22px rgba(232,115,90,.25); }
-  .toact { font-weight:800; padding:1px 8px; border-radius:10px; color:#10201a; }
-  .p0 .toact { background:var(--p0); } .p1 .toact { background:var(--p1); }
-  /* the action bar sits on the deciding player's edge nearest the middle */
-  .actionbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:6px 8px; border-radius:8px; }
-  .p0 .actionbar { background:rgba(88,166,232,.14); border:1px solid var(--p0); }
-  .p1 .actionbar { background:rgba(232,115,90,.14); border:1px solid var(--p1); }
-  .actionbar .q { font-weight:700; font-size:14px; }
-  .actionbar .hint { flex:1; min-width:180px; }
-  .actionbar button.opt { padding:4px 9px; }
-  /* last action */
-  #recent { display:flex; flex-direction:column; gap:1px; padding:4px 10px; border-left:3px solid var(--accent); background:rgba(240,192,80,.07); border-radius:4px; min-height:24px; }
+  #app { display:grid; grid-template-columns:230px minmax(0,1fr) 220px; height:100vh; }
+
+  /* ---- left: players and the decision ---- */
+  #left { display:flex; flex-direction:column; background:var(--panel); border-right:1px solid var(--line); min-height:0; }
+  .pinfo { padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
+  .pinfo.top { border-bottom:1px solid var(--line); } .pinfo.bottom { border-top:1px solid var(--line); }
+  .pinfo .name { font-size:15px; font-weight:700; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .pinfo .life { font-size:34px; font-weight:800; line-height:1; display:inline-block; padding:2px 6px; border-radius:8px; }
+  .pinfo .life small { font-size:12px; font-weight:600; letter-spacing:.15em; color:var(--muted); margin-left:4px; }
+  .pinfo .life.pick { outline:3px solid var(--pick); cursor:pointer; background:rgba(244,208,111,.12); }
+  .counts { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { color:var(--muted); background:#0b0f0e; border:1px solid var(--line); border-radius:12px; padding:1px 8px; }
+  .chip.click { cursor:pointer; } .chip.click:hover { color:var(--text); }
+  .chip.mana { color:var(--pick); }
+  .badge-turn, .badge-prio { font-size:10px; font-weight:800; letter-spacing:.12em; border-radius:4px; padding:1px 6px; }
+  .badge-turn { color:#111; } .p0 .badge-turn { background:var(--p0); } .p1 .badge-turn { background:var(--p1); }
+  .badge-prio { border:1px solid currentColor; }
+  .lost { color:var(--atk); font-weight:800; }
+  #decision { margin:10px; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:7px; border:2px solid var(--line); background:var(--panel2); }
+  #decision.d0 { border-color:var(--p0); } #decision.d1 { border-color:var(--p1); }
+  #decision .who { font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+  #decision .q { font-size:16px; font-weight:700; }
+  #decision .opts { display:flex; flex-direction:column; gap:4px; max-height:200px; overflow:auto; }
+  #decision .opts button { text-align:left; }
+  #primary { font-size:14px; font-weight:800; letter-spacing:.06em; padding:9px; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center; }
+  .d0 #primary { background:#4d3c17; border-color:var(--p0); } .d1 #primary { background:#22374f; border-color:var(--p1); }
+  .key { font-size:10px; border:1px solid currentColor; border-radius:4px; padding:0 5px; opacity:.8; }
+  #settings { padding:4px 12px 8px; display:flex; flex-direction:column; gap:4px; color:var(--muted); }
+  #settings label { display:flex; gap:6px; align-items:center; }
+  #settings .row2 { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  #settings .row2 button { padding:3px 8px; font-size:12px; }
+  .grow { flex:1; }
+
+  /* ---- center: the battlefield ---- */
+  #board { display:flex; flex-direction:column; min-height:0; overflow:auto; }
+  #board > * { flex-shrink:0; }
+  .half { padding:8px 14px; display:flex; flex-direction:column; gap:8px; min-height:170px; transition:background .3s; }
+  .half.active.s0 { background:linear-gradient(to top, rgba(226,180,90,.16), rgba(226,180,90,.03)); }
+  .half.active.s1 { background:linear-gradient(to bottom, rgba(127,168,216,.16), rgba(127,168,216,.03)); }
+  .half.top { flex:1; } .half.bottom { flex:1; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; justify-content:center; min-height:20px; }
+  .handstrip { padding:6px 14px; background:#0a0d0c; display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; min-height:30px; }
+  .handstrip.top { border-bottom:1px solid var(--line); } .handstrip.bottom { border-top:1px solid var(--line); }
+  #middle { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#101614; padding:6px 14px; display:flex; gap:16px; align-items:center; min-height:58px; }
+  #recent { flex:1; display:flex; flex-direction:column; gap:1px; min-width:0; }
   #recent .now { font-weight:700; font-size:14px; }
   #recent .before { color:var(--muted); font-size:12px; }
-  @keyframes pulse { 0% { box-shadow:0 0 0 3px #fff, 0 0 18px #fff; } 100% { box-shadow:0 0 0 3px rgba(255,255,255,.0), 0 0 0 rgba(255,255,255,0); } }
-  .card.last { animation:pulse 1.6s ease-out 2; }
-  .life.last { animation:pulse 1.6s ease-out 2; }
-  /* visual stack */
+  #stack { display:flex; align-items:center; gap:8px; }
   .stackpile { display:flex; align-items:center; padding-left:44px; }
   .stackpile .card { margin-left:-44px; }
-  .stackpile .card.top { box-shadow:0 0 0 3px var(--accent), 0 0 16px var(--accent); z-index:5; }
-  .stacklbl { font-size:10px; font-weight:800; color:#10201a; background:var(--accent); border-radius:3px; padding:0 4px; position:absolute; left:50%; transform:translateX(-50%); top:-9px; z-index:6; }
-  .abl { left:0; right:0; bottom:24px; text-align:center; background:#6b4ea0; border-radius:0; }
-  #arrows { position:fixed; left:0; top:0; width:100vw; height:100vh; pointer-events:none; z-index:25; overflow:visible; }
-  .phead { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
-  .pname { font-weight:700; font-size:15px; }
-  .p0 .pname { color:var(--p0); } .p1 .pname { color:var(--p1); }
-  .life { font-size:22px; font-weight:800; padding:0 8px; border-radius:6px; }
-  .life.pick { outline:3px solid var(--pick); cursor:pointer; background:rgba(240,192,80,.15); }
-  .chip { color:var(--muted); background:#0c1813; border:1px solid var(--line); border-radius:12px; padding:1px 8px; cursor:default; }
-  .chip.click { cursor:pointer; } .chip.click:hover { color:var(--text); }
-  .mana { color:var(--accent); font-weight:700; }
-  .tag { color:var(--accent); font-weight:600; }
-  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; min-height:20px; }
-  .row-label { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
-  .hand { padding-top:4px; border-top:1px dashed var(--line); }
-  .field { display:flex; gap:16px; align-items:flex-start; min-height:140px; }
-  .field .perms { flex:1; }
-  .field .lands { justify-content:flex-end; max-width:48%; padding-left:12px; border-left:1px dashed var(--line); }
+  .stackpile .card.top { box-shadow:0 0 0 3px var(--pick), 0 0 16px var(--pick); z-index:5; }
+  .stacklbl { font-size:10px; font-weight:800; color:#111; background:var(--pick); border-radius:3px; padding:0 4px; position:absolute; left:50%; transform:translateX(-50%); top:-9px; z-index:6; }
 
   /* cards */
-  .card { position:relative; width:96px; height:134px; border-radius:7px; flex:none; transition:transform .12s, box-shadow .12s; }
-  .card img, .card .noimg { width:96px; height:134px; border-radius:7px; display:block; }
-  .card .noimg { background:#26392f; border:1px solid var(--line); padding:6px; font-size:11px; overflow:hidden; }
-  .card.tapped { transform:rotate(90deg); margin:0 19px; }
+  .card { position:relative; width:92px; height:128px; border-radius:7px; flex:none; transition:box-shadow .12s; }
+  .card img, .card .noimg { width:92px; height:128px; border-radius:7px; display:block; }
+  .card .noimg { background:#26302c; border:1px solid var(--line); padding:6px; font-size:11px; overflow:hidden; }
+  .handstrip .card, .handstrip .card img, .handstrip .card .noimg { width:80px; height:111px; }
+  .card.tapped { transform:rotate(90deg); margin:0 18px; }
   .card.back { background:repeating-linear-gradient(45deg,#3a2a1a 0 6px,#4a3622 6px 12px); border:2px solid #6b4e2c; }
   .card.act { box-shadow:0 0 0 3px var(--act), 0 0 14px var(--act); cursor:pointer; }
   .card.pick { box-shadow:0 0 0 3px var(--pick), 0 0 14px var(--pick); cursor:pointer; }
   .card.mana-only { box-shadow:0 0 0 2px #7aa88a; cursor:pointer; }
-  .card.attacking { box-shadow:0 0 0 3px var(--atk); transform:translateY(-10px); }
-  .card.attacking.tapped { transform:rotate(90deg) translateX(-10px); }
+  .card.attacking { box-shadow:0 0 0 3px var(--atk); }
   .card.blocking { box-shadow:0 0 0 3px var(--blk); }
   .card.act:hover, .card.pick:hover { filter:brightness(1.15); }
   .badge { position:absolute; background:rgba(0,0,0,.85); color:#fff; border-radius:4px; padding:0 4px; font-size:11px; font-weight:700; pointer-events:none; }
   .pt { right:3px; bottom:3px; font-size:13px; } .dmg { left:3px; bottom:3px; background:#a3241b; }
   .ctr { left:3px; top:3px; background:#285c8a; } .tok { right:3px; top:3px; background:#555; }
   .cbt { left:3px; top:22px; background:var(--atk); } .cbt.b { background:var(--blk); }
+  .abl { left:0; right:0; bottom:24px; text-align:center; background:#6b4ea0; border-radius:0; }
   .group { display:flex; align-items:flex-start; }
   .group .card.attachment { margin-left:-70px; margin-top:18px; z-index:0; }
   .group .card.host { z-index:1; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 3px #fff, 0 0 18px #fff; } 100% { box-shadow:0 0 0 3px rgba(255,255,255,0); } }
+  .card.last, .life.last { animation:pulse 1.6s ease-out 2; }
 
-  /* middle strip: phases + stack */
-  #middle { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:2px 2px; }
-  .phases { display:flex; gap:2px; flex-wrap:wrap; }
-  .phase { font-size:11px; padding:2px 6px; border-radius:4px; color:var(--muted); background:#0c1813; }
-  .phase.on { color:#10201a; background:var(--accent); font-weight:700; }
-  .turninfo { font-weight:700; }
-  #stack { display:flex; gap:6px; align-items:center; padding:4px 8px; border:1px dashed var(--accent); border-radius:8px; min-height:34px; }
-  #stack.empty { border-color:var(--line); color:var(--muted); }
-
-  /* side: decision + log */
-  #decision { padding:8px 10px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:6px; max-height:45%; overflow:auto; }
-  .banner { border-radius:8px; padding:8px 10px; font-weight:700; font-size:14px; }
-  .banner.p0 { background:rgba(88,166,232,.18); border:1px solid var(--p0); }
-  .banner.p1 { background:rgba(232,115,90,.18); border:1px solid var(--p1); }
-  .banner small { display:block; font-weight:400; color:var(--muted); margin-top:2px; font-size:12px; }
-  .hint { color:var(--muted); font-size:12px; }
-  #primary { font-size:14px; font-weight:700; padding:7px 14px; background:#7a5a14; border-color:var(--accent); }
-  #primary:hover { background:#93701e; }
-  .choices { display:flex; flex-direction:column; gap:4px; }
-  .choices button { text-align:left; }
-  details summary { cursor:pointer; color:var(--muted); }
-  details .choices { margin-top:6px; }
-  #log { flex:1; overflow:auto; padding:6px 10px; font-size:12px; line-height:1.45; }
-  #log .turn { margin-top:8px; font-weight:700; color:var(--accent); }
-  #log .step { color:#5f7a6a; font-size:11px; }
-  #log .ev { color:#c9d6cd; }
+  /* ---- right: turn, phases, log ---- */
+  #right { display:flex; flex-direction:column; background:var(--panel); border-left:1px solid var(--line); min-height:0; }
+  #turnbox { margin:10px; padding:10px; border-radius:8px; text-align:center; border:2px solid var(--line); }
+  #turnbox.t0 { border-color:var(--p0); } #turnbox.t1 { border-color:var(--p1); }
+  #turnbox .t { font-size:15px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+  #turnbox .n { color:var(--muted); }
+  #prio { margin:0 10px 8px; padding:5px; border-radius:6px; text-align:center; font-weight:800; font-size:11px; letter-spacing:.14em; border:1px solid currentColor; text-transform:uppercase; }
+  #phases { margin:0 10px; display:flex; flex-direction:column; gap:3px; }
+  .phase { padding:4px 8px; border-radius:5px; color:var(--muted); background:#0b0f0e; font-size:11px; letter-spacing:.12em; text-transform:uppercase; text-align:center; }
+  .phase.on { font-weight:800; color:#111; }
+  .t0 .phase.on { background:var(--p0); } .t1 .phase.on { background:var(--p1); }
+  .phase.past { opacity:.45; }
+  .phasegap { font-size:10px; color:var(--muted); text-align:center; font-style:italic; margin-top:2px; }
+  #log { flex:1; overflow:auto; margin-top:8px; padding:6px 10px; font-size:12px; line-height:1.45; border-top:1px solid var(--line); }
+  #log .turn { margin-top:8px; font-weight:700; }
+  #log .step { color:#5f6b66; font-size:11px; }
+  #log .ev { color:#cfd5d0; }
+  #alloptions { padding:4px 10px 8px; border-top:1px solid var(--line); }
+  #alloptions summary { cursor:pointer; color:var(--muted); }
+  #alloptions .opts { display:flex; flex-direction:column; gap:3px; max-height:220px; overflow:auto; margin-top:4px; }
+  #alloptions button { text-align:left; font-size:12px; padding:3px 7px; }
 
   /* overlays */
+  #arrows { position:fixed; left:0; top:0; width:100vw; height:100vh; pointer-events:none; z-index:25; overflow:visible; }
   #zoom { position:fixed; pointer-events:none; z-index:30; display:none; width:290px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; box-shadow:0 8px 30px rgba(0,0,0,.5); }
   #zoom img { width:100%; border-radius:9px; display:block; }
   #zoom pre { white-space:pre-wrap; margin:6px 2px 2px; font:12px/1.4 system-ui, sans-serif; }
   #menu { position:fixed; z-index:40; display:none; flex-direction:column; gap:3px; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px; box-shadow:0 8px 30px rgba(0,0,0,.6); max-width:380px; }
   #menu button { text-align:left; }
-  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:50; display:none; align-items:flex-start; justify-content:center; padding-top:40px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; display:none; align-items:flex-start; justify-content:center; padding-top:40px; }
   .modal .box { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; width:min(1000px, 94vw); }
   .modal h2 { margin:0 0 10px; font-size:18px; }
   .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .cols textarea { width:100%; height:300px; }
   .deckhead { display:flex; gap:6px; align-items:center; margin-bottom:4px; flex-wrap:wrap; }
   .deckhead b { margin-right:auto; }
-  .deckcount { color:var(--muted); font-size:12px; }
   .foot { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
-  #error { position:fixed; left:50%; top:50px; transform:translateX(-50%); background:#5c1d17; border:1px solid #c0493d; color:#ffd9d4; padding:8px 14px; border-radius:8px; z-index:60; display:none; max-width:80vw; }
-  .over { font-size:20px; font-weight:800; }
+  #error { position:fixed; left:50%; top:12px; transform:translateX(-50%); background:#5c1d17; border:1px solid #c0493d; color:#ffd9d4; padding:8px 14px; border-radius:8px; z-index:60; display:none; max-width:80vw; }
 </style>
 </head>
 <body>
-<header>
-  <span class="title">tcg-engine simulator</span>
-  <button onclick="openNew()">New game</button>
-  <button onclick="downloadReplay()" title="Save this game as a replay file (send it with bug reports)">Save replay</button>
-  <button onclick="document.getElementById('rf').click()">Load replay</button>
-  <input type="file" id="rf" style="display:none" onchange="loadReplay(this)">
-  <span class="grow"></span>
-  <label title="Pay mana costs automatically from your lands"><input type="checkbox" id="autopay" checked> Auto-pay</label>
-  <label title="Pass priority automatically when the player can do nothing but pass"><input type="checkbox" id="autopass" checked> Auto-pass</label>
-  <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" id="flip" onchange="refresh()"> Active at bottom</label>
-  <label>Show <select id="view" onchange="refresh()">
-    <option value="all">both hands</option><option value="">deciding player's view</option>
-    <option value="p1">Player 1's view</option><option value="p2">Player 2's view</option>
-  </select></label>
-  <button onclick="cmd('agent 1')" title="The random agent answers the current decision">Random move</button>
-</header>
-<main>
-  <section id="board"><p class="hint">Loading the engine…</p></section>
-  <aside id="side">
-    <div id="decision"></div>
-    <div id="log"></div>
+<div id="app">
+  <aside id="left">
+    <div class="pinfo top" id="pinfo-top"></div>
+    <div class="grow"></div>
+    <div id="decision"><span class="hint">Loading the engine…</span></div>
+    <div id="settings">
+      <label title="Pay mana costs automatically from your lands"><input type="checkbox" id="autopay" checked> Auto-pay mana</label>
+      <label title="Pass priority automatically when the player can do nothing but pass (always stops at each turn's first main phase)"><input type="checkbox" id="autopass" checked> Auto-pass when nothing to do</label>
+      <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" id="flip" onchange="refresh()"> Active player at bottom</label>
+      <label>Show <select id="view" onchange="refresh()">
+        <option value="all">both hands</option><option value="">deciding player's view</option>
+        <option value="p1">Player 1's view</option><option value="p2">Player 2's view</option>
+      </select></label>
+      <div class="row2">
+        <button onclick="openNew()">New game</button>
+        <button onclick="downloadReplay()" title="Save this game as a replay file (send it with bug reports)">Save replay</button>
+        <button onclick="document.getElementById('rf').click()">Load replay</button>
+        <button onclick="cmd('agent 1')" title="The random agent answers the current decision">Random move</button>
+      </div>
+      <input type="file" id="rf" style="display:none" onchange="loadReplay(this)">
+    </div>
+    <div class="pinfo bottom" id="pinfo-bottom"></div>
   </aside>
-</main>
+  <section id="board"><p class="hint" style="padding:20px">Loading the engine…</p></section>
+  <aside id="right">
+    <div id="turnbox"></div>
+    <div id="prio"></div>
+    <div id="phases"></div>
+    <div id="log"></div>
+    <details id="alloptions"><summary>All options</summary><div class="opts"></div></details>
+  </aside>
+</div>
 <svg id="arrows"><defs>
-  <marker id="ah-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#f0c050"/></marker>
+  <marker id="ah-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#f4d06f"/></marker>
   <marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff5a4a"/></marker>
   <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5aa0ff"/></marker>
 </defs><g id="arrowlayer"></g></svg>
@@ -171,19 +179,19 @@
 <div class="modal" id="newgame"><div class="box">
   <h2>New game</h2>
   <div class="cols">
-    <div><div class="deckhead"><b style="color:var(--p0)">Player 1</b>
+    <div><div class="deckhead"><b class="c0">Player 1</b>
       <select onchange="preset(0, this)"><option value="">Preset…</option></select>
       <button onclick="randomDeck(0)">Random</button></div>
       <textarea id="deck0" oninput="countDeck(0)" placeholder="4 Shock&#10;20 Mountain&#10;…"></textarea>
-      <div class="deckcount" id="count0"></div></div>
-    <div><div class="deckhead"><b style="color:var(--p1)">Player 2</b>
+      <div class="hint" id="count0"></div></div>
+    <div><div class="deckhead"><b class="c1">Player 2</b>
       <select onchange="preset(1, this)"><option value="">Preset…</option></select>
       <button onclick="randomDeck(1)">Random</button></div>
       <textarea id="deck1" oninput="countDeck(1)"></textarea>
-      <div class="deckcount" id="count1"></div></div>
+      <div class="hint" id="count1"></div></div>
   </div>
   <div class="foot">
-    <button id="startbtn" style="background:#7a5a14;border-color:var(--accent);font-weight:700" onclick="startGame()">Start game</button>
+    <button style="background:#4d3c17;border-color:var(--p0);font-weight:700" onclick="startGame()">Start game</button>
     <button onclick="closeNew()">Cancel</button>
     <label class="hint">Seed <input id="seed" type="number" style="width:110px"></label>
     <span class="hint" id="poolinfo"></span>
@@ -226,7 +234,8 @@ async function boot() {
   $('poolinfo').textContent = `${poolCards.length} playable cards. Deck lines look like "4 Shock".`;
   for (const sel of document.querySelectorAll('.deckhead select'))
     for (const name of Object.keys(PRESETS)) sel.insertAdjacentHTML('beforeend', `<option>${esc(name)}</option>`);
-  $('board').innerHTML = '<p class="hint">Start a new game.</p>';
+  $('board').innerHTML = '<p class="hint" style="padding:20px">Start a new game.</p>';
+  $('decision').innerHTML = '<button onclick="openNew()">New game</button>';
   $('deck0').value = PRESETS['Red-Green beatdown']; $('deck1').value = PRESETS['White-Blue fliers'];
   countDeck(0); countDeck(1);
   let saved = null;
@@ -296,10 +305,12 @@ async function loadReplay(input) {
 }
 
 // ---- drawing ----
-const STEPS = [['Untap','Untap'],['Upkeep','Upkeep'],['Draw','Draw'],['PrecombatMain','Main 1'],['BeginningOfCombat','Combat'],
-  ['DeclareAttackers','Attackers'],['DeclareBlockers','Blockers'],['CombatDamage','Damage'],['EndOfCombat','End combat'],
+const STEPS = [['Untap','Untap'],['Upkeep','Upkeep'],['Draw','Draw'],['PrecombatMain','Main 1'],['BeginningOfCombat','Beginning of combat'],
+  ['DeclareAttackers','Attackers'],['DeclareBlockers','Blockers'],['CombatDamage','Damage'],['EndOfCombat','End of combat'],
   ['PostcombatMain','Main 2'],['End','End'],['Cleanup','Cleanup']];
+const GAPS = { BeginningOfCombat: 'combat', PostcombatMain: 'main', End: 'ending' };
 let byObj = {};   // object id (or "p0"/"p1") -> options about it
+let recent = [], lastIds = new Set();
 
 function cardClass(o) {
   const opts = byObj[o.id] || [];
@@ -324,7 +335,7 @@ function cardHtml(o, extra = '', label = '') {
   if (o.ability) b.push(`<span class="badge abl">ability</span>`);
   if (label) b.push(`<span class="stacklbl">${label}</span>`);
   const face = o.img ? `<img draggable="false" loading="lazy" src="${esc(o.img)}" alt="${esc(o.name)}">`
-                                   : `<div class="noimg"><b>${esc(o.name)}</b><br><span class="hint">${esc(o.types)}</span><br>${esc(o.text).slice(0, 160)}</div>`;
+                     : `<div class="noimg"><b>${esc(o.name)}</b><br><span class="hint">${esc(o.types)}</span><br>${esc(o.text).slice(0, 160)}</div>`;
   return `<div class="${cardClass(o)} ${extra}${lastIds.has(o.id) ? ' last' : ''}" data-id="${o.id}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}" onclick="clickObj(event,'${o.id}')">${face}${b.join('')}</div>`;
 }
 // A permanent with its Auras and Equipment tucked behind it (whoever controls them).
@@ -335,47 +346,70 @@ function groups(list) {
     return atts.length ? `<div class="group">${cardHtml(h, 'host')}${atts.map(a => cardHtml(a, 'attachment')).join('')}</div>` : cardHtml(h);
   }).join('');
 }
-function playerHtml(i, bottom) {
+const isLand = o => /\bLand\b/.test(o.types) && !/Creature/.test(o.types);
+
+// The player panels in the left column: life, counts, turn and priority badges.
+function pinfoHtml(i) {
   const s = state, p = s.players[i];
-  const mine = s.battlefield.filter(o => o.controller === i && !isAttached(o));
-  const isLand = o => /\bLand\b/.test(o.types) && !/Creature/.test(o.types);
-  const lands = mine.filter(isLand), perms = mine.filter(o => !isLand(o));
   const pool = p.pool.map((n, c) => n ? `${n}${'WUBRGC'[c]}` : '').filter(Boolean).join(' ');
   const lifePick = (byObj['p' + i] || []).length ? ' pick' : '';
-  const deciding = s.pending && s.pending.decider === i;
-  // A hand this view can't see is just a count.
-  const hidden = p.hand.every(o => !o.name);
-  const hand = hidden ? '' : `<div class="hand"><div class="row-label">Hand (${p.hand.length})</div><div class="row">${p.hand.map(o => cardHtml(o)).join('')}</div></div>`;
-  const field = `<div class="field"><div class="row perms">${groups(perms) || '<span class="hint">No creatures or other permanents</span>'}</div><div class="row lands">${groups(lands)}</div></div>`;
-  const head = `<div class="phead"><span class="pname">Player ${i + 1}</span>
-      <span class="life${lifePick}${lastIds.has('p' + i) ? ' last' : ''}" data-id="p${i}" onclick="clickObj(event,'p${i}')" title="Life">♥ ${p.life}</span>
-      ${deciding ? `<span class="toact">▶ to act</span>` : ''}
-      ${s.active === i ? '<span class="tag">active player</span>' : ''}
-      ${hidden ? `<span class="chip">Hand ${p.hand.length}</span>` : ''}
-      <span class="chip">Library ${p.library}</span>
+  const prio = s.pending && s.pending.decider === i;
+  return `<div class="name c${i}">Player ${i + 1}
+      ${s.active === i ? `<span class="badge-turn">TURN</span>` : ''}
+      ${prio ? `<span class="badge-prio c${i}">● ${s.pending.type === 'priority' ? 'PRIORITY' : 'DECIDING'}</span>` : ''}
+      ${p.lost ? '<span class="lost">LOST</span>' : ''}</div>
+    <div><span class="life${lifePick}${lastIds.has('p' + i) ? ' last' : ''}" data-id="p${i}" onclick="clickObj(event,'p${i}')">${p.life}<small>LIFE</small></span></div>
+    <div class="counts"><span class="chip" title="Library">Library ${p.library}</span><span class="chip" title="Hand">Hand ${p.hand.length}</span>
       <span class="chip click" onclick="showZone(${i},'graveyard')">Graveyard ${p.graveyard.length}</span>
-      ${pool ? `<span class="chip mana">Mana pool ${pool}</span>` : ''}${p.lost ? '<b style="color:var(--atk)">LOST</b>' : ''}</div>`;
-  const bar = deciding ? actionBarHtml() : '';
-  const cls = `player p${i}${deciding ? ' deciding' : s.pending ? ' waiting' : ''}`;
-  // The action bar is on the edge nearest the middle of the board.
-  return `<div class="${cls}">${bottom ? bar + head + field + hand : head + hand + field + bar}</div>`;
+      ${pool ? `<span class="chip mana">Pool ${pool}</span>` : ''}</div>`;
+}
+// One player's half of the battlefield: creatures and other permanents toward the middle, lands
+// at the back. The active player's half is tinted in their color.
+function halfHtml(i, top) {
+  const s = state;
+  const mine = s.battlefield.filter(o => o.controller === i && !isAttached(o));
+  const lands = `<div class="row">${groups(mine.filter(isLand))}</div>`;
+  const perms = `<div class="row">${groups(mine.filter(o => !isLand(o))) || ''}</div>`;
+  return `<div class="half ${top ? 'top' : 'bottom'} s${i}${s.active === i ? ' active' : ''}">${top ? lands + perms : perms + lands}</div>`;
+}
+function handHtml(i, top) {
+  const hand = state.players[i].hand;
+  if (hand.every(o => !o.name)) return '';
+  return `<div class="handstrip ${top ? 'top' : 'bottom'}">${hand.map(o => cardHtml(o)).join('')}</div>`;
 }
 function middleHtml() {
-  const s = state, cur = s.step;
-  const phases = STEPS.map(([k, n]) => `<span class="phase${k === cur ? ' on' : ''}">${n}</span>`).join('');
-  const exile = s.exile.length ? `<span class="chip click" onclick="showZone(-1,'exile')">Exile ${s.exile.length}</span>` : '';
-  const stack = s.stack.length
-    ? `<div id="stack"><span class="row-label">Stack</span><div class="stackpile">${s.stack.map((o, k) => cardHtml(o, k === s.stack.length - 1 ? 'top' : '', k === s.stack.length - 1 ? 'TOP' : '')).join('')}</div>
-       <span class="hint">${s.stack.length > 1 ? 'resolves from the top (right) down' : 'resolves when both players pass'}</span></div>`
-    : `<div id="stack" class="empty">Stack empty</div>`;
-  const over = !s.pending ? `<div class="banner p${/\((\d)\)/.test(s.outcome) ? +s.outcome.match(/\((\d)\)/)[1] : 0}"><span class="over">Game over</span> — ${esc(s.outcome)} <button onclick="openNew()">New game</button></div>` : '';
+  const s = state;
   const rec = recent.length ? recent.slice(0, -1).slice(-2).map(r => `<div class="before">${esc(r.text)}</div>`).join('') + `<div class="now">${esc(recent[recent.length - 1].text)}</div>`
                             : `<div class="before">No actions yet</div>`;
-  return `<div id="middle"><span class="turninfo">Turn ${s.turn}</span><div class="phases">${phases}</div>${exile}</div>${over}<div id="recent">${rec}</div>${stack}`;
+  const over = !s.pending ? `<div class="now">Game over — ${esc(s.outcome)}</div>` : '';
+  const stack = s.stack.length
+    ? `<div id="stack"><span class="hint">Stack${s.stack.length > 1 ? '<br>top resolves first' : ''}</span><div class="stackpile">${s.stack.map((o, k) => cardHtml(o, k === s.stack.length - 1 ? 'top' : '', k === s.stack.length - 1 ? 'TOP' : '')).join('')}</div></div>`
+    : `<div id="stack" class="hint">Stack empty</div>`;
+  const exile = s.exile.length ? `<span class="chip click" onclick="showZone(-1,'exile')">Exile ${s.exile.length}</span>` : '';
+  return `<div id="middle"><div id="recent">${over}${rec}</div>${exile}${stack}</div>`;
+}
+// The turn box, the priority line and the phase track: whose turn it is is the big signal;
+// who holds priority is the small one.
+function rightHtml() {
+  const s = state, a = s.active;
+  $('turnbox').className = 't' + a;
+  $('turnbox').innerHTML = `<div class="t c${a}">Player ${a + 1}'s turn</div><div class="n">Turn ${s.turn}</div>`;
+  const prio = $('prio');
+  if (s.pending) {
+    const d = s.pending.decider;
+    prio.className = 'c' + d;
+    prio.textContent = `● ${s.pending.type === 'priority' ? 'Priority' : 'Deciding'}: Player ${d + 1}${d !== a ? ' (responding)' : ''}`;
+  } else { prio.className = ''; prio.textContent = 'Game over'; }
+  const cur = STEPS.findIndex(x => x[0] === s.step);
+  $('phases').className = 't' + a;
+  $('phases').innerHTML = STEPS.map(([k, n], j) => (GAPS[k] ? `<div class="phasegap">${GAPS[k]}</div>` : '') +
+    `<div class="phase${j === cur ? ' on' : j < cur ? ' past' : ''}">${n}</div>`).join('');
+  const all = s.pending ? s.pending.options : [];
+  $('alloptions').querySelector('summary').textContent = `All ${all.length} options`;
+  $('alloptions').querySelector('.opts').innerHTML = all.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('');
 }
 // Players are clicked on the board only as targets; other player choices are buttons.
 const onBoard = o => o.obj && (!o.obj.startsWith('p') || state.pending.type === 'target');
-let recent = [], lastIds = new Set();
 function render() {
   const s = state;
   byObj = {};
@@ -384,61 +418,79 @@ function render() {
   lastIds = new Set(s.recent && s.recent.length ? s.recent[s.recent.length - 1].ids : []);
   // Fixed seats: Player 1 at the bottom (or the active player, when chosen).
   const bottom = $('flip').checked ? s.active : 0, top = 1 - bottom;
-  $('board').innerHTML = playerHtml(top, false) + middleHtml() + playerHtml(bottom, true);
+  $('pinfo-top').className = `pinfo top p${top}`; $('pinfo-top').innerHTML = pinfoHtml(top);
+  $('pinfo-bottom').className = `pinfo bottom p${bottom}`; $('pinfo-bottom').innerHTML = pinfoHtml(bottom);
+  $('board').innerHTML = handHtml(top, true) + halfHtml(top, true) + middleHtml() + halfHtml(bottom, false) + handHtml(bottom, false);
   renderDecision();
+  rightHtml();
   renderLog();
-  requestAnimationFrame(drawArrows);
+  drawArrows();
 }
 const PRIMARY = { priority: 'Pass priority', attackers: 'Confirm attackers', blockers: 'Confirm blockers', mana: 'Done with mana', pay: 'Done', target: 'Done choosing targets', choose: 'Done' };
 const HINT = {
   priority: 'Click a glowing card to play it, or pass.',
   attackers: 'Click creatures to attack with them, then confirm.',
-  blockers: 'Click a creature of yours to block with it, then confirm.',
+  blockers: 'Click a creature to block with it, then confirm.',
   mana: 'Click lands to tap them for mana, then Done. Auto-pay does this for you.',
   pay: 'Choose how to pay.',
-  target: 'Click a highlighted card or player.',
+  target: 'Click a highlighted card or life total.',
   choose: 'Click a highlighted card or choose here.',
 };
-function actionBarHtml() {
-  const s = state, p = s.pending, opts = p.options;
+// The decision box: always in the same place; its color says who decides.
+function renderDecision() {
+  const s = state, d = $('decision');
+  if (!s.pending) { d.className = ''; d.innerHTML = `<div class="q">Game over</div><div>${esc(s.outcome)}</div><button onclick="openNew()">New game</button>`; return; }
+  const p = s.pending, opts = p.options, who = p.decider;
   const primary = opts.find(o => o.cat === 'pass' || o.cat === 'done');
   const loose = opts.filter(o => !onBoard(o) && o !== primary);
   const boardActs = opts.filter(o => onBoard(o) && o.cat !== 'mana');
-  const forWhom = p.for !== p.decider ? ` (for Player ${p.for + 1})` : '';
+  const responding = p.type === 'priority' && who !== s.active;
   const idle = p.type === 'priority' && opts.every(o => o.cat === 'pass' || o.cat === 'mana');
-  const hint = idle ? (s.active === p.decider ? 'Nothing you can play right now. Pass to continue the turn.' : 'Nothing you can do right now.')
+  const hint = idle ? (responding ? `Nothing to respond with. Pass to let Player ${s.active + 1} continue.` : 'Nothing you can play right now. Pass to continue the turn.')
     : s.paying && $('autopay').checked && (p.type === 'mana' || p.type === 'pay') ? 'Auto-pay can\'t pay this cost with the mana available: Cancel, or tap other sources.'
+    : responding ? `Respond during Player ${s.active + 1}'s turn, or pass.`
     : p.type === 'choose' && !boardActs.length ? 'Choose:' : HINT[p.type] || '';
-  return `<div class="actionbar"><span class="q">${esc(p.kind)}${forWhom}</span><span class="hint">${hint}</span>
-    ${loose.map(o => `<button class="opt" onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}
-    ${primary ? `<button id="primary" onclick="respond(${primary.i})" title="Space">${esc(PRIMARY[p.type] || primary.label)} <span class="hint">␣</span></button>` : ''}</div>`;
+  const forWhom = p.for !== who ? ` (for Player ${p.for + 1})` : '';
+  d.className = 'd' + who;
+  d.innerHTML = `<div class="who c${who}">Player ${who + 1}${responding ? ' · responding' : ''}${forWhom}</div>
+    <div class="q">${esc(p.type === 'priority' ? (responding ? 'Respond?' : 'Your move') : p.kind)}</div>
+    <div class="hint">${hint}</div>
+    ${loose.length ? `<div class="opts">${loose.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div>` : ''}
+    ${primary ? `<button id="primary" onclick="respond(${primary.i})" title="Space"><span>${esc(PRIMARY[p.type] || primary.label)}</span><span class="key">SPACE</span></button>` : ''}`;
 }
-// The side panel: who decides, and every option as a list (the board has the same ones).
-function renderDecision() {
-  const s = state, d = $('decision');
-  if (!s.pending) { d.innerHTML = `<div class="over">Game over</div><div>${esc(s.outcome)}</div><button onclick="openNew()">New game</button>`; return; }
-  const p = s.pending;
-  d.innerHTML = `<div class="banner p${p.decider}">Player ${p.decider + 1} to act<small>${esc(p.kind)}</small></div>
-    <details><summary>All ${p.options.length} options</summary><div class="choices">${p.options.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div></details>`;
+function renderLog() {
+  const log = $('log');
+  const stepNames = new Set(STEPS.map(x => x[0]));
+  // Repeated lines ("Player 1 draws" ×7) are shown once with a count.
+  const lines = [];
+  for (const l of state.log) {
+    const last = lines[lines.length - 1];
+    if (last && last.text === l) last.n++; else lines.push({ text: l, n: 1 });
+  }
+  log.innerHTML = lines.map(({ text: l, n }) => l.startsWith('—') ? `<div class="turn ${/Player 1/.test(l) ? 'c0' : 'c1'}">${esc(l.replace(/—/g, '').trim())}</div>`
+    : stepNames.has(l) ? `<div class="step">${esc(STEPS.find(x => x[0] === l)[1])}</div>` : `<div class="ev">${esc(l)}${n > 1 ? ` <span class="hint">×${n}</span>` : ''}</div>`).join('');
+  log.scrollTop = log.scrollHeight;
 }
 
 // ---- arrows: targets (yellow), attacks (red), blocks (blue) ----
+// Redrawn every frame while anything could have moved (cheap: a few paths), so they never go
+// stale after layout changes, image loads or scrolling.
 function centerOf(id) {
-  const el = document.querySelector(`[data-id="${id}"]`);
+  const el = document.querySelector(`#board [data-id="${id}"], #left [data-id="${id}"]`);
   if (!el) return null;
   const r = el.getBoundingClientRect();
-  if (r.bottom < 42 || r.top > innerHeight) return null;
+  if (!r.width) return null;
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 }
 function arrow(from, to, kind, dashed) {
   const a = centerOf(from), b = centerOf(to);
   if (!a || !b) return '';
   const mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.15, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.15;
-  const color = { t: '#f0c050', a: '#ff5a4a', b: '#5aa0ff' }[kind];
-  return `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" stroke="${color}" stroke-width="3" fill="none" opacity=".9"
+  const color = { t: '#f4d06f', a: '#ff5a4a', b: '#5aa0ff' }[kind];
+  return `<path d="M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}" stroke="${color}" stroke-width="3" fill="none" opacity=".9"
     ${dashed ? 'stroke-dasharray="7 5"' : ''} marker-end="url(#ah-${kind})"/>`;
 }
-let hoverTarget = null;
+let hoverTarget = null, lastArrows = '';
 function drawArrows() {
   if (!state) return;
   const s = state, out = [];
@@ -451,28 +503,10 @@ function drawArrows() {
   // While choosing a target: from the spell or ability being cast to the hovered candidate.
   if (hoverTarget && s.pending && s.pending.type === 'target' && s.stack.length)
     out.push(arrow(s.stack[s.stack.length - 1].id, hoverTarget, 't', true));
-  $('arrowlayer').innerHTML = out.join('');
+  const html = out.join('');
+  if (html !== lastArrows) { lastArrows = html; $('arrowlayer').innerHTML = html; }
 }
-addEventListener('resize', drawArrows);
-document.addEventListener('scroll', drawArrows, true);
-document.addEventListener('mouseover', e => {
-  const c = e.target.closest('.pick');
-  const id = c ? c.dataset.id : null;
-  if (id !== hoverTarget) { hoverTarget = id; drawArrows(); }
-});
-function renderLog() {
-  const log = $('log');
-  const stepNames = new Set(STEPS.map(x => x[0]));
-  // Repeated lines ("Player 1 draws" ×7) are shown once with a count.
-  const lines = [];
-  for (const l of state.log) {
-    const last = lines[lines.length - 1];
-    if (last && last.text === l) last.n++; else lines.push({ text: l, n: 1 });
-  }
-  log.innerHTML = lines.map(({ text: l, n }) => l.startsWith('—') ? `<div class="turn">${esc(l.replace(/—/g, '').trim())}</div>`
-    : stepNames.has(l) ? `<div class="step">${esc(STEPS.find(x => x[0] === l)[1])}</div>` : `<div class="ev">${esc(l)}${n > 1 ? ` <span class="hint">×${n}</span>` : ''}</div>`).join('');
-  log.scrollTop = log.scrollHeight;
-}
+(function tick() { drawArrows(); requestAnimationFrame(tick); })();
 
 // ---- interaction ----
 function clickObj(ev, id) {
@@ -492,8 +526,8 @@ function hideMenu() { $('menu').style.display = 'none'; }
 function showZone(i, zone) {
   const list = i < 0 ? state.exile : state.players[i][zone];
   const m = $('menu');
-  m.innerHTML = `<b>${i < 0 ? 'Exile' : `Player ${i + 1}'s ${zone}`}</b><div class="row" style="max-width:360px">${list.map(o => cardHtml(o)).join('') || '<span class="hint">empty</span>'}</div>`;
-  m.style.display = 'flex'; m.style.left = '30%'; m.style.top = '120px';
+  m.innerHTML = `<b>${i < 0 ? 'Exile' : `Player ${i + 1}'s ${zone}`}</b><div class="row" style="max-width:360px;justify-content:flex-start">${list.map(o => cardHtml(o)).join('') || '<span class="hint">empty</span>'}</div>`;
+  m.style.display = 'flex'; m.style.left = '260px'; m.style.top = '120px';
 }
 document.addEventListener('click', e => { if (!e.target.closest('#menu')) hideMenu(); });
 document.addEventListener('keydown', e => {
@@ -502,14 +536,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') hideMenu();
 });
 document.addEventListener('mouseover', e => {
+  const t = e.target.closest('.pick');
+  hoverTarget = t ? t.dataset.id : null;
   const c = e.target.closest('.card'), z = $('zoom');
   if (!c || !c.dataset.name) { z.style.display = 'none'; return; }
   z.innerHTML = (c.dataset.img ? `<img src="${c.dataset.img}">` : `<b>${c.dataset.name}</b>`) + (c.dataset.text ? `<pre>${c.dataset.text}</pre>` : '');
   z.style.display = 'block';
-  // A fixed corner of the board, on the side away from the card.
-  const r = c.getBoundingClientRect(), boardRight = innerWidth - 340;
-  z.style.left = (r.left + r.width / 2 < boardRight / 2 ? boardRight - 300 : 10) + 'px';
-  z.style.top = Math.max(50, innerHeight - z.offsetHeight - 10) + 'px';
+  // Over the side column away from the card.
+  const r = c.getBoundingClientRect();
+  z.style.left = (r.left + r.width / 2 < innerWidth / 2 ? innerWidth - 220 - 300 : 240) + 'px';
+  z.style.top = Math.max(8, Math.min(innerHeight - z.offsetHeight - 8, r.top - 100)) + 'px';
 });
 boot().catch(e => showError('Failed to start: ' + e + ' — serve this folder over http (scripts/web.sh)'));
 </script>
