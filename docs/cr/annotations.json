@@ -1,0 +1,203 @@
+{
+  "cr_effective": "November 6, 2026",
+  "notes": [
+    {
+      "rule": "104.4b",
+      "status": "needed",
+      "reasoning": "Mandatory loop -> draw. Detect a repeated canonical state hash with no player choice in between.",
+      "design": [
+        "docs/architectures/v0.4.md §5.12"
+      ],
+      "tags": [
+        "loops"
+      ],
+      "text_hash": "167405681ac386cb"
+    },
+    {
+      "rule": "115.5",
+      "status": "needed",
+      "reasoning": "Only a spell or ability ON THE STACK is an illegal target for itself. Before activation, the targeting source is the permanent, which its own abilities may target. (Lesson from v0.3.)",
+      "tags": [
+        "targets"
+      ],
+      "text_hash": "efdbad2310e7a535"
+    },
+    {
+      "rule": "305.7",
+      "status": "needed",
+      "reasoning": "Setting a basic land type removes the land's abilities in layer 4, before layer 6. Shows that rule-object instantiation can't happen once after layers 1-6 (correction to the second opinion's DAG).",
+      "design": [
+        "docs/architectures/v0.4.md §5.4.2"
+      ],
+      "tags": [
+        "layers",
+        "stress:blood-moon"
+      ],
+      "text_hash": "1c99b262043a1af4"
+    },
+    {
+      "rule": "510.1c",
+      "status": "needed",
+      "reasoning": "Current CR: damage among two or more blockers is divided freely as the controller chooses. There is no damage assignment order (older CR had one; don't recall it).",
+      "tags": [
+        "combat"
+      ],
+      "text_hash": "d99bdd96dd0b11b7"
+    },
+    {
+      "rule": "601.2f",
+      "status": "needed",
+      "reasoning": "Total cost goes through a cost projection (increases, reductions, additional and alternative costs) before payment.",
+      "design": [
+        "docs/architectures/v0.4.md §5.8.2"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "39d83b8a6511b223"
+    },
+    {
+      "rule": "603.8",
+      "status": "needed",
+      "reasoning": "State triggers are checked with SBAs. Used instead of emitting events when an object starts/stops matching a selector.",
+      "design": [
+        "docs/architectures/v0.4.md §5.3.4"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "a29ffae8174e6b6d"
+    },
+    {
+      "rule": "603.10",
+      "status": "partial",
+      "reasoning": "Only 'when this dies' looks back (LKI by refcount). General look-back flag per trigger pattern is planned.",
+      "code": [
+        "crates/tcg-engine/src/state/apply.rs"
+      ],
+      "design": [
+        "docs/architectures/v0.4.md §5.6"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "7a6a69767d8dd113"
+    },
+    {
+      "rule": "611.2b",
+      "status": "needed",
+      "reasoning": "'For as long as' durations depend on game state (often projected control), so they are conditional lifetimes checked during projection, not event-driven expiry.",
+      "design": [
+        "docs/architectures/v0.4.md §5.5.3"
+      ],
+      "tags": [
+        "lifetimes"
+      ],
+      "text_hash": "4b88790d64d61b5c"
+    },
+    {
+      "rule": "611.2c",
+      "status": "partial",
+      "reasoning": "Recorded effects lock their affected set when they begin; statics recompute it. Today only until-end-of-turn pump/grant effects exist and they lock their set.",
+      "code": [
+        "crates/tcg-engine/src/state/apply.rs"
+      ],
+      "design": [
+        "docs/architectures/v0.4.md §5.5.3"
+      ],
+      "tags": [
+        "lifetimes"
+      ],
+      "text_hash": "153c2e638809b725"
+    },
+    {
+      "rule": "613.6",
+      "status": "needed",
+      "reasoning": "Effects are determined per layer, not once: an effect that started applying keeps applying to the same set in later layers (latch), even if its ability is removed. Rule objects are instantiated inside the layer loop.",
+      "design": [
+        "docs/architectures/v0.4.md §5.4.2"
+      ],
+      "tags": [
+        "layers"
+      ],
+      "text_hash": "cad859b89bf18425"
+    },
+    {
+      "rule": "613.8",
+      "status": "needed",
+      "reasoning": "Dependency ordering, re-evaluated after each application (613.8c). Open: general algorithm from the start vs detect-and-recompute.",
+      "design": [
+        "docs/architectures/v0.4.md §5.4.2",
+        "docs/architectures/v0.4.md §11 Q8"
+      ],
+      "tags": [
+        "layers",
+        "stress:humility-opalescence"
+      ],
+      "text_hash": "4b3d049a74779b54"
+    },
+    {
+      "rule": "614.5",
+      "status": "needed",
+      "reasoning": "Each replacement gets one opportunity per event lineage, across rewrites (dies -> exile). Needs a lineage ID in the event envelope.",
+      "design": [
+        "docs/architectures/v0.4.md §5.3.2"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "b259dcf2ab4285e8"
+    },
+    {
+      "rule": "616.1",
+      "status": "partial",
+      "reasoning": "Only fixed-amount damage prevention exists; such effects commute, so no ChooseReplacement decision is offered yet (STATUS departure 12). Needs the suspendable Propose frame.",
+      "code": [
+        "crates/tcg-engine/src/state/apply.rs (replace, ev_damage)"
+      ],
+      "design": [
+        "docs/architectures/v0.4.md §5.3.1"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "2bba9743daf82831"
+    },
+    {
+      "rule": "702.19b",
+      "status": "needed",
+      "reasoning": "Trample 'lethal' counts damage already marked AND damage being assigned by other creatures in the same combat damage step; not effects that would change the damage actually dealt (prevention, etc.).",
+      "tags": [
+        "combat"
+      ],
+      "text_hash": "7ac08e84f71d1efa"
+    },
+    {
+      "rule": "733.4",
+      "status": "needed",
+      "reasoning": "Same as 104.4b. Optional loops and the 733.2 shortcut protocol are a later protocol extension; until then step limits are host policy. (Earlier docs cite 732 for this; 732 is day/night.)",
+      "design": [
+        "docs/architectures/v0.4.md §5.12"
+      ],
+      "tags": [
+        "loops"
+      ],
+      "text_hash": "981655b554544ce6"
+    },
+    {
+      "rule": "734.1",
+      "status": "implemented",
+      "reasoning": "Undo journal: casting and activation open a scope; any illegality or cancel replays inverses. Property test: rollback restores the exact state hash.",
+      "code": [
+        "crates/tcg-engine/src/state/journal.rs"
+      ],
+      "design": [
+        "SPEC.md §4.2"
+      ],
+      "tags": [
+        "journal"
+      ],
+      "text_hash": "e99532f86e4826ef"
+    }
+  ]
+}

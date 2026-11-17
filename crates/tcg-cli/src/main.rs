@@ -7,6 +7,8 @@ use std::time::Instant;
 use tcg_engine::{Audience, CardDb, Game, GameSetup, PlayerSetup, Replay, Status, capabilities};
 use tcg_ir::CardSet;
 
+mod cr;
+
 const USAGE: &str = "\
 usage:
   tcg check  [FILE.card ...]                     compile cards and report engine support
@@ -18,6 +20,8 @@ usage:
   tcg set-status SET.tsv [--cards F ...]         which cards of a set are converted and playable
   tcg scryfall fetch QUERY --out CACHE.json       download a Scryfall search (e.g. \"set:m12\")
   tcg scryfall extract CACHE.json --out DIR       DIR/raw/<slug>--<oracle_id>.txt + DIR/sets/<set>.{tsv,md}
+  tcg cr show|search|refs|term|annotate|status|check|rehash ...
+                                                 query and annotate the Comprehensive Rules (`tcg cr` for help)
 
 SPEC is a decklist such as \"Mountain:20,Ember Bolt:20\"; entries may be names or Oracle IDs.
 FILE arguments may be directories (all .card files inside, recursively).
@@ -33,6 +37,7 @@ fn main() -> ExitCode {
         Some("bench") => bench(&args[1..]),
         Some("scryfall") => scryfall(&args[1..]),
         Some("set-status") => set_status(&args[1..]),
+        Some("cr") => cr::main(&args[1..]),
         _ => Err(USAGE.to_string()),
     };
     match res {

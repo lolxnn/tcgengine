@@ -20,6 +20,8 @@ jobs:
       - run: cargo test --workspace --release
       - run: cargo run -q -p tcg-cli -- fmt --check cards/prelude.card cards/mvp.card cards/probe.card cards/gated.card
       - run: cargo run -q -p tcg-cli -- check cards/mvp.card cards/probe.card cards/gated.card
+      # CR notes and test citations match the pinned Comprehensive Rules.
+      - run: cargo run -q -p tcg-cli -- cr check
 
   no_std-and-wasm:
     runs-on: ubuntu-latest
