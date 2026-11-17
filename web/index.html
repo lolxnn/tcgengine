@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tcg-engine simulator</title>
+<link rel="icon" href="data:,">
 <style>
   :root { --bg:#14261c; --panel:#1d3528; --line:#2f4f3d; --text:#e8efe9; --muted:#9fb3a6; --accent:#e8b84a; --p1:#5aa7e0; --p2:#e0705a; }
   * { box-sizing: border-box; }
@@ -102,7 +103,7 @@ function call(text) {
 }
 
 async function boot() {
-  const [w, bundle] = await Promise.all([fetch('tcg_play.wasm').then(r => r.arrayBuffer()), fetch('pool.bundle').then(r => r.text())]);
+  const [w, bundle] = await Promise.all([fetch('tcg_play.wasm', { cache: 'no-store' }).then(r => r.arrayBuffer()), fetch('pool.bundle', { cache: 'no-store' }).then(r => r.text())]);
   const { instance } = await WebAssembly.instantiate(w, {});
   wasm = instance.exports;
   const r = call('init\n' + bundle);
@@ -172,7 +173,7 @@ function playerHtml(i) {
   const mine = s.battlefield.filter(o => o.controller === i);
   const lands = mine.filter(o => /Land/.test(o.types) && !/Creature/.test(o.types));
   const other = mine.filter(o => !lands.includes(o));
-  const pool = p.pool.map((n, c) => n ? `${n}{${'WUBRGC'[c]}}` : '').join(' ');
+  const pool = p.pool.map((n, c) => n ? `${n}{${'WUBRGC'[c]}}` : '').filter(Boolean).join(' ');
   return `<div class="player p${i}${s.active === i ? ' active' : ''}">
     <div class="stats"><b>Player ${i + 1}</b><span class="life">♥ ${p.life}</span><span>Library ${p.library}</span>
       <span>${pool ? 'Mana ' + pool : ''}</span>${p.lost ? '<b>LOST</b>' : ''}</div>
