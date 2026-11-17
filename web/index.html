@@ -20,12 +20,39 @@
   header label { color:var(--muted); display:flex; gap:4px; align-items:center; }
   main { display:grid; grid-template-columns:minmax(0,1fr) 330px; height:calc(100vh - 42px); }
   #board { display:flex; flex-direction:column; min-height:0; overflow:auto; padding:6px 10px; gap:6px; }
+  #board > * { flex-shrink:0; }
   #side { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; background:var(--panel); }
 
   /* players */
   .player { border:1px solid var(--line); border-radius:10px; padding:6px 8px; background:rgba(0,0,0,.14); display:flex; flex-direction:column; gap:4px; }
   .player.p0 { border-left:4px solid var(--p0); } .player.p1 { border-left:4px solid var(--p1); }
-  .player.deciding { box-shadow:0 0 0 2px var(--accent); }
+  .player { transition:opacity .2s, filter .2s; }
+  .player.waiting { opacity:.72; filter:saturate(.7); }
+  .player.deciding.p0 { box-shadow:0 0 0 2px var(--p0), 0 0 22px rgba(88,166,232,.25); }
+  .player.deciding.p1 { box-shadow:0 0 0 2px var(--p1), 0 0 22px rgba(232,115,90,.25); }
+  .toact { font-weight:800; padding:1px 8px; border-radius:10px; color:#10201a; }
+  .p0 .toact { background:var(--p0); } .p1 .toact { background:var(--p1); }
+  /* the action bar sits on the deciding player's edge nearest the middle */
+  .actionbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:6px 8px; border-radius:8px; }
+  .p0 .actionbar { background:rgba(88,166,232,.14); border:1px solid var(--p0); }
+  .p1 .actionbar { background:rgba(232,115,90,.14); border:1px solid var(--p1); }
+  .actionbar .q { font-weight:700; font-size:14px; }
+  .actionbar .hint { flex:1; min-width:180px; }
+  .actionbar button.opt { padding:4px 9px; }
+  /* last action */
+  #recent { display:flex; flex-direction:column; gap:1px; padding:4px 10px; border-left:3px solid var(--accent); background:rgba(240,192,80,.07); border-radius:4px; min-height:24px; }
+  #recent .now { font-weight:700; font-size:14px; }
+  #recent .before { color:var(--muted); font-size:12px; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 3px #fff, 0 0 18px #fff; } 100% { box-shadow:0 0 0 3px rgba(255,255,255,.0), 0 0 0 rgba(255,255,255,0); } }
+  .card.last { animation:pulse 1.6s ease-out 2; }
+  .life.last { animation:pulse 1.6s ease-out 2; }
+  /* visual stack */
+  .stackpile { display:flex; align-items:center; padding-left:44px; }
+  .stackpile .card { margin-left:-44px; }
+  .stackpile .card.top { box-shadow:0 0 0 3px var(--accent), 0 0 16px var(--accent); z-index:5; }
+  .stacklbl { font-size:10px; font-weight:800; color:#10201a; background:var(--accent); border-radius:3px; padding:0 4px; position:absolute; left:50%; transform:translateX(-50%); top:-9px; z-index:6; }
+  .abl { left:0; right:0; bottom:24px; text-align:center; background:#6b4ea0; border-radius:0; }
+  #arrows { position:fixed; left:0; top:0; width:100vw; height:100vh; pointer-events:none; z-index:25; overflow:visible; }
   .phead { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
   .pname { font-weight:700; font-size:15px; }
   .p0 .pname { color:var(--p0); } .p1 .pname { color:var(--p1); }
@@ -73,13 +100,13 @@
   #stack.empty { border-color:var(--line); color:var(--muted); }
 
   /* side: decision + log */
-  #decision { padding:10px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:8px; max-height:62%; overflow:auto; }
+  #decision { padding:8px 10px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:6px; max-height:45%; overflow:auto; }
   .banner { border-radius:8px; padding:8px 10px; font-weight:700; font-size:14px; }
   .banner.p0 { background:rgba(88,166,232,.18); border:1px solid var(--p0); }
   .banner.p1 { background:rgba(232,115,90,.18); border:1px solid var(--p1); }
   .banner small { display:block; font-weight:400; color:var(--muted); margin-top:2px; font-size:12px; }
   .hint { color:var(--muted); font-size:12px; }
-  #primary { font-size:15px; font-weight:700; padding:10px; background:#7a5a14; border-color:var(--accent); }
+  #primary { font-size:14px; font-weight:700; padding:7px 14px; background:#7a5a14; border-color:var(--accent); }
   #primary:hover { background:#93701e; }
   .choices { display:flex; flex-direction:column; gap:4px; }
   .choices button { text-align:left; }
@@ -119,8 +146,9 @@
   <span class="grow"></span>
   <label title="Pay mana costs automatically from your lands"><input type="checkbox" id="autopay" checked> Auto-pay</label>
   <label title="Pass priority automatically when the player can do nothing but pass"><input type="checkbox" id="autopass" checked> Auto-pass</label>
+  <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" id="flip" onchange="refresh()"> Active at bottom</label>
   <label>Show <select id="view" onchange="refresh()">
-    <option value="">deciding player's view</option><option value="all">everything</option>
+    <option value="all">both hands</option><option value="">deciding player's view</option>
     <option value="p1">Player 1's view</option><option value="p2">Player 2's view</option>
   </select></label>
   <button onclick="cmd('agent 1')" title="The random agent answers the current decision">Random move</button>
@@ -132,6 +160,11 @@
     <div id="log"></div>
   </aside>
 </main>
+<svg id="arrows"><defs>
+  <marker id="ah-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#f0c050"/></marker>
+  <marker id="ah-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff5a4a"/></marker>
+  <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5aa0ff"/></marker>
+</defs><g id="arrowlayer"></g></svg>
 <div id="zoom"></div>
 <div id="menu"></div>
 <div id="error"></div>
@@ -199,7 +232,7 @@ async function boot() {
   let saved = null;
   try { saved = sessionStorage.getItem('tcg-replay'); } catch {}
   const r2 = saved && call('load-replay ' + saved);
-  if (r2 && !r2.error) { state = r2; render(); } else openNew();
+  if (r2 && !r2.error) { state = withView(r2); render(); } else openNew();
 }
 
 let errTimer;
@@ -209,11 +242,13 @@ function showError(e) {
   clearTimeout(errTimer); if (e) errTimer = setTimeout(() => el.style.display = 'none', 6000);
 }
 const view = () => $('view').value;
+const withView = r => view() ? call('state ' + view()) : r;
 const autos = () => `auto ${$('autopay').checked ? 1 : 0} ${$('autopass').checked ? 1 : 0}`;
 
 // Every answer goes through here: answer, let the automations run, then draw.
 function run(command) {
   if (!wasm) return;
+  if (!/^(state|replay)/.test(command)) call('mark');
   let r = call(command);
   if (r.error) return showError(r.error);
   showError('');
@@ -222,6 +257,8 @@ function run(command) {
     if (!a.error) r = a;
   }
   if (view()) r = call('state ' + view());
+  // What happened since this answer joins the short history shown in the middle.
+  if (r.recent && r.recent.length) recent = recent.concat(r.recent).slice(-12);
   state = r; hideMenu(); render();
 }
 const respond = i => run('respond ' + i);
@@ -239,9 +276,10 @@ function countDeck(p) {
   $('count' + p).textContent = `${n} cards`;
 }
 function startGame() {
+  recent = [];
   const r = call(`new ${$('seed').value || 1}\n${$('deck0').value}\n---\n${$('deck1').value}`);
   if (r.error) return showError(r.error);
-  closeNew(); showError(''); state = r; render();
+  closeNew(); showError(''); state = withView(r); render();
 }
 function downloadReplay() {
   if (!state) return;
@@ -250,10 +288,11 @@ function downloadReplay() {
   a.download = `game-turn${state.turn}.tcgreplay`; a.click();
 }
 async function loadReplay(input) {
+  recent = [];
   const text = await input.files[0].text(); input.value = '';
   const r = call('load-replay ' + text);
   if (r.error) return showError(r.error);
-  closeNew(); state = r; render();
+  closeNew(); state = withView(r); render();
 }
 
 // ---- drawing ----
@@ -273,7 +312,7 @@ function cardClass(o) {
   else if (opts.length) c += ' mana-only';
   return c;
 }
-function cardHtml(o, extra = '') {
+function cardHtml(o, extra = '', label = '') {
   if (!o.name) return `<div class="card back ${extra}" title="hidden card"></div>`;
   const b = [];
   if (o.power !== null) b.push(`<span class="badge pt">${o.power}/${o.toughness}</span>`);
@@ -282,9 +321,11 @@ function cardHtml(o, extra = '') {
   if (o.token) b.push(`<span class="badge tok">token</span>`);
   if (o.attacking) b.push(`<span class="badge cbt">attacking</span>`);
   if (o.blocking.length) b.push(`<span class="badge cbt b">blocking</span>`);
-  const face = o.img && !o.ability ? `<img draggable="false" loading="lazy" src="${esc(o.img)}" alt="${esc(o.name)}">`
+  if (o.ability) b.push(`<span class="badge abl">ability</span>`);
+  if (label) b.push(`<span class="stacklbl">${label}</span>`);
+  const face = o.img ? `<img draggable="false" loading="lazy" src="${esc(o.img)}" alt="${esc(o.name)}">`
                                    : `<div class="noimg"><b>${esc(o.name)}</b><br><span class="hint">${esc(o.types)}</span><br>${esc(o.text).slice(0, 160)}</div>`;
-  return `<div class="${cardClass(o)} ${extra}" data-id="${o.id}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}" onclick="clickObj(event,'${o.id}')">${face}${b.join('')}</div>`;
+  return `<div class="${cardClass(o)} ${extra}${lastIds.has(o.id) ? ' last' : ''}" data-id="${o.id}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}" onclick="clickObj(event,'${o.id}')">${face}${b.join('')}</div>`;
 }
 // A permanent with its Auras and Equipment tucked behind it (whoever controls them).
 const isAttached = o => o.attached && state.battlefield.some(h => h.id === o.attached);
@@ -301,69 +342,124 @@ function playerHtml(i, bottom) {
   const lands = mine.filter(isLand), perms = mine.filter(o => !isLand(o));
   const pool = p.pool.map((n, c) => n ? `${n}${'WUBRGC'[c]}` : '').filter(Boolean).join(' ');
   const lifePick = (byObj['p' + i] || []).length ? ' pick' : '';
-  const deciding = s.pending && s.pending.decider === i ? ' deciding' : '';
+  const deciding = s.pending && s.pending.decider === i;
   // A hand this view can't see is just a count.
   const hidden = p.hand.every(o => !o.name);
   const hand = hidden ? '' : `<div class="hand"><div class="row-label">Hand (${p.hand.length})</div><div class="row">${p.hand.map(o => cardHtml(o)).join('')}</div></div>`;
   const field = `<div class="field"><div class="row perms">${groups(perms) || '<span class="hint">No creatures or other permanents</span>'}</div><div class="row lands">${groups(lands)}</div></div>`;
   const head = `<div class="phead"><span class="pname">Player ${i + 1}</span>
-      <span class="life${lifePick}" onclick="clickObj(event,'p${i}')" title="Life">♥ ${p.life}</span>
+      <span class="life${lifePick}${lastIds.has('p' + i) ? ' last' : ''}" data-id="p${i}" onclick="clickObj(event,'p${i}')" title="Life">♥ ${p.life}</span>
+      ${deciding ? `<span class="toact">▶ to act</span>` : ''}
       ${s.active === i ? '<span class="tag">active player</span>' : ''}
       ${hidden ? `<span class="chip">Hand ${p.hand.length}</span>` : ''}
       <span class="chip">Library ${p.library}</span>
       <span class="chip click" onclick="showZone(${i},'graveyard')">Graveyard ${p.graveyard.length}</span>
       ${pool ? `<span class="chip mana">Mana pool ${pool}</span>` : ''}${p.lost ? '<b style="color:var(--atk)">LOST</b>' : ''}</div>`;
-  return `<div class="player p${i}${deciding}">${bottom ? head + field + hand : head + hand + field}</div>`;
+  const bar = deciding ? actionBarHtml() : '';
+  const cls = `player p${i}${deciding ? ' deciding' : s.pending ? ' waiting' : ''}`;
+  // The action bar is on the edge nearest the middle of the board.
+  return `<div class="${cls}">${bottom ? bar + head + field + hand : head + hand + field + bar}</div>`;
 }
 function middleHtml() {
   const s = state, cur = s.step;
   const phases = STEPS.map(([k, n]) => `<span class="phase${k === cur ? ' on' : ''}">${n}</span>`).join('');
-  const stack = s.stack.length ? `<div id="stack"><span class="row-label">Stack →</span>${s.stack.map(o => cardHtml(o)).join('')}<span class="hint">(top is last)</span></div>`
-                               : `<div id="stack" class="empty">Stack empty</div>`;
   const exile = s.exile.length ? `<span class="chip click" onclick="showZone(-1,'exile')">Exile ${s.exile.length}</span>` : '';
-  return `<div id="middle"><span class="turninfo">Turn ${s.turn}</span><div class="phases">${phases}</div>${exile}</div>${stack}`;
+  const stack = s.stack.length
+    ? `<div id="stack"><span class="row-label">Stack</span><div class="stackpile">${s.stack.map((o, k) => cardHtml(o, k === s.stack.length - 1 ? 'top' : '', k === s.stack.length - 1 ? 'TOP' : '')).join('')}</div>
+       <span class="hint">${s.stack.length > 1 ? 'resolves from the top (right) down' : 'resolves when both players pass'}</span></div>`
+    : `<div id="stack" class="empty">Stack empty</div>`;
+  const over = !s.pending ? `<div class="banner p${/\((\d)\)/.test(s.outcome) ? +s.outcome.match(/\((\d)\)/)[1] : 0}"><span class="over">Game over</span> — ${esc(s.outcome)} <button onclick="openNew()">New game</button></div>` : '';
+  const rec = recent.length ? recent.slice(0, -1).slice(-2).map(r => `<div class="before">${esc(r.text)}</div>`).join('') + `<div class="now">${esc(recent[recent.length - 1].text)}</div>`
+                            : `<div class="before">No actions yet</div>`;
+  return `<div id="middle"><span class="turninfo">Turn ${s.turn}</span><div class="phases">${phases}</div>${exile}</div>${over}<div id="recent">${rec}</div>${stack}`;
 }
 // Players are clicked on the board only as targets; other player choices are buttons.
 const onBoard = o => o.obj && (!o.obj.startsWith('p') || state.pending.type === 'target');
+let recent = [], lastIds = new Set();
 function render() {
   const s = state;
   byObj = {};
   if (s.pending) for (const o of s.pending.options) if (onBoard(o)) (byObj[o.obj] ||= []).push(o);
-  // The deciding player sits at the bottom.
-  const bottom = s.pending ? s.pending.decider : s.active, top = 1 - bottom;
+  if (!recent.length && s.recent) recent = s.recent;
+  lastIds = new Set(s.recent && s.recent.length ? s.recent[s.recent.length - 1].ids : []);
+  // Fixed seats: Player 1 at the bottom (or the active player, when chosen).
+  const bottom = $('flip').checked ? s.active : 0, top = 1 - bottom;
   $('board').innerHTML = playerHtml(top, false) + middleHtml() + playerHtml(bottom, true);
   renderDecision();
   renderLog();
+  requestAnimationFrame(drawArrows);
 }
 const PRIMARY = { priority: 'Pass priority', attackers: 'Confirm attackers', blockers: 'Confirm blockers', mana: 'Done with mana', pay: 'Done', target: 'Done choosing targets', choose: 'Done' };
 const HINT = {
   priority: 'Click a glowing card to play it, or pass.',
-  attackers: 'Click creatures to attack with them (red outline), then confirm.',
+  attackers: 'Click creatures to attack with them, then confirm.',
   blockers: 'Click a creature of yours to block with it, then confirm.',
   mana: 'Click lands to tap them for mana, then Done. Auto-pay does this for you.',
   pay: 'Choose how to pay.',
   target: 'Click a highlighted card or player.',
-  choose: 'Click a highlighted card or choose below.',
+  choose: 'Click a highlighted card or choose here.',
 };
-function renderDecision() {
-  const s = state, d = $('decision');
-  if (!s.pending) {
-    d.innerHTML = `<div class="over">Game over</div><div>${esc(s.outcome)}</div><button onclick="openNew()">New game</button>`;
-    return;
-  }
-  const p = s.pending, opts = p.options;
+function actionBarHtml() {
+  const s = state, p = s.pending, opts = p.options;
   const primary = opts.find(o => o.cat === 'pass' || o.cat === 'done');
   const loose = opts.filter(o => !onBoard(o) && o !== primary);
   const boardActs = opts.filter(o => onBoard(o) && o.cat !== 'mana');
   const forWhom = p.for !== p.decider ? ` (for Player ${p.for + 1})` : '';
   const idle = p.type === 'priority' && opts.every(o => o.cat === 'pass' || o.cat === 'mana');
-  d.innerHTML = `
-    <div class="banner p${p.decider}">Player ${p.decider + 1}${forWhom}: ${esc(p.kind)}<small>${idle ? (s.active === p.decider ? 'Nothing you can play right now. Pass to continue the turn.' : 'Nothing you can do right now. Pass.') : s.paying && $('autopay').checked && (p.type === 'mana' || p.type === 'pay') ? 'Auto-pay can\'t pay this cost with the mana available: Cancel, or tap other sources.' : p.type === 'choose' && !boardActs.length ? 'Choose below.' : HINT[p.type] || ''}</small></div>
-    ${loose.length ? `<div class="choices">${loose.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div>` : ''}
-    ${primary ? `<button id="primary" onclick="respond(${primary.i})" title="Space">${esc(PRIMARY[p.type] || primary.label)} <span class="hint">␣</span></button>` : ''}
-    ${boardActs.length && p.type === 'priority' ? `<div class="hint">${boardActs.length} action(s) available on glowing cards.</div>` : ''}
-    <details><summary>All ${opts.length} options</summary><div class="choices">${opts.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div></details>`;
+  const hint = idle ? (s.active === p.decider ? 'Nothing you can play right now. Pass to continue the turn.' : 'Nothing you can do right now.')
+    : s.paying && $('autopay').checked && (p.type === 'mana' || p.type === 'pay') ? 'Auto-pay can\'t pay this cost with the mana available: Cancel, or tap other sources.'
+    : p.type === 'choose' && !boardActs.length ? 'Choose:' : HINT[p.type] || '';
+  return `<div class="actionbar"><span class="q">${esc(p.kind)}${forWhom}</span><span class="hint">${hint}</span>
+    ${loose.map(o => `<button class="opt" onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}
+    ${primary ? `<button id="primary" onclick="respond(${primary.i})" title="Space">${esc(PRIMARY[p.type] || primary.label)} <span class="hint">␣</span></button>` : ''}</div>`;
 }
+// The side panel: who decides, and every option as a list (the board has the same ones).
+function renderDecision() {
+  const s = state, d = $('decision');
+  if (!s.pending) { d.innerHTML = `<div class="over">Game over</div><div>${esc(s.outcome)}</div><button onclick="openNew()">New game</button>`; return; }
+  const p = s.pending;
+  d.innerHTML = `<div class="banner p${p.decider}">Player ${p.decider + 1} to act<small>${esc(p.kind)}</small></div>
+    <details><summary>All ${p.options.length} options</summary><div class="choices">${p.options.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div></details>`;
+}
+
+// ---- arrows: targets (yellow), attacks (red), blocks (blue) ----
+function centerOf(id) {
+  const el = document.querySelector(`[data-id="${id}"]`);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  if (r.bottom < 42 || r.top > innerHeight) return null;
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+function arrow(from, to, kind, dashed) {
+  const a = centerOf(from), b = centerOf(to);
+  if (!a || !b) return '';
+  const mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.15, my = (a.y + b.y) / 2 - (b.x - a.x) * 0.15;
+  const color = { t: '#f0c050', a: '#ff5a4a', b: '#5aa0ff' }[kind];
+  return `<path d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}" stroke="${color}" stroke-width="3" fill="none" opacity=".9"
+    ${dashed ? 'stroke-dasharray="7 5"' : ''} marker-end="url(#ah-${kind})"/>`;
+}
+let hoverTarget = null;
+function drawArrows() {
+  if (!state) return;
+  const s = state, out = [];
+  for (const o of s.stack) for (const t of o.targets) out.push(arrow(o.id, t, 't'));
+  const blocked = new Set(s.battlefield.flatMap(o => o.blocking));
+  for (const o of s.battlefield) {
+    for (const a of o.blocking) out.push(arrow(o.id, a, 'b'));
+    if (o.attacking && !blocked.has(o.id)) out.push(arrow(o.id, 'p' + (1 - o.controller), 'a', true));
+  }
+  // While choosing a target: from the spell or ability being cast to the hovered candidate.
+  if (hoverTarget && s.pending && s.pending.type === 'target' && s.stack.length)
+    out.push(arrow(s.stack[s.stack.length - 1].id, hoverTarget, 't', true));
+  $('arrowlayer').innerHTML = out.join('');
+}
+addEventListener('resize', drawArrows);
+document.addEventListener('scroll', drawArrows, true);
+document.addEventListener('mouseover', e => {
+  const c = e.target.closest('.pick');
+  const id = c ? c.dataset.id : null;
+  if (id !== hoverTarget) { hoverTarget = id; drawArrows(); }
+});
 function renderLog() {
   const log = $('log');
   const stepNames = new Set(STEPS.map(x => x[0]));

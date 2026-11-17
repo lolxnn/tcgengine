@@ -141,6 +141,8 @@ pub struct Session {
     decks: [String; 2],
     answers: Vec<u32>,
     names: BTreeMap<ObjectId, String>,
+    /// Events before this index are not "recent" (the page marks before each answer).
+    mark: usize,
     agent: Pcg64,
 }
 
@@ -178,6 +180,7 @@ impl Session {
             decks: [String::new(), String::new()],
             answers: Vec::new(),
             names: BTreeMap::new(),
+            mark: 0,
             agent: Pcg64::new(1, 7),
         }
     }
@@ -190,6 +193,10 @@ impl Session {
             "random-deck" => Ok(self.random_deck(rest.trim().parse().unwrap_or(1))),
             "new" => self.new_game(rest),
             "state" => self.state(rest.trim()),
+            "mark" => {
+                self.mark = self.game.as_ref().map_or(0, |g| g.events(Audience::Omniscient).len());
+                Ok("{\"ok\":true}".into())
+            }
             "respond" => match rest.split_whitespace().next().unwrap_or("").parse::<u32>() {
                 Ok(i) => self.respond(i).and_then(|_| self.state(cmd_view(rest))),
                 Err(_) => Err("respond N".into()),
@@ -686,7 +693,94 @@ impl Session {
         }
     }
 
-    fn obj_json(&self, g: &Game, o: &ObjectView) -> String {
+    /// The notable public actions since the mark, newest last: text and the objects involved.
+    fn recent(&self, g: &Game, events: &[Event]) -> Vec<String> {
+        let mut out: Vec<(String, Vec<String>)> = Vec::new();
+        // 601.2c: targets are chosen before the spell becomes cast; joined to it when it is.
+        let mut chosen: BTreeMap<ObjectId, Vec<(String, String)>> = BTreeMap::new();
+        let with_targets = |text: String, ids: Vec<String>, t: Option<Vec<(String, String)>>| {
+            let t = t.unwrap_or_default();
+            if t.is_empty() {
+                return (text, ids);
+            }
+            let names: Vec<&str> = t.iter().map(|x| x.0.as_str()).collect();
+            let mut ids = ids;
+            ids.extend(t.iter().map(|x| x.1.clone()));
+            (format!("{text} → {}", names.join(", ")), ids)
+        };
+        let who = |o: &ObjectId| g.chars(*o).map_or(String::new(), |c| format!("Player {} ", c.controller.0 + 1));
+        for e in events.iter().skip(self.mark.min(events.len())) {
+            let n = |o: &ObjectId| self.name(*o);
+            let entry = match e {
+                Event::Cast { spell } => Some(with_targets(
+                    format!("{}casts {}", who(spell), n(spell)),
+                    vec![oid(*spell)],
+                    chosen.remove(spell),
+                )),
+                Event::Activated { ability } => Some(with_targets(
+                    format!("{}activates {}", who(ability), n(ability)),
+                    vec![oid(*ability)],
+                    chosen.remove(ability),
+                )),
+                Event::AbilityTriggered { source, .. } => Some((format!("{} triggers", n(source)), vec![oid(*source)])),
+                Event::Move { object, from: Zone::Hand, to: Zone::Battlefield, controller, new, .. } => {
+                    let player = controller.map_or(String::new(), |p| format!("Player {} ", p.0 + 1));
+                    Some((format!("{player}plays {}", n(object)), vec![oid(new.unwrap_or(*object))]))
+                }
+                Event::Move { object, from: Zone::Stack, to, .. } => Some((
+                    // The cause (resolved or countered) isn't in the event itself.
+                    if *to == Zone::Battlefield {
+                        format!("{} resolves", n(object))
+                    } else {
+                        format!("{} leaves the stack", n(object))
+                    },
+                    vec![oid(*object)],
+                )),
+                Event::Move { object, from: Zone::Battlefield, to: Zone::Graveyard, .. } => {
+                    Some((format!("{} goes to the graveyard", n(object)), vec![]))
+                }
+                Event::AttackerDeclared { attacker, defender, .. } => {
+                    Some((format!("{} attacks Player {}", n(attacker), defender.0 + 1), vec![oid(*attacker)]))
+                }
+                Event::BlockerDeclared { blocker, attacker } => {
+                    Some((format!("{} blocks {}", n(blocker), n(attacker)), vec![oid(*blocker), oid(*attacker)]))
+                }
+                Event::Damage { source, to, amount, .. } => {
+                    let (t, id) = match to {
+                        DamageTarget::Player(p) => (format!("Player {}", p.0 + 1), format!("p{}", p.0)),
+                        DamageTarget::Object(o) => (n(o), oid(*o)),
+                    };
+                    Some((format!("{} deals {amount} to {t}", n(source)), vec![oid(*source), id]))
+                }
+                Event::BecameTarget { object, target, .. } => {
+                    let t = match target {
+                        TargetChoice::Object(o) => (self.name(*o), oid(*o)),
+                        TargetChoice::Player(p) => (format!("Player {}", p.0 + 1), format!("p{}", p.0)),
+                    };
+                    chosen.entry(*object).or_default().push(t);
+                    None
+                }
+                Event::RolledBack => Some(("(cancelled)".into(), vec![])),
+                _ => None,
+            };
+            if let Some(x) = entry {
+                out.push(x);
+            }
+        }
+        let start = out.len().saturating_sub(5);
+        out[start..]
+            .iter()
+            .map(|(t, ids)| {
+                format!(
+                    "{{\"text\":{},\"ids\":[{}]}}",
+                    esc(t),
+                    ids.iter().map(|i| esc(i)).collect::<Vec<_>>().join(",")
+                )
+            })
+            .collect()
+    }
+
+    fn obj_json(&self, g: &Game, o: &ObjectView, targets: &BTreeMap<ObjectId, Vec<String>>) -> String {
         let name = self.obj_name(g, o);
         let card_name = o.card.and_then(|c| self.pool.db.get(c)).map(|d| d.name.clone());
         let img = card_name.as_ref().and_then(|n| self.pool.image.get(n)).cloned().unwrap_or_default();
@@ -702,7 +796,7 @@ impl Session {
             .unwrap_or_default();
         let counters: Vec<String> = o.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect();
         format!(
-            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"blocking\":[{}]}}",
+            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"blocking\":[{}],\"targets\":[{}]}}",
             esc(&oid(o.id)),
             name.map_or("null".into(), |n| esc(&n)),
             esc(&img),
@@ -719,6 +813,7 @@ impl Session {
             o.ability,
             o.attacking,
             o.blocking.iter().map(|b| esc(&oid(*b))).collect::<Vec<_>>().join(","),
+            targets.get(&o.id).map_or(String::new(), |t| t.iter().map(|x| esc(x)).collect::<Vec<_>>().join(",")),
         )
     }
 
@@ -732,7 +827,20 @@ impl Session {
             _ => g.pending().map_or(Audience::Omniscient, |p| Audience::Player(p.decider)),
         };
         let v = g.view(audience);
-        let objs = |list: &[ObjectView]| list.iter().map(|o| self.obj_json(g, o)).collect::<Vec<_>>().join(",");
+        let all_events = g.events(Audience::Omniscient);
+        // 115.1: what each spell or ability targets (stack objects get new ids when they move).
+        let mut targets: BTreeMap<ObjectId, Vec<String>> = BTreeMap::new();
+        for e in &all_events {
+            if let Event::BecameTarget { object, target, .. } = e {
+                let t = match target {
+                    TargetChoice::Object(o) => oid(*o),
+                    TargetChoice::Player(p) => format!("p{}", p.0),
+                };
+                targets.entry(*object).or_default().push(t);
+            }
+        }
+        let objs =
+            |list: &[ObjectView]| list.iter().map(|o| self.obj_json(g, o, &targets)).collect::<Vec<_>>().join(",");
         let mut o = String::new();
         let _ = write!(
             o,
@@ -806,8 +914,9 @@ impl Session {
             events[start..].iter().map(|e| self.event_text(e)).filter(|t| !t.is_empty()).map(|t| esc(&t)).collect();
         let _ = write!(
             o,
-            "\"log\":[{}],\"answers\":{},\"paying\":{}}}",
+            "\"log\":[{}],\"recent\":[{}],\"answers\":{},\"paying\":{}}}",
             log.join(","),
+            self.recent(g, &all_events).join(","),
             self.answers.len(),
             g.paying().is_some()
         );
