@@ -44,7 +44,7 @@ pub(crate) struct Before {
     chars: BTreeMap<ObjectId, Chars>,
 }
 
-fn step_name(s: Step) -> StepName {
+pub(crate) fn step_name(s: Step) -> StepName {
     match s {
         Step::Untap => StepName::Untap,
         Step::Upkeep => StepName::Upkeep,

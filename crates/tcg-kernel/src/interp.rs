@@ -245,6 +245,11 @@ impl Game {
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::ManaPotential(p) => {
+                let p = ev(p).players().first().copied().unwrap_or(ctx.you);
+                Value::Int(i64::from(self.mana_potential(p)))
+            }
+            Expr::During(st) => Value::Bool(self.state.step().map(crate::triggers::step_name) == Some(*st)),
             Expr::Linked => Value::Objects(
                 self.state
                     .links()
@@ -412,6 +417,35 @@ impl Game {
     }
 
     /// 122.1: counters of a kind on an object.
+    /// 701.3b, 301.5c, 303.4: whether `what` can be attached to `to` (on the battlefield): an
+    /// Equipment only to a creature; an Aura only to what its enchant ability allows; neither to
+    /// a permanent with protection from it (702.16c).
+    pub(crate) fn attachment_legal(&self, what: ObjectId, to: ObjectId) -> bool {
+        let on_field = |o: ObjectId| self.state.object(o).is_some_and(|x| x.zone == Zone::Battlefield);
+        if what == to || !on_field(to) {
+            return false;
+        }
+        let (Some(w), Some(t)) = (self.chars(what), self.chars(to)) else { return false };
+        if w.subtypes.iter().any(|s| s == "equipment") && !t.is(tcg_ir::CardType::Creature) {
+            return false;
+        }
+        if let Some(card) = self.state.object(what).map(|o| o.card)
+            && let Some(pred) = self.db.def(card).abilities.iter().find_map(|a| match a {
+                tcg_ir::Ability::Enchant(p) => Some(p),
+                _ => None,
+            })
+        {
+            let ctx = Ctx { this: what, you: w.controller, it: None };
+            if !self.matches(ctx, &[], to, pred) {
+                return false;
+            }
+        }
+        !self
+            .legal_mods(crate::chars::Subject::Object(to))
+            .iter()
+            .any(|(m, ctx)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, &[], what, p)))
+    }
+
     /// The counters of `kind` on an object; `any` counts every kind (122.1).
     pub(crate) fn counters_on(&self, id: ObjectId, kind: &str) -> u32 {
         self.state.object(id).map_or(0, |o| count_kind(&o.counters, kind))
@@ -452,8 +486,21 @@ impl Game {
             Pred::Supertype(s) => c.supertypes.contains(s),
             Pred::Subtype(s) => c.subtypes.contains(s),
             Pred::ControlledBy(pl) => ev(pl).players().contains(&c.controller),
+            // 301.5a; for an object that left the battlefield, what was attached to it then
+            // (608.2h).
+            Pred::AttachedTo(o) => ev(o).objects().into_iter().any(|a| {
+                let gone = self.state.object(a).is_none_or(|x| x.zone != Zone::Battlefield);
+                if gone {
+                    self.state.lki(a).is_some_and(|l| l.attachments.contains(&id))
+                } else {
+                    self.state.object(id).is_some_and(|x| x.attached == Some(a))
+                }
+            }),
             Pred::OwnedBy(pl) => self.state.object(id).is_some_and(|o| ev(pl).players().contains(&o.owner)),
             Pred::Tapped => self.state.object(id).is_some_and(|o| o.tapped),
+            // 111.1; a token that left the battlefield is still an object (in its new zone) until
+            // 704.5d makes it cease to exist, which is when leave triggers have been matched.
+            Pred::Token => self.state.object(id).is_some_and(|o| o.token),
             Pred::Untapped => self.state.object(id).is_some_and(|o| !o.tapped),
             Pred::Other => id != ctx.this,
             Pred::Is(x) => ev(x).objects().contains(&id),
@@ -984,11 +1031,24 @@ impl Game {
                 Capture::Moved,
             ),
             // 701.3
+            // 701.3d
+            Verb::Unattach(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| self.state.object(o).is_some_and(|ob| ob.attached.is_some()))
+                    .map(|object| Event::Unattach { object })
+                    .collect(),
+                Capture::Moved,
+            ),
             Verb::Attach { what, to } => {
                 let w = ev(self, what).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
                 let t = ev(self, to).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
+                // 701.3b: an attachment that wouldn't be legal doesn't happen.
                 let e = match (w, t) {
-                    (Some(object), Some(to)) if object != to => vec![Event::Attach { object, to }],
+                    (Some(object), Some(to)) if object != to && self.attachment_legal(object, to) => {
+                        vec![Event::Attach { object, to }]
+                    }
                     _ => Vec::new(),
                 };
                 (Cause::Effect, e, Capture::Moved)

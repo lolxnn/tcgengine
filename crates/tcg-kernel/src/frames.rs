@@ -579,6 +579,15 @@ impl Game {
                 }
             }
         }
+        // 704.5n: an Equipment attached illegally, or to nothing that's still there, becomes
+        // unattached (it stays on the battlefield).
+        for &id in self.state.battlefield() {
+            let Some(to) = self.state.object(id).and_then(|o| o.attached) else { continue };
+            let equipment = self.chars(id).is_some_and(|c| c.subtypes.iter().any(|s| s == "equipment"));
+            if equipment && !self.attachment_legal(id, to) {
+                out.push((Cause::Sba, Event::Unattach { object: id }));
+            }
+        }
         // 704.5i: a planeswalker with loyalty 0.
         for &id in self.state.battlefield() {
             if self.chars(id).is_some_and(|c| c.is(CardType::Planeswalker)) && self.counters_on(id, "loyalty") == 0 {
@@ -1156,6 +1165,13 @@ impl Game {
                     power: c.power,
                     toughness: c.toughness,
                     mana_value: c.mana_value,
+                    attachments: self
+                        .state
+                        .battlefield()
+                        .iter()
+                        .copied()
+                        .filter(|&a| self.state.object(a).is_some_and(|x| x.attached == Some(id)))
+                        .collect(),
                 };
                 self.state.remember_lki(id, lki);
             }

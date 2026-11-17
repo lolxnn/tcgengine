@@ -1,0 +1,12 @@
+(card "Darksteel Sentinel"
+  (oracle-id "b91c8946-591b-4c0d-a37e-36803df40db7")
+  (cost {6})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 3)
+  ; Flash
+  ; Vigilance
+  ; Indestructible
+  (keyword flash)
+  (keyword vigilance)
+  (keyword indestructible))

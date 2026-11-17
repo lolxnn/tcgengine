@@ -9,6 +9,6 @@
   (keyword flying)
   (triggered (attacks x (is this))
     (target t any-target)
-    (choose-number n :by you :max (count (permanents (controlled-by you))))
+    (choose-number n :by you :max (mana-potential you))
     (as paid (pay (cost {R} (mana-x n)) :by you :optional))
     (if paid (damage this n t))))

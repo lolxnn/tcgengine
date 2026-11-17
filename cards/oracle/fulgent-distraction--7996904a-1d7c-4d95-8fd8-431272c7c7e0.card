@@ -1,0 +1,9 @@
+(card "Fulgent Distraction"
+  (oracle-id "7996904a-1d7c-4d95-8fd8-431272c7c7e0")
+  (cost {2}{W})
+  (types instant)
+  ; Choose two target creatures. Tap those creatures, then unattach all Equipment from them.
+  (spell
+    (target ts creature-permanent :up-to 2 :min 2)
+    (tap ts)
+    (unattach (permanents (and (subtype equipment) (attached-to ts))))))

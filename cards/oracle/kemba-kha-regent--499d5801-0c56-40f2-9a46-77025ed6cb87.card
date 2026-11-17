@@ -1,0 +1,11 @@
+(card "Kemba, Kha Regent"
+  (oracle-id "499d5801-0c56-40f2-9a46-77025ed6cb87")
+  (cost {1}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat cleric)
+  (pt 2 4)
+  ; At the beginning of your upkeep, create a 2/2 white Cat creature token for each Equipment attached to Kemba.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens (count (permanents (and (subtype equipment) (attached-to this))))
+      (token "Cat" (types creature) (subtypes cat) (colors white) (pt 2 2)))))

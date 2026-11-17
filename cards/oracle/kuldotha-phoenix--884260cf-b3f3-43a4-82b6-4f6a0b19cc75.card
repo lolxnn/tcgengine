@@ -1,0 +1,12 @@
+(card "Kuldotha Phoenix"
+  (oracle-id "884260cf-b3f3-43a4-82b6-4f6a0b19cc75")
+  (cost {2}{R}{R}{R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 4 4)
+  ; Flying, haste
+  ; Metalcraft — {4}: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control three or more artifacts.
+  (keyword flying)
+  (keyword haste)
+  (activated (cost {4}) :zone graveyard :if (and (your-turn) (during upkeep) (>= (count (permanents (and artifact (controlled-by you)))) 3))
+    (move this :to battlefield)))

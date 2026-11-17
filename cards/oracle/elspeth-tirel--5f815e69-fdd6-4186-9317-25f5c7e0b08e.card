@@ -1,0 +1,14 @@
+(card "Elspeth Tirel"
+  (oracle-id "5f815e69-fdd6-4186-9317-25f5c7e0b08e")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes elspeth)
+  ; +2: You gain 1 life for each creature you control.
+  ; −2: Create three 1/1 white Soldier creature tokens.
+  ; −5: Destroy all other permanents except for lands and tokens.
+  (loyalty 4)
+  (loyalty-ability +2 (gain-life you (count (permanents (and creature (controlled-by you))))))
+  (loyalty-ability -2
+    (create-tokens 3 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+  (loyalty-ability -5 (destroy (permanents (and other (not land) (not token))))))

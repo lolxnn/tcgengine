@@ -1,0 +1,7 @@
+(card "Mox Opal"
+  (oracle-id "de2440de-e948-4811-903c-0bbe376ff64d")
+  (cost {0})
+  (supertypes legendary)
+  (types artifact)
+  ; Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+  (activated (cost (tap)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3) (add-mana you (one-of W U B R G))))

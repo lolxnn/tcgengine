@@ -166,12 +166,13 @@
     {
       "rule": "107.3",
       "status": "partial",
-      "reasoning": "X is announced while casting (601.2b, ChooseX) and kept on the stack object; (x) reads it. X in other places later.",
+      "reasoning": "X for spells is announced (601.2b). \"You may pay {X}\" chooses X up to (mana-potential P), an upper bound on payable mana (pool plus one activation of each mana ability); an unpayable X is simply not paid. X in activation costs (602.2b) is gated.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "cdb89f84cf961cda"
     },
@@ -210,6 +211,18 @@
         "k4"
       ],
       "text_hash": "6f1ecd9c03cee520"
+    },
+    {
+      "rule": "115.3",
+      "status": "implemented",
+      "reasoning": "A target slot may name earlier slots with :other-than (\"another target\"); their choices aren't offered.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "7d51638723973f33"
     },
     {
       "rule": "115.4",
@@ -1181,6 +1194,18 @@
       "text_hash": "0172b7da330c188d"
     },
     {
+      "rule": "602.5b",
+      "status": "implemented",
+      "reasoning": "Activated abilities take :if COND (\"Activate only if …\"); checked when offering activations, mana abilities included (Mox Opal).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "4728f3419de50311"
+    },
+    {
       "rule": "603.2",
       "status": "implemented",
       "reasoning": "After each batch, applied events are matched against listeners from projected abilities; each instance is an AbilityTriggered event.",
@@ -1942,6 +1967,30 @@
       "text_hash": "d7b50d4efe81ca32"
     },
     {
+      "rule": "701.3b",
+      "status": "implemented",
+      "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "abd07f4ca0673131"
+    },
+    {
+      "rule": "701.3d",
+      "status": "implemented",
+      "reasoning": "The unattach verb: an Unattach event; the permanent stays on the battlefield attached to nothing.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "0a45d4c05102a3ea"
+    },
+    {
       "rule": "701.6a",
       "status": "implemented",
       "reasoning": "Countered spells go to their owner's graveyard.",
@@ -2136,6 +2185,18 @@
       "text_hash": "3298f40c3da1ab24"
     },
     {
+      "rule": "702.8a",
+      "status": "implemented",
+      "reasoning": "Flash is an intrinsic keyword read by the casting timing check.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "97b4cc876f07b4f7"
+    },
+    {
       "rule": "702.9b",
       "status": "implemented",
       "reasoning": "Flying: a prelude keyword; a block restriction read by the blocker declaration.",
@@ -2230,6 +2291,18 @@
         "k4"
       ],
       "text_hash": "87c7af15f840b786"
+    },
+    {
+      "rule": "702.18a",
+      "status": "implemented",
+      "reasoning": "Shroud is a prelude keyword: (cant-be-targeted-by any).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "347aaec0651b5d5b"
     },
     {
       "rule": "702.19b",
@@ -2472,6 +2545,19 @@
         "k4"
       ],
       "text_hash": "0c786517fb5b05fd"
+    },
+    {
+      "rule": "704.5n",
+      "status": "implemented",
+      "reasoning": "An Equipment attached illegally (to a noncreature, to a permanent with protection from it, or to something no longer on the battlefield) becomes unattached; attach itself checks legality (701.3b). Objects leaving the battlefield remember what was attached to them (LKI).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "2e1b3d7a3c514f14"
     },
     {
       "rule": "704.5q",

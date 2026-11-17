@@ -53,7 +53,11 @@ pub enum Pred {
     Supertype(Supertype),
     Subtype(alloc::string::String),
     ControlledBy(Box<Expr>),
+    /// 301.5a, 303.4: attached to the object (an Aura, Equipment or Fortification).
+    AttachedTo(Box<Expr>),
     OwnedBy(Box<Expr>),
+    /// 111.1: a token (`(not token)`: nontoken).
+    Token,
     Tapped,
     Untapped,
     /// Not `this`.
@@ -157,6 +161,12 @@ pub enum Expr {
     ActivePlayer,
     /// It is `you`'s turn ("during your turn").
     YourTurn,
+    /// The current step is STEP (500.1).
+    During(StepName),
+    /// At least as much mana as the player could have now: the pool plus one activation of each
+    /// mana ability they can activate (106.4, 605). A bound for "you may pay {X}" (107.3):
+    /// an X they can't pay is simply not paid.
+    ManaPotential(Box<Expr>),
     /// Turn history: whether any of these players was dealt damage this turn (bloodthirst, 702.54a).
     DealtDamageThisTurn(Box<Expr>),
     /// The value `this` remembers from an as-enters choice (614.12a).
@@ -295,6 +305,8 @@ pub enum Verb {
         /// 615.12: "the damage can't be prevented".
         unpreventable: bool,
     },
+    /// 701.3d: unattach: they stay on the battlefield, attached to nothing.
+    Unattach(Expr),
     /// 701.3: attach this (an Equipment) to an object.
     Attach {
         what: Expr,
@@ -475,6 +487,8 @@ pub struct Target {
     pub divide: Option<Expr>,
     pub evenly: bool,
     pub shares: Option<Bind>,
+    /// "another target" (115.3): what these earlier slots chose can't be chosen here.
+    pub other_than: Vec<Bind>,
 }
 
 impl Ability {
@@ -534,6 +548,8 @@ pub struct ActivationOpts {
     pub once_each_turn: bool,
     /// The zone the ability functions from (113.6); `None`: the battlefield.
     pub zone: Option<ZoneName>,
+    /// 602.5b: "Activate only if COND" (checked when activating; `this` is the source).
+    pub cond: Option<Expr>,
 }
 
 /// ir-v2 §5: K2 kinds.

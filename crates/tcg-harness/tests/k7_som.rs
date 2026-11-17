@@ -147,3 +147,88 @@ fn proliferate_adds_a_poison_counter() {
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(poison(&d, P1), 2);
 }
+
+/// "Another target": the second slot can't choose what the first chose; both are dealt damage
+/// at once.
+/// CR: 115.3, 601.2c
+#[test]
+fn another_target_excludes_the_first() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Mountain"; 2], hand: vec!["Arc Trail"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    let bear = d.find(P1, "Runeclaw Bear", true);
+    let card = d.find(P0, "Arc Trail", false);
+    d.answer(Response::Cast(card));
+    let DecisionKind::ChooseTarget { among, .. } = d.pending() else { panic!("{:?}", d.pending()) };
+    assert!(among.contains(&TargetChoice::Object(bear)));
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    let DecisionKind::ChooseTarget { among, .. } = d.pending() else { panic!("{:?}", d.pending()) };
+    assert!(!among.contains(&TargetChoice::Object(bear)), "another target: not the Bear again");
+    assert!(among.contains(&TargetChoice::Player(P1)));
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.battlefield.iter().all(|o| o.id != bear), "2 damage kills the Bear");
+    assert_eq!(v.players[1].life, 19);
+}
+
+/// "You may pay {X}{R}": X can be anything the player can pay. With two Palladium Myr ({C}{C}
+/// each) and a Mountain that's 5 mana from 4 permanents; X = 4 is paid and dealt.
+/// CR: 107.3, 605.1a
+#[test]
+fn pay_x_is_bounded_by_the_mana_available() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Flameblast Dragon", "Palladium Myr", "Palladium Myr", "Mountain"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let dragon = d.find(P0, "Flameblast Dragon", true);
+    d.pass_until(attackers_of(P0));
+    d.answer(Response::Attack { attacker: dragon, defender: P1 });
+    done(&mut d);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    // X is chosen as the trigger resolves.
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseNumber { .. })));
+    let DecisionKind::ChooseNumber { max, .. } = d.pending() else { panic!("{:?}", d.pending()) };
+    assert!(max >= 5, "the bound covers all the mana available (was the permanent count, 4): {max}");
+    d.answer(Response::Number(4));
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(true));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 16, "X = 4 damage");
+}
+
+/// An Equipment whose creature dies becomes unattached and stays on the battlefield.
+/// CR: 704.5n, 701.3b, 301.5c
+#[test]
+fn equipment_unattaches_when_its_creature_leaves() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Darksteel Axe", "Runeclaw Bear"], vec!["Mountain"; 3]].concat(),
+            hand: vec!["Shock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let axe = d.find(P0, "Darksteel Axe", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.activate(axe);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let attached = |d: &Driver| {
+        d.game.view(Audience::Omniscient).battlefield.iter().find(|o| o.id == axe).and_then(|o| o.attached)
+    };
+    assert_eq!(attached(&d), Some(bear));
+    d.cast(P0, "Shock", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(d.game.view(Audience::Omniscient).battlefield.iter().any(|o| o.id == axe), "the Axe stays");
+    assert_eq!(attached(&d), None, "unattached once the Bear is gone");
+}

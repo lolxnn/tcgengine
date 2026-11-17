@@ -130,7 +130,7 @@ impl CardDb {
 }
 
 /// Keywords kernel procedures read (v0.5 §5.9, D1) that K3 implements.
-pub(crate) const INTRINSIC: [&str; 9] = [
+pub(crate) const INTRINSIC: [&str; 10] = [
     "first-strike",
     "double-strike",
     "lifelink",
@@ -141,6 +141,8 @@ pub(crate) const INTRINSIC: [&str; 9] = [
     // 702.80, 702.90: read by the damage results (120.3b, 120.3d).
     "wither",
     "infect",
+    // 702.8: read by the casting timing check (601.3).
+    "flash",
 ];
 
 /// K3: lands, creatures, artifacts, enchantments, instants and sorceries; spell, activated and

@@ -253,8 +253,18 @@ struct Cx<'p> {
 }
 
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
-const INTRINSIC: [&str; 9] =
-    ["first-strike", "double-strike", "trample", "deathtouch", "lifelink", "haste", "infect", "wither", "vigilance"];
+const INTRINSIC: [&str; 10] = [
+    "first-strike",
+    "double-strike",
+    "trample",
+    "deathtouch",
+    "lifelink",
+    "haste",
+    "infect",
+    "wither",
+    "vigilance",
+    "flash",
+];
 
 impl Cx<'_> {
     fn bind(&mut self, name: &str, ty: Ty, kind: BindKind) -> Bind {
@@ -476,6 +486,14 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
                         opts.zone = Some(zone(
                             rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,
                         )?);
+                        i += 1;
+                    }
+                    // 602.5b: "Activate only if COND".
+                    ":if" => {
+                        let v = rest.get(i + 1).ok_or_else(|| Error { message: ":if COND".into(), span: f.span() })?;
+                        let (e, t) = expr(v, &mut cx)?;
+                        expect(v, t, &[Ty::Bool], "a condition")?;
+                        opts.cond = Some(e);
                         i += 1;
                     }
                     _ => break,
@@ -859,21 +877,7 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             let mut p = EventPattern::new(EventKind::StepBegan);
             let st =
                 pos.first().ok_or_else(|| Error { message: "(step-begins STEP [:of P])".into(), span: x.span() })?;
-            p.step = Some(match atom(st, "step")? {
-                "untap" => StepName::Untap,
-                "upkeep" => StepName::Upkeep,
-                "draw" => StepName::Draw,
-                "precombat-main" => StepName::PrecombatMain,
-                "beginning-of-combat" => StepName::BeginningOfCombat,
-                "declare-attackers" => StepName::DeclareAttackers,
-                "declare-blockers" => StepName::DeclareBlockers,
-                "combat-damage" => StepName::CombatDamage,
-                "end-of-combat" => StepName::EndOfCombat,
-                "postcombat-main" => StepName::PostcombatMain,
-                "end" => StepName::End,
-                "cleanup" => StepName::Cleanup,
-                s => return err(st, format!("unknown step {s}")),
-            });
+            p.step = Some(step_named(st)?);
             if let Some(of) = named.get("of").copied().flatten() {
                 let (e, t) = expr(of, cx)?;
                 expect(of, t, &[Ty::Player, Ty::Players], "players")?;
@@ -1188,13 +1192,25 @@ fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
                         (None, None) => (None, false),
                         _ => return err(f, ":divide and :divide-evenly are exclusive"),
                     };
+                // "another target" (115.3): excludes what an earlier target slot chose.
+                let other_than = match named.get("other-than").copied().flatten() {
+                    Some(o) => {
+                        let n = atom(o, "an earlier target's name")?;
+                        let earlier = header.targets.iter().map(|t| t.bind).collect::<Vec<_>>();
+                        match cx.lookup(n) {
+                            Some((b, _)) if earlier.contains(&b) => vec![b],
+                            _ => return err(o, ":other-than names an earlier target of this ability"),
+                        }
+                    }
+                    None => Vec::new(),
+                };
                 let bind = cx.bind(name, if max == 1 && min == 1 { one } else { many }, BindKind::Live);
                 let shares = divide.as_ref().map(|_| {
                     let s = cx.bind(&format!("{name}%shares"), Ty::Int, BindKind::Result);
                     cx.shares.push((bind, s));
                     s
                 });
-                header.targets.push(Target { bind, from, min, max, divide, evenly, shares });
+                header.targets.push(Target { bind, from, min, max, divide, evenly, shares, other_than });
             }
             // "Spend only [color] mana on X".
             Some("x-color") => {
@@ -1684,6 +1700,7 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             to: typed(2, &[Ty::Object, Ty::Player, Ty::Target], cx)?,
             unpreventable: named.contains_key("unpreventable"),
         },
+        "unattach" => Verb::Unattach(objs(0, cx)?),
         "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
         "exile-linked" => Verb::ExileLinked(objs(0, cx)?),
         "gain-life" => Verb::GainLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
@@ -1708,6 +1725,20 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
                         });
                     }
                     ManaSpec::OneOf(colors)
+                }
+                // 106.1b: {C} is colorless mana; produced, it's the generic part of the spec.
+                Some(_) | None if m.atom().is_some_and(|a| a.contains("{C}")) => {
+                    let text = m.atom().unwrap_or("");
+                    let c = text.matches("{C}").count() as u32;
+                    let rest = text.replace("{C}", "");
+                    let mut cost = if rest.is_empty() {
+                        tcg_ir::ManaCost::default()
+                    } else {
+                        tcg_ir::ManaCost::parse(&rest)
+                            .ok_or_else(|| Error { message: format!("unsupported mana {text}"), span: m.span() })?
+                    };
+                    cost.generic += c;
+                    ManaSpec::Exactly(cost)
                 }
                 _ => ManaSpec::Exactly(mana(m)?),
             };
@@ -1841,6 +1872,12 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         "active-player" => (Expr::ActivePlayer, Ty::Player),
         "your-turn" => (Expr::YourTurn, Ty::Bool),
+        "mana-potential" => (Expr::ManaPotential(b(one(cx, &[Ty::Player])?)), Ty::Int),
+        // (during STEP): the current step is STEP.
+        "during" => {
+            let st = l.get(1).ok_or_else(|| Error { message: "(during STEP)".into(), span: x.span() })?;
+            (Expr::During(step_named(st)?), Ty::Bool)
+        }
         "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
@@ -1961,6 +1998,7 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         return Ok(match a {
             "any" => Pred::Any,
             "tapped" => Pred::Tapped,
+            "token" => Pred::Token,
             "untapped" => Pred::Untapped,
             "drawn-this-turn" => Pred::DrawnThisTurn,
             "other" => Pred::Other,
@@ -1988,6 +2026,12 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
                 .ok_or_else(|| Error { message: "unknown supertype".into(), span: x.span() })?,
         ),
         "subtype" => Pred::Subtype(atom(arg(1)?, "subtype")?.to_lowercase()),
+        // 301.5a: attached to OBJ (any of a set).
+        "attached-to" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
+            Pred::AttachedTo(b(e))
+        }
         "controlled-by" | "owned-by" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Player, Ty::Players], "players")?;
@@ -2050,5 +2094,24 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             if head == "color-is" { Pred::ColorIs(b(e)) } else { Pred::Named(b(e)) }
         }
         other => return err(x, format!("unknown predicate `{other}`")),
+    })
+}
+
+/// A step's name (500.1).
+fn step_named(st: &Sx) -> Result<StepName, Error> {
+    Ok(match atom(st, "step")? {
+        "untap" => StepName::Untap,
+        "upkeep" => StepName::Upkeep,
+        "draw" => StepName::Draw,
+        "precombat-main" => StepName::PrecombatMain,
+        "beginning-of-combat" => StepName::BeginningOfCombat,
+        "declare-attackers" => StepName::DeclareAttackers,
+        "declare-blockers" => StepName::DeclareBlockers,
+        "combat-damage" => StepName::CombatDamage,
+        "end-of-combat" => StepName::EndOfCombat,
+        "postcombat-main" => StepName::PostcombatMain,
+        "end" => StepName::End,
+        "cleanup" => StepName::Cleanup,
+        s => return err(st, format!("unknown step {s}")),
     })
 }

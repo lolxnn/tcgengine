@@ -1,0 +1,10 @@
+(card "Vedalken Certarch"
+  (oracle-id "337533fb-2783-493c-856f-c41a83cca443")
+  (cost {U})
+  (types creature)
+  (subtypes vedalken wizard)
+  (pt 1 1)
+  ; Metalcraft — {T}: Tap target artifact, creature, or land. Activate only if you control three or more artifacts.
+  (activated (cost (tap)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (target t (permanents (or artifact creature land)))
+    (tap t)))

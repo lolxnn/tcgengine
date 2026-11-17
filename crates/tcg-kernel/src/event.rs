@@ -349,6 +349,10 @@ pub enum Event {
         object: ObjectId,
         to: ObjectId,
     },
+    /// 701.3d: no longer attached to anything; it stays on the battlefield.
+    Unattach {
+        object: ObjectId,
+    },
     /// 705: a coin flip; `won` is filled in when applied (random).
     CoinFlip {
         player: PlayerId,

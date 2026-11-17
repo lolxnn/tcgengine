@@ -1,0 +1,9 @@
+(card "Turn to Slag"
+  (oracle-id "4339f621-8502-4433-a37a-654591ca1b43")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Turn to Slag deals 5 damage to target creature. Destroy all Equipment attached to that creature.
+  (spell
+    (target t creature-permanent)
+    (damage this 5 t)
+    (destroy (permanents (and (subtype equipment) (attached-to t))))))

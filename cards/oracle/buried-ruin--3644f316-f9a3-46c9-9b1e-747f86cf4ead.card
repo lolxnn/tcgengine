@@ -3,7 +3,7 @@
   (types land)
   ; {T}: Add {C}.
   ; {2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.
-  (activated (cost (tap)) (add-mana you {1}))
+  (activated (cost (tap)) (add-mana you {C}))
   (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
     (target t (cards-in you graveyard artifact))
     (move t :to hand)))

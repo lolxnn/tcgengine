@@ -1,0 +1,11 @@
+(card "Indomitable Archangel"
+  (oracle-id "0f9269eb-6a6c-4b32-8b3d-73724c12ca6b")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying
+  ; Metalcraft — Artifacts you control have shroud as long as you control three or more artifacts.
+  (keyword flying)
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect (permanents (and artifact (controlled-by you))) (add-ability (keyword shroud)))))

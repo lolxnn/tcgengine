@@ -5,4 +5,4 @@
   (subtypes myr)
   (pt 2 2)
   ; {T}: Add {C}{C}.
-  (activated (cost (tap)) (add-mana you {2})))
+  (activated (cost (tap)) (add-mana you {C}{C})))

@@ -71,6 +71,20 @@
 (defkeyword islandwalk ()
   (static (affect this (landwalk island))))
 
+; 702.14c: landwalk for the other basic land types.
+(defkeyword swampwalk ()
+  (static (affect this (landwalk swamp))))
+(defkeyword plainswalk ()
+  (static (affect this (landwalk plains))))
+(defkeyword mountainwalk ()
+  (static (affect this (landwalk mountain))))
+(defkeyword forestwalk ()
+  (static (affect this (landwalk forest))))
+
+; 702.18a: can't be the target of spells or abilities.
+(defkeyword shroud ()
+  (static (affect this (cant-be-targeted-by any))))
+
 ; 702.13b: can't be blocked except by artifact creatures and/or creatures that share a color.
 (defkeyword intimidate ()
   (static (affect this (block-restriction (or artifact (shares-color-with this))))))

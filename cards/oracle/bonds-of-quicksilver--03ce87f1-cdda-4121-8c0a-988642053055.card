@@ -1,0 +1,11 @@
+(card "Bonds of Quicksilver"
+  (oracle-id "03ce87f1-cdda-4121-8c0a-988642053055")
+  (cost {3}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  ; Enchant creature
+  ; Enchanted creature doesn't untap during its controller's untap step.
+  (keyword flash)
+  (enchant creature)
+  (static (forbid (untaps u (is (enchanted)) :untap-step))))

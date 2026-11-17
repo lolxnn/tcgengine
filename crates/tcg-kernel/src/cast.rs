@@ -176,7 +176,8 @@ impl Game {
                 {
                     return false;
                 }
-                if !(c.is(CardType::Instant) || sorcery_ok) {
+                // 702.8a: flash lets a spell be cast any time an instant could be.
+                if !(c.is(CardType::Instant) || c.has("flash") || sorcery_ok) {
                     return false;
                 }
                 // 101.2: "can't cast" rules on the player (split second).
@@ -283,6 +284,12 @@ impl Game {
                 if opts.your_turn && p != st.active() {
                     continue;
                 }
+                // 602.5b
+                if let Some(cond) = &opts.cond
+                    && !self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], cond).truthy()
+                {
+                    continue;
+                }
                 if opts.sorcery
                     && !(p == st.active()
                         && st.step().is_some_and(crate::state::Step::is_main)
@@ -300,6 +307,49 @@ impl Game {
             }
         }
         out
+    }
+
+    /// An upper bound on the mana `p` could have now: the pool plus one activation of each mana
+    /// ability they can activate, counting what its `add-mana` statements add (106.4, 605).
+    pub(crate) fn mana_potential(&self, p: PlayerId) -> u32 {
+        fn added(g: &Game, ctx: crate::interp::Ctx, stmts: &[Stmt]) -> u32 {
+            stmts
+                .iter()
+                .map(|s| match s {
+                    Stmt::Verb(Verb::AddMana { mana, times, .. }) => {
+                        let each = match mana {
+                            tcg_ir::ManaSpec::Exactly(m) => m.generic + m.colored.iter().sum::<u32>(),
+                            _ => 1,
+                        };
+                        let n = times.as_ref().map_or(1, |t| g.eval(ctx, &[], t).int().max(0) as u32);
+                        each * n
+                    }
+                    Stmt::As { stmt, .. } => added(g, ctx, core::slice::from_ref(stmt)),
+                    Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => added(g, ctx, body),
+                    Stmt::If { then, otherwise, .. } => added(g, ctx, then).max(added(g, ctx, otherwise)),
+                    _ => 0,
+                })
+                .sum()
+        }
+        let pool: u32 = self.state.player(p).pool.iter().sum();
+        let abilities: u32 = self
+            .mana_abilities(p)
+            .into_iter()
+            .map(|(o, a)| match a {
+                ManaAbility::Intrinsic(_) => 1,
+                ManaAbility::Printed(i) => {
+                    let card = self.state.object(o).map(|x| x.card);
+                    card.and_then(|c| match self.db.def(c).abilities.get(i as usize).map(Ability::unhidden) {
+                        Some(Ability::Activated { program, .. }) => {
+                            Some(added(self, crate::interp::Ctx { this: o, you: p, it: None }, &program.body))
+                        }
+                        _ => None,
+                    })
+                    .unwrap_or(1)
+                }
+            })
+            .sum();
+        pool + abilities
     }
 
     /// 605: mana abilities `p` can activate now (sources untapped; creatures not summoning sick,
@@ -332,10 +382,14 @@ impl Game {
                 continue;
             }
             for (card, i) in self.card_abilities(o) {
-                if let Ability::Activated { cost, program, .. } = &self.db.def(card).abilities[i as usize]
+                if let Ability::Activated { cost, program, opts } = &self.db.def(card).abilities[i as usize]
                     && is_mana_ability(program)
                     && cost.mana.is_none()
                     && cost.parts == [CostPart::Tap]
+                    // 602.5b (Mox Opal)
+                    && opts.cond.as_ref().is_none_or(|c| {
+                        self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], c).truthy()
+                    })
                 {
                     out.push((o, ManaAbility::Printed(i)));
                 }
@@ -615,6 +669,7 @@ impl Game {
                         divide: None,
                         evenly: false,
                         shares: None,
+                        other_than: Vec::new(),
                     }]
                 })
                 .unwrap_or_default(),
@@ -740,6 +795,20 @@ impl Game {
                     let ctx = Ctx { this, you: c.player, it: None };
                     let mut among = target_candidates(self, ctx, &[], &t.from);
                     among.retain(|x| !c.picked.contains(x));
+                    // "another target" (115.3): not what the named earlier slots chose.
+                    if !t.other_than.is_empty() {
+                        let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                        for b in &t.other_than {
+                            // A single target is bound as the object or player; several as a list.
+                            let taken: Vec<TargetChoice> = match env.get(b.0 as usize) {
+                                Some(Value::Targets(v)) => v.clone(),
+                                Some(Value::Object(o)) => alloc::vec![TargetChoice::Object(*o)],
+                                Some(Value::Player(p)) => alloc::vec![TargetChoice::Player(*p)],
+                                _ => Vec::new(),
+                            };
+                            among.retain(|x| !taken.contains(x));
+                        }
+                    }
                     let (player, slot) = (c.player, c.slot);
                     if t.max == 1 && t.min == 1 {
                         if among.is_empty() {

@@ -1,0 +1,10 @@
+(card "Goblin Gaveleer"
+  (oracle-id "739621e6-e138-4ef9-87e8-c730b5a7f495")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Trample
+  ; This creature gets +2/+0 for each Equipment attached to it.
+  (keyword trample)
+  (static (affect this (modify-pt (* 2 (count (permanents (and (subtype equipment) (attached-to this))))) 0))))

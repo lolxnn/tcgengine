@@ -5,4 +5,4 @@
   ; When this land enters, you gain 1 life for each Locus on the battlefield.
   (triggered (enters x (is this)) (gain-life you (count (permanents (subtype locus)))))
   ; {T}: Add {C}.
-  (activated (cost (tap)) (add-mana you {1})))
+  (activated (cost (tap)) (add-mana you {C})))
