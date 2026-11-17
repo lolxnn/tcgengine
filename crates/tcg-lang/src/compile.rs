@@ -102,7 +102,7 @@ impl Prelude {
             path.push(n);
             let (mut heads, mut atoms) = (HashSet::new(), HashSet::new());
             all[n].body.iter().for_each(|b| uses(b, &mut heads, &mut atoms));
-            for (other, _) in all.iter() {
+            for other in all.keys() {
                 let called = if verbs.contains(*other) { heads.contains(*other) } else { atoms.contains(*other) };
                 if called {
                     visit(other, all, verbs, path, done)?;
