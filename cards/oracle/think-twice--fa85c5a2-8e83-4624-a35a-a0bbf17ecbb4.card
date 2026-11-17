@@ -1,0 +1,8 @@
+(card "Think Twice"
+  (oracle-id "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4")
+  (cost {1}{U})
+  (types instant)
+  ; Draw a card.
+  (spell (draw you 1))
+  ; Flashback {2}{U}
+  (flashback (cost {2}{U})))

@@ -114,6 +114,8 @@ pub(crate) struct StackData {
     pub watch_failed: bool,
     /// 107.3, 601.2b: the value chosen for X.
     pub x: u32,
+    /// 702.34a: cast with flashback (exiled instead of going anywhere else).
+    pub flashback: bool,
 }
 
 /// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
@@ -137,6 +139,7 @@ pub(crate) struct RecordedEffect {
     pub duration: tcg_ir::Duration,
     pub rules: Vec<tcg_ir::Rule>,
     pub sets: Vec<Vec<ObjectId>>,
+    pub players: Vec<Vec<PlayerId>>,
     /// The program's bindings when the effect began (611.2d: values fixed then).
     pub env: Vec<crate::value::Value>,
 }
@@ -192,6 +195,8 @@ pub(crate) struct Core {
     /// Bottom first.
     stack: Vec<ObjectId>,
     stack_data: Vec<(ObjectId, StackData)>,
+    /// 702.26: phased-out permanents (zone battlefield, not in `battlefield`).
+    phased: Vec<ObjectId>,
     /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
     links: Vec<(ObjectId, ObjectId)>,
     /// Kept for the current turn (bindings never outlive a turn in K2).
@@ -253,6 +258,7 @@ impl State {
                 stack: Vec::new(),
                 stack_data: Vec::new(),
                 links: Vec::new(),
+                phased: Vec::new(),
                 lki: Vec::new(),
                 effects: Vec::new(),
                 next_effect: 0,
@@ -301,6 +307,9 @@ impl State {
     }
     pub fn stack(&self) -> &[ObjectId] {
         &self.core.stack
+    }
+    pub fn phased(&self) -> &[ObjectId] {
+        &self.core.phased
     }
     pub fn links(&self) -> &[(ObjectId, ObjectId)] {
         &self.core.links
@@ -719,7 +728,7 @@ impl State {
                 }
                 d.env[i] = value.clone();
             }
-            Event::CreateEffect { source, controller, duration, rules, sets, env, id } => {
+            Event::CreateEffect { source, controller, duration, rules, sets, players, env, id } => {
                 let ts = self.timestamp();
                 self.core.next_effect += 1;
                 let eid = self.core.next_effect;
@@ -731,6 +740,7 @@ impl State {
                     duration: duration.clone(),
                     rules: rules.clone(),
                     sets: sets.clone(),
+                    players: players.clone(),
                     env: env.clone(),
                 });
             }
@@ -746,8 +756,18 @@ impl State {
                 });
             }
             Event::Link { source, object } => self.core.links.push((*source, *object)),
+            // 702.26b: treated as though it doesn't exist; no zone change.
+            Event::PhaseOut { object } => {
+                self.core.battlefield.retain(|x| x != object);
+                self.core.phased.push(*object);
+            }
+            Event::PhaseIn { object } => {
+                self.core.phased.retain(|x| x != object);
+                self.core.battlefield.push(*object);
+            }
             Event::Attach { object, to } => self.object_mut(*object).attached = Some(*to),
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
+            Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Remember { object, value } => {
                 self.core.memory.retain(|(o, _)| o != object);
                 self.core.memory.push((*object, value.clone()));
@@ -993,6 +1013,7 @@ impl State {
                 id.canon(s);
             }
         }
+        c.phased.canon(s);
         s.len(c.links.len());
         for (a, b) in &c.links {
             a.canon(s);
@@ -1011,6 +1032,7 @@ impl State {
             }
             s.bool(d.watch_failed);
             s.u32(d.x);
+            s.bool(d.flashback);
             s.len(d.targets.len());
             for t in &d.targets {
                 match t {
@@ -1044,6 +1066,10 @@ impl State {
             e.ctx.this.canon(s);
             e.ctx.you.canon(s);
             alloc::format!("{:?}{:?}", e.duration, e.rules).canon(s);
+            s.len(e.players.len());
+            for ps in &e.players {
+                ps.canon(s);
+            }
             s.len(e.sets.len());
             for set in &e.sets {
                 set.canon(s);

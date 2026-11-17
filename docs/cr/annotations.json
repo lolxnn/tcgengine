@@ -357,6 +357,18 @@
       "text_hash": "1b818852baa229ca"
     },
     {
+      "rule": "119.10",
+      "status": "implemented",
+      "reasoning": "A player whose life total can't change: life gain and loss events are forbidden.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "4b31ecd98b66d1d1"
+    },
+    {
       "rule": "120.3",
       "status": "needed",
       "reasoning": "Results of damage are separate events in the same batch, each replaceable and triggerable (Q15). Lifelink still gains when life can't change (Teferi's Protection ruling).",
@@ -648,6 +660,18 @@
         "k4"
       ],
       "text_hash": "373177ca2ded6a65"
+    },
+    {
+      "rule": "502.1",
+      "status": "implemented",
+      "reasoning": "The active player's phased-out permanents phase in at the start of the untap step, then untap.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "c62917aa9880e753"
     },
     {
       "rule": "502.3",
@@ -1791,6 +1815,18 @@
       "text_hash": "c7ac84163dc3f65b"
     },
     {
+      "rule": "702.16j",
+      "status": "partial",
+      "reasoning": "A player with protection from everything can't be targeted; damage to them is prevented (702.16e). Object protection later.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "87c7af15f840b786"
+    },
+    {
       "rule": "702.19b",
       "status": "implemented",
       "reasoning": "Trample: lethal damage to each blocker first (min of the division), the rest may go to the player.",
@@ -1814,6 +1850,30 @@
         "k4"
       ],
       "text_hash": "37102dd6b0c06e0c"
+    },
+    {
+      "rule": "702.26b",
+      "status": "partial",
+      "reasoning": "Phased-out permanents leave the battlefield list (treated as nonexistent) without a zone change; indirect phasing of attachments later.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "dd47292ccdeae8f0"
+    },
+    {
+      "rule": "702.34a",
+      "status": "implemented",
+      "reasoning": "Flashback: castable from the graveyard while the card's projected abilities include it (Yixlid Jailer stops it); the flashback cost replaces the mana cost, increases apply (Thalia); leaving the stack it's exiled instead.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "db9c929fe2f884a5"
     },
     {
       "rule": "702.61a",

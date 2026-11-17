@@ -204,6 +204,8 @@ pub enum Verb {
         objs: Expr,
         kind: alloc::string::String,
     },
+    /// 702.26a: phase out (phased-out permanents are treated as though they don't exist).
+    PhaseOut(Expr),
     /// 610.3: exile until `this` leaves the battlefield (a link; nothing happens if it already
     /// has).
     ExileUntil(Expr),
@@ -398,6 +400,9 @@ pub enum Ability {
         opts: StaticOpts,
         rules: Vec<Rule>,
     },
+    /// 702.34a: Flashback [cost]: it may be cast from its owner's graveyard by paying this cost
+    /// instead of its mana cost; then it's exiled instead of going anywhere else.
+    Flashback(Cost),
     /// An ability the card doesn't have; only an effect of its own can grant it (`GrantOwn`, e.g.
     /// a copy exception, 707.9b).
     Hidden(Box<Ability>),
@@ -463,6 +468,10 @@ pub enum Mod {
     },
     /// Players (402.2)
     NoMaxHandSize,
+    /// Players: life total can't change (life gain and loss are forbidden, 119.10).
+    LifeCantChange,
+    /// Players (702.16j): protection from everything: can't be targeted; damage is prevented.
+    ProtectionFromEverything,
 }
 
 /// The event kinds a pattern can name (v0.5 §5.3.1). K4: the replaceable kinds so far.
@@ -640,6 +649,8 @@ pub enum Duration {
     NextTime {
         this_turn: bool,
     },
+    /// "Until your next turn": ends as the controller's next turn begins.
+    UntilYourNextTurn,
     /// 611.2b "for as long as": one-way; watched from when the ability is put on the stack (S4);
     /// never resumes once it fails.
     While(Expr),

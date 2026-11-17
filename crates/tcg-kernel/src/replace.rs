@@ -101,7 +101,7 @@ impl Game {
             if self.state.outcome().is_some() {
                 return Next::Pop;
             }
-            let Some(pend) = f.queue.first() else {
+            if f.queue.is_empty() {
                 let done = core::mem::take(&mut f.done);
                 if !done.is_empty() {
                     self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
@@ -117,7 +117,23 @@ impl Game {
                     return Next::Then(propose(Cause::Procedure, follow));
                 }
                 return Next::Pop;
-            };
+            }
+            // 702.34a: a spell cast with flashback is exiled instead of going anywhere else.
+            if let Event::Move { object, to, .. } = &mut f.queue[0].event
+                && *to != Zone::Exile
+                && self.state.object(*object).is_some_and(|o| o.zone == Zone::Stack)
+                && self.state.stack_data(*object).is_some_and(|d| d.flashback)
+            {
+                *to = Zone::Exile;
+            }
+            // 702.16e: damage to a player with protection from everything is prevented.
+            if let Event::Damage { to: DamageTarget::Player(p), .. } = f.queue[0].event
+                && self.protected(p)
+            {
+                f.queue.remove(0);
+                continue;
+            }
+            let pend = &f.queue[0];
             if self.forbidden(&pend.event, pend.cause) {
                 f.queue.remove(0);
                 continue;
@@ -287,10 +303,26 @@ impl Game {
         }
     }
 
+    /// 702.16j: a player with protection from everything.
+    pub(crate) fn protected(&self, p: PlayerId) -> bool {
+        self.legal_mods(crate::chars::Subject::Player(p))
+            .iter()
+            .any(|(m, _)| *m == tcg_ir::Mod::ProtectionFromEverything)
+    }
+
     /// 101.2: a `Forbid` rule matches the event. A concession can't be forbidden (104.3a).
     fn forbidden(&self, e: &Event, cause: Cause) -> bool {
         if matches!(e, Event::LoseGame { reason: LossReason::Concession, .. }) {
             return false;
+        }
+        // 119.10: a player whose life total can't change doesn't gain or lose life.
+        if let Event::LifeGain { player, .. } | Event::LifeLoss { player, .. } = e
+            && self
+                .legal_mods(crate::chars::Subject::Player(*player))
+                .iter()
+                .any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
+        {
+            return true;
         }
         self.event_rules().iter().any(|r| match &r.rule {
             Rule::Forbid(p) => self.pattern_env(p, r, e, cause).is_some(),

@@ -1,0 +1,10 @@
+(card "Teferi's Protection"
+  (oracle-id "0d4ecdb1-ec90-497f-a7a4-1c68092b8757")
+  (cost {2}{W})
+  (types instant)
+  ; Until your next turn, your life total can't change and you gain protection from everything.
+  ; All permanents you control phase out. Exile Teferi's Protection.
+  (spell
+    (effect :until-your-next-turn (affect you (life-cant-change) (protection-from-everything)))
+    (phase-out (permanents (controlled-by you)))
+    (move this :to exile)))

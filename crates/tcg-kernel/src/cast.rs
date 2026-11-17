@@ -42,6 +42,8 @@ pub(crate) struct CastFrame {
     /// A triggered ability being put on the stack (603.3): its pending index and the bindings
     /// its pattern made.
     trigger: Option<(u32, Vec<Value>)>,
+    /// 702.34a: cast from the graveyard with flashback (marked once on the stack).
+    flashback: bool,
 }
 
 impl CastFrame {
@@ -134,10 +136,13 @@ impl Game {
         let sorcery_ok =
             p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
         let player_rules = self.legal_mods(Subject::Player(p));
+        // 702.34a: and cards in the graveyard with flashback.
+        let from_graveyard = st.player(p).graveyard.iter().copied().filter(|&o| self.flashback_cost(o).is_some());
         st.player(p)
             .hand
             .iter()
             .copied()
+            .chain(from_graveyard)
             .filter(|&o| {
                 let Some(c) = self.chars(o) else { return false };
                 if c.is(CardType::Land) || self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err())
@@ -164,14 +169,44 @@ impl Game {
                 };
                 let mut cost = extra.unwrap_or_default();
                 cost.mana = Some(self.total_mana_cost(o));
+                if let Some(fb) = self.flashback_cost(o) {
+                    // 601.2f: the alternative cost plus increases.
+                    let mut m = fb.mana.unwrap_or_default();
+                    m.generic += self.cost_increase(o);
+                    cost.mana = Some(m);
+                    cost.parts.extend(fb.parts);
+                }
                 header_ok && self.afford(p, ctx, &cost, None) != Afford::Unpayable
             })
             .collect()
     }
 
+    /// 702.34a: the flashback cost of a card in its owner's graveyard, if its projected
+    /// abilities include flashback (Yixlid Jailer removes it).
+    pub(crate) fn flashback_cost(&self, o: ObjectId) -> Option<Cost> {
+        if self.state.object(o)?.zone != Zone::Graveyard {
+            return None;
+        }
+        self.card_abilities(o).into_iter().find_map(|(card, i)| match &self.db.def(card).abilities[i as usize] {
+            Ability::Flashback(c) => Some(c.clone()),
+            _ => None,
+        })
+    }
+
     /// 601.2f: mana cost plus cost increases.
     pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {
         let mut m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
+        // 601.2f, 702.34a: an alternative cost replaces the mana cost.
+        if self.state.stack_data(card).is_some_and(|d| d.flashback) {
+            m = self
+                .card_abilities(card)
+                .into_iter()
+                .find_map(|(c, i)| match &self.db.def(c).abilities[i as usize] {
+                    Ability::Flashback(cost) => cost.mana,
+                    _ => None,
+                })
+                .unwrap_or_default();
+        }
         m.generic += self.cost_increase(card);
         // 107.3: each X is the announced value.
         m.generic += m.x * self.state.stack_data(card).map_or(0, |d| d.x);
@@ -393,6 +428,7 @@ impl Game {
             card: self.state.object(card).expect("card").card,
             ability: self.spell_program(card).map_or(u16::MAX, |(i, _)| i),
         };
+        let flashback = self.state.object(card).is_some_and(|o| o.zone == Zone::Graveyard);
         Frame::Cast(Box::new(CastFrame {
             player,
             from: card,
@@ -402,6 +438,7 @@ impl Game {
             stage: 0,
             slot: 0,
             trigger: None,
+            flashback,
         }))
     }
 
@@ -417,6 +454,7 @@ impl Game {
             stage: 0,
             slot: 0,
             trigger: None,
+            flashback: false,
         }))
     }
 
@@ -439,6 +477,7 @@ impl Game {
             stage: 10,
             slot: 0,
             trigger: Some((index, env)),
+            flashback: false,
         }))
     }
 
@@ -533,6 +572,11 @@ impl Game {
                     Event::AbilityOnStack { object: Some(n), .. } => Some(n),
                     _ => None,
                 });
+                if c.flashback {
+                    c.flashback = false;
+                    let object = c.object.expect("on the stack");
+                    return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Flashback { object }]));
+                }
                 c.stage = if c.trigger.is_some() { 11 } else { 2 };
                 // 601.2b: announce the value of X.
                 if c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0) {

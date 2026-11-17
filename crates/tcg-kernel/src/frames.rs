@@ -369,14 +369,24 @@ impl Game {
                 match step {
                     // 502.3: untap all permanents the active player controls.
                     Step::Untap => {
-                        let untaps: Vec<Event> = self
+                        // 502.1: the active player's phased-out permanents phase in, then 502.3 untap.
+                        let phasing: Vec<ObjectId> = self
                             .state
-                            .battlefield()
+                            .phased()
                             .iter()
                             .copied()
-                            .filter(|&o| self.state.object(o).is_some_and(|x| x.tapped && x.controller == active))
-                            .map(|object| Event::Untap { object })
+                            .filter(|&o| self.state.object(o).is_some_and(|x| x.controller == active))
                             .collect();
+                        let mut untaps: Vec<Event> = phasing.iter().map(|&object| Event::PhaseIn { object }).collect();
+                        untaps.extend(
+                            self.state
+                                .battlefield()
+                                .iter()
+                                .chain(&phasing)
+                                .copied()
+                                .filter(|&o| self.state.object(o).is_some_and(|x| x.tapped && x.controller == active))
+                                .map(|object| Event::Untap { object }),
+                        );
                         let after = Frame::Step { step, stage: 3 }; // 117.3a: no priority
                         if untaps.is_empty() {
                             Next::Keep(after)
@@ -1059,6 +1069,19 @@ impl Game {
                 && to != from
             {
                 out.push((Cause::Procedure, Event::ControlChanged { object: id, from, to }, None));
+            }
+        }
+        // "Until your next turn": ends as that turn begins.
+        let began: Vec<PlayerId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::TurnBegan { player, .. } => Some(player),
+                _ => None,
+            })
+            .collect();
+        for e in self.state.effects().to_vec() {
+            if e.duration == tcg_ir::Duration::UntilYourNextTurn && began.contains(&e.ctx.you) {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
             }
         }
         // One-way durations (611.2b, S4): end the first time the condition fails.

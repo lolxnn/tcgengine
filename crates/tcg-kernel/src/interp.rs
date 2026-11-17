@@ -170,7 +170,11 @@ pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
     match g.db.def(key.card).abilities[key.ability as usize].unhidden() {
         Ability::Spell(p) => p,
         Ability::Activated { program, .. } | Ability::Triggered { program, .. } => program,
-        Ability::Static { .. } | Ability::Keyword(_) | Ability::Enchant(_) | Ability::Hidden(_) => {
+        Ability::Static { .. }
+        | Ability::Keyword(_)
+        | Ability::Enchant(_)
+        | Ability::Hidden(_)
+        | Ability::Flashback(_) => {
             unreachable!("not a program")
         }
     }
@@ -565,12 +569,20 @@ impl Game {
                         _ => Vec::new(),
                     })
                     .collect();
+                let players: Vec<Vec<PlayerId>> = rules
+                    .iter()
+                    .map(|r| match r {
+                        tcg_ir::Rule::Affect { set, .. } => self.eval(ctx, &env, set).players(),
+                        _ => Vec::new(),
+                    })
+                    .collect();
                 let e = Event::CreateEffect {
                     source: ctx.this,
                     controller: ctx.you,
                     duration: duration.clone(),
                     rules: rules.clone(),
                     sets,
+                    players,
                     env: env.clone(),
                     id: None,
                 };
@@ -839,6 +851,15 @@ impl Game {
                     .collect();
                 (Cause::Effect, e, Capture::Moved)
             }
+            Verb::PhaseOut(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield))
+                    .map(|object| Event::PhaseOut { object })
+                    .collect(),
+                Capture::Moved,
+            ),
             Verb::ExileUntil(x) => {
                 let here = self.state.object(ctx.this).is_some_and(|o| o.zone == Zone::Battlefield);
                 let objs = if here { live(self, x) } else { Vec::new() };
@@ -1012,5 +1033,10 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
     }
     // 115.5: a spell or ability on the stack is an illegal target for itself.
     out.retain(|t| *t != TargetChoice::Object(ctx.this));
+    // 702.16j: a player with protection from everything can't be targeted.
+    out.retain(|t| match t {
+        TargetChoice::Player(p) => !g.protected(*p),
+        _ => true,
+    });
     out
 }

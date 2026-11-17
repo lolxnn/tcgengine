@@ -363,8 +363,15 @@ impl Game {
         let mut out = Vec::new();
         for e in self.state.effects() {
             for (ri, r) in e.rules.iter().enumerate() {
-                let set: Vec<Subject> =
-                    e.sets.get(ri).cloned().unwrap_or_default().into_iter().map(Subject::Object).collect();
+                let set: Vec<Subject> = e
+                    .sets
+                    .get(ri)
+                    .cloned()
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(Subject::Object)
+                    .chain(e.players.get(ri).cloned().unwrap_or_default().into_iter().map(Subject::Player))
+                    .collect();
                 let mods = match r {
                     Rule::Affect { mods, .. } => mods.clone(),
                     _ => Vec::new(),

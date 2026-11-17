@@ -229,6 +229,8 @@ pub enum Event {
         duration: tcg_ir::Duration,
         rules: Vec<tcg_ir::Rule>,
         sets: Vec<Vec<ObjectId>>,
+        /// The players each rule affects (fixed too).
+        players: Vec<Vec<PlayerId>>,
         /// The creating program's bindings (611.2d).
         env: Vec<Value>,
         id: Option<u32>,
@@ -250,6 +252,10 @@ pub enum Event {
     Remember {
         object: ObjectId,
         value: Value,
+    },
+    /// 702.34a: the spell is being cast with flashback.
+    Flashback {
+        object: ObjectId,
     },
     /// 601.2b: the value of X of a spell being cast.
     ChooseX {
@@ -276,6 +282,13 @@ pub enum Event {
     Attach {
         object: ObjectId,
         to: ObjectId,
+    },
+    /// 702.26a: a permanent phases out / in (no zone change).
+    PhaseOut {
+        object: ObjectId,
+    },
+    PhaseIn {
+        object: ObjectId,
     },
     /// 610.3: `object` (in exile) returns when `source` leaves the battlefield (kernel-only).
     Link {

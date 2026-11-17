@@ -333,7 +333,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     let mut n = 0u16;
     for f in &items[2..] {
         match f.head() {
-            Some("spell" | "activated" | "static" | "keyword" | "triggered" | "enchant") => n += 1,
+            Some("spell" | "activated" | "static" | "keyword" | "triggered" | "enchant" | "flashback") => n += 1,
             Some("hidden") => {
                 let name = f.list().and_then(|l| l.get(1)).and_then(Sx::atom).unwrap_or("");
                 hidden.insert(name.to_string(), n);
@@ -384,6 +384,21 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
             "activated" | "static" | "keyword" | "triggered" | "enchant" => {
                 card.abilities.push(ability_with(f, prelude, &hidden)?.expect("an ability form"));
+            }
+            // 702.34a: (flashback (cost …))
+            "flashback" => {
+                let mut cx = Cx {
+                    prelude,
+                    names: Vec::new(),
+                    kinds: Vec::new(),
+                    fresh: 0,
+                    depth: 0,
+                    it: None,
+                    hidden: HashMap::new(),
+                };
+                let c =
+                    rest.first().ok_or_else(|| Error { message: "(flashback (cost …))".into(), span: f.span() })?;
+                card.abilities.push(Ability::Flashback(cost(c, &mut cx)?));
             }
             // (hidden NAME ABILITY): only a `grant-own` effect of the card gives it (707.9b).
             "hidden" => {
@@ -970,6 +985,8 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
         "cant-activate" => Mod::CantActivate { non_mana: l.get(1).and_then(Sx::atom) == Some(":non-mana") },
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        "life-cant-change" => Mod::LifeCantChange,
+        "protection-from-everything" => Mod::ProtectionFromEverything,
         other => return err(x, format!("unknown modification `{other}`")),
     })
 }
@@ -1209,6 +1226,7 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
             let duration = match (d.atom(), d.head()) {
                 (Some(":end-of-turn"), _) => Duration::EndOfTurn,
                 (Some(":forever"), _) => Duration::Forever,
+                (Some(":until-your-next-turn"), _) => Duration::UntilYourNextTurn,
                 (_, Some(":next-time")) => Duration::NextTime {
                     this_turn: list(d, "(:next-time)")?[1..].iter().any(|a| a.atom() == Some(":this-turn")),
                 },
@@ -1310,6 +1328,7 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
         "remove-damage" => Verb::RemoveDamage(objs(0, cx)?),
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
         "exile-until" => Verb::ExileUntil(objs(0, cx)?),
+        "phase-out" => Verb::PhaseOut(objs(0, cx)?),
         // (create-tokens N (token "Name" FIELD…) [:under P])
         "create-tokens" => {
             let def =
