@@ -1,0 +1,10 @@
+(card "Phantasmal Dragon"
+  (oracle-id "7f32c581-4d4a-4873-8e4b-b95e13790481")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes dragon illusion)
+  (pt 5 5)
+  ; Flying
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (keyword flying)
+  (triggered (becomes-target t (is this)) (sacrifice this)))

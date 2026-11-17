@@ -1,0 +1,12 @@
+(card "Stingerfling Spider"
+  (oracle-id "056770e2-8ab7-424d-a2d8-7be6d6cc73f1")
+  (cost {4}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 2 5)
+  ; Reach
+  ; When this creature enters, you may destroy target creature with flying.
+  (keyword reach)
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (has flying))))
+    (may :by you (destroy t))))

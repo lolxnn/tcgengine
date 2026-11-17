@@ -1,0 +1,6 @@
+(card "Titanic Growth"
+  (oracle-id "61e09dd9-7870-48c2-9177-d6abc3162692")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature gets +4/+4 until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 4 4)))))

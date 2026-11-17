@@ -1,0 +1,9 @@
+(card "Lifelink"
+  (oracle-id "4fe8316a-9cff-43e9-a1d5-993a0c9daf3a")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)
+  (enchant creature)
+  (static (affect (enchanted) (add-ability (keyword lifelink)))))

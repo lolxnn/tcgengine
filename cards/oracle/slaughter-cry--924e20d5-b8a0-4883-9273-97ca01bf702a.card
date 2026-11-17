@@ -1,0 +1,8 @@
+(card "Slaughter Cry"
+  (oracle-id "924e20d5-b8a0-4883-9273-97ca01bf702a")
+  (cost {2}{R})
+  (types instant)
+  ; Target creature gets +3/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 0) (add-ability (keyword first-strike))))))

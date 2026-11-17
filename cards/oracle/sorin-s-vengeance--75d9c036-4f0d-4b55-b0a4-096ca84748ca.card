@@ -1,0 +1,6 @@
+(card "Sorin's Vengeance"
+  (oracle-id "75d9c036-4f0d-4b55-b0a4-096ca84748ca")
+  (cost {4}{B}{B}{B})
+  (types sorcery)
+  ; Sorin's Vengeance deals 10 damage to target player or planeswalker and you gain 10 life.
+  (spell (target p (players)) (damage this 10 p) (gain-life you 10)))

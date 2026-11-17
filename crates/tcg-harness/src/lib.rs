@@ -368,3 +368,49 @@ pub fn scenario(p0: Spec, p1: Spec) -> Driver {
     });
     d
 }
+
+// ---------------------------------------------------------------------------------------------
+// Set status (v0.5 §9.5 K6)
+
+/// One card of a set and where it stands.
+pub struct SetCard {
+    pub number: String,
+    pub oracle_id: String,
+    pub name: String,
+    /// `Ok`: playable; `Err`: why not (the gate's reason, or the named vocabulary gap).
+    pub status: Result<(), String>,
+}
+
+/// The cards of `cards/sets/<set>.tsv` with their status: playable in the pool, or rejected with
+/// the gate's reason or the gap named in `cards/sets/<set>-gaps.tsv` (or "not converted").
+pub fn set_status(root: &Path, set: &str) -> Vec<SetCard> {
+    let db = db();
+    let gaps: Vec<(String, String)> = std::fs::read_to_string(root.join(format!("cards/sets/{set}-gaps.tsv")))
+        .unwrap_or_default()
+        .lines()
+        .filter(|l| !l.starts_with('#') && !l.is_empty())
+        .filter_map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            (f.len() >= 3).then(|| (f[0].to_string(), f[2].to_string()))
+        })
+        .collect();
+    let list = std::fs::read_to_string(root.join(format!("cards/sets/{set}.tsv"))).expect("set list");
+    list.lines()
+        .filter(|l| !l.starts_with('#') && !l.is_empty())
+        .map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            let (number, oracle_id, name) = (f[0].to_string(), f[1].to_string(), f[2].to_string());
+            let id = (0..db.len())
+                .map(CardId)
+                .find(|&c| db.get(c).is_some_and(|d| d.oracle_id.as_deref() == Some(&oracle_id)));
+            let gap = gaps.iter().find(|g| g.0 == oracle_id).map(|g| g.1.clone());
+            let status = match (id.and_then(|c| db.support(c)), gap) {
+                (Some(Ok(())), _) => Ok(()),
+                (Some(Err(why)), _) => Err(format!("gated: {why}")),
+                (None, Some(g)) => Err(format!("gap: {g}")),
+                (None, None) => Err("not converted".into()),
+            };
+            SetCard { number, oracle_id, name, status }
+        })
+        .collect()
+}

@@ -1,0 +1,10 @@
+(card "Archon of Justice"
+  (oracle-id "d551931d-4ebe-4acc-9e87-6c628897071a")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes archon)
+  (pt 4 4)
+  ; Flying
+  ; When this creature dies, exile target permanent.
+  (keyword flying)
+  (triggered (dies x (is this)) (target t (permanents)) (exile t)))

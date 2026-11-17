@@ -1,0 +1,12 @@
+(card "Goblin Chieftain"
+  (oracle-id "368b4052-174e-4458-a6e6-eaf8093aa0fe")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  ; Other Goblin creatures you control get +1/+1 and have haste.
+  (keyword haste)
+  (static
+    (affect (permanents (and creature (subtype goblin) (controlled-by you) other))
+      (modify-pt 1 1) (add-ability (keyword haste)))))

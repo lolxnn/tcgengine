@@ -1,0 +1,7 @@
+(card "Circle of Flame"
+  (oracle-id "c31801e6-2444-4158-8e19-2afe751d7cff")
+  (cost {1}{R})
+  (types enchantment)
+  ; Whenever a creature without flying attacks you or a planeswalker you control, this enchantment deals 1 damage to that creature.
+  (triggered (attacks x (and creature (not (has flying)) (controlled-by (opponents))))
+    (damage this 1 x)))

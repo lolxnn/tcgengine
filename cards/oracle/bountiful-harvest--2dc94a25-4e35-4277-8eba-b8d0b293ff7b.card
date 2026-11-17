@@ -1,0 +1,6 @@
+(card "Bountiful Harvest"
+  (oracle-id "2dc94a25-4e35-4277-8eba-b8d0b293ff7b")
+  (cost {4}{G})
+  (types sorcery)
+  ; You gain 1 life for each land you control.
+  (spell (gain-life you (count (permanents (and land (controlled-by you)))))))

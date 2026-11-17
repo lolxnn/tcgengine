@@ -1,0 +1,8 @@
+(card "Garruk's Companion"
+  (oracle-id "32fc8fa7-7e0a-4d4e-85cf-2f98b3fc6ecf")
+  (cost {G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 2)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample))

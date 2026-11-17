@@ -1,0 +1,8 @@
+(card "Jace's Erasure"
+  (oracle-id "bb7c069b-8d3f-4ba2-874b-8ec575fd6dd4")
+  (cost {1}{U})
+  (types enchantment)
+  ; Whenever you draw a card, you may have target player mill a card.
+  (triggered (draws you)
+    (target p (players))
+    (may :by you (move (top-of-library p 1) :to graveyard :cause mill))))

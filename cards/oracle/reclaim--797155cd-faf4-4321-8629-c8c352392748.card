@@ -1,0 +1,6 @@
+(card "Reclaim"
+  (oracle-id "797155cd-faf4-4321-8629-c8c352392748")
+  (cost {G})
+  (types instant)
+  ; Put target card from your graveyard on top of your library.
+  (spell (target t (cards-in you graveyard)) (move t :to library)))

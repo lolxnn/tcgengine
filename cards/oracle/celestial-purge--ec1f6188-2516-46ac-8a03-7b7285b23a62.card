@@ -1,0 +1,6 @@
+(card "Celestial Purge"
+  (oracle-id "ec1f6188-2516-46ac-8a03-7b7285b23a62")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target black or red permanent.
+  (spell (target t (permanents (or (color black) (color red)))) (exile t)))

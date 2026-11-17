@@ -1,0 +1,9 @@
+(card "Brink of Disaster"
+  (oracle-id "ae150b53-7c4e-48ce-abcf-cfe1e68bb4d5")
+  (cost {2}{B}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature or land
+  ; When enchanted permanent becomes tapped, destroy it.
+  (enchant (or creature land))
+  (triggered (becomes-tapped x (is (enchanted))) (destroy x)))

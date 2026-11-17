@@ -1,0 +1,6 @@
+(card "Day of Judgment"
+  (oracle-id "d057289d-5e28-43d5-8ff3-4a1bc723477d")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Destroy all creatures.
+  (spell (destroy (permanents creature))))

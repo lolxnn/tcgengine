@@ -1,0 +1,10 @@
+(card "Goblin Grenade"
+  (oracle-id "20aecb7b-7e37-4efe-ac27-f9f9042203f4")
+  (cost {R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a Goblin.
+  ; Goblin Grenade deals 5 damage to any target.
+  (spell
+    (additional-cost (cost (sacrifice g (permanents (and (subtype goblin) (controlled-by you))))))
+    (target t any-target)
+    (damage this 5 t)))

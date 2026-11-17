@@ -1,0 +1,8 @@
+(card "Quicksilver Amulet"
+  (oracle-id "e1096a98-a631-43f5-97d8-325001d608b3")
+  (cost {4})
+  (types artifact)
+  ; {4}, {T}: You may put a creature card from your hand onto the battlefield.
+  (activated (cost {4} (tap))
+    (choose c (cards-in you hand creature) :by you :up-to 1)
+    (move c :to battlefield)))

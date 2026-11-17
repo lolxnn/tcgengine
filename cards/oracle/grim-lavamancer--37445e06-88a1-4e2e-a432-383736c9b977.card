@@ -1,0 +1,10 @@
+(card "Grim Lavamancer"
+  (oracle-id "37445e06-88a1-4e2e-a432-383736c9b977")
+  (cost {R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {R}, {T}, Exile two cards from your graveyard: This creature deals 2 damage to any target.
+  (activated (cost {R} (tap) (exile-from c (cards-in you graveyard) :count 2))
+    (target t any-target)
+    (damage this 2 t)))

@@ -1,0 +1,10 @@
+(card "Acidic Slime"
+  (oracle-id "21f45043-5419-4019-8b6c-e5294bd5f549")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes ooze)
+  (pt 2 2)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  ; When this creature enters, destroy target artifact, enchantment, or land.
+  (keyword deathtouch)
+  (triggered (enters x (is this)) (target t (permanents (or artifact enchantment land))) (destroy t)))

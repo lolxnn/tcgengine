@@ -1,0 +1,10 @@
+(card "Sunpetal Grove"
+  (oracle-id "402ec768-76fb-474e-ae74-babc90d833c4")
+  (types land)
+  ; This land enters tapped unless you control a Forest or a Plains.
+  ; {T}: Add {G} or {W}.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (or (subtype forest) (subtype plains))))))
+      (modify tapped)))
+  (activated (cost (tap)) (add-mana you (one-of G W))))

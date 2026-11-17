@@ -1,0 +1,6 @@
+(card "Wring Flesh"
+  (oracle-id "45bb536c-c173-4b6e-a5a8-354c74fd93a1")
+  (cost {B})
+  (types instant)
+  ; Target creature gets -3/-1 until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt -3 -1)))))

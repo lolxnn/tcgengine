@@ -1,0 +1,10 @@
+(card "Master Thief"
+  (oracle-id "a32b8502-7427-48a5-a880-14516ff2fe77")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 2)
+  ; When this creature enters, gain control of target artifact for as long as you control this creature.
+  (triggered (enters x (is this))
+    (target t (permanents artifact))
+    (effect (:while (holds this (controlled-by you))) (affect t (control you)))))

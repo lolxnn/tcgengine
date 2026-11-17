@@ -1,0 +1,6 @@
+(card "Taste of Blood"
+  (oracle-id "8e5026da-4859-4f30-824c-a49ac308e91a")
+  (cost {B})
+  (types sorcery)
+  ; Taste of Blood deals 1 damage to target player or planeswalker and you gain 1 life.
+  (spell (target p (players)) (damage this 1 p) (gain-life you 1)))

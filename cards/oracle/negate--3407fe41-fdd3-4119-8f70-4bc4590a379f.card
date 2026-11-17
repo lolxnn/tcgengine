@@ -1,0 +1,6 @@
+(card "Negate"
+  (oracle-id "3407fe41-fdd3-4119-8f70-4bc4590a379f")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target noncreature spell.
+  (spell (target t (spells (not creature))) (counter t)))

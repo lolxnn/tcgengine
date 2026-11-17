@@ -1,0 +1,10 @@
+(card "Crimson Mage"
+  (oracle-id "d7bf23c4-172a-42fd-b826-3b074a588610")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 1)
+  ; {R}: Target creature you control gains haste until end of turn. (It can attack and {T} this turn.)
+  (activated (cost {R})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))))

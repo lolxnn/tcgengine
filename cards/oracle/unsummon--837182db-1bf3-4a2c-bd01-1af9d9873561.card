@@ -1,0 +1,6 @@
+(card "Unsummon"
+  (oracle-id "837182db-1bf3-4a2c-bd01-1af9d9873561")
+  (cost {U})
+  (types instant)
+  ; Return target creature to its owner's hand.
+  (spell (target t creature-permanent) (move t :to hand)))

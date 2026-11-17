@@ -1,0 +1,8 @@
+(card "Azure Mage"
+  (oracle-id "bbf9fd47-10e1-4749-b06f-4fe72200afc7")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; {3}{U}: Draw a card.
+  (activated (cost {3}{U}) (draw you 1)))

@@ -1,0 +1,10 @@
+(card "Auramancer"
+  (oracle-id "bd5eb181-6a69-4dc2-93a0-fa000291bc3d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, you may return target enchantment card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard enchantment))
+    (may :by you (move t :to hand))))

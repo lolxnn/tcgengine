@@ -1,0 +1,13 @@
+(card "Cemetery Reaper"
+  (oracle-id "70fa209f-5e79-44de-81ce-1d8d0d8c1006")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 2)
+  ; Other Zombie creatures you control get +1/+1.
+  ; {2}{B}, {T}: Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token.
+  (static (affect (permanents (and creature (subtype zombie) (controlled-by you) other)) (modify-pt 1 1)))
+  (activated (cost {2}{B} (tap))
+    (target t (objects graveyard creature))
+    (exile t)
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

@@ -1,0 +1,11 @@
+(card "Goblin Bangchuckers"
+  (oracle-id "f2561cc9-3840-4bd7-ad8b-a85d35e47f71")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; {T}: Flip a coin. If you win the flip, this creature deals 2 damage to any target. If you lose the flip, this creature deals 2 damage to itself.
+  (activated (cost (tap))
+    (target t any-target)
+    (as won (flip-coin you))
+    (if won (damage this 2 t) :else (damage this 2 this))))

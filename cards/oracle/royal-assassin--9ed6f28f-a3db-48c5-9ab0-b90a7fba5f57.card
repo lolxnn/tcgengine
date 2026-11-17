@@ -1,0 +1,8 @@
+(card "Royal Assassin"
+  (oracle-id "9ed6f28f-a3db-48c5-9ab0-b90a7fba5f57")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 1 1)
+  ; {T}: Destroy target tapped creature.
+  (activated (cost (tap)) (target t (permanents (and creature tapped))) (destroy t)))

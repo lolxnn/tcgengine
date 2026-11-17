@@ -1,0 +1,12 @@
+(card "Chasm Drake"
+  (oracle-id "e0f44bb8-f07b-416c-b767-87b9fe6461aa")
+  (cost {4}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 3 3)
+  ; Flying
+  ; Whenever this creature attacks, target creature you control gains flying until end of turn.
+  (keyword flying)
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword flying))))))

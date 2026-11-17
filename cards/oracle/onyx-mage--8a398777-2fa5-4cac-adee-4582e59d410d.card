@@ -1,0 +1,10 @@
+(card "Onyx Mage"
+  (oracle-id "8a398777-2fa5-4cac-adee-4582e59d410d")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; {1}{B}: Target creature you control gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)
+  (activated (cost {1}{B})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword deathtouch))))))

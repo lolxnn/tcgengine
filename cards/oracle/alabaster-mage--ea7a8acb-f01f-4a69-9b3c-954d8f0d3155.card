@@ -1,0 +1,10 @@
+(card "Alabaster Mage"
+  (oracle-id "ea7a8acb-f01f-4a69-9b3c-954d8f0d3155")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; {1}{W}: Target creature you control gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)
+  (activated (cost {1}{W})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword lifelink))))))

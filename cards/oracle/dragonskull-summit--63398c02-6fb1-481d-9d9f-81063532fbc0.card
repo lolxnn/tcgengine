@@ -1,0 +1,10 @@
+(card "Dragonskull Summit"
+  (oracle-id "63398c02-6fb1-481d-9d9f-81063532fbc0")
+  (types land)
+  ; This land enters tapped unless you control a Swamp or a Mountain.
+  ; {T}: Add {B} or {R}.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (or (subtype swamp) (subtype mountain))))))
+      (modify tapped)))
+  (activated (cost (tap)) (add-mana you (one-of B R))))

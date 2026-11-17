@@ -1,0 +1,8 @@
+(card "Gideon's Avenger"
+  (oracle-id "5ca79852-d90d-47b0-8427-4da90779e205")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Whenever a creature an opponent controls becomes tapped, put a +1/+1 counter on this creature.
+  (triggered (becomes-tapped x (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1)))

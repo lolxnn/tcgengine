@@ -1,0 +1,11 @@
+(card "Ice Cage"
+  (oracle-id "e37416cc-f343-44cd-8676-4ce4d4068e85")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature can't attack or block, and its activated abilities can't be activated.
+  ; When enchanted creature becomes the target of a spell or ability, destroy this Aura.
+  (enchant creature)
+  (static (affect (enchanted) (cant-attack) (cant-block) (cant-activate)))
+  (triggered (becomes-target x (is (enchanted))) (destroy this)))

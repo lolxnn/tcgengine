@@ -1,0 +1,8 @@
+(card "Manic Vandal"
+  (oracle-id "9c12bdbf-80cd-4edb-bebb-b4efcf532272")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; When this creature enters, destroy target artifact.
+  (triggered (enters x (is this)) (target t (permanents artifact)) (destroy t)))

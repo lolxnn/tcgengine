@@ -1,0 +1,8 @@
+(card "Guardians' Pledge"
+  (oracle-id "32d78ffd-5bed-45e8-be6a-420149a263bb")
+  (cost {1}{W}{W})
+  (types instant)
+  ; White creatures you control get +2/+2 until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (color white) (controlled-by you))) (modify-pt 2 2)))))

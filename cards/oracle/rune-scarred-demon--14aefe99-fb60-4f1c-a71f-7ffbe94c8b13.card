@@ -1,0 +1,10 @@
+(card "Rune-Scarred Demon"
+  (oracle-id "14aefe99-fb60-4f1c-a71f-7ffbe94c8b13")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying
+  ; When this creature enters, search your library for a card, put it into your hand, then shuffle.
+  (keyword flying)
+  (triggered (enters x (is this)) (search c you library any 1) (move c :to hand) (shuffle you)))

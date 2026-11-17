@@ -1,0 +1,9 @@
+(card "Buried Ruin"
+  (oracle-id "3644f316-f9a3-46c9-9b1e-747f86cf4ead")
+  (types land)
+  ; {T}: Add {C}.
+  ; {2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.
+  (activated (cost (tap)) (add-mana you {1}))
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (target t (cards-in you graveyard artifact))
+    (move t :to hand)))

@@ -1,0 +1,9 @@
+(card "Volcanic Dragon"
+  (oracle-id "994db177-03f5-43dd-bf7b-2994e8d430d3")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste))

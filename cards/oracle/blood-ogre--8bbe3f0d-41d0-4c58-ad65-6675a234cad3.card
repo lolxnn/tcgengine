@@ -1,0 +1,10 @@
+(card "Blood Ogre"
+  (oracle-id "8bbe3f0d-41d0-4c58-ad65-6675a234cad3")
+  (cost {2}{R})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 2 2)
+  ; Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (static (replace (enters h (is this)) :if (dealt-damage-this-turn (opponents)) (modify (with-counters +1/+1 1))))
+  (keyword first-strike))

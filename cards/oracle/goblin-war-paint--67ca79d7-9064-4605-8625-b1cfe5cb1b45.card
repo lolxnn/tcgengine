@@ -1,0 +1,9 @@
+(card "Goblin War Paint"
+  (oracle-id "67ca79d7-9064-4605-8625-b1cfe5cb1b45")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature gets +2/+2 and has haste.
+  (enchant creature)
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword haste)))))

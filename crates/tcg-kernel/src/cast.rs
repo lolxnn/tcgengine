@@ -355,8 +355,9 @@ impl Game {
         for part in &cost.parts {
             match part {
                 CostPart::Tap => {
+                    // A source that left (e.g. sacrificed as another part of this cost) can't tap.
                     let ok = source.is_some_and(|s| {
-                        let o = self.state.object(s).expect("source");
+                        let Some(o) = self.state.object(s) else { return false };
                         let creature = self.chars(s).is_some_and(|c| c.is(CardType::Creature));
                         !(o.tapped
                             || creature

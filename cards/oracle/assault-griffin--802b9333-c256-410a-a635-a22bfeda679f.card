@@ -1,0 +1,8 @@
+(card "Assault Griffin"
+  (oracle-id "802b9333-c256-410a-a635-a22bfeda679f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 3 2)
+  ; Flying
+  (keyword flying))

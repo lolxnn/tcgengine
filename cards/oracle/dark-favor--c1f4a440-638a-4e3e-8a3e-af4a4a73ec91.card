@@ -1,0 +1,11 @@
+(card "Dark Favor"
+  (oracle-id "c1f4a440-638a-4e3e-8a3e-af4a4a73ec91")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; When this Aura enters, you lose 1 life.
+  ; Enchanted creature gets +3/+1.
+  (enchant creature)
+  (triggered (enters x (is this)) (lose-life you 1))
+  (static (affect (enchanted) (modify-pt 3 1))))

@@ -1,0 +1,8 @@
+(card "Phantasmal Bear"
+  (oracle-id "780da643-8d14-4f1a-a298-5b7454e9c4df")
+  (cost {U})
+  (types creature)
+  (subtypes bear illusion)
+  (pt 2 2)
+  ; When this creature becomes the target of a spell or ability, sacrifice it.
+  (triggered (becomes-target t (is this)) (sacrifice this)))

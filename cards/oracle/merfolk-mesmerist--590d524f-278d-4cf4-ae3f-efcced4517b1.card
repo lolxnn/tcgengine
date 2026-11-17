@@ -1,0 +1,8 @@
+(card "Merfolk Mesmerist"
+  (oracle-id "590d524f-278d-4cf4-ae3f-efcced4517b1")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 2)
+  ; {U}, {T}: Target player mills two cards.
+  (activated (cost {U} (tap)) (target p (players)) (move (top-of-library p 2) :to graveyard :cause mill)))

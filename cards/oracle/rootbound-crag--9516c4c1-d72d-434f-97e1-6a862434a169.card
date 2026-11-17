@@ -1,0 +1,10 @@
+(card "Rootbound Crag"
+  (oracle-id "9516c4c1-d72d-434f-97e1-6a862434a169")
+  (types land)
+  ; This land enters tapped unless you control a Mountain or a Forest.
+  ; {T}: Add {R} or {G}.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (or (subtype mountain) (subtype forest))))))
+      (modify tapped)))
+  (activated (cost (tap)) (add-mana you (one-of R G))))

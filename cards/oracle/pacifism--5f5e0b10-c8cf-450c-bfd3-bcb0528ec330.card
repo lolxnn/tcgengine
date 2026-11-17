@@ -1,0 +1,9 @@
+(card "Pacifism"
+  (oracle-id "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature can't attack or block.
+  (enchant creature)
+  (static (affect (enchanted) (cant-attack) (cant-block))))

@@ -1,0 +1,6 @@
+(card "Rampant Growth"
+  (oracle-id "8539f295-5d58-4436-a73a-b9277c4c7795")
+  (cost {1}{G})
+  (types sorcery)
+  ; Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (spell (search c you library (and land (supertype basic)) 1) (move c :to battlefield :tapped) (shuffle you)))

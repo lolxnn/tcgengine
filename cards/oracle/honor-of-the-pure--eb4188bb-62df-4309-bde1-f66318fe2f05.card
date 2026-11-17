@@ -1,0 +1,6 @@
+(card "Honor of the Pure"
+  (oracle-id "eb4188bb-62df-4309-bde1-f66318fe2f05")
+  (cost {1}{W})
+  (types enchantment)
+  ; White creatures you control get +1/+1.
+  (static (affect (permanents (and creature (color white) (controlled-by you))) (modify-pt 1 1))))
