@@ -17,6 +17,10 @@ pub enum Value {
     Players(Vec<PlayerId>),
     Object(ObjectId),
     Objects(Vec<ObjectId>),
+    /// A multi-target slot's targets (objects and/or players, 601.2c).
+    Targets(Vec<crate::protocol::TargetChoice>),
+    /// 601.2d: a division among targets.
+    Shares(Vec<(crate::protocol::TargetChoice, u32)>),
 }
 
 impl Value {
@@ -25,6 +29,13 @@ impl Value {
         match self {
             Value::Object(o) => alloc::vec![*o],
             Value::Objects(v) => v.clone(),
+            Value::Targets(v) => v
+                .iter()
+                .filter_map(|t| match t {
+                    crate::protocol::TargetChoice::Object(o) => Some(*o),
+                    _ => None,
+                })
+                .collect(),
             _ => Vec::new(),
         }
     }
@@ -32,6 +43,13 @@ impl Value {
         match self {
             Value::Player(p) => alloc::vec![*p],
             Value::Players(v) => v.clone(),
+            Value::Targets(v) => v
+                .iter()
+                .filter_map(|t| match t {
+                    crate::protocol::TargetChoice::Player(p) => Some(*p),
+                    _ => None,
+                })
+                .collect(),
             _ => Vec::new(),
         }
     }
@@ -75,6 +93,34 @@ impl Canon for Value {
                 s.u8(6);
                 v.canon(s);
             }
+            Value::Targets(v) => {
+                s.u8(7);
+                s.len(v.len());
+                for t in v {
+                    canon_target(t, s);
+                }
+            }
+            Value::Shares(v) => {
+                s.u8(8);
+                s.len(v.len());
+                for (t, n) in v {
+                    canon_target(t, s);
+                    s.u32(*n);
+                }
+            }
+        }
+    }
+}
+
+fn canon_target<S: Sink>(t: &crate::protocol::TargetChoice, s: &mut S) {
+    match t {
+        crate::protocol::TargetChoice::Object(o) => {
+            s.u8(0);
+            o.canon(s);
+        }
+        crate::protocol::TargetChoice::Player(p) => {
+            s.u8(1);
+            p.canon(s);
         }
     }
 }

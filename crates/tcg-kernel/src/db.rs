@@ -73,6 +73,20 @@ impl CardDb {
         Ok(CardDb { hash: h.finish(), cards, supported, keywords })
     }
 
+    /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
+    /// "choose a creature type").
+    pub(crate) fn creature_types(&self) -> Vec<String> {
+        let mut v: Vec<String> = self
+            .cards
+            .iter()
+            .filter(|c| c.has_type(CardType::Creature) || c.has_type(CardType::Kindred))
+            .flat_map(|c| c.subtypes.iter().cloned())
+            .collect();
+        v.sort();
+        v.dedup();
+        v
+    }
+
     /// The card a token definition was registered as.
     pub(crate) fn token_id(&self, def: &CardDef) -> Option<CardId> {
         let mut d = def.clone();
@@ -125,11 +139,19 @@ pub(crate) const INTRINSIC: [&str; 7] =
 fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), String> {
     use tcg_ir::{Ability, CostPart, Mod, Rule};
     for t in &c.types {
-        if matches!(t, CardType::Kindred | CardType::Planeswalker | CardType::Battle) {
+        if matches!(t, CardType::Kindred | CardType::Battle) {
             return Err(alloc::format!("card type {} (K5+)", t.name()));
         }
     }
-    if c.has_type(CardType::Creature) && (c.power.is_none() || c.toughness.is_none()) {
+    // 604.3: a characteristic-defining ability gives a */* creature its power and toughness.
+    let cda = c.abilities.iter().any(|a| match a {
+        tcg_ir::Ability::Static { rules, .. } => rules.iter().any(|r| match r {
+            tcg_ir::Rule::Affect { mods, .. } => mods.iter().any(|m| matches!(m, tcg_ir::Mod::CdaPt(..))),
+            _ => false,
+        }),
+        _ => false,
+    });
+    if c.has_type(CardType::Creature) && (c.power.is_none() || c.toughness.is_none()) && !cda {
         return Err("creature without printed power/toughness".into());
     }
     let spell_card = c.has_type(CardType::Instant) || c.has_type(CardType::Sorcery);

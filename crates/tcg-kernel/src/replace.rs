@@ -159,7 +159,18 @@ impl Game {
                 0 => {
                     let p = f.queue.remove(0);
                     // 120.3: damage's results join the batch and go through this step too.
-                    let results = self.damage_results(&p.event);
+                    let mut results = self.damage_results(&p.event);
+                    // 306.5b: a planeswalker enters with loyalty counters (a replaceable companion).
+                    if let Event::Move { object, to: Zone::Battlefield, .. } = p.event
+                        && let Some(loyalty) = self.state.object(object).and_then(|o| self.db.def(o.card).loyalty)
+                        && loyalty > 0
+                    {
+                        results.push(Event::PutCounters {
+                            object,
+                            kind: alloc::string::String::from("loyalty"),
+                            amount: loyalty as u32,
+                        });
+                    }
                     let cause = p.cause;
                     f.done.push(p);
                     for (i, r) in results.into_iter().enumerate() {
@@ -471,14 +482,14 @@ impl Game {
                 }
                 match to {
                     DamageTarget::Player(pl) => {
-                        if p.object_pred.is_some() {
+                        if p.players.is_none() && p.object_pred.is_some() {
                             return None;
                         }
                         set(&mut env, p.player, Value::Player(*pl));
                         player_ok(&env, *pl).then_some(env)
                     }
                     DamageTarget::Object(o) => {
-                        if p.players.is_some() {
+                        if p.object_pred.is_none() && p.players.is_some() {
                             return None;
                         }
                         set(&mut env, p.object, Value::Object(*o));
@@ -514,6 +525,16 @@ impl Game {
         // 120.3a
         if let DamageTarget::Player(p) = to {
             out.push(Event::LifeLoss { player: *p, amount: *amount });
+        }
+        // 120.3c: damage to a planeswalker removes that many loyalty counters.
+        if let DamageTarget::Object(o) = to
+            && self.chars(*o).is_some_and(|c| c.is(tcg_ir::CardType::Planeswalker))
+        {
+            out.push(Event::RemoveCounters {
+                object: *o,
+                kind: alloc::string::String::from("loyalty"),
+                amount: *amount,
+            });
         }
         // 120.3f: damage from a source with lifelink causes its controller to gain that much life.
         let lifelink = self.chars(*source).map(|c| (c.has("lifelink"), c.controller));

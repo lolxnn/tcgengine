@@ -1,0 +1,15 @@
+(card "Sutured Ghoul"
+  (oracle-id "8b4715b0-63d9-4ff8-a667-21a762518687")
+  (cost {4}{B}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  ; Trample
+  ; As this creature enters, exile any number of creature cards from your graveyard.
+  ; Sutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.
+  (keyword trample)
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose cs (cards-in you graveyard creature) :by you :up-to 99)
+        (exile-linked cs))))
+  (static (affect this (cda-pt (sum-over c (linked) (power c)) (sum-over c (linked) (toughness c))))))

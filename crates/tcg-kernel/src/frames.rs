@@ -52,11 +52,17 @@ pub(crate) enum Frame {
     },
     /// 704.3: state-based actions until none apply.
     Sba,
+    /// 704.5j: the controller keeps one of these legendary permanents.
+    Legend {
+        from: Vec<ObjectId>,
+    },
     /// v0.5 §5.3.2: one batch of simultaneous events through the replacement step.
     Propose(Box<ProposeFrame>),
     /// 508.1
     Attackers {
         declared: Vec<(ObjectId, PlayerId)>,
+        /// 508.1b: (attacker, planeswalker) among `declared`.
+        at: Vec<(ObjectId, ObjectId)>,
     },
     /// 509.1
     Blockers {
@@ -175,16 +181,31 @@ impl Game {
                     Next::Ask(Frame::Priority { player, passes, sba }, player, DecisionKind::Priority)
                 }
             }
+            // 704.5j: the legend rule needs the controller's choice.
+            Frame::Sba if self.legend_violation().is_some() => {
+                let (_, from) = self.legend_violation().expect("violation");
+                Next::Call(Frame::Sba, Frame::Legend { from })
+            }
+            Frame::Legend { from } => {
+                let controller = self.controller(from[0]);
+                let kind = DecisionKind::ChooseObject {
+                    reason: Reason::LegendRule,
+                    from: from.clone(),
+                    remaining: 1,
+                    can_stop: false,
+                };
+                Next::Ask(Frame::Legend { from }, controller, kind)
+            }
             Frame::Sba => match self.sba_events() {
                 events if events.is_empty() => Next::Pop,
                 events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events)))),
             },
-            Frame::Attackers { declared } => {
+            Frame::Attackers { declared, at } => {
                 if self.attack_candidates(&declared).is_empty() {
-                    self.finish_attackers(declared)
+                    self.finish_attackers(declared, at)
                 } else {
                     let active = self.state.active();
-                    Next::Ask(Frame::Attackers { declared }, active, DecisionKind::Declare(DeclareKind::Attackers))
+                    Next::Ask(Frame::Attackers { declared, at }, active, DecisionKind::Declare(DeclareKind::Attackers))
                 }
             }
             Frame::Blockers { declared } => {
@@ -363,6 +384,14 @@ impl Game {
             );
         }
         match plan.pop() {
+            // 500.11: a skipped combat phase.
+            Some(
+                Step::BeginningOfCombat
+                | Step::DeclareAttackers
+                | Step::DeclareBlockers
+                | Step::CombatDamage
+                | Step::EndOfCombat,
+            ) if self.state.skipping_combat() => Next::Keep(Frame::Turn { player, number, plan, began }),
             Some(step) => Next::Call(Frame::Turn { player, number, plan, began }, Frame::Step { step, stage: 0 }),
             None => Next::Pop,
         }
@@ -413,7 +442,9 @@ impl Game {
                     Step::Draw => {
                         Next::Call(after, propose(Cause::Procedure, vec![Event::Draw { player: active, card: None }]))
                     }
-                    Step::DeclareAttackers => Next::Call(after, Frame::Attackers { declared: Vec::new() }),
+                    Step::DeclareAttackers => {
+                        Next::Call(after, Frame::Attackers { declared: Vec::new(), at: Vec::new() })
+                    }
                     Step::DeclareBlockers => Next::Call(after, Frame::Blockers { declared: Vec::new() }),
                     Step::CombatDamage => {
                         let combat = self.state.combat().cloned().unwrap_or_default();
@@ -532,6 +563,12 @@ impl Game {
                 out.push((Cause::Sba, Event::CeaseToExist { object: id }));
             }
         }
+        // 704.5i: a planeswalker with loyalty 0.
+        for &id in self.state.battlefield() {
+            if self.chars(id).is_some_and(|c| c.is(CardType::Planeswalker)) && self.counters_on(id, "loyalty") == 0 {
+                out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));
+            }
+        }
         // 704.5m: an Aura attached to nothing, or to an illegal object.
         for &id in self.state.battlefield() {
             let Some(o) = self.state.object(id) else { continue };
@@ -588,13 +625,14 @@ impl Game {
             .collect()
     }
 
-    fn finish_attackers(&mut self, declared: Vec<(ObjectId, PlayerId)>) -> Next {
+    fn finish_attackers(&mut self, declared: Vec<(ObjectId, PlayerId)>, at: Vec<(ObjectId, ObjectId)>) -> Next {
         if declared.is_empty() {
             return Next::Pop;
         }
         let mut events = Vec::new();
         for &(attacker, defender) in &declared {
-            events.push(Event::AttackerDeclared { attacker, defender });
+            let planeswalker = at.iter().find(|x| x.0 == attacker).map(|x| x.1);
+            events.push(Event::AttackerDeclared { attacker, defender, planeswalker });
         }
         // 508.1f: attacking causes the creatures to become tapped (702.20b: not with vigilance).
         events.extend(
@@ -686,7 +724,11 @@ impl Game {
             }
             match (blockers.first(), left > 0) {
                 (Some(&last), true) => d.assigned.push((attacker, DamageTarget::Object(last), left)),
-                (None, true) if trample => d.assigned.push((attacker, DamageTarget::Player(defender), left)),
+                (None, true) if trample => {
+                    if let Some(t) = self.attack_target(attacker, defender) {
+                        d.assigned.push((attacker, t, left));
+                    }
+                }
                 _ => {}
             }
             return Next::Keep(Frame::Damage(d));
@@ -701,7 +743,9 @@ impl Game {
             }
             let combat = self.state.combat().expect("combat during combat damage");
             if !combat.blocked.contains(&attacker) {
-                d.assigned.push((attacker, DamageTarget::Player(defender), power as u32));
+                if let Some(t) = self.attack_target(attacker, defender) {
+                    d.assigned.push((attacker, t, power as u32));
+                }
                 continue;
             }
             // 510.1c: blockers still blocking it.
@@ -716,8 +760,10 @@ impl Game {
                 return Next::Keep(Frame::Damage(d));
             }
             // 702.19e: blocked, but no creatures block it: with trample, all to the player.
-            if self.chars(attacker).is_some_and(|c| c.has("trample")) {
-                d.assigned.push((attacker, DamageTarget::Player(defender), power as u32));
+            if self.chars(attacker).is_some_and(|c| c.has("trample"))
+                && let Some(t) = self.attack_target(attacker, defender)
+            {
+                d.assigned.push((attacker, t, power as u32));
             }
         }
         // Blockers deal their damage to the attacker they block.
@@ -796,6 +842,8 @@ impl Game {
                             })
                             .map(|e| Event::EndEffect { id: e.id }),
                     )
+                    // ... and "this turn" delayed triggers.
+                    .chain(self.state.delayed().iter().filter(|d| d.this_turn).map(|d| Event::EndDelayed { id: d.id }))
                     .collect();
                 let after = Frame::Cleanup { stage: 2 };
                 if events.is_empty() { Next::Keep(after) } else { Next::Call(after, propose(Cause::Procedure, events)) }
@@ -860,8 +908,8 @@ impl Game {
                 let cast = self.begin_cast(player, card);
                 Next::Call(Frame::Priority { player, passes: 0, sba: true }, cast)
             }
-            (Frame::Priority { player, .. }, Response::Activate { source, ability }) => {
-                let act = self.begin_activate(player, source, ability);
+            (Frame::Priority { player, .. }, Response::Activate { source, card, ability }) => {
+                let act = self.begin_activate(player, source, card, ability);
                 Next::Call(Frame::Priority { player, passes: 0, sba: true }, act)
             }
             (Frame::Priority { player, .. }, Response::ActivateMana { source, ability }) => Next::Call(
@@ -880,11 +928,25 @@ impl Game {
                     propose(Cause::PlayLand, vec![move_to(card, Zone::Battlefield, Position::Top)]),
                 )
             }
-            (Frame::Attackers { mut declared }, Response::Attack { attacker, defender }) => {
+            (Frame::Attackers { mut declared, at }, Response::Attack { attacker, defender }) => {
                 declared.push((attacker, defender));
-                Next::Keep(Frame::Attackers { declared })
+                Next::Keep(Frame::Attackers { declared, at })
             }
-            (Frame::Attackers { declared }, Response::Done) => self.finish_attackers(declared),
+            (Frame::Attackers { mut declared, mut at }, Response::AttackPlaneswalker { attacker, planeswalker }) => {
+                declared.push((attacker, self.controller(planeswalker)));
+                at.push((attacker, planeswalker));
+                Next::Keep(Frame::Attackers { declared, at })
+            }
+            (Frame::Attackers { declared, at }, Response::Done) => self.finish_attackers(declared, at),
+            // 704.5j: the rest are put into their owners' graveyards.
+            (Frame::Legend { from }, Response::Object(keep)) => {
+                let events = from
+                    .into_iter()
+                    .filter(|&o| o != keep)
+                    .map(|o| move_to(o, Zone::Graveyard, Position::Top))
+                    .collect();
+                Next::Then(propose(Cause::Sba, events))
+            }
             (Frame::Blockers { mut declared }, Response::Block { blocker, attacker }) => {
                 declared.push((blocker, attacker));
                 Next::Keep(Frame::Blockers { declared })
@@ -927,6 +989,9 @@ impl Game {
             }
             DecisionKind::ChooseTarget { among, .. } => {
                 out.extend(among.iter().map(|&t| Response::Target(t)));
+                if let DecisionKind::ChooseTarget { can_stop: true, .. } = kind {
+                    out.push(Response::Done);
+                }
                 // Abandoning (734) is for a spell or ability being cast or activated.
                 if matches!(frame, Frame::Cast(c) if !c.is_trigger()) {
                     out.push(Response::Cancel);
@@ -944,9 +1009,11 @@ impl Game {
                     out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
                     out.extend(self.castable(*player).into_iter().map(Response::Cast));
                     out.extend(
-                        self.activatable(*player)
-                            .into_iter()
-                            .map(|(source, ability)| Response::Activate { source, ability }),
+                        self.activatable(*player).into_iter().map(|(source, card, ability)| Response::Activate {
+                            source,
+                            card,
+                            ability,
+                        }),
                     );
                     out.extend(
                         self.mana_abilities(*player)
@@ -956,13 +1023,51 @@ impl Game {
                 }
             }
             DecisionKind::Declare(DeclareKind::Attackers) => {
-                if let Frame::Attackers { declared } = frame {
+                if let Frame::Attackers { declared, .. } = frame {
                     let defenders = self.opponents(self.state.active());
+                    // 508.1b: planeswalkers the defending players control can be attacked too.
+                    let walkers: Vec<ObjectId> = self
+                        .state
+                        .battlefield()
+                        .iter()
+                        .copied()
+                        .filter(|&o| {
+                            self.chars(o)
+                                .is_some_and(|c| c.is(CardType::Planeswalker) && defenders.contains(&c.controller))
+                        })
+                        .collect();
+                    // 508.1d: a creature that attacks a player or planeswalker "if able" is offered
+                    // only that attack, and the declaration can't end without it.
+                    let mut required = false;
                     for a in self.attack_candidates(declared) {
+                        let must = self.legal_mods(Subject::Object(a)).into_iter().find_map(|(m, ctx)| match m {
+                            Mod::MustAttack(e) => match self.eval(ctx, &[], &e) {
+                                crate::value::Value::Player(p) if defenders.contains(&p) => {
+                                    Some(Response::Attack { attacker: a, defender: p })
+                                }
+                                crate::value::Value::Object(w) if walkers.contains(&w) => {
+                                    Some(Response::AttackPlaneswalker { attacker: a, planeswalker: w })
+                                }
+                                _ => None,
+                            },
+                            _ => None,
+                        });
+                        if let Some(r) = must {
+                            required = true;
+                            out.push(r);
+                            continue;
+                        }
                         out.extend(defenders.iter().map(|&d| Response::Attack { attacker: a, defender: d }));
+                        out.extend(
+                            walkers.iter().map(|&w| Response::AttackPlaneswalker { attacker: a, planeswalker: w }),
+                        );
                     }
+                    if !required {
+                        out.push(Response::Done);
+                    }
+                } else {
+                    out.push(Response::Done);
                 }
-                out.push(Response::Done);
             }
             DecisionKind::Declare(DeclareKind::Blockers) => {
                 if let Frame::Blockers { declared } = frame {
@@ -1148,6 +1253,39 @@ impl Game {
                 out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
             }
         }
+        // Delayed start (Gideon Jura): active from the player's next turn, over when it ends.
+        let turn_began: Vec<PlayerId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::TurnBegan { player, .. } => Some(player),
+                _ => None,
+            })
+            .collect();
+        for e in self.state.effects().to_vec() {
+            let tcg_ir::Duration::DuringNextTurnOf(p) = &e.duration else { continue };
+            if e.started && !turn_began.is_empty() {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            } else if !e.started && self.eval(e.ctx, &e.env, p).players().iter().any(|p| turn_began.contains(p)) {
+                out.push((Cause::Procedure, Event::EffectStarted { id: e.id }, None));
+            }
+        }
+        // Garruk's Horde: the top card of the library is revealed.
+        for pl in 0..self.state.players() {
+            let p = PlayerId(pl);
+            if self.legal_mods(Subject::Player(p)).iter().any(|(m, _)| matches!(m, Mod::PlayFromTop(_)))
+                && let Some(&top) = self.state.player(p).library.last()
+                && self
+                    .state
+                    .object(top)
+                    .is_some_and(|o| o.known_to != crate::ids::PlayerSet::all(self.state.players()))
+            {
+                out.push((
+                    Cause::Procedure,
+                    Event::Reveal { objects: vec![top], to: crate::ids::PlayerSet::all(self.state.players()) },
+                    None,
+                ));
+            }
+        }
         // "Until your next turn": ends as that turn begins.
         let began: Vec<PlayerId> = self.state.log()[log_from..]
             .iter()
@@ -1183,9 +1321,14 @@ impl Game {
             }
             let (card, controller) = (obj.card, obj.controller);
             let def = self.db.def(card);
+            if data.program.is_some() {
+                continue;
+            }
             let prog = match data.ability {
-                Some((_, i)) => match &def.abilities[i as usize] {
-                    tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => program,
+                Some((_, i)) => match def.abilities.get(i as usize).map(|a| a.unhidden()) {
+                    Some(tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. }) => {
+                        program
+                    }
                     _ => continue,
                 },
                 None => match def.abilities.iter().find_map(|a| match a {
@@ -1219,5 +1362,39 @@ impl Game {
     /// Whether an object has this legality modification.
     pub(crate) fn has_mod(&self, id: ObjectId, m: &Mod) -> bool {
         self.legal_mods(Subject::Object(id)).iter().any(|(x, _)| x == m)
+    }
+}
+
+impl Game {
+    /// 704.5j: a player controlling two or more legendary permanents with the same name.
+    pub(crate) fn legend_violation(&self) -> Option<(PlayerId, Vec<ObjectId>)> {
+        let legends: Vec<(ObjectId, crate::chars::Chars)> = self
+            .state
+            .battlefield()
+            .iter()
+            .filter_map(|&o| {
+                self.chars(o).filter(|c| c.supertypes.contains(&tcg_ir::Supertype::Legendary)).map(|c| (o, c))
+            })
+            .collect();
+        for (i, (_, a)) in legends.iter().enumerate() {
+            let same: Vec<ObjectId> = legends[i..]
+                .iter()
+                .filter(|(_, b)| b.name == a.name && b.controller == a.controller)
+                .map(|(o, _)| *o)
+                .collect();
+            if same.len() > 1 {
+                return Some((a.controller, same));
+            }
+        }
+        None
+    }
+
+    /// 506.4c, 508.1b: what an unblocked attacker deals its damage to: the planeswalker it
+    /// attacks (nothing if that has left), else the defending player.
+    pub(crate) fn attack_target(&self, attacker: ObjectId, defender: PlayerId) -> Option<DamageTarget> {
+        match self.state.combat().and_then(|c| c.at_planeswalker.iter().find(|x| x.0 == attacker).map(|x| x.1)) {
+            Some(pw) => self.state.battlefield().contains(&pw).then_some(DamageTarget::Object(pw)),
+            None => Some(DamageTarget::Player(defender)),
+        }
     }
 }

@@ -80,13 +80,26 @@ impl Game {
         let db = self.db.clone();
         self.with_projection(|p| {
             let mut out = Vec::new();
-            for &id in self.state.battlefield() {
+            // 113.6: triggered abilities function on the battlefield, or in the zone they name.
+            let mut objects: Vec<(ObjectId, Option<tcg_ir::ZoneName>)> =
+                self.state.battlefield().iter().map(|&o| (o, None)).collect();
+            for pl in 0..self.state.players() {
+                let g = &self.state.player(PlayerId(pl)).graveyard;
+                objects.extend(g.iter().map(|&o| (o, Some(tcg_ir::ZoneName::Graveyard))));
+            }
+            for (id, zone) in objects {
                 let Some(c) = p.chars.get(&id) else { continue };
                 for a in &c.abilities {
                     if let crate::chars::AbilityRef::Card { card, index } = a
-                        && matches!(db.def(*card).abilities[*index as usize].unhidden(), Ability::Triggered { .. })
+                        && let Ability::Triggered { opts, .. } = db.def(*card).abilities[*index as usize].unhidden()
+                        && opts.zone.filter(|z| *z != tcg_ir::ZoneName::Battlefield) == zone
                     {
-                        out.push(Listener { source: id, card: *card, ability: *index, controller: c.controller });
+                        let controller = if zone.is_some() {
+                            self.state.object(id).map_or(c.controller, |o| o.owner)
+                        } else {
+                            c.controller
+                        };
+                        out.push(Listener { source: id, card: *card, ability: *index, controller });
                     }
                 }
             }
@@ -118,7 +131,7 @@ impl Game {
             .map(|e| (e.env.cause, e.env.event.clone()))
             .collect();
         let after = self.listeners();
-        if after.is_empty() && before.listeners.is_empty() {
+        if after.is_empty() && before.listeners.is_empty() && self.state.delayed().is_empty() {
             return;
         }
         let db = self.db.clone();
@@ -126,6 +139,7 @@ impl Game {
             self.event_rules().into_iter().filter(|r| matches!(r.rule, Rule::TriggerMod { .. })).collect();
         let mut out: Vec<Event> = Vec::new();
         let mut batch_done: Vec<Listener> = Vec::new();
+        let mut ended: Vec<u32> = Vec::new();
         let once: Vec<(ObjectId, u16)> = Vec::new();
         let mut fired = once;
         for (cause, e) in &applied {
@@ -147,6 +161,12 @@ impl Game {
                 let ctx = Ctx { this: l.source, you: l.controller, it: None };
                 let mut env = alloc::vec![Value::None; program.binds.len()];
                 if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
+                    continue;
+                }
+                // 603.4: an intervening "if" must hold for it to trigger.
+                if let Some(c) = &opts.cond
+                    && !self.eval(ctx, &env, c).truthy()
+                {
                     continue;
                 }
                 // 603.2d (S1): suppression first, then additional times.
@@ -200,7 +220,38 @@ impl Game {
                         ability: l.ability,
                         controller: l.controller,
                         env: env.clone(),
+                        program: None,
                     });
+                }
+            }
+            // 603.7: delayed triggered abilities.
+            for d in self.state.delayed().to_vec() {
+                if ended.contains(&d.id) {
+                    continue;
+                }
+                let ctx = Ctx { this: d.source, you: d.controller, it: None };
+                let mut env = d.env.clone();
+                env.resize(d.program.binds.len().max(env.len()), Value::None);
+                if !self.trigger_matches(&d.pattern, ctx, &mut env, *cause, e, &before.chars) {
+                    continue;
+                }
+                let card = self
+                    .state
+                    .object(d.source)
+                    .map(|o| o.card)
+                    .or_else(|| self.state.lki(d.source).map(|l| l.card))
+                    .unwrap_or(crate::db::CardId(0));
+                out.push(Event::AbilityTriggered {
+                    source: d.source,
+                    card,
+                    ability: u16::MAX,
+                    controller: d.controller,
+                    env,
+                    program: Some(d.program.clone()),
+                });
+                if d.once {
+                    ended.push(d.id);
+                    out.push(Event::EndDelayed { id: d.id });
                 }
             }
         }
@@ -330,11 +381,11 @@ impl Game {
                 match to {
                     DamageTarget::Player(pl) => {
                         set(env, p.player, Value::Player(*pl));
-                        p.object_pred.is_none() && player_ok(env, *pl)
+                        !(p.players.is_none() && p.object_pred.is_some()) && player_ok(env, *pl)
                     }
                     DamageTarget::Object(o) => {
                         set(env, p.object, Value::Object(*o));
-                        p.players.is_none()
+                        !(p.object_pred.is_none() && p.players.is_some())
                             && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *o, q))
                     }
                 }
@@ -382,7 +433,7 @@ impl Game {
     /// The pending trigger chosen to go on the stack next.
     pub(crate) fn put_trigger(&mut self, index: u32) -> Next {
         let t = self.state.triggers()[index as usize].clone();
-        let cast = self.begin_trigger(t.controller, t.source, t.card, t.ability, index, t.env);
+        let cast = self.begin_trigger(t, index);
         Next::Call(Frame::Triggers { choices: None }, cast)
     }
 

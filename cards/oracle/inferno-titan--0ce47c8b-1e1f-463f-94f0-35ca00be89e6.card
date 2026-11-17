@@ -1,0 +1,15 @@
+(card "Inferno Titan"
+  (oracle-id "0ce47c8b-1e1f-463f-94f0-35ca00be89e6")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes giant)
+  (pt 6 6)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  ; Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  (triggered (enters x (is this))
+    (target ts any-target :up-to 3 :min 1 :divide 3)
+    (for-each t ts (damage this (share ts t) t)))
+  (triggered (attacks x (is this))
+    (target ts any-target :up-to 3 :min 1 :divide 3)
+    (for-each t ts (damage this (share ts t) t))))

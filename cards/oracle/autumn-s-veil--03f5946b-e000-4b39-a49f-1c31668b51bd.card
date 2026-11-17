@@ -1,0 +1,10 @@
+(card "Autumn's Veil"
+  (oracle-id "03f5946b-e000-4b39-a49f-1c31668b51bd")
+  (cost {G})
+  (types instant)
+  ; Spells you control can't be countered by blue or black spells this turn, and creatures you control can't be the targets of blue or black spells this turn.
+  (spell
+    (effect :end-of-turn
+      (affect (spells (controlled-by you)) (cant-be-countered-by (and spell (or (color blue) (color black)))))
+      (affect (permanents (and creature (controlled-by you)))
+        (cant-be-targeted-by (and spell (or (color blue) (color black))))))))

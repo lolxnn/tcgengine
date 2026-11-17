@@ -1,0 +1,18 @@
+(card "Gideon Jura"
+  (oracle-id "7340dbcb-4b26-4038-be8c-a89e76294221")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes gideon)
+  ; +2: During target opponent's next turn, creatures that player controls attack Gideon Jura if able.
+  ; −2: Destroy target tapped creature.
+  ; 0: Until end of turn, Gideon Jura becomes a 6/6 Human Soldier creature that's still a planeswalker. Prevent all damage that would be dealt to him this turn.
+  (loyalty 6)
+  (loyalty-ability +2
+    (target p (opponents))
+    (effect (:during-next-turn-of p)
+      (affect (permanents (and creature (controlled-by p))) (must-attack this))))
+  (loyalty-ability -2 (target t (permanents (and creature tapped))) (destroy t))
+  (loyalty-ability 0
+    (effect :end-of-turn (affect this (add-types creature) (add-subtypes human soldier) (set-base-pt 6 6)))
+    (effect :end-of-turn (prevent (dealt-damage :to-object (o (is this)))))))

@@ -1,0 +1,12 @@
+(card "Druidic Satchel"
+  (oracle-id "75a4ddf5-1b3c-4dde-a6e4-4346e46cebf1")
+  (cost {3})
+  (types artifact)
+  ; {2}, {T}: Reveal the top card of your library. If it's a creature card, create a 1/1 green Saproling creature token. If it's a land card, put that card onto the battlefield under your control. If it's a noncreature, nonland card, you gain 2 life.
+  (activated (cost {2} (tap))
+    (choose c (top-of-library you 1) :by you)
+    (reveal c)
+    (if (holds c creature)
+      (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
+    (if (holds c land) (move c :to battlefield))
+    (if (holds c (and (not creature) (not land))) (gain-life you 2))))

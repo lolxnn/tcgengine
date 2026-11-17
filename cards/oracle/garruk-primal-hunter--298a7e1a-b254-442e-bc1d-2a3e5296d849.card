@@ -1,0 +1,17 @@
+(card "Garruk, Primal Hunter"
+  (oracle-id "298a7e1a-b254-442e-bc1d-2a3e5296d849")
+  (cost {2}{G}{G}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes garruk)
+  ; +1: Create a 3/3 green Beast creature token.
+  ; −3: Draw cards equal to the greatest power among creatures you control.
+  ; −6: Create a 6/6 green Wurm creature token for each land you control.
+  (loyalty 3)
+  (loyalty-ability +1
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
+  (loyalty-ability -3
+    (draw you (max-over c (permanents (and creature (controlled-by you))) (power c))))
+  (loyalty-ability -6
+    (create-tokens (count (permanents (and land (controlled-by you))))
+      (token "Wurm" (types creature) (subtypes wurm) (colors green) (pt 6 6)))))

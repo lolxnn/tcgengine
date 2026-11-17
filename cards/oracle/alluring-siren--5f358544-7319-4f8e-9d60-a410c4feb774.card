@@ -1,0 +1,10 @@
+(card "Alluring Siren"
+  (oracle-id "5f358544-7319-4f8e-9d60-a410c4feb774")
+  (cost {1}{U})
+  (types creature)
+  (subtypes siren)
+  (pt 1 1)
+  ; {T}: Target creature an opponent controls attacks you this turn if able.
+  (activated (cost (tap))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (must-attack you)))))

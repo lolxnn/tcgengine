@@ -1,0 +1,8 @@
+(card "Stonehorn Dignitary"
+  (oracle-id "65368569-68bf-4498-9979-d2935942ca49")
+  (cost {3}{W})
+  (types creature)
+  (subtypes rhino soldier)
+  (pt 1 4)
+  ; When this creature enters, target opponent skips their next combat phase.
+  (triggered (enters x (is this)) (target p (opponents)) (skip-next-combat p)))

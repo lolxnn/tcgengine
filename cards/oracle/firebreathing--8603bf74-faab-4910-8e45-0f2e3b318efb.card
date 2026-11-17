@@ -1,0 +1,9 @@
+(card "Firebreathing"
+  (oracle-id "8603bf74-faab-4910-8e45-0f2e3b318efb")
+  (cost {R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; {R}: Enchanted creature gets +1/+0 until end of turn.
+  (enchant creature)
+  (activated (cost {R}) (effect :end-of-turn (affect (enchanted) (modify-pt 1 0)))))

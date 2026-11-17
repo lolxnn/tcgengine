@@ -1,0 +1,11 @@
+(card "Arachnus Web"
+  (oracle-id "8b25f353-0798-4a03-a928-6a701a919468")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature can't attack or block, and its activated abilities can't be activated.
+  ; At the beginning of the end step, if enchanted creature's power is 4 or greater, destroy this Aura.
+  (enchant creature)
+  (static (affect (enchanted) (cant-attack) (cant-block) (cant-activate)))
+  (triggered (step-begins end) :if (holds (enchanted) (power >= 4)) (destroy this)))

@@ -74,3 +74,8 @@
 ; 702.13b: can't be blocked except by artifact creatures and/or creatures that share a color.
 (defkeyword intimidate ()
   (static (affect this (block-restriction (or artifact (shares-color-with this))))))
+
+; 119.5: a player's life total becomes N: they gain or lose the difference.
+(defverb set-life (p n)
+  (let d (- (life p) n))
+  (if (> d 0) (lose-life p d) :else (if (< d 0) (gain-life p (- 0 d)))))

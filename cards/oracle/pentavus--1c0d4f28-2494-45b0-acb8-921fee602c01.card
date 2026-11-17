@@ -1,0 +1,14 @@
+(card "Pentavus"
+  (oracle-id "1c0d4f28-2494-45b0-acb8-921fee602c01")
+  (cost {7})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 0 0)
+  ; This creature enters with five +1/+1 counters on it.
+  ; {1}, Remove a +1/+1 counter from this creature: Create a 1/1 colorless Pentavite artifact creature token with flying.
+  ; {1}, Sacrifice a Pentavite: Put a +1/+1 counter on this creature.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 5))))
+  (activated (cost {1} (remove-counters +1/+1 1))
+    (create-tokens 1 (token "Pentavite" (types artifact creature) (subtypes pentavite) (pt 1 1) (keyword flying))))
+  (activated (cost {1} (sacrifice s (permanents (and (name "Pentavite") (controlled-by you)))))
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,10 @@
+(card "Sengir Vampire"
+  (oracle-id "749141aa-f6c4-4ad8-b146-406e68ae9b0b")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 4 4)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  ; Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
+  (keyword flying)
+  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +1/+1 1)))

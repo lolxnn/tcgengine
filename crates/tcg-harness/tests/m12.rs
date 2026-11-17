@@ -4,7 +4,7 @@
 use tcg_harness::{repo_root, set_status};
 
 /// Raise this as cards become playable; never lower it.
-const PLAYABLE_FLOOR: usize = 197;
+const PLAYABLE_FLOOR: usize = 234;
 
 #[test]
 fn every_m12_card_is_playable_or_has_a_named_gap() {

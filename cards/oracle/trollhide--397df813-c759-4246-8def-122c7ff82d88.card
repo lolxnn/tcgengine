@@ -1,0 +1,10 @@
+(card "Trollhide"
+  (oracle-id "397df813-c759-4246-8def-122c7ff82d88")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature gets +2/+2 and has "{1}{G}: Regenerate this creature." (The next time the creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+  (enchant creature)
+  (static (affect (enchanted) (modify-pt 2 2) (grant-own regenerate)))
+  (hidden regenerate (activated (cost {1}{G}) (regenerate this))))

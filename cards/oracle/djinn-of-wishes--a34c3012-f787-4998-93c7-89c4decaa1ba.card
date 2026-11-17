@@ -1,0 +1,16 @@
+(card "Djinn of Wishes"
+  (oracle-id "a34c3012-f787-4998-93c7-89c4decaa1ba")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes djinn)
+  (pt 4 4)
+  ; Flying
+  ; This creature enters with three wish counters on it.
+  ; {2}{U}{U}, Remove a wish counter from this creature: Reveal the top card of your library. You may play that card without paying its mana cost. If you don't, exile it.
+  (keyword flying)
+  (static (replace (enters h (is this)) (modify (with-counters wish 3))))
+  (activated (cost {2}{U}{U} (remove-counters wish 1))
+    (choose c (top-of-library you 1) :by you)
+    (reveal c)
+    (may :by you (play-free c))
+    (if (holds c (in-zone library)) (exile c))))

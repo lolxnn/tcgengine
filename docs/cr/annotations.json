@@ -369,6 +369,18 @@
       "text_hash": "1b818852baa229ca"
     },
     {
+      "rule": "119.5",
+      "status": "implemented",
+      "reasoning": "set-life is a prelude verb: gain or lose the difference.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "f07a3090e15fd25e"
+    },
+    {
       "rule": "119.10",
       "status": "implemented",
       "reasoning": "A player whose life total can't change: life gain and loss events are forbidden.",
@@ -405,6 +417,18 @@
         "k4"
       ],
       "text_hash": "208cc22b0fa26b97"
+    },
+    {
+      "rule": "120.3c",
+      "status": "implemented",
+      "reasoning": "Damage to a planeswalker removes that many loyalty counters (a result event).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "b95f0342823722b0"
     },
     {
       "rule": "120.3e",
@@ -622,6 +646,18 @@
       "text_hash": "1c99b262043a1af4"
     },
     {
+      "rule": "306.5b",
+      "status": "implemented",
+      "reasoning": "A planeswalker enters with its printed loyalty as a companion PutCounters through the replacement step.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "2ad75b6653978a17"
+    },
+    {
       "rule": "307.1",
       "status": "implemented",
       "reasoning": "Sorcery timing.",
@@ -687,6 +723,18 @@
       "text_hash": "373177ca2ded6a65"
     },
     {
+      "rule": "500.11",
+      "status": "implemented",
+      "reasoning": "Skipping the next combat phase: the turn's combat steps are skipped once.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "07210b2c37d01ef4"
+    },
+    {
       "rule": "502.1",
       "status": "implemented",
       "reasoning": "The active player's phased-out permanents phase in at the start of the untap step, then untap.",
@@ -749,6 +797,18 @@
       "text_hash": "d61947ee2e55b279"
     },
     {
+      "rule": "508.1b",
+      "status": "implemented",
+      "reasoning": "Attackers may attack a planeswalker the defending player controls; unblocked damage goes to it (none if it left, 506.4c).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "2ce4037f8ae90bdf"
+    },
+    {
       "rule": "508.1c",
       "status": "partial",
       "reasoning": "Attack restrictions per creature (defender, can't attack). Whole-declaration attack restrictions when a card needs them.",
@@ -762,13 +822,14 @@
     },
     {
       "rule": "508.1d",
-      "status": "needed",
-      "reasoning": "Attack requirements ('attacks each combat if able'): no pool card yet.",
+      "status": "partial",
+      "reasoning": "Attack requirements (must-attack): the required attack is the only option and Done waits for it. Maximization across conflicting requirements when a card needs it.",
       "code": [
         "crates/tcg-kernel/src/frames.rs"
       ],
       "tags": [
-        "k5"
+        "k5",
+        "k6"
       ],
       "text_hash": "2d48f3e7d798f038"
     },
@@ -981,14 +1042,27 @@
     {
       "rule": "601.2c",
       "status": "implemented",
-      "reasoning": "Targets chosen one slot at a time from the legal set (115.5 excluded); none legal: the cast is reversed (734).",
+      "reasoning": "Multi-target slots (:up-to, :count, :any-number) choose targets one at a time, Done when enough.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k6"
       ],
       "text_hash": "f45f701f68430c29"
+    },
+    {
+      "rule": "601.2d",
+      "status": "implemented",
+      "reasoning": "Divisions are announced right after the targets (each at least 1), or divided evenly; bound as shares.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "809246e02e4ff53c"
     },
     {
       "rule": "601.2f",
@@ -1148,13 +1222,14 @@
     },
     {
       "rule": "603.4",
-      "status": "needed",
-      "reasoning": "Intervening-if clauses: not yet in the language; no K4 catalog card needs one.",
+      "status": "implemented",
+      "reasoning": "Intervening if: checked when the trigger event happens and again on resolution.",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k6"
       ],
       "text_hash": "cf537df3e416f44c"
     },
@@ -1184,13 +1259,14 @@
     },
     {
       "rule": "603.7",
-      "status": "needed",
-      "reasoning": "Delayed triggers arrive with K4 step 3 (lifetimes, links).",
+      "status": "implemented",
+      "reasoning": "Delayed triggers: created by a statement with the program's bindings; once or this-turn lifetimes.",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k6"
       ],
       "text_hash": "1b4acf199f46a167"
     },
@@ -1234,6 +1310,18 @@
         "k4"
       ],
       "text_hash": "ded2b9cd88aaa57d"
+    },
+    {
+      "rule": "604.3",
+      "status": "partial",
+      "reasoning": "Characteristic-defining P/T in layer 7a (cda-pt); functioning outside the battlefield when a card needs it.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "3521f8e89cb1ef2c"
     },
     {
       "rule": "605.1a",
@@ -1294,6 +1382,30 @@
         "k4"
       ],
       "text_hash": "b9d1b524cd929da1"
+    },
+    {
+      "rule": "606.3",
+      "status": "implemented",
+      "reasoning": "Loyalty abilities: sorcery timing, one per permanent per turn (turn history).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "4cd857a40dac9013"
+    },
+    {
+      "rule": "606.4",
+      "status": "implemented",
+      "reasoning": "The loyalty cost puts or removes loyalty counters; removal needs enough counters.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "f8b4516b7718d7a0"
     },
     {
       "rule": "607.2a",
@@ -1769,6 +1881,18 @@
       "text_hash": "509e3dddf73d212e"
     },
     {
+      "rule": "700.2a",
+      "status": "implemented",
+      "reasoning": "Modes are chosen while casting or activating (choose-one), before X and targets.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "25a73455cd35984f"
+    },
+    {
       "rule": "700.4",
       "status": "implemented",
       "reasoning": "dies = put into a graveyard from the battlefield, as a creature (Rest in Peace's exile isn't dying).",
@@ -1852,6 +1976,18 @@
         "k4"
       ],
       "text_hash": "e140c5678d2767e4"
+    },
+    {
+      "rule": "701.20a",
+      "status": "implemented",
+      "reasoning": "Reveal and look-at widen knowledge (known_to) of the objects.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "433ec7317390fb08"
     },
     {
       "rule": "701.21a",
@@ -2228,6 +2364,30 @@
       "text_hash": "2a271dfa4804a378"
     },
     {
+      "rule": "704.5i",
+      "status": "implemented",
+      "reasoning": "A planeswalker with 0 loyalty goes to its owner's graveyard.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "85f4c18957727ca4"
+    },
+    {
+      "rule": "704.5j",
+      "status": "implemented",
+      "reasoning": "Legend rule: the controller chooses which to keep (a Legend frame asking ChooseObject).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k6"
+      ],
+      "text_hash": "3aed4f81c45d2e92"
+    },
+    {
       "rule": "704.5m",
       "status": "implemented",
       "reasoning": "An Aura attached to nothing or to an illegal object goes to its owner's graveyard.",
@@ -2242,12 +2402,13 @@
     {
       "rule": "705.1",
       "status": "implemented",
-      "reasoning": "flip-coin: a CoinFlip event resolved by the game RNG; its result binds a boolean.",
+      "reasoning": "Random choices (coin flips, random players) consume the game RNG through events.",
       "code": [
         "crates/tcg-kernel/src/state.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k6"
       ],
       "text_hash": "d446a26e4b30c3dd"
     },

@@ -1,0 +1,16 @@
+(card "Vengeful Pharaoh"
+  (oracle-id "7e465cfe-d2ee-4420-87f4-945728f58f87")
+  (cost {2}{B}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 5 4)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  ; Whenever combat damage is dealt to you or a planeswalker you control, if this card is in your graveyard, destroy target attacking creature, then put this card on top of your library.
+  (keyword deathtouch)
+  (triggered
+    (one-or-more (dealt-damage :to-player (p you) :to-object (o (and planeswalker (controlled-by you))) :combat))
+    :zone graveyard
+    :if (holds this (in-zone graveyard))
+    (target t (permanents (and creature attacking)))
+    (destroy t)
+    (move this :to library)))

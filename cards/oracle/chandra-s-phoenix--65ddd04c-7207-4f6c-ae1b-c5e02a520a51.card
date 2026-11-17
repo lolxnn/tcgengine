@@ -1,0 +1,15 @@
+(card "Chandra's Phoenix"
+  (oracle-id "65ddd04c-7207-4f6c-ae1b-c5e02a520a51")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 2 2)
+  ; Flying
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  ; Whenever an opponent is dealt damage by a red instant or sorcery spell you control or by a red planeswalker you control, return this card from your graveyard to your hand.
+  (keyword flying)
+  (keyword haste)
+  (triggered
+    (dealt-damage :source (s (and (controlled-by you) (color red) (or instant sorcery planeswalker))) :to-player (p (opponents)))
+    :zone graveyard
+    (move this :to hand)))

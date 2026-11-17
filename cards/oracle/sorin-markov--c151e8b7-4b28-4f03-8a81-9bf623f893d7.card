@@ -1,0 +1,13 @@
+(card "Sorin Markov"
+  (oracle-id "c151e8b7-4b28-4f03-8a81-9bf623f893d7")
+  (cost {3}{B}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes sorin)
+  ; +2: Sorin Markov deals 2 damage to any target and you gain 2 life.
+  ; −3: Target opponent's life total becomes 10.
+  ; −7: You control target player during that player's next turn.
+  (loyalty 4)
+  (loyalty-ability +2 (target t any-target) (damage this 2 t) (gain-life you 2))
+  (loyalty-ability -3 (target p (opponents)) (set-life p 10))
+  (loyalty-ability -7 (target p (players)) (control-next-turn p)))

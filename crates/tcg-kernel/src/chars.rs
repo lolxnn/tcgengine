@@ -118,17 +118,19 @@ enum Layer {
     Type,
     Color,
     Ability,
+    PtCda,
     PtSet,
     PtModify,
     PtSwitch,
 }
 
-const LAYERS: [Layer; 8] = [
+const LAYERS: [Layer; 9] = [
     Layer::Copy,
     Layer::Control,
     Layer::Type,
     Layer::Color,
     Layer::Ability,
+    Layer::PtCda,
     Layer::PtSet,
     Layer::PtModify,
     Layer::PtSwitch,
@@ -138,7 +140,10 @@ fn layer_of(m: &Mod) -> Option<Layer> {
     Some(match m {
         Mod::CopyOf(..) => Layer::Copy,
         Mod::Control(_) => Layer::Control,
-        Mod::SetTypes(_) | Mod::AddTypes(_) | Mod::SetSubtypes(_) | Mod::AddSubtypes(_) => Layer::Type,
+        Mod::SetTypes(_) | Mod::AddTypes(_) | Mod::SetSubtypes(_) | Mod::AddSubtypes(_) | Mod::AddSubtypeValue(_) => {
+            Layer::Type
+        }
+        Mod::CdaPt(..) => Layer::PtCda,
         Mod::SetColors(_) | Mod::AddColors(_) => Layer::Color,
         Mod::AddAbility(_) | Mod::LoseAbility(_) | Mod::LoseAllAbilities | Mod::GrantOwn(_) => Layer::Ability,
         Mod::SetBasePt(..) => Layer::PtSet,
@@ -281,7 +286,7 @@ impl Game {
         };
         match a {
             AbilityRef::Card { card, index } => {
-                one(u32::from(*index), &self.db.def(*card).abilities[*index as usize]).into_iter().collect()
+                one(u32::from(*index), self.db.def(*card).abilities[*index as usize].unhidden()).into_iter().collect()
             }
             AbilityRef::Keyword(k) => {
                 self.db.keyword(k).iter().enumerate().filter_map(|(i, ab)| one(1000 + i as u32, ab)).collect()
@@ -360,7 +365,17 @@ impl Game {
     }
 
     fn subjects(&self, partial: &Partial, ctx: Ctx, set: &tcg_ir::Expr) -> Vec<Subject> {
-        let v = self.eval_in(&|id| partial.get(&id).cloned().or_else(|| self.base_chars(id)), ctx, &[], set);
+        self.subjects_env(partial, ctx, &[], set)
+    }
+
+    fn subjects_env(
+        &self,
+        partial: &Partial,
+        ctx: Ctx,
+        env: &[crate::value::Value],
+        set: &tcg_ir::Expr,
+    ) -> Vec<Subject> {
+        let v = self.eval_in(&|id| partial.get(&id).cloned().or_else(|| self.base_chars(id)), ctx, env, set);
         let mut out: Vec<Subject> = v.objects().into_iter().map(Subject::Object).collect();
         out.extend(v.players().into_iter().map(Subject::Player));
         out
@@ -370,6 +385,10 @@ impl Game {
     fn recorded(&self) -> Vec<(Inst, Rule)> {
         let mut out = Vec::new();
         for e in self.state.effects() {
+            // A delayed-start effect isn't active before its turn begins.
+            if matches!(e.duration, tcg_ir::Duration::DuringNextTurnOf(_)) && !e.started {
+                continue;
+            }
             for (ri, r) in e.rules.iter().enumerate() {
                 let set: Vec<Subject> = e
                     .sets
@@ -494,7 +513,16 @@ impl Game {
         }
         // Rules from the final abilities (v0.5 §5.4.3).
         let mut proj = Projection { chars: partial.clone(), ..Projection::default() };
-        for (inst, rule) in self.instantiate(&partial, Pass::Final, hyp).into_iter().chain(recorded) {
+        for (mut inst, rule) in self.instantiate(&partial, Pass::Final, hyp).into_iter().chain(recorded) {
+            // 611.2c: only an effect changing characteristics or control fixes its set; a rule
+            // effect ("creatures without flying can't block this turn") applies to whatever
+            // matches as the game goes on.
+            if inst.key.0 == 1
+                && let Rule::Affect { set, mods } = &rule
+                && mods.iter().all(|m| layer_of(m).is_none())
+            {
+                inst.set = self.subjects_env(&partial, inst.ctx, &inst.env, set);
+            }
             match rule {
                 Rule::Affect { mods, .. } => {
                     for m in mods.into_iter().filter(|m| layer_of(m).is_none()) {
@@ -573,7 +601,8 @@ impl Game {
                         Mod::Control(e) => {
                             (None, self.eval_in(&view, ctx, &inst.env, e).players().first().copied(), 0, 0)
                         }
-                        Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) => (None, None, num(a), num(b)),
+                        Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) | Mod::CdaPt(a, b) => (None, None, num(a), num(b)),
+                        Mod::AddSubtypeValue(e) => (None, None, num(e), 0),
                         _ => (None, None, 0, 0),
                     }
                 };
@@ -652,6 +681,14 @@ impl Game {
                         c.subtypes.sort();
                         c.subtypes.dedup();
                     }
+                    Mod::AddSubtypeValue(_) => {
+                        if let Some(t) = self.db.creature_types().get(pt_a.max(0) as usize)
+                            && !c.subtypes.contains(t)
+                        {
+                            c.subtypes.push(t.clone());
+                            c.subtypes.sort();
+                        }
+                    }
                     Mod::AddSubtypes(new) => {
                         c.subtypes.extend(new.iter().cloned());
                         c.subtypes.sort();
@@ -668,7 +705,7 @@ impl Game {
                     }
                     Mod::LoseAbility(k) => c.abilities.retain(|a| !matches!(a, AbilityRef::Keyword(x) if x == k)),
                     Mod::LoseAllAbilities => c.abilities.clear(),
-                    Mod::SetBasePt(..) => (c.power, c.toughness) = (Some(pt_a), Some(pt_b)),
+                    Mod::SetBasePt(..) | Mod::CdaPt(..) => (c.power, c.toughness) = (Some(pt_a), Some(pt_b)),
                     Mod::ModifyPt(..) => {
                         c.power = c.power.map(|p| p + pt_a);
                         c.toughness = c.toughness.map(|t| t + pt_b);

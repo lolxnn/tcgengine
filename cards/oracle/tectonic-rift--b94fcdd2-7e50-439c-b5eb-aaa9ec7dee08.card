@@ -1,0 +1,9 @@
+(card "Tectonic Rift"
+  (oracle-id "b94fcdd2-7e50-439c-b5eb-aaa9ec7dee08")
+  (cost {3}{R})
+  (types sorcery)
+  ; Destroy target land. Creatures without flying can't block this turn.
+  (spell
+    (target t (permanents land))
+    (destroy t)
+    (effect :end-of-turn (affect (permanents (and creature (not (has flying)))) (cant-block)))))

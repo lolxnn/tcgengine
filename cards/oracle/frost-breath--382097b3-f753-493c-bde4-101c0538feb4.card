@@ -1,0 +1,10 @@
+(card "Frost Breath"
+  (oracle-id "382097b3-f753-493c-bde4-101c0538feb4")
+  (cost {2}{U})
+  (types instant)
+  ; Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.
+  (spell
+    (target ts creature-permanent :up-to 2)
+    (tap ts)
+    (for-each t ts
+      (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))))

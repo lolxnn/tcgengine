@@ -27,6 +27,9 @@ pub(crate) enum Afford {
     Unknown,
 }
 
+/// 601.2d: (slot, shares so far, targets left, amount left).
+type Dividing = (u16, Vec<(TargetChoice, u32)>, Vec<TargetChoice>, u32);
+
 /// 601 / 602: one spell being cast or ability being activated.
 #[derive(Clone, Debug)]
 pub(crate) struct CastFrame {
@@ -44,6 +47,16 @@ pub(crate) struct CastFrame {
     trigger: Option<(u32, Vec<Value>)>,
     /// 702.34a: cast from the graveyard with flashback (marked once on the stack).
     flashback: bool,
+    /// 601.2c: targets picked so far for the current multi-target slot.
+    picked: Vec<TargetChoice>,
+    /// 601.2d: a division being announced: (slot, shares so far, targets left, amount left).
+    dividing: Option<Dividing>,
+    /// 603.7: a delayed trigger's program (not a card's ability).
+    rule: Option<alloc::sync::Arc<Program>>,
+    /// Cast without paying its mana cost.
+    free: bool,
+    /// 700.2: the mode has been chosen.
+    mode_bound: bool,
 }
 
 impl CastFrame {
@@ -136,8 +149,22 @@ impl Game {
         let sorcery_ok =
             p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
         let player_rules = self.legal_mods(Subject::Player(p));
-        // 702.34a: and cards in the graveyard with flashback.
+        // 702.34a: and cards in the graveyard with flashback; cards a rule lets them cast from
+        // the top of their library (Garruk's Horde).
         let from_graveyard = st.player(p).graveyard.iter().copied().filter(|&o| self.flashback_cost(o).is_some());
+        let top: Vec<ObjectId> = st
+            .player(p)
+            .library
+            .last()
+            .copied()
+            .filter(|&o| {
+                self.legal_mods(Subject::Player(p))
+                    .iter()
+                    .any(|(m, ctx)| matches!(m, Mod::PlayFromTop(pr) if self.matches(*ctx, &[], o, pr)))
+            })
+            .into_iter()
+            .collect();
+        let from_graveyard = from_graveyard.chain(top);
         st.player(p)
             .hand
             .iter()
@@ -208,8 +235,12 @@ impl Game {
                 .unwrap_or_default();
         }
         m.generic += self.cost_increase(card);
-        // 107.3: each X is the announced value.
-        m.generic += m.x * self.state.stack_data(card).map_or(0, |d| d.x);
+        // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
+        let x = m.x * self.state.stack_data(card).map_or(0, |d| d.x);
+        match self.spell_program(card).and_then(|(_, p)| p.header.x_color) {
+            Some(c) => m.colored[c as usize] += x,
+            None => m.generic += x,
+        }
         m.x = 0;
         m
     }
@@ -224,7 +255,7 @@ impl Game {
 
     /// 602.2: non-mana activated abilities `p` may activate now, from the battlefield and from
     /// zones abilities say they function in (113.6).
-    pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, u16)> {
+    pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, crate::db::CardId, u16)> {
         let st = &self.state;
         let mut out = Vec::new();
         let mut objects: Vec<(ObjectId, Zone)> = st.battlefield().iter().map(|&o| (o, Zone::Battlefield)).collect();
@@ -235,9 +266,16 @@ impl Game {
                 continue;
             }
             for (card, i) in self.card_abilities(o) {
-                let Ability::Activated { cost, opts, program } = &self.db.def(card).abilities[i as usize] else {
+                let Ability::Activated { cost, opts, program } = self.db.def(card).abilities[i as usize].unhidden()
+                else {
                     continue;
                 };
+                // 606.3: one loyalty ability per permanent per turn; "only once each turn".
+                if (opts.loyalty && self.state.loyalty_used(o))
+                    || (opts.once_each_turn && self.state.activated_this_turn(o, i))
+                {
+                    continue;
+                }
                 let functions_in = opts.zone.map_or(Zone::Battlefield, crate::interp::zone_of);
                 if is_mana_ability(program) || functions_in != zone || self.activation_forbidden(p, o, false) {
                     continue;
@@ -257,7 +295,7 @@ impl Game {
                     continue;
                 }
                 if self.afford(p, ctx, cost, Some(o)) != Afford::Unpayable {
-                    out.push((o, i));
+                    out.push((o, card, i));
                 }
             }
         }
@@ -376,6 +414,30 @@ impl Game {
                         return Afford::Unpayable;
                     }
                 }
+                // 606.4, 118.3: counters to remove must be there.
+                CostPart::Loyalty(n) if *n < 0 => {
+                    if source.is_none_or(|s| self.counters_on(s, "loyalty") < n.unsigned_abs()) {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::Loyalty(_) => {}
+                CostPart::RemoveCounters { kind, n } => {
+                    if source.is_none_or(|s| self.counters_on(s, kind) < *n) {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::TapUntapped { from, count, .. } => {
+                    let c: Vec<ObjectId> = self
+                        .eval(ctx, &[], from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped && x.zone == Zone::Battlefield))
+                        .collect();
+                    if (c.len() as u32) < *count {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::GenericMana(_) => unknown = true,
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. } => {
@@ -443,12 +505,23 @@ impl Game {
             slot: 0,
             trigger: None,
             flashback,
+            picked: Vec::new(),
+            dividing: None,
+            rule: None,
+            free: false,
+            mode_bound: false,
         }))
     }
 
-    pub(crate) fn begin_activate(&self, player: PlayerId, source: ObjectId, ability: u16) -> Frame {
-        // A copy's abilities are the copied card's (707.2).
-        let key = ProgKey { card: self.chars(source).expect("source").card, ability };
+    pub(crate) fn begin_activate(
+        &self,
+        player: PlayerId,
+        source: ObjectId,
+        card: crate::db::CardId,
+        ability: u16,
+    ) -> Frame {
+        // A copy's abilities are the copied card's (707.2); a granted one, the granting card's.
+        let key = ProgKey { card, ability };
         Frame::Cast(Box::new(CastFrame {
             player,
             from: source,
@@ -459,30 +532,56 @@ impl Game {
             slot: 0,
             trigger: None,
             flashback: false,
+            picked: Vec::new(),
+            dividing: None,
+            rule: None,
+            free: false,
+            mode_bound: false,
         }))
     }
 
     /// 603.3: put a pending triggered ability on the stack (no cost; targets chosen now).
-    pub(crate) fn begin_trigger(
-        &self,
-        player: PlayerId,
-        source: ObjectId,
-        card: crate::db::CardId,
-        ability: u16,
-        index: u32,
-        env: Vec<Value>,
-    ) -> Frame {
+    pub(crate) fn begin_trigger(&self, t: crate::state::PendingTrigger, index: u32) -> Frame {
         Frame::Cast(Box::new(CastFrame {
-            player,
-            from: source,
-            ability: Some(ability),
-            key: ProgKey { card, ability },
+            player: t.controller,
+            from: t.source,
+            ability: Some(t.ability),
+            key: ProgKey { card: t.card, ability: t.ability },
             object: None,
             stage: 10,
             slot: 0,
-            trigger: Some((index, env)),
+            trigger: Some((index, t.env)),
             flashback: false,
+            picked: Vec::new(),
+            dividing: None,
+            rule: t.program,
+            free: false,
+            mode_bound: false,
         }))
+    }
+
+    /// Cast a card without paying its mana cost, as part of a resolving effect.
+    pub(crate) fn begin_cast_free(&self, player: PlayerId, card: ObjectId) -> Frame {
+        let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
+        c.free = true;
+        c.flashback = false;
+        Frame::Cast(c)
+    }
+
+    /// The target slots of what a cast frame announces.
+    fn frame_targets(&self, c: &CastFrame) -> Vec<tcg_ir::Target> {
+        match &c.rule {
+            Some(p) => p.header.targets.clone(),
+            None => self.targets_of(c.key),
+        }
+    }
+
+    /// The program header of what a cast frame announces (none for a permanent spell).
+    fn frame_header(&self, c: &CastFrame) -> Option<tcg_ir::Header> {
+        match &c.rule {
+            Some(p) => Some(p.header.clone()),
+            None => self.header(c.key).map(|p| p.header.clone()),
+        }
     }
 
     fn header(&self, key: ProgKey) -> Option<&Program> {
@@ -511,6 +610,11 @@ impl Game {
                             owner: None,
                             pred
                         },
+                        min: 1,
+                        max: 1,
+                        divide: None,
+                        evenly: false,
+                        shares: None,
                     }]
                 })
                 .unwrap_or_default(),
@@ -566,6 +670,7 @@ impl Game {
                         ability: i,
                         controller: c.player,
                         object: None,
+                        program: c.rule.clone(),
                     },
                 };
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]))
@@ -582,6 +687,20 @@ impl Game {
                     return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Flashback { object }]));
                 }
                 c.stage = if c.trigger.is_some() { 11 } else { 2 };
+                // 700.2a: the mode is chosen first.
+                if !c.mode_bound
+                    && c.trigger.is_none()
+                    && let Some(h) = self.frame_header(&c)
+                    && h.modes > 0
+                {
+                    let player = c.player;
+                    let max = h.modes;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::Mode, min: 1, max },
+                    );
+                }
                 // 601.2b: announce the value of X.
                 if c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0) {
                     let pool: u32 = self.state.player(c.player).pool.iter().sum();
@@ -599,17 +718,51 @@ impl Game {
             // 601.2c: targets, one slot at a time.
             2 => {
                 let object = c.object.expect("on the stack");
-                let targets = self.targets_of(c.key);
+                // 601.2d: announcing a division, one target at a time (the last gets the rest).
+                if let Some((slot, shares, left, amount)) = c.dividing.clone() {
+                    if left.len() <= 1 {
+                        let mut shares = shares;
+                        shares.extend(left.first().map(|&t| (t, amount)));
+                        c.dividing = None;
+                        let bind = self.frame_targets(&c)[slot as usize].shares.expect("shares").0;
+                        let e = Event::Bound { object, slot: bind, value: Value::Shares(shares) };
+                        return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]));
+                    }
+                    let max = amount - (left.len() as u32 - 1);
+                    let player = c.player;
+                    let kind = DecisionKind::ChooseNumber { reason: Reason::Divide(left[0]), min: 1, max };
+                    return Next::Ask(Frame::Cast(c), player, kind);
+                }
+                let targets = self.frame_targets(&c);
                 if let Some(t) = targets.get(c.slot as usize) {
                     // An ability's `this` is its source (ir-v2 §7.1).
                     let this = if c.ability.is_some() { c.from } else { object };
                     let ctx = Ctx { this, you: c.player, it: None };
-                    let among = target_candidates(self, ctx, &[], &t.from);
+                    let mut among = target_candidates(self, ctx, &[], &t.from);
+                    among.retain(|x| !c.picked.contains(x));
+                    let (player, slot) = (c.player, c.slot);
+                    if t.max == 1 && t.min == 1 {
+                        if among.is_empty() {
+                            return self.abandon_cast();
+                        }
+                        return Next::Ask(
+                            Frame::Cast(c),
+                            player,
+                            DecisionKind::ChooseTarget { slot, among, can_stop: false },
+                        );
+                    }
+                    let n = c.picked.len() as u32;
+                    if n >= t.max || (among.is_empty() && n >= t.min) {
+                        return self.finish_slot(c, object);
+                    }
                     if among.is_empty() {
                         return self.abandon_cast();
                     }
-                    let (player, slot) = (c.player, c.slot);
-                    return Next::Ask(Frame::Cast(c), player, DecisionKind::ChooseTarget { slot, among });
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseTarget { slot, among, can_stop: n >= t.min },
+                    );
                 }
                 c.stage = 3;
                 Next::Keep(Frame::Cast(c))
@@ -627,10 +780,17 @@ impl Game {
                     None => {
                         let mut cost =
                             self.header(c.key).and_then(|p| p.header.additional_cost.clone()).unwrap_or_default();
-                        cost.mana = Some(self.total_mana_cost(object));
+                        let mut m = if c.free { ManaCost::default() } else { self.total_mana_cost(object) };
+                        // 601.2f: extra generic from the choices made (Fireball).
+                        if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
+                            let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                            m.generic +=
+                                self.eval(Ctx { this: object, you: c.player, it: None }, &env, &e).int().max(0) as u32;
+                        }
+                        cost.mana = Some(m);
                         cost
                     }
-                    Some(i) => match &self.db.def(c.key.card).abilities[i as usize] {
+                    Some(i) => match self.db.def(c.key.card).abilities[i as usize].unhidden() {
                         Ability::Activated { cost, .. } => cost.clone(),
                         _ => Cost::default(),
                     },
@@ -662,6 +822,31 @@ impl Game {
         }
     }
 
+    /// 601.2c–d: a multi-target slot is complete: bind its targets, then its division.
+    fn finish_slot(&mut self, mut c: Box<CastFrame>, object: ObjectId) -> Next {
+        let t = self.frame_targets(&c)[c.slot as usize].clone();
+        let picked = core::mem::take(&mut c.picked);
+        let slot = c.slot;
+        c.slot += 1;
+        let mut events = vec![Event::Bound { object, slot: t.bind.0, value: Value::Targets(picked.clone()) }];
+        if let (Some(q), Some(sh)) = (&t.divide, t.shares) {
+            let this = if c.ability.is_some() { c.from } else { object };
+            let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+            let amount = self.eval(Ctx { this, you: c.player, it: None }, &env, q).int().max(0) as u32;
+            if t.evenly || picked.len() <= 1 {
+                let each = if t.evenly { amount.checked_div(picked.len() as u32).unwrap_or(0) } else { amount };
+                events.push(Event::Bound {
+                    object,
+                    slot: sh.0,
+                    value: Value::Shares(picked.iter().map(|&p| (p, each)).collect()),
+                });
+            } else {
+                c.dividing = Some((slot, Vec::new(), picked, amount));
+            }
+        }
+        Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
+    }
+
     /// 734: reverse the whole announcement.
     fn abandon_cast(&mut self) -> Next {
         self.state.rollback_scope();
@@ -670,19 +855,47 @@ impl Game {
 
     pub(crate) fn handle_cast(&mut self, mut c: Box<CastFrame>, r: Response) -> Next {
         match r {
+            // A multi-target slot: one more target (bound when the slot ends).
+            Response::Target(t)
+                if self.frame_targets(&c).get(c.slot as usize).is_some_and(|x| !(x.min == 1 && x.max == 1)) =>
+            {
+                let object = c.object.expect("on the stack");
+                c.picked.push(t);
+                let e = Event::BecameTarget { object, slot: c.slot, target: t };
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]))
+            }
+            Response::Done => {
+                let object = c.object.expect("on the stack");
+                self.finish_slot(c, object)
+            }
+            Response::Number(n) if c.dividing.is_some() => {
+                let (slot, mut shares, mut left, amount) = c.dividing.take().expect("dividing");
+                shares.push((left.remove(0), n));
+                c.dividing = Some((slot, shares, left, amount - n));
+                Next::Keep(Frame::Cast(c))
+            }
             Response::Target(t) => {
                 let object = c.object.expect("on the stack");
                 let slot = c.slot;
                 c.slot += 1;
                 let e = Event::BecameTarget { object, slot, target: t };
                 // Header binding of the target slot.
-                let bind = self.targets_of(c.key).get(slot as usize).map_or(slot, |t| t.bind.0);
+                let bind = self.frame_targets(&c).get(slot as usize).map_or(slot, |t| t.bind.0);
                 let v = match t {
                     TargetChoice::Object(o) => Value::Object(o),
                     TargetChoice::Player(p) => Value::Player(p),
                 };
                 let b = Event::Bound { object, slot: bind, value: v };
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e, b]))
+            }
+            Response::Number(n) if !c.mode_bound && self.frame_header(&c).is_some_and(|h| h.modes > 0) => {
+                let object = c.object.expect("on the stack");
+                c.mode_bound = true;
+                let bind = self.frame_header(&c).and_then(|h| h.mode).expect("mode binding").0;
+                Next::Call(
+                    Frame::Cast(c),
+                    propose(Cause::Cast, vec![Event::Bound { object, slot: bind, value: Value::Int(i64::from(n)) }]),
+                )
             }
             Response::Number(x) => {
                 let object = c.object.expect("on the stack");
@@ -773,6 +986,14 @@ impl Game {
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. } => (self.eval(f.ctx, &[], from).objects(), *count),
+                CostPart::TapUntapped { from, count, .. } => (
+                    self.eval(f.ctx, &[], from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
+                        .collect(),
+                    *count,
+                ),
                 _ => unreachable!("choosing for a non-choice part"),
             };
             let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
@@ -834,6 +1055,27 @@ impl Game {
                         // 119.4: paying life is losing it.
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::LifeLoss { player, amount: n }]))
                     }
+                    // 606.4: loyalty counters as the cost (and 606.3's once per turn).
+                    CostPart::Loyalty(n) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let object = f.ctx.this;
+                        let kind = alloc::string::String::from("loyalty");
+                        let mut events = vec![Event::LoyaltyActivated { object }];
+                        match n {
+                            1.. => events.push(Event::PutCounters { object, kind, amount: n as u32 }),
+                            ..0 => events.push(Event::RemoveCounters { object, kind, amount: n.unsigned_abs() }),
+                            0 => {}
+                        }
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                    }
+                    CostPart::RemoveCounters { kind, n } => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let object = f.ctx.this;
+                        Next::Call(
+                            Frame::Pay(f),
+                            propose(Cause::Cost, vec![Event::RemoveCounters { object, kind, amount: n }]),
+                        )
+                    }
                     _ => {
                         f.choosing = Some((i, Vec::new()));
                         Next::Keep(Frame::Pay(f))
@@ -844,6 +1086,20 @@ impl Game {
                 let (i, mut chosen) = f.choosing.take().expect("choosing");
                 chosen.push(o);
                 let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
+                if let CostPart::TapUntapped { bind, count, .. } = part {
+                    if (chosen.len() as u32) < count {
+                        f.choosing = Some((i, chosen));
+                        return Next::Keep(Frame::Pay(f));
+                    }
+                    f.parts.retain(|(j, _)| *j != i);
+                    let mut events: Vec<Event> = Vec::new();
+                    if let Some(object) = f.object {
+                        let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
+                        events.push(Event::Bound { object, slot: bind.0, value });
+                    }
+                    events.extend(chosen.iter().map(|&object| Event::Tap { object }));
+                    return Next::Call(Frame::Pay(f), propose(Cause::Cost, events));
+                }
                 let (bind, count, to, cause) = match part {
                     CostPart::Sacrifice { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Sacrifice),
                     CostPart::Discard { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Discard),
@@ -891,6 +1147,12 @@ impl Game {
                 CostPart::Sacrifice { from, .. }
                 | CostPart::Discard { from, .. }
                 | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &[], from).objects(),
+                CostPart::TapUntapped { from, .. } => self
+                    .eval(f.ctx, &[], from)
+                    .objects()
+                    .into_iter()
+                    .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
+                    .collect(),
                 _ => Vec::new(),
             };
             out.extend(from.into_iter().filter(|o| !chosen.contains(o)).map(Response::Object));
@@ -990,18 +1252,46 @@ impl Game {
                 }],
             ));
         };
-        let prog = program_of(self, key).clone();
+        let prog = match &data.program {
+            Some(p) => (**p).clone(),
+            None => program_of(self, key).clone(),
+        };
         let this = data.ability.map_or(object, |(src, _)| src);
         let ctx = Ctx { this, you: controller, it: None };
         let mut env = data.env.clone();
+        // 603.4: an intervening "if" is checked again as the ability resolves.
+        if let Some((_, i)) = data.ability
+            && data.program.is_none()
+            && let Some(tcg_ir::Ability::Triggered { opts, .. }) =
+                self.db.def(card).abilities.get(i as usize).map(|a| a.unhidden())
+            && let Some(cond) = &opts.cond
+        {
+            let mut e2 = env.clone();
+            e2.resize(prog.binds.len().max(e2.len()), Value::None);
+            if !self.eval(ctx, &e2, cond).truthy() {
+                return Next::Then(propose(Cause::Resolve, vec![Event::AbilityRemoved { object }]));
+            }
+        }
         env.resize(prog.binds.len(), Value::None);
         // 608.2b: targets still legal?
         let mut any_legal = prog.header.targets.is_empty();
         for (slot, t) in prog.header.targets.iter().enumerate() {
+            let candidates = target_candidates(self, Ctx { this, you: controller, it: None }, &env, &t.from);
+            if !(t.min == 1 && t.max == 1) {
+                // A multi-target slot: illegal targets are dropped (608.2b); with none left it's
+                // as if it had none.
+                let kept: Vec<TargetChoice> = match &env[t.bind.0 as usize] {
+                    Value::Targets(v) => v.iter().copied().filter(|x| candidates.contains(x)).collect(),
+                    _ => Vec::new(),
+                };
+                if !kept.is_empty() || t.min == 0 {
+                    any_legal = true;
+                }
+                env[t.bind.0 as usize] = Value::Targets(kept);
+                continue;
+            }
             let chosen = data.targets.get(slot).copied().flatten();
-            let legal = chosen.is_some_and(|c| {
-                target_candidates(self, Ctx { this, you: controller, it: None }, &env, &t.from).contains(&c)
-            });
+            let legal = chosen.is_some_and(|c| candidates.contains(&c));
             if legal {
                 any_legal = true;
             } else {
@@ -1025,7 +1315,10 @@ impl Game {
             };
             return Next::Then(propose(Cause::Fizzle, vec![e]));
         }
-        let mut pf = ProgFrame::new(key, ctx, env);
+        let mut pf = match &data.program {
+            Some(p) => ProgFrame::rule(crate::interp::Prog::Rule(p.clone()), ctx, env),
+            None => ProgFrame::new(key, ctx, env),
+        };
         pf.stack = Some(object);
         Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(pf)))
     }

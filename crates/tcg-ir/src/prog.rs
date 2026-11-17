@@ -76,6 +76,14 @@ pub enum Pred {
     Named(Box<Expr>),
     /// Has this name (201.3).
     NameIs(alloc::string::String),
+    /// Has the creature type given as a value (a chosen type).
+    SubtypeValue(Box<Expr>),
+    /// Was dealt damage this turn by the object (turn history).
+    DealtDamageBy(Box<Expr>),
+    /// Is in this zone.
+    InZone(ZoneName),
+    /// Is a spell (a card or copy on the stack, not an ability, 112.1).
+    Spell,
     /// Shares a color with the object (intimidate, 702.13b).
     SharesColorWith(Box<Expr>),
     /// An Aura or Equipment is attached to it.
@@ -127,6 +135,13 @@ pub enum Expr {
     Add(Box<Expr>, Box<Expr>),
     Sub(Box<Expr>, Box<Expr>),
     Mul(Box<Expr>, Box<Expr>),
+    /// Integer division, rounded down.
+    Div(Box<Expr>, Box<Expr>),
+    /// 601.2d: the share of the divided amount announced for this target.
+    Share {
+        shares: Bind,
+        target: Box<Expr>,
+    },
     Compare(Cmp, Box<Expr>, Box<Expr>),
     Exists(Box<Expr>),
     And(Vec<Expr>),
@@ -158,8 +173,14 @@ pub enum Expr {
         over: Box<Expr>,
         cond: Box<Expr>,
     },
-    /// The greatest value of an expression over a set of players (`max-over`).
+    /// The greatest value of an expression over a set of players or objects (`max-over`).
     MaxOver {
+        bind: Bind,
+        over: Box<Expr>,
+        value: Box<Expr>,
+    },
+    /// The sum of an expression over a set of players or objects (`sum-over`).
+    SumOver {
         bind: Bind,
         over: Box<Expr>,
         value: Box<Expr>,
@@ -239,6 +260,17 @@ pub enum Verb {
     ControlNextTurn(Expr),
     /// 705: flip a coin; the result is whether the player won the flip.
     FlipCoin(Expr),
+    /// 500.11: the player skips their next combat phase.
+    SkipNextCombat(Expr),
+    /// 701.20a: reveal objects to every player.
+    Reveal(Expr),
+    /// 701.20b ("look at"): the player sees the objects.
+    LookAt {
+        who: Expr,
+        objs: Expr,
+    },
+    /// Play a card without paying its mana cost (601.2b alternative cost; 305.1 for a land).
+    PlayFree(Expr),
     /// 707.10: put a copy of a spell on the stack under your control (it isn't cast).
     CopySpell(Expr),
     /// 702.26a: phase out (phased-out permanents are treated as though they don't exist).
@@ -347,6 +379,24 @@ pub enum Stmt {
     },
     /// `this` remembers a value (an as-enters choice, 614.12a).
     Remember(Expr),
+    /// 603.7: create a delayed triggered ability (it uses this program's bindings).
+    Delayed {
+        pattern: EventPattern,
+        once: bool,
+        this_turn: bool,
+        program: alloc::sync::Arc<Program>,
+    },
+    /// A player chooses a number from 0 to `max`.
+    ChooseNumber {
+        bind: Bind,
+        by: Expr,
+        max: Expr,
+    },
+    /// 705: choose a player at random.
+    ChooseRandomPlayer {
+        bind: Bind,
+        from: Expr,
+    },
     /// Choose one player from a set.
     ChoosePlayer {
         bind: Bind,
@@ -385,6 +435,21 @@ pub enum CostPart {
         count: u32,
     },
     PayLife(u32),
+    /// 606.4: put (+) or remove (−) loyalty counters on this permanent.
+    Loyalty(i32),
+    /// 118.3: remove counters of a kind from this permanent.
+    RemoveCounters {
+        kind: alloc::string::String,
+        n: u32,
+    },
+    /// Tap untapped permanents (not {T}: summoning sickness doesn't matter, 302.6).
+    TapUntapped {
+        bind: Bind,
+        from: Expr,
+        count: u32,
+    },
+    /// Generic mana chosen during resolution ({X} paid by a resolving ability).
+    GenericMana(Expr),
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
@@ -398,6 +463,15 @@ pub struct Cost {
 pub struct Target {
     pub bind: Bind,
     pub from: Expr,
+    /// 601.2c: how many targets the slot takes (1..=1 for a single target; then `bind` is the
+    /// target, else the set of them).
+    pub min: u32,
+    pub max: u32,
+    /// 601.2d: an amount divided among the targets (each gets at least 1), announced, or
+    /// divided evenly (rounded down); bound to `shares`.
+    pub divide: Option<Expr>,
+    pub evenly: bool,
+    pub shares: Option<Bind>,
 }
 
 impl Ability {
@@ -417,6 +491,8 @@ pub enum ValueDomain {
     Color,
     /// A card id of the database: its name (201.3).
     CardName,
+    /// 205.3m: a creature type (an index into the creature types of the database's cards).
+    CreatureType,
 }
 
 /// What is chosen as the ability is put on the stack (ir-v2 §5.1).
@@ -424,6 +500,14 @@ pub enum ValueDomain {
 pub struct Header {
     pub targets: Vec<Target>,
     pub additional_cost: Option<Cost>,
+    /// 601.2f: extra generic mana computed from the choices ("{1} more for each target beyond
+    /// the first").
+    pub extra_generic: Option<Expr>,
+    /// 700.2: the number of modes; the chosen one (1-based) is bound to `mode`.
+    pub modes: u32,
+    pub mode: Option<Bind>,
+    /// "Spend only [color] mana on X": X is paid as pips of this color.
+    pub x_color: Option<u8>,
 }
 
 /// A compiled program: the header, the body, and the kind of each binding slot.
@@ -441,6 +525,10 @@ pub struct ActivationOpts {
     pub sorcery: bool,
     /// "Activate only during your turn."
     pub your_turn: bool,
+    /// 606: a loyalty ability (sorcery timing, one per permanent per turn).
+    pub loyalty: bool,
+    /// "Activate only once each turn."
+    pub once_each_turn: bool,
     /// The zone the ability functions from (113.6); `None`: the battlefield.
     pub zone: Option<ZoneName>,
 }
@@ -469,7 +557,7 @@ pub enum Ability {
     Enchant(Pred),
     /// 603: "when/whenever/at …": a pattern and a program put on the stack when it triggers.
     Triggered {
-        pattern: EventPattern,
+        pattern: Box<EventPattern>,
         opts: TriggerOpts,
         program: Program,
     },
@@ -508,6 +596,10 @@ pub enum Mod {
     AddAbility(Box<Ability>),
     LoseAbility(alloc::string::String),
     LoseAllAbilities,
+    /// Layer 7a (604.3): a characteristic-defining ability setting power and toughness.
+    CdaPt(Expr, Expr),
+    /// Layer 4: add a creature type given as a value (a chosen type).
+    AddSubtypeValue(Expr),
     /// Layer 7b: base power and toughness; `It`-relative expressions allowed (Opalescence).
     SetBasePt(Expr, Expr),
     /// Layer 7c
@@ -529,6 +621,10 @@ pub enum Mod {
     MinBlockers(u32),
     /// 509.1c: all creatures able to block it do so (Lure).
     MustBeBlockedByAll,
+    /// 508.1d: attacks this object (a planeswalker) or player if able.
+    MustAttack(Expr),
+    /// Players: may cast spells matching from the top of their library (and it's revealed).
+    PlayFromTop(Pred),
     /// Players (402.2)
     NoMaxHandSize,
     /// 702.11: hexproof: can't be the target of spells or abilities opponents control.
@@ -549,6 +645,10 @@ pub enum Mod {
     CantBeRegenerated,
     /// 101.2: this spell can't be countered.
     CantBeCountered,
+    /// 101.2: can't be countered by spells or abilities matching.
+    CantBeCounteredBy(Pred),
+    /// 115, 101.2: can't be the target of spells or abilities matching.
+    CantBeTargetedBy(Pred),
     /// Players (305.2): may play this many additional lands each turn.
     ExtraLandDrops(u32),
     /// Players: life total can't change (life gain and loss are forbidden, 119.10).
@@ -610,6 +710,10 @@ pub struct TriggerOpts {
     pub per_batch: bool,
     /// "This ability triggers only once each turn."
     pub once_each_turn: bool,
+    /// 603.4: intervening "if": checked when it would trigger and as it resolves.
+    pub cond: Option<Expr>,
+    /// 113.6: the zone it functions from (`None`: the battlefield).
+    pub zone: Option<ZoneName>,
 }
 
 /// What a trigger modifier does (603.2d, S1).
@@ -747,6 +851,8 @@ pub enum Duration {
     },
     /// "Until your next turn": ends as the controller's next turn begins.
     UntilYourNextTurn,
+    /// 724.1-like delayed start: inactive until the player's next turn begins; ends with it.
+    DuringNextTurnOf(Expr),
     /// "… doesn't untap during its controller's next untap step": ends when that player's next
     /// untap step is over.
     ThroughNextUntapOf(Expr),

@@ -1,0 +1,10 @@
+(card "Scrambleverse"
+  (oracle-id "35fe3c61-8eaa-465d-ac34-63efda72fef2")
+  (cost {6}{R}{R})
+  (types sorcery)
+  ; For each nonland permanent, choose a player at random. Then each player gains control of each permanent for which they were chosen. Untap those permanents.
+  (spell
+    (for-each c (permanents (not land))
+      (choose-random-player q (players))
+      (effect :forever (affect c (control q)))
+      (untap c))))

@@ -1,0 +1,12 @@
+(card "Ponder"
+  (oracle-id "02090581-61aa-4348-ad57-451be8ee91c2")
+  (cost {U})
+  (types sorcery)
+  ; Look at the top three cards of your library, then put them back in any order. You may shuffle.
+  ; Draw a card.
+  (spell
+    (look-at you (top-of-library you 3))
+    (choose cs (top-of-library you 3) :by you :count 3 :hidden)
+    (move cs :to library)
+    (may :by you (shuffle you))
+    (draw you 1)))

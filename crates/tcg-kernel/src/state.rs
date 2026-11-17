@@ -116,6 +116,8 @@ pub(crate) struct StackData {
     pub watch_failed: bool,
     /// 107.3, 601.2b: the value chosen for X.
     pub x: u32,
+    /// A delayed trigger's program (603.7).
+    pub program: Option<alloc::sync::Arc<tcg_ir::Program>>,
     /// 702.34a: cast with flashback (exiled instead of going anywhere else).
     pub flashback: bool,
 }
@@ -127,6 +129,21 @@ pub(crate) struct PendingTrigger {
     pub card: CardId,
     pub ability: u16,
     pub controller: PlayerId,
+    pub env: Vec<Value>,
+    /// A delayed trigger's program (603.7).
+    pub program: Option<alloc::sync::Arc<tcg_ir::Program>>,
+}
+
+/// 603.7: a delayed triggered ability waiting for its event.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct DelayedTrigger {
+    pub id: u32,
+    pub source: ObjectId,
+    pub controller: PlayerId,
+    pub pattern: tcg_ir::EventPattern,
+    pub once: bool,
+    pub this_turn: bool,
+    pub program: alloc::sync::Arc<tcg_ir::Program>,
     pub env: Vec<Value>,
 }
 
@@ -144,6 +161,8 @@ pub(crate) struct RecordedEffect {
     pub players: Vec<Vec<PlayerId>>,
     /// The program's bindings when the effect began (611.2d: values fixed then).
     pub env: Vec<crate::value::Value>,
+    /// A delayed-start duration has begun.
+    pub started: bool,
 }
 
 /// Last known information (608.2h) of an object that left the battlefield or the stack.
@@ -184,6 +203,8 @@ pub(crate) struct Combat {
     /// 510.4: the creatures that had first or double strike as the first-strike step began.
     pub first_strike: Option<Vec<ObjectId>>,
     pub second_step: bool,
+    /// 508.1b: (attacker, planeswalker it attacks).
+    pub at_planeswalker: Vec<(ObjectId, ObjectId)>,
 }
 
 /// The rules state: everything that is hashed, snapshotted and rolled back.
@@ -199,6 +220,12 @@ pub(crate) struct Core {
     stack_data: Vec<(ObjectId, StackData)>,
     /// 725.1c: skipping to the cleanup step.
     ending: bool,
+    /// 603.7: delayed triggered abilities.
+    delayed: Vec<DelayedTrigger>,
+    next_delayed: u32,
+    /// 500.11: players who skip their next combat phase; whether this turn's is skipped.
+    skip_combat: Vec<PlayerId>,
+    skipping_combat: bool,
     /// 724.1: (player, controller, the turn it applies to once it began).
     player_control: Vec<(PlayerId, PlayerId, Option<u32>)>,
     /// 702.26: phased-out permanents (zone battlefield, not in `battlefield`).
@@ -214,6 +241,12 @@ pub(crate) struct Core {
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
     drawn_this_turn: Vec<ObjectId>,
     triggered_this_turn: Vec<(ObjectId, u16)>,
+    /// 606.3: permanents whose loyalty ability was activated this turn; (source, ability)
+    /// activated this turn ("only once each turn").
+    loyalty_used: Vec<ObjectId>,
+    activated: Vec<(ObjectId, u16)>,
+    /// Turn history: (source, object) for damage dealt to objects this turn.
+    damage_history: Vec<(ObjectId, ObjectId)>,
     /// Turn history: players dealt damage this turn (bloodthirst).
     damaged_players: Vec<PlayerId>,
     /// 400.7f: (old, new) for zone changes this turn.
@@ -268,6 +301,10 @@ impl State {
                 links: Vec::new(),
                 phased: Vec::new(),
                 ending: false,
+                delayed: Vec::new(),
+                next_delayed: 0,
+                skip_combat: Vec::new(),
+                skipping_combat: false,
                 player_control: Vec::new(),
                 lki: Vec::new(),
                 effects: Vec::new(),
@@ -277,6 +314,9 @@ impl State {
                 triggered_this_turn: Vec::new(),
                 successors: Vec::new(),
                 damaged_players: Vec::new(),
+                damage_history: Vec::new(),
+                loyalty_used: Vec::new(),
+                activated: Vec::new(),
                 memory: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
@@ -324,6 +364,12 @@ impl State {
         let turn = self.core.turn_number;
         self.core.player_control.iter().find(|(x, _, t)| *x == p && *t == Some(turn)).map(|(_, c, _)| *c)
     }
+    pub fn delayed(&self) -> &[DelayedTrigger] {
+        &self.core.delayed
+    }
+    pub fn skipping_combat(&self) -> bool {
+        self.core.skipping_combat
+    }
     pub fn ending_turn(&self) -> bool {
         self.core.ending
     }
@@ -348,6 +394,15 @@ impl State {
     }
     pub fn memory(&self, id: ObjectId) -> Option<&Value> {
         self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
+    }
+    pub fn loyalty_used(&self, o: ObjectId) -> bool {
+        self.core.loyalty_used.contains(&o)
+    }
+    pub fn activated_this_turn(&self, o: ObjectId, ability: u16) -> bool {
+        self.core.activated.contains(&(o, ability))
+    }
+    pub fn dealt_damage(&self, source: ObjectId, to: ObjectId) -> bool {
+        self.core.damage_history.contains(&(source, to))
     }
     pub fn damaged_this_turn(&self, p: PlayerId) -> bool {
         self.core.damaged_players.contains(&p)
@@ -596,6 +651,12 @@ impl State {
                             m.0 = moved;
                         }
                     }
+                    // What it linked as it entered (607) stays linked to the permanent.
+                    for l in &mut self.core.links {
+                        if l.0 == old {
+                            l.0 = moved;
+                        }
+                    }
                     for e in &mut self.core.effects {
                         if e.ctx.this == old {
                             e.ctx.this = moved;
@@ -622,7 +683,12 @@ impl State {
             Event::Mulligan { player, count } => self.core.players[player.0 as usize].mulligans = *count,
             Event::Tap { object } => self.object_mut(*object).tapped = true,
             Event::Untap { object } => self.object_mut(*object).tapped = false,
-            Event::Damage { to, amount, deathtouch, .. } => {
+            Event::Damage { source, to, amount, deathtouch, .. } => {
+                if let DamageTarget::Object(o) = to
+                    && *amount > 0
+                {
+                    self.core.damage_history.push((*source, *o));
+                }
                 // 120.3e; damage to a player causes its result event, proposed in the same batch.
                 if let DamageTarget::Player(p) = to
                     && !self.core.damaged_players.contains(p)
@@ -661,6 +727,14 @@ impl State {
             Event::TurnBegan { player, number } => {
                 self.core.turn_number = *number;
                 self.core.active = *player;
+                // 500.11: a skipped combat phase is used up by this turn.
+                self.core.skipping_combat = match self.core.skip_combat.iter().position(|p| p == player) {
+                    Some(i) => {
+                        self.core.skip_combat.remove(i);
+                        true
+                    }
+                    None => false,
+                };
                 // 724.1: control of a player starts with their next turn and ends with it.
                 let n = *number;
                 let p = *player;
@@ -676,6 +750,9 @@ impl State {
                 self.core.triggered_this_turn.clear();
                 self.core.successors.clear();
                 self.core.damaged_players.clear();
+                self.core.damage_history.clear();
+                self.core.loyalty_used.clear();
+                self.core.activated.clear();
                 for p in &mut self.core.players {
                     p.lands_played = 0;
                 }
@@ -686,8 +763,12 @@ impl State {
                     self.core.ending = false;
                 }
             }
-            Event::AttackerDeclared { attacker, defender } => {
-                self.core.combat.get_or_insert_with(Combat::default).attackers.push((*attacker, *defender));
+            Event::AttackerDeclared { attacker, defender, planeswalker } => {
+                let c = self.core.combat.get_or_insert_with(Combat::default);
+                c.attackers.push((*attacker, *defender));
+                if let Some(pw) = planeswalker {
+                    c.at_planeswalker.push((*attacker, *pw));
+                }
             }
             Event::BlockerDeclared { blocker, attacker } => {
                 let c = self.core.combat.get_or_insert_with(Combat::default);
@@ -723,7 +804,7 @@ impl State {
                 pool[*color as usize] = pool[*color as usize].checked_sub(1).expect("spending mana in the pool");
             }
             Event::PoolEmptied { player } => self.core.players[player.0 as usize].pool = [0; 6],
-            Event::AbilityOnStack { source, card, ability, controller, object } => {
+            Event::AbilityOnStack { source, card, ability, controller, object, program } => {
                 if self.core.objects.len() >= self.limits.max_objects {
                     return Err(Limit::Objects);
                 }
@@ -751,9 +832,10 @@ impl State {
                         .ok_or(Limit::Objects)?,
                 );
                 self.core.stack.push(id);
-                self.core
-                    .stack_data
-                    .push((id, StackData { ability: Some((*source, *ability)), ..StackData::default() }));
+                self.core.stack_data.push((
+                    id,
+                    StackData { ability: Some((*source, *ability)), program: program.clone(), ..StackData::default() },
+                ));
                 *object = Some(id);
             }
             Event::AbilityRemoved { object } => {
@@ -819,11 +901,17 @@ impl State {
                     rules: rules.clone(),
                     sets: sets.clone(),
                     players: players.clone(),
+                    started: false,
                     env: env.clone(),
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
-            Event::AbilityTriggered { source, card, ability, controller, env } => {
+            Event::EffectStarted { id } => {
+                if let Some(e) = self.core.effects.iter_mut().find(|e| e.id == *id) {
+                    e.started = true;
+                }
+            }
+            Event::AbilityTriggered { source, card, ability, controller, env, program } => {
                 self.core.triggered_this_turn.push((*source, *ability));
                 self.core.triggers.push(PendingTrigger {
                     source: *source,
@@ -831,7 +919,36 @@ impl State {
                     ability: *ability,
                     controller: *controller,
                     env: env.clone(),
+                    program: program.clone(),
                 });
+            }
+            Event::CreateDelayed { source, controller, pattern, once, this_turn, program, env, id } => {
+                self.core.next_delayed += 1;
+                *id = Some(self.core.next_delayed);
+                self.core.delayed.push(DelayedTrigger {
+                    id: self.core.next_delayed,
+                    source: *source,
+                    controller: *controller,
+                    pattern: pattern.clone(),
+                    once: *once,
+                    this_turn: *this_turn,
+                    program: program.clone(),
+                    env: env.clone(),
+                });
+            }
+            Event::EndDelayed { id } => self.core.delayed.retain(|d| d.id != *id),
+            Event::RandomPlayer { among, chosen } => {
+                if !among.is_empty() {
+                    *chosen = Some(among[self.core.rng.below(among.len() as u64) as usize]);
+                }
+            }
+            Event::SkipCombat { player } => self.core.skip_combat.push(*player),
+            Event::Reveal { objects, to } => {
+                for o in objects {
+                    if let Some(x) = self.core.objects.get_mut(o.0) {
+                        x.known_to = PlayerSet(x.known_to.0 | to.0);
+                    }
+                }
             }
             Event::Link { source, object, auto } => self.core.links.push((*source, *object, *auto)),
             // 702.26b: treated as though it doesn't exist; no zone change.
@@ -852,6 +969,15 @@ impl State {
             }
             Event::Attach { object, to } => self.object_mut(*object).attached = Some(*to),
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
+            Event::LoyaltyActivated { object } => self.core.loyalty_used.push(*object),
+            Event::RemoveCounters { object, kind, amount } => {
+                if let Some(o) = self.core.objects.get_mut(object.0) {
+                    if let Some((_, n)) = o.counters.iter_mut().find(|(k, _)| k == kind) {
+                        *n = n.saturating_sub(*amount);
+                    }
+                    o.counters.retain(|(_, n)| *n > 0);
+                }
+            }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Remember { object, value } => {
                 self.core.memory.retain(|(o, _)| o != object);
@@ -933,7 +1059,13 @@ impl State {
             Event::TriggerStacked { index } => {
                 self.core.triggers.remove(*index as usize);
             }
-            Event::Cast { .. } | Event::Activated { .. } | Event::RolledBack => {}
+            // "Only once each turn": the activation is remembered for the turn.
+            Event::Activated { ability } => {
+                if let Some(a) = self.stack_data(*ability).and_then(|d| d.ability) {
+                    self.core.activated.push(a);
+                }
+            }
+            Event::Cast { .. } | Event::RolledBack => {}
             Event::LoseGame { player, reason } => {
                 let p = &mut self.core.players[player.0 as usize];
                 p.lost = Some(*reason);
@@ -1103,6 +1235,10 @@ impl State {
         }
         c.phased.canon(s);
         s.bool(c.ending);
+        alloc::format!("{:?}", c.delayed).canon(s);
+        s.u32(c.next_delayed);
+        c.skip_combat.canon(s);
+        s.bool(c.skipping_combat);
         s.len(c.player_control.len());
         for (p, ctl, t) in &c.player_control {
             p.canon(s);
@@ -1128,6 +1264,7 @@ impl State {
             }
             s.bool(d.watch_failed);
             s.u32(d.x);
+            alloc::format!("{:?}", d.program).canon(s);
             s.bool(d.flashback);
             s.len(d.targets.len());
             for t in &d.targets {
@@ -1171,6 +1308,7 @@ impl State {
                 set.canon(s);
             }
             e.env.canon(s);
+            s.bool(e.started);
         }
         s.u32(c.next_effect);
         s.len(c.triggers.len());
@@ -1180,6 +1318,7 @@ impl State {
             s.u32(u32::from(t.ability));
             t.controller.canon(s);
             t.env.canon(s);
+            alloc::format!("{:?}", t.program).canon(s);
         }
         c.drawn_this_turn.canon(s);
         s.len(c.memory.len());
@@ -1188,6 +1327,17 @@ impl State {
             v.canon(s);
         }
         c.damaged_players.canon(s);
+        s.len(c.damage_history.len());
+        for (a, b) in &c.damage_history {
+            a.canon(s);
+            b.canon(s);
+        }
+        c.loyalty_used.canon(s);
+        s.len(c.activated.len());
+        for (o, a) in &c.activated {
+            o.canon(s);
+            s.u32(u32::from(*a));
+        }
         s.len(c.successors.len());
         for (a, b) in &c.successors {
             a.canon(s);
@@ -1219,6 +1369,11 @@ impl State {
                 cb.blocked.canon(s);
                 cb.first_strike.canon(s);
                 s.bool(cb.second_step);
+                s.len(cb.at_planeswalker.len());
+                for (a, p) in &cb.at_planeswalker {
+                    a.canon(s);
+                    p.canon(s);
+                }
             }
         }
         s.u32(c.batches_this_turn);

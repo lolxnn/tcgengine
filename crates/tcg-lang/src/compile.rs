@@ -246,6 +246,10 @@ struct Cx<'p> {
     it: Option<Ty>,
     /// The card's hidden abilities by name, for `grant-own`.
     hidden: HashMap<String, u16>,
+    /// Multi-target slots with a division: (targets binding, shares binding).
+    shares: Vec<(Bind, Bind)>,
+    /// 700.2: a `choose-one` in the body: (number of modes, the mode's binding).
+    modes: Option<(u32, Bind)>,
 }
 
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
@@ -331,6 +335,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         power: None,
         toughness: None,
         colors: Vec::new(),
+        loyalty: None,
         abilities: Vec::new(),
     };
     // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
@@ -338,7 +343,10 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     let mut n = 0u16;
     for f in &items[2..] {
         match f.head() {
-            Some("spell" | "activated" | "static" | "keyword" | "triggered" | "enchant" | "flashback") => n += 1,
+            Some(
+                "spell" | "activated" | "static" | "keyword" | "triggered" | "enchant" | "flashback"
+                | "loyalty-ability",
+            ) => n += 1,
             Some("hidden") => {
                 let name = f.list().and_then(|l| l.get(1)).and_then(Sx::atom).unwrap_or("");
                 hidden.insert(name.to_string(), n);
@@ -379,6 +387,13 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             }
             // 202.2e, 111.4: stated colors (color indicator, tokens).
             "colors" => card.colors = colors(rest)?,
+            // 306.5b: printed loyalty.
+            "loyalty" => {
+                card.loyalty = rest.first().and_then(Sx::atom).and_then(|a| a.parse().ok());
+                if card.loyalty.is_none() {
+                    return err(f, "(loyalty N)");
+                }
+            }
             "pt" => {
                 let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
                 match (n(rest.first()), n(rest.get(1))) {
@@ -387,7 +402,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 }
             }
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
-            "activated" | "static" | "keyword" | "triggered" | "enchant" => {
+            "activated" | "static" | "keyword" | "triggered" | "enchant" | "loyalty-ability" => {
                 card.abilities.push(ability_with(f, prelude, &hidden)?.expect("an ability form"));
             }
             // 702.34a: (flashback (cost …))
@@ -400,6 +415,8 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     depth: 0,
                     it: None,
                     hidden: HashMap::new(),
+                    shares: Vec::new(),
+                    modes: None,
                 };
                 let c =
                     rest.first().ok_or_else(|| Error { message: "(flashback (cost …))".into(), span: f.span() })?;
@@ -432,8 +449,17 @@ fn ability(f: &Sx, prelude: &Prelude) -> Result<Option<Ability>, Error> {
 fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Result<Option<Ability>, Error> {
     let fl = list(f, "an ability")?;
     let rest = &fl[1..];
-    let mut cx =
-        Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None, hidden: hidden.clone() };
+    let mut cx = Cx {
+        prelude,
+        names: Vec::new(),
+        kinds: Vec::new(),
+        fresh: 0,
+        depth: 0,
+        it: None,
+        hidden: hidden.clone(),
+        shares: Vec::new(),
+        modes: None,
+    };
     Ok(Some(match f.head().unwrap_or("") {
         "activated" => {
             let cost_form =
@@ -445,6 +471,7 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
                 match a {
                     ":sorcery" => opts.sorcery = true,
                     ":your-turn" => opts.your_turn = true,
+                    ":once-each-turn" => opts.once_each_turn = true,
                     ":zone" => {
                         opts.zone = Some(zone(
                             rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,
@@ -478,6 +505,20 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
             let rules = rest[i..].iter().map(|r| rule(r, &mut cx)).collect::<Result<Vec<_>, _>>()?;
             Ability::Static { opts, rules }
         }
+        // 606: (loyalty-ability ±N HEADER… BODY…): sorcery timing, once per turn per permanent.
+        "loyalty-ability" => {
+            let n: i32 = rest
+                .first()
+                .and_then(Sx::atom)
+                .and_then(|a| a.trim_start_matches('+').replace('\u{2212}', "-").parse().ok())
+                .ok_or_else(|| Error { message: "(loyalty-ability ±N …)".into(), span: f.span() })?;
+            let program = program_in(&rest[1..], &mut cx)?;
+            Ability::Activated {
+                cost: Cost { mana: None, parts: vec![CostPart::Loyalty(n)] },
+                opts: ActivationOpts { sorcery: true, loyalty: true, ..ActivationOpts::default() },
+                program,
+            }
+        }
         // 702.5: (enchant PRED)
         "enchant" => Ability::Enchant(pred(
             rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
@@ -502,12 +543,26 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
                 match a {
                     ":once-each-turn" => opts.once_each_turn = true,
+                    // 603.4: an intervening "if".
+                    ":if" => {
+                        let c = rest.get(i + 1).ok_or_else(|| Error { message: ":if COND".into(), span: f.span() })?;
+                        let (e, t) = expr(c, &mut cx)?;
+                        expect(c, t, &[Ty::Bool], "a condition")?;
+                        opts.cond = Some(e);
+                        i += 1;
+                    }
+                    ":zone" => {
+                        opts.zone = Some(zone(
+                            rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,
+                        )?);
+                        i += 1;
+                    }
                     _ => return err(&rest[i], "unknown trigger option"),
                 }
                 i += 1;
             }
             let program = program_in(&rest[i..], &mut cx)?;
-            Ability::Triggered { pattern, opts, program }
+            Ability::Triggered { pattern: Box::new(pattern), opts, program }
         }
         "keyword" => {
             let k = atom(
@@ -909,9 +964,7 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 p.object_pred = Some(pred(f, cx)?);
                 p.object = Some(cx.bind(&n, Ty::Object, BindKind::Live));
             }
-            if p.players.is_some() && p.object_pred.is_some() {
-                return err(x, ":to-player and :to-object are exclusive");
-            }
+
             p.combat = named.contains_key("combat");
             if let Some(a) = named.get("amount").copied().flatten() {
                 p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
@@ -1023,6 +1076,10 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "unblockable" => Mod::Unblockable,
         "cant-be-regenerated" => Mod::CantBeRegenerated,
         "cant-be-countered" => Mod::CantBeCountered,
+        "cant-be-countered-by" | "cant-be-targeted-by" => {
+            let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED)"), span: x.span() })?, cx)?;
+            if head == "cant-be-countered-by" { Mod::CantBeCounteredBy(p) } else { Mod::CantBeTargetedBy(p) }
+        }
         "landwalk" => Mod::Landwalk(
             atom(l.get(1).ok_or_else(|| Error { message: "(landwalk SUBTYPE)".into(), span: x.span() })?, "subtype")?
                 .to_lowercase(),
@@ -1042,6 +1099,15 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 .ok_or_else(|| Error { message: "(extra-land-drops N)".into(), span: x.span() })?,
         ),
         "lure" => Mod::MustBeBlockedByAll,
+        "cda-pt" => Mod::CdaPt(num(1, cx)?, num(2, cx)?),
+        "add-subtype-value" => Mod::AddSubtypeValue(num(1, cx)?),
+        "must-attack" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(must-attack OBJECT|PLAYER)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Object, Ty::Player], "an object or a player")?;
+            Mod::MustAttack(e)
+        }
+        "play-from-top" => Mod::PlayFromTop(pred_opt(l.get(1), cx)?),
         "min-blockers" => Mod::MinBlockers(
             l.get(1)
                 .and_then(Sx::atom)
@@ -1060,8 +1126,17 @@ fn mana(x: &Sx) -> Result<ManaCost, Error> {
 }
 
 fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Program, Error> {
-    let mut cx =
-        Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None, hidden: HashMap::new() };
+    let mut cx = Cx {
+        prelude,
+        names: Vec::new(),
+        kinds: Vec::new(),
+        fresh: 0,
+        depth: 0,
+        it: None,
+        hidden: HashMap::new(),
+        shares: Vec::new(),
+        modes: None,
+    };
     program_in(items, &mut cx)
 }
 
@@ -1071,21 +1146,67 @@ fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
     let mut i = 0;
     while let Some(f) = items.get(i) {
         match f.head() {
+            // (target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q | :divide-evenly Q])
             Some("target") => {
-                let l = list(f, "(target NAME SET)")?;
+                let l = list(f, "(target NAME SET …)")?;
                 let (name, set) = match l {
-                    [_, n, s] => (atom(n, "target name")?, s),
-                    _ => return err(f, "(target NAME SET)"),
+                    [_, n, s, ..] => (atom(n, "target name")?, s),
+                    _ => return err(f, "(target NAME SET …)"),
                 };
+                let (pos_, named) = args(&l[3..], &["any-number"]);
+                if !pos_.is_empty() {
+                    return err(f, "(target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q])");
+                }
+                let num =
+                    |k: &str| named.get(k).copied().flatten().and_then(Sx::atom).and_then(|a| a.parse::<u32>().ok());
+                let (mut min, max) = if let Some(n) = num("up-to") {
+                    (0, n)
+                } else if let Some(n) = num("count") {
+                    (n, n)
+                } else if named.contains_key("any-number") {
+                    (0, 255)
+                } else {
+                    (1, 1)
+                };
+                if let Some(m) = num("min") {
+                    min = m;
+                }
                 let (from, ty) = expr(set, cx)?;
-                let ty = match ty {
-                    Ty::Objects => Ty::Object,
-                    Ty::Targets => Ty::Target,
-                    Ty::Players => Ty::Player,
+                let (one, many) = match ty {
+                    Ty::Objects => (Ty::Object, Ty::Objects),
+                    Ty::Targets => (Ty::Target, Ty::Targets),
+                    Ty::Players => (Ty::Player, Ty::Players),
                     _ => return err(set, "a target comes from a set of objects or players"),
                 };
-                let bind = cx.bind(name, ty, BindKind::Live);
-                header.targets.push(Target { bind, from });
+                let (divide, evenly) =
+                    match (named.get("divide").copied().flatten(), named.get("divide-evenly").copied().flatten()) {
+                        (Some(q), None) | (None, Some(q)) => {
+                            let (e, t) = expr(q, cx)?;
+                            expect(q, t, &[Ty::Int], "a number")?;
+                            (Some(e), named.contains_key("divide-evenly"))
+                        }
+                        (None, None) => (None, false),
+                        _ => return err(f, ":divide and :divide-evenly are exclusive"),
+                    };
+                let bind = cx.bind(name, if max == 1 && min == 1 { one } else { many }, BindKind::Live);
+                let shares = divide.as_ref().map(|_| {
+                    let s = cx.bind(&format!("{name}%shares"), Ty::Int, BindKind::Result);
+                    cx.shares.push((bind, s));
+                    s
+                });
+                header.targets.push(Target { bind, from, min, max, divide, evenly, shares });
+            }
+            // "Spend only [color] mana on X".
+            Some("x-color") => {
+                let l = list(f, "(x-color COLOR)")?;
+                header.x_color = Some(colors(&l[1..2])?[0]);
+            }
+            Some("extra-generic") => {
+                let l = list(f, "(extra-generic Q)")?;
+                let q = l.get(1).ok_or_else(|| Error { message: "(extra-generic Q)".into(), span: f.span() })?;
+                let (e, t) = expr(q, cx)?;
+                expect(q, t, &[Ty::Int], "a number")?;
+                header.extra_generic = Some(e);
             }
             Some("additional-cost") => {
                 let l = list(f, "(additional-cost (cost …))")?;
@@ -1096,6 +1217,10 @@ fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         i += 1;
     }
     let body = block(&items[i..], cx)?;
+    if let Some((n, b)) = cx.modes.take() {
+        header.modes = n;
+        header.mode = Some(b);
+    }
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
 }
 
@@ -1129,7 +1254,25 @@ fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     n.ok_or_else(|| Error { message: "(pay-life N)".into(), span: part.span() })?,
                 ));
             }
-            k @ ("sacrifice" | "discard" | "exile-from") => {
+            "remove-counters" => {
+                let k = pos
+                    .first()
+                    .and_then(|a| a.atom())
+                    .ok_or_else(|| Error { message: "(remove-counters KIND N)".into(), span: part.span() })?;
+                let n = pos
+                    .get(1)
+                    .and_then(|a| a.atom())
+                    .and_then(|a| a.parse().ok())
+                    .ok_or_else(|| Error { message: "(remove-counters KIND N)".into(), span: part.span() })?;
+                c.parts.push(CostPart::RemoveCounters { kind: k.to_string(), n });
+            }
+            "mana-x" => {
+                let q = pos.first().ok_or_else(|| Error { message: "(mana-x Q)".into(), span: part.span() })?;
+                let (e, t) = expr(q, cx)?;
+                expect(q, t, &[Ty::Int], "a number")?;
+                c.parts.push(CostPart::GenericMana(e));
+            }
+            k @ ("sacrifice" | "discard" | "exile-from" | "tap-untapped") => {
                 let [name, set] = pos[..] else { return err(part, format!("({k} NAME SET [:count N])")) };
                 let (from, ty) = expr(set, cx)?;
                 if ty != Ty::Objects {
@@ -1141,6 +1284,7 @@ fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 c.parts.push(match k {
                     "sacrifice" => CostPart::Sacrifice { bind, from, count: n },
                     "discard" => CostPart::Discard { bind, from, count: n },
+                    "tap-untapped" => CostPart::TapUntapped { bind, from, count: n },
                     _ => CostPart::ExileFrom { bind, from, count: n },
                 });
             }
@@ -1257,6 +1401,7 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
             let elem = match ty {
                 Ty::Players => Ty::Player,
                 Ty::Objects => Ty::Object,
+                Ty::Targets => Ty::Target,
                 _ => return err(set, "for-each ranges over players or objects"),
             };
             let body_items: Vec<Sx> = l[3..].to_vec();
@@ -1273,12 +1418,67 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         }
         "together" => Stmt::Together(nested(&l[1..], cx)?),
         // 614.12a: (choose-color NAME :by P), (choose-card-name NAME :by P)
-        "choose-color" | "choose-card-name" => {
+        "choose-color" | "choose-card-name" | "choose-creature-type" => {
             let [name] = pos[..] else { return err(x, format!("({head} NAME :by P)")) };
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
-            let domain = if head == "choose-color" { ValueDomain::Color } else { ValueDomain::CardName };
+            let domain = match head {
+                "choose-color" => ValueDomain::Color,
+                "choose-card-name" => ValueDomain::CardName,
+                _ => ValueDomain::CreatureType,
+            };
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             Stmt::ChooseValue { bind, domain, by }
+        }
+        // 700.2: (choose-one (mode BODY…) …): the mode is chosen as it's cast or activated.
+        "choose-one" => {
+            let n = (l.len() - 1) as u32;
+            let bind = cx.bind("%mode", Ty::Int, BindKind::Result);
+            cx.modes = Some((n, bind));
+            let mut otherwise: Vec<Stmt> = Vec::new();
+            for (i, m) in l[1..].iter().enumerate().rev() {
+                if m.head() != Some("mode") {
+                    return err(m, "(mode BODY…)");
+                }
+                let then = nested(&list(m, "(mode BODY…)")?[1..], cx)?;
+                let cond = Expr::Compare(Cmp::Eq, Box::new(Expr::Var(bind)), Box::new(Expr::Int(i as i64 + 1)));
+                otherwise = vec![Stmt::If { cond, then, otherwise }];
+            }
+            otherwise.pop().expect("a mode")
+        }
+        // 603.7: (delayed PATTERN [:once] [:this-turn] BODY…)
+        "delayed" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(delayed PATTERN …)".into(), span: x.span() })?;
+            cx.scoped(|cx| {
+                let pattern = pattern(pat, cx)?;
+                let mut i = 2;
+                let (mut once, mut this_turn) = (false, false);
+                while let Some(a) = l.get(i).and_then(Sx::atom) {
+                    match a {
+                        ":once" => once = true,
+                        ":this-turn" => this_turn = true,
+                        _ => return err(&l[i], ":once or :this-turn"),
+                    }
+                    i += 1;
+                }
+                let body = block(&l[i..], cx)?;
+                let program = std::sync::Arc::new(Program { header: Header::default(), body, binds: cx.kinds.clone() });
+                Ok(Stmt::Delayed { pattern, once, this_turn, program })
+            })?
+        }
+        // (choose-number NAME :by P :max Q)
+        "choose-number" => {
+            let [name] = pos[..] else { return err(x, "(choose-number NAME :by P :max Q)") };
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let max = named_expr(&named, "max", x, cx, &[Ty::Int])?;
+            let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
+            Stmt::ChooseNumber { bind, by, max }
+        }
+        "choose-random-player" => {
+            let [name, set] = pos[..] else { return err(x, "(choose-random-player NAME PLAYERS)") };
+            let (from, t) = expr(set, cx)?;
+            expect(set, t, &[Ty::Players], "players")?;
+            let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
+            Stmt::ChooseRandomPlayer { bind, from }
         }
         "choose-player" => {
             let [name, set] = pos[..] else { return err(x, "(choose-player NAME PLAYERS :by P)") };
@@ -1306,6 +1506,14 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 (Some(":end-of-turn"), _) => Duration::EndOfTurn,
                 (Some(":forever"), _) => Duration::Forever,
                 (Some(":until-your-next-turn"), _) => Duration::UntilYourNextTurn,
+                (_, Some(":during-next-turn-of")) => {
+                    let p = list(d, "(:during-next-turn-of P)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(:during-next-turn-of P)".into(), span: d.span() })?;
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Duration::DuringNextTurnOf(e)
+                }
                 (_, Some(":through-next-untap-of")) => {
                     let p = list(d, "(:through-next-untap-of P)")?
                         .get(1)
@@ -1416,6 +1624,10 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
         "exile-until" => Verb::ExileUntil(objs(0, cx)?),
         "phase-out" => Verb::PhaseOut(objs(0, cx)?),
+        "skip-next-combat" => Verb::SkipNextCombat(typed(0, &[Ty::Player], cx)?),
+        "reveal" => Verb::Reveal(objs(0, cx)?),
+        "look-at" => Verb::LookAt { who: typed(0, &[Ty::Player], cx)?, objs: objs(1, cx)? },
+        "play-free" => Verb::PlayFree(typed(0, &[Ty::Object], cx)?),
         "copy-spell" => Verb::CopySpell(typed(0, &[Ty::Object], cx)?),
         "end-turn" => Verb::EndTurn,
         "control-next-turn" => Verb::ControlNextTurn(typed(0, &[Ty::Player], cx)?),
@@ -1594,19 +1806,32 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "chosen" => (Expr::Chosen, Ty::Int),
         "linked" => (Expr::Linked, Ty::Objects),
         // (some-player NAME PLAYERS COND), (max-over NAME PLAYERS EXPR)
-        "some-player" | "max-over" => {
-            let [_, n, set, body] = l else { return err(x, format!("({head} NAME PLAYERS EXPR)")) };
+        // (some-player NAME PLAYERS COND), (max-over NAME SET EXPR), (sum-over NAME SET EXPR)
+        "some-player" | "max-over" | "sum-over" => {
+            let [_, n, set, body] = l else { return err(x, format!("({head} NAME SET EXPR)")) };
             let (over, t) = expr(set, cx)?;
-            expect(set, t, &[Ty::Players], "players")?;
+            let elem = match (head, t) {
+                (_, Ty::Players) => Ty::Player,
+                ("max-over" | "sum-over", Ty::Objects) => Ty::Object,
+                _ => return err(set, "players (or objects for max-over / sum-over)"),
+            };
+            let kind = if elem == Ty::Object { BindKind::Live } else { BindKind::Result };
             cx.scoped(|cx| {
-                let bind = cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result);
+                let bind = cx.bind(atom(n, "name")?, elem, kind);
                 let (e, t) = expr(body, cx)?;
-                if head == "some-player" {
-                    expect(body, t, &[Ty::Bool], "a condition")?;
-                    Ok((Expr::SomePlayer { bind, over: b(over), cond: b(e) }, Ty::Bool))
-                } else {
-                    expect(body, t, &[Ty::Int], "a number")?;
-                    Ok((Expr::MaxOver { bind, over: b(over), value: b(e) }, Ty::Int))
+                match head {
+                    "some-player" => {
+                        expect(body, t, &[Ty::Bool], "a condition")?;
+                        Ok((Expr::SomePlayer { bind, over: b(over), cond: b(e) }, Ty::Bool))
+                    }
+                    "max-over" => {
+                        expect(body, t, &[Ty::Int], "a number")?;
+                        Ok((Expr::MaxOver { bind, over: b(over), value: b(e) }, Ty::Int))
+                    }
+                    _ => {
+                        expect(body, t, &[Ty::Int], "a number")?;
+                        Ok((Expr::SumOver { bind, over: b(over), value: b(e) }, Ty::Int))
+                    }
                 }
             })?
         }
@@ -1627,12 +1852,12 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             expect(&l[2], nt, &[Ty::Int], "a number")?;
             (Expr::TopOfLibrary(b(p), b(n)), Ty::Objects)
         }
-        "count" => (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Int),
+        "count" => (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Int),
         "power" => (Expr::Power(b(one(cx, &[Ty::Object])?)), Ty::Int),
         "toughness" => (Expr::Toughness(b(one(cx, &[Ty::Object])?)), Ty::Int),
         "mana-value" => (Expr::ManaValue(b(one(cx, &[Ty::Object])?)), Ty::Int),
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
-        "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Bool),
+        "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Bool),
         "enchanted" => (Expr::Enchanted, Ty::Object),
         "counters" => {
             let o = one(cx, &[Ty::Object])?;
@@ -1649,7 +1874,21 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::Holds(b(o), p), Ty::Bool)
         }
         "not" => (Expr::Not(b(one(cx, &[Ty::Bool])?)), Ty::Bool),
-        "+" | "-" | "*" | "<" | "<=" | "=" | ">=" | ">" => {
+        // 601.2d: (share TARGETS T)
+        "share" => {
+            let [_, ts, t] = l else { return err(x, "(share TARGETS T)") };
+            let (te, _) = expr(ts, cx)?;
+            let Expr::Var(b0) = te else { return err(ts, "a divided target binding") };
+            let shares = cx
+                .shares
+                .iter()
+                .find(|p| p.0 == b0)
+                .map(|p| p.1)
+                .ok_or_else(|| Error { message: "that target slot has no division".into(), span: ts.span() })?;
+            let (target, _) = expr(t, cx)?;
+            (Expr::Share { shares, target: b(target) }, Ty::Int)
+        }
+        "+" | "-" | "*" | "/" | "<" | "<=" | "=" | ">=" | ">" => {
             let [_, a, c] = l else { return err(x, format!("({head} A B)")) };
             let (ea, ta) = expr(a, cx)?;
             let (ec, tc) = expr(c, cx)?;
@@ -1659,6 +1898,7 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 "+" => (Expr::Add(b(ea), b(ec)), Ty::Int),
                 "-" => (Expr::Sub(b(ea), b(ec)), Ty::Int),
                 "*" => (Expr::Mul(b(ea), b(ec)), Ty::Int),
+                "/" => (Expr::Div(b(ea), b(ec)), Ty::Int),
                 op => (Expr::Compare(cmp(op), b(ea), b(ec)), Ty::Bool),
             }
         }
@@ -1720,6 +1960,7 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "drawn-this-turn" => Pred::DrawnThisTurn,
             "other" => Pred::Other,
             "enchanted" => Pred::Enchanted,
+            "spell" => Pred::Spell,
             "attacking" => Pred::Attacking,
             "blocking" => Pred::Blocking,
             "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
@@ -1749,7 +1990,8 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         }
         "is" | "same-name-as" => {
             let (e, t) = expr(arg(1)?, cx)?;
-            expect(arg(1)?, t, &[Ty::Object, Ty::Target], "an object")?;
+            // `is` tests membership: one object, or any of a set.
+            expect(arg(1)?, t, &[Ty::Object, Ty::Target, Ty::Objects, Ty::Targets], "an object or a set")?;
             if head == "is" { Pred::Is(b(e)) } else { Pred::SameNameAs(b(e)) }
         }
         "power" | "toughness" | "mana-value" => {
@@ -1792,6 +2034,11 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             expect(arg(1)?, t, &[Ty::Object], "an object")?;
             Pred::SharesColorWith(b(e))
         }
+        "subtype-value" | "dealt-damage-by" => {
+            let (e, _) = expr(arg(1)?, cx)?;
+            if head == "subtype-value" { Pred::SubtypeValue(b(e)) } else { Pred::DealtDamageBy(b(e)) }
+        }
+        "in-zone" => Pred::InZone(zone(arg(1)?)?),
         "color-is" | "named" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Int], "a value")?;

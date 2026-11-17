@@ -1,0 +1,10 @@
+(card "Hunter's Insight"
+  (oracle-id "cf8a0782-f545-445e-abac-d9063dad696b")
+  (cost {2}{G})
+  (types instant)
+  ; Choose target creature you control. Whenever that creature deals combat damage to a player or planeswalker this turn, draw that many cards.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (delayed (dealt-damage :source (s (is t)) :to-player (p (players)) :to-object (o planeswalker) :combat :amount n)
+      :this-turn
+      (draw you n))))

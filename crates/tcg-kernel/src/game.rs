@@ -362,6 +362,7 @@ mod tests {
             power: None,
             toughness: None,
             colors: Vec::new(),
+            loyalty: None,
             abilities: vec![],
         };
         let db = Arc::new(CardDb::new(vec![forest]).unwrap());

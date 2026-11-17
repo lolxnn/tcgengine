@@ -32,6 +32,14 @@ pub enum Reason {
     Replacement { sources: Vec<ObjectId> },
     /// 601.2b: the value of X.
     ChooseX,
+    /// 601.2d: how much of the divided amount this target gets.
+    Divide(TargetChoice),
+    /// 205.3m: a creature type, the index into the database's creature types.
+    CreatureType,
+    /// 700.2: the mode, 1-based.
+    Mode,
+    /// 704.5j: the legendary permanent to keep.
+    LegendRule,
     /// Choose a color: W U B R G = 0..5 (105.1).
     ChooseColor,
     /// Choose a card name: the index of a card in the database (201.3).
@@ -91,6 +99,8 @@ pub enum DecisionKind {
     ChooseTarget {
         slot: u16,
         among: Vec<TargetChoice>,
+        /// A slot taking a variable number of targets: `Done` ends it (601.2c).
+        can_stop: bool,
     },
     /// 601.2g: activate mana abilities before paying, then `Done`.
     ManaAbilities,
@@ -130,6 +140,8 @@ pub enum Response {
     /// 602: activate a non-mana activated ability (index among the card's abilities).
     Activate {
         source: ObjectId,
+        /// The card whose ability it is (the source's own, a copied one, or a granting Aura's).
+        card: crate::db::CardId,
         ability: u16,
     },
     /// 605: activate a mana ability.
@@ -145,6 +157,11 @@ pub enum Response {
     Attack {
         attacker: ObjectId,
         defender: PlayerId,
+    },
+    /// 508.1b: attack a planeswalker.
+    AttackPlaneswalker {
+        attacker: ObjectId,
+        planeswalker: ObjectId,
     },
     Block {
         blocker: ObjectId,

@@ -152,6 +152,8 @@ pub struct CardDef {
     pub toughness: Option<i32>,
     /// A color indicator or a token's stated colors (202.2e, 111.4), W U B R G = 0..5.
     pub colors: Vec<u8>,
+    /// 306.5b: printed loyalty.
+    pub loyalty: Option<i32>,
     pub abilities: Vec<Ability>,
 }
 
@@ -202,6 +204,10 @@ impl Canon for CardDef {
         self.subtypes.canon(s);
         self.power.canon(s);
         self.toughness.canon(s);
+        if let Some(l) = self.loyalty {
+            s.u8(0x4c);
+            l.canon(s);
+        }
         if !self.colors.is_empty() {
             s.len(self.colors.len());
             for c in &self.colors {

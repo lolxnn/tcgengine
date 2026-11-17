@@ -19,6 +19,7 @@ fn card(name: &str, types: Vec<CardType>, supertypes: Vec<Supertype>, sub: &str,
         power: pt.map(|p| p.0),
         toughness: pt.map(|p| p.1),
         colors: Vec::new(),
+        loyalty: None,
         abilities: vec![],
     }
 }

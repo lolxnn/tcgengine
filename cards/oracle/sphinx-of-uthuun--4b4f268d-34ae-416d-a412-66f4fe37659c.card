@@ -1,0 +1,23 @@
+(card "Sphinx of Uthuun"
+  (oracle-id "4b4f268d-34ae-416d-a412-66f4fe37659c")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 5 6)
+  ; Flying
+  ; When this creature enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.
+  (keyword flying)
+  (triggered (enters x (is this))
+    (let cards (top-of-library you 5))
+    (reveal cards)
+    (choose-player o (opponents) :by you)
+    (choose pile (top-of-library you 5) :by o :up-to 5)
+    (as first (may :by you))
+    (if first
+      (together
+        (move pile :to hand)
+        (move (objects library (and (is cards) (not (is pile)))) :to graveyard))
+      :else
+      (together
+        (move (objects library (and (is cards) (not (is pile)))) :to hand)
+        (move pile :to graveyard)))))

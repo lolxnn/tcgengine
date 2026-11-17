@@ -1,0 +1,11 @@
+(card "Consume Spirit"
+  (oracle-id "861fa80d-99e0-4332-a2b8-5aa959fd41a4")
+  (cost {X}{1}{B})
+  (types sorcery)
+  ; Spend only black mana on X.
+  ; Consume Spirit deals X damage to any target and you gain X life.
+  (spell
+    (x-color B)
+    (target t any-target)
+    (damage this x t)
+    (gain-life you x)))

@@ -160,6 +160,8 @@ pub enum Event {
     AttackerDeclared {
         attacker: ObjectId,
         defender: PlayerId,
+        /// 508.1b: the planeswalker it attacks, if any.
+        planeswalker: Option<ObjectId>,
     },
     /// 509.1
     BlockerDeclared {
@@ -200,6 +202,8 @@ pub enum Event {
         ability: u16,
         controller: PlayerId,
         object: Option<ObjectId>,
+        /// A delayed trigger's program (603.7).
+        program: Option<alloc::sync::Arc<tcg_ir::Program>>,
     },
     /// 608.2n: an ability leaves the stack and ceases to exist.
     AbilityRemoved {
@@ -240,6 +244,39 @@ pub enum Event {
         env: Vec<Value>,
         id: Option<u32>,
     },
+    /// 603.7: a delayed triggered ability is created; `id` is filled in when applied.
+    CreateDelayed {
+        source: ObjectId,
+        controller: PlayerId,
+        pattern: tcg_ir::EventPattern,
+        once: bool,
+        this_turn: bool,
+        program: alloc::sync::Arc<tcg_ir::Program>,
+        env: Vec<Value>,
+        id: Option<u32>,
+    },
+    /// 603.7c: a delayed trigger is over (kernel-only).
+    EndDelayed {
+        id: u32,
+    },
+    /// 705: a player chosen at random among these; filled in when applied.
+    RandomPlayer {
+        among: Vec<PlayerId>,
+        chosen: Option<PlayerId>,
+    },
+    /// 500.11: the player skips their next combat phase.
+    SkipCombat {
+        player: PlayerId,
+    },
+    /// 701.20: objects are revealed to (or looked at by) these players.
+    Reveal {
+        objects: Vec<ObjectId>,
+        to: PlayerSet,
+    },
+    /// A delayed-start recorded effect begins (kernel-only).
+    EffectStarted {
+        id: u32,
+    },
     /// 514.2 and other expiries: a recorded effect ends (kernel-only).
     EndEffect {
         id: u32,
@@ -252,6 +289,8 @@ pub enum Event {
         ability: u16,
         controller: PlayerId,
         env: Vec<Value>,
+        /// A delayed trigger's program (603.7); `None` for a card's ability.
+        program: Option<alloc::sync::Arc<tcg_ir::Program>>,
     },
     /// 614.12a: `object` remembers a choice (it carries to the permanent it becomes).
     Remember {
@@ -272,6 +311,16 @@ pub enum Event {
         object: ObjectId,
         kind: alloc::string::String,
         amount: u32,
+    },
+    /// 122.1: counters removed from an object.
+    RemoveCounters {
+        object: ObjectId,
+        kind: alloc::string::String,
+        amount: u32,
+    },
+    /// 606.3: a loyalty ability of this permanent was activated this turn (kernel-only).
+    LoyaltyActivated {
+        object: ObjectId,
     },
     /// 111.1: one (definition, controller, count).
     CreateTokens {

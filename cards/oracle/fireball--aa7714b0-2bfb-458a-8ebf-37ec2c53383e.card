@@ -1,0 +1,10 @@
+(card "Fireball"
+  (oracle-id "aa7714b0-2bfb-458a-8ebf-37ec2c53383e")
+  (cost {X}{R})
+  (types sorcery)
+  ; This spell costs {1} more to cast for each target beyond the first.
+  ; Fireball deals X damage divided evenly, rounded down, among any number of targets.
+  (spell
+    (target ts any-target :any-number :min 1 :divide-evenly x)
+    (extra-generic (- (count ts) 1))
+    (for-each t ts (damage this (share ts t) t))))

@@ -1,0 +1,15 @@
+(card "Skinshifter"
+  (oracle-id "cfa3f2a4-2724-4bc1-bdaf-244051db95ed")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 1)
+  ; {G}: Choose one. Activate only once each turn.
+  ; • Until end of turn, this creature becomes a Rhino with base power and toughness 4/4 and gains trample.
+  ; • Until end of turn, this creature becomes a Bird with base power and toughness 2/2 and gains flying.
+  ; • Until end of turn, this creature becomes a Plant with base power and toughness 0/8.
+  (activated (cost {G}) :once-each-turn
+    (choose-one
+      (mode (effect :end-of-turn (affect this (set-subtypes rhino) (set-base-pt 4 4) (add-ability (keyword trample)))))
+      (mode (effect :end-of-turn (affect this (set-subtypes bird) (set-base-pt 2 2) (add-ability (keyword flying)))))
+      (mode (effect :end-of-turn (affect this (set-subtypes plant) (set-base-pt 0 8)))))))

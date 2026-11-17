@@ -1,0 +1,16 @@
+(card "Arachnus Spinner"
+  (oracle-id "8fea91ee-5849-4c46-8198-fd383d9a55e8")
+  (cost {5}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 5 7)
+  ; Reach
+  ; Tap an untapped Spider you control: Search your graveyard and/or library for a card named Arachnus Web and put it onto the battlefield attached to target creature. If you search your library this way, shuffle.
+  (keyword reach)
+  (activated (cost (tap-untapped s (permanents (and (subtype spider) (controlled-by you)))))
+    (target t creature-permanent)
+    (choose w (union (cards-in you graveyard (name "Arachnus Web")) (cards-in you library (name "Arachnus Web"))) :by you :hidden)
+    (let from-library (holds w (in-zone library)))
+    (move w :to battlefield)
+    (attach (new-object w) t)
+    (if from-library (shuffle you))))

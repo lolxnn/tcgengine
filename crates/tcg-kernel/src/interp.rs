@@ -92,6 +92,10 @@ enum Wait {
     Player {
         bind: u16,
     },
+    /// `choose-number`
+    Number {
+        bind: u16,
+    },
     /// 115.7: a new target for slot `slot` of `spell`.
     NewTarget {
         spell: ObjectId,
@@ -116,6 +120,8 @@ enum Capture {
     LinkedOnly(ObjectId),
     /// Whether the coin flip was won.
     Flip,
+    /// The player chosen at random.
+    RandomPlayer,
     Moved,
     Amount,
     Paid,
@@ -255,21 +261,24 @@ impl Game {
                 e[bind.0 as usize] = Value::Player(p);
                 self.eval_in(cv, ctx, &e, cond).truthy()
             })),
-            Expr::MaxOver { bind, over, value } => Value::Int(
-                ev(over)
+            Expr::MaxOver { bind, over, value } | Expr::SumOver { bind, over, value } => {
+                let o = ev(over);
+                let items: Vec<Value> = o
                     .players()
                     .into_iter()
-                    .map(|p| {
-                        let mut e = env.to_vec();
-                        if e.len() <= bind.0 as usize {
-                            e.resize(bind.0 as usize + 1, Value::None);
-                        }
-                        e[bind.0 as usize] = Value::Player(p);
-                        self.eval_in(cv, ctx, &e, value).int()
-                    })
-                    .max()
-                    .unwrap_or(0),
-            ),
+                    .map(Value::Player)
+                    .chain(o.objects().into_iter().map(Value::Object))
+                    .collect();
+                let vals = items.into_iter().map(|v| {
+                    let mut e = env.to_vec();
+                    if e.len() <= bind.0 as usize {
+                        e.resize(bind.0 as usize + 1, Value::None);
+                    }
+                    e[bind.0 as usize] = v;
+                    self.eval_in(cv, ctx, &e, value).int()
+                });
+                Value::Int(if matches!(e, Expr::SumOver { .. }) { vals.sum() } else { vals.max().unwrap_or(0) })
+            }
             Expr::DealtDamageThisTurn(ps) => {
                 Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
             }
@@ -371,6 +380,20 @@ impl Game {
             Expr::Add(a, b) => Value::Int(ev(a).int().saturating_add(ev(b).int())),
             Expr::Sub(a, b) => Value::Int(ev(a).int().saturating_sub(ev(b).int())),
             Expr::Mul(a, b) => Value::Int(ev(a).int().saturating_mul(ev(b).int())),
+            Expr::Div(a, b) => Value::Int(ev(a).int().checked_div(ev(b).int()).unwrap_or(0)),
+            Expr::Share { shares, target } => {
+                let t = match ev(target) {
+                    Value::Object(o) => Some(crate::protocol::TargetChoice::Object(o)),
+                    Value::Player(p) => Some(crate::protocol::TargetChoice::Player(p)),
+                    _ => None,
+                };
+                match env.get(shares.0 as usize) {
+                    Some(Value::Shares(v)) => {
+                        Value::Int(i64::from(v.iter().find(|x| Some(x.0) == t).map_or(0, |x| x.1)))
+                    }
+                    _ => Value::Int(0),
+                }
+            }
             Expr::Compare(op, a, b) => Value::Bool(cmp(*op, ev(a).int(), ev(b).int())),
             Expr::Exists(s) => {
                 let v = ev(s);
@@ -435,6 +458,13 @@ impl Game {
             Pred::Color(i) => c.colors & (1 << i) != 0,
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
             Pred::NameIs(n) => c.name == *n,
+            Pred::SubtypeValue(v) => {
+                let i = ev(v).int();
+                i >= 0 && self.db.creature_types().get(i as usize).is_some_and(|t| c.subtypes.contains(t))
+            }
+            Pred::DealtDamageBy(o) => ev(o).objects().first().is_some_and(|&src| self.state.dealt_damage(src, id)),
+            Pred::InZone(z) => self.state.object(id).is_some_and(|x| x.zone == zone_of(*z)),
+            Pred::Spell => self.state.object(id).is_some_and(|x| x.zone == Zone::Stack && x.instance != NO_INSTANCE),
             Pred::SharesColorWith(o) => {
                 ev(o).objects().first().and_then(|&x| cv(x)).is_some_and(|other| other.colors & c.colors != 0)
             }
@@ -584,6 +614,13 @@ impl Game {
                 let items: Vec<Value> = match v {
                     Value::Players(ps) => ps.into_iter().map(Value::Player).collect(),
                     Value::Objects(os) => os.into_iter().map(Value::Object).collect(),
+                    Value::Targets(ts) => ts
+                        .into_iter()
+                        .map(|t| match t {
+                            crate::protocol::TargetChoice::Object(o) => Value::Object(o),
+                            crate::protocol::TargetChoice::Player(p) => Value::Player(p),
+                        })
+                        .collect(),
                     _ => Vec::new(),
                 };
                 if let Some(b) = capture {
@@ -686,6 +723,38 @@ impl Game {
                     }
                 }
             }
+            // 603.7a: the delayed trigger keeps this program's bindings.
+            Stmt::Delayed { pattern, once, this_turn, program } => {
+                let e = Event::CreateDelayed {
+                    source: ctx.this,
+                    controller: ctx.you,
+                    pattern: pattern.clone(),
+                    once: *once,
+                    this_turn: *this_turn,
+                    program: program.clone(),
+                    env: env.clone(),
+                    id: None,
+                };
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
+            }
+            // 705
+            Stmt::ChooseRandomPlayer { bind, from } => {
+                let among = self.eval(ctx, &env, from).players();
+                f.wait =
+                    Some(Wait::Child { bind: bind.0, kind: Capture::RandomPlayer, log_from: self.state.log().len() });
+                let child = f.propose(Cause::Effect, vec![Event::RandomPlayer { among, chosen: None }]);
+                Some(Next::Call(Frame::Program(f.clone()), child))
+            }
+            Stmt::ChooseNumber { bind, by, max } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                let max = self.eval(ctx, &env, max).int().max(0) as u32;
+                f.wait = Some(Wait::Number { bind: bind.0 });
+                Some(Next::Ask(
+                    Frame::Program(f.clone()),
+                    by,
+                    DecisionKind::ChooseNumber { reason: Reason::Effect, min: 0, max },
+                ))
+            }
             Stmt::ChooseNewTargets(v) => {
                 let spell = self.eval(ctx, &env, v).objects().first().copied()?;
                 f.wait = Some(Wait::NewTarget { spell, slot: 0, by: ctx.you });
@@ -711,6 +780,9 @@ impl Game {
                 let (reason, max) = match domain {
                     tcg_ir::ValueDomain::Color => (Reason::ChooseColor, 4),
                     tcg_ir::ValueDomain::CardName => (Reason::CardName, self.db.len().saturating_sub(1)),
+                    tcg_ir::ValueDomain::CreatureType => {
+                        (Reason::CreatureType, (self.db.creature_types().len() as u32).saturating_sub(1))
+                    }
                 };
                 Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseNumber { reason, min: 0, max })
             }
@@ -733,7 +805,23 @@ impl Game {
         else {
             unreachable!("pay statement")
         };
-        let cost = cost.clone();
+        let mut cost = cost.clone();
+        // Generic mana chosen during resolution ({X}): its amount is fixed now.
+        let env = f.env.clone();
+        let extra: u32 = cost
+            .parts
+            .iter()
+            .map(|p| match p {
+                tcg_ir::CostPart::GenericMana(e) => self.eval(f.ctx, &env, e).int().max(0) as u32,
+                _ => 0,
+            })
+            .sum();
+        cost.parts.retain(|p| !matches!(p, tcg_ir::CostPart::GenericMana(_)));
+        if extra > 0 {
+            let mut m = cost.mana.unwrap_or_default();
+            m.generic += extra;
+            cost.mana = Some(m);
+        }
         let bind = capture.unwrap_or(u16::MAX);
         f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });
         self.state.open_scope();
@@ -771,6 +859,13 @@ impl Game {
                     })
                     .collect(),
             ),
+            Capture::RandomPlayer => self.state.log()[log_from..]
+                .iter()
+                .find_map(|e| match e.env.event {
+                    Event::RandomPlayer { chosen: Some(p), .. } => Some(Value::Player(p)),
+                    _ => None,
+                })
+                .unwrap_or_default(),
             Capture::Flip => Value::Bool(
                 self.state.log()[log_from..]
                     .iter()
@@ -863,7 +958,14 @@ impl Game {
                 Cause::Counter,
                 live(self, x)
                     .into_iter()
-                    .filter(|&o| on(self, o, Zone::Stack) && !self.has_mod(o, &tcg_ir::Mod::CantBeCountered))
+                    .filter(|&o| {
+                        on(self, o, Zone::Stack)
+                            && !self.legal_mods(crate::chars::Subject::Object(o)).iter().any(|(m, mctx)| match m {
+                                tcg_ir::Mod::CantBeCountered => true,
+                                tcg_ir::Mod::CantBeCounteredBy(p) => self.matches(*mctx, &[], ctx.this, p),
+                                _ => false,
+                            })
+                    })
                     .map(|o| match self.state.stack_data(o).and_then(|d| d.ability) {
                         Some(_) => Event::AbilityRemoved { object: o },
                         None => mv(o, Zone::Graveyard, Place::Top, false, None),
@@ -1033,6 +1135,54 @@ impl Game {
                     Capture::Copied,
                 )
             }
+            // 500.11
+            Verb::SkipNextCombat(who) => (
+                Cause::Effect,
+                player(self, who).map(|p| Event::SkipCombat { player: p }).into_iter().collect(),
+                Capture::Moved,
+            ),
+            // 701.20a
+            Verb::Reveal(x) => (
+                Cause::Effect,
+                vec![Event::Reveal { objects: live(self, x), to: crate::ids::PlayerSet::all(self.state.players()) }],
+                Capture::Moved,
+            ),
+            Verb::LookAt { who, objs } => (
+                Cause::Effect,
+                player(self, who)
+                    .map(|p| Event::Reveal { objects: live(self, objs), to: crate::ids::PlayerSet::only(p) })
+                    .into_iter()
+                    .collect(),
+                Capture::Moved,
+            ),
+            // Play it without paying its mana cost: a land is played (305.1, 305.2: only with a land
+            // play left on your turn), anything else is cast now (601.2b).
+            Verb::PlayFree(x) => {
+                let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
+                let land = self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land));
+                if land {
+                    let st = &self.state;
+                    let ok = st.active() == ctx.you && st.player(ctx.you).lands_played < 1;
+                    let e = if ok {
+                        vec![Event::Move {
+                            object: card,
+                            card: None,
+                            from: Zone::Battlefield,
+                            to: Zone::Battlefield,
+                            position: Position::Top,
+                            tapped: false,
+                            controller: Some(ctx.you),
+                            new: None,
+                        }]
+                    } else {
+                        Vec::new()
+                    };
+                    (Cause::PlayLand, e, Capture::Moved)
+                } else {
+                    let cast = self.begin_cast_free(ctx.you, card);
+                    return Some(Next::Call(Frame::Program(f.clone()), cast));
+                }
+            }
             Verb::PhaseOut(x) => (
                 Cause::Effect,
                 live(self, x)
@@ -1174,6 +1324,10 @@ impl Game {
                 let child = f.propose(Cause::Effect, events);
                 Next::Call(Frame::Program(f), child)
             }
+            (Some(Wait::Number { bind }), Response::Number(n)) => {
+                f.env[bind as usize] = Value::Int(i64::from(n));
+                Next::Keep(Frame::Program(f))
+            }
             (Some(Wait::Value { bind, .. }), Response::Number(n)) => {
                 f.env[bind as usize] = Value::Int(i64::from(n));
                 Next::Keep(Frame::Program(f))
@@ -1244,7 +1398,9 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
     out.retain(|t| match t {
         TargetChoice::Object(o) => g.legal_mods(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx)| match m {
             tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
-            tcg_ir::Mod::Protection(p) => source.is_none() || !g.matches(*mctx, &[], ctx.this, p),
+            tcg_ir::Mod::Protection(p) | tcg_ir::Mod::CantBeTargetedBy(p) => {
+                source.is_none() || !g.matches(*mctx, &[], ctx.this, p)
+            }
             _ => true,
         }),
         _ => true,
@@ -1296,6 +1452,6 @@ impl Game {
             f.wait = None;
             return None;
         }
-        Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseTarget { slot, among }))
+        Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseTarget { slot, among, can_stop: false }))
     }
 }

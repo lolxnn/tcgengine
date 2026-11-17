@@ -1,0 +1,10 @@
+(card "Call to the Grave"
+  (oracle-id "db5a4c25-5ae5-4a04-be79-bdee39b9152c")
+  (cost {4}{B})
+  (types enchantment)
+  ; At the beginning of each player's upkeep, that player sacrifices a non-Zombie creature of their choice.
+  ; At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.
+  (triggered (step-begins upkeep)
+    (choose c (permanents (and creature (not (subtype zombie)) (controlled-by (active-player)))) :by (active-player))
+    (sacrifice c))
+  (triggered (step-begins end) :if (not (exists (permanents creature))) (sacrifice this)))
