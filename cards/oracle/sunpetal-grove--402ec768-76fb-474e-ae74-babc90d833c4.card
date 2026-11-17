@@ -1,5 +1,0 @@
-(card "Sunpetal Grove"
-  (oracle-id "402ec768-76fb-474e-ae74-babc90d833c4")
-  (types land)
-  (static (enters-tapped-unless (you-control (or forest plains))))
-  (activated {T} (add-one-of {G}{W})))

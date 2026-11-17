@@ -1,4 +1,0 @@
-(card "Mountain"
-  (oracle-id "a3fb7228-e76b-4e96-a40e-20b5fed75685")
-  (types basic land)
-  (subtypes mountain))

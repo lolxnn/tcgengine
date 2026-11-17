@@ -1,6 +1,0 @@
-(card "Goblin Piker"
-  (oracle-id "50608184-90d3-43d2-a221-deb186c78323")
-  (cost {1}{R})
-  (types creature)
-  (subtypes goblin warrior)
-  (pt 2 1))

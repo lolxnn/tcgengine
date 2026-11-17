@@ -1,6 +1,0 @@
-(card "Armored Warhorse"
-  (oracle-id "29233aa4-3fa0-4074-ad0f-c8e7101052f3")
-  (cost {W}{W})
-  (types creature)
-  (subtypes horse)
-  (pt 2 3))

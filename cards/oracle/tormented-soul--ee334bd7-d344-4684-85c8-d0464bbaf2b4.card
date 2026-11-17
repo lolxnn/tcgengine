@@ -1,8 +1,0 @@
-(card "Tormented Soul"
-  (oracle-id "ee334bd7-d344-4684-85c8-d0464bbaf2b4")
-  (cost {B})
-  (types creature)
-  (subtypes spirit)
-  (pt 1 1)
-  (static cant-block)
-  (static cant-be-blocked))

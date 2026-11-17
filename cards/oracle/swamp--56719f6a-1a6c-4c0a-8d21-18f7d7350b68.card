@@ -1,4 +1,0 @@
-(card "Swamp"
-  (oracle-id "56719f6a-1a6c-4c0a-8d21-18f7d7350b68")
-  (types basic land)
-  (subtypes swamp))

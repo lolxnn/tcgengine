@@ -1,7 +1,0 @@
-(card "Alabaster Mage"
-  (oracle-id "ea7a8acb-f01f-4a69-9b3c-954d8f0d3155")
-  (cost {1}{W})
-  (types creature)
-  (subtypes human wizard)
-  (pt 2 1)
-  (activated {1}{W} (target t (you-control creature-permanent)) (grant-until-eot t lifelink)))

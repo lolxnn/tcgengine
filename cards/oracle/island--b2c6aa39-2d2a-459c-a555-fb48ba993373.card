@@ -1,4 +1,0 @@
-(card "Island"
-  (oracle-id "b2c6aa39-2d2a-459c-a555-fb48ba993373")
-  (types basic land)
-  (subtypes island))

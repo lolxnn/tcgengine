@@ -1,8 +1,0 @@
-(card "Birds of Paradise"
-  (oracle-id "d3a0b660-358c-41bd-9cd2-41fbf3491b1a")
-  (cost {G})
-  (types creature)
-  (subtypes bird)
-  (pt 0 1)
-  (keywords flying)
-  (activated {T} (add-one-of {W}{U}{B}{R}{G})))

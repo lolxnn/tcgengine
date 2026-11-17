@@ -1,5 +1,0 @@
-(card "Dragonskull Summit"
-  (oracle-id "63398c02-6fb1-481d-9d9f-81063532fbc0")
-  (types land)
-  (static (enters-tapped-unless (you-control (or swamp mountain))))
-  (activated {T} (add-one-of {B}{R})))

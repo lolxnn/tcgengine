@@ -1,7 +1,0 @@
-(card "Stormfront Pegasus"
-  (oracle-id "b35c1b30-c1dc-489f-bd79-ad6566fb9389")
-  (cost {1}{W})
-  (types creature)
-  (subtypes pegasus)
-  (pt 2 1)
-  (keywords flying))

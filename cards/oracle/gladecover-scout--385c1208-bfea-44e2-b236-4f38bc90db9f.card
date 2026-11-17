@@ -1,7 +1,0 @@
-(card "Gladecover Scout"
-  (oracle-id "385c1208-bfea-44e2-b236-4f38bc90db9f")
-  (cost {G})
-  (types creature)
-  (subtypes elf scout)
-  (pt 1 1)
-  (keywords hexproof))

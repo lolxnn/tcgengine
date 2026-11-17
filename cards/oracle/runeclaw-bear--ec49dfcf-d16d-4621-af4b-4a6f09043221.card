@@ -1,6 +1,0 @@
-(card "Runeclaw Bear"
-  (oracle-id "ec49dfcf-d16d-4621-af4b-4a6f09043221")
-  (cost {1}{G})
-  (types creature)
-  (subtypes bear)
-  (pt 2 2))

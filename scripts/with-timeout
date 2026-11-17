@@ -1,6 +1,0 @@
-#!/usr/bin/perl
-# usage: scripts/with-timeout SECONDS cmd args...   (portable `timeout`; kills the process group)
-use strict; my $t = shift; my $pid = fork;
-if ($pid == 0) { setpgrp(0, 0); exec @ARGV or die "exec: $!"; }
-local $SIG{ALRM} = sub { kill 'KILL', -$pid; print STDERR "TIMEOUT after ${t}s: @ARGV\n"; exit 124 };
-alarm $t; waitpid($pid, 0); exit($? >> 8);

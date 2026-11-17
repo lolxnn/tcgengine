@@ -1,6 +1,0 @@
-(card "Zombie Goliath"
-  (oracle-id "eadd88b6-e75a-4482-8382-561718121772")
-  (cost {4}{B})
-  (types creature)
-  (subtypes zombie giant)
-  (pt 4 3))

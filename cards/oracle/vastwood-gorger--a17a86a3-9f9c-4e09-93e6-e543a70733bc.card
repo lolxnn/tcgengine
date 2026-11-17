@@ -1,6 +1,0 @@
-(card "Vastwood Gorger"
-  (oracle-id "a17a86a3-9f9c-4e09-93e6-e543a70733bc")
-  (cost {5}{G})
-  (types creature)
-  (subtypes wurm)
-  (pt 5 6))

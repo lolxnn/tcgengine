@@ -1,7 +1,0 @@
-(card "Stampeding Rhino"
-  (oracle-id "8e4dc1fc-e412-4aa3-8793-5c4abc598521")
-  (cost {4}{G})
-  (types creature)
-  (subtypes rhino)
-  (pt 4 4)
-  (keywords trample))

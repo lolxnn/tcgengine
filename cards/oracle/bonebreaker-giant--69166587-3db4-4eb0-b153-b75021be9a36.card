@@ -1,6 +1,0 @@
-(card "Bonebreaker Giant"
-  (oracle-id "69166587-3db4-4eb0-b153-b75021be9a36")
-  (cost {4}{R})
-  (types creature)
-  (subtypes giant)
-  (pt 4 4))

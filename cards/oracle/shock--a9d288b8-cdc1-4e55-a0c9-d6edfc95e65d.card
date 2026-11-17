@@ -1,5 +1,0 @@
-(card "Shock"
-  (oracle-id "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d")
-  (cost {R})
-  (types instant)
-  (spell (target t any) (deal 2 t)))

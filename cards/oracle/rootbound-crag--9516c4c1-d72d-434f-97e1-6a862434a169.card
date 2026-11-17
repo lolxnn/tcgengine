@@ -1,5 +1,0 @@
-(card "Rootbound Crag"
-  (oracle-id "9516c4c1-d72d-434f-97e1-6a862434a169")
-  (types land)
-  (static (enters-tapped-unless (you-control (or mountain forest))))
-  (activated {T} (add-one-of {R}{G})))

@@ -1,5 +1,0 @@
-(card "Titanic Growth"
-  (oracle-id "61e09dd9-7870-48c2-9177-d6abc3162692")
-  (cost {1}{G})
-  (types instant)
-  (spell (target t creature-permanent) (pump-until-eot t 4 4)))

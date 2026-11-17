@@ -1,7 +1,0 @@
-(card "Gideon's Lawkeeper"
-  (oracle-id "bae86bb0-5a97-4f6a-8a3f-4e6848bfacc0")
-  (cost {W})
-  (types creature)
-  (subtypes human soldier)
-  (pt 1 1)
-  (activated {W}{T} (target t creature-permanent) (tap t)))

@@ -1,9 +1,0 @@
-(card "Jade Mage"
-  (oracle-id "6daf3c59-7636-4d44-872b-67722b4868cb")
-  (cost {1}{G})
-  (types creature)
-  (subtypes human shaman)
-  (pt 2 1)
-  (activated {2}{G}
-    (create-tokens 1
-      (token "Saproling Token" (colors green) (types creature) (subtypes saproling) (pt 1 1)))))

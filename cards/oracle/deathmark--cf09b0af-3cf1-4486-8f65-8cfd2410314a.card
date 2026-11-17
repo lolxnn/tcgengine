@@ -1,5 +1,0 @@
-(card "Deathmark"
-  (oracle-id "cf09b0af-3cf1-4486-8f65-8cfd2410314a")
-  (cost {B})
-  (types sorcery)
-  (spell (target t (and creature-permanent (or green white))) (destroy t)))

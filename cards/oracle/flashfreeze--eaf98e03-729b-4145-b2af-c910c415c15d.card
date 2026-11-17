@@ -1,5 +1,0 @@
-(card "Flashfreeze"
-  (oracle-id "eaf98e03-729b-4145-b2af-c910c415c15d")
-  (cost {1}{U})
-  (types instant)
-  (spell (target t (and spell (or red green))) (counter t)))

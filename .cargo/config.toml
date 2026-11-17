@@ -1,3 +1,0 @@
-[alias]
-# Comprehensive Rules database: `cargo cr show 613.6`, `cargo cr search …` (skill: cr-lookup).
-cr = "run -q -p tcg-cli -- cr"

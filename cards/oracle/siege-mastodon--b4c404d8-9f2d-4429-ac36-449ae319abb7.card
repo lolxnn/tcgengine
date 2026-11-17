@@ -1,6 +1,0 @@
-(card "Siege Mastodon"
-  (oracle-id "b4c404d8-9f2d-4429-ac36-449ae319abb7")
-  (cost {4}{W})
-  (types creature)
-  (subtypes elephant)
-  (pt 3 5))

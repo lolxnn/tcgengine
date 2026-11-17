@@ -1,5 +1,0 @@
-(card "Sorin's Thirst"
-  (oracle-id "ff27ff37-96c0-41af-8881-a078e884e67b")
-  (cost {B}{B})
-  (types instant)
-  (spell (target t creature-permanent) (deal 2 t) (gain-life 2)))

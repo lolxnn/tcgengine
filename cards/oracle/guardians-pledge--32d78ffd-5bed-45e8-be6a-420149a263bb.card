@@ -1,5 +1,0 @@
-(card "Guardians' Pledge"
-  (oracle-id "32d78ffd-5bed-45e8-be6a-420149a263bb")
-  (cost {1}{W}{W})
-  (types instant)
-  (spell (for-each (you-control (and creature-permanent white)) (pump-until-eot it 2 2))))

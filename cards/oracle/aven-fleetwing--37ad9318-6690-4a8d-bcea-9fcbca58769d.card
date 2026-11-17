@@ -1,7 +1,0 @@
-(card "Aven Fleetwing"
-  (oracle-id "37ad9318-6690-4a8d-bcea-9fcbca58769d")
-  (cost {3}{U})
-  (types creature)
-  (subtypes bird soldier)
-  (pt 2 2)
-  (keywords flying hexproof))

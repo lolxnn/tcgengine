@@ -1,7 +1,0 @@
-(card "Llanowar Elves"
-  (oracle-id "68954295-54e3-4303-a6bc-fc4547a4e3a3")
-  (cost {G})
-  (types creature)
-  (subtypes elf druid)
-  (pt 1 1)
-  (activated {T} (add {G})))
