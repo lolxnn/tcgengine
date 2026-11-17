@@ -347,6 +347,12 @@ pub enum Event {
         /// refer to them).
         created: Vec<ObjectId>,
     },
+    /// 114.1: a player gets an emblem (`created`: filled in when applied).
+    CreateEmblem {
+        card: CardId,
+        controller: PlayerId,
+        created: Vec<ObjectId>,
+    },
     /// 704.5d: a token outside the battlefield ceases to exist (kernel-only).
     CeaseToExist {
         object: ObjectId,
@@ -357,6 +363,12 @@ pub enum Event {
         to: ObjectId,
         /// What it was attached to before (it becomes unattached from it).
         from: Option<ObjectId>,
+    },
+    /// 406.3, 708: a card turned face down (only `known` may look at it) or face up.
+    TurnFace {
+        object: ObjectId,
+        down: bool,
+        known: PlayerSet,
     },
     /// 701.3d: no longer attached to anything; it stays on the battlefield.
     Unattach {

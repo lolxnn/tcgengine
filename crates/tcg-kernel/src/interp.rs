@@ -1141,6 +1141,17 @@ impl Game {
                 Capture::Moved,
             ),
             // 701.3
+            // 406.3, 708: the players who know the card now keep knowing it face down.
+            Verb::TurnFace { objs, down } => (
+                Cause::Effect,
+                ev(self, objs)
+                    .objects()
+                    .into_iter()
+                    .filter_map(|o| self.state.object(o).map(|x| (o, x.known_to)))
+                    .map(|(object, known)| Event::TurnFace { object, down: *down, known })
+                    .collect(),
+                Capture::Moved,
+            ),
             // 701.3d
             Verb::Unattach(x) => (
                 Cause::Effect,
@@ -1165,11 +1176,18 @@ impl Game {
                 (Cause::Effect, e, Capture::Moved)
             }
             // 607: exiled and linked to this object's other abilities.
-            Verb::ExileLinked(x) => (
-                Cause::Exile,
-                live(self, x).into_iter().map(|o| mv(o, Zone::Exile, Place::Top, false, None)).collect(),
-                Capture::LinkedOnly(ctx.this),
-            ),
+            Verb::ExileLinked { objs, face_down } => {
+                let mut e = Vec::new();
+                for o in live(self, objs) {
+                    e.push(mv(o, Zone::Exile, Place::Top, false, None));
+                    // 406.3: face down in the same batch, known to those who knew it.
+                    if *face_down {
+                        let known = self.state.object(o).map_or(crate::ids::PlayerSet::EMPTY, |x| x.known_to);
+                        e.push(Event::TurnFace { object: o, down: true, known });
+                    }
+                }
+                (Cause::Exile, e, Capture::LinkedOnly(ctx.this))
+            }
             Verb::Draw { who, n } => {
                 let n = ev(self, n).int().max(0);
                 let who = player(self, who);
@@ -1250,6 +1268,16 @@ impl Game {
                 let e = match (card, player(self, under), n) {
                     (Some(card), Some(controller), 1..) => {
                         vec![Event::CreateTokens { card, controller, count: n, created: Vec::new() }]
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 114.1
+            Verb::CreateEmblem { def, under } => {
+                let e = match (self.db.token_id(def), player(self, under)) {
+                    (Some(card), Some(controller)) => {
+                        vec![Event::CreateEmblem { card, controller, created: Vec::new() }]
                     }
                     _ => Vec::new(),
                 };

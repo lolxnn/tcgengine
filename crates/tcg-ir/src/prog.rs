@@ -268,6 +268,11 @@ pub enum Verb {
         count: Expr,
         under: Expr,
     },
+    /// 114.1: a player gets an emblem with these abilities.
+    CreateEmblem {
+        def: Box<CardDef>,
+        under: Expr,
+    },
     /// 707.2, 111.10: create tokens that are copies of an object.
     CreateTokenCopy {
         of: Expr,
@@ -328,13 +333,22 @@ pub enum Verb {
     },
     /// 701.3d: unattach: they stay on the battlefield, attached to nothing.
     Unattach(Expr),
+    /// 406.3, 708: turn cards face down (those who know them still do) or face up.
+    TurnFace {
+        objs: Expr,
+        down: bool,
+    },
     /// 701.3: attach this (an Equipment) to an object.
     Attach {
         what: Expr,
         to: Expr,
     },
     /// 607: exile, linked to this object's other abilities (`(linked)`), with no automatic return.
-    ExileLinked(Expr),
+    /// `face_down`: exiled face down (406.3), known only to those who knew the card.
+    ExileLinked {
+        objs: Expr,
+        face_down: bool,
+    },
     GainLife {
         who: Expr,
         n: Expr,

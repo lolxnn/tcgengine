@@ -214,6 +214,23 @@ impl Game {
     /// The copiable values of an object (613.1): its card's printed characteristics.
     fn base_chars(&self, id: ObjectId) -> Option<Chars> {
         let o = self.state.object(id)?;
+        // 406.3a, 708.2: a face-down card has no characteristics.
+        if o.face_down {
+            return Some(Chars {
+                card: o.card,
+                name: String::new(),
+                mana_cost: None,
+                colors: 0,
+                supertypes: Vec::new(),
+                types: Vec::new(),
+                subtypes: Vec::new(),
+                power: None,
+                toughness: None,
+                mana_value: 0,
+                controller: o.controller,
+                abilities: Vec::new(),
+            });
+        }
         let d = self.db.def(o.card);
         let abilities = if o.instance == NO_INSTANCE {
             Vec::new() // an ability on the stack has no abilities of its own
@@ -310,6 +327,8 @@ impl Game {
                 for (ai, opts, rules) in self.statics_of(a) {
                     let zone = match opts.zone {
                         Some(z) => crate::interp::zone_of(z),
+                        // 114.4: an emblem's abilities function in the command zone.
+                        None if o_zone == Zone::Command => Zone::Command,
                         None if spell => Zone::Stack,
                         None => Zone::Battlefield,
                     };
@@ -443,6 +462,7 @@ impl Game {
         ids.extend(self.state.battlefield());
         ids.extend(self.state.stack());
         ids.extend(self.state.exile());
+        ids.extend(self.state.command());
         for p in 0..self.state.players() {
             let pl = self.state.player(PlayerId(p));
             ids.extend(&pl.hand);

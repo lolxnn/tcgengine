@@ -201,6 +201,20 @@
       "text_hash": "c69e240c93d73d2f"
     },
     {
+      "rule": "114.1",
+      "status": "implemented",
+      "reasoning": "The command zone holds emblems: (create-emblem (emblem NAME ABILITIES)), a card definition like a token's; its abilities function in the command zone (114.4: statics in the projection, triggers as listeners).",
+      "code": [
+        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "2d3ed01624442051"
+    },
+    {
       "rule": "115.1",
       "status": "partial",
       "reasoning": "BecameTarget events trigger becomes-target patterns (Willbreaker).",
@@ -796,6 +810,19 @@
         "k4"
       ],
       "text_hash": "373177ca2ded6a65"
+    },
+    {
+      "rule": "406.3",
+      "status": "implemented",
+      "reasoning": "Objects have a face_down status; face-down cards have no characteristics (406.3a), are known only to those who knew them, and are hidden in views despite exile being public. (exile-linked X :face-down), turn-face-down / turn-face-up verbs.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "6bf49458d96e4b8d"
     },
     {
       "rule": "500.11",
@@ -1456,12 +1483,13 @@
     {
       "rule": "605.1a",
       "status": "implemented",
-      "reasoning": "Mana ability = no targets and could add mana (derived, never authored).",
+      "reasoning": "Loyalty abilities are never mana abilities, even when they add mana (Koth's -2): they're offered as activations and resolve on the stack.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k7"
       ],
       "text_hash": "49e14d206e35e870"
     },

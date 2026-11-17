@@ -1,0 +1,19 @@
+(card "Venser, the Sojourner"
+  (oracle-id "a8bf8ff8-d924-4fd2-b5ed-05b38f55325a")
+  (cost {3}{W}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes venser)
+  (loyalty 3)
+  ; +2: Exile target permanent you own. Return it to the battlefield under your control at the beginning of the next end step.
+  (loyalty-ability +2
+    (target t (permanents (owned-by you)))
+    (as e (exile t))
+    (delayed (step-begins end) :once (move e :to battlefield :under you)))
+  ; −1: Creatures can't be blocked this turn.
+  (loyalty-ability -1 (effect :end-of-turn (affect (permanents creature) (unblockable))))
+  ; −8: You get an emblem with "Whenever you cast a spell, exile target permanent."
+  (loyalty-ability -8
+    (create-emblem
+      (emblem "Venser Emblem"
+        (triggered (casts s any :by you) (target t (permanents)) (exile t))))))

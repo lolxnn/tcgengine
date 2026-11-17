@@ -54,6 +54,8 @@ pub struct View {
     /// The stack, bottom first.
     pub stack: Vec<ObjectView>,
     pub exile: Vec<ObjectView>,
+    /// 114: emblems.
+    pub command: Vec<ObjectView>,
     pub outcome: Option<Outcome>,
 }
 
@@ -71,7 +73,7 @@ impl Game {
         };
         let object = |id: ObjectId| {
             let o = self.state.object(id).expect("listed object");
-            let known = viewer.is_none_or(|v| o.known_to.0 & v.0 != 0 || o.zone.is_public());
+            let known = viewer.is_none_or(|v| o.known_to.0 & v.0 != 0 || (o.zone.is_public() && !o.face_down));
             let c = self.chars(id);
             ObjectView {
                 id,
@@ -117,6 +119,7 @@ impl Game {
             battlefield: self.state.battlefield().iter().map(|&id| object(id)).collect(),
             stack: self.state.stack().iter().map(|&id| object(id)).collect(),
             exile: self.state.exile().iter().map(|&id| object(id)).collect(),
+            command: self.state.command().iter().map(|&id| object(id)).collect(),
             outcome: self.state.outcome(),
         }
     }

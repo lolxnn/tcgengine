@@ -102,6 +102,8 @@ pub(crate) struct Object {
     pub deathtouched: bool,
     /// Players who know which card this is (P8).
     pub known_to: PlayerSet,
+    /// 406.3, 708: face down (no characteristics; only `known_to` may look at it).
+    pub face_down: bool,
 }
 
 /// What a spell or ability on the stack carries besides its card (v0.5 §5.7.2, S14).
@@ -221,6 +223,8 @@ pub(crate) struct Core {
     /// In the order permanents entered.
     battlefield: Vec<ObjectId>,
     exile: Vec<ObjectId>,
+    /// 114: emblems.
+    command: Vec<ObjectId>,
     /// Bottom first.
     stack: Vec<ObjectId>,
     stack_data: Vec<(ObjectId, StackData)>,
@@ -303,6 +307,7 @@ impl State {
                 players: (0..players).map(|_| player.clone()).collect(),
                 battlefield: Vec::new(),
                 exile: Vec::new(),
+                command: Vec::new(),
                 stack: Vec::new(),
                 stack_data: Vec::new(),
                 links: Vec::new(),
@@ -362,6 +367,9 @@ impl State {
     }
     pub fn exile(&self) -> &[ObjectId] {
         &self.core.exile
+    }
+    pub fn command(&self) -> &[ObjectId] {
+        &self.core.command
     }
     pub fn stack(&self) -> &[ObjectId] {
         &self.core.stack
@@ -521,6 +529,7 @@ impl State {
             counters: Vec::new(),
             token: false,
             deathtouched: false,
+            face_down: false,
             known_to,
         })?);
         match zone {
@@ -840,6 +849,7 @@ impl State {
                             counters: Vec::new(),
                             token: false,
                             deathtouched: false,
+                            face_down: false,
                             known_to: all,
                         })
                         .ok_or(Limit::Objects)?,
@@ -876,6 +886,7 @@ impl State {
                             timestamp: ts,
                             token: true,
                             deathtouched: false,
+                            face_down: false,
                             ..o
                         })
                         .ok_or(Limit::Objects)?,
@@ -980,6 +991,18 @@ impl State {
                 self.core.phased.retain(|x| x != object);
                 self.core.battlefield.push(*object);
             }
+            // 406.3: face down, known only to `known`; 708.8-style: face up, known to everyone.
+            Event::TurnFace { object, down, known } => {
+                // The card itself, or what it became if it moved earlier in this batch (122.6-style).
+                let id =
+                    if self.core.objects.get(object.0).is_some() { Some(*object) } else { self.successor(*object) };
+                let all = PlayerSet::all(self.players());
+                if let Some(id) = id {
+                    let o = self.object_mut(id);
+                    o.face_down = *down;
+                    o.known_to = if *down { *known } else { all };
+                }
+            }
             Event::Attach { object, to, .. } => self.object_mut(*object).attached = Some(*to),
             Event::Unattach { object, .. } => self.object_mut(*object).attached = None,
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
@@ -1051,11 +1074,47 @@ impl State {
                                 counters: Vec::new(),
                                 token: true,
                                 deathtouched: false,
+                                face_down: false,
                                 known_to: PlayerSet::all(self.players()),
                             })
                             .ok_or(Limit::Objects)?,
                     );
                     self.core.battlefield.push(id);
+                    created.push(id);
+                }
+            }
+            // 114.1: an emblem in its owner's command zone.
+            Event::CreateEmblem { card, controller, created } => {
+                for _ in 0..1 {
+                    if self.core.objects.len() >= self.limits.max_objects {
+                        return Err(Limit::Objects);
+                    }
+                    let ts = self.timestamp();
+                    let instance = self.core.next_instance;
+                    self.core.next_instance += 1;
+                    let id = ObjectId(
+                        self.core
+                            .objects
+                            .insert(Object {
+                                card: *card,
+                                instance,
+                                owner: *controller,
+                                controller: *controller,
+                                zone: Zone::Command,
+                                tapped: false,
+                                damage: 0,
+                                timestamp: ts,
+                                control_turn: self.core.turn_number,
+                                attached: None,
+                                counters: Vec::new(),
+                                token: false,
+                                deathtouched: false,
+                                face_down: false,
+                                known_to: PlayerSet::all(self.players()),
+                            })
+                            .ok_or(Limit::Objects)?,
+                    );
+                    self.core.command.push(id);
                     created.push(id);
                 }
             }
@@ -1070,7 +1129,7 @@ impl State {
                         Zone::Battlefield => &mut self.core.battlefield,
                         Zone::Exile => &mut self.core.exile,
                         Zone::Stack => &mut self.core.stack,
-                        Zone::Command => &mut self.core.exile,
+                        Zone::Command => &mut self.core.command,
                     };
                     list.retain(|x| x != object);
                 }
@@ -1156,7 +1215,7 @@ impl State {
             Zone::Battlefield => &mut self.core.battlefield,
             Zone::Exile => &mut self.core.exile,
             Zone::Stack => &mut self.core.stack,
-            Zone::Command => unreachable!("no command zone objects yet"),
+            Zone::Command => &mut self.core.command,
         };
         list.retain(|&x| x != id);
         let ts = self.timestamp();
@@ -1184,6 +1243,7 @@ impl State {
             counters: Vec::new(),
             token: old.token,
             deathtouched: false,
+            face_down: false,
             known_to,
         };
         if self.core.objects.len() >= self.limits.max_objects {
@@ -1198,7 +1258,7 @@ impl State {
             Zone::Battlefield => &mut self.core.battlefield,
             Zone::Exile => &mut self.core.exile,
             Zone::Stack => &mut self.core.stack,
-            Zone::Command => unreachable!("no command zone objects yet"),
+            Zone::Command => &mut self.core.command,
         };
         match position {
             Position::Top => list.push(new_id),
@@ -1233,6 +1293,7 @@ impl State {
             }
             s.bool(o.token);
             s.bool(o.deathtouched);
+            s.bool(o.face_down);
             if knowledge {
                 o.known_to.canon(s);
             }
@@ -1259,7 +1320,7 @@ impl State {
                 s.u32(*n);
             }
         }
-        for zone in [&c.battlefield, &c.exile, &c.stack] {
+        for zone in [&c.battlefield, &c.exile, &c.stack, &c.command] {
             s.len(zone.len());
             for id in zone {
                 id.canon(s);

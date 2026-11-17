@@ -221,8 +221,12 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     }
     for a in &c.abilities {
         match a {
-            Ability::Activated { cost, program, .. } => {
-                if crate::cast::is_mana_ability(program) && (cost.mana.is_some() || cost.parts != [CostPart::Tap]) {
+            Ability::Activated { cost, program, opts } => {
+                // 605.1a: a loyalty ability is never a mana ability.
+                if !opts.loyalty
+                    && crate::cast::is_mana_ability(program)
+                    && (cost.mana.is_some() || cost.parts != [CostPart::Tap])
+                {
                     return Err("mana abilities with costs other than {T} (K4+)".into());
                 }
             }
@@ -264,7 +268,7 @@ fn programs(c: &CardDef) -> impl Iterator<Item = &tcg_ir::Program> {
 /// Token definitions in program statements (111.1).
 fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
     walk(stmts, &mut |s| {
-        if let tcg_ir::Stmt::Verb(tcg_ir::Verb::CreateTokens { def, .. }) = s
+        if let tcg_ir::Stmt::Verb(tcg_ir::Verb::CreateTokens { def, .. } | tcg_ir::Verb::CreateEmblem { def, .. }) = s
             && !out.contains(def)
         {
             out.push((**def).clone());

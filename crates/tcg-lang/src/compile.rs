@@ -1406,7 +1406,7 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         cx.depth -= 1;
         return Ok(());
     }
-    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate", "unpreventable"]);
+    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate", "unpreventable", "face-down"]);
     let s = match head {
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
@@ -1752,6 +1752,26 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             };
             Verb::CreateTokens { def: Box::new(card), count: typed(0, &[Ty::Int], cx)?, under }
         }
+        // (create-emblem (emblem "Name" ABILITY…) [:under P]) (114.1)
+        "create-emblem" => {
+            let def =
+                pos.first().ok_or_else(|| Error { message: "(create-emblem (emblem …))".into(), span: x.span() })?;
+            if def.head() != Some("emblem") {
+                return err(def, "(emblem \"Name\" ABILITY…)");
+            }
+            let mut items = list(def, "(emblem …)")?.to_vec();
+            items[0] = Sx::Atom("card".into(), def.span());
+            let card = compile_card(&Sx::List(items, def.span()), cx.prelude)?;
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    e
+                }
+                None => Expr::You,
+            };
+            Verb::CreateEmblem { def: Box::new(card), under }
+        }
         // (create-token-copy OBJ [:count N] [:under P]) (707.2, 111.10)
         "create-token-copy" => {
             let under = match named.get("under").copied().flatten() {
@@ -1804,8 +1824,10 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             unpreventable: named.contains_key("unpreventable"),
         },
         "unattach" => Verb::Unattach(objs(0, cx)?),
+        "turn-face-down" => Verb::TurnFace { objs: objs(0, cx)?, down: true },
+        "turn-face-up" => Verb::TurnFace { objs: objs(0, cx)?, down: false },
         "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
-        "exile-linked" => Verb::ExileLinked(objs(0, cx)?),
+        "exile-linked" => Verb::ExileLinked { objs: objs(0, cx)?, face_down: named.contains_key("face-down") },
         "gain-life" => Verb::GainLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         "lose-life" => Verb::LoseLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         "shuffle" => Verb::Shuffle(typed(0, &[Ty::Player], cx)?),

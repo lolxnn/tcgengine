@@ -81,8 +81,9 @@ impl Game {
         self.with_projection(|p| {
             let mut out = Vec::new();
             // 113.6: triggered abilities function on the battlefield, or in the zone they name.
+            // 114.4: an emblem's abilities function in the command zone.
             let mut objects: Vec<(ObjectId, Option<tcg_ir::ZoneName>)> =
-                self.state.battlefield().iter().map(|&o| (o, None)).collect();
+                self.state.battlefield().iter().chain(self.state.command()).map(|&o| (o, None)).collect();
             for pl in 0..self.state.players() {
                 let g = &self.state.player(PlayerId(pl)).graveyard;
                 objects.extend(g.iter().map(|&o| (o, Some(tcg_ir::ZoneName::Graveyard))));

@@ -1,0 +1,22 @@
+(card "Koth of the Hammer"
+  (oracle-id "589186e0-3ebe-46a3-a9e7-798b1712fa93")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes koth)
+  (loyalty 3)
+  ; +1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.
+  (loyalty-ability +1
+    (target t (permanents (subtype mountain)))
+    (untap t)
+    (effect :end-of-turn
+      (affect t (add-types creature) (add-subtypes elemental) (set-colors red) (set-base-pt 4 4))))
+  ; −2: Add {R} for each Mountain you control.
+  (loyalty-ability -2
+    (add-mana you {R} :times (count (permanents (and (subtype mountain) (controlled-by you))))))
+  ; −5: You get an emblem with "Mountains you control have '{T}: This land deals 1 damage to any target.'"
+  (loyalty-ability -5
+    (create-emblem
+      (emblem "Koth Emblem"
+        (hidden ping (activated (cost (tap)) (target t any-target) (damage this 1 t)))
+        (static (affect (permanents (and (subtype mountain) (controlled-by you))) (grant-own ping)))))))

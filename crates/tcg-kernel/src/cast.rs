@@ -306,7 +306,11 @@ impl Game {
                     continue;
                 }
                 let functions_in = opts.zone.map_or(Zone::Battlefield, crate::interp::zone_of);
-                if is_mana_ability(program) || functions_in != zone || self.activation_forbidden(p, o, false) {
+                // 605.1a: a loyalty ability is never a mana ability, even when it adds mana.
+                if (is_mana_ability(program) && !opts.loyalty)
+                    || functions_in != zone
+                    || self.activation_forbidden(p, o, false)
+                {
                     continue;
                 }
                 if opts.your_turn && p != st.active() {
