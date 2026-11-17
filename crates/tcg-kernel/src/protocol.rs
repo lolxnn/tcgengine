@@ -27,6 +27,9 @@ pub enum Reason {
     May,
     /// "Add one mana of any of these colors": answered with the index into `colors`.
     ManaColor { colors: Vec<u8> },
+    /// 616.1: which replacement or prevention effect to apply first, answered with the index into
+    /// `sources` (the object each effect comes from).
+    Replacement { sources: Vec<ObjectId> },
 }
 
 /// A target (115): an object or a player.

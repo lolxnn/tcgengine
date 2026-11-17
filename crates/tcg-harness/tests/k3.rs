@@ -1,41 +1,9 @@
 //! K3 exit scenarios (v0.5 §9.5, Q20): the projection, legality, costs, `Forbid`, first strike.
 //! Expected results are the stress catalog's traces, confirmed by rulings.
 
-use tcg_harness::{Driver, db};
+use tcg_harness::{Driver, P0, P1, Spec, scenario};
 use tcg_ir::CardType;
 use tcg_kernel::*;
-
-#[derive(Default)]
-struct Spec<'a> {
-    battlefield: Vec<&'a str>,
-    hand: Vec<&'a str>,
-    graveyard: Vec<&'a str>,
-    /// No filler library (to test drawing from an empty library).
-    empty_library: bool,
-}
-
-const P0: PlayerId = PlayerId(0);
-const P1: PlayerId = PlayerId(1);
-
-fn scenario(p0: Spec, p1: Spec) -> Driver {
-    let db = db();
-    let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n} not in the pool"));
-    for n in p0.battlefield.iter().chain(&p1.battlefield).chain(&p0.hand).chain(&p1.hand) {
-        assert!(db.support(id(n)).unwrap().is_ok(), "{n} is gated: {:?}", db.support(id(n)));
-    }
-    let side = |s: &Spec| PlayerSetup {
-        deck: if s.empty_library { Vec::new() } else { (0..30).map(|_| id("Plains")).collect() },
-        battlefield: s.battlefield.iter().map(|n| id(n)).collect(),
-        hand: s.hand.iter().map(|n| id(n)).collect(),
-        graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
-    };
-    let setup = Setup { players: vec![side(&p0), side(&p1)], seed: 1, limits: Limits::default() };
-    let mut d = Driver::start(db, setup);
-    d.pass_until(|g| {
-        g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
-    });
-    d
-}
 
 fn named(d: &Driver, p: PlayerId, name: &str) -> Chars {
     d.game.chars(d.find(p, name, true)).unwrap()
@@ -188,7 +156,7 @@ fn split_second_stops_spells_but_not_mana_abilities() {
 #[test]
 fn platinum_angel_prevents_losing_and_flies() {
     let mut d = scenario(
-        Spec { battlefield: vec!["Platinum Angel"], empty_library: true, ..Spec::default() },
+        Spec { battlefield: vec!["Platinum Angel"], library: Some(vec![]), ..Spec::default() },
         Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
     );
     // Turn 3: P0 draws from an empty library and doesn't lose.

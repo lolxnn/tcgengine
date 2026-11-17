@@ -4,16 +4,18 @@
     {
       "rule": "101.2",
       "status": "partial",
-      "reasoning": "Forbid rules: can't lose / can't win. A forbidden loss isn't produced by SBAs. Forbid on other events arrives with the K4 event step.",
+      "reasoning": "Forbid rules drop matching proposed events before the first replacement and after each one; concession is exempt (104.3a).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2"
       ],
       "tags": [
         "events",
-        "k3"
+        "k3",
+        "k4"
       ],
       "text_hash": "afc6f80d2940acca"
     },
@@ -321,12 +323,14 @@
     {
       "rule": "120.3a",
       "status": "implemented",
-      "reasoning": "Damage to a player causes a LifeLoss result event in the same batch (Q15).",
+      "reasoning": "Damage to a player adds a LifeLoss result event to the batch, through the replacement step.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
-        "k1"
+        "k1",
+        "k4"
       ],
       "text_hash": "208cc22b0fa26b97"
     },
@@ -341,6 +345,18 @@
         "k1"
       ],
       "text_hash": "b90e1ede23993b04"
+    },
+    {
+      "rule": "120.3f",
+      "status": "implemented",
+      "reasoning": "Lifelink adds a LifeGain result event for the source's controller (Tainted Remedy replaces it).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "376b3b54e1e1b5ff"
     },
     {
       "rule": "120.8",
@@ -492,6 +508,18 @@
         "k2"
       ],
       "text_hash": "1a4c84e3b3bb7df9"
+    },
+    {
+      "rule": "402.2",
+      "status": "implemented",
+      "reasoning": "No maximum hand size is a player mod read by cleanup.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "373177ca2ded6a65"
     },
     {
       "rule": "502.3",
@@ -1054,27 +1082,107 @@
       "text_hash": "7c5a7f6c8687f4a7"
     },
     {
+      "rule": "614.1",
+      "status": "partial",
+      "reasoning": "Replacement rules (modify, instead, prevent) on Draw, Move, Damage, LifeGain, LifeLoss; counters, tokens and other kinds when a card needs them.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "c7e7f7315211e4f3"
+    },
+    {
+      "rule": "614.1a",
+      "status": "implemented",
+      "reasoning": "An instead program runs in place of the event; its events inherit lineage and applied rules.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "64aefe8988485e9c"
+    },
+    {
+      "rule": "614.1c",
+      "status": "partial",
+      "reasoning": "Enters-tapped as a modify on the entering Move; as-enters choices and enters-with-counters later in K4.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "33b376f4f871cf96"
+    },
+    {
       "rule": "614.5",
-      "status": "needed",
-      "reasoning": "Each replacement gets one opportunity per event lineage, across rewrites (dies -> exile). Needs a lineage ID in the event envelope.",
+      "status": "implemented",
+      "reasoning": "Each rule applies at most once per event branch: the applied set is inherited down the rewrite tree, siblings don't share it (Thought Reflection x2: four cards).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
       "design": [
         "docs/architectures/v0.4.md §5.3.2"
       ],
       "tags": [
-        "events"
+        "events",
+        "k4"
       ],
       "text_hash": "b259dcf2ab4285e8"
     },
     {
+      "rule": "614.6",
+      "status": "implemented",
+      "reasoning": "A replaced event never happens; the modified event (or the program's events) happen instead.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "ad4979694ea4c62e"
+    },
+    {
+      "rule": "614.12",
+      "status": "implemented",
+      "reasoning": "Replacements of an entering permanent come from the hypothetical projection with it on the battlefield (Blood Moon + Glacial Fortress).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "68226dc0ff814950"
+    },
+    {
+      "rule": "615.1",
+      "status": "partial",
+      "reasoning": "Prevention as a replacement action on Damage (all, or up to an amount). Amount shields that decrease (UpdateEffect) later.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "afd166b49929b4f8"
+    },
+    {
       "rule": "615.7",
-      "status": "needed",
-      "reasoning": "Amount shields: used-up lifetime; remaining amount changes via kernel-only UpdateEffect.",
+      "status": "partial",
+      "reasoning": "'The next time ... prevent that damage' is a used-up recorded effect; amount shields later.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4",
         "docs/adr/stress-catalog.md S3"
       ],
       "tags": [
-        "lifetimes"
+        "lifetimes",
+        "k4"
       ],
       "text_hash": "15775c4c9e2368db"
     },
@@ -1093,15 +1201,55 @@
     },
     {
       "rule": "616.1",
-      "status": "needed",
-      "reasoning": "The affected player (or controller of the affected object) chooses among applicable replacement/prevention effects: 616.1a self-replacement, 616.1b-d ETB control/copy/back face, 616.1e any; repeat (616.1f). A Decide inside the suspendable Propose frame.",
+      "status": "partial",
+      "reasoning": "More than one applicable: the affected player or the affected object's controller chooses (ChooseNumber, Reason::Replacement). 616.1a-d ordering steps later, with self-replacement and ETB control/copy cards.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2"
       ],
       "tags": [
-        "events"
+        "events",
+        "k4"
       ],
       "text_hash": "2bba9743daf82831"
+    },
+    {
+      "rule": "616.1e",
+      "status": "implemented",
+      "reasoning": "Any applicable effect may be chosen.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "cdb5d5e4a3b3ef45"
+    },
+    {
+      "rule": "616.1f",
+      "status": "implemented",
+      "reasoning": "After each application the event is examined again for the rules now applicable.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "903c1c38a83f8daf"
+    },
+    {
+      "rule": "616.2",
+      "status": "implemented",
+      "reasoning": "A rule can become applicable through another's modification (re-examined after each).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "509e3dddf73d212e"
     },
     {
       "rule": "701.6a",
@@ -1117,13 +1265,14 @@
     },
     {
       "rule": "701.9a",
-      "status": "implemented",
-      "reasoning": "Discard moves a card from hand to graveyard.",
+      "status": "partial",
+      "reasoning": "Discards by effects have cause Discard (Library of Leng matches them); cost discards have cause Cost.",
       "code": [
         "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k4"
       ],
       "text_hash": "da95ff582a29649b"
     },
@@ -1138,6 +1287,30 @@
         "k2"
       ],
       "text_hash": "d288727896a912b8"
+    },
+    {
+      "rule": "701.19a",
+      "status": "implemented",
+      "reasoning": "Regenerate: a prelude verb creating a used-up 'next time destroyed this turn' replacement that removes damage, taps and removes from combat.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "ef30389f77105bb3"
+    },
+    {
+      "rule": "701.19c",
+      "status": "implemented",
+      "reasoning": "'Can't be regenerated' is the destruction's cause (DestroyNoRegen); the destroyed pattern doesn't match it.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "e140c5678d2767e4"
     },
     {
       "rule": "701.21a",
@@ -1282,13 +1455,14 @@
     },
     {
       "rule": "704.5g",
-      "status": "partial",
-      "reasoning": "Lethal damage: to the graveyard. A Destroy event (replaceable by regeneration) arrives with replacements (K4).",
+      "status": "implemented",
+      "reasoning": "Lethal damage destroys (cause Destroy, so regeneration applies); 704.5f toughness 0 doesn't.",
       "code": [
         "crates/tcg-kernel/src/frames.rs"
       ],
       "tags": [
-        "k1"
+        "k1",
+        "k4"
       ],
       "text_hash": "a58bedb7bf76b485"
     },

@@ -1,0 +1,11 @@
+(card "Merfolk Looter"
+  (oracle-id "67362406-b1ca-49e2-800d-9050bfe8742a")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 1 1)
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

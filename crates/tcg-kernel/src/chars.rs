@@ -17,7 +17,7 @@ use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use tcg_ir::{Ability, CardType, ColorIndex, ForbidPattern, ManaCost, Mod, Pred, Rule, Supertype, ZoneName};
+use tcg_ir::{Ability, CardType, ColorIndex, EventKind, ManaCost, Mod, Pred, Rule, Supertype, ZoneName};
 
 use crate::db::CardId;
 use crate::game::Game;
@@ -84,6 +84,29 @@ pub(crate) struct Projection {
     /// 101.2: players who can't lose / can't win.
     pub cant_lose: Vec<PlayerId>,
     pub cant_win: Vec<PlayerId>,
+    /// `Forbid` and replacement rules (v0.5 §5.3.2 step 1), in canonical key order.
+    pub events: Vec<EventRule>,
+}
+
+/// Stable identity of a rule object (v0.5 §5.5.2): (0 static | 1 recorded effect, source object or
+/// effect id, ability, rule).
+pub(crate) type RuleKey = (u8, u64, u32, u32);
+
+/// A `Forbid` or `Replace` rule object, instantiated.
+#[derive(Clone, Debug)]
+pub(crate) struct EventRule {
+    pub key: RuleKey,
+    pub ctx: Ctx,
+    /// The bindings it starts from: a recorded effect's (611.2d), else empty.
+    pub env: Vec<crate::value::Value>,
+    pub rule: Rule,
+}
+
+impl EventRule {
+    /// The recorded effect this rule belongs to.
+    pub fn effect(&self) -> Option<u32> {
+        (self.key.0 == 1).then_some(self.key.1 as u32)
+    }
 }
 
 /// Layers and sublayers in order (613.1–613.4). K3 has no text-changing effects (layer 3) and no
@@ -175,6 +198,9 @@ fn colors_of(cost: Option<ManaCost>) -> u8 {
 
 type Partial = BTreeMap<ObjectId, Chars>;
 
+/// A hypothetical overlay (614.12): this object on the battlefield under this controller.
+type Hyp = Option<(ObjectId, PlayerId)>;
+
 impl Game {
     /// The copiable values of an object (613.1): its card's printed characteristics.
     fn base_chars(&self, id: ObjectId) -> Option<Chars> {
@@ -257,10 +283,12 @@ impl Game {
     }
 
     /// Instantiate the static abilities of every object, from the partial projection.
-    fn instantiate(&self, partial: &Partial, which: Pass) -> Vec<(Inst, Rule)> {
+    fn instantiate(&self, partial: &Partial, which: Pass, hyp: Hyp) -> Vec<(Inst, Rule)> {
         let mut out = Vec::new();
         for (&id, c) in partial {
             let Some(o) = self.state.object(id) else { continue };
+            // 614.12: the entering object as it would exist on the battlefield.
+            let o_zone = if hyp.is_some_and(|(h, _)| h == id) { Zone::Battlefield } else { o.zone };
             let spell = c.is(CardType::Instant) || c.is(CardType::Sorcery);
             for a in &c.abilities {
                 for (ai, opts, rules) in self.statics_of(a) {
@@ -269,7 +297,7 @@ impl Game {
                         None if spell => Zone::Stack,
                         None => Zone::Battlefield,
                     };
-                    if o.zone != zone {
+                    if o_zone != zone {
                         continue;
                     }
                     let ctx = Ctx { this: id, you: c.controller, it: None };
@@ -350,7 +378,20 @@ impl Game {
         out
     }
 
+    /// 614.12 (v0.5 §5.4.5): the projection with `object` on the battlefield under `controller`.
+    /// Never cached, never applied.
+    pub(crate) fn project_hypothetical(&self, object: ObjectId, controller: PlayerId) -> Projection {
+        self.hypothetical.set(Some(object));
+        let p = self.project_with(Some((object, controller)));
+        self.hypothetical.set(None);
+        p
+    }
+
     fn project(&self) -> Projection {
+        self.project_with(None)
+    }
+
+    fn project_with(&self, hyp: Hyp) -> Projection {
         // Projected zones: everything but libraries (no K3 rule ranges over a library).
         let mut partial: Partial = BTreeMap::new();
         let mut ids: Vec<ObjectId> = Vec::new();
@@ -362,14 +403,20 @@ impl Game {
             ids.extend(&pl.hand);
             ids.extend(&pl.graveyard);
         }
+        ids.extend(hyp.map(|(h, _)| h));
         for id in ids {
-            if let Some(c) = self.base_chars(id) {
+            if let Some(mut c) = self.base_chars(id) {
+                if let Some((h, controller)) = hyp
+                    && h == id
+                {
+                    c.controller = controller;
+                }
                 partial.insert(id, c);
             }
         }
         let recorded = self.recorded();
         // Fast path: no static ability functions anywhere and no recorded effect.
-        if recorded.is_empty() && self.instantiate(&partial, Pass::Exists).is_empty() {
+        if recorded.is_empty() && self.instantiate(&partial, Pass::Exists, hyp).is_empty() {
             return Projection { chars: partial, ..Projection::default() };
         }
         let mut latched: Vec<Inst> = Vec::new();
@@ -383,7 +430,7 @@ impl Game {
                     }
                 }
                 for (inst, _) in
-                    self.instantiate(&partial, Pass::Layer(layer)).into_iter().chain(recorded.iter().cloned())
+                    self.instantiate(&partial, Pass::Layer(layer), hyp).into_iter().chain(recorded.iter().cloned())
                 {
                     if !applied.contains(&inst.key)
                         && !cands.iter().any(|c| c.key == inst.key)
@@ -404,7 +451,7 @@ impl Game {
                         // 613.6: an effect that already started applying keeps applying to the same
                         // set; its existence and set can't depend on anything.
                         started.contains(&c.key)
-                            || !cands.iter().any(|d| d.key != c.key && self.depends(&partial, layer, c, d))
+                            || !cands.iter().any(|d| d.key != c.key && self.depends(&partial, layer, c, d, hyp))
                     })
                     .unwrap_or(0);
                 let inst = cands.swap_remove(pick);
@@ -419,7 +466,7 @@ impl Game {
         }
         // Rules from the final abilities (v0.5 §5.4.3).
         let mut proj = Projection { chars: partial.clone(), ..Projection::default() };
-        for (inst, rule) in self.instantiate(&partial, Pass::Final).into_iter().chain(recorded) {
+        for (inst, rule) in self.instantiate(&partial, Pass::Final, hyp).into_iter().chain(recorded) {
             match rule {
                 Rule::Affect { mods, .. } => {
                     for m in mods.into_iter().filter(|m| layer_of(m).is_none()) {
@@ -429,26 +476,36 @@ impl Game {
                     }
                 }
                 Rule::CostIncrease { spells, generic } => proj.cost_increases.push((spells, generic, inst.ctx)),
-                Rule::Forbid(ForbidPattern::LoseGame(e)) => {
-                    proj.cant_lose.extend(self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &[], &e).players())
+                Rule::Forbid(ref pat) => {
+                    let who = || match &pat.players {
+                        Some(e) => self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &inst.env, e).players(),
+                        None => self.state.turn_order_from(PlayerId(0)),
+                    };
+                    match pat.kind {
+                        EventKind::LoseGame => proj.cant_lose.extend(who()),
+                        EventKind::WinGame => proj.cant_win.extend(who()),
+                        _ => {}
+                    }
+                    proj.events.push(EventRule { key: inst.key, ctx: inst.ctx, env: inst.env, rule });
                 }
-                Rule::Forbid(ForbidPattern::WinGame(e)) => {
-                    proj.cant_win.extend(self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &[], &e).players())
+                Rule::Replace { .. } => {
+                    proj.events.push(EventRule { key: inst.key, ctx: inst.ctx, env: inst.env, rule })
                 }
             }
         }
+        proj.events.sort_by_key(|r| r.key);
         proj
     }
 
     /// 613.8a: does `a` depend on `b` (same layer, applying `b` changes `a`'s existence or what it
     /// applies to)? Decided by applying `b` to a copy of the partial projection.
-    fn depends(&self, partial: &Partial, layer: Layer, a: &Inst, b: &Inst) -> bool {
+    fn depends(&self, partial: &Partial, layer: Layer, a: &Inst, b: &Inst, hyp: Hyp) -> bool {
         if a.key.0 == 1 {
             return false; // a recorded effect's existence and affected set are fixed
         }
         let mut trial = partial.clone();
         self.apply_layer(&mut trial, layer, b);
-        let after = self.instantiate(&trial, Pass::Layer(layer));
+        let after = self.instantiate(&trial, Pass::Layer(layer), hyp);
         match after.iter().find(|(i, _)| i.key == a.key) {
             None => true,
             Some((i, _)) => i.set != a.set,
@@ -565,6 +622,11 @@ impl Game {
     pub(crate) fn cost_increase(&self, card: ObjectId) -> u32 {
         let incs = self.with_projection(|p| p.cost_increases.clone());
         incs.iter().filter(|(pred, _, ctx)| self.matches(*ctx, &[], card, pred)).map(|(_, n, _)| *n).sum()
+    }
+
+    /// `Forbid` and replacement rules from the projection.
+    pub(crate) fn event_rules(&self) -> Vec<EventRule> {
+        self.with_projection(|p| p.events.clone())
     }
 
     pub(crate) fn cant_lose(&self, p: PlayerId) -> bool {

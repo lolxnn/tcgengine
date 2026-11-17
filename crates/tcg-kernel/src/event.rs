@@ -43,6 +43,8 @@ pub enum Cause {
     Counter,
     /// 701.8
     Destroy,
+    /// 701.8 with "can't be regenerated" (701.19c).
+    DestroyNoRegen,
     /// 701.21
     Sacrifice,
     /// 701.9
@@ -157,6 +159,10 @@ pub enum Event {
     },
     /// 511.3
     CombatEnded,
+    /// 506.4: a creature is removed from combat (701.19a).
+    RemovedFromCombat {
+        object: ObjectId,
+    },
     /// 510.4: a combat damage step begins as the first-strike step (`first`, with the creatures
     /// that had first or double strike) or as the second step (kernel-only).
     CombatDamageStep {

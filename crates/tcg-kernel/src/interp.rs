@@ -15,6 +15,7 @@ use crate::frames::{Frame, Next};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::protocol::{DecisionKind, Reason, Response};
+use crate::replace::{Inherit, ProposeFrame};
 use crate::state::{NO_INSTANCE, Zone};
 use crate::value::Value;
 
@@ -96,26 +97,52 @@ enum Capture {
     Paid,
 }
 
+/// Which program a frame runs: an ability of a card, or a rule's (a replacement's `instead`).
+#[derive(Clone, Debug)]
+pub(crate) enum Prog {
+    Ability(ProgKey),
+    Rule(alloc::sync::Arc<Program>),
+}
+
 #[derive(Clone, Debug)]
 pub(crate) struct ProgFrame {
-    pub key: ProgKey,
+    pub prog: Prog,
     pub ctx: Ctx,
     pub env: Vec<Value>,
     work: Vec<Work>,
     together: Vec<Vec<Event>>,
     wait: Option<Wait>,
+    /// A replacement program: what its events inherit (614.5).
+    inherit: Option<Inherit>,
 }
 
 impl ProgFrame {
     pub fn new(key: ProgKey, ctx: Ctx, env: Vec<Value>) -> ProgFrame {
         ProgFrame {
-            key,
+            prog: Prog::Ability(key),
             ctx,
             env,
             work: vec![Work::Block { path: Vec::new(), next: 0 }],
             together: Vec::new(),
             wait: None,
+            inherit: None,
         }
+    }
+
+    pub fn with_inherit(prog: Prog, ctx: Ctx, env: Vec<Value>, inherit: Inherit) -> ProgFrame {
+        ProgFrame { prog, inherit: Some(inherit), ..ProgFrame::new(ProgKey { card: CardId(0), ability: 0 }, ctx, env) }
+    }
+
+    /// A `Propose` frame for events this program proposes.
+    fn propose(&self, cause: Cause, events: Vec<Event>) -> Frame {
+        Frame::Propose(Box::new(ProposeFrame::new(cause, events, self.inherit.as_ref())))
+    }
+}
+
+fn prog_of<'a>(g: &'a Game, p: &'a Prog) -> &'a Program {
+    match p {
+        Prog::Ability(k) => program_of(g, *k),
+        Prog::Rule(a) => a,
     }
 }
 
@@ -192,7 +219,12 @@ impl Game {
                 let mut out = Vec::new();
                 for z in zones {
                     let ids: Vec<ObjectId> = match z {
-                        ZoneName::Battlefield => self.state.battlefield().to_vec(),
+                        // 614.12: a hypothetical projection sees the entering object there.
+                        ZoneName::Battlefield => {
+                            let mut v = self.state.battlefield().to_vec();
+                            v.extend(self.hypothetical.get().filter(|h| !v.contains(h)));
+                            v
+                        }
                         ZoneName::Stack => self
                             .state
                             .stack()
@@ -245,6 +277,7 @@ impl Game {
             Expr::Life(p) => ev(p).players().first().map_or(Value::Int(0), |&p| Value::Int(self.state.player(p).life)),
             Expr::Add(a, b) => Value::Int(ev(a).int().saturating_add(ev(b).int())),
             Expr::Sub(a, b) => Value::Int(ev(a).int().saturating_sub(ev(b).int())),
+            Expr::Mul(a, b) => Value::Int(ev(a).int().saturating_mul(ev(b).int())),
             Expr::Compare(op, a, b) => Value::Bool(cmp(*op, ev(a).int(), ev(b).int())),
             Expr::Exists(s) => {
                 let v = ev(s);
@@ -334,7 +367,8 @@ impl Game {
                     if let Some(b) = capture {
                         f.wait = Some(Wait::Child { bind: b, kind: Capture::Moved, log_from: self.state.log().len() });
                     }
-                    return Next::Call(Frame::Program(f), Frame::Propose { cause: Cause::Effect, events });
+                    let child = f.propose(Cause::Effect, events);
+                    return Next::Call(Frame::Program(f), child);
                 }
                 Work::ForEach { at, items, next, .. } => {
                     if (*next as usize) >= items.len() {
@@ -344,7 +378,7 @@ impl Game {
                     let item = items[*next as usize].clone();
                     *next += 1;
                     let at = at.clone();
-                    let p = program_of(self, f.key);
+                    let p = prog_of(self, &f.prog);
                     let (i, _) = *at.last().expect("for-each path");
                     let parent = &at[..at.len() - 1];
                     let Stmt::ForEach { bind, .. } = unwrap_as(&block_at(p, parent)[i as usize]) else {
@@ -357,7 +391,7 @@ impl Game {
                     continue;
                 }
                 Work::Block { path, next } => {
-                    let p = program_of(self, f.key);
+                    let p = prog_of(self, &f.prog);
                     let block = block_at(p, path);
                     if (*next as usize) >= block.len() {
                         f.work.pop();
@@ -482,7 +516,7 @@ impl Game {
                     buf.push(e);
                     return None;
                 }
-                Some(Next::Call(Frame::Program(f.clone()), Frame::Propose { cause: Cause::Effect, events: vec![e] }))
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
             Stmt::Verb(v) => self.verb(f, v, capture),
         }
@@ -509,7 +543,7 @@ impl Game {
 
     /// 118.12, 605.3a: a payment during resolution, inside its own journal scope.
     fn start_pay(&mut self, f: &mut Box<ProgFrame>, at: Path, capture: Option<u16>, by: PlayerId) -> Next {
-        let p = program_of(self, f.key);
+        let p = prog_of(self, &f.prog);
         let Stmt::Pay { cost, .. } = unwrap_as(&block_at(p, &at[..at.len() - 1])[at.last().expect("path").0 as usize])
         else {
             unreachable!("pay statement")
@@ -578,8 +612,9 @@ impl Game {
                 (c, live(self, objs).into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect(), Capture::Moved)
             }
             // 701.8: only permanents can be destroyed.
-            Verb::Destroy(x) => (
-                Cause::Destroy,
+            // 701.19c: "can't be regenerated" is part of the destruction's cause.
+            Verb::Destroy { objs: x, regenerate } => (
+                if *regenerate { Cause::Destroy } else { Cause::DestroyNoRegen },
                 live(self, x)
                     .into_iter()
                     .filter(|&o| on(self, o, Zone::Battlefield))
@@ -674,6 +709,17 @@ impl Game {
             Verb::Tap(x) => {
                 (Cause::Effect, live(self, x).into_iter().map(|object| Event::Tap { object }).collect(), Capture::Moved)
             }
+            // 701.19a
+            Verb::RemoveDamage(x) => (
+                Cause::Effect,
+                live(self, x).into_iter().map(|object| Event::DamageRemoved { object }).collect(),
+                Capture::Moved,
+            ),
+            Verb::RemoveFromCombat(x) => (
+                Cause::Effect,
+                live(self, x).into_iter().map(|object| Event::RemovedFromCombat { object }).collect(),
+                Capture::Moved,
+            ),
             Verb::Untap(x) => (
                 Cause::Effect,
                 live(self, x).into_iter().map(|object| Event::Untap { object }).collect(),
@@ -715,7 +761,7 @@ impl Game {
         if let Some(b) = capture {
             f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len() });
         }
-        Some(Next::Call(Frame::Program(f.clone()), Frame::Propose { cause, events }))
+        Some(Next::Call(Frame::Program(f.clone()), f.propose(cause, events)))
     }
 
     /// A response to a decision a program asked.
@@ -756,7 +802,7 @@ impl Game {
                     return Next::Keep(Frame::Program(f));
                 }
                 let ctx = f.ctx;
-                let p = program_of(self, f.key);
+                let p = prog_of(self, &f.prog);
                 let parent = &at[..at.len() - 1];
                 let Stmt::Pay { by, .. } = unwrap_as(&block_at(p, parent)[at.last().expect("path").0 as usize]) else {
                     unreachable!()
@@ -773,7 +819,8 @@ impl Game {
                     buf.push(e);
                     return Next::Keep(Frame::Program(f));
                 }
-                Next::Call(Frame::Program(f), Frame::Propose { cause: Cause::Effect, events: vec![e] })
+                let child = f.propose(Cause::Effect, vec![e]);
+                Next::Call(Frame::Program(f), child)
             }
             (w, r) => unreachable!("program response {r:?} while waiting for {w:?}"),
         }

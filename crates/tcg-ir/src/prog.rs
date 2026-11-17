@@ -109,6 +109,7 @@ pub enum Expr {
     Life(Box<Expr>),
     Add(Box<Expr>, Box<Expr>),
     Sub(Box<Expr>, Box<Expr>),
+    Mul(Box<Expr>, Box<Expr>),
     Compare(Cmp, Box<Expr>, Box<Expr>),
     Exists(Box<Expr>),
     And(Vec<Expr>),
@@ -149,17 +150,47 @@ pub enum ManaSpec {
 /// ir-v2 §6.3: core verbs, one event kind each.
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Verb {
-    Move { objs: Expr, to: ZoneName, place: Place, tapped: bool, under: Option<Expr>, cause: MoveCause },
-    Destroy(Expr),
+    Move {
+        objs: Expr,
+        to: ZoneName,
+        place: Place,
+        tapped: bool,
+        under: Option<Expr>,
+        cause: MoveCause,
+    },
+    /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
+    Destroy {
+        objs: Expr,
+        regenerate: bool,
+    },
+    /// 701.19a: the parts of regeneration besides the replacement itself.
+    RemoveDamage(Expr),
+    RemoveFromCombat(Expr),
     Sacrifice(Expr),
     Discard(Expr),
     Counter(Expr),
-    Draw { who: Expr, n: Expr },
-    Damage { source: Expr, amount: Expr, to: Expr },
-    GainLife { who: Expr, n: Expr },
-    LoseLife { who: Expr, n: Expr },
+    Draw {
+        who: Expr,
+        n: Expr,
+    },
+    Damage {
+        source: Expr,
+        amount: Expr,
+        to: Expr,
+    },
+    GainLife {
+        who: Expr,
+        n: Expr,
+    },
+    LoseLife {
+        who: Expr,
+        n: Expr,
+    },
     Shuffle(Expr),
-    AddMana { who: Expr, mana: ManaSpec },
+    AddMana {
+        who: Expr,
+        mana: ManaSpec,
+    },
     Tap(Expr),
     Untap(Expr),
 }
@@ -348,29 +379,103 @@ pub enum Mod {
     CantActivate {
         non_mana: bool,
     },
+    /// Players (402.2)
+    NoMaxHandSize,
 }
 
-/// What a `forbid` matches (ir-v2 §8.3, 101.2). K3: game results.
+/// The event kinds a pattern can name (v0.5 §5.3.1). K4: the replaceable kinds so far.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum EventKind {
+    Draw,
+    Move,
+    Damage,
+    LifeGain,
+    LifeLoss,
+    LoseGame,
+    WinGame,
+}
+
+/// The cause a `Move` pattern requires (keyword actions lowered to moves, v0.5 §5.3.1).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum PatCause {
+    /// 701.9a, discarded by an effect (not as a cost).
+    Discard,
+    /// 701.8, a destruction that can be regenerated (701.19c).
+    Destroy,
+}
+
+/// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.
+/// Unset parts match anything.
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
-pub enum ForbidPattern {
-    LoseGame(Expr),
-    WinGame(Expr),
+pub struct EventPattern {
+    pub kind: EventKind,
+    /// The object: the one moving; a damaged permanent.
+    pub object: Option<Bind>,
+    pub object_pred: Option<Pred>,
+    /// The player: drawing, gaining or losing life, losing or winning; a damaged player.
+    pub player: Option<Bind>,
+    pub players: Option<Expr>,
+    /// The source of damage.
+    pub source: Option<Bind>,
+    pub source_pred: Option<Pred>,
+    pub amount: Option<Bind>,
+    pub from: Option<ZoneName>,
+    pub to: Option<ZoneName>,
+    pub cause: Option<PatCause>,
+}
+
+impl EventPattern {
+    pub fn new(kind: EventKind) -> EventPattern {
+        EventPattern {
+            kind,
+            object: None,
+            object_pred: None,
+            player: None,
+            players: None,
+            source: None,
+            source_pred: None,
+            amount: None,
+            from: None,
+            to: None,
+            cause: None,
+        }
+    }
+}
+
+/// A rewrite of one field of the matched event (614.1).
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum Change {
+    /// A `Move` goes to this zone instead.
+    To(ZoneName, Place),
+    /// A permanent enters tapped (614.1c).
+    Tapped,
+    /// Damage, life gained or lost, cards drawn: the new amount.
+    Amount(Expr),
+}
+
+/// What a replacement or prevention effect does (614, 615).
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum ReplaceAction {
+    Modify(Vec<Change>),
+    /// 614.1a: the event doesn't happen; this program runs instead.
+    Instead(alloc::sync::Arc<Program>),
+    /// 615.1: prevent the damage (all of it, or up to the amount).
+    Prevent(Option<Expr>),
 }
 
 /// A rule template (ir-v2 §8; v0.5 §5.5.1).
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Rule {
     /// Apply each mod to every object or player in the set (`It` names each one).
-    Affect {
-        set: Expr,
-        mods: Vec<Mod>,
-    },
+    Affect { set: Expr, mods: Vec<Mod> },
     /// 601.2f: spells matching cost more (positive generic) or less.
-    CostIncrease {
-        spells: Pred,
-        generic: u32,
-    },
-    Forbid(ForbidPattern),
+    CostIncrease { spells: Pred, generic: u32 },
+    /// 101.2: matching events can't happen.
+    Forbid(EventPattern),
+    /// 614, 615 (ir-v2 §8.3). `cond` must hold when the event would happen; with `optional`, that
+    /// player chooses whether to apply it ("you may"). `binds`: the environment the pattern and
+    /// the action need.
+    Replace { pattern: EventPattern, cond: Option<Expr>, optional: Option<Expr>, action: ReplaceAction, binds: u16 },
 }
 
 /// Where and when a static ability functions (113.6, 611.3).
@@ -385,4 +490,8 @@ pub struct StaticOpts {
 pub enum Duration {
     EndOfTurn,
     Forever,
+    /// 615.7, 615.8, 701.19a: used up when it applies; with `this_turn`, also ends at cleanup.
+    NextTime {
+        this_turn: bool,
+    },
 }

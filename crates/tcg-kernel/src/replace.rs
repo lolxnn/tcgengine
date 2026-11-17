@@ -1,0 +1,393 @@
+//! The `Propose` frame: one batch of simultaneous events through the replacement step
+//! (v0.5 §5.3.2 step 1), then applied.
+//!
+//! For each proposed event, in order:
+//! - `Forbid` rules (101.2) drop it, before the first replacement and after each one (D2);
+//! - the applicable replacement and prevention rules are found (for an entering permanent,
+//!   against the hypothetical projection, 614.12); a rule applies at most once to an event and
+//!   its descendants (614.5: `applied` is inherited down the rewrite tree, S2);
+//! - if more than one applies, the affected player (or the affected object's controller)
+//!   chooses (616.1); "you may" replacements ask first (614.1);
+//! - a modification rewrites the event, which is examined again (616.1f, 616.2); prevention
+//!   removes it (615); an `instead` program runs in its place (614.1a), and the events it proposes
+//!   inherit the lineage and the applied rules.
+//!
+//! Damage adds its result events (120.3) to the batch; they go through the same step. A used-up
+//! effect (615.7, 701.19a) ends as it applies.
+//!
+//! Deviation, recorded: the events an `instead` program proposes are applied as their own
+//! batches, before the rest of the replaced event's batch (v0.5 §5.3.2 keeps them in it). No
+//! catalog card distinguishes the two yet.
+
+use alloc::boxed::Box;
+use alloc::vec;
+use alloc::vec::Vec;
+
+use tcg_ir::{Change, EventKind, EventPattern, PatCause, ReplaceAction, Rule};
+
+use crate::chars::{EventRule, RuleKey};
+use crate::event::{Cause, DamageTarget, Event, LossReason, Position};
+use crate::frames::{Frame, Next};
+use crate::game::Game;
+use crate::ids::{EventId, ObjectId, PlayerId};
+use crate::interp::{Prog, ProgFrame, zone_of};
+use crate::protocol::{DecisionKind, Reason, Response};
+use crate::state::Zone;
+use crate::value::Value;
+
+/// What a replacement program's events inherit from the event it replaced (614.5).
+#[derive(Clone, Debug)]
+pub(crate) struct Inherit {
+    pub lineage: EventId,
+    pub applied: Vec<RuleKey>,
+}
+
+/// A proposed event on its way through the replacement step.
+#[derive(Clone, Debug)]
+struct Pend {
+    event: Event,
+    cause: Cause,
+    /// `None`: the event is its own lineage.
+    lineage: Option<EventId>,
+    applied: Vec<RuleKey>,
+}
+
+#[derive(Clone, Debug)]
+enum Wait {
+    /// 616.1: the decider picks one of these for the first queued event.
+    Choose(Vec<(EventRule, Vec<Value>)>),
+    /// 614.1: whether to apply this optional replacement.
+    May(Box<(EventRule, Vec<Value>)>),
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct ProposeFrame {
+    queue: Vec<Pend>,
+    done: Vec<Pend>,
+    wait: Option<Wait>,
+}
+
+impl ProposeFrame {
+    pub fn new(cause: Cause, events: Vec<Event>, inherit: Option<&Inherit>) -> ProposeFrame {
+        let queue = events
+            .into_iter()
+            .map(|event| Pend {
+                event,
+                cause,
+                lineage: inherit.map(|i| i.lineage),
+                applied: inherit.map(|i| i.applied.clone()).unwrap_or_default(),
+            })
+            .collect();
+        ProposeFrame { queue, done: Vec::new(), wait: None }
+    }
+
+    /// A batch whose events have different causes (state-based actions, 704.3).
+    pub fn mixed(events: Vec<(Cause, Event)>) -> ProposeFrame {
+        let queue = events
+            .into_iter()
+            .map(|(cause, event)| Pend { event, cause, lineage: None, applied: Vec::new() })
+            .collect();
+        ProposeFrame { queue, done: Vec::new(), wait: None }
+    }
+}
+
+pub(crate) fn propose(cause: Cause, events: Vec<Event>) -> Frame {
+    Frame::Propose(Box::new(ProposeFrame::new(cause, events, None)))
+}
+
+impl Game {
+    pub(crate) fn step_propose(&mut self, mut f: Box<ProposeFrame>) -> Next {
+        loop {
+            if self.state.outcome().is_some() {
+                return Next::Pop;
+            }
+            let Some(pend) = f.queue.first() else {
+                let done = core::mem::take(&mut f.done);
+                self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
+                return Next::Pop;
+            };
+            if self.forbidden(&pend.event, pend.cause) {
+                f.queue.remove(0);
+                continue;
+            }
+            let mut cands = self.replacements(pend, pend.cause);
+            match cands.len() {
+                0 => {
+                    let p = f.queue.remove(0);
+                    // 120.3: damage's results join the batch and go through this step too.
+                    let results = self.damage_results(&p.event);
+                    let cause = p.cause;
+                    f.done.push(p);
+                    for (i, r) in results.into_iter().enumerate() {
+                        f.queue.insert(i, Pend { event: r, cause, lineage: None, applied: Vec::new() });
+                    }
+                }
+                1 => {
+                    let (rule, env) = cands.remove(0);
+                    if let Some(n) = self.ask_may(&mut f, rule, env) {
+                        return n;
+                    }
+                }
+                _ => {
+                    let decider = self.affected(&f.queue[0].event);
+                    let sources: Vec<ObjectId> = cands.iter().map(|(r, _)| r.ctx.this).collect();
+                    let max = cands.len() as u32 - 1;
+                    f.wait = Some(Wait::Choose(cands));
+                    let kind = DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, min: 0, max };
+                    return Next::Ask(Frame::Propose(f), decider, kind);
+                }
+            }
+        }
+    }
+
+    pub(crate) fn handle_propose(&mut self, mut f: Box<ProposeFrame>, r: Response) -> Next {
+        match (f.wait.take(), r) {
+            (Some(Wait::Choose(mut cands)), Response::Number(i)) => {
+                let (rule, env) = cands.swap_remove(i as usize);
+                self.ask_may(&mut f, rule, env).unwrap_or(Next::Keep(Frame::Propose(f)))
+            }
+            (Some(Wait::May(b)), Response::Bool(yes)) => {
+                let (rule, env) = *b;
+                if yes {
+                    self.replace_first(&mut f, rule, env).unwrap_or(Next::Keep(Frame::Propose(f)))
+                } else {
+                    // Declined: it doesn't apply to this event again (614.5).
+                    f.queue[0].applied.push(rule.key);
+                    Next::Keep(Frame::Propose(f))
+                }
+            }
+            (w, r) => unreachable!("propose response {r:?} while waiting for {w:?}"),
+        }
+    }
+
+    /// An optional replacement asks its player first; otherwise it applies now.
+    fn ask_may(&mut self, f: &mut Box<ProposeFrame>, rule: EventRule, env: Vec<Value>) -> Option<Next> {
+        if let Rule::Replace { optional: Some(who), .. } = &rule.rule {
+            let who = self.eval(rule.ctx, &env, who).players().first().copied().unwrap_or(rule.ctx.you);
+            f.wait = Some(Wait::May(Box::new((rule, env))));
+            return Some(Next::Ask(Frame::Propose(f.clone()), who, DecisionKind::YesNo { reason: Reason::May }));
+        }
+        self.replace_first(f, rule, env)
+    }
+
+    /// Apply a replacement to the first queued event.
+    fn replace_first(&mut self, f: &mut Box<ProposeFrame>, rule: EventRule, env: Vec<Value>) -> Option<Next> {
+        let Rule::Replace { action, .. } = &rule.rule else { unreachable!("a replacement") };
+        // A used-up effect ends as it applies (615.7, 701.19a).
+        if let Some(id) = rule.effect()
+            && self
+                .state
+                .effects()
+                .iter()
+                .any(|e| e.id == id && matches!(e.duration, tcg_ir::Duration::NextTime { .. }))
+        {
+            self.apply_events(vec![(Cause::Procedure, Event::EndEffect { id }, None)]);
+        }
+        let lineage = match f.queue[0].lineage {
+            Some(l) => l,
+            None => self.state.new_lineage(),
+        };
+        let pend = &mut f.queue[0];
+        pend.lineage = Some(lineage);
+        pend.applied.push(rule.key);
+        match action {
+            ReplaceAction::Modify(changes) => {
+                for c in changes {
+                    let amount = match c {
+                        Change::Amount(e) => self.eval(rule.ctx, &env, e).int().max(0) as u32,
+                        _ => 0,
+                    };
+                    match (&mut f.queue[0].event, c) {
+                        (Event::Move { to, position, .. }, Change::To(z, place)) => {
+                            *to = zone_of(*z);
+                            *position = if *place == tcg_ir::Place::Bottom { Position::Bottom } else { Position::Top };
+                        }
+                        (Event::Move { tapped, .. }, Change::Tapped) => *tapped = true,
+                        (
+                            Event::Damage { amount: a, .. }
+                            | Event::LifeGain { amount: a, .. }
+                            | Event::LifeLoss { amount: a, .. },
+                            Change::Amount(_),
+                        ) => *a = amount,
+                        _ => {}
+                    }
+                }
+                // 120.8, 119.8 analog: nothing happens with an amount of zero.
+                if matches!(
+                    f.queue[0].event,
+                    Event::Damage { amount: 0, .. }
+                        | Event::LifeGain { amount: 0, .. }
+                        | Event::LifeLoss { amount: 0, .. }
+                ) {
+                    f.queue.remove(0);
+                }
+                None
+            }
+            ReplaceAction::Prevent(up_to) => {
+                let n = up_to.as_ref().map(|e| self.eval(rule.ctx, &env, e).int().max(0) as u32);
+                if let Event::Damage { amount, .. } = &mut f.queue[0].event {
+                    *amount = n.map_or(0, |n| amount.saturating_sub(n));
+                }
+                if matches!(f.queue[0].event, Event::Damage { amount: 0, .. }) {
+                    f.queue.remove(0);
+                }
+                None
+            }
+            ReplaceAction::Instead(program) => {
+                let p = f.queue.remove(0);
+                let inherit = Inherit { lineage, applied: p.applied };
+                let mut prog_env = env;
+                prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
+                let pf = ProgFrame::with_inherit(Prog::Rule(program.clone()), rule.ctx, prog_env, inherit);
+                Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
+            }
+        }
+    }
+
+    /// 101.2: a `Forbid` rule matches the event. A concession can't be forbidden (104.3a).
+    fn forbidden(&self, e: &Event, cause: Cause) -> bool {
+        if matches!(e, Event::LoseGame { reason: LossReason::Concession, .. }) {
+            return false;
+        }
+        self.event_rules().iter().any(|r| match &r.rule {
+            Rule::Forbid(p) => self.pattern_env(p, r, e, cause).is_some(),
+            _ => false,
+        })
+    }
+
+    /// The replacement rules that would apply to this event now, with their bindings.
+    fn replacements(&self, pend: &Pend, cause: Cause) -> Vec<(EventRule, Vec<Value>)> {
+        // 614.12: replacements of how a permanent enters come from it as it would exist there.
+        let rules = match &pend.event {
+            Event::Move { object, to: Zone::Battlefield, controller, .. } => match self.state.object(*object) {
+                Some(o) => self.project_hypothetical(*object, controller.unwrap_or(o.owner)).events,
+                None => Vec::new(),
+            },
+            _ => self.event_rules(),
+        };
+        let mut out = Vec::new();
+        for r in rules {
+            let Rule::Replace { pattern, cond, .. } = &r.rule else { continue };
+            if pend.applied.contains(&r.key) {
+                continue;
+            }
+            let Some(env) = self.pattern_env(pattern, &r, &pend.event, cause) else { continue };
+            if let Some(c) = cond
+                && !self.eval(r.ctx, &env, c).truthy()
+            {
+                continue;
+            }
+            out.push((r, env));
+        }
+        out
+    }
+
+    /// Match a pattern against a proposed event; the bindings it makes, if it matches.
+    fn pattern_env(&self, p: &EventPattern, r: &EventRule, e: &Event, cause: Cause) -> Option<Vec<Value>> {
+        let size = match &r.rule {
+            Rule::Replace { binds, .. } => *binds as usize,
+            _ => 0,
+        };
+        let mut env = r.env.clone();
+        if env.len() < size {
+            env.resize(size, Value::None);
+        }
+        let set = |env: &mut Vec<Value>, b: Option<tcg_ir::Bind>, v: Value| {
+            if let Some(b) = b {
+                if env.len() <= b.0 as usize {
+                    env.resize(b.0 as usize + 1, Value::None);
+                }
+                env[b.0 as usize] = v;
+            }
+        };
+        let player_ok = |env: &[Value], pl: PlayerId| match &p.players {
+            None => true,
+            Some(x) => self.eval(r.ctx, env, x).players().contains(&pl),
+        };
+        let object_ok = |env: &[Value], o: ObjectId, pred: &Option<tcg_ir::Pred>| match pred {
+            None => true,
+            Some(q) => self.matches(r.ctx, env, o, q),
+        };
+        match (p.kind, e) {
+            (EventKind::Draw, Event::Draw { player, .. }) | (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
+                set(&mut env, p.player, Value::Player(*player));
+                player_ok(&env, *player).then_some(env)
+            }
+            (EventKind::LifeGain, Event::LifeGain { player, amount })
+            | (EventKind::LifeLoss, Event::LifeLoss { player, amount }) => {
+                set(&mut env, p.player, Value::Player(*player));
+                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
+                player_ok(&env, *player).then_some(env)
+            }
+            (EventKind::Move, Event::Move { object, to, .. }) => {
+                let from = self.state.object(*object)?.zone;
+                if p.from.is_some_and(|z| zone_of(z) != from) || p.to.is_some_and(|z| zone_of(z) != *to) {
+                    return None;
+                }
+                match p.cause {
+                    Some(PatCause::Discard) if cause != Cause::Discard => return None,
+                    Some(PatCause::Destroy) if cause != Cause::Destroy => return None,
+                    _ => {}
+                }
+                set(&mut env, p.object, Value::Object(*object));
+                object_ok(&env, *object, &p.object_pred).then_some(env)
+            }
+            (EventKind::Damage, Event::Damage { source, to, amount, .. }) => {
+                set(&mut env, p.source, Value::Object(*source));
+                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
+                if !object_ok(&env, *source, &p.source_pred) {
+                    return None;
+                }
+                match to {
+                    DamageTarget::Player(pl) => {
+                        if p.object_pred.is_some() {
+                            return None;
+                        }
+                        set(&mut env, p.player, Value::Player(*pl));
+                        player_ok(&env, *pl).then_some(env)
+                    }
+                    DamageTarget::Object(o) => {
+                        if p.players.is_some() {
+                            return None;
+                        }
+                        set(&mut env, p.object, Value::Object(*o));
+                        object_ok(&env, *o, &p.object_pred).then_some(env)
+                    }
+                }
+            }
+            _ => None,
+        }
+    }
+
+    /// 616.1: who chooses among replacements: the affected player, or the affected object's
+    /// controller (its owner if it has none).
+    fn affected(&self, e: &Event) -> PlayerId {
+        let of = |o: ObjectId| self.chars(o).map(|c| c.controller).unwrap_or_else(|| self.controller(o));
+        match e {
+            Event::Draw { player, .. }
+            | Event::LifeGain { player, .. }
+            | Event::LifeLoss { player, .. }
+            | Event::LoseGame { player, .. } => *player,
+            Event::Move { object, .. } => of(*object),
+            Event::Damage { to: DamageTarget::Player(p), .. } => *p,
+            Event::Damage { to: DamageTarget::Object(o), .. } => of(*o),
+            _ => self.state.active(),
+        }
+    }
+
+    /// 120.3: the results of a damage event, as events of the same batch.
+    fn damage_results(&self, e: &Event) -> Vec<Event> {
+        let Event::Damage { source, to, amount, .. } = e else { return Vec::new() };
+        let mut out = Vec::new();
+        // 120.3a
+        if let DamageTarget::Player(p) = to {
+            out.push(Event::LifeLoss { player: *p, amount: *amount });
+        }
+        // 120.3f: damage from a source with lifelink causes its controller to gain that much life.
+        let lifelink = self.chars(*source).map(|c| (c.has("lifelink"), c.controller));
+        if let Some((true, controller)) = lifelink {
+            out.push(Event::LifeGain { player: controller, amount: *amount });
+        }
+        out
+    }
+}

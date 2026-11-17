@@ -15,6 +15,7 @@ use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::interp::{Ctx, ProgFrame, ProgKey, program_of, target_candidates};
 use crate::protocol::{DecisionKind, ManaAbility, Reason, Response, TargetChoice};
+use crate::replace::propose;
 use crate::state::Zone;
 use crate::value::Value;
 
@@ -401,7 +402,7 @@ impl Game {
                         object: None,
                     },
                 };
-                Next::Call(Frame::Cast(c), Frame::Propose { cause: Cause::Cast, events: vec![e] })
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]))
             }
             1 => {
                 c.object = self.state.log().iter().rev().find_map(|e| match e.env.event {
@@ -462,7 +463,7 @@ impl Game {
                 } else {
                     Event::Cast { spell: object }
                 };
-                Next::Then(Frame::Propose { cause: Cause::Cast, events: vec![e] })
+                Next::Then(propose(Cause::Cast, vec![e]))
             }
         }
     }
@@ -487,7 +488,7 @@ impl Game {
                     TargetChoice::Player(p) => Value::Player(p),
                 };
                 let b = Event::Bound { object, slot: bind, value: v };
-                Next::Call(Frame::Cast(c), Frame::Propose { cause: Cause::Cast, events: vec![e, b] })
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e, b]))
             }
             Response::Cancel => self.abandon_cast(),
             other => unreachable!("cast response {other:?}"),
@@ -506,13 +507,13 @@ impl Game {
     ) -> Next {
         match (ability, stage) {
             // 305.6: "{T}: Add [mana]": the cost and the mana in one action.
-            (ManaAbility::Intrinsic(c), _) => Next::Then(Frame::Propose {
-                cause: Cause::Effect,
-                events: vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
-            }),
+            (ManaAbility::Intrinsic(c), _) => Next::Then(propose(
+                Cause::Effect,
+                vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
+            )),
             (ManaAbility::Printed(_), 0) => Next::Call(
                 Frame::ManaAbility { player, source, ability, stage: 1 },
-                Frame::Propose { cause: Cause::Cost, events: vec![Event::Tap { object: source }] },
+                propose(Cause::Cost, vec![Event::Tap { object: source }]),
             ),
             (ManaAbility::Printed(i), _) => {
                 let card = self.chars(source).map(|o| o.card);
@@ -613,10 +614,7 @@ impl Game {
                     f.generic -= 1;
                 }
                 let player = f.player;
-                Next::Call(
-                    Frame::Pay(f),
-                    Frame::Propose { cause: Cause::Cost, events: vec![Event::SpendMana { player, color: c }] },
-                )
+                Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::SpendMana { player, color: c }]))
             }
             Response::PayPart(i) => {
                 let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
@@ -624,19 +622,13 @@ impl Game {
                     CostPart::Tap => {
                         f.parts.retain(|(j, _)| *j != i);
                         let object = f.ctx.this;
-                        Next::Call(
-                            Frame::Pay(f),
-                            Frame::Propose { cause: Cause::Cost, events: vec![Event::Tap { object }] },
-                        )
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Tap { object }]))
                     }
                     CostPart::PayLife(n) => {
                         f.parts.retain(|(j, _)| *j != i);
                         let player = f.player;
                         // 119.4: paying life is losing it.
-                        Next::Call(
-                            Frame::Pay(f),
-                            Frame::Propose { cause: Cause::Cost, events: vec![Event::LifeLoss { player, amount: n }] },
-                        )
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::LifeLoss { player, amount: n }]))
                     }
                     _ => {
                         f.choosing = Some((i, Vec::new()));
@@ -676,7 +668,7 @@ impl Game {
                     new: None,
                 }));
                 let _ = cause;
-                Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events })
+                Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
             }
             other => unreachable!("pay response {other:?}"),
         }
@@ -739,13 +731,13 @@ impl Game {
                     new: None,
                 }
             };
-            return Next::Then(Frame::Propose { cause: Cause::Resolve, events: vec![e] });
+            return Next::Then(propose(Cause::Resolve, vec![e]));
         }
         let Some(key) = key else {
             // 608.3: a permanent spell enters the battlefield under its controller's control.
-            return Next::Then(Frame::Propose {
-                cause: Cause::Resolve,
-                events: vec![Event::Move {
+            return Next::Then(propose(
+                Cause::Resolve,
+                vec![Event::Move {
                     object,
                     card: None,
                     from: Zone::Stack,
@@ -755,7 +747,7 @@ impl Game {
                     controller: Some(controller),
                     new: None,
                 }],
-            });
+            ));
         };
         let prog = program_of(self, key).clone();
         let this = data.ability.map_or(object, |(src, _)| src);
@@ -790,7 +782,7 @@ impl Game {
                     new: None,
                 }
             };
-            return Next::Then(Frame::Propose { cause: Cause::Fizzle, events: vec![e] });
+            return Next::Then(propose(Cause::Fizzle, vec![e]));
         }
         Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(ProgFrame::new(key, ctx, env))))
     }

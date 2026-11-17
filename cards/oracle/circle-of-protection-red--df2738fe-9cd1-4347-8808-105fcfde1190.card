@@ -1,0 +1,10 @@
+(card "Circle of Protection: Red"
+  (oracle-id "df2738fe-9cd1-4347-8808-105fcfde1190")
+  (cost {1}{W})
+  (types enchantment)
+  ; {1}: The next time a red source of your choice would deal damage to you this turn, prevent
+  ; that damage.
+  (activated (cost {1})
+    (choose s (union (permanents (color red)) (spells (color red))) :by you)
+    (effect (:next-time :this-turn)
+      (prevent (dealt-damage :source (d (is s)) :to-player (p you))))))

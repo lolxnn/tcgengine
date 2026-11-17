@@ -17,6 +17,7 @@ use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::interp::ProgFrame;
 use crate::protocol::{DecisionKind, DeclareKind, ManaAbility, Outcome, Reason, Response};
+use crate::replace::{ProposeFrame, propose};
 use crate::state::{Step, Zone};
 use tcg_ir::Mod;
 
@@ -51,11 +52,8 @@ pub(crate) enum Frame {
     },
     /// 704.3: state-based actions until none apply.
     Sba,
-    /// v0.5 §5.3.2: apply one batch of simultaneous events.
-    Propose {
-        cause: Cause,
-        events: Vec<Event>,
-    },
+    /// v0.5 §5.3.2: one batch of simultaneous events through the replacement step.
+    Propose(Box<ProposeFrame>),
     /// 508.1
     Attackers {
         declared: Vec<(ObjectId, PlayerId)>,
@@ -126,10 +124,6 @@ pub(crate) enum Next {
     Then(Frame),
 }
 
-fn propose(cause: Cause, events: Vec<Event>) -> Frame {
-    Frame::Propose { cause, events }
-}
-
 impl Game {
     fn hand(&self, p: PlayerId) -> Vec<ObjectId> {
         self.state.player(p).hand.clone()
@@ -144,10 +138,7 @@ impl Game {
 
     pub(crate) fn step_frame(&mut self, frame: Frame) -> Next {
         match frame {
-            Frame::Propose { cause, events } => {
-                self.apply_batch(cause, events);
-                Next::Pop
-            }
+            Frame::Propose(f) => self.step_propose(f),
             Frame::Start { stage } => self.step_start(stage),
             Frame::Mulligan(m) => self.step_mulligan(m),
             Frame::Turns => self.step_turns(),
@@ -163,7 +154,7 @@ impl Game {
             }
             Frame::Sba => match self.sba_events() {
                 events if events.is_empty() => Next::Pop,
-                events => Next::Call(Frame::Sba, propose(Cause::Sba, events)),
+                events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events)))),
             },
             Frame::Attackers { declared } => {
                 if self.attack_candidates(&declared).is_empty() {
@@ -481,7 +472,8 @@ impl Game {
     // ---------------------------------------------------------------------------------------
     // State-based actions (704). K1: 704.5a, 704.5b, 704.5f, 704.5g.
 
-    pub(crate) fn sba_events(&self) -> Vec<Event> {
+    /// 704.3: every state-based action that applies, with its cause (704.5g destroys).
+    pub(crate) fn sba_events(&self) -> Vec<(Cause, Event)> {
         let mut out = Vec::new();
         for p in self.state.turn_order_from(self.state.active()) {
             let pl = self.state.player(p);
@@ -490,18 +482,20 @@ impl Game {
                 continue;
             }
             if pl.life <= 0 {
-                out.push(Event::LoseGame { player: p, reason: LossReason::Life });
+                out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::Life }));
             } else if pl.drew_from_empty {
-                out.push(Event::LoseGame { player: p, reason: LossReason::EmptyLibrary });
+                out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::EmptyLibrary }));
             }
         }
         for (id, c) in self.creatures() {
             let toughness = c.toughness.unwrap_or(0);
             let damage = self.state.object(id).map_or(0, |o| o.damage);
-            if toughness <= 0 || (damage > 0 && i64::from(damage) >= i64::from(toughness)) {
-                // 704.5f (toughness 0 or less), 704.5g (lethal damage; destruction is a move to
-                // the graveyard while nothing can replace it, K1).
-                out.push(move_to(id, Zone::Graveyard, Position::Top));
+            if toughness <= 0 {
+                // 704.5f: put into its owner's graveyard (not destroyed: regeneration can't help).
+                out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));
+            } else if damage > 0 && i64::from(damage) >= i64::from(toughness) {
+                // 704.5g: lethal damage destroys it (701.8; regeneration can replace it).
+                out.push((Cause::Destroy, move_to(id, Zone::Graveyard, Position::Top)));
             }
         }
         out
@@ -651,7 +645,10 @@ impl Game {
             // 514.1: discard down to maximum hand size.
             0 => {
                 let hand = self.hand(active);
-                if hand.len() > MAX_HAND {
+                // 402.2: unless an effect says the player has no maximum hand size.
+                let unlimited =
+                    self.legal_mods(Subject::Player(self.state.active())).iter().any(|(m, _)| *m == Mod::NoMaxHandSize);
+                if hand.len() > MAX_HAND && !unlimited {
                     let remaining = (hand.len() - MAX_HAND) as u32;
                     let kind = DecisionKind::ChooseObject {
                         reason: Reason::DiscardToHandSize,
@@ -677,7 +674,12 @@ impl Game {
                         self.state
                             .effects()
                             .iter()
-                            .filter(|e| e.duration == tcg_ir::Duration::EndOfTurn)
+                            .filter(|e| {
+                                matches!(
+                                    e.duration,
+                                    tcg_ir::Duration::EndOfTurn | tcg_ir::Duration::NextTime { this_turn: true }
+                                )
+                            })
                             .map(|e| Event::EndEffect { id: e.id }),
                     )
                     .collect();
@@ -755,6 +757,7 @@ impl Game {
             (Frame::Cast(c), r) => self.handle_cast(c, r),
             (Frame::Pay(f), r) => self.handle_pay(f, r),
             (Frame::Program(f), r) => self.handle_program(f, r),
+            (Frame::Propose(f), r) => self.handle_propose(f, r),
             (Frame::Priority { player, .. }, Response::PlayLand(card)) => {
                 // 116.2a; 117.3c: the player receives priority again.
                 Next::Call(
@@ -874,27 +877,16 @@ impl Game {
     // ---------------------------------------------------------------------------------------
     // Applying a batch (v0.5 §5.3.2, K1: no replacement, prevention, triggers)
 
-    fn apply_batch(&mut self, cause: Cause, events: Vec<Event>) {
+    /// Steps 2–5 of v0.5 §5.3.2 for the final events of a batch (with their lineage).
+    pub(crate) fn apply_events(&mut self, events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
         if let Some(limit) = self.state.count_batch() {
             self.state.end_on_limit(limit);
             return;
         }
         let batch = self.state.new_batch();
-        // Step 1 (replacement, prevention, forbid): no rule objects exist in K1.
-        // Result events (120.3a): damage to a player causes that player to lose that much life.
-        let mut expanded = Vec::with_capacity(events.len());
-        for e in events {
-            let result = match &e {
-                Event::Damage { to: DamageTarget::Player(p), amount, .. } => {
-                    Some(Event::LifeLoss { player: *p, amount: *amount })
-                }
-                _ => None,
-            };
-            expanded.push(e);
-            expanded.extend(result);
-        }
+        let expanded = events;
         // 608.2h: last known information from the projection as it was before the batch (M1).
-        for e in &expanded {
+        for (_, e, _) in &expanded {
             let id = match e {
                 Event::Move { object, .. } | Event::AbilityRemoved { object } => *object,
                 _ => continue,
@@ -913,8 +905,11 @@ impl Game {
                 self.state.remember_lki(id, lki);
             }
         }
-        for event in expanded {
-            let env = self.state.envelope(batch, cause, event);
+        for (cause, event, lineage) in expanded {
+            let mut env = self.state.envelope(batch, cause, event);
+            if let Some(l) = lineage {
+                env.lineage = l;
+            }
             if let Err(limit) = self.state.apply(&self.db, env) {
                 self.state.end_on_limit(limit);
                 return;

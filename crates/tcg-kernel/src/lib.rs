@@ -24,6 +24,7 @@ mod game;
 mod ids;
 mod interp;
 mod protocol;
+mod replace;
 mod setup;
 mod state;
 mod value;

@@ -42,3 +42,11 @@
 ; abilities that aren't mana abilities.
 (defkeyword split-second ()
   (static :zone stack (affect (players) (cant-cast any) (cant-activate :non-mana))))
+
+; 701.19a Regenerate: the next time it would be destroyed this turn, instead remove all damage
+; marked on it, tap it, and remove it from combat. A destruction that "can't be regenerated"
+; doesn't match `destroyed` (701.19c).
+(defverb regenerate (x)
+  (effect (:next-time :this-turn)
+    (replace (destroyed d (is x))
+      (instead (remove-damage d) (tap d) (remove-from-combat d)))))

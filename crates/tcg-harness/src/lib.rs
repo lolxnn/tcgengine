@@ -8,7 +8,7 @@ use std::sync::Arc;
 use tcg_base::Pcg64;
 use tcg_ir::{CardDef, CardType, ManaCost, Supertype};
 use tcg_kernel::{
-    CardDb, CardId, DecisionKind, Game, Limits, ManaAbility, ObjectId, PlayerId, PlayerSetup, Response, Setup,
+    CardDb, CardId, DecisionKind, Game, Limits, ManaAbility, ObjectId, PlayerId, PlayerSetup, Response, Setup, Step,
     TargetChoice,
 };
 
@@ -221,6 +221,10 @@ impl Driver {
                 DecisionKind::ChooseObject { reason: tcg_kernel::Reason::DiscardToHandSize, from, .. } => {
                     Response::Object(from[0])
                 }
+                // 616.1: the first replacement offered.
+                DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::Replacement { .. }, min, .. } => {
+                    Response::Number(min)
+                }
                 other => panic!("pass_until met a decision it can't pass: {other:?}"),
             };
             self.answer(r);
@@ -291,8 +295,62 @@ impl Driver {
         self.pay(cost_choices);
     }
 
+    /// Activate the first non-mana ability of `source` the pending priority decision offers.
+    pub fn activate(&mut self, source: ObjectId) {
+        let mut legal = Vec::new();
+        self.game.legal(&mut legal);
+        let r = legal
+            .into_iter()
+            .find(|r| matches!(r, Response::Activate { source: s, .. } if *s == source))
+            .unwrap_or_else(|| panic!("{source:?} has no ability to activate now"));
+        self.answer(r);
+    }
+
     /// Tap one of P's lands for mana (605).
     pub fn tap_for_mana(&mut self, land: ObjectId, color: u8) {
         self.answer(Response::ActivateMana { source: land, ability: ManaAbility::Intrinsic(color) });
     }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Scenarios
+
+/// One player's side of a scenario, by card name.
+#[derive(Default)]
+pub struct Spec<'a> {
+    pub battlefield: Vec<&'a str>,
+    pub hand: Vec<&'a str>,
+    pub graveyard: Vec<&'a str>,
+    /// The library's cards (shuffled at 103.3); `None`: 30 Plains.
+    pub library: Option<Vec<&'a str>>,
+}
+
+pub const P0: PlayerId = PlayerId(0);
+pub const P1: PlayerId = PlayerId(1);
+
+/// Start a scenario with the real card pool and stop at P0's first precombat main phase with
+/// priority. Every named card must be supported.
+pub fn scenario(p0: Spec, p1: Spec) -> Driver {
+    let db = db();
+    let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n} not in the pool"));
+    for s in [&p0, &p1] {
+        for n in s.battlefield.iter().chain(&s.hand).chain(&s.graveyard) {
+            assert!(db.support(id(n)).unwrap().is_ok(), "{n} is gated: {:?}", db.support(id(n)));
+        }
+    }
+    let side = |s: &Spec| PlayerSetup {
+        deck: match &s.library {
+            Some(l) => l.iter().map(|n| id(n)).collect(),
+            None => (0..30).map(|_| id("Plains")).collect(),
+        },
+        battlefield: s.battlefield.iter().map(|n| id(n)).collect(),
+        hand: s.hand.iter().map(|n| id(n)).collect(),
+        graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
+    };
+    let setup = Setup { players: vec![side(&p0), side(&p1)], seed: 1, limits: Limits::default() };
+    let mut d = Driver::start(db, setup);
+    d.pass_until(|g| {
+        g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
+    });
+    d
 }

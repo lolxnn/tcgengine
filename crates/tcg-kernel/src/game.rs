@@ -61,6 +61,9 @@ pub struct Game {
     pub(crate) last_pay: Option<bool>,
     /// The projection, cached for one epoch (log length; v0.5 §5.11). Not part of the state.
     pub(crate) projection: RefCell<Option<(usize, Projection)>>,
+    /// While a hypothetical projection is computed (614.12): the object treated as being on the
+    /// battlefield.
+    pub(crate) hypothetical: core::cell::Cell<Option<ObjectId>>,
     /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
 }
@@ -110,6 +113,7 @@ impl Game {
             commands: Vec::new(),
             last_pay: None,
             projection: RefCell::new(None),
+            hypothetical: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
         };
         game.run();

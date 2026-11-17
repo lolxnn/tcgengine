@@ -149,8 +149,20 @@ impl Prelude {
     }
 }
 
-/// Forms that introduce a binding as their second element.
-const BINDERS: [&str; 7] = ["as", "let", "choose", "for-each", "search", "sacrifice-cost", "target"];
+/// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
+const BINDERS: [&str; 11] = [
+    "as",
+    "let",
+    "choose",
+    "for-each",
+    "search",
+    "sacrifice-cost",
+    "target",
+    "moves",
+    "enters",
+    "discarded",
+    "destroyed",
+];
 
 fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32) -> Result<Vec<Sx>, Error> {
     // A last parameter `&rest` takes the remaining arguments and is spliced where it appears.
@@ -444,18 +456,215 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         }
         "forbid" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
-            let pl = list(pat, "a pattern")?;
-            let who = pl.get(1).ok_or_else(|| Error { message: "(loses-game PLAYERS)".into(), span: pat.span() })?;
-            let (e, t) = expr(who, cx)?;
-            expect(who, t, &[Ty::Player, Ty::Players], "players")?;
-            Ok(Rule::Forbid(match pat.head().unwrap_or("") {
-                "loses-game" => ForbidPattern::LoseGame(e),
-                "wins-game" => ForbidPattern::WinGame(e),
-                other => return err(pat, format!("unknown forbid pattern `{other}` (K3: loses-game, wins-game)")),
-            }))
+            cx.scoped(|cx| Ok(Rule::Forbid(pattern(pat, cx)?)))
         }
+        // 614: (replace PATTERN [:if COND] [:may P] ACTION); 615: (prevent PATTERN [:amount Q]).
+        "replace" | "prevent" => cx.scoped(|cx| {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(replace PATTERN …)".into(), span: x.span() })?;
+            let pattern = pattern(pat, cx)?;
+            if head_is(x, "prevent") {
+                if pattern.kind != EventKind::Damage {
+                    return err(pat, "prevention applies to damage (615)");
+                }
+                let amount = match l.get(2).and_then(Sx::atom) {
+                    Some(":amount") => {
+                        let a = l.get(3).ok_or_else(|| Error { message: ":amount Q".into(), span: x.span() })?;
+                        let (e, t) = expr(a, cx)?;
+                        expect(a, t, &[Ty::Int], "a number")?;
+                        Some(e)
+                    }
+                    _ => None,
+                };
+                let binds = cx.kinds.len() as u16;
+                return Ok(Rule::Replace {
+                    pattern,
+                    cond: None,
+                    optional: None,
+                    action: ReplaceAction::Prevent(amount),
+                    binds,
+                });
+            }
+            let (mut cond, mut optional) = (None, None);
+            let mut i = 2;
+            while let Some(k) = l.get(i).and_then(Sx::atom) {
+                let v = l.get(i + 1).ok_or_else(|| Error { message: format!("{k} VALUE"), span: x.span() })?;
+                match k {
+                    ":if" => {
+                        let (e, t) = expr(v, cx)?;
+                        expect(v, t, &[Ty::Bool], "a condition")?;
+                        cond = Some(e);
+                    }
+                    ":may" => {
+                        let (e, t) = expr(v, cx)?;
+                        expect(v, t, &[Ty::Player], "a player")?;
+                        optional = Some(e);
+                    }
+                    _ => return err(&l[i], "expected :if or :may"),
+                }
+                i += 2;
+            }
+            let act = l.get(i).ok_or_else(|| Error { message: "a replacement action".into(), span: x.span() })?;
+            let al = list(act, "(modify …) or (instead …)")?;
+            let action = match act.head().unwrap_or("") {
+                "modify" => {
+                    let mut changes = Vec::new();
+                    for c in &al[1..] {
+                        changes.push(match (c.atom(), c.head()) {
+                            (Some("tapped"), _) => Change::Tapped,
+                            (_, Some("to")) => {
+                                let cl = list(c, "(to ZONE [:bottom])")?;
+                                let z = zone(
+                                    cl.get(1).ok_or_else(|| Error { message: "(to ZONE)".into(), span: c.span() })?,
+                                )?;
+                                let place = if cl.get(2).and_then(Sx::atom) == Some(":bottom") {
+                                    Place::Bottom
+                                } else {
+                                    Place::Top
+                                };
+                                Change::To(z, place)
+                            }
+                            (_, Some("amount")) => {
+                                let a = list(c, "(amount Q)")?
+                                    .get(1)
+                                    .ok_or_else(|| Error { message: "(amount Q)".into(), span: c.span() })?;
+                                let (e, t) = expr(a, cx)?;
+                                expect(a, t, &[Ty::Int], "a number")?;
+                                Change::Amount(e)
+                            }
+                            _ => return err(c, "a change: tapped, (to ZONE), (amount Q)"),
+                        });
+                    }
+                    ReplaceAction::Modify(changes)
+                }
+                "instead" => {
+                    let body = nested(&al[1..], cx)?;
+                    ReplaceAction::Instead(std::sync::Arc::new(Program {
+                        header: Header::default(),
+                        body,
+                        binds: cx.kinds.clone(),
+                    }))
+                }
+                other => return err(act, format!("unknown replacement action `{other}`")),
+            };
+            let binds = cx.kinds.len() as u16;
+            Ok(Rule::Replace { pattern, cond, optional, action, binds })
+        }),
         other => err(x, format!("unknown rule `{other}`")),
     }
+}
+
+fn head_is(x: &Sx, h: &str) -> bool {
+    x.head() == Some(h)
+}
+
+/// An event pattern (ir-v2 §9). Names it binds are visible to the rest of the rule. Positional
+/// arguments: `(draws [NAME] PLAYERS)`, `(moves NAME [PRED] :from Z :to Z)`,
+/// `(dealt-damage [:source (NAME PRED)] [:to-player (NAME PLAYERS)] [:to-object (NAME PRED)] [:amount NAME])`.
+fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
+    let l = list(x, "an event pattern")?;
+    let head = x.head().unwrap_or("");
+    let (pos, named) = args(&l[1..], &[]);
+    let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
+        let mut p = EventPattern::new(k);
+        let (name, set) = match pos[..] {
+            [n, s] => (Some(atom(n, "name")?), Some(s)),
+            [s] => (None, Some(s)),
+            [] => (None, None),
+            _ => return err(x, format!("({head} [NAME] PLAYERS)")),
+        };
+        if let Some(s) = set {
+            let (e, t) = expr(s, cx)?;
+            expect(s, t, &[Ty::Player, Ty::Players], "players")?;
+            p.players = Some(e);
+        }
+        if let Some(n) = name {
+            p.player = Some(cx.bind(n, Ty::Player, BindKind::Result));
+        }
+        if amount && let Some(a) = named.get("amount").copied().flatten() {
+            p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+        }
+        Ok(p)
+    };
+    let object_kind = |mut p: EventPattern, cx: &mut Cx| -> Result<EventPattern, Error> {
+        let name = pos.first().ok_or_else(|| Error { message: format!("({head} NAME [PRED] …)"), span: x.span() })?;
+        p.object_pred = match pos.get(1) {
+            Some(q) => Some(pred(q, cx)?),
+            None => None,
+        };
+        p.object = Some(cx.bind(atom(name, "name")?, Ty::Object, BindKind::Live));
+        if let Some(z) = named.get("from").copied().flatten() {
+            p.from = Some(zone(z)?);
+        }
+        if let Some(z) = named.get("to").copied().flatten() {
+            p.to = Some(zone(z)?);
+        }
+        Ok(p)
+    };
+    let named_pair = |key: &str, cx: &mut Cx| -> Result<Option<(String, &Sx)>, Error> {
+        match named.get(key).copied().flatten() {
+            None => Ok(None),
+            Some(v) => {
+                let vl = list(v, "(NAME FILTER)")?;
+                match vl {
+                    [n, f] => Ok(Some((atom(n, "name")?.to_string(), f))),
+                    _ => {
+                        let _ = cx;
+                        err(v, "(NAME FILTER)")
+                    }
+                }
+            }
+        }
+    };
+    Ok(match head {
+        "draws" => players_kind(EventKind::Draw, cx, false)?,
+        "gains-life" => players_kind(EventKind::LifeGain, cx, true)?,
+        "loses-life" => players_kind(EventKind::LifeLoss, cx, true)?,
+        "loses-game" => players_kind(EventKind::LoseGame, cx, false)?,
+        "wins-game" => players_kind(EventKind::WinGame, cx, false)?,
+        "moves" => object_kind(EventPattern::new(EventKind::Move), cx)?,
+        "enters" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
+            p.to = Some(ZoneName::Battlefield);
+            p
+        }
+        // 701.9a: discarded by an effect (a cost's discard has cause Cost).
+        "discarded" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
+            (p.from, p.to, p.cause) = (Some(ZoneName::Hand), Some(ZoneName::Graveyard), Some(PatCause::Discard));
+            p
+        }
+        // 701.8, 701.19c: destroyed (and regenerable).
+        "destroyed" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
+            (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Destroy));
+            p
+        }
+        "dealt-damage" => {
+            let mut p = EventPattern::new(EventKind::Damage);
+            if let Some((n, f)) = named_pair("source", cx)? {
+                p.source_pred = Some(pred(f, cx)?);
+                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+            }
+            if let Some((n, f)) = named_pair("to-player", cx)? {
+                let (e, t) = expr(f, cx)?;
+                expect(f, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
+            }
+            if let Some((n, f)) = named_pair("to-object", cx)? {
+                p.object_pred = Some(pred(f, cx)?);
+                p.object = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+            }
+            if p.players.is_some() && p.object_pred.is_some() {
+                return err(x, ":to-player and :to-object are exclusive");
+            }
+            if let Some(a) = named.get("amount").copied().flatten() {
+                p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+            }
+            p
+        }
+        other => return err(x, format!("unknown event pattern `{other}`")),
+    })
 }
 
 fn colors(items: &[Sx]) -> Result<Vec<ColorIndex>, Error> {
@@ -538,6 +747,7 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         )?),
         "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
         "cant-activate" => Mod::CantActivate { non_mana: l.get(1).and_then(Sx::atom) == Some(":non-mana") },
+        "no-max-hand-size" => Mod::NoMaxHandSize,
         other => return err(x, format!("unknown modification `{other}`")),
     })
 }
@@ -669,7 +879,7 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         cx.depth -= 1;
         return Ok(());
     }
-    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped"]);
+    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate"]);
     let s = match head {
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
@@ -758,10 +968,14 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         }
         "together" => Stmt::Together(nested(&l[1..], cx)?),
         "effect" => {
-            let duration = match l.get(1).and_then(Sx::atom) {
-                Some(":end-of-turn") => Duration::EndOfTurn,
-                Some(":forever") => Duration::Forever,
-                _ => return err(x, "(effect :end-of-turn|:forever RULE…)"),
+            let d = l.get(1).ok_or_else(|| Error { message: "(effect DURATION RULE…)".into(), span: x.span() })?;
+            let duration = match (d.atom(), d.head()) {
+                (Some(":end-of-turn"), _) => Duration::EndOfTurn,
+                (Some(":forever"), _) => Duration::Forever,
+                (_, Some(":next-time")) => Duration::NextTime {
+                    this_turn: list(d, "(:next-time)")?[1..].iter().any(|a| a.atom() == Some(":this-turn")),
+                },
+                _ => return err(x, "(effect :end-of-turn|:forever|(:next-time [:this-turn]) RULE…)"),
             };
             let rules = l[2..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
             Stmt::Effect { duration, rules }
@@ -847,7 +1061,9 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             };
             Verb::Move { objs: objs(0, cx)?, to, place, tapped: named.contains_key("tapped"), under, cause }
         }
-        "destroy" => Verb::Destroy(objs(0, cx)?),
+        "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },
+        "remove-damage" => Verb::RemoveDamage(objs(0, cx)?),
+        "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
         "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
         "discard" => Verb::Discard(objs(0, cx)?),
         "counter" => Verb::Counter(typed(0, &[Ty::Object], cx)?),
@@ -976,7 +1192,7 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
         "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Bool),
         "not" => (Expr::Not(b(one(cx, &[Ty::Bool])?)), Ty::Bool),
-        "+" | "-" | "<" | "<=" | "=" | ">=" | ">" => {
+        "+" | "-" | "*" | "<" | "<=" | "=" | ">=" | ">" => {
             let [_, a, c] = l else { return err(x, format!("({head} A B)")) };
             let (ea, ta) = expr(a, cx)?;
             let (ec, tc) = expr(c, cx)?;
@@ -985,8 +1201,18 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             match head {
                 "+" => (Expr::Add(b(ea), b(ec)), Ty::Int),
                 "-" => (Expr::Sub(b(ea), b(ec)), Ty::Int),
+                "*" => (Expr::Mul(b(ea), b(ec)), Ty::Int),
                 op => (Expr::Compare(cmp(op), b(ea), b(ec)), Ty::Bool),
             }
+        }
+        "union" => {
+            let mut parts = Vec::new();
+            for a in &l[1..] {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Objects], "objects")?;
+                parts.push(e);
+            }
+            (Expr::Union(parts), Ty::Objects)
         }
         "and" | "or" => {
             let mut parts = Vec::new();

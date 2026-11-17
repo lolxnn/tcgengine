@@ -1,0 +1,7 @@
+(card "Furnace of Rath"
+  (oracle-id "68715465-6cf9-4006-87e9-31f227fe9ed3")
+  (cost {1}{R}{R}{R})
+  (types enchantment)
+  ; If a source would deal damage to a permanent or player, it deals double that damage to that
+  ; permanent or player instead.
+  (static (replace (dealt-damage :amount n) (modify (amount (* 2 n))))))

@@ -331,6 +331,13 @@ impl State {
         BatchId(self.core.next_batch)
     }
 
+    /// The id of an event that is replaced and never happens: the lineage of its descendants
+    /// (614.5, v0.5 §5.3.3).
+    pub fn new_lineage(&mut self) -> EventId {
+        self.core.next_event += 1;
+        EventId(self.core.next_event)
+    }
+
     pub fn envelope(&mut self, batch: BatchId, cause: Cause, event: Event) -> EventEnv {
         self.core.next_event += 1;
         let id = EventId(self.core.next_event);
@@ -536,6 +543,12 @@ impl State {
                 }
             }
             Event::CombatEnded => self.core.combat = None,
+            Event::RemovedFromCombat { object } => {
+                if let Some(c) = self.core.combat.as_mut() {
+                    c.attackers.retain(|a| a.0 != *object);
+                    c.blocks.retain(|b| b.0 != *object && b.1 != *object);
+                }
+            }
             Event::CombatDamageStep { first, had } => {
                 let c = self.core.combat.get_or_insert_with(Combat::default);
                 if *first {
