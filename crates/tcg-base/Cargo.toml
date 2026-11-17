@@ -1,0 +1,8 @@
+[package]
+name = "tcg-base"
+description = "Deterministic foundations: PCG64, shuffle, SipHash-2-4-128, canonical encoding, generational arena. no_std, zero dependencies."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

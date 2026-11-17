@@ -18,3 +18,12 @@ jobs:
       - run: cargo test --workspace
       # Rule notes and test citations match the pinned Comprehensive Rules.
       - run: cargo cr check
+
+  no_std-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      # The engine's no_std crates build for wasm32 (SPEC §3).
+      - run: cargo build -p tcg-base --target wasm32-unknown-unknown
