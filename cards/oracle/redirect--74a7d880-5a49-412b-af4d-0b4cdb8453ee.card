@@ -1,0 +1,6 @@
+(card "Redirect"
+  (oracle-id "74a7d880-5a49-412b-af4d-0b4cdb8453ee")
+  (cost {U}{U})
+  (types instant)
+  ; You may choose new targets for target spell.
+  (spell (target t (spells)) (choose-new-targets t)))

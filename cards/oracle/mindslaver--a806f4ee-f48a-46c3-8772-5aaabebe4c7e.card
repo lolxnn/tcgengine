@@ -1,0 +1,9 @@
+(card "Mindslaver"
+  (oracle-id "a806f4ee-f48a-46c3-8772-5aaabebe4c7e")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  ; {4}, {T}, Sacrifice Mindslaver: You control target player during that player's next turn.
+  (activated (cost {4} (tap) (sacrifice m (permanents (is this))))
+    (target p (players))
+    (control-next-turn p)))

@@ -195,6 +195,10 @@ pub(crate) struct Core {
     /// Bottom first.
     stack: Vec<ObjectId>,
     stack_data: Vec<(ObjectId, StackData)>,
+    /// 725.1c: skipping to the cleanup step.
+    ending: bool,
+    /// 724.1: (player, controller, the turn it applies to once it began).
+    player_control: Vec<(PlayerId, PlayerId, Option<u32>)>,
     /// 702.26: phased-out permanents (zone battlefield, not in `battlefield`).
     phased: Vec<ObjectId>,
     /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
@@ -259,6 +263,8 @@ impl State {
                 stack_data: Vec::new(),
                 links: Vec::new(),
                 phased: Vec::new(),
+                ending: false,
+                player_control: Vec::new(),
                 lki: Vec::new(),
                 effects: Vec::new(),
                 next_effect: 0,
@@ -307,6 +313,14 @@ impl State {
     }
     pub fn stack(&self) -> &[ObjectId] {
         &self.core.stack
+    }
+    /// 724.1: the player controlling `p` right now, if any.
+    pub fn controlled_by(&self, p: PlayerId) -> Option<PlayerId> {
+        let turn = self.core.turn_number;
+        self.core.player_control.iter().find(|(x, _, t)| *x == p && *t == Some(turn)).map(|(_, c, _)| *c)
+    }
+    pub fn ending_turn(&self) -> bool {
+        self.core.ending
     }
     pub fn phased(&self) -> &[ObjectId] {
         &self.core.phased
@@ -628,6 +642,15 @@ impl State {
             Event::TurnBegan { player, number } => {
                 self.core.turn_number = *number;
                 self.core.active = *player;
+                // 724.1: control of a player starts with their next turn and ends with it.
+                let n = *number;
+                let p = *player;
+                self.core.player_control.retain(|(_, _, t)| t.is_none_or(|t| t == n));
+                for c in &mut self.core.player_control {
+                    if c.0 == p && c.2.is_none() {
+                        c.2 = Some(n);
+                    }
+                }
                 self.core.batches_this_turn = 0;
                 self.core.lki.clear();
                 self.core.drawn_this_turn.clear();
@@ -637,7 +660,12 @@ impl State {
                     p.lands_played = 0;
                 }
             }
-            Event::StepBegan { step } => self.core.step = Some(*step),
+            Event::StepBegan { step } => {
+                self.core.step = Some(*step);
+                if *step == Step::Cleanup {
+                    self.core.ending = false;
+                }
+            }
             Event::AttackerDeclared { attacker, defender } => {
                 self.core.combat.get_or_insert_with(Combat::default).attackers.push((*attacker, *defender));
             }
@@ -712,6 +740,34 @@ impl State {
                 self.core.stack_data.retain(|(x, _)| x != object);
                 self.core.objects.remove(object.0);
             }
+            // 707.10: the copy has the original's characteristics and choices (S14); it isn't a
+            // card (a token-like object that ceases to exist off the stack, 704.5e).
+            Event::CopySpell { original, controller, object } => {
+                let Some(o) = self.core.objects.get(original.0).cloned() else { return Ok(()) };
+                if self.core.objects.len() >= self.limits.max_objects {
+                    return Err(Limit::Objects);
+                }
+                let ts = self.timestamp();
+                let instance = self.core.next_instance;
+                self.core.next_instance += 1;
+                let id = ObjectId(
+                    self.core
+                        .objects
+                        .insert(Object {
+                            instance,
+                            controller: *controller,
+                            owner: *controller,
+                            timestamp: ts,
+                            token: true,
+                            ..o
+                        })
+                        .ok_or(Limit::Objects)?,
+                );
+                let data = self.stack_data(*original).cloned().unwrap_or_default();
+                self.core.stack.push(id);
+                self.core.stack_data.push((id, StackData { flashback: false, ..data }));
+                *object = Some(id);
+            }
             Event::BecameTarget { object, slot, target } => {
                 let d = self.stack_data_mut(*object);
                 let i = *slot as usize;
@@ -757,6 +813,13 @@ impl State {
             }
             Event::Link { source, object } => self.core.links.push((*source, *object)),
             // 702.26b: treated as though it doesn't exist; no zone change.
+            Event::EndTurn => self.core.ending = true,
+            Event::CoinFlip { won, .. } => *won = Some(self.core.rng.below(2) == 0),
+            // 724.1a: a later effect overwrites an earlier one that hasn't started.
+            Event::ControlPlayer { player, controller } => {
+                self.core.player_control.retain(|(p, _, t)| !(*p == *player && t.is_none()));
+                self.core.player_control.push((*player, *controller, None));
+            }
             Event::PhaseOut { object } => {
                 self.core.battlefield.retain(|x| x != object);
                 self.core.phased.push(*object);
@@ -1014,6 +1077,13 @@ impl State {
             }
         }
         c.phased.canon(s);
+        s.bool(c.ending);
+        s.len(c.player_control.len());
+        for (p, ctl, t) in &c.player_control {
+            p.canon(s);
+            ctl.canon(s);
+            t.canon(s);
+        }
         s.len(c.links.len());
         for (a, b) in &c.links {
             a.canon(s);

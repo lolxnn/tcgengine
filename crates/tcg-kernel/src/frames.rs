@@ -141,6 +141,21 @@ impl Game {
     // Stepping
 
     pub(crate) fn step_frame(&mut self, frame: Frame) -> Next {
+        // 725.1c: while the turn is ending, the procedures of the current step stop; the turn
+        // goes on with its cleanup step.
+        if self.state.ending_turn() {
+            match &frame {
+                Frame::Priority { .. } | Frame::Attackers { .. } | Frame::Blockers { .. } | Frame::Damage(_) => {
+                    return Next::Pop;
+                }
+                Frame::Step { step, .. } if *step != Step::Cleanup => return Next::Pop,
+                Frame::Turn { player, number, plan, began } => {
+                    let plan: Vec<Step> = plan.iter().copied().filter(|s| *s == Step::Cleanup).collect();
+                    return self.step_turn(*player, *number, plan, *began);
+                }
+                _ => {}
+            }
+        }
         match frame {
             Frame::Propose(f) => self.step_propose(f),
             Frame::Start { stage } => self.step_start(stage),
@@ -877,7 +892,8 @@ impl Game {
             }
             DecisionKind::ChooseTarget { among, .. } => {
                 out.extend(among.iter().map(|&t| Response::Target(t)));
-                if !matches!(frame, Frame::Cast(c) if c.is_trigger()) {
+                // Abandoning (734) is for a spell or ability being cast or activated.
+                if matches!(frame, Frame::Cast(c) if !c.is_trigger()) {
                     out.push(Response::Cancel);
                 }
             }
@@ -993,7 +1009,7 @@ impl Game {
         if let Some(b) = before
             && self.state.outcome().is_none()
         {
-            self.match_triggers(log_from, b);
+            self.match_triggers(log_from, batch, b);
         }
     }
 

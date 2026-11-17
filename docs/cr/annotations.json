@@ -237,6 +237,18 @@
       "text_hash": "efdbad2310e7a535"
     },
     {
+      "rule": "115.7",
+      "status": "partial",
+      "reasoning": "Changing targets: any legal new target per slot (Redirect). 'Change the target to X' forms later.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "0ff8cf2d6cf25f29"
+    },
+    {
       "rule": "116.2a",
       "status": "partial",
       "reasoning": "Playing a land: active player, main phase, empty stack, land drop left. K1 plays only from hand (no other permissions exist).",
@@ -1062,7 +1074,7 @@
     {
       "rule": "603.4",
       "status": "needed",
-      "reasoning": "Intervening-if clauses are not in the language yet (no catalog card in step 2 needs one).",
+      "reasoning": "Intervening-if clauses: not yet in the language; no K4 catalog card needs one.",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
@@ -1973,6 +1985,18 @@
       "text_hash": "0c786517fb5b05fd"
     },
     {
+      "rule": "705.1",
+      "status": "implemented",
+      "reasoning": "flip-coin: a CoinFlip event resolved by the game RNG; its result binds a boolean.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "d446a26e4b30c3dd"
+    },
+    {
       "rule": "707.2",
       "status": "partial",
       "reasoning": "Copy effects take the copiable values (as projected through layer 1). Copy exceptions (707.9b) arrive with Phantasmal Image (K4).",
@@ -1997,18 +2021,58 @@
       "text_hash": "5f7cacd60c13c0ef"
     },
     {
+      "rule": "707.10",
+      "status": "implemented",
+      "reasoning": "copy-spell puts a copy with the original's choices and bindings on the stack (S14); it isn't cast and ceases to exist off the stack.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "06aca75873c19a8d"
+    },
+    {
+      "rule": "707.10c",
+      "status": "implemented",
+      "reasoning": "choose-new-targets offers every legal target, the current one included, slot by slot.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "a16f4e224910f647"
+    },
+    {
       "rule": "724.1",
-      "status": "needed",
-      "reasoning": "Delayed-start lifetime: inactive until the controlled player's next turn actually begins (724.1b); later effects overwrite (724.1a). Decider vs for_player in decisions and views.",
+      "status": "partial",
+      "reasoning": "control-next-turn: the effect starts with that player's next turn and ends with it; later ones overwrite pending ones (724.1a); decisions are routed to the controller (Pending.decider vs for_player). 724.4 view routing later.",
+      "code": [
+        "crates/tcg-kernel/src/game.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4",
         "docs/architectures/v0.5.md §5.10",
         "docs/adr/stress-catalog.md S6"
       ],
       "tags": [
-        "lifetimes"
+        "lifetimes",
+        "k4"
       ],
       "text_hash": "ae58b08ceaaca2ed"
+    },
+    {
+      "rule": "725.1",
+      "status": "implemented",
+      "reasoning": "end-turn exiles every spell and ability on the stack, ends combat, and skips to the cleanup step (frames of the current step stop).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "0b22bb5f4e7d41a8"
     },
     {
       "rule": "733.4",

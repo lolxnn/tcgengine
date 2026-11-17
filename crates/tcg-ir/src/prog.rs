@@ -129,6 +129,8 @@ pub enum Expr {
     It,
     /// 107.3: the value of X of `this` spell (0 elsewhere).
     X,
+    /// 102.1: the player whose turn it is.
+    ActivePlayer,
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).
@@ -204,6 +206,14 @@ pub enum Verb {
         objs: Expr,
         kind: alloc::string::String,
     },
+    /// 725.1: end the turn.
+    EndTurn,
+    /// 724.1: you control the player during their next turn.
+    ControlNextTurn(Expr),
+    /// 705: flip a coin; the result is whether the player won the flip.
+    FlipCoin(Expr),
+    /// 707.10: put a copy of a spell on the stack under your control (it isn't cast).
+    CopySpell(Expr),
     /// 702.26a: phase out (phased-out permanents are treated as though they don't exist).
     PhaseOut(Expr),
     /// 610.3: exile until `this` leaves the battlefield (a link; nothing happens if it already
@@ -299,6 +309,15 @@ pub enum Stmt {
     },
     /// `this` remembers a value (an as-enters choice, 614.12a).
     Remember(Expr),
+    /// Choose one player from a set.
+    ChoosePlayer {
+        bind: Bind,
+        from: Expr,
+        by: Expr,
+    },
+    /// 115.7, 707.10c: you may choose new targets for a spell (any legal target, the current one
+    /// included), slot by slot.
+    ChooseNewTargets(Expr),
     /// Create a recorded continuous effect (611.2); sets fixed when it begins (611.2c).
     Effect {
         duration: Duration,
@@ -382,6 +401,8 @@ pub struct Program {
 pub struct ActivationOpts {
     /// Activate only as a sorcery (602.5d).
     pub sorcery: bool,
+    /// "Activate only during your turn."
+    pub your_turn: bool,
     /// The zone the ability functions from (113.6); `None`: the battlefield.
     pub zone: Option<ZoneName>,
 }
@@ -489,6 +510,8 @@ pub enum EventKind {
     Untap,
     Tap,
     AddMana,
+    /// 613.1b, v0.5 §5.3.5: a projected control change (triggers only).
+    ControlChanged,
     PutCounters,
     CreateTokens,
     /// 115: an object becomes the target of a spell or ability (`source`: the spell or ability).

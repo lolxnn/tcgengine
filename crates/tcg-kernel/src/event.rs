@@ -283,6 +283,24 @@ pub enum Event {
         object: ObjectId,
         to: ObjectId,
     },
+    /// 705: a coin flip; `won` is filled in when applied (random).
+    CoinFlip {
+        player: PlayerId,
+        won: Option<bool>,
+    },
+    /// 724.1: `controller` will control `player` during `player`'s next turn.
+    ControlPlayer {
+        player: PlayerId,
+        controller: PlayerId,
+    },
+    /// 725.1c: the turn is ending: the game skips to the cleanup step (kernel-only).
+    EndTurn,
+    /// 707.10: a copy of `original` is put on the stack under `controller`; `object` is the copy.
+    CopySpell {
+        original: ObjectId,
+        controller: PlayerId,
+        object: Option<ObjectId>,
+    },
     /// 702.26a: a permanent phases out / in (no zone change).
     PhaseOut {
         object: ObjectId,

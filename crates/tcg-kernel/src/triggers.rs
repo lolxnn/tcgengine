@@ -70,7 +70,7 @@ fn kernel_only(e: &Event) -> bool {
             | Event::EndEffect { .. }
             | Event::Link { .. }
             | Event::WatchFailed { .. }
-            | Event::ControlChanged { .. }
+            | Event::EndTurn
     )
 }
 
@@ -110,9 +110,13 @@ impl Game {
 
     /// Step 8 of v0.5 §5.3.2: match the events applied since `from` (in the log) against the
     /// listeners; record each instance as an `AbilityTriggered` event.
-    pub(crate) fn match_triggers(&mut self, from: usize, before: Before) {
-        let applied: Vec<(Cause, Event)> =
-            self.state.log()[from..].iter().map(|e| (e.env.cause, e.env.event.clone())).collect();
+    pub(crate) fn match_triggers(&mut self, from: usize, batch: crate::ids::BatchId, before: Before) {
+        // Only this batch's events: batches applied meanwhile (nested) were matched themselves.
+        let applied: Vec<(Cause, Event)> = self.state.log()[from..]
+            .iter()
+            .filter(|e| e.env.batch == batch)
+            .map(|e| (e.env.cause, e.env.event.clone()))
+            .collect();
         let after = self.listeners();
         if after.is_empty() && before.listeners.is_empty() {
             return;
@@ -270,6 +274,10 @@ impl Game {
                 set(env, p.player, Value::Player(*player));
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 player_ok(env, *player)
+            }
+            (EventKind::ControlChanged, Event::ControlChanged { object, .. }) => {
+                set(env, p.object, Value::Object(*object));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
             }
             (EventKind::Untap, Event::Untap { object }) => {
                 set(env, p.object, Value::Object(*object));

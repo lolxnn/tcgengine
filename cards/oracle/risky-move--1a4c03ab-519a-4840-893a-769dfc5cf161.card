@@ -1,0 +1,14 @@
+(card "Risky Move"
+  (oracle-id "1a4c03ab-519a-4840-893a-769dfc5cf161")
+  (cost {3}{R}{R}{R})
+  (types enchantment)
+  ; At the beginning of each player's upkeep, that player gains control of this enchantment.
+  (triggered (step-begins upkeep) (effect :forever (affect this (control (active-player)))))
+  ; When you gain control of this enchantment from another player, choose a creature you control
+  ; and an opponent. Flip a coin. If you lose the flip, that opponent gains control of that
+  ; creature.
+  (triggered (gains-control x (is this))
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (choose-player o (opponents) :by you)
+    (as won (flip-coin you))
+    (if (not won) (effect :forever (affect c (control o))))))

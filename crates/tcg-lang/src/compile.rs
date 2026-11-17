@@ -150,11 +150,12 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 15] = [
+const BINDERS: [&str; 16] = [
     "dies",
     "untaps",
     "becomes-target",
     "becomes-tapped",
+    "gains-control",
     "as",
     "let",
     "choose",
@@ -439,6 +440,7 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
                 match a {
                     ":sorcery" => opts.sorcery = true,
+                    ":your-turn" => opts.your_turn = true,
                     ":zone" => {
                         opts.zone = Some(zone(
                             rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,
@@ -812,6 +814,9 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p
         }
         // (becomes-tapped NAME [PRED] [:for-mana])
+        // (gains-control NAME [PRED]): a permanent's controller changed (to the ability's controller
+        // when it's this permanent's own ability).
+        "gains-control" => object_kind(EventPattern::new(EventKind::ControlChanged), cx)?,
         // (counters-put NAME [PRED] [:kind K] [:amount N])
         "counters-put" => {
             let mut p = object_kind(EventPattern::new(EventKind::PutCounters), cx)?;
@@ -1131,6 +1136,8 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 Stmt::Verb(Verb::Damage { .. } | Verb::GainLife { .. } | Verb::LoseLife { .. }) => {
                     (Ty::Int, BindKind::Result)
                 }
+                Stmt::Verb(Verb::CopySpell(_)) => (Ty::Object, BindKind::Moved),
+                Stmt::Verb(Verb::FlipCoin(_)) => (Ty::Bool, BindKind::Result),
                 Stmt::Verb(_) | Stmt::Together(_) => (Ty::Objects, BindKind::Moved),
                 Stmt::ForEach { .. } => (Ty::Objects, BindKind::Live),
                 Stmt::May { .. } | Stmt::Pay { .. } => (Ty::Bool, BindKind::Result),
@@ -1214,6 +1221,20 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
             let domain = if head == "choose-color" { ValueDomain::Color } else { ValueDomain::CardName };
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             Stmt::ChooseValue { bind, domain, by }
+        }
+        "choose-player" => {
+            let [name, set] = pos[..] else { return err(x, "(choose-player NAME PLAYERS :by P)") };
+            let (from, t) = expr(set, cx)?;
+            expect(set, t, &[Ty::Players], "players")?;
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
+            Stmt::ChoosePlayer { bind, from, by }
+        }
+        "choose-new-targets" => {
+            let [v] = pos[..] else { return err(x, "(choose-new-targets SPELL)") };
+            let (e, t) = expr(v, cx)?;
+            expect(v, t, &[Ty::Object], "a spell")?;
+            Stmt::ChooseNewTargets(e)
         }
         "remember" => {
             let [v] = pos[..] else { return err(x, "(remember VALUE)") };
@@ -1329,6 +1350,10 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
         "exile-until" => Verb::ExileUntil(objs(0, cx)?),
         "phase-out" => Verb::PhaseOut(objs(0, cx)?),
+        "copy-spell" => Verb::CopySpell(typed(0, &[Ty::Object], cx)?),
+        "end-turn" => Verb::EndTurn,
+        "control-next-turn" => Verb::ControlNextTurn(typed(0, &[Ty::Player], cx)?),
+        "flip-coin" => Verb::FlipCoin(typed(0, &[Ty::Player], cx)?),
         // (create-tokens N (token "Name" FIELD…) [:under P])
         "create-tokens" => {
             let def =
@@ -1490,6 +1515,7 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::Objects { zones, owner: None, pred: pred_opt(l.get(2), cx)? }, Ty::Objects)
         }
         "chosen" => (Expr::Chosen, Ty::Int),
+        "active-player" => (Expr::ActivePlayer, Ty::Player),
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;

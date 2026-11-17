@@ -242,6 +242,9 @@ impl Game {
                 if is_mana_ability(program) || functions_in != zone || self.activation_forbidden(p, o, false) {
                     continue;
                 }
+                if opts.your_turn && p != st.active() {
+                    continue;
+                }
                 if opts.sorcery
                     && !(p == st.active()
                         && st.step().is_some_and(crate::state::Step::is_main)

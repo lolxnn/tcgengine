@@ -1,0 +1,9 @@
+(card "Reverberate"
+  (oracle-id "a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca")
+  (cost {R}{R})
+  (types instant)
+  ; Copy target instant or sorcery spell. You may choose new targets for the copy.
+  (spell
+    (target t (spells (or instant sorcery)))
+    (as c (copy-spell t))
+    (choose-new-targets c)))

@@ -88,6 +88,16 @@ enum Wait {
         who: PlayerId,
         colors: Vec<u8>,
     },
+    /// `choose-player`
+    Player {
+        bind: u16,
+    },
+    /// 115.7: a new target for slot `slot` of `spell`.
+    NewTarget {
+        spell: ObjectId,
+        slot: u16,
+        by: PlayerId,
+    },
     /// `choose-value`: a number in the domain.
     Value {
         bind: u16,
@@ -100,6 +110,10 @@ enum Wait {
 enum Capture {
     /// The moved objects, linked to this source (610.3).
     Link(ObjectId),
+    /// The copy a `copy-spell` put on the stack.
+    Copied,
+    /// Whether the coin flip was won.
+    Flip,
     Moved,
     Amount,
     Paid,
@@ -221,6 +235,7 @@ impl Game {
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).
+            Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
             Expr::X => Value::Int(i64::from(self.state.stack_data(ctx.this).map_or(0, |d| d.x))),
             Expr::Counters(o, k) => {
@@ -401,6 +416,12 @@ impl Game {
     // Execution
 
     pub(crate) fn step_program(&mut self, mut f: Box<ProgFrame>) -> Next {
+        // 115.7: the next slot of a new-targets choice.
+        if matches!(f.wait, Some(Wait::NewTarget { .. }))
+            && let Some(n) = self.ask_new_target(&mut f)
+        {
+            return n;
+        }
         // Resume: bind what a child frame produced.
         if let Some(Wait::Child { bind, kind, log_from }) = f.wait.clone() {
             f.wait = None;
@@ -597,6 +618,33 @@ impl Game {
                 f.wait = Some(Wait::Value { bind: bind.0, domain: *domain, by });
                 Some(self.ask_wait(f))
             }
+            Stmt::ChoosePlayer { bind, from, by } => {
+                let among = self.eval(ctx, &env, from).players();
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                match among.as_slice() {
+                    [] => {
+                        f.env[bind.0 as usize] = Value::None;
+                        None
+                    }
+                    [one] => {
+                        f.env[bind.0 as usize] = Value::Player(*one);
+                        None
+                    }
+                    _ => {
+                        f.wait = Some(Wait::Player { bind: bind.0 });
+                        Some(Next::Ask(
+                            Frame::Program(f.clone()),
+                            by,
+                            DecisionKind::ChoosePlayer { reason: Reason::Effect, among },
+                        ))
+                    }
+                }
+            }
+            Stmt::ChooseNewTargets(v) => {
+                let spell = self.eval(ctx, &env, v).objects().first().copied()?;
+                f.wait = Some(Wait::NewTarget { spell, slot: 0, by: ctx.you });
+                self.ask_new_target(f)
+            }
             Stmt::Remember(v) => {
                 let value = self.eval(ctx, &env, v);
                 let e = Event::Remember { object: ctx.this, value };
@@ -672,6 +720,18 @@ impl Game {
                     })
                     .collect(),
             ),
+            Capture::Flip => Value::Bool(
+                self.state.log()[log_from..]
+                    .iter()
+                    .any(|e| matches!(e.env.event, Event::CoinFlip { won: Some(true), .. })),
+            ),
+            Capture::Copied => self.state.log()[log_from..]
+                .iter()
+                .find_map(|e| match e.env.event {
+                    Event::CopySpell { object: Some(o), .. } => Some(Value::Object(o)),
+                    _ => None,
+                })
+                .unwrap_or_default(),
             Capture::Amount => Value::Int(
                 self.state.log()[log_from..]
                     .iter()
@@ -851,6 +911,50 @@ impl Game {
                     .collect();
                 (Cause::Effect, e, Capture::Moved)
             }
+            // 725.1: exile every object on the stack, remove creatures from combat, then skip to
+            // the cleanup step.
+            Verb::EndTurn => {
+                let mut e: Vec<Event> = self
+                    .state
+                    .stack()
+                    .iter()
+                    .rev()
+                    .map(|&o| match self.state.stack_data(o).and_then(|d| d.ability) {
+                        Some(_) => Event::AbilityRemoved { object: o },
+                        None => mv(o, Zone::Exile, Place::Top, false, None),
+                    })
+                    .collect();
+                if self.state.combat().is_some() {
+                    e.push(Event::CombatEnded);
+                }
+                e.push(Event::EndTurn);
+                (Cause::Effect, e, Capture::Moved)
+            }
+            Verb::ControlNextTurn(who) => (
+                Cause::Effect,
+                player(self, who)
+                    .map(|p| Event::ControlPlayer { player: p, controller: ctx.you })
+                    .into_iter()
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 705
+            Verb::FlipCoin(who) => (
+                Cause::Effect,
+                player(self, who).map(|p| Event::CoinFlip { player: p, won: None }).into_iter().collect(),
+                Capture::Flip,
+            ),
+            Verb::CopySpell(x) => {
+                let spell = ev(self, x).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
+                (
+                    Cause::Effect,
+                    spell
+                        .map(|original| Event::CopySpell { original, controller: ctx.you, object: None })
+                        .into_iter()
+                        .collect(),
+                    Capture::Copied,
+                )
+            }
             Verb::PhaseOut(x) => (
                 Cause::Effect,
                 live(self, x)
@@ -968,6 +1072,29 @@ impl Game {
                 let by = self.eval(ctx, &env, &by).players().first().copied().unwrap_or(ctx.you);
                 self.start_pay(&mut f, at, capture, by)
             }
+            (Some(Wait::Player { bind }), Response::Player(p)) => {
+                f.env[bind as usize] = Value::Player(p);
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::NewTarget { spell, slot, by }), Response::Target(t)) => {
+                f.wait = Some(Wait::NewTarget { spell, slot: slot + 1, by });
+                let current =
+                    self.state.stack_data(spell).and_then(|d| d.targets.get(slot as usize).copied().flatten());
+                if current == Some(t) {
+                    return Next::Keep(Frame::Program(f));
+                }
+                let bind = self.spell_targets(spell).get(slot as usize).map_or(slot, |x| x.bind.0);
+                let v = match t {
+                    crate::protocol::TargetChoice::Object(o) => Value::Object(o),
+                    crate::protocol::TargetChoice::Player(p) => Value::Player(p),
+                };
+                let events = vec![
+                    Event::BecameTarget { object: spell, slot, target: t },
+                    Event::Bound { object: spell, slot: bind, value: v },
+                ];
+                let child = f.propose(Cause::Effect, events);
+                Next::Call(Frame::Program(f), child)
+            }
             (Some(Wait::Value { bind, .. }), Response::Number(n)) => {
                 f.env[bind as usize] = Value::Int(i64::from(n));
                 Next::Keep(Frame::Program(f))
@@ -1039,4 +1166,47 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
         _ => true,
     });
     out
+}
+
+impl Game {
+    /// The target slots of a spell on the stack (its program's header).
+    pub(crate) fn spell_targets(&self, spell: ObjectId) -> Vec<tcg_ir::Target> {
+        let Some(o) = self.state.object(spell) else { return Vec::new() };
+        self.db
+            .def(o.card)
+            .abilities
+            .iter()
+            .find_map(|a| match a {
+                Ability::Spell(p) => Some(p.header.targets.clone()),
+                _ => None,
+            })
+            .unwrap_or_default()
+    }
+
+    /// 115.7: ask for the next slot's new target, or go on when all slots are done.
+    fn ask_new_target(&self, f: &mut Box<ProgFrame>) -> Option<Next> {
+        let Some(Wait::NewTarget { spell, slot, by }) = f.wait.clone() else { return None };
+        let slots = self.spell_targets(spell);
+        let Some(t) = slots.get(slot as usize) else {
+            f.wait = None;
+            return None;
+        };
+        let Some(o) = self.state.object(spell).filter(|o| o.zone == Zone::Stack) else {
+            f.wait = None;
+            return None;
+        };
+        let data = self.state.stack_data(spell).cloned().unwrap_or_default();
+        let sctx = Ctx { this: spell, you: o.controller, it: None };
+        let mut among = target_candidates(self, sctx, &data.env, &t.from);
+        if let Some(cur) = data.targets.get(slot as usize).copied().flatten()
+            && !among.contains(&cur)
+        {
+            among.push(cur);
+        }
+        if among.is_empty() {
+            f.wait = None;
+            return None;
+        }
+        Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseTarget { slot, among }))
+    }
 }

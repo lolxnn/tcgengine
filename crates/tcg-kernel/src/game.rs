@@ -150,8 +150,9 @@ impl Game {
             Next::Ask(f, player, kind) => {
                 self.frames.push(f);
                 self.next_decision += 1;
-                self.pending =
-                    Some(Pending { id: DecisionId(self.next_decision), decider: player, for_player: player, kind });
+                // 724.1: a player controlled by another has their decisions made by that player.
+                let decider = self.state.controlled_by(player).unwrap_or(player);
+                self.pending = Some(Pending { id: DecisionId(self.next_decision), decider, for_player: player, kind });
             }
         }
     }
