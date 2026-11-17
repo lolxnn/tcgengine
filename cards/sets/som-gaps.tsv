@@ -1,7 +1,4 @@
 # oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (all of Magic)	class
-cf082161-47ff-46b9-926d-3fa5e5727861	Abuna Acolyte	prevention shield for the next N damage, remainder kept across events (615.7)	prevent the next (?:[2-9]|\d\d|x) damage that would be dealt	62	general
 17134950-fdb3-48d0-b541-419db673f4c9	Echo Circlet	can block additional creatures (509.1a); a blocker blocking several attackers divides its damage (510.1d)	can block (?:an additional|any number of)	38	general
-7af1d7f9-058a-4ccb-96b7-fc391b615c09	Grand Architect	mana with spending restrictions (106.6)	spend this mana only	169	general
 a33f6070-590c-4be8-9180-b1ac2608cbc4	Leonin Arbiter	forbid searching libraries (701.23); per-player payment exempting until end of turn	can't search libraries	4	recurring
-82b327c6-5cd9-4bee-bef4-860522bded9c	Myr Reservoir	mana with spending restrictions (106.6)	spend this mana only	169	general
 668fc293-1b8f-4870-9784-4ac660925e30	Precursor Golem	copy a spell for each other legal target, one target each (707.10c)	cop(?:y|ies) (?:that|the) spell for each	5	recurring

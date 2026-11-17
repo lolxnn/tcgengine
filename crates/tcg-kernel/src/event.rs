@@ -196,6 +196,18 @@ pub enum Event {
         color: u8,
         amount: u32,
     },
+    /// 106.6: mana with a spending restriction, one entry per unit.
+    AddRestrictedMana {
+        player: PlayerId,
+        color: u8,
+        amount: u32,
+        only: crate::state::Restriction,
+    },
+    /// 106.6: one restricted mana spent (its index among the player's restricted mana).
+    SpendRestricted {
+        player: PlayerId,
+        index: u32,
+    },
     /// One mana spent from the pool.
     SpendMana {
         player: PlayerId,
@@ -352,6 +364,11 @@ pub enum Event {
         card: CardId,
         controller: PlayerId,
         created: Vec<ObjectId>,
+    },
+    /// 615.7: a prevention shield prevented this much damage (kernel-only).
+    ShieldUsed {
+        id: u32,
+        amount: u32,
     },
     /// 704.5d: a token outside the battlefield ceases to exist (kernel-only).
     CeaseToExist {

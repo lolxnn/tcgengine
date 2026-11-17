@@ -84,6 +84,9 @@ pub(crate) struct PayFrame {
     own_scope: bool,
     /// Objects chosen so far for the component being paid.
     choosing: Option<(u32, Vec<ObjectId>)>,
+    /// 106.6: the spell being cast or the source of the ability being activated, which
+    /// restricted mana is tested against (None: a payment during resolution).
+    subject: Option<ObjectId>,
 }
 
 impl PayFrame {
@@ -112,6 +115,7 @@ impl PayFrame {
             cancellable,
             own_scope,
             choosing: None,
+            subject: None,
         }
     }
 }
@@ -397,18 +401,16 @@ impl Game {
         for &o in st.battlefield() {
             let Some(c) = self.chars(o) else { continue };
             let obj = st.object(o).expect("permanent");
-            if c.controller != p || obj.tapped {
+            if c.controller != p {
                 continue;
             }
-            // 302.6, 702.10b: haste.
+            // 302.6, 702.10b: a {T} cost needs an untapped permanent that isn't summoning sick.
             let sick = c.is(CardType::Creature)
                 && obj.control_turn >= st.turn_number()
                 && obj.control_turn != 0
                 && !c.has("haste");
-            if sick {
-                continue;
-            }
-            if c.is(CardType::Land) {
+            let can_tap = !obj.tapped && !sick;
+            if c.is(CardType::Land) && can_tap {
                 for (i, t) in ["plains", "island", "swamp", "mountain", "forest"].iter().enumerate() {
                     if c.subtypes.iter().any(|s| s == t) {
                         out.push((o, ManaAbility::Intrinsic(i as u8)));
@@ -421,8 +423,12 @@ impl Game {
             for (card, i) in self.card_abilities(o) {
                 if let Ability::Activated { cost, program, opts } = &self.db.def(card).abilities[i as usize]
                     && is_mana_ability(program)
-                    && cost.mana.is_none()
-                    && cost.parts == [CostPart::Tap]
+                    && !opts.loyalty
+                    && (can_tap || !cost.parts.contains(&CostPart::Tap))
+                    // 605.3a: its other costs must be payable (no mana: no recursion).
+                    && (cost.mana.is_some()
+                        || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
+                        || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.iter().filter(|x| !matches!(x, CostPart::Tap)).cloned().collect() }, Some(o)) != Afford::Unpayable)
                     // 602.5b (Mox Opal)
                     && opts.cond.as_ref().is_none_or(|c| {
                         self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], c).truthy()
@@ -433,6 +439,18 @@ impl Game {
             }
         }
         out
+    }
+
+    /// 106.6: a mana ability whose mana has a spending restriction.
+    fn restricted_producer(&self, source: ObjectId, a: ManaAbility) -> bool {
+        let ManaAbility::Printed(i) = a else { return false };
+        let Some(c) = self.chars(source) else { return false };
+        match self.db.def(c.card).abilities.get(i as usize).map(Ability::unhidden) {
+            Some(Ability::Activated { program, .. }) => {
+                program.body.iter().any(|s| matches!(s, Stmt::Verb(Verb::AddMana { only: Some(_), .. })))
+            }
+            _ => false,
+        }
     }
 
     /// The colors one activation of a mana ability can produce, and how many units.
@@ -547,12 +565,20 @@ impl Game {
         // Supply: pool units, then sources (a source reserved by another component, e.g. a
         // creature that might be sacrificed, makes the answer Unknown).
         let pool = self.state.player(p).pool;
+        // 106.6: restricted mana depends on what's being paid for.
+        if !self.state.player(p).restricted.is_empty() {
+            unknown = true;
+        }
         let mut units: Vec<u8> = Vec::new();
         for (c, n) in pool.iter().enumerate() {
             units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
         }
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
+            if self.restricted_producer(o, a) {
+                unknown = true;
+                continue;
+            }
             if reserved.contains(&o) {
                 unknown = true;
                 continue;
@@ -932,7 +958,8 @@ impl Game {
                     m.generic += extra;
                     cost.mana = Some(m);
                 }
-                let pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
+                let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
+                pay.subject = Some(ctx.this);
                 c.stage = 4;
                 self.last_pay = None;
                 Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))
@@ -1057,11 +1084,32 @@ impl Game {
                 Cause::TapForMana,
                 vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
             )),
-            (ManaAbility::Printed(_), 0) => Next::Call(
-                Frame::ManaAbility { player, source, ability, stage: 1 },
-                propose(Cause::TapForMana, vec![Event::Tap { object: source }]),
-            ),
+            (ManaAbility::Printed(i), 0) => {
+                let cost = self
+                    .chars(source)
+                    .and_then(|c| match self.db.def(c.card).abilities.get(i as usize).map(Ability::unhidden) {
+                        Some(Ability::Activated { cost, .. }) => Some(cost.clone()),
+                        _ => None,
+                    })
+                    .unwrap_or_default();
+                if cost.mana.is_none() && cost.parts == [CostPart::Tap] {
+                    return Next::Call(
+                        Frame::ManaAbility { player, source, ability, stage: 1 },
+                        propose(Cause::TapForMana, vec![Event::Tap { object: source }]),
+                    );
+                }
+                // 605.3: any other cost is paid like a cost, in its own scope (a failed payment
+                // is rolled back); then the ability's effect.
+                self.state.open_scope();
+                let mut pay =
+                    PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
+                pay.subject = Some(source);
+                self.last_pay = None;
+                Next::Call(Frame::ManaAbility { player, source, ability, stage: 2 }, Frame::Pay(Box::new(pay)))
+            }
+            (ManaAbility::Printed(_), 2) if self.last_pay.take() != Some(true) => Next::Pop,
             (ManaAbility::Printed(i), _) => {
+                let tapped_for_mana = stage == 1;
                 let card = self.chars(source).map(|o| o.card);
                 match card {
                     Some(card) => {
@@ -1072,7 +1120,9 @@ impl Game {
                             vec![Value::None; program_of(self, key).binds.len()],
                         );
                         // 106.12: a {T} mana ability taps its permanent for mana.
-                        pf.mana_cause = Some(Cause::TapForMana);
+                        if tapped_for_mana {
+                            pf.mana_cause = Some(Cause::TapForMana);
+                        }
                         Next::Then(Frame::Program(Box::new(pf)))
                     }
                     None => Next::Pop,
@@ -1096,8 +1146,21 @@ impl Game {
         Next::Pop
     }
 
-    fn spendable(f: &PayFrame, pool: [u32; 6]) -> Vec<u8> {
-        (0..6u8).filter(|&c| pool[c as usize] > 0 && ((c < 5 && f.colored[c as usize] > 0) || f.generic > 0)).collect()
+    /// What can be spent now: a color of the pool (0..5), or 6 + the index of a restricted
+    /// mana whose restriction the payment's subject meets (106.6).
+    fn spendable(&self, f: &PayFrame) -> Vec<u8> {
+        let p = self.state.player(f.player);
+        let fits = |c: u8| (c < 5 && f.colored[c as usize] > 0) || f.generic > 0;
+        let mut out: Vec<u8> = (0..6u8).filter(|&c| p.pool[c as usize] > 0 && fits(c)).collect();
+        if let Some(s) = f.subject {
+            for (i, (c, r)) in p.restricted.iter().enumerate().take(249) {
+                let ctx = Ctx { this: r.this, you: r.you, it: None };
+                if fits(*c) && self.matches(ctx, &[], s, &r.only) {
+                    out.push(6 + i as u8);
+                }
+            }
+        }
+        out
     }
 
     fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
@@ -1142,7 +1205,7 @@ impl Game {
         if f.generic == 0 && f.colored == [0; 5] && f.parts.is_empty() {
             return self.finish_pay(&f, true);
         }
-        let can_spend = !Self::spendable(&f, self.state.player(player).pool).is_empty();
+        let can_spend = !self.spendable(&f).is_empty();
         let can_part = f.parts.iter().any(|(_, p)| self.part_payable(&f, p));
         if !can_spend && !can_part && !f.cancellable {
             return self.finish_pay(&f, false);
@@ -1167,14 +1230,20 @@ impl Game {
                 Next::Keep(Frame::Pay(f))
             }
             Response::Cancel => self.finish_pay(&f, false),
-            Response::Spend(c) => {
+            Response::Spend(s) => {
+                let player = f.player;
+                let (c, event) = if s >= 6 {
+                    let index = u32::from(s - 6);
+                    (self.state.player(player).restricted[index as usize].0, Event::SpendRestricted { player, index })
+                } else {
+                    (s, Event::SpendMana { player, color: s })
+                };
                 if c < 5 && f.colored[c as usize] > 0 {
                     f.colored[c as usize] -= 1;
                 } else {
                     f.generic -= 1;
                 }
-                let player = f.player;
-                Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::SpendMana { player, color: c }]))
+                Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![event]))
             }
             Response::PayPart(i) => {
                 let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
@@ -1294,7 +1363,7 @@ impl Game {
             };
             out.extend(from.into_iter().filter(|o| !chosen.contains(o)).map(Response::Object));
         } else {
-            out.extend(Self::spendable(f, self.state.player(f.player).pool).into_iter().map(Response::Spend));
+            out.extend(self.spendable(f).into_iter().map(Response::Spend));
             out.extend(f.parts.iter().filter(|(_, p)| self.part_payable(f, p)).map(|(i, _)| Response::PayPart(*i)));
         }
         if f.cancellable {

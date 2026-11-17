@@ -1,0 +1,17 @@
+(card "Grand Architect"
+  (oracle-id "7af1d7f9-058a-4ccb-96b7-fc391b615c09")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes vedalken artificer)
+  (pt 1 3)
+  ; Other blue creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (color blue) (controlled-by you) (not (is this)))) (modify-pt 1 1)))
+  ; {U}: Target artifact creature becomes blue until end of turn.
+  (activated (cost {U})
+    (target t (permanents (and artifact creature)))
+    (effect :end-of-turn (affect t (set-colors blue))))
+  ; Tap an untapped blue creature you control: Add {C}{C}. Spend this mana only to cast
+  ; artifact spells or activate abilities of artifacts.
+  (activated (cost (tap-untapped s (permanents (and creature (color blue) (controlled-by you)))))
+    (add-mana you {C}{C} :only artifact)))

@@ -363,6 +363,9 @@ pub enum Verb {
         mana: ManaSpec,
         /// "Add {G} for each …": the mana is added this many times.
         times: Option<Expr>,
+        /// 106.6: "Spend this mana only to cast [PRED] spells or activate abilities of [PRED]":
+        /// tested on the spell, or on the source of the ability.
+        only: Option<Pred>,
     },
     Tap(Expr),
     Untap(Expr),

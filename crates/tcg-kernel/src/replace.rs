@@ -228,14 +228,39 @@ impl Game {
     /// Apply a replacement to the first queued event.
     fn replace_first(&mut self, f: &mut Box<ProposeFrame>, rule: EventRule, env: Vec<Value>) -> Option<Next> {
         let Rule::Replace { action, .. } = &rule.rule else { unreachable!("a replacement") };
-        // A used-up effect ends as it applies (615.7, 701.19a).
-        if let Some(id) = rule.effect()
-            && self
-                .state
+        let next_time = rule.effect().and_then(|id| {
+            self.state
                 .effects()
                 .iter()
-                .any(|e| e.id == id && matches!(e.duration, tcg_ir::Duration::NextTime { .. }))
+                .find(|e| e.id == id && matches!(e.duration, tcg_ir::Duration::NextTime { .. }))
+                .map(|e| (id, e.used))
+        });
+        // 615.7: "prevent the next N damage" is a shield used up across damage events.
+        if let (Some((id, used)), ReplaceAction::Prevent(Some(n))) = (next_time, action)
+            && !matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. })
         {
+            // 614.5: it applies once to this event.
+            let lineage = f.queue[0].lineage.unwrap_or_else(|| self.state.new_lineage());
+            f.queue[0].lineage = Some(lineage);
+            f.queue[0].applied.push(rule.key);
+            let n = self.eval(rule.ctx, &env, n).int().max(0) as u32;
+            let left = n.saturating_sub(used);
+            if let Event::Damage { amount, .. } = &mut f.queue[0].event {
+                let prevented = left.min(*amount);
+                *amount -= prevented;
+                let mut events = vec![(Cause::Procedure, Event::ShieldUsed { id, amount: prevented }, None)];
+                if prevented >= left {
+                    events.push((Cause::Procedure, Event::EndEffect { id }, None));
+                }
+                self.apply_events(events);
+            }
+            if matches!(f.queue[0].event, Event::Damage { amount: 0, .. }) {
+                f.queue.remove(0);
+            }
+            return None;
+        }
+        // A used-up effect ends as it applies (701.19a: a regeneration shield).
+        if let Some((id, _)) = next_time {
             self.apply_events(vec![(Cause::Procedure, Event::EndEffect { id }, None)]);
         }
         let lineage = match f.queue[0].lineage {

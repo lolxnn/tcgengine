@@ -149,7 +149,7 @@ pub(crate) const INTRINSIC: [&str; 10] = [
 /// static abilities and keywords in the IR v2 K3 subset. A basic land's mana ability comes from its
 /// subtype (305.6).
 fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), String> {
-    use tcg_ir::{Ability, CostPart, Mod, Rule};
+    use tcg_ir::{Ability, Mod, Rule};
     for t in &c.types {
         if matches!(t, CardType::Kindred | CardType::Battle) {
             return Err(alloc::format!("card type {} (K5+)", t.name()));
@@ -221,15 +221,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     }
     for a in &c.abilities {
         match a {
-            Ability::Activated { cost, program, opts } => {
-                // 605.1a: a loyalty ability is never a mana ability.
-                if !opts.loyalty
-                    && crate::cast::is_mana_ability(program)
-                    && (cost.mana.is_some() || cost.parts != [CostPart::Tap])
-                {
-                    return Err("mana abilities with costs other than {T} (K4+)".into());
-                }
-            }
+            Ability::Activated { .. } => {}
             Ability::Keyword(k) if !known(k) => return Err(alloc::format!("keyword {k} (not implemented yet)")),
             Ability::Static { rules, .. } => rules_ok(rules)?,
             _ => {}

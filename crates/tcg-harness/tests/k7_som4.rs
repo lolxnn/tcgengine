@@ -139,3 +139,148 @@ fn creatures_cant_be_blocked_this_turn() {
     d.game.legal(&mut legal);
     assert!(!legal.iter().any(|r| matches!(r, Response::Block { .. })), "no blocks possible");
 }
+
+/// "Prevent the next 2 damage": a shield, used up across damage events.
+/// CR: 615.7
+#[test]
+fn prevention_shield_keeps_its_remainder() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Abuna Acolyte", "Rusted Sentinel"], vec!["Mountain"; 3]].concat(),
+            hand: vec!["Arc Trail", "Shock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let acolyte = d.find(P0, "Abuna Acolyte", true);
+    let sentinel = d.find(P0, "Rusted Sentinel", true);
+    let shield = {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        legal
+            .into_iter()
+            .find(|r| matches!(r, Response::Activate { source, ability: 1, .. } if *source == acolyte))
+            .expect("the 2-damage shield")
+    };
+    d.answer(shield);
+    d.answer(Response::Target(TargetChoice::Object(sentinel)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    // Arc Trail: 2 to the opponent, 1 to the Sentinel (prevented; 1 left).
+    d.cast(P0, "Arc Trail", &[TargetChoice::Player(P1), TargetChoice::Object(sentinel)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let damage = |d: &tcg_harness::Driver| {
+        d.game.view(Audience::Omniscient).battlefield.iter().find(|o| o.id == sentinel).map(|o| o.damage)
+    };
+    assert_eq!(damage(&d), Some(0));
+    // Shock: 2 to the Sentinel, 1 prevented, 1 dealt.
+    d.cast(P0, "Shock", &[TargetChoice::Object(sentinel)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(damage(&d), Some(1), "the shield had 1 left");
+}
+
+fn legal_now(d: &tcg_harness::Driver) -> Vec<Response> {
+    let mut out = Vec::new();
+    d.game.legal(&mut out);
+    out
+}
+
+/// Activate every mana ability of these sources, then spend what's offered until paid.
+fn pay_with(d: &mut tcg_harness::Driver, sources: &[ObjectId]) {
+    for &s in sources {
+        let r = legal_now(d)
+            .into_iter()
+            .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == s))
+            .unwrap_or_else(|| panic!("{s:?} has a mana ability: {:?}", legal_now(d)));
+        d.answer(r);
+        // A cost to choose (tap an untapped creature): the first offered.
+        loop {
+            match d.pending() {
+                DecisionKind::ChooseObject { from, .. } => d.answer(Response::Object(from[0])),
+                DecisionKind::Pay { .. } => {
+                    // The spell's own payment: the mana abilities are done.
+                    let Some(r) = legal_now(d).into_iter().find(|r| matches!(r, Response::PayPart(_))) else {
+                        return;
+                    };
+                    d.answer(r);
+                }
+                _ => break,
+            }
+        }
+    }
+    if pending(&d.game, |k| matches!(k, DecisionKind::ManaAbilities)) {
+        d.answer(Response::Done);
+    }
+}
+
+/// "Spend this mana only to cast Myr spells": offered for a Myr, not for another artifact.
+/// CR: 106.6
+#[test]
+fn restricted_mana() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Myr Reservoir", "Mountain", "Mountain"],
+            hand: vec!["Rusted Sentinel", "Iron Myr"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let reservoir = d.find(P0, "Myr Reservoir", true);
+    let m: Vec<ObjectId> = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Mountain"))
+        .map(|o| o.id)
+        .collect();
+    let sentinel = d.find(P0, "Rusted Sentinel", false);
+    d.answer(Response::Cast(sentinel));
+    pay_with(&mut d, &[reservoir, m[0], m[1]]);
+    let spend: Vec<Response> = legal_now(&d).into_iter().filter(|r| matches!(r, Response::Spend(_))).collect();
+    assert_eq!(spend, vec![Response::Spend(3)], "only the red mana for a non-Myr artifact");
+    d.answer(Response::Cancel);
+    let myr = d.find(P0, "Iron Myr", false);
+    d.answer(Response::Cast(myr));
+    // Cancelling rolled the payment back (601.2, 734): the sources are untapped again.
+    pay_with(&mut d, &[reservoir, m[0]]);
+    while pending(&d.game, |k| matches!(k, DecisionKind::Pay { .. })) {
+        let r = legal_now(&d).into_iter().find(|r| matches!(r, Response::Spend(_))).expect("mana for the Myr");
+        d.answer(r);
+    }
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .any(|o| o.id == myr || d.game.chars(o.id).is_some_and(|c| c.name == "Iron Myr"))
+    );
+}
+
+/// A mana ability whose cost is tapping another creature (605.1a: still a mana ability).
+/// CR: 605.1a, 106.6
+#[test]
+fn grand_architect_mana() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Grand Architect", "Island"], hand: vec!["Iron Myr"], ..Spec::default() },
+        Spec::default(),
+    );
+    let architect = d.find(P0, "Grand Architect", true);
+    let island = d.find(P0, "Island", true);
+    let myr = d.find(P0, "Iron Myr", false);
+    d.answer(Response::Cast(myr));
+    pay_with(&mut d, &[architect, island]);
+    while pending(&d.game, |k| matches!(k, DecisionKind::Pay { .. })) {
+        let r = legal_now(&d).into_iter().find(|r| matches!(r, Response::Spend(_))).expect("mana for the artifact");
+        d.answer(r);
+    }
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Iron Myr"))
+    );
+}

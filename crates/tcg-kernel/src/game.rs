@@ -264,6 +264,10 @@ impl Game {
     pub fn pool(&self, p: PlayerId) -> [u32; 6] {
         self.state.player(p).pool
     }
+    /// 106.6: the colors of a player's restricted mana, in spending order (`Spend(6 + i)`).
+    pub fn restricted_mana(&self, p: PlayerId) -> Vec<u8> {
+        self.state.player(p).restricted.iter().map(|(c, _)| *c).collect()
+    }
     /// While a cost is being paid: the mana still owed (generic, W U B R G).
     /// The mana still owed by the cost being paid (601.2g–h), also while a mana ability
     /// activated during the payment asks a question.

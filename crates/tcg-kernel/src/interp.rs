@@ -1466,7 +1466,7 @@ impl Game {
                 live(self, x).into_iter().map(|object| Event::Untap { object }).collect(),
                 Capture::Moved,
             ),
-            Verb::AddMana { who, mana, times } => {
+            Verb::AddMana { who, mana, times, only } => {
                 let p = player(self, who)?;
                 let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
                 match mana {
@@ -1479,6 +1479,19 @@ impl Game {
                         let mut e: Vec<Event> = e.filter(|x| !matches!(x, Event::AddMana { amount: 0, .. })).collect();
                         if c.generic > 0 && k > 0 {
                             e.push(Event::AddMana { player: p, color: 5, amount: c.generic * k });
+                        }
+                        // 106.6: restricted mana.
+                        if let Some(only) = only {
+                            let r = crate::state::Restriction { only: only.clone(), this: ctx.this, you: ctx.you };
+                            e = e
+                                .into_iter()
+                                .map(|x| match x {
+                                    Event::AddMana { player, color, amount } => {
+                                        Event::AddRestrictedMana { player, color, amount, only: r.clone() }
+                                    }
+                                    x => x,
+                                })
+                                .collect();
                         }
                         (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
                     }

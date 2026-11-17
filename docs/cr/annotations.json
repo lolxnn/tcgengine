@@ -152,6 +152,19 @@
       "text_hash": "711af9eee0f299b8"
     },
     {
+      "rule": "106.6",
+      "status": "implemented",
+      "reasoning": "(add-mana P MANA :only PRED): restricted mana is kept per unit with its predicate, the mana ability's source and controller; spendable only when paying for a spell or ability whose spell/source matches. Afford treats restricted supply as unknown.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "9654549ed32951ec"
+    },
+    {
       "rule": "106.12",
       "status": "implemented",
       "reasoning": "Tapping a permanent for mana: the {T} of a mana ability and its mana have cause TapForMana (Mana Reflection, Overgrowth).",
@@ -1508,12 +1521,13 @@
     {
       "rule": "605.3a",
       "status": "implemented",
-      "reasoning": "Mana abilities offered with priority and during payments (casting and resolution).",
+      "reasoning": "Mana abilities with costs other than {T} (tap an untapped creature, {1}) are listed when their non-mana costs are payable and paid through a Pay frame in their own scope.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k7"
       ],
       "text_hash": "54baa7ff4746701c"
     },
@@ -1958,8 +1972,8 @@
     },
     {
       "rule": "615.7",
-      "status": "partial",
-      "reasoning": "'The next time ... prevent that damage' is a used-up recorded effect; amount shields later.",
+      "status": "implemented",
+      "reasoning": "A next-time prevention effect with an amount is a shield: it records the damage it prevented (ShieldUsed) and ends once used up; it applies to several damage events.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
@@ -1969,7 +1983,8 @@
       ],
       "tags": [
         "lifetimes",
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "15775c4c9e2368db"
     },

@@ -1006,7 +1006,8 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             if let Some((n, f)) = named_pair("to-player", cx)? {
                 let (e, t) = expr(f, cx)?;
-                expect(f, t, &[Ty::Player, Ty::Players], "players")?;
+                // A target ("any target") matches when it's a player.
+                expect(f, t, &[Ty::Player, Ty::Players, Ty::Target], "players")?;
                 p.players = Some(e);
                 p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
             }
@@ -1875,7 +1876,11 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
                 }
                 None => None,
             };
-            Verb::AddMana { who, mana, times }
+            let only = match named.get("only").copied().flatten() {
+                Some(q) => Some(pred(q, cx)?),
+                None => None,
+            };
+            Verb::AddMana { who, mana, times, only }
         }
         other => return err(x, format!("unknown statement `{other}`")),
     })

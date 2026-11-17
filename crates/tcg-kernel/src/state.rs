@@ -165,6 +165,17 @@ pub(crate) struct RecordedEffect {
     pub env: Vec<crate::value::Value>,
     /// A delayed-start duration has begun.
     pub started: bool,
+    /// 615.7: damage a prevention shield has already prevented.
+    pub used: u32,
+}
+
+/// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
+/// source matches it, evaluated for the mana ability's source and controller.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Restriction {
+    pub only: tcg_ir::Pred,
+    pub this: ObjectId,
+    pub you: PlayerId,
 }
 
 /// Last known information (608.2h) of an object that left the battlefield or the stack.
@@ -197,6 +208,8 @@ pub(crate) struct Player {
     pub mulligans: u32,
     /// 106.4: mana by color, W U B R G C.
     pub pool: [u32; 6],
+    /// 106.6: mana with a spending restriction: a color (W U B R G C = 0..5) per unit.
+    pub restricted: Vec<(u8, Restriction)>,
     /// 122.1: counters on the player (poison, 122.1f), by kind, sorted.
     pub counters: Vec<(alloc::string::String, u32)>,
 }
@@ -299,6 +312,7 @@ impl State {
             lands_played: 0,
             mulligans: 0,
             pool: [0; 6],
+            restricted: Vec::new(),
             counters: Vec::new(),
         };
         State {
@@ -825,7 +839,21 @@ impl State {
                 let pool = &mut self.core.players[player.0 as usize].pool;
                 pool[*color as usize] = pool[*color as usize].checked_sub(1).expect("spending mana in the pool");
             }
-            Event::PoolEmptied { player } => self.core.players[player.0 as usize].pool = [0; 6],
+            Event::PoolEmptied { player } => {
+                let p = &mut self.core.players[player.0 as usize];
+                p.pool = [0; 6];
+                p.restricted.clear();
+            }
+            Event::AddRestrictedMana { player, color, amount, only } => {
+                let r = &mut self.core.players[player.0 as usize].restricted;
+                if r.len() as i64 + i64::from(*amount) > max {
+                    return Err(Limit::Magnitude);
+                }
+                r.extend(core::iter::repeat_n((*color, only.clone()), *amount as usize));
+            }
+            Event::SpendRestricted { player, index } => {
+                self.core.players[player.0 as usize].restricted.remove(*index as usize);
+            }
             Event::AbilityOnStack { source, card, ability, controller, object, program } => {
                 if self.core.objects.len() >= self.limits.max_objects {
                     return Err(Limit::Objects);
@@ -926,10 +954,16 @@ impl State {
                     sets: sets.clone(),
                     players: players.clone(),
                     started: false,
+                    used: 0,
                     env: env.clone(),
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
+            Event::ShieldUsed { id, amount } => {
+                if let Some(e) = self.core.effects.iter_mut().find(|e| e.id == *id) {
+                    e.used = e.used.saturating_add(*amount);
+                }
+            }
             Event::EffectStarted { id } => {
                 if let Some(e) = self.core.effects.iter_mut().find(|e| e.id == *id) {
                     e.started = true;
@@ -1314,6 +1348,11 @@ impl State {
             for n in p.pool {
                 s.u32(n);
             }
+            s.len(p.restricted.len());
+            for (c, r) in &p.restricted {
+                s.u32(u32::from(*c));
+                alloc::format!("{r:?}").canon(s);
+            }
             s.len(p.counters.len());
             for (k, n) in &p.counters {
                 k.canon(s);
@@ -1407,6 +1446,7 @@ impl State {
             }
             e.env.canon(s);
             s.bool(e.started);
+            s.u32(e.used);
         }
         s.u32(c.next_effect);
         s.len(c.triggers.len());

@@ -844,7 +844,16 @@ impl Session {
                 ManaAbility::Printed(_) => format!("Mana ability of {}", self.name(*source)),
             },
             Response::Target(t) => format!("Target {}", self.target(t)),
-            Response::Spend(c) => format!("Spend {{{}}}", COLORS[*c as usize]),
+            Response::Spend(c) if *c < 6 => format!("Spend {{{}}}", COLORS[*c as usize]),
+            // 106.6: restricted mana.
+            Response::Spend(c) => {
+                let color = g
+                    .restricted_mana(g.pending().map_or(PlayerId(0), |p| p.decider))
+                    .get(usize::from(*c - 6))
+                    .copied()
+                    .unwrap_or(5);
+                format!("Spend restricted {{{}}}", COLORS[color as usize])
+            }
             Response::PayPart(i) => format!("Pay cost part {}", i + 1),
             Response::Attack { attacker, defender } => {
                 format!("{} attacks Player {}", self.name(*attacker), defender.0 + 1)
