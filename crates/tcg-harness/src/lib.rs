@@ -124,8 +124,15 @@ pub fn pool(root: &Path) -> Vec<CardDef> {
     cards
 }
 
+/// The prelude's keyword definitions (v0.5 §5.9).
+pub fn keywords(root: &Path) -> Vec<(String, Vec<tcg_ir::Ability>)> {
+    let src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("cards/prelude.card");
+    tcg_lang::load_prelude(&src).expect("prelude compiles").keywords().expect("keywords compile")
+}
+
 pub fn db() -> Arc<CardDb> {
-    Arc::new(CardDb::new(pool(&repo_root())).expect("card pool fits"))
+    let root = repo_root();
+    Arc::new(CardDb::with_keywords(pool(&root), keywords(&root)).expect("card pool fits"))
 }
 
 /// A random game setup: 40-card decks of 17 basic lands and 23 other playable cards.
@@ -210,6 +217,10 @@ impl Driver {
                 DecisionKind::Priority => Response::Pass,
                 DecisionKind::Declare(_) => Response::Done,
                 DecisionKind::YesNo { .. } => Response::Bool(false),
+                // 514.1: discard the first card offered.
+                DecisionKind::ChooseObject { reason: tcg_kernel::Reason::DiscardToHandSize, from, .. } => {
+                    Response::Object(from[0])
+                }
                 other => panic!("pass_until met a decision it can't pass: {other:?}"),
             };
             self.answer(r);

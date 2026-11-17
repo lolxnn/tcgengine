@@ -3,13 +3,17 @@
   "notes": [
     {
       "rule": "101.2",
-      "status": "needed",
-      "reasoning": "'Can't' on events is a Forbid rule, checked before the first replacement and after each one (Teferi's Protection ruling: a replacement that would make you gain life ends up replacing the event with nothing).",
+      "status": "partial",
+      "reasoning": "Forbid rules: can't lose / can't win. A forbidden loss isn't produced by SBAs. Forbid on other events arrives with the K4 event step.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2"
       ],
       "tags": [
-        "events"
+        "events",
+        "k3"
       ],
       "text_hash": "afc6f80d2940acca"
     },
@@ -144,6 +148,18 @@
         "k2"
       ],
       "text_hash": "711af9eee0f299b8"
+    },
+    {
+      "rule": "113.6",
+      "status": "partial",
+      "reasoning": "Statics function on the battlefield, on the stack for spells, or in the zone they name; activated abilities can function from graveyards.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "c69e240c93d73d2f"
     },
     {
       "rule": "115.4",
@@ -364,6 +380,30 @@
       "text_hash": "096df965275fd340"
     },
     {
+      "rule": "202.2",
+      "status": "implemented",
+      "reasoning": "Colors from the mana cost; color-setting effects in layer 5.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "1aeaca13ec217ec8"
+    },
+    {
+      "rule": "205.1a",
+      "status": "partial",
+      "reasoning": "Setting types keeps instant/sorcery; setting land types replaces land types (205.3i list); setting other subtypes replaces non-land subtypes.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "c7413568d5624f3e"
+    },
+    {
       "rule": "305.2",
       "status": "implemented",
       "reasoning": "One land per turn (lands_played reset at TurnBegan).",
@@ -389,14 +429,18 @@
     },
     {
       "rule": "305.7",
-      "status": "needed",
-      "reasoning": "Setting a basic land type removes the land's abilities in layer 4, before layer 6. Shows that rule-object instantiation can't happen once after layers 1-6 (correction to the second opinion's DAG).",
+      "status": "implemented",
+      "reasoning": "Setting a basic land type on a land removes its rules-text abilities in layer 4 (its intrinsic mana ability follows from the new subtype).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
       "design": [
         "docs/architectures/v0.4.md §5.4.2"
       ],
       "tags": [
         "layers",
-        "stress:blood-moon"
+        "stress:blood-moon",
+        "k3"
       ],
       "text_hash": "1c99b262043a1af4"
     },
@@ -583,6 +627,18 @@
       "text_hash": "a57b49c0d49c1e86"
     },
     {
+      "rule": "510.4",
+      "status": "implemented",
+      "reasoning": "A first-strike combat damage step, then a second one, recorded in the combat state.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "0b6c713cbd795ff8"
+    },
+    {
       "rule": "511.3",
       "status": "implemented",
       "reasoning": "CombatEnded as the end of combat step ends.",
@@ -608,13 +664,14 @@
     },
     {
       "rule": "514.2",
-      "status": "partial",
-      "reasoning": "Damage wears off in one batch; no until-end-of-turn effects exist in K1.",
+      "status": "implemented",
+      "reasoning": "Damage wears off and until-end-of-turn effects end in one batch.",
       "code": [
         "crates/tcg-kernel/src/frames.rs"
       ],
       "tags": [
-        "k1"
+        "k1",
+        "k3"
       ],
       "text_hash": "f9d9f89edd0186f4"
     },
@@ -657,7 +714,7 @@
     {
       "rule": "601.2f",
       "status": "partial",
-      "reasoning": "Total cost = mana cost + additional cost. Cost increases, reductions and alternative costs arrive with the cost projection (K3).",
+      "reasoning": "Total cost = mana cost + cost increases + additional costs. Reductions and alternative costs later.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
@@ -666,7 +723,8 @@
       ],
       "tags": [
         "costs",
-        "k2"
+        "k2",
+        "k3"
       ],
       "text_hash": "39d83b8a6511b223"
     },
@@ -867,27 +925,83 @@
     },
     {
       "rule": "611.2c",
-      "status": "needed",
-      "reasoning": "Recorded effects that change characteristics or control fix their affected set when they begin; statics recompute it every projection (Overrun then a creature enters: stress catalog C8).",
+      "status": "implemented",
+      "reasoning": "A recorded effect's affected sets are fixed when it begins.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4"
       ],
       "tags": [
-        "lifetimes"
+        "lifetimes",
+        "k3"
       ],
       "text_hash": "153c2e638809b725"
     },
     {
+      "rule": "611.2d",
+      "status": "implemented",
+      "reasoning": "A recorded effect keeps the bindings its program had when it began.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "7339b22fdf3522a3"
+    },
+    {
+      "rule": "613.1",
+      "status": "partial",
+      "reasoning": "Layer loop over layers 1, 2, 4, 5, 6, 7b–7d. Layer 3 (text) and 7a (characteristic-defining abilities) arrive when a card needs them.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "152b4f6f7a88ec14"
+    },
+    {
+      "rule": "613.4",
+      "status": "partial",
+      "reasoning": "7b set, 7c modify, 7d switch; 7a (CDAs) and counters later.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "3480886f88a14663"
+    },
+    {
       "rule": "613.6",
-      "status": "needed",
-      "reasoning": "Effects are determined per layer, not once: an effect that started applying keeps applying to the same set in later layers (latch), even if its ability is removed. Rule objects are instantiated inside the layer loop.",
+      "status": "implemented",
+      "reasoning": "Effects latch with their affected set when they start applying; latched effects keep applying and are never treated as dependent by existence (Humility older than Opalescence: 4/4).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
       "design": [
         "docs/architectures/v0.4.md §5.4.2"
       ],
       "tags": [
-        "layers"
+        "layers",
+        "k3"
       ],
       "text_hash": "cad859b89bf18425"
+    },
+    {
+      "rule": "613.7",
+      "status": "implemented",
+      "reasoning": "Statics take the source's timestamp, recorded effects their creation timestamp; ties by stable rule id.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "6d885f13d3cdb992"
     },
     {
       "rule": "613.8",
@@ -902,6 +1016,42 @@
         "stress:humility-opalescence"
       ],
       "text_hash": "4b3d049a74779b54"
+    },
+    {
+      "rule": "613.8a",
+      "status": "partial",
+      "reasoning": "Dependency by existence and by affected set, decided by trial application (Blood Moon + Urborg). 'What it does' changes are not detected yet.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "94c713dc44c895b1"
+    },
+    {
+      "rule": "613.8b",
+      "status": "implemented",
+      "reasoning": "A dependent effect waits; in a dependency loop, timestamp order.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "114023efda4df4f9"
+    },
+    {
+      "rule": "613.8c",
+      "status": "implemented",
+      "reasoning": "Candidates and dependencies re-evaluated after every application.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "7c5a7f6c8687f4a7"
     },
     {
       "rule": "614.5",
@@ -1026,6 +1176,42 @@
       "text_hash": "563c327739c38cce"
     },
     {
+      "rule": "702.4b",
+      "status": "implemented",
+      "reasoning": "Double strike deals damage in both steps.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "4ff5d0a410e06abf"
+    },
+    {
+      "rule": "702.7b",
+      "status": "implemented",
+      "reasoning": "Only creatures with first or double strike deal damage in the first step.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "3298f40c3da1ab24"
+    },
+    {
+      "rule": "702.9b",
+      "status": "implemented",
+      "reasoning": "Flying: a prelude keyword; a block restriction read by the blocker declaration.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "d9c8b9a3e734f323"
+    },
+    {
       "rule": "702.19b",
       "status": "needed",
       "reasoning": "Trample 'lethal' counts damage already marked AND damage being assigned by other creatures in the same combat damage step; not effects that would change the damage actually dealt (prevention, etc.).",
@@ -1033,6 +1219,18 @@
         "combat"
       ],
       "text_hash": "7ac08e84f71d1efa"
+    },
+    {
+      "rule": "702.61a",
+      "status": "implemented",
+      "reasoning": "Split second: a prelude keyword; a static functioning on the stack forbids casting and non-mana activations for all players.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "534454e348dea5a2"
     },
     {
       "rule": "704.3",
@@ -1093,6 +1291,18 @@
         "k1"
       ],
       "text_hash": "a58bedb7bf76b485"
+    },
+    {
+      "rule": "707.2",
+      "status": "partial",
+      "reasoning": "Copy effects take the copiable values (as projected through layer 1). Copy exceptions (707.9b) arrive with Phantasmal Image (K4).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "304a1346ec682406"
     },
     {
       "rule": "724.1",

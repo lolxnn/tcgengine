@@ -32,6 +32,8 @@ struct Macro {
 pub struct Prelude {
     verbs: HashMap<String, Macro>,
     selectors: HashMap<String, Macro>,
+    /// `(defkeyword NAME () ABILITY…)`: compiled by [`Prelude::keywords`].
+    keyword_forms: Vec<(String, Vec<Sx>)>,
 }
 
 impl Prelude {
@@ -40,6 +42,12 @@ impl Prelude {
         for f in forms {
             let items = f.list().ok_or_else(|| Error { message: "expected a definition".into(), span: f.span() })?;
             let kind = f.head().unwrap_or("");
+            if kind == "defkeyword" && items.len() >= 3 {
+                let name =
+                    items[1].atom().ok_or_else(|| Error { message: "keyword name".into(), span: items[1].span() })?;
+                p.keyword_forms.push((name.to_string(), items[3..].to_vec()));
+                continue;
+            }
             if !matches!(kind, "defverb" | "defselector") || items.len() < 4 {
                 return err(f, "expected (defverb NAME (PARAMS) BODY…) or (defselector NAME (PARAMS) EXPR)");
             }
@@ -61,6 +69,28 @@ impl Prelude {
         }
         p.check_acyclic()?;
         Ok(p)
+    }
+
+    /// Compile every `defkeyword` to its abilities (v0.5 §5.9: expanded when the projection
+    /// instantiates an object's abilities, never in the card itself). Sorted by name.
+    pub fn keywords(&self) -> Result<Vec<(String, Vec<Ability>)>, Error> {
+        let mut out = Vec::new();
+        for (name, body) in &self.keyword_forms {
+            let mut abilities = Vec::new();
+            for f in body {
+                abilities.push(
+                    ability(f, self)?
+                        .ok_or_else(|| Error { message: "keyword body: abilities only".into(), span: f.span() })?,
+                );
+            }
+            out.push((name.clone(), abilities));
+        }
+        out.sort_by(|a, b| a.0.cmp(&b.0));
+        Ok(out)
+    }
+
+    pub fn is_keyword(&self, name: &str) -> bool {
+        self.keyword_forms.iter().any(|(n, _)| n == name) || INTRINSIC.contains(&name)
     }
 
     /// R5: the prelude's call graph is acyclic.
@@ -192,7 +222,12 @@ struct Cx<'p> {
     kinds: Vec<BindKind>,
     fresh: u32,
     depth: u32,
+    /// Inside `affect`: the type `it` has.
+    it: Option<Ty>,
 }
+
+/// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
+const INTRINSIC: [&str; 7] = ["first-strike", "double-strike", "trample", "deathtouch", "lifelink", "haste", "infect"];
 
 impl Cx<'_> {
     fn bind(&mut self, name: &str, ty: Ty, kind: BindKind) -> Bind {
@@ -312,18 +347,8 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 }
             }
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
-            "activated" => {
-                let cost_form = rest
-                    .first()
-                    .ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
-                let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0 };
-                let cost = cost(cost_form, &mut cx)?;
-                let (sorcery, body_from) = match rest.get(1).and_then(Sx::atom) {
-                    Some(":sorcery") => (true, 2),
-                    _ => (false, 1),
-                };
-                let program = program_in(&rest[body_from..], &mut cx)?;
-                card.abilities.push(Ability::Activated { cost, opts: ActivationOpts { sorcery }, program });
+            "activated" | "static" | "keyword" => {
+                card.abilities.push(ability(f, prelude)?.expect("an ability form"));
             }
             other => {
                 return err(
@@ -337,13 +362,193 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     Ok(card)
 }
 
+/// An ability form other than `spell` (ir-v2 §5); `None` if `f` isn't one.
+fn ability(f: &Sx, prelude: &Prelude) -> Result<Option<Ability>, Error> {
+    let fl = list(f, "an ability")?;
+    let rest = &fl[1..];
+    let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None };
+    Ok(Some(match f.head().unwrap_or("") {
+        "activated" => {
+            let cost_form =
+                rest.first().ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
+            let cost = cost(cost_form, &mut cx)?;
+            let mut opts = ActivationOpts::default();
+            let mut i = 1;
+            while let Some(a) = rest.get(i).and_then(Sx::atom) {
+                match a {
+                    ":sorcery" => opts.sorcery = true,
+                    ":zone" => {
+                        opts.zone = Some(zone(
+                            rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,
+                        )?);
+                        i += 1;
+                    }
+                    _ => break,
+                }
+                i += 1;
+            }
+            let program = program_in(&rest[i..], &mut cx)?;
+            Ability::Activated { cost, opts, program }
+        }
+        "static" => {
+            let mut opts = StaticOpts::default();
+            let mut i = 0;
+            if rest.first().and_then(Sx::atom) == Some(":zone") {
+                opts.zone =
+                    Some(zone(rest.get(1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?)?);
+                i = 2;
+            }
+            let rules = rest[i..].iter().map(|r| rule(r, &mut cx)).collect::<Result<Vec<_>, _>>()?;
+            Ability::Static { opts, rules }
+        }
+        "keyword" => {
+            let k = atom(
+                rest.first().ok_or_else(|| Error { message: "(keyword NAME)".into(), span: f.span() })?,
+                "keyword",
+            )?;
+            if !prelude.is_keyword(k) {
+                return err(f, format!("unknown keyword `{k}`"));
+            }
+            Ability::Keyword(k.to_string())
+        }
+        _ => return Ok(None),
+    }))
+}
+
+/// A rule template (ir-v2 §8).
+fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
+    let l = list(x, "a rule")?;
+    match x.head().unwrap_or("") {
+        "affect" => {
+            let set_sx = l.get(1).ok_or_else(|| Error { message: "(affect SET MOD…)".into(), span: x.span() })?;
+            let (set, ty) = expr(set_sx, cx)?;
+            let it = match ty {
+                Ty::Object | Ty::Objects => Ty::Object,
+                Ty::Player | Ty::Players => Ty::Player,
+                _ => return err(set_sx, "affect takes objects or players"),
+            };
+            let saved = cx.it.replace(it);
+            let mods = l[2..].iter().map(|m| modification(m, cx)).collect::<Result<Vec<_>, _>>();
+            cx.it = saved;
+            Ok(Rule::Affect { set, mods: mods? })
+        }
+        "cost-increase" => {
+            let p =
+                pred(l.get(1).ok_or_else(|| Error { message: "(cost-increase PRED N)".into(), span: x.span() })?, cx)?;
+            let n = l
+                .get(2)
+                .and_then(Sx::atom)
+                .and_then(|a| a.parse().ok())
+                .ok_or_else(|| Error { message: "(cost-increase PRED N)".into(), span: x.span() })?;
+            Ok(Rule::CostIncrease { spells: p, generic: n })
+        }
+        "forbid" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
+            let pl = list(pat, "a pattern")?;
+            let who = pl.get(1).ok_or_else(|| Error { message: "(loses-game PLAYERS)".into(), span: pat.span() })?;
+            let (e, t) = expr(who, cx)?;
+            expect(who, t, &[Ty::Player, Ty::Players], "players")?;
+            Ok(Rule::Forbid(match pat.head().unwrap_or("") {
+                "loses-game" => ForbidPattern::LoseGame(e),
+                "wins-game" => ForbidPattern::WinGame(e),
+                other => return err(pat, format!("unknown forbid pattern `{other}` (K3: loses-game, wins-game)")),
+            }))
+        }
+        other => err(x, format!("unknown rule `{other}`")),
+    }
+}
+
+fn colors(items: &[Sx]) -> Result<Vec<ColorIndex>, Error> {
+    items
+        .iter()
+        .map(|c| match atom(c, "color")? {
+            "white" | "W" => Ok(0),
+            "blue" | "U" => Ok(1),
+            "black" | "B" => Ok(2),
+            "red" | "R" => Ok(3),
+            "green" | "G" => Ok(4),
+            _ => err(c, "a color: white blue black red green"),
+        })
+        .collect()
+}
+
+/// ir-v2 §8.2, §8.4
+fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
+    let l = list(x, "a modification")?;
+    let head = x.head().unwrap_or("");
+    let num = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
+        let a = l.get(i).ok_or_else(|| Error { message: format!("({head} P T)"), span: x.span() })?;
+        let (e, t) = expr(a, cx)?;
+        expect(a, t, &[Ty::Int], "a number")?;
+        Ok(e)
+    };
+    let types = |items: &[Sx]| -> Result<Vec<CardType>, Error> {
+        items
+            .iter()
+            .map(|t| {
+                CardType::parse(atom(t, "card type")?)
+                    .ok_or_else(|| Error { message: "unknown card type".into(), span: t.span() })
+            })
+            .collect()
+    };
+    let words = |items: &[Sx]| -> Result<Vec<String>, Error> {
+        items.iter().map(|t| atom(t, "subtype").map(str::to_lowercase)).collect()
+    };
+    Ok(match head {
+        "copy-of" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(copy-of OBJECT)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Object], "an object")?;
+            Mod::CopyOf(e)
+        }
+        "control" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(control PLAYER)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Player], "a player")?;
+            Mod::Control(e)
+        }
+        "set-types" => Mod::SetTypes(types(&l[1..])?),
+        "add-types" => Mod::AddTypes(types(&l[1..])?),
+        "set-subtypes" => Mod::SetSubtypes(words(&l[1..])?),
+        "add-subtypes" => Mod::AddSubtypes(words(&l[1..])?),
+        "set-colors" => Mod::SetColors(colors(&l[1..])?),
+        "add-colors" => Mod::AddColors(colors(&l[1..])?),
+        "add-ability" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(add-ability ABILITY)".into(), span: x.span() })?;
+            Mod::AddAbility(Box::new(
+                ability(a, cx.prelude)?.ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?,
+            ))
+        }
+        "lose-ability" => Mod::LoseAbility(
+            atom(
+                l.get(1).ok_or_else(|| Error { message: "(lose-ability KEYWORD)".into(), span: x.span() })?,
+                "keyword",
+            )?
+            .into(),
+        ),
+        "lose-all-abilities" => Mod::LoseAllAbilities,
+        "set-base-pt" => Mod::SetBasePt(num(1, cx)?, num(2, cx)?),
+        "modify-pt" => Mod::ModifyPt(num(1, cx)?, num(2, cx)?),
+        "switch-pt" => Mod::SwitchPt,
+        "cant-attack" => Mod::CantAttack,
+        "cant-block" => Mod::CantBlock,
+        "block-restriction" => Mod::BlockRestriction(pred(
+            l.get(1).ok_or_else(|| Error { message: "(block-restriction PRED)".into(), span: x.span() })?,
+            cx,
+        )?),
+        "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
+        "cant-activate" => Mod::CantActivate { non_mana: l.get(1).and_then(Sx::atom) == Some(":non-mana") },
+        other => return err(x, format!("unknown modification `{other}`")),
+    })
+}
+
 fn mana(x: &Sx) -> Result<ManaCost, Error> {
     let a = atom(x, "mana cost like {1}{R}")?;
     ManaCost::parse(a).ok_or_else(|| Error { message: format!("unsupported mana cost {a}"), span: x.span() })
 }
 
 fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Program, Error> {
-    let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0 };
+    let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0, it: None };
     program_in(items, &mut cx)
 }
 
@@ -552,6 +757,15 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
             Stmt::Yield(v)
         }
         "together" => Stmt::Together(nested(&l[1..], cx)?),
+        "effect" => {
+            let duration = match l.get(1).and_then(Sx::atom) {
+                Some(":end-of-turn") => Duration::EndOfTurn,
+                Some(":forever") => Duration::Forever,
+                _ => return err(x, "(effect :end-of-turn|:forever RULE…)"),
+            };
+            let rules = l[2..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
+            Stmt::Effect { duration, rules }
+        }
         "pay" => {
             let [c] = pos[..] else { return err(x, "(pay (cost …) :by P [:optional])") };
             let cost = cost(c, cx)?;
@@ -684,6 +898,7 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         return match a {
             "this" => Ok((Expr::This, Ty::Object)),
+            "it" if cx.it.is_some() => Ok((Expr::It, cx.it.expect("it"))),
             "you" => Ok((Expr::You, Ty::Player)),
             "true" => Ok((Expr::Bool(true), Ty::Bool)),
             "false" => Ok((Expr::Bool(false), Ty::Bool)),
@@ -734,6 +949,11 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let z =
                 zone(l.get(2).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?)?;
             (Expr::Objects { zones: vec![z], owner: Some(b(p)), pred: pred_opt(l.get(3), cx)? }, Ty::Objects)
+        }
+        // Objects in a zone, every player's (ir-v2 §7.3 `objects`).
+        "objects" => {
+            let z = zone(l.get(1).ok_or_else(|| Error { message: "(objects ZONE [PRED])".into(), span: x.span() })?)?;
+            (Expr::Objects { zones: vec![z], owner: None, pred: pred_opt(l.get(2), cx)? }, Ty::Objects)
         }
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
@@ -860,6 +1080,14 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             if head == "and" { Pred::And(parts) } else { Pred::Or(parts) }
         }
         "not" => Pred::Not(Box::new(pred(arg(1)?, cx)?)),
+        "has" => {
+            let k = atom(arg(1)?, "keyword")?;
+            if !cx.prelude.is_keyword(k) {
+                return err(x, format!("unknown keyword `{k}`"));
+            }
+            Pred::Has(k.to_string())
+        }
+        "color" => Pred::Color(colors(&l[1..2])?[0]),
         other => return err(x, format!("unknown predicate `{other}`")),
     })
 }

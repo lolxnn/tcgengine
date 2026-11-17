@@ -7,7 +7,9 @@ use alloc::vec::Vec;
 
 use tcg_base::{Hash128, SipHasher128};
 
-use crate::chars::{Chars, chars};
+use core::cell::RefCell;
+
+use crate::chars::Projection;
 use crate::db::CardDb;
 use crate::event::{Cause, Event, LogEntry, LossReason, visible_to};
 use crate::frames::{Frame, Next};
@@ -57,6 +59,10 @@ pub struct Game {
     commands: Vec<Command>,
     /// The result of the last `Pay` frame, read by the frame that called it.
     pub(crate) last_pay: Option<bool>,
+    /// The projection, cached for one epoch (log length; v0.5 §5.11). Not part of the state.
+    pub(crate) projection: RefCell<Option<(usize, Projection)>>,
+    /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
+    legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
 }
 
 impl Game {
@@ -103,6 +109,8 @@ impl Game {
             next_decision: 0,
             commands: Vec::new(),
             last_pay: None,
+            projection: RefCell::new(None),
+            legal_cache: RefCell::new(None),
         };
         game.run();
         Ok(game)
@@ -149,9 +157,19 @@ impl Game {
     /// Every acceptable response to the pending decision, in a canonical order (SPEC §7).
     pub fn legal(&self, out: &mut Vec<Response>) {
         out.clear();
-        if let (Some(p), Some(frame)) = (&self.pending, self.frames.last()) {
+        let Some(p) = &self.pending else { return };
+        let epoch = self.state.log().len();
+        if let Some((e, id, cached)) = self.legal_cache.borrow().as_ref()
+            && *e == epoch
+            && *id == p.id
+        {
+            out.extend(cached.iter().cloned());
+            return;
+        }
+        if let Some(frame) = self.frames.last() {
             self.legal_into(frame, &p.kind, out);
         }
+        *self.legal_cache.borrow_mut() = Some((epoch, p.id, out.clone()));
     }
 
     /// Answer the pending decision. On error the game is unchanged.
@@ -233,9 +251,6 @@ impl Game {
             Some(Frame::Pay(f)) => Some(f.owed()),
             _ => None,
         }
-    }
-    pub fn chars(&self, id: ObjectId) -> Option<Chars> {
-        chars(&self.state, &self.db, id)
     }
     pub fn battlefield(&self) -> &[ObjectId] {
         self.state.battlefield()

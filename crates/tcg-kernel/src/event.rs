@@ -157,6 +157,12 @@ pub enum Event {
     },
     /// 511.3
     CombatEnded,
+    /// 510.4: a combat damage step begins as the first-strike step (`first`, with the creatures
+    /// that had first or double strike) or as the second step (kernel-only).
+    CombatDamageStep {
+        first: bool,
+        had: Vec<ObjectId>,
+    },
     /// 106.4: `amount` mana of one color (W U B R G C = 0..5).
     AddMana {
         player: PlayerId,
@@ -206,6 +212,21 @@ pub enum Event {
     },
     /// 734: an illegal or cancelled action was reversed; the rules state is as before it.
     RolledBack,
+    /// 611.2: a recorded continuous effect begins; `id` is filled in when applied.
+    CreateEffect {
+        source: ObjectId,
+        controller: PlayerId,
+        duration: tcg_ir::Duration,
+        rules: Vec<tcg_ir::Rule>,
+        sets: Vec<Vec<ObjectId>>,
+        /// The creating program's bindings (611.2d).
+        env: Vec<Value>,
+        id: Option<u32>,
+    },
+    /// 514.2 and other expiries: a recorded effect ends (kernel-only).
+    EndEffect {
+        id: u32,
+    },
     /// 104.3
     LoseGame {
         player: PlayerId,

@@ -1,0 +1,8 @@
+(card "Yixlid Jailer"
+  (oracle-id "1f55303e-1369-4e42-9ed4-36609887c7c1")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 2 1)
+  ; Cards in graveyards lose all abilities.
+  (static (affect (objects graveyard) (lose-all-abilities))))

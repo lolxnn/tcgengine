@@ -1,0 +1,6 @@
+(card "Blood Moon"
+  (oracle-id "94fac5fe-97d5-4c12-a80c-8efff9d853ae")
+  (cost {2}{R})
+  (types enchantment)
+  ; Nonbasic lands are Mountains.
+  (static (affect (permanents (and land (not (supertype basic)))) (set-subtypes mountain))))

@@ -1,0 +1,8 @@
+(card "Reassembling Skeleton"
+  (oracle-id "9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5")
+  (cost {1}{B})
+  (types creature)
+  (subtypes skeleton warrior)
+  (pt 1 1)
+  ; {1}{B}: Return this card from your graveyard to the battlefield tapped.
+  (activated (cost {1}{B}) :zone graveyard (move this :to battlefield :tapped)))

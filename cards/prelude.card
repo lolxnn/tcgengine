@@ -24,3 +24,21 @@
 ; than are there (701.23b); only the searcher sees the choice.
 (defverb search (name p z pred n)
   (choose name (cards-in p z pred) :by p :up-to n :hidden))
+
+; ---------------------------------------------------------------------------------------------
+; Keywords (702). (defkeyword NAME () ABILITY…): the card keeps the keyword's identity; these
+; abilities are instantiated from it when the projection reads the object's abilities (v0.5 §5.9).
+; Intrinsic keywords (first-strike, double-strike, trample, deathtouch, lifelink, haste, infect)
+; are read by kernel procedures and have no definition here.
+
+; 702.9b: can't be blocked except by creatures with flying and/or reach.
+(defkeyword flying ()
+  (static (affect this (block-restriction (or (has flying) (has reach))))))
+
+; 702.17: reach has no rule of its own; flying's restriction reads it.
+(defkeyword reach ())
+
+; 702.61a: while this spell is on the stack, players can't cast other spells or activate
+; abilities that aren't mana abilities.
+(defkeyword split-second ()
+  (static :zone stack (affect (players) (cant-cast any) (cant-activate :non-mana))))

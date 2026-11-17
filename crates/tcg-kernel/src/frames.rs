@@ -11,13 +11,14 @@ use alloc::vec::Vec;
 use tcg_ir::CardType;
 
 use crate::cast::{CastFrame, PayFrame};
-use crate::chars::{chars, creatures};
+use crate::chars::Subject;
 use crate::event::{Cause, DamageTarget, Event, LossReason, Position};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::interp::ProgFrame;
 use crate::protocol::{DecisionKind, DeclareKind, ManaAbility, Outcome, Reason, Response};
 use crate::state::{Step, Zone};
+use tcg_ir::Mod;
 
 const HAND_SIZE: u32 = 7; // 103.5
 const MAX_HAND: usize = 7; // 402.2
@@ -109,6 +110,8 @@ pub(crate) struct Damage {
     todo: Vec<ObjectId>,
     /// The attacker being divided among its blockers: (attacker, blockers left, damage left).
     dividing: Option<(ObjectId, Vec<ObjectId>, u32)>,
+    /// 510.4: the creatures that assign combat damage in this step (`None`: all).
+    deals: Option<Vec<ObjectId>>,
 }
 
 /// What the stack does after a frame step.
@@ -388,15 +391,62 @@ impl Game {
                     Step::DeclareAttackers => Next::Call(after, Frame::Attackers { declared: Vec::new() }),
                     Step::DeclareBlockers => Next::Call(after, Frame::Blockers { declared: Vec::new() }),
                     Step::CombatDamage => {
-                        let todo =
-                            self.state.combat().map(|c| c.attackers.iter().map(|a| a.0).collect()).unwrap_or_default();
-                        Next::Call(after, Frame::Damage(Damage { assigned: Vec::new(), todo, dividing: None }))
+                        let combat = self.state.combat().cloned().unwrap_or_default();
+                        let todo = combat.attackers.iter().map(|a| a.0).collect();
+                        let fighting: Vec<ObjectId> =
+                            combat.attackers.iter().map(|a| a.0).chain(combat.blocks.iter().map(|b| b.0)).collect();
+                        let strikes = |o: &ObjectId, k: &str| self.chars(*o).is_some_and(|c| c.has(k));
+                        let first: Vec<ObjectId> = fighting
+                            .iter()
+                            .copied()
+                            .filter(|o| strikes(o, "first-strike") || strikes(o, "double-strike"))
+                            .collect();
+                        // 510.4: a first-strike step, then a second step.
+                        let (deals, mark) = match (&combat.first_strike, combat.second_step) {
+                            (None, _) if !first.is_empty() => {
+                                (Some(first.clone()), Some(Event::CombatDamageStep { first: true, had: first }))
+                            }
+                            (Some(had), false) => {
+                                let had = had.clone();
+                                let rest = fighting
+                                    .into_iter()
+                                    .filter(|o| !had.contains(o) || strikes(o, "double-strike"))
+                                    .collect();
+                                (Some(rest), Some(Event::CombatDamageStep { first: false, had }))
+                            }
+                            _ => (None, None),
+                        };
+                        let damage = Frame::Damage(Damage { assigned: Vec::new(), todo, dividing: None, deals });
+                        match mark {
+                            Some(e) => Next::Call(Frame::Step { step, stage: 5 }, propose(Cause::Procedure, vec![e])),
+                            None => Next::Call(after, damage),
+                        }
                     }
                     Step::Cleanup => Next::Call(Frame::Step { step, stage: 3 }, Frame::Cleanup { stage: 0 }),
                     _ => Next::Keep(after),
                 }
             }
             2 => Next::Call(Frame::Step { step, stage: 3 }, Frame::Priority { player: active, passes: 0, sba: true }),
+            // After a CombatDamageStep marker: the damage of this step.
+            5 => {
+                let combat = self.state.combat().cloned().unwrap_or_default();
+                let fighting: Vec<ObjectId> =
+                    combat.attackers.iter().map(|a| a.0).chain(combat.blocks.iter().map(|b| b.0)).collect();
+                let had = combat.first_strike.clone().unwrap_or_default();
+                let deals: Vec<ObjectId> = if combat.second_step {
+                    fighting
+                        .into_iter()
+                        .filter(|o| !had.contains(o) || self.chars(*o).is_some_and(|c| c.has("double-strike")))
+                        .collect()
+                } else {
+                    had
+                };
+                let todo = combat.attackers.iter().map(|a| a.0).collect();
+                Next::Call(
+                    Frame::Step { step, stage: 2 },
+                    Frame::Damage(Damage { assigned: Vec::new(), todo, dividing: None, deals: Some(deals) }),
+                )
+            }
             3 => {
                 // 511.3: as the end of combat step ends, creatures are removed from combat.
                 if step == Step::EndOfCombat && self.state.combat().is_some() {
@@ -414,7 +464,16 @@ impl Game {
                     .filter(|&p| self.state.player(p).pool.iter().any(|&n| n > 0))
                     .map(|player| Event::PoolEmptied { player })
                     .collect();
-                if empties.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, empties)) }
+                // 510.4: after a first-strike combat damage step, a second one.
+                let again = step == Step::CombatDamage
+                    && self.state.combat().is_some_and(|c| c.first_strike.is_some() && !c.second_step);
+                let next = if again { Some(Frame::Step { step, stage: 0 }) } else { None };
+                match (empties.is_empty(), next) {
+                    (true, None) => Next::Pop,
+                    (true, Some(f)) => Next::Then(f),
+                    (false, None) => Next::Then(propose(Cause::Procedure, empties)),
+                    (false, Some(f)) => Next::Call(f, propose(Cause::Procedure, empties)),
+                }
             }
         }
     }
@@ -426,13 +485,17 @@ impl Game {
         let mut out = Vec::new();
         for p in self.state.turn_order_from(self.state.active()) {
             let pl = self.state.player(p);
+            // 101.2: a player who can't lose isn't made to by a state-based action (Platinum Angel).
+            if self.cant_lose(p) {
+                continue;
+            }
             if pl.life <= 0 {
                 out.push(Event::LoseGame { player: p, reason: LossReason::Life });
             } else if pl.drew_from_empty {
                 out.push(Event::LoseGame { player: p, reason: LossReason::EmptyLibrary });
             }
         }
-        for (id, c) in creatures(&self.state, &self.db) {
+        for (id, c) in self.creatures() {
             let toughness = c.toughness.unwrap_or(0);
             let damage = self.state.object(id).map_or(0, |o| o.damage);
             if toughness <= 0 || (damage > 0 && i64::from(damage) >= i64::from(toughness)) {
@@ -451,11 +514,15 @@ impl Game {
     pub(crate) fn attack_candidates(&self, declared: &[(ObjectId, PlayerId)]) -> Vec<ObjectId> {
         let active = self.state.active();
         let turn = self.state.turn_number();
-        creatures(&self.state, &self.db)
+        self.creatures()
             .into_iter()
             .filter(|(id, c)| {
                 let o = self.state.object(*id).expect("battlefield object");
-                c.controller == active && !o.tapped && o.control_turn < turn && !declared.iter().any(|d| d.0 == *id)
+                c.controller == active
+                    && !o.tapped
+                    && o.control_turn < turn
+                    && !declared.iter().any(|d| d.0 == *id)
+                    && !self.legal_mods(Subject::Object(*id)).iter().any(|(m, _)| *m == Mod::CantAttack)
             })
             .map(|(id, _)| id)
             .collect()
@@ -484,13 +551,21 @@ impl Game {
         let defender = self.defending_player();
         let Some(combat) = self.state.combat() else { return Vec::new() };
         let mut out = Vec::new();
-        for (id, c) in creatures(&self.state, &self.db) {
+        for (id, c) in self.creatures() {
             let o = self.state.object(id).expect("battlefield object");
             if c.controller != defender || o.tapped || declared.iter().any(|d| d.0 == id) {
                 continue;
             }
+            if self.legal_mods(Subject::Object(id)).iter().any(|(m, _)| *m == Mod::CantBlock) {
+                continue;
+            }
             for &(attacker, to) in &combat.attackers {
-                if to == defender && self.state.object(attacker).is_some() {
+                // 509.1b: restrictions on what can block the attacker (flying, 702.9b).
+                let allowed = self.legal_mods(Subject::Object(attacker)).iter().all(|(m, ctx)| match m {
+                    Mod::BlockRestriction(p) => self.matches(*ctx, &[], id, p),
+                    _ => true,
+                });
+                if to == defender && self.state.object(attacker).is_some() && allowed {
                     out.push((id, attacker));
                 }
             }
@@ -524,6 +599,9 @@ impl Game {
         }
         while let Some(attacker) = (!d.todo.is_empty()).then(|| d.todo.remove(0)) {
             let power = self.power(attacker);
+            if d.deals.as_ref().is_some_and(|x| !x.contains(&attacker)) {
+                continue;
+            }
             if self.state.object(attacker).is_none() || power <= 0 {
                 continue; // 510.1a: 0 or less assigns no damage; a removed attacker deals none.
             }
@@ -548,7 +626,8 @@ impl Game {
         let blocks = self.state.combat().map(|c| c.blocks.clone()).unwrap_or_default();
         for (blocker, attacker) in blocks {
             let power = self.power(blocker);
-            if self.state.object(blocker).is_some() && self.state.object(attacker).is_some() && power > 0 {
+            let deals = d.deals.as_ref().is_none_or(|x| x.contains(&blocker));
+            if deals && self.state.object(blocker).is_some() && self.state.object(attacker).is_some() && power > 0 {
                 d.assigned.push((blocker, DamageTarget::Object(attacker), power as u32));
             }
         }
@@ -558,11 +637,11 @@ impl Game {
     }
 
     fn power(&self, id: ObjectId) -> i32 {
-        chars(&self.state, &self.db, id).and_then(|c| c.power).unwrap_or(0)
+        self.chars(id).and_then(|c| c.power).unwrap_or(0)
     }
 
     pub(crate) fn controller(&self, id: ObjectId) -> PlayerId {
-        chars(&self.state, &self.db, id).map_or(self.state.active(), |c| c.controller)
+        self.chars(id).map_or(self.state.active(), |c| c.controller)
     }
 
     /// 514
@@ -593,6 +672,14 @@ impl Game {
                     .copied()
                     .filter(|&o| self.state.object(o).is_some_and(|x| x.damage > 0))
                     .map(|object| Event::DamageRemoved { object })
+                    // ... and "until end of turn" effects end, in the same batch.
+                    .chain(
+                        self.state
+                            .effects()
+                            .iter()
+                            .filter(|e| e.duration == tcg_ir::Duration::EndOfTurn)
+                            .map(|e| Event::EndEffect { id: e.id }),
+                    )
                     .collect();
                 let after = Frame::Cleanup { stage: 2 };
                 if events.is_empty() { Next::Keep(after) } else { Next::Call(after, propose(Cause::Procedure, events)) }
@@ -805,6 +892,26 @@ impl Game {
             };
             expanded.push(e);
             expanded.extend(result);
+        }
+        // 608.2h: last known information from the projection as it was before the batch (M1).
+        for e in &expanded {
+            let id = match e {
+                Event::Move { object, .. } | Event::AbilityRemoved { object } => *object,
+                _ => continue,
+            };
+            if let (Some(o), Some(c)) = (self.state.object(id), self.chars(id))
+                && matches!(o.zone, Zone::Battlefield | Zone::Stack)
+            {
+                let lki = crate::state::Lki {
+                    card: o.card,
+                    owner: o.owner,
+                    controller: c.controller,
+                    power: c.power,
+                    toughness: c.toughness,
+                    mana_value: c.mana_value,
+                };
+                self.state.remember_lki(id, lki);
+            }
         }
         for event in expanded {
             let env = self.state.envelope(batch, cause, event);

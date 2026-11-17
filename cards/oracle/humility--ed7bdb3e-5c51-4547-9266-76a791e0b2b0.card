@@ -1,0 +1,6 @@
+(card "Humility"
+  (oracle-id "ed7bdb3e-5c51-4547-9266-76a791e0b2b0")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; All creatures lose all abilities and have base power and toughness 1/1.
+  (static (affect (permanents creature) (lose-all-abilities) (set-base-pt 1 1))))

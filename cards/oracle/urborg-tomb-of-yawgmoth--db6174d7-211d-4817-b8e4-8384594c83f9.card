@@ -1,0 +1,6 @@
+(card "Urborg, Tomb of Yawgmoth"
+  (oracle-id "db6174d7-211d-4817-b8e4-8384594c83f9")
+  (supertypes legendary)
+  (types land)
+  ; Each land is a Swamp in addition to its other land types.
+  (static (affect (permanents land) (add-subtypes swamp))))

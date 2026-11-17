@@ -10,4 +10,6 @@ tcg-base = { path = "../tcg-base" }
 tcg-ir = { path = "../tcg-ir" }
 tcg-kernel = { path = "../tcg-kernel" }
 tcg-lang = { path = "../tcg-lang" }
+
+[dev-dependencies]
 tcg-golden = { path = "../tcg-golden" }

@@ -10,10 +10,10 @@ use alloc::vec::Vec;
 
 use tcg_base::{Arena, Canon, Pcg64, Sink};
 
-use crate::chars::chars;
 use crate::db::{CardDb, CardId};
 use crate::event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
 use crate::ids::{BatchId, EventId, ObjectId, PlayerId, PlayerSet};
+use crate::interp::Ctx;
 use crate::protocol::{Outcome, TargetChoice};
 use crate::setup::{Limit, Limits};
 use crate::value::Value;
@@ -105,6 +105,21 @@ pub(crate) struct StackData {
     pub env: Vec<Value>,
 }
 
+/// A recorded continuous effect (611.2): its rules, and the sets they affect, fixed when it began
+/// (611.2c).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct RecordedEffect {
+    pub id: u32,
+    /// 613.7b
+    pub timestamp: u64,
+    pub ctx: Ctx,
+    pub duration: tcg_ir::Duration,
+    pub rules: Vec<tcg_ir::Rule>,
+    pub sets: Vec<Vec<ObjectId>>,
+    /// The program's bindings when the effect began (611.2d: values fixed then).
+    pub env: Vec<crate::value::Value>,
+}
+
 /// Last known information (608.2h) of an object that left the battlefield or the stack.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct Lki {
@@ -140,6 +155,9 @@ pub(crate) struct Combat {
     pub blocks: Vec<(ObjectId, ObjectId)>,
     /// 509.1h: attackers that became blocked stay blocked.
     pub blocked: Vec<ObjectId>,
+    /// 510.4: the creatures that had first or double strike as the first-strike step began.
+    pub first_strike: Option<Vec<ObjectId>>,
+    pub second_step: bool,
 }
 
 /// The rules state: everything that is hashed, snapshotted and rolled back.
@@ -155,6 +173,8 @@ pub(crate) struct Core {
     stack_data: Vec<(ObjectId, StackData)>,
     /// Kept for the current turn (bindings never outlive a turn in K2).
     lki: Vec<(ObjectId, Lki)>,
+    effects: Vec<RecordedEffect>,
+    next_effect: u32,
     turn_number: u32,
     active: PlayerId,
     step: Option<Step>,
@@ -201,6 +221,8 @@ impl State {
                 stack: Vec::new(),
                 stack_data: Vec::new(),
                 lki: Vec::new(),
+                effects: Vec::new(),
+                next_effect: 0,
                 turn_number: 0,
                 active: PlayerId(0),
                 step: None,
@@ -244,6 +266,14 @@ impl State {
     }
     pub fn stack_data(&self, id: ObjectId) -> Option<&StackData> {
         self.core.stack_data.iter().find(|(o, _)| *o == id).map(|(_, d)| d)
+    }
+    pub fn effects(&self) -> &[RecordedEffect] {
+        &self.core.effects
+    }
+    /// 608.2h: remember an object's last known information before it leaves (the caller reads the
+    /// projection as it was before the batch).
+    pub fn remember_lki(&mut self, id: ObjectId, lki: Lki) {
+        self.core.lki.push((id, lki));
     }
     pub fn lki(&self, id: ObjectId) -> Option<&Lki> {
         self.core.lki.iter().rev().find(|(o, _)| *o == id).map(|(_, l)| l)
@@ -506,6 +536,14 @@ impl State {
                 }
             }
             Event::CombatEnded => self.core.combat = None,
+            Event::CombatDamageStep { first, had } => {
+                let c = self.core.combat.get_or_insert_with(Combat::default);
+                if *first {
+                    c.first_strike = Some(had.clone());
+                } else {
+                    c.second_step = true;
+                }
+            }
             Event::AddMana { player, color, amount } => {
                 let pool = &mut self.core.players[player.0 as usize].pool;
                 pool[*color as usize] = pool[*color as usize].saturating_add(*amount);
@@ -568,6 +606,22 @@ impl State {
                 }
                 d.env[i] = value.clone();
             }
+            Event::CreateEffect { source, controller, duration, rules, sets, env, id } => {
+                let ts = self.timestamp();
+                self.core.next_effect += 1;
+                let eid = self.core.next_effect;
+                *id = Some(eid);
+                self.core.effects.push(RecordedEffect {
+                    id: eid,
+                    timestamp: ts,
+                    ctx: Ctx { this: *source, you: *controller, it: None },
+                    duration: *duration,
+                    rules: rules.clone(),
+                    sets: sets.clone(),
+                    env: env.clone(),
+                });
+            }
+            Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
             Event::Cast { .. } | Event::Activated { .. } | Event::RolledBack => {}
             Event::LoseGame { player, reason } => {
                 let p = &mut self.core.players[player.0 as usize];
@@ -616,28 +670,13 @@ impl State {
     /// 400.7: the object leaves its zone and a new object enters `to`.
     fn relocate(
         &mut self,
-        db: &CardDb,
+        _db: &CardDb,
         id: ObjectId,
         to: Zone,
         position: Position,
         tapped: bool,
         controller: Option<PlayerId>,
     ) -> Result<ObjectId, Limit> {
-        // 608.2h: keep last known information of objects leaving public zones that rules read.
-        if let Some(o) = self.core.objects.get(id.0)
-            && matches!(o.zone, Zone::Battlefield | Zone::Stack)
-            && let Some(c) = chars(self, db, id)
-        {
-            let lki = Lki {
-                card: o.card,
-                owner: o.owner,
-                controller: c.controller,
-                power: c.power,
-                toughness: c.toughness,
-                mana_value: c.mana_value,
-            };
-            self.core.lki.push((id, lki));
-        }
         let old = self.core.objects.remove(id.0).expect("relocate a live object");
         self.core.stack_data.retain(|(x, _)| *x != id);
         let list = match old.zone {
@@ -776,6 +815,20 @@ impl State {
             l.toughness.canon(s);
             s.u32(l.mana_value);
         }
+        s.len(c.effects.len());
+        for e in &c.effects {
+            s.u32(e.id);
+            s.u64(e.timestamp);
+            e.ctx.this.canon(s);
+            e.ctx.you.canon(s);
+            alloc::format!("{:?}{:?}", e.duration, e.rules).canon(s);
+            s.len(e.sets.len());
+            for set in &e.sets {
+                set.canon(s);
+            }
+            e.env.canon(s);
+        }
+        s.u32(c.next_effect);
         s.u32(c.turn_number);
         c.active.canon(s);
         s.u8(c.step.map_or(0, |st| st as u8 + 1));
@@ -795,6 +848,8 @@ impl State {
                     a.canon(s);
                 }
                 cb.blocked.canon(s);
+                cb.first_strike.canon(s);
+                s.bool(cb.second_step);
             }
         }
         s.u32(c.batches_this_turn);

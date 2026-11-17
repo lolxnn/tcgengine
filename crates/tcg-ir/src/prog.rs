@@ -64,6 +64,10 @@ pub enum Pred {
     Power(Cmp, Box<Expr>),
     Toughness(Cmp, Box<Expr>),
     ManaValue(Cmp, Box<Expr>),
+    /// Has a keyword ability (ir-v2 §7.4 `has`), by keyword identity.
+    Has(alloc::string::String),
+    /// A color (105).
+    Color(ColorIndex),
     And(Vec<Pred>),
     Or(Vec<Pred>),
     Not(Box<Pred>),
@@ -112,6 +116,8 @@ pub enum Expr {
     Not(Box<Expr>),
     /// Union of object sets (ir-v2 §6.1 `collect`).
     Union(Vec<Expr>),
+    /// Inside a rule's `affect`: the object or player being affected (ir-v2 §7.1).
+    It,
 }
 
 /// Where a moved object goes in its new zone.
@@ -211,6 +217,11 @@ pub enum Stmt {
         by: Expr,
         optional: bool,
     },
+    /// Create a recorded continuous effect (611.2); sets fixed when it begins (611.2c).
+    Effect {
+        duration: Duration,
+        rules: Vec<Rule>,
+    },
     Verb(Verb),
 }
 
@@ -270,11 +281,108 @@ pub struct Program {
 pub struct ActivationOpts {
     /// Activate only as a sorcery (602.5d).
     pub sorcery: bool,
+    /// The zone the ability functions from (113.6); `None`: the battlefield.
+    pub zone: Option<ZoneName>,
 }
 
 /// ir-v2 §5: K2 kinds.
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Ability {
     Spell(Program),
-    Activated { cost: Cost, opts: ActivationOpts, program: Program },
+    Activated {
+        cost: Cost,
+        opts: ActivationOpts,
+        program: Program,
+    },
+    /// 604: rule templates instantiated while the ability functions.
+    Static {
+        opts: StaticOpts,
+        rules: Vec<Rule>,
+    },
+    /// 702: identity only; behavior comes from the prelude's definition at instantiation
+    /// (v0.5 §5.9), or from a kernel procedure for intrinsic keywords.
+    Keyword(alloc::string::String),
+}
+
+// ---------------------------------------------------------------------------------------------
+// K3: static abilities, keywords, rules (ir-v2 §5, §8, §11)
+
+/// Colors (105.1), W U B R G as indices 0..5.
+pub type ColorIndex = u8;
+
+/// A characteristic or legality modification (ir-v2 §8.2, §8.4). The layer is derived from the
+/// variant (613.1), never authored.
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum Mod {
+    /// Layer 1 (707.2): become a copy of an object's copiable values.
+    CopyOf(Expr),
+    /// Layer 2
+    Control(Expr),
+    /// Layer 4 (205.1a): replaces card types (instant/sorcery kept).
+    SetTypes(Vec<CardType>),
+    AddTypes(Vec<CardType>),
+    /// Layer 4 (205.1a, 305.7): replaces the subtypes of the kinds given.
+    SetSubtypes(Vec<alloc::string::String>),
+    AddSubtypes(Vec<alloc::string::String>),
+    /// Layer 5
+    SetColors(Vec<ColorIndex>),
+    AddColors(Vec<ColorIndex>),
+    /// Layer 6
+    AddAbility(Box<Ability>),
+    LoseAbility(alloc::string::String),
+    LoseAllAbilities,
+    /// Layer 7b: base power and toughness; `It`-relative expressions allowed (Opalescence).
+    SetBasePt(Expr, Expr),
+    /// Layer 7c
+    ModifyPt(Expr, Expr),
+    /// Layer 7d
+    SwitchPt,
+    /// Legality (ir-v2 §8.4), read by procedures, not layered.
+    CantAttack,
+    CantBlock,
+    /// Can be blocked only by creatures matching (flying: `(or (has flying) (has reach))`).
+    BlockRestriction(Pred),
+    /// Players: can't cast spells matching.
+    CantCast(Pred),
+    /// Objects or players: can't activate abilities (`non_mana`: mana abilities excepted).
+    CantActivate {
+        non_mana: bool,
+    },
+}
+
+/// What a `forbid` matches (ir-v2 §8.3, 101.2). K3: game results.
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum ForbidPattern {
+    LoseGame(Expr),
+    WinGame(Expr),
+}
+
+/// A rule template (ir-v2 §8; v0.5 §5.5.1).
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum Rule {
+    /// Apply each mod to every object or player in the set (`It` names each one).
+    Affect {
+        set: Expr,
+        mods: Vec<Mod>,
+    },
+    /// 601.2f: spells matching cost more (positive generic) or less.
+    CostIncrease {
+        spells: Pred,
+        generic: u32,
+    },
+    Forbid(ForbidPattern),
+}
+
+/// Where and when a static ability functions (113.6, 611.3).
+#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+pub struct StaticOpts {
+    /// `None`: the battlefield for permanents, the stack for spells (113.6).
+    pub zone: Option<ZoneName>,
+}
+
+/// Durations of recorded effects (ir-v2 §8.6). K3: end of turn and forever.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Duration {
+    EndOfTurn,
+    Forever,
 }

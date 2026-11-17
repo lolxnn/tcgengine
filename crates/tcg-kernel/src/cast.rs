@@ -5,9 +5,10 @@ use alloc::boxed::Box;
 use alloc::vec;
 use alloc::vec::Vec;
 
-use tcg_ir::{Ability, CardType, Cost, CostPart, ManaSpec, Program, Stmt, Verb};
+use tcg_ir::{Ability, CardType, Cost, CostPart, ManaCost, ManaSpec, Mod, Program, Stmt, Verb};
 
-use crate::chars::chars;
+use crate::chars::Subject;
+
 use crate::event::{Cause, Event, Position};
 use crate::frames::{Frame, Next};
 use crate::game::Game;
@@ -107,21 +108,28 @@ impl Game {
         let st = &self.state;
         let sorcery_ok =
             p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
+        let player_rules = self.legal_mods(Subject::Player(p));
         st.player(p)
             .hand
             .iter()
             .copied()
             .filter(|&o| {
-                let def = self.db.def(st.object(o).expect("hand card").card);
-                if def.has_type(CardType::Land)
-                    || self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err())
+                let Some(c) = self.chars(o) else { return false };
+                if c.is(CardType::Land) || self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err())
                 {
                     return false;
                 }
-                if !(def.has_type(CardType::Instant) || sorcery_ok) {
+                if !(c.is(CardType::Instant) || sorcery_ok) {
                     return false;
                 }
-                let ctx = Ctx { this: o, you: p };
+                // 101.2: "can't cast" rules on the player (split second).
+                if player_rules
+                    .iter()
+                    .any(|(m, ctx)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, &[], o, pred)))
+                {
+                    return false;
+                }
+                let ctx = Ctx { this: o, you: p, it: None };
                 let (header_ok, extra) = match self.spell_program(o) {
                     Some((_, prog)) => (
                         prog.header.targets.iter().all(|t| !target_candidates(self, ctx, &[], &t.from).is_empty()),
@@ -130,24 +138,45 @@ impl Game {
                     None => (true, None),
                 };
                 let mut cost = extra.unwrap_or_default();
-                cost.mana = def.mana_cost;
+                cost.mana = Some(self.total_mana_cost(o));
                 header_ok && self.afford(p, ctx, &cost, None) != Afford::Unpayable
             })
             .collect()
     }
 
-    /// 602.2: non-mana activated abilities `p` may activate now.
+    /// 601.2f: mana cost plus cost increases.
+    pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {
+        let mut m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
+        m.generic += self.cost_increase(card);
+        m
+    }
+
+    /// Whether activating non-mana (or, with `mana`, mana) abilities of `o` is forbidden for `p`.
+    fn activation_forbidden(&self, p: PlayerId, o: ObjectId, mana: bool) -> bool {
+        self.legal_mods(Subject::Player(p))
+            .into_iter()
+            .chain(self.legal_mods(Subject::Object(o)))
+            .any(|(m, _)| matches!(m, Mod::CantActivate { non_mana } if !(mana && non_mana)))
+    }
+
+    /// 602.2: non-mana activated abilities `p` may activate now, from the battlefield and from
+    /// zones abilities say they function in (113.6).
     pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, u16)> {
         let st = &self.state;
         let mut out = Vec::new();
-        for &o in st.battlefield() {
-            let Some(c) = chars(st, &self.db, o) else { continue };
-            if c.controller != p {
+        let mut objects: Vec<(ObjectId, Zone)> = st.battlefield().iter().map(|&o| (o, Zone::Battlefield)).collect();
+        objects.extend(st.player(p).graveyard.iter().map(|&o| (o, Zone::Graveyard)));
+        for (o, zone) in objects {
+            let Some(c) = self.chars(o) else { continue };
+            if zone == Zone::Battlefield && c.controller != p {
                 continue;
             }
-            for (i, a) in self.db.def(c.card).abilities.iter().enumerate() {
-                let Ability::Activated { cost, opts, program } = a else { continue };
-                if is_mana_ability(program) {
+            for (card, i) in self.card_abilities(o) {
+                let Ability::Activated { cost, opts, program } = &self.db.def(card).abilities[i as usize] else {
+                    continue;
+                };
+                let functions_in = opts.zone.map_or(Zone::Battlefield, crate::interp::zone_of);
+                if is_mana_ability(program) || functions_in != zone || self.activation_forbidden(p, o, false) {
                     continue;
                 }
                 if opts.sorcery
@@ -157,12 +186,12 @@ impl Game {
                 {
                     continue;
                 }
-                let ctx = Ctx { this: o, you: p };
+                let ctx = Ctx { this: o, you: p, it: None };
                 if program.header.targets.iter().any(|t| target_candidates(self, ctx, &[], &t.from).is_empty()) {
                     continue;
                 }
                 if self.afford(p, ctx, cost, Some(o)) != Afford::Unpayable {
-                    out.push((o, i as u16));
+                    out.push((o, i));
                 }
             }
         }
@@ -175,7 +204,7 @@ impl Game {
         let st = &self.state;
         let mut out = Vec::new();
         for &o in st.battlefield() {
-            let Some(c) = chars(st, &self.db, o) else { continue };
+            let Some(c) = self.chars(o) else { continue };
             let obj = st.object(o).expect("permanent");
             if c.controller != p || obj.tapped {
                 continue;
@@ -191,13 +220,16 @@ impl Game {
                     }
                 }
             }
-            for (i, a) in self.db.def(c.card).abilities.iter().enumerate() {
-                if let Ability::Activated { cost, program, .. } = a
+            if self.activation_forbidden(p, o, true) {
+                continue;
+            }
+            for (card, i) in self.card_abilities(o) {
+                if let Ability::Activated { cost, program, .. } = &self.db.def(card).abilities[i as usize]
                     && is_mana_ability(program)
                     && cost.mana.is_none()
                     && cost.parts == [CostPart::Tap]
                 {
-                    out.push((o, ManaAbility::Printed(i as u16)));
+                    out.push((o, ManaAbility::Printed(i)));
                 }
             }
         }
@@ -209,7 +241,7 @@ impl Game {
         match a {
             ManaAbility::Intrinsic(c) => (1 << c, 1),
             ManaAbility::Printed(i) => {
-                let card = self.state.object(source).expect("source").card;
+                let card = self.chars(source).expect("source").card;
                 let Ability::Activated { program, .. } = &self.db.def(card).abilities[i as usize] else {
                     return (0, 0);
                 };
@@ -253,7 +285,7 @@ impl Game {
                 CostPart::Tap => {
                     let ok = source.is_some_and(|s| {
                         let o = self.state.object(s).expect("source");
-                        let creature = chars(&self.state, &self.db, s).is_some_and(|c| c.is(CardType::Creature));
+                        let creature = self.chars(s).is_some_and(|c| c.is(CardType::Creature));
                         !(o.tapped || creature && o.control_turn >= self.state.turn_number() && o.control_turn != 0)
                     });
                     if !ok {
@@ -327,7 +359,8 @@ impl Game {
     }
 
     pub(crate) fn begin_activate(&self, player: PlayerId, source: ObjectId, ability: u16) -> Frame {
-        let key = ProgKey { card: self.state.object(source).expect("source").card, ability };
+        // A copy's abilities are the copied card's (707.2).
+        let key = ProgKey { card: self.chars(source).expect("source").card, ability };
         Frame::Cast(Box::new(CastFrame {
             player,
             from: source,
@@ -384,7 +417,7 @@ impl Game {
                 let object = c.object.expect("on the stack");
                 let targets = self.header(c.key).map(|p| p.header.targets.clone()).unwrap_or_default();
                 if let Some(t) = targets.get(c.slot as usize) {
-                    let ctx = Ctx { this: object, you: c.player };
+                    let ctx = Ctx { this: object, you: c.player, it: None };
                     let among = target_candidates(self, ctx, &[], &t.from);
                     if among.is_empty() {
                         return self.abandon_cast();
@@ -402,7 +435,7 @@ impl Game {
                     None => {
                         let mut cost =
                             self.header(c.key).and_then(|p| p.header.additional_cost.clone()).unwrap_or_default();
-                        cost.mana = self.db.def(c.key.card).mana_cost;
+                        cost.mana = Some(self.total_mana_cost(object));
                         cost
                     }
                     Some(i) => match &self.db.def(c.key.card).abilities[i as usize] {
@@ -411,7 +444,8 @@ impl Game {
                     },
                 };
                 let this = if c.ability.is_some() { c.from } else { object };
-                let pay = PayFrame::new(c.player, Some(object), Ctx { this, you: c.player }, &cost, true, false);
+                let pay =
+                    PayFrame::new(c.player, Some(object), Ctx { this, you: c.player, it: None }, &cost, true, false);
                 c.stage = 4;
                 self.last_pay = None;
                 Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))
@@ -481,11 +515,11 @@ impl Game {
                 Frame::Propose { cause: Cause::Cost, events: vec![Event::Tap { object: source }] },
             ),
             (ManaAbility::Printed(i), _) => {
-                let card = self.state.object(source).map(|o| o.card);
+                let card = self.chars(source).map(|o| o.card);
                 match card {
                     Some(card) => Next::Then(Frame::Program(Box::new(ProgFrame::new(
                         ProgKey { card, ability: i },
-                        Ctx { this: source, you: player },
+                        Ctx { this: source, you: player, it: None },
                         vec![Value::None; program_of(self, ProgKey { card, ability: i }).binds.len()],
                     )))),
                     None => Next::Pop,
@@ -725,7 +759,7 @@ impl Game {
         };
         let prog = program_of(self, key).clone();
         let this = data.ability.map_or(object, |(src, _)| src);
-        let ctx = Ctx { this, you: controller };
+        let ctx = Ctx { this, you: controller, it: None };
         let mut env = data.env.clone();
         env.resize(prog.binds.len(), Value::None);
         // 608.2b: targets still legal?
@@ -733,7 +767,7 @@ impl Game {
         for (slot, t) in prog.header.targets.iter().enumerate() {
             let chosen = data.targets.get(slot).copied().flatten();
             let legal = chosen.is_some_and(|c| {
-                target_candidates(self, Ctx { this: object, you: controller }, &env, &t.from).contains(&c)
+                target_candidates(self, Ctx { this: object, you: controller, it: None }, &env, &t.from).contains(&c)
             });
             if legal {
                 any_legal = true;

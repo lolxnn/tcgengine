@@ -1,20 +1,46 @@
-//! Characteristics (P5, v0.5 §5.4). Rules code reads an object's characteristics only through
-//! [`chars`]. In K1 no continuous effects exist, so the layer loop has nothing to apply and the
-//! result is the copiable values plus the object's controller; K3 puts the layer loop here.
+//! Characteristics and the projection (P5; v0.5 §5.4).
+//!
+//! Every object's characteristics come from [`Game::chars`], which reads the projection: the
+//! copiable values (613.1) with every continuous effect applied by the layer loop of v0.5 §5.4.2:
+//! - at each layer, the candidate effects are the latched ones (613.6), the static abilities
+//!   instantiated from the *partial* projection's abilities, and the recorded effects (611.2);
+//! - they are re-instantiated after every application, so an effect whose ability was removed
+//!   (305.7 in layer 4, 613.8a) never applies;
+//! - order: dependencies first (613.8a–c, decided by trial application), then timestamps (613.7);
+//! - an effect that starts applying is latched with its affected set for later layers (613.6).
+//!
+//! Legality, cost and `Forbid` rules are instantiated from the final abilities (v0.5 §5.4.3).
+//! The projection is recomputed at most once per batch of events (epoch, v0.5 §5.11, Q3: coarse
+//! first); `checked` builds compare the cache with a fresh computation (P11).
 
+use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use tcg_ir::{CardType, Supertype};
+use tcg_ir::{Ability, CardType, ColorIndex, ForbidPattern, ManaCost, Mod, Pred, Rule, Supertype, ZoneName};
 
-use crate::db::{CardDb, CardId};
+use crate::db::CardId;
+use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
-use crate::state::State;
+use crate::interp::Ctx;
+use crate::state::{NO_INSTANCE, Zone};
+
+/// Where an ability of an object comes from: a card's printed ability (by index, so copies
+/// point at the copied card), or a keyword's identity (its behavior is the prelude's).
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum AbilityRef {
+    Card { card: CardId, index: u16 },
+    Keyword(String),
+}
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Chars {
+    /// The card whose copiable values these are (the copied card for a copy).
     pub card: CardId,
     pub name: String,
+    pub mana_cost: Option<ManaCost>,
+    /// Bits W U B R G.
+    pub colors: u8,
     pub supertypes: Vec<Supertype>,
     pub types: Vec<CardType>,
     pub subtypes: Vec<String>,
@@ -22,35 +48,547 @@ pub struct Chars {
     pub toughness: Option<i32>,
     pub mana_value: u32,
     pub controller: PlayerId,
+    pub abilities: Vec<AbilityRef>,
 }
 
 impl Chars {
     pub fn is(&self, t: CardType) -> bool {
         self.types.contains(&t)
     }
+    pub fn has(&self, keyword: &str) -> bool {
+        self.abilities.iter().any(|a| matches!(a, AbilityRef::Keyword(k) if k == keyword))
+    }
 }
 
-pub(crate) fn chars(state: &State, db: &CardDb, id: ObjectId) -> Option<Chars> {
-    let o = state.object(id)?;
-    let d = db.def(o.card);
-    Some(Chars {
-        card: o.card,
-        name: d.name.clone(),
-        supertypes: d.supertypes.clone(),
-        types: d.types.clone(),
-        subtypes: d.subtypes.clone(),
-        power: d.power,
-        toughness: d.toughness,
-        mana_value: d.mana_cost.map_or(0, |c| c.mana_value()),
-        controller: o.controller,
+/// Who a legality rule applies to.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Subject {
+    Object(ObjectId),
+    Player(PlayerId),
+}
+
+/// A legality modification with the context its predicate is evaluated in.
+#[derive(Clone, Debug)]
+pub(crate) struct Legal {
+    pub subject: Subject,
+    pub rule: Mod,
+    pub ctx: Ctx,
+}
+
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Projection {
+    pub chars: BTreeMap<ObjectId, Chars>,
+    pub legal: Vec<Legal>,
+    /// 601.2f: (spells matching, extra generic mana, context).
+    pub cost_increases: Vec<(Pred, u32, Ctx)>,
+    /// 101.2: players who can't lose / can't win.
+    pub cant_lose: Vec<PlayerId>,
+    pub cant_win: Vec<PlayerId>,
+}
+
+/// Layers and sublayers in order (613.1–613.4). K3 has no text-changing effects (layer 3) and no
+/// characteristic-defining abilities (7a).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+enum Layer {
+    Copy,
+    Control,
+    Type,
+    Color,
+    Ability,
+    PtSet,
+    PtModify,
+    PtSwitch,
+}
+
+const LAYERS: [Layer; 8] = [
+    Layer::Copy,
+    Layer::Control,
+    Layer::Type,
+    Layer::Color,
+    Layer::Ability,
+    Layer::PtSet,
+    Layer::PtModify,
+    Layer::PtSwitch,
+];
+
+fn layer_of(m: &Mod) -> Option<Layer> {
+    Some(match m {
+        Mod::CopyOf(_) => Layer::Copy,
+        Mod::Control(_) => Layer::Control,
+        Mod::SetTypes(_) | Mod::AddTypes(_) | Mod::SetSubtypes(_) | Mod::AddSubtypes(_) => Layer::Type,
+        Mod::SetColors(_) | Mod::AddColors(_) => Layer::Color,
+        Mod::AddAbility(_) | Mod::LoseAbility(_) | Mod::LoseAllAbilities => Layer::Ability,
+        Mod::SetBasePt(..) => Layer::PtSet,
+        Mod::ModifyPt(..) => Layer::PtModify,
+        Mod::SwitchPt => Layer::PtSwitch,
+        _ => return None,
     })
 }
 
-/// Creatures on the battlefield, in battlefield order.
-pub(crate) fn creatures(state: &State, db: &CardDb) -> Vec<(ObjectId, Chars)> {
-    state
-        .battlefield()
-        .iter()
-        .filter_map(|&id| chars(state, db, id).filter(|c| c.is(CardType::Creature)).map(|c| (id, c)))
-        .collect()
+/// What an instantiation pass is for.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Pass {
+    /// Whether any static ability functions at all (no sets evaluated).
+    Exists,
+    /// Rules with a modification in this layer.
+    Layer(Layer),
+    /// Rules read after the layers: legality, costs, `Forbid` (v0.5 §5.4.3).
+    Final,
+}
+
+/// One continuous effect: from a static ability (re-instantiated) or a recorded effect.
+#[derive(Clone, Debug)]
+struct Inst {
+    /// Stable identity (v0.5 §5.5.2): source, ability, rule.
+    key: (u8, u64, u32, u32),
+    timestamp: u64,
+    ctx: Ctx,
+    /// Bindings a recorded effect was created with (611.2d); empty for statics.
+    env: Vec<crate::value::Value>,
+    set: Vec<Subject>,
+    mods: Vec<Mod>,
+}
+
+/// 205.3i: land types (setting one replaces the land types, 205.1a).
+const LAND_TYPES: [&str; 14] = [
+    "forest",
+    "island",
+    "mountain",
+    "plains",
+    "swamp",
+    "cave",
+    "desert",
+    "gate",
+    "lair",
+    "locus",
+    "mine",
+    "power-plant",
+    "sphere",
+    "tower",
+];
+const BASIC_LAND_TYPES: [&str; 5] = ["plains", "island", "swamp", "mountain", "forest"];
+
+fn colors_of(cost: Option<ManaCost>) -> u8 {
+    // 202.2
+    cost.map_or(0, |c| c.colored.iter().enumerate().filter(|(_, n)| **n > 0).fold(0, |m, (i, _)| m | 1 << i))
+}
+
+type Partial = BTreeMap<ObjectId, Chars>;
+
+impl Game {
+    /// The copiable values of an object (613.1): its card's printed characteristics.
+    fn base_chars(&self, id: ObjectId) -> Option<Chars> {
+        let o = self.state.object(id)?;
+        let d = self.db.def(o.card);
+        let abilities = if o.instance == NO_INSTANCE {
+            Vec::new() // an ability on the stack has no abilities of its own
+        } else {
+            d.abilities
+                .iter()
+                .enumerate()
+                .map(|(i, a)| match a {
+                    Ability::Keyword(k) => AbilityRef::Keyword(k.clone()),
+                    _ => AbilityRef::Card { card: o.card, index: i as u16 },
+                })
+                .collect()
+        };
+        Some(Chars {
+            card: o.card,
+            name: d.name.clone(),
+            mana_cost: d.mana_cost,
+            colors: colors_of(d.mana_cost),
+            supertypes: d.supertypes.clone(),
+            types: d.types.clone(),
+            subtypes: d.subtypes.clone(),
+            power: d.power,
+            toughness: d.toughness,
+            mana_value: d.mana_cost.map_or(0, |c| c.mana_value()),
+            controller: o.controller,
+            abilities,
+        })
+    }
+
+    /// An object's characteristics (P5): projected, or copiable values for objects outside the
+    /// projected zones (libraries, while no rule ranges over them).
+    pub fn chars(&self, id: ObjectId) -> Option<Chars> {
+        self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id))
+    }
+
+    /// Creatures on the battlefield, in battlefield order.
+    pub(crate) fn creatures(&self) -> Vec<(ObjectId, Chars)> {
+        self.state
+            .battlefield()
+            .iter()
+            .filter_map(|&id| self.chars(id).filter(|c| c.is(CardType::Creature)).map(|c| (id, c)))
+            .collect()
+    }
+
+    pub(crate) fn with_projection<R>(&self, f: impl FnOnce(&Projection) -> R) -> R {
+        let epoch = self.state.log().len();
+        {
+            let cache = self.projection.borrow();
+            if let Some((e, p)) = cache.as_ref()
+                && *e == epoch
+            {
+                return f(p);
+            }
+        }
+        let p = self.project();
+        let r = f(&p);
+        *self.projection.borrow_mut() = Some((epoch, p));
+        r
+    }
+
+    /// The abilities of a static or keyword ability reference.
+    /// The static abilities behind an ability reference, borrowed (no program is cloned).
+    fn statics_of<'a>(&'a self, a: &AbilityRef) -> Vec<(u32, &'a tcg_ir::StaticOpts, &'a [Rule])> {
+        let one = |i: u32, ab: &'a Ability| match ab {
+            Ability::Static { opts, rules } => Some((i, opts, rules.as_slice())),
+            _ => None,
+        };
+        match a {
+            AbilityRef::Card { card, index } => {
+                one(u32::from(*index), &self.db.def(*card).abilities[*index as usize]).into_iter().collect()
+            }
+            AbilityRef::Keyword(k) => {
+                self.db.keyword(k).iter().enumerate().filter_map(|(i, ab)| one(1000 + i as u32, ab)).collect()
+            }
+        }
+    }
+
+    /// Instantiate the static abilities of every object, from the partial projection.
+    fn instantiate(&self, partial: &Partial, which: Pass) -> Vec<(Inst, Rule)> {
+        let mut out = Vec::new();
+        for (&id, c) in partial {
+            let Some(o) = self.state.object(id) else { continue };
+            let spell = c.is(CardType::Instant) || c.is(CardType::Sorcery);
+            for a in &c.abilities {
+                for (ai, opts, rules) in self.statics_of(a) {
+                    let zone = match opts.zone {
+                        Some(z) => crate::interp::zone_of(z),
+                        None if spell => Zone::Stack,
+                        None => Zone::Battlefield,
+                    };
+                    if o.zone != zone {
+                        continue;
+                    }
+                    let ctx = Ctx { this: id, you: c.controller, it: None };
+                    for (ri, r) in rules.iter().enumerate() {
+                        // Only evaluate what this pass needs.
+                        let wanted = match (which, r) {
+                            (Pass::Exists, _) => true,
+                            (Pass::Layer(l), Rule::Affect { mods, .. }) => mods.iter().any(|m| layer_of(m) == Some(l)),
+                            (Pass::Layer(_), _) => false,
+                            (Pass::Final, Rule::Affect { mods, .. }) => mods.iter().any(|m| layer_of(m).is_none()),
+                            (Pass::Final, _) => true,
+                        };
+                        if !wanted {
+                            continue;
+                        }
+                        if which == Pass::Exists {
+                            out.push((
+                                Inst {
+                                    key: (0, 0, 0, 0),
+                                    timestamp: 0,
+                                    ctx,
+                                    env: Vec::new(),
+                                    set: Vec::new(),
+                                    mods: Vec::new(),
+                                },
+                                r.clone(),
+                            ));
+                            return out;
+                        }
+                        let set = match r {
+                            Rule::Affect { set, .. } => self.subjects(partial, ctx, set),
+                            _ => Vec::new(),
+                        };
+                        let mods = match r {
+                            Rule::Affect { mods, .. } => mods.clone(),
+                            _ => Vec::new(),
+                        };
+                        let key = (0u8, (u64::from(id.0.slot) << 32) | u64::from(id.0.generation), ai, ri as u32);
+                        out.push((Inst { key, timestamp: o.timestamp, ctx, env: Vec::new(), set, mods }, r.clone()));
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    fn subjects(&self, partial: &Partial, ctx: Ctx, set: &tcg_ir::Expr) -> Vec<Subject> {
+        let v = self.eval_in(&|id| partial.get(&id).cloned().or_else(|| self.base_chars(id)), ctx, &[], set);
+        let mut out: Vec<Subject> = v.objects().into_iter().map(Subject::Object).collect();
+        out.extend(v.players().into_iter().map(Subject::Player));
+        out
+    }
+
+    /// Recorded effects (611.2) as instances, with their fixed sets (611.2c).
+    fn recorded(&self) -> Vec<(Inst, Rule)> {
+        let mut out = Vec::new();
+        for e in self.state.effects() {
+            for (ri, r) in e.rules.iter().enumerate() {
+                let set: Vec<Subject> =
+                    e.sets.get(ri).cloned().unwrap_or_default().into_iter().map(Subject::Object).collect();
+                let mods = match r {
+                    Rule::Affect { mods, .. } => mods.clone(),
+                    _ => Vec::new(),
+                };
+                out.push((
+                    Inst {
+                        key: (1, u64::from(e.id), 0, ri as u32),
+                        timestamp: e.timestamp,
+                        ctx: e.ctx,
+                        env: e.env.clone(),
+                        set,
+                        mods,
+                    },
+                    r.clone(),
+                ));
+            }
+        }
+        out
+    }
+
+    fn project(&self) -> Projection {
+        // Projected zones: everything but libraries (no K3 rule ranges over a library).
+        let mut partial: Partial = BTreeMap::new();
+        let mut ids: Vec<ObjectId> = Vec::new();
+        ids.extend(self.state.battlefield());
+        ids.extend(self.state.stack());
+        ids.extend(self.state.exile());
+        for p in 0..self.state.players() {
+            let pl = self.state.player(PlayerId(p));
+            ids.extend(&pl.hand);
+            ids.extend(&pl.graveyard);
+        }
+        for id in ids {
+            if let Some(c) = self.base_chars(id) {
+                partial.insert(id, c);
+            }
+        }
+        let recorded = self.recorded();
+        // Fast path: no static ability functions anywhere and no recorded effect.
+        if recorded.is_empty() && self.instantiate(&partial, Pass::Exists).is_empty() {
+            return Projection { chars: partial, ..Projection::default() };
+        }
+        let mut latched: Vec<Inst> = Vec::new();
+        for layer in LAYERS {
+            let mut applied: Vec<(u8, u64, u32, u32)> = Vec::new();
+            loop {
+                let mut cands: Vec<Inst> = Vec::new();
+                for l in &latched {
+                    if !applied.contains(&l.key) && l.mods.iter().any(|m| layer_of(m) == Some(layer)) {
+                        cands.push(l.clone());
+                    }
+                }
+                for (inst, _) in
+                    self.instantiate(&partial, Pass::Layer(layer)).into_iter().chain(recorded.iter().cloned())
+                {
+                    if !applied.contains(&inst.key)
+                        && !cands.iter().any(|c| c.key == inst.key)
+                        && inst.mods.iter().any(|m| layer_of(m) == Some(layer))
+                    {
+                        cands.push(inst);
+                    }
+                }
+                if cands.is_empty() {
+                    break;
+                }
+                cands.sort_by_key(|c| (c.timestamp, c.key));
+                // 613.8: an effect waits for the effects it depends on; in a loop, timestamps.
+                let started: Vec<_> = latched.iter().map(|l| l.key).collect();
+                let pick = cands
+                    .iter()
+                    .position(|c| {
+                        // 613.6: an effect that already started applying keeps applying to the same
+                        // set; its existence and set can't depend on anything.
+                        started.contains(&c.key)
+                            || !cands.iter().any(|d| d.key != c.key && self.depends(&partial, layer, c, d))
+                    })
+                    .unwrap_or(0);
+                let inst = cands.swap_remove(pick);
+                self.apply_layer(&mut partial, layer, &inst);
+                applied.push(inst.key);
+                if let Some(l) = latched.iter_mut().find(|l| l.key == inst.key) {
+                    *l = inst;
+                } else {
+                    latched.push(inst);
+                }
+            }
+        }
+        // Rules from the final abilities (v0.5 §5.4.3).
+        let mut proj = Projection { chars: partial.clone(), ..Projection::default() };
+        for (inst, rule) in self.instantiate(&partial, Pass::Final).into_iter().chain(recorded) {
+            match rule {
+                Rule::Affect { mods, .. } => {
+                    for m in mods.into_iter().filter(|m| layer_of(m).is_none()) {
+                        for &s in &inst.set {
+                            proj.legal.push(Legal { subject: s, rule: m.clone(), ctx: inst.ctx });
+                        }
+                    }
+                }
+                Rule::CostIncrease { spells, generic } => proj.cost_increases.push((spells, generic, inst.ctx)),
+                Rule::Forbid(ForbidPattern::LoseGame(e)) => {
+                    proj.cant_lose.extend(self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &[], &e).players())
+                }
+                Rule::Forbid(ForbidPattern::WinGame(e)) => {
+                    proj.cant_win.extend(self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &[], &e).players())
+                }
+            }
+        }
+        proj
+    }
+
+    /// 613.8a: does `a` depend on `b` (same layer, applying `b` changes `a`'s existence or what it
+    /// applies to)? Decided by applying `b` to a copy of the partial projection.
+    fn depends(&self, partial: &Partial, layer: Layer, a: &Inst, b: &Inst) -> bool {
+        if a.key.0 == 1 {
+            return false; // a recorded effect's existence and affected set are fixed
+        }
+        let mut trial = partial.clone();
+        self.apply_layer(&mut trial, layer, b);
+        let after = self.instantiate(&trial, Pass::Layer(layer));
+        match after.iter().find(|(i, _)| i.key == a.key) {
+            None => true,
+            Some((i, _)) => i.set != a.set,
+        }
+    }
+
+    fn apply_layer(&self, partial: &mut Partial, layer: Layer, inst: &Inst) {
+        for &s in &inst.set {
+            let Subject::Object(id) = s else { continue };
+            for m in inst.mods.iter().filter(|m| layer_of(m) == Some(layer)) {
+                let ctx = Ctx { it: Some(id), ..inst.ctx };
+                // Read what the modification needs before changing anything (no copy of the
+                // partial projection).
+                let (copy, ctrl, pt_a, pt_b) = {
+                    let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+                    let num = |e: &tcg_ir::Expr| self.eval_in(&view, ctx, &inst.env, e).int() as i32;
+                    match m {
+                        Mod::CopyOf(e) => (
+                            self.eval_in(&view, ctx, &inst.env, e).objects().first().and_then(|&o| view(o)),
+                            None,
+                            0,
+                            0,
+                        ),
+                        Mod::Control(e) => {
+                            (None, self.eval_in(&view, ctx, &inst.env, e).players().first().copied(), 0, 0)
+                        }
+                        Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) => (None, None, num(a), num(b)),
+                        _ => (None, None, 0, 0),
+                    }
+                };
+                let Some(c) = partial.get_mut(&id) else { continue };
+                match m {
+                    // 707.2: the copiable values; controller and status aren't copied.
+                    Mod::CopyOf(_) => {
+                        if let Some(src) = copy {
+                            let controller = c.controller;
+                            *c = Chars { controller, ..src };
+                        }
+                    }
+                    Mod::Control(_) => {
+                        if let Some(p) = ctrl {
+                            c.controller = p;
+                        }
+                    }
+                    Mod::SetTypes(ts) => {
+                        let keep: Vec<CardType> = c
+                            .types
+                            .iter()
+                            .copied()
+                            .filter(|t| matches!(t, CardType::Instant | CardType::Sorcery))
+                            .collect();
+                        c.types = keep;
+                        c.types.extend(ts.iter().copied());
+                        c.types.sort();
+                        c.types.dedup();
+                    }
+                    Mod::AddTypes(ts) => {
+                        c.types.extend(ts.iter().copied());
+                        c.types.sort();
+                        c.types.dedup();
+                    }
+                    Mod::SetSubtypes(new) => {
+                        let land = new.iter().any(|s| LAND_TYPES.contains(&s.as_str()));
+                        if land {
+                            c.subtypes.retain(|s| !LAND_TYPES.contains(&s.as_str()));
+                            // 305.7: setting a basic land type removes the abilities from its
+                            // rules text.
+                            if c.is(CardType::Land) && new.iter().any(|s| BASIC_LAND_TYPES.contains(&s.as_str())) {
+                                c.abilities.clear();
+                            }
+                        } else {
+                            c.subtypes.retain(|s| LAND_TYPES.contains(&s.as_str()));
+                        }
+                        c.subtypes.extend(new.iter().cloned());
+                        c.subtypes.sort();
+                        c.subtypes.dedup();
+                    }
+                    Mod::AddSubtypes(new) => {
+                        c.subtypes.extend(new.iter().cloned());
+                        c.subtypes.sort();
+                        c.subtypes.dedup();
+                    }
+                    Mod::SetColors(cs) => c.colors = cs.iter().fold(0u8, |m, &x: &ColorIndex| m | 1 << x),
+                    Mod::AddColors(cs) => c.colors |= cs.iter().fold(0u8, |m, &x| m | 1 << x),
+                    Mod::AddAbility(a) => {
+                        if let Ability::Keyword(k) = a.as_ref()
+                            && !c.has(k)
+                        {
+                            c.abilities.push(AbilityRef::Keyword(k.clone()));
+                        }
+                    }
+                    Mod::LoseAbility(k) => c.abilities.retain(|a| !matches!(a, AbilityRef::Keyword(x) if x == k)),
+                    Mod::LoseAllAbilities => c.abilities.clear(),
+                    Mod::SetBasePt(..) => (c.power, c.toughness) = (Some(pt_a), Some(pt_b)),
+                    Mod::ModifyPt(..) => {
+                        c.power = c.power.map(|p| p + pt_a);
+                        c.toughness = c.toughness.map(|t| t + pt_b);
+                    }
+                    Mod::SwitchPt => (c.power, c.toughness) = (c.toughness, c.power),
+                    _ => {}
+                }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Legality and cost reads (v0.5 §5.4.3)
+
+    pub(crate) fn legal_mods(&self, s: Subject) -> Vec<(Mod, Ctx)> {
+        self.with_projection(|p| p.legal.iter().filter(|l| l.subject == s).map(|l| (l.rule.clone(), l.ctx)).collect())
+    }
+
+    /// 601.2f: the extra generic mana for casting this card.
+    pub(crate) fn cost_increase(&self, card: ObjectId) -> u32 {
+        let incs = self.with_projection(|p| p.cost_increases.clone());
+        incs.iter().filter(|(pred, _, ctx)| self.matches(*ctx, &[], card, pred)).map(|(_, n, _)| *n).sum()
+    }
+
+    pub(crate) fn cant_lose(&self, p: PlayerId) -> bool {
+        self.with_projection(|x| x.cant_lose.contains(&p))
+    }
+
+    /// The abilities of an object as (card, index) of its printed or copied card, for activation.
+    pub(crate) fn card_abilities(&self, id: ObjectId) -> Vec<(CardId, u16)> {
+        self.chars(id)
+            .map(|c| {
+                c.abilities
+                    .iter()
+                    .filter_map(|a| match a {
+                        AbilityRef::Card { card, index } => Some((*card, *index)),
+                        AbilityRef::Keyword(_) => None,
+                    })
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+}
+
+/// Zones named in an expression, to decide what to project (v0.5 §5.4.6).
+#[allow(dead_code)]
+pub(crate) fn zones_in(_e: &tcg_ir::Expr) -> Vec<ZoneName> {
+    Vec::new()
 }

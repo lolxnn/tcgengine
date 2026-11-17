@@ -1,0 +1,10 @@
+(card "Opalescence"
+  (oracle-id "59489b46-9d02-4f3c-bcd0-884e7605e9a5")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; Each other non-Aura enchantment is a creature in addition to its other types and has base
+  ; power and base toughness each equal to its mana value.
+  (static
+    (affect (permanents (and other enchantment (not (subtype aura))))
+      (add-types creature)
+      (set-base-pt (mana-value it) (mana-value it)))))

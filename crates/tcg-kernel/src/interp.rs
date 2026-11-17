@@ -8,7 +8,7 @@ use alloc::vec::Vec;
 
 use tcg_ir::{Ability, Cmp, Count, Expr, ManaSpec, MoveCause, Place, Pred, Program, Stmt, Verb, ZoneName};
 
-use crate::chars::chars;
+use crate::chars::Chars;
 use crate::db::CardId;
 use crate::event::{Cause, DamageTarget, Event, Position};
 use crate::frames::{Frame, Next};
@@ -31,6 +31,8 @@ pub(crate) struct Ctx {
     /// `this`: the spell, or the source of an ability.
     pub this: ObjectId,
     pub you: PlayerId,
+    /// Inside a rule's `affect`: the object being affected (ir-v2 §7.1 `it`).
+    pub it: Option<ObjectId>,
 }
 
 /// A position in the program: (statement index, child block) pairs from the body down.
@@ -122,6 +124,7 @@ pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
     match &g.db.def(key.card).abilities[key.ability as usize] {
         Ability::Spell(p) => p,
         Ability::Activated { program, .. } => program,
+        Ability::Static { .. } | Ability::Keyword(_) => unreachable!("not a program"),
     }
 }
 
@@ -153,11 +156,18 @@ impl Game {
     // Expressions (ir-v2 §7): read the projection only (P5), or last known information.
 
     pub(crate) fn eval(&self, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
-        let ev = |x: &Expr| self.eval(ctx, env, x);
+        self.eval_in(&|id| self.chars(id), ctx, env, e)
+    }
+
+    /// Evaluate against a characteristics view: the projection, or inside the layer loop the
+    /// partial projection (v0.5 §5.4.4).
+    pub(crate) fn eval_in(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
+        let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
         match e {
             Expr::Int(n) => Value::Int(*n),
             Expr::Bool(b) => Value::Bool(*b),
             Expr::This => Value::Object(ctx.this),
+            Expr::It => ctx.it.map_or(Value::None, Value::Object),
             Expr::You => Value::Player(ctx.you),
             Expr::Var(b) => env.get(b.0 as usize).cloned().unwrap_or_default(),
             Expr::Players => Value::Players(self.state.turn_order_from(self.state.active())),
@@ -168,7 +178,7 @@ impl Game {
                 )
             }
             Expr::ControllerOf(o) => {
-                ev(o).objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(id)))
+                ev(o).objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(cv, id)))
             }
             Expr::OwnerOf(o) => ev(o).objects().first().map_or(Value::None, |&id| match self.state.object(id) {
                 Some(x) => Value::Player(x.owner),
@@ -204,7 +214,7 @@ impl Game {
                     let owned = |id: ObjectId| {
                         owner.is_none() || self.state.object(id).is_some_and(|o| owners.contains(&o.owner))
                     };
-                    out.extend(ids.into_iter().filter(|&id| owned(id) && self.matches(ctx, env, id, pred)));
+                    out.extend(ids.into_iter().filter(|&id| owned(id) && self.matches_in(cv, ctx, env, id, pred)));
                 }
                 Value::Objects(out)
             }
@@ -222,18 +232,14 @@ impl Game {
                 Value::Int((v.objects().len() + v.players().len()) as i64)
             }
             Expr::Power(o) => {
-                ev(o).objects().first().map_or(Value::Int(0), |&id| Value::Int(i64::from(self.power_or_lki(id))))
+                ev(o).objects().first().map_or(Value::Int(0), |&id| Value::Int(i64::from(self.power_or_lki(cv, id))))
             }
             Expr::Toughness(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
-                let t = chars(&self.state, &self.db, id)
-                    .and_then(|c| c.toughness)
-                    .or_else(|| self.state.lki(id).and_then(|l| l.toughness));
+                let t = cv(id).and_then(|c| c.toughness).or_else(|| self.state.lki(id).and_then(|l| l.toughness));
                 Value::Int(i64::from(t.unwrap_or(0)))
             }),
             Expr::ManaValue(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
-                let mv = chars(&self.state, &self.db, id)
-                    .map(|c| c.mana_value)
-                    .or_else(|| self.state.lki(id).map(|l| l.mana_value));
+                let mv = cv(id).map(|c| c.mana_value).or_else(|| self.state.lki(id).map(|l| l.mana_value));
                 Value::Int(i64::from(mv.unwrap_or(0)))
             }),
             Expr::Life(p) => ev(p).players().first().map_or(Value::Int(0), |&p| Value::Int(self.state.player(p).life)),
@@ -251,23 +257,31 @@ impl Game {
         }
     }
 
-    pub(crate) fn power_or_lki(&self, id: ObjectId) -> i32 {
-        chars(&self.state, &self.db, id)
-            .and_then(|c| c.power)
-            .or_else(|| self.state.lki(id).and_then(|l| l.power))
-            .unwrap_or(0)
+    pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> i32 {
+        cv(id).and_then(|c| c.power).or_else(|| self.state.lki(id).and_then(|l| l.power)).unwrap_or(0)
     }
 
-    fn controller_or_lki(&self, id: ObjectId) -> PlayerId {
-        match chars(&self.state, &self.db, id) {
+    fn controller_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> PlayerId {
+        match cv(id) {
             Some(c) => c.controller,
             None => self.state.lki(id).map_or(self.state.active(), |l| l.controller),
         }
     }
 
     pub(crate) fn matches(&self, ctx: Ctx, env: &[Value], id: ObjectId, p: &Pred) -> bool {
-        let Some(c) = chars(&self.state, &self.db, id) else { return false };
-        let ev = |x: &Expr| self.eval(ctx, env, x);
+        self.matches_in(&|o| self.chars(o), ctx, env, id, p)
+    }
+
+    pub(crate) fn matches_in(
+        &self,
+        cv: &dyn Fn(ObjectId) -> Option<Chars>,
+        ctx: Ctx,
+        env: &[Value],
+        id: ObjectId,
+        p: &Pred,
+    ) -> bool {
+        let Some(c) = cv(id) else { return false };
+        let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
         match p {
             Pred::Any => true,
             Pred::Type(t) => c.is(*t),
@@ -286,9 +300,11 @@ impl Game {
             Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
             Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
             Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), ev(x).int()),
-            Pred::And(ps) => ps.iter().all(|q| self.matches(ctx, env, id, q)),
-            Pred::Or(ps) => ps.iter().any(|q| self.matches(ctx, env, id, q)),
-            Pred::Not(q) => !self.matches(ctx, env, id, q),
+            Pred::Has(k) => c.has(k),
+            Pred::Color(i) => c.colors & (1 << i) != 0,
+            Pred::And(ps) => ps.iter().all(|q| self.matches_in(cv, ctx, env, id, q)),
+            Pred::Or(ps) => ps.iter().any(|q| self.matches_in(cv, ctx, env, id, q)),
+            Pred::Not(q) => !self.matches_in(cv, ctx, env, id, q),
         }
     }
 
@@ -443,6 +459,30 @@ impl Game {
                     return Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::YesNo { reason: Reason::May }));
                 }
                 Some(self.start_pay(f, at, capture, by))
+            }
+            // 611.2c: the affected sets are fixed now.
+            Stmt::Effect { duration, rules } => {
+                let sets: Vec<Vec<ObjectId>> = rules
+                    .iter()
+                    .map(|r| match r {
+                        tcg_ir::Rule::Affect { set, .. } => self.eval(ctx, &env, set).objects(),
+                        _ => Vec::new(),
+                    })
+                    .collect();
+                let e = Event::CreateEffect {
+                    source: ctx.this,
+                    controller: ctx.you,
+                    duration: *duration,
+                    rules: rules.clone(),
+                    sets,
+                    env: env.clone(),
+                    id: None,
+                };
+                if let Some(buf) = f.together.last_mut() {
+                    buf.push(e);
+                    return None;
+                }
+                Some(Next::Call(Frame::Program(f.clone()), Frame::Propose { cause: Cause::Effect, events: vec![e] }))
             }
             Stmt::Verb(v) => self.verb(f, v, capture),
         }

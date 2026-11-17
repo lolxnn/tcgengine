@@ -1,0 +1,7 @@
+(card "Sudden Shock"
+  (oracle-id "7b139231-dcd2-4b03-bcf2-fcb040617b69")
+  (cost {1}{R})
+  (types instant)
+  (keyword split-second)
+  ; Sudden Shock deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t)))

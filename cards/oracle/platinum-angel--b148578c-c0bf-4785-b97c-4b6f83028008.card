@@ -1,0 +1,9 @@
+(card "Platinum Angel"
+  (oracle-id "b148578c-c0bf-4785-b97c-4b6f83028008")
+  (cost {7})
+  (types artifact creature)
+  (subtypes angel)
+  (pt 4 4)
+  (keyword flying)
+  ; You can't lose the game and your opponents can't win the game.
+  (static (forbid (loses-game you)) (forbid (wins-game (opponents)))))
