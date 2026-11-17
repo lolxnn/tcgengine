@@ -230,12 +230,14 @@
     {
       "rule": "115.1",
       "status": "partial",
-      "reasoning": "BecameTarget events trigger becomes-target patterns (Willbreaker).",
+      "reasoning": "(could-target SPELL): an object that is a legal candidate for one of the spell's targets; (targets-only PRED): exactly one target, an object matching.",
       "code": [
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "6f1ecd9c03cee520"
     },
@@ -2838,12 +2840,14 @@
     {
       "rule": "707.10",
       "status": "implemented",
-      "reasoning": "copy-spell puts a copy with the original's choices and bindings on the stack (S14); it isn't cast and ceases to exist off the stack.",
+      "reasoning": "(copy-spell S [:by P]) puts a copy controlled by P on the stack; (retarget C OBJ) sets each object target of the copy and the binding the spell reads it from (Precursor Golem); (choose-new-targets C) for 707.10c.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "06aca75873c19a8d"
     },

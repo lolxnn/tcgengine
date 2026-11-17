@@ -94,6 +94,10 @@ pub enum Pred {
     SharesTypeWith(Box<Expr>),
     /// 115.10: a spell or ability with a chosen target matching the predicate.
     Targets(Box<Pred>),
+    /// A spell or ability with exactly one target, an object matching (Precursor Golem).
+    TargetsOnly(Box<Pred>),
+    /// An object the spell could target (a legal candidate for one of its targets, 115.1).
+    CouldTarget(Box<Expr>),
     /// An Aura or Equipment is attached to it.
     Enchanted,
     /// 506.4: attacking / blocking.
@@ -313,7 +317,16 @@ pub enum Verb {
     /// Play a card without paying its mana cost (601.2b alternative cost; 305.1 for a land).
     PlayFree(Expr),
     /// 707.10: put a copy of a spell on the stack under your control (it isn't cast).
-    CopySpell(Expr),
+    /// 707.10: copy a spell; `by` controls the copy (default: you).
+    CopySpell {
+        spell: Expr,
+        by: Option<Expr>,
+    },
+    /// 115.7: a spell's object targets all become this object.
+    Retarget {
+        spell: Expr,
+        to: Expr,
+    },
     /// 702.26a: phase out (phased-out permanents are treated as though they don't exist).
     PhaseOut(Expr),
     /// 610.3: exile until `this` leaves the battlefield (a link; nothing happens if it already

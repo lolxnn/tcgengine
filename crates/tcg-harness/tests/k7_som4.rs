@@ -382,3 +382,33 @@ fn cant_search_unless_paid() {
     assert!(!legal_now(&d).iter().any(|r| matches!(r, Response::Ignore { .. })), "already ignored");
     assert!(tutor(&mut d) > 0, "after paying, the search works");
 }
+
+/// "Copies that spell for each other Golem that spell could target. Each copy targets a
+/// different one of those Golems."
+/// CR: 707.10, 115.7
+#[test]
+fn copy_for_each_other_golem() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Mountain"; 6], hand: vec!["Precursor Golem", "Shock"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Precursor Golem", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let golems = |d: &tcg_harness::Driver| -> Vec<ObjectId> {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .filter(|o| d.game.chars(o.id).is_some_and(|c| c.subtypes.iter().any(|s| s == "golem")))
+            .map(|o| o.id)
+            .collect()
+    };
+    let all = golems(&d);
+    assert_eq!(all.len(), 3, "Precursor Golem and two tokens");
+    d.cast(P0, "Shock", &[TargetChoice::Object(all[0])], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    for g in all {
+        assert_eq!(v.battlefield.iter().find(|o| o.id == g).map(|o| o.damage), Some(2), "each Golem is shocked");
+    }
+}

@@ -616,6 +616,21 @@ impl Game {
                 self.casting_probe.get() == Some(id)
                     || self.state.object(id).is_some_and(|x| x.zone == Zone::Stack && x.instance != NO_INSTANCE)
             }
+            Pred::TargetsOnly(q) => self.state.stack_data(id).is_some_and(|d| {
+                let mut ts: Vec<crate::protocol::TargetChoice> = d.targets.iter().flatten().copied().collect();
+                ts.sort();
+                ts.dedup();
+                matches!(ts[..], [crate::protocol::TargetChoice::Object(o)] if self.matches_in(cv, ctx, env, o, q))
+            }),
+            Pred::CouldTarget(s) => ev(s).objects().first().is_some_and(|&spell| {
+                let Some(o) = self.state.object(spell).filter(|o| o.zone == Zone::Stack) else { return false };
+                let data = self.state.stack_data(spell).cloned().unwrap_or_default();
+                let sctx = Ctx { this: spell, you: o.controller, it: None };
+                self.spell_targets(spell).iter().any(|t| {
+                    target_candidates(self, sctx, &data.env, &t.from)
+                        .contains(&crate::protocol::TargetChoice::Object(id))
+                })
+            }),
             Pred::Targets(q) => self.state.stack_data(id).is_some_and(|d| {
                 d.targets.iter().flatten().any(|t| match t {
                     crate::protocol::TargetChoice::Object(o) => self.matches_in(cv, ctx, env, *o, q),
@@ -1391,16 +1406,37 @@ impl Game {
                 player(self, who).map(|p| Event::CoinFlip { player: p, won: None }).into_iter().collect(),
                 Capture::Flip,
             ),
-            Verb::CopySpell(x) => {
-                let spell = ev(self, x).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
+            Verb::CopySpell { spell, by } => {
+                let spell = ev(self, spell).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
+                let controller = match by {
+                    Some(p) => player(self, p).unwrap_or(ctx.you),
+                    None => ctx.you,
+                };
                 (
                     Cause::Effect,
-                    spell
-                        .map(|original| Event::CopySpell { original, controller: ctx.you, object: None })
-                        .into_iter()
-                        .collect(),
+                    spell.map(|original| Event::CopySpell { original, controller, object: None }).into_iter().collect(),
                     Capture::Copied,
                 )
+            }
+            // 115.7: every object target of the spell becomes this one.
+            Verb::Retarget { spell, to } => {
+                let spell = ev(self, spell).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
+                let to = ev(self, to).objects().first().copied();
+                let mut e = Vec::new();
+                if let (Some(s), Some(to)) = (spell, to) {
+                    let targets = self.state.stack_data(s).map(|d| d.targets.clone()).unwrap_or_default();
+                    let slots = self.spell_targets(s);
+                    for (i, t) in targets.iter().enumerate() {
+                        if matches!(t, Some(crate::protocol::TargetChoice::Object(_))) {
+                            // The target and the binding the spell reads it from (as 707.10c).
+                            let bind = slots.get(i).map_or(i as u16, |x| x.bind.0);
+                            let target = crate::protocol::TargetChoice::Object(to);
+                            e.push(Event::BecameTarget { object: s, slot: i as u16, target });
+                            e.push(Event::Bound { object: s, slot: bind, value: Value::Object(to) });
+                        }
+                    }
+                }
+                (Cause::Effect, e, Capture::Moved)
             }
             // 500.11
             Verb::SkipNextCombat(who) => (

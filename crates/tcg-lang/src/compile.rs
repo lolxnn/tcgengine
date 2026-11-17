@@ -1428,7 +1428,7 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 Stmt::Verb(Verb::Damage { .. } | Verb::GainLife { .. } | Verb::LoseLife { .. }) => {
                     (Ty::Int, BindKind::Result)
                 }
-                Stmt::Verb(Verb::CopySpell(_)) => (Ty::Object, BindKind::Moved),
+                Stmt::Verb(Verb::CopySpell { .. }) => (Ty::Object, BindKind::Moved),
                 Stmt::Verb(Verb::FlipCoin(_)) => (Ty::Bool, BindKind::Result),
                 Stmt::Verb(_) | Stmt::Together(_) => (Ty::Objects, BindKind::Moved),
                 Stmt::ForEach { .. } => (Ty::Objects, BindKind::Live),
@@ -1737,7 +1737,18 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
         "reveal" => Verb::Reveal(objs(0, cx)?),
         "look-at" => Verb::LookAt { who: typed(0, &[Ty::Player], cx)?, objs: objs(1, cx)? },
         "play-free" => Verb::PlayFree(typed(0, &[Ty::Object], cx)?),
-        "copy-spell" => Verb::CopySpell(typed(0, &[Ty::Object], cx)?),
+        "copy-spell" => Verb::CopySpell {
+            spell: typed(0, &[Ty::Object], cx)?,
+            by: match named.get("by").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Some(e)
+                }
+                None => None,
+            },
+        },
+        "retarget" => Verb::Retarget { spell: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
         "end-turn" => Verb::EndTurn,
         "control-next-turn" => Verb::ControlNextTurn(typed(0, &[Ty::Player], cx)?),
         "flip-coin" => Verb::FlipCoin(typed(0, &[Ty::Player], cx)?),
@@ -2242,6 +2253,14 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         },
         // (targets PRED): a spell or ability that targets an object matching PRED (115.10).
         "targets" => Pred::Targets(Box::new(pred(arg(1)?, cx)?)),
+        // (targets-only PRED): exactly one target, an object matching PRED.
+        "targets-only" => Pred::TargetsOnly(Box::new(pred(arg(1)?, cx)?)),
+        // (could-target SPELL): a legal candidate for one of SPELL's targets (115.1).
+        "could-target" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object], "a spell")?;
+            Pred::CouldTarget(b(e))
+        }
         "shares-type-with" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
