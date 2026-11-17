@@ -220,7 +220,11 @@ impl Game {
             if c.controller != p || obj.tapped {
                 continue;
             }
-            let sick = c.is(CardType::Creature) && obj.control_turn >= st.turn_number() && obj.control_turn != 0;
+            // 302.6, 702.10b: haste.
+            let sick = c.is(CardType::Creature)
+                && obj.control_turn >= st.turn_number()
+                && obj.control_turn != 0
+                && !c.has("haste");
             if sick {
                 continue;
             }
@@ -297,7 +301,11 @@ impl Game {
                     let ok = source.is_some_and(|s| {
                         let o = self.state.object(s).expect("source");
                         let creature = self.chars(s).is_some_and(|c| c.is(CardType::Creature));
-                        !(o.tapped || creature && o.control_turn >= self.state.turn_number() && o.control_turn != 0)
+                        !(o.tapped
+                            || creature
+                                && o.control_turn >= self.state.turn_number()
+                                && o.control_turn != 0
+                                && !self.chars(s).is_some_and(|c| c.has("haste")))
                     });
                     if !ok {
                         return Afford::Unpayable;
@@ -486,7 +494,9 @@ impl Game {
                 let object = c.object.expect("on the stack");
                 let targets = self.header(c.key).map(|p| p.header.targets.clone()).unwrap_or_default();
                 if let Some(t) = targets.get(c.slot as usize) {
-                    let ctx = Ctx { this: object, you: c.player, it: None };
+                    // An ability's `this` is its source (ir-v2 §7.1).
+                    let this = if c.ability.is_some() { c.from } else { object };
+                    let ctx = Ctx { this, you: c.player, it: None };
                     let among = target_candidates(self, ctx, &[], &t.from);
                     if among.is_empty() {
                         return self.abandon_cast();
@@ -836,7 +846,7 @@ impl Game {
         for (slot, t) in prog.header.targets.iter().enumerate() {
             let chosen = data.targets.get(slot).copied().flatten();
             let legal = chosen.is_some_and(|c| {
-                target_candidates(self, Ctx { this: object, you: controller, it: None }, &env, &t.from).contains(&c)
+                target_candidates(self, Ctx { this, you: controller, it: None }, &env, &t.from).contains(&c)
             });
             if legal {
                 any_legal = true;
@@ -861,7 +871,9 @@ impl Game {
             };
             return Next::Then(propose(Cause::Fizzle, vec![e]));
         }
-        Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(ProgFrame::new(key, ctx, env))))
+        let mut pf = ProgFrame::new(key, ctx, env);
+        pf.stack = Some(object);
+        Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(pf)))
     }
 }
 

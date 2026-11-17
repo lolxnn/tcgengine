@@ -88,7 +88,7 @@ impl CardDb {
 }
 
 /// Keywords kernel procedures read (v0.5 §5.9, D1) that K3 implements.
-pub(crate) const INTRINSIC: [&str; 3] = ["first-strike", "double-strike", "lifelink"];
+pub(crate) const INTRINSIC: [&str; 4] = ["first-strike", "double-strike", "lifelink", "haste"];
 
 /// K3: lands, creatures, artifacts, enchantments, instants and sorceries; spell, activated and
 /// static abilities and keywords in the IR v2 K3 subset. A basic land's mana ability comes from its

@@ -66,6 +66,8 @@ pub struct Game {
     pub(crate) hypothetical: core::cell::Cell<Option<ObjectId>>,
     /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
+    /// Step 4 of v0.5 §5.3.2: events proposed right after a batch (610.3 returns).
+    pub(crate) follow_up: Vec<Event>,
 }
 
 impl Game {
@@ -115,6 +117,7 @@ impl Game {
             projection: RefCell::new(None),
             hypothetical: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
+            follow_up: Vec::new(),
         };
         game.run();
         Ok(game)

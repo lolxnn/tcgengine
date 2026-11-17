@@ -1,0 +1,15 @@
+(card "Old Man of the Sea"
+  (oracle-id "cce84cf1-5574-43b0-9d75-72e6451403a7")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes djinn)
+  (pt 2 3)
+  ; You may choose not to untap this creature during your untap step.
+  (static (replace (untaps u (is this) :untap-step) :may you (instead)))
+  ; {T}: Gain control of target creature with power less than or equal to this creature's power
+  ; for as long as this creature remains tapped and that creature's power remains less than or
+  ; equal to this creature's power.
+  (activated (cost (tap))
+    (target t (permanents (and creature (power <= (power this)))))
+    (effect (:while (and (holds this tapped) (<= (power t) (power this))))
+      (affect t (control you)))))

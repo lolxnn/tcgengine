@@ -50,7 +50,8 @@ impl Game {
             ObjectView {
                 id,
                 card: known.then_some(o.card),
-                controller: o.controller,
+                // P5: the projected controller (613.1b).
+                controller: c.as_ref().map_or(o.controller, |c| c.controller),
                 tapped: o.tapped,
                 damage: o.damage,
                 power: if known { c.as_ref().and_then(|c| c.power) } else { None },

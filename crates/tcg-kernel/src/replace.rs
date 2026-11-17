@@ -104,6 +104,11 @@ impl Game {
             let Some(pend) = f.queue.first() else {
                 let done = core::mem::take(&mut f.done);
                 self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
+                // Step 4: 610.3 returns are proposed immediately, as their own batch.
+                let follow = core::mem::take(&mut self.follow_up);
+                if !follow.is_empty() && self.state.outcome().is_none() {
+                    return Next::Then(propose(Cause::Procedure, follow));
+                }
                 return Next::Pop;
             };
             if self.forbidden(&pend.event, pend.cause) {
@@ -328,6 +333,14 @@ impl Game {
                     Some(PatCause::Discard) if cause != Cause::Discard => return None,
                     Some(PatCause::Destroy) if cause != Cause::Destroy => return None,
                     _ => {}
+                }
+                set(&mut env, p.object, Value::Object(*object));
+                object_ok(&env, *object, &p.object_pred).then_some(env)
+            }
+            // 502.3 ("you may choose not to untap"): the untap step's untaps.
+            (EventKind::Untap, Event::Untap { object }) => {
+                if p.cause == Some(PatCause::UntapStep) && self.state.step() != Some(crate::state::Step::Untap) {
+                    return None;
                 }
                 set(&mut env, p.object, Value::Object(*object));
                 object_ok(&env, *object, &p.object_pred).then_some(env)

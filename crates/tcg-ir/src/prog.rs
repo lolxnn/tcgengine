@@ -121,6 +121,8 @@ pub enum Expr {
     Union(Vec<Expr>),
     /// Inside a rule's `affect`: the object or player being affected (ir-v2 §7.1).
     It,
+    /// The object still exists (400.7) and matches the predicate (`holds`).
+    Holds(Box<Expr>, Pred),
 }
 
 /// Where a moved object goes in its new zone.
@@ -168,6 +170,9 @@ pub enum Verb {
     /// 701.19a: the parts of regeneration besides the replacement itself.
     RemoveDamage(Expr),
     RemoveFromCombat(Expr),
+    /// 610.3: exile until `this` leaves the battlefield (a link; nothing happens if it already
+    /// has).
+    ExileUntil(Expr),
     Sacrifice(Expr),
     Discard(Expr),
     Counter(Expr),
@@ -403,6 +408,9 @@ pub enum EventKind {
     WinGame,
     /// 500–514: a step begins (triggers only).
     StepBegan,
+    Untap,
+    /// 115: an object becomes the target of a spell or ability (`source`: the spell or ability).
+    BecomesTarget,
 }
 
 /// Steps (500.1), for `step-begins` patterns.
@@ -447,6 +455,8 @@ pub enum PatCause {
     Discard,
     /// 701.8, a destruction that can be regenerated (701.19c).
     Destroy,
+    /// 502.3: untapping during the untap step.
+    UntapStep,
 }
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.
@@ -536,7 +546,7 @@ pub struct StaticOpts {
 }
 
 /// Durations of recorded effects (ir-v2 §8.6). K3: end of turn and forever.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Duration {
     EndOfTurn,
     Forever,
@@ -544,4 +554,7 @@ pub enum Duration {
     NextTime {
         this_turn: bool,
     },
+    /// 611.2b "for as long as": one-way; watched from when the ability is put on the stack (S4);
+    /// never resumes once it fails.
+    While(Expr),
 }

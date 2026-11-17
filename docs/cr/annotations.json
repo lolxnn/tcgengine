@@ -164,6 +164,18 @@
       "text_hash": "c69e240c93d73d2f"
     },
     {
+      "rule": "115.1",
+      "status": "partial",
+      "reasoning": "BecameTarget events trigger becomes-target patterns (Willbreaker).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "6f1ecd9c03cee520"
+    },
+    {
       "rule": "115.4",
       "status": "implemented",
       "reasoning": "any-target: players plus creatures, planeswalkers, battles on the battlefield.",
@@ -420,6 +432,18 @@
       "text_hash": "c7413568d5624f3e"
     },
     {
+      "rule": "302.6",
+      "status": "implemented",
+      "reasoning": "A projected control change (projection diff) restarts 'controlled since the turn began'; haste exempts.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "d27047004634bd51"
+    },
+    {
       "rule": "305.2",
       "status": "implemented",
       "reasoning": "One land per turn (lands_played reset at TurnBegan).",
@@ -524,12 +548,14 @@
     {
       "rule": "502.3",
       "status": "implemented",
-      "reasoning": "Untap step untaps all of the active player's permanents in one batch.",
+      "reasoning": "'You may choose not to untap' is an optional replacement on the untap step's Untap events.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
-        "k1"
+        "k1",
+        "k4"
       ],
       "text_hash": "7ee55ddcbf79127f"
     },
@@ -1067,15 +1093,43 @@
       "text_hash": "d72d9fdf653525a1"
     },
     {
+      "rule": "610.3",
+      "status": "implemented",
+      "reasoning": "exile-until records a Link; when the source leaves the battlefield the linked object returns right after the batch (step 4), not as a trigger; nothing is exiled if the source already left.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "4d4f6c3f01268737"
+    },
+    {
+      "rule": "610.3c",
+      "status": "implemented",
+      "reasoning": "The returned object enters under its owner's control.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "4993902052936e3c"
+    },
+    {
       "rule": "611.2b",
-      "status": "needed",
-      "reasoning": "One-way: once a 'for as long as' duration ends it doesn't resume (Willbreaker ruling 2015-06-22: regaining control doesn't regain the creature). The condition is watched from when the ability is put on the stack (Old Man of the Sea, Roil Elemental, Willbreaker rulings). 611.2b itself covers only 'never starts'.",
+      "status": "implemented",
+      "reasoning": "A (:while COND) duration does nothing if COND is false when it would begin, ends the first time COND fails after a batch, and is watched from when its spell or ability finished being put on the stack (S4).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4",
         "docs/adr/stress-catalog.md S4"
       ],
       "tags": [
-        "lifetimes"
+        "lifetimes",
+        "k4"
       ],
       "text_hash": "4b88790d64d61b5c"
     },
@@ -1523,6 +1577,18 @@
         "k3"
       ],
       "text_hash": "d9c8b9a3e734f323"
+    },
+    {
+      "rule": "702.10b",
+      "status": "implemented",
+      "reasoning": "Haste: an intrinsic keyword read by attack and {T} legality.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "c7ac84163dc3f65b"
     },
     {
       "rule": "702.19b",

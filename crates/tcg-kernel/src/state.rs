@@ -103,10 +103,10 @@ pub(crate) struct StackData {
     pub targets: Vec<Option<TargetChoice>>,
     /// Header bindings (targets, cost results), by binding slot.
     pub env: Vec<Value>,
+    /// S4: a "for as long as" condition of its effect failed while it was on the stack.
+    pub watch_failed: bool,
 }
 
-/// A recorded continuous effect (611.2): its rules, and the sets they affect, fixed when it began
-/// (611.2c).
 /// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct PendingTrigger {
@@ -117,6 +117,8 @@ pub(crate) struct PendingTrigger {
     pub env: Vec<Value>,
 }
 
+/// A recorded continuous effect (611.2): its rules, and the sets they affect, fixed when it began
+/// (611.2c).
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct RecordedEffect {
     pub id: u32,
@@ -181,6 +183,8 @@ pub(crate) struct Core {
     /// Bottom first.
     stack: Vec<ObjectId>,
     stack_data: Vec<(ObjectId, StackData)>,
+    /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
+    links: Vec<(ObjectId, ObjectId)>,
     /// Kept for the current turn (bindings never outlive a turn in K2).
     lki: Vec<(ObjectId, Lki)>,
     effects: Vec<RecordedEffect>,
@@ -235,6 +239,7 @@ impl State {
                 exile: Vec::new(),
                 stack: Vec::new(),
                 stack_data: Vec::new(),
+                links: Vec::new(),
                 lki: Vec::new(),
                 effects: Vec::new(),
                 next_effect: 0,
@@ -281,6 +286,9 @@ impl State {
     }
     pub fn stack(&self) -> &[ObjectId] {
         &self.core.stack
+    }
+    pub fn links(&self) -> &[(ObjectId, ObjectId)] {
+        &self.core.links
     }
     pub fn stack_data(&self, id: ObjectId) -> Option<&StackData> {
         self.core.stack_data.iter().find(|(o, _)| *o == id).map(|(_, d)| d)
@@ -414,6 +422,11 @@ impl State {
     // -----------------------------------------------------------------------------------------
     // Journal (v0.5 §5.2)
 
+    /// Whether an announcement or payment is in progress (734 scopes open).
+    pub fn in_scope(&self) -> bool {
+        !self.scopes.is_empty()
+    }
+
     pub fn open_scope(&mut self) {
         self.scopes.push(self.core.clone());
     }
@@ -509,6 +522,9 @@ impl State {
             }
             Event::Move { object, card, from, to, position, tapped, controller, new } => {
                 let o = self.core.objects.get(object.0).expect("proposed move of a live object");
+                // 610.3: a linked object that moves is no longer linked; nor is a leaving source's.
+                let gone = *object;
+                self.core.links.retain(|(_, x)| *x != gone);
                 *card = Some(o.card);
                 *from = o.zone;
                 let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
@@ -658,7 +674,7 @@ impl State {
                     id: eid,
                     timestamp: ts,
                     ctx: Ctx { this: *source, you: *controller, it: None },
-                    duration: *duration,
+                    duration: duration.clone(),
                     rules: rules.clone(),
                     sets: sets.clone(),
                     env: env.clone(),
@@ -675,6 +691,15 @@ impl State {
                     env: env.clone(),
                 });
             }
+            Event::Link { source, object } => self.core.links.push((*source, *object)),
+            Event::ControlChanged { object, .. } => {
+                // 302.6: control since the most recent turn began starts over.
+                let turn = self.core.turn_number;
+                if let Some(o) = self.core.objects.get_mut(object.0) {
+                    o.control_turn = turn;
+                }
+            }
+            Event::WatchFailed { object } => self.stack_data_mut(*object).watch_failed = true,
             Event::TriggerStacked { index } => {
                 self.core.triggers.remove(*index as usize);
             }
@@ -834,6 +859,11 @@ impl State {
                 id.canon(s);
             }
         }
+        s.len(c.links.len());
+        for (a, b) in &c.links {
+            a.canon(s);
+            b.canon(s);
+        }
         s.len(c.stack_data.len());
         for (id, d) in &c.stack_data {
             id.canon(s);
@@ -845,6 +875,7 @@ impl State {
                     s.u16(i);
                 }
             }
+            s.bool(d.watch_failed);
             s.len(d.targets.len());
             for t in &d.targets {
                 match t {

@@ -1,0 +1,10 @@
+(card "Act of Treason"
+  (oracle-id "9d08af23-9f4a-4097-9abc-3b17475ab744")
+  (cost {2}{R})
+  (types sorcery)
+  ; Gain control of target creature until end of turn. Untap that creature. It gains haste until
+  ; end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t)))

@@ -92,6 +92,8 @@ enum Wait {
 
 #[derive(Clone, Copy, Debug)]
 enum Capture {
+    /// The moved objects, linked to this source (610.3).
+    Link(ObjectId),
     Moved,
     Amount,
     Paid,
@@ -114,6 +116,8 @@ pub(crate) struct ProgFrame {
     wait: Option<Wait>,
     /// A replacement program: what its events inherit (614.5).
     inherit: Option<Inherit>,
+    /// The resolving spell or ability (S4 watches).
+    pub stack: Option<ObjectId>,
 }
 
 impl ProgFrame {
@@ -126,6 +130,7 @@ impl ProgFrame {
             together: Vec::new(),
             wait: None,
             inherit: None,
+            stack: None,
         }
     }
 
@@ -195,6 +200,12 @@ impl Game {
             Expr::Bool(b) => Value::Bool(*b),
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
+            Expr::Holds(o, p) => Value::Bool(
+                ev(o)
+                    .objects()
+                    .first()
+                    .is_some_and(|&id| self.state.object(id).is_some() && self.matches_in(cv, ctx, env, id, p)),
+            ),
             Expr::You => Value::Player(ctx.you),
             Expr::Var(b) => env.get(b.0 as usize).cloned().unwrap_or_default(),
             Expr::Players => Value::Players(self.state.turn_order_from(self.state.active())),
@@ -350,7 +361,9 @@ impl Game {
         if let Some(Wait::Child { bind, kind, log_from }) = f.wait.clone() {
             f.wait = None;
             let v = self.capture(kind, log_from);
-            f.env[bind as usize] = v;
+            if let Some(slot) = f.env.get_mut(bind as usize) {
+                *slot = v;
+            }
         }
         loop {
             let Some(top) = f.work.last_mut() else { return Next::Pop };
@@ -497,6 +510,14 @@ impl Game {
             }
             // 611.2c: the affected sets are fixed now.
             Stmt::Effect { duration, rules } => {
+                // 611.2b, S4: a one-way duration that failed (now, or while the spell or ability was
+                // on the stack) means the effect does nothing.
+                if let tcg_ir::Duration::While(c) = duration {
+                    let failed = f.stack.and_then(|o| self.state.stack_data(o)).is_some_and(|d| d.watch_failed);
+                    if failed || !self.eval(ctx, &env, c).truthy() {
+                        return None;
+                    }
+                }
                 let sets: Vec<Vec<ObjectId>> = rules
                     .iter()
                     .map(|r| match r {
@@ -507,7 +528,7 @@ impl Game {
                 let e = Event::CreateEffect {
                     source: ctx.this,
                     controller: ctx.you,
-                    duration: *duration,
+                    duration: duration.clone(),
                     rules: rules.clone(),
                     sets,
                     env: env.clone(),
@@ -559,6 +580,19 @@ impl Game {
 
     fn capture(&mut self, kind: Capture, log_from: usize) -> Value {
         match kind {
+            Capture::Link(source) => {
+                let moved = self.capture(Capture::Moved, log_from);
+                let links: Vec<_> = moved
+                    .objects()
+                    .into_iter()
+                    .filter(|o| self.state.object(*o).is_some_and(|x| x.zone == Zone::Exile))
+                    .map(|object| (Cause::Procedure, Event::Link { source, object }, None))
+                    .collect();
+                if !links.is_empty() {
+                    self.apply_events(links);
+                }
+                moved
+            }
             Capture::Paid => Value::Bool(self.last_pay.take().unwrap_or(false)),
             Capture::Moved => Value::Objects(
                 self.state.log()[log_from..]
@@ -716,6 +750,16 @@ impl Game {
                 live(self, x).into_iter().map(|object| Event::DamageRemoved { object }).collect(),
                 Capture::Moved,
             ),
+            // 610.3: exile until this leaves; if it already has, the exile doesn't happen.
+            Verb::ExileUntil(x) => {
+                let here = self.state.object(ctx.this).is_some_and(|o| o.zone == Zone::Battlefield);
+                let objs = if here { live(self, x) } else { Vec::new() };
+                (
+                    Cause::Exile,
+                    objs.into_iter().map(|o| mv(o, Zone::Exile, Place::Top, false, None)).collect(),
+                    Capture::Link(ctx.this),
+                )
+            }
             Verb::RemoveFromCombat(x) => (
                 Cause::Effect,
                 live(self, x).into_iter().map(|object| Event::RemovedFromCombat { object }).collect(),
@@ -759,7 +803,9 @@ impl Game {
             }
             return None;
         }
-        if let Some(b) = capture {
+        // A link is recorded after the move even when nothing binds the result.
+        let bind = capture.or(matches!(kind, Capture::Link(_)).then_some(u16::MAX));
+        if let Some(b) = bind {
             f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len() });
         }
         Some(Next::Call(Frame::Program(f.clone()), f.propose(cause, events)))

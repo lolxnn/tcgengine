@@ -242,6 +242,22 @@ pub enum Event {
         controller: PlayerId,
         env: Vec<Value>,
     },
+    /// 610.3: `object` (in exile) returns when `source` leaves the battlefield (kernel-only).
+    Link {
+        source: ObjectId,
+        object: ObjectId,
+    },
+    /// 613.1b, v0.5 §5.3.5: the projected controller changed (from the projection diff; not
+    /// replaceable).
+    ControlChanged {
+        object: ObjectId,
+        from: PlayerId,
+        to: PlayerId,
+    },
+    /// S4: a one-way condition of a spell or ability on the stack failed (kernel-only).
+    WatchFailed {
+        object: ObjectId,
+    },
     /// 603.3: the pending trigger at `index` is being put on the stack (kernel-only).
     TriggerStacked {
         index: u32,

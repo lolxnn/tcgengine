@@ -523,7 +523,7 @@ impl Game {
                 let o = self.state.object(*id).expect("battlefield object");
                 c.controller == active
                     && !o.tapped
-                    && o.control_turn < turn
+                    && (o.control_turn < turn || c.has("haste"))
                     && !declared.iter().any(|d| d.0 == *id)
                     && !self.legal_mods(Subject::Object(*id)).iter().any(|(m, _)| *m == Mod::CantAttack)
             })
@@ -896,6 +896,7 @@ impl Game {
             return;
         }
         let before = self.before_batch(&events);
+        let controllers = self.controllers();
         let log_from = self.state.log().len();
         let batch = self.state.new_batch();
         let expanded = events;
@@ -930,6 +931,9 @@ impl Game {
             }
         }
         self.check_game_over();
+        if self.state.outcome().is_none() {
+            self.after_batch(log_from, controllers);
+        }
         // Step 8: trigger matching.
         if let Some(b) = before
             && self.state.outcome().is_none()
@@ -957,4 +961,111 @@ impl Game {
 
 fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
     Event::Move { object, card: None, from: to, to, position, tapped: false, controller: None, new: None }
+}
+
+// -------------------------------------------------------------------------------------------
+// After a batch (v0.5 §5.3.2 steps 4 and 6)
+
+/// The one-way conditions in a program's `effect` statements (S4).
+fn whiles(stmts: &[tcg_ir::Stmt], out: &mut Vec<tcg_ir::Expr>) {
+    use tcg_ir::Stmt;
+    for s in stmts {
+        match s {
+            Stmt::Effect { duration: tcg_ir::Duration::While(c), .. } => out.push(c.clone()),
+            Stmt::As { stmt, .. } => whiles(core::slice::from_ref(stmt), out),
+            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => whiles(body, out),
+            Stmt::If { then, otherwise, .. } => {
+                whiles(then, out);
+                whiles(otherwise, out);
+            }
+            _ => {}
+        }
+    }
+}
+
+impl Game {
+    /// Projected controllers of permanents.
+    pub(crate) fn controllers(&self) -> Vec<(ObjectId, PlayerId)> {
+        self.with_projection(|p| {
+            self.state.battlefield().iter().filter_map(|id| p.chars.get(id).map(|c| (*id, c.controller))).collect()
+        })
+    }
+
+    fn after_batch(&mut self, log_from: usize, before: Vec<(ObjectId, PlayerId)>) {
+        use crate::value::Value;
+        let mut out: Vec<(Cause, Event, Option<crate::ids::EventId>)> = Vec::new();
+        // Step 4, 610.3: a source that left returns what it exiled, right away.
+        let left: Vec<ObjectId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::Move { object, from: Zone::Battlefield, .. } => Some(object),
+                _ => None,
+            })
+            .collect();
+        for (src, obj) in self.state.links().to_vec() {
+            if left.contains(&src) && self.state.object(obj).is_some_and(|o| o.zone == Zone::Exile) {
+                self.follow_up.push(move_to(obj, Zone::Battlefield, Position::Top));
+            }
+        }
+        // Step 6, v0.5 §5.3.5: control changes from the projection diff.
+        let after = self.controllers();
+        for (id, from) in before {
+            if let Some(&(_, to)) = after.iter().find(|(x, _)| *x == id)
+                && to != from
+            {
+                out.push((Cause::Procedure, Event::ControlChanged { object: id, from, to }, None));
+            }
+        }
+        // One-way durations (611.2b, S4): end the first time the condition fails.
+        for e in self.state.effects().to_vec() {
+            if let tcg_ir::Duration::While(c) = &e.duration
+                && !self.eval(e.ctx, &e.env, c).truthy()
+            {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            }
+        }
+        // ... watched from when the spell or ability was put on the stack: once its announcement
+        // is complete (601.2i, 602.2), so not the top object while that is still in progress.
+        let announcing = if self.state.in_scope() { self.state.stack().last().copied() } else { None };
+        for &o in self.state.stack().to_vec().iter() {
+            if Some(o) == announcing {
+                continue;
+            }
+            let Some(obj) = self.state.object(o) else { continue };
+            let Some(data) = self.state.stack_data(o).cloned() else { continue };
+            if data.watch_failed {
+                continue;
+            }
+            let (card, controller) = (obj.card, obj.controller);
+            let def = self.db.def(card);
+            let prog = match data.ability {
+                Some((_, i)) => match &def.abilities[i as usize] {
+                    tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => program,
+                    _ => continue,
+                },
+                None => match def.abilities.iter().find_map(|a| match a {
+                    tcg_ir::Ability::Spell(p) => Some(p),
+                    _ => None,
+                }) {
+                    Some(p) => p,
+                    None => continue,
+                },
+            };
+            let mut conds = Vec::new();
+            whiles(&prog.body, &mut conds);
+            if conds.is_empty() {
+                continue;
+            }
+            let mut env = data.env.clone();
+            env.resize(prog.binds.len().max(env.len()), Value::None);
+            let this = data.ability.map_or(o, |(s, _)| s);
+            let ctx = crate::interp::Ctx { this, you: controller, it: None };
+            if conds.iter().any(|c| !self.eval(ctx, &env, c).truthy()) {
+                out.push((Cause::Procedure, Event::WatchFailed { object: o }, None));
+            }
+        }
+        if !out.is_empty() {
+            self.apply_events(out);
+        }
+    }
 }

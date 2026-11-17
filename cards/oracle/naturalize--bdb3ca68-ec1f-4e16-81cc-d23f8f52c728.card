@@ -1,0 +1,6 @@
+(card "Naturalize"
+  (oracle-id "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728")
+  (cost {1}{G})
+  (types instant)
+  ; Destroy target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (destroy t)))

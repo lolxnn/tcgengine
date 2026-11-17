@@ -63,7 +63,15 @@ fn step_name(s: Step) -> StepName {
 
 /// Kernel-only events never cause triggers (v0.5 §5.3.1).
 fn kernel_only(e: &Event) -> bool {
-    matches!(e, Event::AbilityTriggered { .. } | Event::TriggerStacked { .. } | Event::EndEffect { .. })
+    matches!(
+        e,
+        Event::AbilityTriggered { .. }
+            | Event::TriggerStacked { .. }
+            | Event::EndEffect { .. }
+            | Event::Link { .. }
+            | Event::WatchFailed { .. }
+            | Event::ControlChanged { .. }
+    )
 }
 
 impl Game {
@@ -223,6 +231,19 @@ impl Game {
                 set(env, p.player, Value::Player(*player));
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 player_ok(env, *player)
+            }
+            (
+                EventKind::BecomesTarget,
+                Event::BecameTarget { object: by, target: crate::protocol::TargetChoice::Object(o), .. },
+            ) => {
+                set(env, p.object, Value::Object(*o));
+                set(env, p.source, Value::Object(*by));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *o, q))
+                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *by, q))
+            }
+            (EventKind::Untap, Event::Untap { object }) => {
+                set(env, p.object, Value::Object(*object));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
             }
             (EventKind::StepBegan, Event::StepBegan { step }) => {
                 let active = self.state.active();

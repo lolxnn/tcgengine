@@ -1,0 +1,13 @@
+(card "Roil Elemental"
+  (oracle-id "7e0d2965-bbcd-4214-b1b6-c0d2601ce078")
+  (cost {3}{U}{U}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 2)
+  (keyword flying)
+  ; Landfall — Whenever a land you control enters, you may gain control of target creature for as
+  ; long as you control this creature.
+  (triggered (enters x (and land (controlled-by you)))
+    (target t creature-permanent)
+    (may :by you
+      (effect (:while (holds this (controlled-by you))) (affect t (control you))))))

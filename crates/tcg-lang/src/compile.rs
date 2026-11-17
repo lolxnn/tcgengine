@@ -150,8 +150,10 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 12] = [
+const BINDERS: [&str; 14] = [
     "dies",
+    "untaps",
+    "becomes-target",
     "as",
     "let",
     "choose",
@@ -617,7 +619,7 @@ fn head_is(x: &Sx, h: &str) -> bool {
 fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let l = list(x, "an event pattern")?;
     let head = x.head().unwrap_or("");
-    let (pos, named) = args(&l[1..], &[]);
+    let (pos, named) = args(&l[1..], &["untap-step"]);
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
         let (name, set) = match pos[..] {
@@ -721,6 +723,23 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 let (e, t) = expr(of, cx)?;
                 expect(of, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
+            }
+            p
+        }
+        // (untaps NAME [PRED] [:untap-step])
+        "untaps" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Untap), cx)?;
+            if l.iter().any(|a| a.atom() == Some(":untap-step")) {
+                p.cause = Some(PatCause::UntapStep);
+            }
+            p
+        }
+        // (becomes-target NAME [PRED] [:by (NAME PRED)]): the spell or ability is the source.
+        "becomes-target" => {
+            let mut p = object_kind(EventPattern::new(EventKind::BecomesTarget), cx)?;
+            if let Some((n, f)) = named_pair("by", cx)? {
+                p.source_pred = Some(pred(f, cx)?);
+                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
             }
             p
         }
@@ -1066,7 +1085,15 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 (_, Some(":next-time")) => Duration::NextTime {
                     this_turn: list(d, "(:next-time)")?[1..].iter().any(|a| a.atom() == Some(":this-turn")),
                 },
-                _ => return err(x, "(effect :end-of-turn|:forever|(:next-time [:this-turn]) RULE…)"),
+                (_, Some(":while")) => {
+                    let c = list(d, "(:while COND)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(:while COND)".into(), span: d.span() })?;
+                    let (e, t) = expr(c, cx)?;
+                    expect(c, t, &[Ty::Bool], "a condition")?;
+                    Duration::While(e)
+                }
+                _ => return err(x, "(effect :end-of-turn|:forever|(:next-time [:this-turn])|(:while COND) RULE…)"),
             };
             let rules = l[2..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
             Stmt::Effect { duration, rules }
@@ -1155,6 +1182,7 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
         "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },
         "remove-damage" => Verb::RemoveDamage(objs(0, cx)?),
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
+        "exile-until" => Verb::ExileUntil(objs(0, cx)?),
         "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
         "discard" => Verb::Discard(objs(0, cx)?),
         "counter" => Verb::Counter(typed(0, &[Ty::Object], cx)?),
@@ -1282,6 +1310,11 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "mana-value" => (Expr::ManaValue(b(one(cx, &[Ty::Object])?)), Ty::Int),
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
         "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Bool),
+        "holds" => {
+            let o = one(cx, &[Ty::Object])?;
+            let p = pred(l.get(2).ok_or_else(|| Error { message: "(holds OBJECT PRED)".into(), span: x.span() })?, cx)?;
+            (Expr::Holds(b(o), p), Ty::Bool)
+        }
         "not" => (Expr::Not(b(one(cx, &[Ty::Bool])?)), Ty::Bool),
         "+" | "-" | "*" | "<" | "<=" | "=" | ">=" | ">" => {
             let [_, a, c] = l else { return err(x, format!("({head} A B)")) };
@@ -1375,7 +1408,7 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         "subtype" => Pred::Subtype(atom(arg(1)?, "subtype")?.to_lowercase()),
         "controlled-by" | "owned-by" => {
             let (e, t) = expr(arg(1)?, cx)?;
-            expect(arg(1)?, t, &[Ty::Player], "a player")?;
+            expect(arg(1)?, t, &[Ty::Player, Ty::Players], "players")?;
             if head == "controlled-by" { Pred::ControlledBy(b(e)) } else { Pred::OwnedBy(b(e)) }
         }
         "is" | "same-name-as" => {
