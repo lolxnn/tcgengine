@@ -66,7 +66,7 @@ fn main() -> ExitCode {
                 let names: Vec<String> = defs.iter().map(|d| d.name.clone()).collect();
                 match tcg_kernel::CardDb::with_keywords(defs, keywords.clone()) {
                     Ok(db) => {
-                        for i in 0..n {
+                        for (i, fallback) in names.iter().enumerate().take(n) {
                             let status = match db.support(CardId(i as u32)) {
                                 Some(Ok(())) => "playable".to_string(),
                                 Some(Err(why)) => {
@@ -75,7 +75,7 @@ fn main() -> ExitCode {
                                 }
                                 None => "?".into(),
                             };
-                            let name = db.get(CardId(i as u32)).map_or(names[i].clone(), |d| d.name.clone());
+                            let name = db.get(CardId(i as u32)).map_or(fallback.clone(), |d| d.name.clone());
                             println!("{file}: {name}: {status}");
                         }
                     }
