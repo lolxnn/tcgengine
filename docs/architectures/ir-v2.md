@@ -1,8 +1,9 @@
 # IR v2: the card language (draft)
 
 Status: **draft, K0 deliverable 1** of `docs/architectures/v0.5.md` (§9.5). It makes v0.5 §5.5–§5.7,
-§5.9 and §7 concrete enough to write the stress catalog in. Where this document and v0.5
-disagree, the disagreement is listed in §15 and resolved in v0.5 before K0 closes.
+§5.9 and §7 concrete. The stress catalog (`docs/adr/stress-catalog.md`) is written in it; the
+vocabulary its findings added (S1–S15) is included here. The differences with v0.5 (§15) are
+resolved.
 
 Rule numbers were checked with `cargo cr` against the CR effective Nov 6, 2026. Oracle text in the
 examples is quoted from `cards/raw/`.
@@ -180,7 +181,7 @@ statement, unless inside `together`.
 | `(pay NAME COST :by P [:optional])` | P pays a cost during resolution; result `Bool` | 118.12 |
 | `(effect DURATION RULE…)` | create a recorded continuous effect (§8.6) | 611.2 |
 | `(delayed PATTERN [:once] [:until PATTERN] BODY…)` | create a delayed triggered ability | 603.7 |
-| `(record KEY EXPR :on OBJ)` | store a value on an object, for its linked abilities | 607 |
+| `(record KEY EXPR :on OBJ)` | add a value to a note on an object, for its linked abilities; notes are sets, so an ability that triggered twice records both (Panharmonicon ruling; S7) | 607 |
 | verbs | §6.3 | |
 
 Conditions and quantities are expressions (§7).
@@ -209,7 +210,7 @@ object, in one batch.
 | Verb | Event kind | Returns | Anchor |
 |---|---|---|---|
 | `(move OBJS :to ZONE [:position top|bottom|N] [:tapped] [:face down] [:under P] [:attached-to O])` | `Move` | Moved | 400.7, 110.2a |
-| `(destroy OBJS)` | `Destroy` | Moved | 701.8 |
+| `(destroy OBJS [:no-regenerate])` | `Destroy`; the flag makes regeneration shields not apply (701.19c) | Moved | 701.8 |
 | `(sacrifice OBJS)` | `Sacrifice`; OBJS must be controlled by the sacrificer | Moved | 701.21 |
 | `(discard OBJS)` | `Discard` | Moved | 701.9 |
 | `(counter OBJ)` | `Counter` | Moved | 701.6 |
@@ -225,6 +226,7 @@ object, in one batch.
 | `(turn-face OBJ up|down)`, `(transform OBJ)`, `(convert OBJ)` | `TurnFace`, `Transform`, `Convert` | | 708, 701.27, 701.28 |
 | `(reveal OBJS :to PLAYERS)`, `(look-at OBJS :by P)` | `Reveal` / knowledge only | | 701.20 |
 | `(shuffle P)` | `Shuffle` | | 701.24 |
+| `(random NAME KIND)` | `Random` (coin, die); prelude `flip-coin` | Result | 705, 706 |
 | `(become-copy OBJ OF [:except RULE…])` | a layer-1 recorded effect | | 707, 707.9b |
 | `(copy-spell OBJ :by P [:new-targets])` | `CopySpell` | Moved | 707.10 |
 | `(change-targets OBJ :by P [:optional])` | target changes | | 115.7 |
@@ -251,7 +253,10 @@ trigger pattern distinguishes it from its lowering (v0.5 §5.3.1).
 | NAME | a binding |
 | `(controller-of O)`, `(owner-of O)` | players |
 | `(enchanted)`, `(equipped)` | the object `this` is attached to |
-| `(event-source)`, `(event-amount)`, … | fields of the matched event, inside triggers and replacements; patterns can also bind names (§9) |
+| `(event-source)`, `(event-amount)`, `(event-count)`, … | fields of the matched event, inside triggers and replacements; patterns can also bind names (§9) |
+| `it` | inside `affect`: the object or player the mod is applied to |
+| `(new-object O)` | the object O became after its last zone change; valid only where 400.7e or 400.7f lets the ability find it (checked from the trigger kind; S12) |
+| `this-ability` | the ability itself, for "only once each turn" |
 
 ### 7.2 Players
 
@@ -283,7 +288,9 @@ Predicates have an implicit subject.
 | `(attached-to O)` | | 301.5, 303.4 |
 | `(and P…)`, `(or P…)`, `(not P)` | | |
 
-Predicates read the projection only (P5), never printed values.
+Predicates read the projection only (P5), never printed values. `(holds O PRED)` is the condition
+that object O satisfies PRED (e.g. `(holds this tapped)`). `(sources PRED)` is the set of damage
+sources (609.7a: permanents, spells, objects referred to on the stack).
 
 ### 7.5 Quantities
 
@@ -303,7 +310,9 @@ Integers; `x` (107.3; on a permanent, the X of the spell it was, 107.3m and 400.
 "This turn" questions (bloodthirst, "if a creature died this turn", "the number of spells cast
 this turn") are answered from a **per-turn event index** kept by the kernel in base state: the
 events of the current turn, by kind. `(this-turn PATTERN)` counts matches with the same pattern
-language as triggers (§9). It is journaled like any state and cleared when a turn begins.
+language as triggers (§9); `(this-turn-objects PATTERN NAME)` returns the objects bound to NAME in
+the matching events (Sylvan Library's "cards drawn this turn"; S8). It is journaled like any state
+and cleared when a turn begins.
 
 ### 7.8 Domains
 
@@ -324,8 +333,14 @@ A **rule** is a template instantiated as a rule object (v0.5 §5.5). Statics hol
 
 ### 8.1 Rules about objects: `affect`
 
-`(affect SET MOD…)` applies each MOD to every object in SET. For a static, SET is re-evaluated
-on every projection; for a recorded effect it is fixed when the effect begins (611.2c).
+`(affect SET MOD…)` applies each MOD to every object or player in SET (S9). For a static, SET is
+re-evaluated on every projection; for a recorded effect it is fixed when the effect begins (611.2c).
+Inside MOD, `it` is the affected object or player.
+
+Player mods: `(protection QUALITY)` (702.16, incl. `everything`, 702.16j), `(life-cant-change)`
+(a `forbid` on `LifeGain`/`LifeLoss` of that player), `(cant-cast PRED)`,
+`(cant-activate :kind all|non-mana)`, `(max-hand-size Q)`, `(no-max-hand-size)`,
+`(control-player P)` (724: P makes this player's decisions).
 
 ### 8.2 Characteristic mods (layer derived, never authored)
 
@@ -351,6 +366,8 @@ Text-changing effects (layer 3) are gated until a catalog card needs them.
 | `(replace PATTERN (modify FIELD VALUE…))` | rewrite fields of the matched event (zone, amount, tapped, controller, counters) | 614.1 |
 | `(prevent PATTERN [:amount Q])` | prevention shield on damage events | 615 |
 | `(forbid PATTERN)` | the event can't happen; checked before and after each replacement | 101.2 |
+| `(replace PATTERN (may-modify :by P FIELD VALUE…))`, `(may-instead :by P S…)` | optional replacements ("you may …", "you may choose not to untap") | 614.1 |
+| `(trigger-mod PATTERN :abilities-of SET (suppress))`, `(… (additional N))` | modify trigger matching: suppress, or trigger N additional times (S1) | 603.2d |
 
 Entering-the-battlefield forms (614.1c–d), matched against the hypothetical projection
 (614.12, v0.5 §5.4.5): `(as-enters S…)`, `(enters-with-counters KIND Q [:if COND])`,
@@ -365,8 +382,8 @@ battlefield with `this` as the object.
 | `(block-restriction PRED)` | can be blocked only by blockers matching PRED; e.g. flying | 509.1b |
 | `(min-blockers N)` | menace | 509.1b |
 | `(must-attack)`, `(must-block O)` | requirements, if able | 508.1d, 509.1c |
-| `(cant-activate [:kind activated|mana])` | | 602.5 |
-| `(cant-cast PRED :by P)`, `(may-play-from ZONE PRED :by P)`, `(extra-land-drops P N)` | | 601.3, 305.2 |
+| `(cant-activate [:kind all|non-mana])` | on objects (Ice Cage, Pithing Needle) or players (split second) | 602.5 |
+| `(cant-cast PRED)` on players, `(may-play-from ZONE PRED)`, `(extra-land-drops N)` | | 601.3, 305.2 |
 
 ### 8.5 Rules about costs, turns and the game
 
@@ -374,8 +391,8 @@ battlefield with `this` as the object.
 |---|---|
 | `(cost-increase SPELLS MANA)`, `(cost-reduce SPELLS MANA)`, `(alternative-cost SPELLS COST)`, `(additional-cost-for SPELLS COST)` | 601.2f, 118.7–118.9 |
 | `(skip STEP :of P)` | 500.11 |
-| `(max-hand-size P Q)`, `(no-max-hand-size P)` | 402.2 |
-| `(cant-lose P)`, `(cant-win P)` | 104.3 |
+| player mods under `affect` (§8.1): `(max-hand-size Q)`, `(no-max-hand-size)` | 402.2 |
+| "can't lose / can't win": `forbid` on `LoseGame` / `WinGame` (concession excepted, 104.3a) | 104.3 |
 
 ### 8.6 Statics and recorded effects
 
@@ -390,8 +407,12 @@ battlefield with `this` as the object.
 | `(:until PATTERN)` | until an event; ended by the kernel right after the event, never a trigger | 610.3, v0.5 §5.5.4 |
 | `(:while COND)` | "for as long as": one-way; never starts if COND is false at the start | 611.2b |
 | `:forever` | no stated duration | 611.2a |
+| `(:next-time [:amount Q] [:this-turn])` | used up when it applies; an amount shield loses amount as it applies (S3) | 615.7, 615.8, 701.19a |
+| `(:from PATTERN :until PATTERN)` | delayed start: inactive until the start pattern matches (S6) | 724.1 |
 
-`(:until (turn-begins you))` is "until your next turn" (prelude `:until-your-next-turn`).
+`(:until (turn-begins you))` is "until your next turn" (prelude `:until-your-next-turn`). A
+`(:while COND)` duration of an ability's effect is watched from the moment the ability is put on
+the stack (S4).
 
 ---
 
@@ -419,7 +440,11 @@ authored.
 | `(counters-put NAME PRED KIND)` | `PutCounters` | 122 |
 | `(becomes-tapped NAME PRED)`, `(becomes-untapped …)` | `Tap`, `Untap` | |
 | `(becomes-target NAME PRED [:by SOURCE PRED])` | `BecomeTarget` | 115 |
-| `(step-begins STEP [:of P])`, `(turn-begins P)` | `StepBegan`, `TurnBegan` | 503.1a |
+| `(step-begins STEP [:of P])`, `(turn-begins P)`, `(turn-ends P)` | `StepBegan`, `TurnBegan` | 503.1a |
+| `(gains-control NAME PRED [:from-another])` | `ControlChanged` (synthetic, v0.5 §5.3.5) | 613.1b |
+| `(adds-mana NAME :cause CAUSE)` | `AddMana`; CAUSE distinguishes tapping for mana and triggered mana abilities (S10) | 106, 605 |
+| `(discards NAME P [:cause effect|cost])`, `(counters-put …)`, `(tokens-created [:under P])`, `(untaps …)` | `Discard`, `PutCounters`, `CreateTokens`, `Untap` | |
+| `(ability-triggered A)` | `AbilityTriggered` (kernel-only; history only, S13) | 603.2 |
 | `(state COND)` | state trigger, checked with SBAs | 603.8 |
 
 Replacement patterns (§8.3) use the same language, matched against a proposed event instead of an
@@ -483,10 +508,12 @@ other keywords no catalog card needs are gated.
   (as paid (pay paid cost :by p :optional))
   (if (not paid) body))
 
-; 701.19 Regenerate: a recorded replacement of destruction until end of turn.
+; 701.19a Regenerate: a used-up replacement of the next destruction this turn (S3).
+; Destroy events flagged :no-regenerate don't match (701.19c).
 (defverb regenerate (o)
-  (effect :end-of-turn
-    (replace (destroy d (is o)) (instead (tap d) (remove-damage d) (remove-from-combat d)))))
+  (effect (:next-time :this-turn)
+    (replace (destroy d (is o) :regenerable)
+      (instead (remove-damage d) (tap d) (remove-from-combat d)))))
 
 (defkeyword flying ()
   (static (affect this (block-restriction (or (has flying) (has reach))))))
@@ -568,7 +595,7 @@ derived data of §13 item 7 and each form's capability flag.
 
 ---
 
-## 15. Differences from v0.5 to resolve before K0 closes
+## 15. Differences from v0.5 (resolved 2026-11-17: all accepted and folded into v0.5)
 
 | # | v0.5 says | IR v2 says | Proposal |
 |---|---|---|---|

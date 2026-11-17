@@ -1,0 +1,62 @@
+# catalog_entry	oracle_id	name  (docs/adr/stress-catalog.md; C4, C40 reuse cards listed under C3, C13; C41 is invented)
+C1	ed7bdb3e-5c51-4547-9266-76a791e0b2b0	Humility
+C1	59489b46-9d02-4f3c-bcd0-884e7605e9a5	Opalescence
+C2	94fac5fe-97d5-4c12-a80c-8efff9d853ae	Blood Moon
+C2	db6174d7-211d-4817-b8e4-8384594c83f9	Urborg, Tomb of Yawgmoth
+C3	027dd013-baa7-4111-b3c9-f4d1414e9c45	Glacial Fortress
+C5	1f55303e-1369-4e42-9ed4-36609887c7c1	Yixlid Jailer
+C5	fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4	Think Twice
+C6	5912546a-acc2-448c-b042-64bdac5ec129	Mind Control
+C6	9d08af23-9f4a-4097-9abc-3b17475ab744	Act of Treason
+C6	1a4c03ab-519a-4840-893a-769dfc5cf161	Risky Move
+C7	bde94af8-faea-41ff-8eed-ba642eac9968	Phantasmal Image
+C7	14221c18-7801-49c9-a2c8-53b8c5181d63	Cytoshape
+C8	204f9afe-c20b-4933-b5cd-aa572784762a	Overrun
+C9	1c36ed3a-c806-47e5-83f9-e44999c67fe5	Primordial Hydra
+C9	a1f3da21-af6d-450e-bf0b-985d158418e6	Hardened Scales
+C9	01546b7d-a233-4176-8843-d732074dc5b6	Doubling Season
+C10	692a6833-3014-42f6-b1ad-333bb3292c65	Thought Reflection
+C11	087f9ad7-e74f-40e2-8102-1ed2925d0418	Rest in Peace
+C11	c1177f22-a1cf-4da3-a68d-ff954e878403	Goblin Arsonist
+C11	bd9b9772-f5f9-4c6b-913e-7193bea5d0a7	Oblivion Ring
+C11	a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d	Shock
+C12	8ba36878-0816-44c7-b543-8ebfc28c2ecd	Angelic Destiny
+C13	34515b16-c9a4-4f98-8c77-416a7a523407	Wrath of God
+C13	c2f86723-4765-4dac-a9f6-9cfa543613b2	Cudgel Troll
+C13	322f44f0-e6da-4ee0-b474-e7d5e9a461c5	Morbid Opportunist
+C14	df2738fe-9cd1-4347-8808-105fcfde1190	Circle of Protection: Red
+C14	1fa272bf-8759-4750-b40b-8e2f6972d570	Harsh Judgment
+C15	68715465-6cf9-4006-87e9-31f227fe9ed3	Furnace of Rath
+C15	51b114cd-c174-4d74-a854-07c68b41fc9d	Tainted Remedy
+C15	4fe8316a-9cff-43e9-a1d5-993a0c9daf3a	Lifelink
+C16	523d3e3d-8fdf-44f8-868d-7b00995e4577	Words of Wind
+C17	867def48-4be8-4056-bcf1-d6b00450b9a3	Library of Leng
+C17	67362406-b1ca-49e2-800d-9050bfe8742a	Merfolk Looter
+C18	0d4ecdb1-ec90-497f-a7a4-1c68092b8757	Teferi's Protection
+C19	a3a8a044-283d-443e-bc40-c2f826d70c22	Mana Reflection
+C19	e6ccebf4-f4f0-404f-a634-4d751ef9c8aa	Overgrowth
+C20	b148578c-c0bf-4785-b97c-4b6f83028008	Platinum Angel
+C21	24227761-b50e-4b9e-93a2-e82d053b3e3d	Fling
+C22	c61fe162-2202-4e56-9ba0-393547f9875f	Mana Leak
+C23	9e6a3df4-67a3-452e-a6ef-f04dbadb21ef	Living Death
+C24	92eed395-62ca-4293-882b-8565c40daab5	Sylvan Library
+C25	be48877f-97b1-4a10-a618-cbc57515e617	Doubling Chant
+C26	7bd22c98-0782-447f-a5fa-4281585a3eab	Smallpox
+C27	a188fe7e-68de-4c7c-806c-bfe8fc7b44bf	Pithing Needle
+C28	9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee	Thalia, Guardian of Thraben
+C29	76678885-3674-443d-b9a2-2a460cf6aac0	Panharmonicon
+C29	97326cad-b13c-4e52-82ce-850a39e5ff08	Torpor Orb
+C29	1a2030cc-d7ee-4059-b2d7-fb95ea8e267b	Gravedigger
+C30	a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca	Reverberate
+C30	74a7d880-5a49-412b-af4d-0b4cdb8453ee	Redirect
+C31	7b139231-dcd2-4b03-bcf2-fcb040617b69	Sudden Shock
+C32	cce84cf1-5574-43b0-9d75-72e6451403a7	Old Man of the Sea
+C33	7e0d2965-bbcd-4214-b1b6-c0d2601ce078	Roil Elemental
+C33	7c365041-806f-42d6-a2ff-40e20dd8e9f0	Willbreaker
+C34	f28b21a6-f7ce-437a-8c5b-0423cb55cefb	Banishing Light
+C35	6879f5ce-7a1b-4606-bad1-885779b0d456	Cloudshift
+C36	7a7425ba-4478-4bc4-855f-abf947ea4fa2	Lure
+C37	79d46e09-2548-440f-9c02-3c3dc39a0cd1	Sundial of the Infinite
+C37	55bc6a7e-2356-48f0-a93a-8bf19044ee4b	Time Stop
+C38	a806f4ee-f48a-46c3-8772-5aaabebe4c7e	Mindslaver
+C39	5da2e5c7-ec04-4f1f-bb2f-7572f877393c	Benalish Veteran

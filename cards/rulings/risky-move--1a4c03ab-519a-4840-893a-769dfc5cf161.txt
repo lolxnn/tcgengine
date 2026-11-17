@@ -1,0 +1,6 @@
+name: Risky Move
+oracle_id: 1a4c03ab-519a-4840-893a-769dfc5cf161
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The change of control of creatures does not end at end of turn or even when this card leaves the battlefield.
+- 2004-10-04 (wotc): This card does not target any creatures or players.

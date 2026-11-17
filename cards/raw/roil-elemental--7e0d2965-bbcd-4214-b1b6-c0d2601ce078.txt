@@ -1,0 +1,14 @@
+name: Roil Elemental
+oracle_id: 7e0d2965-bbcd-4214-b1b6-c0d2601ce078
+layout: normal
+mana_cost: {3}{U}{U}{U}
+type_line: Creature — Elemental
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Landfall — Whenever a land you control enters, you may gain control of target creature for as long as you control this creature.
+keywords: Landfall, Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `landfall` (CR 702)
+  needs static or other ability: "Landfall — Whenever a land you control enters, you may gain control of target creature for as long as you control ~."

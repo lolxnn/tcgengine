@@ -1,0 +1,7 @@
+name: Willbreaker
+oracle_id: 7c365041-806f-42d6-a2ff-40e20dd8e9f0
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If Willbreaker leaves the battlefield, you no longer control it, and its control-change effect ends.
+- 2015-06-22 (wotc): If you lose control of Willbreaker before its ability resolves, you won’t gain control of the creature at all.
+- 2015-06-22 (wotc): If another player gains control of Willbreaker, its control-change effect ends. Regaining control of Willbreaker won’t cause you to regain control of the creature.

@@ -1,0 +1,10 @@
+name: Thought Reflection
+oracle_id: 692a6833-3014-42f6-b1ad-333bb3292c65
+layout: normal
+mana_cost: {4}{U}{U}{U}
+type_line: Enchantment
+oracle_text:
+  If you would draw a card, draw two cards instead.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "If you would draw a card, draw two cards instead."

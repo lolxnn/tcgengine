@@ -1,0 +1,15 @@
+name: Thalia, Guardian of Thraben
+oracle_id: 9b7f1d05-707c-4ed3-9f0e-8ced1232c2ee
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/1
+oracle_text:
+  First strike
+  Noncreature spells cost {1} more to cast.
+keywords: First strike
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs legendary (legend rule, CR 704.5j)
+  needs keyword `first strike` (CR 702)
+  needs static or other ability: "Noncreature spells cost {1} more to cast."

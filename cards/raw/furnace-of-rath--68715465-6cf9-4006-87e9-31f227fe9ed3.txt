@@ -1,0 +1,12 @@
+name: Furnace of Rath
+oracle_id: 68715465-6cf9-4006-87e9-31f227fe9ed3
+layout: normal
+mana_cost: {1}{R}{R}{R}
+type_line: Enchantment
+oracle_text:
+  If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.
+keywords: Double
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs keyword `double` (CR 702)
+  needs static or other ability: "If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead."

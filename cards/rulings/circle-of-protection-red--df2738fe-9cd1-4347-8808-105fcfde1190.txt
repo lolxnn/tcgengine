@@ -1,0 +1,6 @@
+name: Circle of Protection: Red
+oracle_id: df2738fe-9cd1-4347-8808-105fcfde1190
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): A source of damage is a permanent, a spell on the stack (including one that creates a permanent), or any object referred to by an object on the stack. A source doesn’t need to be capable of dealing damage to be a legal choice.
+- 2004-10-04 (wotc): Can be used even when there is no damage to prevent. It prevents the next damage (if any) from the source this turn.

@@ -1,0 +1,12 @@
+name: Harsh Judgment
+oracle_id: 1fa272bf-8759-4750-b40b-8e2f6972d570
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a color.
+  If an instant or sorcery spell of the chosen color would deal damage to you, it deals that damage to its controller instead.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "As ~ enters, choose a color."
+  needs static or other ability: "If an instant or sorcery spell of the chosen color would deal damage to you, it deals that damage to its controller instead."

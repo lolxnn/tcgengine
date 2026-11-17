@@ -1,0 +1,6 @@
+name: Glacial Fortress
+oracle_id: 027dd013-baa7-4111-b3c9-f4d1414e9c45
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): As this is entering, it checks for lands that are already on the battlefield. It won't see lands that are entering at the same time (due to Warp World, for example).
+- 2009-10-01 (wotc): This checks for lands you control with the land type Plains or Island, not for lands named Plains or Island. The lands it checks for don't have to be basic lands. For example, if you control Watery Grave (a nonbasic land with the land types Island and Swamp), Glacial Fortress will enter untapped.

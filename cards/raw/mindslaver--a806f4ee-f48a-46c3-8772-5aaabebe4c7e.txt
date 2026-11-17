@@ -1,0 +1,12 @@
+name: Mindslaver
+oracle_id: a806f4ee-f48a-46c3-8772-5aaabebe4c7e
+layout: normal
+mana_cost: {6}
+type_line: Legendary Artifact
+oracle_text:
+  {4}, {T}, Sacrifice Mindslaver: You control target player during that player's next turn. (You see all cards that player could see and make all decisions for them.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs legendary (legend rule, CR 704.5j)
+  needs card type `artifact`
+  needs activated ability: "{4}, {T}, Sacrifice ~: You control target player during that player's next turn."

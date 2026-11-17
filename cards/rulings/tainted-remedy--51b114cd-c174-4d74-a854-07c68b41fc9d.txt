@@ -1,0 +1,6 @@
+name: Tainted Remedy
+oracle_id: 51b114cd-c174-4d74-a854-07c68b41fc9d
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If more than one replacement effect tries to apply to a life gain event, the player who would gain life chooses the order in which they apply. For example, if a player who controls Alhammarret’s Archive would gain 3 life while Tainted Remedy is on the battlefield, that player may choose to have the 3 life become doubled to 6 life and then lose 6 life. The player may also choose to apply Tainted Remedy first, turning “gain 3 life” into “lose 3 life.” Alhammarret’s Archive would then not apply.
+- 2015-06-22 (wotc): Having more than one Tainted Remedy on the battlefield doesn’t have any noticeable effect on life gain. Once the effect of one Tainted Remedy applies, there is no life gain for the others to apply to.

@@ -1,0 +1,13 @@
+name: Old Man of the Sea
+oracle_id: cce84cf1-5574-43b0-9d75-72e6451403a7
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Djinn
+power/toughness: 2/3
+oracle_text:
+  You may choose not to untap this creature during your untap step.
+  {T}: Gain control of target creature with power less than or equal to this creature's power for as long as this creature remains tapped and that creature's power remains less than or equal to this creature's power.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "You may choose not to untap ~ during your untap step."
+  needs activated ability: "{T}: Gain control of target creature with power less than or equal to ~'s power for as long as ~ remains tapped and that creature's power remains less than or equal to ~'s power."

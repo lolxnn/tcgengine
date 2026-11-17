@@ -6,8 +6,8 @@ remove or move entries (§9.2 rule 1).
 
 Every tracked file matches **exactly one** pattern below. Patterns are git pathspecs relative to
 the repository root. Coverage was checked by script against `git ls-files` on branch `rewrite` when
-this draft was written: 397 files (394 tracked plus the three K0 documents), each matching exactly
-one pattern; re-check before approval.
+K0 was completed: 500 files (code, data and the K0 documents), each matching exactly one
+pattern; re-check before approval.
 
 ## REWRITE
 
@@ -30,16 +30,19 @@ nothing is copied (§9.2 rule 3).
 
 ## KEEP
 
-Data and documents, left exactly as they are.
+Data and documents. **Not deleted at K1; changed only through their own tool (`cr annotate`, the
+Scryfall import) or by a person, never edited by hand by an implementing agent** (definition
+approved 2026-11-17; v0.5 §9.1 allows no fourth class).
 
 | Pattern | Files | What |
 |---|---|---|
 | `docs/cr/cr.txt` | 1 | the rules baseline |
 | `docs/cr/annotations.json` | 1 | rule notes; statuses reset to `needed` and `code` links dropped at K1 by the rewritten CR tool (v0.5 §9.1) |
-| `cards/raw/**` | 234 | Oracle text keyed by Oracle ID |
-| `cards/sets/**` | 2 | set lists |
-| `docs/architectures/**` | 3 + K0 documents | v0.4 and v0.4rev2 (superseded), v0.5, `ir-v2.md`, `test-vectors.md` |
-| `docs/adr/**` | 4 + this manifest | design history and this manifest |
+| `cards/raw/**` | 272 | Oracle text keyed by Oracle ID (234 M12 + 38 imported for the stress catalog) |
+| `cards/rulings/**` | 63 | Scryfall rulings of the stress-catalog cards, keyed like `cards/raw/` |
+| `cards/sets/**` | 3 | set lists: `m12.tsv`, `m12.md`, `stress.tsv` (catalog entry → Oracle ID) |
+| `docs/architectures/**` | 5 | v0.4 and v0.4rev2 (superseded), v0.5, `ir-v2.md`, `test-vectors.md` |
+| `docs/adr/**` | 6 | design history, `stress-catalog.md` and this manifest |
 | `docs/card-authoring.md` | 1 | v0.3 card language, history (marked superseded) |
 | `SPEC.md` | 1 | SPEC v0.3, sections superseded by v0.5 (marked) |
 | `.gitignore`, `rustfmt.toml` | 2 | project configuration |

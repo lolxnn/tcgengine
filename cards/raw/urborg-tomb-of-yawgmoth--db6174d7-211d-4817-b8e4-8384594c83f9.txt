@@ -1,0 +1,10 @@
+name: Urborg, Tomb of Yawgmoth
+oracle_id: db6174d7-211d-4817-b8e4-8384594c83f9
+layout: normal
+type_line: Legendary Land
+oracle_text:
+  Each land is a Swamp in addition to its other land types.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs legendary (legend rule, CR 704.5j)
+  needs static or other ability: "Each land is a Swamp in addition to its other land types."

@@ -1,0 +1,7 @@
+name: Fling
+oracle_id: 24227761-b50e-4b9e-93a2-e82d053b3e3d
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Use the sacrificed creature's power as it last existed on the battlefield to determine how much damage Fling deals.
+- 2019-10-04 (wotc): You must sacrifice exactly one creature to cast this spell; you can't cast it without sacrificing a creature, and you can't sacrifice additional creatures.
+- 2019-10-04 (wotc): Players can only respond once this spell has been cast and all its costs have been paid. No one can try to interfere with the creature you sacrificed to prevent you from casting this spell.

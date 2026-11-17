@@ -1,0 +1,11 @@
+name: Willbreaker
+oracle_id: 7c365041-806f-42d6-a2ff-40e20dd8e9f0
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/3
+oracle_text:
+  Whenever a creature an opponent controls becomes the target of a spell or ability you control, gain control of that creature for as long as you control this creature.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "Whenever a creature an opponent controls becomes the target of a spell or ability you control, gain control of that creature for as long as you control ~."

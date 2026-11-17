@@ -1,0 +1,5 @@
+name: Morbid Opportunist
+oracle_id: 322f44f0-e6da-4ee0-b474-e7d5e9a461c5
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Morbid Opportunist dies at the same time as one or more other creatures, Morbid Opportunist's ability still triggers.

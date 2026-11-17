@@ -1,0 +1,11 @@
+name: Torpor Orb
+oracle_id: 97326cad-b13c-4e52-82ce-850a39e5ff08
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Creatures entering don't cause abilities to trigger.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs static or other ability: "Creatures entering don't cause abilities to trigger."

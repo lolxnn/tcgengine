@@ -1,0 +1,5 @@
+name: Benalish Veteran
+oracle_id: 5da2e5c7-ec04-4f1f-bb2f-7572f877393c
+source: Scryfall rulings API
+
+(no rulings)

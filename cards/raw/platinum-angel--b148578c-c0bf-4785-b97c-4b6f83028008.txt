@@ -1,0 +1,14 @@
+name: Platinum Angel
+oracle_id: b148578c-c0bf-4785-b97c-4b6f83028008
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  You can't lose the game and your opponents can't win the game.
+keywords: Flying
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs static or other ability: "You can't lose the game and your opponents can't win the game."

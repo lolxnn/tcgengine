@@ -1,0 +1,6 @@
+name: Act of Treason
+oracle_id: 9d08af23-9f4a-4097-9abc-3b17475ab744
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Act of Treason can target any creature, even one that's untapped or one you already control.
+- 2019-07-12 (wotc): Gaining control of a creature doesn't cause you to gain control of any Auras or Equipment attached to it.

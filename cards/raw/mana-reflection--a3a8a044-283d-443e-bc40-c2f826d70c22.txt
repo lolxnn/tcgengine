@@ -1,0 +1,10 @@
+name: Mana Reflection
+oracle_id: a3a8a044-283d-443e-bc40-c2f826d70c22
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Enchantment
+oracle_text:
+  If you tap a permanent for mana, it produces twice as much of that mana instead.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "If you tap a permanent for mana, it produces twice as much of that mana instead."

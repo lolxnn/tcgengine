@@ -1,0 +1,5 @@
+name: Merfolk Looter
+oracle_id: 67362406-b1ca-49e2-800d-9050bfe8742a
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): You can't do anything in between drawing a card and discarding a card, including casting or cycling the card you drew.

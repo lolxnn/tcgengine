@@ -1,0 +1,10 @@
+name: Banishing Light
+oracle_id: f28b21a6-f7ce-437a-8c5b-0423cb55cefb
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "When ~ enters, exile target nonland permanent an opponent controls until ~ leaves the battlefield."

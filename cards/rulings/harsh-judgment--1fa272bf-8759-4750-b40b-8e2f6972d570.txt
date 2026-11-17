@@ -1,0 +1,5 @@
+name: Harsh Judgment
+oracle_id: 1fa272bf-8759-4750-b40b-8e2f6972d570
+source: Scryfall rulings API
+
+(no rulings)

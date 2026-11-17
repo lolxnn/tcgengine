@@ -1,0 +1,7 @@
+name: Smallpox
+oracle_id: 7bd22c98-0782-447f-a5fa-4281585a3eab
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Any abilities that trigger while Smallpox is resolving will wait to be put onto the stack until Smallpox is done resolving.
+- 2021-03-19 (wotc): Any abilities of the lands sacrificed may modify or trigger on the creatures being sacrificed and on the cards being discarded. Abilities of the creatures won't modify or trigger on the lands being sacrificed, but may modify or trigger on the cards being discarded.
+- 2021-03-19 (wotc): As Smallpox resolves, first each player loses 1 life at the same time. Next, each player chooses a card in hand without revealing it, then all of the cards are discarded at the same time. Then starting with the player whose turn it is and proceeding in turn order, each player chooses a creature, knowing the choices made before them. All of the creatures are sacrificed at the same time, then finally repeat this process for lands.

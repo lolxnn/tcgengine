@@ -1,0 +1,12 @@
+name: Risky Move
+oracle_id: 1a4c03ab-519a-4840-893a-769dfc5cf161
+layout: normal
+mana_cost: {3}{R}{R}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each player's upkeep, that player gains control of this enchantment.
+  When you gain control of this enchantment from another player, choose a creature you control and an opponent. Flip a coin. If you lose the flip, that opponent gains control of that creature.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "At the beginning of each player's upkeep, that player gains control of ~."
+  needs triggered ability: "When you gain control of ~ from another player, choose a creature you control and an opponent. Flip a coin. If you lose the flip, that opponent gains control of that creature."

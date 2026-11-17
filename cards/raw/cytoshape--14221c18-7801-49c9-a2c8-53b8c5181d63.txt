@@ -1,0 +1,10 @@
+name: Cytoshape
+oracle_id: 14221c18-7801-49c9-a2c8-53b8c5181d63
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Instant
+oracle_text:
+  Choose a nonlegendary creature on the battlefield. Target creature becomes a copy of that creature until end of turn.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Choose a nonlegendary creature on the battlefield. Target creature becomes a copy of that creature until end of turn."

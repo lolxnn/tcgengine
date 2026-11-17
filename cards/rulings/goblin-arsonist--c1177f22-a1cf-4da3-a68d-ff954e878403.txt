@@ -1,0 +1,5 @@
+name: Goblin Arsonist
+oracle_id: c1177f22-a1cf-4da3-a68d-ff954e878403
+source: Scryfall rulings API
+
+(no rulings)

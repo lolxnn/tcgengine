@@ -1,0 +1,12 @@
+name: Cytoshape
+oracle_id: 14221c18-7801-49c9-a2c8-53b8c5181d63
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): Only the creature that’s becoming a copy is targeted. The creature that it will copy isn’t chosen until Cytoshape resolves.
+- 2006-05-01 (wotc): The creature copies the printed values of the chosen creature, plus any copy effects that have been applied to it. It won’t copy counters on that creature. It won’t copy effects that have changed the creature’s power, toughness, types, color, or so on.
+- 2006-05-01 (wotc): If the creature copies a creature that’s copying a creature, it will become whatever the chosen creature is copying.
+- 2006-05-01 (wotc): If the creature becomes a copy of a face-down creature, it will become a 2/2 creature with no name, creature type, abilities, mana cost, or color. It will not become face-down and thus can’t be turned face up.
+- 2006-05-01 (wotc): This effect can cause the target to stop being a creature. For example, if it becomes a copy of an animated Blinkmoth Nexus, the printed wording will be copied and it will become an unanimated Blinkmoth Nexus.
+- 2006-05-01 (wotc): Effects that have already applied to the target creature will continue to apply to it. For example, if Giant Growth had given it +3/+3 earlier in the turn, then Cytoshape makes it a copy of Grizzly Bears, it will be a 5/5 Grizzly Bears.
+- 2006-05-01 (wotc): A creature may become a copy of itself this way. This generally won’t have any visible effect.
+- 2006-05-01 (wotc): At the end of the turn, the creature reverts to what it was before. If two Cytoshapes affect the same creature on the same turn, they’ll both wear off at the same time.

@@ -2,11 +2,23 @@
   "cr_effective": "November 6, 2026",
   "notes": [
     {
+      "rule": "101.2",
+      "status": "needed",
+      "reasoning": "'Can't' on events is a Forbid rule, checked before the first replacement and after each one (Teferi's Protection ruling: a replacement that would make you gain life ends up replacing the event with nothing).",
+      "design": [
+        "docs/architectures/v0.5.md §5.3.2"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "afc6f80d2940acca"
+    },
+    {
       "rule": "104.4b",
       "status": "needed",
-      "reasoning": "Mandatory loop -> draw. Detect a repeated canonical state hash with no player choice in between.",
+      "reasoning": "No loop detection (decided 2026-11-17): a mandatory loop runs until a declared limit is reached and the game is a draw, the same result as 104.4b.",
       "design": [
-        "docs/architectures/v0.4.md §5.12"
+        "docs/architectures/v0.5.md §5.12"
       ],
       "tags": [
         "loops"
@@ -23,6 +35,31 @@
       "text_hash": "efdbad2310e7a535"
     },
     {
+      "rule": "120.3",
+      "status": "needed",
+      "reasoning": "Results of damage are separate events in the same batch, each replaceable and triggerable (Q15). Lifelink still gains when life can't change (Teferi's Protection ruling).",
+      "design": [
+        "docs/architectures/v0.5.md §5.3.1"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "378bafc294a365d1"
+    },
+    {
+      "rule": "122.6",
+      "status": "needed",
+      "reasoning": "'Enters with counters' are counters put on: a companion PutCounters event in the same batch as the Move, so Doubling Season / Hardened Scales apply.",
+      "design": [
+        "docs/architectures/v0.5.md §5.3.1",
+        "docs/adr/stress-catalog.md S5"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "096df965275fd340"
+    },
+    {
       "rule": "305.7",
       "status": "needed",
       "reasoning": "Setting a basic land type removes the land's abilities in layer 4, before layer 6. Shows that rule-object instantiation can't happen once after layers 1-6 (correction to the second opinion's DAG).",
@@ -34,6 +71,19 @@
         "stress:blood-moon"
       ],
       "text_hash": "1c99b262043a1af4"
+    },
+    {
+      "rule": "400.7f",
+      "status": "needed",
+      "reasoning": "An Aura's 'when enchanted creature dies' trigger finds the Aura's new object in the graveyard (Angelic Destiny). Kernel keeps successor links on every zone change; only Moved bindings (400.7j) and 400.7e/f lookups may follow them.",
+      "design": [
+        "docs/architectures/v0.5.md §5.1",
+        "docs/adr/stress-catalog.md S12"
+      ],
+      "tags": [
+        "identity"
+      ],
+      "text_hash": "90b9dd68f29d8235"
     },
     {
       "rule": "510.1c",
@@ -55,6 +105,19 @@
         "costs"
       ],
       "text_hash": "39d83b8a6511b223"
+    },
+    {
+      "rule": "603.2d",
+      "status": "needed",
+      "reasoning": "'Triggers an additional time' (Panharmonicon) is a TriggerMod rule applied in trigger matching; suppression (Torpor Orb) first, then 1 + sum of additional. Two Panharmonicons: three times (ruling).",
+      "design": [
+        "docs/architectures/v0.5.md §5.3.2 step 8",
+        "docs/adr/stress-catalog.md S1"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "558abd848e1eea78"
     },
     {
       "rule": "603.8",
@@ -86,9 +149,10 @@
     {
       "rule": "611.2b",
       "status": "needed",
-      "reasoning": "'For as long as' durations depend on game state (often projected control), so they are conditional lifetimes checked during projection, not event-driven expiry.",
+      "reasoning": "One-way: once a 'for as long as' duration ends it doesn't resume (Willbreaker ruling 2015-06-22: regaining control doesn't regain the creature). The condition is watched from when the ability is put on the stack (Old Man of the Sea, Roil Elemental, Willbreaker rulings). 611.2b itself covers only 'never starts'.",
       "design": [
-        "docs/architectures/v0.4.md §5.5.3"
+        "docs/architectures/v0.5.md §5.5.4",
+        "docs/adr/stress-catalog.md S4"
       ],
       "tags": [
         "lifetimes"
@@ -149,6 +213,32 @@
       "text_hash": "b259dcf2ab4285e8"
     },
     {
+      "rule": "615.7",
+      "status": "needed",
+      "reasoning": "Amount shields: used-up lifetime; remaining amount changes via kernel-only UpdateEffect.",
+      "design": [
+        "docs/architectures/v0.5.md §5.5.4",
+        "docs/adr/stress-catalog.md S3"
+      ],
+      "tags": [
+        "lifetimes"
+      ],
+      "text_hash": "15775c4c9e2368db"
+    },
+    {
+      "rule": "615.8",
+      "status": "needed",
+      "reasoning": "'The next time a source would deal damage': prevents the whole next instance, then used up.",
+      "design": [
+        "docs/architectures/v0.5.md §5.5.4",
+        "docs/adr/stress-catalog.md S3"
+      ],
+      "tags": [
+        "lifetimes"
+      ],
+      "text_hash": "cf42af31d29106aa"
+    },
+    {
       "rule": "616.1",
       "status": "partial",
       "reasoning": "Only fixed-amount damage prevention exists; such effects commute, so no ChooseReplacement decision is offered yet (STATUS departure 12). Needs the suspendable Propose frame.",
@@ -173,11 +263,25 @@
       "text_hash": "7ac08e84f71d1efa"
     },
     {
+      "rule": "724.1",
+      "status": "needed",
+      "reasoning": "Delayed-start lifetime: inactive until the controlled player's next turn actually begins (724.1b); later effects overwrite (724.1a). Decider vs for_player in decisions and views.",
+      "design": [
+        "docs/architectures/v0.5.md §5.5.4",
+        "docs/architectures/v0.5.md §5.10",
+        "docs/adr/stress-catalog.md S6"
+      ],
+      "tags": [
+        "lifetimes"
+      ],
+      "text_hash": "ae58b08ceaaca2ed"
+    },
+    {
       "rule": "733.4",
       "status": "needed",
-      "reasoning": "Same as 104.4b. Optional loops and the 733.2 shortcut protocol are a later protocol extension; until then step limits are host policy. (Earlier docs cite 732 for this; 732 is day/night.)",
+      "reasoning": "Same as 104.4b: limits end loops in a draw; no cycle detection. The 733.2 shortcut protocol is a possible later protocol extension. (Shortcuts are 733; 732 is day/night.)",
       "design": [
-        "docs/architectures/v0.4.md §5.12"
+        "docs/architectures/v0.5.md §5.12"
       ],
       "tags": [
         "loops"

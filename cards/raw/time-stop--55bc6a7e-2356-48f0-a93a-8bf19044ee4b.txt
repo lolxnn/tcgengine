@@ -1,0 +1,10 @@
+name: Time Stop
+oracle_id: 55bc6a7e-2356-48f0-a93a-8bf19044ee4b
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Instant
+oracle_text:
+  End the turn. (Exile all spells and abilities, including this spell. The player whose turn it is discards down to their maximum hand size. Damage heals and "this turn" and "until end of turn" effects end.)
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "End the turn."

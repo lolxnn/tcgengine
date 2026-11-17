@@ -1,0 +1,10 @@
+name: Tainted Remedy
+oracle_id: 51b114cd-c174-4d74-a854-07c68b41fc9d
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  If an opponent would gain life, that player loses that much life instead.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "If an opponent would gain life, that player loses that much life instead."

@@ -1,0 +1,5 @@
+name: Mind Control
+oracle_id: 5912546a-acc2-448c-b042-64bdac5ec129
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): Gaining control of a creature doesn’t cause you gain control of any Auras or Equipment attached to it.

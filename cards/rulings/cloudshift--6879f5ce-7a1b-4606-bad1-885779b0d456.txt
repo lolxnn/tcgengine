@@ -1,0 +1,8 @@
+name: Cloudshift
+oracle_id: 6879f5ce-7a1b-4606-bad1-885779b0d456
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): The returned card won't be the target of any spells or abilities that targeted it before. Any spells that don't target, such as Akroma's Vengeance, will still affect it.
+- 2018-03-16 (wotc): Once the exiled permanent returns, it's considered a new object with no relation to the object that it was. Auras attached to the exiled permanent will be put into their owners' graveyards. Equipment attached to the exiled permanent will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.
+- 2018-03-16 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2018-03-16 (wotc): When an effect returns the exiled card "under your control," you control it indefinitely after that. In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, any creatures you control from Cloudshift's effect are exiled.

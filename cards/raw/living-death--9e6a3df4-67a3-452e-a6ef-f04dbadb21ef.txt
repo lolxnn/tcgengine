@@ -1,0 +1,10 @@
+name: Living Death
+oracle_id: 9e6a3df4-67a3-452e-a6ef-f04dbadb21ef
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Each player exiles all creature cards from their graveyard, then sacrifices all creatures they control, then puts all cards they exiled this way onto the battlefield.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Each player exiles all creature cards from their graveyard, then sacrifices all creatures they control, then puts all cards they exiled this way onto the battlefield."

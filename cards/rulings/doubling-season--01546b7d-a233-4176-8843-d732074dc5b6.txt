@@ -1,0 +1,9 @@
+name: Doubling Season
+oracle_id: 01546b7d-a233-4176-8843-d732074dc5b6
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Planeswalkers will enter with double the normal number of loyalty counters. However, if you activate an ability whose cost has you put loyalty counters on a planeswalker, the number you put on isn't doubled. This is because those counters are put on as a cost, not as an effect.
+- 2024-11-08 (wotc): Everything that is specified by the effect creating the original token or tokens will also be true about the additional token or tokens created by Doubling Season's replacement effect. For example, if an effect tells you to create a token "tapped and attacking," the additional tokens will also be tapped and attacking.
+- 2024-11-08 (wotc): Doubling Season affects permanents that enter with counters.
+- 2024-11-08 (wotc): Battles will enter with double the normal number of defense counters.
+- 2024-11-08 (wotc): If there are two Doubling Seasons on the battlefield, then the number of tokens or counters is four times the original number. If there are three on the battlefield, then the number of tokens or counters is eight times the original number, and so on.

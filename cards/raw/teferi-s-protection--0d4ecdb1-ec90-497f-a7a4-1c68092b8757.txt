@@ -1,0 +1,12 @@
+name: Teferi's Protection
+oracle_id: 0d4ecdb1-ec90-497f-a7a4-1c68092b8757
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out. (While they're phased out, they're treated as though they don't exist. They phase in before you untap during your untap step.)
+  Exile Teferi's Protection.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out."
+  needs spell effect: "Exile ~."

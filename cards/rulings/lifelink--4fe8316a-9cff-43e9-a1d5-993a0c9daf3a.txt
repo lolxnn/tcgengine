@@ -1,0 +1,5 @@
+name: Lifelink
+oracle_id: 4fe8316a-9cff-43e9-a1d5-993a0c9daf3a
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): The controller of the enchanted creature, not the controller of Lifelink, gains the life (in case they’re different players).

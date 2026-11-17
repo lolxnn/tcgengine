@@ -1,0 +1,10 @@
+name: Cloudshift
+oracle_id: 6879f5ce-7a1b-4606-bad1-885779b0d456
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Exile target creature you control, then return that card to the battlefield under your control.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs spell effect: "Exile target creature you control, then return that card to the battlefield under your control."

@@ -1,0 +1,6 @@
+name: Angelic Destiny
+oracle_id: 8ba36878-0816-44c7-b543-8ebfc28c2ecd
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If the creature dies before the Angelic Destiny spell resolves, Angelic Destiny will go to its owner's graveyard. It won't return to its owner's hand.
+- 2011-09-22 (wotc): If Angelic Destiny is no longer in a graveyard when its triggered ability resolves, it won't be returned to its owner's hand.

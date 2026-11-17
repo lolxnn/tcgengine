@@ -1,0 +1,5 @@
+name: Overgrowth
+oracle_id: e6ccebf4-f4f0-404f-a634-4d751ef9c8aa
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This is a triggered mana ability.

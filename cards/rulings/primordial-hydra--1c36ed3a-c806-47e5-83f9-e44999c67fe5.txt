@@ -1,0 +1,5 @@
+name: Primordial Hydra
+oracle_id: 1c36ed3a-c806-47e5-83f9-e44999c67fe5
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Consider only the number of +1/+1 counters on Primordial Hydra when determining if it has trample, not its power and toughness. For example, a Primordial Hydra with six +1/+1 counters on it that's been the target of Titanic Growth (giving it +4/+4) would not have trample.

@@ -1,0 +1,10 @@
+name: Circle of Protection: Red
+oracle_id: df2738fe-9cd1-4347-8808-105fcfde1190
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  {1}: The next time a red source of your choice would deal damage to you this turn, prevent that damage.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs activated ability: "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that damage."

@@ -1,0 +1,11 @@
+name: Panharmonicon
+oracle_id: 76678885-3674-443d-b9a2-2a460cf6aac0
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs card type `artifact`
+  needs static or other ability: "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."

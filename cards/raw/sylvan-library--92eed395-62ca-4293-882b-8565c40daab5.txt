@@ -1,0 +1,10 @@
+name: Sylvan Library
+oracle_id: 92eed395-62ca-4293-882b-8565c40daab5
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs triggered ability: "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library."

@@ -1,0 +1,10 @@
+name: Blood Moon
+oracle_id: 94fac5fe-97d5-4c12-a80c-8efff9d853ae
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Nonbasic lands are Mountains.
+
+engine triage (heuristic; `tcg check` is authoritative):
+  needs static or other ability: "Nonbasic lands are Mountains."

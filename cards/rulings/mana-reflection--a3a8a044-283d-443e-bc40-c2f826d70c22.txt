@@ -1,0 +1,8 @@
+name: Mana Reflection
+oracle_id: a3a8a044-283d-443e-bc40-c2f826d70c22
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): You're “tapping a permanent for mana” only if you're activating a mana ability of that permanent that includes the {T} symbol in its cost. A mana ability produces mana as part of its effect.
+- 2020-08-07 (wotc): If an ability triggers “whenever you tap” something for mana and produces mana, that triggered mana ability won't be affected by Mana Reflection.
+- 2020-08-07 (wotc): Mana Reflection doesn't produce any mana itself. Rather, it causes permanents you tap for mana to produce more mana. If the mana ability of that permanent puts any restrictions or riders on the mana it produces, that will apply to all the mana it produces this way.
+- 2020-08-07 (wotc): The effects of multiple Mana Reflections are cumulative. For example, if you have two Mana Reflections on the battlefield, you'll get four times the original amount and type of mana. If you have three, you'll get eight times the mana, and so on.

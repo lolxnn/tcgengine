@@ -1,0 +1,7 @@
+name: Thought Reflection
+oracle_id: 692a6833-3014-42f6-b1ad-333bb3292c65
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a spell or ability causes you to draw multiple cards, Thought Reflection's effect doubles each card draw. For example, if you cast Harmonize (“Draw three cards”), you'll draw six cards.
+- 2020-08-07 (wotc): The effects of multiple Thought Reflections are cumulative. For example, if you have two Thought Reflections on the battlefield, you'll draw four times the original number of cards. If you have three, you'll draw eight times the number of cards, and so on.
+- 2020-08-07 (wotc): If two or more replacement effects would apply to a card-drawing event, the player who's drawing the card chooses what order to apply them.

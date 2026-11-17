@@ -1,0 +1,5 @@
+name: Words of Wind
+oracle_id: 523d3e3d-8fdf-44f8-868d-7b00995e4577
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If multiple Words have been used prior to drawing a card, then you can choose which one to apply (and use up) each time you draw a card.
