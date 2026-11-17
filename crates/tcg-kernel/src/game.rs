@@ -53,7 +53,7 @@ pub struct Game {
     pub(crate) db: Arc<CardDb>,
     setup: Setup,
     pub(crate) state: State,
-    frames: Vec<Frame>,
+    pub(crate) frames: Vec<Frame>,
     pending: Option<Pending>,
     next_decision: u32,
     commands: Vec<Command>,
@@ -261,11 +261,13 @@ impl Game {
         self.state.player(p).pool
     }
     /// While a cost is being paid: the mana still owed (generic, W U B R G).
+    /// The mana still owed by the cost being paid (601.2g–h), also while a mana ability
+    /// activated during the payment asks a question.
     pub fn paying(&self) -> Option<(u32, [u32; 5])> {
-        match self.frames.last() {
-            Some(Frame::Pay(f)) => Some(f.owed()),
+        self.frames.iter().rev().find_map(|f| match f {
+            Frame::Pay(f) => Some(f.owed()),
             _ => None,
-        }
+        })
     }
     pub fn battlefield(&self) -> &[ObjectId] {
         self.state.battlefield()

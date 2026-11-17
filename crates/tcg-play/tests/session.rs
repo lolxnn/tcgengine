@@ -36,3 +36,45 @@ fn a_game_plays_and_replays() {
     assert_eq!(s2.state("all").unwrap(), s.state("all").unwrap(), "same game");
     let _ = last;
 }
+
+/// Auto-pay pays the colors a spell needs: with a player who casts whatever they can, auto-pay
+/// never stops in the middle of a payment while a mana ability could still be activated.
+#[test]
+fn auto_pay_pays_colors() {
+    let mut s = Session::new(pool());
+    for seed in 1..4u64 {
+        let (d0, d1) = (deck(&mut s, seed * 10), deck(&mut s, seed * 10 + 1));
+        s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));
+        let mut casts = 0;
+        for _ in 0..400 {
+            let st = s.command("state");
+            if st.contains("\"pending\":null") {
+                break;
+            }
+            // The first option that plays, casts or attacks; else the first pass or done.
+            let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
+            let index = |pred: &dyn Fn(&str) -> bool| {
+                opts.iter().find(|o| pred(o)).map(|o| o.split(',').next().unwrap().to_string())
+            };
+            let pick = index(&|o| o.contains("\"cat\":\"play\"") || o.contains("\"cat\":\"cast\""))
+                .or_else(|| index(&|o| o.contains("\"cat\":\"attack\"") || o.contains("\"cat\":\"pick\"")))
+                .or_else(|| index(&|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
+                .unwrap_or_else(|| "0".into());
+            if opts.iter().any(|o| o.starts_with(&format!("{pick},")) && o.contains("\"cat\":\"cast\"")) {
+                casts += 1;
+            }
+            let r = s.command(&format!("respond {pick} -"));
+            assert!(!r.contains("\"error\""), "{r}");
+            let r = s.command("auto 1 1");
+            // Auto-pay may stop in a payment only when no mana ability is left to activate.
+            if r.contains("\"paying\":true") {
+                assert!(!r.contains("\"cat\":\"mana\""), "auto-pay stopped with mana available (seed {seed}): {r}");
+                assert!(
+                    r.contains("\"type\":\"mana\"") || r.contains("\"type\":\"pay\""),
+                    "auto-pay stopped at a question (seed {seed}): {r}"
+                );
+            }
+        }
+        assert!(casts > 0, "seed {seed}: nothing was cast");
+    }
+}

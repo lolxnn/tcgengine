@@ -197,6 +197,13 @@ impl Session {
             "pass-step" => self.pass_until(false).and_then(|_| self.state("")),
             "pass-turn" => self.pass_until(true).and_then(|_| self.state("")),
             "auto-pay" => self.auto_pay().and_then(|_| self.state("")),
+            // `auto PAY PASS` (1/0 each): pay pending costs, and pass priority while the player can
+            // do nothing but pass or activate mana abilities.
+            "auto" => {
+                let mut f = rest.split_whitespace().map(|x| x == "1");
+                let (pay, pass) = (f.next().unwrap_or(true), f.next().unwrap_or(true));
+                self.auto(pay, pass).and_then(|_| self.state(""))
+            }
             "agent" => {
                 let n: u32 = rest.trim().parse().unwrap_or(1);
                 self.agent_moves(n).and_then(|_| self.state(""))
@@ -278,6 +285,53 @@ impl Session {
 
     /// Pass priority (for whoever has it) until the step changes, or with `turn` the turn, or a
     /// decision other than priority comes up, or the stack changes.
+    fn auto(&mut self, pay: bool, pass: bool) -> Result<(), String> {
+        for _ in 0..3000 {
+            let before = self.answers.len();
+            if pay {
+                self.auto_pay()?;
+            }
+            if pass {
+                let g = self.game()?;
+                let Some(p) = g.pending() else { break };
+                if matches!(p.kind, DecisionKind::Priority) {
+                    let mut legal = Vec::new();
+                    g.legal(&mut legal);
+                    if legal.iter().all(|r| matches!(r, Response::Pass | Response::ActivateMana { .. })) {
+                        let i = legal.iter().position(|r| *r == Response::Pass).ok_or("can't pass")?;
+                        self.respond(i as u32)?;
+                    }
+                }
+            }
+            if self.answers.len() == before {
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    /// What an option is about, for the page: a category and the object or player it concerns.
+    fn option_meta(r: &Response) -> (&'static str, String) {
+        let obj = |o: &ObjectId| esc(&oid(*o));
+        match r {
+            Response::Pass => ("pass", "null".into()),
+            Response::Done => ("done", "null".into()),
+            Response::Cancel => ("cancel", "null".into()),
+            Response::PlayLand(o) => ("play", obj(o)),
+            Response::Cast(o) => ("cast", obj(o)),
+            Response::Activate { source, .. } => ("activate", obj(source)),
+            Response::ActivateMana { source, .. } => ("mana", obj(source)),
+            Response::Target(TargetChoice::Object(o)) | Response::Object(o) => ("pick", obj(o)),
+            Response::Target(TargetChoice::Player(p)) | Response::Player(p) => ("pick", esc(&format!("p{}", p.0))),
+            Response::Attack { attacker, .. } | Response::AttackPlaneswalker { attacker, .. } => {
+                ("attack", obj(attacker))
+            }
+            Response::Block { blocker, .. } => ("block", obj(blocker)),
+            Response::Spend(_) | Response::PayPart(_) => ("pay", "null".into()),
+            _ => ("other", "null".into()),
+        }
+    }
+
     fn pass_until(&mut self, turn: bool) -> Result<(), String> {
         let g = self.game()?;
         let (t0, s0, k0) = (g.turn_number(), g.step(), g.stack_len());
@@ -299,28 +353,71 @@ impl Session {
     }
 
     /// Pay the pending cost: activate mana abilities while the pool falls short, then spend.
+    /// Pay the pending cost like a careful player: activate mana abilities for the colors still
+    /// needed (lands before creatures), then generic; choose needed colors; spend colored mana on
+    /// colored requirements first. Stops when it doesn't know what to do.
     fn auto_pay(&mut self) -> Result<(), String> {
         for _ in 0..200 {
             let g = self.game()?;
             let Some(p) = g.pending() else { break };
+            let Some((generic, colored)) = g.paying() else { break };
+            let pool = g.pool(p.decider);
+            // Colors still missing after the pool, and whether anything is missing at all.
+            let need: Vec<bool> = (0..5).map(|c| colored[c] > pool[c]).collect();
+            let missing_colored: u32 = (0..5).map(|c| colored[c].saturating_sub(pool[c])).sum();
+            let spare: u32 = (0..6).map(|c| pool[c].saturating_sub(if c < 5 { colored[c] } else { 0 })).sum();
+            let short = missing_colored > 0 || spare < generic;
             let mut legal = Vec::new();
             g.legal(&mut legal);
-            let pick = match p.kind {
+            let is_creature = |o: &ObjectId| g.chars(*o).is_some_and(|c| c.types.contains(&tcg_ir::CardType::Creature));
+            let pick = match &p.kind {
                 DecisionKind::ManaAbilities => {
-                    let owed = g.paying().map_or(0, |(generic, col)| generic + col.iter().sum::<u32>());
-                    let pool: u32 = g.pool(p.decider).iter().sum();
-                    if pool < owed {
-                        legal.iter().position(|r| matches!(r, Response::ActivateMana { .. }))
+                    // What each mana ability can make, found by trying it on a copy (a snapshot
+                    // is cheap, P3): the pool difference, or the colors it lets the player choose.
+                    let produces = |r: &Response| -> Vec<usize> {
+                        let mut h = g.clone();
+                        if h.respond(p.id, r.clone()).is_err() {
+                            return Vec::new();
+                        }
+                        if let Some(DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. }) =
+                            h.pending().map(|q| &q.kind)
+                        {
+                            return colors.iter().map(|&c| c as usize).collect();
+                        }
+                        let after = h.pool(p.decider);
+                        (0..6).filter(|&c| after[c] > pool[c]).collect()
+                    };
+                    // Candidates: (index, colors, from a creature). Lands first, then sources
+                    // making fewer colors (keep flexible ones for later).
+                    let mut cands: Vec<(usize, Vec<usize>, bool)> = legal
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, r)| match r {
+                            Response::ActivateMana { source, .. } => Some((i, produces(r), is_creature(source))),
+                            _ => None,
+                        })
+                        .filter(|c| !c.1.is_empty())
+                        .collect();
+                    cands.sort_by_key(|c| (c.2, c.1.len()));
+                    let choice = if missing_colored > 0 {
+                        cands.iter().find(|c| c.1.iter().any(|&x| x < 5 && need[x])).map(|c| c.0)
+                    } else if short {
+                        cands.first().map(|c| c.0)
                     } else {
                         None
-                    }
-                    .or_else(|| legal.iter().position(|r| *r == Response::Done))
+                    };
+                    choice.or_else(|| (!short).then(|| legal.iter().position(|r| *r == Response::Done)).flatten())
                 }
-                DecisionKind::Pay { .. } => legal
+                DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
+                    let i = colors.iter().position(|&c| (c as usize) < 5 && need[c as usize]).unwrap_or(0);
+                    legal.iter().position(|r| *r == Response::Number(i as u32))
+                }
+                DecisionKind::Pay { colored: owed, .. } => legal
                     .iter()
-                    .position(|r| matches!(r, Response::Spend(_)))
+                    .position(|r| matches!(r, Response::Spend(c) if (*c as usize) < 5 && owed[*c as usize] > 0))
+                    .or_else(|| legal.iter().position(|r| matches!(r, Response::Spend(_))))
                     .or_else(|| legal.iter().position(|r| matches!(r, Response::PayPart(_)))),
-                _ => break,
+                _ => None,
             };
             match pick {
                 Some(i) => self.respond(i as u32)?,
@@ -465,6 +562,10 @@ impl Session {
                     sources.get(*n as usize).map_or("?".into(), |s| self.name(*s))
                 }
                 DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => format!("Mode {n}"),
+                DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(_) | Reason::Divide(_), .. } => {
+                    format!("{n} damage")
+                }
+                DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. } => format!("X = {n}"),
                 _ => n.to_string(),
             },
         }
@@ -553,6 +654,27 @@ impl Session {
             }
             Event::LoseGame { player, reason } => format!("Player {} loses ({reason:?})", player.0 + 1),
             Event::GameOver { outcome } => format!("Game over: {outcome:?}"),
+            Event::ChooserDetermined { player } => format!("Player {} chooses who plays first", player.0 + 1),
+            Event::StartingPlayer { player } => format!("Player {} plays first", player.0 + 1),
+            Event::Shuffle { player } => format!("Player {} shuffles", player.0 + 1),
+            Event::Mulligan { player, count } => format!("Player {} mulligans ({count})", player.0 + 1),
+            Event::AddMana { player, color, amount } => {
+                format!(
+                    "Player {} adds {}",
+                    player.0 + 1,
+                    format!("{{{}}}", COLORS[*color as usize]).repeat(*amount as usize)
+                )
+            }
+            Event::AbilityOnStack { source, .. } => format!("{}: ability goes on the stack", n(source)),
+            Event::BecameTarget { object, target, .. } => format!("{} targets {}", n(object), self.target(target)),
+            // Bookkeeping the log doesn't need.
+            Event::RolledBack => "(cancelled: rolled back)".into(),
+            Event::Reveal { objects, .. } => {
+                format!("Revealed: {}", objects.iter().map(|o| self.name(*o)).collect::<Vec<_>>().join(", "))
+            }
+            Event::CombatEnded => "Combat ends".into(),
+            Event::DamageRemoved { .. } => "Damage wears off".into(),
+            Event::SpendMana { .. } | Event::PoolEmptied { .. } | Event::Bound { .. } => String::new(),
             other => {
                 let s = format!("{other:?}");
                 s.split_once(' ').map_or(s.clone(), |(h, _)| h.to_string())
@@ -576,7 +698,7 @@ impl Session {
             .unwrap_or_default();
         let counters: Vec<String> = o.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect();
         format!(
-            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{}}}",
+            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"blocking\":[{}]}}",
             esc(&oid(o.id)),
             name.map_or("null".into(), |n| esc(&n)),
             esc(&img),
@@ -591,6 +713,8 @@ impl Session {
             o.attached.map_or("null".into(), |a| esc(&oid(a))),
             o.token,
             o.ability,
+            o.attacking,
+            o.blocking.iter().map(|b| esc(&oid(*b))).collect::<Vec<_>>().join(","),
         )
     }
 
@@ -645,22 +769,44 @@ impl Session {
                 let opts: Vec<String> = legal
                     .iter()
                     .enumerate()
-                    .map(|(i, r)| format!("{{\"i\":{i},\"label\":{}}}", esc(&self.label(g, &p.kind, r))))
+                    .map(|(i, r)| {
+                        let (cat, obj) = Self::option_meta(r);
+                        format!(
+                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj}}}",
+                            esc(&self.label(g, &p.kind, r))
+                        )
+                    })
                     .collect();
                 let _ = write!(
                     o,
-                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"options\":[{}]}},",
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"options\":[{}]}},",
                     p.decider.0,
                     p.for_player.0,
                     esc(&self.kind_text(&p.kind)),
+                    match p.kind {
+                        DecisionKind::Priority => "priority",
+                        DecisionKind::Declare(DeclareKind::Attackers) => "attackers",
+                        DecisionKind::Declare(DeclareKind::Blockers) => "blockers",
+                        DecisionKind::ManaAbilities => "mana",
+                        DecisionKind::Pay { .. } => "pay",
+                        DecisionKind::ChooseTarget { .. } => "target",
+                        _ => "choose",
+                    },
                     opts.join(",")
                 );
             }
         }
         let events = g.events(audience);
         let start = events.len().saturating_sub(300);
-        let log: Vec<String> = events[start..].iter().map(|e| esc(&self.event_text(e))).collect();
-        let _ = write!(o, "\"log\":[{}],\"answers\":{}}}", log.join(","), self.answers.len());
+        let log: Vec<String> =
+            events[start..].iter().map(|e| self.event_text(e)).filter(|t| !t.is_empty()).map(|t| esc(&t)).collect();
+        let _ = write!(
+            o,
+            "\"log\":[{}],\"answers\":{},\"paying\":{}}}",
+            log.join(","),
+            self.answers.len(),
+            g.paying().is_some()
+        );
         Ok(o)
     }
 }

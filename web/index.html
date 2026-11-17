@@ -6,91 +6,171 @@
 <title>tcg-engine simulator</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { --bg:#14261c; --panel:#1d3528; --line:#2f4f3d; --text:#e8efe9; --muted:#9fb3a6; --accent:#e8b84a; --p1:#5aa7e0; --p2:#e0705a; }
+  :root { --bg:#10201a; --panel:#1a2e25; --panel2:#213a2e; --line:#2f4f3d; --text:#e8efe9; --muted:#93a99b;
+          --accent:#f0c050; --p0:#58a6e8; --p1:#e8735a; --act:#5ee07a; --pick:#f0c050; --atk:#ff5a4a; --blk:#5aa0ff; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.35 system-ui, sans-serif; }
-  header { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:6px 10px; background:var(--panel); border-bottom:1px solid var(--line); }
-  header .title { font-weight:600; margin-right:8px; }
-  button { background:#2c4a39; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:4px 9px; cursor:pointer; font:inherit; }
-  button:hover { background:#38604a; }
-  button.primary { background:#7a5a14; border-color:var(--accent); }
-  select, input, textarea { background:#0f1c15; color:var(--text); border:1px solid var(--line); border-radius:4px; font:inherit; padding:3px 5px; }
-  main { display:grid; grid-template-columns: 1fr 360px; height: calc(100vh - 44px); }
-  #board { overflow:auto; padding:8px 12px; }
-  #side { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
-  #decision { padding:8px; border-bottom:1px solid var(--line); max-height:55%; overflow:auto; }
-  #decision h3 { margin:0 0 4px; font-size:14px; }
-  #decision .who { color:var(--muted); margin-bottom:6px; }
-  #options { display:flex; flex-direction:column; gap:3px; }
-  #options button { text-align:left; }
-  #log { flex:1; overflow:auto; padding:6px 8px; font:12px/1.4 ui-monospace, monospace; color:var(--muted); }
-  .player { border:1px solid var(--line); border-radius:8px; padding:6px 8px; margin:6px 0; background:rgba(0,0,0,.12); }
-  .player.p0 { border-color: var(--p1); } .player.p1 { border-color: var(--p2); }
-  .player.active { box-shadow: 0 0 0 2px var(--accent) inset; }
-  .stats { display:flex; gap:14px; align-items:center; margin-bottom:4px; }
-  .stats .life { font-size:20px; font-weight:700; }
-  .zone { display:flex; flex-wrap:wrap; gap:6px; min-height:40px; align-items:flex-start; margin:3px 0; }
-  .zone-label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
-  .card { position:relative; width:92px; height:128px; border-radius:6px; overflow:visible; transition:transform .15s; flex:none; }
-  .card img { width:92px; height:128px; border-radius:6px; display:block; }
-  .card.tapped { transform: rotate(90deg); margin: 0 18px; }
-  .card.back { background: repeating-linear-gradient(45deg,#3a2a1a,#3a2a1a 6px,#4a3622 6px,#4a3622 12px); border:2px solid #6b4e2c; }
-  .card .noimg { width:92px; height:128px; border-radius:6px; background:#2a3a30; border:1px solid var(--line); padding:5px; font-size:11px; }
-  .badge { position:absolute; background:rgba(0,0,0,.82); color:#fff; border-radius:4px; padding:0 4px; font-size:11px; font-weight:600; }
-  .pt { right:3px; bottom:3px; } .dmg { left:3px; bottom:3px; background:#a3241b; } .ctr { left:3px; top:3px; background:#285c8a; }
-  .tok { right:3px; top:3px; background:#555; } .att { left:3px; top:22px; background:#6b4ea0; }
-  #zoom { position:fixed; pointer-events:none; z-index:10; display:none; width:300px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:6px; }
-  #zoom img { width:100%; border-radius:8px; }
-  #zoom pre { white-space:pre-wrap; margin:6px 2px 2px; font:12px/1.35 system-ui, sans-serif; }
-  #stack { border:1px dashed var(--accent); border-radius:8px; padding:6px 8px; margin:8px 0; }
-  #newgame { position:fixed; inset:50px 10% auto 10%; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; z-index:20; display:none; }
-  #newgame textarea { width:100%; height:220px; }
-  #newgame .cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .mini { color:var(--muted); font-size:11px; }
-  .collapsed .zone { display:none; }
-  .gy { cursor:pointer; }
-  #error { color:#ff8a7a; padding:4px 10px; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.35 system-ui, sans-serif; overflow:hidden; }
+  button { background:#2a4637; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; }
+  button:hover { background:#355a46; }
+  select, input, textarea { background:#0c1813; color:var(--text); border:1px solid var(--line); border-radius:5px; font:inherit; padding:4px 6px; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; height:42px; padding:0 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header .title { font-weight:700; letter-spacing:.02em; }
+  header .grow { flex:1; }
+  header label { color:var(--muted); display:flex; gap:4px; align-items:center; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 330px; height:calc(100vh - 42px); }
+  #board { display:flex; flex-direction:column; min-height:0; overflow:auto; padding:6px 10px; gap:6px; }
+  #side { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; background:var(--panel); }
+
+  /* players */
+  .player { border:1px solid var(--line); border-radius:10px; padding:6px 8px; background:rgba(0,0,0,.14); display:flex; flex-direction:column; gap:4px; }
+  .player.p0 { border-left:4px solid var(--p0); } .player.p1 { border-left:4px solid var(--p1); }
+  .player.deciding { box-shadow:0 0 0 2px var(--accent); }
+  .phead { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .pname { font-weight:700; font-size:15px; }
+  .p0 .pname { color:var(--p0); } .p1 .pname { color:var(--p1); }
+  .life { font-size:22px; font-weight:800; padding:0 8px; border-radius:6px; }
+  .life.pick { outline:3px solid var(--pick); cursor:pointer; background:rgba(240,192,80,.15); }
+  .chip { color:var(--muted); background:#0c1813; border:1px solid var(--line); border-radius:12px; padding:1px 8px; cursor:default; }
+  .chip.click { cursor:pointer; } .chip.click:hover { color:var(--text); }
+  .mana { color:var(--accent); font-weight:700; }
+  .tag { color:var(--accent); font-weight:600; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; min-height:20px; }
+  .row-label { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+  .hand { padding-top:4px; border-top:1px dashed var(--line); }
+  .field { display:flex; gap:16px; align-items:flex-start; min-height:140px; }
+  .field .perms { flex:1; }
+  .field .lands { justify-content:flex-end; max-width:48%; padding-left:12px; border-left:1px dashed var(--line); }
+
+  /* cards */
+  .card { position:relative; width:96px; height:134px; border-radius:7px; flex:none; transition:transform .12s, box-shadow .12s; }
+  .card img, .card .noimg { width:96px; height:134px; border-radius:7px; display:block; }
+  .card .noimg { background:#26392f; border:1px solid var(--line); padding:6px; font-size:11px; overflow:hidden; }
+  .card.tapped { transform:rotate(90deg); margin:0 19px; }
+  .card.back { background:repeating-linear-gradient(45deg,#3a2a1a 0 6px,#4a3622 6px 12px); border:2px solid #6b4e2c; }
+  .card.act { box-shadow:0 0 0 3px var(--act), 0 0 14px var(--act); cursor:pointer; }
+  .card.pick { box-shadow:0 0 0 3px var(--pick), 0 0 14px var(--pick); cursor:pointer; }
+  .card.mana-only { box-shadow:0 0 0 2px #7aa88a; cursor:pointer; }
+  .card.attacking { box-shadow:0 0 0 3px var(--atk); transform:translateY(-10px); }
+  .card.attacking.tapped { transform:rotate(90deg) translateX(-10px); }
+  .card.blocking { box-shadow:0 0 0 3px var(--blk); }
+  .card.act:hover, .card.pick:hover { filter:brightness(1.15); }
+  .badge { position:absolute; background:rgba(0,0,0,.85); color:#fff; border-radius:4px; padding:0 4px; font-size:11px; font-weight:700; pointer-events:none; }
+  .pt { right:3px; bottom:3px; font-size:13px; } .dmg { left:3px; bottom:3px; background:#a3241b; }
+  .ctr { left:3px; top:3px; background:#285c8a; } .tok { right:3px; top:3px; background:#555; }
+  .cbt { left:3px; top:22px; background:var(--atk); } .cbt.b { background:var(--blk); }
+  .group { display:flex; align-items:flex-start; }
+  .group .card.attachment { margin-left:-70px; margin-top:18px; z-index:0; }
+  .group .card.host { z-index:1; }
+
+  /* middle strip: phases + stack */
+  #middle { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:2px 2px; }
+  .phases { display:flex; gap:2px; flex-wrap:wrap; }
+  .phase { font-size:11px; padding:2px 6px; border-radius:4px; color:var(--muted); background:#0c1813; }
+  .phase.on { color:#10201a; background:var(--accent); font-weight:700; }
+  .turninfo { font-weight:700; }
+  #stack { display:flex; gap:6px; align-items:center; padding:4px 8px; border:1px dashed var(--accent); border-radius:8px; min-height:34px; }
+  #stack.empty { border-color:var(--line); color:var(--muted); }
+
+  /* side: decision + log */
+  #decision { padding:10px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:8px; max-height:62%; overflow:auto; }
+  .banner { border-radius:8px; padding:8px 10px; font-weight:700; font-size:14px; }
+  .banner.p0 { background:rgba(88,166,232,.18); border:1px solid var(--p0); }
+  .banner.p1 { background:rgba(232,115,90,.18); border:1px solid var(--p1); }
+  .banner small { display:block; font-weight:400; color:var(--muted); margin-top:2px; font-size:12px; }
+  .hint { color:var(--muted); font-size:12px; }
+  #primary { font-size:15px; font-weight:700; padding:10px; background:#7a5a14; border-color:var(--accent); }
+  #primary:hover { background:#93701e; }
+  .choices { display:flex; flex-direction:column; gap:4px; }
+  .choices button { text-align:left; }
+  details summary { cursor:pointer; color:var(--muted); }
+  details .choices { margin-top:6px; }
+  #log { flex:1; overflow:auto; padding:6px 10px; font-size:12px; line-height:1.45; }
+  #log .turn { margin-top:8px; font-weight:700; color:var(--accent); }
+  #log .step { color:#5f7a6a; font-size:11px; }
+  #log .ev { color:#c9d6cd; }
+
+  /* overlays */
+  #zoom { position:fixed; pointer-events:none; z-index:30; display:none; width:290px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+  #zoom img { width:100%; border-radius:9px; display:block; }
+  #zoom pre { white-space:pre-wrap; margin:6px 2px 2px; font:12px/1.4 system-ui, sans-serif; }
+  #menu { position:fixed; z-index:40; display:none; flex-direction:column; gap:3px; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px; box-shadow:0 8px 30px rgba(0,0,0,.6); max-width:380px; }
+  #menu button { text-align:left; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:50; display:none; align-items:flex-start; justify-content:center; padding-top:40px; }
+  .modal .box { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; width:min(1000px, 94vw); }
+  .modal h2 { margin:0 0 10px; font-size:18px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .cols textarea { width:100%; height:300px; }
+  .deckhead { display:flex; gap:6px; align-items:center; margin-bottom:4px; flex-wrap:wrap; }
+  .deckhead b { margin-right:auto; }
+  .deckcount { color:var(--muted); font-size:12px; }
+  .foot { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  #error { position:fixed; left:50%; top:50px; transform:translateX(-50%); background:#5c1d17; border:1px solid #c0493d; color:#ffd9d4; padding:8px 14px; border-radius:8px; z-index:60; display:none; max-width:80vw; }
+  .over { font-size:20px; font-weight:800; }
 </style>
 </head>
 <body>
 <header>
-  <span class="title">tcg-engine</span>
-  <button class="primary" onclick="openNew()">New game</button>
-  <label>View <select id="view" onchange="refresh()">
-    <option value="">deciding player</option><option value="p1">Player 1</option><option value="p2">Player 2</option><option value="all">everything</option>
+  <span class="title">tcg-engine simulator</span>
+  <button onclick="openNew()">New game</button>
+  <button onclick="downloadReplay()" title="Save this game as a replay file (send it with bug reports)">Save replay</button>
+  <button onclick="document.getElementById('rf').click()">Load replay</button>
+  <input type="file" id="rf" style="display:none" onchange="loadReplay(this)">
+  <span class="grow"></span>
+  <label title="Pay mana costs automatically from your lands"><input type="checkbox" id="autopay" checked> Auto-pay</label>
+  <label title="Pass priority automatically when the player can do nothing but pass"><input type="checkbox" id="autopass" checked> Auto-pass</label>
+  <label>Show <select id="view" onchange="refresh()">
+    <option value="">deciding player's view</option><option value="all">everything</option>
+    <option value="p1">Player 1's view</option><option value="p2">Player 2's view</option>
   </select></label>
-  <button onclick="cmd('pass-step')" title="Pass priority until the step changes, the stack changes or another decision comes up">Pass step</button>
-  <button onclick="cmd('pass-turn')">Pass turn</button>
-  <button onclick="cmd('auto-pay')" title="Activate mana abilities and spend mana for the pending cost">Auto-pay</button>
-  <button onclick="cmd('agent 1')">Random move</button>
-  <button onclick="cmd('agent 50')">Random ×50</button>
-  <button onclick="downloadReplay()">Download replay</button>
-  <label><button onclick="document.getElementById('rf').click()">Load replay</button><input type="file" id="rf" style="display:none" onchange="loadReplay(this)"></label>
-  <span id="status" class="mini"></span>
+  <button onclick="cmd('agent 1')" title="The random agent answers the current decision">Random move</button>
 </header>
-<div id="error"></div>
 <main>
-  <section id="board"><p class="mini">Loading the engine…</p></section>
+  <section id="board"><p class="hint">Loading the engine…</p></section>
   <aside id="side">
     <div id="decision"></div>
     <div id="log"></div>
   </aside>
 </main>
 <div id="zoom"></div>
-<div id="newgame">
+<div id="menu"></div>
+<div id="error"></div>
+<div class="modal" id="newgame"><div class="box">
+  <h2>New game</h2>
   <div class="cols">
-    <div><b>Player 1 deck</b> <button onclick="randomDeck(0)">Random</button><textarea id="deck0" placeholder="4 Shock&#10;20 Mountain&#10;…"></textarea></div>
-    <div><b>Player 2 deck</b> <button onclick="randomDeck(1)">Random</button><textarea id="deck1"></textarea></div>
+    <div><div class="deckhead"><b style="color:var(--p0)">Player 1</b>
+      <select onchange="preset(0, this)"><option value="">Preset…</option></select>
+      <button onclick="randomDeck(0)">Random</button></div>
+      <textarea id="deck0" oninput="countDeck(0)" placeholder="4 Shock&#10;20 Mountain&#10;…"></textarea>
+      <div class="deckcount" id="count0"></div></div>
+    <div><div class="deckhead"><b style="color:var(--p1)">Player 2</b>
+      <select onchange="preset(1, this)"><option value="">Preset…</option></select>
+      <button onclick="randomDeck(1)">Random</button></div>
+      <textarea id="deck1" oninput="countDeck(1)"></textarea>
+      <div class="deckcount" id="count1"></div></div>
   </div>
-  <p>Seed <input id="seed" type="number" value="1" style="width:110px">
-    <button class="primary" onclick="startGame()">Start</button> <button onclick="closeNew()">Cancel</button>
-    <span class="mini">Lines like <code>4 Shock</code>. Only playable cards (the capability gate) are accepted.</span></p>
-  <p class="mini" id="poolinfo"></p>
-</div>
+  <div class="foot">
+    <button id="startbtn" style="background:#7a5a14;border-color:var(--accent);font-weight:700" onclick="startGame()">Start game</button>
+    <button onclick="closeNew()">Cancel</button>
+    <label class="hint">Seed <input id="seed" type="number" style="width:110px"></label>
+    <span class="hint" id="poolinfo"></span>
+  </div>
+</div></div>
 <script>
-// The engine runs in the page (crates/tcg-play compiled to wasm); this file only draws and asks.
-let wasm, mem, poolCards = [];
+// The engine runs in this page (crates/tcg-play compiled to wasm). This script only draws the
+// state and sends the chosen option back; every rule is the engine's.
+let wasm, state = null, poolCards = [];
 const enc = new TextEncoder(), dec = new TextDecoder();
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Reload without losing the game (development convenience): the replay survives in sessionStorage.
+addEventListener('beforeunload', () => { try { if (state) sessionStorage.setItem('tcg-replay', call('replay').replay); } catch {} });
+const PRESETS = {
+  'Red-Green beatdown': `12 Mountain\n12 Forest\n4 Llanowar Elves\n2 Goblin Fireslinger\n3 Runeclaw Bear\n2 Goblin Piker\n3 Brindle Boar\n2 Garruk's Companion\n2 Gorehorn Minotaurs\n2 Stampeding Rhino\n2 Bonebreaker Giant\n4 Shock\n3 Incinerate\n2 Fireball\n2 Chandra's Outrage\n1 Overrun\n1 Act of Treason\n1 Lava Axe`,
+  'White-Blue fliers': `12 Plains\n12 Island\n4 Elite Vanguard\n2 Benalish Veteran\n3 Stormfront Pegasus\n2 Griffin Rider\n3 Assault Griffin\n2 Peregrine Griffin\n2 Skywinder Drake\n2 Coral Merfolk\n2 Merfolk Looter\n2 Serra Angel\n1 Azure Mage\n1 Arbalest Elite\n3 Pacifism\n2 Unsummon\n2 Mana Leak\n1 Cancel\n1 Mighty Leap\n1 Divine Favor`,
+  'Black vampires': `24 Swamp\n4 Child of Night\n4 Vampire Outcasts\n4 Bloodrage Vampire\n3 Duskhunter Bat\n3 Warpath Ghoul\n3 Gravedigger\n2 Sengir Vampire\n4 Doom Blade\n3 Distress\n2 Consume Spirit\n4 Sorin's Thirst`,
+};
 
 function call(text) {
   const bytes = enc.encode(text);
@@ -103,109 +183,238 @@ function call(text) {
 }
 
 async function boot() {
-  const [w, bundle] = await Promise.all([fetch('tcg_play.wasm', { cache: 'no-store' }).then(r => r.arrayBuffer()), fetch('pool.bundle', { cache: 'no-store' }).then(r => r.text())]);
-  const { instance } = await WebAssembly.instantiate(w, {});
-  wasm = instance.exports;
+  const [w, bundle] = await Promise.all([
+    fetch('tcg_play.wasm', { cache: 'no-store' }).then(r => r.arrayBuffer()),
+    fetch('pool.bundle', { cache: 'no-store' }).then(r => r.text())]);
+  wasm = (await WebAssembly.instantiate(w, {})).instance.exports;
   const r = call('init\n' + bundle);
   if (r.error) return showError(r.error);
   poolCards = call('pool').cards;
-  document.getElementById('poolinfo').textContent = `${poolCards.length} playable cards.`;
-  document.getElementById('board').innerHTML = '<p class="mini">Start a new game.</p>';
-  openNew();
+  $('poolinfo').textContent = `${poolCards.length} playable cards. Deck lines look like "4 Shock".`;
+  for (const sel of document.querySelectorAll('.deckhead select'))
+    for (const name of Object.keys(PRESETS)) sel.insertAdjacentHTML('beforeend', `<option>${esc(name)}</option>`);
+  $('board').innerHTML = '<p class="hint">Start a new game.</p>';
+  $('deck0').value = PRESETS['Red-Green beatdown']; $('deck1').value = PRESETS['White-Blue fliers'];
+  countDeck(0); countDeck(1);
+  let saved = null;
+  try { saved = sessionStorage.getItem('tcg-replay'); } catch {}
+  const r2 = saved && call('load-replay ' + saved);
+  if (r2 && !r2.error) { state = r2; render(); } else openNew();
 }
 
-let state = null;
-function showError(e) { document.getElementById('error').textContent = e || ''; }
-function view() { return document.getElementById('view').value; }
+let errTimer;
+function showError(e) {
+  const el = $('error');
+  el.textContent = e; el.style.display = e ? 'block' : 'none';
+  clearTimeout(errTimer); if (e) errTimer = setTimeout(() => el.style.display = 'none', 6000);
+}
+const view = () => $('view').value;
+const autos = () => `auto ${$('autopay').checked ? 1 : 0} ${$('autopass').checked ? 1 : 0}`;
 
-function apply(r) {
-  if (r.error) { showError(r.error); return; }
+// Every answer goes through here: answer, let the automations run, then draw.
+function run(command) {
+  if (!wasm) return;
+  let r = call(command);
+  if (r.error) return showError(r.error);
   showError('');
-  state = r;
-  render();
+  if (!/^(state|replay)/.test(command)) {
+    const a = call(autos());
+    if (!a.error) r = a;
+  }
+  if (view()) r = call('state ' + view());
+  state = r; hideMenu(); render();
 }
-function cmd(c) { if (wasm) apply(call(c + (c.startsWith('respond') ? ' ' + (view() || '-') : ''))); if (view()) refresh(); }
-function refresh() { if (state) apply(call('state ' + view())); }
-function respond(i) { apply(call('respond ' + i + ' ' + (view() || '-'))); }
+const respond = i => run('respond ' + i);
+const cmd = c => run(c);
+function refresh() { if (state) { state = call('state ' + view()); render(); } }
 
-function openNew() { document.getElementById('newgame').style.display = 'block'; }
-function closeNew() { document.getElementById('newgame').style.display = 'none'; }
-function randomDeck(p) {
-  const r = call('random-deck ' + Math.floor(Math.random() * 1e9));
-  document.getElementById('deck' + p).value = r.deck;
+// ---- new game ----
+function openNew() { $('seed').value = Math.floor(Math.random() * 1e6); $('newgame').style.display = 'flex'; }
+function closeNew() { $('newgame').style.display = 'none'; }
+function preset(p, sel) { if (sel.value) { $('deck' + p).value = PRESETS[sel.value]; countDeck(p); } sel.value = ''; }
+function randomDeck(p) { $('deck' + p).value = call('random-deck ' + Math.floor(Math.random() * 1e9)).deck; countDeck(p); }
+function countDeck(p) {
+  const n = $('deck' + p).value.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'))
+    .reduce((s, l) => s + (/^\d+\s/.test(l) ? parseInt(l) : 1), 0);
+  $('count' + p).textContent = `${n} cards`;
 }
 function startGame() {
-  const d0 = document.getElementById('deck0').value, d1 = document.getElementById('deck1').value;
-  const seed = document.getElementById('seed').value || '1';
-  const r = call(`new ${seed}\n${d0}\n---\n${d1}`);
+  const r = call(`new ${$('seed').value || 1}\n${$('deck0').value}\n---\n${$('deck1').value}`);
   if (r.error) return showError(r.error);
-  closeNew(); apply(r);
+  closeNew(); showError(''); state = r; render();
 }
 function downloadReplay() {
-  const r = call('replay');
+  if (!state) return;
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([r.replay], { type: 'text/plain' }));
-  a.download = 'game.tcgreplay'; a.click();
+  a.href = URL.createObjectURL(new Blob([call('replay').replay], { type: 'text/plain' }));
+  a.download = `game-turn${state.turn}.tcgreplay`; a.click();
 }
 async function loadReplay(input) {
-  const text = await input.files[0].text();
-  apply(call('load-replay ' + text));
-  input.value = '';
+  const text = await input.files[0].text(); input.value = '';
+  const r = call('load-replay ' + text);
+  if (r.error) return showError(r.error);
+  closeNew(); state = r; render();
 }
 
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function cardHtml(o) {
-  if (!o.name) return `<div class="card back" title="hidden card"></div>`;
-  const pt = o.power !== null ? `<span class="badge pt">${o.power}/${o.toughness}</span>` : '';
-  const dmg = o.damage ? `<span class="badge dmg">${o.damage} dmg</span>` : '';
-  const ctr = o.counters.length ? `<span class="badge ctr">${o.counters.map(([k, n]) => `${n}×${esc(k)}`).join(' ')}</span>` : '';
-  const tok = o.token ? `<span class="badge tok">token</span>` : '';
-  const att = o.attached ? `<span class="badge att">attached</span>` : '';
-  const face = o.img && !o.ability ? `<img loading="lazy" src="${esc(o.img)}" alt="${esc(o.name)}">`
-                         : `<div class="noimg"><b>${esc(o.name)}</b><br>${esc(o.types)}</div>`;
-  return `<div class="card${o.tapped ? ' tapped' : ''}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}">${face}${pt}${dmg}${ctr}${tok}${att}</div>`;
+// ---- drawing ----
+const STEPS = [['Untap','Untap'],['Upkeep','Upkeep'],['Draw','Draw'],['PrecombatMain','Main 1'],['BeginningOfCombat','Combat'],
+  ['DeclareAttackers','Attackers'],['DeclareBlockers','Blockers'],['CombatDamage','Damage'],['EndOfCombat','End combat'],
+  ['PostcombatMain','Main 2'],['End','End'],['Cleanup','Cleanup']];
+let byObj = {};   // object id (or "p0"/"p1") -> options about it
+
+function cardClass(o) {
+  const opts = byObj[o.id] || [];
+  let c = 'card';
+  if (o.tapped) c += ' tapped';
+  if (o.attacking) c += ' attacking';
+  if (o.blocking.length) c += ' blocking';
+  if (opts.some(x => x.cat === 'pick')) c += ' pick';
+  else if (opts.some(x => x.cat !== 'mana')) c += ' act';
+  else if (opts.length) c += ' mana-only';
+  return c;
 }
-function zone(label, list, cls = '') {
-  return `<div class="${cls}"><div class="zone-label">${label} (${list.length})</div><div class="zone">${list.map(cardHtml).join('')}</div></div>`;
+function cardHtml(o, extra = '') {
+  if (!o.name) return `<div class="card back ${extra}" title="hidden card"></div>`;
+  const b = [];
+  if (o.power !== null) b.push(`<span class="badge pt">${o.power}/${o.toughness}</span>`);
+  if (o.damage) b.push(`<span class="badge dmg">${o.damage}</span>`);
+  if (o.counters.length) b.push(`<span class="badge ctr">${o.counters.map(([k, n]) => `${n} ${esc(k)}`).join(', ')}</span>`);
+  if (o.token) b.push(`<span class="badge tok">token</span>`);
+  if (o.attacking) b.push(`<span class="badge cbt">attacking</span>`);
+  if (o.blocking.length) b.push(`<span class="badge cbt b">blocking</span>`);
+  const face = o.img && !o.ability ? `<img draggable="false" loading="lazy" src="${esc(o.img)}" alt="${esc(o.name)}">`
+                                   : `<div class="noimg"><b>${esc(o.name)}</b><br><span class="hint">${esc(o.types)}</span><br>${esc(o.text).slice(0, 160)}</div>`;
+  return `<div class="${cardClass(o)} ${extra}" data-id="${o.id}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}" onclick="clickObj(event,'${o.id}')">${face}${b.join('')}</div>`;
 }
-function playerHtml(i) {
-  const p = state.players[i], s = state;
-  const mine = s.battlefield.filter(o => o.controller === i);
-  const lands = mine.filter(o => /Land/.test(o.types) && !/Creature/.test(o.types));
-  const other = mine.filter(o => !lands.includes(o));
-  const pool = p.pool.map((n, c) => n ? `${n}{${'WUBRGC'[c]}}` : '').filter(Boolean).join(' ');
-  return `<div class="player p${i}${s.active === i ? ' active' : ''}">
-    <div class="stats"><b>Player ${i + 1}</b><span class="life">♥ ${p.life}</span><span>Library ${p.library}</span>
-      <span>${pool ? 'Mana ' + pool : ''}</span>${p.lost ? '<b>LOST</b>' : ''}</div>
-    ${zone('Battlefield', other)}${zone('Lands', lands)}${zone('Hand', p.hand)}
-    <div class="collapsed gy" onclick="this.classList.toggle('collapsed')">${zone('Graveyard (click)', p.graveyard)}</div>
-  </div>`;
+// A permanent with its Auras and Equipment tucked behind it (whoever controls them).
+const isAttached = o => o.attached && state.battlefield.some(h => h.id === o.attached);
+function groups(list) {
+  return list.filter(o => !isAttached(o)).map(h => {
+    const atts = state.battlefield.filter(o => o.attached === h.id);
+    return atts.length ? `<div class="group">${cardHtml(h, 'host')}${atts.map(a => cardHtml(a, 'attachment')).join('')}</div>` : cardHtml(h);
+  }).join('');
 }
+function playerHtml(i, bottom) {
+  const s = state, p = s.players[i];
+  const mine = s.battlefield.filter(o => o.controller === i && !isAttached(o));
+  const isLand = o => /\bLand\b/.test(o.types) && !/Creature/.test(o.types);
+  const lands = mine.filter(isLand), perms = mine.filter(o => !isLand(o));
+  const pool = p.pool.map((n, c) => n ? `${n}${'WUBRGC'[c]}` : '').filter(Boolean).join(' ');
+  const lifePick = (byObj['p' + i] || []).length ? ' pick' : '';
+  const deciding = s.pending && s.pending.decider === i ? ' deciding' : '';
+  // A hand this view can't see is just a count.
+  const hidden = p.hand.every(o => !o.name);
+  const hand = hidden ? '' : `<div class="hand"><div class="row-label">Hand (${p.hand.length})</div><div class="row">${p.hand.map(o => cardHtml(o)).join('')}</div></div>`;
+  const field = `<div class="field"><div class="row perms">${groups(perms) || '<span class="hint">No creatures or other permanents</span>'}</div><div class="row lands">${groups(lands)}</div></div>`;
+  const head = `<div class="phead"><span class="pname">Player ${i + 1}</span>
+      <span class="life${lifePick}" onclick="clickObj(event,'p${i}')" title="Life">♥ ${p.life}</span>
+      ${s.active === i ? '<span class="tag">active player</span>' : ''}
+      ${hidden ? `<span class="chip">Hand ${p.hand.length}</span>` : ''}
+      <span class="chip">Library ${p.library}</span>
+      <span class="chip click" onclick="showZone(${i},'graveyard')">Graveyard ${p.graveyard.length}</span>
+      ${pool ? `<span class="chip mana">Mana pool ${pool}</span>` : ''}${p.lost ? '<b style="color:var(--atk)">LOST</b>' : ''}</div>`;
+  return `<div class="player p${i}${deciding}">${bottom ? head + field + hand : head + hand + field}</div>`;
+}
+function middleHtml() {
+  const s = state, cur = s.step;
+  const phases = STEPS.map(([k, n]) => `<span class="phase${k === cur ? ' on' : ''}">${n}</span>`).join('');
+  const stack = s.stack.length ? `<div id="stack"><span class="row-label">Stack →</span>${s.stack.map(o => cardHtml(o)).join('')}<span class="hint">(top is last)</span></div>`
+                               : `<div id="stack" class="empty">Stack empty</div>`;
+  const exile = s.exile.length ? `<span class="chip click" onclick="showZone(-1,'exile')">Exile ${s.exile.length}</span>` : '';
+  return `<div id="middle"><span class="turninfo">Turn ${s.turn}</span><div class="phases">${phases}</div>${exile}</div>${stack}`;
+}
+// Players are clicked on the board only as targets; other player choices are buttons.
+const onBoard = o => o.obj && (!o.obj.startsWith('p') || state.pending.type === 'target');
 function render() {
   const s = state;
-  document.getElementById('status').textContent =
-    `Turn ${s.turn} · Player ${s.active + 1} · ${s.step}${s.outcome ? ' · ' + s.outcome : ''} · ${s.answers} answers`;
-  document.getElementById('board').innerHTML =
-    playerHtml(1) + `<div id="stack">${zone('Stack (top last)', s.stack)}${s.exile.length ? zone('Exile', s.exile) : ''}</div>` + playerHtml(0);
-  const d = document.getElementById('decision');
-  if (!s.pending) d.innerHTML = `<h3>Game over</h3><div>${esc(s.outcome)}</div>`;
-  else d.innerHTML = `<h3>${esc(s.pending.kind)}</h3>
-      <div class="who">Decides: Player ${s.pending.decider + 1}${s.pending.for !== s.pending.decider ? ' (for Player ' + (s.pending.for + 1) + ')' : ''}</div>
-      <div id="options">${s.pending.options.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div>`;
-  const log = document.getElementById('log');
-  log.innerHTML = s.log.map(esc).join('<br>');
+  byObj = {};
+  if (s.pending) for (const o of s.pending.options) if (onBoard(o)) (byObj[o.obj] ||= []).push(o);
+  // The deciding player sits at the bottom.
+  const bottom = s.pending ? s.pending.decider : s.active, top = 1 - bottom;
+  $('board').innerHTML = playerHtml(top, false) + middleHtml() + playerHtml(bottom, true);
+  renderDecision();
+  renderLog();
+}
+const PRIMARY = { priority: 'Pass priority', attackers: 'Confirm attackers', blockers: 'Confirm blockers', mana: 'Done with mana', pay: 'Done', target: 'Done choosing targets', choose: 'Done' };
+const HINT = {
+  priority: 'Click a glowing card to play it, or pass.',
+  attackers: 'Click creatures to attack with them (red outline), then confirm.',
+  blockers: 'Click a creature of yours to block with it, then confirm.',
+  mana: 'Click lands to tap them for mana, then Done. Auto-pay does this for you.',
+  pay: 'Choose how to pay.',
+  target: 'Click a highlighted card or player.',
+  choose: 'Click a highlighted card or choose below.',
+};
+function renderDecision() {
+  const s = state, d = $('decision');
+  if (!s.pending) {
+    d.innerHTML = `<div class="over">Game over</div><div>${esc(s.outcome)}</div><button onclick="openNew()">New game</button>`;
+    return;
+  }
+  const p = s.pending, opts = p.options;
+  const primary = opts.find(o => o.cat === 'pass' || o.cat === 'done');
+  const loose = opts.filter(o => !onBoard(o) && o !== primary);
+  const boardActs = opts.filter(o => onBoard(o) && o.cat !== 'mana');
+  const forWhom = p.for !== p.decider ? ` (for Player ${p.for + 1})` : '';
+  d.innerHTML = `
+    <div class="banner p${p.decider}">Player ${p.decider + 1}${forWhom}: ${esc(p.kind)}<small>${s.paying && $('autopay').checked && (p.type === 'mana' || p.type === 'pay') ? 'Auto-pay can\'t pay this cost with the mana available: Cancel, or tap other sources.' : p.type === 'choose' && !boardActs.length ? 'Choose below.' : HINT[p.type] || ''}</small></div>
+    ${loose.length ? `<div class="choices">${loose.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div>` : ''}
+    ${primary ? `<button id="primary" onclick="respond(${primary.i})" title="Space">${esc(PRIMARY[p.type] || primary.label)} <span class="hint">␣</span></button>` : ''}
+    ${boardActs.length && p.type === 'priority' ? `<div class="hint">${boardActs.length} action(s) available on glowing cards.</div>` : ''}
+    <details><summary>All ${opts.length} options</summary><div class="choices">${opts.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div></details>`;
+}
+function renderLog() {
+  const log = $('log');
+  const stepNames = new Set(STEPS.map(x => x[0]));
+  // Repeated lines ("Player 1 draws" ×7) are shown once with a count.
+  const lines = [];
+  for (const l of state.log) {
+    const last = lines[lines.length - 1];
+    if (last && last.text === l) last.n++; else lines.push({ text: l, n: 1 });
+  }
+  log.innerHTML = lines.map(({ text: l, n }) => l.startsWith('—') ? `<div class="turn">${esc(l.replace(/—/g, '').trim())}</div>`
+    : stepNames.has(l) ? `<div class="step">${esc(STEPS.find(x => x[0] === l)[1])}</div>` : `<div class="ev">${esc(l)}${n > 1 ? ` <span class="hint">×${n}</span>` : ''}</div>`).join('');
   log.scrollTop = log.scrollHeight;
 }
-document.addEventListener('mouseover', e => {
-  const c = e.target.closest('.card'), z = document.getElementById('zoom');
-  if (!c || !c.dataset.name) { z.style.display = 'none'; return; }
-  z.innerHTML = (c.dataset.img ? `<img src="${c.dataset.img}">` : `<b>${c.dataset.name}</b>`) + `<pre>${c.dataset.text}</pre>`;
-  z.style.display = 'block';
-  const r = c.getBoundingClientRect();
-  z.style.left = Math.min(window.innerWidth - 310, r.right + 8) + 'px';
-  z.style.top = Math.max(8, Math.min(window.innerHeight - 480, r.top - 60)) + 'px';
+
+// ---- interaction ----
+function clickObj(ev, id) {
+  ev.stopPropagation();
+  const opts = byObj[id] || [];
+  if (!opts.length) return;
+  if (opts.length === 1) return respond(opts[0].i);
+  // Several things this card can do: a small menu (non-mana actions first).
+  const sorted = [...opts].sort((a, b) => (a.cat === 'mana') - (b.cat === 'mana'));
+  const m = $('menu');
+  m.innerHTML = sorted.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('');
+  m.style.display = 'flex';
+  m.style.left = Math.min(ev.clientX, innerWidth - 390) + 'px';
+  m.style.top = Math.min(ev.clientY, innerHeight - m.offsetHeight - 10) + 'px';
+}
+function hideMenu() { $('menu').style.display = 'none'; }
+function showZone(i, zone) {
+  const list = i < 0 ? state.exile : state.players[i][zone];
+  const m = $('menu');
+  m.innerHTML = `<b>${i < 0 ? 'Exile' : `Player ${i + 1}'s ${zone}`}</b><div class="row" style="max-width:360px">${list.map(o => cardHtml(o)).join('') || '<span class="hint">empty</span>'}</div>`;
+  m.style.display = 'flex'; m.style.left = '30%'; m.style.top = '120px';
+}
+document.addEventListener('click', e => { if (!e.target.closest('#menu')) hideMenu(); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('textarea, input, select')) return;
+  if (e.key === ' ' && $('primary')) { e.preventDefault(); $('primary').click(); }
+  if (e.key === 'Escape') hideMenu();
 });
-boot().catch(e => showError('Failed to start: ' + e + ' (serve this folder over http, e.g. scripts/web.sh)'));
+document.addEventListener('mouseover', e => {
+  const c = e.target.closest('.card'), z = $('zoom');
+  if (!c || !c.dataset.name) { z.style.display = 'none'; return; }
+  z.innerHTML = (c.dataset.img ? `<img src="${c.dataset.img}">` : `<b>${c.dataset.name}</b>`) + (c.dataset.text ? `<pre>${c.dataset.text}</pre>` : '');
+  z.style.display = 'block';
+  // A fixed corner of the board, on the side away from the card.
+  const r = c.getBoundingClientRect(), boardRight = innerWidth - 340;
+  z.style.left = (r.left + r.width / 2 < boardRight / 2 ? boardRight - 300 : 10) + 'px';
+  z.style.top = Math.max(50, innerHeight - z.offsetHeight - 10) + 'px';
+});
+boot().catch(e => showError('Failed to start: ' + e + ' — serve this folder over http (scripts/web.sh)'));
 </script>
 </body>
 </html>

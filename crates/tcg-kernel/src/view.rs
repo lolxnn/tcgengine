@@ -26,6 +26,10 @@ pub struct ObjectView {
     pub token: bool,
     /// An ability on the stack (not a card or a copy of one).
     pub ability: bool,
+    /// 506.4: an attacking creature.
+    pub attacking: bool,
+    /// The attackers this creature blocks (509.1).
+    pub blocking: Vec<ObjectId>,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -54,6 +58,15 @@ pub struct View {
 impl Game {
     pub fn view(&self, a: Audience) -> View {
         let viewer = self.viewer(a);
+        let combat = self.state.combat();
+        // 508.1 / 509.1: a declaration in progress is public too.
+        let (decl_attackers, decl_blocks): (Vec<ObjectId>, Vec<(ObjectId, ObjectId)>) = match self.frames.last() {
+            Some(crate::frames::Frame::Attackers { declared, .. }) => {
+                (declared.iter().map(|d| d.0).collect(), Vec::new())
+            }
+            Some(crate::frames::Frame::Blockers { declared }) => (Vec::new(), declared.clone()),
+            _ => (Vec::new(), Vec::new()),
+        };
         let object = |id: ObjectId| {
             let o = self.state.object(id).expect("listed object");
             let known = viewer.is_none_or(|v| o.known_to.0 & v.0 != 0 || o.zone.is_public());
@@ -71,6 +84,15 @@ impl Game {
                 attached: o.attached,
                 token: o.token,
                 ability: o.instance == crate::state::NO_INSTANCE,
+                attacking: combat.is_some_and(|c| c.attackers.iter().any(|a| a.0 == id))
+                    || decl_attackers.contains(&id),
+                blocking: combat
+                    .map_or(&[][..], |c| &c.blocks[..])
+                    .iter()
+                    .chain(&decl_blocks)
+                    .filter(|b| b.0 == id)
+                    .map(|b| b.1)
+                    .collect(),
             }
         };
         View {
