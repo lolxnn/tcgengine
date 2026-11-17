@@ -75,7 +75,7 @@ impl CardDb {
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
     /// "choose a creature type").
-    pub(crate) fn creature_types(&self) -> Vec<String> {
+    pub fn creature_types(&self) -> Vec<String> {
         let mut v: Vec<String> = self
             .cards
             .iter()

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tcg-engine simulator</title>
+<style>
+  :root { --bg:#14261c; --panel:#1d3528; --line:#2f4f3d; --text:#e8efe9; --muted:#9fb3a6; --accent:#e8b84a; --p1:#5aa7e0; --p2:#e0705a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.35 system-ui, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:6px 10px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header .title { font-weight:600; margin-right:8px; }
+  button { background:#2c4a39; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:4px 9px; cursor:pointer; font:inherit; }
+  button:hover { background:#38604a; }
+  button.primary { background:#7a5a14; border-color:var(--accent); }
+  select, input, textarea { background:#0f1c15; color:var(--text); border:1px solid var(--line); border-radius:4px; font:inherit; padding:3px 5px; }
+  main { display:grid; grid-template-columns: 1fr 360px; height: calc(100vh - 44px); }
+  #board { overflow:auto; padding:8px 12px; }
+  #side { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  #decision { padding:8px; border-bottom:1px solid var(--line); max-height:55%; overflow:auto; }
+  #decision h3 { margin:0 0 4px; font-size:14px; }
+  #decision .who { color:var(--muted); margin-bottom:6px; }
+  #options { display:flex; flex-direction:column; gap:3px; }
+  #options button { text-align:left; }
+  #log { flex:1; overflow:auto; padding:6px 8px; font:12px/1.4 ui-monospace, monospace; color:var(--muted); }
+  .player { border:1px solid var(--line); border-radius:8px; padding:6px 8px; margin:6px 0; background:rgba(0,0,0,.12); }
+  .player.p0 { border-color: var(--p1); } .player.p1 { border-color: var(--p2); }
+  .player.active { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .stats { display:flex; gap:14px; align-items:center; margin-bottom:4px; }
+  .stats .life { font-size:20px; font-weight:700; }
+  .zone { display:flex; flex-wrap:wrap; gap:6px; min-height:40px; align-items:flex-start; margin:3px 0; }
+  .zone-label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .card { position:relative; width:92px; height:128px; border-radius:6px; overflow:visible; transition:transform .15s; flex:none; }
+  .card img { width:92px; height:128px; border-radius:6px; display:block; }
+  .card.tapped { transform: rotate(90deg); margin: 0 18px; }
+  .card.back { background: repeating-linear-gradient(45deg,#3a2a1a,#3a2a1a 6px,#4a3622 6px,#4a3622 12px); border:2px solid #6b4e2c; }
+  .card .noimg { width:92px; height:128px; border-radius:6px; background:#2a3a30; border:1px solid var(--line); padding:5px; font-size:11px; }
+  .badge { position:absolute; background:rgba(0,0,0,.82); color:#fff; border-radius:4px; padding:0 4px; font-size:11px; font-weight:600; }
+  .pt { right:3px; bottom:3px; } .dmg { left:3px; bottom:3px; background:#a3241b; } .ctr { left:3px; top:3px; background:#285c8a; }
+  .tok { right:3px; top:3px; background:#555; } .att { left:3px; top:22px; background:#6b4ea0; }
+  #zoom { position:fixed; pointer-events:none; z-index:10; display:none; width:300px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:6px; }
+  #zoom img { width:100%; border-radius:8px; }
+  #zoom pre { white-space:pre-wrap; margin:6px 2px 2px; font:12px/1.35 system-ui, sans-serif; }
+  #stack { border:1px dashed var(--accent); border-radius:8px; padding:6px 8px; margin:8px 0; }
+  #newgame { position:fixed; inset:50px 10% auto 10%; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; z-index:20; display:none; }
+  #newgame textarea { width:100%; height:220px; }
+  #newgame .cols { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mini { color:var(--muted); font-size:11px; }
+  .collapsed .zone { display:none; }
+  .gy { cursor:pointer; }
+  #error { color:#ff8a7a; padding:4px 10px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="title">tcg-engine</span>
+  <button class="primary" onclick="openNew()">New game</button>
+  <label>View <select id="view" onchange="refresh()">
+    <option value="">deciding player</option><option value="p1">Player 1</option><option value="p2">Player 2</option><option value="all">everything</option>
+  </select></label>
+  <button onclick="cmd('pass-step')" title="Pass priority until the step changes, the stack changes or another decision comes up">Pass step</button>
+  <button onclick="cmd('pass-turn')">Pass turn</button>
+  <button onclick="cmd('auto-pay')" title="Activate mana abilities and spend mana for the pending cost">Auto-pay</button>
+  <button onclick="cmd('agent 1')">Random move</button>
+  <button onclick="cmd('agent 50')">Random ×50</button>
+  <button onclick="downloadReplay()">Download replay</button>
+  <label><button onclick="document.getElementById('rf').click()">Load replay</button><input type="file" id="rf" style="display:none" onchange="loadReplay(this)"></label>
+  <span id="status" class="mini"></span>
+</header>
+<div id="error"></div>
+<main>
+  <section id="board"><p class="mini">Loading the engine…</p></section>
+  <aside id="side">
+    <div id="decision"></div>
+    <div id="log"></div>
+  </aside>
+</main>
+<div id="zoom"></div>
+<div id="newgame">
+  <div class="cols">
+    <div><b>Player 1 deck</b> <button onclick="randomDeck(0)">Random</button><textarea id="deck0" placeholder="4 Shock&#10;20 Mountain&#10;…"></textarea></div>
+    <div><b>Player 2 deck</b> <button onclick="randomDeck(1)">Random</button><textarea id="deck1"></textarea></div>
+  </div>
+  <p>Seed <input id="seed" type="number" value="1" style="width:110px">
+    <button class="primary" onclick="startGame()">Start</button> <button onclick="closeNew()">Cancel</button>
+    <span class="mini">Lines like <code>4 Shock</code>. Only playable cards (the capability gate) are accepted.</span></p>
+  <p class="mini" id="poolinfo"></p>
+</div>
+<script>
+// The engine runs in the page (crates/tcg-play compiled to wasm); this file only draws and asks.
+let wasm, mem, poolCards = [];
+const enc = new TextEncoder(), dec = new TextDecoder();
+
+function call(text) {
+  const bytes = enc.encode(text);
+  const ptr = wasm.alloc(bytes.length);
+  new Uint8Array(wasm.memory.buffer, ptr, bytes.length).set(bytes);
+  const out = wasm.call(ptr, bytes.length);
+  wasm.dealloc(ptr, bytes.length);
+  const len = new DataView(wasm.memory.buffer).getUint32(out, true);
+  return JSON.parse(dec.decode(new Uint8Array(wasm.memory.buffer, out + 4, len)));
+}
+
+async function boot() {
+  const [w, bundle] = await Promise.all([fetch('tcg_play.wasm').then(r => r.arrayBuffer()), fetch('pool.bundle').then(r => r.text())]);
+  const { instance } = await WebAssembly.instantiate(w, {});
+  wasm = instance.exports;
+  const r = call('init\n' + bundle);
+  if (r.error) return showError(r.error);
+  poolCards = call('pool').cards;
+  document.getElementById('poolinfo').textContent = `${poolCards.length} playable cards.`;
+  document.getElementById('board').innerHTML = '<p class="mini">Start a new game.</p>';
+  openNew();
+}
+
+let state = null;
+function showError(e) { document.getElementById('error').textContent = e || ''; }
+function view() { return document.getElementById('view').value; }
+
+function apply(r) {
+  if (r.error) { showError(r.error); return; }
+  showError('');
+  state = r;
+  render();
+}
+function cmd(c) { if (wasm) apply(call(c + (c.startsWith('respond') ? ' ' + (view() || '-') : ''))); if (view()) refresh(); }
+function refresh() { if (state) apply(call('state ' + view())); }
+function respond(i) { apply(call('respond ' + i + ' ' + (view() || '-'))); }
+
+function openNew() { document.getElementById('newgame').style.display = 'block'; }
+function closeNew() { document.getElementById('newgame').style.display = 'none'; }
+function randomDeck(p) {
+  const r = call('random-deck ' + Math.floor(Math.random() * 1e9));
+  document.getElementById('deck' + p).value = r.deck;
+}
+function startGame() {
+  const d0 = document.getElementById('deck0').value, d1 = document.getElementById('deck1').value;
+  const seed = document.getElementById('seed').value || '1';
+  const r = call(`new ${seed}\n${d0}\n---\n${d1}`);
+  if (r.error) return showError(r.error);
+  closeNew(); apply(r);
+}
+function downloadReplay() {
+  const r = call('replay');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([r.replay], { type: 'text/plain' }));
+  a.download = 'game.tcgreplay'; a.click();
+}
+async function loadReplay(input) {
+  const text = await input.files[0].text();
+  apply(call('load-replay ' + text));
+  input.value = '';
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function cardHtml(o) {
+  if (!o.name) return `<div class="card back" title="hidden card"></div>`;
+  const pt = o.power !== null ? `<span class="badge pt">${o.power}/${o.toughness}</span>` : '';
+  const dmg = o.damage ? `<span class="badge dmg">${o.damage} dmg</span>` : '';
+  const ctr = o.counters.length ? `<span class="badge ctr">${o.counters.map(([k, n]) => `${n}×${esc(k)}`).join(' ')}</span>` : '';
+  const tok = o.token ? `<span class="badge tok">token</span>` : '';
+  const att = o.attached ? `<span class="badge att">attached</span>` : '';
+  const face = o.img && !o.ability ? `<img loading="lazy" src="${esc(o.img)}" alt="${esc(o.name)}">`
+                         : `<div class="noimg"><b>${esc(o.name)}</b><br>${esc(o.types)}</div>`;
+  return `<div class="card${o.tapped ? ' tapped' : ''}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}">${face}${pt}${dmg}${ctr}${tok}${att}</div>`;
+}
+function zone(label, list, cls = '') {
+  return `<div class="${cls}"><div class="zone-label">${label} (${list.length})</div><div class="zone">${list.map(cardHtml).join('')}</div></div>`;
+}
+function playerHtml(i) {
+  const p = state.players[i], s = state;
+  const mine = s.battlefield.filter(o => o.controller === i);
+  const lands = mine.filter(o => /Land/.test(o.types) && !/Creature/.test(o.types));
+  const other = mine.filter(o => !lands.includes(o));
+  const pool = p.pool.map((n, c) => n ? `${n}{${'WUBRGC'[c]}}` : '').join(' ');
+  return `<div class="player p${i}${s.active === i ? ' active' : ''}">
+    <div class="stats"><b>Player ${i + 1}</b><span class="life">♥ ${p.life}</span><span>Library ${p.library}</span>
+      <span>${pool ? 'Mana ' + pool : ''}</span>${p.lost ? '<b>LOST</b>' : ''}</div>
+    ${zone('Battlefield', other)}${zone('Lands', lands)}${zone('Hand', p.hand)}
+    <div class="collapsed gy" onclick="this.classList.toggle('collapsed')">${zone('Graveyard (click)', p.graveyard)}</div>
+  </div>`;
+}
+function render() {
+  const s = state;
+  document.getElementById('status').textContent =
+    `Turn ${s.turn} · Player ${s.active + 1} · ${s.step}${s.outcome ? ' · ' + s.outcome : ''} · ${s.answers} answers`;
+  document.getElementById('board').innerHTML =
+    playerHtml(1) + `<div id="stack">${zone('Stack (top last)', s.stack)}${s.exile.length ? zone('Exile', s.exile) : ''}</div>` + playerHtml(0);
+  const d = document.getElementById('decision');
+  if (!s.pending) d.innerHTML = `<h3>Game over</h3><div>${esc(s.outcome)}</div>`;
+  else d.innerHTML = `<h3>${esc(s.pending.kind)}</h3>
+      <div class="who">Decides: Player ${s.pending.decider + 1}${s.pending.for !== s.pending.decider ? ' (for Player ' + (s.pending.for + 1) + ')' : ''}</div>
+      <div id="options">${s.pending.options.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('')}</div>`;
+  const log = document.getElementById('log');
+  log.innerHTML = s.log.map(esc).join('<br>');
+  log.scrollTop = log.scrollHeight;
+}
+document.addEventListener('mouseover', e => {
+  const c = e.target.closest('.card'), z = document.getElementById('zoom');
+  if (!c || !c.dataset.name) { z.style.display = 'none'; return; }
+  z.innerHTML = (c.dataset.img ? `<img src="${c.dataset.img}">` : `<b>${c.dataset.name}</b>`) + `<pre>${c.dataset.text}</pre>`;
+  z.style.display = 'block';
+  const r = c.getBoundingClientRect();
+  z.style.left = Math.min(window.innerWidth - 310, r.right + 8) + 'px';
+  z.style.top = Math.max(8, Math.min(window.innerHeight - 480, r.top - 60)) + 'px';
+});
+boot().catch(e => showError('Failed to start: ' + e + ' (serve this folder over http, e.g. scripts/web.sh)'));
+</script>
+</body>
+</html>

@@ -11,6 +11,8 @@ const USAGE: &str = "\
 usage:
   tcg pool                         the card pool, with capability status
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
+  tcg bundle                       write web/pool.bundle (the card pool for the simulator page)
+  tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
   tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
   tcg bench [--games N]            random games per second and decisions per second";
 
@@ -58,6 +60,27 @@ fn main() -> ExitCode {
             let out = root.join(format!("cards/sets/{name}.md"));
             std::fs::write(&out, md).expect("write status");
             println!("{playable} of {} playable; wrote {}", cards.len(), out.display());
+        }
+        Some("bundle") => {
+            let root = tcg_harness::repo_root();
+            let out = root.join("web/pool.bundle");
+            std::fs::write(&out, tcg_play::bundle(&root)).expect("write bundle");
+            println!("wrote {}", out.display());
+        }
+        Some("replay") => {
+            let Some(file) = args.get(1) else {
+                eprintln!("{USAGE}");
+                return ExitCode::FAILURE;
+            };
+            let root = tcg_harness::repo_root();
+            let pool = tcg_play::Pool::from_bundle(&tcg_play::bundle(&root)).expect("pool");
+            let mut s = tcg_play::Session::new(pool);
+            let text = std::fs::read_to_string(file).expect("replay file");
+            if let Err(e) = s.load_replay(&text) {
+                eprintln!("replay failed: {e}");
+                return ExitCode::FAILURE;
+            }
+            println!("{}", s.state("all").expect("state"));
         }
         Some("run") => {
             let seed = flag(&args, "--seed").unwrap_or(1);

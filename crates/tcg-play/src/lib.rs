@@ -1,0 +1,758 @@
+//! A play session for the simulator (`web/`): one human plays both players through the public
+//! protocol, following the rules like any host would. Everything here is host-side:
+//! - readable labels for every legal response and decision;
+//! - helpers that only answer decisions the way a player could (pass until something happens,
+//!   pay with available mana, a random agent);
+//! - a replay file: the seed, both decks and each answer as its index into `legal()` (canonical
+//!   order, v0.5 B.5), so a bug seen in the UI can be replayed exactly (`tcg replay FILE`).
+//!
+//! The interface is text commands answered with JSON, so the same session runs natively and as a
+//! dependency-free wasm module (`wasm` below).
+
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+use std::sync::Arc;
+
+use tcg_base::Pcg64;
+use tcg_ir::{CardDef, CardType};
+use tcg_kernel::*;
+
+/// A pool of cards with what the UI shows about them.
+pub struct Pool {
+    pub db: Arc<CardDb>,
+    /// By card name: Oracle text and image URL.
+    text: BTreeMap<String, String>,
+    image: BTreeMap<String, String>,
+}
+
+impl Pool {
+    /// Build from a bundle written by `tcg bundle`: `%%PRELUDE`, `%%CARD`, `%%RAW` and `%%IMAGES`
+    /// sections.
+    pub fn from_bundle(bundle: &str) -> Result<Pool, String> {
+        let mut prelude = String::new();
+        let mut cards: Vec<String> = Vec::new();
+        let mut raws: Vec<String> = Vec::new();
+        let mut images = String::new();
+        let mut cur: Option<(&str, String)> = None;
+        let flush = |cur: &mut Option<(&str, String)>,
+                     prelude: &mut String,
+                     cards: &mut Vec<String>,
+                     raws: &mut Vec<String>,
+                     images: &mut String| {
+            if let Some((k, t)) = cur.take() {
+                match k {
+                    "PRELUDE" => *prelude = t,
+                    "CARD" => cards.push(t),
+                    "RAW" => raws.push(t),
+                    _ => *images = t,
+                }
+            }
+        };
+        for line in bundle.lines() {
+            if let Some(k) = line.strip_prefix("%%") {
+                flush(&mut cur, &mut prelude, &mut cards, &mut raws, &mut images);
+                let k = match k.trim() {
+                    "PRELUDE" => "PRELUDE",
+                    "CARD" => "CARD",
+                    "RAW" => "RAW",
+                    _ => "IMAGES",
+                };
+                cur = Some((k, String::new()));
+            } else if let Some((_, t)) = cur.as_mut() {
+                t.push_str(line);
+                t.push('\n');
+            }
+        }
+        flush(&mut cur, &mut prelude, &mut cards, &mut raws, &mut images);
+        let p = tcg_lang::load_prelude(&prelude).map_err(|e| format!("prelude: {e:?}"))?;
+        let keywords = p.keywords().map_err(|e| format!("keywords: {e:?}"))?;
+        let mut defs: Vec<CardDef> = Vec::new();
+        let mut text = BTreeMap::new();
+        for r in &raws {
+            if let Ok(d) = tcg_harness::parse_raw(r) {
+                defs.push(d);
+            }
+            let name = r.lines().find_map(|l| l.strip_prefix("name: ")).unwrap_or("").to_string();
+            let oracle: Vec<&str> = r
+                .lines()
+                .skip_while(|l| !l.starts_with("oracle_text:"))
+                .skip(1)
+                .take_while(|l| l.starts_with("  "))
+                .map(str::trim)
+                .collect();
+            text.insert(name, oracle.join("\n"));
+        }
+        for c in &cards {
+            defs.extend(tcg_lang::compile_source(c, &p).map_err(|e| format!("card: {e:?}"))?);
+        }
+        defs.sort_by(|a, b| a.name.cmp(&b.name));
+        defs.dedup_by(|a, b| a.name == b.name);
+        let mut image = BTreeMap::new();
+        for l in images.lines().filter(|l| !l.starts_with('#')) {
+            let f: Vec<&str> = l.split('\t').collect();
+            if f.len() >= 3 {
+                image.insert(f[1].to_string(), f[2].to_string());
+            }
+        }
+        let db = CardDb::with_keywords(defs, keywords).map_err(|e| format!("{e:?}"))?;
+        Ok(Pool { db: Arc::new(db), text, image })
+    }
+
+    /// Playable cards (the capability gate), by name.
+    pub fn playable(&self) -> Vec<CardId> {
+        (0..self.db.len()).map(CardId).filter(|&c| self.db.support(c).is_some_and(|s| s.is_ok())).collect()
+    }
+
+    fn find(&self, name: &str) -> Option<CardId> {
+        self.db.find(name).filter(|&c| self.db.support(c).is_some_and(|s| s.is_ok()))
+    }
+}
+
+/// A deck list: lines of `N Name` (or `Name`); `#` comments.
+pub fn parse_deck(pool: &Pool, text: &str) -> Result<Vec<CardId>, String> {
+    let mut out = Vec::new();
+    for line in text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+        let (n, name) = match line.split_once(' ') {
+            Some((n, rest)) if n.parse::<u32>().is_ok() => (n.parse::<u32>().unwrap(), rest.trim()),
+            _ => (1, line),
+        };
+        let id = pool.find(name).ok_or_else(|| format!("not a playable card: {name}"))?;
+        out.extend((0..n).map(|_| id));
+    }
+    if out.is_empty() {
+        return Err("empty deck".into());
+    }
+    Ok(out)
+}
+
+fn deck_text(pool: &Pool, deck: &[CardId]) -> String {
+    let mut counts: BTreeMap<String, u32> = BTreeMap::new();
+    for &c in deck {
+        *counts.entry(pool.db.get(c).expect("card").name.clone()).or_default() += 1;
+    }
+    counts.iter().map(|(n, k)| format!("{k} {n}")).collect::<Vec<_>>().join("\n")
+}
+
+/// One game in progress, with what's needed to replay it.
+pub struct Session {
+    pub pool: Pool,
+    game: Option<Game>,
+    seed: u64,
+    decks: [String; 2],
+    answers: Vec<u32>,
+    names: BTreeMap<ObjectId, String>,
+    agent: Pcg64,
+}
+
+fn esc(s: &str) -> String {
+    let mut o = String::with_capacity(s.len() + 2);
+    o.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => o.push_str("\\\""),
+            '\\' => o.push_str("\\\\"),
+            '\n' => o.push_str("\\n"),
+            c if (c as u32) < 0x20 => {
+                let _ = write!(o, "\\u{:04x}", c as u32);
+            }
+            c => o.push(c),
+        }
+    }
+    o.push('"');
+    o
+}
+
+fn oid(o: ObjectId) -> String {
+    let s = format!("{o:?}");
+    s.chars().filter(|c| c.is_ascii_digit() || *c == ',').collect::<String>().replace(',', ".")
+}
+
+const COLORS: [&str; 6] = ["W", "U", "B", "R", "G", "C"];
+
+impl Session {
+    pub fn new(pool: Pool) -> Session {
+        Session {
+            pool,
+            game: None,
+            seed: 0,
+            decks: [String::new(), String::new()],
+            answers: Vec::new(),
+            names: BTreeMap::new(),
+            agent: Pcg64::new(1, 7),
+        }
+    }
+
+    /// Handle one text command; the answer is JSON.
+    pub fn command(&mut self, cmd: &str) -> String {
+        let (head, rest) = cmd.split_once(|c: char| c.is_whitespace()).unwrap_or((cmd, ""));
+        let r = match head {
+            "pool" => Ok(self.pool_json()),
+            "random-deck" => Ok(self.random_deck(rest.trim().parse().unwrap_or(1))),
+            "new" => self.new_game(rest),
+            "state" => self.state(rest.trim()),
+            "respond" => match rest.trim().parse::<u32>() {
+                Ok(i) => self.respond(i).and_then(|_| self.state(cmd_view(rest))),
+                Err(_) => Err("respond N".into()),
+            },
+            "pass-step" => self.pass_until(false).and_then(|_| self.state("")),
+            "pass-turn" => self.pass_until(true).and_then(|_| self.state("")),
+            "auto-pay" => self.auto_pay().and_then(|_| self.state("")),
+            "agent" => {
+                let n: u32 = rest.trim().parse().unwrap_or(1);
+                self.agent_moves(n).and_then(|_| self.state(""))
+            }
+            "replay" => Ok(format!("{{\"replay\":{}}}", esc(&self.replay_text()))),
+            "load-replay" => self.load_replay(rest).and_then(|_| self.state("")),
+            _ => Err(format!("unknown command {head}")),
+        };
+        r.unwrap_or_else(|e| format!("{{\"error\":{}}}", esc(&e)))
+    }
+
+    fn game(&self) -> Result<&Game, String> {
+        self.game.as_ref().ok_or_else(|| "no game: start one".into())
+    }
+
+    fn pool_json(&self) -> String {
+        let mut o = String::from("{\"cards\":[");
+        for (i, c) in self.pool.playable().iter().enumerate() {
+            let d = self.pool.db.get(*c).expect("card");
+            if i > 0 {
+                o.push(',');
+            }
+            let _ = write!(
+                o,
+                "{{\"name\":{},\"img\":{},\"text\":{},\"land\":{}}}",
+                esc(&d.name),
+                esc(self.pool.image.get(&d.name).map_or("", String::as_str)),
+                esc(self.pool.text.get(&d.name).map_or("", String::as_str)),
+                d.has_type(CardType::Land)
+            );
+        }
+        o.push_str("]}");
+        o
+    }
+
+    fn random_deck(&self, seed: u64) -> String {
+        let s = tcg_harness::random_setup(&self.pool.db, seed, Limits::default());
+        format!("{{\"deck\":{}}}", esc(&deck_text(&self.pool, &s.players[0].deck)))
+    }
+
+    /// `new SEED` then a line `---` between the two deck lists.
+    fn new_game(&mut self, rest: &str) -> Result<String, String> {
+        let (seed, decks) = rest.split_once('\n').ok_or("new SEED\\nDECK0\\n---\\nDECK1")?;
+        let seed: u64 = seed.trim().parse().map_err(|_| "seed must be a number")?;
+        let (d0, d1) = decks.split_once("\n---\n").ok_or("two deck lists separated by ---")?;
+        self.start(seed, d0, d1)?;
+        self.state("")
+    }
+
+    fn start(&mut self, seed: u64, d0: &str, d1: &str) -> Result<(), String> {
+        let decks = [parse_deck(&self.pool, d0)?, parse_deck(&self.pool, d1)?];
+        let setup = Setup {
+            players: decks.iter().map(|d| PlayerSetup::deck(d.clone())).collect(),
+            seed,
+            limits: Limits::default(),
+        };
+        let g = Game::new(self.pool.db.clone(), setup).map_err(|e| format!("{e:?}"))?;
+        self.game = Some(g);
+        self.seed = seed;
+        self.decks = [d0.to_string(), d1.to_string()];
+        self.answers.clear();
+        self.names.clear();
+        self.agent = Pcg64::new(u128::from(seed), 7);
+        self.remember_names();
+        Ok(())
+    }
+
+    fn respond(&mut self, i: u32) -> Result<(), String> {
+        let g = self.game.as_mut().ok_or("no game")?;
+        let Some(p) = g.pending().cloned() else { return Err("the game is over".into()) };
+        let mut legal = Vec::new();
+        g.legal(&mut legal);
+        let r = legal.get(i as usize).cloned().ok_or("no such response")?;
+        g.respond(p.id, r).map_err(|e| format!("{e:?}"))?;
+        self.answers.push(i);
+        self.remember_names();
+        Ok(())
+    }
+
+    /// Pass priority (for whoever has it) until the step changes, or with `turn` the turn, or a
+    /// decision other than priority comes up, or the stack changes.
+    fn pass_until(&mut self, turn: bool) -> Result<(), String> {
+        let g = self.game()?;
+        let (t0, s0, k0) = (g.turn_number(), g.step(), g.stack_len());
+        for _ in 0..2000 {
+            let g = self.game()?;
+            let Some(p) = g.pending() else { break };
+            if !matches!(p.kind, DecisionKind::Priority) {
+                break;
+            }
+            if g.stack_len() != k0 || g.turn_number() != t0 || (!turn && g.step() != s0) {
+                break;
+            }
+            let mut legal = Vec::new();
+            g.legal(&mut legal);
+            let i = legal.iter().position(|r| *r == Response::Pass).ok_or("can't pass")? as u32;
+            self.respond(i)?;
+        }
+        Ok(())
+    }
+
+    /// Pay the pending cost: activate mana abilities while the pool falls short, then spend.
+    fn auto_pay(&mut self) -> Result<(), String> {
+        for _ in 0..200 {
+            let g = self.game()?;
+            let Some(p) = g.pending() else { break };
+            let mut legal = Vec::new();
+            g.legal(&mut legal);
+            let pick = match p.kind {
+                DecisionKind::ManaAbilities => {
+                    let owed = g.paying().map_or(0, |(generic, col)| generic + col.iter().sum::<u32>());
+                    let pool: u32 = g.pool(p.decider).iter().sum();
+                    if pool < owed {
+                        legal.iter().position(|r| matches!(r, Response::ActivateMana { .. }))
+                    } else {
+                        None
+                    }
+                    .or_else(|| legal.iter().position(|r| *r == Response::Done))
+                }
+                DecisionKind::Pay { .. } => legal
+                    .iter()
+                    .position(|r| matches!(r, Response::Spend(_)))
+                    .or_else(|| legal.iter().position(|r| matches!(r, Response::PayPart(_)))),
+                _ => break,
+            };
+            match pick {
+                Some(i) => self.respond(i as u32)?,
+                None => break,
+            }
+        }
+        Ok(())
+    }
+
+    fn agent_moves(&mut self, n: u32) -> Result<(), String> {
+        for _ in 0..n {
+            let g = self.game()?;
+            if g.pending().is_none() {
+                break;
+            }
+            let mut legal = Vec::new();
+            g.legal(&mut legal);
+            let i = self.agent.below(legal.len() as u64) as u32;
+            self.respond(i)?;
+        }
+        Ok(())
+    }
+
+    pub fn replay_text(&self) -> String {
+        let answers: Vec<String> = self.answers.iter().map(u32::to_string).collect();
+        format!(
+            "tcg-replay 1\nseed {}\ndeck0\n{}\ndeck1\n{}\nanswers {}\n",
+            self.seed,
+            self.decks[0].trim(),
+            self.decks[1].trim(),
+            answers.join(" ")
+        )
+    }
+
+    /// Rebuild a game from a replay file (the answers are applied in order).
+    pub fn load_replay(&mut self, text: &str) -> Result<(), String> {
+        let text = text.trim_start();
+        let rest = text.strip_prefix("tcg-replay 1\n").ok_or("not a tcg replay")?;
+        let (seed_line, rest) = rest.split_once('\n').ok_or("seed")?;
+        let seed: u64 = seed_line.trim().strip_prefix("seed ").and_then(|s| s.parse().ok()).ok_or("seed")?;
+        let rest = rest.strip_prefix("deck0\n").ok_or("deck0")?;
+        let (d0, rest) = rest.split_once("\ndeck1\n").ok_or("deck1")?;
+        let (d1, answers) = rest.split_once("\nanswers").ok_or("answers")?;
+        self.start(seed, d0, d1)?;
+        for a in answers.split_whitespace() {
+            let i: u32 = a.parse().map_err(|_| "answer")?;
+            self.respond(i)?;
+        }
+        Ok(())
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Describing
+
+    fn remember_names(&mut self) {
+        let Some(g) = &self.game else { return };
+        let v = g.view(Audience::Omniscient);
+        let all = v
+            .battlefield
+            .iter()
+            .chain(&v.stack)
+            .chain(&v.exile)
+            .chain(v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)));
+        for o in all {
+            if let Some(n) = self.obj_name(g, o) {
+                self.names.insert(o.id, n);
+            }
+        }
+    }
+
+    fn obj_name(&self, g: &Game, o: &ObjectView) -> Option<String> {
+        let card = o.card?;
+        let base = g.chars(o.id).map_or_else(|| self.pool.db.get(card).expect("card").name.clone(), |c| c.name);
+        Some(if o.ability { format!("{base} (ability)") } else { base })
+    }
+
+    fn name(&self, id: ObjectId) -> String {
+        self.names.get(&id).cloned().unwrap_or_else(|| format!("object {}", oid(id)))
+    }
+
+    fn target(&self, t: &TargetChoice) -> String {
+        match t {
+            TargetChoice::Object(o) => self.name(*o),
+            TargetChoice::Player(p) => format!("Player {}", p.0 + 1),
+        }
+    }
+
+    /// The n-th line of the card's Oracle text that has a cost (activated or loyalty abilities).
+    fn ability_text(&self, card: CardId, ability: u16) -> String {
+        let d = self.pool.db.get(card).expect("card");
+        let k = d.abilities[..ability as usize]
+            .iter()
+            .filter(|a| matches!(a.unhidden(), tcg_ir::Ability::Activated { .. }))
+            .count();
+        let text = self.pool.text.get(&d.name).cloned().unwrap_or_default();
+        let lines: Vec<&str> = text.lines().filter(|l| l.contains(':') && !l.starts_with("Enchant")).collect();
+        lines.get(k).map_or_else(|| format!("ability {}", ability + 1), |l| l.to_string())
+    }
+
+    fn label(&self, g: &Game, kind: &DecisionKind, r: &Response) -> String {
+        match r {
+            Response::Pass => "Pass priority".into(),
+            Response::Done => "Done".into(),
+            Response::Cancel => "Cancel".into(),
+            Response::Bool(b) => (if *b { "Yes" } else { "No" }).into(),
+            Response::Player(p) => format!("Player {}", p.0 + 1),
+            Response::Object(o) => self.name(*o),
+            Response::PlayLand(o) => format!("Play {}", self.name(*o)),
+            Response::Cast(o) => format!("Cast {}", self.name(*o)),
+            Response::Activate { source, card, ability } => {
+                format!("Activate {}: {}", self.name(*source), self.ability_text(*card, *ability))
+            }
+            Response::ActivateMana { source, ability } => match ability {
+                ManaAbility::Intrinsic(c) => format!("Tap {} for {{{}}}", self.name(*source), COLORS[*c as usize]),
+                ManaAbility::Printed(_) => format!("Mana ability of {}", self.name(*source)),
+            },
+            Response::Target(t) => format!("Target {}", self.target(t)),
+            Response::Spend(c) => format!("Spend {{{}}}", COLORS[*c as usize]),
+            Response::PayPart(i) => format!("Pay cost part {}", i + 1),
+            Response::Attack { attacker, defender } => {
+                format!("{} attacks Player {}", self.name(*attacker), defender.0 + 1)
+            }
+            Response::AttackPlaneswalker { attacker, planeswalker } => {
+                format!("{} attacks {}", self.name(*attacker), self.name(*planeswalker))
+            }
+            Response::Block { blocker, attacker } => format!("{} blocks {}", self.name(*blocker), self.name(*attacker)),
+            Response::Number(n) => match kind {
+                DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
+                    format!("{{{}}}", COLORS[colors[*n as usize] as usize])
+                }
+                DecisionKind::ChooseNumber { reason: Reason::ChooseColor, .. } => {
+                    ["White", "Blue", "Black", "Red", "Green"].get(*n as usize).unwrap_or(&"?").to_string()
+                }
+                DecisionKind::ChooseNumber { reason: Reason::CardName, .. } => {
+                    g.db().get(CardId(*n)).map_or("?".into(), |d| d.name.clone())
+                }
+                DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
+                    g.db().creature_types().get(*n as usize).cloned().unwrap_or_default()
+                }
+                DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. }
+                | DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources }, .. } => {
+                    sources.get(*n as usize).map_or("?".into(), |s| self.name(*s))
+                }
+                DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => format!("Mode {n}"),
+                _ => n.to_string(),
+            },
+        }
+    }
+
+    fn kind_text(&self, kind: &DecisionKind) -> String {
+        let reason = |r: &Reason| -> String {
+            match r {
+                Reason::StartingPlayer => "Who plays first?".into(),
+                Reason::Mulligan => "Take a mulligan?".into(),
+                Reason::MulliganBottom => "Put a card on the bottom of your library".into(),
+                Reason::DiscardToHandSize => "Discard down to seven cards".into(),
+                Reason::CombatDamageTo(o) => format!("Combat damage to {}", self.name(*o)),
+                Reason::Effect => "Choose".into(),
+                Reason::Cost => "Choose for the cost".into(),
+                Reason::May => "You may".into(),
+                Reason::ManaColor { .. } => "Choose a color of mana".into(),
+                Reason::Replacement { .. } => "Which replacement effect applies first?".into(),
+                Reason::TriggerOrder { .. } => "Which triggered ability goes on the stack next?".into(),
+                Reason::ChooseX => "Choose X".into(),
+                Reason::ChooseColor => "Choose a color".into(),
+                Reason::CardName => "Choose a card name".into(),
+                Reason::CreatureType => "Choose a creature type".into(),
+                Reason::Mode => "Choose a mode".into(),
+                Reason::LegendRule => "Legend rule: keep which one?".into(),
+                Reason::Divide(t) => format!("Divide: how much to {}", self.target(t)),
+            }
+        };
+        match kind {
+            DecisionKind::ChoosePlayer { reason: r, .. } | DecisionKind::YesNo { reason: r } => reason(r),
+            DecisionKind::ChooseObject { reason: r, remaining, .. } => format!("{} ({remaining} left)", reason(r)),
+            DecisionKind::ChooseNumber { reason: r, .. } => reason(r),
+            DecisionKind::ChooseTarget { slot, .. } => format!("Choose target {}", slot + 1),
+            DecisionKind::ManaAbilities => "Activate mana abilities, then Done".into(),
+            DecisionKind::Pay { generic, colored, parts } => {
+                let mut s = String::from("Pay ");
+                if *generic > 0 {
+                    let _ = write!(s, "{{{generic}}}");
+                }
+                for (i, n) in colored.iter().enumerate() {
+                    for _ in 0..*n {
+                        let _ = write!(s, "{{{}}}", COLORS[i]);
+                    }
+                }
+                if *parts > 0 {
+                    let _ = write!(s, " and {parts} other part(s)");
+                }
+                s
+            }
+            DecisionKind::Priority => "Priority".into(),
+            DecisionKind::Declare(DeclareKind::Attackers) => "Declare attackers".into(),
+            DecisionKind::Declare(DeclareKind::Blockers) => "Declare blockers".into(),
+        }
+    }
+
+    fn event_text(&self, e: &Event) -> String {
+        let n = |o: &ObjectId| self.name(*o);
+        match e {
+            Event::Draw { player, .. } => format!("Player {} draws", player.0 + 1),
+            Event::Move { object, card, from, to, .. } => {
+                let name = card.and_then(|c| self.pool.db.get(c)).map_or_else(|| n(object), |d| d.name.clone());
+                format!("{name}: {from:?} -> {to:?}")
+            }
+            Event::Damage { source, to, amount, .. } => {
+                let to = match to {
+                    DamageTarget::Player(p) => format!("Player {}", p.0 + 1),
+                    DamageTarget::Object(o) => n(o),
+                };
+                format!("{} deals {amount} damage to {to}", n(source))
+            }
+            Event::LifeLoss { player, amount } => format!("Player {} loses {amount} life", player.0 + 1),
+            Event::LifeGain { player, amount } => format!("Player {} gains {amount} life", player.0 + 1),
+            Event::Tap { object } => format!("{} taps", n(object)),
+            Event::Untap { object } => format!("{} untaps", n(object)),
+            Event::TurnBegan { player, number } => format!("— Turn {number}: Player {} —", player.0 + 1),
+            Event::StepBegan { step } => format!("{step:?}"),
+            Event::AttackerDeclared { attacker, .. } => format!("{} attacks", n(attacker)),
+            Event::BlockerDeclared { blocker, attacker } => format!("{} blocks {}", n(blocker), n(attacker)),
+            Event::Cast { spell } => format!("{} is cast", n(spell)),
+            Event::Activated { ability } => format!("{} is activated", n(ability)),
+            Event::AbilityTriggered { source, .. } => format!("{} triggers", n(source)),
+            Event::PutCounters { object, kind, amount } => format!("{amount} {kind} counter(s) on {}", n(object)),
+            Event::RemoveCounters { object, kind, amount } => format!("{amount} {kind} counter(s) off {}", n(object)),
+            Event::CreateTokens { card, count, .. } => {
+                format!("{count} {} token(s)", self.pool.db.get(*card).map_or("?", |d| d.name.as_str()))
+            }
+            Event::LoseGame { player, reason } => format!("Player {} loses ({reason:?})", player.0 + 1),
+            Event::GameOver { outcome } => format!("Game over: {outcome:?}"),
+            other => {
+                let s = format!("{other:?}");
+                s.split_once(' ').map_or(s.clone(), |(h, _)| h.to_string())
+            }
+        }
+    }
+
+    fn obj_json(&self, g: &Game, o: &ObjectView) -> String {
+        let name = self.obj_name(g, o);
+        let card_name = o.card.and_then(|c| self.pool.db.get(c)).map(|d| d.name.clone());
+        let img = card_name.as_ref().and_then(|n| self.pool.image.get(n)).cloned().unwrap_or_default();
+        let text = card_name.as_ref().and_then(|n| self.pool.text.get(n)).cloned().unwrap_or_default();
+        let types = g
+            .chars(o.id)
+            .filter(|_| o.card.is_some())
+            .map(|c| {
+                let mut t: Vec<String> = c.types.iter().map(|t| t.name().to_string()).collect();
+                t.extend(c.subtypes.iter().cloned());
+                t.join(" ")
+            })
+            .unwrap_or_default();
+        let counters: Vec<String> = o.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect();
+        format!(
+            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{}}}",
+            esc(&oid(o.id)),
+            name.map_or("null".into(), |n| esc(&n)),
+            esc(&img),
+            esc(&text),
+            esc(&types),
+            o.tapped,
+            o.damage,
+            o.power.map_or("null".into(), |p| p.to_string()),
+            o.toughness.map_or("null".into(), |t| t.to_string()),
+            o.controller.0,
+            counters.join(","),
+            o.attached.map_or("null".into(), |a| esc(&oid(a))),
+            o.token,
+            o.ability,
+        )
+    }
+
+    /// The state as an audience sees it: `all`, `p1`/`p2`, or (default) whoever decides now.
+    pub fn state(&self, view: &str) -> Result<String, String> {
+        let g = self.game()?;
+        let audience = match view {
+            "all" => Audience::Omniscient,
+            "p1" => Audience::Player(PlayerId(0)),
+            "p2" => Audience::Player(PlayerId(1)),
+            _ => g.pending().map_or(Audience::Omniscient, |p| Audience::Player(p.decider)),
+        };
+        let v = g.view(audience);
+        let objs = |list: &[ObjectView]| list.iter().map(|o| self.obj_json(g, o)).collect::<Vec<_>>().join(",");
+        let mut o = String::new();
+        let _ = write!(
+            o,
+            "{{\"turn\":{},\"active\":{},\"step\":{},\"outcome\":{},\"players\":[",
+            v.turn,
+            v.active.0,
+            esc(&v.step.map_or(String::new(), |s| format!("{s:?}"))),
+            v.outcome.map_or("null".into(), |x| esc(&format!("{x:?}")))
+        );
+        for (i, p) in v.players.iter().enumerate() {
+            if i > 0 {
+                o.push(',');
+            }
+            let pool: Vec<String> = g.pool(PlayerId(i as u8)).iter().map(u32::to_string).collect();
+            let _ = write!(
+                o,
+                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"hand\":[{}],\"graveyard\":[{}]}}",
+                p.life,
+                p.library,
+                p.lost,
+                pool.join(","),
+                objs(&p.hand),
+                objs(&p.graveyard)
+            );
+        }
+        let _ = write!(
+            o,
+            "],\"battlefield\":[{}],\"stack\":[{}],\"exile\":[{}],",
+            objs(&v.battlefield),
+            objs(&v.stack),
+            objs(&v.exile)
+        );
+        match g.pending() {
+            None => o.push_str("\"pending\":null,"),
+            Some(p) => {
+                let mut legal = Vec::new();
+                g.legal(&mut legal);
+                let opts: Vec<String> = legal
+                    .iter()
+                    .enumerate()
+                    .map(|(i, r)| format!("{{\"i\":{i},\"label\":{}}}", esc(&self.label(g, &p.kind, r))))
+                    .collect();
+                let _ = write!(
+                    o,
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"options\":[{}]}},",
+                    p.decider.0,
+                    p.for_player.0,
+                    esc(&self.kind_text(&p.kind)),
+                    opts.join(",")
+                );
+            }
+        }
+        let events = g.events(audience);
+        let start = events.len().saturating_sub(300);
+        let log: Vec<String> = events[start..].iter().map(|e| esc(&self.event_text(e))).collect();
+        let _ = write!(o, "\"log\":[{}],\"answers\":{}}}", log.join(","), self.answers.len());
+        Ok(o)
+    }
+}
+
+fn cmd_view(rest: &str) -> &str {
+    rest.split_whitespace().nth(1).unwrap_or("")
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+/// The simulator's card pool: prelude, card sources, raw card data (Oracle text, vanilla cards)
+/// and image URLs, as one file.
+pub fn bundle(root: &std::path::Path) -> String {
+    let read = |p: std::path::PathBuf| std::fs::read_to_string(p).expect("readable");
+    let files = |dir: &str, ext: &str| {
+        let mut v: Vec<std::path::PathBuf> = std::fs::read_dir(root.join(dir))
+            .expect("dir")
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| p.extension().is_some_and(|x| x == ext))
+            .collect();
+        v.sort();
+        v
+    };
+    let mut out = String::from("%%PRELUDE\n");
+    out.push_str(&read(root.join("cards/prelude.card")));
+    for f in files("cards/oracle", "card") {
+        out.push_str("%%CARD\n");
+        out.push_str(&read(f));
+    }
+    for f in files("cards/raw", "txt") {
+        out.push_str("%%RAW\n");
+        out.push_str(&read(f));
+    }
+    out.push_str("%%IMAGES\n");
+    out.push_str(&read(root.join("cards/images.tsv")));
+    out
+}
+
+// -------------------------------------------------------------------------------------------
+// A dependency-free wasm interface: the page writes a command into memory from `alloc`, calls
+// `call`, and reads the answer at the returned pointer (a little-endian u32 length, then UTF-8).
+
+#[cfg(target_arch = "wasm32")]
+mod wasm {
+    use std::cell::RefCell;
+
+    use super::{Pool, Session};
+
+    thread_local! {
+        static SESSION: RefCell<Option<Session>> = const { RefCell::new(None) };
+        static OUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn alloc(len: usize) -> *mut u8 {
+        let mut v = Vec::<u8>::with_capacity(len);
+        let p = v.as_mut_ptr();
+        std::mem::forget(v);
+        p
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dealloc(ptr: *mut u8, len: usize) {
+        // SAFETY: `ptr` came from `alloc(len)` and the page doesn't use it after this call.
+        unsafe { drop(Vec::from_raw_parts(ptr, 0, len)) }
+    }
+
+    /// `init` with the bundle, then commands (see `Session::command`).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn call(ptr: *const u8, len: usize) -> *const u8 {
+        // SAFETY: the page wrote `len` bytes of UTF-8 at `ptr` (from `alloc`).
+        let input = unsafe { std::slice::from_raw_parts(ptr, len) };
+        let input = String::from_utf8_lossy(input);
+        let answer = match input.strip_prefix("init\n") {
+            Some(bundle) => match Pool::from_bundle(bundle) {
+                Ok(p) => {
+                    SESSION.with(|s| *s.borrow_mut() = Some(Session::new(p)));
+                    "{\"ok\":true}".to_string()
+                }
+                Err(e) => format!("{{\"error\":{}}}", super::esc(&e)),
+            },
+            None => SESSION.with(|s| match s.borrow_mut().as_mut() {
+                Some(s) => s.command(&input),
+                None => "{\"error\":\"not initialized\"}".into(),
+            }),
+        };
+        OUT.with(|o| {
+            let mut o = o.borrow_mut();
+            o.clear();
+            o.extend_from_slice(&(answer.len() as u32).to_le_bytes());
+            o.extend_from_slice(answer.as_bytes());
+            o.as_ptr()
+        })
+    }
+}

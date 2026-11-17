@@ -1,0 +1,16 @@
+[package]
+name = "tcg-play"
+description = "A play session for the simulator UI: readable decisions, helpers, replays; a wasm module for web/."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tcg-base = { path = "../tcg-base" }
+tcg-ir = { path = "../tcg-ir" }
+tcg-kernel = { path = "../tcg-kernel" }
+tcg-lang = { path = "../tcg-lang" }
+tcg-harness = { path = "../tcg-harness" }

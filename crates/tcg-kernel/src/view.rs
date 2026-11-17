@@ -18,6 +18,14 @@ pub struct ObjectView {
     pub damage: u32,
     pub power: Option<i32>,
     pub toughness: Option<i32>,
+    /// 122.1: counters by kind.
+    pub counters: Vec<(alloc::string::String, u32)>,
+    /// What this Aura or Equipment is attached to.
+    pub attached: Option<ObjectId>,
+    /// 111.1
+    pub token: bool,
+    /// An ability on the stack (not a card or a copy of one).
+    pub ability: bool,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -37,6 +45,9 @@ pub struct View {
     pub step: Option<Step>,
     pub players: Vec<PlayerView>,
     pub battlefield: Vec<ObjectView>,
+    /// The stack, bottom first.
+    pub stack: Vec<ObjectView>,
+    pub exile: Vec<ObjectView>,
     pub outcome: Option<Outcome>,
 }
 
@@ -56,6 +67,10 @@ impl Game {
                 damage: o.damage,
                 power: if known { c.as_ref().and_then(|c| c.power) } else { None },
                 toughness: if known { c.as_ref().and_then(|c| c.toughness) } else { None },
+                counters: if known { o.counters.clone() } else { Vec::new() },
+                attached: o.attached,
+                token: o.token,
+                ability: o.instance == crate::state::NO_INSTANCE,
             }
         };
         View {
@@ -75,6 +90,8 @@ impl Game {
                 })
                 .collect(),
             battlefield: self.state.battlefield().iter().map(|&id| object(id)).collect(),
+            stack: self.state.stack().iter().map(|&id| object(id)).collect(),
+            exile: self.state.exile().iter().map(|&id| object(id)).collect(),
             outcome: self.state.outcome(),
         }
     }
