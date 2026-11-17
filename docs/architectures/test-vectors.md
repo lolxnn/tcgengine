@@ -7,7 +7,7 @@ out of the v0.3 tests (`crates/tcg-engine/src/util.rs`, `crates/tcg-ir/src/hash.
 ## Carried over: PCG64 reference output
 
 Source, as recorded in v0.3: reference output of pcg-c's `pcg64-demo` (`check-pcg64.out`),
-PCG64 XSL-RR 128/64 seeded with state 42, stream 54 (SPEC §9). This is an **external** reference,
+PCG64 XSL-RR 128/64 seeded with state 42, stream 54 (v0.5 B.7). This is an **external** reference,
 so the rewritten PRNG must reproduce it. Re-verify against pcg-c's check file when implementing.
 
 ```
@@ -38,7 +38,7 @@ Pin the rewrite against **external** references wherever one exists, so a vector
 algorithm and not just itself:
 
 - PRNG: the pcg-c vectors above.
-- Hash: pick a published 128-bit non-cryptographic hash (SPEC §9 names XXH3-128 as an example)
+- Hash: pick a published 128-bit non-cryptographic hash (SPEC v0.3 named XXH3-128; Q18 chose SipHash-2-4-128, v0.5 B.7)
   and test it against the official test vectors of that algorithm.
 - Shuffle: specify the algorithm exactly in the K1 design (direction, bounded sampling) and pin
   new vectors computed from that specification by hand or by an independent implementation.

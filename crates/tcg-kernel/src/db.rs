@@ -1,4 +1,4 @@
-//! The card database and the capability gate (SPEC §10.6).
+//! The card database and the capability gate (v0.5 B.12).
 
 use alloc::string::String;
 use alloc::vec::Vec;

@@ -28,8 +28,8 @@ jobs:
         with: { targets: wasm32-unknown-unknown }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # The engine's no_std crates build for wasm32 (SPEC §3).
+      # The engine's no_std crates build for wasm32 (v0.5 B.3).
       - run: cargo build -p tcg-base -p tcg-ir -p tcg-kernel --target wasm32-unknown-unknown
-      # The golden game's hash is identical natively and on wasm32 (SPEC §12).
+      # The golden game's hash is identical natively and on wasm32 (v0.5 B.7).
       - run: cargo build --release -p tcg-golden --target wasm32-unknown-unknown
       - run: test "$(cargo run -q --release -p tcg-golden)" = "$(node scripts/golden-wasm.mjs)"

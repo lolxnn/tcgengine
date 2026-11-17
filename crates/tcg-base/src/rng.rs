@@ -1,6 +1,6 @@
 //! PCG64: the PCG XSL-RR 128/64 generator of pcg-c (`pcg_setseq_128_xsl_rr_64`).
 //!
-//! Specification (SPEC §9):
+//! Specification (v0.5 B.7):
 //! - state and increment are `u128`; the increment is `(stream << 1) | 1`;
 //! - seeding (`srandom`): `state = 0; step; state += seed; step`;
 //! - `step`: `state = state * MULTIPLIER + increment` (wrapping);

@@ -1,6 +1,6 @@
 [package]
 name = "tcg-golden"
-description = "Golden game for cross-platform determinism: the same hash natively and on wasm32 (SPEC §12)."
+description = "Golden game for cross-platform determinism: the same hash natively and on wasm32 (v0.5 B.7)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

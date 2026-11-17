@@ -1,5 +1,5 @@
 //! The golden game: a fixed setup played by a fixed random agent. Its final hashes must be
-//! identical on x86-64, aarch64 and wasm32 (SPEC §12). Cards are invented test cards defined
+//! identical on x86-64, aarch64 and wasm32 (v0.5 B.7). Cards are invented test cards defined
 //! here, so the game doesn't depend on files (wasm has no filesystem).
 
 use std::sync::Arc;

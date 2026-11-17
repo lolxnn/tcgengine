@@ -63,7 +63,7 @@ pub enum SetupError {
     /// Fewer than two or more than 64 players.
     PlayerCount,
     UnknownCard(CardId),
-    /// The card uses rules the engine doesn't implement (capability gate, SPEC §10.6).
+    /// The card uses rules the engine doesn't implement (capability gate, v0.5 B.12).
     Unsupported(CardId),
     /// A scenario permanent that isn't a permanent card.
     NotAPermanent(CardId),

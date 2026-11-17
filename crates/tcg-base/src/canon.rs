@@ -1,5 +1,5 @@
 //! Canonical encoding: the byte form every hash and every cross-platform comparison is computed
-//! over (SPEC §9). Fixed little-endian widths; lengths as `u32`; no `usize`; collections in their
+//! over (v0.5 B.7). Fixed little-endian widths; lengths as `u32`; no `usize`; collections in their
 //! stored order (callers keep them in a canonical order).
 
 use alloc::boxed::Box;

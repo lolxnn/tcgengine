@@ -873,7 +873,7 @@ impl Game {
     }
 
     // ---------------------------------------------------------------------------------------
-    // Legal responses (canonical order: SPEC §7)
+    // Legal responses (canonical order: v0.5 B.5)
 
     pub(crate) fn legal_into(&self, frame: &Frame, kind: &DecisionKind, out: &mut Vec<Response>) {
         match kind {

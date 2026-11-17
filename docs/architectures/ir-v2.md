@@ -16,7 +16,7 @@ examples is quoted from `cards/raw/`.
 |---|---|---|
 | R1 | **One form per CR concept.** The core language has no sugar. Convenience lives in the prelude as definitions written in the core language. | The kernel knows the core forms only; the prelude can grow without kernel changes. |
 | R2 | **Names, not pronouns.** "It", "that creature", "the exiled card" are resolved by the author into binding names. Nothing is resolved at runtime. | Reference resolution is the LLM's job and is checked by type and scope (§13). |
-| R3 | **Store only what the CR doesn't derive** (SPEC §10.1). | Not authored: color (202.2), mana value (202.3), whether an ability is a mana ability (605.1a), layers (613), look-back (603.10a), self-replacement (614.15). |
+| R3 | **Store only what the CR doesn't derive** (v0.5 B.12). | Not authored: color (202.2), mana value (202.3), whether an ability is a mana ability (605.1a), layers (613), look-back (603.10a), self-replacement (614.15). |
 | R4 | **Typed.** Every expression has a type; ill-typed or out-of-scope references are rejected with spans. | |
 | R5 | **Total** (P13, v0.5 §5.7.3). No recursion; loops range over sets fixed on entry or counts evaluated once. | Every program terminates. |
 | R6 | **Canonical.** One IR per meaning, so two independent conversions can be compared (v0.5 §7). | Binding names are alpha-normalized; unordered lists are sorted; spans aren't hashed. |

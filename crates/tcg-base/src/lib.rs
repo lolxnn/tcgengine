@@ -1,4 +1,4 @@
-//! Deterministic foundations of the engine (SPEC P4, P12; v0.5 §9.1 Crates).
+//! Deterministic foundations of the engine (v0.5 B.2 P4, P12; §9.1 Crates).
 //!
 //! - [`Pcg64`]: PCG XSL-RR 128/64 (pcg-c `setseq`), with Lemire's unbiased bounded sampling and a
 //!   Fisher–Yates shuffle. Pinned by the pcg-c reference output and by vectors from an

@@ -1,4 +1,4 @@
-//! The public game API (SPEC §11, v0.5 §5.10, §6): sans-I/O, host-driven (P2). The host reads
+//! The public game API (v0.5 §5.10, §6, B.8): sans-I/O, host-driven (P2). The host reads
 //! the pending decision, submits a response, and reads views and events.
 
 use alloc::sync::Arc;
@@ -165,7 +165,7 @@ impl Game {
         self.state.outcome()
     }
 
-    /// Every acceptable response to the pending decision, in a canonical order (SPEC §7).
+    /// Every acceptable response to the pending decision, in a canonical order (v0.5 B.5).
     pub fn legal(&self, out: &mut Vec<Response>) {
         out.clear();
         let Some(p) = &self.pending else { return };

@@ -80,7 +80,7 @@ fn replays_round_trip_and_detect_tampering() {
     }
 }
 
-/// Invalid responses are rejected and change nothing (SPEC §7).
+/// Invalid responses are rejected and change nothing (v0.5 B.5).
 #[test]
 fn invalid_responses_change_nothing() {
     let db = db();
@@ -125,7 +125,7 @@ fn spectators_never_see_hidden_cards() {
     }
 }
 
-/// SPEC §12: the golden game's hash is pinned; CI also checks wasm32 produces the same.
+/// v0.5 B.7, B.9: the golden game's hash is pinned; CI also checks wasm32 produces the same.
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();

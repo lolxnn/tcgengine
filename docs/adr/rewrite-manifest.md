@@ -44,7 +44,7 @@ approved 2026-11-17; v0.5 §9.1 allows no fourth class).
 | `docs/architectures/**` | 5 | v0.4 and v0.4rev2 (superseded), v0.5, `ir-v2.md`, `test-vectors.md` |
 | `docs/adr/**` | 6 | design history, `stress-catalog.md` and this manifest |
 | `docs/card-authoring.md` | 1 | v0.3 card language, history (marked superseded) |
-| `SPEC.md` | 1 | SPEC v0.3, sections superseded by v0.5 (marked) |
+| `SPEC.md` | 1 | SPEC v0.3: folded into v0.5 Appendix B and removed (2026-11-17) |
 | `.gitignore`, `rustfmt.toml` | 2 | project configuration |
 
 ## DELETE
