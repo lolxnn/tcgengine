@@ -2052,6 +2052,42 @@
       "text_hash": "d288727896a912b8"
     },
     {
+      "rule": "701.14a",
+      "status": "implemented",
+      "reasoning": "A prelude verb (fight) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "13edfc14cb70311e"
+    },
+    {
+      "rule": "701.16a",
+      "status": "implemented",
+      "reasoning": "A prelude verb (investigate) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "741d160fda9767b4"
+    },
+    {
+      "rule": "701.17a",
+      "status": "implemented",
+      "reasoning": "A prelude verb (mill) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "06f36262f33cccc1"
+    },
+    {
       "rule": "701.19a",
       "status": "implemented",
       "reasoning": "Regenerate: a prelude verb creating a used-up 'next time destroyed this turn' replacement that removes damage, taps and removes from combat.",
@@ -2100,6 +2136,18 @@
       "text_hash": "14d5f763adaa828f"
     },
     {
+      "rule": "701.22a",
+      "status": "implemented",
+      "reasoning": "A prelude verb (scry) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "90048971387c5e5e"
+    },
+    {
       "rule": "701.23",
       "status": "implemented",
       "reasoning": "Search: a hidden choice of up to N matching cards.",
@@ -2122,6 +2170,18 @@
         "k2"
       ],
       "text_hash": "563c327739c38cce"
+    },
+    {
+      "rule": "701.25a",
+      "status": "implemented",
+      "reasoning": "A prelude verb (surveil) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "33d4d5509f564ea0"
     },
     {
       "rule": "701.34a",
