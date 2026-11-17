@@ -233,3 +233,30 @@ fn rewinds_are_exact() {
     // The person's last answer on the old branch, then what auto-pass did: the end state.
     assert_eq!(hash(&mut s), end, "the old branch is restored exactly");
 }
+
+/// Every deck preset in the page loads (each name is a playable card, 60 cards) and survives
+/// random play.
+#[test]
+fn web_presets_load_and_play() {
+    let html = std::fs::read_to_string(tcg_harness::repo_root().join("web/index.html")).expect("page");
+    let start = html.find("const PRESETS = {").expect("presets");
+    let block = &html[start..start + html[start..].find("\n};").expect("end of presets")];
+    let presets: Vec<(&str, String)> = block
+        .lines()
+        .filter_map(|l| {
+            let name = l.trim().strip_prefix('\'')?.split('\'').next()?;
+            let list = l.split('`').nth(1)?.replace("\\n", "\n");
+            Some((name, list))
+        })
+        .collect();
+    assert!(presets.len() >= 7, "{}", presets.len());
+    let mut s = Session::new(pool());
+    for (name, list) in &presets {
+        let count: u32 = list.lines().map(|l| l.split(' ').next().unwrap().parse::<u32>().unwrap()).sum();
+        assert_eq!(count, 60, "{name}");
+        let r = s.command(&format!("new 7\n{list}\n---\n{list}"));
+        assert!(!r.contains("\"error\""), "{name}: {r}");
+        let r = s.command("agent 3000");
+        assert!(!r.contains("\"error\""), "{name}: {r}");
+    }
+}
