@@ -718,7 +718,13 @@ impl Game {
         if declared.is_empty() {
             return Next::Pop;
         }
-        let events = declared.iter().map(|&(blocker, attacker)| Event::BlockerDeclared { blocker, attacker }).collect();
+        let mut events: Vec<Event> =
+            declared.iter().map(|&(blocker, attacker)| Event::BlockerDeclared { blocker, attacker }).collect();
+        // 509.3c: each blocked attacker "becomes blocked" once, in the same batch.
+        let mut blocked: Vec<ObjectId> = declared.iter().map(|d| d.1).collect();
+        blocked.sort();
+        blocked.dedup();
+        events.extend(blocked.into_iter().map(|attacker| Event::AttackerBlocked { attacker }));
         Next::Then(propose(Cause::Procedure, events))
     }
 
@@ -1067,8 +1073,9 @@ impl Game {
                     // only that attack, and the declaration can't end without it.
                     let mut required = false;
                     for a in self.attack_candidates(declared) {
-                        let must = self.legal_mods(Subject::Object(a)).into_iter().find_map(|(m, ctx)| match m {
-                            Mod::MustAttack(e) => match self.eval(ctx, &[], &e) {
+                        let mods = self.legal_mods(Subject::Object(a));
+                        let must = mods.iter().find_map(|(m, ctx)| match m {
+                            Mod::MustAttack(Some(e)) => match self.eval(*ctx, &[], e) {
                                 crate::value::Value::Player(p) if defenders.contains(&p) => {
                                     Some(Response::Attack { attacker: a, defender: p })
                                 }
@@ -1079,6 +1086,10 @@ impl Game {
                             },
                             _ => None,
                         });
+                        // "attacks each combat if able": any defender, but it must attack.
+                        if must.is_none() && mods.iter().any(|(m, _)| *m == Mod::MustAttack(None)) {
+                            required = true;
+                        }
                         if let Some(r) = must {
                             required = true;
                             out.push(r);

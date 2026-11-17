@@ -1,0 +1,11 @@
+(card "Ichorclaw Myr"
+  (oracle-id "8462a2fa-944b-4fff-a161-10345690b56f")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian myr)
+  (pt 1 1)
+  ; Infect
+  (keyword infect)
+  ; Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
+  (triggered (becomes-blocked a (is this))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

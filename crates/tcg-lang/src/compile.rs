@@ -150,7 +150,7 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 19] = [
+const BINDERS: [&str; 21] = [
     "dies",
     "untaps",
     "becomes-target",
@@ -158,6 +158,8 @@ const BINDERS: [&str; 19] = [
     "gains-control",
     "attacks",
     "blocks",
+    "blocked-by",
+    "becomes-blocked",
     "casts",
     "as",
     "let",
@@ -941,8 +943,21 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Destroy));
             p
         }
-        // (blocks NAME [PRED]) (509.1, 509.3)
-        "blocks" => object_kind(EventPattern::new(EventKind::BlockerDeclared), cx)?,
+        // (blocks NAME [PRED] [:attacker (A PRED)]) (509.1, 509.3d): once per blocked attacker.
+        // (blocked-by NAME [PRED] [:blocker (B PRED)]): the attacker, once per blocker (509.3d).
+        // The other creature binds as the pattern's source.
+        "blocks" | "blocked-by" => {
+            let kind = if head == "blocks" { EventKind::BlockerDeclared } else { EventKind::BlockedBy };
+            let mut p = object_kind(EventPattern::new(kind), cx)?;
+            let other = if head == "blocks" { "attacker" } else { "blocker" };
+            if let Some((n, f)) = named_pair(other, cx)? {
+                p.source_pred = Some(pred(f, cx)?);
+                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+            }
+            p
+        }
+        // (becomes-blocked NAME [PRED]) (509.3c): once per attacker, however many block it.
+        "becomes-blocked" => object_kind(EventPattern::new(EventKind::AttackerBlocked), cx)?,
         // (casts NAME [PRED] [:by PLAYERS]) (601.2i)
         "casts" => {
             let mut p = object_kind(EventPattern::new(EventKind::Cast), cx)?;
@@ -1106,11 +1121,21 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "lure" => Mod::MustBeBlockedByAll,
         "cda-pt" => Mod::CdaPt(num(1, cx)?, num(2, cx)?),
         "add-subtype-value" => Mod::AddSubtypeValue(num(1, cx)?),
-        "must-attack" => {
-            let a = l.get(1).ok_or_else(|| Error { message: "(must-attack OBJECT|PLAYER)".into(), span: x.span() })?;
+        // (must-attack [OBJECT|PLAYER]): without an argument, any player or planeswalker.
+        "must-attack" => match l.get(1) {
+            None => Mod::MustAttack(None),
+            Some(a) => {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Object, Ty::Player], "an object or a player")?;
+                Mod::MustAttack(Some(e))
+            }
+        },
+        // (must-block ATTACKER) (509.1c)
+        "must-block" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(must-block ATTACKER)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
-            expect(a, t, &[Ty::Object, Ty::Player], "an object or a player")?;
-            Mod::MustAttack(e)
+            expect(a, t, &[Ty::Object, Ty::Objects], "an attacker")?;
+            Mod::MustBlock(e)
         }
         "play-from-top" => Mod::PlayFromTop(pred_opt(l.get(1), cx)?),
         "min-blockers" => Mod::MinBlockers(

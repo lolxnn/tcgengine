@@ -1,0 +1,12 @@
+(card "Darksteel Juggernaut"
+  (oracle-id "4893a301-29a8-4a0e-845c-8ddb5cb8db25")
+  (cost {5})
+  (types artifact creature)
+  (subtypes juggernaut)
+  ; Indestructible
+  (keyword indestructible)
+  ; Darksteel Juggernaut's power and toughness are each equal to the number of artifacts you control.
+  (static (affect this (cda-pt (count (permanents (and artifact (controlled-by you))))
+                               (count (permanents (and artifact (controlled-by you)))))))
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

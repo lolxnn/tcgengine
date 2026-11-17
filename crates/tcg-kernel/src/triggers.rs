@@ -326,9 +326,16 @@ impl Game {
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 player_ok(env, *player)
             }
-            (EventKind::BlockerDeclared, Event::BlockerDeclared { blocker, .. }) => {
+            (EventKind::BlockerDeclared, Event::BlockerDeclared { blocker, attacker })
+            | (EventKind::BlockedBy, Event::BlockerDeclared { attacker: blocker, blocker: attacker }) => {
                 set(env, p.object, Value::Object(*blocker));
+                set(env, p.source, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *blocker, q))
+                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
+            }
+            (EventKind::AttackerBlocked, Event::AttackerBlocked { attacker }) => {
+                set(env, p.object, Value::Object(*attacker));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
             }
             // 601.2i: the spell's controller is the player who cast it.
             (EventKind::Cast, Event::Cast { spell }) => {

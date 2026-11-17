@@ -953,6 +953,7 @@ impl Session {
             Event::StepBegan { step } => format!("{step:?}"),
             Event::AttackerDeclared { attacker, .. } => format!("{} attacks", n(attacker)),
             Event::BlockerDeclared { blocker, attacker } => format!("{} blocks {}", n(blocker), n(attacker)),
+            Event::AttackerBlocked { attacker } => format!("{} is blocked", n(attacker)),
             Event::Cast { spell } => format!("{} is cast", n(spell)),
             Event::Activated { ability } => format!("{} is activated", n(ability)),
             Event::AbilityTriggered { source, .. } => format!("{} triggers", n(source)),

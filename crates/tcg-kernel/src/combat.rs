@@ -36,6 +36,22 @@ impl Game {
         let mut attackers: Vec<ObjectId> = all.iter().map(|p| p.1).collect();
         attackers.sort();
         attackers.dedup();
+        // 509.1c: "blocks A if able" requirements on potential blockers: (blocker, attacker).
+        let mut must_block: Vec<(ObjectId, ObjectId)> = Vec::new();
+        let mut blockers_all: Vec<ObjectId> = all.iter().map(|p| p.0).collect();
+        blockers_all.sort();
+        blockers_all.dedup();
+        for &b in &blockers_all {
+            for (m, ctx) in self.legal_mods(Subject::Object(b)) {
+                if let Mod::MustBlock(e) = m {
+                    for a in self.eval(ctx, &[], &e).objects() {
+                        if attackers.contains(&a) {
+                            must_block.push((b, a));
+                        }
+                    }
+                }
+            }
+        }
         // Constrained attackers: (attacker, minimum number of blockers, Lure).
         let constrained: Vec<(ObjectId, u32, bool)> = attackers
             .iter()
@@ -50,7 +66,8 @@ impl Game {
                     .max()
                     .unwrap_or(1);
                 let lure = mods.iter().any(|(m, _)| *m == Mod::MustBeBlockedByAll);
-                (min > 1 || lure).then_some((a, min, lure))
+                let required = must_block.iter().any(|x| x.1 == a);
+                (min > 1 || lure || required).then_some((a, min, lure))
             })
             .collect();
         if constrained.is_empty() {
@@ -85,7 +102,7 @@ impl Game {
                 n == 0 || n >= min
             });
             if menace_ok {
-                let obeyed = v
+                let lure_obeyed: u32 = v
                     .iter()
                     .zip(&options)
                     .map(|(c, opts)| {
@@ -93,6 +110,12 @@ impl Game {
                             as u32
                     })
                     .sum();
+                let must_obeyed = v
+                    .iter()
+                    .zip(&blockers)
+                    .filter(|(c, b)| must_block.iter().any(|x| x.0 == **b && **c == Some(x.1)))
+                    .count() as u32;
+                let obeyed = lure_obeyed + must_obeyed;
                 legal.push((v.to_vec(), obeyed));
             }
         });

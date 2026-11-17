@@ -1,0 +1,10 @@
+(card "Flameborn Hellion"
+  (oracle-id "47d4da1e-b1a2-4a23-9b96-c85d5d20e3ef")
+  (cost {5}{R})
+  (types creature)
+  (subtypes hellion)
+  (pt 5 4)
+  ; Haste
+  (keyword haste)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

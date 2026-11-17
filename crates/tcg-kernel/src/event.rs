@@ -170,6 +170,10 @@ pub enum Event {
         planeswalker: Option<ObjectId>,
     },
     /// 509.1
+    /// 509.1h, 509.3c: an attacking creature became blocked.
+    AttackerBlocked {
+        attacker: ObjectId,
+    },
     BlockerDeclared {
         blocker: ObjectId,
         attacker: ObjectId,

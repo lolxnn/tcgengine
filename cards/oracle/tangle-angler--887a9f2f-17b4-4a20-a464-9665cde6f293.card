@@ -1,0 +1,12 @@
+(card "Tangle Angler"
+  (oracle-id "887a9f2f-17b4-4a20-a464-9665cde6f293")
+  (cost {3}{G})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 1 5)
+  ; Infect
+  (keyword infect)
+  ; {G}: Target creature blocks this creature this turn if able.
+  (activated (cost {G})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-block this)))))

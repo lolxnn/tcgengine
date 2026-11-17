@@ -779,6 +779,8 @@ impl State {
                     c.at_planeswalker.push((*attacker, *pw));
                 }
             }
+            // 509.3c: a trigger point; the blocks themselves are recorded by BlockerDeclared.
+            Event::AttackerBlocked { .. } => {}
             Event::BlockerDeclared { blocker, attacker } => {
                 let c = self.core.combat.get_or_insert_with(Combat::default);
                 c.blocks.push((*blocker, *attacker));

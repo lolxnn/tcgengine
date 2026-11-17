@@ -657,7 +657,10 @@ pub enum Mod {
     /// 509.1c: all creatures able to block it do so (Lure).
     MustBeBlockedByAll,
     /// 508.1d: attacks this object (a planeswalker) or player if able.
-    MustAttack(Expr),
+    /// 508.1d: attacks if able; `None`: any player or planeswalker ("attacks each combat").
+    MustAttack(Option<Expr>),
+    /// 509.1c: blocks this attacker if able.
+    MustBlock(Expr),
     /// Players: may cast spells matching from the top of their library (and it's revealed).
     PlayFromTop(Pred),
     /// Players (402.2)
@@ -708,6 +711,10 @@ pub enum EventKind {
     AttackerDeclared,
     /// 509.1: a creature is declared as a blocker (triggers only).
     BlockerDeclared,
+    /// 509.3d: the same declaration seen from the attacker: it became blocked by this creature.
+    BlockedBy,
+    /// 509.3c: an attacking creature became blocked (once, however many creatures block it).
+    AttackerBlocked,
     /// 601.2i: a spell becomes cast (triggers only).
     Cast,
     Untap,

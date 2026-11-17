@@ -886,14 +886,15 @@
     },
     {
       "rule": "508.1d",
-      "status": "partial",
-      "reasoning": "Attack requirements (must-attack): the required attack is the only option and Done waits for it. Maximization across conflicting requirements when a card needs it.",
+      "status": "implemented",
+      "reasoning": "(must-attack X) forces an attack on X; (must-attack) with no argument requires an attack on any player or planeswalker: Done isn't offered until it attacks.",
       "code": [
         "crates/tcg-kernel/src/frames.rs"
       ],
       "tags": [
         "k5",
-        "k6"
+        "k6",
+        "k7"
       ],
       "text_hash": "2d48f3e7d798f038"
     },
@@ -960,12 +961,13 @@
     {
       "rule": "509.1c",
       "status": "implemented",
-      "reasoning": "Requirements (Lure): a declaration must obey as many as any restriction-respecting declaration; computed over the blockers that could block a constrained attacker. Recorded bound: 65,536 assignments.",
+      "reasoning": "Requirements maximized over the whole declaration: Lure (must be blocked by all able) and (must-block A) on a blocker.",
       "code": [
         "crates/tcg-kernel/src/combat.rs"
       ],
       "tags": [
-        "k5"
+        "k5",
+        "k7"
       ],
       "text_hash": "15ae64192f0c9491"
     },
@@ -980,6 +982,30 @@
         "k1"
       ],
       "text_hash": "3b1eb4c896a27425"
+    },
+    {
+      "rule": "509.3c",
+      "status": "implemented",
+      "reasoning": "AttackerBlocked: one event per attacker that became blocked, in the declaration's batch; pattern (becomes-blocked A PRED).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "81ab5157569b8002"
+    },
+    {
+      "rule": "509.3d",
+      "status": "implemented",
+      "reasoning": "(blocks B PRED :attacker (A PRED)) and (blocked-by A PRED :blocker (B PRED)) match the per-pair BlockerDeclared event, binding both creatures.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "a5673140469361ae"
     },
     {
       "rule": "510.1a",

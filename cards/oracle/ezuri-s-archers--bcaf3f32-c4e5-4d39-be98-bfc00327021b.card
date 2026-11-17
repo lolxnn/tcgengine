@@ -1,0 +1,11 @@
+(card "Ezuri's Archers"
+  (oracle-id "bcaf3f32-c4e5-4d39-be98-bfc00327021b")
+  (cost {G})
+  (types creature)
+  (subtypes elf archer)
+  (pt 1 2)
+  ; Reach
+  (keyword reach)
+  ; Whenever this creature blocks a creature with flying, this creature gets +3/+0 until end of turn.
+  (triggered (blocks b (is this) :attacker (a (has flying)))
+    (effect :end-of-turn (affect this (modify-pt 3 0)))))
