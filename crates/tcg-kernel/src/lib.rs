@@ -1,0 +1,37 @@
+//! The rules kernel (`docs/architectures/v0.5.md` §5).
+//!
+//! K1 scope (§9.5): game start with the London mulligan (103), turn structure (500–514), priority
+//! (117), playing lands (305, 116.2a), combat with creatures placed by the setup (506–511), the
+//! K1 state-based actions (704.5a, b, f, g), game end (104), limits (§5.12), one continuation
+//! stack (§5.2) with every change proposed as an event batch (§5.3), decisions (§5.10), views
+//! (§6), replays and snapshots.
+//!
+//! Not in K1, and therefore absent (P1), never approximated: casting and the stack's contents,
+//! mana and mana abilities, abilities of any kind (the capability gate rejects every card that has
+//! one), replacement and prevention, triggers, continuous effects. They arrive in K2–K5.
+
+#![no_std]
+#![forbid(unsafe_code)]
+
+extern crate alloc;
+
+mod chars;
+mod db;
+mod event;
+mod frames;
+mod game;
+mod ids;
+mod protocol;
+mod setup;
+mod state;
+mod view;
+
+pub use chars::Chars;
+pub use db::{CardDb, CardId, DbError};
+pub use event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
+pub use game::{Command, Game, Replay, ReplayError};
+pub use ids::{BatchId, DecisionId, EventId, ObjectId, PlayerId, PlayerSet};
+pub use protocol::{Audience, DecisionKind, DeclareKind, Outcome, Pending, Reason, Response, RulesError};
+pub use setup::{Limit, Limits, PlayerSetup, Setup, SetupError};
+pub use state::{Step, Zone};
+pub use view::{ObjectView, PlayerView, View};

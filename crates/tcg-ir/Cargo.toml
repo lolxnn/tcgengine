@@ -1,0 +1,9 @@
+[package]
+name = "tcg-ir"
+description = "IR v2 card definitions (docs/architectures/ir-v2.md). no_std."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tcg-base = { path = "../tcg-base" }

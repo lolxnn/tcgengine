@@ -1,0 +1,738 @@
+//! Procedures as frames on the one continuation stack (v0.5 §5.2).
+//!
+//! A frame changes the game only by proposing events (a `Propose` child frame) and asks players
+//! only through a decision. `step` advances the top frame; `handle` feeds a response to the frame
+//! that asked.
+
+use alloc::vec;
+use alloc::vec::Vec;
+
+use tcg_ir::CardType;
+
+use crate::chars::{chars, creatures};
+use crate::event::{Cause, DamageTarget, Event, LossReason, Position};
+use crate::game::Game;
+use crate::ids::{ObjectId, PlayerId};
+use crate::protocol::{DecisionKind, DeclareKind, Outcome, Reason, Response};
+use crate::state::{Step, Zone};
+
+const HAND_SIZE: u32 = 7; // 103.5
+const MAX_HAND: usize = 7; // 402.2
+
+#[derive(Clone, Debug)]
+pub(crate) enum Frame {
+    /// 103: the start of the game.
+    Start {
+        stage: u8,
+    },
+    /// 103.5: one round of mulligan declarations, then the mulligans.
+    Mulligan(Mulligan),
+    /// Bottom of the stack: begins each turn in turn.
+    Turns,
+    Turn {
+        player: PlayerId,
+        number: u32,
+        plan: Vec<Step>,
+        began: bool,
+    },
+    Step {
+        step: Step,
+        stage: u8,
+    },
+    /// 117
+    Priority {
+        player: PlayerId,
+        passes: u8,
+        sba: bool,
+    },
+    /// 704.3: state-based actions until none apply.
+    Sba,
+    /// v0.5 §5.3.2: apply one batch of simultaneous events.
+    Propose {
+        cause: Cause,
+        events: Vec<Event>,
+    },
+    /// 508.1
+    Attackers {
+        declared: Vec<(ObjectId, PlayerId)>,
+    },
+    /// 509.1
+    Blockers {
+        declared: Vec<(ObjectId, ObjectId)>,
+    },
+    /// 510
+    Damage(Damage),
+    /// 514
+    Cleanup {
+        stage: u8,
+    },
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct Mulligan {
+    /// Players still deciding, in turn order from the starting player.
+    open: Vec<PlayerId>,
+    /// Index into `open` of the next declaration.
+    next: usize,
+    taking: Vec<PlayerId>,
+    /// After the mulligans: (player, cards still to put on the bottom), APNAP order.
+    bottom: Vec<(PlayerId, u32)>,
+    stage: u8,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct Damage {
+    /// Assigned so far: (source, recipient, amount).
+    assigned: Vec<(ObjectId, DamageTarget, u32)>,
+    /// Attackers whose assignment is still to be made, in declaration order.
+    todo: Vec<ObjectId>,
+    /// The attacker being divided among its blockers: (attacker, blockers left, damage left).
+    dividing: Option<(ObjectId, Vec<ObjectId>, u32)>,
+}
+
+/// What the stack does after a frame step.
+pub(crate) enum Next {
+    Pop,
+    Keep(Frame),
+    /// Keep the frame and run `child` above it first.
+    Call(Frame, Frame),
+    /// Keep the frame and ask `player`.
+    Ask(Frame, PlayerId, DecisionKind),
+    /// Pop the frame and run `child` in its place.
+    Then(Frame),
+}
+
+fn propose(cause: Cause, events: Vec<Event>) -> Frame {
+    Frame::Propose { cause, events }
+}
+
+impl Game {
+    fn hand(&self, p: PlayerId) -> Vec<ObjectId> {
+        self.state.player(p).hand.clone()
+    }
+
+    fn opponents(&self, p: PlayerId) -> Vec<PlayerId> {
+        self.state.turn_order_from(p).into_iter().filter(|&q| q != p).collect()
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Stepping
+
+    pub(crate) fn step_frame(&mut self, frame: Frame) -> Next {
+        match frame {
+            Frame::Propose { cause, events } => {
+                self.apply_batch(cause, events);
+                Next::Pop
+            }
+            Frame::Start { stage } => self.step_start(stage),
+            Frame::Mulligan(m) => self.step_mulligan(m),
+            Frame::Turns => self.step_turns(),
+            Frame::Turn { player, number, plan, began } => self.step_turn(player, number, plan, began),
+            Frame::Step { step, stage } => self.step_step(step, stage),
+            Frame::Priority { player, passes, sba } => {
+                if sba {
+                    // 117.5: state-based actions before a player receives priority.
+                    Next::Call(Frame::Priority { player, passes, sba: false }, Frame::Sba)
+                } else {
+                    Next::Ask(Frame::Priority { player, passes, sba }, player, DecisionKind::Priority)
+                }
+            }
+            Frame::Sba => match self.sba_events() {
+                events if events.is_empty() => Next::Pop,
+                events => Next::Call(Frame::Sba, propose(Cause::Sba, events)),
+            },
+            Frame::Attackers { declared } => {
+                if self.attack_candidates(&declared).is_empty() {
+                    self.finish_attackers(declared)
+                } else {
+                    let active = self.state.active();
+                    Next::Ask(Frame::Attackers { declared }, active, DecisionKind::Declare(DeclareKind::Attackers))
+                }
+            }
+            Frame::Blockers { declared } => {
+                let defender = self.defending_player();
+                if self.block_options(&declared).is_empty() {
+                    self.finish_blockers(declared)
+                } else {
+                    Next::Ask(Frame::Blockers { declared }, defender, DecisionKind::Declare(DeclareKind::Blockers))
+                }
+            }
+            Frame::Damage(d) => self.step_damage(d),
+            Frame::Cleanup { stage } => self.step_cleanup(stage),
+        }
+    }
+
+    /// 103.1–103.5
+    fn step_start(&mut self, stage: u8) -> Next {
+        let n = self.state.players();
+        match stage {
+            // 103.1: a random player chooses who takes the first turn.
+            0 => Next::Call(
+                Frame::Start { stage: 1 },
+                propose(Cause::Procedure, vec![Event::ChooserDetermined { player: PlayerId(n) }]),
+            ),
+            1 => {
+                let chooser = self.state.chooser().unwrap_or(PlayerId(0));
+                let among = (0..n).map(PlayerId).collect();
+                Next::Ask(
+                    Frame::Start { stage: 2 },
+                    chooser,
+                    DecisionKind::ChoosePlayer { reason: Reason::StartingPlayer, among },
+                )
+            }
+            // 103.3: shuffle every library.
+            2 => Next::Call(
+                Frame::Start { stage: 3 },
+                propose(Cause::Procedure, (0..n).map(|p| Event::Shuffle { player: PlayerId(p) }).collect()),
+            ),
+            // 103.5: opening hands, drawn simultaneously.
+            3 => {
+                let first = self.state.starting_player().unwrap_or(PlayerId(0));
+                let mut draws = Vec::new();
+                for p in self.state.turn_order_from(first) {
+                    draws.extend((0..HAND_SIZE).map(|_| Event::Draw { player: p, card: None }));
+                }
+                Next::Call(Frame::Start { stage: 4 }, propose(Cause::Procedure, draws))
+            }
+            4 => {
+                let first = self.state.starting_player().unwrap_or(PlayerId(0));
+                let open = self.state.turn_order_from(first);
+                Next::Call(
+                    Frame::Start { stage: 5 },
+                    Frame::Mulligan(Mulligan { open, next: 0, taking: Vec::new(), bottom: Vec::new(), stage: 0 }),
+                )
+            }
+            _ => Next::Pop,
+        }
+    }
+
+    /// 103.5: declarations in turn order; all mulligans at the same time; then the bottom cards.
+    fn step_mulligan(&mut self, mut m: Mulligan) -> Next {
+        match m.stage {
+            0 => {
+                // A player may mulligan until their opening hand would be zero cards.
+                while m.next < m.open.len() && self.state.player(m.open[m.next]).mulligans >= HAND_SIZE {
+                    m.next += 1;
+                }
+                if m.next < m.open.len() {
+                    let p = m.open[m.next];
+                    return Next::Ask(Frame::Mulligan(m), p, DecisionKind::YesNo { reason: Reason::Mulligan });
+                }
+                if m.taking.is_empty() {
+                    return Next::Pop;
+                }
+                // Shuffle hands into libraries (one batch), then shuffle.
+                let mut moves = Vec::new();
+                for &p in &m.taking {
+                    for card in self.hand(p) {
+                        moves.push(move_to(card, Zone::Library, Position::Top));
+                    }
+                }
+                m.stage = 1;
+                Next::Call(Frame::Mulligan(m), propose(Cause::Mulligan, moves))
+            }
+            1 => {
+                let mut events: Vec<Event> = m.taking.iter().map(|&p| Event::Shuffle { player: p }).collect();
+                for &p in &m.taking {
+                    let count = self.state.player(p).mulligans + 1;
+                    events.push(Event::Mulligan { player: p, count });
+                }
+                m.stage = 2;
+                Next::Call(Frame::Mulligan(m), propose(Cause::Mulligan, events))
+            }
+            2 => {
+                let mut draws = Vec::new();
+                for &p in &m.taking {
+                    draws.extend((0..HAND_SIZE).map(|_| Event::Draw { player: p, card: None }));
+                }
+                // 101.4: the bottom choices are made in APNAP order.
+                let first = self.state.starting_player().unwrap_or(PlayerId(0));
+                m.bottom = self
+                    .state
+                    .turn_order_from(first)
+                    .into_iter()
+                    .filter(|p| m.taking.contains(p))
+                    .map(|p| (p, self.state.player(p).mulligans))
+                    .collect();
+                m.stage = 3;
+                Next::Call(Frame::Mulligan(m), propose(Cause::Mulligan, draws))
+            }
+            _ => {
+                m.bottom.retain(|&(_, left)| left > 0);
+                if let Some(&(p, left)) = m.bottom.first() {
+                    let from = self.hand(p);
+                    if !from.is_empty() {
+                        let kind = DecisionKind::ChooseObject { reason: Reason::MulliganBottom, from, remaining: left };
+                        return Next::Ask(Frame::Mulligan(m), p, kind);
+                    }
+                    m.bottom.remove(0);
+                    return Next::Keep(Frame::Mulligan(m));
+                }
+                // Next round: those who took a mulligan declare again.
+                let open = m.open.iter().copied().filter(|p| m.taking.contains(p)).collect();
+                Next::Keep(Frame::Mulligan(Mulligan {
+                    open,
+                    next: 0,
+                    taking: Vec::new(),
+                    bottom: Vec::new(),
+                    stage: 0,
+                }))
+            }
+        }
+    }
+
+    fn step_turns(&mut self) -> Next {
+        let next = match self.state.turn_number() {
+            0 => self.state.starting_player().unwrap_or(PlayerId(0)),
+            _ => {
+                let order = self.state.turn_order_from(self.state.active());
+                order.get(1).copied().unwrap_or(self.state.active())
+            }
+        };
+        let number = self.state.turn_number() + 1;
+        if number > self.state.limits().max_turns {
+            self.state.end_on_limit(crate::setup::Limit::Turns);
+            return Next::Pop;
+        }
+        let mut plan: Vec<Step> = Step::TURN.to_vec();
+        // 103.8a: in a two-player game the starting player skips the draw step of the first turn.
+        if number == 1 && self.state.players() == 2 {
+            plan.retain(|&s| s != Step::Draw);
+        }
+        plan.reverse();
+        Next::Call(Frame::Turns, Frame::Turn { player: next, number, plan, began: false })
+    }
+
+    fn step_turn(&mut self, player: PlayerId, number: u32, mut plan: Vec<Step>, began: bool) -> Next {
+        if !began {
+            let event = Event::TurnBegan { player, number };
+            return Next::Call(
+                Frame::Turn { player, number, plan, began: true },
+                propose(Cause::Procedure, vec![event]),
+            );
+        }
+        match plan.pop() {
+            Some(step) => Next::Call(Frame::Turn { player, number, plan, began }, Frame::Step { step, stage: 0 }),
+            None => Next::Pop,
+        }
+    }
+
+    fn step_step(&mut self, step: Step, stage: u8) -> Next {
+        let active = self.state.active();
+        let attacking = self.state.combat().is_some_and(|c| !c.attackers.is_empty());
+        match stage {
+            0 => {
+                // 508.8: no attackers, no declare-blockers or combat-damage step.
+                if matches!(step, Step::DeclareBlockers | Step::CombatDamage) && !attacking {
+                    return Next::Pop;
+                }
+                Next::Call(Frame::Step { step, stage: 1 }, propose(Cause::Procedure, vec![Event::StepBegan { step }]))
+            }
+            1 => {
+                let after = Frame::Step { step, stage: 2 };
+                match step {
+                    // 502.3: untap all permanents the active player controls.
+                    Step::Untap => {
+                        let untaps: Vec<Event> = self
+                            .state
+                            .battlefield()
+                            .iter()
+                            .copied()
+                            .filter(|&o| self.state.object(o).is_some_and(|x| x.tapped && x.controller == active))
+                            .map(|object| Event::Untap { object })
+                            .collect();
+                        let after = Frame::Step { step, stage: 3 }; // 117.3a: no priority
+                        if untaps.is_empty() {
+                            Next::Keep(after)
+                        } else {
+                            Next::Call(after, propose(Cause::Procedure, untaps))
+                        }
+                    }
+                    // 504.1
+                    Step::Draw => {
+                        Next::Call(after, propose(Cause::Procedure, vec![Event::Draw { player: active, card: None }]))
+                    }
+                    Step::DeclareAttackers => Next::Call(after, Frame::Attackers { declared: Vec::new() }),
+                    Step::DeclareBlockers => Next::Call(after, Frame::Blockers { declared: Vec::new() }),
+                    Step::CombatDamage => {
+                        let todo =
+                            self.state.combat().map(|c| c.attackers.iter().map(|a| a.0).collect()).unwrap_or_default();
+                        Next::Call(after, Frame::Damage(Damage { assigned: Vec::new(), todo, dividing: None }))
+                    }
+                    Step::Cleanup => Next::Call(Frame::Step { step, stage: 3 }, Frame::Cleanup { stage: 0 }),
+                    _ => Next::Keep(after),
+                }
+            }
+            2 => Next::Call(Frame::Step { step, stage: 3 }, Frame::Priority { player: active, passes: 0, sba: true }),
+            _ => {
+                // 511.3: as the end of combat step ends, creatures are removed from combat.
+                if step == Step::EndOfCombat && self.state.combat().is_some() {
+                    return Next::Call(
+                        Frame::Step { step, stage: 4 },
+                        propose(Cause::Procedure, vec![Event::CombatEnded]),
+                    );
+                }
+                Next::Pop
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // State-based actions (704). K1: 704.5a, 704.5b, 704.5f, 704.5g.
+
+    pub(crate) fn sba_events(&self) -> Vec<Event> {
+        let mut out = Vec::new();
+        for p in self.state.turn_order_from(self.state.active()) {
+            let pl = self.state.player(p);
+            if pl.life <= 0 {
+                out.push(Event::LoseGame { player: p, reason: LossReason::Life });
+            } else if pl.drew_from_empty {
+                out.push(Event::LoseGame { player: p, reason: LossReason::EmptyLibrary });
+            }
+        }
+        for (id, c) in creatures(&self.state, &self.db) {
+            let toughness = c.toughness.unwrap_or(0);
+            let damage = self.state.object(id).map_or(0, |o| o.damage);
+            if toughness <= 0 || (damage > 0 && i64::from(damage) >= i64::from(toughness)) {
+                // 704.5f (toughness 0 or less), 704.5g (lethal damage; destruction is a move to
+                // the graveyard while nothing can replace it, K1).
+                out.push(move_to(id, Zone::Graveyard, Position::Top));
+            }
+        }
+        out
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Combat
+
+    /// 508.1a: untapped creatures the active player has controlled since the turn began.
+    pub(crate) fn attack_candidates(&self, declared: &[(ObjectId, PlayerId)]) -> Vec<ObjectId> {
+        let active = self.state.active();
+        let turn = self.state.turn_number();
+        creatures(&self.state, &self.db)
+            .into_iter()
+            .filter(|(id, c)| {
+                let o = self.state.object(*id).expect("battlefield object");
+                c.controller == active && !o.tapped && o.control_turn < turn && !declared.iter().any(|d| d.0 == *id)
+            })
+            .map(|(id, _)| id)
+            .collect()
+    }
+
+    fn finish_attackers(&mut self, declared: Vec<(ObjectId, PlayerId)>) -> Next {
+        if declared.is_empty() {
+            return Next::Pop;
+        }
+        let mut events = Vec::new();
+        for &(attacker, defender) in &declared {
+            events.push(Event::AttackerDeclared { attacker, defender });
+        }
+        // 508.1f: attacking causes the creatures to become tapped.
+        events.extend(declared.iter().map(|&(object, _)| Event::Tap { object }));
+        Next::Then(propose(Cause::Procedure, events))
+    }
+
+    pub(crate) fn defending_player(&self) -> PlayerId {
+        // 506.2: in a two-player game, the nonactive player.
+        self.opponents(self.state.active()).first().copied().unwrap_or(self.state.active())
+    }
+
+    /// 509.1a: (blocker, attacker) pairs still possible.
+    pub(crate) fn block_options(&self, declared: &[(ObjectId, ObjectId)]) -> Vec<(ObjectId, ObjectId)> {
+        let defender = self.defending_player();
+        let Some(combat) = self.state.combat() else { return Vec::new() };
+        let mut out = Vec::new();
+        for (id, c) in creatures(&self.state, &self.db) {
+            let o = self.state.object(id).expect("battlefield object");
+            if c.controller != defender || o.tapped || declared.iter().any(|d| d.0 == id) {
+                continue;
+            }
+            for &(attacker, to) in &combat.attackers {
+                if to == defender && self.state.object(attacker).is_some() {
+                    out.push((id, attacker));
+                }
+            }
+        }
+        out
+    }
+
+    fn finish_blockers(&mut self, declared: Vec<(ObjectId, ObjectId)>) -> Next {
+        if declared.is_empty() {
+            return Next::Pop;
+        }
+        let events = declared.iter().map(|&(blocker, attacker)| Event::BlockerDeclared { blocker, attacker }).collect();
+        Next::Then(propose(Cause::Procedure, events))
+    }
+
+    /// 510.1: assignment, then 510.2: all combat damage in one batch.
+    fn step_damage(&mut self, mut d: Damage) -> Next {
+        let defender = self.defending_player();
+        if let Some((attacker, blockers, left)) = d.dividing.take() {
+            if blockers.len() > 1 && left > 0 {
+                let kind =
+                    DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(blockers[0]), min: 0, max: left };
+                let controller = self.controller(attacker);
+                d.dividing = Some((attacker, blockers, left));
+                return Next::Ask(Frame::Damage(d), controller, kind);
+            }
+            if let (Some(&last), true) = (blockers.first(), left > 0) {
+                d.assigned.push((attacker, DamageTarget::Object(last), left));
+            }
+            return Next::Keep(Frame::Damage(d));
+        }
+        while let Some(attacker) = (!d.todo.is_empty()).then(|| d.todo.remove(0)) {
+            let power = self.power(attacker);
+            if self.state.object(attacker).is_none() || power <= 0 {
+                continue; // 510.1a: 0 or less assigns no damage; a removed attacker deals none.
+            }
+            let combat = self.state.combat().expect("combat during combat damage");
+            if !combat.blocked.contains(&attacker) {
+                d.assigned.push((attacker, DamageTarget::Player(defender), power as u32));
+                continue;
+            }
+            // 510.1c: blockers still blocking it.
+            let blockers: Vec<ObjectId> = combat
+                .blocks
+                .iter()
+                .filter(|(b, a)| *a == attacker && self.state.object(*b).is_some())
+                .map(|(b, _)| *b)
+                .collect();
+            if !blockers.is_empty() {
+                d.dividing = Some((attacker, blockers, power as u32));
+                return Next::Keep(Frame::Damage(d));
+            }
+        }
+        // Blockers deal their damage to the attacker they block.
+        let blocks = self.state.combat().map(|c| c.blocks.clone()).unwrap_or_default();
+        for (blocker, attacker) in blocks {
+            let power = self.power(blocker);
+            if self.state.object(blocker).is_some() && self.state.object(attacker).is_some() && power > 0 {
+                d.assigned.push((blocker, DamageTarget::Object(attacker), power as u32));
+            }
+        }
+        let events: Vec<Event> =
+            d.assigned.iter().map(|&(source, to, amount)| Event::Damage { source, to, amount, combat: true }).collect();
+        if events.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, events)) }
+    }
+
+    fn power(&self, id: ObjectId) -> i32 {
+        chars(&self.state, &self.db, id).and_then(|c| c.power).unwrap_or(0)
+    }
+
+    pub(crate) fn controller(&self, id: ObjectId) -> PlayerId {
+        chars(&self.state, &self.db, id).map_or(self.state.active(), |c| c.controller)
+    }
+
+    /// 514
+    fn step_cleanup(&mut self, stage: u8) -> Next {
+        let active = self.state.active();
+        match stage {
+            // 514.1: discard down to maximum hand size.
+            0 => {
+                let hand = self.hand(active);
+                if hand.len() > MAX_HAND {
+                    let remaining = (hand.len() - MAX_HAND) as u32;
+                    let kind = DecisionKind::ChooseObject { reason: Reason::DiscardToHandSize, from: hand, remaining };
+                    return Next::Ask(Frame::Cleanup { stage: 0 }, active, kind);
+                }
+                Next::Keep(Frame::Cleanup { stage: 1 })
+            }
+            // 514.2: damage wears off.
+            1 => {
+                let events: Vec<Event> = self
+                    .state
+                    .battlefield()
+                    .iter()
+                    .copied()
+                    .filter(|&o| self.state.object(o).is_some_and(|x| x.damage > 0))
+                    .map(|object| Event::DamageRemoved { object })
+                    .collect();
+                let after = Frame::Cleanup { stage: 2 };
+                if events.is_empty() { Next::Keep(after) } else { Next::Call(after, propose(Cause::Procedure, events)) }
+            }
+            // 514.3a: if state-based actions would be performed, they are, players get priority,
+            // and another cleanup step follows.
+            2 => {
+                if self.sba_events().is_empty() {
+                    return Next::Pop;
+                }
+                Next::Call(Frame::Cleanup { stage: 3 }, Frame::Priority { player: active, passes: 0, sba: true })
+            }
+            _ => Next::Call(
+                Frame::Cleanup { stage: 0 },
+                propose(Cause::Procedure, vec![Event::StepBegan { step: Step::Cleanup }]),
+            ),
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Responses
+
+    /// Feed a validated response to the frame that asked.
+    pub(crate) fn handle(&mut self, frame: Frame, r: Response) -> Next {
+        match (frame, r) {
+            (Frame::Start { stage }, Response::Player(p)) => {
+                Next::Call(Frame::Start { stage }, propose(Cause::Procedure, vec![Event::StartingPlayer { player: p }]))
+            }
+            (Frame::Mulligan(mut m), Response::Bool(take)) if m.stage == 0 => {
+                if take {
+                    m.taking.push(m.open[m.next]);
+                }
+                m.next += 1;
+                Next::Keep(Frame::Mulligan(m))
+            }
+            (Frame::Mulligan(mut m), Response::Object(card)) => {
+                m.bottom[0].1 -= 1;
+                Next::Call(
+                    Frame::Mulligan(m),
+                    propose(Cause::Mulligan, vec![move_to(card, Zone::Library, Position::Bottom)]),
+                )
+            }
+            (Frame::Priority { player, passes, .. }, Response::Pass) => {
+                let alive = self.state.turn_order_from(player);
+                if usize::from(passes) + 1 >= alive.len() {
+                    // 117.4: all passed in succession with an empty stack: the step ends.
+                    Next::Pop
+                } else {
+                    let next = alive.get(1).copied().unwrap_or(player);
+                    Next::Keep(Frame::Priority { player: next, passes: passes + 1, sba: true })
+                }
+            }
+            (Frame::Priority { player, .. }, Response::PlayLand(card)) => {
+                // 116.2a; 117.3c: the player receives priority again.
+                Next::Call(
+                    Frame::Priority { player, passes: 0, sba: true },
+                    propose(Cause::PlayLand, vec![move_to(card, Zone::Battlefield, Position::Top)]),
+                )
+            }
+            (Frame::Attackers { mut declared }, Response::Attack { attacker, defender }) => {
+                declared.push((attacker, defender));
+                Next::Keep(Frame::Attackers { declared })
+            }
+            (Frame::Attackers { declared }, Response::Done) => self.finish_attackers(declared),
+            (Frame::Blockers { mut declared }, Response::Block { blocker, attacker }) => {
+                declared.push((blocker, attacker));
+                Next::Keep(Frame::Blockers { declared })
+            }
+            (Frame::Blockers { declared }, Response::Done) => self.finish_blockers(declared),
+            (Frame::Damage(mut d), Response::Number(n)) => {
+                let (attacker, mut blockers, left) = d.dividing.take().expect("dividing damage");
+                let first = blockers.remove(0);
+                if n > 0 {
+                    d.assigned.push((attacker, DamageTarget::Object(first), n));
+                }
+                d.dividing = Some((attacker, blockers, left - n));
+                Next::Keep(Frame::Damage(d))
+            }
+            (Frame::Cleanup { stage }, Response::Object(card)) => Next::Call(
+                Frame::Cleanup { stage },
+                propose(Cause::Cleanup, vec![move_to(card, Zone::Graveyard, Position::Top)]),
+            ),
+            (frame, r) => unreachable!("validated response {r:?} for frame {frame:?}"),
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Legal responses (canonical order: SPEC §7)
+
+    pub(crate) fn legal_into(&self, frame: &Frame, kind: &DecisionKind, out: &mut Vec<Response>) {
+        match kind {
+            DecisionKind::ChoosePlayer { among, .. } => out.extend(among.iter().map(|&p| Response::Player(p))),
+            DecisionKind::YesNo { .. } => out.extend([Response::Bool(false), Response::Bool(true)]),
+            DecisionKind::ChooseObject { from, .. } => out.extend(from.iter().map(|&o| Response::Object(o))),
+            DecisionKind::ChooseNumber { min, max, .. } => out.extend((*min..=*max).map(Response::Number)),
+            DecisionKind::Priority => {
+                out.push(Response::Pass);
+                if let Frame::Priority { player, .. } = frame {
+                    out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
+                }
+            }
+            DecisionKind::Declare(DeclareKind::Attackers) => {
+                if let Frame::Attackers { declared } = frame {
+                    let defenders = self.opponents(self.state.active());
+                    for a in self.attack_candidates(declared) {
+                        out.extend(defenders.iter().map(|&d| Response::Attack { attacker: a, defender: d }));
+                    }
+                }
+                out.push(Response::Done);
+            }
+            DecisionKind::Declare(DeclareKind::Blockers) => {
+                if let Frame::Blockers { declared } = frame {
+                    out.extend(
+                        self.block_options(declared)
+                            .into_iter()
+                            .map(|(b, a)| Response::Block { blocker: b, attacker: a }),
+                    );
+                }
+                out.push(Response::Done);
+            }
+        }
+    }
+
+    /// 305.2, 116.2a: the active player, a main phase, an empty stack, a land drop left.
+    fn playable_lands(&self, p: PlayerId) -> Vec<ObjectId> {
+        let st = &self.state;
+        let main = st.step().is_some_and(Step::is_main);
+        if p != st.active() || !main || !st.stack().is_empty() || st.player(p).lands_played >= 1 {
+            return Vec::new();
+        }
+        st.player(p)
+            .hand
+            .iter()
+            .copied()
+            .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
+            .collect()
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Applying a batch (v0.5 §5.3.2, K1: no replacement, prevention, triggers)
+
+    fn apply_batch(&mut self, cause: Cause, events: Vec<Event>) {
+        if let Some(limit) = self.state.count_batch() {
+            self.state.end_on_limit(limit);
+            return;
+        }
+        let batch = self.state.new_batch();
+        // Step 1 (replacement, prevention, forbid): no rule objects exist in K1.
+        // Result events (120.3a): damage to a player causes that player to lose that much life.
+        let mut expanded = Vec::with_capacity(events.len());
+        for e in events {
+            let result = match &e {
+                Event::Damage { to: DamageTarget::Player(p), amount, .. } => {
+                    Some(Event::LifeLoss { player: *p, amount: *amount })
+                }
+                _ => None,
+            };
+            expanded.push(e);
+            expanded.extend(result);
+        }
+        for event in expanded {
+            let env = self.state.envelope(batch, cause, event);
+            if let Err(limit) = self.state.apply(&self.db, env) {
+                self.state.end_on_limit(limit);
+                return;
+            }
+        }
+        self.check_game_over();
+    }
+
+    /// 104.2a, 104.4a: the game ends as soon as at most one player remains.
+    pub(crate) fn check_game_over(&mut self) {
+        if self.state.outcome().is_some() {
+            return;
+        }
+        let alive = self.state.turn_order_from(PlayerId(0));
+        let outcome = match alive.as_slice() {
+            [] => Outcome::Draw,
+            [winner] => Outcome::Win(*winner),
+            _ => return,
+        };
+        let batch = self.state.new_batch();
+        let env = self.state.envelope(batch, Cause::Procedure, Event::GameOver { outcome });
+        let _ = self.state.apply(&self.db, env);
+    }
+}
+
+fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
+    Event::Move { object, card: None, from: to, to, position, tapped: false, new: None }
+}

@@ -1,0 +1,335 @@
+//! The public game API (SPEC §11, v0.5 §5.10, §6): sans-I/O, host-driven (P2). The host reads
+//! the pending decision, submits a response, and reads views and events.
+
+use alloc::sync::Arc;
+use alloc::vec;
+use alloc::vec::Vec;
+
+use tcg_base::{Hash128, SipHasher128};
+
+use crate::chars::{Chars, chars};
+use crate::db::CardDb;
+use crate::event::{Cause, Event, LogEntry, LossReason, visible_to};
+use crate::frames::{Frame, Next};
+use crate::ids::{DecisionId, ObjectId, PlayerId, PlayerSet};
+use crate::protocol::{Audience, Outcome, Pending, Response, RulesError};
+use crate::setup::{Setup, SetupError};
+use crate::state::{State, Step, Zone};
+
+/// A host command: everything a replay needs besides the setup.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Command {
+    Respond(DecisionId, Response),
+    /// 104.3a: a player concedes; allowed at any time.
+    Concede(PlayerId),
+}
+
+/// A game is a pure function of (card database, setup, commands) (P4).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Replay {
+    pub setup: Setup,
+    pub db_hash: Hash128,
+    pub commands: Vec<Command>,
+    /// Rules-state hash at the end, for desync detection.
+    pub final_hash: Hash128,
+}
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum ReplayError {
+    CardDbMismatch,
+    Setup(SetupError),
+    /// Command `index` didn't match the game at that point.
+    Desync {
+        index: usize,
+    },
+    FinalHash,
+}
+
+/// One game. `Clone` is a snapshot that resumes anywhere, mid-procedure included (P3).
+#[derive(Clone, Debug)]
+pub struct Game {
+    pub(crate) db: Arc<CardDb>,
+    setup: Setup,
+    pub(crate) state: State,
+    frames: Vec<Frame>,
+    pending: Option<Pending>,
+    next_decision: u32,
+    commands: Vec<Command>,
+}
+
+impl Game {
+    pub fn new(db: Arc<CardDb>, setup: Setup) -> Result<Game, SetupError> {
+        // K1: two players. Multiplayer needs 800 (leaving the game, range of influence) first.
+        if setup.players.len() != 2 {
+            return Err(SetupError::PlayerCount);
+        }
+        let mut state = State::new(setup.players.len() as u8, setup.seed, setup.limits);
+        for (seat, p) in setup.players.iter().enumerate() {
+            let owner = PlayerId(seat as u8);
+            for &card in p.deck.iter().chain(&p.battlefield) {
+                match db.support(card) {
+                    None => return Err(SetupError::UnknownCard(card)),
+                    Some(Err(_)) => return Err(SetupError::Unsupported(card)),
+                    Some(Ok(())) => {}
+                }
+            }
+            for &card in &p.deck {
+                state.setup_card(card, owner, Zone::Library).ok_or(SetupError::TooManyObjects)?;
+            }
+            for &card in &p.battlefield {
+                if !db.def(card).types.iter().any(|t| t.is_permanent()) {
+                    return Err(SetupError::NotAPermanent(card));
+                }
+                state.setup_card(card, owner, Zone::Battlefield).ok_or(SetupError::TooManyObjects)?;
+            }
+        }
+        if state.object_count() > setup.limits.max_objects {
+            return Err(SetupError::TooManyObjects);
+        }
+        let mut game = Game {
+            db,
+            setup,
+            state,
+            frames: vec![Frame::Turns, Frame::Start { stage: 0 }],
+            pending: None,
+            next_decision: 0,
+            commands: Vec::new(),
+        };
+        game.run();
+        Ok(game)
+    }
+
+    /// Advance frames until a decision is needed or the game is over.
+    fn run(&mut self) {
+        while self.pending.is_none() && self.state.outcome().is_none() {
+            let Some(frame) = self.frames.pop() else { return };
+            let next = self.step_frame(frame);
+            self.push(next);
+        }
+        if self.state.outcome().is_some() {
+            self.pending = None;
+        }
+    }
+
+    fn push(&mut self, next: Next) {
+        match next {
+            Next::Pop => {}
+            Next::Keep(f) => self.frames.push(f),
+            Next::Call(f, child) => {
+                self.frames.push(f);
+                self.frames.push(child);
+            }
+            Next::Then(child) => self.frames.push(child),
+            Next::Ask(f, player, kind) => {
+                self.frames.push(f);
+                self.next_decision += 1;
+                self.pending =
+                    Some(Pending { id: DecisionId(self.next_decision), decider: player, for_player: player, kind });
+            }
+        }
+    }
+
+    pub fn pending(&self) -> Option<&Pending> {
+        self.pending.as_ref()
+    }
+
+    pub fn outcome(&self) -> Option<Outcome> {
+        self.state.outcome()
+    }
+
+    /// Every acceptable response to the pending decision, in a canonical order (SPEC §7).
+    pub fn legal(&self, out: &mut Vec<Response>) {
+        out.clear();
+        if let (Some(p), Some(frame)) = (&self.pending, self.frames.last()) {
+            self.legal_into(frame, &p.kind, out);
+        }
+    }
+
+    /// Answer the pending decision. On error the game is unchanged.
+    pub fn respond(&mut self, id: DecisionId, r: Response) -> Result<(), RulesError> {
+        let pending = self.pending.as_ref().ok_or(RulesError::GameOver)?;
+        if pending.id != id {
+            return Err(RulesError::WrongDecision { expected: pending.id });
+        }
+        let mut legal = Vec::new();
+        self.legal(&mut legal);
+        if !legal.contains(&r) {
+            return Err(RulesError::IllegalResponse);
+        }
+        self.commands.push(Command::Respond(id, r.clone()));
+        self.pending = None;
+        let frame = self.frames.pop().expect("the frame that asked");
+        let next = self.handle(frame, r);
+        self.push(next);
+        self.run();
+        Ok(())
+    }
+
+    /// 104.3a: a player may concede at any time. Applied outside replacement and `Forbid`
+    /// (stress catalog S15).
+    pub fn concede(&mut self, p: PlayerId) -> Result<(), RulesError> {
+        if self.state.outcome().is_some() {
+            return Err(RulesError::GameOver);
+        }
+        if p.0 >= self.state.players() || self.state.player(p).lost.is_some() {
+            return Err(RulesError::NotAPlayer);
+        }
+        self.commands.push(Command::Concede(p));
+        let batch = self.state.new_batch();
+        let env =
+            self.state.envelope(batch, Cause::Procedure, Event::LoseGame { player: p, reason: LossReason::Concession });
+        let _ = self.state.apply(&self.db, env);
+        self.check_game_over();
+        if self.state.outcome().is_some() {
+            self.pending = None;
+        }
+        Ok(())
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Reading
+
+    pub fn db(&self) -> &CardDb {
+        &self.db
+    }
+    pub fn players(&self) -> u8 {
+        self.state.players()
+    }
+    pub fn turn_number(&self) -> u32 {
+        self.state.turn_number()
+    }
+    pub fn active_player(&self) -> PlayerId {
+        self.state.active()
+    }
+    pub fn step(&self) -> Option<Step> {
+        self.state.step()
+    }
+    pub fn life(&self, p: PlayerId) -> i64 {
+        self.state.player(p).life
+    }
+    pub fn chars(&self, id: ObjectId) -> Option<Chars> {
+        chars(&self.state, &self.db, id)
+    }
+    pub fn battlefield(&self) -> &[ObjectId] {
+        self.state.battlefield()
+    }
+    /// Objects in all zones; for invariant checks (card conservation).
+    pub fn object_count(&self) -> u32 {
+        self.state.object_count()
+    }
+
+    /// The log as seen by an audience (P8): private events are redacted for everyone else.
+    pub fn events(&self, a: Audience) -> Vec<Event> {
+        visible_to(self.state.log(), self.viewer(a))
+    }
+
+    pub fn log(&self) -> &[LogEntry] {
+        self.state.log()
+    }
+
+    pub(crate) fn viewer(&self, a: Audience) -> Option<PlayerSet> {
+        match a {
+            Audience::Omniscient => None,
+            Audience::Spectator => Some(PlayerSet::EMPTY),
+            Audience::Player(p) => Some(PlayerSet::only(p)),
+        }
+    }
+
+    /// Hash of the rules state: what rollback restores exactly (v0.5 §6, Q12).
+    pub fn state_hash(&self) -> Hash128 {
+        let mut h = SipHasher128::default();
+        self.state.encode(&mut h, false);
+        h.finish()
+    }
+
+    /// Hash including who knows which hidden card; replays check it too.
+    pub fn full_hash(&self) -> Hash128 {
+        let mut h = SipHasher128::default();
+        self.state.encode(&mut h, true);
+        h.finish()
+    }
+
+    pub fn replay(&self) -> Replay {
+        Replay {
+            setup: self.setup.clone(),
+            db_hash: self.db.hash(),
+            commands: self.commands.clone(),
+            final_hash: self.state_hash(),
+        }
+    }
+
+    pub fn from_replay(db: Arc<CardDb>, r: &Replay) -> Result<Game, ReplayError> {
+        if db.hash() != r.db_hash {
+            return Err(ReplayError::CardDbMismatch);
+        }
+        let mut g = Game::new(db, r.setup.clone()).map_err(ReplayError::Setup)?;
+        for (index, c) in r.commands.iter().enumerate() {
+            let ok = match c {
+                Command::Respond(id, resp) => g.respond(*id, resp.clone()).is_ok(),
+                Command::Concede(p) => g.concede(*p).is_ok(),
+            };
+            if !ok {
+                return Err(ReplayError::Desync { index });
+            }
+        }
+        if g.state_hash() != r.final_hash {
+            return Err(ReplayError::FinalHash);
+        }
+        Ok(g)
+    }
+
+    /// Test support: open, commit and roll back a journal scope (v0.5 §5.2).
+    #[cfg(test)]
+    pub(crate) fn state_mut(&mut self) -> &mut State {
+        &mut self.state
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::CardId;
+    use crate::setup::{Limits, PlayerSetup};
+    use tcg_ir::{CardDef, CardType, Supertype};
+
+    /// v0.5 §5.2: rolling back a journal scope restores the rules-state hash exactly.
+    #[test]
+    fn rollback_restores_the_rules_state() {
+        let forest = CardDef {
+            name: "Test Forest".into(),
+            oracle_id: None,
+            mana_cost: None,
+            supertypes: vec![Supertype::Basic],
+            types: vec![CardType::Land],
+            subtypes: vec!["forest".into()],
+            power: None,
+            toughness: None,
+            abilities: vec![],
+        };
+        let db = Arc::new(CardDb::new(vec![forest]).unwrap());
+        let deck = vec![CardId(0); 30];
+        let setup = Setup {
+            players: vec![
+                PlayerSetup { deck: deck.clone(), battlefield: vec![] },
+                PlayerSetup { deck, battlefield: vec![] },
+            ],
+            seed: 11,
+            limits: Limits::default(),
+        };
+        let mut g = Game::new(db, setup).unwrap();
+        let before = g.state_hash();
+        g.state_mut().open_scope();
+        let mut legal = Vec::new();
+        for _ in 0..30 {
+            let Some(p) = g.pending().cloned() else { break };
+            g.legal(&mut legal);
+            g.respond(p.id, legal[legal.len() - 1].clone()).unwrap();
+        }
+        assert_ne!(g.state_hash(), before, "the game moved on");
+        g.state_mut().rollback_scope();
+        assert_eq!(g.state_hash(), before);
+        g.state_mut().open_scope();
+        g.state_mut().commit_scope();
+        assert_eq!(g.state_hash(), before);
+    }
+}

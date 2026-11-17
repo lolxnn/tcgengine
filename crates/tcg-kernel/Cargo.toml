@@ -1,0 +1,13 @@
+[package]
+name = "tcg-kernel"
+description = "The rules kernel (docs/architectures/v0.5.md §5): state, events, one continuation stack, procedures, protocol. no_std + alloc, zero runtime dependencies."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tcg-base = { path = "../tcg-base" }
+tcg-ir = { path = "../tcg-ir" }
+
+[dev-dependencies]
+tcg-base = { path = "../tcg-base" }
