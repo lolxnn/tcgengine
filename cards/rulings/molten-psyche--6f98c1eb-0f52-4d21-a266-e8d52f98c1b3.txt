@@ -1,0 +1,6 @@
+name: Molten Psyche
+oracle_id: 6f98c1eb-0f52-4d21-a266-e8d52f98c1b3
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If a player doesn’t have any cards in their hand, the player will still shuffle their library.
+- 2011-01-01 (wotc): The metalcraft effect counts all cards each opponent drew for any reason during that turn, not just the cards those opponents drew due to Molten Psyche’s first effect.

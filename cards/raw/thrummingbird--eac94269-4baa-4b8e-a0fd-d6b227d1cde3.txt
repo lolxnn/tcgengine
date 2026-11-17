@@ -1,0 +1,10 @@
+name: Thrummingbird
+oracle_id: eac94269-4baa-4b8e-a0fd-d6b227d1cde3
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Phyrexian Bird Horror
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Flying, Proliferate

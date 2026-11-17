@@ -1,0 +1,7 @@
+name: Fulgent Distraction
+oracle_id: 7996904a-1d7c-4d95-8fd8-431272c7c7e0
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Choose two target creatures. Tap those creatures, then unattach all Equipment from them.

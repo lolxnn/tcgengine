@@ -1,0 +1,8 @@
+name: Instill Infection
+oracle_id: 0040db73-ac11-4c15-a1ac-5a2c4c085f09
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Put a -1/-1 counter on target creature.
+  Draw a card.

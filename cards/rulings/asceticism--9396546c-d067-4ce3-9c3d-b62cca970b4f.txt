@@ -1,0 +1,5 @@
+name: Asceticism
+oracle_id: 9396546c-d067-4ce3-9c3d-b62cca970b4f
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): You may target any creature with the regeneration ability, not just one you control.

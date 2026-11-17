@@ -1,0 +1,5 @@
+name: Vigil for the Lost
+oracle_id: 87a4caa4-cb08-4a0c-b57a-d6d8474b1f5e
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): As the ability resolves, you choose a value for X and decide whether to pay {X}. If you do decide to pay {X}, it’s too late for any player to respond since the ability is already in the midst of resolving.

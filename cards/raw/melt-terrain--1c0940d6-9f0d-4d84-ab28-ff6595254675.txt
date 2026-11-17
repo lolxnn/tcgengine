@@ -1,0 +1,7 @@
+name: Melt Terrain
+oracle_id: 1c0940d6-9f0d-4d84-ab28-ff6595254675
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land. Melt Terrain deals 2 damage to that land's controller.

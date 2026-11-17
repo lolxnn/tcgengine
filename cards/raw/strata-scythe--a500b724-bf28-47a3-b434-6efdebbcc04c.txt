@@ -1,0 +1,10 @@
+name: Strata Scythe
+oracle_id: a500b724-bf28-47a3-b434-6efdebbcc04c
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Imprint — When this Equipment enters, search your library for a land card, exile it, then shuffle.
+  Equipped creature gets +1/+1 for each land on the battlefield with the same name as the exiled card.
+  Equip {3}
+keywords: Equip, Imprint

@@ -1,0 +1,9 @@
+name: Vedalken Certarch
+oracle_id: 337533fb-2783-493c-856f-c41a83cca443
+layout: normal
+mana_cost: {U}
+type_line: Creature — Vedalken Wizard
+power/toughness: 1/1
+oracle_text:
+  Metalcraft — {T}: Tap target artifact, creature, or land. Activate only if you control three or more artifacts.
+keywords: Metalcraft

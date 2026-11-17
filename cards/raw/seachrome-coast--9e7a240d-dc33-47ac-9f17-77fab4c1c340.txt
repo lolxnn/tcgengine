@@ -1,0 +1,8 @@
+name: Seachrome Coast
+oracle_id: 9e7a240d-dc33-47ac-9f17-77fab4c1c340
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {W} or {U}.

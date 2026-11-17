@@ -1,0 +1,6 @@
+name: Darksteel Axe
+oracle_id: 3b7ea3ac-ac0a-40aa-b743-d153e1c47d8c
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): Although Darksteel Axe has indestructible, it can still be put into the graveyard for other reasons. The most likely reason is if it's sacrificed.
+- 2013-07-01 (wotc): Darksteel Axe itself has indestructible, not the creature it's equipping.

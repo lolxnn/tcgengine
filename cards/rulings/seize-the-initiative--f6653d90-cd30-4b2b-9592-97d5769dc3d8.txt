@@ -1,0 +1,5 @@
+name: Seize the Initiative
+oracle_id: f6653d90-cd30-4b2b-9592-97d5769dc3d8
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): A creature that gains first strike after other creatures with first strike or double strike deal combat damage in the first combat damage step will still deal damage in the second combat damage step.

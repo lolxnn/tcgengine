@@ -1,0 +1,10 @@
+name: Plague Stinger
+oracle_id: 047e761e-7bbe-403b-86d7-cb9fb0b20b21
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Phyrexian Insect Horror
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Flying, Infect

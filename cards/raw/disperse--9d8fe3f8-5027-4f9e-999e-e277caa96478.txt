@@ -1,0 +1,7 @@
+name: Disperse
+oracle_id: 9d8fe3f8-5027-4f9e-999e-e277caa96478
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Return target nonland permanent to its owner's hand.

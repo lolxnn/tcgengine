@@ -1,0 +1,8 @@
+name: Throne of Geth
+oracle_id: 5a5f39ab-21b4-415f-aa1f-d8fad420d372
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice an artifact: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

@@ -1,0 +1,5 @@
+name: Golem Foundry
+oracle_id: 8e96c09f-c064-4dd8-85ee-0f48d86ab670
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Whenever you cast an artifact spell, Golem Foundry's first ability triggers and goes on the stack on top of it. It will resolve before the artifact spell does.

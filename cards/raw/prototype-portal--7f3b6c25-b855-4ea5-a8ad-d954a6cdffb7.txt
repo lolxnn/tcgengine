@@ -1,0 +1,9 @@
+name: Prototype Portal
+oracle_id: 7f3b6c25-b855-4ea5-a8ad-d954a6cdffb7
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Imprint — When this artifact enters, you may exile an artifact card from your hand.
+  {X}, {T}: Create a token that's a copy of the exiled card. X is the mana value of that card.
+keywords: Imprint

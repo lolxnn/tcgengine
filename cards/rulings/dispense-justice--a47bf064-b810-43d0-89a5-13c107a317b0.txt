@@ -1,0 +1,5 @@
+name: Dispense Justice
+oracle_id: a47bf064-b810-43d0-89a5-13c107a317b0
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): The targeted player chooses which attacking creature(s) to sacrifice as Dispense Justice resolves.

@@ -1,0 +1,9 @@
+name: Trigon of Thought
+oracle_id: 8a179d68-c9e6-4f46-99bf-11b2a2708990
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  This artifact enters with three charge counters on it.
+  {U}{U}, {T}: Put a charge counter on this artifact.
+  {2}, {T}, Remove a charge counter from this artifact: Draw a card.

@@ -1,0 +1,7 @@
+name: Liquimetal Coating
+oracle_id: f4bdc551-c2eb-4a34-a3e3-b4a017c925af
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Target permanent becomes an artifact in addition to its other types until end of turn.

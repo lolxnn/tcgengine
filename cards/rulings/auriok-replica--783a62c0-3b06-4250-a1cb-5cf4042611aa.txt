@@ -1,0 +1,6 @@
+name: Auriok Replica
+oracle_id: 783a62c0-3b06-4250-a1cb-5cf4042611aa
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If the chosen source would deal damage to you and to other creatures, players, and/or planeswalkers, only the damage that would be dealt to you is prevented.
+- 2011-01-01 (wotc): You choose a source of damage as the ability resolves. Since the ability doesn’t target the source, you could choose a source with protection from artifacts, for example.

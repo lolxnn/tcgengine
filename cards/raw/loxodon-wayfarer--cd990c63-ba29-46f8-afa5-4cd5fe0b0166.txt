@@ -1,0 +1,7 @@
+name: Loxodon Wayfarer
+oracle_id: cd990c63-ba29-46f8-afa5-4cd5fe0b0166
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Elephant Monk
+power/toughness: 1/5
+oracle_text: (none)

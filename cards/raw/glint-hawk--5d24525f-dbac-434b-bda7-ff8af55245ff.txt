@@ -1,0 +1,10 @@
+name: Glint Hawk
+oracle_id: 5d24525f-dbac-434b-bda7-ff8af55245ff
+layout: normal
+mana_cost: {W}
+type_line: Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, sacrifice it unless you return an artifact you control to its owner's hand.
+keywords: Flying

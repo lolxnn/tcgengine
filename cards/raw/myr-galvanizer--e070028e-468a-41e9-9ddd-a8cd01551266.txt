@@ -1,0 +1,9 @@
+name: Myr Galvanizer
+oracle_id: e070028e-468a-41e9-9ddd-a8cd01551266
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Myr
+power/toughness: 2/2
+oracle_text:
+  Other Myr creatures you control get +1/+1.
+  {1}, {T}: Untap each other Myr you control.

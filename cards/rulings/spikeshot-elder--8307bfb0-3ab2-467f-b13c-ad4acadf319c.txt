@@ -1,0 +1,5 @@
+name: Spikeshot Elder
+oracle_id: 8307bfb0-3ab2-467f-b13c-ad4acadf319c
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): How much damage Spikeshot Elder deals as a result of its ability is determined by its power as that ability resolves. If Spikeshot Elder is no longer on the battlefield at that time, its last existence on the battlefield is checked to determine its power.

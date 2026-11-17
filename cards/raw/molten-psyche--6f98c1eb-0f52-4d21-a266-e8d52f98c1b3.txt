@@ -1,0 +1,9 @@
+name: Molten Psyche
+oracle_id: 6f98c1eb-0f52-4d21-a266-e8d52f98c1b3
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Each player shuffles the cards from their hand into their library, then draws that many cards.
+  Metalcraft — If you control three or more artifacts, Molten Psyche deals damage to each opponent equal to the number of cards that player has drawn this turn.
+keywords: Metalcraft

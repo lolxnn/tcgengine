@@ -1,0 +1,5 @@
+name: Elspeth Tirel
+oracle_id: 5f815e69-fdd6-4186-9317-25f5c7e0b08e
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): As Elspeth Tirel's last ability resolves, each permanent that isn't a token, a land, or Elspeth Tirel herself is destroyed.

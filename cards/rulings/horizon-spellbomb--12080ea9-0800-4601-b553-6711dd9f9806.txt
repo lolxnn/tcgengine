@@ -1,0 +1,5 @@
+name: Horizon Spellbomb
+oracle_id: 12080ea9-0800-4601-b553-6711dd9f9806
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): When you sacrifice Horizon Spellbomb, it’s search ability goes on the stack, and then the triggered draw ability goes on the stack on top of it. This means you first choose whether to pay {G} and draw a card, then you search; you do not search first.

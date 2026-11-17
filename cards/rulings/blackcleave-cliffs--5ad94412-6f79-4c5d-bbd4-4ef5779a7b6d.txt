@@ -1,0 +1,6 @@
+name: Blackcleave Cliffs
+oracle_id: 5ad94412-6f79-4c5d-bbd4-4ef5779a7b6d
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If one of these lands enters the battlefield at the same time as one or more other lands (due to Oblivion Sower or Warp World, perhaps), it doesn't take those lands into consideration when determining how many other lands you control.
+- 2023-02-04 (wotc): If one of these lands enters the battlefield under your control and you control zero, one, or two other lands, it enters the battlefield untapped. If you control three or more other lands, it enters the battlefield tapped.

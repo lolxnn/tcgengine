@@ -1,0 +1,10 @@
+name: Corpse Cur
+oracle_id: 8f59e4d9-67ba-4dc6-ae3e-183e63673318
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Phyrexian Dog
+power/toughness: 2/2
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  When this creature enters, you may return target creature card with infect from your graveyard to your hand.
+keywords: Infect

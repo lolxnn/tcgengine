@@ -1,0 +1,11 @@
+name: Molten-Tail Masticore
+oracle_id: 15fb3a7a-a6c3-4bef-9f72-1d04b623063e
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Masticore
+power/toughness: 4/4
+oracle_text:
+  At the beginning of your upkeep, sacrifice this creature unless you discard a card.
+  {4}, Exile a creature card from your graveyard: This creature deals 4 damage to any target.
+  {2}: Regenerate this creature.
+keywords: Regenerate

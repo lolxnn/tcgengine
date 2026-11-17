@@ -1,0 +1,7 @@
+name: Whitesun's Passage
+oracle_id: df702285-3577-47cc-aa1e-868921cdf6f2
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  You gain 5 life.

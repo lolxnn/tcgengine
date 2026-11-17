@@ -1,0 +1,5 @@
+name: Strata Scythe
+oracle_id: a500b724-bf28-47a3-b434-6efdebbcc04c
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): The bonus counts all lands on the battlefield with the same name as the exiled card, not just lands you control.

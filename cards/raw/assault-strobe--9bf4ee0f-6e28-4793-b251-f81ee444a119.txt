@@ -1,0 +1,7 @@
+name: Assault Strobe
+oracle_id: 9bf4ee0f-6e28-4793-b251-f81ee444a119
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Target creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)

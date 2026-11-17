@@ -1,0 +1,10 @@
+name: Ezuri's Archers
+oracle_id: bcaf3f32-c4e5-4d39-be98-bfc00327021b
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Archer
+power/toughness: 1/2
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Whenever this creature blocks a creature with flying, this creature gets +3/+0 until end of turn.
+keywords: Reach

@@ -1,0 +1,5 @@
+name: Blunt the Assault
+oracle_id: dccd0533-fda0-41ff-b540-c4f1bb32fc95
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): You gain 1 life for each creature on the battlefield, not just for each attacking and blocking creature.

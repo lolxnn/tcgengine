@@ -1,0 +1,8 @@
+name: Myr Propagator
+oracle_id: d071e2fc-3be8-4168-afa9-ba34edad18b9
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Myr
+power/toughness: 1/1
+oracle_text:
+  {3}, {T}: Create a token that's a copy of this creature.

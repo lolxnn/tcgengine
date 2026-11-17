@@ -1,0 +1,9 @@
+name: Bladed Pinions
+oracle_id: c8cdc08a-975b-475f-8e30-85d61f6f3a9b
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has flying and first strike.
+  Equip {2}
+keywords: Equip

@@ -1,0 +1,10 @@
+name: Clone Shell
+oracle_id: 94ab7d13-bcd7-419f-9e68-bd8e7ef66d42
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Imprint — When this creature enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom of your library in any order.
+  When this creature dies, turn the exiled card face up. If it's a creature card, put it onto the battlefield under your control.
+keywords: Imprint

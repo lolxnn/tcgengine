@@ -1,0 +1,10 @@
+name: Genesis Wave
+oracle_id: e2487868-f386-438e-a73f-b494f6d35fac
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): A permanent card is an artifact, battle, creature, enchantment, land, or planeswalker card.
+- 2024-11-08 (wotc): All of the permanents put onto the battlefield this way enter at the same time. If any have triggered abilities that trigger on something else entering, they'll see each other.
+- 2024-11-08 (wotc): If a card in a player's library has {X} in its mana cost, X is considered to be 0.
+- 2024-11-08 (wotc): If a permanent card in your library has no mana symbols in its upper right corner (because it's a land card, for example), its mana value is 0. Such cards can always be put onto the battlefield with Genesis Wave.
+- 2024-11-08 (wotc): If you have fewer than X cards in your library, you reveal all of them.
+- 2024-11-08 (wotc): You don't have to put permanent cards revealed this way onto the battlefield if you choose not to, regardless of their mana values.

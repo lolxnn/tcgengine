@@ -1,0 +1,10 @@
+name: Bellowing Tanglewurm
+oracle_id: a1091651-4e3e-4840-87e2-b80084770137
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 4/4
+oracle_text:
+  Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  Other green creatures you control have intimidate.
+keywords: Intimidate

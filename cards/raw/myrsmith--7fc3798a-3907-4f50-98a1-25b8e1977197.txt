@@ -1,0 +1,8 @@
+name: Myrsmith
+oracle_id: 7fc3798a-3907-4f50-98a1-25b8e1977197
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Artificer
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast an artifact spell, you may pay {1}. If you do, create a 1/1 colorless Myr artifact creature token.

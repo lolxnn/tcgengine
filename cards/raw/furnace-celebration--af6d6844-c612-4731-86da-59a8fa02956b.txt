@@ -1,0 +1,7 @@
+name: Furnace Celebration
+oracle_id: af6d6844-c612-4731-86da-59a8fa02956b
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you sacrifice another permanent, you may pay {2}. If you do, this enchantment deals 2 damage to any target.

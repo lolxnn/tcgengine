@@ -1,0 +1,5 @@
+name: Carnifex Demon
+oracle_id: 527e4eec-0983-46a9-a4f7-451080200aea
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): As Carnifex Demon's last ability resolves, you'll put a -1/-1 counter on each creature on the battlefield — including creatures you control — except for that Carnifex Demon.

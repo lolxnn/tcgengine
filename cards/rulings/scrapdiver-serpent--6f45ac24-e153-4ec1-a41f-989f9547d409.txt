@@ -1,0 +1,5 @@
+name: Scrapdiver Serpent
+oracle_id: 6f45ac24-e153-4ec1-a41f-989f9547d409
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Whether Scrapdiver Serpent can be blocked is relevant only as the declare blockers step begins. If the defending player gains control of an artifact after Scrapdiver Serpent has become blocked, the Serpent will remain blocked.

@@ -1,0 +1,9 @@
+name: Ezuri's Brigade
+oracle_id: ae32c0a5-0874-4cab-9a24-29fa572f3193
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 4/4
+oracle_text:
+  Metalcraft — As long as you control three or more artifacts, this creature gets +4/+4 and has trample.
+keywords: Metalcraft

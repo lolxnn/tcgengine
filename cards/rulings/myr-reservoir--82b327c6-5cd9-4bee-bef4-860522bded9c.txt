@@ -1,0 +1,7 @@
+name: Myr Reservoir
+oracle_id: 82b327c6-5cd9-4bee-bef4-860522bded9c
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): A card, spell, or permanent is a Myr only if it has the subtype Myr, regardless of its name. For example, Myr Reservoir itself is not a Myr.
+- 2011-01-01 (wotc): The mana can’t be spent to activate activated abilities of Myr sources that aren’t on the battlefield.
+- 2011-01-01 (wotc): You can use the mana produced by Myr Reservoir’s first ability to pay an alternative cost or additional cost incurred while casting a Myr spell. It’s not limited to just that spell’s mana cost.

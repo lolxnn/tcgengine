@@ -1,0 +1,5 @@
+name: Lumengrid Drake
+oracle_id: 0700d889-d235-49fe-8b92-698d486b2539
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): The triggered ability is mandatory. If you control three or more artifacts as Lumengrid Drake enters, you must target a creature. If there are no other creatures on the battlefield, you must target Lumengrid Drake itself. As the ability resolves, if you control three or more artifacts, you must return the targeted creature to its owner's hand.

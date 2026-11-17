@@ -1,0 +1,8 @@
+name: Perilous Myr
+oracle_id: f1e8f746-1837-4ea8-9a07-e57946883353
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Phyrexian Myr
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, it deals 2 damage to any target.

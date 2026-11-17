@@ -1,0 +1,9 @@
+name: Chrome Steed
+oracle_id: 8475f55e-473c-4df0-bae2-3cbbbde4ff12
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Horse
+power/toughness: 2/2
+oracle_text:
+  Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+keywords: Metalcraft

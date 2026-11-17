@@ -1,0 +1,10 @@
+name: Wall of Tanglecord
+oracle_id: 423bebcc-8fa0-49c4-aa22-728bf51a535b
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Wall
+power/toughness: 0/6
+oracle_text:
+  Defender
+  {G}: This creature gains reach until end of turn. (It can block creatures with flying.)
+keywords: Defender

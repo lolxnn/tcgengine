@@ -1,0 +1,8 @@
+name: Blackcleave Cliffs
+oracle_id: 5ad94412-6f79-4c5d-bbd4-4ef5779a7b6d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {B} or {R}.

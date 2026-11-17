@@ -1,0 +1,11 @@
+name: Darksteel Juggernaut
+oracle_id: 4893a301-29a8-4a0e-845c-8ddb5cb8db25
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Juggernaut
+power/toughness: */*
+oracle_text:
+  Indestructible
+  Darksteel Juggernaut's power and toughness are each equal to the number of artifacts you control.
+  This creature attacks each combat if able.
+keywords: Indestructible

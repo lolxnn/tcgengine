@@ -1,0 +1,7 @@
+name: Blunt the Assault
+oracle_id: dccd0533-fda0-41ff-b540-c4f1bb32fc95
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn.

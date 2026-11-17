@@ -1,0 +1,10 @@
+name: Liege of the Tangle
+oracle_id: a85b845c-a196-43db-b740-6ce191345097
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 8/8
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, you may choose any number of target lands you control and put an awakening counter on each of them. Each of those lands is an 8/8 green Elemental creature for as long as it has an awakening counter on it. They're still lands.
+keywords: Trample

@@ -1,0 +1,8 @@
+name: Glimmerpost
+oracle_id: 92c9aad6-35ec-425d-be7d-393328992820
+layout: normal
+mana_cost: 
+type_line: Land — Locus
+oracle_text:
+  When this land enters, you gain 1 life for each Locus on the battlefield.
+  {T}: Add {C}.

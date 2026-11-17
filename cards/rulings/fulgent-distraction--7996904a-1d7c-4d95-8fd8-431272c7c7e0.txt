@@ -1,0 +1,7 @@
+name: Fulgent Distraction
+oracle_id: 7996904a-1d7c-4d95-8fd8-431272c7c7e0
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Fulgent Distraction can target tapped and/or unequipped creatures.
+- 2011-01-01 (wotc): If one of the targeted creatures is an illegal target by the time Fulgent Distraction resolves, that creature won’t become tapped and no Equipment will be unattached from it. The other creature will still be affected. If both of the targeted creatures are illegal targets by the time Fulgent Distraction resolves, the spell doesn’t resolve.
+- 2011-01-01 (wotc): You must target two creatures as you cast Fulgent Distraction. If you can’t (because there’s just one creature on the battlefield, perhaps), you can’t cast the spell.

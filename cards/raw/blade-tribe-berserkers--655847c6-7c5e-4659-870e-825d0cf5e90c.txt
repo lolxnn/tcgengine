@@ -1,0 +1,9 @@
+name: Blade-Tribe Berserkers
+oracle_id: 655847c6-7c5e-4659-870e-825d0cf5e90c
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Berserker
+power/toughness: 3/3
+oracle_text:
+  Metalcraft — When this creature enters, if you control three or more artifacts, this creature gets +3/+3 and gains haste until end of turn.
+keywords: Metalcraft

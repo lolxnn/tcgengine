@@ -1,0 +1,7 @@
+name: Painful Quandary
+oracle_id: c37051cc-6683-4dbb-b5ff-5c3a5bdab1df
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent casts a spell, that player loses 5 life unless they discard a card.

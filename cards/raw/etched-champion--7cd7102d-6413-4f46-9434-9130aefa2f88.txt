@@ -1,0 +1,9 @@
+name: Etched Champion
+oracle_id: 7cd7102d-6413-4f46-9434-9130aefa2f88
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Soldier
+power/toughness: 2/2
+oracle_text:
+  Metalcraft — This creature has protection from each color as long as you control three or more artifacts.
+keywords: Metalcraft

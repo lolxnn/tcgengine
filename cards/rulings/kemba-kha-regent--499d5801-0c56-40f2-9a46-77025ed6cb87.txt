@@ -1,0 +1,5 @@
+name: Kemba, Kha Regent
+oracle_id: 499d5801-0c56-40f2-9a46-77025ed6cb87
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): The number of Equipment attached to Kemba is determined as the ability resolves. If Kemba is no longer on the battlefield at that time, its last existence on the battlefield is checked to determine the number of Equipment attached to it.

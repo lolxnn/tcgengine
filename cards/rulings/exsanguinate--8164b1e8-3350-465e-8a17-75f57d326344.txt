@@ -1,0 +1,5 @@
+name: Exsanguinate
+oracle_id: 8164b1e8-3350-465e-8a17-75f57d326344
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Players can lose more life than they have. For example, say you're playing a multiplayer game in which one of your opponents has 3 life and your other opponent has 10 life. If you cast Exsanguinate with X of 4, your opponents will wind up at -1 life and 6 life, respectively. You'll gain 8 life.

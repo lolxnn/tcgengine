@@ -1,0 +1,7 @@
+name: Tower of Calamities
+oracle_id: 27618701-e8c9-4117-94f3-3836cf34990d
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {8}, {T}: This artifact deals 12 damage to target creature.

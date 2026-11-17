@@ -1,0 +1,8 @@
+name: Ratchet Bomb
+oracle_id: 255d752a-8251-4e4c-99d6-4a1648de1474
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Put a charge counter on this artifact.
+  {T}, Sacrifice this artifact: Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact.

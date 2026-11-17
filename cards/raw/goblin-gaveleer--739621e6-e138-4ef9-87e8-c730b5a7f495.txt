@@ -1,0 +1,10 @@
+name: Goblin Gaveleer
+oracle_id: 739621e6-e138-4ef9-87e8-c730b5a7f495
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  Trample
+  This creature gets +2/+0 for each Equipment attached to it.
+keywords: Trample

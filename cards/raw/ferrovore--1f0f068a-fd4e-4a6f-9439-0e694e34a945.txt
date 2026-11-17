@@ -1,0 +1,8 @@
+name: Ferrovore
+oracle_id: 1f0f068a-fd4e-4a6f-9439-0e694e34a945
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  {R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn.

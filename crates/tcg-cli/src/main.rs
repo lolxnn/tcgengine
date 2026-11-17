@@ -10,6 +10,7 @@ use tcg_kernel::{Audience, CardId, Event, Game, Limits, Outcome};
 const USAGE: &str = "\
 usage:
   tcg pool                         the card pool, with capability status
+  tcg check FILE...                compile card files; report errors or the capability status
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
   tcg bundle                       write web/pool.bundle (the card pool for the simulator page)
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
@@ -23,6 +24,71 @@ fn flag(args: &[String], name: &str) -> Option<u64> {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("check") => {
+            // Each file on its own, against the prelude: compile errors, the oracle id against
+            // the raw file of the same stem, and the capability gate (v0.5 B.12).
+            let root = tcg_harness::repo_root();
+            let prelude_src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("prelude");
+            let prelude = tcg_lang::load_prelude(&prelude_src).expect("prelude compiles");
+            let keywords = tcg_harness::keywords(&root);
+            let mut failed = false;
+            for file in &args[1..] {
+                let path = std::path::Path::new(file);
+                let src = match std::fs::read_to_string(path) {
+                    Ok(s) => s,
+                    Err(e) => {
+                        println!("{file}: {e}");
+                        failed = true;
+                        continue;
+                    }
+                };
+                let defs = match tcg_lang::compile_source(&src, &prelude) {
+                    Ok(d) => d,
+                    Err(errs) => {
+                        for e in errs {
+                            println!("{file}: error: {e:?}");
+                        }
+                        failed = true;
+                        continue;
+                    }
+                };
+                let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("");
+                let raw = std::fs::read_to_string(root.join("cards/raw").join(format!("{stem}.txt"))).ok();
+                for d in &defs {
+                    if let (Some(raw), Some(id)) = (&raw, &d.oracle_id)
+                        && !raw.contains(id.as_str())
+                    {
+                        println!("{file}: {}: oracle-id doesn't match cards/raw/{stem}.txt", d.name);
+                        failed = true;
+                    }
+                }
+                let n = defs.len();
+                let names: Vec<String> = defs.iter().map(|d| d.name.clone()).collect();
+                match tcg_kernel::CardDb::with_keywords(defs, keywords.clone()) {
+                    Ok(db) => {
+                        for i in 0..n {
+                            let status = match db.support(CardId(i as u32)) {
+                                Some(Ok(())) => "playable".to_string(),
+                                Some(Err(why)) => {
+                                    failed = true;
+                                    format!("gated: {why}")
+                                }
+                                None => "?".into(),
+                            };
+                            let name = db.get(CardId(i as u32)).map_or(names[i].clone(), |d| d.name.clone());
+                            println!("{file}: {name}: {status}");
+                        }
+                    }
+                    Err(e) => {
+                        println!("{file}: {e:?}");
+                        failed = true;
+                    }
+                }
+            }
+            if failed {
+                return ExitCode::FAILURE;
+            }
+        }
         Some("pool") => {
             let db = db();
             for i in 0..db.len() {

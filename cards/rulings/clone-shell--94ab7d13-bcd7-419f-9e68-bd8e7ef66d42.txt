@@ -1,0 +1,7 @@
+name: Clone Shell
+oracle_id: 94ab7d13-bcd7-419f-9e68-bd8e7ef66d42
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): As Clone Shell's first ability resolves, you must exile one of the cards you look at, even if none of them is a creature card.
+- 2020-08-07 (wotc): As Clone Shell's second ability resolves, if the exiled card is not a creature card, it simply remains in exile face up.
+- 2020-08-07 (wotc): If you gain control of another player's Clone Shell, you can't look at the face-down exiled card. However, if Clone Shell dies, you turn that card face up and, if it's a creature card, you put it onto the battlefield under your control.

@@ -1,0 +1,9 @@
+name: Contagion Clasp
+oracle_id: 43f2d81e-aa01-4fa9-9046-6a27a05dbd2d
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, put a -1/-1 counter on target creature.
+  {4}, {T}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

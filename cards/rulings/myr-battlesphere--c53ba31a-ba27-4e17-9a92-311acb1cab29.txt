@@ -1,0 +1,7 @@
+name: Myr Battlesphere
+oracle_id: c53ba31a-ba27-4e17-9a92-311acb1cab29
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): As the last ability resolves, you can tap untapped Myr you control even if Myr Battlesphere is no longer on the battlefield by then. If that has happened, Myr Battlesphere won't be able to get the +X/+0 bonus, but it will still deal X damage to the appropriate player or planeswalker.
+- 2020-08-07 (wotc): You can tap any untapped Myr you control as the last ability resolves, not just the Myr tokens you created with the first ability. This includes Myr that haven't been under your control since your most recent turn began.
+- 2020-08-07 (wotc): You choose the value for X as the last ability resolves. You can't choose a value for X that's greater than the number of untapped Myr you control.

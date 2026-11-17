@@ -1,0 +1,7 @@
+name: Golem's Heart
+oracle_id: 650890bc-aba6-45fb-8096-3a36b0a015b3
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a player casts an artifact spell, you may gain 1 life.

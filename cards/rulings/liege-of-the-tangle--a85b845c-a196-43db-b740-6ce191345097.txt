@@ -1,0 +1,6 @@
+name: Liege of the Tangle
+oracle_id: a85b845c-a196-43db-b740-6ce191345097
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If an awakening counter is moved from an affected land to another land, this doesn't cause the recipient to be affected by Liege of the Tangle's ability.
+- 2020-08-07 (wotc): Whether an affected land remains an 8/8 green Elemental creature depends only on whether it still has an awakening counter on it, not on whether Liege of the Tangle is still on the battlefield.

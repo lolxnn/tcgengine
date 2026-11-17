@@ -1,0 +1,8 @@
+name: Necrotic Ooze
+oracle_id: 2fdeb920-2e48-4308-9517-743eec219c04
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Ooze
+power/toughness: 4/3
+oracle_text:
+  As long as this creature is on the battlefield, it has all activated abilities of all creature cards in all graveyards.

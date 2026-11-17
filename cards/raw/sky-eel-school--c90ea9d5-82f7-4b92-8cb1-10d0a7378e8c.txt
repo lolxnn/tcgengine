@@ -1,0 +1,10 @@
+name: Sky-Eel School
+oracle_id: c90ea9d5-82f7-4b92-8cb1-10d0a7378e8c
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Fish
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, draw a card, then discard a card.
+keywords: Flying

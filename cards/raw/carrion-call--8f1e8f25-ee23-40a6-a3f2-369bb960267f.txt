@@ -1,0 +1,7 @@
+name: Carrion Call
+oracle_id: 8f1e8f25-ee23-40a6-a3f2-369bb960267f
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Create two 1/1 green Phyrexian Insect creature tokens with infect. (They deal damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)

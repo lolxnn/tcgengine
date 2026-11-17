@@ -1,0 +1,8 @@
+name: Copperline Gorge
+oracle_id: a05f641c-15c9-43dc-ae0d-1ea372fd33d5
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {R} or {G}.

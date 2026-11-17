@@ -1,0 +1,10 @@
+name: Nim Deathmantle
+oracle_id: 66d41377-626d-4ae6-ba86-17bf0c8b3362
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2, has intimidate, and is a black Zombie. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  Whenever a nontoken creature is put into your graveyard from the battlefield, you may pay {4}. If you do, return that card to the battlefield and attach this Equipment to it.
+  Equip {4}
+keywords: Equip

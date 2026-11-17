@@ -1,0 +1,8 @@
+name: Lux Cannon
+oracle_id: ebdf26a4-77ee-4635-8d52-926bdca623f7
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {T}: Put a charge counter on this artifact.
+  {T}, Remove three charge counters from this artifact: Destroy target permanent.

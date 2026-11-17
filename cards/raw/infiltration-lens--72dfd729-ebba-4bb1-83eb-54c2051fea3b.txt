@@ -1,0 +1,9 @@
+name: Infiltration Lens
+oracle_id: 72dfd729-ebba-4bb1-83eb-54c2051fea3b
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature becomes blocked by a creature, you may draw two cards.
+  Equip {1}
+keywords: Equip

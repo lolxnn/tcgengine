@@ -1,0 +1,9 @@
+name: Echo Circlet
+oracle_id: 17134950-fdb3-48d0-b541-419db673f4c9
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature can block an additional creature each combat.
+  Equip {1}
+keywords: Equip

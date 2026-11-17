@@ -1,0 +1,112 @@
+---
+name: card-conversion
+description: CORE skill for converting Magic cards (Oracle text in cards/raw) into the card language (cards/oracle/*.card), and for deciding how to express a card the language can't yet. Its central rule is composition over IR vocabulary. Use when converting cards (alone or as a batch agent), adding prelude definitions or IR constructs for cards, or reviewing conversions.
+---
+
+# Card conversion
+
+A card's behaviour is **data**: a `.card` file in the card language (S-expressions), compiled
+with `cards/prelude.card` into IR that the kernel interprets. There is **no per-card code**:
+never a card name, Oracle id or special case in Rust (see v0.5 §7, the authoring decision).
+
+## The central rule: composition over IR vocabulary
+
+Express a card by **composing what exists**. New vocabulary is the last resort, and when it is
+needed it is **general**, never shaped after one card. Work down this ladder and stop at the
+first rung that works:
+
+1. **Existing constructs.** Almost every sentence of Oracle text is a template already used by
+   a converted card. Find it (see "Finding how to say it") and compose.
+2. **A prelude definition** (`defverb`, `defselector`, `defkeyword` in `cards/prelude.card`),
+   built only from existing constructs, when a phrase is a named game concept or recurs
+   across cards ("any target", "exile", "regenerate", "unless P pays", a keyword). Cite its CR
+   rule in a comment. Prelude definitions cost nothing at runtime and keep the IR small.
+3. **A new IR construct** (verb, selector, predicate, expression, modifier, event pattern) only
+   when the meaning can't be composed: it needs a kernel procedure, a new kind of state or a
+   rule the kernel must enforce. Then:
+   - name it after the **rules concept** (the CR term), not the card; give it parameters so
+     every card with that concept can use it;
+   - one implementation in the kernel, cited with its CR rule and annotated with `cargo cr`;
+   - a one-off verb only for an effect that is truly one of a kind (coin flip, ending the
+     turn): judgement, but the default answer is "compose".
+4. **Never approximate (P1).** If a card can't be expressed exactly, don't write it: report it
+   as blocked with the missing construct.
+
+Warning sign: a construct used by exactly one card. Each set's coverage report should keep
+that share low; if it grows, the language is turning into escape hatches.
+
+## Workflow for one card
+
+1. Input `cards/raw/<slug>--<oracle_id>.txt`: Oracle text, cost, type line, P/T, loyalty.
+   Rulings are in `cards/rulings/` (same file name) when there are any: read them, they settle
+   interactions the text leaves implicit.
+2. Output `cards/oracle/<same stem>.card`, one card per file, header first, then the Oracle text
+   as comments, each followed by its code (as in the examples below). Reminder text (in
+   parentheses) is ignored; rules come from the Oracle text. Vanilla cards and basic lands need
+   no `.card` file (they are read from `cards/raw`).
+3. Check: `./target/release/tcg check cards/oracle/<file>.card` (build first with
+   `cargo build --release -p tcg-cli`). It compiles the file, checks the oracle id against the
+   raw file, and reports `playable` or the capability gap (`gated: …`).
+4. Rules questions: the `cr-lookup` skill (`cargo cr`). Never cite a rule number from memory.
+
+## Finding how to say it
+
+- **Converted cards are the reference.** Every `.card` file carries its Oracle text as comments,
+  so search by phrasing:
+  `grep -l "deals .* damage to any target" cards/oracle/*.card`,
+  `grep -B1 -A3 "When this creature dies" cards/oracle/*.card`.
+- **The prelude** (`cards/prelude.card`) holds the definitions (selectors, verbs, keywords).
+- **The compiler** (`crates/tcg-lang/src/compile.rs`) is the authoritative list of forms: grep
+  for `"form-name" =>`. `docs/architectures/ir-v2.md` describes the IR and its semantics.
+  (`docs/card-authoring.md` describes the old v0.3 language: don't use it.)
+
+## Format examples
+
+```
+(card "Goblin Arsonist"
+  (oracle-id "c1177f22-a1cf-4da3-a68d-ff954e878403")
+  (cost {R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 1 1)
+  ; When this creature dies, you may have it deal 1 damage to any target.
+  (triggered (dies x (is this))
+    (target t any-target)
+    (may :by you (damage this 1 t))))
+
+(card "Oblivion Ring"
+  (oracle-id "bd9b9772-f5f9-4c6b-913e-7193bea5d0a7")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile another target nonland permanent.
+  ; When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.
+  (triggered (enters x (is this)) (target t (permanents (and (not land) other))) (exile-linked t))
+  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))
+```
+
+## Batch conversion with agents
+
+A batch agent converts its list and **does not change the language**: it doesn't edit
+`cards/prelude.card`, Rust code, or files outside its list (other agents work in parallel).
+For each card it either writes a `.card` file that `tcg check` reports `playable`, or leaves
+no file and reports the card. Its final report:
+
+```
+CONVERTED (n): name, name, …
+BLOCKED (n):
+- Card Name — "the Oracle sentence" — needs: <general construct, named after the rules
+  concept> (CR <rule>) — also needed by: <other cards in the batch>
+- …
+PRELUDE PROPOSALS: (defverb/defselector/defkeyword …) written from existing constructs, with
+  the cards that would use them
+DOUBTS: converted cards whose reading of the rules the reviewer should check
+```
+
+The coordinator then groups the blocked cards by missing construct, applies the ladder above
+(prelude first, then general IR), implements, and converts the rest; the person reviews.
+
+## After a batch
+
+- `./target/release/tcg set <set>` writes `cards/sets/<set>.md` (status of every card).
+- `cargo test --release` (random games over the whole pool exercise every playable card).
+- `cargo cr check` when rules were annotated.

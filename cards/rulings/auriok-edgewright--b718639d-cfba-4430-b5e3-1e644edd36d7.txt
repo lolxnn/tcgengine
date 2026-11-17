@@ -1,0 +1,5 @@
+name: Auriok Edgewright
+oracle_id: b718639d-cfba-4430-b5e3-1e644edd36d7
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If Auriok Edgewright has double strike as the combat damage step begins, there will be a second combat damage step. As that second combat damage step begins, if Auriok Edgewright no longer has double strike (perhaps because an artifact creature you controlled was destroyed), Auriok Edgewright will not assign combat damage a second time.

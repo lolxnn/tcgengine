@@ -1,0 +1,7 @@
+name: Volition Reins
+oracle_id: bda496f9-5362-46f2-ad4f-cd96410c3c61
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Gaining control of a permanent doesn't cause you to gain control of any Auras or Equipment attached to it.
+- 2011-01-01 (wotc): If the enchanted permanent is untapped as Volition Reins enters, the triggered ability won't trigger at all.
+- 2011-01-01 (wotc): Volition Reins may target and may enchant an untapped permanent.

@@ -1,0 +1,10 @@
+name: Ichor Rats
+oracle_id: f8148664-49c0-421f-93a5-cd59e4e9ea36
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Phyrexian Rat
+power/toughness: 2/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  When this creature enters, each player gets a poison counter.
+keywords: Infect

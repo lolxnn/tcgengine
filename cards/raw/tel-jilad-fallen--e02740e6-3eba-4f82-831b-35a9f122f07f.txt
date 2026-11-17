@@ -1,0 +1,10 @@
+name: Tel-Jilad Fallen
+oracle_id: e02740e6-3eba-4f82-831b-35a9f122f07f
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Phyrexian Elf Warrior
+power/toughness: 3/1
+oracle_text:
+  Protection from artifacts
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Protection, Infect

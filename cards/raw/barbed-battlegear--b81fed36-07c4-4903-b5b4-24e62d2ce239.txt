@@ -1,0 +1,9 @@
+name: Barbed Battlegear
+oracle_id: b81fed36-07c4-4903-b5b4-24e62d2ce239
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +4/-1.
+  Equip {2}
+keywords: Equip

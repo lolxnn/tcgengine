@@ -1,0 +1,5 @@
+name: Venser's Journal
+oracle_id: f7907327-4df3-4bb2-a274-03d9e266af2f
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If multiple effects modify your hand size, apply them in timestamp order. For example, if you put Null Profusion (an enchantment that says your maximum hand size is two) onto the battlefield and then put Venser's Journal onto the battlefield, you'll have no maximum hand size. However, if those permanents enter in the opposite order, your maximum hand size would be two.

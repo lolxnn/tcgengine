@@ -1,0 +1,7 @@
+name: Untamed Might
+oracle_id: 4b6dd710-f7f2-4fc8-9b66-b48c7737b135
+layout: normal
+mana_cost: {X}{G}
+type_line: Instant
+oracle_text:
+  Target creature gets +X/+X until end of turn.

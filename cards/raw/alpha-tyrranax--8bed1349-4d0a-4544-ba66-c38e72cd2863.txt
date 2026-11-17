@@ -1,0 +1,7 @@
+name: Alpha Tyrranax
+oracle_id: 8bed1349-4d0a-4544-ba66-c38e72cd2863
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Dinosaur Beast
+power/toughness: 6/5
+oracle_text: (none)

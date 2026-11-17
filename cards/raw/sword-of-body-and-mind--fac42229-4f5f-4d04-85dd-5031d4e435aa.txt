@@ -1,0 +1,10 @@
+name: Sword of Body and Mind
+oracle_id: fac42229-4f5f-4d04-85dd-5031d4e435aa
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has protection from green and from blue.
+  Whenever equipped creature deals combat damage to a player, you create a 2/2 green Wolf creature token and that player mills ten cards.
+  Equip {2}
+keywords: Equip, Mill

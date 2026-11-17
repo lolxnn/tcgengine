@@ -1,0 +1,5 @@
+name: Melt Terrain
+oracle_id: 1c0940d6-9f0d-4d84-ab28-ff6595254675
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If the targeted land is an illegal target by the time Melt Terrain resolves, the spell won’t resolve. No damage will be dealt.

@@ -1,0 +1,10 @@
+name: Sylvok Lifestaff
+oracle_id: e69b8388-1311-427f-9300-42badd5338ff
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0.
+  Whenever equipped creature dies, you gain 3 life.
+  Equip {1}
+keywords: Equip

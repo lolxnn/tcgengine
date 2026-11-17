@@ -1,0 +1,7 @@
+name: Seize the Initiative
+oracle_id: f6653d90-cd30-4b2b-9592-97d5769dc3d8
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Target creature gets +1/+1 and gains first strike until end of turn.

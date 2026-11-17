@@ -1,0 +1,9 @@
+name: Contagion Engine
+oracle_id: 482bd55a-ba73-4722-8643-94fa12818515
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, put a -1/-1 counter on each creature target player controls.
+  {4}, {T}: Proliferate twice. (Choose any number of permanents and/or players, then give each another counter of each kind already there. Then do it again.)
+keywords: Proliferate

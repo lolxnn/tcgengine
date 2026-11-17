@@ -1,0 +1,6 @@
+name: Argentum Armor
+oracle_id: d0a1f39b-cda4-4925-83f8-2161f575edfb
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): The second ability triggers and resolves during the declare attackers step. The target permanent will be destroyed before blockers are declared.
+- 2011-01-01 (wotc): You may target any permanent with the triggered ability, not just one controlled by the defending player. If no other player controls a permanent, you must target one of your own.

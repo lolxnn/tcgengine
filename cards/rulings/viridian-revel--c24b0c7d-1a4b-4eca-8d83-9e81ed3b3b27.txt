@@ -1,0 +1,5 @@
+name: Viridian Revel
+oracle_id: c24b0c7d-1a4b-4eca-8d83-9e81ed3b3b27
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): It doesn’t matter who controlled the artifact while it was on the battlefield, only whose graveyard it was put into.

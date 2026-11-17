@@ -1,0 +1,9 @@
+name: Snapsail Glider
+oracle_id: 43e2e1ed-5c6a-49b4-8ab8-57861c02fc3e
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 2/2
+oracle_text:
+  Metalcraft — This creature has flying as long as you control three or more artifacts.
+keywords: Metalcraft

@@ -1,0 +1,8 @@
+name: Venser's Journal
+oracle_id: f7907327-4df3-4bb2-a274-03d9e266af2f
+layout: normal
+mana_cost: {5}
+type_line: Artifact — Book
+oracle_text:
+  You have no maximum hand size.
+  At the beginning of your upkeep, you gain 1 life for each card in your hand.

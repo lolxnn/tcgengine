@@ -1,0 +1,7 @@
+name: Scoria Elemental
+oracle_id: 1a6e8369-241f-4ddc-b4cd-a974d6b689a7
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Elemental
+power/toughness: 6/1
+oracle_text: (none)

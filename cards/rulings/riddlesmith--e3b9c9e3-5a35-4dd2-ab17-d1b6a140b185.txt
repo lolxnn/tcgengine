@@ -1,0 +1,6 @@
+name: Riddlesmith
+oracle_id: e3b9c9e3-5a35-4dd2-ab17-d1b6a140b185
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2020-08-07 (wotc): You draw a card and discard a card all while Riddlesmith's ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

@@ -1,0 +1,8 @@
+name: Tunnel Ignus
+oracle_id: 41353001-eba4-45b5-8dd2-09d49b63b6b1
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Elemental
+power/toughness: 2/1
+oracle_text:
+  Whenever a land enters under an opponent's control, if that player had another land enter the battlefield under their control this turn, this creature deals 3 damage to that player.

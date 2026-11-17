@@ -1,0 +1,10 @@
+name: Cystbearer
+oracle_id: 81704164-bad9-4e52-9b69-3d49e92fe284
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): A player who has ten or more poison counters loses the game. This is a state-based action.
+- 2011-01-01 (wotc): Damage from a source with infect affects planeswalkers normally.
+- 2011-01-01 (wotc): Damage from a source with infect is damage in all respects. If the source with infect also has lifelink, damage dealt by that source also causes its controller to gain that much life. Damage from a source with infect can be prevented or redirected. Abilities that trigger on damage being dealt will trigger if a source with infect deals damage, if appropriate.
+- 2011-01-01 (wotc): If damage from a source with infect that would be dealt to a player is prevented, that player doesn’t get poison counters. If damage from a source with infect that would be dealt to a creature is prevented, that creature doesn’t get -1/-1 counters.
+- 2011-01-01 (wotc): Infect’s effect applies to any damage, not just combat damage.
+- 2011-01-01 (wotc): The -1/-1 counters remain on the creature indefinitely. They’re not removed if the creature regenerates or the turn ends.

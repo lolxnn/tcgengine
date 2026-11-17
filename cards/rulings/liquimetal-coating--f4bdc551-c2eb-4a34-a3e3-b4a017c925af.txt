@@ -1,0 +1,6 @@
+name: Liquimetal Coating
+oracle_id: f4bdc551-c2eb-4a34-a3e3-b4a017c925af
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Becoming an artifact doesn't change what color(s) a permanent is.
+- 2011-01-01 (wotc): You may target any permanent with the ability, including an artifact.

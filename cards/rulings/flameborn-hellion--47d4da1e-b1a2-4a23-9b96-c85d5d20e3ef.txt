@@ -1,0 +1,5 @@
+name: Flameborn Hellion
+oracle_id: 47d4da1e-b1a2-4a23-9b96-c85d5d20e3ef
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If, during your declare attackers step, Flameborn Hellion is tapped, is affected by a spell or ability that says it can't attack, or is affected by "summoning sickness," then it doesn't attack. If there's a cost associated with having Flameborn Hellion attack, you aren't forced to pay that cost, so it doesn't have to attack in that case either.

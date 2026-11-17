@@ -1,0 +1,5 @@
+name: Snapsail Glider
+oracle_id: 43e2e1ed-5c6a-49b4-8ab8-57861c02fc3e
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): For the purposes of combat, whether Snapsail Glider has flying is relevant only as the declare blockers step begins. If an attacking Snapsail Glider without flying becomes blocked, gaining control of enough artifacts to cause it to have flying won't change that. Similarly, if a Snapsail Glider with flying blocks another creature with flying, losing control of enough artifacts to cause the Glider to lose flying won't change that.

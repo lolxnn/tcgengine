@@ -1,0 +1,7 @@
+name: Moriok Reaver
+oracle_id: 9bd62fa0-b99c-4b64-a6f6-608cf01f8ef3
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text: (none)

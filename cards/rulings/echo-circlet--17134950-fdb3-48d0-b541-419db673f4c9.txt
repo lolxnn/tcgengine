@@ -1,0 +1,6 @@
+name: Echo Circlet
+oracle_id: 17134950-fdb3-48d0-b541-419db673f4c9
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Destroying or unequipping the Echo Circlet after blockers have been declared will not undo any blocks made by the equipped creature.
+- 2011-01-01 (wotc): Echo Circlet’s effect is cumulative. If it equips a creature that can already block an additional creature, now it can block three creatures. The same is true if two Echo Circlets equip the same creature, for example.

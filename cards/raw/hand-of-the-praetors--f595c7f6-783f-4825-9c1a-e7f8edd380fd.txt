@@ -1,0 +1,11 @@
+name: Hand of the Praetors
+oracle_id: f595c7f6-783f-4825-9c1a-e7f8edd380fd
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Phyrexian Zombie
+power/toughness: 3/2
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  Other creatures you control with infect get +1/+1.
+  Whenever you cast a creature spell with infect, target player gets a poison counter.
+keywords: Infect

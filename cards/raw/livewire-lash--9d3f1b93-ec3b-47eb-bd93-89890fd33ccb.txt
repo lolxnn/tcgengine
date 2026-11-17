@@ -1,0 +1,9 @@
+name: Livewire Lash
+oracle_id: 9d3f1b93-ec3b-47eb-bd93-89890fd33ccb
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0 and has "Whenever this creature becomes the target of a spell, this creature deals 2 damage to any target."
+  Equip {2}
+keywords: Equip

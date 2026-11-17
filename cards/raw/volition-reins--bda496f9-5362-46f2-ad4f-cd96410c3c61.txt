@@ -1,0 +1,10 @@
+name: Volition Reins
+oracle_id: bda496f9-5362-46f2-ad4f-cd96410c3c61
+layout: normal
+mana_cost: {3}{U}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant permanent
+  When this Aura enters, if enchanted permanent is tapped, untap it.
+  You control enchanted permanent.
+keywords: Enchant

@@ -1,0 +1,5 @@
+name: Strider Harness
+oracle_id: bd4ad383-8c40-4dda-bc9c-ba8a001d6882
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If a creature enters the battlefield under your control and gains haste, but then loses it before attacking, it won’t be able to attack that turn. This means that you can’t use one Strider Harness to allow two new creatures to attack in the same turn.

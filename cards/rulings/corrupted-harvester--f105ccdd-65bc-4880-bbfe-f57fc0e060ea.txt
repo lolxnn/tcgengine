@@ -1,0 +1,5 @@
+name: Corrupted Harvester
+oracle_id: f105ccdd-65bc-4880-bbfe-f57fc0e060ea
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): You may sacrifice Corrupted Harvester to pay for its own regeneration ability. If you do, however, it won’t regenerate. It’ll just end up in its owner’s graveyard as a result of the sacrifice.

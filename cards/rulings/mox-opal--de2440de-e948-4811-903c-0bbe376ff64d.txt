@@ -1,0 +1,5 @@
+name: Mox Opal
+oracle_id: de2440de-e948-4811-903c-0bbe376ff64d
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If you control Mox Opal and one other artifact, then have a second Mox Opal enter the battlefield as your third artifact, you can't activate either one's mana ability before putting one into your graveyard due to the “legend rule.”

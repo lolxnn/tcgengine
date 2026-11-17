@@ -1,0 +1,9 @@
+name: Darksteel Myr
+oracle_id: f90fe86c-5cca-483b-93c2-6e856fa01c88
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Myr
+power/toughness: 0/1
+oracle_text:
+  Indestructible (Damage and effects that say "destroy" don't destroy this creature. If its toughness is 0 or less, it still dies.)
+keywords: Indestructible

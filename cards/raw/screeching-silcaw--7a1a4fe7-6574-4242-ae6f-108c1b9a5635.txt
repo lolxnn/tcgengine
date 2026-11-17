@@ -1,0 +1,10 @@
+name: Screeching Silcaw
+oracle_id: 7a1a4fe7-6574-4242-ae6f-108c1b9a5635
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Metalcraft — Whenever this creature deals combat damage to a player, if you control three or more artifacts, that player mills four cards.
+keywords: Flying, Metalcraft, Mill

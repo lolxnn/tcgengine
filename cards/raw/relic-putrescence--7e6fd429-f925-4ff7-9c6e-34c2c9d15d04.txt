@@ -1,0 +1,9 @@
+name: Relic Putrescence
+oracle_id: 7e6fd429-f925-4ff7-9c6e-34c2c9d15d04
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact
+  Whenever enchanted artifact becomes tapped, its controller gets a poison counter.
+keywords: Enchant

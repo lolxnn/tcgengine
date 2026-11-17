@@ -1,0 +1,9 @@
+name: Dispense Justice
+oracle_id: a47bf064-b810-43d0-89a5-13c107a317b0
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Target player sacrifices an attacking creature of their choice.
+  Metalcraft — That player sacrifices two attacking creatures of their choice instead if you control three or more artifacts.
+keywords: Metalcraft

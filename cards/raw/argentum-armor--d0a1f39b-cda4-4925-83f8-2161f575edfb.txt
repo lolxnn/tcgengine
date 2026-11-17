@@ -1,0 +1,10 @@
+name: Argentum Armor
+oracle_id: d0a1f39b-cda4-4925-83f8-2161f575edfb
+layout: normal
+mana_cost: {6}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +6/+6.
+  Whenever equipped creature attacks, destroy target permanent.
+  Equip {6}
+keywords: Equip

@@ -1,0 +1,5 @@
+name: Trinket Mage
+oracle_id: ffc95093-24a2-4616-a44a-24788e8df9c8
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If a card in a player's library has {X} in its mana cost, X is considered to be 0.

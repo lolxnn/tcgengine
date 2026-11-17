@@ -1,0 +1,5 @@
+name: Neurok Replica
+oracle_id: de8cdbd4-d8f7-4ce8-a69b-6d2020beff63
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): You may target Neurok Replica with its own ability. However, if you do, the ability won’t resolve for having an illegal target.

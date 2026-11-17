@@ -1,0 +1,8 @@
+name: Riddlesmith
+oracle_id: e3b9c9e3-5a35-4dd2-ab17-d1b6a140b185
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Artificer
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast an artifact spell, you may draw a card. If you do, discard a card.

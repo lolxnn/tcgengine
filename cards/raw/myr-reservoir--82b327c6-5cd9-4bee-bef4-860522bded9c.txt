@@ -1,0 +1,8 @@
+name: Myr Reservoir
+oracle_id: 82b327c6-5cd9-4bee-bef4-860522bded9c
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}{C}. Spend this mana only to cast Myr spells or activate abilities of Myr.
+  {3}, {T}: Return target Myr card from your graveyard to your hand.

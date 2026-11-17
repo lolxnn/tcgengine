@@ -1,0 +1,10 @@
+name: Darkslick Drake
+oracle_id: cef11518-ecb2-4250-996c-a03fa9dfb09e
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Phyrexian Drake
+power/toughness: 2/4
+oracle_text:
+  Flying
+  When this creature dies, draw a card.
+keywords: Flying

@@ -1,0 +1,8 @@
+name: Copper Myr
+oracle_id: 8b52f30c-5e38-4333-88ab-901b37105b36
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Myr
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G}.

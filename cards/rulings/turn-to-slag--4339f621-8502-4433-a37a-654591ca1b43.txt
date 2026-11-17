@@ -1,0 +1,6 @@
+name: Turn to Slag
+oracle_id: 4339f621-8502-4433-a37a-654591ca1b43
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If the target creature is an illegal target by the time Turn to Slag tries to resolve, the spell won't resolve. You won't destroy any Equipment.
+- 2020-06-23 (wotc): Turn to Slag can target a creature that has no Equipment attached to it.

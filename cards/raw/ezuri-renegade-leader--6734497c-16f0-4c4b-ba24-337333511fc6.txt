@@ -1,0 +1,10 @@
+name: Ezuri, Renegade Leader
+oracle_id: 6734497c-16f0-4c4b-ba24-337333511fc6
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 2/2
+oracle_text:
+  {G}: Regenerate another target Elf.
+  {2}{G}{G}{G}: Elf creatures you control get +3/+3 and gain trample until end of turn.
+keywords: Regenerate

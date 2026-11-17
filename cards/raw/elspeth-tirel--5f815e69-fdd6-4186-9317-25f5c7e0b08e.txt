@@ -1,0 +1,10 @@
+name: Elspeth Tirel
+oracle_id: 5f815e69-fdd6-4186-9317-25f5c7e0b08e
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Planeswalker — Elspeth
+loyalty: 4
+oracle_text:
+  +2: You gain 1 life for each creature you control.
+  −2: Create three 1/1 white Soldier creature tokens.
+  −5: Destroy all other permanents except for lands and tokens.

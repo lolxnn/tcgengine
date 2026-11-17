@@ -1,0 +1,6 @@
+name: Golem Artisan
+oracle_id: 8537fc2c-c027-4440-bff4-d046fc198428
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Golem Artisan can be the target of its own abilities.
+- 2020-08-07 (wotc): You don't choose whether the target artifact creature gains flying, trample, or haste until Golem Artisan's second ability resolves.

@@ -1,0 +1,7 @@
+name: Revoke Existence
+oracle_id: 289e1a7c-b301-4395-baf8-e9a1c6d38aab
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Exile target artifact or enchantment.

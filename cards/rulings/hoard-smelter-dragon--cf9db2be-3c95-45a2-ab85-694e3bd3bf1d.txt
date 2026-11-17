@@ -1,0 +1,7 @@
+name: Hoard-Smelter Dragon
+oracle_id: cf9db2be-3c95-45a2-ab85-694e3bd3bf1d
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If the mana cost of a permanent includes {X}, that X is considered to be 0.
+- 2011-01-01 (wotc): If the targeted artifact is an illegal target by the time the activated ability resolves, the ability doesn't resolve. Hoard-Smelter Dragon won't get the bonus.
+- 2013-07-01 (wotc): If the activated ability resolves but the targeted artifact isn't destroyed (perhaps because it has indestructible or it regenerates), Hoard-Smelter Dragon will still get the bonus.

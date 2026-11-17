@@ -1,0 +1,7 @@
+name: Geth, Lord of the Vault
+oracle_id: d2310103-ec84-49df-bb12-0f0f175ee801
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a card in a player's graveyard has {X} in its mana cost, X is considered to be 0.
+- 2020-08-07 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, any spells and/or permanents you control from Geth's last ability are exiled.
+- 2020-08-07 (wotc): The target card must have mana value exactly X. You can't overpay to have the player mill more cards.

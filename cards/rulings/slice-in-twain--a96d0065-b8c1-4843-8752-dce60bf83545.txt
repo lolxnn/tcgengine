@@ -1,0 +1,5 @@
+name: Slice in Twain
+oracle_id: a96d0065-b8c1-4843-8752-dce60bf83545
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If the target artifact or enchantment is an illegal target by the time Slice in Twain resolves, the entire spell doesn’t resolve. You won’t draw a card. If, on the other hand, the target is a legal target but isn’t destroyed (most likely because it has indestructible), you’ll draw a card.

@@ -1,0 +1,6 @@
+name: Auriok Sunchaser
+oracle_id: 5e07d314-119f-4918-9105-77543ccae7e6
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): For the purposes of blocking (either because Auriok Sunchaser is attacking or because a creature with flying is attacking Auriok Sunchaser’s controller), whether Auriok Sunchaser has flying is checked only as the declare blockers step begins.
+- 2011-01-01 (wotc): If Auriok Sunchaser blocks a creature with flying, causing it to lose flying (by destroying an artifact its controller controls, for example) won’t change that.

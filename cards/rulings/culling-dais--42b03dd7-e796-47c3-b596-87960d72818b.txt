@@ -1,0 +1,5 @@
+name: Culling Dais
+oracle_id: 42b03dd7-e796-47c3-b596-87960d72818b
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): As Culling Dais's last ability resolves, its last existence on the battlefield is checked to determine how many charge counters were on it.

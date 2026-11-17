@@ -1,0 +1,8 @@
+name: Oxidda Scrapmelter
+oracle_id: cef64ec6-cdfb-42a4-9a4a-3ef5448e93fc
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Beast
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, destroy target artifact.

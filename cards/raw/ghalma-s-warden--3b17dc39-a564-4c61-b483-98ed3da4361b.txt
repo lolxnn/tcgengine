@@ -1,0 +1,9 @@
+name: Ghalma's Warden
+oracle_id: 3b17dc39-a564-4c61-b483-98ed3da4361b
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Elephant Soldier
+power/toughness: 2/4
+oracle_text:
+  Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+keywords: Metalcraft

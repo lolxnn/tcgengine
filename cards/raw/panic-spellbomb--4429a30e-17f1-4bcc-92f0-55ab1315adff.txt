@@ -1,0 +1,8 @@
+name: Panic Spellbomb
+oracle_id: 4429a30e-17f1-4bcc-92f0-55ab1315adff
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice this artifact: Target creature can't block this turn.
+  When this artifact is put into a graveyard from the battlefield, you may pay {R}. If you do, draw a card.

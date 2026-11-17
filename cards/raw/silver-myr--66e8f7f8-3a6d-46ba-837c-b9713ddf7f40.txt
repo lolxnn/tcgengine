@@ -1,0 +1,8 @@
+name: Silver Myr
+oracle_id: 66e8f7f8-3a6d-46ba-837c-b9713ddf7f40
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Myr
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {U}.

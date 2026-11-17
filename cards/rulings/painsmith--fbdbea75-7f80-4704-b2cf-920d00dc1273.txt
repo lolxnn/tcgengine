@@ -1,0 +1,5 @@
+name: Painsmith
+oracle_id: fbdbea75-7f80-4704-b2cf-920d00dc1273
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

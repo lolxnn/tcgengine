@@ -1,0 +1,9 @@
+name: Semblance Anvil
+oracle_id: bbd0c406-c995-46e0-898d-375fdbede203
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Imprint — When this artifact enters, you may exile a nonland card from your hand.
+  Spells you cast that share a card type with the exiled card cost {2} less to cast.
+keywords: Imprint

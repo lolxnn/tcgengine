@@ -1,0 +1,8 @@
+name: Spikeshot Elder
+oracle_id: 8307bfb0-3ab2-467f-b13c-ad4acadf319c
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Shaman
+power/toughness: 1/1
+oracle_text:
+  {1}{R}{R}: This creature deals damage equal to its power to any target.

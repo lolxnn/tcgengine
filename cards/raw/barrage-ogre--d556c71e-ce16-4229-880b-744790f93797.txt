@@ -1,0 +1,8 @@
+name: Barrage Ogre
+oracle_id: d556c71e-ce16-4229-880b-744790f93797
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 3/3
+oracle_text:
+  {T}, Sacrifice an artifact: This creature deals 2 damage to any target.

@@ -1,0 +1,10 @@
+name: Kemba's Skyguard
+oracle_id: 4c8167af-2eb0-4f0a-a1b9-b61b65bac261
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Cat Knight
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, you gain 2 life.
+keywords: Flying

@@ -1,0 +1,8 @@
+name: Sylvok Replica
+oracle_id: 97818ed4-3590-4a3b-92ce-716f9cfdc78e
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Shaman
+power/toughness: 1/3
+oracle_text:
+  {G}, Sacrifice this creature: Destroy target artifact or enchantment.

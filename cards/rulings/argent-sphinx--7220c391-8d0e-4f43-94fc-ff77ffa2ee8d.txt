@@ -1,0 +1,7 @@
+name: Argent Sphinx
+oracle_id: 7220c391-8d0e-4f43-94fc-ff77ffa2ee8d
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If you activate Argent Sphinx’s metalcraft ability during a turn’s end step, Argent Sphinx will return to the battlefield at the beginning of the following turn’s end step.
+- 2011-01-01 (wotc): If you activate Argent Sphinx’s metalcraft ability, Argent Sphinx will return to the battlefield at the beginning of the next end step no matter how many artifacts you control at that time.
+- 2011-01-01 (wotc): If you control an Argent Sphinx owned by another player and activate its ability, Argent Sphinx will return to the battlefield under your control at the beginning of the next end step. You’ll retain control of it indefinitely.

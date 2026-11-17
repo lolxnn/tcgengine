@@ -1,0 +1,10 @@
+name: Flameborn Hellion
+oracle_id: 47d4da1e-b1a2-4a23-9b96-c85d5d20e3ef
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Hellion
+power/toughness: 5/4
+oracle_text:
+  Haste
+  This creature attacks each combat if able.
+keywords: Haste

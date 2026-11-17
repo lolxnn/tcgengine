@@ -1,0 +1,10 @@
+name: Venser, the Sojourner
+oracle_id: a8bf8ff8-d924-4fd2-b5ed-05b38f55325a
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Legendary Planeswalker — Venser
+loyalty: 3
+oracle_text:
+  +2: Exile target permanent you own. Return it to the battlefield under your control at the beginning of the next end step.
+  −1: Creatures can't be blocked this turn.
+  −8: You get an emblem with "Whenever you cast a spell, exile target permanent."

@@ -1,0 +1,10 @@
+name: Razor Hippogriff
+oracle_id: d121108e-f0bc-469b-bf94-e5e5308014a2
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Hippogriff
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, return target artifact card from your graveyard to your hand. You gain life equal to that card's mana value.
+keywords: Flying

@@ -1,0 +1,7 @@
+name: Necrotic Ooze
+oracle_id: 2fdeb920-2e48-4308-9517-743eec219c04
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keywords are activated abilities; they have colons in their reminder text.
+- 2011-01-01 (wotc): If an activated ability of a card in a graveyard references the card it's printed on by name, treat Necrotic Ooze's version of that ability as though it referenced Necrotic Ooze by name instead. For example, if Cudgel Troll (which says "{G}: Regenerate Cudgel Troll") is in a graveyard, Necrotic Ooze has the ability "{G}: Regenerate Necrotic Ooze."
+- 2011-01-01 (wotc): Necrotic Ooze gains only activated abilities. It doesn't gain keyword abilities (unless those keyword abilities are activated), triggered abilities, or static abilities.

@@ -1,0 +1,9 @@
+name: Arrest
+oracle_id: 81728b98-8cf9-4734-a318-69184bb4d15c
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't attack or block, and its activated abilities can't be activated.
+keywords: Enchant

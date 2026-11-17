@@ -1,0 +1,9 @@
+name: Carapace Forger
+oracle_id: 9e623e0a-3c2d-4536-b12f-9437ef820499
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Artificer
+power/toughness: 2/2
+oracle_text:
+  Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+keywords: Metalcraft

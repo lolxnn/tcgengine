@@ -1,0 +1,8 @@
+name: Chimeric Mass
+oracle_id: 98066238-28f8-41e3-903a-d367927f23ca
+layout: normal
+mana_cost: {X}
+type_line: Artifact
+oracle_text:
+  This artifact enters with X charge counters on it.
+  {1}: Until end of turn, this artifact becomes a Construct artifact creature with "This creature's power and toughness are each equal to the number of charge counters on it."

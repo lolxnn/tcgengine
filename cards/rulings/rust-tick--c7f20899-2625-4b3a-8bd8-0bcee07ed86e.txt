@@ -1,0 +1,9 @@
+name: Rust Tick
+oracle_id: c7f20899-2625-4b3a-8bd8-0bcee07ed86e
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If Rust Tick untaps or leaves the battlefield, its effect will end. This has no immediate visible effect on the affected artifact. (It doesn’t untap immediately, for example.) The artifact will just untap as normal during its controller’s next untap step.
+- 2011-01-01 (wotc): If the affected artifact is untapped by some other spell or ability, Rust Tick’s effect will not end. If you keep Rust Tick tapped, and that artifact becomes tapped again, Rust Tick will continue to prevent it from being untapped during its controller’s untap step.
+- 2011-01-01 (wotc): If you control both Rust Tick and the affected artifact, that artifact won’t untap during the untap step in which you choose to untap Rust Tick. (It will untap during your next one.)
+- 2011-01-01 (wotc): Rust Tick doesn’t track the artifact’s controller. If the affected artifact changes controllers, Rust Tick will prevent it from being untapped during its new controller’s untap step.
+- 2011-01-01 (wotc): You may target a tapped artifact with Rust Tick’s activated ability.

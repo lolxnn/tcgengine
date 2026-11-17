@@ -1,0 +1,10 @@
+name: Bonds of Quicksilver
+oracle_id: 03ce87f1-cdda-4121-8c0a-988642053055
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant, Flash

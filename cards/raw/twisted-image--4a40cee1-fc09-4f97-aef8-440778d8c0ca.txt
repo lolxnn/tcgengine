@@ -1,0 +1,8 @@
+name: Twisted Image
+oracle_id: 4a40cee1-fc09-4f97-aef8-440778d8c0ca
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Switch target creature's power and toughness until end of turn.
+  Draw a card.

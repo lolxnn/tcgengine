@@ -1,0 +1,10 @@
+name: Darksteel Axe
+oracle_id: 3b7ea3ac-ac0a-40aa-b743-d153e1c47d8c
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Indestructible (Effects that say "destroy" don't destroy this Equipment.)
+  Equipped creature gets +2/+0.
+  Equip {2}
+keywords: Indestructible, Equip

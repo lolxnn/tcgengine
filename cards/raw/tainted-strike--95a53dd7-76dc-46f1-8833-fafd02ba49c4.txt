@@ -1,0 +1,7 @@
+name: Tainted Strike
+oracle_id: 95a53dd7-76dc-46f1-8833-fafd02ba49c4
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Target creature gets +1/+0 and gains infect until end of turn. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)

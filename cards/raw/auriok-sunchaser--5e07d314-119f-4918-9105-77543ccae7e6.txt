@@ -1,0 +1,9 @@
+name: Auriok Sunchaser
+oracle_id: 5e07d314-119f-4918-9105-77543ccae7e6
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Metalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and has flying.
+keywords: Metalcraft

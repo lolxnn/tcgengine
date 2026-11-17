@@ -1,0 +1,5 @@
+name: Kuldotha Phoenix
+oracle_id: 884260cf-b3f3-43a4-82b6-4f6a0b19cc75
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): You can activate Kuldotha Phoenix's ability only if it's in your graveyard.

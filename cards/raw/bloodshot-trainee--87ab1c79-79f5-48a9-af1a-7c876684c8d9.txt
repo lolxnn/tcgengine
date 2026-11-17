@@ -1,0 +1,8 @@
+name: Bloodshot Trainee
+oracle_id: 87ab1c79-79f5-48a9-af1a-7c876684c8d9
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/3
+oracle_text:
+  {T}: This creature deals 4 damage to target creature. Activate only if this creature's power is 4 or greater.

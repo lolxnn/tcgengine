@@ -1,0 +1,10 @@
+name: Blistergrub
+oracle_id: f5580a77-a69b-4ee8-9809-4523097cd7ac
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 2/2
+oracle_text:
+  Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  When this creature dies, each opponent loses 2 life.
+keywords: Landwalk, Swampwalk

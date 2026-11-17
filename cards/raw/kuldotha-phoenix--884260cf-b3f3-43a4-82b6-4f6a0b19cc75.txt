@@ -1,0 +1,10 @@
+name: Kuldotha Phoenix
+oracle_id: 884260cf-b3f3-43a4-82b6-4f6a0b19cc75
+layout: normal
+mana_cost: {2}{R}{R}{R}
+type_line: Creature — Phoenix
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  Metalcraft — {4}: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control three or more artifacts.
+keywords: Flying, Metalcraft, Haste

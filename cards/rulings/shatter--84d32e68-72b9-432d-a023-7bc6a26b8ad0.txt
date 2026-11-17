@@ -1,0 +1,5 @@
+name: Shatter
+oracle_id: 84d32e68-72b9-432d-a023-7bc6a26b8ad0
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Regenerating artifacts can regenerate from this.

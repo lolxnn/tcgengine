@@ -1,0 +1,7 @@
+name: Vigil for the Lost
+oracle_id: 87a4caa4-cb08-4a0c-b57a-d6d8474b1f5e
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control dies, you may pay {X}. If you do, you gain X life.

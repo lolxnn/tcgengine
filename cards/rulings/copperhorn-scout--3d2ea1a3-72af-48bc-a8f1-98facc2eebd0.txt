@@ -1,0 +1,6 @@
+name: Copperhorn Scout
+oracle_id: 3d2ea1a3-72af-48bc-a8f1-98facc2eebd0
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): As Copperhorn Scout’s ability resolves, you’ll untap each other creature you control regardless of whether that creature was attacking.
+- 2011-01-01 (wotc): Untapping an attacking creature doesn’t cause it to stop attacking.

@@ -1,0 +1,9 @@
+name: Mimic Vat
+oracle_id: 6ebdc9f3-6b23-4716-8011-48f00d7e30c8
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Imprint — Whenever a nontoken creature dies, you may exile that card. If you do, return each other card exiled with this artifact to its owner's graveyard.
+  {3}, {T}: Create a token that's a copy of a card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.
+keywords: Imprint

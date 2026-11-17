@@ -1,0 +1,10 @@
+name: Heavy Arbalest
+oracle_id: 748fd75b-c61b-4e02-889d-b7dab23319ef
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature doesn't untap during its controller's untap step.
+  Equipped creature has "{T}: This creature deals 2 damage to any target."
+  Equip {4}
+keywords: Equip

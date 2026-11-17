@@ -1,0 +1,8 @@
+name: Iron Myr
+oracle_id: 6c5cbab6-ee27-46f5-97a7-df85698d1e9f
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Myr
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {R}.

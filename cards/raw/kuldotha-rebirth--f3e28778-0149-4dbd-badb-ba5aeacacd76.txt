@@ -1,0 +1,8 @@
+name: Kuldotha Rebirth
+oracle_id: f3e28778-0149-4dbd-badb-ba5aeacacd76
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice an artifact.
+  Create three 1/1 red Goblin creature tokens.

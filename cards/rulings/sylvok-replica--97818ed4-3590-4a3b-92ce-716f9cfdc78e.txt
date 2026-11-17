@@ -1,0 +1,5 @@
+name: Sylvok Replica
+oracle_id: 97818ed4-3590-4a3b-92ce-716f9cfdc78e
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): You may target Sylvok Replica with its own ability. However, if you do, the ability won’t resolve for having an illegal target.

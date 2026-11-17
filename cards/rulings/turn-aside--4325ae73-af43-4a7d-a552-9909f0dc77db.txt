@@ -1,0 +1,5 @@
+name: Turn Aside
+oracle_id: 4325ae73-af43-4a7d-a552-9909f0dc77db
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): Turn Aside can target a spell that has multiple targets, as long as at least one of those targets is a permanent you control.

@@ -1,0 +1,5 @@
+name: Goblin Gaveleer
+oracle_id: 739621e6-e138-4ef9-87e8-c730b5a7f495
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Goblin Gaveleer's bonus is in addition to whatever bonus the Equipment gives it.

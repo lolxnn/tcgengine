@@ -1,0 +1,9 @@
+name: Neurok Invisimancer
+oracle_id: e7425964-0028-4156-9037-b303b00e7e11
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  This creature can't be blocked.
+  When this creature enters, target creature can't be blocked this turn.

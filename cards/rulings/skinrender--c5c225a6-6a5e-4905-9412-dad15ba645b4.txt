@@ -1,0 +1,5 @@
+name: Skinrender
+oracle_id: c5c225a6-6a5e-4905-9412-dad15ba645b4
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): This ability is mandatory. If there are no other creatures on the battlefield, you must target Skinrender itself.

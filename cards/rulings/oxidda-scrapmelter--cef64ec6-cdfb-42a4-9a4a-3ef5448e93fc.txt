@@ -1,0 +1,5 @@
+name: Oxidda Scrapmelter
+oracle_id: cef64ec6-cdfb-42a4-9a4a-3ef5448e93fc
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): This ability is mandatory. If you’re the only player who controls any artifacts, you must target one of them.

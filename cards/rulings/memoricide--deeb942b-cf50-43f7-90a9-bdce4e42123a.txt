@@ -1,0 +1,5 @@
+name: Memoricide
+oracle_id: deeb942b-cf50-43f7-90a9-bdce4e42123a
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Because you’re searching for “any number” of cards with the chosen name, you can opt to find all of them, none of them, or any number in between. That means you may leave any cards with that name in that target’s graveyard, hand, and/or library.

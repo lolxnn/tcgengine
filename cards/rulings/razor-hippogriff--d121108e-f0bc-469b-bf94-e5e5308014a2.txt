@@ -1,0 +1,6 @@
+name: Razor Hippogriff
+oracle_id: d121108e-f0bc-469b-bf94-e5e5308014a2
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If the artifact card in your graveyard is an illegal target by the time the ability resolves, the ability won’t resolve. You won’t gain any life.
+- 2011-01-01 (wotc): If the mana cost of the targeted card includes {X}, X is considered to be 0.

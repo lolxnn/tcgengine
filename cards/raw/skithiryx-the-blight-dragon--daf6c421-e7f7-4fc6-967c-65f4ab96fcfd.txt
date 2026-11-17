@@ -1,0 +1,12 @@
+name: Skithiryx, the Blight Dragon
+oracle_id: daf6c421-e7f7-4fc6-967c-65f4ab96fcfd
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Phyrexian Dragon Skeleton
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  {B}: Skithiryx gains haste until end of turn.
+  {B}{B}: Regenerate Skithiryx.
+keywords: Flying, Regenerate, Infect

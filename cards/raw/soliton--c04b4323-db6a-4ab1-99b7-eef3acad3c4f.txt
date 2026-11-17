@@ -1,0 +1,8 @@
+name: Soliton
+oracle_id: c04b4323-db6a-4ab1-99b7-eef3acad3c4f
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Construct
+power/toughness: 3/4
+oracle_text:
+  {U}: Untap this creature.

@@ -1,0 +1,5 @@
+name: Bonds of Quicksilver
+oracle_id: 03ce87f1-cdda-4121-8c0a-988642053055
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Bonds of Quicksilver may target and may enchant an untapped creature.

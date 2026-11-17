@@ -1,0 +1,8 @@
+name: Flesh Allergy
+oracle_id: bd3ce6a2-9efc-4dab-a357-9f2aa0a4c0c6
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Destroy target creature. Its controller loses life equal to the number of creatures that died this turn.

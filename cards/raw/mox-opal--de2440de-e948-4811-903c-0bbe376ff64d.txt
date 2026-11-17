@@ -1,0 +1,8 @@
+name: Mox Opal
+oracle_id: de2440de-e948-4811-903c-0bbe376ff64d
+layout: normal
+mana_cost: {0}
+type_line: Legendary Artifact
+oracle_text:
+  Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
+keywords: Metalcraft

@@ -1,0 +1,5 @@
+name: Dissipation Field
+oracle_id: 35426427-4268-4c8f-9fe1-270f2ce43d97
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): The ability triggers whenever you're dealt any damage (not just combat damage) by any permanent (not just creatures). This includes permanents you control.

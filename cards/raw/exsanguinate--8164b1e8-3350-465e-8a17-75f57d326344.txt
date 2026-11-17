@@ -1,0 +1,7 @@
+name: Exsanguinate
+oracle_id: 8164b1e8-3350-465e-8a17-75f57d326344
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Each opponent loses X life. You gain life equal to the life lost this way.

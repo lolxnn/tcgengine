@@ -1,0 +1,5 @@
+name: Sunblast Angel
+oracle_id: 8b34d1df-4024-497d-bd28-a7caa8c3fa24
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): The second ability destroys each creature that's tapped at the time it resolves, including creatures you control. If Sunblast Angel has become tapped by the time its ability resolves, it will be destroyed too.

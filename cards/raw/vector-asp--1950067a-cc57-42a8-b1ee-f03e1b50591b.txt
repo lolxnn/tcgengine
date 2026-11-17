@@ -1,0 +1,8 @@
+name: Vector Asp
+oracle_id: 1950067a-cc57-42a8-b1ee-f03e1b50591b
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Phyrexian Snake
+power/toughness: 1/1
+oracle_text:
+  {B}: This creature gains infect until end of turn. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)

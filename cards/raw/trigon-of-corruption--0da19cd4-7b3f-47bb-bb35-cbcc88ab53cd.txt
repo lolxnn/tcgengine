@@ -1,0 +1,9 @@
+name: Trigon of Corruption
+oracle_id: 0da19cd4-7b3f-47bb-bb35-cbcc88ab53cd
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  This artifact enters with three charge counters on it.
+  {B}{B}, {T}: Put a charge counter on this artifact.
+  {2}, {T}, Remove a charge counter from this artifact: Put a -1/-1 counter on target creature.

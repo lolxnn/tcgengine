@@ -1,0 +1,9 @@
+name: Bleak Coven Vampires
+oracle_id: 698f3526-489e-47a1-ac10-70cca73dea10
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Warrior
+power/toughness: 4/3
+oracle_text:
+  Metalcraft — When this creature enters, if you control three or more artifacts, target player loses 4 life and you gain 4 life.
+keywords: Metalcraft

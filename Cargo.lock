@@ -135,6 +135,7 @@ dependencies = [
  "tcg-base",
  "tcg-harness",
  "tcg-kernel",
+ "tcg-lang",
  "tcg-play",
 ]
 

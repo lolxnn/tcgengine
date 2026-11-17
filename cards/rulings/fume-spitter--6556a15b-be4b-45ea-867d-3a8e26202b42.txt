@@ -1,0 +1,5 @@
+name: Fume Spitter
+oracle_id: 6556a15b-be4b-45ea-867d-3a8e26202b42
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): Fume Spitter can be the target of its own ability. The ability won’t resolve since it won’t have a legal target, and no counter will be put on any creature, but this does allow you to sacrifice Fume Spitter without another creature to target if you want to.

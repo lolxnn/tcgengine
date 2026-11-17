@@ -1,0 +1,9 @@
+name: Cystbearer
+oracle_id: 81704164-bad9-4e52-9b69-3d49e92fe284
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Phyrexian Beast
+power/toughness: 2/3
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Infect

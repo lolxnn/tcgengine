@@ -1,0 +1,8 @@
+name: Saberclaw Golem
+oracle_id: 4989d38e-332f-48f5-863b-1566921156c8
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 4/2
+oracle_text:
+  {R}: This creature gains first strike until end of turn.

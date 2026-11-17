@@ -1,0 +1,8 @@
+name: Darkslick Shores
+oracle_id: a2b48695-f7d7-42ce-a8a0-2a723428542a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {U} or {B}.

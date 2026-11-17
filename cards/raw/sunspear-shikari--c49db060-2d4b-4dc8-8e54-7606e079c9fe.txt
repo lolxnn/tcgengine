@@ -1,0 +1,8 @@
+name: Sunspear Shikari
+oracle_id: c49db060-2d4b-4dc8-8e54-7606e079c9fe
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Soldier
+power/toughness: 2/2
+oracle_text:
+  As long as this creature is equipped, it has first strike and lifelink. (It deals combat damage before creatures without first strike. Damage dealt by it also causes you to gain that much life.)

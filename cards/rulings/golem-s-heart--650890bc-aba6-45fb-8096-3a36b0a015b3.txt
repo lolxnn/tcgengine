@@ -1,0 +1,6 @@
+name: Golem's Heart
+oracle_id: 650890bc-aba6-45fb-8096-3a36b0a015b3
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Unlike Golem Foundry and the Smith cycle, Golem’s Heart’s ability triggers whenever any player casts an artifact spell, not just when you do.
+- 2011-01-01 (wotc): Whenever a player casts an artifact spell, Golem’s Heart’s ability triggers and goes on the stack on top of it. It will resolve before the artifact spell does.

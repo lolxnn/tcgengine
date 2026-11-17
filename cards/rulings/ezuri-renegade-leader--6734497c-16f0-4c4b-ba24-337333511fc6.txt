@@ -1,0 +1,6 @@
+name: Ezuri, Renegade Leader
+oracle_id: 6734497c-16f0-4c4b-ba24-337333511fc6
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Ezuri's first ability can't affect itself, but its second ability does.
+- 2011-01-01 (wotc): Only Elf creatures you control when the last ability resolves will get +3/+3 and gain trample until end of turn. Non-Elf creatures that become Elves or Elf creatures that enter under your control later in the turn won't get the bonuses.

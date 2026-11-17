@@ -1,0 +1,8 @@
+name: Origin Spellbomb
+oracle_id: 3de0e14f-c917-4c00-8341-1170ac9b3cbc
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {1}, {T}, Sacrifice this artifact: Create a 1/1 colorless Myr artifact creature token.
+  When this artifact is put into a graveyard from the battlefield, you may pay {W}. If you do, draw a card.

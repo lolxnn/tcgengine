@@ -1,0 +1,9 @@
+name: Strider Harness
+oracle_id: bd4ad383-8c40-4dda-bc9c-ba8a001d6882
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 and has haste.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

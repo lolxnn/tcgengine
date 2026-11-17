@@ -1,0 +1,7 @@
+name: True Conviction
+oracle_id: fc299c1c-50f3-492a-b6b8-a3664bb72ab7
+layout: normal
+mana_cost: {3}{W}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have double strike and lifelink.

@@ -1,0 +1,5 @@
+name: Blade-Tribe Berserkers
+oracle_id: 655847c6-7c5e-4659-870e-825d0cf5e90c
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Once the metalcraft ability resolves, Blade-Tribe Berserkers retains its bonuses for the rest of the turn, even if you cease to control three or more artifacts for some reason.

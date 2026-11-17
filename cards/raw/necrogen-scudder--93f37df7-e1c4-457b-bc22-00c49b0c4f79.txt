@@ -1,0 +1,10 @@
+name: Necrogen Scudder
+oracle_id: 93f37df7-e1c4-457b-bc22-00c49b0c4f79
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, you lose 3 life.
+keywords: Flying

@@ -1,0 +1,8 @@
+name: Flight Spellbomb
+oracle_id: 9f679093-86a0-4211-8491-de1f6d81c483
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice this artifact: Target creature gains flying until end of turn.
+  When this artifact is put into a graveyard from the battlefield, you may pay {U}. If you do, draw a card.

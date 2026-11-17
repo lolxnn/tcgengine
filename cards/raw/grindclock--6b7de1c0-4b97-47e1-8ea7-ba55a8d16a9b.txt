@@ -1,0 +1,9 @@
+name: Grindclock
+oracle_id: 6b7de1c0-4b97-47e1-8ea7-ba55a8d16a9b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Put a charge counter on this artifact.
+  {T}: Target player mills X cards, where X is the number of charge counters on this artifact.
+keywords: Mill

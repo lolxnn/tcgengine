@@ -1,0 +1,8 @@
+name: Razorverge Thicket
+oracle_id: 94f6c407-e665-4032-be13-a01e40c1f306
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  {T}: Add {G} or {W}.

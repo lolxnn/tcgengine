@@ -1,0 +1,10 @@
+name: Geth, Lord of the Vault
+oracle_id: d2310103-ec84-49df-bb12-0f0f175ee801
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Creature — Phyrexian Zombie
+power/toughness: 5/5
+oracle_text:
+  Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  {X}{B}: Put target artifact or creature card with mana value X from an opponent's graveyard onto the battlefield tapped under your control. Then that player mills X cards.
+keywords: Mill, Intimidate

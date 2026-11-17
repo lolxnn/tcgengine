@@ -1,0 +1,8 @@
+name: Moriok Replica
+oracle_id: 6273cd72-5330-4712-ae73-b058023f0435
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Warrior
+power/toughness: 2/2
+oracle_text:
+  {1}{B}, Sacrifice this creature: You draw two cards and you lose 2 life.

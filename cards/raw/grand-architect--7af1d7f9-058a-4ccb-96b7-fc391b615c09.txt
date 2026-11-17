@@ -1,0 +1,10 @@
+name: Grand Architect
+oracle_id: 7af1d7f9-058a-4ccb-96b7-fc391b615c09
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Vedalken Artificer
+power/toughness: 1/3
+oracle_text:
+  Other blue creatures you control get +1/+1.
+  {U}: Target artifact creature becomes blue until end of turn.
+  Tap an untapped blue creature you control: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.

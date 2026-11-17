@@ -1,0 +1,7 @@
+name: Turn to Slag
+oracle_id: 4339f621-8502-4433-a37a-654591ca1b43
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Turn to Slag deals 5 damage to target creature. Destroy all Equipment attached to that creature.

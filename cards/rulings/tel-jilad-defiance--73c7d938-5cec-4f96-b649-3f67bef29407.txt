@@ -1,0 +1,5 @@
+name: Tel-Jilad Defiance
+oracle_id: 73c7d938-5cec-4f96-b649-3f67bef29407
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): “Protection from artifacts” means the following: -- The affected creature can't be blocked by artifact creatures. -- The affected creature can't be equipped. If any Equipment are attached to it, they become unattached. The affected creature also can't be enchanted by Auras that have somehow become artifacts in addition to enchantments. -- The affected creature can't be targeted by abilities from artifact sources. -- All damage that would be dealt to the affected creature by artifact sources is prevented.

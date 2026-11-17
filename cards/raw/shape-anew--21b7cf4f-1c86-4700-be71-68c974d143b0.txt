@@ -1,0 +1,7 @@
+name: Shape Anew
+oracle_id: 21b7cf4f-1c86-4700-be71-68c974d143b0
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  The controller of target artifact sacrifices it, then reveals cards from the top of their library until they reveal an artifact card. That player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library.

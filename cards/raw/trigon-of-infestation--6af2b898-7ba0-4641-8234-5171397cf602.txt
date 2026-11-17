@@ -1,0 +1,9 @@
+name: Trigon of Infestation
+oracle_id: 6af2b898-7ba0-4641-8234-5171397cf602
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  This artifact enters with three charge counters on it.
+  {G}{G}, {T}: Put a charge counter on this artifact.
+  {2}, {T}, Remove a charge counter from this artifact: Create a 1/1 green Phyrexian Insect creature token with infect.

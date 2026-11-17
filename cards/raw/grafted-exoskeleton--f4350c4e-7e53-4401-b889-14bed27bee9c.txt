@@ -1,0 +1,10 @@
+name: Grafted Exoskeleton
+oracle_id: f4350c4e-7e53-4401-b889-14bed27bee9c
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.
+  Equip {2}
+keywords: Equip

@@ -1,0 +1,8 @@
+name: Horizon Spellbomb
+oracle_id: 12080ea9-0800-4601-b553-6711dd9f9806
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {2}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  When this artifact is put into a graveyard from the battlefield, you may pay {G}. If you do, draw a card.

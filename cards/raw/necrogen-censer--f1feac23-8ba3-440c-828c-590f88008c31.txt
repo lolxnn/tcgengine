@@ -1,0 +1,8 @@
+name: Necrogen Censer
+oracle_id: f1feac23-8ba3-440c-828c-590f88008c31
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  This artifact enters with two charge counters on it.
+  {T}, Remove a charge counter from this artifact: Target player loses 2 life.

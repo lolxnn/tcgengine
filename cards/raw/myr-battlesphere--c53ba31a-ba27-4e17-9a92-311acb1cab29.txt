@@ -1,0 +1,9 @@
+name: Myr Battlesphere
+oracle_id: c53ba31a-ba27-4e17-9a92-311acb1cab29
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Myr Construct
+power/toughness: 4/7
+oracle_text:
+  When this creature enters, create four 1/1 colorless Myr artifact creature tokens.
+  Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.

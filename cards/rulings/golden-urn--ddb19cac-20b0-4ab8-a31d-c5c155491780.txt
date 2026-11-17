@@ -1,0 +1,5 @@
+name: Golden Urn
+oracle_id: ddb19cac-20b0-4ab8-a31d-c5c155491780
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): As Golden Urn’s last ability resolves, its last existence on the battlefield is checked to determine how many charge counters were on it.

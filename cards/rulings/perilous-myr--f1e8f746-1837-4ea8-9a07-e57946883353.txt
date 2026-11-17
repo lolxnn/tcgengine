@@ -1,0 +1,5 @@
+name: Perilous Myr
+oracle_id: f1e8f746-1837-4ea8-9a07-e57946883353
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If your life total is brought to 0 or less at the same time that Perilous Myr is dealt lethal damage, you lose the game before its triggered ability resolves.

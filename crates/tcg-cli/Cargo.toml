@@ -14,3 +14,4 @@ tcg-base = { path = "../tcg-base" }
 tcg-kernel = { path = "../tcg-kernel" }
 tcg-harness = { path = "../tcg-harness" }
 tcg-play = { path = "../tcg-play" }
+tcg-lang = { path = "../tcg-lang" }

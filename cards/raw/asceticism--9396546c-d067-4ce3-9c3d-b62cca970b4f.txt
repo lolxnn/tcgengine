@@ -1,0 +1,9 @@
+name: Asceticism
+oracle_id: 9396546c-d067-4ce3-9c3d-b62cca970b4f
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have hexproof.
+  {1}{G}: Regenerate target creature. (The next time it would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+keywords: Heal, Regenerate

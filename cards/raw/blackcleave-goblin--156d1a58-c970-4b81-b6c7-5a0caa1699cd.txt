@@ -1,0 +1,10 @@
+name: Blackcleave Goblin
+oracle_id: 156d1a58-c970-4b81-b6c7-5a0caa1699cd
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Phyrexian Goblin Zombie
+power/toughness: 2/1
+oracle_text:
+  Haste
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Haste, Infect

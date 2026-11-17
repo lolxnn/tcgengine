@@ -1,0 +1,5 @@
+name: Flight Spellbomb
+oracle_id: 9f679093-86a0-4211-8491-de1f6d81c483
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): For flying to work as an evasion ability, an attacking creature must be granted flying before the declare blockers step begins. Once an attacking creature has become blocked, giving it flying won’t change that.

@@ -1,0 +1,5 @@
+name: Molder Beast
+oracle_id: 2b732c6a-f09c-4ac0-ae3a-1d8820b69aba
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If Molder Beast and an artifact creature are both involved in combat during the same combat damage step, and that artifact creature is destroyed due to lethal combat damage, Molder Beast's triggered ability will trigger — but it will get the bonus too late to affect that combat.

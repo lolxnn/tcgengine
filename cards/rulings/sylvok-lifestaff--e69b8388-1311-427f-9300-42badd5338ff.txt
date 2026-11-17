@@ -1,0 +1,5 @@
+name: Sylvok Lifestaff
+oracle_id: e69b8388-1311-427f-9300-42badd5338ff
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If Sylvok Lifestaff and the equipped creature are put into their owners’ graveyards at the same time (due to Planar Cleansing, perhaps), the triggered ability will still trigger. You’ll gain 3 life.

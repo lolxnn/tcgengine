@@ -1,0 +1,6 @@
+name: Glint Hawk
+oracle_id: 5d24525f-dbac-434b-bda7-ff8af55245ff
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): You choose which artifact to return to its owner’s hand as the triggered ability resolves. If you control no artifacts at that time, you must sacrifice Glint Hawk. Although players can respond to the ability, once it starts to resolve and you choose an artifact you control to return to its owner’s hand, it’s too late for players to respond.
+- 2011-01-01 (wotc): You may choose to sacrifice Glint Hawk as its triggered ability resolves even if you control an artifact.

@@ -1,0 +1,8 @@
+name: Culling Dais
+oracle_id: 42b03dd7-e796-47c3-b596-87960d72818b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice a creature: Put a charge counter on this artifact.
+  {1}, Sacrifice this artifact: Draw a card for each charge counter on this artifact.

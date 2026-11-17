@@ -1,0 +1,9 @@
+name: Galvanic Blast
+oracle_id: d211c03a-03cd-40c5-b7c8-ada352fd01a6
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Galvanic Blast deals 2 damage to any target.
+  Metalcraft — Galvanic Blast deals 4 damage instead if you control three or more artifacts.
+keywords: Metalcraft

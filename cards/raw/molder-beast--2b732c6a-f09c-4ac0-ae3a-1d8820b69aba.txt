@@ -1,0 +1,10 @@
+name: Molder Beast
+oracle_id: 2b732c6a-f09c-4ac0-ae3a-1d8820b69aba
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 5/3
+oracle_text:
+  Trample
+  Whenever an artifact is put into a graveyard from the battlefield, this creature gets +2/+0 until end of turn.
+keywords: Trample

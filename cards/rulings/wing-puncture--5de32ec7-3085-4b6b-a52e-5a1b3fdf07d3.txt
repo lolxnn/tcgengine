@@ -1,0 +1,5 @@
+name: Wing Puncture
+oracle_id: 5de32ec7-3085-4b6b-a52e-5a1b3fdf07d3
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If either target has become illegal by the time Wing Puncture resolves, the spell will still resolve but have no effect. If the first target is illegal, it can’t perform any actions, so it can’t deal damage. If the second target is illegal, there’s nothing for the first target to deal damage to. If both targets have become illegal, the spell won’t resolve.

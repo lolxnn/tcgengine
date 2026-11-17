@@ -1,0 +1,8 @@
+name: Fume Spitter
+oracle_id: 6556a15b-be4b-45ea-867d-3a8e26202b42
+layout: normal
+mana_cost: {B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Put a -1/-1 counter on target creature.

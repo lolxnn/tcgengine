@@ -1,0 +1,8 @@
+name: Copperhorn Scout
+oracle_id: 3d2ea1a3-72af-48bc-a8f1-98facc2eebd0
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Scout
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature attacks, untap each other creature you control.

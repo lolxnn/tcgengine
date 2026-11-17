@@ -1,0 +1,8 @@
+name: Rusted Relic
+oracle_id: 57b22bc3-23e8-4632-b10a-495fac5c77c7
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Metalcraft — This artifact is a 5/5 Golem artifact creature as long as you control three or more artifacts.
+keywords: Metalcraft

@@ -1,0 +1,8 @@
+name: Oxidda Daredevil
+oracle_id: 4be254e7-d082-4c10-8495-1ef8b80721e1
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Artificer
+power/toughness: 2/1
+oracle_text:
+  Sacrifice an artifact: This creature gains haste until end of turn.

@@ -1,0 +1,5 @@
+name: Ezuri's Archers
+oracle_id: bcaf3f32-c4e5-4d39-be98-bfc00327021b
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If Ezuri’s Archers somehow blocks multiple creatures with flying (perhaps because it’s equipped by Echo Circlet), its ability triggers that many times.

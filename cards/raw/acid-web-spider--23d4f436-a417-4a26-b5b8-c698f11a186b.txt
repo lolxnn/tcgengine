@@ -1,0 +1,10 @@
+name: Acid Web Spider
+oracle_id: 23d4f436-a417-4a26-b5b8-c698f11a186b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Spider
+power/toughness: 3/5
+oracle_text:
+  Reach
+  When this creature enters, you may destroy target Equipment.
+keywords: Reach

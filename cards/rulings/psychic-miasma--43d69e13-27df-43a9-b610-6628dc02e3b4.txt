@@ -1,0 +1,5 @@
+name: Psychic Miasma
+oracle_id: 43d69e13-27df-43a9-b610-6628dc02e3b4
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If a land card is discarded this way, Psychic Miasma is returned to its owner’s hand from the stack. It finishes resolving, but it isn’t put into the graveyard.

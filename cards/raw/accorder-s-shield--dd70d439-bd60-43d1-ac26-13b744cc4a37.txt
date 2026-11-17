@@ -1,0 +1,9 @@
+name: Accorder's Shield
+oracle_id: dd70d439-bd60-43d1-ac26-13b744cc4a37
+layout: normal
+mana_cost: {0}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +0/+3 and has vigilance. (Attacking doesn't cause it to tap.)
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

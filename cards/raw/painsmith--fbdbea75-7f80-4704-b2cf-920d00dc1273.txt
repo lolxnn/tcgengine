@@ -1,0 +1,8 @@
+name: Painsmith
+oracle_id: fbdbea75-7f80-4704-b2cf-920d00dc1273
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Artificer
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast an artifact spell, you may have target creature get +2/+0 and gain deathtouch until end of turn.

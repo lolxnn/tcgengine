@@ -1,0 +1,8 @@
+name: Salvage Scout
+oracle_id: 502e991c-f4de-4095-adac-cb0c25e44a7c
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Scout
+power/toughness: 1/1
+oracle_text:
+  {W}, Sacrifice this creature: Return target artifact card from your graveyard to your hand.

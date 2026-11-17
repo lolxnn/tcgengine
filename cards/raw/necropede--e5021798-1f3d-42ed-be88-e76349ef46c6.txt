@@ -1,0 +1,10 @@
+name: Necropede
+oracle_id: e5021798-1f3d-42ed-be88-e76349ef46c6
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Phyrexian Insect
+power/toughness: 1/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  When this creature dies, you may put a -1/-1 counter on target creature.
+keywords: Infect

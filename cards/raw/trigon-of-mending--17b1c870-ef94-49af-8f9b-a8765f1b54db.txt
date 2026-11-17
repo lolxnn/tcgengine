@@ -1,0 +1,9 @@
+name: Trigon of Mending
+oracle_id: 17b1c870-ef94-49af-8f9b-a8765f1b54db
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  This artifact enters with three charge counters on it.
+  {W}{W}, {T}: Put a charge counter on this artifact.
+  {2}, {T}, Remove a charge counter from this artifact: Target player gains 3 life.

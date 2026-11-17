@@ -1,0 +1,7 @@
+name: Cerebral Eruption
+oracle_id: 8143642e-ce93-47f1-a601-3a4f5731e1d7
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Target opponent reveals the top card of their library. Cerebral Eruption deals damage equal to the revealed card's mana value to that player and each creature that player controls. If a land card is revealed this way, return Cerebral Eruption to its owner's hand.

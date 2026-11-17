@@ -1,0 +1,8 @@
+name: Tumble Magnet
+oracle_id: 0481adcd-b66d-432e-80ba-3a4718bb3a7d
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  This artifact enters with three charge counters on it.
+  {T}, Remove a charge counter from this artifact: Tap target artifact or creature.

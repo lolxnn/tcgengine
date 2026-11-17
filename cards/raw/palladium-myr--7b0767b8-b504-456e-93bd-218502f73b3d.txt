@@ -1,0 +1,8 @@
+name: Palladium Myr
+oracle_id: 7b0767b8-b504-456e-93bd-218502f73b3d
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Myr
+power/toughness: 2/2
+oracle_text:
+  {T}: Add {C}{C}.

@@ -1,0 +1,7 @@
+name: Tempered Steel
+oracle_id: e220138c-5fc6-487d-9fa9-f21b2fb1f12c
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Artifact creatures you control get +2/+2.

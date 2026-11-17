@@ -1,0 +1,5 @@
+name: Sword of Body and Mind
+oracle_id: fac42229-4f5f-4d04-85dd-5031d4e435aa
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): If there are fewer than ten cards in that player's library, that player puts all the cards from their library into their graveyard.

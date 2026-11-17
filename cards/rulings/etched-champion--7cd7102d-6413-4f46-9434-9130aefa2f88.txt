@@ -1,0 +1,5 @@
+name: Etched Champion
+oracle_id: 7cd7102d-6413-4f46-9434-9130aefa2f88
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): "Protection from all colors" means protection from white, from blue, from black, from red, and from green. (In other words, it doesn't just mean "protection from objects that have all five colors.")

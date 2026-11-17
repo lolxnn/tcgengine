@@ -1,0 +1,5 @@
+name: Grindclock
+oracle_id: 6b7de1c0-4b97-47e1-8ea7-ba55a8d16a9b
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): If Grindclock isn’t on the battlefield when its last ability resolves, use the number of charge counters on it when it left the battlefield to determine how many cards to put into the graveyard.

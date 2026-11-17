@@ -1,0 +1,5 @@
+name: Soul Parry
+oracle_id: 8b36335b-119b-4f90-a5d7-b77d8f47f55f
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): Soul Parry prevents all damage the targeted creatures would deal this turn, not just combat damage.

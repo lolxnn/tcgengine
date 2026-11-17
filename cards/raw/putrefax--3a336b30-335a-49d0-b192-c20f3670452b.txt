@@ -1,0 +1,11 @@
+name: Putrefax
+oracle_id: 3a336b30-335a-49d0-b192-c20f3670452b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Phyrexian Horror
+power/toughness: 5/3
+oracle_text:
+  Trample, haste
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  At the beginning of the end step, sacrifice this creature.
+keywords: Haste, Trample, Infect

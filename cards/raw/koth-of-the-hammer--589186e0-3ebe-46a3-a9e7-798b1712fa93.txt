@@ -1,0 +1,10 @@
+name: Koth of the Hammer
+oracle_id: 589186e0-3ebe-46a3-a9e7-798b1712fa93
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Planeswalker — Koth
+loyalty: 3
+oracle_text:
+  +1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.
+  −2: Add {R} for each Mountain you control.
+  −5: You get an emblem with "Mountains you control have '{T}: This land deals 1 damage to any target.'"

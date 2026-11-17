@@ -1,0 +1,5 @@
+name: Nihil Spellbomb
+oracle_id: b713e49f-1b13-42d1-91f2-cc7a579e7614
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): You may activate Nihil Spellbomb's first ability targeting any player, even one whose graveyard has no cards in it.

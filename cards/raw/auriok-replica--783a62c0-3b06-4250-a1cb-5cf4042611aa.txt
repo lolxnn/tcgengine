@@ -1,0 +1,8 @@
+name: Auriok Replica
+oracle_id: 783a62c0-3b06-4250-a1cb-5cf4042611aa
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Cleric
+power/toughness: 2/2
+oracle_text:
+  {W}, Sacrifice this creature: Prevent all damage a source of your choice would deal to you this turn.

@@ -1,0 +1,8 @@
+name: Kemba, Kha Regent
+oracle_id: 499d5801-0c56-40f2-9a46-77025ed6cb87
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Creature — Cat Cleric
+power/toughness: 2/4
+oracle_text:
+  At the beginning of your upkeep, create a 2/2 white Cat creature token for each Equipment attached to Kemba.

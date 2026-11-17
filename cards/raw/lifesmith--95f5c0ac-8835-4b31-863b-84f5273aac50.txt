@@ -1,0 +1,8 @@
+name: Lifesmith
+oracle_id: 95f5c0ac-8835-4b31-863b-84f5273aac50
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Artificer
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast an artifact spell, you may pay {1}. If you do, you gain 3 life.

@@ -1,0 +1,6 @@
+name: Vault Skyward
+oracle_id: e2a32a0f-bf06-4cb3-a704-ff0f783f19e4
+source: Scryfall rulings API
+
+- 2011-01-01 (wotc): For flying to work as an evasion ability, Vault Skyward must be cast before the declare blockers step begins. Once a creature has become blocked, giving it flying won’t change that.
+- 2011-01-01 (wotc): Vault Skyward can target any creature, including one that already has flying or is already untapped.

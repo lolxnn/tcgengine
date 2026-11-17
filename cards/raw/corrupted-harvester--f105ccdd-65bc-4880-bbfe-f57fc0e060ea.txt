@@ -1,0 +1,9 @@
+name: Corrupted Harvester
+oracle_id: f105ccdd-65bc-4880-bbfe-f57fc0e060ea
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 6/3
+oracle_text:
+  {B}, Sacrifice a creature: Regenerate this creature.
+keywords: Regenerate

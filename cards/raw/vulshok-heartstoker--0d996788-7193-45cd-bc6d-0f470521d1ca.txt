@@ -1,0 +1,8 @@
+name: Vulshok Heartstoker
+oracle_id: 0d996788-7193-45cd-bc6d-0f470521d1ca
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, target creature gets +2/+0 until end of turn.
