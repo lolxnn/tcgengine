@@ -116,3 +116,51 @@ fn auto_pass_shows_every_turn() {
         assert!(seen.contains(&t), "turn {t} was skipped by auto-pass");
     }
 }
+
+/// Auto-pass stops don't depend on what a player holds: with an empty stack it stops only in the
+/// active player's main phases (both of them, every turn), never at other steps because a card
+/// with a free ability ({T}: …) is on the battlefield.
+#[test]
+fn auto_pass_stops_are_predictable() {
+    let mut s = Session::new(pool());
+    for seed in 1..4u64 {
+        let (d0, d1) = (deck(&mut s, seed * 7), deck(&mut s, seed * 7 + 1));
+        s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));
+        let num = |st: &str, key: &str| -> u32 {
+            st.split(key).nth(1).and_then(|r| r.split([',', '}']).next()).and_then(|x| x.parse().ok()).unwrap_or(0)
+        };
+        let mut mains = std::collections::BTreeSet::new();
+        let mut st = s.command("auto 1 1 -");
+        for _ in 0..1500 {
+            if st.contains("\"pending\":null") {
+                break;
+            }
+            let step = st.split("\"step\":\"").nth(1).unwrap().split('"').next().unwrap().to_string();
+            let (turn, active) = (num(&st, "\"turn\":"), num(&st, "\"active\":"));
+            let decider = num(&st, "\"pending\":{\"decider\":");
+            if st.contains("\"type\":\"priority\"") && st.contains("\"stack\":[]") {
+                assert!(
+                    (step == "PrecombatMain" || step == "PostcombatMain") && decider == active,
+                    "seed {seed} turn {turn}: auto-pass stopped at {step} for player {decider}"
+                );
+                mains.insert((turn, step.clone()));
+            }
+            // Play lands and cast what can be cast; attack; otherwise pass or confirm.
+            let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
+            let find =
+                |p: &dyn Fn(&str) -> bool| opts.iter().find(|o| p(o)).map(|o| o.split(',').next().unwrap().to_string());
+            let pick = find(&|o| o.contains("\"cat\":\"play\"") || o.contains("\"cat\":\"cast\""))
+                .or_else(|| find(&|o| o.contains("\"cat\":\"attack\"") || o.contains("\"cat\":\"pick\"")))
+                .or_else(|| find(&|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
+                .unwrap_or_else(|| "0".into());
+            s.command(&format!("respond {pick} -"));
+            st = s.command("auto 1 1 -");
+        }
+        let last = num(&st, "\"turn\":");
+        for t in 1..last {
+            for m in ["PrecombatMain", "PostcombatMain"] {
+                assert!(mains.contains(&(t, m.to_string())), "seed {seed}: turn {t} had no stop in {m}");
+            }
+        }
+    }
+}

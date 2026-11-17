@@ -107,6 +107,9 @@
   .phase.on { font-weight:800; color:#111; }
   .t0 .phase.on { background:var(--p0); } .t1 .phase.on { background:var(--p1); }
   .phase.past { opacity:.45; }
+  .phase { cursor:pointer; position:relative; }
+  .phase.stop::before { content:''; position:absolute; left:7px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%; background:var(--atk); }
+  .phase.on.stop::before { background:#111; }
   .phasegap { font-size:10px; color:var(--muted); text-align:center; font-style:italic; margin-top:2px; }
   #log { flex:1; overflow:auto; margin-top:8px; padding:6px 10px; font-size:12px; line-height:1.45; border-top:1px solid var(--line); }
   #log .turn { margin-top:8px; font-weight:700; }
@@ -143,7 +146,7 @@
     <div id="decision"><span class="hint">Loading the engine…</span></div>
     <div id="settings">
       <label title="Pay mana costs automatically from your lands"><input type="checkbox" id="autopay" checked> Auto-pay mana</label>
-      <label title="Pass priority automatically when the player can do nothing but pass (always stops at each turn's first main phase)"><input type="checkbox" id="autopass" checked> Auto-pass when nothing to do</label>
+      <label title="Pass priority automatically. Stops: both main phases of the active player; when the other player can respond to something on the stack; and steps marked with a red dot on the phase track (click a step)."><input type="checkbox" id="autopass" checked> Auto-pass (stops: ● on phases)</label>
       <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" id="flip" onchange="refresh()"> Active player at bottom</label>
       <label>Show <select id="view" onchange="refresh()">
         <option value="all">both hands</option><option value="">deciding player's view</option>
@@ -252,7 +255,15 @@ function showError(e) {
 }
 const view = () => $('view').value;
 const withView = r => view() ? call('state ' + view()) : r;
-const autos = () => `auto ${$('autopay').checked ? 1 : 0} ${$('autopass').checked ? 1 : 0}`;
+// Extra auto-pass stops, toggled on the phase track; kept in this browser.
+let stops = new Set();
+try { stops = new Set(JSON.parse(localStorage.getItem('tcg-stops') || '[]')); } catch {}
+function toggleStop(step) {
+  stops.has(step) ? stops.delete(step) : stops.add(step);
+  try { localStorage.setItem('tcg-stops', JSON.stringify([...stops])); } catch {}
+  rightHtml();
+}
+const autos = () => `auto ${$('autopay').checked ? 1 : 0} ${$('autopass').checked ? 1 : 0} ${[...stops].join(',') || '-'}`;
 
 // Every answer goes through here: answer, let the automations run, then draw.
 function run(command) {
@@ -269,6 +280,7 @@ function run(command) {
   // What happened since this answer joins the short history shown in the middle.
   if (r.recent && r.recent.length) recent = recent.concat(r.recent).slice(-12);
   state = r; hideMenu(); render();
+  if (r.steps && r.steps.length > 1) animatePhases(r.steps, r.step);
 }
 const respond = i => run('respond ' + i);
 const cmd = c => run(c);
@@ -400,13 +412,32 @@ function rightHtml() {
     prio.className = 'c' + d;
     prio.textContent = `● ${s.pending.type === 'priority' ? 'Priority' : 'Deciding'}: Player ${d + 1}${d !== a ? ' (responding)' : ''}`;
   } else { prio.className = ''; prio.textContent = 'Game over'; }
-  const cur = STEPS.findIndex(x => x[0] === s.step);
   $('phases').className = 't' + a;
-  $('phases').innerHTML = STEPS.map(([k, n], j) => (GAPS[k] ? `<div class="phasegap">${GAPS[k]}</div>` : '') +
-    `<div class="phase${j === cur ? ' on' : j < cur ? ' past' : ''}">${n}</div>`).join('');
+  drawPhases(s.step);
   const all = s.pending ? s.pending.options : [];
   $('alloptions').querySelector('summary').textContent = `All ${all.length} options`;
   $('alloptions').querySelector('.opts').innerHTML = all.map(o => `<button onclick="respond(${o.i})">${esc(o.label)}</button>`).join('');
+}
+// The phase track. Main phases always stop for the active player; other steps stop when marked
+// (click a step) and the player holding priority has something to do.
+const ALWAYS = new Set(['PrecombatMain', 'PostcombatMain']);
+function drawPhases(step) {
+  const cur = STEPS.findIndex(x => x[0] === step);
+  $('phases').innerHTML = STEPS.map(([k, n], j) => (GAPS[k] ? `<div class="phasegap">${GAPS[k]}</div>` : '') +
+    `<div class="phase${j === cur ? ' on' : j < cur ? ' past' : ''}${ALWAYS.has(k) || stops.has(k) ? ' stop' : ''}"
+       onclick="${ALWAYS.has(k) ? '' : `toggleStop('${k}')`}" title="${ALWAYS.has(k) ? 'Always stops for the active player' : stops.has(k) ? 'Auto-pass stops here (click to remove)' : 'Click to make auto-pass stop here'}">${n}</div>`).join('');
+}
+// Show the steps auto-pass went through, quickly, instead of jumping (untap, upkeep, draw…).
+let phaseAnim = null;
+function animatePhases(steps, final) {
+  clearTimeout(phaseAnim);
+  const seq = steps.filter(x => x !== final);
+  if (!seq.length) return drawPhases(final);
+  let k = 0;
+  (function next() {
+    drawPhases(k < seq.length ? seq[k] : final);
+    if (k++ < seq.length) phaseAnim = setTimeout(next, 110);
+  })();
 }
 // Players are clicked on the board only as targets; other player choices are buttons.
 const onBoard = o => o.obj && (!o.obj.startsWith('p') || state.pending.type === 'target');

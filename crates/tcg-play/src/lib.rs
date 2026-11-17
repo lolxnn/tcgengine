@@ -210,9 +210,17 @@ impl Session {
             // `auto PAY PASS` (1/0 each): pay pending costs, and pass priority while the player can
             // do nothing but pass or activate mana abilities.
             "auto" => {
-                let mut f = rest.split_whitespace().map(|x| x == "1");
-                let (pay, pass) = (f.next().unwrap_or(true), f.next().unwrap_or(true));
-                self.auto(pay, pass).and_then(|_| self.state(""))
+                // `auto PAY PASS [STEP,STEP…]`: extra stops by step name (`Upkeep`, `End`, …).
+                let mut f = rest.split_whitespace();
+                let pay = f.next().is_none_or(|x| x == "1");
+                let pass = f.next().is_none_or(|x| x == "1");
+                let stops: Vec<Step> = f
+                    .next()
+                    .unwrap_or("")
+                    .split(',')
+                    .filter_map(|n| Step::TURN.iter().copied().find(|s| format!("{s:?}") == n))
+                    .collect();
+                self.auto(pay, pass, &stops).and_then(|_| self.state(""))
             }
             "agent" => {
                 let n: u32 = rest.trim().parse().unwrap_or(1);
@@ -296,7 +304,12 @@ impl Session {
 
     /// Pass priority (for whoever has it) until the step changes, or with `turn` the turn, or a
     /// decision other than priority comes up, or the stack changes.
-    fn auto(&mut self, pay: bool, pass: bool) -> Result<(), String> {
+    /// Auto-pass, with stops that don't depend on what a player happens to hold:
+    /// - the active player always stops in both main phases (stack empty);
+    /// - with something on the stack, a player who could respond stops, except right after
+    ///   putting it there themselves (they hold priority only by choice);
+    /// - any other step stops only if it is one of `stops` and the player has something to do.
+    fn auto(&mut self, pay: bool, pass: bool, stops: &[Step]) -> Result<(), String> {
         for _ in 0..3000 {
             let before = self.answers.len();
             if pay {
@@ -305,14 +318,22 @@ impl Session {
             if pass {
                 let g = self.game()?;
                 let Some(p) = g.pending() else { break };
-                // Every turn gets seen: the active player's priority in their first main phase
-                // with an empty stack is never passed automatically.
-                let own_main =
-                    p.decider == g.active_player() && g.step() == Some(Step::PrecombatMain) && g.stack_len() == 0;
-                if matches!(p.kind, DecisionKind::Priority) && !own_main {
+                if matches!(p.kind, DecisionKind::Priority) {
                     let mut legal = Vec::new();
                     g.legal(&mut legal);
-                    if legal.iter().all(|r| matches!(r, Response::Pass | Response::ActivateMana { .. })) {
+                    let can_act = legal.iter().any(|r| !matches!(r, Response::Pass | Response::ActivateMana { .. }));
+                    let step = g.step();
+                    let stop = if g.stack_len() > 0 {
+                        let top = g.view(Audience::Omniscient).stack.last().map(|o| o.controller);
+                        can_act && top != Some(p.decider)
+                    } else if p.decider == g.active_player()
+                        && matches!(step, Some(Step::PrecombatMain | Step::PostcombatMain))
+                    {
+                        true
+                    } else {
+                        can_act && step.is_some_and(|s| stops.contains(&s))
+                    };
+                    if !stop {
                         let i = legal.iter().position(|r| *r == Response::Pass).ok_or("can't pass")?;
                         self.respond(i as u32)?;
                     }
@@ -772,6 +793,7 @@ impl Session {
                     None
                 }
                 Event::RolledBack => Some(("(cancelled)".into(), vec![])),
+                Event::Draw { player, .. } => Some((format!("Player {} draws a card", player.0 + 1), vec![])),
                 _ => None,
             };
             if let Some(x) = entry {
@@ -925,9 +947,19 @@ impl Session {
             events[start..].iter().map(|e| self.event_text(e)).filter(|t| !t.is_empty()).map(|t| esc(&t)).collect();
         let _ = write!(
             o,
-            "\"log\":[{}],\"recent\":[{}],\"answers\":{},\"paying\":{}}}",
+            "\"log\":[{}],\"recent\":[{}],\"steps\":[{}],\"answers\":{},\"paying\":{}}}",
             log.join(","),
             self.recent(g, &all_events).join(","),
+            // The steps begun since the mark, for the page to show what auto-pass went through.
+            all_events
+                .iter()
+                .skip(self.mark.min(all_events.len()))
+                .filter_map(|e| match e {
+                    Event::StepBegan { step } => Some(format!("\"{step:?}\"")),
+                    _ => None,
+                })
+                .collect::<Vec<_>>()
+                .join(","),
             self.answers.len(),
             g.paying().is_some()
         );
