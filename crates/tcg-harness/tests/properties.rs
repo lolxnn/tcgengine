@@ -1,13 +1,13 @@
 //! K1 exit properties (v0.5 §9.4, §9.5) over the real K1 pool from `cards/raw/`.
 
 use tcg_base::Pcg64;
-use tcg_harness::{k1_db, k1_pool, k1_setup, play_out, random_response, repo_root};
+use tcg_harness::{db, play_out, random_response, random_setup, repo_root, vanilla_pool};
 use tcg_kernel::{Audience, DecisionId, Game, Limits, ObjectId, Outcome, PlayerId, Response, RulesError};
 
 /// The pool is exactly the 5 basic lands and the 11 vanilla creatures of M12, read from data.
 #[test]
-fn k1_pool_is_read_from_oracle_data() {
-    let names: Vec<String> = k1_pool(&repo_root()).into_iter().map(|c| c.name).collect();
+fn vanilla_pool_is_read_from_oracle_data() {
+    let names: Vec<String> = vanilla_pool(&repo_root()).into_iter().map(|c| c.name).collect();
     assert_eq!(names.len(), 16, "{names:?}");
     for n in ["Forest", "Island", "Mountain", "Plains", "Swamp", "Runeclaw Bear", "Goblin Piker", "Siege Mastodon"] {
         assert!(names.iter().any(|x| x == n), "{n} missing");
@@ -18,10 +18,10 @@ fn k1_pool_is_read_from_oracle_data() {
 /// conservation holds (no tokens in K1, so the object count never changes).
 #[test]
 fn random_games_terminate_and_conserve_cards() {
-    let db = k1_db();
+    let db = db();
     let mut limit_draws = 0;
     for seed in 0..150 {
-        let mut g = Game::new(db.clone(), k1_setup(&db, seed, Limits::default())).unwrap();
+        let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
         let objects = g.card_count();
         let mut rng = Pcg64::new(u128::from(seed), 3);
         let mut buf = Vec::new();
@@ -42,10 +42,10 @@ fn random_games_terminate_and_conserve_cards() {
 /// P3: a snapshot taken at *every* decision resumes to the same game.
 #[test]
 fn snapshot_resume_at_every_suspension() {
-    let db = k1_db();
+    let db = db();
     for seed in [1u64, 2] {
         let limits = Limits { max_turns: 6, ..Limits::default() };
-        let mut g = Game::new(db.clone(), k1_setup(&db, seed, limits)).unwrap();
+        let mut g = Game::new(db.clone(), random_setup(&db, seed, limits)).unwrap();
         let mut rng = Pcg64::new(u128::from(seed), 4);
         let mut snaps = Vec::new();
         let mut buf = Vec::new();
@@ -68,9 +68,9 @@ fn snapshot_resume_at_every_suspension() {
 /// Replays reproduce the game exactly; a tampered replay is detected.
 #[test]
 fn replays_round_trip_and_detect_tampering() {
-    let db = k1_db();
+    let db = db();
     for seed in 0..30 {
-        let mut g = Game::new(db.clone(), k1_setup(&db, seed, Limits::default())).unwrap();
+        let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
         play_out(&mut g, &mut Pcg64::new(u128::from(seed), 5));
         let mut replay = g.replay();
         let again = Game::from_replay(db.clone(), &replay).unwrap();
@@ -83,8 +83,8 @@ fn replays_round_trip_and_detect_tampering() {
 /// Invalid responses are rejected and change nothing (SPEC §7).
 #[test]
 fn invalid_responses_change_nothing() {
-    let db = k1_db();
-    let mut g = Game::new(db.clone(), k1_setup(&db, 9, Limits::default())).unwrap();
+    let db = db();
+    let mut g = Game::new(db.clone(), random_setup(&db, 9, Limits::default())).unwrap();
     let mut rng = Pcg64::new(9, 6);
     let mut buf = Vec::new();
     let bogus = [
@@ -110,8 +110,8 @@ fn invalid_responses_change_nothing() {
 /// P8: spectators never see a card in a hand; players see their own.
 #[test]
 fn spectators_never_see_hidden_cards() {
-    let db = k1_db();
-    let mut g = Game::new(db.clone(), k1_setup(&db, 12, Limits::default())).unwrap();
+    let db = db();
+    let mut g = Game::new(db.clone(), random_setup(&db, 12, Limits::default())).unwrap();
     let mut rng = Pcg64::new(12, 7);
     let mut buf = Vec::new();
     for _ in 0..300 {
@@ -129,5 +129,5 @@ fn spectators_never_see_hidden_cards() {
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
-    assert_eq!(hex, "5a37929eb432283edcc9b3009e2839af", "if intentional, re-pin here and nowhere else");
+    assert_eq!(hex, "bda0c2cd99bbc639f86ff9782e78cbc9", "if intentional, re-pin here and nowhere else");
 }

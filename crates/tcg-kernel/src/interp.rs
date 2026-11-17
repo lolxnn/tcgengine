@@ -38,22 +38,53 @@ type Path = Vec<(u16, u8)>;
 
 #[derive(Clone, Debug)]
 enum Work {
-    Block { path: Path, next: u16 },
+    Block {
+        path: Path,
+        next: u16,
+    },
     /// A `for-each` in progress: the statement's path, its items, and the next index.
-    ForEach { at: Path, items: Vec<Value>, next: u16, acc: Option<u16> },
+    ForEach {
+        at: Path,
+        items: Vec<Value>,
+        next: u16,
+        acc: Option<u16>,
+    },
     /// End of a `together`: propose the collected events as one batch.
-    EndTogether { capture: Option<u16> },
+    EndTogether {
+        capture: Option<u16>,
+    },
 }
 
 /// What a suspended program waits for.
 #[derive(Clone, Debug)]
 enum Wait {
     /// The result of a child frame: bind it when the program resumes.
-    Child { bind: u16, kind: Capture, log_from: usize },
-    Choose { bind: u16, from: Vec<ObjectId>, chosen: Vec<ObjectId>, remaining: u32, can_stop: bool, by: PlayerId, one: bool },
-    May { at: Path, capture: Option<u16> },
-    PayAsk { at: Path, capture: Option<u16> },
-    Color { who: PlayerId, colors: Vec<u8> },
+    Child {
+        bind: u16,
+        kind: Capture,
+        log_from: usize,
+    },
+    Choose {
+        bind: u16,
+        from: Vec<ObjectId>,
+        chosen: Vec<ObjectId>,
+        remaining: u32,
+        can_stop: bool,
+        by: PlayerId,
+        one: bool,
+    },
+    May {
+        at: Path,
+        capture: Option<u16>,
+    },
+    PayAsk {
+        at: Path,
+        capture: Option<u16>,
+    },
+    Color {
+        who: PlayerId,
+        colors: Vec<u8>,
+    },
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -75,7 +106,14 @@ pub(crate) struct ProgFrame {
 
 impl ProgFrame {
     pub fn new(key: ProgKey, ctx: Ctx, env: Vec<Value>) -> ProgFrame {
-        ProgFrame { key, ctx, env, work: vec![Work::Block { path: Vec::new(), next: 0 }], together: Vec::new(), wait: None }
+        ProgFrame {
+            key,
+            ctx,
+            env,
+            work: vec![Work::Block { path: Vec::new(), next: 0 }],
+            together: Vec::new(),
+            wait: None,
+        }
     }
 }
 
@@ -125,9 +163,13 @@ impl Game {
             Expr::Players => Value::Players(self.state.turn_order_from(self.state.active())),
             Expr::Opponents(of) => {
                 let me = ev(of).players();
-                Value::Players(self.state.turn_order_from(self.state.active()).into_iter().filter(|p| !me.contains(p)).collect())
+                Value::Players(
+                    self.state.turn_order_from(self.state.active()).into_iter().filter(|p| !me.contains(p)).collect(),
+                )
             }
-            Expr::ControllerOf(o) => ev(o).objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(id))),
+            Expr::ControllerOf(o) => {
+                ev(o).objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(id)))
+            }
             Expr::OwnerOf(o) => ev(o).objects().first().map_or(Value::None, |&id| match self.state.object(id) {
                 Some(x) => Value::Player(x.owner),
                 None => self.state.lki(id).map_or(Value::None, |l| Value::Player(l.owner)),
@@ -141,13 +183,27 @@ impl Game {
                 for z in zones {
                     let ids: Vec<ObjectId> = match z {
                         ZoneName::Battlefield => self.state.battlefield().to_vec(),
-                        ZoneName::Stack => self.state.stack().iter().rev().copied().filter(|&o| self.state.object(o).is_some_and(|x| x.instance != NO_INSTANCE)).collect(),
+                        ZoneName::Stack => self
+                            .state
+                            .stack()
+                            .iter()
+                            .rev()
+                            .copied()
+                            .filter(|&o| self.state.object(o).is_some_and(|x| x.instance != NO_INSTANCE))
+                            .collect(),
                         ZoneName::Exile => self.state.exile().to_vec(),
                         ZoneName::Hand => owners.iter().flat_map(|&p| self.state.player(p).hand.clone()).collect(),
-                        ZoneName::Library => owners.iter().flat_map(|&p| self.state.player(p).library.iter().rev().copied().collect::<Vec<_>>()).collect(),
-                        ZoneName::Graveyard => owners.iter().flat_map(|&p| self.state.player(p).graveyard.clone()).collect(),
+                        ZoneName::Library => owners
+                            .iter()
+                            .flat_map(|&p| self.state.player(p).library.iter().rev().copied().collect::<Vec<_>>())
+                            .collect(),
+                        ZoneName::Graveyard => {
+                            owners.iter().flat_map(|&p| self.state.player(p).graveyard.clone()).collect()
+                        }
                     };
-                    let owned = |id: ObjectId| owner.is_none() || self.state.object(id).is_some_and(|o| owners.contains(&o.owner));
+                    let owned = |id: ObjectId| {
+                        owner.is_none() || self.state.object(id).is_some_and(|o| owners.contains(&o.owner))
+                    };
                     out.extend(ids.into_iter().filter(|&id| owned(id) && self.matches(ctx, env, id, pred)));
                 }
                 Value::Objects(out)
@@ -165,13 +221,19 @@ impl Game {
                 let v = ev(s);
                 Value::Int((v.objects().len() + v.players().len()) as i64)
             }
-            Expr::Power(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| Value::Int(i64::from(self.power_or_lki(id)))),
+            Expr::Power(o) => {
+                ev(o).objects().first().map_or(Value::Int(0), |&id| Value::Int(i64::from(self.power_or_lki(id))))
+            }
             Expr::Toughness(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
-                let t = chars(&self.state, &self.db, id).and_then(|c| c.toughness).or_else(|| self.state.lki(id).and_then(|l| l.toughness));
+                let t = chars(&self.state, &self.db, id)
+                    .and_then(|c| c.toughness)
+                    .or_else(|| self.state.lki(id).and_then(|l| l.toughness));
                 Value::Int(i64::from(t.unwrap_or(0)))
             }),
             Expr::ManaValue(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
-                let mv = chars(&self.state, &self.db, id).map(|c| c.mana_value).or_else(|| self.state.lki(id).map(|l| l.mana_value));
+                let mv = chars(&self.state, &self.db, id)
+                    .map(|c| c.mana_value)
+                    .or_else(|| self.state.lki(id).map(|l| l.mana_value));
                 Value::Int(i64::from(mv.unwrap_or(0)))
             }),
             Expr::Life(p) => ev(p).players().first().map_or(Value::Int(0), |&p| Value::Int(self.state.player(p).life)),
@@ -190,7 +252,10 @@ impl Game {
     }
 
     pub(crate) fn power_or_lki(&self, id: ObjectId) -> i32 {
-        chars(&self.state, &self.db, id).and_then(|c| c.power).or_else(|| self.state.lki(id).and_then(|l| l.power)).unwrap_or(0)
+        chars(&self.state, &self.db, id)
+            .and_then(|c| c.power)
+            .or_else(|| self.state.lki(id).and_then(|l| l.power))
+            .unwrap_or(0)
     }
 
     fn controller_or_lki(&self, id: ObjectId) -> PlayerId {
@@ -266,7 +331,9 @@ impl Game {
                     let p = program_of(self, f.key);
                     let (i, _) = *at.last().expect("for-each path");
                     let parent = &at[..at.len() - 1];
-                    let Stmt::ForEach { bind, .. } = unwrap_as(&block_at(p, parent)[i as usize]) else { unreachable!() };
+                    let Stmt::ForEach { bind, .. } = unwrap_as(&block_at(p, parent)[i as usize]) else {
+                        unreachable!()
+                    };
                     f.env[bind.0 as usize] = item;
                     let mut body = at.clone();
                     body.last_mut().expect("path").1 = 0;
@@ -312,7 +379,11 @@ impl Game {
                 let one = matches!(count, Count::Exactly(Expr::Int(1)));
                 // 609.3: if fewer objects than required exist, all of them are chosen.
                 if !can_stop && (from.len() as u32) <= n {
-                    f.env[bind.0 as usize] = if one { from.first().map_or(Value::None, |&o| Value::Object(o)) } else { Value::Objects(from) };
+                    f.env[bind.0 as usize] = if one {
+                        from.first().map_or(Value::None, |&o| Value::Object(o))
+                    } else {
+                        Value::Objects(from)
+                    };
                     return None;
                 }
                 if n == 0 || from.is_empty() {
@@ -386,7 +457,11 @@ impl Game {
             }
             Some(Wait::Color { who, colors }) => {
                 let max = colors.len() as u32 - 1;
-                Next::Ask(Frame::Program(f.clone()), who, DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, min: 0, max })
+                Next::Ask(
+                    Frame::Program(f.clone()),
+                    who,
+                    DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, min: 0, max },
+                )
             }
             _ => unreachable!("ask without a waiting choice"),
         }
@@ -395,7 +470,8 @@ impl Game {
     /// 118.12, 605.3a: a payment during resolution, inside its own journal scope.
     fn start_pay(&mut self, f: &mut Box<ProgFrame>, at: Path, capture: Option<u16>, by: PlayerId) -> Next {
         let p = program_of(self, f.key);
-        let Stmt::Pay { cost, .. } = unwrap_as(&block_at(p, &at[..at.len() - 1])[at.last().expect("path").0 as usize]) else {
+        let Stmt::Pay { cost, .. } = unwrap_as(&block_at(p, &at[..at.len() - 1])[at.last().expect("path").0 as usize])
+        else {
             unreachable!("pay statement")
         };
         let cost = cost.clone();
@@ -422,7 +498,9 @@ impl Game {
                 self.state.log()[log_from..]
                     .iter()
                     .map(|e| match e.env.event {
-                        Event::Damage { amount, .. } | Event::LifeGain { amount, .. } | Event::LifeLoss { amount, .. } => i64::from(amount),
+                        Event::Damage { amount, .. }
+                        | Event::LifeGain { amount, .. }
+                        | Event::LifeLoss { amount, .. } => i64::from(amount),
                         _ => 0,
                     })
                     .sum(),
@@ -434,7 +512,9 @@ impl Game {
     fn verb(&mut self, f: &mut Box<ProgFrame>, v: &Verb, capture: Option<u16>) -> Option<Next> {
         let (ctx, env) = (f.ctx, f.env.clone());
         let ev = |g: &Self, e: &Expr| g.eval(ctx, &env, e);
-        let live = |g: &Self, e: &Expr| -> Vec<ObjectId> { ev(g, e).objects().into_iter().filter(|&o| g.state.object(o).is_some()).collect() };
+        let live = |g: &Self, e: &Expr| -> Vec<ObjectId> {
+            ev(g, e).objects().into_iter().filter(|&o| g.state.object(o).is_some()).collect()
+        };
         let player = |g: &Self, e: &Expr| ev(g, e).players().first().copied();
         let mv = |o: ObjectId, to: Zone, place: Place, tapped: bool, controller: Option<PlayerId>| Event::Move {
             object: o,
@@ -458,17 +538,53 @@ impl Game {
                 (c, live(self, objs).into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect(), Capture::Moved)
             }
             // 701.8: only permanents can be destroyed.
-            Verb::Destroy(x) => (Cause::Destroy, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Battlefield)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            Verb::Destroy(x) => (
+                Cause::Destroy,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield))
+                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .collect(),
+                Capture::Moved,
+            ),
             // 701.21a: sacrifice moves a permanent its controller controls to its owner's graveyard.
-            Verb::Sacrifice(x) => (Cause::Sacrifice, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Battlefield)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            Verb::Sacrifice(x) => (
+                Cause::Sacrifice,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield))
+                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .collect(),
+                Capture::Moved,
+            ),
             // 701.9a
-            Verb::Discard(x) => (Cause::Discard, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Hand)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            Verb::Discard(x) => (
+                Cause::Discard,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Hand))
+                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .collect(),
+                Capture::Moved,
+            ),
             // 701.6a: a countered spell goes to its owner's graveyard.
-            Verb::Counter(x) => (Cause::Counter, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Stack)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            Verb::Counter(x) => (
+                Cause::Counter,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Stack))
+                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .collect(),
+                Capture::Moved,
+            ),
             Verb::Draw { who, n } => {
                 let n = ev(self, n).int().max(0);
                 let who = player(self, who);
-                (Cause::Effect, who.map(|p| (0..n).map(|_| Event::Draw { player: p, card: None }).collect()).unwrap_or_default(), Capture::Moved)
+                (
+                    Cause::Effect,
+                    who.map(|p| (0..n).map(|_| Event::Draw { player: p, card: None }).collect()).unwrap_or_default(),
+                    Capture::Moved,
+                )
             }
             Verb::Damage { source, amount, to } => {
                 let amount = ev(self, amount).int().max(0) as u32;
@@ -486,20 +602,52 @@ impl Game {
             }
             Verb::GainLife { who, n } => {
                 let n = ev(self, n).int().max(0) as u32;
-                (Cause::Effect, ev(self, who).players().into_iter().filter(|_| n > 0).map(|p| Event::LifeGain { player: p, amount: n }).collect(), Capture::Amount)
+                (
+                    Cause::Effect,
+                    ev(self, who)
+                        .players()
+                        .into_iter()
+                        .filter(|_| n > 0)
+                        .map(|p| Event::LifeGain { player: p, amount: n })
+                        .collect(),
+                    Capture::Amount,
+                )
             }
             Verb::LoseLife { who, n } => {
                 let n = ev(self, n).int().max(0) as u32;
-                (Cause::Effect, ev(self, who).players().into_iter().filter(|_| n > 0).map(|p| Event::LifeLoss { player: p, amount: n }).collect(), Capture::Amount)
+                (
+                    Cause::Effect,
+                    ev(self, who)
+                        .players()
+                        .into_iter()
+                        .filter(|_| n > 0)
+                        .map(|p| Event::LifeLoss { player: p, amount: n })
+                        .collect(),
+                    Capture::Amount,
+                )
             }
-            Verb::Shuffle(p) => (Cause::Effect, ev(self, p).players().into_iter().map(|player| Event::Shuffle { player }).collect(), Capture::Moved),
-            Verb::Tap(x) => (Cause::Effect, live(self, x).into_iter().map(|object| Event::Tap { object }).collect(), Capture::Moved),
-            Verb::Untap(x) => (Cause::Effect, live(self, x).into_iter().map(|object| Event::Untap { object }).collect(), Capture::Moved),
+            Verb::Shuffle(p) => (
+                Cause::Effect,
+                ev(self, p).players().into_iter().map(|player| Event::Shuffle { player }).collect(),
+                Capture::Moved,
+            ),
+            Verb::Tap(x) => {
+                (Cause::Effect, live(self, x).into_iter().map(|object| Event::Tap { object }).collect(), Capture::Moved)
+            }
+            Verb::Untap(x) => (
+                Cause::Effect,
+                live(self, x).into_iter().map(|object| Event::Untap { object }).collect(),
+                Capture::Moved,
+            ),
             Verb::AddMana { who, mana } => {
-                let Some(p) = player(self, who) else { return None };
+                let p = player(self, who)?;
                 match mana {
                     ManaSpec::Exactly(c) => {
-                        let e = c.colored.iter().enumerate().filter(|(_, n)| **n > 0).map(|(i, n)| Event::AddMana { player: p, color: i as u8, amount: *n });
+                        let e = c.colored.iter().enumerate().filter(|(_, n)| **n > 0).map(|(i, n)| Event::AddMana {
+                            player: p,
+                            color: i as u8,
+                            amount: *n,
+                        });
                         let mut e: Vec<Event> = e.collect();
                         if c.generic > 0 {
                             e.push(Event::AddMana { player: p, color: 5, amount: c.generic });
@@ -519,7 +667,8 @@ impl Game {
         }
         if events.is_empty() {
             if let Some(b) = capture {
-                f.env[b as usize] = if matches!(kind, Capture::Amount) { Value::Int(0) } else { Value::Objects(Vec::new()) };
+                f.env[b as usize] =
+                    if matches!(kind, Capture::Amount) { Value::Int(0) } else { Value::Objects(Vec::new()) };
             }
             return None;
         }
@@ -543,7 +692,11 @@ impl Game {
                 Next::Keep(Frame::Program(f))
             }
             (Some(Wait::Choose { bind, chosen, one, .. }), Response::Done) => {
-                f.env[bind as usize] = if one { chosen.first().map_or(Value::None, |&o| Value::Object(o)) } else { Value::Objects(chosen) };
+                f.env[bind as usize] = if one {
+                    chosen.first().map_or(Value::None, |&o| Value::Object(o))
+                } else {
+                    Value::Objects(chosen)
+                };
                 Next::Keep(Frame::Program(f))
             }
             (Some(Wait::May { at, capture }), Response::Bool(yes)) => {
@@ -565,7 +718,9 @@ impl Game {
                 let ctx = f.ctx;
                 let p = program_of(self, f.key);
                 let parent = &at[..at.len() - 1];
-                let Stmt::Pay { by, .. } = unwrap_as(&block_at(p, parent)[at.last().expect("path").0 as usize]) else { unreachable!() };
+                let Stmt::Pay { by, .. } = unwrap_as(&block_at(p, parent)[at.last().expect("path").0 as usize]) else {
+                    unreachable!()
+                };
                 let by = by.clone();
                 let env = f.env.clone();
                 let by = self.eval(ctx, &env, &by).players().first().copied().unwrap_or(ctx.you);

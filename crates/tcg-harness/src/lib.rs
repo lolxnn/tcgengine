@@ -1,11 +1,16 @@
-//! Runs games: card pools from `cards/raw/`, a deterministic random agent, K1 setups.
+//! Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from
+//! `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a scripted
+//! driver for scenarios.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use tcg_base::Pcg64;
 use tcg_ir::{CardDef, CardType, ManaCost, Supertype};
-use tcg_kernel::{CardDb, CardId, Game, Limits, PlayerSetup, Response, Setup};
+use tcg_kernel::{
+    CardDb, CardId, DecisionKind, Game, Limits, ManaAbility, ObjectId, PlayerId, PlayerSetup, Response, Setup,
+    TargetChoice,
+};
 
 /// The repository root: the nearest ancestor of the current directory with `cards/raw`.
 pub fn repo_root() -> PathBuf {
@@ -17,7 +22,7 @@ pub fn repo_root() -> PathBuf {
         .unwrap_or(here)
 }
 
-/// Why a raw card isn't in the K1 pool.
+/// Why a raw card isn't derived directly from its Oracle data.
 #[derive(Debug, PartialEq, Eq)]
 pub enum Skip {
     NotNormalLayout,
@@ -26,8 +31,9 @@ pub enum Skip {
     UnparsableCost,
 }
 
-/// Parse one `cards/raw/*.txt` description into a card definition, if K1 can represent it:
-/// no rules text, except a basic land's mana reminder (305.6 gives that ability).
+/// Parse one `cards/raw/*.txt` description into a card definition if it has no rules text,
+/// except a basic land's mana reminder (305.6 gives that ability). Cards with rules text are
+/// written in the card language instead (`cards/oracle/`).
 pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
     let field = |key: &str| text.lines().find_map(|l| l.strip_prefix(key).map(str::trim));
     if field("layout:") != Some("normal") {
@@ -58,7 +64,6 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
         }
         None => (None, None),
     };
-    // Rules text: "oracle_text: (none)" or indented lines after "oracle_text:".
     let mut rules = Vec::new();
     let mut lines = text.lines().skip_while(|l| !l.starts_with("oracle_text:"));
     if let Some(first) = lines.next() {
@@ -79,8 +84,8 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
     Ok(def)
 }
 
-/// Every card of `cards/raw/` that K1 can represent, sorted by name (deterministic ids).
-pub fn k1_pool(root: &Path) -> Vec<CardDef> {
+/// Every card of `cards/raw/` without rules text, sorted by name.
+pub fn vanilla_pool(root: &Path) -> Vec<CardDef> {
     let mut files: Vec<PathBuf> = std::fs::read_dir(root.join("cards/raw"))
         .map(|rd| rd.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "txt")).collect())
         .unwrap_or_default();
@@ -92,24 +97,47 @@ pub fn k1_pool(root: &Path) -> Vec<CardDef> {
     cards
 }
 
-pub fn k1_db() -> Arc<CardDb> {
-    Arc::new(CardDb::new(k1_pool(&repo_root())).expect("card pool fits"))
+/// Every card in `cards/oracle/`, compiled with `cards/prelude.card`. Panics on a compile error:
+/// a checked-in card that doesn't compile is a bug.
+pub fn oracle_pool(root: &Path) -> Vec<CardDef> {
+    let prelude_src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("cards/prelude.card");
+    let prelude = tcg_lang::load_prelude(&prelude_src).expect("prelude compiles");
+    let mut files: Vec<PathBuf> = std::fs::read_dir(root.join("cards/oracle"))
+        .map(|rd| rd.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "card")).collect())
+        .unwrap_or_default();
+    files.sort();
+    let mut out = Vec::new();
+    for f in files {
+        let src = std::fs::read_to_string(&f).expect("card file");
+        let cards = tcg_lang::compile_source(&src, &prelude).unwrap_or_else(|e| panic!("{}: {e:?}", f.display()));
+        out.extend(cards);
+    }
+    out
 }
 
-/// A K1 setup: 40-card decks of basic lands and vanilla creatures, three random vanilla creatures
-/// on each battlefield (v0.5 Q17: no casting in K1).
-pub fn k1_setup(db: &CardDb, seed: u64, limits: Limits) -> Setup {
-    let (lands, creatures): (Vec<CardId>, Vec<CardId>) = (0..db.len())
+/// The whole pool, sorted by name (deterministic ids).
+pub fn pool(root: &Path) -> Vec<CardDef> {
+    let mut cards = vanilla_pool(root);
+    cards.extend(oracle_pool(root));
+    cards.sort_by(|a, b| a.name.cmp(&b.name));
+    cards.dedup_by(|a, b| a.name == b.name);
+    cards
+}
+
+pub fn db() -> Arc<CardDb> {
+    Arc::new(CardDb::new(pool(&repo_root())).expect("card pool fits"))
+}
+
+/// A random game setup: 40-card decks of 17 basic lands and 23 other playable cards.
+pub fn random_setup(db: &CardDb, seed: u64, limits: Limits) -> Setup {
+    let (lands, spells): (Vec<CardId>, Vec<CardId>) = (0..db.len())
         .map(CardId)
         .filter(|&c| db.support(c).is_some_and(|s| s.is_ok()))
         .partition(|&c| db.get(c).is_some_and(|d| d.has_type(CardType::Land)));
-    assert!(!lands.is_empty() && !creatures.is_empty(), "K1 pool needs lands and creatures");
+    assert!(!lands.is_empty() && !spells.is_empty(), "the pool needs lands and spells");
     let mut rng = Pcg64::new(u128::from(seed), 0x5e7);
     let mut pick = |from: &[CardId]| from[rng.below(from.len() as u64) as usize];
-    let mut player = || PlayerSetup {
-        deck: (0..40).map(|i| if i < 17 { pick(&lands) } else { pick(&creatures) }).collect(),
-        battlefield: (0..3).map(|_| pick(&creatures)).collect(),
-    };
+    let mut player = || PlayerSetup::deck((0..40).map(|i| if i < 17 { pick(&lands) } else { pick(&spells) }).collect());
     Setup { players: vec![player(), player()], seed, limits }
 }
 
@@ -131,4 +159,129 @@ pub fn play_out(g: &mut Game, rng: &mut Pcg64) -> u64 {
         n += 1;
     }
     n
+}
+
+// ---------------------------------------------------------------------------------------------
+// Scripted driver for scenarios
+
+/// Drives a game through the public protocol only, the way a player would.
+pub struct Driver {
+    pub game: Game,
+}
+
+impl Driver {
+    /// Start a scenario: P0 plays first, both keep their hands.
+    pub fn start(db: Arc<CardDb>, setup: Setup) -> Driver {
+        let mut d = Driver { game: Game::new(db, setup).expect("scenario setup") };
+        while let Some(p) = d.game.pending().cloned() {
+            match p.kind {
+                DecisionKind::ChoosePlayer { .. } => d.answer(Response::Player(PlayerId(0))),
+                DecisionKind::YesNo { .. } => d.answer(Response::Bool(false)),
+                _ => break,
+            }
+        }
+        d
+    }
+
+    pub fn pending(&self) -> DecisionKind {
+        self.game.pending().expect("a pending decision").kind.clone()
+    }
+
+    pub fn decider(&self) -> PlayerId {
+        self.game.pending().expect("a pending decision").decider
+    }
+
+    /// Answer the pending decision; panics if the response isn't legal.
+    pub fn answer(&mut self, r: Response) {
+        let id = self.game.pending().expect("a pending decision").id;
+        let mut legal = Vec::new();
+        self.game.legal(&mut legal);
+        assert!(legal.contains(&r), "{r:?} isn't legal now; legal: {legal:?}");
+        self.game.respond(id, r).expect("legal response");
+    }
+
+    /// Pass priority until `stop` holds (or the game ends). Declarations are closed empty.
+    pub fn pass_until(&mut self, mut stop: impl FnMut(&Game) -> bool) {
+        for _ in 0..10_000 {
+            if self.game.pending().is_none() || stop(&self.game) {
+                return;
+            }
+            let r = match self.pending() {
+                DecisionKind::Priority => Response::Pass,
+                DecisionKind::Declare(_) => Response::Done,
+                DecisionKind::YesNo { .. } => Response::Bool(false),
+                other => panic!("pass_until met a decision it can't pass: {other:?}"),
+            };
+            self.answer(r);
+        }
+        panic!("pass_until never stopped");
+    }
+
+    /// The first object of the player's hand (or battlefield) with this card name.
+    pub fn find(&self, p: PlayerId, name: &str, battlefield: bool) -> ObjectId {
+        let v = self.game.view(tcg_kernel::Audience::Omniscient);
+        let list = if battlefield {
+            v.battlefield.iter().filter(|o| o.controller == p).cloned().collect::<Vec<_>>()
+        } else {
+            v.players[p.0 as usize].hand.clone()
+        };
+        list.iter()
+            .find(|o| o.card.and_then(|c| self.game.db().get(c)).is_some_and(|d| d.name == name))
+            .unwrap_or_else(|| panic!("no {name} for player {}", p.0))
+            .id
+    }
+
+    /// Pay the pending cost: activate mana abilities while the pool can't cover what's left, then
+    /// spend mana; non-mana components are paid with `parts` answers in order.
+    pub fn pay(&mut self, mut parts: Vec<Response>) {
+        loop {
+            match self.pending() {
+                DecisionKind::ManaAbilities => {
+                    let mut legal = Vec::new();
+                    self.game.legal(&mut legal);
+                    let p = self.decider();
+                    let owed = self.owed();
+                    let pool: u32 = self.game.pool(p).iter().sum();
+                    let next = legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned();
+                    match next {
+                        Some(r) if pool < owed => self.answer(r),
+                        _ => self.answer(Response::Done),
+                    }
+                }
+                DecisionKind::Pay { .. } => {
+                    let mut legal = Vec::new();
+                    self.game.legal(&mut legal);
+                    let r = legal
+                        .iter()
+                        .find(|r| matches!(r, Response::PayPart(_)))
+                        .or_else(|| legal.iter().find(|r| matches!(r, Response::Spend(_))))
+                        .cloned()
+                        .expect("the cost can be paid");
+                    self.answer(r);
+                }
+                DecisionKind::ChooseObject { reason: tcg_kernel::Reason::Cost, .. } => self.answer(parts.remove(0)),
+                _ => return,
+            }
+        }
+    }
+
+    /// How much mana the cost being paid still needs (an upper bound before 601.2h).
+    fn owed(&self) -> u32 {
+        self.game.paying().map_or(0, |(g, c)| g + c.iter().sum::<u32>())
+    }
+
+    /// Cast a card from P's hand with these targets and cost choices, paying with lands.
+    pub fn cast(&mut self, p: PlayerId, name: &str, targets: &[TargetChoice], cost_choices: Vec<Response>) {
+        let card = self.find(p, name, false);
+        self.answer(Response::Cast(card));
+        for &t in targets {
+            self.answer(Response::Target(t));
+        }
+        self.pay(cost_choices);
+    }
+
+    /// Tap one of P's lands for mana (605).
+    pub fn tap_for_mana(&mut self, land: ObjectId, color: u8) {
+        self.answer(Response::ActivateMana { source: land, ability: ManaAbility::Intrinsic(color) });
+    }
 }

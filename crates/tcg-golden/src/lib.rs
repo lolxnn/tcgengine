@@ -36,7 +36,12 @@ pub fn golden_game() -> Game {
     let deck: Vec<CardId> = (0..40u32).map(|i| CardId(if i % 5 < 2 { 0 } else { 1 + i % 3 })).collect();
     let setup = Setup {
         players: vec![
-            PlayerSetup { deck: deck.clone(), battlefield: vec![CardId(1), CardId(2), CardId(3)], hand: vec![], graveyard: vec![] },
+            PlayerSetup {
+                deck: deck.clone(),
+                battlefield: vec![CardId(1), CardId(2), CardId(3)],
+                hand: vec![],
+                graveyard: vec![],
+            },
             PlayerSetup { deck, battlefield: vec![CardId(1), CardId(1), CardId(2)], hand: vec![], graveyard: vec![] },
         ],
         seed: 2026,

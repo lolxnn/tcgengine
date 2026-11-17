@@ -75,14 +75,23 @@ pub enum DamageTarget {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Event {
     /// 103.1: the player who will choose who plays first was determined (randomly).
-    ChooserDetermined { player: PlayerId },
+    ChooserDetermined {
+        player: PlayerId,
+    },
     /// 103.1: who takes the first turn.
-    StartingPlayer { player: PlayerId },
+    StartingPlayer {
+        player: PlayerId,
+    },
     /// 701.24
-    Shuffle { player: PlayerId },
+    Shuffle {
+        player: PlayerId,
+    },
     /// 121.2: one card. `card` is the card drawn (its new object); `None` when the library was
     /// empty (704.5b).
-    Draw { player: PlayerId, card: Option<ObjectId> },
+    Draw {
+        player: PlayerId,
+        card: Option<ObjectId>,
+    },
     /// 400.7: `object` leaves its zone; once applied, `new` is the object it became. `card` is
     /// `None` in the redacted form of a move between hidden zones. `controller`: who controls it
     /// if it goes to the battlefield or the stack (110.2a); `None` means its owner.
@@ -97,50 +106,115 @@ pub enum Event {
         new: Option<ObjectId>,
     },
     /// 103.5
-    Mulligan { player: PlayerId, count: u32 },
+    Mulligan {
+        player: PlayerId,
+        count: u32,
+    },
     /// 701.26
-    Tap { object: ObjectId },
-    Untap { object: ObjectId },
+    Tap {
+        object: ObjectId,
+    },
+    Untap {
+        object: ObjectId,
+    },
     /// 120: one (source, recipient, amount).
-    Damage { source: ObjectId, to: DamageTarget, amount: u32, combat: bool },
+    Damage {
+        source: ObjectId,
+        to: DamageTarget,
+        amount: u32,
+        combat: bool,
+    },
     /// 119.3, 120.3a
-    LifeLoss { player: PlayerId, amount: u32 },
+    LifeLoss {
+        player: PlayerId,
+        amount: u32,
+    },
     /// 119.3
-    LifeGain { player: PlayerId, amount: u32 },
+    LifeGain {
+        player: PlayerId,
+        amount: u32,
+    },
     /// 514.2
-    DamageRemoved { object: ObjectId },
-    TurnBegan { player: PlayerId, number: u32 },
-    StepBegan { step: Step },
+    DamageRemoved {
+        object: ObjectId,
+    },
+    TurnBegan {
+        player: PlayerId,
+        number: u32,
+    },
+    StepBegan {
+        step: Step,
+    },
     /// 508.1
-    AttackerDeclared { attacker: ObjectId, defender: PlayerId },
+    AttackerDeclared {
+        attacker: ObjectId,
+        defender: PlayerId,
+    },
     /// 509.1
-    BlockerDeclared { blocker: ObjectId, attacker: ObjectId },
+    BlockerDeclared {
+        blocker: ObjectId,
+        attacker: ObjectId,
+    },
     /// 511.3
     CombatEnded,
     /// 106.4: `amount` mana of one color (W U B R G C = 0..5).
-    AddMana { player: PlayerId, color: u8, amount: u32 },
+    AddMana {
+        player: PlayerId,
+        color: u8,
+        amount: u32,
+    },
     /// One mana spent from the pool.
-    SpendMana { player: PlayerId, color: u8 },
+    SpendMana {
+        player: PlayerId,
+        color: u8,
+    },
     /// 106.4: the pool empties at the end of a step or phase.
-    PoolEmptied { player: PlayerId },
+    PoolEmptied {
+        player: PlayerId,
+    },
     /// 602.2a: an activated ability is put on the stack; `object` is the new stack object.
-    AbilityOnStack { source: ObjectId, card: CardId, ability: u16, controller: PlayerId, object: Option<ObjectId> },
+    AbilityOnStack {
+        source: ObjectId,
+        card: CardId,
+        ability: u16,
+        controller: PlayerId,
+        object: Option<ObjectId>,
+    },
     /// 608.2n: an ability leaves the stack and ceases to exist.
-    AbilityRemoved { object: ObjectId },
+    AbilityRemoved {
+        object: ObjectId,
+    },
     /// 601.2c: target `slot` of a spell or ability on the stack.
-    BecameTarget { object: ObjectId, slot: u16, target: TargetChoice },
+    BecameTarget {
+        object: ObjectId,
+        slot: u16,
+        target: TargetChoice,
+    },
     /// A header binding of a spell or ability on the stack (a cost's result, ir-v2 §6.2).
-    Bound { object: ObjectId, slot: u16, value: Value },
+    Bound {
+        object: ObjectId,
+        slot: u16,
+        value: Value,
+    },
     /// 601.2i: the spell became cast.
-    Cast { spell: ObjectId },
+    Cast {
+        spell: ObjectId,
+    },
     /// 602.2: the ability became activated.
-    Activated { ability: ObjectId },
+    Activated {
+        ability: ObjectId,
+    },
     /// 734: an illegal or cancelled action was reversed; the rules state is as before it.
     RolledBack,
     /// 104.3
-    LoseGame { player: PlayerId, reason: LossReason },
+    LoseGame {
+        player: PlayerId,
+        reason: LossReason,
+    },
     /// 104
-    GameOver { outcome: Outcome },
+    GameOver {
+        outcome: Outcome,
+    },
 }
 
 /// The envelope of every proposed and applied event (v0.5 §5.3.3).

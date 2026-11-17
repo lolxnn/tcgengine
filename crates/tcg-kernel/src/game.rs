@@ -216,6 +216,24 @@ impl Game {
     pub fn life(&self, p: PlayerId) -> i64 {
         self.state.player(p).life
     }
+    pub fn stack_len(&self) -> usize {
+        self.state.stack().len()
+    }
+    /// The object on top of the stack.
+    pub fn stack_top(&self) -> Option<ObjectId> {
+        self.state.stack().last().copied()
+    }
+    /// 106.4: a player's mana pool, by color W U B R G C.
+    pub fn pool(&self, p: PlayerId) -> [u32; 6] {
+        self.state.player(p).pool
+    }
+    /// While a cost is being paid: the mana still owed (generic, W U B R G).
+    pub fn paying(&self) -> Option<(u32, [u32; 5])> {
+        match self.frames.last() {
+            Some(Frame::Pay(f)) => Some(f.owed()),
+            _ => None,
+        }
+    }
     pub fn chars(&self, id: ObjectId) -> Option<Chars> {
         chars(&self.state, &self.db, id)
     }

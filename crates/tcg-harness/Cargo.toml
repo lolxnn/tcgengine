@@ -9,4 +9,5 @@ license.workspace = true
 tcg-base = { path = "../tcg-base" }
 tcg-ir = { path = "../tcg-ir" }
 tcg-kernel = { path = "../tcg-kernel" }
+tcg-lang = { path = "../tcg-lang" }
 tcg-golden = { path = "../tcg-golden" }

@@ -163,6 +163,7 @@ dependencies = [
  "tcg-golden",
  "tcg-ir",
  "tcg-kernel",
+ "tcg-lang",
 ]
 
 [[package]]

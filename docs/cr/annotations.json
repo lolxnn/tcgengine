@@ -14,6 +14,18 @@
       "text_hash": "afc6f80d2940acca"
     },
     {
+      "rule": "101.4",
+      "status": "implemented",
+      "reasoning": "together: decisions in APNAP order, events in one batch.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "edfa4d0f0c121038"
+    },
+    {
       "rule": "103.1",
       "status": "implemented",
       "reasoning": "The engine's agreed method is random: ChooserDetermined (RNG inside apply), then that player chooses who starts.",
@@ -122,11 +134,39 @@
       "text_hash": "167405681ac386cb"
     },
     {
-      "rule": "115.5",
-      "status": "needed",
-      "reasoning": "Only a spell or ability ON THE STACK is an illegal target for itself. Before activation, the targeting source is the permanent, which its own abilities may target. (Lesson from v0.3.)",
+      "rule": "106.4",
+      "status": "implemented",
+      "reasoning": "Mana goes to the pool; pools empty at the end of every step.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
       "tags": [
-        "targets"
+        "k2"
+      ],
+      "text_hash": "711af9eee0f299b8"
+    },
+    {
+      "rule": "115.4",
+      "status": "implemented",
+      "reasoning": "any-target: players plus creatures, planeswalkers, battles on the battlefield.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "1a455cce87d668ed"
+    },
+    {
+      "rule": "115.5",
+      "status": "implemented",
+      "reasoning": "A spell or ability on the stack isn't a legal target for itself.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "targets",
+        "k2"
       ],
       "text_hash": "efdbad2310e7a535"
     },
@@ -143,6 +183,18 @@
       "text_hash": "8a0f927d3ab50028"
     },
     {
+      "rule": "117.1a",
+      "status": "implemented",
+      "reasoning": "Instants any time with priority; other spells main phase, own turn, empty stack.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "ab5b99edaf203976"
+    },
+    {
       "rule": "117.3a",
       "status": "partial",
       "reasoning": "Active player gets priority in each step after turn-based actions; none in untap/cleanup. Triggers don't exist in K1.",
@@ -153,6 +205,18 @@
         "k1"
       ],
       "text_hash": "8b0bfff2657bc41b"
+    },
+    {
+      "rule": "117.3b",
+      "status": "implemented",
+      "reasoning": "After resolution the active player receives priority.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "f17365ae19ace456"
     },
     {
       "rule": "117.3c",
@@ -191,6 +255,42 @@
       "text_hash": "23022a1e5c53dfa5"
     },
     {
+      "rule": "118.3",
+      "status": "implemented",
+      "reasoning": "A cost component that can't be paid isn't offered; a payment that can't complete can only be cancelled.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "eea3d5a6b8752627"
+    },
+    {
+      "rule": "118.12",
+      "status": "partial",
+      "reasoning": "Unless-pays: the player chooses to pay; the payment runs in its own journal scope.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "0e31f1cb55883482"
+    },
+    {
+      "rule": "119.4",
+      "status": "implemented",
+      "reasoning": "Paying life is a life loss; not offered with less life than the cost.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "1b818852baa229ca"
+    },
+    {
       "rule": "120.3",
       "status": "needed",
       "reasoning": "Results of damage are separate events in the same batch, each replaceable and triggerable (Q15). Lifelink still gains when life can't change (Teferi's Protection ruling).",
@@ -225,6 +325,18 @@
         "k1"
       ],
       "text_hash": "b90e1ede23993b04"
+    },
+    {
+      "rule": "120.8",
+      "status": "implemented",
+      "reasoning": "0 damage isn't dealt.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "a715520d66515dbe"
     },
     {
       "rule": "121.2",
@@ -264,6 +376,18 @@
       "text_hash": "28a4489bc366d4c4"
     },
     {
+      "rule": "305.6",
+      "status": "implemented",
+      "reasoning": "Basic land types give the intrinsic mana ability; no ability in the card definition.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "4fb3ea2010137255"
+    },
+    {
       "rule": "305.7",
       "status": "needed",
       "reasoning": "Setting a basic land type removes the land's abilities in layer 4, before layer 6. Shows that rule-object instantiation can't happen once after layers 1-6 (correction to the second opinion's DAG).",
@@ -275,6 +399,18 @@
         "stress:blood-moon"
       ],
       "text_hash": "1c99b262043a1af4"
+    },
+    {
+      "rule": "307.1",
+      "status": "implemented",
+      "reasoning": "Sorcery timing.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "bca34cd500487c01"
     },
     {
       "rule": "400.7",
@@ -300,6 +436,18 @@
         "identity"
       ],
       "text_hash": "90b9dd68f29d8235"
+    },
+    {
+      "rule": "400.7j",
+      "status": "implemented",
+      "reasoning": "Moved bindings refer to the objects a move created.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "1a4c84e3b3bb7df9"
     },
     {
       "rule": "502.3",
@@ -483,16 +631,92 @@
       "text_hash": "bd65511cc427b7d9"
     },
     {
+      "rule": "601.2a",
+      "status": "implemented",
+      "reasoning": "Announce: the card moves to the stack under the caster's control inside a journal scope.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "e0d786f30e51c084"
+    },
+    {
+      "rule": "601.2c",
+      "status": "implemented",
+      "reasoning": "Targets chosen one slot at a time from the legal set (115.5 excluded); none legal: the cast is reversed (734).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "f45f701f68430c29"
+    },
+    {
       "rule": "601.2f",
-      "status": "needed",
-      "reasoning": "Total cost goes through a cost projection (increases, reductions, additional and alternative costs) before payment.",
+      "status": "partial",
+      "reasoning": "Total cost = mana cost + additional cost. Cost increases, reductions and alternative costs arrive with the cost projection (K3).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
       "design": [
         "docs/architectures/v0.4.md §5.8.2"
       ],
       "tags": [
-        "costs"
+        "costs",
+        "k2"
       ],
       "text_hash": "39d83b8a6511b223"
+    },
+    {
+      "rule": "601.2g",
+      "status": "implemented",
+      "reasoning": "Mana abilities may be activated first (ManaAbilities decision), then Done.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "5c34fe2f8a61a060"
+    },
+    {
+      "rule": "601.2h",
+      "status": "implemented",
+      "reasoning": "Every component in any order (Spend / PayPart); no partial payments: an incomplete payment can only be cancelled, which reverses the cast.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "b85cee36ef6664a5"
+    },
+    {
+      "rule": "601.2i",
+      "status": "partial",
+      "reasoning": "Becomes cast: scope committed, Cast event. Cast triggers arrive with triggers (K4).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "1814fbb2b7976a28"
+    },
+    {
+      "rule": "602.2",
+      "status": "partial",
+      "reasoning": "Activated abilities go on the stack as ability objects with the cast procedure. Abilities functioning from other zones (:zone) and loyalty abilities later.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "93f706154ab1e400"
     },
     {
       "rule": "603.2d",
@@ -531,6 +755,102 @@
         "triggers"
       ],
       "text_hash": "7a6a69767d8dd113"
+    },
+    {
+      "rule": "605.1a",
+      "status": "implemented",
+      "reasoning": "Mana ability = no targets and could add mana (derived, never authored).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "49e14d206e35e870"
+    },
+    {
+      "rule": "605.3a",
+      "status": "implemented",
+      "reasoning": "Mana abilities offered with priority and during payments (casting and resolution).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "54baa7ff4746701c"
+    },
+    {
+      "rule": "605.3b",
+      "status": "implemented",
+      "reasoning": "Mana abilities resolve immediately in their own frame, no stack.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "3344e78dca8d2bfe"
+    },
+    {
+      "rule": "608.2b",
+      "status": "implemented",
+      "reasoning": "Targets rechecked against their target sets; all illegal: the spell doesn't resolve (to the graveyard); illegal ones are unbound (actions do nothing).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "c00e73c052579bd9"
+    },
+    {
+      "rule": "608.2h",
+      "status": "partial",
+      "reasoning": "Characteristic reads of objects that left use last known information, kept for the current turn (enough while bindings never outlive a turn).",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "46af0f92323caa0e"
+    },
+    {
+      "rule": "608.2n",
+      "status": "implemented",
+      "reasoning": "Instants and sorceries to the graveyard after resolving; abilities cease to exist.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "7e69336d6cb403ab"
+    },
+    {
+      "rule": "608.3",
+      "status": "partial",
+      "reasoning": "Permanent spells enter under their controller's control. Auras (608.3a) arrive with attachments.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "b83f941f19482ea7"
+    },
+    {
+      "rule": "609.3",
+      "status": "implemented",
+      "reasoning": "Choices of N among fewer than N objects take all of them.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "d72d9fdf653525a1"
     },
     {
       "rule": "611.2b",
@@ -634,6 +954,78 @@
       "text_hash": "2bba9743daf82831"
     },
     {
+      "rule": "701.6a",
+      "status": "implemented",
+      "reasoning": "Countered spells go to their owner's graveyard.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "c942c55e3d18af3d"
+    },
+    {
+      "rule": "701.9a",
+      "status": "implemented",
+      "reasoning": "Discard moves a card from hand to graveyard.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "da95ff582a29649b"
+    },
+    {
+      "rule": "701.13",
+      "status": "implemented",
+      "reasoning": "Exile is a move with cause Exile (keyword actions are lowered, v0.5 §5.3.1).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "d288727896a912b8"
+    },
+    {
+      "rule": "701.21a",
+      "status": "implemented",
+      "reasoning": "Sacrifice: permanents moved to their owner's graveyard, as an effect or a cost.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "14d5f763adaa828f"
+    },
+    {
+      "rule": "701.23",
+      "status": "implemented",
+      "reasoning": "Search: a hidden choice of up to N matching cards.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "5d929ff1619ac0c9"
+    },
+    {
+      "rule": "701.23b",
+      "status": "implemented",
+      "reasoning": "Searching a hidden zone may find fewer than exist (up-to).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k2"
+      ],
+      "text_hash": "563c327739c38cce"
+    },
+    {
       "rule": "702.19b",
       "status": "needed",
       "reasoning": "Trample 'lethal' counts damage already marked AND damage being assigned by other creatures in the same combat damage step; not effects that would change the damage actually dealt (prevention, etc.).",
@@ -730,14 +1122,18 @@
     },
     {
       "rule": "734.1",
-      "status": "needed",
-      "reasoning": "Undo journal owned by the state: casting/activation open a scope; anything illegal or cancelled replays inverses. Rollback restores the rules-state hash; knowledge is monotonic and not rolled back; the log keeps entries plus RolledBack.",
+      "status": "implemented",
+      "reasoning": "Journal scopes are copies of the rules state (coarse first, Q3); rollback restores it exactly; cards that entered a public zone stay known (Q12); the log keeps a RolledBack record without consuming ids.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.2",
         "docs/architectures/v0.5.md §6"
       ],
       "tags": [
-        "journal"
+        "journal",
+        "k2"
       ],
       "text_hash": "e99532f86e4826ef"
     }

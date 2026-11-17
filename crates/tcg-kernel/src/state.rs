@@ -368,7 +368,14 @@ impl State {
         self.core = saved;
         let all = PlayerSet::all(self.players());
         let revealed = core::mem::take(&mut self.revealed);
-        for (id, _) in self.core.objects.iter().filter(|(_, o)| revealed.contains(&o.instance)).map(|(i, o)| (i, o.instance)).collect::<Vec<_>>() {
+        for (id, _) in self
+            .core
+            .objects
+            .iter()
+            .filter(|(_, o)| revealed.contains(&o.instance))
+            .map(|(i, o)| (i, o.instance))
+            .collect::<Vec<_>>()
+        {
             if let Some(o) = self.core.objects.get_mut(id) {
                 o.known_to = all;
             }
@@ -377,7 +384,13 @@ impl State {
             self.revealed = revealed;
         }
         // The record takes no ids from the rules state: rollback restores it exactly.
-        let env = EventEnv { id: EventId(0), batch: BatchId(0), lineage: EventId(0), cause: Cause::Procedure, event: Event::RolledBack };
+        let env = EventEnv {
+            id: EventId(0),
+            batch: BatchId(0),
+            lineage: EventId(0),
+            cause: Cause::Procedure,
+            event: Event::RolledBack,
+        };
         self.log.push(LogEntry { env, visibility: Visibility::Public });
     }
 
@@ -399,7 +412,9 @@ impl State {
         let max = self.limits.max_magnitude;
         match &mut env.event {
             // 103.1: the engine's agreed method is random.
-            Event::ChooserDetermined { player } => *player = PlayerId(self.core.rng.below(u64::from(self.players())) as u8),
+            Event::ChooserDetermined { player } => {
+                *player = PlayerId(self.core.rng.below(u64::from(self.players())) as u8)
+            }
             Event::StartingPlayer { player } => {
                 self.core.starting = Some(*player);
                 self.core.active = *player;
@@ -527,7 +542,9 @@ impl State {
                         .ok_or(Limit::Objects)?,
                 );
                 self.core.stack.push(id);
-                self.core.stack_data.push((id, StackData { ability: Some((*source, *ability)), ..StackData::default() }));
+                self.core
+                    .stack_data
+                    .push((id, StackData { ability: Some((*source, *ability)), ..StackData::default() }));
                 *object = Some(id);
             }
             Event::AbilityRemoved { object } => {
@@ -611,7 +628,14 @@ impl State {
             && matches!(o.zone, Zone::Battlefield | Zone::Stack)
             && let Some(c) = chars(self, db, id)
         {
-            let lki = Lki { card: o.card, owner: o.owner, controller: c.controller, power: c.power, toughness: c.toughness, mana_value: c.mana_value };
+            let lki = Lki {
+                card: o.card,
+                owner: o.owner,
+                controller: c.controller,
+                power: c.power,
+                toughness: c.toughness,
+                mana_value: c.mana_value,
+            };
             self.core.lki.push((id, lki));
         }
         let old = self.core.objects.remove(id.0).expect("relocate a live object");

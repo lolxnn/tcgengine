@@ -4,7 +4,7 @@ use std::process::ExitCode;
 use std::time::Instant;
 
 use tcg_base::Pcg64;
-use tcg_harness::{k1_db, k1_setup, play_out};
+use tcg_harness::{db, play_out, random_setup};
 use tcg_kernel::{Audience, CardId, Event, Game, Limits, Outcome};
 
 const USAGE: &str = "\
@@ -21,7 +21,7 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("pool") => {
-            let db = k1_db();
+            let db = db();
             for i in 0..db.len() {
                 let c = db.get(CardId(i)).expect("card");
                 let status = match db.support(CardId(i)) {
@@ -34,8 +34,8 @@ fn main() -> ExitCode {
         }
         Some("run") => {
             let seed = flag(&args, "--seed").unwrap_or(1);
-            let db = k1_db();
-            let mut g = Game::new(db.clone(), k1_setup(&db, seed, Limits::default())).expect("setup");
+            let db = db();
+            let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).expect("setup");
             let decisions = play_out(&mut g, &mut Pcg64::new(u128::from(seed), 1));
             if args.iter().any(|a| a == "--log") {
                 for e in g.events(Audience::Omniscient) {
@@ -65,11 +65,11 @@ fn main() -> ExitCode {
         }
         Some("bench") => {
             let games = flag(&args, "--games").unwrap_or(200);
-            let db = k1_db();
+            let db = db();
             let start = Instant::now();
             let (mut decisions, mut turns) = (0u64, 0u64);
             for seed in 0..games {
-                let mut g = Game::new(db.clone(), k1_setup(&db, seed, Limits::default())).expect("setup");
+                let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).expect("setup");
                 decisions += play_out(&mut g, &mut Pcg64::new(u128::from(seed), 1));
                 turns += u64::from(g.turn_number());
             }

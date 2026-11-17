@@ -10,11 +10,11 @@ use alloc::vec::Vec;
 
 use tcg_ir::CardType;
 
+use crate::cast::{CastFrame, PayFrame};
 use crate::chars::{chars, creatures};
 use crate::event::{Cause, DamageTarget, Event, LossReason, Position};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
-use crate::cast::{CastFrame, PayFrame};
 use crate::interp::ProgFrame;
 use crate::protocol::{DecisionKind, DeclareKind, ManaAbility, Outcome, Reason, Response};
 use crate::state::{Step, Zone};
@@ -182,7 +182,9 @@ impl Game {
             Frame::Cleanup { stage } => self.step_cleanup(stage),
             Frame::Cast(c) => self.step_cast(c),
             Frame::Pay(f) => self.step_pay(f),
-            Frame::ManaAbility { player, source, ability, stage } => self.step_mana_ability(player, source, ability, stage),
+            Frame::ManaAbility { player, source, ability, stage } => {
+                self.step_mana_ability(player, source, ability, stage)
+            }
             Frame::Resolve { object, stage } => self.step_resolve(object, stage),
             Frame::Program(f) => self.step_program(f),
         }
@@ -288,7 +290,12 @@ impl Game {
                 if let Some(&(p, left)) = m.bottom.first() {
                     let from = self.hand(p);
                     if !from.is_empty() {
-                        let kind = DecisionKind::ChooseObject { reason: Reason::MulliganBottom, from, remaining: left, can_stop: false };
+                        let kind = DecisionKind::ChooseObject {
+                            reason: Reason::MulliganBottom,
+                            from,
+                            remaining: left,
+                            can_stop: false,
+                        };
                         return Next::Ask(Frame::Mulligan(m), p, kind);
                     }
                     m.bottom.remove(0);
@@ -567,7 +574,12 @@ impl Game {
                 let hand = self.hand(active);
                 if hand.len() > MAX_HAND {
                     let remaining = (hand.len() - MAX_HAND) as u32;
-                    let kind = DecisionKind::ChooseObject { reason: Reason::DiscardToHandSize, from: hand, remaining, can_stop: false };
+                    let kind = DecisionKind::ChooseObject {
+                        reason: Reason::DiscardToHandSize,
+                        from: hand,
+                        remaining,
+                        can_stop: false,
+                    };
                     return Next::Ask(Frame::Cleanup { stage: 0 }, active, kind);
                 }
                 Next::Keep(Frame::Cleanup { stage: 1 })
@@ -723,9 +735,15 @@ impl Game {
                 if let Frame::Priority { player, .. } = frame {
                     out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
                     out.extend(self.castable(*player).into_iter().map(Response::Cast));
-                    out.extend(self.activatable(*player).into_iter().map(|(source, ability)| Response::Activate { source, ability }));
                     out.extend(
-                        self.mana_abilities(*player).into_iter().map(|(source, ability)| Response::ActivateMana { source, ability }),
+                        self.activatable(*player)
+                            .into_iter()
+                            .map(|(source, ability)| Response::Activate { source, ability }),
+                    );
+                    out.extend(
+                        self.mana_abilities(*player)
+                            .into_iter()
+                            .map(|(source, ability)| Response::ActivateMana { source, ability }),
                     );
                 }
             }

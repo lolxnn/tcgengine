@@ -55,18 +55,39 @@ pub enum DeclareKind {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum DecisionKind {
     /// Choose one player from `among`.
-    ChoosePlayer { reason: Reason, among: Vec<PlayerId> },
-    YesNo { reason: Reason },
+    ChoosePlayer {
+        reason: Reason,
+        among: Vec<PlayerId>,
+    },
+    YesNo {
+        reason: Reason,
+    },
     /// Choose one object from `from`; `remaining` choices of this kind follow, this one included.
     /// With `can_stop`, `Done` ends the choice early ("up to").
-    ChooseObject { reason: Reason, from: Vec<ObjectId>, remaining: u32, can_stop: bool },
-    ChooseNumber { reason: Reason, min: u32, max: u32 },
+    ChooseObject {
+        reason: Reason,
+        from: Vec<ObjectId>,
+        remaining: u32,
+        can_stop: bool,
+    },
+    ChooseNumber {
+        reason: Reason,
+        min: u32,
+        max: u32,
+    },
     /// 601.2c: the target for slot `slot`.
-    ChooseTarget { slot: u16, among: Vec<TargetChoice> },
+    ChooseTarget {
+        slot: u16,
+        among: Vec<TargetChoice>,
+    },
     /// 601.2g: activate mana abilities before paying, then `Done`.
     ManaAbilities,
     /// 601.2h: pay part of the cost: spend mana, or pay non-mana component `i` (`PayPart`).
-    Pay { generic: u32, colored: [u32; 5], parts: u32 },
+    Pay {
+        generic: u32,
+        colored: [u32; 5],
+        parts: u32,
+    },
     /// 117: take an action or pass.
     Priority,
     Declare(DeclareKind),
@@ -95,16 +116,28 @@ pub enum Response {
     /// 601: cast this card.
     Cast(ObjectId),
     /// 602: activate a non-mana activated ability (index among the card's abilities).
-    Activate { source: ObjectId, ability: u16 },
+    Activate {
+        source: ObjectId,
+        ability: u16,
+    },
     /// 605: activate a mana ability.
-    ActivateMana { source: ObjectId, ability: ManaAbility },
+    ActivateMana {
+        source: ObjectId,
+        ability: ManaAbility,
+    },
     Target(TargetChoice),
     /// Spend one mana of this color (W U B R G C = 0..5) from the pool.
     Spend(u8),
     /// Pay the non-mana cost component with this index.
     PayPart(u32),
-    Attack { attacker: ObjectId, defender: PlayerId },
-    Block { blocker: ObjectId, attacker: ObjectId },
+    Attack {
+        attacker: ObjectId,
+        defender: PlayerId,
+    },
+    Block {
+        blocker: ObjectId,
+        attacker: ObjectId,
+    },
     Done,
     /// Abandon the spell or ability being cast or activated (734), or decline a payment.
     Cancel,

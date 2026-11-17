@@ -60,7 +60,19 @@ pub(crate) struct PayFrame {
 }
 
 impl PayFrame {
-    pub fn new(player: PlayerId, object: Option<ObjectId>, ctx: Ctx, cost: &Cost, cancellable: bool, own_scope: bool) -> PayFrame {
+    /// Mana still owed: generic, and W U B R G.
+    pub fn owed(&self) -> (u32, [u32; 5]) {
+        (self.generic, self.colored)
+    }
+
+    pub fn new(
+        player: PlayerId,
+        object: Option<ObjectId>,
+        ctx: Ctx,
+        cost: &Cost,
+        cancellable: bool,
+        own_scope: bool,
+    ) -> PayFrame {
         let m = cost.mana.unwrap_or_default();
         PayFrame {
             player,
@@ -93,14 +105,17 @@ impl Game {
     /// 601.3, 117.1a, 307.1: cards `p` may begin to cast now.
     pub(crate) fn castable(&self, p: PlayerId) -> Vec<ObjectId> {
         let st = &self.state;
-        let sorcery_ok = p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
+        let sorcery_ok =
+            p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
         st.player(p)
             .hand
             .iter()
             .copied()
             .filter(|&o| {
                 let def = self.db.def(st.object(o).expect("hand card").card);
-                if def.has_type(CardType::Land) || self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err()) {
+                if def.has_type(CardType::Land)
+                    || self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err())
+                {
                     return false;
                 }
                 if !(def.has_type(CardType::Instant) || sorcery_ok) {
@@ -108,7 +123,10 @@ impl Game {
                 }
                 let ctx = Ctx { this: o, you: p };
                 let (header_ok, extra) = match self.spell_program(o) {
-                    Some((_, prog)) => (prog.header.targets.iter().all(|t| !target_candidates(self, ctx, &[], &t.from).is_empty()), prog.header.additional_cost.clone()),
+                    Some((_, prog)) => (
+                        prog.header.targets.iter().all(|t| !target_candidates(self, ctx, &[], &t.from).is_empty()),
+                        prog.header.additional_cost.clone(),
+                    ),
                     None => (true, None),
                 };
                 let mut cost = extra.unwrap_or_default();
@@ -132,7 +150,11 @@ impl Game {
                 if is_mana_ability(program) {
                     continue;
                 }
-                if opts.sorcery && !(p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty()) {
+                if opts.sorcery
+                    && !(p == st.active()
+                        && st.step().is_some_and(crate::state::Step::is_main)
+                        && st.stack().is_empty())
+                {
                     continue;
                 }
                 let ctx = Ctx { this: o, you: p };
@@ -188,7 +210,9 @@ impl Game {
             ManaAbility::Intrinsic(c) => (1 << c, 1),
             ManaAbility::Printed(i) => {
                 let card = self.state.object(source).expect("source").card;
-                let Ability::Activated { program, .. } = &self.db.def(card).abilities[i as usize] else { return (0, 0) };
+                let Ability::Activated { program, .. } = &self.db.def(card).abilities[i as usize] else {
+                    return (0, 0);
+                };
                 let mut mask = 0u8;
                 let mut units = 0u32;
                 for s in &program.body {
@@ -230,7 +254,7 @@ impl Game {
                     let ok = source.is_some_and(|s| {
                         let o = self.state.object(s).expect("source");
                         let creature = chars(&self.state, &self.db, s).is_some_and(|c| c.is(CardType::Creature));
-                        !o.tapped && !(creature && o.control_turn >= self.state.turn_number() && o.control_turn != 0)
+                        !(o.tapped || creature && o.control_turn >= self.state.turn_number() && o.control_turn != 0)
                     });
                     if !ok {
                         return Afford::Unpayable;
@@ -243,7 +267,9 @@ impl Game {
                         return Afford::Unpayable;
                     }
                 }
-                CostPart::Sacrifice { from, count, .. } | CostPart::Discard { from, count, .. } | CostPart::ExileFrom { from, count, .. } => {
+                CostPart::Sacrifice { from, count, .. }
+                | CostPart::Discard { from, count, .. }
+                | CostPart::ExileFrom { from, count, .. } => {
                     let c = self.eval(ctx, &[], from).objects();
                     if (c.len() as u32) < *count {
                         return Afford::Unpayable;
@@ -293,13 +319,24 @@ impl Game {
     // Casting and activating (601.2a–i, 602.2)
 
     pub(crate) fn begin_cast(&self, player: PlayerId, card: ObjectId) -> Frame {
-        let key = ProgKey { card: self.state.object(card).expect("card").card, ability: self.spell_program(card).map_or(u16::MAX, |(i, _)| i) };
+        let key = ProgKey {
+            card: self.state.object(card).expect("card").card,
+            ability: self.spell_program(card).map_or(u16::MAX, |(i, _)| i),
+        };
         Frame::Cast(Box::new(CastFrame { player, from: card, ability: None, key, object: None, stage: 0, slot: 0 }))
     }
 
     pub(crate) fn begin_activate(&self, player: PlayerId, source: ObjectId, ability: u16) -> Frame {
         let key = ProgKey { card: self.state.object(source).expect("source").card, ability };
-        Frame::Cast(Box::new(CastFrame { player, from: source, ability: Some(ability), key, object: None, stage: 0, slot: 0 }))
+        Frame::Cast(Box::new(CastFrame {
+            player,
+            from: source,
+            ability: Some(ability),
+            key,
+            object: None,
+            stage: 0,
+            slot: 0,
+        }))
     }
 
     fn header(&self, key: ProgKey) -> Option<&Program> {
@@ -323,7 +360,13 @@ impl Game {
                         controller: Some(c.player),
                         new: None,
                     },
-                    Some(i) => Event::AbilityOnStack { source: c.from, card: c.key.card, ability: i, controller: c.player, object: None },
+                    Some(i) => Event::AbilityOnStack {
+                        source: c.from,
+                        card: c.key.card,
+                        ability: i,
+                        controller: c.player,
+                        object: None,
+                    },
                 };
                 Next::Call(Frame::Cast(c), Frame::Propose { cause: Cause::Cast, events: vec![e] })
             }
@@ -357,7 +400,8 @@ impl Game {
                 let object = c.object.expect("on the stack");
                 let cost = match c.ability {
                     None => {
-                        let mut cost = self.header(c.key).and_then(|p| p.header.additional_cost.clone()).unwrap_or_default();
+                        let mut cost =
+                            self.header(c.key).and_then(|p| p.header.additional_cost.clone()).unwrap_or_default();
                         cost.mana = self.db.def(c.key.card).mana_cost;
                         cost
                     }
@@ -379,7 +423,11 @@ impl Game {
                 }
                 self.state.commit_scope();
                 let object = c.object.expect("on the stack");
-                let e = if c.ability.is_some() { Event::Activated { ability: object } } else { Event::Cast { spell: object } };
+                let e = if c.ability.is_some() {
+                    Event::Activated { ability: object }
+                } else {
+                    Event::Cast { spell: object }
+                };
                 Next::Then(Frame::Propose { cause: Cause::Cast, events: vec![e] })
             }
         }
@@ -415,7 +463,13 @@ impl Game {
     // ---------------------------------------------------------------------------------------
     // Mana abilities (605.3b): resolve immediately, no stack.
 
-    pub(crate) fn step_mana_ability(&mut self, player: PlayerId, source: ObjectId, ability: ManaAbility, stage: u8) -> Next {
+    pub(crate) fn step_mana_ability(
+        &mut self,
+        player: PlayerId,
+        source: ObjectId,
+        ability: ManaAbility,
+        stage: u8,
+    ) -> Next {
         match (ability, stage) {
             // 305.6: "{T}: Add [mana]": the cost and the mana in one action.
             (ManaAbility::Intrinsic(c), _) => Next::Then(Frame::Propose {
@@ -456,9 +510,7 @@ impl Game {
     }
 
     fn spendable(f: &PayFrame, pool: [u32; 6]) -> Vec<u8> {
-        (0..6u8)
-            .filter(|&c| pool[c as usize] > 0 && ((c < 5 && f.colored[c as usize] > 0) || f.generic > 0))
-            .collect()
+        (0..6u8).filter(|&c| pool[c as usize] > 0 && ((c < 5 && f.colored[c as usize] > 0) || f.generic > 0)).collect()
     }
 
     fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
@@ -479,14 +531,18 @@ impl Game {
         if let Some((i, chosen)) = &f.choosing {
             let (i, chosen) = (*i, chosen.clone());
             let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
-                CostPart::Sacrifice { from, count, .. } | CostPart::Discard { from, count, .. } | CostPart::ExileFrom { from, count, .. } => {
-                    (self.eval(f.ctx, &[], from).objects(), *count)
-                }
+                CostPart::Sacrifice { from, count, .. }
+                | CostPart::Discard { from, count, .. }
+                | CostPart::ExileFrom { from, count, .. } => (self.eval(f.ctx, &[], from).objects(), *count),
                 _ => unreachable!("choosing for a non-choice part"),
             };
             let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
             let remaining = count - chosen.len() as u32;
-            return Next::Ask(Frame::Pay(f), player, DecisionKind::ChooseObject { reason: Reason::Cost, from: left, remaining, can_stop: false });
+            return Next::Ask(
+                Frame::Pay(f),
+                player,
+                DecisionKind::ChooseObject { reason: Reason::Cost, from: left, remaining, can_stop: false },
+            );
         }
         if f.generic == 0 && f.colored == [0; 5] && f.parts.is_empty() {
             return self.finish_pay(&f, true);
@@ -523,7 +579,10 @@ impl Game {
                     f.generic -= 1;
                 }
                 let player = f.player;
-                Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events: vec![Event::SpendMana { player, color: c }] })
+                Next::Call(
+                    Frame::Pay(f),
+                    Frame::Propose { cause: Cause::Cost, events: vec![Event::SpendMana { player, color: c }] },
+                )
             }
             Response::PayPart(i) => {
                 let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
@@ -531,13 +590,19 @@ impl Game {
                     CostPart::Tap => {
                         f.parts.retain(|(j, _)| *j != i);
                         let object = f.ctx.this;
-                        Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events: vec![Event::Tap { object }] })
+                        Next::Call(
+                            Frame::Pay(f),
+                            Frame::Propose { cause: Cause::Cost, events: vec![Event::Tap { object }] },
+                        )
                     }
                     CostPart::PayLife(n) => {
                         f.parts.retain(|(j, _)| *j != i);
                         let player = f.player;
                         // 119.4: paying life is losing it.
-                        Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events: vec![Event::LifeLoss { player, amount: n }] })
+                        Next::Call(
+                            Frame::Pay(f),
+                            Frame::Propose { cause: Cause::Cost, events: vec![Event::LifeLoss { player, amount: n }] },
+                        )
                     }
                     _ => {
                         f.choosing = Some((i, Vec::new()));
@@ -585,11 +650,17 @@ impl Game {
 
     pub(crate) fn legal_pay(&self, f: &PayFrame, out: &mut Vec<Response>) {
         if f.abilities_phase {
-            out.extend(self.mana_abilities(f.player).into_iter().map(|(source, ability)| Response::ActivateMana { source, ability }));
+            out.extend(
+                self.mana_abilities(f.player)
+                    .into_iter()
+                    .map(|(source, ability)| Response::ActivateMana { source, ability }),
+            );
             out.push(Response::Done);
         } else if let Some((i, chosen)) = &f.choosing {
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
-                CostPart::Sacrifice { from, .. } | CostPart::Discard { from, .. } | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &[], from).objects(),
+                CostPart::Sacrifice { from, .. }
+                | CostPart::Discard { from, .. }
+                | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &[], from).objects(),
                 _ => Vec::new(),
             };
             out.extend(from.into_iter().filter(|o| !chosen.contains(o)).map(Response::Object));
@@ -623,7 +694,16 @@ impl Game {
             let e = if is_ability {
                 Event::AbilityRemoved { object }
             } else {
-                Event::Move { object, card: None, from: Zone::Stack, to: Zone::Graveyard, position: Position::Top, tapped: false, controller: None, new: None }
+                Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: Zone::Graveyard,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: None,
+                    new: None,
+                }
             };
             return Next::Then(Frame::Propose { cause: Cause::Resolve, events: vec![e] });
         }
@@ -631,7 +711,16 @@ impl Game {
             // 608.3: a permanent spell enters the battlefield under its controller's control.
             return Next::Then(Frame::Propose {
                 cause: Cause::Resolve,
-                events: vec![Event::Move { object, card: None, from: Zone::Stack, to: Zone::Battlefield, position: Position::Top, tapped: false, controller: Some(controller), new: None }],
+                events: vec![Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: Zone::Battlefield,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: Some(controller),
+                    new: None,
+                }],
             });
         };
         let prog = program_of(self, key).clone();
@@ -643,7 +732,9 @@ impl Game {
         let mut any_legal = prog.header.targets.is_empty();
         for (slot, t) in prog.header.targets.iter().enumerate() {
             let chosen = data.targets.get(slot).copied().flatten();
-            let legal = chosen.is_some_and(|c| target_candidates(self, Ctx { this: object, you: controller }, &env, &t.from).contains(&c));
+            let legal = chosen.is_some_and(|c| {
+                target_candidates(self, Ctx { this: object, you: controller }, &env, &t.from).contains(&c)
+            });
             if legal {
                 any_legal = true;
             } else {
@@ -654,7 +745,16 @@ impl Game {
             let e = if is_ability {
                 Event::AbilityRemoved { object }
             } else {
-                Event::Move { object, card: None, from: Zone::Stack, to: Zone::Graveyard, position: Position::Top, tapped: false, controller: None, new: None }
+                Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: Zone::Graveyard,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: None,
+                    new: None,
+                }
             };
             return Next::Then(Frame::Propose { cause: Cause::Fizzle, events: vec![e] });
         }

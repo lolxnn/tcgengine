@@ -34,7 +34,9 @@ pub use db::{CardDb, CardId, DbError};
 pub use event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
 pub use game::{Command, Game, Replay, ReplayError};
 pub use ids::{BatchId, DecisionId, EventId, ObjectId, PlayerId, PlayerSet};
-pub use protocol::{Audience, DecisionKind, DeclareKind, Outcome, Pending, Reason, Response, RulesError};
+pub use protocol::{
+    Audience, DecisionKind, DeclareKind, ManaAbility, Outcome, Pending, Reason, Response, RulesError, TargetChoice,
+};
 pub use setup::{Limit, Limits, PlayerSetup, Setup, SetupError};
 pub use state::{Step, Zone};
 pub use value::Value;
