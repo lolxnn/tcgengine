@@ -23,7 +23,8 @@
 ; 701.23: search a zone for up to N cards matching PRED. A hidden zone search may find fewer
 ; than are there (701.23b); only the searcher sees the choice.
 (defverb search (name p z pred n)
-  (choose name (cards-in p z pred) :by p :up-to n :hidden))
+  ; 701.23: a player who can't search finds nothing (a shuffle that follows still happens).
+  (choose name (cards-in (can-search p) z pred) :by p :up-to n :hidden))
 
 ; ---------------------------------------------------------------------------------------------
 ; Keywords (702). (defkeyword NAME () ABILITY…): the card keeps the keyword's identity; these

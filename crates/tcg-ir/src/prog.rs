@@ -165,6 +165,8 @@ pub enum Expr {
     ActivePlayer,
     /// It is `you`'s turn ("during your turn").
     YourTurn,
+    /// 701.23: the players among these who can search libraries (none can under `CantSearch`).
+    CanSearch(Box<Expr>),
     /// The current step is STEP (500.1).
     During(StepName),
     /// How many events this turn matched the pattern (turn history: "creatures that died this
@@ -671,6 +673,8 @@ pub enum Mod {
     /// Legality (ir-v2 §8.4), read by procedures, not layered.
     CantAttack,
     CantBlock,
+    /// 509.1a: can block this many additional creatures each combat (instances add up).
+    BlockAdditional(u32),
     /// Can be blocked only by creatures matching (flying: `(or (has flying) (has reach))`).
     BlockRestriction(Pred),
     /// Players: can't cast spells matching.
@@ -694,6 +698,8 @@ pub enum Mod {
     PlayFromTop(Pred),
     /// Players (402.2)
     NoMaxHandSize,
+    /// Players: can't search libraries (701.23; Leonin Arbiter).
+    CantSearch,
     /// 702.11: hexproof: can't be the target of spells or abilities opponents control.
     Hexproof,
     /// 702.12: indestructible.
@@ -917,6 +923,8 @@ pub struct StaticOpts {
     pub zone: Option<ZoneName>,
     /// 611.3: "as long as …", "during your turn": the rules exist only while this holds.
     pub cond: Option<Expr>,
+    /// 116.2d: a player may pay this to ignore the ability's effect (on them) until end of turn.
+    pub ignore: Option<Cost>,
 }
 
 /// Durations of recorded effects (ir-v2 §8.6). K3: end of turn and forever.

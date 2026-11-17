@@ -219,7 +219,7 @@ fn pay_with(d: &mut tcg_harness::Driver, sources: &[ObjectId]) {
 fn restricted_mana() {
     let mut d = scenario(
         Spec {
-            battlefield: vec!["Myr Reservoir", "Mountain", "Mountain"],
+            battlefield: vec!["Myr Reservoir", "Mountain", "Mountain", "Mountain", "Mountain"],
             hand: vec!["Rusted Sentinel", "Iron Myr"],
             ..Spec::default()
         },
@@ -236,7 +236,7 @@ fn restricted_mana() {
         .collect();
     let sentinel = d.find(P0, "Rusted Sentinel", false);
     d.answer(Response::Cast(sentinel));
-    pay_with(&mut d, &[reservoir, m[0], m[1]]);
+    pay_with(&mut d, &[reservoir, m[0]]);
     let spend: Vec<Response> = legal_now(&d).into_iter().filter(|r| matches!(r, Response::Spend(_))).collect();
     assert_eq!(spend, vec![Response::Spend(3)], "only the red mana for a non-Myr artifact");
     d.answer(Response::Cancel);
@@ -256,6 +256,24 @@ fn restricted_mana() {
             .iter()
             .any(|o| o.id == myr || d.game.chars(o.id).is_some_and(|c| c.name == "Iron Myr"))
     );
+}
+
+/// Castability counts restricted mana only for what it may pay for.
+/// CR: 106.6, 601.2f
+#[test]
+fn restricted_mana_and_castability() {
+    let d = scenario(
+        Spec {
+            battlefield: vec!["Myr Reservoir", "Mountain"],
+            hand: vec!["Rusted Sentinel", "Iron Myr"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let (sentinel, myr) = (d.find(P0, "Rusted Sentinel", false), d.find(P0, "Iron Myr", false));
+    let legal = legal_now(&d);
+    assert!(legal.contains(&Response::Cast(myr)), "{{C}}{{C}} for the Myr plus a Mountain");
+    assert!(!legal.contains(&Response::Cast(sentinel)), "not enough mana that may pay for it");
 }
 
 /// A mana ability whose cost is tapping another creature (605.1a: still a mana ability).
@@ -283,4 +301,84 @@ fn grand_architect_mana() {
             .iter()
             .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Iron Myr"))
     );
+}
+
+/// "Can block an additional creature each combat"; the blocker divides its damage among the
+/// attackers it blocks.
+/// CR: 509.1a, 510.1d
+#[test]
+fn block_an_additional_creature() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Siege Mastodon", "Echo Circlet", "Plains"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear", "Elite Vanguard"], ..Spec::default() },
+    );
+    let mastodon = d.find(P0, "Siege Mastodon", true);
+    let circlet = d.find(P0, "Echo Circlet", true);
+    let bear = d.find(P1, "Runeclaw Bear", true);
+    let vanguard = d.find(P1, "Elite Vanguard", true);
+    d.activate(circlet);
+    d.answer(Response::Target(TargetChoice::Object(mastodon)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    d.pass_until(|g| {
+        g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers)))
+    });
+    d.answer(Response::Attack { attacker: bear, defender: P0 });
+    d.answer(Response::Attack { attacker: vanguard, defender: P0 });
+    if legal_now(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::Declare(DeclareKind::Blockers))));
+    d.answer(Response::Block { blocker: mastodon, attacker: bear });
+    assert!(legal_now(&d).contains(&Response::Block { blocker: mastodon, attacker: vanguard }), "a second attacker");
+    d.answer(Response::Block { blocker: mastodon, attacker: vanguard });
+    if legal_now(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(_), .. })));
+    assert_eq!(d.decider(), P0, "the blocker's controller divides");
+    d.answer(Response::Number(2));
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat) || g.step() == Some(Step::PostcombatMain));
+    let v = d.game.view(Audience::Omniscient);
+    assert!(!v.battlefield.iter().any(|o| o.id == bear || o.id == vanguard), "2 to the Bear, 1 to the Vanguard");
+    assert_eq!(v.battlefield.iter().find(|o| o.id == mastodon).map(|o| o.damage), Some(4));
+}
+
+/// "Players can't search libraries. Any player may pay {2} … to ignore this effect until end of
+/// turn": a special action; the search finds nothing, then works after paying.
+/// CR: 701.23, 116.2d
+#[test]
+fn cant_search_unless_paid() {
+    let tutor = |d: &mut tcg_harness::Driver| {
+        d.cast(P0, "Diabolic Tutor", &[], vec![]);
+        d.pass_until(|g| g.stack_len() == 0 || pending(g, |k| matches!(k, DecisionKind::ChooseObject { .. })));
+        let offered = match d.pending() {
+            DecisionKind::ChooseObject { from, .. } => from.len(),
+            _ => 0,
+        };
+        if offered > 0 {
+            let DecisionKind::ChooseObject { from, .. } = d.pending() else { unreachable!() };
+            d.answer(Response::Object(from[0]));
+        }
+        d.pass_until(|g| g.stack_len() == 0);
+        offered
+    };
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Leonin Arbiter"], vec!["Swamp"; 10]].concat(),
+            hand: vec!["Diabolic Tutor", "Diabolic Tutor"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    assert_eq!(tutor(&mut d), 0, "can't search: nothing found");
+    let arbiter = d.find(P0, "Leonin Arbiter", true);
+    let ignore = legal_now(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Ignore { source, .. } if *source == arbiter))
+        .expect("the special action");
+    d.answer(ignore);
+    d.pay(vec![]);
+    assert!(!legal_now(&d).iter().any(|r| matches!(r, Response::Ignore { .. })), "already ignored");
+    assert!(tutor(&mut d) > 0, "after paying, the search works");
 }

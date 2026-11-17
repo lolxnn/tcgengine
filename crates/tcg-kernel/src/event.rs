@@ -365,6 +365,12 @@ pub enum Event {
         controller: PlayerId,
         created: Vec<ObjectId>,
     },
+    /// 116.2d: a player ignores a static ability's effect until end of turn.
+    Ignore {
+        player: PlayerId,
+        source: ObjectId,
+        ability: u32,
+    },
     /// 615.7: a prevention shield prevented this much damage (kernel-only).
     ShieldUsed {
         id: u32,

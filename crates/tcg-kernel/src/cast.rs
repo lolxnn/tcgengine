@@ -378,15 +378,13 @@ impl Game {
             .into_iter()
             .map(|(o, a)| match a {
                 ManaAbility::Intrinsic(_) => 1,
-                ManaAbility::Printed(i) => {
-                    let card = self.state.object(o).map(|x| x.card);
-                    card.and_then(|c| match self.db.def(c).abilities.get(i as usize).map(Ability::unhidden) {
+                ManaAbility::Printed { card, ability } => {
+                    match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
                         Some(Ability::Activated { program, .. }) => {
-                            Some(added(self, crate::interp::Ctx { this: o, you: p, it: None }, &program.body))
+                            added(self, crate::interp::Ctx { this: o, you: p, it: None }, &program.body)
                         }
-                        _ => None,
-                    })
-                    .unwrap_or(1)
+                        _ => 1,
+                    }
                 }
             })
             .sum();
@@ -434,22 +432,23 @@ impl Game {
                         self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], c).truthy()
                     })
                 {
-                    out.push((o, ManaAbility::Printed(i)));
+                    out.push((o, ManaAbility::Printed { card, ability: i }));
                 }
             }
         }
         out
     }
 
-    /// 106.6: a mana ability whose mana has a spending restriction.
-    fn restricted_producer(&self, source: ObjectId, a: ManaAbility) -> bool {
-        let ManaAbility::Printed(i) = a else { return false };
-        let Some(c) = self.chars(source) else { return false };
-        match self.db.def(c.card).abilities.get(i as usize).map(Ability::unhidden) {
-            Some(Ability::Activated { program, .. }) => {
-                program.body.iter().any(|s| matches!(s, Stmt::Verb(Verb::AddMana { only: Some(_), .. })))
-            }
-            _ => false,
+    /// 106.6: the spending restriction of a mana ability's mana, if any.
+    fn restricted_producer(&self, source: ObjectId, a: ManaAbility) -> Option<tcg_ir::Pred> {
+        let _ = source;
+        let ManaAbility::Printed { card, ability } = a else { return None };
+        match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+            Some(Ability::Activated { program, .. }) => program.body.iter().find_map(|s| match s {
+                Stmt::Verb(Verb::AddMana { only: Some(p), .. }) => Some(p.clone()),
+                _ => None,
+            }),
+            _ => None,
         }
     }
 
@@ -457,9 +456,9 @@ impl Game {
     fn produces(&self, source: ObjectId, a: ManaAbility) -> (u8, u32) {
         match a {
             ManaAbility::Intrinsic(c) => (1 << c, 1),
-            ManaAbility::Printed(i) => {
-                let card = self.chars(source).expect("source").card;
-                let Ability::Activated { program, .. } = &self.db.def(card).abilities[i as usize] else {
+            ManaAbility::Printed { card, ability: i } => {
+                let _ = source;
+                let Ability::Activated { program, .. } = self.db.def(card).abilities[i as usize].unhidden() else {
                     return (0, 0);
                 };
                 let mut mask = 0u8;
@@ -565,18 +564,22 @@ impl Game {
         // Supply: pool units, then sources (a source reserved by another component, e.g. a
         // creature that might be sacrificed, makes the answer Unknown).
         let pool = self.state.player(p).pool;
-        // 106.6: restricted mana depends on what's being paid for.
-        if !self.state.player(p).restricted.is_empty() {
-            unknown = true;
-        }
         let mut units: Vec<u8> = Vec::new();
         for (c, n) in pool.iter().enumerate() {
             units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
         }
+        // 106.6: restricted mana counts when it may pay for this (the spell, or the ability's
+        // source: `ctx.this`).
+        for (c, r) in &self.state.player(p).restricted {
+            if self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], ctx.this, &r.only) {
+                units.push(1u8 << c);
+            }
+        }
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
-            if self.restricted_producer(o, a) {
-                unknown = true;
+            if let Some(only) = self.restricted_producer(o, a)
+                && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &only)
+            {
                 continue;
             }
             if reserved.contains(&o) {
@@ -1084,14 +1087,11 @@ impl Game {
                 Cause::TapForMana,
                 vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
             )),
-            (ManaAbility::Printed(i), 0) => {
-                let cost = self
-                    .chars(source)
-                    .and_then(|c| match self.db.def(c.card).abilities.get(i as usize).map(Ability::unhidden) {
-                        Some(Ability::Activated { cost, .. }) => Some(cost.clone()),
-                        _ => None,
-                    })
-                    .unwrap_or_default();
+            (ManaAbility::Printed { card, ability: i }, 0) => {
+                let cost = match self.db.def(card).abilities.get(i as usize).map(Ability::unhidden) {
+                    Some(Ability::Activated { cost, .. }) => cost.clone(),
+                    _ => Cost::default(),
+                };
                 if cost.mana.is_none() && cost.parts == [CostPart::Tap] {
                     return Next::Call(
                         Frame::ManaAbility { player, source, ability, stage: 1 },
@@ -1107,11 +1107,10 @@ impl Game {
                 self.last_pay = None;
                 Next::Call(Frame::ManaAbility { player, source, ability, stage: 2 }, Frame::Pay(Box::new(pay)))
             }
-            (ManaAbility::Printed(_), 2) if self.last_pay.take() != Some(true) => Next::Pop,
-            (ManaAbility::Printed(i), _) => {
+            (ManaAbility::Printed { .. }, 2) if self.last_pay.take() != Some(true) => Next::Pop,
+            (ManaAbility::Printed { card, ability: i }, _) => {
                 let tapped_for_mana = stage == 1;
-                let card = self.chars(source).map(|o| o.card);
-                match card {
+                match self.chars(source).map(|_| card) {
                     Some(card) => {
                         let key = ProgKey { card, ability: i };
                         let mut pf = ProgFrame::new(
@@ -1128,6 +1127,50 @@ impl Game {
                     None => Next::Pop,
                 }
             }
+        }
+    }
+
+    /// 116.2d: static abilities whose effect applies to `p`, that `p` may pay to ignore now.
+    pub(crate) fn ignorable(&self, p: PlayerId) -> Vec<(ObjectId, u16)> {
+        let mods = self.legal_mods(crate::chars::Subject::Player(p));
+        let mut out = Vec::new();
+        for &o in self.state.battlefield() {
+            if !mods.iter().any(|(_, ctx)| ctx.this == o) {
+                continue;
+            }
+            for (card, i) in self.card_abilities(o) {
+                if let Ability::Static { opts, .. } = self.db.def(card).abilities[i as usize].unhidden()
+                    && let Some(cost) = &opts.ignore
+                    && !self.state.ignores(p, o, u32::from(i))
+                    && self.afford(p, Ctx { this: o, you: p, it: None }, cost, None) != Afford::Unpayable
+                {
+                    out.push((o, i));
+                }
+            }
+        }
+        out
+    }
+
+    pub(crate) fn step_ignore(&mut self, player: PlayerId, source: ObjectId, ability: u16, stage: u8) -> Next {
+        match stage {
+            0 => {
+                let cost = self
+                    .chars(source)
+                    .and_then(|c| match self.db.def(c.card).abilities.get(ability as usize).map(Ability::unhidden) {
+                        Some(Ability::Static { opts, .. }) => opts.ignore.clone(),
+                        _ => None,
+                    })
+                    .unwrap_or_default();
+                self.state.open_scope();
+                let pay = PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
+                self.last_pay = None;
+                Next::Call(Frame::Ignore { player, source, ability, stage: 1 }, Frame::Pay(Box::new(pay)))
+            }
+            _ if self.last_pay.take() == Some(true) => Next::Then(propose(
+                Cause::Procedure,
+                vec![Event::Ignore { player, source, ability: u32::from(ability) }],
+            )),
+            _ => Next::Pop,
         }
     }
 

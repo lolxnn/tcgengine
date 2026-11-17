@@ -59,7 +59,9 @@ pub enum TargetChoice {
 /// Which mana ability: one of the card's abilities, or a basic land type's intrinsic one (305.6).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum ManaAbility {
-    Printed(u16),
+    /// An activated ability: the card it's from (the source's own, a copied or a granting
+    /// card's, as in `Response::Activate`) and its index among that card's abilities.
+    Printed { card: crate::db::CardId, ability: u16 },
     /// Color index W U B R G = 0..4.
     Intrinsic(u8),
 }
@@ -142,6 +144,12 @@ pub enum Response {
         source: ObjectId,
         /// The card whose ability it is (the source's own, a copied one, or a granting Aura's).
         card: crate::db::CardId,
+        ability: u16,
+    },
+    /// 116.2d: pay to ignore the effect of this static ability (index among the source's card
+    /// abilities) until end of turn.
+    Ignore {
+        source: ObjectId,
         ability: u16,
     },
     /// 605: activate a mana ability.

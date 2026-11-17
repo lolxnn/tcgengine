@@ -313,6 +313,19 @@
       "text_hash": "8a0f927d3ab50028"
     },
     {
+      "rule": "116.2d",
+      "status": "implemented",
+      "reasoning": "(static :ignore (cost …) RULE…): Response::Ignore at priority pays the cost in its own scope and records (player, source, ability) for the turn; the ability's effect skips that player.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "0817ff80497ed494"
+    },
+    {
       "rule": "117.1a",
       "status": "implemented",
       "reasoning": "Instants any time with priority; other spells main phase, own turn, empty stack.",
@@ -990,12 +1003,14 @@
     {
       "rule": "509.1a",
       "status": "partial",
-      "reasoning": "Untapped creatures of the defending player, one attacker each; no restrictions or requirements in K1.",
+      "reasoning": "(block-additional N): a blocker may be declared blocking 1 + N attackers (instances add up); the whole-declaration search treats it per pair.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/combat.rs"
       ],
       "tags": [
-        "k1"
+        "k1",
+        "k7"
       ],
       "text_hash": "c7ef8e2a6c0d1aee"
     },
@@ -1084,6 +1099,18 @@
         "k1"
       ],
       "text_hash": "d99bdd96dd0b11b7"
+    },
+    {
+      "rule": "510.1d",
+      "status": "implemented",
+      "reasoning": "A blocker blocking several attackers divides its combat damage among them; its controller chooses, like an attacker's division (Damage frame, resumable).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "d1bc12e17cc97bbe"
     },
     {
       "rule": "510.2",
@@ -2263,12 +2290,13 @@
     {
       "rule": "701.23",
       "status": "implemented",
-      "reasoning": "Search: a hidden choice of up to N matching cards.",
+      "reasoning": "Mod::CantSearch on players; (can-search P) filters the players who may search; the prelude's search finds nothing for a player who can't (a following shuffle still happens).",
       "code": [
         "cards/prelude.card"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k7"
       ],
       "text_hash": "5d929ff1619ac0c9"
     },

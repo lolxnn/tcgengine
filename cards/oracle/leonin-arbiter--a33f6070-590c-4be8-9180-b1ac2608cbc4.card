@@ -1,0 +1,9 @@
+(card "Leonin Arbiter"
+  (oracle-id "a33f6070-590c-4be8-9180-b1ac2608cbc4")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat cleric)
+  (pt 2 2)
+  ; Players can't search libraries. Any player may pay {2} for that player to ignore this
+  ; effect until end of turn.
+  (static :ignore (cost {2}) (affect (players) (cant-search))))

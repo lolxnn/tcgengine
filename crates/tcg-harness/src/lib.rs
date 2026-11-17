@@ -150,7 +150,7 @@ pub fn db() -> Arc<CardDb> {
 pub fn random_setup(db: &CardDb, seed: u64, limits: Limits) -> Setup {
     let (lands, spells): (Vec<CardId>, Vec<CardId>) = (0..db.len())
         .map(CardId)
-        .filter(|&c| db.support(c).is_some_and(|s| s.is_ok()))
+        .filter(|&c| db.support(c).is_some_and(|s| s.is_ok()) && !db.is_generated(c))
         .partition(|&c| db.get(c).is_some_and(|d| d.has_type(CardType::Land)));
     assert!(!lands.is_empty() && !spells.is_empty(), "the pool needs lands and spells");
     let mut rng = Pcg64::new(u128::from(seed), 0x5e7);

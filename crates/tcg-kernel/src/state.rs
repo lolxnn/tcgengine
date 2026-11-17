@@ -264,6 +264,8 @@ pub(crate) struct Core {
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
     drawn_this_turn: Vec<ObjectId>,
     triggered_this_turn: Vec<(ObjectId, u16)>,
+    /// 116.2d: (player, source, static ability) effects a player ignores this turn.
+    ignoring: Vec<(PlayerId, ObjectId, u32)>,
     /// 606.3: permanents whose loyalty ability was activated this turn; (source, ability)
     /// activated this turn ("only once each turn").
     loyalty_used: Vec<ObjectId>,
@@ -338,6 +340,7 @@ impl State {
                 triggers: Vec::new(),
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
+                ignoring: Vec::new(),
                 successors: Vec::new(),
                 damaged_players: Vec::new(),
                 damage_history: Vec::new(),
@@ -449,6 +452,10 @@ impl State {
     }
     pub fn lki(&self, id: ObjectId) -> Option<&Lki> {
         self.core.lki.iter().rev().find(|(o, _)| *o == id).map(|(_, l)| l)
+    }
+    /// 116.2d: whether a player ignores this static ability's effect this turn.
+    pub fn ignores(&self, p: PlayerId, source: ObjectId, ability: u32) -> bool {
+        self.core.ignoring.contains(&(p, source, ability))
     }
     pub fn turn_number(&self) -> u32 {
         self.core.turn_number
@@ -782,6 +789,7 @@ impl State {
                 self.core.lki.clear();
                 self.core.drawn_this_turn.clear();
                 self.core.triggered_this_turn.clear();
+                self.core.ignoring.clear();
                 self.core.successors.clear();
                 self.core.damaged_players.clear();
                 self.core.damage_history.clear();
@@ -964,6 +972,7 @@ impl State {
                     e.used = e.used.saturating_add(*amount);
                 }
             }
+            Event::Ignore { player, source, ability } => self.core.ignoring.push((*player, *source, *ability)),
             Event::EffectStarted { id } => {
                 if let Some(e) = self.core.effects.iter_mut().find(|e| e.id == *id) {
                     e.started = true;
@@ -1485,6 +1494,12 @@ impl State {
         for (o, a) in &c.triggered_this_turn {
             o.canon(s);
             s.u32(u32::from(*a));
+        }
+        s.len(c.ignoring.len());
+        for (p, o, a) in &c.ignoring {
+            p.canon(s);
+            o.canon(s);
+            s.u32(*a);
         }
         s.u32(c.turn_number);
         c.active.canon(s);

@@ -247,6 +247,18 @@ impl Game {
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::CanSearch(p) => Value::Players(
+                ev(p)
+                    .players()
+                    .into_iter()
+                    .filter(|&q| {
+                        !self
+                            .legal_mods(crate::chars::Subject::Player(q))
+                            .iter()
+                            .any(|(m, _)| *m == tcg_ir::Mod::CantSearch)
+                    })
+                    .collect(),
+            ),
             Expr::ThisTurn(p) => {
                 let log = self.state.log();
                 let start =

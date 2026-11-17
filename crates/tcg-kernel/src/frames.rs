@@ -78,6 +78,13 @@ pub(crate) enum Frame {
     Cast(Box<CastFrame>),
     /// 601.2g–h, 118: paying a cost.
     Pay(Box<PayFrame>),
+    /// 116.2d: paying to ignore a static ability's effect.
+    Ignore {
+        player: PlayerId,
+        source: ObjectId,
+        ability: u16,
+        stage: u8,
+    },
     /// 605.3b: a mana ability resolving immediately.
     ManaAbility {
         player: PlayerId,
@@ -120,6 +127,8 @@ pub(crate) struct Damage {
     dividing: Option<(ObjectId, Vec<ObjectId>, u32)>,
     /// 510.4: the creatures that assign combat damage in this step (`None`: all).
     deals: Option<Vec<ObjectId>>,
+    /// Blockers whose assignment is made (the loop resumes after a 510.1d division).
+    divided: Vec<ObjectId>,
 }
 
 /// What the stack does after a frame step.
@@ -223,6 +232,7 @@ impl Game {
             Frame::ManaAbility { player, source, ability, stage } => {
                 self.step_mana_ability(player, source, ability, stage)
             }
+            Frame::Ignore { player, source, ability, stage } => self.step_ignore(player, source, ability, stage),
             Frame::Resolve { object, stage } => self.step_resolve(object, stage),
             Frame::Program(f) => self.step_program(f),
             Frame::Triggers { .. } => self.step_triggers(),
@@ -472,7 +482,13 @@ impl Game {
                             }
                             _ => (None, None),
                         };
-                        let damage = Frame::Damage(Damage { assigned: Vec::new(), todo, dividing: None, deals });
+                        let damage = Frame::Damage(Damage {
+                            assigned: Vec::new(),
+                            todo,
+                            dividing: None,
+                            deals,
+                            divided: Vec::new(),
+                        });
                         match mark {
                             Some(e) => Next::Call(Frame::Step { step, stage: 5 }, propose(Cause::Procedure, vec![e])),
                             None => Next::Call(after, damage),
@@ -500,7 +516,13 @@ impl Game {
                 let todo = combat.attackers.iter().map(|a| a.0).collect();
                 Next::Call(
                     Frame::Step { step, stage: 2 },
-                    Frame::Damage(Damage { assigned: Vec::new(), todo, dividing: None, deals: Some(deals) }),
+                    Frame::Damage(Damage {
+                        assigned: Vec::new(),
+                        todo,
+                        dividing: None,
+                        deals: Some(deals),
+                        divided: Vec::new(),
+                    }),
                 )
             }
             3 => {
@@ -681,13 +703,24 @@ impl Game {
         let mut out = Vec::new();
         for (id, c) in self.creatures() {
             let o = self.state.object(id).expect("battlefield object");
-            if c.controller != defender || o.tapped || declared.iter().any(|d| d.0 == id) {
-                continue;
-            }
-            if self.legal_mods(Subject::Object(id)).iter().any(|(m, _)| *m == Mod::CantBlock) {
+            if c.controller != defender || o.tapped {
                 continue;
             }
             let own = self.legal_mods(Subject::Object(id));
+            if own.iter().any(|(m, _)| *m == Mod::CantBlock) {
+                continue;
+            }
+            // 509.1a: one attacker each, plus any additional creatures it can block.
+            let can_block: u32 = 1 + own
+                .iter()
+                .map(|(m, _)| match m {
+                    Mod::BlockAdditional(n) => *n,
+                    _ => 0,
+                })
+                .sum::<u32>();
+            if declared.iter().filter(|d| d.0 == id).count() as u32 >= can_block {
+                continue;
+            }
             for &(attacker, to) in &combat.attackers {
                 // 509.1b: restrictions on what can block the attacker (flying 702.9b, protection
                 // 702.16, landwalk 702.14, unblockable) and on what the blocker can block.
@@ -706,7 +739,8 @@ impl Game {
                     Mod::CanBlockOnly(p) => self.matches(*ctx, &[], attacker, p),
                     _ => true,
                 });
-                if to == defender && self.state.object(attacker).is_some() && allowed {
+                let again = declared.contains(&(id, attacker));
+                if to == defender && self.state.object(attacker).is_some() && allowed && !again {
                     out.push((id, attacker));
                 }
             }
@@ -734,7 +768,9 @@ impl Game {
         if let Some((attacker, blockers, left)) = d.dividing.take() {
             // 702.19b: with trample, lethal damage to every blocker first, the rest may go to the
             // player (lethal ignores deathtouch until K5).
-            let trample = self.chars(attacker).is_some_and(|c| c.has("trample"));
+            // (The source is a blocker dividing among attackers when it isn't attacking.)
+            let attacking = self.state.combat().is_some_and(|c| c.attackers.iter().any(|a| a.0 == attacker));
+            let trample = attacking && self.chars(attacker).is_some_and(|c| c.has("trample"));
             // 702.2c: with deathtouch, any nonzero amount is lethal.
             let deathtouch = self.chars(attacker).is_some_and(|c| c.has("deathtouch"));
             let lethal = |b: ObjectId| {
@@ -797,13 +833,30 @@ impl Game {
                 d.assigned.push((attacker, t, power as u32));
             }
         }
-        // Blockers deal their damage to the attacker they block.
+        // Blockers deal their damage to the attacker they block; 510.1d: one blocking several
+        // attackers divides its damage among them.
         let blocks = self.state.combat().map(|c| c.blocks.clone()).unwrap_or_default();
-        for (blocker, attacker) in blocks {
+        let mut blockers: Vec<ObjectId> = blocks.iter().map(|b| b.0).collect();
+        blockers.dedup();
+        for blocker in blockers {
             let power = self.power(blocker);
             let deals = d.deals.as_ref().is_none_or(|x| x.contains(&blocker));
-            if deals && self.state.object(blocker).is_some() && self.state.object(attacker).is_some() && power > 0 {
-                d.assigned.push((blocker, DamageTarget::Object(attacker), power as u32));
+            if !deals || self.state.object(blocker).is_none() || power <= 0 || d.divided.contains(&blocker) {
+                continue;
+            }
+            let attackers: Vec<ObjectId> = blocks
+                .iter()
+                .filter(|(b, a)| *b == blocker && self.state.object(*a).is_some())
+                .map(|(_, a)| *a)
+                .collect();
+            d.divided.push(blocker);
+            match attackers[..] {
+                [] => {}
+                [a] => d.assigned.push((blocker, DamageTarget::Object(a), power as u32)),
+                _ => {
+                    d.dividing = Some((blocker, attackers, power as u32));
+                    return Next::Keep(Frame::Damage(d));
+                }
             }
         }
         let events: Vec<Event> = d
@@ -945,6 +998,11 @@ impl Game {
                 let act = self.begin_activate(player, source, card, ability);
                 Next::Call(Frame::Priority { player, passes: 0, sba: true }, act)
             }
+            // 116.2d; 116.3: the player receives priority again.
+            (Frame::Priority { player, .. }, Response::Ignore { source, ability }) => Next::Call(
+                Frame::Priority { player, passes: 0, sba: true },
+                Frame::Ignore { player, source, ability, stage: 0 },
+            ),
             (Frame::Priority { player, .. }, Response::ActivateMana { source, ability }) => Next::Call(
                 Frame::Priority { player, passes: 0, sba: true },
                 Frame::ManaAbility { player, source, ability, stage: 0 },
@@ -1052,6 +1110,11 @@ impl Game {
                         self.mana_abilities(*player)
                             .into_iter()
                             .map(|(source, ability)| Response::ActivateMana { source, ability }),
+                    );
+                    out.extend(
+                        self.ignorable(*player)
+                            .into_iter()
+                            .map(|(source, ability)| Response::Ignore { source, ability }),
                     );
                 }
             }

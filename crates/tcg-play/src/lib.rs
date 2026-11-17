@@ -100,11 +100,14 @@ impl Pool {
 
     /// Playable cards (the capability gate), by name.
     pub fn playable(&self) -> Vec<CardId> {
-        (0..self.db.len()).map(CardId).filter(|&c| self.db.support(c).is_some_and(|s| s.is_ok())).collect()
+        (0..self.db.len())
+            .map(CardId)
+            .filter(|&c| self.db.support(c).is_some_and(|s| s.is_ok()) && !self.db.is_generated(c))
+            .collect()
     }
 
     fn find(&self, name: &str) -> Option<CardId> {
-        self.db.find(name).filter(|&c| self.db.support(c).is_some_and(|s| s.is_ok()))
+        self.db.find(name).filter(|&c| self.db.support(c).is_some_and(|s| s.is_ok()) && !self.db.is_generated(c))
     }
 }
 
@@ -587,7 +590,10 @@ impl Session {
                 if matches!(p.kind, DecisionKind::Priority) {
                     let mut legal = Vec::new();
                     g.legal(&mut legal);
-                    let can_act = legal.iter().any(|r| !matches!(r, Response::Pass | Response::ActivateMana { .. }));
+                    // 116.2d: ignoring a static effect is always on offer; it isn't a reason to stop.
+                    let can_act = legal.iter().any(|r| {
+                        !matches!(r, Response::Pass | Response::ActivateMana { .. } | Response::Ignore { .. })
+                    });
                     let step = g.step();
                     let stop = if g.stack_len() > 0 {
                         let top = g.view(Audience::Omniscient).stack.last().map(|o| o.controller);
@@ -839,9 +845,16 @@ impl Session {
             Response::Activate { source, card, ability } => {
                 format!("Activate {}: {}", self.name(*source), self.ability_text(*card, *ability))
             }
+            Response::Ignore { source, ability } => {
+                format!(
+                    "Pay to ignore {}'s effect this turn: {}",
+                    self.name(*source),
+                    self.ability_text(g.chars(*source).map_or(tcg_kernel::CardId(0), |c| c.card), *ability)
+                )
+            }
             Response::ActivateMana { source, ability } => match ability {
                 ManaAbility::Intrinsic(c) => format!("Tap {} for {{{}}}", self.name(*source), COLORS[*c as usize]),
-                ManaAbility::Printed(_) => format!("Mana ability of {}", self.name(*source)),
+                ManaAbility::Printed { .. } => format!("Mana ability of {}", self.name(*source)),
             },
             Response::Target(t) => format!("Target {}", self.target(t)),
             Response::Spend(c) if *c < 6 => format!("Spend {{{}}}", COLORS[*c as usize]),

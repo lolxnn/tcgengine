@@ -521,7 +521,9 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
                         expect(v, t, &[Ty::Bool], "a condition")?;
                         opts.cond = Some(e);
                     }
-                    _ => return err(&rest[i], "expected :zone or :if"),
+                    // 116.2d: (static :ignore (cost …) RULE…)
+                    ":ignore" => opts.ignore = Some(cost(v, &mut cx)?),
+                    _ => return err(&rest[i], "expected :zone, :if or :ignore"),
                 }
                 i += 2;
             }
@@ -1115,6 +1117,12 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "switch-pt" => Mod::SwitchPt,
         "cant-attack" => Mod::CantAttack,
         "cant-block" => Mod::CantBlock,
+        "block-additional" => Mod::BlockAdditional(match l.get(1) {
+            None => 1,
+            Some(n) => {
+                atom(n, "a number")?.parse().map_err(|_| Error { message: "a number".into(), span: n.span() })?
+            }
+        }),
         "block-restriction" => Mod::BlockRestriction(pred(
             l.get(1).ok_or_else(|| Error { message: "(block-restriction PRED)".into(), span: x.span() })?,
             cx,
@@ -1122,6 +1130,7 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
         "cant-activate" => Mod::CantActivate { non_mana: l.get(1).and_then(Sx::atom) == Some(":non-mana") },
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        "cant-search" => Mod::CantSearch,
         "hexproof" => Mod::Hexproof,
         "indestructible" => Mod::Indestructible,
         "unblockable" => Mod::Unblockable,
@@ -1945,7 +1954,7 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 l.get(1).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?,
                 cx,
             )?;
-            expect(&l[1], pt, &[Ty::Player], "a player")?;
+            expect(&l[1], pt, &[Ty::Player, Ty::Players], "players")?;
             let z =
                 zone(l.get(2).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?)?;
             (Expr::Objects { zones: vec![z], owner: Some(b(p)), pred: pred_opt(l.get(3), cx)? }, Ty::Objects)
@@ -2002,6 +2011,13 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         "active-player" => (Expr::ActivePlayer, Ty::Player),
         "your-turn" => (Expr::YourTurn, Ty::Bool),
+        // (can-search P): the players among P who can search libraries (701.23).
+        "can-search" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(can-search P)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Player, Ty::Players], "players")?;
+            (Expr::CanSearch(b(e)), Ty::Players)
+        }
         "defending-player" => (Expr::DefendingPlayer, Ty::Player),
         // (library-until P PRED): from the top of P's library down to the first card matching PRED.
         "library-until" => {

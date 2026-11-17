@@ -1,0 +1,9 @@
+(card "Echo Circlet"
+  (oracle-id "17134950-fdb3-48d0-b541-419db673f4c9")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature can block an additional creature each combat.
+  (static (affect (enchanted) (block-additional 1)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

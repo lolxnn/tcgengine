@@ -27,9 +27,17 @@ pub struct CardDb {
     /// Prelude keyword definitions (v0.5 §5.9), by name.
     keywords: Vec<(String, Vec<tcg_ir::Ability>)>,
     hash: Hash128,
+    /// Cards from index `generated` on are token and emblem definitions (111.1, 114.1), not
+    /// cards a deck can contain.
+    generated: usize,
 }
 
 impl CardDb {
+    /// A token or emblem definition registered from a program, not a card for decks.
+    pub fn is_generated(&self, c: CardId) -> bool {
+        c.0 as usize >= self.generated
+    }
+
     pub fn new(cards: Vec<CardDef>) -> Result<CardDb, DbError> {
         CardDb::with_keywords(cards, Vec::new())
     }
@@ -57,6 +65,7 @@ impl CardDb {
                 token_defs(&p.body, &mut tokens);
             }
         }
+        let generated = cards.len();
         for mut t in tokens {
             t.normalize();
             if !cards.contains(&t) {
@@ -70,7 +79,7 @@ impl CardDb {
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
         alloc::format!("{keywords:?}").canon(&mut h);
-        Ok(CardDb { hash: h.finish(), cards, supported, keywords })
+        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated })
     }
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of

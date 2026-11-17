@@ -370,10 +370,14 @@ impl Game {
                             ));
                             return out;
                         }
-                        let set = match r {
+                        let mut set = match r {
                             Rule::Affect { set, .. } => self.subjects(partial, ctx, set),
                             _ => Vec::new(),
                         };
+                        // 116.2d: players who paid to ignore this ability's effect.
+                        if opts.ignore.is_some() {
+                            set.retain(|s| !matches!(s, Subject::Player(p) if self.state.ignores(*p, id, ai)));
+                        }
                         let mods = match r {
                             Rule::Affect { mods, .. } => mods.clone(),
                             _ => Vec::new(),

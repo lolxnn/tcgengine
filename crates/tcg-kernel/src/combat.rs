@@ -11,7 +11,8 @@
 //!
 //! Only blockers that could block a constrained attacker are enumerated: the others can't affect
 //! legality. Recorded bound: a space beyond `SEARCH_LIMIT` assignments is not checked (the
-//! per-pair rules still apply).
+//! per-pair rules still apply). Recorded bound: the search gives each relevant blocker one
+//! choice; a blocker that can block additional creatures (509.1a) is checked per pair only.
 
 use alloc::vec::Vec;
 
