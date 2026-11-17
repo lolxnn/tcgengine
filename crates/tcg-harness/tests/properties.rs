@@ -22,13 +22,13 @@ fn random_games_terminate_and_conserve_cards() {
     let mut limit_draws = 0;
     for seed in 0..150 {
         let mut g = Game::new(db.clone(), k1_setup(&db, seed, Limits::default())).unwrap();
-        let objects = g.object_count();
+        let objects = g.card_count();
         let mut rng = Pcg64::new(u128::from(seed), 3);
         let mut buf = Vec::new();
         while let Some(r) = random_response(&g, &mut rng, &mut buf) {
             let id = g.pending().unwrap().id;
             g.respond(id, r).unwrap();
-            assert_eq!(g.object_count(), objects, "seed {seed}: cards appeared or vanished");
+            assert_eq!(g.card_count(), objects, "seed {seed}: cards appeared or vanished");
         }
         match g.outcome() {
             Some(Outcome::LimitDraw { .. }) => limit_draws += 1,

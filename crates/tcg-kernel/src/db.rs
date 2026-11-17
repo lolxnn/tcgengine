@@ -71,20 +71,33 @@ impl CardDb {
     }
 }
 
-/// K1: a card is playable if it has no abilities and is a land or a creature (a basic land's
-/// mana ability comes from its subtype, 305.6, and needs no ability in the definition).
+/// K2: lands, creatures, artifacts and enchantments, instants and sorceries; spell and activated
+/// abilities in the IR v2 K2 subset. A basic land's mana ability comes from its subtype (305.6).
 fn gate(c: &CardDef) -> Result<(), String> {
-    if !c.abilities.is_empty() {
-        return Err("abilities (K2+)".into());
-    }
-    if c.types.iter().any(|t| !matches!(t, CardType::Land | CardType::Creature | CardType::Artifact)) {
-        return Err("card types other than land, creature, artifact creature (K2+)".into());
-    }
-    if c.has_type(CardType::Artifact) && !c.has_type(CardType::Creature) {
-        return Err("noncreature artifacts (K2+)".into());
+    use tcg_ir::{Ability, CostPart};
+    for t in &c.types {
+        if matches!(t, CardType::Kindred | CardType::Planeswalker | CardType::Battle) {
+            return Err(alloc::format!("card type {} (K5+)", t.name()));
+        }
     }
     if c.has_type(CardType::Creature) && (c.power.is_none() || c.toughness.is_none()) {
         return Err("creature without printed power/toughness".into());
+    }
+    let spell_card = c.has_type(CardType::Instant) || c.has_type(CardType::Sorcery);
+    let spells = c.abilities.iter().filter(|a| matches!(a, Ability::Spell(_))).count();
+    if spell_card && spells != 1 {
+        return Err("an instant or sorcery needs exactly one spell ability".into());
+    }
+    if !spell_card && spells > 0 {
+        return Err("a permanent card with a spell ability".into());
+    }
+    for a in &c.abilities {
+        if let Ability::Activated { cost, program, .. } = a
+            && crate::cast::is_mana_ability(program)
+            && (cost.mana.is_some() || cost.parts != [CostPart::Tap])
+        {
+            return Err("mana abilities with costs other than {T} (K3+)".into());
+        }
     }
     Ok(())
 }

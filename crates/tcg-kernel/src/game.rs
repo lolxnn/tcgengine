@@ -55,6 +55,8 @@ pub struct Game {
     pending: Option<Pending>,
     next_decision: u32,
     commands: Vec<Command>,
+    /// The result of the last `Pay` frame, read by the frame that called it.
+    pub(crate) last_pay: Option<bool>,
 }
 
 impl Game {
@@ -66,7 +68,7 @@ impl Game {
         let mut state = State::new(setup.players.len() as u8, setup.seed, setup.limits);
         for (seat, p) in setup.players.iter().enumerate() {
             let owner = PlayerId(seat as u8);
-            for &card in p.deck.iter().chain(&p.battlefield) {
+            for &card in p.deck.iter().chain(&p.battlefield).chain(&p.hand).chain(&p.graveyard) {
                 match db.support(card) {
                     None => return Err(SetupError::UnknownCard(card)),
                     Some(Err(_)) => return Err(SetupError::Unsupported(card)),
@@ -82,6 +84,12 @@ impl Game {
                 }
                 state.setup_card(card, owner, Zone::Battlefield).ok_or(SetupError::TooManyObjects)?;
             }
+            for &card in &p.hand {
+                state.setup_card(card, owner, Zone::Hand).ok_or(SetupError::TooManyObjects)?;
+            }
+            for &card in &p.graveyard {
+                state.setup_card(card, owner, Zone::Graveyard).ok_or(SetupError::TooManyObjects)?;
+            }
         }
         if state.object_count() > setup.limits.max_objects {
             return Err(SetupError::TooManyObjects);
@@ -94,6 +102,7 @@ impl Game {
             pending: None,
             next_decision: 0,
             commands: Vec::new(),
+            last_pay: None,
         };
         game.run();
         Ok(game)
@@ -213,9 +222,9 @@ impl Game {
     pub fn battlefield(&self) -> &[ObjectId] {
         self.state.battlefield()
     }
-    /// Objects in all zones; for invariant checks (card conservation).
-    pub fn object_count(&self) -> u32 {
-        self.state.object_count()
+    /// Physical cards in all zones (abilities on the stack aren't cards); for card conservation.
+    pub fn card_count(&self) -> u32 {
+        self.state.card_count()
     }
 
     /// The log as seen by an audience (P8): private events are redacted for everyone else.
@@ -310,8 +319,8 @@ mod tests {
         let deck = vec![CardId(0); 30];
         let setup = Setup {
             players: vec![
-                PlayerSetup { deck: deck.clone(), battlefield: vec![] },
-                PlayerSetup { deck, battlefield: vec![] },
+                PlayerSetup { deck: deck.clone(), battlefield: vec![], hand: vec![], graveyard: vec![] },
+                PlayerSetup { deck, battlefield: vec![], hand: vec![], graveyard: vec![] },
             ],
             seed: 11,
             limits: Limits::default(),

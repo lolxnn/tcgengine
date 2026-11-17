@@ -1,0 +1,635 @@
+//! The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation
+//! (a work stack of blocks, loops and `together` buffers) and an environment of bindings. A
+//! `Program` frame suspends only by asking a decision or by proposing a batch (v0.5 §5.2).
+
+use alloc::boxed::Box;
+use alloc::vec;
+use alloc::vec::Vec;
+
+use tcg_ir::{Ability, Cmp, Count, Expr, ManaSpec, MoveCause, Place, Pred, Program, Stmt, Verb, ZoneName};
+
+use crate::chars::chars;
+use crate::db::CardId;
+use crate::event::{Cause, DamageTarget, Event, Position};
+use crate::frames::{Frame, Next};
+use crate::game::Game;
+use crate::ids::{ObjectId, PlayerId};
+use crate::protocol::{DecisionKind, Reason, Response};
+use crate::state::{NO_INSTANCE, Zone};
+use crate::value::Value;
+
+/// Which program: ability `ability` of `card` (a spell's program is its `Spell` ability).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) struct ProgKey {
+    pub card: CardId,
+    pub ability: u16,
+}
+
+/// Who and what a program is about (ir-v2 §7.1).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) struct Ctx {
+    /// `this`: the spell, or the source of an ability.
+    pub this: ObjectId,
+    pub you: PlayerId,
+}
+
+/// A position in the program: (statement index, child block) pairs from the body down.
+type Path = Vec<(u16, u8)>;
+
+#[derive(Clone, Debug)]
+enum Work {
+    Block { path: Path, next: u16 },
+    /// A `for-each` in progress: the statement's path, its items, and the next index.
+    ForEach { at: Path, items: Vec<Value>, next: u16, acc: Option<u16> },
+    /// End of a `together`: propose the collected events as one batch.
+    EndTogether { capture: Option<u16> },
+}
+
+/// What a suspended program waits for.
+#[derive(Clone, Debug)]
+enum Wait {
+    /// The result of a child frame: bind it when the program resumes.
+    Child { bind: u16, kind: Capture, log_from: usize },
+    Choose { bind: u16, from: Vec<ObjectId>, chosen: Vec<ObjectId>, remaining: u32, can_stop: bool, by: PlayerId, one: bool },
+    May { at: Path, capture: Option<u16> },
+    PayAsk { at: Path, capture: Option<u16> },
+    Color { who: PlayerId, colors: Vec<u8> },
+}
+
+#[derive(Clone, Copy, Debug)]
+enum Capture {
+    Moved,
+    Amount,
+    Paid,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct ProgFrame {
+    pub key: ProgKey,
+    pub ctx: Ctx,
+    pub env: Vec<Value>,
+    work: Vec<Work>,
+    together: Vec<Vec<Event>>,
+    wait: Option<Wait>,
+}
+
+impl ProgFrame {
+    pub fn new(key: ProgKey, ctx: Ctx, env: Vec<Value>) -> ProgFrame {
+        ProgFrame { key, ctx, env, work: vec![Work::Block { path: Vec::new(), next: 0 }], together: Vec::new(), wait: None }
+    }
+}
+
+/// The program of an ability.
+pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
+    match &g.db.def(key.card).abilities[key.ability as usize] {
+        Ability::Spell(p) => p,
+        Ability::Activated { program, .. } => program,
+    }
+}
+
+fn block_at<'p>(p: &'p Program, path: &[(u16, u8)]) -> &'p [Stmt] {
+    let mut block: &[Stmt] = &p.body;
+    for &(i, c) in path {
+        block = child(&block[i as usize], c);
+    }
+    block
+}
+
+fn child(s: &Stmt, c: u8) -> &[Stmt] {
+    match s {
+        Stmt::As { stmt, .. } => child(stmt, c),
+        Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => body,
+        Stmt::If { then, otherwise, .. } => {
+            if c == 0 {
+                then
+            } else {
+                otherwise
+            }
+        }
+        _ => &[],
+    }
+}
+
+impl Game {
+    // ---------------------------------------------------------------------------------------
+    // Expressions (ir-v2 §7): read the projection only (P5), or last known information.
+
+    pub(crate) fn eval(&self, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
+        let ev = |x: &Expr| self.eval(ctx, env, x);
+        match e {
+            Expr::Int(n) => Value::Int(*n),
+            Expr::Bool(b) => Value::Bool(*b),
+            Expr::This => Value::Object(ctx.this),
+            Expr::You => Value::Player(ctx.you),
+            Expr::Var(b) => env.get(b.0 as usize).cloned().unwrap_or_default(),
+            Expr::Players => Value::Players(self.state.turn_order_from(self.state.active())),
+            Expr::Opponents(of) => {
+                let me = ev(of).players();
+                Value::Players(self.state.turn_order_from(self.state.active()).into_iter().filter(|p| !me.contains(p)).collect())
+            }
+            Expr::ControllerOf(o) => ev(o).objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(id))),
+            Expr::OwnerOf(o) => ev(o).objects().first().map_or(Value::None, |&id| match self.state.object(id) {
+                Some(x) => Value::Player(x.owner),
+                None => self.state.lki(id).map_or(Value::None, |l| Value::Player(l.owner)),
+            }),
+            Expr::Objects { zones, owner, pred } => {
+                let owners = match owner {
+                    Some(o) => ev(o).players(),
+                    None => self.state.turn_order_from(self.state.active()),
+                };
+                let mut out = Vec::new();
+                for z in zones {
+                    let ids: Vec<ObjectId> = match z {
+                        ZoneName::Battlefield => self.state.battlefield().to_vec(),
+                        ZoneName::Stack => self.state.stack().iter().rev().copied().filter(|&o| self.state.object(o).is_some_and(|x| x.instance != NO_INSTANCE)).collect(),
+                        ZoneName::Exile => self.state.exile().to_vec(),
+                        ZoneName::Hand => owners.iter().flat_map(|&p| self.state.player(p).hand.clone()).collect(),
+                        ZoneName::Library => owners.iter().flat_map(|&p| self.state.player(p).library.iter().rev().copied().collect::<Vec<_>>()).collect(),
+                        ZoneName::Graveyard => owners.iter().flat_map(|&p| self.state.player(p).graveyard.clone()).collect(),
+                    };
+                    let owned = |id: ObjectId| owner.is_none() || self.state.object(id).is_some_and(|o| owners.contains(&o.owner));
+                    out.extend(ids.into_iter().filter(|&id| owned(id) && self.matches(ctx, env, id, pred)));
+                }
+                Value::Objects(out)
+            }
+            Expr::PlayersOrObjects { objects, .. } => {
+                // Only used as a target set; see `target_candidates`.
+                ev(objects)
+            }
+            Expr::TopOfLibrary(p, n) => {
+                let lib = ev(p).players().first().map(|&p| self.state.player(p).library.clone()).unwrap_or_default();
+                let n = ev(n).int().max(0) as usize;
+                Value::Objects(lib.iter().rev().take(n).copied().collect())
+            }
+            Expr::Count(s) => {
+                let v = ev(s);
+                Value::Int((v.objects().len() + v.players().len()) as i64)
+            }
+            Expr::Power(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| Value::Int(i64::from(self.power_or_lki(id)))),
+            Expr::Toughness(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
+                let t = chars(&self.state, &self.db, id).and_then(|c| c.toughness).or_else(|| self.state.lki(id).and_then(|l| l.toughness));
+                Value::Int(i64::from(t.unwrap_or(0)))
+            }),
+            Expr::ManaValue(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
+                let mv = chars(&self.state, &self.db, id).map(|c| c.mana_value).or_else(|| self.state.lki(id).map(|l| l.mana_value));
+                Value::Int(i64::from(mv.unwrap_or(0)))
+            }),
+            Expr::Life(p) => ev(p).players().first().map_or(Value::Int(0), |&p| Value::Int(self.state.player(p).life)),
+            Expr::Add(a, b) => Value::Int(ev(a).int().saturating_add(ev(b).int())),
+            Expr::Sub(a, b) => Value::Int(ev(a).int().saturating_sub(ev(b).int())),
+            Expr::Compare(op, a, b) => Value::Bool(cmp(*op, ev(a).int(), ev(b).int())),
+            Expr::Exists(s) => {
+                let v = ev(s);
+                Value::Bool(!v.objects().is_empty() || !v.players().is_empty())
+            }
+            Expr::And(xs) => Value::Bool(xs.iter().all(|x| ev(x).truthy())),
+            Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
+            Expr::Not(x) => Value::Bool(!ev(x).truthy()),
+            Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+        }
+    }
+
+    pub(crate) fn power_or_lki(&self, id: ObjectId) -> i32 {
+        chars(&self.state, &self.db, id).and_then(|c| c.power).or_else(|| self.state.lki(id).and_then(|l| l.power)).unwrap_or(0)
+    }
+
+    fn controller_or_lki(&self, id: ObjectId) -> PlayerId {
+        match chars(&self.state, &self.db, id) {
+            Some(c) => c.controller,
+            None => self.state.lki(id).map_or(self.state.active(), |l| l.controller),
+        }
+    }
+
+    pub(crate) fn matches(&self, ctx: Ctx, env: &[Value], id: ObjectId, p: &Pred) -> bool {
+        let Some(c) = chars(&self.state, &self.db, id) else { return false };
+        let ev = |x: &Expr| self.eval(ctx, env, x);
+        match p {
+            Pred::Any => true,
+            Pred::Type(t) => c.is(*t),
+            Pred::Supertype(s) => c.supertypes.contains(s),
+            Pred::Subtype(s) => c.subtypes.contains(s),
+            Pred::ControlledBy(pl) => ev(pl).players().contains(&c.controller),
+            Pred::OwnedBy(pl) => self.state.object(id).is_some_and(|o| ev(pl).players().contains(&o.owner)),
+            Pred::Tapped => self.state.object(id).is_some_and(|o| o.tapped),
+            Pred::Untapped => self.state.object(id).is_some_and(|o| !o.tapped),
+            Pred::Other => id != ctx.this,
+            Pred::Is(x) => ev(x).objects().contains(&id),
+            Pred::SameNameAs(x) => ev(x).objects().first().is_some_and(|&o| {
+                let card = self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card));
+                card.is_some_and(|k| self.db.def(k).name == c.name)
+            }),
+            Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
+            Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
+            Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), ev(x).int()),
+            Pred::And(ps) => ps.iter().all(|q| self.matches(ctx, env, id, q)),
+            Pred::Or(ps) => ps.iter().any(|q| self.matches(ctx, env, id, q)),
+            Pred::Not(q) => !self.matches(ctx, env, id, q),
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Execution
+
+    pub(crate) fn step_program(&mut self, mut f: Box<ProgFrame>) -> Next {
+        // Resume: bind what a child frame produced.
+        if let Some(Wait::Child { bind, kind, log_from }) = f.wait.clone() {
+            f.wait = None;
+            let v = self.capture(kind, log_from);
+            f.env[bind as usize] = v;
+        }
+        loop {
+            let Some(top) = f.work.last_mut() else { return Next::Pop };
+            match top {
+                Work::EndTogether { capture } => {
+                    let capture = *capture;
+                    f.work.pop();
+                    let events = f.together.pop().unwrap_or_default();
+                    if events.is_empty() {
+                        if let Some(b) = capture {
+                            f.env[b as usize] = Value::Objects(Vec::new());
+                        }
+                        continue;
+                    }
+                    if let Some(b) = capture {
+                        f.wait = Some(Wait::Child { bind: b, kind: Capture::Moved, log_from: self.state.log().len() });
+                    }
+                    return Next::Call(Frame::Program(f), Frame::Propose { cause: Cause::Effect, events });
+                }
+                Work::ForEach { at, items, next, .. } => {
+                    if (*next as usize) >= items.len() {
+                        f.work.pop();
+                        continue;
+                    }
+                    let item = items[*next as usize].clone();
+                    *next += 1;
+                    let at = at.clone();
+                    let p = program_of(self, f.key);
+                    let (i, _) = *at.last().expect("for-each path");
+                    let parent = &at[..at.len() - 1];
+                    let Stmt::ForEach { bind, .. } = unwrap_as(&block_at(p, parent)[i as usize]) else { unreachable!() };
+                    f.env[bind.0 as usize] = item;
+                    let mut body = at.clone();
+                    body.last_mut().expect("path").1 = 0;
+                    f.work.push(Work::Block { path: body, next: 0 });
+                    continue;
+                }
+                Work::Block { path, next } => {
+                    let p = program_of(self, f.key);
+                    let block = block_at(p, path);
+                    if (*next as usize) >= block.len() {
+                        f.work.pop();
+                        continue;
+                    }
+                    let i = *next;
+                    *next += 1;
+                    let at: Path = path.iter().copied().chain([(i, 0)]).collect();
+                    let s = block[i as usize].clone();
+                    if let Some(n) = self.exec(&mut f, &s, at, None) {
+                        return n;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Execute one statement. `capture` is the binding of an enclosing `as`. Returns `Some` when
+    /// the program suspends.
+    fn exec(&mut self, f: &mut Box<ProgFrame>, s: &Stmt, at: Path, capture: Option<u16>) -> Option<Next> {
+        let (ctx, env) = (f.ctx, f.env.clone());
+        match s {
+            Stmt::Let { bind, expr } => {
+                f.env[bind.0 as usize] = self.eval(ctx, &env, expr);
+                None
+            }
+            Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
+            Stmt::Choose { bind, from, by, count, .. } => {
+                let from = self.eval(ctx, &env, from).objects();
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                let (n, can_stop) = match count {
+                    Count::Exactly(e) => (self.eval(ctx, &env, e).int().max(0) as u32, false),
+                    Count::UpTo(e) => (self.eval(ctx, &env, e).int().max(0) as u32, true),
+                };
+                let one = matches!(count, Count::Exactly(Expr::Int(1)));
+                // 609.3: if fewer objects than required exist, all of them are chosen.
+                if !can_stop && (from.len() as u32) <= n {
+                    f.env[bind.0 as usize] = if one { from.first().map_or(Value::None, |&o| Value::Object(o)) } else { Value::Objects(from) };
+                    return None;
+                }
+                if n == 0 || from.is_empty() {
+                    f.env[bind.0 as usize] = if one { Value::None } else { Value::Objects(Vec::new()) };
+                    return None;
+                }
+                f.wait = Some(Wait::Choose { bind: bind.0, from, chosen: Vec::new(), remaining: n, can_stop, by, one });
+                Some(self.ask_wait(f))
+            }
+            Stmt::May { by, .. } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                f.wait = Some(Wait::May { at, capture });
+                Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::YesNo { reason: Reason::May }))
+            }
+            Stmt::If { cond, .. } => {
+                let mut path = at;
+                path.last_mut().expect("path").1 = if self.eval(ctx, &env, cond).truthy() { 0 } else { 1 };
+                f.work.push(Work::Block { path, next: 0 });
+                None
+            }
+            Stmt::ForEach { over, .. } => {
+                let v = self.eval(ctx, &env, over);
+                let items: Vec<Value> = match v {
+                    Value::Players(ps) => ps.into_iter().map(Value::Player).collect(),
+                    Value::Objects(os) => os.into_iter().map(Value::Object).collect(),
+                    _ => Vec::new(),
+                };
+                if let Some(b) = capture {
+                    f.env[b as usize] = Value::Objects(Vec::new());
+                }
+                f.work.push(Work::ForEach { at, items, next: 0, acc: capture });
+                None
+            }
+            Stmt::Yield(e) => {
+                let add = self.eval(ctx, &env, e).objects();
+                let acc = f.work.iter().rev().find_map(|w| match w {
+                    Work::ForEach { acc: Some(a), .. } => Some(*a),
+                    _ => None,
+                });
+                if let Some(a) = acc {
+                    let mut all = f.env[a as usize].objects();
+                    all.extend(add);
+                    f.env[a as usize] = Value::Objects(all);
+                }
+                None
+            }
+            Stmt::Together(_) => {
+                f.work.push(Work::EndTogether { capture });
+                f.together.push(Vec::new());
+                f.work.push(Work::Block { path: at, next: 0 });
+                None
+            }
+            Stmt::Pay { by, optional, .. } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                if *optional {
+                    f.wait = Some(Wait::PayAsk { at, capture });
+                    return Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::YesNo { reason: Reason::May }));
+                }
+                Some(self.start_pay(f, at, capture, by))
+            }
+            Stmt::Verb(v) => self.verb(f, v, capture),
+        }
+    }
+
+    fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
+        match f.wait.clone() {
+            Some(Wait::Choose { from, chosen, remaining, can_stop, by, .. }) => {
+                let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
+                let kind = DecisionKind::ChooseObject { reason: Reason::Effect, from: left, remaining, can_stop };
+                Next::Ask(Frame::Program(f.clone()), by, kind)
+            }
+            Some(Wait::Color { who, colors }) => {
+                let max = colors.len() as u32 - 1;
+                Next::Ask(Frame::Program(f.clone()), who, DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, min: 0, max })
+            }
+            _ => unreachable!("ask without a waiting choice"),
+        }
+    }
+
+    /// 118.12, 605.3a: a payment during resolution, inside its own journal scope.
+    fn start_pay(&mut self, f: &mut Box<ProgFrame>, at: Path, capture: Option<u16>, by: PlayerId) -> Next {
+        let p = program_of(self, f.key);
+        let Stmt::Pay { cost, .. } = unwrap_as(&block_at(p, &at[..at.len() - 1])[at.last().expect("path").0 as usize]) else {
+            unreachable!("pay statement")
+        };
+        let cost = cost.clone();
+        let bind = capture.unwrap_or(u16::MAX);
+        f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });
+        self.state.open_scope();
+        let pay = crate::cast::PayFrame::new(by, None, f.ctx, &cost, true, true);
+        Next::Call(Frame::Program(f.clone()), Frame::Pay(Box::new(pay)))
+    }
+
+    fn capture(&mut self, kind: Capture, log_from: usize) -> Value {
+        match kind {
+            Capture::Paid => Value::Bool(self.last_pay.take().unwrap_or(false)),
+            Capture::Moved => Value::Objects(
+                self.state.log()[log_from..]
+                    .iter()
+                    .filter_map(|e| match e.env.event {
+                        Event::Move { new: Some(n), .. } => Some(n),
+                        _ => None,
+                    })
+                    .collect(),
+            ),
+            Capture::Amount => Value::Int(
+                self.state.log()[log_from..]
+                    .iter()
+                    .map(|e| match e.env.event {
+                        Event::Damage { amount, .. } | Event::LifeGain { amount, .. } | Event::LifeLoss { amount, .. } => i64::from(amount),
+                        _ => 0,
+                    })
+                    .sum(),
+            ),
+        }
+    }
+
+    /// Build a verb's events; collect them inside `together`, else propose them now.
+    fn verb(&mut self, f: &mut Box<ProgFrame>, v: &Verb, capture: Option<u16>) -> Option<Next> {
+        let (ctx, env) = (f.ctx, f.env.clone());
+        let ev = |g: &Self, e: &Expr| g.eval(ctx, &env, e);
+        let live = |g: &Self, e: &Expr| -> Vec<ObjectId> { ev(g, e).objects().into_iter().filter(|&o| g.state.object(o).is_some()).collect() };
+        let player = |g: &Self, e: &Expr| ev(g, e).players().first().copied();
+        let mv = |o: ObjectId, to: Zone, place: Place, tapped: bool, controller: Option<PlayerId>| Event::Move {
+            object: o,
+            card: None,
+            from: to,
+            to,
+            position: if place == Place::Bottom { Position::Bottom } else { Position::Top },
+            tapped,
+            controller,
+            new: None,
+        };
+        let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
+        let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
+            Verb::Move { objs, to, place, tapped, under, cause } => {
+                let to = zone_of(*to);
+                let under = under.as_ref().and_then(|u| player(self, u));
+                let c = match cause {
+                    MoveCause::Exile => Cause::Exile,
+                    _ => Cause::Effect,
+                };
+                (c, live(self, objs).into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect(), Capture::Moved)
+            }
+            // 701.8: only permanents can be destroyed.
+            Verb::Destroy(x) => (Cause::Destroy, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Battlefield)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            // 701.21a: sacrifice moves a permanent its controller controls to its owner's graveyard.
+            Verb::Sacrifice(x) => (Cause::Sacrifice, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Battlefield)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            // 701.9a
+            Verb::Discard(x) => (Cause::Discard, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Hand)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            // 701.6a: a countered spell goes to its owner's graveyard.
+            Verb::Counter(x) => (Cause::Counter, live(self, x).into_iter().filter(|&o| on(self, o, Zone::Stack)).map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)).collect(), Capture::Moved),
+            Verb::Draw { who, n } => {
+                let n = ev(self, n).int().max(0);
+                let who = player(self, who);
+                (Cause::Effect, who.map(|p| (0..n).map(|_| Event::Draw { player: p, card: None }).collect()).unwrap_or_default(), Capture::Moved)
+            }
+            Verb::Damage { source, amount, to } => {
+                let amount = ev(self, amount).int().max(0) as u32;
+                let src = ev(self, source).objects().first().copied();
+                let to = match ev(self, to) {
+                    Value::Object(o) if self.state.object(o).is_some() => Some(DamageTarget::Object(o)),
+                    Value::Player(p) if self.state.player(p).lost.is_none() => Some(DamageTarget::Player(p)),
+                    _ => None,
+                };
+                let e = match (src, to, amount) {
+                    (Some(source), Some(to), 1..) => vec![Event::Damage { source, to, amount, combat: false }],
+                    _ => Vec::new(), // 120.8: 0 damage isn't dealt
+                };
+                (Cause::Effect, e, Capture::Amount)
+            }
+            Verb::GainLife { who, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                (Cause::Effect, ev(self, who).players().into_iter().filter(|_| n > 0).map(|p| Event::LifeGain { player: p, amount: n }).collect(), Capture::Amount)
+            }
+            Verb::LoseLife { who, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                (Cause::Effect, ev(self, who).players().into_iter().filter(|_| n > 0).map(|p| Event::LifeLoss { player: p, amount: n }).collect(), Capture::Amount)
+            }
+            Verb::Shuffle(p) => (Cause::Effect, ev(self, p).players().into_iter().map(|player| Event::Shuffle { player }).collect(), Capture::Moved),
+            Verb::Tap(x) => (Cause::Effect, live(self, x).into_iter().map(|object| Event::Tap { object }).collect(), Capture::Moved),
+            Verb::Untap(x) => (Cause::Effect, live(self, x).into_iter().map(|object| Event::Untap { object }).collect(), Capture::Moved),
+            Verb::AddMana { who, mana } => {
+                let Some(p) = player(self, who) else { return None };
+                match mana {
+                    ManaSpec::Exactly(c) => {
+                        let e = c.colored.iter().enumerate().filter(|(_, n)| **n > 0).map(|(i, n)| Event::AddMana { player: p, color: i as u8, amount: *n });
+                        let mut e: Vec<Event> = e.collect();
+                        if c.generic > 0 {
+                            e.push(Event::AddMana { player: p, color: 5, amount: c.generic });
+                        }
+                        (Cause::Effect, e, Capture::Moved)
+                    }
+                    ManaSpec::OneOf(colors) => {
+                        f.wait = Some(Wait::Color { who: p, colors: colors.clone() });
+                        return Some(self.ask_wait(f));
+                    }
+                }
+            }
+        };
+        if let Some(buf) = f.together.last_mut() {
+            buf.extend(events);
+            return None;
+        }
+        if events.is_empty() {
+            if let Some(b) = capture {
+                f.env[b as usize] = if matches!(kind, Capture::Amount) { Value::Int(0) } else { Value::Objects(Vec::new()) };
+            }
+            return None;
+        }
+        if let Some(b) = capture {
+            f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len() });
+        }
+        Some(Next::Call(Frame::Program(f.clone()), Frame::Propose { cause, events }))
+    }
+
+    /// A response to a decision a program asked.
+    pub(crate) fn handle_program(&mut self, mut f: Box<ProgFrame>, r: Response) -> Next {
+        match (f.wait.take(), r) {
+            (Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one }), Response::Object(o)) => {
+                chosen.push(o);
+                let left = from.iter().filter(|x| !chosen.contains(x)).count();
+                if remaining > 1 && left > 0 {
+                    f.wait = Some(Wait::Choose { bind, from, chosen, remaining: remaining - 1, can_stop, by, one });
+                    return self.ask_wait(&mut f);
+                }
+                f.env[bind as usize] = if one { Value::Object(o) } else { Value::Objects(chosen) };
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::Choose { bind, chosen, one, .. }), Response::Done) => {
+                f.env[bind as usize] = if one { chosen.first().map_or(Value::None, |&o| Value::Object(o)) } else { Value::Objects(chosen) };
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::May { at, capture }), Response::Bool(yes)) => {
+                if let Some(b) = capture {
+                    f.env[b as usize] = Value::Bool(yes);
+                }
+                if yes {
+                    f.work.push(Work::Block { path: at, next: 0 });
+                }
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::PayAsk { at, capture }), Response::Bool(yes)) => {
+                if !yes {
+                    if let Some(b) = capture {
+                        f.env[b as usize] = Value::Bool(false);
+                    }
+                    return Next::Keep(Frame::Program(f));
+                }
+                let ctx = f.ctx;
+                let p = program_of(self, f.key);
+                let parent = &at[..at.len() - 1];
+                let Stmt::Pay { by, .. } = unwrap_as(&block_at(p, parent)[at.last().expect("path").0 as usize]) else { unreachable!() };
+                let by = by.clone();
+                let env = f.env.clone();
+                let by = self.eval(ctx, &env, &by).players().first().copied().unwrap_or(ctx.you);
+                self.start_pay(&mut f, at, capture, by)
+            }
+            (Some(Wait::Color { who, colors }), Response::Number(i)) => {
+                let color = colors[i as usize];
+                let e = Event::AddMana { player: who, color, amount: 1 };
+                if let Some(buf) = f.together.last_mut() {
+                    buf.push(e);
+                    return Next::Keep(Frame::Program(f));
+                }
+                Next::Call(Frame::Program(f), Frame::Propose { cause: Cause::Effect, events: vec![e] })
+            }
+            (w, r) => unreachable!("program response {r:?} while waiting for {w:?}"),
+        }
+    }
+}
+
+fn unwrap_as(s: &Stmt) -> &Stmt {
+    match s {
+        Stmt::As { stmt, .. } => unwrap_as(stmt),
+        other => other,
+    }
+}
+
+fn cmp(op: Cmp, a: i64, b: i64) -> bool {
+    match op {
+        Cmp::Lt => a < b,
+        Cmp::Le => a <= b,
+        Cmp::Eq => a == b,
+        Cmp::Ge => a >= b,
+        Cmp::Gt => a > b,
+    }
+}
+
+pub(crate) fn zone_of(z: ZoneName) -> Zone {
+    match z {
+        ZoneName::Library => Zone::Library,
+        ZoneName::Hand => Zone::Hand,
+        ZoneName::Battlefield => Zone::Battlefield,
+        ZoneName::Graveyard => Zone::Graveyard,
+        ZoneName::Stack => Zone::Stack,
+        ZoneName::Exile => Zone::Exile,
+    }
+}
+
+/// 115.4 targets: the candidates of a target set, players included for "any target".
+pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) -> Vec<crate::protocol::TargetChoice> {
+    use crate::protocol::TargetChoice;
+    let mut out = Vec::new();
+    match from {
+        Expr::PlayersOrObjects { players, objects } => {
+            if *players {
+                out.extend(g.state.turn_order_from(g.state.active()).into_iter().map(TargetChoice::Player));
+            }
+            out.extend(g.eval(ctx, env, objects).objects().into_iter().map(TargetChoice::Object));
+        }
+        e => match g.eval(ctx, env, e) {
+            Value::Players(ps) => out.extend(ps.into_iter().map(TargetChoice::Player)),
+            v => out.extend(v.objects().into_iter().map(TargetChoice::Object)),
+        },
+    }
+    // 115.5: a spell or ability on the stack is an illegal target for itself.
+    out.retain(|t| *t != TargetChoice::Object(ctx.this));
+    out
+}

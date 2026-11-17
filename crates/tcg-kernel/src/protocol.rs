@@ -7,7 +7,7 @@ use crate::ids::{DecisionId, ObjectId, PlayerId};
 use crate::setup::Limit;
 
 /// Why a decision is asked; lets hosts present it without engine knowledge.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Reason {
     /// 103.1: the chosen player decides who takes the first turn.
     StartingPlayer,
@@ -19,6 +19,29 @@ pub enum Reason {
     DiscardToHandSize,
     /// 510.1c: damage the attacker assigns to this blocker.
     CombatDamageTo(ObjectId),
+    /// A choice an effect asks for (ir-v2 `choose`, `search`).
+    Effect,
+    /// A cost component that needs objects chosen (sacrifice, discard, exile-from).
+    Cost,
+    /// "You may …" (608.2d), or whether to pay an optional cost.
+    May,
+    /// "Add one mana of any of these colors": answered with the index into `colors`.
+    ManaColor { colors: Vec<u8> },
+}
+
+/// A target (115): an object or a player.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+pub enum TargetChoice {
+    Object(ObjectId),
+    Player(PlayerId),
+}
+
+/// Which mana ability: one of the card's abilities, or a basic land type's intrinsic one (305.6).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+pub enum ManaAbility {
+    Printed(u16),
+    /// Color index W U B R G = 0..4.
+    Intrinsic(u8),
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -32,24 +55,18 @@ pub enum DeclareKind {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum DecisionKind {
     /// Choose one player from `among`.
-    ChoosePlayer {
-        reason: Reason,
-        among: Vec<PlayerId>,
-    },
-    YesNo {
-        reason: Reason,
-    },
+    ChoosePlayer { reason: Reason, among: Vec<PlayerId> },
+    YesNo { reason: Reason },
     /// Choose one object from `from`; `remaining` choices of this kind follow, this one included.
-    ChooseObject {
-        reason: Reason,
-        from: Vec<ObjectId>,
-        remaining: u32,
-    },
-    ChooseNumber {
-        reason: Reason,
-        min: u32,
-        max: u32,
-    },
+    /// With `can_stop`, `Done` ends the choice early ("up to").
+    ChooseObject { reason: Reason, from: Vec<ObjectId>, remaining: u32, can_stop: bool },
+    ChooseNumber { reason: Reason, min: u32, max: u32 },
+    /// 601.2c: the target for slot `slot`.
+    ChooseTarget { slot: u16, among: Vec<TargetChoice> },
+    /// 601.2g: activate mana abilities before paying, then `Done`.
+    ManaAbilities,
+    /// 601.2h: pay part of the cost: spend mana, or pay non-mana component `i` (`PayPart`).
+    Pay { generic: u32, colored: [u32; 5], parts: u32 },
     /// 117: take an action or pass.
     Priority,
     Declare(DeclareKind),
@@ -75,15 +92,22 @@ pub enum Response {
     Pass,
     /// 116.2a, 305.1
     PlayLand(ObjectId),
-    Attack {
-        attacker: ObjectId,
-        defender: PlayerId,
-    },
-    Block {
-        blocker: ObjectId,
-        attacker: ObjectId,
-    },
+    /// 601: cast this card.
+    Cast(ObjectId),
+    /// 602: activate a non-mana activated ability (index among the card's abilities).
+    Activate { source: ObjectId, ability: u16 },
+    /// 605: activate a mana ability.
+    ActivateMana { source: ObjectId, ability: ManaAbility },
+    Target(TargetChoice),
+    /// Spend one mana of this color (W U B R G C = 0..5) from the pool.
+    Spend(u8),
+    /// Pay the non-mana cost component with this index.
+    PayPart(u32),
+    Attack { attacker: ObjectId, defender: PlayerId },
+    Block { blocker: ObjectId, attacker: ObjectId },
     Done,
+    /// Abandon the spell or ability being cast or activated (734), or decline a payment.
+    Cancel,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

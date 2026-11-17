@@ -1,0 +1,677 @@
+//! Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118),
+//! resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
+
+use alloc::boxed::Box;
+use alloc::vec;
+use alloc::vec::Vec;
+
+use tcg_ir::{Ability, CardType, Cost, CostPart, ManaSpec, Program, Stmt, Verb};
+
+use crate::chars::chars;
+use crate::event::{Cause, Event, Position};
+use crate::frames::{Frame, Next};
+use crate::game::Game;
+use crate::ids::{ObjectId, PlayerId};
+use crate::interp::{Ctx, ProgFrame, ProgKey, program_of, target_candidates};
+use crate::protocol::{DecisionKind, ManaAbility, Reason, Response, TargetChoice};
+use crate::state::Zone;
+use crate::value::Value;
+
+/// Three-valued affordability (v0.5 §5.8.3).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum Afford {
+    Payable,
+    Unpayable,
+    Unknown,
+}
+
+/// 601 / 602: one spell being cast or ability being activated.
+#[derive(Clone, Debug)]
+pub(crate) struct CastFrame {
+    player: PlayerId,
+    /// The card being cast, or the source of the ability being activated.
+    from: ObjectId,
+    /// For an activated ability: its index on the source's card.
+    ability: Option<u16>,
+    key: ProgKey,
+    object: Option<ObjectId>,
+    stage: u8,
+    slot: u16,
+}
+
+/// 601.2g–h, 118: paying a cost. Mana abilities first (601.2g), then every component in any
+/// order (601.2h); partial payments aren't allowed, so an incomplete payment fails.
+#[derive(Clone, Debug)]
+pub(crate) struct PayFrame {
+    player: PlayerId,
+    /// The spell or ability on the stack whose header binds the cost's results.
+    object: Option<ObjectId>,
+    ctx: Ctx,
+    generic: u32,
+    colored: [u32; 5],
+    parts: Vec<(u32, CostPart)>,
+    /// Still in 601.2g (mana abilities may be activated).
+    abilities_phase: bool,
+    cancellable: bool,
+    /// A payment during resolution: its scope is opened by the caller and settled here.
+    own_scope: bool,
+    /// Objects chosen so far for the component being paid.
+    choosing: Option<(u32, Vec<ObjectId>)>,
+}
+
+impl PayFrame {
+    pub fn new(player: PlayerId, object: Option<ObjectId>, ctx: Ctx, cost: &Cost, cancellable: bool, own_scope: bool) -> PayFrame {
+        let m = cost.mana.unwrap_or_default();
+        PayFrame {
+            player,
+            object,
+            ctx,
+            generic: m.generic,
+            colored: m.colored,
+            parts: cost.parts.iter().cloned().enumerate().map(|(i, p)| (i as u32, p)).collect(),
+            abilities_phase: m.mana_value() > 0,
+            cancellable,
+            own_scope,
+            choosing: None,
+        }
+    }
+}
+
+impl Game {
+    // ---------------------------------------------------------------------------------------
+    // What a player may do with priority (117.1a)
+
+    /// The card's spell program and its index, if it has one.
+    fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
+        let card = self.state.object(id)?.card;
+        self.db.def(card).abilities.iter().enumerate().find_map(|(i, a)| match a {
+            Ability::Spell(p) => Some((i as u16, p)),
+            _ => None,
+        })
+    }
+
+    /// 601.3, 117.1a, 307.1: cards `p` may begin to cast now.
+    pub(crate) fn castable(&self, p: PlayerId) -> Vec<ObjectId> {
+        let st = &self.state;
+        let sorcery_ok = p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
+        st.player(p)
+            .hand
+            .iter()
+            .copied()
+            .filter(|&o| {
+                let def = self.db.def(st.object(o).expect("hand card").card);
+                if def.has_type(CardType::Land) || self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err()) {
+                    return false;
+                }
+                if !(def.has_type(CardType::Instant) || sorcery_ok) {
+                    return false;
+                }
+                let ctx = Ctx { this: o, you: p };
+                let (header_ok, extra) = match self.spell_program(o) {
+                    Some((_, prog)) => (prog.header.targets.iter().all(|t| !target_candidates(self, ctx, &[], &t.from).is_empty()), prog.header.additional_cost.clone()),
+                    None => (true, None),
+                };
+                let mut cost = extra.unwrap_or_default();
+                cost.mana = def.mana_cost;
+                header_ok && self.afford(p, ctx, &cost, None) != Afford::Unpayable
+            })
+            .collect()
+    }
+
+    /// 602.2: non-mana activated abilities `p` may activate now.
+    pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, u16)> {
+        let st = &self.state;
+        let mut out = Vec::new();
+        for &o in st.battlefield() {
+            let Some(c) = chars(st, &self.db, o) else { continue };
+            if c.controller != p {
+                continue;
+            }
+            for (i, a) in self.db.def(c.card).abilities.iter().enumerate() {
+                let Ability::Activated { cost, opts, program } = a else { continue };
+                if is_mana_ability(program) {
+                    continue;
+                }
+                if opts.sorcery && !(p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty()) {
+                    continue;
+                }
+                let ctx = Ctx { this: o, you: p };
+                if program.header.targets.iter().any(|t| target_candidates(self, ctx, &[], &t.from).is_empty()) {
+                    continue;
+                }
+                if self.afford(p, ctx, cost, Some(o)) != Afford::Unpayable {
+                    out.push((o, i as u16));
+                }
+            }
+        }
+        out
+    }
+
+    /// 605: mana abilities `p` can activate now (sources untapped; creatures not summoning sick,
+    /// 302.6).
+    pub(crate) fn mana_abilities(&self, p: PlayerId) -> Vec<(ObjectId, ManaAbility)> {
+        let st = &self.state;
+        let mut out = Vec::new();
+        for &o in st.battlefield() {
+            let Some(c) = chars(st, &self.db, o) else { continue };
+            let obj = st.object(o).expect("permanent");
+            if c.controller != p || obj.tapped {
+                continue;
+            }
+            let sick = c.is(CardType::Creature) && obj.control_turn >= st.turn_number() && obj.control_turn != 0;
+            if sick {
+                continue;
+            }
+            if c.is(CardType::Land) {
+                for (i, t) in ["plains", "island", "swamp", "mountain", "forest"].iter().enumerate() {
+                    if c.subtypes.iter().any(|s| s == t) {
+                        out.push((o, ManaAbility::Intrinsic(i as u8)));
+                    }
+                }
+            }
+            for (i, a) in self.db.def(c.card).abilities.iter().enumerate() {
+                if let Ability::Activated { cost, program, .. } = a
+                    && is_mana_ability(program)
+                    && cost.mana.is_none()
+                    && cost.parts == [CostPart::Tap]
+                {
+                    out.push((o, ManaAbility::Printed(i as u16)));
+                }
+            }
+        }
+        out
+    }
+
+    /// The colors one activation of a mana ability can produce, and how many units.
+    fn produces(&self, source: ObjectId, a: ManaAbility) -> (u8, u32) {
+        match a {
+            ManaAbility::Intrinsic(c) => (1 << c, 1),
+            ManaAbility::Printed(i) => {
+                let card = self.state.object(source).expect("source").card;
+                let Ability::Activated { program, .. } = &self.db.def(card).abilities[i as usize] else { return (0, 0) };
+                let mut mask = 0u8;
+                let mut units = 0u32;
+                for s in &program.body {
+                    if let Stmt::Verb(Verb::AddMana { mana, .. }) = s {
+                        match mana {
+                            ManaSpec::OneOf(cs) => {
+                                cs.iter().for_each(|&c| mask |= 1 << c);
+                                units += 1;
+                            }
+                            ManaSpec::Exactly(m) => {
+                                for (c, n) in m.colored.iter().enumerate() {
+                                    if *n > 0 {
+                                        mask |= 1 << c;
+                                        units += n;
+                                    }
+                                }
+                                if m.generic > 0 {
+                                    mask |= 1 << 5;
+                                    units += m.generic;
+                                }
+                            }
+                        }
+                    }
+                }
+                (mask, units)
+            }
+        }
+    }
+
+    /// v0.5 §5.8.3: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
+    /// while every mana source gives one unit of one of a set of colors; `Unknown` otherwise.
+    pub(crate) fn afford(&self, p: PlayerId, ctx: Ctx, cost: &Cost, source: Option<ObjectId>) -> Afford {
+        let mut unknown = false;
+        // Non-mana components.
+        let mut reserved: Vec<ObjectId> = Vec::new();
+        for part in &cost.parts {
+            match part {
+                CostPart::Tap => {
+                    let ok = source.is_some_and(|s| {
+                        let o = self.state.object(s).expect("source");
+                        let creature = chars(&self.state, &self.db, s).is_some_and(|c| c.is(CardType::Creature));
+                        !o.tapped && !(creature && o.control_turn >= self.state.turn_number() && o.control_turn != 0)
+                    });
+                    if !ok {
+                        return Afford::Unpayable;
+                    }
+                    reserved.extend(source);
+                }
+                CostPart::PayLife(n) => {
+                    // 119.4
+                    if self.state.player(p).life < i64::from(*n) {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::Sacrifice { from, count, .. } | CostPart::Discard { from, count, .. } | CostPart::ExileFrom { from, count, .. } => {
+                    let c = self.eval(ctx, &[], from).objects();
+                    if (c.len() as u32) < *count {
+                        return Afford::Unpayable;
+                    }
+                    reserved.extend(c);
+                }
+            }
+        }
+        let m = cost.mana.unwrap_or_default();
+        if m.mana_value() == 0 {
+            return Afford::Payable;
+        }
+        // Supply: pool units, then sources (a source reserved by another component, e.g. a
+        // creature that might be sacrificed, makes the answer Unknown).
+        let pool = self.state.player(p).pool;
+        let mut units: Vec<u8> = Vec::new();
+        for (c, n) in pool.iter().enumerate() {
+            units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
+        }
+        for (o, a) in self.mana_abilities(p) {
+            let (mask, n) = self.produces(o, a);
+            if reserved.contains(&o) {
+                unknown = true;
+                continue;
+            }
+            if n != 1 {
+                unknown = true;
+            }
+            units.extend(core::iter::repeat_n(mask, n as usize));
+        }
+        let need: u32 = m.mana_value();
+        if (units.len() as u32) < need {
+            return if unknown { Afford::Unknown } else { Afford::Unpayable };
+        }
+        // Hall's condition over subsets of the five colors.
+        for subset in 1u8..32 {
+            let demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| m.colored[c]).sum();
+            let supply = units.iter().filter(|&&u| u & subset != 0).count() as u32;
+            if demand > supply {
+                return if unknown { Afford::Unknown } else { Afford::Unpayable };
+            }
+        }
+        if unknown { Afford::Unknown } else { Afford::Payable }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Casting and activating (601.2a–i, 602.2)
+
+    pub(crate) fn begin_cast(&self, player: PlayerId, card: ObjectId) -> Frame {
+        let key = ProgKey { card: self.state.object(card).expect("card").card, ability: self.spell_program(card).map_or(u16::MAX, |(i, _)| i) };
+        Frame::Cast(Box::new(CastFrame { player, from: card, ability: None, key, object: None, stage: 0, slot: 0 }))
+    }
+
+    pub(crate) fn begin_activate(&self, player: PlayerId, source: ObjectId, ability: u16) -> Frame {
+        let key = ProgKey { card: self.state.object(source).expect("source").card, ability };
+        Frame::Cast(Box::new(CastFrame { player, from: source, ability: Some(ability), key, object: None, stage: 0, slot: 0 }))
+    }
+
+    fn header(&self, key: ProgKey) -> Option<&Program> {
+        (key.ability != u16::MAX).then(|| program_of(self, key))
+    }
+
+    pub(crate) fn step_cast(&mut self, mut c: Box<CastFrame>) -> Next {
+        match c.stage {
+            // 601.2a / 602.2a: announce; the journal scope covers everything until 601.2i.
+            0 => {
+                self.state.open_scope();
+                c.stage = 1;
+                let e = match c.ability {
+                    None => Event::Move {
+                        object: c.from,
+                        card: None,
+                        from: Zone::Hand,
+                        to: Zone::Stack,
+                        position: Position::Top,
+                        tapped: false,
+                        controller: Some(c.player),
+                        new: None,
+                    },
+                    Some(i) => Event::AbilityOnStack { source: c.from, card: c.key.card, ability: i, controller: c.player, object: None },
+                };
+                Next::Call(Frame::Cast(c), Frame::Propose { cause: Cause::Cast, events: vec![e] })
+            }
+            1 => {
+                c.object = self.state.log().iter().rev().find_map(|e| match e.env.event {
+                    Event::Move { new: Some(n), .. } => Some(n),
+                    Event::AbilityOnStack { object: Some(n), .. } => Some(n),
+                    _ => None,
+                });
+                c.stage = 2;
+                Next::Keep(Frame::Cast(c))
+            }
+            // 601.2c: targets, one slot at a time.
+            2 => {
+                let object = c.object.expect("on the stack");
+                let targets = self.header(c.key).map(|p| p.header.targets.clone()).unwrap_or_default();
+                if let Some(t) = targets.get(c.slot as usize) {
+                    let ctx = Ctx { this: object, you: c.player };
+                    let among = target_candidates(self, ctx, &[], &t.from);
+                    if among.is_empty() {
+                        return self.abandon_cast();
+                    }
+                    let (player, slot) = (c.player, c.slot);
+                    return Next::Ask(Frame::Cast(c), player, DecisionKind::ChooseTarget { slot, among });
+                }
+                c.stage = 3;
+                Next::Keep(Frame::Cast(c))
+            }
+            // 601.2f–h: total cost, then pay it.
+            3 => {
+                let object = c.object.expect("on the stack");
+                let cost = match c.ability {
+                    None => {
+                        let mut cost = self.header(c.key).and_then(|p| p.header.additional_cost.clone()).unwrap_or_default();
+                        cost.mana = self.db.def(c.key.card).mana_cost;
+                        cost
+                    }
+                    Some(i) => match &self.db.def(c.key.card).abilities[i as usize] {
+                        Ability::Activated { cost, .. } => cost.clone(),
+                        _ => Cost::default(),
+                    },
+                };
+                let this = if c.ability.is_some() { c.from } else { object };
+                let pay = PayFrame::new(c.player, Some(object), Ctx { this, you: c.player }, &cost, true, false);
+                c.stage = 4;
+                self.last_pay = None;
+                Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))
+            }
+            // 601.2i / 602.2e: it becomes cast or activated.
+            _ => {
+                if self.last_pay.take() != Some(true) {
+                    return self.abandon_cast();
+                }
+                self.state.commit_scope();
+                let object = c.object.expect("on the stack");
+                let e = if c.ability.is_some() { Event::Activated { ability: object } } else { Event::Cast { spell: object } };
+                Next::Then(Frame::Propose { cause: Cause::Cast, events: vec![e] })
+            }
+        }
+    }
+
+    /// 734: reverse the whole announcement.
+    fn abandon_cast(&mut self) -> Next {
+        self.state.rollback_scope();
+        Next::Pop
+    }
+
+    pub(crate) fn handle_cast(&mut self, mut c: Box<CastFrame>, r: Response) -> Next {
+        match r {
+            Response::Target(t) => {
+                let object = c.object.expect("on the stack");
+                let slot = c.slot;
+                c.slot += 1;
+                let e = Event::BecameTarget { object, slot, target: t };
+                // Header binding of the target slot.
+                let bind = self.header(c.key).map(|p| p.header.targets[slot as usize].bind.0).unwrap_or(slot);
+                let v = match t {
+                    TargetChoice::Object(o) => Value::Object(o),
+                    TargetChoice::Player(p) => Value::Player(p),
+                };
+                let b = Event::Bound { object, slot: bind, value: v };
+                Next::Call(Frame::Cast(c), Frame::Propose { cause: Cause::Cast, events: vec![e, b] })
+            }
+            Response::Cancel => self.abandon_cast(),
+            other => unreachable!("cast response {other:?}"),
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Mana abilities (605.3b): resolve immediately, no stack.
+
+    pub(crate) fn step_mana_ability(&mut self, player: PlayerId, source: ObjectId, ability: ManaAbility, stage: u8) -> Next {
+        match (ability, stage) {
+            // 305.6: "{T}: Add [mana]": the cost and the mana in one action.
+            (ManaAbility::Intrinsic(c), _) => Next::Then(Frame::Propose {
+                cause: Cause::Effect,
+                events: vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
+            }),
+            (ManaAbility::Printed(_), 0) => Next::Call(
+                Frame::ManaAbility { player, source, ability, stage: 1 },
+                Frame::Propose { cause: Cause::Cost, events: vec![Event::Tap { object: source }] },
+            ),
+            (ManaAbility::Printed(i), _) => {
+                let card = self.state.object(source).map(|o| o.card);
+                match card {
+                    Some(card) => Next::Then(Frame::Program(Box::new(ProgFrame::new(
+                        ProgKey { card, ability: i },
+                        Ctx { this: source, you: player },
+                        vec![Value::None; program_of(self, ProgKey { card, ability: i }).binds.len()],
+                    )))),
+                    None => Next::Pop,
+                }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Paying (601.2g–h, 118)
+
+    fn finish_pay(&mut self, f: &PayFrame, paid: bool) -> Next {
+        if f.own_scope {
+            if paid {
+                self.state.commit_scope();
+            } else {
+                self.state.rollback_scope();
+            }
+        }
+        self.last_pay = Some(paid);
+        Next::Pop
+    }
+
+    fn spendable(f: &PayFrame, pool: [u32; 6]) -> Vec<u8> {
+        (0..6u8)
+            .filter(|&c| pool[c as usize] > 0 && ((c < 5 && f.colored[c as usize] > 0) || f.generic > 0))
+            .collect()
+    }
+
+    fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
+        let cost = Cost { mana: None, parts: vec![part.clone()] };
+        self.afford(f.player, f.ctx, &cost, Some(f.ctx.this)) != Afford::Unpayable
+    }
+
+    pub(crate) fn step_pay(&mut self, f: Box<PayFrame>) -> Next {
+        let player = f.player;
+        if f.abilities_phase {
+            if self.mana_abilities(player).is_empty() {
+                let mut f = f;
+                f.abilities_phase = false;
+                return Next::Keep(Frame::Pay(f));
+            }
+            return Next::Ask(Frame::Pay(f), player, DecisionKind::ManaAbilities);
+        }
+        if let Some((i, chosen)) = &f.choosing {
+            let (i, chosen) = (*i, chosen.clone());
+            let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
+                CostPart::Sacrifice { from, count, .. } | CostPart::Discard { from, count, .. } | CostPart::ExileFrom { from, count, .. } => {
+                    (self.eval(f.ctx, &[], from).objects(), *count)
+                }
+                _ => unreachable!("choosing for a non-choice part"),
+            };
+            let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
+            let remaining = count - chosen.len() as u32;
+            return Next::Ask(Frame::Pay(f), player, DecisionKind::ChooseObject { reason: Reason::Cost, from: left, remaining, can_stop: false });
+        }
+        if f.generic == 0 && f.colored == [0; 5] && f.parts.is_empty() {
+            return self.finish_pay(&f, true);
+        }
+        let can_spend = !Self::spendable(&f, self.state.player(player).pool).is_empty();
+        let can_part = f.parts.iter().any(|(_, p)| self.part_payable(&f, p));
+        if !can_spend && !can_part && !f.cancellable {
+            return self.finish_pay(&f, false);
+        }
+        if !can_spend && !can_part {
+            // Only Cancel remains: the payment can't be completed (118.3).
+            let (generic, colored, parts) = (f.generic, f.colored, f.parts.len() as u32);
+            return Next::Ask(Frame::Pay(f), player, DecisionKind::Pay { generic, colored, parts });
+        }
+        let (generic, colored, parts) = (f.generic, f.colored, f.parts.len() as u32);
+        Next::Ask(Frame::Pay(f), player, DecisionKind::Pay { generic, colored, parts })
+    }
+
+    pub(crate) fn handle_pay(&mut self, mut f: Box<PayFrame>, r: Response) -> Next {
+        match r {
+            Response::ActivateMana { source, ability } => {
+                let player = f.player;
+                Next::Call(Frame::Pay(f), Frame::ManaAbility { player, source, ability, stage: 0 })
+            }
+            Response::Done => {
+                f.abilities_phase = false;
+                Next::Keep(Frame::Pay(f))
+            }
+            Response::Cancel => self.finish_pay(&f, false),
+            Response::Spend(c) => {
+                if c < 5 && f.colored[c as usize] > 0 {
+                    f.colored[c as usize] -= 1;
+                } else {
+                    f.generic -= 1;
+                }
+                let player = f.player;
+                Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events: vec![Event::SpendMana { player, color: c }] })
+            }
+            Response::PayPart(i) => {
+                let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
+                match part {
+                    CostPart::Tap => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let object = f.ctx.this;
+                        Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events: vec![Event::Tap { object }] })
+                    }
+                    CostPart::PayLife(n) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let player = f.player;
+                        // 119.4: paying life is losing it.
+                        Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events: vec![Event::LifeLoss { player, amount: n }] })
+                    }
+                    _ => {
+                        f.choosing = Some((i, Vec::new()));
+                        Next::Keep(Frame::Pay(f))
+                    }
+                }
+            }
+            Response::Object(o) => {
+                let (i, mut chosen) = f.choosing.take().expect("choosing");
+                chosen.push(o);
+                let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
+                let (bind, count, to, cause) = match part {
+                    CostPart::Sacrifice { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Sacrifice),
+                    CostPart::Discard { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Discard),
+                    CostPart::ExileFrom { bind, count, .. } => (bind, count, Zone::Exile, Cause::Exile),
+                    _ => unreachable!(),
+                };
+                if (chosen.len() as u32) < count {
+                    f.choosing = Some((i, chosen));
+                    return Next::Keep(Frame::Pay(f));
+                }
+                f.parts.retain(|(j, _)| *j != i);
+                let mut events: Vec<Event> = Vec::new();
+                // The binding is Live: the objects as they were (608.2h reads their LKI).
+                if let Some(object) = f.object {
+                    let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
+                    events.push(Event::Bound { object, slot: bind.0, value });
+                }
+                events.extend(chosen.iter().map(|&o| Event::Move {
+                    object: o,
+                    card: None,
+                    from: to,
+                    to,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: None,
+                    new: None,
+                }));
+                let _ = cause;
+                Next::Call(Frame::Pay(f), Frame::Propose { cause: Cause::Cost, events })
+            }
+            other => unreachable!("pay response {other:?}"),
+        }
+    }
+
+    pub(crate) fn legal_pay(&self, f: &PayFrame, out: &mut Vec<Response>) {
+        if f.abilities_phase {
+            out.extend(self.mana_abilities(f.player).into_iter().map(|(source, ability)| Response::ActivateMana { source, ability }));
+            out.push(Response::Done);
+        } else if let Some((i, chosen)) = &f.choosing {
+            let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
+                CostPart::Sacrifice { from, .. } | CostPart::Discard { from, .. } | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &[], from).objects(),
+                _ => Vec::new(),
+            };
+            out.extend(from.into_iter().filter(|o| !chosen.contains(o)).map(Response::Object));
+        } else {
+            out.extend(Self::spendable(f, self.state.player(f.player).pool).into_iter().map(Response::Spend));
+            out.extend(f.parts.iter().filter(|(_, p)| self.part_payable(f, p)).map(|(i, _)| Response::PayPart(*i)));
+        }
+        if f.cancellable {
+            out.push(Response::Cancel);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Resolving (608)
+
+    pub(crate) fn step_resolve(&mut self, object: ObjectId, stage: u8) -> Next {
+        let Some(obj) = self.state.object(object) else { return Next::Pop };
+        if obj.zone != Zone::Stack {
+            return Next::Pop;
+        }
+        let card = obj.card;
+        let controller = obj.controller;
+        let data = self.state.stack_data(object).cloned().unwrap_or_default();
+        let is_ability = data.ability.is_some();
+        let key = match data.ability {
+            Some((_, i)) => Some(ProgKey { card, ability: i }),
+            None => self.spell_program(object).map(|(i, _)| ProgKey { card, ability: i }),
+        };
+        if stage == 1 {
+            // 608.2n: an instant or sorcery goes to its owner's graveyard; an ability ceases to exist.
+            let e = if is_ability {
+                Event::AbilityRemoved { object }
+            } else {
+                Event::Move { object, card: None, from: Zone::Stack, to: Zone::Graveyard, position: Position::Top, tapped: false, controller: None, new: None }
+            };
+            return Next::Then(Frame::Propose { cause: Cause::Resolve, events: vec![e] });
+        }
+        let Some(key) = key else {
+            // 608.3: a permanent spell enters the battlefield under its controller's control.
+            return Next::Then(Frame::Propose {
+                cause: Cause::Resolve,
+                events: vec![Event::Move { object, card: None, from: Zone::Stack, to: Zone::Battlefield, position: Position::Top, tapped: false, controller: Some(controller), new: None }],
+            });
+        };
+        let prog = program_of(self, key).clone();
+        let this = data.ability.map_or(object, |(src, _)| src);
+        let ctx = Ctx { this, you: controller };
+        let mut env = data.env.clone();
+        env.resize(prog.binds.len(), Value::None);
+        // 608.2b: targets still legal?
+        let mut any_legal = prog.header.targets.is_empty();
+        for (slot, t) in prog.header.targets.iter().enumerate() {
+            let chosen = data.targets.get(slot).copied().flatten();
+            let legal = chosen.is_some_and(|c| target_candidates(self, Ctx { this: object, you: controller }, &env, &t.from).contains(&c));
+            if legal {
+                any_legal = true;
+            } else {
+                env[t.bind.0 as usize] = Value::None;
+            }
+        }
+        if !any_legal {
+            let e = if is_ability {
+                Event::AbilityRemoved { object }
+            } else {
+                Event::Move { object, card: None, from: Zone::Stack, to: Zone::Graveyard, position: Position::Top, tapped: false, controller: None, new: None }
+            };
+            return Next::Then(Frame::Propose { cause: Cause::Fizzle, events: vec![e] });
+        }
+        Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(ProgFrame::new(key, ctx, env))))
+    }
+}
+
+/// 605.1a: no targets, could add mana.
+pub(crate) fn is_mana_ability(p: &Program) -> bool {
+    fn adds(stmts: &[Stmt]) -> bool {
+        stmts.iter().any(|s| match s {
+            Stmt::Verb(Verb::AddMana { .. }) => true,
+            Stmt::As { stmt, .. } => adds(core::slice::from_ref(stmt)),
+            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => adds(body),
+            Stmt::If { then, otherwise, .. } => adds(then) || adds(otherwise),
+            _ => false,
+        })
+    }
+    p.header.targets.is_empty() && adds(&p.body)
+}

@@ -2,21 +2,21 @@
 //! to this module; everything else reads through accessors.
 //!
 //! The undo journal (v0.5 §5.2) keeps, per open scope, a copy of the rules state; rolling back
-//! restores it exactly. This is the coarse form v0.5 Q3 asks for first; it gets an
-//! O(changes) refinement only if a benchmark shows the need. K1 opens no scopes outside tests
-//! (casting is K2). Known K2 item: 734 doesn't un-reveal, so knowledge revealed inside a scope
-//! must survive rollback (v0.5 §6); it is kept per object here, which is enough while nothing
-//! is revealed inside a scope.
+//! restores it exactly. This is the coarse form v0.5 Q3 asks for first. 734 doesn't un-reveal
+//! (v0.5 §6, Q12): cards that entered a public zone inside a scope stay known to everyone after a
+//! rollback, tracked by physical card (`instance`).
 
 use alloc::vec::Vec;
 
 use tcg_base::{Arena, Canon, Pcg64, Sink};
 
+use crate::chars::chars;
 use crate::db::{CardDb, CardId};
 use crate::event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
 use crate::ids::{BatchId, EventId, ObjectId, PlayerId, PlayerSet};
-use crate::protocol::Outcome;
+use crate::protocol::{Outcome, TargetChoice};
 use crate::setup::{Limit, Limits};
+use crate::value::Value;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Zone {
@@ -74,9 +74,14 @@ impl Step {
     }
 }
 
+/// Physical-card identity of abilities on the stack (they aren't cards).
+pub(crate) const NO_INSTANCE: u32 = u32::MAX;
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct Object {
     pub card: CardId,
+    /// The physical card; constant across zone changes (`NO_INSTANCE` for abilities).
+    pub instance: u32,
     pub owner: PlayerId,
     pub controller: PlayerId,
     pub zone: Zone,
@@ -88,6 +93,27 @@ pub(crate) struct Object {
     pub control_turn: u32,
     /// Players who know which card this is (P8).
     pub known_to: PlayerSet,
+}
+
+/// What a spell or ability on the stack carries besides its card (v0.5 §5.7.2, S14).
+#[derive(Clone, PartialEq, Eq, Debug, Default)]
+pub(crate) struct StackData {
+    /// For an activated ability: (source object, ability index). `None` for a spell.
+    pub ability: Option<(ObjectId, u16)>,
+    pub targets: Vec<Option<TargetChoice>>,
+    /// Header bindings (targets, cost results), by binding slot.
+    pub env: Vec<Value>,
+}
+
+/// Last known information (608.2h) of an object that left the battlefield or the stack.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct Lki {
+    pub card: CardId,
+    pub owner: PlayerId,
+    pub controller: PlayerId,
+    pub power: Option<i32>,
+    pub toughness: Option<i32>,
+    pub mana_value: u32,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -103,6 +129,8 @@ pub(crate) struct Player {
     pub drew_from_empty: bool,
     pub lands_played: u32,
     pub mulligans: u32,
+    /// 106.4: mana by color, W U B R G C.
+    pub pool: [u32; 6],
 }
 
 #[derive(Clone, PartialEq, Eq, Debug, Default)]
@@ -122,7 +150,11 @@ pub(crate) struct Core {
     /// In the order permanents entered.
     battlefield: Vec<ObjectId>,
     exile: Vec<ObjectId>,
+    /// Bottom first.
     stack: Vec<ObjectId>,
+    stack_data: Vec<(ObjectId, StackData)>,
+    /// Kept for the current turn (bindings never outlive a turn in K2).
+    lki: Vec<(ObjectId, Lki)>,
     turn_number: u32,
     active: PlayerId,
     step: Option<Step>,
@@ -133,6 +165,7 @@ pub(crate) struct Core {
     next_timestamp: u64,
     next_event: u64,
     next_batch: u64,
+    next_instance: u32,
     outcome: Option<Outcome>,
 }
 
@@ -141,6 +174,8 @@ pub(crate) struct State {
     core: Core,
     log: Vec<LogEntry>,
     scopes: Vec<Core>,
+    /// Physical cards that entered a public zone inside the open scopes (734 doesn't un-reveal).
+    revealed: Vec<u32>,
     limits: Limits,
 }
 
@@ -155,6 +190,7 @@ impl State {
             drew_from_empty: false,
             lands_played: 0,
             mulligans: 0,
+            pool: [0; 6],
         };
         State {
             core: Core {
@@ -163,6 +199,8 @@ impl State {
                 battlefield: Vec::new(),
                 exile: Vec::new(),
                 stack: Vec::new(),
+                stack_data: Vec::new(),
+                lki: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
                 step: None,
@@ -173,10 +211,12 @@ impl State {
                 next_timestamp: 1,
                 next_event: 0,
                 next_batch: 0,
+                next_instance: 0,
                 outcome: None,
             },
             log: Vec::new(),
             scopes: Vec::new(),
+            revealed: Vec::new(),
             limits,
         }
     }
@@ -196,8 +236,17 @@ impl State {
     pub fn battlefield(&self) -> &[ObjectId] {
         &self.core.battlefield
     }
+    pub fn exile(&self) -> &[ObjectId] {
+        &self.core.exile
+    }
     pub fn stack(&self) -> &[ObjectId] {
         &self.core.stack
+    }
+    pub fn stack_data(&self, id: ObjectId) -> Option<&StackData> {
+        self.core.stack_data.iter().find(|(o, _)| *o == id).map(|(_, d)| d)
+    }
+    pub fn lki(&self, id: ObjectId) -> Option<&Lki> {
+        self.core.lki.iter().rev().find(|(o, _)| *o == id).map(|(_, l)| l)
     }
     pub fn turn_number(&self) -> u32 {
         self.core.turn_number
@@ -211,15 +260,15 @@ impl State {
     pub fn starting_player(&self) -> Option<PlayerId> {
         self.core.starting
     }
-    pub fn combat(&self) -> Option<&Combat> {
-        self.core.combat.as_ref()
-    }
     /// 103.1: the player determined to choose who plays first.
     pub fn chooser(&self) -> Option<PlayerId> {
         self.log.iter().rev().find_map(|e| match e.env.event {
             Event::ChooserDetermined { player } => Some(player),
             _ => None,
         })
+    }
+    pub fn combat(&self) -> Option<&Combat> {
+        self.core.combat.as_ref()
     }
     pub fn outcome(&self) -> Option<Outcome> {
         self.core.outcome
@@ -232,6 +281,10 @@ impl State {
     }
     pub fn object_count(&self) -> u32 {
         self.core.objects.len()
+    }
+    /// Objects that are physical cards (abilities on the stack excluded).
+    pub fn card_count(&self) -> u32 {
+        self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE).count() as u32
     }
 
     /// Players still in the game, in turn order starting with `from`.
@@ -259,9 +312,16 @@ impl State {
 
     pub fn setup_card(&mut self, card: CardId, owner: PlayerId, zone: Zone) -> Option<ObjectId> {
         let ts = self.timestamp();
-        let known_to = if zone.is_public() { PlayerSet::all(self.players()) } else { PlayerSet::EMPTY };
+        let instance = self.core.next_instance;
+        self.core.next_instance += 1;
+        let known_to = match zone {
+            z if z.is_public() => PlayerSet::all(self.players()),
+            Zone::Hand => PlayerSet::only(owner),
+            _ => PlayerSet::EMPTY,
+        };
         let id = ObjectId(self.core.objects.insert(Object {
             card,
+            instance,
             owner,
             controller: owner,
             zone,
@@ -274,7 +334,9 @@ impl State {
         match zone {
             Zone::Library => self.core.players[owner.0 as usize].library.push(id),
             Zone::Battlefield => self.core.battlefield.push(id),
-            _ => unreachable!("setup places cards only in libraries and on the battlefield"),
+            Zone::Hand => self.core.players[owner.0 as usize].hand.push(id),
+            Zone::Graveyard => self.core.players[owner.0 as usize].graveyard.push(id),
+            _ => unreachable!("setup places cards in libraries, hands, graveyards and on the battlefield"),
         }
         Some(id)
     }
@@ -288,23 +350,35 @@ impl State {
     // -----------------------------------------------------------------------------------------
     // Journal (v0.5 §5.2)
 
-    #[cfg_attr(not(test), allow(dead_code))]
     pub fn open_scope(&mut self) {
         self.scopes.push(self.core.clone());
     }
 
-    #[cfg_attr(not(test), allow(dead_code))]
     pub fn commit_scope(&mut self) {
         self.scopes.pop();
+        if self.scopes.is_empty() {
+            self.revealed.clear();
+        }
     }
 
-    /// 734: restore the rules state as it was when the scope opened. The log is append-only
-    /// (v0.5 §6, Q12): the caller appends a rollback record.
-    #[cfg_attr(not(test), allow(dead_code))]
+    /// 734: restore the rules state as it was when the scope opened, keeping what players saw.
+    /// The log is append-only (v0.5 §6, Q12): a `RolledBack` record is appended.
     pub fn rollback_scope(&mut self) {
-        if let Some(saved) = self.scopes.pop() {
-            self.core = saved;
+        let Some(saved) = self.scopes.pop() else { return };
+        self.core = saved;
+        let all = PlayerSet::all(self.players());
+        let revealed = core::mem::take(&mut self.revealed);
+        for (id, _) in self.core.objects.iter().filter(|(_, o)| revealed.contains(&o.instance)).map(|(i, o)| (i, o.instance)).collect::<Vec<_>>() {
+            if let Some(o) = self.core.objects.get_mut(id) {
+                o.known_to = all;
+            }
         }
+        if !self.scopes.is_empty() {
+            self.revealed = revealed;
+        }
+        // The record takes no ids from the rules state: rollback restores it exactly.
+        let env = EventEnv { id: EventId(0), batch: BatchId(0), lineage: EventId(0), cause: Cause::Procedure, event: Event::RolledBack };
+        self.log.push(LogEntry { env, visibility: Visibility::Public });
     }
 
     // -----------------------------------------------------------------------------------------
@@ -318,15 +392,14 @@ impl State {
 
     /// Apply one event (P6). Fills in what only applying reveals (the drawn card, the new object
     /// of a move), appends it to the log, and returns `Err(limit)` if a limit was reached.
-    pub fn apply(&mut self, _db: &CardDb, mut env: EventEnv) -> Result<(), Limit> {
+    pub fn apply(&mut self, db: &CardDb, mut env: EventEnv) -> Result<(), Limit> {
         let mut visibility = Visibility::Public;
         // Owner of a card that moved between hidden zones: only they see which card it was.
         let mut hidden_move: Option<PlayerId> = None;
+        let max = self.limits.max_magnitude;
         match &mut env.event {
             // 103.1: the engine's agreed method is random.
-            Event::ChooserDetermined { player } => {
-                *player = PlayerId(self.core.rng.below(u64::from(self.players())) as u8)
-            }
+            Event::ChooserDetermined { player } => *player = PlayerId(self.core.rng.below(u64::from(self.players())) as u8),
             Event::StartingPlayer { player } => {
                 self.core.starting = Some(*player);
                 self.core.active = *player;
@@ -345,7 +418,7 @@ impl State {
                 match pl.library.last().copied() {
                     None => pl.drew_from_empty = true,
                     Some(top) => {
-                        let new = self.relocate(top, Zone::Hand, Position::Top, false)?;
+                        let new = self.relocate(db, top, Zone::Hand, Position::Top, false, None)?;
                         *card = Some(new);
                         visibility = Visibility::Private {
                             to: PlayerSet::only(*player),
@@ -354,18 +427,18 @@ impl State {
                     }
                 }
             }
-            Event::Move { object, card, from, to, position, tapped, new } => {
+            Event::Move { object, card, from, to, position, tapped, controller, new } => {
                 let o = self.core.objects.get(object.0).expect("proposed move of a live object");
                 *card = Some(o.card);
                 *from = o.zone;
-                let moved = self.relocate(*object, *to, *position, *tapped)?;
+                let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
                 *new = Some(moved);
+                let owner = self.core.objects.get(moved.0).map(|o| o.owner).unwrap_or(PlayerId(0));
                 if let Cause::PlayLand = env.cause {
-                    let owner = self.core.objects.get(moved.0).map(|o| o.owner).unwrap_or(PlayerId(0));
                     self.core.players[owner.0 as usize].lands_played += 1;
                 }
                 if !from.is_public() && !to.is_public() {
-                    hidden_move = self.core.objects.get(moved.0).map(|o| o.owner);
+                    hidden_move = Some(owner);
                 }
             }
             Event::Mulligan { player, count } => self.core.players[player.0 as usize].mulligans = *count,
@@ -373,9 +446,9 @@ impl State {
             Event::Untap { object } => self.object_mut(*object).tapped = false,
             Event::Damage { to, amount, .. } => {
                 // 120.3e; damage to a player causes its result event, proposed in the same batch.
-                if let DamageTarget::Object(o) = to {
-                    let max = self.limits.max_magnitude;
-                    let obj = self.object_mut(*o);
+                if let DamageTarget::Object(o) = to
+                    && let Some(obj) = self.core.objects.get_mut(o.0)
+                {
                     obj.damage = obj.damage.saturating_add(*amount);
                     if i64::from(obj.damage) > max {
                         return Err(Limit::Magnitude);
@@ -385,7 +458,14 @@ impl State {
             Event::LifeLoss { player, amount } => {
                 let p = &mut self.core.players[player.0 as usize];
                 p.life -= i64::from(*amount);
-                if p.life.abs() > self.limits.max_magnitude {
+                if p.life.abs() > max {
+                    return Err(Limit::Magnitude);
+                }
+            }
+            Event::LifeGain { player, amount } => {
+                let p = &mut self.core.players[player.0 as usize];
+                p.life += i64::from(*amount);
+                if p.life.abs() > max {
                     return Err(Limit::Magnitude);
                 }
             }
@@ -394,6 +474,7 @@ impl State {
                 self.core.turn_number = *number;
                 self.core.active = *player;
                 self.core.batches_this_turn = 0;
+                self.core.lki.clear();
                 for p in &mut self.core.players {
                     p.lands_played = 0;
                 }
@@ -410,6 +491,67 @@ impl State {
                 }
             }
             Event::CombatEnded => self.core.combat = None,
+            Event::AddMana { player, color, amount } => {
+                let pool = &mut self.core.players[player.0 as usize].pool;
+                pool[*color as usize] = pool[*color as usize].saturating_add(*amount);
+                if i64::from(pool[*color as usize]) > max {
+                    return Err(Limit::Magnitude);
+                }
+            }
+            Event::SpendMana { player, color } => {
+                let pool = &mut self.core.players[player.0 as usize].pool;
+                pool[*color as usize] = pool[*color as usize].checked_sub(1).expect("spending mana in the pool");
+            }
+            Event::PoolEmptied { player } => self.core.players[player.0 as usize].pool = [0; 6],
+            Event::AbilityOnStack { source, card, ability, controller, object } => {
+                if self.core.objects.len() >= self.limits.max_objects {
+                    return Err(Limit::Objects);
+                }
+                let ts = self.timestamp();
+                let all = PlayerSet::all(self.players());
+                let id = ObjectId(
+                    self.core
+                        .objects
+                        .insert(Object {
+                            card: *card,
+                            instance: NO_INSTANCE,
+                            owner: *controller,
+                            controller: *controller,
+                            zone: Zone::Stack,
+                            tapped: false,
+                            damage: 0,
+                            timestamp: ts,
+                            control_turn: self.core.turn_number,
+                            known_to: all,
+                        })
+                        .ok_or(Limit::Objects)?,
+                );
+                self.core.stack.push(id);
+                self.core.stack_data.push((id, StackData { ability: Some((*source, *ability)), ..StackData::default() }));
+                *object = Some(id);
+            }
+            Event::AbilityRemoved { object } => {
+                self.core.stack.retain(|x| x != object);
+                self.core.stack_data.retain(|(x, _)| x != object);
+                self.core.objects.remove(object.0);
+            }
+            Event::BecameTarget { object, slot, target } => {
+                let d = self.stack_data_mut(*object);
+                let i = *slot as usize;
+                if d.targets.len() <= i {
+                    d.targets.resize(i + 1, None);
+                }
+                d.targets[i] = Some(*target);
+            }
+            Event::Bound { object, slot, value } => {
+                let d = self.stack_data_mut(*object);
+                let i = *slot as usize;
+                if d.env.len() <= i {
+                    d.env.resize(i + 1, Value::None);
+                }
+                d.env[i] = value.clone();
+            }
+            Event::Cast { .. } | Event::Activated { .. } | Event::RolledBack => {}
             Event::LoseGame { player, reason } => {
                 let p = &mut self.core.players[player.0 as usize];
                 p.lost = Some(*reason);
@@ -443,9 +585,37 @@ impl State {
         self.core.objects.get_mut(id.0).expect("event on a live object")
     }
 
+    fn stack_data_mut(&mut self, id: ObjectId) -> &mut StackData {
+        let at = match self.core.stack_data.iter().position(|(o, _)| *o == id) {
+            Some(at) => at,
+            None => {
+                self.core.stack_data.push((id, StackData::default()));
+                self.core.stack_data.len() - 1
+            }
+        };
+        &mut self.core.stack_data[at].1
+    }
+
     /// 400.7: the object leaves its zone and a new object enters `to`.
-    fn relocate(&mut self, id: ObjectId, to: Zone, position: Position, tapped: bool) -> Result<ObjectId, Limit> {
+    fn relocate(
+        &mut self,
+        db: &CardDb,
+        id: ObjectId,
+        to: Zone,
+        position: Position,
+        tapped: bool,
+        controller: Option<PlayerId>,
+    ) -> Result<ObjectId, Limit> {
+        // 608.2h: keep last known information of objects leaving public zones that rules read.
+        if let Some(o) = self.core.objects.get(id.0)
+            && matches!(o.zone, Zone::Battlefield | Zone::Stack)
+            && let Some(c) = chars(self, db, id)
+        {
+            let lki = Lki { card: o.card, owner: o.owner, controller: c.controller, power: c.power, toughness: c.toughness, mana_value: c.mana_value };
+            self.core.lki.push((id, lki));
+        }
         let old = self.core.objects.remove(id.0).expect("relocate a live object");
+        self.core.stack_data.retain(|(x, _)| *x != id);
         let list = match old.zone {
             Zone::Library => &mut self.core.players[old.owner.0 as usize].library,
             Zone::Hand => &mut self.core.players[old.owner.0 as usize].hand,
@@ -453,7 +623,7 @@ impl State {
             Zone::Battlefield => &mut self.core.battlefield,
             Zone::Exile => &mut self.core.exile,
             Zone::Stack => &mut self.core.stack,
-            Zone::Command => unreachable!("no command zone objects in K1"),
+            Zone::Command => unreachable!("no command zone objects yet"),
         };
         list.retain(|&x| x != id);
         let ts = self.timestamp();
@@ -463,12 +633,15 @@ impl State {
             Zone::Hand => PlayerSet::only(old.owner),
             _ => PlayerSet::EMPTY,
         };
-        // 110.2a: a permanent enters under the control of the player who put it there; in K1
-        // that is always its owner (playing a land, setup).
+        if to.is_public() && !self.scopes.is_empty() {
+            self.revealed.push(old.instance);
+        }
+        // 110.2a: the player who puts it onto the battlefield (or casts it) controls it.
         let new = Object {
             card: old.card,
+            instance: old.instance,
             owner: old.owner,
-            controller: old.owner,
+            controller: controller.unwrap_or(old.owner),
             zone: to,
             tapped: tapped && to == Zone::Battlefield,
             damage: 0,
@@ -488,7 +661,7 @@ impl State {
             Zone::Battlefield => &mut self.core.battlefield,
             Zone::Exile => &mut self.core.exile,
             Zone::Stack => &mut self.core.stack,
-            Zone::Command => unreachable!("no command zone objects in K1"),
+            Zone::Command => unreachable!("no command zone objects yet"),
         };
         match position {
             Position::Top => list.push(new_id),
@@ -507,6 +680,7 @@ impl State {
         for (id, o) in c.objects.iter() {
             id.canon(s);
             o.card.canon(s);
+            s.u32(o.instance);
             o.owner.canon(s);
             o.controller.canon(s);
             s.u8(o.zone as u8);
@@ -531,12 +705,52 @@ impl State {
             s.bool(p.drew_from_empty);
             s.u32(p.lands_played);
             s.u32(p.mulligans);
+            for n in p.pool {
+                s.u32(n);
+            }
         }
         for zone in [&c.battlefield, &c.exile, &c.stack] {
             s.len(zone.len());
             for id in zone {
                 id.canon(s);
             }
+        }
+        s.len(c.stack_data.len());
+        for (id, d) in &c.stack_data {
+            id.canon(s);
+            match d.ability {
+                None => s.u8(0),
+                Some((src, i)) => {
+                    s.u8(1);
+                    src.canon(s);
+                    s.u16(i);
+                }
+            }
+            s.len(d.targets.len());
+            for t in &d.targets {
+                match t {
+                    None => s.u8(0),
+                    Some(TargetChoice::Object(o)) => {
+                        s.u8(1);
+                        o.canon(s);
+                    }
+                    Some(TargetChoice::Player(p)) => {
+                        s.u8(2);
+                        p.canon(s);
+                    }
+                }
+            }
+            d.env.canon(s);
+        }
+        s.len(c.lki.len());
+        for (id, l) in &c.lki {
+            id.canon(s);
+            l.card.canon(s);
+            l.owner.canon(s);
+            l.controller.canon(s);
+            l.power.canon(s);
+            l.toughness.canon(s);
+            s.u32(l.mana_value);
         }
         s.u32(c.turn_number);
         c.active.canon(s);
@@ -556,10 +770,7 @@ impl State {
                     b.canon(s);
                     a.canon(s);
                 }
-                s.len(cb.blocked.len());
-                for a in &cb.blocked {
-                    a.canon(s);
-                }
+                cb.blocked.canon(s);
             }
         }
         s.u32(c.batches_this_turn);
@@ -567,6 +778,7 @@ impl State {
         s.u64(c.next_timestamp);
         s.u64(c.next_event);
         s.u64(c.next_batch);
+        s.u32(c.next_instance);
         s.u8(match c.outcome {
             None => 0,
             Some(Outcome::Win(_)) => 1,

@@ -36,8 +36,19 @@ pub struct PlayerSetup {
     /// The deck, in the order given (it is shuffled at 103.3).
     pub deck: Vec<CardId>,
     /// Scenario setup: permanents this player controls on the battlefield before the game
-    /// starts (K1 has no casting; v0.5 Q17). Empty in a normal game.
+    /// starts. Empty in a normal game.
     pub battlefield: Vec<CardId>,
+    /// Scenario setup: cards in hand before the opening hand is drawn. Empty in a normal game.
+    pub hand: Vec<CardId>,
+    /// Scenario setup: cards in the graveyard. Empty in a normal game.
+    pub graveyard: Vec<CardId>,
+}
+
+impl PlayerSetup {
+    /// A normal game: just a deck.
+    pub fn deck(deck: Vec<CardId>) -> PlayerSetup {
+        PlayerSetup { deck, battlefield: Vec::new(), hand: Vec::new(), graveyard: Vec::new() }
+    }
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -65,6 +76,8 @@ impl Canon for Setup {
         for p in &self.players {
             p.deck.canon(s);
             p.battlefield.canon(s);
+            p.hand.canon(s);
+            p.graveyard.canon(s);
         }
         s.u64(self.seed);
         s.u32(self.limits.max_objects);

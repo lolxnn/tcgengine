@@ -50,8 +50,8 @@ fn setup(seed: u64, p0_board: Vec<CardId>, p1_board: Vec<CardId>) -> Setup {
     let deck = |n| (0..n).map(|i| if i % 3 == 0 { BEAR } else { FOREST }).collect();
     Setup {
         players: vec![
-            PlayerSetup { deck: deck(40), battlefield: p0_board },
-            PlayerSetup { deck: deck(40), battlefield: p1_board },
+            PlayerSetup { deck: deck(40), battlefield: p0_board, hand: vec![], graveyard: vec![] },
+            PlayerSetup { deck: deck(40), battlefield: p1_board, hand: vec![], graveyard: vec![] },
         ],
         seed,
         limits: Limits::default(),
@@ -166,8 +166,8 @@ fn blocked_attacker_and_blocker_trade_lethal_damage() {
 fn drawing_from_an_empty_library_loses() {
     let s = Setup {
         players: vec![
-            PlayerSetup { deck: vec![FOREST; 8], battlefield: vec![] },
-            PlayerSetup { deck: vec![FOREST; 40], battlefield: vec![] },
+            PlayerSetup { deck: vec![FOREST; 8], battlefield: vec![], hand: vec![], graveyard: vec![] },
+            PlayerSetup { deck: vec![FOREST; 40], battlefield: vec![], hand: vec![], graveyard: vec![] },
         ],
         seed: 5,
         limits: Limits::default(),

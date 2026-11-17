@@ -4,6 +4,7 @@
 //! only through a decision. `step` advances the top frame; `handle` feeds a response to the frame
 //! that asked.
 
+use alloc::boxed::Box;
 use alloc::vec;
 use alloc::vec::Vec;
 
@@ -13,7 +14,9 @@ use crate::chars::{chars, creatures};
 use crate::event::{Cause, DamageTarget, Event, LossReason, Position};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
-use crate::protocol::{DecisionKind, DeclareKind, Outcome, Reason, Response};
+use crate::cast::{CastFrame, PayFrame};
+use crate::interp::ProgFrame;
+use crate::protocol::{DecisionKind, DeclareKind, ManaAbility, Outcome, Reason, Response};
 use crate::state::{Step, Zone};
 
 const HAND_SIZE: u32 = 7; // 103.5
@@ -66,6 +69,24 @@ pub(crate) enum Frame {
     Cleanup {
         stage: u8,
     },
+    /// 601, 602: casting a spell or activating an ability.
+    Cast(Box<CastFrame>),
+    /// 601.2g–h, 118: paying a cost.
+    Pay(Box<PayFrame>),
+    /// 605.3b: a mana ability resolving immediately.
+    ManaAbility {
+        player: PlayerId,
+        source: ObjectId,
+        ability: ManaAbility,
+        stage: u8,
+    },
+    /// 608: the top object of the stack resolving.
+    Resolve {
+        object: ObjectId,
+        stage: u8,
+    },
+    /// A program running (v0.5 §5.7.4).
+    Program(Box<ProgFrame>),
 }
 
 #[derive(Clone, Debug)]
@@ -159,6 +180,11 @@ impl Game {
             }
             Frame::Damage(d) => self.step_damage(d),
             Frame::Cleanup { stage } => self.step_cleanup(stage),
+            Frame::Cast(c) => self.step_cast(c),
+            Frame::Pay(f) => self.step_pay(f),
+            Frame::ManaAbility { player, source, ability, stage } => self.step_mana_ability(player, source, ability, stage),
+            Frame::Resolve { object, stage } => self.step_resolve(object, stage),
+            Frame::Program(f) => self.step_program(f),
         }
     }
 
@@ -262,7 +288,7 @@ impl Game {
                 if let Some(&(p, left)) = m.bottom.first() {
                     let from = self.hand(p);
                     if !from.is_empty() {
-                        let kind = DecisionKind::ChooseObject { reason: Reason::MulliganBottom, from, remaining: left };
+                        let kind = DecisionKind::ChooseObject { reason: Reason::MulliganBottom, from, remaining: left, can_stop: false };
                         return Next::Ask(Frame::Mulligan(m), p, kind);
                     }
                     m.bottom.remove(0);
@@ -364,7 +390,7 @@ impl Game {
                 }
             }
             2 => Next::Call(Frame::Step { step, stage: 3 }, Frame::Priority { player: active, passes: 0, sba: true }),
-            _ => {
+            3 => {
                 // 511.3: as the end of combat step ends, creatures are removed from combat.
                 if step == Step::EndOfCombat && self.state.combat().is_some() {
                     return Next::Call(
@@ -372,7 +398,16 @@ impl Game {
                         propose(Cause::Procedure, vec![Event::CombatEnded]),
                     );
                 }
-                Next::Pop
+                Next::Keep(Frame::Step { step, stage: 4 })
+            }
+            _ => {
+                // 106.4: mana pools empty at the end of each step.
+                let empties: Vec<Event> = (0..self.state.players())
+                    .map(PlayerId)
+                    .filter(|&p| self.state.player(p).pool.iter().any(|&n| n > 0))
+                    .map(|player| Event::PoolEmptied { player })
+                    .collect();
+                if empties.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, empties)) }
             }
         }
     }
@@ -532,7 +567,7 @@ impl Game {
                 let hand = self.hand(active);
                 if hand.len() > MAX_HAND {
                     let remaining = (hand.len() - MAX_HAND) as u32;
-                    let kind = DecisionKind::ChooseObject { reason: Reason::DiscardToHandSize, from: hand, remaining };
+                    let kind = DecisionKind::ChooseObject { reason: Reason::DiscardToHandSize, from: hand, remaining, can_stop: false };
                     return Next::Ask(Frame::Cleanup { stage: 0 }, active, kind);
                 }
                 Next::Keep(Frame::Cleanup { stage: 1 })
@@ -591,13 +626,36 @@ impl Game {
             (Frame::Priority { player, passes, .. }, Response::Pass) => {
                 let alive = self.state.turn_order_from(player);
                 if usize::from(passes) + 1 >= alive.len() {
-                    // 117.4: all passed in succession with an empty stack: the step ends.
-                    Next::Pop
+                    // 117.4: all passed in succession: the top of the stack resolves (then the
+                    // active player receives priority, 117.3b), or the step ends.
+                    match self.state.stack().last().copied() {
+                        Some(object) => Next::Call(
+                            Frame::Priority { player: self.state.active(), passes: 0, sba: true },
+                            Frame::Resolve { object, stage: 0 },
+                        ),
+                        None => Next::Pop,
+                    }
                 } else {
                     let next = alive.get(1).copied().unwrap_or(player);
                     Next::Keep(Frame::Priority { player: next, passes: passes + 1, sba: true })
                 }
             }
+            // 117.3c: after casting or activating, the same player receives priority.
+            (Frame::Priority { player, .. }, Response::Cast(card)) => {
+                let cast = self.begin_cast(player, card);
+                Next::Call(Frame::Priority { player, passes: 0, sba: true }, cast)
+            }
+            (Frame::Priority { player, .. }, Response::Activate { source, ability }) => {
+                let act = self.begin_activate(player, source, ability);
+                Next::Call(Frame::Priority { player, passes: 0, sba: true }, act)
+            }
+            (Frame::Priority { player, .. }, Response::ActivateMana { source, ability }) => Next::Call(
+                Frame::Priority { player, passes: 0, sba: true },
+                Frame::ManaAbility { player, source, ability, stage: 0 },
+            ),
+            (Frame::Cast(c), r) => self.handle_cast(c, r),
+            (Frame::Pay(f), r) => self.handle_pay(f, r),
+            (Frame::Program(f), r) => self.handle_program(f, r),
             (Frame::Priority { player, .. }, Response::PlayLand(card)) => {
                 // 116.2a; 117.3c: the player receives priority again.
                 Next::Call(
@@ -639,12 +697,36 @@ impl Game {
         match kind {
             DecisionKind::ChoosePlayer { among, .. } => out.extend(among.iter().map(|&p| Response::Player(p))),
             DecisionKind::YesNo { .. } => out.extend([Response::Bool(false), Response::Bool(true)]),
-            DecisionKind::ChooseObject { from, .. } => out.extend(from.iter().map(|&o| Response::Object(o))),
+            DecisionKind::ChooseObject { from, can_stop, .. } => {
+                out.extend(from.iter().map(|&o| Response::Object(o)));
+                if *can_stop {
+                    out.push(Response::Done);
+                }
+                if let Frame::Pay(f) = frame {
+                    self.legal_pay(f, out);
+                    out.retain(|r| matches!(r, Response::Object(_) | Response::Cancel));
+                    out.dedup();
+                }
+            }
+            DecisionKind::ChooseTarget { among, .. } => {
+                out.extend(among.iter().map(|&t| Response::Target(t)));
+                out.push(Response::Cancel);
+            }
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => {
+                if let Frame::Pay(f) = frame {
+                    self.legal_pay(f, out);
+                }
+            }
             DecisionKind::ChooseNumber { min, max, .. } => out.extend((*min..=*max).map(Response::Number)),
             DecisionKind::Priority => {
                 out.push(Response::Pass);
                 if let Frame::Priority { player, .. } = frame {
                     out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
+                    out.extend(self.castable(*player).into_iter().map(Response::Cast));
+                    out.extend(self.activatable(*player).into_iter().map(|(source, ability)| Response::Activate { source, ability }));
+                    out.extend(
+                        self.mana_abilities(*player).into_iter().map(|(source, ability)| Response::ActivateMana { source, ability }),
+                    );
                 }
             }
             DecisionKind::Declare(DeclareKind::Attackers) => {
@@ -734,5 +816,5 @@ impl Game {
 }
 
 fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
-    Event::Move { object, card: None, from: to, to, position, tapped: false, new: None }
+    Event::Move { object, card: None, from: to, to, position, tapped: false, controller: None, new: None }
 }
