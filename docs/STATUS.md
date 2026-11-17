@@ -1,5 +1,8 @@
 # Implementation status vs SPEC v0.3
 
+> **Superseded (2026-11-17).** Status of the v0.3 engine, which is being rewritten per
+> `docs/architectures/v0.5.md`. Deleted at K1 (§9.1).
+
 | Milestone | State |
 |---|---|
 | M0 Skeleton | Done. Arena + generational IDs, frames, `apply()` choke point, undo journal, read/write sets, PCG64 + shuffle + hash (pinned by vectors), replay, decision protocol, views, `checked` oracles. |

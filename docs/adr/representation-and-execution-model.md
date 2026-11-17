@@ -1,5 +1,7 @@
 # Representation and execution model: convergence proposal
 
+> **Superseded by `docs/architectures/v0.5.md`** (2026-11-17). Kept as history.
+
 Status: proposal for discussion. It precedes code. Inputs: `architecture-review-wave3.md`,
 `prior-art.md` and the additional research below. Once agreed, it becomes SPEC v0.4 §4 and §10.
 

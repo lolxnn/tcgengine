@@ -1,5 +1,7 @@
 # Architecture review after wave 3a (M12, 82/234 cards)
 
+> **Superseded by `docs/architectures/v0.5.md`** (2026-11-17). Kept as history.
+
 Status: discussion draft. The working tree has an unfinished wave 3b that doesn't build; the last
 good commit is `dd3cddc` (wave 3a).
 

@@ -1,5 +1,9 @@
 # Card authoring guide (for LLMs and humans)
 
+> **Superseded (2026-11-17).** This describes the v0.3 card language. Cards are re-converted into
+> IR v2 (`docs/architectures/v0.5.md` §5.7, §7; `docs/architectures/ir-v2.md`). Kept as history; don't
+> write cards from it.
+
 This is the reference for turning a raw card description into a `.card` source. The card
 language is a set of S-expressions designed for exact, unambiguous translation, not for human
 prose. **Keep this file in sync with `crates/tcg-dsl/src/compile.rs`**: every construct the

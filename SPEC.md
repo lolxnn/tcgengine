@@ -1,5 +1,9 @@
 # SPEC — `tcg-engine`: an embeddable, deterministic Magic: The Gathering rules engine
 
+> **§4, §5 and §10 are superseded by `docs/architectures/v0.5.md`** (2026-11-17), which also
+> revises §2 (P10, P13), §7 and §8. Where they disagree, v0.5 wins. Don't implement from the
+> superseded sections.
+
 Status: Draft v0.3 · Language: Rust (stable, edition 2024), `no_std + alloc` engine core · Rules baseline: Comprehensive Rules (CR), pinned version stored in `docs/cr/`
 
 ---
