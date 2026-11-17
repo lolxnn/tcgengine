@@ -1,0 +1,13 @@
+(card "Sword of Body and Mind"
+  (oracle-id "fac42229-4f5f-4d04-85dd-5031d4e435aa")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from green and from blue.
+  (static (affect (enchanted) (modify-pt 2 2) (protection (color green)) (protection (color blue))))
+  ; Whenever equipped creature deals combat damage to a player, you create a 2/2 green Wolf creature token and that player mills ten cards.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))
+    (move (top-of-library p 10) :to graveyard :cause mill))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

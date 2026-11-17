@@ -69,8 +69,9 @@ fn auto_pay_pays_colors() {
             // Auto-pay may stop in a payment only when no mana ability is left to activate.
             if r.contains("\"paying\":true") {
                 assert!(!r.contains("\"cat\":\"mana\""), "auto-pay stopped with mana available (seed {seed}): {r}");
+                // A cost choice (which creature to sacrifice, …) is the player's, not auto-pay's.
                 assert!(
-                    r.contains("\"type\":\"mana\"") || r.contains("\"type\":\"pay\""),
+                    r.contains("\"type\":\"mana\"") || r.contains("\"type\":\"pay\"") || r.contains("for the cost"),
                     "auto-pay stopped at a question (seed {seed}): {r}"
                 );
             }

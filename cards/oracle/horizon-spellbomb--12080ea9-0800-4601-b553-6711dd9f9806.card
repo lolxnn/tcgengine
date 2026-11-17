@@ -1,0 +1,14 @@
+(card "Horizon Spellbomb"
+  (oracle-id "12080ea9-0800-4601-b553-6711dd9f9806")
+  (cost {1})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; When this artifact is put into a graveyard from the battlefield, you may pay {G}. If you do, draw a card.
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (as paid (pay (cost {G}) :by you :optional))
+    (if paid (draw you 1))))

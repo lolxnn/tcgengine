@@ -1,0 +1,13 @@
+(card "Sky-Eel School"
+  (oracle-id "c90ea9d5-82f7-4b92-8cb1-10d0a7378e8c")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes fish)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card, then discard a card.
+  (triggered (enters e (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

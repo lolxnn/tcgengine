@@ -1,0 +1,9 @@
+(card "Golden Urn"
+  (oracle-id "ddb19cac-20b0-4ab8-a31d-c5c155491780")
+  (cost {1})
+  (types artifact)
+  ; At the beginning of your upkeep, you may put a charge counter on this artifact.
+  (triggered (step-begins upkeep :of you) (may :by you (put-counters this charge 1)))
+  ; {T}, Sacrifice this artifact: You gain life equal to the number of charge counters on this artifact.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (gain-life you (counters this charge))))

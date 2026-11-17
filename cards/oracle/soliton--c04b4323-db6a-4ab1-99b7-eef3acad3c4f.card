@@ -1,0 +1,8 @@
+(card "Soliton"
+  (oracle-id "c04b4323-db6a-4ab1-99b7-eef3acad3c4f")
+  (cost {5})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 4)
+  ; {U}: Untap this creature.
+  (activated (cost {U}) (untap this)))

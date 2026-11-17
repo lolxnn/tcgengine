@@ -1,0 +1,12 @@
+(card "Flight Spellbomb"
+  (oracle-id "9f679093-86a0-4211-8491-de1f6d81c483")
+  (cost {1})
+  (types artifact)
+  ; {T}, Sacrifice this artifact: Target creature gains flying until end of turn.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword flying)))))
+  ; When this artifact is put into a graveyard from the battlefield, you may pay {U}. If you do, draw a card.
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (as paid (pay (cost {U}) :by you :optional))
+    (if paid (draw you 1))))

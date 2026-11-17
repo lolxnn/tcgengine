@@ -1,0 +1,10 @@
+(card "Plague Stinger"
+  (oracle-id "047e761e-7bbe-403b-86d7-cb9fb0b20b21")
+  (cost {1}{B})
+  (types creature)
+  (subtypes phyrexian insect horror)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Infect
+  (keyword infect))

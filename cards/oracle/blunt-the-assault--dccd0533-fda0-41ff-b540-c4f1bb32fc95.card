@@ -1,0 +1,8 @@
+(card "Blunt the Assault"
+  (oracle-id "dccd0533-fda0-41ff-b540-c4f1bb32fc95")
+  (cost {3}{G})
+  (types instant)
+  ; You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn.
+  (spell
+    (gain-life you (count (permanents creature)))
+    (effect :end-of-turn (prevent (dealt-damage :combat)))))

@@ -1,0 +1,8 @@
+(card "Painful Quandary"
+  (oracle-id "c37051cc-6683-4dbb-b5ff-5c3a5bdab1df")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; Whenever an opponent casts a spell, that player loses 5 life unless they discard a card.
+  (triggered (casts s any :by (opponents))
+    (let p (controller-of s))
+    (unless-pays p (cost (discard d (cards-in p hand))) (lose-life p 5))))

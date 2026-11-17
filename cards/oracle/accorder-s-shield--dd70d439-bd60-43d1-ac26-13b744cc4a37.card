@@ -1,0 +1,9 @@
+(card "Accorder's Shield"
+  (oracle-id "dd70d439-bd60-43d1-ac26-13b744cc4a37")
+  (cost {0})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +0/+3 and has vigilance.
+  (static (affect (enchanted) (modify-pt 0 3) (add-ability (keyword vigilance))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

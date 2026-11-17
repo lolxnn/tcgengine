@@ -1,0 +1,9 @@
+(card "Snapsail Glider"
+  (oracle-id "43e2e1ed-5c6a-49b4-8ab8-57861c02fc3e")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 2)
+  ; Metalcraft — This creature has flying as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (add-ability (keyword flying)))))

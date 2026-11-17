@@ -1,0 +1,14 @@
+(card "Genesis Wave"
+  (oracle-id "e2487868-f386-438e-a73f-b494f6d35fac")
+  (cost {X}{G}{G}{G})
+  (types sorcery)
+  ; Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.
+  (spell
+    (let cs (top-of-library you x))
+    (reveal cs)
+    (choose ps
+      (objects library
+        (and (is cs) (or artifact battle creature enchantment land planeswalker) (mana-value <= x)))
+      :by you :up-to (count cs))
+    (move ps :to battlefield)
+    (move (objects library (is cs)) :to graveyard)))

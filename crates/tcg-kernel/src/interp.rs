@@ -285,7 +285,12 @@ impl Game {
             Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
             Expr::X => Value::Int(i64::from(self.state.stack_data(ctx.this).map_or(0, |d| d.x))),
             Expr::Counters(o, k) => {
-                Value::Int(ev(o).objects().first().map_or(0, |&id| i64::from(self.counters_on(id, k))))
+                let v = ev(o);
+                let n = match v.players().first() {
+                    Some(&p) if v.objects().is_empty() => self.player_counters(p, k),
+                    _ => v.objects().first().map_or(0, |&id| self.counters_on(id, k)),
+                };
+                Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
             Expr::NewObject(o) => {
@@ -407,8 +412,13 @@ impl Game {
     }
 
     /// 122.1: counters of a kind on an object.
+    /// The counters of `kind` on an object; `any` counts every kind (122.1).
     pub(crate) fn counters_on(&self, id: ObjectId, kind: &str) -> u32 {
-        self.state.object(id).and_then(|o| o.counters.iter().find(|(k, _)| k == kind)).map_or(0, |(_, n)| *n)
+        self.state.object(id).map_or(0, |o| count_kind(&o.counters, kind))
+    }
+
+    pub(crate) fn player_counters(&self, p: PlayerId, kind: &str) -> u32 {
+        count_kind(&self.state.player(p).counters, kind)
     }
 
     pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> i32 {
@@ -1013,6 +1023,8 @@ impl Game {
                         amount,
                         combat: false,
                         deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+                        wither: self.chars(source).is_some_and(|c| c.has("wither")),
+                        infect: self.chars(source).is_some_and(|c| c.has("infect")),
                         unpreventable: *unpreventable,
                     }],
                     _ => Vec::new(), // 120.8: 0 damage isn't dealt
@@ -1073,11 +1085,36 @@ impl Game {
             // 122.1
             Verb::PutCounters { objs, kind, n } => {
                 let n = ev(self, n).int().max(0) as u32;
-                let e = live(self, objs)
+                let mut e: Vec<Event> = live(self, objs)
                     .into_iter()
                     .filter(|_| n > 0)
                     .map(|object| Event::PutCounters { object, kind: kind.clone(), amount: n })
                     .collect();
+                if n > 0 {
+                    e.extend(ev(self, objs).players().into_iter().map(|player| Event::PutPlayerCounters {
+                        player,
+                        kind: kind.clone(),
+                        amount: n,
+                    }));
+                }
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 701.34a: one more of each kind already there, on each permanent and player.
+            Verb::AddCounterOfEachKind(targets) => {
+                let mut e: Vec<Event> = Vec::new();
+                for object in live(self, targets) {
+                    let kinds: Vec<alloc::string::String> = self
+                        .state
+                        .object(object)
+                        .map(|o| o.counters.iter().filter(|c| c.1 > 0).map(|c| c.0.clone()).collect())
+                        .unwrap_or_default();
+                    e.extend(kinds.into_iter().map(|kind| Event::PutCounters { object, kind, amount: 1 }));
+                }
+                for player in ev(self, targets).players() {
+                    let kinds: Vec<alloc::string::String> =
+                        self.state.player(player).counters.iter().filter(|c| c.1 > 0).map(|c| c.0.clone()).collect();
+                    e.extend(kinds.into_iter().map(|kind| Event::PutPlayerCounters { player, kind, amount: 1 }));
+                }
                 (Cause::Effect, e, Capture::Moved)
             }
             // 701.10e: put as many more as it has.
@@ -1454,4 +1491,9 @@ impl Game {
         }
         Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseTarget { slot, among, can_stop: false }))
     }
+}
+
+/// 122.1: the counters of `kind` in a counter list; `any` counts every kind.
+fn count_kind(counters: &[(alloc::string::String, u32)], kind: &str) -> u32 {
+    counters.iter().filter(|(k, _)| kind == "any" || k == kind).map(|(_, n)| *n).sum()
 }

@@ -4,12 +4,23 @@ use tcg_base::Pcg64;
 use tcg_harness::{db, play_out, random_response, random_setup, repo_root, vanilla_pool};
 use tcg_kernel::{Audience, DecisionId, Game, Limits, ObjectId, Outcome, PlayerId, Response, RulesError};
 
-/// The pool is exactly the 5 basic lands and the 11 vanilla creatures of M12, read from data.
+/// The pool's vanilla cards, read from data: the 5 basic lands, the 11 vanilla creatures of M12
+/// and the 7 of Scars of Mirrodin.
 #[test]
 fn vanilla_pool_is_read_from_oracle_data() {
     let names: Vec<String> = vanilla_pool(&repo_root()).into_iter().map(|c| c.name).collect();
-    assert_eq!(names.len(), 16, "{names:?}");
-    for n in ["Forest", "Island", "Mountain", "Plains", "Swamp", "Runeclaw Bear", "Goblin Piker", "Siege Mastodon"] {
+    assert_eq!(names.len(), 23, "{names:?}");
+    for n in [
+        "Forest",
+        "Island",
+        "Mountain",
+        "Plains",
+        "Swamp",
+        "Runeclaw Bear",
+        "Goblin Piker",
+        "Memnite",
+        "Alpha Tyrranax",
+    ] {
         assert!(names.iter().any(|x| x == n), "{n} missing");
     }
 }
@@ -129,5 +140,5 @@ fn spectators_never_see_hidden_cards() {
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
-    assert_eq!(hex, "24f94f123dfc288c802c17a0684895d9", "if intentional, re-pin here and nowhere else");
+    assert_eq!(hex, "399f44cb2bdb27bb71df23b91fc672fe", "if intentional, re-pin here and nowhere else");
 }

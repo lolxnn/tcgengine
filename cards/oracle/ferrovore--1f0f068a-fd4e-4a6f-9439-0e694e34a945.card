@@ -1,0 +1,9 @@
+(card "Ferrovore"
+  (oracle-id "1f0f068a-fd4e-4a6f-9439-0e694e34a945")
+  (cost {2}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 2 2)
+  ; {R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn.
+  (activated (cost {R} (sacrifice a (permanents (and artifact (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt 3 0)))))

@@ -1,0 +1,7 @@
+(card "Throne of Geth"
+  (oracle-id "5a5f39ab-21b4-415f-aa1f-d8fad420d372")
+  (cost {2})
+  (types artifact)
+  ; {T}, Sacrifice an artifact: Proliferate.
+  (activated (cost (tap) (sacrifice a (permanents (and artifact (controlled-by you)))))
+    (proliferate you)))

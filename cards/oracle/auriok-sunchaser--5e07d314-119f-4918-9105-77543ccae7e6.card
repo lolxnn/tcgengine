@@ -1,0 +1,9 @@
+(card "Auriok Sunchaser"
+  (oracle-id "5e07d314-119f-4918-9105-77543ccae7e6")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Metalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and has flying.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (modify-pt 2 2) (add-ability (keyword flying)))))

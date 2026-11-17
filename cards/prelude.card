@@ -79,3 +79,13 @@
 (defverb set-life (p n)
   (let d (- (life p) n))
   (if (> d 0) (lose-life p d) :else (if (< d 0) (gain-life p (- 0 d)))))
+
+; 701.34a Proliferate: choose any number of permanents and/or players that have a counter, then
+; give each one additional counter of each kind already there. The choices come first; the
+; counters are put on all at once (one batch).
+(defverb proliferate (p)
+  (together
+    (choose os (permanents (counters any > 0)) :by p :up-to (count (permanents (counters any > 0))))
+    (add-counter-of-each-kind os)
+    (for-each pl (players)
+      (if (> (counters pl any) 0) (may :by p (add-counter-of-each-kind pl))))))

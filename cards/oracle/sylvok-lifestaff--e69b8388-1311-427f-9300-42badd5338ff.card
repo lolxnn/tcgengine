@@ -1,0 +1,11 @@
+(card "Sylvok Lifestaff"
+  (oracle-id "e69b8388-1311-427f-9300-42badd5338ff")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+0.
+  (static (affect (enchanted) (modify-pt 1 0)))
+  ; Whenever equipped creature dies, you gain 3 life.
+  (triggered (dies d (is (enchanted))) (gain-life you 3))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

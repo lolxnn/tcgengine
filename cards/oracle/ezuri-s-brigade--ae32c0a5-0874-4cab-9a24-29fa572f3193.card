@@ -1,0 +1,9 @@
+(card "Ezuri's Brigade"
+  (oracle-id "ae32c0a5-0874-4cab-9a24-29fa572f3193")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 4 4)
+  ; Metalcraft — As long as you control three or more artifacts, this creature gets +4/+4 and has trample.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (modify-pt 4 4) (add-ability (keyword trample)))))

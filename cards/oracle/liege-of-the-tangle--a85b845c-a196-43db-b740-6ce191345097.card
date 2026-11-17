@@ -1,0 +1,15 @@
+(card "Liege of the Tangle"
+  (oracle-id "a85b845c-a196-43db-b740-6ce191345097")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 8 8)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, you may choose any number of target lands you control and put an awakening counter on each of them. Each of those lands is an 8/8 green Elemental creature for as long as it has an awakening counter on it. They're still lands.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (target ts (permanents (and land (controlled-by you))) :any-number)
+    (for-each t ts
+      (put-counters t awakening 1)
+      (effect (:while (holds t (counters awakening >= 1)))
+        (affect t (add-types creature) (add-subtypes elemental) (set-colors green) (set-base-pt 8 8))))))

@@ -1,0 +1,9 @@
+(card "Wing Puncture"
+  (oracle-id "5de32ec7-3085-4b6b-a52e-5a1b3fdf07d3")
+  (cost {G})
+  (types instant)
+  ; Target creature you control deals damage equal to its power to target creature with flying.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (has flying))))
+    (damage a (power a) b)))

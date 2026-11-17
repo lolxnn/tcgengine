@@ -1,0 +1,8 @@
+(card "Gold Myr"
+  (oracle-id "bd6af7b3-b30f-4a65-a18f-8655f778e76a")
+  (cost {2})
+  (types artifact creature)
+  (subtypes myr)
+  (pt 1 1)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W})))

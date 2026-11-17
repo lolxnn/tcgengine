@@ -1,0 +1,10 @@
+(card "Tel-Jilad Defiance"
+  (oracle-id "73c7d938-5cec-4f96-b649-3f67bef29407")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature gains protection from artifacts until end of turn.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (protection artifact)))
+    (draw you 1)))

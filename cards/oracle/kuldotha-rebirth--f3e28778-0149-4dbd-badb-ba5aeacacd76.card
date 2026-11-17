@@ -1,0 +1,9 @@
+(card "Kuldotha Rebirth"
+  (oracle-id "f3e28778-0149-4dbd-badb-ba5aeacacd76")
+  (cost {R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice an artifact.
+  ; Create three 1/1 red Goblin creature tokens.
+  (spell
+    (additional-cost (cost (sacrifice a (permanents (and artifact (controlled-by you))))))
+    (create-tokens 3 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

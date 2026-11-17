@@ -1,0 +1,13 @@
+(card "Livewire Lash"
+  (oracle-id "9d3f1b93-ec3b-47eb-bd93-89890fd33ccb")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0 and has "Whenever this creature becomes the target of a spell, this creature deals 2 damage to any target."
+  (static (affect (enchanted) (modify-pt 2 0) (grant-own lash)))
+  (hidden lash
+    (triggered (becomes-target x (is this) :by (s spell))
+      (target t any-target)
+      (damage this 2 t)))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

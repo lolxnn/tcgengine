@@ -1,0 +1,11 @@
+(card "Etched Champion"
+  (oracle-id "7cd7102d-6413-4f46-9434-9130aefa2f88")
+  (cost {3})
+  (types artifact creature)
+  (subtypes soldier)
+  (pt 2 2)
+  ; Metalcraft — This creature has protection from each color as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this
+      (protection (color white)) (protection (color blue)) (protection (color black))
+      (protection (color red)) (protection (color green)))))

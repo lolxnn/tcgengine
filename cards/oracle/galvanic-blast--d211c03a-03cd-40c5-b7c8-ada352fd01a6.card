@@ -1,0 +1,11 @@
+(card "Galvanic Blast"
+  (oracle-id "d211c03a-03cd-40c5-b7c8-ada352fd01a6")
+  (cost {R})
+  (types instant)
+  ; Galvanic Blast deals 2 damage to any target.
+  ; Metalcraft — Galvanic Blast deals 4 damage instead if you control three or more artifacts.
+  (spell
+    (target t any-target)
+    (if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+      (damage this 4 t)
+      :else (damage this 2 t))))

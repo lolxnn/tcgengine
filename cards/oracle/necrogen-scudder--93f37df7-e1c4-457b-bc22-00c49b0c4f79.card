@@ -1,0 +1,10 @@
+(card "Necrogen Scudder"
+  (oracle-id "93f37df7-e1c4-457b-bc22-00c49b0c4f79")
+  (cost {2}{B})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you lose 3 life.
+  (triggered (enters e (is this)) (lose-life you 3)))

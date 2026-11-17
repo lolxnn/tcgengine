@@ -1,0 +1,9 @@
+(card "Steady Progress"
+  (oracle-id "d2145ad3-fe7e-459b-b155-1b3ed089e936")
+  (cost {2}{U})
+  (types instant)
+  ; Proliferate.
+  ; Draw a card.
+  (spell
+    (proliferate you)
+    (draw you 1)))

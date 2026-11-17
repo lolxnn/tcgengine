@@ -1,0 +1,7 @@
+(card "Carrion Call"
+  (oracle-id "8f1e8f25-ee23-40a6-a3f2-369bb960267f")
+  (cost {3}{G})
+  (types instant)
+  ; Create two 1/1 green Phyrexian Insect creature tokens with infect.
+  (spell
+    (create-tokens 2 (token "Phyrexian Insect" (types creature) (subtypes phyrexian insect) (colors green) (pt 1 1) (keyword infect)))))

@@ -1,0 +1,15 @@
+(card "Cerebral Eruption"
+  (oracle-id "8143642e-ce93-47f1-a601-3a4f5731e1d7")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Target opponent reveals the top card of their library. Cerebral Eruption deals damage equal to the revealed card's mana value to that player and each creature that player controls. If a land card is revealed this way, return Cerebral Eruption to its owner's hand.
+  ; The spell leaves the stack for its owner's hand and isn't put into the graveyard (608.2n).
+  (spell
+    (target p (opponents))
+    (let top (top-of-library p 1))
+    (reveal top)
+    (let n (sum-over c top (mana-value c)))
+    (together
+      (damage this n p)
+      (for-each c (permanents (and creature (controlled-by p))) (damage this n c)))
+    (if (exists (objects library (and (is top) land))) (move this :to hand))))

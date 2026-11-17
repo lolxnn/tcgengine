@@ -1,0 +1,13 @@
+(card "Wurmcoil Engine"
+  (oracle-id "d1a60f44-7696-49ee-91fb-cab5b3102962")
+  (cost {6})
+  (types artifact creature)
+  (subtypes phyrexian wurm)
+  (pt 6 6)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; When this creature dies, create a 3/3 colorless Phyrexian Wurm artifact creature token with deathtouch and a 3/3 colorless Phyrexian Wurm artifact creature token with lifelink.
+  (triggered (dies x (is this))
+    (create-tokens 1 (token "Phyrexian Wurm" (types artifact creature) (subtypes phyrexian wurm) (pt 3 3) (keyword deathtouch)))
+    (create-tokens 1 (token "Phyrexian Wurm" (types artifact creature) (subtypes phyrexian wurm) (pt 3 3) (keyword lifelink)))))

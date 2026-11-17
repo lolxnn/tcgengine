@@ -1,0 +1,10 @@
+(card "Arc Trail"
+  (oracle-id "f1c26b25-371e-4fbf-a43d-7fd59a364d3a")
+  (cost {1}{R})
+  (types sorcery)
+  ; Arc Trail deals 2 damage to any target and 1 damage to any other target.
+  ; Two different targets (one slot can't pick the same target twice); 3 damage divided between
+  ; them with at least 1 each (601.2d) is exactly a 2 / 1 split, the 2 going to the one so chosen.
+  (spell
+    (target ts any-target :count 2 :divide 3)
+    (for-each t ts (damage this (share ts t) t))))

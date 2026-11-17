@@ -978,6 +978,9 @@ impl Session {
             Event::BecameTarget { object, target, .. } => format!("{} targets {}", n(object), self.target(target)),
             // Bookkeeping the log doesn't need.
             Event::RolledBack => "(cancelled: rolled back)".into(),
+            Event::PutPlayerCounters { player, kind, amount } => {
+                format!("Player {} gets {amount} {kind} counter{}", player.0 + 1, if *amount == 1 { "" } else { "s" })
+            }
             Event::Reveal { objects, .. } => {
                 format!("Revealed: {}", objects.iter().map(|o| self.name(*o)).collect::<Vec<_>>().join(", "))
             }
@@ -1162,11 +1165,12 @@ impl Session {
             let pool: Vec<String> = g.pool(PlayerId(i as u8)).iter().map(u32::to_string).collect();
             let _ = write!(
                 o,
-                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"hand\":[{}],\"graveyard\":[{}]}}",
+                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}]}}",
                 p.life,
                 p.library,
                 p.lost,
                 pool.join(","),
+                p.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect::<Vec<_>>().join(","),
                 objs(&p.hand),
                 objs(&p.graveyard)
             );

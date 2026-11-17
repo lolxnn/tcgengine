@@ -1,0 +1,9 @@
+(card "Bladed Pinions"
+  (oracle-id "c8cdc08a-975b-475f-8e30-85d61f6f3a9b")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has flying and first strike.
+  (static (affect (enchanted) (add-ability (keyword flying)) (add-ability (keyword first-strike))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

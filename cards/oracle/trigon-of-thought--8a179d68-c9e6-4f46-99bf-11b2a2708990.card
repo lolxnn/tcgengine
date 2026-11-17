@@ -1,0 +1,11 @@
+(card "Trigon of Thought"
+  (oracle-id "8a179d68-c9e6-4f46-99bf-11b2a2708990")
+  (cost {5})
+  (types artifact)
+  ; This artifact enters with three charge counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  ; {U}{U}, {T}: Put a charge counter on this artifact.
+  (activated (cost {U}{U} (tap)) (put-counters this charge 1))
+  ; {2}, {T}, Remove a charge counter from this artifact: Draw a card.
+  (activated (cost {2} (tap) (remove-counters charge 1))
+    (draw you 1)))

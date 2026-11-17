@@ -1,0 +1,9 @@
+(card "Exsanguinate"
+  (oracle-id "8164b1e8-3350-465e-8a17-75f57d326344")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Each opponent loses X life. You gain life equal to the life lost this way.
+  (spell
+    (let before (sum-over p (opponents) (life p)))
+    (together (for-each p (opponents) (lose-life p x)))
+    (gain-life you (- before (sum-over p (opponents) (life p))))))

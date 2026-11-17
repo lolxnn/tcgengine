@@ -1,0 +1,8 @@
+(card "Seize the Initiative"
+  (oracle-id "f6653d90-cd30-4b2b-9592-97d5769dc3d8")
+  (cost {W})
+  (types instant)
+  ; Target creature gets +1/+1 and gains first strike until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword first-strike))))))

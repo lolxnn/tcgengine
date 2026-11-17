@@ -1,0 +1,6 @@
+(card "Revoke Existence"
+  (oracle-id "289e1a7c-b301-4395-baf8-e9a1c6d38aab")
+  (cost {1}{W})
+  (types sorcery)
+  ; Exile target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (exile t)))

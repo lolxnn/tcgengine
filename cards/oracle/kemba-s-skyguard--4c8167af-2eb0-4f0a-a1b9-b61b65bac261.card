@@ -1,0 +1,10 @@
+(card "Kemba's Skyguard"
+  (oracle-id "4c8167af-2eb0-4f0a-a1b9-b61b65bac261")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes cat knight)
+  (pt 2 2)
+  ; Flying
+  ; When this creature enters, you gain 2 life.
+  (keyword flying)
+  (triggered (enters x (is this)) (gain-life you 2)))

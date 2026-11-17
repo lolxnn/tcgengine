@@ -1,0 +1,11 @@
+(card "Embersmith"
+  (oracle-id "e16cec8b-e0ac-44ee-91cf-658e204ca120")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 1)
+  ; Whenever you cast an artifact spell, you may pay {1}. If you do, this creature deals 1 damage to any target.
+  (triggered (casts s artifact :by you)
+    (target t any-target)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (damage this 1 t))))

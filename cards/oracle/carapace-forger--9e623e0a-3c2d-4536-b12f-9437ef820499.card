@@ -1,0 +1,8 @@
+(card "Carapace Forger"
+  (oracle-id "9e623e0a-3c2d-4536-b12f-9437ef820499")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf artificer)
+  (pt 2 2)
+  ; Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3) (affect this (modify-pt 2 2))))

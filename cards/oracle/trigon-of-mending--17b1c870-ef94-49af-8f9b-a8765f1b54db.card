@@ -1,0 +1,12 @@
+(card "Trigon of Mending"
+  (oracle-id "17b1c870-ef94-49af-8f9b-a8765f1b54db")
+  (cost {2})
+  (types artifact)
+  ; This artifact enters with three charge counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  ; {W}{W}, {T}: Put a charge counter on this artifact.
+  (activated (cost {W}{W} (tap)) (put-counters this charge 1))
+  ; {2}, {T}, Remove a charge counter from this artifact: Target player gains 3 life.
+  (activated (cost {2} (tap) (remove-counters charge 1))
+    (target p (players))
+    (gain-life p 3)))

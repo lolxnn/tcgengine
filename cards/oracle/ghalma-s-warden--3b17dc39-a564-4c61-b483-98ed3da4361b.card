@@ -1,0 +1,9 @@
+(card "Ghalma's Warden"
+  (oracle-id "3b17dc39-a564-4c61-b483-98ed3da4361b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes elephant soldier)
+  (pt 2 4)
+  ; Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (modify-pt 2 2))))

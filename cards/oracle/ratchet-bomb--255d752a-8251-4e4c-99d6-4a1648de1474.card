@@ -1,0 +1,9 @@
+(card "Ratchet Bomb"
+  (oracle-id "255d752a-8251-4e4c-99d6-4a1648de1474")
+  (cost {2})
+  (types artifact)
+  ; {T}: Put a charge counter on this artifact.
+  (activated (cost (tap)) (put-counters this charge 1))
+  ; {T}, Sacrifice this artifact: Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (destroy (permanents (and (not land) (mana-value = (counters s charge)))))))

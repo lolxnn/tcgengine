@@ -1,0 +1,11 @@
+(card "Argentum Armor"
+  (oracle-id "d0a1f39b-cda4-4925-83f8-2161f575edfb")
+  (cost {6})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +6/+6.
+  (static (affect (enchanted) (modify-pt 6 6)))
+  ; Whenever equipped creature attacks, destroy target permanent.
+  (triggered (attacks x (is (enchanted))) (target t (permanents)) (destroy t))
+  ; Equip {6}
+  (activated (cost {6}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

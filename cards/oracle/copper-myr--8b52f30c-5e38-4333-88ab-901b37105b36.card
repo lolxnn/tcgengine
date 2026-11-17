@@ -1,0 +1,8 @@
+(card "Copper Myr"
+  (oracle-id "8b52f30c-5e38-4333-88ab-901b37105b36")
+  (cost {2})
+  (types artifact creature)
+  (subtypes myr)
+  (pt 1 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

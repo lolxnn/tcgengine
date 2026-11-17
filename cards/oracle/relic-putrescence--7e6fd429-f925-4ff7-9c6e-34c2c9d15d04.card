@@ -1,0 +1,9 @@
+(card "Relic Putrescence"
+  (oracle-id "7e6fd429-f925-4ff7-9c6e-34c2c9d15d04")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant artifact
+  (enchant artifact)
+  ; Whenever enchanted artifact becomes tapped, its controller gets a poison counter.
+  (triggered (becomes-tapped x (is (enchanted))) (put-counters (controller-of x) poison 1)))

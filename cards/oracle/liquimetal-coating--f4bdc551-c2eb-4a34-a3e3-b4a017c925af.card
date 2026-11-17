@@ -1,0 +1,8 @@
+(card "Liquimetal Coating"
+  (oracle-id "f4bdc551-c2eb-4a34-a3e3-b4a017c925af")
+  (cost {2})
+  (types artifact)
+  ; {T}: Target permanent becomes an artifact in addition to its other types until end of turn.
+  (activated (cost (tap))
+    (target t (permanents))
+    (effect :end-of-turn (affect t (add-types artifact)))))

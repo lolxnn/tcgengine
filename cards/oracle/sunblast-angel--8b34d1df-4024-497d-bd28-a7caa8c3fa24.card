@@ -1,0 +1,10 @@
+(card "Sunblast Angel"
+  (oracle-id "8b34d1df-4024-497d-bd28-a7caa8c3fa24")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 5)
+  ; Flying
+  ; When this creature enters, destroy all tapped creatures.
+  (keyword flying)
+  (triggered (enters x (is this)) (destroy (permanents (and creature tapped)))))

@@ -546,10 +546,14 @@ impl Game {
             if self.cant_lose(p) {
                 continue;
             }
+            let poison = pl.counters.iter().find(|(k, _)| k == "poison").map_or(0, |c| c.1);
             if pl.life <= 0 {
                 out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::Life }));
             } else if pl.drew_from_empty {
                 out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::EmptyLibrary }));
+            } else if poison >= 10 {
+                // 704.5c
+                out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::Poison }));
             }
         }
         // 704.5d: a token in a zone other than the battlefield ceases to exist.
@@ -561,6 +565,18 @@ impl Game {
         for id in elsewhere {
             if self.state.object(id).is_some_and(|o| o.token) {
                 out.push((Cause::Sba, Event::CeaseToExist { object: id }));
+            }
+        }
+        // 704.5q: a permanent with both +1/+1 and -1/-1 counters loses N of each, N the smaller.
+        for &id in self.state.battlefield() {
+            let n = self.counters_on(id, "+1/+1").min(self.counters_on(id, "-1/-1"));
+            if n > 0 {
+                for kind in ["+1/+1", "-1/-1"] {
+                    out.push((
+                        Cause::Sba,
+                        Event::RemoveCounters { object: id, kind: alloc::string::String::from(kind), amount: n },
+                    ));
+                }
             }
         }
         // 704.5i: a planeswalker with loyalty 0.
@@ -784,6 +800,8 @@ impl Game {
                 amount,
                 combat: true,
                 deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+                wither: self.chars(source).is_some_and(|c| c.has("wither")),
+                infect: self.chars(source).is_some_and(|c| c.has("infect")),
                 unpreventable: false,
             })
             .collect();

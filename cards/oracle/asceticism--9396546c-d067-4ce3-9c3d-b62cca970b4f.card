@@ -1,0 +1,8 @@
+(card "Asceticism"
+  (oracle-id "9396546c-d067-4ce3-9c3d-b62cca970b4f")
+  (cost {3}{G}{G})
+  (types enchantment)
+  ; Creatures you control have hexproof.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword hexproof))))
+  ; {1}{G}: Regenerate target creature.
+  (activated (cost {1}{G}) (target t creature-permanent) (regenerate t)))

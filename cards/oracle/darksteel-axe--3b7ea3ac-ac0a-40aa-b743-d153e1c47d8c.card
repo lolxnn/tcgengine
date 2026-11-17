@@ -1,0 +1,11 @@
+(card "Darksteel Axe"
+  (oracle-id "3b7ea3ac-ac0a-40aa-b743-d153e1c47d8c")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Indestructible
+  (keyword indestructible)
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

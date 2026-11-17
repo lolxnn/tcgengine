@@ -1,0 +1,12 @@
+(card "Riddlesmith"
+  (oracle-id "e3b9c9e3-5a35-4dd2-ab17-d1b6a140b185")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 1)
+  ; Whenever you cast an artifact spell, you may draw a card. If you do, discard a card.
+  (triggered (casts s artifact :by you)
+    (as drew (may :by you (draw you 1)))
+    (if drew
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

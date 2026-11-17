@@ -1,0 +1,6 @@
+(card "Disperse"
+  (oracle-id "9d8fe3f8-5027-4f9e-999e-e277caa96478")
+  (cost {1}{U})
+  (types instant)
+  ; Return target nonland permanent to its owner's hand.
+  (spell (target t (permanents (not land))) (move t :to hand)))

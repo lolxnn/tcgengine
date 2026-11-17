@@ -1,0 +1,12 @@
+(card "Lumengrid Drake"
+  (oracle-id "0700d889-d235-49fe-8b92-698d486b2539")
+  (cost {3}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 2)
+  ; Flying
+  ; Metalcraft — When this creature enters, if you control three or more artifacts, return target creature to its owner's hand.
+  (keyword flying)
+  (triggered (enters x (is this)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (target t creature-permanent)
+    (move t :to hand)))

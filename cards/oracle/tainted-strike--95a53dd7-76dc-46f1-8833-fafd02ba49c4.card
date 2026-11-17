@@ -1,0 +1,7 @@
+(card "Tainted Strike"
+  (oracle-id "95a53dd7-76dc-46f1-8833-fafd02ba49c4")
+  (cost {B})
+  (types instant)
+  ; Target creature gets +1/+0 and gains infect until end of turn.
+  (spell (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword infect))))))

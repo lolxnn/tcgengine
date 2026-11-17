@@ -1,0 +1,14 @@
+(card "Hand of the Praetors"
+  (oracle-id "f595c7f6-783f-4825-9c1a-e7f8edd380fd")
+  (cost {3}{B})
+  (types creature)
+  (subtypes phyrexian zombie)
+  (pt 3 2)
+  ; Infect
+  (keyword infect)
+  ; Other creatures you control with infect get +1/+1.
+  (static (affect (permanents (and creature (has infect) (controlled-by you) other)) (modify-pt 1 1)))
+  ; Whenever you cast a creature spell with infect, target player gets a poison counter.
+  (triggered (casts s (and creature (has infect)) :by you)
+    (target p (players))
+    (put-counters p poison 1)))

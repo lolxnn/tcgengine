@@ -1,0 +1,8 @@
+(card "Copperhorn Scout"
+  (oracle-id "3d2ea1a3-72af-48bc-a8f1-98facc2eebd0")
+  (cost {G})
+  (types creature)
+  (subtypes elf scout)
+  (pt 1 1)
+  ; Whenever this creature attacks, untap each other creature you control.
+  (triggered (attacks x (is this)) (untap (permanents (and other creature (controlled-by you))))))

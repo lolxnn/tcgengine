@@ -1,0 +1,6 @@
+(card "Whitesun's Passage"
+  (oracle-id "df702285-3577-47cc-aa1e-868921cdf6f2")
+  (cost {1}{W})
+  (types instant)
+  ; You gain 5 life.
+  (spell (gain-life you 5)))

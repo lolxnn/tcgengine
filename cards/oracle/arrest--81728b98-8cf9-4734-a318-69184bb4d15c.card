@@ -1,0 +1,9 @@
+(card "Arrest"
+  (oracle-id "81728b98-8cf9-4734-a318-69184bb4d15c")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature can't attack or block, and its activated abilities can't be activated.
+  (enchant creature)
+  (static (affect (enchanted) (cant-attack) (cant-block) (cant-activate))))

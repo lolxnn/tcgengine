@@ -1,0 +1,10 @@
+(card "Lux Cannon"
+  (oracle-id "ebdf26a4-77ee-4635-8d52-926bdca623f7")
+  (cost {4})
+  (types artifact)
+  ; {T}: Put a charge counter on this artifact.
+  (activated (cost (tap)) (put-counters this charge 1))
+  ; {T}, Remove three charge counters from this artifact: Destroy target permanent.
+  (activated (cost (tap) (remove-counters charge 3))
+    (target t (permanents))
+    (destroy t)))

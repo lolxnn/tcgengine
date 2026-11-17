@@ -1,0 +1,6 @@
+(card "Golem's Heart"
+  (oracle-id "650890bc-aba6-45fb-8096-3a36b0a015b3")
+  (cost {2})
+  (types artifact)
+  ; Whenever a player casts an artifact spell, you may gain 1 life.
+  (triggered (casts s artifact :by (players)) (may :by you (gain-life you 1))))

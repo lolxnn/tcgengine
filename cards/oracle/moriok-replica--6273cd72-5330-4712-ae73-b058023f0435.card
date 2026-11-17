@@ -1,0 +1,10 @@
+(card "Moriok Replica"
+  (oracle-id "6273cd72-5330-4712-ae73-b058023f0435")
+  (cost {3})
+  (types artifact creature)
+  (subtypes warrior)
+  (pt 2 2)
+  ; {1}{B}, Sacrifice this creature: You draw two cards and you lose 2 life.
+  (activated (cost {1}{B} (sacrifice s (permanents (is this))))
+    (draw you 2)
+    (lose-life you 2)))

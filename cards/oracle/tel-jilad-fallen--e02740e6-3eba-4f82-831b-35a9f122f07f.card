@@ -1,0 +1,10 @@
+(card "Tel-Jilad Fallen"
+  (oracle-id "e02740e6-3eba-4f82-831b-35a9f122f07f")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes phyrexian elf warrior)
+  (pt 3 1)
+  ; Protection from artifacts
+  (static (affect this (protection artifact)))
+  ; Infect
+  (keyword infect))

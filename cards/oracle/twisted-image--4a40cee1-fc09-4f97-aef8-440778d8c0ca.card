@@ -1,0 +1,10 @@
+(card "Twisted Image"
+  (oracle-id "4a40cee1-fc09-4f97-aef8-440778d8c0ca")
+  (cost {U})
+  (types instant)
+  ; Switch target creature's power and toughness until end of turn.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (switch-pt)))
+    (draw you 1)))

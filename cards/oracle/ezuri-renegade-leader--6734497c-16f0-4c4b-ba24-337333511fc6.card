@@ -1,0 +1,14 @@
+(card "Ezuri, Renegade Leader"
+  (oracle-id "6734497c-16f0-4c4b-ba24-337333511fc6")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 2)
+  ; {G}: Regenerate another target Elf.
+  (activated (cost {G}) (target t (permanents (and (subtype elf) other))) (regenerate t))
+  ; {2}{G}{G}{G}: Elf creatures you control get +3/+3 and gain trample until end of turn.
+  (activated (cost {2}{G}{G}{G})
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype elf) (controlled-by you)))
+        (modify-pt 3 3) (add-ability (keyword trample))))))

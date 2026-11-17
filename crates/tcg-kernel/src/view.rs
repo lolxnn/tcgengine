@@ -40,6 +40,8 @@ pub struct PlayerView {
     pub hand: Vec<ObjectView>,
     pub graveyard: Vec<ObjectView>,
     pub lost: bool,
+    /// 122.1: counters on the player (poison).
+    pub counters: Vec<(alloc::string::String, u32)>,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -108,6 +110,7 @@ impl Game {
                         hand: pl.hand.iter().map(|&id| object(id)).collect(),
                         graveyard: pl.graveyard.iter().map(|&id| object(id)).collect(),
                         lost: pl.lost.is_some(),
+                        counters: pl.counters.clone(),
                     }
                 })
                 .collect(),

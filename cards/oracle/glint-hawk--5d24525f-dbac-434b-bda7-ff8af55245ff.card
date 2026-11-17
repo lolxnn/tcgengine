@@ -1,0 +1,12 @@
+(card "Glint Hawk"
+  (oracle-id "5d24525f-dbac-434b-bda7-ff8af55245ff")
+  (cost {W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  ; When this creature enters, sacrifice it unless you return an artifact you control to its owner's hand.
+  (keyword flying)
+  (triggered (enters x (is this))
+    (choose a (permanents (and artifact (controlled-by you))) :by you :up-to 1)
+    (if (exists a) (move a :to hand) :else (sacrifice this))))

@@ -1,0 +1,11 @@
+(card "Molder Beast"
+  (oracle-id "2b732c6a-f09c-4ac0-ae3a-1d8820b69aba")
+  (cost {4}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 3)
+  ; Trample
+  (keyword trample)
+  ; Whenever an artifact is put into a graveyard from the battlefield, this creature gets +2/+0 until end of turn.
+  (triggered (moves x artifact :from battlefield :to graveyard)
+    (effect :end-of-turn (affect this (modify-pt 2 0)))))

@@ -1,0 +1,8 @@
+(card "Leaden Myr"
+  (oracle-id "f62cabf0-df0d-4c4f-a93a-9340967d1775")
+  (cost {2})
+  (types artifact creature)
+  (subtypes myr)
+  (pt 1 1)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B})))

@@ -1,0 +1,8 @@
+(card "Vector Asp"
+  (oracle-id "1950067a-cc57-42a8-b1ee-f03e1b50591b")
+  (cost {1})
+  (types artifact creature)
+  (subtypes phyrexian snake)
+  (pt 1 1)
+  ; {B}: This creature gains infect until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword infect))))))

@@ -1,0 +1,10 @@
+(card "Acid Web Spider"
+  (oracle-id "23d4f436-a417-4a26-b5b8-c698f11a186b")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 3 5)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, you may destroy target Equipment.
+  (triggered (enters x (is this)) (target t (permanents (subtype equipment))) (may :by you (destroy t))))

@@ -421,7 +421,8 @@ function pinfoHtml(i) {
     <div><span class="life${lifePick}${lastIds.has('p' + i) ? ' last' : ''}" data-id="p${i}" onclick="clickObj(event,'p${i}')">${p.life}<small>LIFE</small></span></div>
     <div class="counts"><span class="chip" title="Library">Library ${p.library}</span><span class="chip" title="Hand">Hand ${p.hand.length}</span>
       <span class="chip click" onclick="showZone(${i},'graveyard')">Graveyard ${p.graveyard.length}</span>
-      ${pool ? `<span class="chip mana">Pool ${pool}</span>` : ''}</div>`;
+      ${pool ? `<span class="chip mana">Pool ${pool}</span>` : ''}
+      ${(p.counters || []).map(([k, n]) => `<span class="chip" style="color:${k === 'poison' ? '#9be36b' : 'var(--text)'};border-color:currentColor" title="${esc(k)} counters${k === 'poison' ? ' (10 or more: the player loses, 704.5c)' : ''}">${n} ${esc(k)}</span>`).join('')}</div>`;
 }
 // One player's half of the battlefield: creatures and other permanents toward the middle, lands
 // at the back. The active player's half is tinted in their color.

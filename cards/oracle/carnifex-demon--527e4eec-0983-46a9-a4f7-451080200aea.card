@@ -1,0 +1,13 @@
+(card "Carnifex Demon"
+  (oracle-id "527e4eec-0983-46a9-a4f7-451080200aea")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes phyrexian demon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with two -1/-1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters -1/-1 2))))
+  ; {B}, Remove a -1/-1 counter from this creature: Put a -1/-1 counter on each other creature.
+  (activated (cost {B} (remove-counters -1/-1 1))
+    (put-counters (permanents (and creature other)) -1/-1 1)))

@@ -1,0 +1,14 @@
+(card "Dispense Justice"
+  (oracle-id "a47bf064-b810-43d0-89a5-13c107a317b0")
+  (cost {2}{W})
+  (types instant)
+  ; Target player sacrifices an attacking creature of their choice.
+  ; Metalcraft — That player sacrifices two attacking creatures of their choice instead if you control three or more artifacts.
+  (spell
+    (target p (players))
+    (if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+      (choose c (permanents (and creature attacking (controlled-by p))) :by p :count 2)
+      (sacrifice c)
+      :else
+      (choose c (permanents (and creature attacking (controlled-by p))) :by p)
+      (sacrifice c))))

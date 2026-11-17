@@ -1,0 +1,10 @@
+(card "Salvage Scout"
+  (oracle-id "502e991c-f4de-4095-adac-cb0c25e44a7c")
+  (cost {W})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 1)
+  ; {W}, Sacrifice this creature: Return target artifact card from your graveyard to your hand.
+  (activated (cost {W} (sacrifice s (permanents (is this))))
+    (target t (cards-in you graveyard artifact))
+    (move t :to hand)))

@@ -1,0 +1,13 @@
+(card "Chimeric Mass"
+  (oracle-id "98066238-28f8-41e3-903a-d367927f23ca")
+  (cost {X})
+  (types artifact)
+  ; This artifact enters with X charge counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters charge x))))
+  ; {1}: Until end of turn, this artifact becomes a Construct artifact creature with "This creature's power and toughness are each equal to the number of charge counters on it."
+  (activated (cost {1})
+    (effect :end-of-turn
+      (affect this
+        (add-types creature)
+        (add-subtypes construct)
+        (cda-pt (counters this charge) (counters this charge))))))

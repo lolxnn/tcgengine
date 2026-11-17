@@ -1,0 +1,12 @@
+(card "Necropede"
+  (oracle-id "e5021798-1f3d-42ed-be88-e76349ef46c6")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian insect)
+  (pt 1 1)
+  ; Infect
+  (keyword infect)
+  ; When this creature dies, you may put a -1/-1 counter on target creature.
+  (triggered (dies x (is this))
+    (target t creature-permanent)
+    (may :by you (put-counters t -1/-1 1))))

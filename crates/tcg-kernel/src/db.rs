@@ -130,8 +130,18 @@ impl CardDb {
 }
 
 /// Keywords kernel procedures read (v0.5 §5.9, D1) that K3 implements.
-pub(crate) const INTRINSIC: [&str; 7] =
-    ["first-strike", "double-strike", "lifelink", "haste", "trample", "deathtouch", "vigilance"];
+pub(crate) const INTRINSIC: [&str; 9] = [
+    "first-strike",
+    "double-strike",
+    "lifelink",
+    "haste",
+    "trample",
+    "deathtouch",
+    "vigilance",
+    // 702.80, 702.90: read by the damage results (120.3b, 120.3d).
+    "wither",
+    "infect",
+];
 
 /// K3: lands, creatures, artifacts, enchantments, instants and sorceries; spell, activated and
 /// static abilities and keywords in the IR v2 K3 subset. A basic land's mana ability comes from its
@@ -172,14 +182,42 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
                     {
                         return Err("granting abilities other than keywords (K4)".into());
                     }
+                    // 707.9b: only the exceptions the projection applies (chars.rs, CopyOf).
+                    if let Mod::CopyOf(_, except) = m
+                        && except
+                            .iter()
+                            .any(|x| !matches!(x, Mod::AddSubtypes(_) | Mod::AddTypes(_) | Mod::GrantOwn(..)))
+                    {
+                        return Err("a copy exception other than added types, subtypes or abilities".into());
+                    }
                 }
             }
         }
         Ok(())
     };
+    // Effects programs create (a granted keyword is checked like a static's) and the tokens
+    // they create: a card is supported only if everything it can make is.
+    for p in programs(c) {
+        let mut rules = Vec::new();
+        let mut tokens = Vec::new();
+        walk(&p.body, &mut |s| {
+            if let tcg_ir::Stmt::Effect { rules: r, .. } = s {
+                rules.extend(r.iter().cloned());
+            }
+        });
+        token_defs(&p.body, &mut tokens);
+        rules_ok(&rules)?;
+        for t in &tokens {
+            gate(t, keywords).map_err(|e| alloc::format!("token {}: {e}", t.name))?;
+        }
+    }
     for a in &c.abilities {
         match a {
             Ability::Activated { cost, program, .. } => {
+                // 602.2b, 107.3: X in an activation cost isn't announced yet (it would read as 0).
+                if cost.mana.as_ref().is_some_and(|m| m.x > 0) {
+                    return Err("X in an activated ability's cost (602.2b)".into());
+                }
                 if crate::cast::is_mana_ability(program) && (cost.mana.is_some() || cost.parts != [CostPart::Tap]) {
                     return Err("mana abilities with costs other than {T} (K4+)".into());
                 }
@@ -192,23 +230,40 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     Ok(())
 }
 
-/// Token definitions in program statements (111.1).
-fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
-    use tcg_ir::{Stmt, Verb};
+/// Every statement in a program body, nested ones and delayed triggers' programs included.
+fn walk(stmts: &[tcg_ir::Stmt], f: &mut dyn FnMut(&tcg_ir::Stmt)) {
+    use tcg_ir::Stmt;
     for s in stmts {
+        f(s);
         match s {
-            Stmt::Verb(Verb::CreateTokens { def, .. }) => {
-                if !out.contains(def) {
-                    out.push((**def).clone());
-                }
-            }
-            Stmt::As { stmt, .. } => token_defs(core::slice::from_ref(stmt), out),
-            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => token_defs(body, out),
+            Stmt::As { stmt, .. } => walk(core::slice::from_ref(stmt), f),
+            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => walk(body, f),
             Stmt::If { then, otherwise, .. } => {
-                token_defs(then, out);
-                token_defs(otherwise, out);
+                walk(then, f);
+                walk(otherwise, f);
             }
+            Stmt::Delayed { program, .. } => walk(&program.body, f),
             _ => {}
         }
     }
+}
+
+/// The bodies of a card's programs (spell, activated and triggered abilities).
+fn programs(c: &CardDef) -> impl Iterator<Item = &tcg_ir::Program> {
+    c.abilities.iter().filter_map(|a| match a.unhidden() {
+        tcg_ir::Ability::Spell(p) => Some(p),
+        tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => Some(program),
+        _ => None,
+    })
+}
+
+/// Token definitions in program statements (111.1).
+fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
+    walk(stmts, &mut |s| {
+        if let tcg_ir::Stmt::Verb(tcg_ir::Verb::CreateTokens { def, .. }) = s
+            && !out.contains(def)
+        {
+            out.push((**def).clone());
+        }
+    });
 }

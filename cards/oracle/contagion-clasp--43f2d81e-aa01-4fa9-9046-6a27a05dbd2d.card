@@ -1,0 +1,10 @@
+(card "Contagion Clasp"
+  (oracle-id "43f2d81e-aa01-4fa9-9046-6a27a05dbd2d")
+  (cost {2})
+  (types artifact)
+  ; When this artifact enters, put a -1/-1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t -1/-1 1))
+  ; {4}, {T}: Proliferate.
+  (activated (cost {4} (tap)) (proliferate you)))

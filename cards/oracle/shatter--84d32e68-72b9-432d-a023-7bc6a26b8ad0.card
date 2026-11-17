@@ -1,0 +1,6 @@
+(card "Shatter"
+  (oracle-id "84d32e68-72b9-432d-a023-7bc6a26b8ad0")
+  (cost {1}{R})
+  (types instant)
+  ; Destroy target artifact.
+  (spell (target t (permanents artifact)) (destroy t)))

@@ -1,0 +1,9 @@
+(card "Barbed Battlegear"
+  (oracle-id "b81fed36-07c4-4903-b5b4-24e62d2ce239")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +4/-1.
+  (static (affect (enchanted) (modify-pt 4 -1)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

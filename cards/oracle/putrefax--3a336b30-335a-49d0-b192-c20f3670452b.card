@@ -1,0 +1,13 @@
+(card "Putrefax"
+  (oracle-id "3a336b30-335a-49d0-b192-c20f3670452b")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 5 3)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; Infect
+  (keyword infect)
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this)))

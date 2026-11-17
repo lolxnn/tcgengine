@@ -1,0 +1,7 @@
+(card "Rusted Relic"
+  (oracle-id "57b22bc3-23e8-4632-b10a-495fac5c77c7")
+  (cost {4})
+  (types artifact)
+  ; Metalcraft — This artifact is a 5/5 Golem artifact creature as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (add-types creature) (add-subtypes golem) (set-base-pt 5 5))))

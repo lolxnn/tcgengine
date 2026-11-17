@@ -1,0 +1,10 @@
+(card "Lifesmith"
+  (oracle-id "95f5c0ac-8835-4b31-863b-84f5273aac50")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 1)
+  ; Whenever you cast an artifact spell, you may pay {1}. If you do, you gain 3 life.
+  (triggered (casts s artifact :by you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (gain-life you 3))))

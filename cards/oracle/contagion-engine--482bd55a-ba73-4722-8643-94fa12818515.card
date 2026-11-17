@@ -1,0 +1,12 @@
+(card "Contagion Engine"
+  (oracle-id "482bd55a-ba73-4722-8643-94fa12818515")
+  (cost {6})
+  (types artifact)
+  ; When this artifact enters, put a -1/-1 counter on each creature target player controls.
+  (triggered (enters x (is this))
+    (target p (players))
+    (put-counters (permanents (and creature (controlled-by p))) -1/-1 1))
+  ; {4}, {T}: Proliferate twice.
+  (activated (cost {4} (tap))
+    (proliferate you)
+    (proliferate you)))

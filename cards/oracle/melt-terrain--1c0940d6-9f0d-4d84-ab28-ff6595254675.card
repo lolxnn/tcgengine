@@ -1,0 +1,10 @@
+(card "Melt Terrain"
+  (oracle-id "1c0940d6-9f0d-4d84-ab28-ff6595254675")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Destroy target land. Melt Terrain deals 2 damage to that land's controller.
+  ; The controller is read from the land's last known information once it's destroyed (608.2h).
+  (spell
+    (target t (permanents land))
+    (destroy t)
+    (damage this 2 (controller-of t))))

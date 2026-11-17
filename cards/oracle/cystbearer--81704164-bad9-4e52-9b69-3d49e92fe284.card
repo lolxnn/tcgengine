@@ -1,0 +1,8 @@
+(card "Cystbearer"
+  (oracle-id "81704164-bad9-4e52-9b69-3d49e92fe284")
+  (cost {2}{G})
+  (types creature)
+  (subtypes phyrexian beast)
+  (pt 2 3)
+  ; Infect
+  (keyword infect))

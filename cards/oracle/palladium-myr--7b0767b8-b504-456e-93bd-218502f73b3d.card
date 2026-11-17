@@ -1,0 +1,8 @@
+(card "Palladium Myr"
+  (oracle-id "7b0767b8-b504-456e-93bd-218502f73b3d")
+  (cost {3})
+  (types artifact creature)
+  (subtypes myr)
+  (pt 2 2)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {2})))

@@ -1,0 +1,6 @@
+(card "Inexorable Tide"
+  (oracle-id "40ec0a47-badf-4074-b0a8-749bb7c17b95")
+  (cost {3}{U}{U})
+  (types enchantment)
+  ; Whenever you cast a spell, proliferate.
+  (triggered (casts s any :by you) (proliferate you)))

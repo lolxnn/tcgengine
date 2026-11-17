@@ -1,0 +1,11 @@
+(card "Trigon of Infestation"
+  (oracle-id "6af2b898-7ba0-4641-8234-5171397cf602")
+  (cost {4})
+  (types artifact)
+  ; This artifact enters with three charge counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  ; {G}{G}, {T}: Put a charge counter on this artifact.
+  (activated (cost {G}{G} (tap)) (put-counters this charge 1))
+  ; {2}, {T}, Remove a charge counter from this artifact: Create a 1/1 green Phyrexian Insect creature token with infect.
+  (activated (cost {2} (tap) (remove-counters charge 1))
+    (create-tokens 1 (token "Phyrexian Insect" (types creature) (subtypes phyrexian insect) (colors green) (pt 1 1) (keyword infect)))))

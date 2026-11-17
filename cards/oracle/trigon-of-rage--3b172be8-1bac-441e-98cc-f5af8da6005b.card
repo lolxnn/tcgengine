@@ -1,0 +1,12 @@
+(card "Trigon of Rage"
+  (oracle-id "3b172be8-1bac-441e-98cc-f5af8da6005b")
+  (cost {2})
+  (types artifact)
+  ; This artifact enters with three charge counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  ; {R}{R}, {T}: Put a charge counter on this artifact.
+  (activated (cost {R}{R} (tap)) (put-counters this charge 1))
+  ; {2}, {T}, Remove a charge counter from this artifact: Target creature gets +3/+0 until end of turn.
+  (activated (cost {2} (tap) (remove-counters charge 1))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 0)))))

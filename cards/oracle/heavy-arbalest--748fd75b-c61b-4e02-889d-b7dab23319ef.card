@@ -1,0 +1,12 @@
+(card "Heavy Arbalest"
+  (oracle-id "748fd75b-c61b-4e02-889d-b7dab23319ef")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature doesn't untap during its controller's untap step.
+  (static (forbid (untaps u (is (enchanted)) :untap-step)))
+  ; Equipped creature has "{T}: This creature deals 2 damage to any target."
+  (static (affect (enchanted) (grant-own ping)))
+  (hidden ping (activated (cost (tap)) (target t any-target) (damage this 2 t)))
+  ; Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

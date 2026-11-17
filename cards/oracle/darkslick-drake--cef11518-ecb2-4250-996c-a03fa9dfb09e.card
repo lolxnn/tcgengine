@@ -1,0 +1,10 @@
+(card "Darkslick Drake"
+  (oracle-id "cef11518-ecb2-4250-996c-a03fa9dfb09e")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes phyrexian drake)
+  (pt 2 4)
+  ; Flying
+  ; When this creature dies, draw a card.
+  (keyword flying)
+  (triggered (dies x (is this)) (draw you 1)))

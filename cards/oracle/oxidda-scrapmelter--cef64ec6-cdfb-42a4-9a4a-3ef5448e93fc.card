@@ -1,0 +1,8 @@
+(card "Oxidda Scrapmelter"
+  (oracle-id "cef64ec6-cdfb-42a4-9a4a-3ef5448e93fc")
+  (cost {3}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 3 3)
+  ; When this creature enters, destroy target artifact.
+  (triggered (enters x (is this)) (target t (permanents artifact)) (destroy t)))

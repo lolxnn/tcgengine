@@ -1,0 +1,8 @@
+(card "Withstand Death"
+  (oracle-id "c462adf3-4ade-4b90-bdec-7247b080471f")
+  (cost {G})
+  (types instant)
+  ; Target creature gains indestructible until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

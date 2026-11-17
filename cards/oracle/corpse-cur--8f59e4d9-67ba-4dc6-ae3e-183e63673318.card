@@ -1,0 +1,12 @@
+(card "Corpse Cur"
+  (oracle-id "8f59e4d9-67ba-4dc6-ae3e-183e63673318")
+  (cost {4})
+  (types artifact creature)
+  (subtypes phyrexian dog)
+  (pt 2 2)
+  ; Infect
+  (keyword infect)
+  ; When this creature enters, you may return target creature card with infect from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (and creature (has infect))))
+    (may :by you (move t :to hand))))

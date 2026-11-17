@@ -1,0 +1,10 @@
+(card "Razorverge Thicket"
+  (oracle-id "94f6c407-e665-4032-be13-a01e40c1f306")
+  (types land)
+  ; This land enters tapped unless you control two or fewer other lands.
+  (static
+    (replace (enters x (is this))
+      :if (> (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {G} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of G W))))

@@ -1,0 +1,9 @@
+(card "Chrome Steed"
+  (oracle-id "8475f55e-473c-4df0-bae2-3cbbbde4ff12")
+  (cost {4})
+  (types artifact creature)
+  (subtypes horse)
+  (pt 2 2)
+  ; Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (modify-pt 2 2))))

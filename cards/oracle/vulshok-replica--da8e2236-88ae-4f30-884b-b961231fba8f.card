@@ -1,0 +1,10 @@
+(card "Vulshok Replica"
+  (oracle-id "da8e2236-88ae-4f30-884b-b961231fba8f")
+  (cost {3})
+  (types artifact creature)
+  (subtypes berserker)
+  (pt 3 1)
+  ; {1}{R}, Sacrifice this creature: It deals 3 damage to target player or planeswalker.
+  (activated (cost {1}{R} (sacrifice s (permanents (is this))))
+    (target p (players))
+    (damage s 3 p)))

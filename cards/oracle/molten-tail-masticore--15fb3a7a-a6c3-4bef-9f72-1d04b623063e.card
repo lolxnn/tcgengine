@@ -1,0 +1,15 @@
+(card "Molten-Tail Masticore"
+  (oracle-id "15fb3a7a-a6c3-4bef-9f72-1d04b623063e")
+  (cost {4})
+  (types artifact creature)
+  (subtypes masticore)
+  (pt 4 4)
+  ; At the beginning of your upkeep, sacrifice this creature unless you discard a card.
+  (triggered (step-begins upkeep :of you)
+    (unless-pays you (cost (discard d (cards-in you hand))) (sacrifice this)))
+  ; {4}, Exile a creature card from your graveyard: This creature deals 4 damage to any target.
+  (activated (cost {4} (exile-from g (cards-in you graveyard creature)))
+    (target t any-target)
+    (damage this 4 t))
+  ; {2}: Regenerate this creature.
+  (activated (cost {2}) (regenerate this)))

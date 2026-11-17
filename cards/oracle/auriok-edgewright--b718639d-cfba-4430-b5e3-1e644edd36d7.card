@@ -1,0 +1,9 @@
+(card "Auriok Edgewright"
+  (oracle-id "b718639d-cfba-4430-b5e3-1e644edd36d7")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Metalcraft — This creature has double strike as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (add-ability (keyword double-strike)))))

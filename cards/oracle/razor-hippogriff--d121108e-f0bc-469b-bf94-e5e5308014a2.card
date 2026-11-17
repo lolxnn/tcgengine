@@ -1,0 +1,13 @@
+(card "Razor Hippogriff"
+  (oracle-id "d121108e-f0bc-469b-bf94-e5e5308014a2")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes hippogriff)
+  (pt 3 3)
+  ; Flying
+  ; When this creature enters, return target artifact card from your graveyard to your hand. You gain life equal to that card's mana value.
+  (keyword flying)
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard artifact))
+    (move t :to hand)
+    (gain-life you (mana-value t))))

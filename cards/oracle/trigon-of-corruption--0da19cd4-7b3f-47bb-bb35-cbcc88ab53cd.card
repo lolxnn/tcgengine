@@ -1,0 +1,12 @@
+(card "Trigon of Corruption"
+  (oracle-id "0da19cd4-7b3f-47bb-bb35-cbcc88ab53cd")
+  (cost {4})
+  (types artifact)
+  ; This artifact enters with three charge counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  ; {B}{B}, {T}: Put a charge counter on this artifact.
+  (activated (cost {B}{B} (tap)) (put-counters this charge 1))
+  ; {2}, {T}, Remove a charge counter from this artifact: Put a -1/-1 counter on target creature.
+  (activated (cost {2} (tap) (remove-counters charge 1))
+    (target t creature-permanent)
+    (put-counters t -1/-1 1)))

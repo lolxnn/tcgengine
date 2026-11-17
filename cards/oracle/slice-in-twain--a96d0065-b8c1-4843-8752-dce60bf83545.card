@@ -1,0 +1,10 @@
+(card "Slice in Twain"
+  (oracle-id "a96d0065-b8c1-4843-8752-dce60bf83545")
+  (cost {2}{G}{G})
+  (types instant)
+  ; Destroy target artifact or enchantment.
+  ; Draw a card.
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)
+    (draw you 1)))

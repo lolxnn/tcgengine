@@ -1,0 +1,18 @@
+(card "Golem Artisan"
+  (oracle-id "8537fc2c-c027-4440-bff4-d046fc198428")
+  (cost {5})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 3)
+  ; {2}: Target artifact creature gets +1/+1 until end of turn.
+  (activated (cost {2})
+    (target t (permanents (and artifact creature)))
+    (effect :end-of-turn (affect t (modify-pt 1 1))))
+  ; {2}: Target artifact creature gains your choice of flying, trample, or haste until end of turn.
+  ; The choice is made on resolution (ruling): 0 flying, 1 trample, 2 haste.
+  (activated (cost {2})
+    (target t (permanents (and artifact creature)))
+    (choose-number k :by you :max 2)
+    (if (= k 0) (effect :end-of-turn (affect t (add-ability (keyword flying)))))
+    (if (= k 1) (effect :end-of-turn (affect t (add-ability (keyword trample)))))
+    (if (= k 2) (effect :end-of-turn (affect t (add-ability (keyword haste)))))))

@@ -1,0 +1,12 @@
+(card "Neurok Invisimancer"
+  (oracle-id "e7425964-0028-4156-9037-b303b00e7e11")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; This creature can't be blocked.
+  ; When this creature enters, target creature can't be blocked this turn.
+  (static (affect this (unblockable)))
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable)))))

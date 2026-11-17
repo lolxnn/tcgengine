@@ -254,6 +254,9 @@ pub enum Verb {
         objs: Expr,
         kind: alloc::string::String,
     },
+    /// 701.34a: one additional counter of each kind each permanent or player already has (the
+    /// action proliferate performs on what was chosen).
+    AddCounterOfEachKind(Expr),
     /// 725.1: end the turn.
     EndTurn,
     /// 724.1: you control the player during their next turn.

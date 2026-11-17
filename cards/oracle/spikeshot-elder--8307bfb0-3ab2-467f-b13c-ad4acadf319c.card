@@ -1,0 +1,9 @@
+(card "Spikeshot Elder"
+  (oracle-id "8307bfb0-3ab2-467f-b13c-ad4acadf319c")
+  (cost {R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 1 1)
+  ; {1}{R}{R}: This creature deals damage equal to its power to any target.
+  ; Power on resolution, or last known information if it left the battlefield (608.2h).
+  (activated (cost {1}{R}{R}) (target t any-target) (damage this (power this) t)))

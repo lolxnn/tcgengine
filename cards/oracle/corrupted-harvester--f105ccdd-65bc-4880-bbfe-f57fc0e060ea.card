@@ -1,0 +1,9 @@
+(card "Corrupted Harvester"
+  (oracle-id "f105ccdd-65bc-4880-bbfe-f57fc0e060ea")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 6 3)
+  ; {B}, Sacrifice a creature: Regenerate this creature.
+  (activated (cost {B} (sacrifice c (permanents (and creature (controlled-by you)))))
+    (regenerate this)))

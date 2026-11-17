@@ -253,8 +253,8 @@ struct Cx<'p> {
 }
 
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
-const INTRINSIC: [&str; 8] =
-    ["first-strike", "double-strike", "trample", "deathtouch", "lifelink", "haste", "infect", "vigilance"];
+const INTRINSIC: [&str; 9] =
+    ["first-strike", "double-strike", "trample", "deathtouch", "lifelink", "haste", "infect", "wither", "vigilance"];
 
 impl Cx<'_> {
     fn bind(&mut self, name: &str, ty: Ty, kind: BindKind) -> Bind {
@@ -1653,8 +1653,9 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             };
             Verb::CreateTokens { def: Box::new(card), count: typed(0, &[Ty::Int], cx)?, under }
         }
+        // 122.1: on permanents and/or players (poison counters, 122.1f).
         "put-counters" => Verb::PutCounters {
-            objs: objs(0, cx)?,
+            objs: typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?,
             kind: atom(
                 pos.get(1).ok_or_else(|| Error { message: "(put-counters OBJS KIND N)".into(), span: x.span() })?,
                 "counter kind",
@@ -1671,6 +1672,9 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             .to_string(),
         },
         "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
+        "add-counter-of-each-kind" => {
+            Verb::AddCounterOfEachKind(typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?)
+        }
         "discard" => Verb::Discard(objs(0, cx)?),
         "counter" => Verb::Counter(typed(0, &[Ty::Object], cx)?),
         "draw" => Verb::Draw { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
@@ -1859,8 +1863,9 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
         "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Bool),
         "enchanted" => (Expr::Enchanted, Ty::Object),
+        // The counters of KIND on an object or a player; KIND `any` counts every kind.
         "counters" => {
-            let o = one(cx, &[Ty::Object])?;
+            let o = one(cx, &[Ty::Object, Ty::Player])?;
             let k = atom(
                 l.get(2).ok_or_else(|| Error { message: "(counters OBJ KIND)".into(), span: x.span() })?,
                 "counter kind",

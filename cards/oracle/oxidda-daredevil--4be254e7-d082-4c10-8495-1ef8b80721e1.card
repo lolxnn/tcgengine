@@ -1,0 +1,9 @@
+(card "Oxidda Daredevil"
+  (oracle-id "4be254e7-d082-4c10-8495-1ef8b80721e1")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin artificer)
+  (pt 2 1)
+  ; Sacrifice an artifact: This creature gains haste until end of turn.
+  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you)))))
+    (effect :end-of-turn (affect this (add-ability (keyword haste))))))

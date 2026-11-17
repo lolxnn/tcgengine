@@ -1,0 +1,8 @@
+(card "Grasp of Darkness"
+  (oracle-id "494c819d-7d73-432b-8c96-4cb9dcd31094")
+  (cost {B}{B})
+  (types instant)
+  ; Target creature gets -4/-4 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -4 -4)))))

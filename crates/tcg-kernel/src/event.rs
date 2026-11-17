@@ -71,6 +71,8 @@ pub enum LossReason {
     Life,
     /// 704.5b
     EmptyLibrary,
+    /// 704.5c
+    Poison,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -132,6 +134,10 @@ pub enum Event {
         combat: bool,
         /// 702.2b: the source had deathtouch.
         deathtouch: bool,
+        /// 702.80: the source had wither (120.3d).
+        wither: bool,
+        /// 702.90: the source had infect (120.3b, 120.3d).
+        infect: bool,
         /// 615.12: can't be prevented.
         unpreventable: bool,
     },
@@ -309,6 +315,12 @@ pub enum Event {
     /// 122.1: one (object, kind, amount); `object` may be an entering object's previous id (122.6).
     PutCounters {
         object: ObjectId,
+        kind: alloc::string::String,
+        amount: u32,
+    },
+    /// 122.1: counters put on a player (poison counters, 122.1f).
+    PutPlayerCounters {
+        player: PlayerId,
         kind: alloc::string::String,
         amount: u32,
     },

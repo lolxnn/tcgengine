@@ -419,6 +419,18 @@
       "text_hash": "208cc22b0fa26b97"
     },
     {
+      "rule": "120.3b",
+      "status": "implemented",
+      "reasoning": "Damage to a player from a source with infect adds a PutPlayerCounters poison result event instead of LifeLoss (Damage events record the source's infect when dealt).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "dfde8b8aab04ffb4"
+    },
+    {
       "rule": "120.3c",
       "status": "implemented",
       "reasoning": "Damage to a planeswalker removes that many loyalty counters (a result event).",
@@ -429,6 +441,19 @@
         "k6"
       ],
       "text_hash": "b95f0342823722b0"
+    },
+    {
+      "rule": "120.3d",
+      "status": "implemented",
+      "reasoning": "Damage to a creature from a source with wither or infect isn't marked; a -1/-1 PutCounters result event is added (the Damage event records wither and infect).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "dee9a143b4b2ff44"
     },
     {
       "rule": "120.3e",
@@ -489,6 +514,18 @@
         "k4"
       ],
       "text_hash": "6e689d7cfdc0f4bf"
+    },
+    {
+      "rule": "122.1f",
+      "status": "implemented",
+      "reasoning": "Player counters live on the player (sorted by kind, hashed); put-counters accepts players.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "cfdfc884f688af50"
     },
     {
       "rule": "122.6",
@@ -2026,6 +2063,19 @@
       "text_hash": "563c327739c38cce"
     },
     {
+      "rule": "701.34a",
+      "status": "implemented",
+      "reasoning": "Proliferate is a prelude verb composed of choose, may and the general add-counter-of-each-kind verb, all in one together batch.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "e8036656c94fbe32"
+    },
+    {
       "rule": "702.2b",
       "status": "implemented",
       "reasoning": "Damage from a deathtouch source marks the creature; SBA 704.5h destroys it.",
@@ -2267,6 +2317,18 @@
       "text_hash": "534454e348dea5a2"
     },
     {
+      "rule": "702.90",
+      "status": "implemented",
+      "reasoning": "Infect is an intrinsic keyword read by the damage results (120.3b, 120.3d); works from any zone since the source's characteristics are read when damage is dealt (702.90e).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "3e6765f4a6c999b8"
+    },
+    {
       "rule": "702.111b",
       "status": "implemented",
       "reasoning": "Menace: a prelude keyword granting min-blockers 2.",
@@ -2313,6 +2375,18 @@
         "k1"
       ],
       "text_hash": "2c3739263c1fcc19"
+    },
+    {
+      "rule": "704.5c",
+      "status": "implemented",
+      "reasoning": "Players hold counters (122.1); ten or more poison counters lose the game (LossReason::Poison).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "6965a2e6aa6f8805"
     },
     {
       "rule": "704.5d",
@@ -2398,6 +2472,18 @@
         "k4"
       ],
       "text_hash": "0c786517fb5b05fd"
+    },
+    {
+      "rule": "704.5q",
+      "status": "implemented",
+      "reasoning": "A permanent with both +1/+1 and -1/-1 counters loses N of each, N the smaller (two RemoveCounters events in the SBA batch).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "edf78450144bb342"
     },
     {
       "rule": "705.1",

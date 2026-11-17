@@ -1,0 +1,15 @@
+(card "Skithiryx, the Blight Dragon"
+  (oracle-id "daf6c421-e7f7-4fc6-967c-65f4ab96fcfd")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian dragon skeleton)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Infect
+  (keyword infect)
+  ; {B}: Skithiryx gains haste until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword haste)))))
+  ; {B}{B}: Regenerate Skithiryx.
+  (activated (cost {B}{B}) (regenerate this)))

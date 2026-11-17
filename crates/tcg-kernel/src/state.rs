@@ -191,6 +191,8 @@ pub(crate) struct Player {
     pub mulligans: u32,
     /// 106.4: mana by color, W U B R G C.
     pub pool: [u32; 6],
+    /// 122.1: counters on the player (poison, 122.1f), by kind, sorted.
+    pub counters: Vec<(alloc::string::String, u32)>,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug, Default)]
@@ -289,6 +291,7 @@ impl State {
             lands_played: 0,
             mulligans: 0,
             pool: [0; 6],
+            counters: Vec::new(),
         };
         State {
             core: Core {
@@ -683,7 +686,7 @@ impl State {
             Event::Mulligan { player, count } => self.core.players[player.0 as usize].mulligans = *count,
             Event::Tap { object } => self.object_mut(*object).tapped = true,
             Event::Untap { object } => self.object_mut(*object).tapped = false,
-            Event::Damage { source, to, amount, deathtouch, .. } => {
+            Event::Damage { source, to, amount, deathtouch, wither, infect, .. } => {
                 if let DamageTarget::Object(o) = to
                     && *amount > 0
                 {
@@ -698,7 +701,11 @@ impl State {
                 if let DamageTarget::Object(o) = to
                     && let Some(obj) = self.core.objects.get_mut(o.0)
                 {
-                    obj.damage = obj.damage.saturating_add(*amount);
+                    // 120.3d, 702.90c: from a source with wither or infect it isn't marked (its
+                    // result is -1/-1 counters, a result event).
+                    if !(*wither || *infect) {
+                        obj.damage = obj.damage.saturating_add(*amount);
+                    }
                     obj.deathtouched |= *deathtouch && *amount > 0;
                     if i64::from(obj.damage) > max {
                         return Err(Limit::Magnitude);
@@ -983,6 +990,18 @@ impl State {
                 self.core.memory.retain(|(o, _)| o != object);
                 self.core.memory.push((*object, value.clone()));
             }
+            // 122.1: counters on a player.
+            Event::PutPlayerCounters { player, kind, amount } => {
+                let max = self.limits.max_magnitude as u32;
+                let p = &mut self.core.players[player.0 as usize];
+                match p.counters.iter_mut().find(|(k, _)| k == kind) {
+                    Some((_, n)) => *n = n.saturating_add(*amount).min(max),
+                    None => {
+                        p.counters.push((kind.clone(), *amount));
+                        p.counters.sort();
+                    }
+                }
+            }
             // 122.6: counters put on an object entering in the same batch go on what it became.
             Event::PutCounters { object, kind, amount } => {
                 let id =
@@ -1225,6 +1244,11 @@ impl State {
             s.u32(p.mulligans);
             for n in p.pool {
                 s.u32(n);
+            }
+            s.len(p.counters.len());
+            for (k, n) in &p.counters {
+                k.canon(s);
+                s.u32(*n);
             }
         }
         for zone in [&c.battlefield, &c.exile, &c.stack] {

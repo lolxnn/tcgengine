@@ -507,6 +507,7 @@ impl Game {
         let of = |o: ObjectId| self.chars(o).map(|c| c.controller).unwrap_or_else(|| self.controller(o));
         match e {
             Event::Draw { player, .. }
+            | Event::PutPlayerCounters { player, .. }
             | Event::LifeGain { player, .. }
             | Event::LifeLoss { player, .. }
             | Event::LoseGame { player, .. } => *player,
@@ -520,11 +521,22 @@ impl Game {
 
     /// 120.3: the results of a damage event, as events of the same batch.
     fn damage_results(&self, e: &Event) -> Vec<Event> {
-        let Event::Damage { source, to, amount, .. } = e else { return Vec::new() };
+        let Event::Damage { source, to, amount, wither, infect, .. } = e else { return Vec::new() };
         let mut out = Vec::new();
-        // 120.3a
+        // 120.3a; 120.3b, 702.90b: from a source with infect, poison counters instead of life loss.
         if let DamageTarget::Player(p) = to {
-            out.push(Event::LifeLoss { player: *p, amount: *amount });
+            out.push(if *infect {
+                Event::PutPlayerCounters { player: *p, kind: alloc::string::String::from("poison"), amount: *amount }
+            } else {
+                Event::LifeLoss { player: *p, amount: *amount }
+            });
+        }
+        // 120.3d, 702.90c: to a creature, from a source with wither or infect: -1/-1 counters.
+        if let DamageTarget::Object(o) = to
+            && (*wither || *infect)
+            && self.chars(*o).is_some_and(|c| c.is(tcg_ir::CardType::Creature))
+        {
+            out.push(Event::PutCounters { object: *o, kind: alloc::string::String::from("-1/-1"), amount: *amount });
         }
         // 120.3c: damage to a planeswalker removes that many loyalty counters.
         if let DamageTarget::Object(o) = to

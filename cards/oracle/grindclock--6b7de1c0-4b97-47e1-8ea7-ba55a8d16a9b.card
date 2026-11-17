@@ -1,0 +1,10 @@
+(card "Grindclock"
+  (oracle-id "6b7de1c0-4b97-47e1-8ea7-ba55a8d16a9b")
+  (cost {2})
+  (types artifact)
+  ; {T}: Put a charge counter on this artifact.
+  (activated (cost (tap)) (put-counters this charge 1))
+  ; {T}: Target player mills X cards, where X is the number of charge counters on this artifact.
+  (activated (cost (tap))
+    (target p (players))
+    (move (top-of-library p (counters this charge)) :to graveyard :cause mill)))
