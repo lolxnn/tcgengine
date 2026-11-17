@@ -1,0 +1,865 @@
+//! Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13):
+//! types, binding scope, totality (no recursive prelude definitions).
+
+use std::collections::{HashMap, HashSet};
+
+use tcg_ir::*;
+
+use crate::reader::{Span, Sx};
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Error {
+    pub message: String,
+    pub span: Span,
+}
+
+fn err<T>(at: &Sx, message: impl Into<String>) -> Result<T, Error> {
+    Err(Error { message: message.into(), span: at.span() })
+}
+
+// ---------------------------------------------------------------------------------------------
+// Prelude (ir-v2 §1, §12)
+
+#[derive(Clone, Debug)]
+struct Macro {
+    params: Vec<String>,
+    body: Vec<Sx>,
+}
+
+/// Prelude definitions: `(defverb NAME (PARAM…) BODY…)` expands in statement position,
+/// `(defselector NAME (PARAM…) EXPR)` in expression position.
+#[derive(Clone, Debug, Default)]
+pub struct Prelude {
+    verbs: HashMap<String, Macro>,
+    selectors: HashMap<String, Macro>,
+}
+
+impl Prelude {
+    pub fn parse(forms: &[Sx]) -> Result<Prelude, Error> {
+        let mut p = Prelude::default();
+        for f in forms {
+            let items = f.list().ok_or_else(|| Error { message: "expected a definition".into(), span: f.span() })?;
+            let kind = f.head().unwrap_or("");
+            if !matches!(kind, "defverb" | "defselector") || items.len() < 4 {
+                return err(f, "expected (defverb NAME (PARAMS) BODY…) or (defselector NAME (PARAMS) EXPR)");
+            }
+            let name =
+                items[1].atom().ok_or_else(|| Error { message: "definition name".into(), span: items[1].span() })?;
+            let params = items[2]
+                .list()
+                .ok_or_else(|| Error { message: "parameter list".into(), span: items[2].span() })?
+                .iter()
+                .map(|x| {
+                    x.atom().map(String::from).ok_or_else(|| Error { message: "parameter".into(), span: x.span() })
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let m = Macro { params, body: items[3..].to_vec() };
+            let table = if kind == "defverb" { &mut p.verbs } else { &mut p.selectors };
+            if table.insert(name.to_string(), m).is_some() {
+                return err(&items[1], format!("{name} defined twice"));
+            }
+        }
+        p.check_acyclic()?;
+        Ok(p)
+    }
+
+    /// R5: the prelude's call graph is acyclic.
+    fn check_acyclic(&self) -> Result<(), Error> {
+        /// Names a body may call: verbs only as list heads, selectors anywhere.
+        fn uses(x: &Sx, heads: &mut HashSet<String>, atoms: &mut HashSet<String>) {
+            match x {
+                Sx::Atom(a, _) => {
+                    atoms.insert(a.clone());
+                }
+                Sx::List(items, _) => {
+                    if let Some(h) = items.first().and_then(Sx::atom) {
+                        heads.insert(h.to_string());
+                    }
+                    items.iter().for_each(|i| uses(i, heads, atoms));
+                }
+                Sx::Str(..) => {}
+            }
+        }
+        let all: HashMap<&String, &Macro> = self.verbs.iter().chain(self.selectors.iter()).collect();
+        let verbs: HashSet<&String> = self.verbs.keys().collect();
+        let mut done: HashSet<&String> = HashSet::new();
+        fn visit<'a>(
+            n: &'a String,
+            all: &HashMap<&'a String, &'a Macro>,
+            verbs: &HashSet<&'a String>,
+            path: &mut Vec<&'a String>,
+            done: &mut HashSet<&'a String>,
+        ) -> Result<(), Error> {
+            if done.contains(n) {
+                return Ok(());
+            }
+            if path.contains(&n) {
+                return Err(Error {
+                    message: format!("prelude definitions are recursive through {n} (R5)"),
+                    span: Span::default(),
+                });
+            }
+            path.push(n);
+            let (mut heads, mut atoms) = (HashSet::new(), HashSet::new());
+            all[n].body.iter().for_each(|b| uses(b, &mut heads, &mut atoms));
+            for (other, _) in all.iter() {
+                let called = if verbs.contains(*other) { heads.contains(*other) } else { atoms.contains(*other) };
+                if called {
+                    visit(other, all, verbs, path, done)?;
+                }
+            }
+            path.pop();
+            done.insert(n);
+            Ok(())
+        }
+        for n in all.keys() {
+            visit(n, &all, &verbs, &mut Vec::new(), &mut done)?;
+        }
+        Ok(())
+    }
+}
+
+/// Forms that introduce a binding as their second element.
+const BINDERS: [&str; 7] = ["as", "let", "choose", "for-each", "search", "sacrifice-cost", "target"];
+
+fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32) -> Result<Vec<Sx>, Error> {
+    // A last parameter `&rest` takes the remaining arguments and is spliced where it appears.
+    let variadic = m.params.last().is_some_and(|p| p.starts_with('&'));
+    let fixed = m.params.len() - usize::from(variadic);
+    if args.len() < fixed || (!variadic && args.len() != fixed) {
+        return err(
+            at,
+            format!("expected {}{} arguments, found {}", fixed, if variadic { "+" } else { "" }, args.len()),
+        );
+    }
+    // Rename names the template binds, so they can't capture the caller's names.
+    let mut renames: HashMap<String, String> = HashMap::new();
+    fn binders(x: &Sx, params: &[String], out: &mut HashMap<String, String>, fresh: &mut u32) {
+        if let Sx::List(items, _) = x {
+            if let (Some(h), Some(Sx::Atom(n, _))) = (items.first().and_then(Sx::atom), items.get(1))
+                && BINDERS.contains(&h)
+                && !params.contains(n)
+                && !out.contains_key(n)
+            {
+                *fresh += 1;
+                out.insert(n.clone(), format!("{n}%{fresh}"));
+            }
+            items.iter().for_each(|i| binders(i, params, out, fresh));
+        }
+    }
+    m.body.iter().for_each(|b| binders(b, &m.params, &mut renames, fresh));
+    fn subst(x: &Sx, m: &Macro, args: &[Sx], fixed: usize, renames: &HashMap<String, String>) -> Vec<Sx> {
+        match x {
+            Sx::Atom(a, s) => {
+                if a.starts_with('&') && m.params.last() == Some(a) {
+                    args[fixed..].to_vec()
+                } else if let Some(i) = m.params.iter().position(|p| p == a) {
+                    vec![args[i].clone()]
+                } else if let Some(r) = renames.get(a) {
+                    vec![Sx::Atom(r.clone(), *s)]
+                } else {
+                    vec![x.clone()]
+                }
+            }
+            Sx::List(items, s) => {
+                vec![Sx::List(items.iter().flat_map(|i| subst(i, m, args, fixed, renames)).collect(), *s)]
+            }
+            Sx::Str(..) => vec![x.clone()],
+        }
+    }
+    Ok(m.body.iter().flat_map(|b| subst(b, m, args, fixed, &renames)).collect())
+}
+
+// ---------------------------------------------------------------------------------------------
+// Types and scope
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Ty {
+    Int,
+    Bool,
+    Player,
+    Players,
+    Object,
+    Objects,
+    /// "Any target": an object or a player (115.4).
+    Target,
+    Targets,
+}
+
+struct Cx<'p> {
+    prelude: &'p Prelude,
+    names: Vec<(String, Bind, Ty)>,
+    kinds: Vec<BindKind>,
+    fresh: u32,
+    depth: u32,
+}
+
+impl Cx<'_> {
+    fn bind(&mut self, name: &str, ty: Ty, kind: BindKind) -> Bind {
+        let b = Bind(self.kinds.len() as u16);
+        self.kinds.push(kind);
+        self.names.push((name.to_string(), b, ty));
+        b
+    }
+    fn lookup(&self, name: &str) -> Option<(Bind, Ty)> {
+        self.names.iter().rev().find(|(n, ..)| n == name).map(|(_, b, t)| (*b, *t))
+    }
+    /// Run `f` in a nested scope: names bound inside aren't visible after it.
+    fn scoped<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T, Error>) -> Result<T, Error> {
+        let mark = self.names.len();
+        let r = f(self);
+        self.names.truncate(mark);
+        r
+    }
+    fn enter(&mut self, at: &Sx) -> Result<(), Error> {
+        self.depth += 1;
+        if self.depth > 64 { err(at, "expansion too deep") } else { Ok(()) }
+    }
+}
+
+fn list<'a>(x: &'a Sx, what: &str) -> Result<&'a [Sx], Error> {
+    x.list().ok_or_else(|| Error { message: format!("expected {what}"), span: x.span() })
+}
+
+fn atom<'a>(x: &'a Sx, what: &str) -> Result<&'a str, Error> {
+    x.atom().ok_or_else(|| Error { message: format!("expected {what}"), span: x.span() })
+}
+
+/// Split `items` into positional arguments and `:key value` / `:flag` arguments.
+fn args<'a>(items: &'a [Sx], flags: &[&str]) -> (Vec<&'a Sx>, HashMap<&'a str, Option<&'a Sx>>) {
+    let mut pos = Vec::new();
+    let mut named = HashMap::new();
+    let mut i = 0;
+    while i < items.len() {
+        match items[i].atom() {
+            Some(k) if k.starts_with(':') => {
+                let key = &k[1..];
+                if flags.contains(&key) {
+                    named.insert(key, None);
+                    i += 1;
+                } else {
+                    named.insert(key, items.get(i + 1));
+                    i += 2;
+                }
+            }
+            _ => {
+                pos.push(&items[i]);
+                i += 1;
+            }
+        }
+    }
+    (pos, named)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Cards
+
+pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
+    let items = list(form, "(card …)")?;
+    if form.head() != Some("card") {
+        return err(form, "expected (card \"Name\" …)");
+    }
+    let name = match items.get(1) {
+        Some(Sx::Str(s, _)) => s.clone(),
+        _ => return err(form, "card name string"),
+    };
+    let mut card = CardDef {
+        name,
+        oracle_id: None,
+        mana_cost: None,
+        supertypes: Vec::new(),
+        types: Vec::new(),
+        subtypes: Vec::new(),
+        power: None,
+        toughness: None,
+        abilities: Vec::new(),
+    };
+    for f in &items[2..] {
+        let fl = list(f, "a card field or ability")?;
+        let rest = &fl[1..];
+        match f.head().unwrap_or("") {
+            "oracle-id" => match rest.first() {
+                Some(Sx::Str(s, _)) => card.oracle_id = Some(s.clone()),
+                _ => return err(f, "(oracle-id \"uuid\")"),
+            },
+            "cost" => card.mana_cost = Some(mana(rest.first().unwrap_or(f))?),
+            "supertypes" => {
+                for t in rest {
+                    card.supertypes.push(
+                        Supertype::parse(atom(t, "supertype")?)
+                            .ok_or_else(|| Error { message: "unknown supertype".into(), span: t.span() })?,
+                    );
+                }
+            }
+            "types" => {
+                for t in rest {
+                    card.types.push(
+                        CardType::parse(atom(t, "card type")?)
+                            .ok_or_else(|| Error { message: "unknown card type".into(), span: t.span() })?,
+                    );
+                }
+            }
+            "subtypes" => {
+                for t in rest {
+                    card.subtypes.push(atom(t, "subtype")?.to_string());
+                }
+            }
+            "pt" => {
+                let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
+                match (n(rest.first()), n(rest.get(1))) {
+                    (Some(p), Some(t)) => (card.power, card.toughness) = (Some(p), Some(t)),
+                    _ => return err(f, "(pt POWER TOUGHNESS)"),
+                }
+            }
+            "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
+            "activated" => {
+                let cost_form = rest
+                    .first()
+                    .ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
+                let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0 };
+                let cost = cost(cost_form, &mut cx)?;
+                let (sorcery, body_from) = match rest.get(1).and_then(Sx::atom) {
+                    Some(":sorcery") => (true, 2),
+                    _ => (false, 1),
+                };
+                let program = program_in(&rest[body_from..], &mut cx)?;
+                card.abilities.push(Ability::Activated { cost, opts: ActivationOpts { sorcery }, program });
+            }
+            other => {
+                return err(
+                    f,
+                    format!("unknown card field or ability `{other}` (K2 has spell and activated abilities)"),
+                );
+            }
+        }
+    }
+    card.normalize();
+    Ok(card)
+}
+
+fn mana(x: &Sx) -> Result<ManaCost, Error> {
+    let a = atom(x, "mana cost like {1}{R}")?;
+    ManaCost::parse(a).ok_or_else(|| Error { message: format!("unsupported mana cost {a}"), span: x.span() })
+}
+
+fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Program, Error> {
+    let mut cx = Cx { prelude, names: Vec::new(), kinds: Vec::new(), fresh: 0, depth: 0 };
+    program_in(items, &mut cx)
+}
+
+/// Header forms first (targets, additional costs), then the body.
+fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
+    let mut header = Header::default();
+    let mut i = 0;
+    while let Some(f) = items.get(i) {
+        match f.head() {
+            Some("target") => {
+                let l = list(f, "(target NAME SET)")?;
+                let (name, set) = match l {
+                    [_, n, s] => (atom(n, "target name")?, s),
+                    _ => return err(f, "(target NAME SET)"),
+                };
+                let (from, ty) = expr(set, cx)?;
+                let ty = match ty {
+                    Ty::Objects => Ty::Object,
+                    Ty::Targets => Ty::Target,
+                    Ty::Players => Ty::Player,
+                    _ => return err(set, "a target comes from a set of objects or players"),
+                };
+                let bind = cx.bind(name, ty, BindKind::Live);
+                header.targets.push(Target { bind, from });
+            }
+            Some("additional-cost") => {
+                let l = list(f, "(additional-cost (cost …))")?;
+                header.additional_cost = Some(cost(l.get(1).unwrap_or(f), cx)?);
+            }
+            _ => break,
+        }
+        i += 1;
+    }
+    let body = block(&items[i..], cx)?;
+    Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
+}
+
+fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
+    if x.head() != Some("cost") {
+        return err(x, "(cost …)");
+    }
+    let mut c = Cost::default();
+    for part in &list(x, "cost")?[1..] {
+        if part.atom().is_some_and(|a| a.starts_with('{')) {
+            c.mana = Some(mana(part)?);
+            continue;
+        }
+        let l = list(part, "a cost component")?;
+        let (pos, named) = args(&l[1..], &[]);
+        let count = |cx: &Cx| -> Result<u32, Error> {
+            let _ = cx;
+            match named.get("count").copied().flatten() {
+                None => Ok(1),
+                Some(n) => n
+                    .atom()
+                    .and_then(|a| a.parse().ok())
+                    .ok_or_else(|| Error { message: ":count N".into(), span: n.span() }),
+            }
+        };
+        match part.head().unwrap_or("") {
+            "tap" => c.parts.push(CostPart::Tap),
+            "pay-life" => {
+                let n = pos.first().and_then(|a| a.atom()).and_then(|a| a.parse().ok());
+                c.parts.push(CostPart::PayLife(
+                    n.ok_or_else(|| Error { message: "(pay-life N)".into(), span: part.span() })?,
+                ));
+            }
+            k @ ("sacrifice" | "discard" | "exile-from") => {
+                let [name, set] = pos[..] else { return err(part, format!("({k} NAME SET [:count N])")) };
+                let (from, ty) = expr(set, cx)?;
+                if ty != Ty::Objects {
+                    return err(set, "expected a set of objects");
+                }
+                let n = count(cx)?;
+                // 608.2h: what was paid is read through last known information (Fling).
+                let bind = cx.bind(atom(name, "name")?, if n == 1 { Ty::Object } else { Ty::Objects }, BindKind::Live);
+                c.parts.push(match k {
+                    "sacrifice" => CostPart::Sacrifice { bind, from, count: n },
+                    "discard" => CostPart::Discard { bind, from, count: n },
+                    _ => CostPart::ExileFrom { bind, from, count: n },
+                });
+            }
+            other => return err(part, format!("unknown cost component `{other}`")),
+        }
+    }
+    Ok(c)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Statements
+
+fn block(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
+    let mut out = Vec::new();
+    for x in items {
+        stmt(x, cx, &mut out)?;
+    }
+    Ok(out)
+}
+
+fn nested(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
+    cx.scoped(|cx| block(items, cx))
+}
+
+fn expect(x: &Sx, ty: Ty, want: &[Ty], what: &str) -> Result<(), Error> {
+    if want.contains(&ty) { Ok(()) } else { err(x, format!("expected {what}, found {ty:?}")) }
+}
+
+/// Compile one statement; prelude verbs may expand to several.
+fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
+    let l = list(x, "a statement")?;
+    let head = x.head().ok_or_else(|| Error { message: "statement".into(), span: x.span() })?;
+    if let Some(m) = cx.prelude.verbs.get(head).cloned() {
+        cx.enter(x)?;
+        let expanded = expand(&m, &l[1..], x, &mut cx.fresh)?;
+        for e in &expanded {
+            stmt(e, cx, out)?;
+        }
+        cx.depth -= 1;
+        return Ok(());
+    }
+    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped"]);
+    let s = match head {
+        "as" => {
+            let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
+            let mut inner_out = Vec::new();
+            stmt(inner, cx, &mut inner_out)?;
+            let [s] = <[Stmt; 1]>::try_from(inner_out)
+                .map_err(|_| Error { message: "`as` binds one statement".into(), span: inner.span() })?;
+            let (ty, kind) = match &s {
+                Stmt::Verb(Verb::Damage { .. } | Verb::GainLife { .. } | Verb::LoseLife { .. }) => {
+                    (Ty::Int, BindKind::Result)
+                }
+                Stmt::Verb(_) | Stmt::Together(_) => (Ty::Objects, BindKind::Moved),
+                Stmt::ForEach { .. } => (Ty::Objects, BindKind::Live),
+                Stmt::May { .. } | Stmt::Pay { .. } => (Ty::Bool, BindKind::Result),
+                _ => return err(inner, "`as` binds a verb, may, pay, together or for-each"),
+            };
+            let bind = cx.bind(atom(name, "name")?, ty, kind);
+            Stmt::As { bind, stmt: Box::new(s) }
+        }
+        "let" => {
+            let [name, e] = pos[..] else { return err(x, "(let NAME EXPR)") };
+            let (expr, ty) = expr(e, cx)?;
+            let kind = if matches!(ty, Ty::Object | Ty::Objects) { BindKind::Live } else { BindKind::Result };
+            let bind = cx.bind(atom(name, "name")?, ty, kind);
+            Stmt::Let { bind, expr }
+        }
+        "choose" => {
+            let [name, set] = pos[..] else { return err(x, "(choose NAME SET :by P [:count N | :up-to N] [:hidden])") };
+            let (from, ty) = expr(set, cx)?;
+            expect(set, ty, &[Ty::Objects], "a set of objects")?;
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let (count, one) = match (named.get("count").copied().flatten(), named.get("up-to").copied().flatten()) {
+                (Some(n), None) => {
+                    let (e, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    let one = e == Expr::Int(1);
+                    (Count::Exactly(e), one)
+                }
+                (None, Some(n)) => {
+                    let (e, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    (Count::UpTo(e), false)
+                }
+                (None, None) => (Count::Exactly(Expr::Int(1)), true),
+                _ => return err(x, ":count and :up-to are exclusive"),
+            };
+            let bind = cx.bind(atom(name, "name")?, if one { Ty::Object } else { Ty::Objects }, BindKind::Live);
+            Stmt::Choose { bind, from, by, count, hidden: named.contains_key("hidden") }
+        }
+        "may" => {
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let body_items: Vec<Sx> = pos.iter().map(|s| (*s).clone()).collect();
+            Stmt::May { by, body: nested(&body_items, cx)? }
+        }
+        "if" => {
+            let cond_sx = pos.first().ok_or_else(|| Error { message: "(if COND …)".into(), span: x.span() })?;
+            let (cond, t) = expr(cond_sx, cx)?;
+            expect(cond_sx, t, &[Ty::Bool], "a condition")?;
+            let else_at = l.iter().position(|i| i.atom() == Some(":else")).unwrap_or(l.len());
+            let then_items: Vec<Sx> = l[2..else_at].to_vec();
+            let else_items: Vec<Sx> = l.get(else_at + 1..).map(<[Sx]>::to_vec).unwrap_or_default();
+            Stmt::If { cond, then: nested(&then_items, cx)?, otherwise: nested(&else_items, cx)? }
+        }
+        "for-each" => {
+            let (name, set) = match l {
+                [_, n, s, ..] => (atom(n, "name")?, s),
+                _ => return err(x, "(for-each NAME SET BODY…)"),
+            };
+            let (over, ty) = expr(set, cx)?;
+            let elem = match ty {
+                Ty::Players => Ty::Player,
+                Ty::Objects => Ty::Object,
+                _ => return err(set, "for-each ranges over players or objects"),
+            };
+            let body_items: Vec<Sx> = l[3..].to_vec();
+            cx.scoped(|cx| {
+                let bind = cx.bind(name, elem, if elem == Ty::Object { BindKind::Live } else { BindKind::Result });
+                Ok(Stmt::ForEach { bind, over, body: block(&body_items, cx)? })
+            })?
+        }
+        "yield" => {
+            let [e] = pos[..] else { return err(x, "(yield EXPR)") };
+            let (v, t) = expr(e, cx)?;
+            expect(e, t, &[Ty::Object, Ty::Objects], "objects")?;
+            Stmt::Yield(v)
+        }
+        "together" => Stmt::Together(nested(&l[1..], cx)?),
+        "pay" => {
+            let [c] = pos[..] else { return err(x, "(pay (cost …) :by P [:optional])") };
+            let cost = cost(c, cx)?;
+            Stmt::Pay {
+                cost,
+                by: named_expr(&named, "by", x, cx, &[Ty::Player])?,
+                optional: named.contains_key("optional"),
+            }
+        }
+        _ => Stmt::Verb(verb(head, x, &pos, &named, cx)?),
+    };
+    out.push(s);
+    Ok(())
+}
+
+fn named_expr(named: &HashMap<&str, Option<&Sx>>, key: &str, at: &Sx, cx: &mut Cx, want: &[Ty]) -> Result<Expr, Error> {
+    let v = named
+        .get(key)
+        .copied()
+        .flatten()
+        .ok_or_else(|| Error { message: format!(":{key} is required"), span: at.span() })?;
+    let (e, t) = expr(v, cx)?;
+    expect(v, t, want, &format!("{want:?}"))?;
+    Ok(e)
+}
+
+fn zone(x: &Sx) -> Result<ZoneName, Error> {
+    Ok(match atom(x, "zone")? {
+        "library" => ZoneName::Library,
+        "hand" => ZoneName::Hand,
+        "battlefield" => ZoneName::Battlefield,
+        "graveyard" => ZoneName::Graveyard,
+        "stack" => ZoneName::Stack,
+        "exile" => ZoneName::Exile,
+        z => return err(x, format!("unknown zone {z}")),
+    })
+}
+
+fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx: &mut Cx) -> Result<Verb, Error> {
+    let objs = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
+        let a = pos.get(i).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
+        let (e, t) = expr(a, cx)?;
+        expect(a, t, &[Ty::Object, Ty::Objects], "objects")?;
+        Ok(e)
+    };
+    let typed = |i: usize, want: &[Ty], cx: &mut Cx| -> Result<Expr, Error> {
+        let a = pos
+            .get(i)
+            .ok_or_else(|| Error { message: format!("missing argument {} of {head}", i + 1), span: x.span() })?;
+        let (e, t) = expr(a, cx)?;
+        expect(a, t, want, &format!("{want:?}"))?;
+        Ok(e)
+    };
+    Ok(match head {
+        "move" => {
+            let to = zone(
+                named
+                    .get("to")
+                    .copied()
+                    .flatten()
+                    .ok_or_else(|| Error { message: "(move OBJECTS :to ZONE …)".into(), span: x.span() })?,
+            )?;
+            let place = match named.get("position").copied().flatten().and_then(Sx::atom) {
+                Some("bottom") => Place::Bottom,
+                _ => Place::Top,
+            };
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Some(e)
+                }
+                None => None,
+            };
+            let cause = match named.get("cause").copied().flatten().and_then(Sx::atom) {
+                Some("exile") => MoveCause::Exile,
+                Some("mill") => MoveCause::Mill,
+                _ => MoveCause::Effect,
+            };
+            Verb::Move { objs: objs(0, cx)?, to, place, tapped: named.contains_key("tapped"), under, cause }
+        }
+        "destroy" => Verb::Destroy(objs(0, cx)?),
+        "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
+        "discard" => Verb::Discard(objs(0, cx)?),
+        "counter" => Verb::Counter(typed(0, &[Ty::Object], cx)?),
+        "draw" => Verb::Draw { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        "damage" => Verb::Damage {
+            source: typed(0, &[Ty::Object], cx)?,
+            amount: typed(1, &[Ty::Int], cx)?,
+            to: typed(2, &[Ty::Object, Ty::Player, Ty::Target], cx)?,
+        },
+        "gain-life" => Verb::GainLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        "lose-life" => Verb::LoseLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        "shuffle" => Verb::Shuffle(typed(0, &[Ty::Player], cx)?),
+        "tap" => Verb::Tap(objs(0, cx)?),
+        "untap" => Verb::Untap(objs(0, cx)?),
+        "add-mana" => {
+            let who = typed(0, &[Ty::Player], cx)?;
+            let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
+            let mana = match m.head() {
+                Some("one-of") => {
+                    let mut colors = Vec::new();
+                    for c in &list(m, "one-of")?[1..] {
+                        colors.push(match atom(c, "color")? {
+                            "W" => 0,
+                            "U" => 1,
+                            "B" => 2,
+                            "R" => 3,
+                            "G" => 4,
+                            _ => return err(c, "W U B R or G"),
+                        });
+                    }
+                    ManaSpec::OneOf(colors)
+                }
+                _ => ManaSpec::Exactly(mana(m)?),
+            };
+            Verb::AddMana { who, mana }
+        }
+        other => return err(x, format!("unknown statement `{other}`")),
+    })
+}
+
+// ---------------------------------------------------------------------------------------------
+// Expressions
+
+fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
+    if let Some(a) = x.atom() {
+        if let Ok(n) = a.parse::<i64>() {
+            return Ok((Expr::Int(n), Ty::Int));
+        }
+        return match a {
+            "this" => Ok((Expr::This, Ty::Object)),
+            "you" => Ok((Expr::You, Ty::Player)),
+            "true" => Ok((Expr::Bool(true), Ty::Bool)),
+            "false" => Ok((Expr::Bool(false), Ty::Bool)),
+            _ => {
+                if let Some((b, t)) = cx.lookup(a) {
+                    Ok((Expr::Var(b), t))
+                } else if let Some(m) = cx.prelude.selectors.get(a).cloned() {
+                    selector_call(&m, &[], x, cx)
+                } else {
+                    err(x, format!("`{a}` is not bound"))
+                }
+            }
+        };
+    }
+    let l = list(x, "an expression")?;
+    let head = x.head().ok_or_else(|| Error { message: "expression".into(), span: x.span() })?;
+    if let Some(m) = cx.prelude.selectors.get(head).cloned() {
+        return selector_call(&m, &l[1..], x, cx);
+    }
+    let one = |cx: &mut Cx, want: &[Ty]| -> Result<Expr, Error> {
+        let a = l.get(1).ok_or_else(|| Error { message: format!("({head} …)"), span: x.span() })?;
+        let (e, t) = expr(a, cx)?;
+        expect(a, t, want, &format!("{want:?}"))?;
+        Ok(e)
+    };
+    let b = Box::new;
+    Ok(match head {
+        "players" => (Expr::Players, Ty::Players),
+        "opponents" => {
+            let of = if l.len() > 1 { one(cx, &[Ty::Player])? } else { Expr::You };
+            (Expr::Opponents(b(of)), Ty::Players)
+        }
+        "controller-of" => (Expr::ControllerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
+        "owner-of" => (Expr::OwnerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
+        "permanents" => (
+            Expr::Objects { zones: vec![ZoneName::Battlefield], owner: None, pred: pred_opt(l.get(1), cx)? },
+            Ty::Objects,
+        ),
+        "spells" => {
+            (Expr::Objects { zones: vec![ZoneName::Stack], owner: None, pred: pred_opt(l.get(1), cx)? }, Ty::Objects)
+        }
+        "cards-in" => {
+            let (p, pt) = expr(
+                l.get(1).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?,
+                cx,
+            )?;
+            expect(&l[1], pt, &[Ty::Player], "a player")?;
+            let z =
+                zone(l.get(2).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?)?;
+            (Expr::Objects { zones: vec![z], owner: Some(b(p)), pred: pred_opt(l.get(3), cx)? }, Ty::Objects)
+        }
+        "players-or" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Objects], "objects")?;
+            (Expr::PlayersOrObjects { players: true, objects: b(e) }, Ty::Targets)
+        }
+        "top-of-library" => {
+            let (p, pt) = expr(&l[1], cx)?;
+            expect(&l[1], pt, &[Ty::Player], "a player")?;
+            let (n, nt) =
+                expr(l.get(2).ok_or_else(|| Error { message: "(top-of-library P N)".into(), span: x.span() })?, cx)?;
+            expect(&l[2], nt, &[Ty::Int], "a number")?;
+            (Expr::TopOfLibrary(b(p), b(n)), Ty::Objects)
+        }
+        "count" => (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Int),
+        "power" => (Expr::Power(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        "toughness" => (Expr::Toughness(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        "mana-value" => (Expr::ManaValue(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
+        "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Bool),
+        "not" => (Expr::Not(b(one(cx, &[Ty::Bool])?)), Ty::Bool),
+        "+" | "-" | "<" | "<=" | "=" | ">=" | ">" => {
+            let [_, a, c] = l else { return err(x, format!("({head} A B)")) };
+            let (ea, ta) = expr(a, cx)?;
+            let (ec, tc) = expr(c, cx)?;
+            expect(a, ta, &[Ty::Int], "a number")?;
+            expect(c, tc, &[Ty::Int], "a number")?;
+            match head {
+                "+" => (Expr::Add(b(ea), b(ec)), Ty::Int),
+                "-" => (Expr::Sub(b(ea), b(ec)), Ty::Int),
+                op => (Expr::Compare(cmp(op), b(ea), b(ec)), Ty::Bool),
+            }
+        }
+        "and" | "or" => {
+            let mut parts = Vec::new();
+            for a in &l[1..] {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Bool], "a condition")?;
+                parts.push(e);
+            }
+            (if head == "and" { Expr::And(parts) } else { Expr::Or(parts) }, Ty::Bool)
+        }
+        other => return err(x, format!("unknown expression `{other}`")),
+    })
+}
+
+fn selector_call(m: &Macro, args_: &[Sx], at: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
+    cx.enter(at)?;
+    let body = expand(m, args_, at, &mut cx.fresh)?;
+    let [e] = &body[..] else { return err(at, "a selector expands to one expression") };
+    let r = expr(e, cx);
+    cx.depth -= 1;
+    r
+}
+
+fn cmp(op: &str) -> Cmp {
+    match op {
+        "<" => Cmp::Lt,
+        "<=" => Cmp::Le,
+        "=" => Cmp::Eq,
+        ">=" => Cmp::Ge,
+        _ => Cmp::Gt,
+    }
+}
+
+fn pred_opt(x: Option<&Sx>, cx: &mut Cx) -> Result<Pred, Error> {
+    match x {
+        None => Ok(Pred::Any),
+        Some(p) => pred(p, cx),
+    }
+}
+
+/// ir-v2 §7.4
+fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
+    if let Some(a) = x.atom() {
+        return Ok(match a {
+            "any" => Pred::Any,
+            "tapped" => Pred::Tapped,
+            "untapped" => Pred::Untapped,
+            "other" => Pred::Other,
+            "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
+                Pred::Type(CardType::parse(a).expect("known type"))
+            }
+            _ => return err(x, format!("unknown predicate `{a}`")),
+        });
+    }
+    let l = list(x, "a predicate")?;
+    let head = x.head().unwrap_or("");
+    let arg = |i: usize| l.get(i).ok_or_else(|| Error { message: format!("({head} …)"), span: x.span() });
+    let b = Box::new;
+    Ok(match head {
+        "type" => Pred::Type(
+            CardType::parse(atom(arg(1)?, "type")?)
+                .ok_or_else(|| Error { message: "unknown card type".into(), span: x.span() })?,
+        ),
+        "supertype" => Pred::Supertype(
+            Supertype::parse(atom(arg(1)?, "supertype")?)
+                .ok_or_else(|| Error { message: "unknown supertype".into(), span: x.span() })?,
+        ),
+        "subtype" => Pred::Subtype(atom(arg(1)?, "subtype")?.to_lowercase()),
+        "controlled-by" | "owned-by" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Player], "a player")?;
+            if head == "controlled-by" { Pred::ControlledBy(b(e)) } else { Pred::OwnedBy(b(e)) }
+        }
+        "is" | "same-name-as" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object], "an object")?;
+            if head == "is" { Pred::Is(b(e)) } else { Pred::SameNameAs(b(e)) }
+        }
+        "power" | "toughness" | "mana-value" => {
+            let op = cmp(atom(arg(1)?, "comparison")?);
+            let (e, t) = expr(arg(2)?, cx)?;
+            expect(arg(2)?, t, &[Ty::Int], "a number")?;
+            match head {
+                "power" => Pred::Power(op, b(e)),
+                "toughness" => Pred::Toughness(op, b(e)),
+                _ => Pred::ManaValue(op, b(e)),
+            }
+        }
+        "and" | "or" => {
+            let parts = l[1..].iter().map(|p| pred(p, cx)).collect::<Result<Vec<_>, _>>()?;
+            if head == "and" { Pred::And(parts) } else { Pred::Or(parts) }
+        }
+        "not" => Pred::Not(Box::new(pred(arg(1)?, cx)?)),
+        other => return err(x, format!("unknown predicate `{other}`")),
+    })
+}

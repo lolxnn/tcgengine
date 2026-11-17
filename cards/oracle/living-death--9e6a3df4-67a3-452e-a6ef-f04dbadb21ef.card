@@ -1,0 +1,10 @@
+(card "Living Death"
+  (oracle-id "9e6a3df4-67a3-452e-a6ef-f04dbadb21ef")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Each player exiles all creature cards from their graveyard, then sacrifices all creatures
+  ; they control, then puts all cards they exiled this way onto the battlefield.
+  (spell
+    (as ex (together (for-each p (players) (exile (cards-in p graveyard creature)))))
+    (each-player p (sacrifice (permanents (and creature (controlled-by p)))))
+    (move ex :to battlefield)))

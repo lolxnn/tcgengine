@@ -1,0 +1,26 @@
+; IR v2 prelude (docs/architectures/ir-v2.md §1, §12): definitions in the core language.
+; defselector expands in expression position, defverb in statement position.
+; A last parameter &rest takes the remaining arguments. No recursion (R5).
+
+; 115.4: "any target" is a player, or a creature, planeswalker or battle on the battlefield.
+(defselector any-target ()
+  (players-or (permanents (or (type creature) (type planeswalker) (type battle)))))
+
+; "target creature": a creature permanent (a creature spell is not a creature permanent).
+(defselector creature-permanent () (permanents creature))
+
+; 701.13 Exile: a move with its own cause.
+(defverb exile (objs) (move objs :to exile :cause exile))
+
+; 101.4: each player in APNAP order makes their choices, then all events happen at once.
+(defverb each-player (p &body) (together (for-each p (players) &body)))
+
+; "unless P pays COST": P may pay; if they don't, the rest happens (118.12).
+(defverb unless-pays (p c &body)
+  (as paid (pay c :by p :optional))
+  (if (not paid) &body))
+
+; 701.23: search a zone for up to N cards matching PRED. A hidden zone search may find fewer
+; than are there (701.23b); only the searcher sees the choice.
+(defverb search (name p z pred n)
+  (choose name (cards-in p z pred) :by p :up-to n :hidden))

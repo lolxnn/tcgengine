@@ -1,0 +1,9 @@
+[package]
+name = "tcg-lang"
+description = "The card language: S-expression reader, prelude, compiler to IR v2 (docs/architectures/ir-v2.md)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tcg-ir = { path = "../tcg-ir" }

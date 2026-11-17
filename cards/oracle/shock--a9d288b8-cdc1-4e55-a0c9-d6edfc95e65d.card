@@ -1,0 +1,6 @@
+(card "Shock"
+  (oracle-id "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d")
+  (cost {R})
+  (types instant)
+  ; Shock deals 2 damage to any target.
+  (spell (target t any-target) (damage this 2 t)))

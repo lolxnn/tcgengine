@@ -1,0 +1,81 @@
+use std::path::Path;
+
+use tcg_ir::*;
+use tcg_lang::{compile_source, load_prelude, read};
+
+fn root() -> &'static Path {
+    Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
+}
+
+fn prelude() -> tcg_lang::Prelude {
+    load_prelude(&std::fs::read_to_string(root().join("cards/prelude.card")).unwrap()).unwrap()
+}
+
+fn one(src: &str) -> Result<CardDef, String> {
+    compile_source(src, &prelude()).map(|mut v| v.remove(0)).map_err(|e| e[0].message.clone())
+}
+
+#[test]
+fn every_card_file_compiles() {
+    let p = prelude();
+    let dir = root().join("cards/oracle");
+    let mut n = 0;
+    for f in std::fs::read_dir(dir).unwrap().flatten() {
+        let src = std::fs::read_to_string(f.path()).unwrap();
+        let cards = compile_source(&src, &p).unwrap_or_else(|e| panic!("{}: {e:?}", f.path().display()));
+        for c in cards {
+            let stem = f.path().file_stem().unwrap().to_string_lossy().to_string();
+            let id = c.oracle_id.clone().expect("real cards carry their Oracle ID");
+            assert!(stem.ends_with(&id), "{stem}: file name and oracle-id disagree");
+            n += 1;
+        }
+    }
+    assert!(n >= 8);
+}
+
+#[test]
+fn fling_binds_the_sacrificed_creature_live() {
+    let src =
+        std::fs::read_to_string(root().join("cards/oracle/fling--24227761-b50e-4b9e-93a2-e82d053b3e3d.card")).unwrap();
+    let c = compile_source(&src, &prelude()).unwrap().remove(0);
+    let Ability::Spell(p) = &c.abilities[0] else { panic!() };
+    // c (cost), t (target): both Live; the damage reads c's power (608.2h through LKI).
+    assert_eq!(p.binds, vec![BindKind::Live, BindKind::Live]);
+    assert!(matches!(&p.body[0], Stmt::Verb(Verb::Damage { amount: Expr::Power(_), .. })));
+}
+
+#[test]
+fn prelude_expansion_is_hygienic() {
+    // The caller's `paid` must not be captured by unless-pays' own `paid`.
+    let c = one(
+        "(card \"T\" (cost {U}) (types instant)
+           (spell (target s (spells)) (let paid 3) (unless-pays (controller-of s) (cost {1}) (counter s)) (draw you paid)))",
+    )
+    .unwrap();
+    let Ability::Spell(p) = &c.abilities[0] else { panic!() };
+    let Stmt::Verb(Verb::Draw { n: Expr::Var(b), .. }) = p.body.last().unwrap() else { panic!() };
+    assert_eq!(p.binds[b.0 as usize], BindKind::Result);
+    assert!(matches!(&p.body[0], Stmt::Let { bind, .. } if bind == b), "draw uses the caller's paid");
+}
+
+#[test]
+fn errors_are_reported() {
+    assert!(one("(card \"T\" (types instant) (spell (draw you nobody)))").unwrap_err().contains("not bound"));
+    assert!(one("(card \"T\" (types instant) (spell (damage this you you)))").unwrap_err().contains("expected"));
+    assert!(
+        one("(card \"T\" (types instant) (spell (target t (players)) (counter t)))").unwrap_err().contains("expected")
+    );
+    assert!(one("(card \"T\" (types instant) (frobnicate))").unwrap_err().contains("unknown card field"));
+    let rec = load_prelude("(defverb a () (b)) (defverb b () (a))").unwrap_err();
+    assert!(rec.message.contains("recursive"));
+    assert!(read("(card").is_err());
+}
+
+#[test]
+fn scopes_end_with_their_block() {
+    assert!(
+        one("(card \"T\" (types sorcery) (spell (for-each p (players) (draw p 1)) (draw p 1)))")
+            .unwrap_err()
+            .contains("not bound")
+    );
+}

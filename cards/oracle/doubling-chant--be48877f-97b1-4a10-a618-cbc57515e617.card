@@ -1,0 +1,14 @@
+(card "Doubling Chant"
+  (oracle-id "be48877f-97b1-4a10-a618-cbc57515e617")
+  (cost {5}{G})
+  (types sorcery)
+  ; For each creature you control, you may search your library for a creature card with the same
+  ; name as that creature. Put those cards onto the battlefield, then shuffle.
+  (spell
+    (as found
+      (for-each c (permanents (and creature (controlled-by you)))
+        (may :by you
+          (search f you library (and creature (same-name-as c)) 1)
+          (yield f))))
+    (move found :to battlefield)
+    (shuffle you)))

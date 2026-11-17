@@ -1,0 +1,6 @@
+(card "Mana Leak"
+  (oracle-id "c61fe162-2202-4e56-9ba0-393547f9875f")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {3}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost {3}) (counter s))))

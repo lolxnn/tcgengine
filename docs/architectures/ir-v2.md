@@ -462,7 +462,7 @@ applied one.
 |---|---|---|
 | mana literal `{1}{R}`, `{X}` | | 118, 107.3 |
 | `(tap)`, `(untap)` | `{T}`, `{Q}` | 107.5, 107.6 |
-| `(sacrifice NAME SET [:count N])` | binds NAME (Moved) | 701.21 |
+| `(sacrifice NAME SET [:count N])` | binds NAME (Live: "the sacrificed creature's power" is its last known information, 608.2h; Fling) | 701.21 |
 | `(discard NAME SET [:count N])` | | 701.9 |
 | `(exile-from NAME SET [:count N])` | e.g. "exile two cards from your graveyard" | 118 |
 | `(remove-counters OBJ KIND N)` | | 122 |

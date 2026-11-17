@@ -1,0 +1,9 @@
+(card "Cloudshift"
+  (oracle-id "6879f5ce-7a1b-4606-bad1-885779b0d456")
+  (cost {W})
+  (types instant)
+  ; Exile target creature you control, then return that card to the battlefield under your control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as x (exile t))
+    (move x :to battlefield :under you)))

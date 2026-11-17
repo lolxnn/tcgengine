@@ -1,13 +1,15 @@
 //! IR v2 card definitions (`docs/architectures/ir-v2.md`).
 //!
-//! K1 subset: a card's characteristics (ir-v2 §4). Abilities, programs and rules arrive in K2;
-//! [`Ability`] has no variants yet, so a K1 card can only be vanilla, and the kernel's capability
-//! gate says so.
+//! Characteristics (ir-v2 §4) and, from K2, programs ([`prog`]): spell and activated abilities.
+//! Triggered, static and keyword abilities arrive in K3–K4.
 
 #![no_std]
 #![forbid(unsafe_code)]
 
 extern crate alloc;
+
+pub mod prog;
+pub use prog::*;
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -130,10 +132,6 @@ impl ManaCost {
     }
 }
 
-/// An ability (ir-v2 §5). No variants until K2.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
-pub enum Ability {}
-
 /// One card (ir-v2 §4). Single-faced in K1.
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub struct CardDef {
@@ -196,7 +194,13 @@ impl Canon for CardDef {
         self.subtypes.canon(s);
         self.power.canon(s);
         self.toughness.canon(s);
+        // Programs are encoded through their derived `Debug` text: deterministic, identical on
+        // every platform, and it changes exactly when the IR does. A hand-written encoding can
+        // replace it if a format needs stability across IR versions.
         s.len(self.abilities.len());
+        for a in &self.abilities {
+            alloc::format!("{a:?}").canon(s);
+        }
     }
 }
 
