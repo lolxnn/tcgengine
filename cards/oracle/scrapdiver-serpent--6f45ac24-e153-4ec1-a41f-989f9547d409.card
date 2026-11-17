@@ -1,0 +1,9 @@
+(card "Scrapdiver Serpent"
+  (oracle-id "6f45ac24-e153-4ec1-a41f-989f9547d409")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 5 5)
+  ; This creature can't be blocked as long as defending player controls an artifact.
+  (static :if (exists (permanents (and artifact (controlled-by (defending-player)))))
+    (affect this (unblockable))))

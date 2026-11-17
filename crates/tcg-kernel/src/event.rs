@@ -339,6 +339,9 @@ pub enum Event {
         card: CardId,
         controller: PlayerId,
         count: u32,
+        /// The tokens created, filled in when applied (so "create a token … it gains haste" can
+        /// refer to them).
+        created: Vec<ObjectId>,
     },
     /// 704.5d: a token outside the battlefield ceases to exist (kernel-only).
     CeaseToExist {

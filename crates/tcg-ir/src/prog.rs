@@ -90,6 +90,8 @@ pub enum Pred {
     Spell,
     /// Shares a color with the object (intimidate, 702.13b).
     SharesColorWith(Box<Expr>),
+    /// Shares a card type with the object (205.2a).
+    SharesTypeWith(Box<Expr>),
     /// An Aura or Equipment is attached to it.
     Enchanted,
     /// 506.4: attacking / blocking.
@@ -163,6 +165,11 @@ pub enum Expr {
     YourTurn,
     /// The current step is STEP (500.1).
     During(StepName),
+    /// 506.2: the defending player: the player an attacking `this` attacks (or whose planeswalker
+    /// it attacks); otherwise, in a two-player game, the nonactive player.
+    DefendingPlayer,
+    /// 508.1b: what an attacking creature attacks: a player or a planeswalker.
+    AttackTarget(Box<Expr>),
     /// At least as much mana as the player could have now: the pool plus one activation of each
     /// mana ability they can activate (106.4, 605). A bound for "you may pay {X}" (107.3):
     /// an X they can't pay is simply not paid.
@@ -250,6 +257,12 @@ pub enum Verb {
     /// 111.1: create `count` tokens of this definition under a player's control.
     CreateTokens {
         def: Box<CardDef>,
+        count: Expr,
+        under: Expr,
+    },
+    /// 707.2, 111.10: create tokens that are copies of an object.
+    CreateTokenCopy {
+        of: Expr,
         count: Expr,
         under: Expr,
     },
@@ -840,8 +853,9 @@ pub enum ReplaceAction {
 pub enum Rule {
     /// Apply each mod to every object or player in the set (`It` names each one).
     Affect { set: Expr, mods: Vec<Mod> },
-    /// 601.2f: spells matching cost more (positive generic) or less.
-    CostIncrease { spells: Pred, generic: u32 },
+    /// 601.2f: spells matching cost {N} more (positive) or less (negative); the generic part
+    /// can't go below {0}.
+    CostChange { spells: Pred, generic: i32 },
     /// 101.2: matching events can't happen.
     Forbid(EventPattern),
     /// 614, 615 (ir-v2 §8.3). `cond` must hold when the event would happen; with `optional`, that

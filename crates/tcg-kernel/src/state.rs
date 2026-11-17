@@ -1022,7 +1022,7 @@ impl State {
                 }
             }
             // 111.1: tokens enter the battlefield under that player's control.
-            Event::CreateTokens { card, controller, count } => {
+            Event::CreateTokens { card, controller, count, created } => {
                 for _ in 0..*count {
                     if self.core.objects.len() >= self.limits.max_objects {
                         return Err(Limit::Objects);
@@ -1052,6 +1052,7 @@ impl State {
                             .ok_or(Limit::Objects)?,
                     );
                     self.core.battlefield.push(id);
+                    created.push(id);
                 }
             }
             // 704.5d, 111.7: a token that left the battlefield ceases to exist.

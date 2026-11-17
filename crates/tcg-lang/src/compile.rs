@@ -613,15 +613,16 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             cx.it = saved;
             Ok(Rule::Affect { set, mods: mods? })
         }
-        "cost-increase" => {
-            let p =
-                pred(l.get(1).ok_or_else(|| Error { message: "(cost-increase PRED N)".into(), span: x.span() })?, cx)?;
-            let n = l
+        // 601.2f: (cost-increase PRED N), (cost-reduction PRED N): the generic part changes by N.
+        "cost-increase" | "cost-reduction" => {
+            let head = x.head().unwrap_or("");
+            let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?, cx)?;
+            let n: i32 = l
                 .get(2)
                 .and_then(Sx::atom)
                 .and_then(|a| a.parse().ok())
-                .ok_or_else(|| Error { message: "(cost-increase PRED N)".into(), span: x.span() })?;
-            Ok(Rule::CostIncrease { spells: p, generic: n })
+                .ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?;
+            Ok(Rule::CostChange { spells: p, generic: if head == "cost-reduction" { -n } else { n } })
         }
         "forbid" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
@@ -1682,6 +1683,26 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             };
             Verb::CreateTokens { def: Box::new(card), count: typed(0, &[Ty::Int], cx)?, under }
         }
+        // (create-token-copy OBJ [:count N] [:under P]) (707.2, 111.10)
+        "create-token-copy" => {
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    e
+                }
+                None => Expr::You,
+            };
+            let count = match named.get("count").copied().flatten() {
+                Some(c) => {
+                    let (e, t) = expr(c, cx)?;
+                    expect(c, t, &[Ty::Int], "a number")?;
+                    e
+                }
+                None => Expr::Int(1),
+            };
+            Verb::CreateTokenCopy { of: objs(0, cx)?, count, under }
+        }
         // 122.1: on permanents and/or players (poison counters, 122.1f).
         "put-counters" => Verb::PutCounters {
             objs: typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?,
@@ -1885,6 +1906,8 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         "active-player" => (Expr::ActivePlayer, Ty::Player),
         "your-turn" => (Expr::YourTurn, Ty::Bool),
+        "defending-player" => (Expr::DefendingPlayer, Ty::Player),
+        "attack-target" => (Expr::AttackTarget(b(one(cx, &[Ty::Object])?)), Ty::Target),
         "mana-potential" => (Expr::ManaPotential(b(one(cx, &[Ty::Player])?)), Ty::Int),
         // (during STEP): the current step is STEP.
         "during" => {
@@ -2091,6 +2114,11 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             Some(Sx::Str(n, _)) => Pred::NameIs(n.clone()),
             _ => return err(x, "(name \"Card Name\")"),
         },
+        "shares-type-with" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
+            Pred::SharesTypeWith(b(e))
+        }
         "shares-color-with" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object], "an object")?;

@@ -196,11 +196,11 @@ impl Game {
                     None => (true, None),
                 };
                 let mut cost = extra.unwrap_or_default();
-                cost.mana = Some(self.total_mana_cost(o));
+                cost.mana = Some(self.prospective_mana_cost(o, p));
                 if let Some(fb) = self.flashback_cost(o) {
                     // 601.2f: the alternative cost plus increases.
                     let mut m = fb.mana.unwrap_or_default();
-                    m.generic += self.cost_increase(o);
+                    m.generic = m.generic.saturating_add_signed(self.cost_change(o));
                     cost.mana = Some(m);
                     cost.parts.extend(fb.parts);
                 }
@@ -222,6 +222,33 @@ impl Game {
     }
 
     /// 601.2f: mana cost plus cost increases.
+    /// 601.2f for a card not yet cast: its total mana cost as the spell it would become. Rules
+    /// for "spells" see it (the casting probe), and its own cost changes that function on the
+    /// stack (Stoic Rebuttal) count when their condition holds.
+    pub(crate) fn prospective_mana_cost(&self, card: ObjectId, p: PlayerId) -> ManaCost {
+        self.casting_probe.set(Some(card));
+        let mut m = self.total_mana_cost(card);
+        self.casting_probe.set(None);
+        let Some(def) = self.state.object(card).map(|o| self.db.def(o.card)) else { return m };
+        let ctx = Ctx { this: card, you: p, it: None };
+        let own: i32 = def
+            .abilities
+            .iter()
+            .filter_map(|a| match a {
+                Ability::Static { opts, rules } if opts.zone == Some(tcg_ir::ZoneName::Stack) => Some((opts, rules)),
+                _ => None,
+            })
+            .filter(|(opts, _)| opts.cond.as_ref().is_none_or(|c| self.eval(ctx, &[], c).truthy()))
+            .flat_map(|(_, rules)| rules.iter())
+            .map(|r| match r {
+                tcg_ir::Rule::CostChange { spells, generic } if self.matches(ctx, &[], card, spells) => *generic,
+                _ => 0,
+            })
+            .sum();
+        m.generic = m.generic.saturating_add_signed(own);
+        m
+    }
+
     pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {
         let mut m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
         // 601.2f, 702.34a: an alternative cost replaces the mana cost.
@@ -235,7 +262,8 @@ impl Game {
                 })
                 .unwrap_or_default();
         }
-        m.generic += self.cost_increase(card);
+        // 601.2f: increases, then reductions; the generic part can't go below {0}.
+        m.generic = m.generic.saturating_add_signed(self.cost_change(card));
         // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
         let x = m.x * self.state.stack_data(card).map_or(0, |d| d.x);
         match self.spell_program(card).and_then(|(_, p)| p.header.x_color) {
@@ -865,8 +893,25 @@ impl Game {
                     },
                 };
                 let this = if c.ability.is_some() { c.from } else { object };
-                let pay =
-                    PayFrame::new(c.player, Some(object), Ctx { this, you: c.player, it: None }, &cost, true, false);
+                let ctx = Ctx { this, you: c.player, it: None };
+                // A computed generic amount (Prototype Portal's X = a mana value) is mana: it's
+                // fixed now and added to the generic part (601.2f).
+                let mut cost = cost;
+                let extra: u32 = cost
+                    .parts
+                    .iter()
+                    .map(|p| match p {
+                        CostPart::GenericMana(e) => self.eval(ctx, &[], e).int().max(0) as u32,
+                        _ => 0,
+                    })
+                    .sum();
+                if cost.parts.iter().any(|p| matches!(p, CostPart::GenericMana(_))) {
+                    cost.parts.retain(|p| !matches!(p, CostPart::GenericMana(_)));
+                    let mut m = cost.mana.unwrap_or_default();
+                    m.generic += extra;
+                    cost.mana = Some(m);
+                }
+                let pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
                 c.stage = 4;
                 self.last_pay = None;
                 Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))

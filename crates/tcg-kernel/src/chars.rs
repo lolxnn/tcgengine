@@ -80,7 +80,7 @@ pub(crate) struct Projection {
     pub chars: BTreeMap<ObjectId, Chars>,
     pub legal: Vec<Legal>,
     /// 601.2f: (spells matching, extra generic mana, context).
-    pub cost_increases: Vec<(Pred, u32, Ctx)>,
+    pub cost_increases: Vec<(Pred, i32, Ctx)>,
     /// 101.2: players who can't lose / can't win.
     pub cant_lose: Vec<PlayerId>,
     pub cant_win: Vec<PlayerId>,
@@ -531,7 +531,7 @@ impl Game {
                         }
                     }
                 }
-                Rule::CostIncrease { spells, generic } => proj.cost_increases.push((spells, generic, inst.ctx)),
+                Rule::CostChange { spells, generic } => proj.cost_increases.push((spells, generic, inst.ctx)),
                 Rule::Forbid(ref pat) => {
                     let who = || match &pat.players {
                         Some(e) => self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &inst.env, e).players(),
@@ -724,8 +724,8 @@ impl Game {
         self.with_projection(|p| p.legal.iter().filter(|l| l.subject == s).map(|l| (l.rule.clone(), l.ctx)).collect())
     }
 
-    /// 601.2f: the extra generic mana for casting this card.
-    pub(crate) fn cost_increase(&self, card: ObjectId) -> u32 {
+    /// 601.2f: the change to the generic mana for casting this card (increases minus reductions).
+    pub(crate) fn cost_change(&self, card: ObjectId) -> i32 {
         let incs = self.with_projection(|p| p.cost_increases.clone());
         incs.iter().filter(|(pred, _, ctx)| self.matches(*ctx, &[], card, pred)).map(|(_, n, _)| *n).sum()
     }

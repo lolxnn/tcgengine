@@ -245,6 +245,22 @@ impl Game {
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::DefendingPlayer => {
+                let attacked =
+                    self.state.combat().and_then(|c| c.attackers.iter().find(|a| a.0 == ctx.this).map(|a| a.1));
+                let nonactive = self.state.turn_order_from(self.state.active()).into_iter().nth(1);
+                attacked.or(nonactive).map_or(Value::None, Value::Player)
+            }
+            Expr::AttackTarget(o) => {
+                let Some(&a) = ev(o).objects().first() else { return Value::None };
+                let combat = self.state.combat();
+                match combat.and_then(|c| c.at_planeswalker.iter().find(|x| x.0 == a).map(|x| x.1)) {
+                    Some(pw) => Value::Object(pw),
+                    None => combat
+                        .and_then(|c| c.attackers.iter().find(|x| x.0 == a).map(|x| x.1))
+                        .map_or(Value::None, Value::Player),
+                }
+            }
             Expr::ManaPotential(p) => {
                 let p = ev(p).players().first().copied().unwrap_or(ctx.you);
                 Value::Int(i64::from(self.mana_potential(p)))
@@ -521,7 +537,15 @@ impl Game {
             }
             Pred::DealtDamageBy(o) => ev(o).objects().first().is_some_and(|&src| self.state.dealt_damage(src, id)),
             Pred::InZone(z) => self.state.object(id).is_some_and(|x| x.zone == zone_of(*z)),
-            Pred::Spell => self.state.object(id).is_some_and(|x| x.zone == Zone::Stack && x.instance != NO_INSTANCE),
+            Pred::Spell => {
+                self.casting_probe.get() == Some(id)
+                    || self.state.object(id).is_some_and(|x| x.zone == Zone::Stack && x.instance != NO_INSTANCE)
+            }
+            Pred::SharesTypeWith(o) => ev(o)
+                .objects()
+                .iter()
+                .filter_map(|&x| cv(x))
+                .any(|other| other.types.iter().any(|t| c.types.contains(t))),
             Pred::SharesColorWith(o) => {
                 ev(o).objects().first().and_then(|&x| cv(x)).is_some_and(|other| other.colors & c.colors != 0)
             }
@@ -911,9 +935,10 @@ impl Game {
             Capture::Moved => Value::Objects(
                 self.state.log()[log_from..]
                     .iter()
-                    .filter_map(|e| match e.env.event {
-                        Event::Move { new: Some(n), .. } => Some(n),
-                        _ => None,
+                    .flat_map(|e| match &e.env.event {
+                        Event::Move { new: Some(n), .. } => vec![*n],
+                        Event::CreateTokens { created, .. } => created.clone(),
+                        _ => Vec::new(),
                     })
                     .collect(),
             ),
@@ -1138,7 +1163,26 @@ impl Game {
                 let n = ev(self, count).int().max(0) as u32;
                 let card = self.db.token_id(def);
                 let e = match (card, player(self, under), n) {
-                    (Some(card), Some(controller), 1..) => vec![Event::CreateTokens { card, controller, count: n }],
+                    (Some(card), Some(controller), 1..) => {
+                        vec![Event::CreateTokens { card, controller, count: n, created: Vec::new() }]
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 707.2, 111.10: tokens that are copies of an object: created from its card, the
+            // copiable values (copy effects on it aren't followed yet: a copy of a copy is a copy
+            // of the original card).
+            Verb::CreateTokenCopy { of, count, under } => {
+                let n = ev(self, count).int().max(0) as u32;
+                let card = ev(self, of)
+                    .objects()
+                    .first()
+                    .and_then(|&o| self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card)));
+                let e = match (card, player(self, under), n) {
+                    (Some(card), Some(controller), 1..) => {
+                        vec![Event::CreateTokens { card, controller, count: n, created: Vec::new() }]
+                    }
                     _ => Vec::new(),
                 };
                 (Cause::Effect, e, Capture::Moved)

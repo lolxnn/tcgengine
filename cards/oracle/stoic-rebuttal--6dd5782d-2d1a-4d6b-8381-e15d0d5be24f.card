@@ -1,0 +1,9 @@
+(card "Stoic Rebuttal"
+  (oracle-id "6dd5782d-2d1a-4d6b-8381-e15d0d5be24f")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Metalcraft — This spell costs {1} less to cast if you control three or more artifacts.
+  (static :zone stack :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (cost-reduction (is this) 1))
+  ; Counter target spell.
+  (spell (target t (spells)) (counter t)))

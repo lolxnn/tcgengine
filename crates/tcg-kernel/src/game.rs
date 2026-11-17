@@ -64,6 +64,9 @@ pub struct Game {
     /// While a hypothetical projection is computed (614.12): the object treated as being on the
     /// battlefield.
     pub(crate) hypothetical: core::cell::Cell<Option<ObjectId>>,
+    /// While deciding whether a card could be cast (its total cost, 601.2f): the card treated as
+    /// the spell it would become, so "spells cost less" rules see it.
+    pub(crate) casting_probe: core::cell::Cell<Option<ObjectId>>,
     /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
     /// Step 4 of v0.5 §5.3.2: events proposed right after a batch (610.3 returns).
@@ -118,6 +121,7 @@ impl Game {
             last_pay: None,
             projection: RefCell::new(None),
             hypothetical: core::cell::Cell::new(None),
+            casting_probe: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
             follow_up: Vec::new(),
             immediate: Vec::new(),

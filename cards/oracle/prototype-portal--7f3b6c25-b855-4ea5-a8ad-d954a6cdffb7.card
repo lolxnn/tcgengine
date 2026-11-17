@@ -1,0 +1,11 @@
+(card "Prototype Portal"
+  (oracle-id "7f3b6c25-b855-4ea5-a8ad-d954a6cdffb7")
+  (cost {4})
+  (types artifact)
+  ; Imprint — When this artifact enters, you may exile an artifact card from your hand.
+  (triggered (enters x (is this))
+    (choose c (cards-in you hand artifact) :by you :up-to 1)
+    (exile-linked c))
+  ; {X}, {T}: Create a token that's a copy of the exiled card. X is the mana value of that card.
+  (activated (cost (mana-x (sum-over e (linked) (mana-value e))) (tap))
+    (create-token-copy (linked))))

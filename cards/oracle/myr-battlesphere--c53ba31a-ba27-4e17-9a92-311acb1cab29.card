@@ -1,0 +1,18 @@
+(card "Myr Battlesphere"
+  (oracle-id "c53ba31a-ba27-4e17-9a92-311acb1cab29")
+  (cost {7})
+  (types artifact creature)
+  (subtypes myr construct)
+  (pt 4 7)
+  ; When this creature enters, create four 1/1 colorless Myr artifact creature tokens.
+  (triggered (enters x (is this))
+    (create-tokens 4 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1))))
+  ; Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.
+  (triggered (attacks a (is this))
+    (choose ms (permanents (and (subtype myr) untapped (controlled-by you)))
+      :by you :up-to (count (permanents (and (subtype myr) untapped (controlled-by you)))))
+    (tap ms)
+    (let n (count ms))
+    (if (> n 0)
+      (effect :end-of-turn (affect this (modify-pt n 0)))
+      (damage this n (attack-target this)))))

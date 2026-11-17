@@ -836,13 +836,15 @@
     },
     {
       "rule": "506.2",
-      "status": "partial",
-      "reasoning": "Two-player: the nonactive player is the defending player; no planeswalkers or battles in K1.",
+      "status": "implemented",
+      "reasoning": "(defending-player): the player an attacking this attacks, else the nonactive player in a two-player game; (attack-target O) is the player or planeswalker an attacker attacks (508.1b).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
-        "k1"
+        "k1",
+        "k7"
       ],
       "text_hash": "6108000b2a15b5a8"
     },
@@ -1128,10 +1130,11 @@
     },
     {
       "rule": "601.2f",
-      "status": "partial",
-      "reasoning": "Total cost = mana cost + cost increases + additional costs. Reductions and alternative costs later.",
+      "status": "implemented",
+      "reasoning": "Cost changes (cost-increase / cost-reduction) add a signed amount to the generic part, never below {0}. A card not yet cast is priced as the spell it would become (casting probe), including its own stack-zone cost changes, so affordability sees reductions.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/chars.rs"
       ],
       "design": [
         "docs/architectures/v0.4.md §5.8.2"
@@ -1139,7 +1142,8 @@
       "tags": [
         "costs",
         "k2",
-        "k3"
+        "k3",
+        "k7"
       ],
       "text_hash": "39d83b8a6511b223"
     },
@@ -2659,12 +2663,14 @@
     {
       "rule": "707.2",
       "status": "partial",
-      "reasoning": "Copy effects take the copiable values (as projected through layer 1). Copy exceptions (707.9b) arrive with Phantasmal Image (K4).",
+      "reasoning": "create-token-copy makes tokens from the copied object's card (its copiable values); copy effects on the original aren't followed yet (a copy of a copy copies the original card). Created tokens are recorded on the event, so (as t (create-…)) binds them.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
-        "k3"
+        "k3",
+        "k7"
       ],
       "text_hash": "304a1346ec682406"
     },
