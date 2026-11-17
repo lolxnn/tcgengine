@@ -30,6 +30,9 @@ pub enum Reason {
     /// 616.1: which replacement or prevention effect to apply first, answered with the index into
     /// `sources` (the object each effect comes from).
     Replacement { sources: Vec<ObjectId> },
+    /// 603.3b: which of your triggered abilities to put on the stack next, answered with the
+    /// index into `sources` (the object each ability comes from).
+    TriggerOrder { sources: Vec<ObjectId> },
 }
 
 /// A target (115): an object or a player.

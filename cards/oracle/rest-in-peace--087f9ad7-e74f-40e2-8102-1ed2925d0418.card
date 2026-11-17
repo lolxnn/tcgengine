@@ -1,0 +1,8 @@
+(card "Rest in Peace"
+  (oracle-id "087f9ad7-e74f-40e2-8102-1ed2925d0418")
+  (cost {1}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile all graveyards.
+  (triggered (enters x (is this)) (exile (objects graveyard)))
+  ; If a card or token would be put into a graveyard from anywhere, exile it instead.
+  (static (replace (moves x :to graveyard) (modify (to exile)))))

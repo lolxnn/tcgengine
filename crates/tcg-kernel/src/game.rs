@@ -238,6 +238,10 @@ impl Game {
     pub fn life(&self, p: PlayerId) -> i64 {
         self.state.player(p).life
     }
+    pub fn battlefield_len(&self) -> usize {
+        self.state.battlefield().len()
+    }
+
     pub fn stack_len(&self) -> usize {
         self.state.stack().len()
     }

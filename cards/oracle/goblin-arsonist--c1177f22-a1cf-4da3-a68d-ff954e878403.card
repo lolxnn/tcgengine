@@ -1,0 +1,10 @@
+(card "Goblin Arsonist"
+  (oracle-id "c1177f22-a1cf-4da3-a68d-ff954e878403")
+  (cost {R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 1 1)
+  ; When this creature dies, you may have it deal 1 damage to any target.
+  (triggered (dies x (is this))
+    (target t any-target)
+    (may :by you (damage this 1 t))))

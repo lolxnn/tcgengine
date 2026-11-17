@@ -150,7 +150,7 @@ fn prog_of<'a>(g: &'a Game, p: &'a Prog) -> &'a Program {
 pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
     match &g.db.def(key.card).abilities[key.ability as usize] {
         Ability::Spell(p) => p,
-        Ability::Activated { program, .. } => program,
+        Ability::Activated { program, .. } | Ability::Triggered { program, .. } => program,
         Ability::Static { .. } | Ability::Keyword(_) => unreachable!("not a program"),
     }
 }
@@ -335,6 +335,7 @@ impl Game {
             Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), ev(x).int()),
             Pred::Has(k) => c.has(k),
             Pred::Color(i) => c.colors & (1 << i) != 0,
+            Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
             Pred::And(ps) => ps.iter().all(|q| self.matches_in(cv, ctx, env, id, q)),
             Pred::Or(ps) => ps.iter().any(|q| self.matches_in(cv, ctx, env, id, q)),
             Pred::Not(q) => !self.matches_in(cv, ctx, env, id, q),

@@ -805,27 +805,143 @@
       "text_hash": "93f706154ab1e400"
     },
     {
+      "rule": "603.2",
+      "status": "implemented",
+      "reasoning": "After each batch, applied events are matched against listeners from projected abilities; each instance is an AbilityTriggered event.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "6d8471f8923192cf"
+    },
+    {
+      "rule": "603.2c",
+      "status": "implemented",
+      "reasoning": "Per-occurrence granularity by default; 'one or more' (one-or-more) triggers once per batch.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "9fdee4c4587651b3"
+    },
+    {
       "rule": "603.2d",
-      "status": "needed",
-      "reasoning": "'Triggers an additional time' (Panharmonicon) is a TriggerMod rule applied in trigger matching; suppression (Torpor Orb) first, then 1 + sum of additional. Two Panharmonicons: three times (ruling).",
+      "status": "implemented",
+      "reasoning": "Trigger modifiers: suppression first (Torpor Orb), then additional instances (Panharmonicon).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2 step 8",
         "docs/adr/stress-catalog.md S1"
       ],
       "tags": [
-        "triggers"
+        "triggers",
+        "k4"
       ],
       "text_hash": "558abd848e1eea78"
     },
     {
+      "rule": "603.3",
+      "status": "implemented",
+      "reasoning": "Pending triggers go on the stack the next time a player would receive priority, then SBAs are checked again.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "ee245e5e314d5e46"
+    },
+    {
+      "rule": "603.3b",
+      "status": "implemented",
+      "reasoning": "APNAP order; a player with several pending triggers orders them (Reason::TriggerOrder).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "fa02215db95baa84"
+    },
+    {
+      "rule": "603.3d",
+      "status": "implemented",
+      "reasoning": "Targets are chosen as it's put on the stack and can't be declined; with no legal target it's removed.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "9ea13601f6359891"
+    },
+    {
+      "rule": "603.4",
+      "status": "needed",
+      "reasoning": "Intervening-if clauses are not in the language yet (no catalog card in step 2 needs one).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "cf537df3e416f44c"
+    },
+    {
+      "rule": "603.6a",
+      "status": "implemented",
+      "reasoning": "enters patterns match Moves to the battlefield against the object it became.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "74e98818a6545bd1"
+    },
+    {
+      "rule": "603.6c",
+      "status": "implemented",
+      "reasoning": "Leaves-the-battlefield patterns (dies, moves from battlefield) match the object as it last existed there.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "be9f8cb0230e97f9"
+    },
+    {
+      "rule": "603.7",
+      "status": "needed",
+      "reasoning": "Delayed triggers arrive with K4 step 3 (lifetimes, links).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "1b4acf199f46a167"
+    },
+    {
       "rule": "603.8",
       "status": "needed",
-      "reasoning": "State triggers are checked with SBAs. Used instead of emitting events when an object starts/stops matching a selector.",
+      "reasoning": "State triggers arrive with the first card that needs one.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
       "design": [
         "docs/architectures/v0.4.md §5.3.4"
       ],
       "tags": [
-        "triggers"
+        "triggers",
+        "k4"
       ],
       "text_hash": "a29ffae8174e6b6d"
     },
@@ -841,6 +957,18 @@
         "triggers"
       ],
       "text_hash": "7a6a69767d8dd113"
+    },
+    {
+      "rule": "603.10a",
+      "status": "partial",
+      "reasoning": "Leaves-the-battlefield events are matched against pre-batch listeners and characteristics (Morbid Opportunist dying in its own Wrath). Other look-back kinds (phasing, control loss, countered) when their cards arrive.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "ded2b9cd88aaa57d"
     },
     {
       "rule": "605.1a",
@@ -1250,6 +1378,18 @@
         "k4"
       ],
       "text_hash": "509e3dddf73d212e"
+    },
+    {
+      "rule": "700.4",
+      "status": "implemented",
+      "reasoning": "dies = put into a graveyard from the battlefield, as a creature (Rest in Peace's exile isn't dying).",
+      "code": [
+        "crates/tcg-lang/src/compile.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "d7b50d4efe81ca32"
     },
     {
       "rule": "701.6a",

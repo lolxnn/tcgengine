@@ -1,0 +1,13 @@
+(card "Sylvan Library"
+  (oracle-id "92eed395-62ca-4293-882b-8565c40daab5")
+  (cost {1}{G})
+  (types enchantment)
+  ; At the beginning of your draw step, you may draw two additional cards. If you do, choose two
+  ; cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on
+  ; top of your library.
+  (triggered (step-begins draw :of you)
+    (as drew (may :by you (draw you 2)))
+    (if drew
+      (choose cs (cards-in you hand drawn-this-turn) :by you :count 2 :hidden)
+      (for-each c cs
+        (unless-pays you (cost (pay-life 4)) (move c :to library))))))

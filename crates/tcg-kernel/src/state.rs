@@ -107,6 +107,16 @@ pub(crate) struct StackData {
 
 /// A recorded continuous effect (611.2): its rules, and the sets they affect, fixed when it began
 /// (611.2c).
+/// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct PendingTrigger {
+    pub source: ObjectId,
+    pub card: CardId,
+    pub ability: u16,
+    pub controller: PlayerId,
+    pub env: Vec<Value>,
+}
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct RecordedEffect {
     pub id: u32,
@@ -175,6 +185,11 @@ pub(crate) struct Core {
     lki: Vec<(ObjectId, Lki)>,
     effects: Vec<RecordedEffect>,
     next_effect: u32,
+    /// 603.3: triggered abilities waiting to be put on the stack, in trigger order.
+    triggers: Vec<PendingTrigger>,
+    /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
+    drawn_this_turn: Vec<ObjectId>,
+    triggered_this_turn: Vec<(ObjectId, u16)>,
     turn_number: u32,
     active: PlayerId,
     step: Option<Step>,
@@ -223,6 +238,9 @@ impl State {
                 lki: Vec::new(),
                 effects: Vec::new(),
                 next_effect: 0,
+                triggers: Vec::new(),
+                drawn_this_turn: Vec::new(),
+                triggered_this_turn: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
                 step: None,
@@ -269,6 +287,15 @@ impl State {
     }
     pub fn effects(&self) -> &[RecordedEffect] {
         &self.core.effects
+    }
+    pub fn triggers(&self) -> &[PendingTrigger] {
+        &self.core.triggers
+    }
+    pub fn drawn_this_turn(&self, id: ObjectId) -> bool {
+        self.core.drawn_this_turn.contains(&id)
+    }
+    pub fn triggered_this_turn(&self, source: ObjectId, ability: u16) -> bool {
+        self.core.triggered_this_turn.contains(&(source, ability))
     }
     /// 608.2h: remember an object's last known information before it leaves (the caller reads the
     /// projection as it was before the batch).
@@ -472,6 +499,7 @@ impl State {
                     Some(top) => {
                         let new = self.relocate(db, top, Zone::Hand, Position::Top, false, None)?;
                         *card = Some(new);
+                        self.core.drawn_this_turn.push(new);
                         visibility = Visibility::Private {
                             to: PlayerSet::only(*player),
                             redacted: Event::Draw { player: *player, card: None },
@@ -527,6 +555,8 @@ impl State {
                 self.core.active = *player;
                 self.core.batches_this_turn = 0;
                 self.core.lki.clear();
+                self.core.drawn_this_turn.clear();
+                self.core.triggered_this_turn.clear();
                 for p in &mut self.core.players {
                     p.lands_played = 0;
                 }
@@ -635,6 +665,19 @@ impl State {
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
+            Event::AbilityTriggered { source, card, ability, controller, env } => {
+                self.core.triggered_this_turn.push((*source, *ability));
+                self.core.triggers.push(PendingTrigger {
+                    source: *source,
+                    card: *card,
+                    ability: *ability,
+                    controller: *controller,
+                    env: env.clone(),
+                });
+            }
+            Event::TriggerStacked { index } => {
+                self.core.triggers.remove(*index as usize);
+            }
             Event::Cast { .. } | Event::Activated { .. } | Event::RolledBack => {}
             Event::LoseGame { player, reason } => {
                 let p = &mut self.core.players[player.0 as usize];
@@ -842,6 +885,20 @@ impl State {
             e.env.canon(s);
         }
         s.u32(c.next_effect);
+        s.len(c.triggers.len());
+        for t in &c.triggers {
+            t.source.canon(s);
+            t.card.canon(s);
+            s.u32(u32::from(t.ability));
+            t.controller.canon(s);
+            t.env.canon(s);
+        }
+        c.drawn_this_turn.canon(s);
+        s.len(c.triggered_this_turn.len());
+        for (o, a) in &c.triggered_this_turn {
+            o.canon(s);
+            s.u32(u32::from(*a));
+        }
         s.u32(c.turn_number);
         c.active.canon(s);
         s.u8(c.step.map_or(0, |st| st as u8 + 1));

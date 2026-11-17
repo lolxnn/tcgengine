@@ -233,6 +233,19 @@ pub enum Event {
     EndEffect {
         id: u32,
     },
+    /// 603.2: an ability triggered (kernel-only; recorded in the turn history, S13). `env`: the
+    /// bindings its pattern made.
+    AbilityTriggered {
+        source: ObjectId,
+        card: CardId,
+        ability: u16,
+        controller: PlayerId,
+        env: Vec<Value>,
+    },
+    /// 603.3: the pending trigger at `index` is being put on the stack (kernel-only).
+    TriggerStacked {
+        index: u32,
+    },
     /// 104.3
     LoseGame {
         player: PlayerId,

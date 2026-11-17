@@ -86,6 +86,10 @@ pub(crate) enum Frame {
     },
     /// A program running (v0.5 §5.7.4).
     Program(Box<ProgFrame>),
+    /// 603.3: put pending triggered abilities on the stack; `choices`: a pending order decision.
+    Triggers {
+        choices: Option<Vec<u32>>,
+    },
 }
 
 #[derive(Clone, Debug)]
@@ -148,6 +152,10 @@ impl Game {
                 if sba {
                     // 117.5: state-based actions before a player receives priority.
                     Next::Call(Frame::Priority { player, passes, sba: false }, Frame::Sba)
+                } else if !self.state.triggers().is_empty() {
+                    // 603.3: triggered abilities go on the stack before a player receives priority;
+                    // then state-based actions are checked again (117.5).
+                    Next::Call(Frame::Priority { player, passes: 0, sba: true }, Frame::Triggers { choices: None })
                 } else {
                     Next::Ask(Frame::Priority { player, passes, sba }, player, DecisionKind::Priority)
                 }
@@ -181,6 +189,7 @@ impl Game {
             }
             Frame::Resolve { object, stage } => self.step_resolve(object, stage),
             Frame::Program(f) => self.step_program(f),
+            Frame::Triggers { .. } => self.step_triggers(),
         }
     }
 
@@ -758,6 +767,7 @@ impl Game {
             (Frame::Pay(f), r) => self.handle_pay(f, r),
             (Frame::Program(f), r) => self.handle_program(f, r),
             (Frame::Propose(f), r) => self.handle_propose(f, r),
+            (Frame::Triggers { choices: Some(v) }, Response::Number(n)) => self.put_trigger(v[n as usize]),
             (Frame::Priority { player, .. }, Response::PlayLand(card)) => {
                 // 116.2a; 117.3c: the player receives priority again.
                 Next::Call(
@@ -812,7 +822,9 @@ impl Game {
             }
             DecisionKind::ChooseTarget { among, .. } => {
                 out.extend(among.iter().map(|&t| Response::Target(t)));
-                out.push(Response::Cancel);
+                if !matches!(frame, Frame::Cast(c) if c.is_trigger()) {
+                    out.push(Response::Cancel);
+                }
             }
             DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => {
                 if let Frame::Pay(f) = frame {
@@ -883,6 +895,8 @@ impl Game {
             self.state.end_on_limit(limit);
             return;
         }
+        let before = self.before_batch(&events);
+        let log_from = self.state.log().len();
         let batch = self.state.new_batch();
         let expanded = events;
         // 608.2h: last known information from the projection as it was before the batch (M1).
@@ -916,6 +930,12 @@ impl Game {
             }
         }
         self.check_game_over();
+        // Step 8: trigger matching.
+        if let Some(b) = before
+            && self.state.outcome().is_none()
+        {
+            self.match_triggers(log_from, b);
+        }
     }
 
     /// 104.2a, 104.4a: the game ends as soon as at most one player remains.

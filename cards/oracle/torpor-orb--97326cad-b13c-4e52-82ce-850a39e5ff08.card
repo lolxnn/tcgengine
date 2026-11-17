@@ -1,0 +1,6 @@
+(card "Torpor Orb"
+  (oracle-id "97326cad-b13c-4e52-82ce-850a39e5ff08")
+  (cost {2})
+  (types artifact)
+  ; Creatures entering don't cause abilities to trigger.
+  (static (trigger-mod (enters x creature) (suppress))))

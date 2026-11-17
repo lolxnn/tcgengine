@@ -488,7 +488,7 @@ impl Game {
                     }
                     proj.events.push(EventRule { key: inst.key, ctx: inst.ctx, env: inst.env, rule });
                 }
-                Rule::Replace { .. } => {
+                Rule::Replace { .. } | Rule::TriggerMod { .. } => {
                     proj.events.push(EventRule { key: inst.key, ctx: inst.ctx, env: inst.env, rule })
                 }
             }

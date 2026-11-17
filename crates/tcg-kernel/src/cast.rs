@@ -39,6 +39,16 @@ pub(crate) struct CastFrame {
     object: Option<ObjectId>,
     stage: u8,
     slot: u16,
+    /// A triggered ability being put on the stack (603.3): its pending index and the bindings
+    /// its pattern made.
+    trigger: Option<(u32, Vec<Value>)>,
+}
+
+impl CastFrame {
+    /// 603.3d: a triggered ability's targets can't be declined.
+    pub fn is_trigger(&self) -> bool {
+        self.trigger.is_some()
+    }
 }
 
 /// 601.2g–h, 118: paying a cost. Mana abilities first (601.2g), then every component in any
@@ -356,7 +366,16 @@ impl Game {
             card: self.state.object(card).expect("card").card,
             ability: self.spell_program(card).map_or(u16::MAX, |(i, _)| i),
         };
-        Frame::Cast(Box::new(CastFrame { player, from: card, ability: None, key, object: None, stage: 0, slot: 0 }))
+        Frame::Cast(Box::new(CastFrame {
+            player,
+            from: card,
+            ability: None,
+            key,
+            object: None,
+            stage: 0,
+            slot: 0,
+            trigger: None,
+        }))
     }
 
     pub(crate) fn begin_activate(&self, player: PlayerId, source: ObjectId, ability: u16) -> Frame {
@@ -370,6 +389,29 @@ impl Game {
             object: None,
             stage: 0,
             slot: 0,
+            trigger: None,
+        }))
+    }
+
+    /// 603.3: put a pending triggered ability on the stack (no cost; targets chosen now).
+    pub(crate) fn begin_trigger(
+        &self,
+        player: PlayerId,
+        source: ObjectId,
+        card: crate::db::CardId,
+        ability: u16,
+        index: u32,
+        env: Vec<Value>,
+    ) -> Frame {
+        Frame::Cast(Box::new(CastFrame {
+            player,
+            from: source,
+            ability: Some(ability),
+            key: ProgKey { card, ability },
+            object: None,
+            stage: 10,
+            slot: 0,
+            trigger: Some((index, env)),
         }))
     }
 
@@ -379,6 +421,32 @@ impl Game {
 
     pub(crate) fn step_cast(&mut self, mut c: Box<CastFrame>) -> Next {
         match c.stage {
+            // 603.3: it leaves the pending list first (outside the scope: an ability that can't
+            // be put on the stack is removed, 603.3d).
+            10 => {
+                let index = c.trigger.as_ref().map_or(0, |t| t.0);
+                c.stage = 0;
+                Next::Call(Frame::Cast(c), propose(Cause::Procedure, vec![Event::TriggerStacked { index }]))
+            }
+            // The bindings its pattern made (ir-v2 §9).
+            11 => {
+                c.stage = 2;
+                let object = c.object.expect("on the stack");
+                let events: Vec<Event> = c
+                    .trigger
+                    .as_ref()
+                    .map(|t| t.1.clone())
+                    .unwrap_or_default()
+                    .into_iter()
+                    .enumerate()
+                    .filter(|(_, v)| *v != Value::None)
+                    .map(|(i, value)| Event::Bound { object, slot: i as u16, value })
+                    .collect();
+                if events.is_empty() {
+                    return Next::Keep(Frame::Cast(c));
+                }
+                Next::Call(Frame::Cast(c), propose(Cause::Procedure, events))
+            }
             // 601.2a / 602.2a: announce; the journal scope covers everything until 601.2i.
             0 => {
                 self.state.open_scope();
@@ -410,7 +478,7 @@ impl Game {
                     Event::AbilityOnStack { object: Some(n), .. } => Some(n),
                     _ => None,
                 });
-                c.stage = 2;
+                c.stage = if c.trigger.is_some() { 11 } else { 2 };
                 Next::Keep(Frame::Cast(c))
             }
             // 601.2c: targets, one slot at a time.
@@ -427,6 +495,12 @@ impl Game {
                     return Next::Ask(Frame::Cast(c), player, DecisionKind::ChooseTarget { slot, among });
                 }
                 c.stage = 3;
+                Next::Keep(Frame::Cast(c))
+            }
+            // A triggered ability has no cost.
+            3 if c.trigger.is_some() => {
+                c.stage = 4;
+                self.last_pay = Some(true);
                 Next::Keep(Frame::Cast(c))
             }
             // 601.2f–h: total cost, then pay it.
@@ -457,6 +531,9 @@ impl Game {
                     return self.abandon_cast();
                 }
                 self.state.commit_scope();
+                if c.trigger.is_some() {
+                    return Next::Pop;
+                }
                 let object = c.object.expect("on the stack");
                 let e = if c.ability.is_some() {
                     Event::Activated { ability: object }

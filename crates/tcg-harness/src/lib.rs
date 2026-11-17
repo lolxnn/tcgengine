@@ -221,6 +221,10 @@ impl Driver {
                 DecisionKind::ChooseObject { reason: tcg_kernel::Reason::DiscardToHandSize, from, .. } => {
                     Response::Object(from[0])
                 }
+                // 603.3b: the first trigger offered.
+                DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::TriggerOrder { .. }, min, .. } => {
+                    Response::Number(min)
+                }
                 // 616.1: the first replacement offered.
                 DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::Replacement { .. }, min, .. } => {
                     Response::Number(min)

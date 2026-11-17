@@ -68,6 +68,8 @@ pub enum Pred {
     Has(alloc::string::String),
     /// A color (105).
     Color(ColorIndex),
+    /// A card drawn this turn (turn history, ir-v2 §7.7; Sylvan Library, S8).
+    DrawnThisTurn,
     And(Vec<Pred>),
     Or(Vec<Pred>),
     Not(Box<Pred>),
@@ -330,6 +332,12 @@ pub enum Ability {
         opts: StaticOpts,
         rules: Vec<Rule>,
     },
+    /// 603: "when/whenever/at …": a pattern and a program put on the stack when it triggers.
+    Triggered {
+        pattern: EventPattern,
+        opts: TriggerOpts,
+        program: Program,
+    },
     /// 702: identity only; behavior comes from the prelude's definition at instantiation
     /// (v0.5 §5.9), or from a kernel procedure for intrinsic keywords.
     Keyword(alloc::string::String),
@@ -393,6 +401,43 @@ pub enum EventKind {
     LifeLoss,
     LoseGame,
     WinGame,
+    /// 500–514: a step begins (triggers only).
+    StepBegan,
+}
+
+/// Steps (500.1), for `step-begins` patterns.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum StepName {
+    Untap,
+    Upkeep,
+    Draw,
+    PrecombatMain,
+    BeginningOfCombat,
+    DeclareAttackers,
+    DeclareBlockers,
+    CombatDamage,
+    EndOfCombat,
+    PostcombatMain,
+    End,
+    Cleanup,
+}
+
+/// Options of a triggered ability (ir-v2 §9; v0.5 §5.6).
+#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+pub struct TriggerOpts {
+    /// "Whenever one or more …": once per batch with a match (`PerBatch`).
+    pub per_batch: bool,
+    /// "This ability triggers only once each turn."
+    pub once_each_turn: bool,
+}
+
+/// What a trigger modifier does (603.2d, S1).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum TriggerAction {
+    /// Matching events don't cause abilities to trigger.
+    Suppress,
+    /// The ability triggers this many additional times.
+    Additional(u32),
 }
 
 /// The cause a `Move` pattern requires (keyword actions lowered to moves, v0.5 §5.3.1).
@@ -422,6 +467,7 @@ pub struct EventPattern {
     pub from: Option<ZoneName>,
     pub to: Option<ZoneName>,
     pub cause: Option<PatCause>,
+    pub step: Option<StepName>,
 }
 
 impl EventPattern {
@@ -438,6 +484,7 @@ impl EventPattern {
             from: None,
             to: None,
             cause: None,
+            step: None,
         }
     }
 }
@@ -476,6 +523,9 @@ pub enum Rule {
     /// player chooses whether to apply it ("you may"). `binds`: the environment the pattern and
     /// the action need.
     Replace { pattern: EventPattern, cond: Option<Expr>, optional: Option<Expr>, action: ReplaceAction, binds: u16 },
+    /// 603.2d (S1): modify how events matching the pattern make the abilities of `sources`
+    /// (`None`: any) trigger.
+    TriggerMod { pattern: EventPattern, sources: Option<Expr>, action: TriggerAction },
 }
 
 /// Where and when a static ability functions (113.6, 611.3).

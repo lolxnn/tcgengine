@@ -150,7 +150,8 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 11] = [
+const BINDERS: [&str; 12] = [
+    "dies",
     "as",
     "let",
     "choose",
@@ -359,7 +360,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 }
             }
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
-            "activated" | "static" | "keyword" => {
+            "activated" | "static" | "keyword" | "triggered" => {
                 card.abilities.push(ability(f, prelude)?.expect("an ability form"));
             }
             other => {
@@ -412,6 +413,32 @@ fn ability(f: &Sx, prelude: &Prelude) -> Result<Option<Ability>, Error> {
             }
             let rules = rest[i..].iter().map(|r| rule(r, &mut cx)).collect::<Result<Vec<_>, _>>()?;
             Ability::Static { opts, rules }
+        }
+        // 603: (triggered PATTERN [:once-each-turn] HEADER… BODY…); (one-or-more PATTERN) triggers
+        // once per batch (v0.5 §5.6).
+        "triggered" => {
+            let pat =
+                rest.first().ok_or_else(|| Error { message: "(triggered PATTERN …)".into(), span: f.span() })?;
+            let mut opts = TriggerOpts::default();
+            let inner = if pat.head() == Some("one-or-more") {
+                opts.per_batch = true;
+                list(pat, "(one-or-more PATTERN)")?
+                    .get(1)
+                    .ok_or_else(|| Error { message: "(one-or-more PATTERN)".into(), span: pat.span() })?
+            } else {
+                pat
+            };
+            let pattern = pattern(inner, &mut cx)?;
+            let mut i = 1;
+            while let Some(a) = rest.get(i).and_then(Sx::atom) {
+                match a {
+                    ":once-each-turn" => opts.once_each_turn = true,
+                    _ => return err(&rest[i], "unknown trigger option"),
+                }
+                i += 1;
+            }
+            let program = program_in(&rest[i..], &mut cx)?;
+            Ability::Triggered { pattern, opts, program }
         }
         "keyword" => {
             let k = atom(
@@ -549,6 +576,33 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let binds = cx.kinds.len() as u16;
             Ok(Rule::Replace { pattern, cond, optional, action, binds })
         }),
+        // 603.2d: (trigger-mod PATTERN [:of OBJECTS] (suppress)|(additional N)).
+        "trigger-mod" => cx.scoped(|cx| {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(trigger-mod PATTERN …)".into(), span: x.span() })?;
+            let pattern = pattern(pat, cx)?;
+            let mut i = 2;
+            let mut sources = None;
+            if l.get(i).and_then(Sx::atom) == Some(":of") {
+                let s = l.get(i + 1).ok_or_else(|| Error { message: ":of OBJECTS".into(), span: x.span() })?;
+                let (e, t) = expr(s, cx)?;
+                expect(s, t, &[Ty::Objects], "objects")?;
+                sources = Some(e);
+                i += 2;
+            }
+            let a = l.get(i).ok_or_else(|| Error { message: "(suppress) or (additional N)".into(), span: x.span() })?;
+            let action = match a.head() {
+                Some("suppress") => TriggerAction::Suppress,
+                Some("additional") => TriggerAction::Additional(
+                    list(a, "(additional N)")?
+                        .get(1)
+                        .and_then(Sx::atom)
+                        .and_then(|n| n.parse().ok())
+                        .ok_or_else(|| Error { message: "(additional N)".into(), span: a.span() })?,
+                ),
+                _ => return err(a, "(suppress) or (additional N)"),
+            };
+            Ok(Rule::TriggerMod { pattern, sources, action })
+        }),
         other => err(x, format!("unknown rule `{other}`")),
     }
 }
@@ -631,6 +685,43 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         "discarded" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             (p.from, p.to, p.cause) = (Some(ZoneName::Hand), Some(ZoneName::Graveyard), Some(PatCause::Discard));
+            p
+        }
+        // 700.4: "dies" is put into a graveyard from the battlefield, as a creature.
+        "dies" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
+            (p.from, p.to) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard));
+            p.object_pred = Some(match p.object_pred.take() {
+                Some(q) => Pred::And(vec![Pred::Type(CardType::Creature), q]),
+                None => Pred::Type(CardType::Creature),
+            });
+            p
+        }
+        // (step-begins STEP [:of PLAYERS]): the active player is among PLAYERS (503.1a, 504.1).
+        "step-begins" => {
+            let mut p = EventPattern::new(EventKind::StepBegan);
+            let st =
+                pos.first().ok_or_else(|| Error { message: "(step-begins STEP [:of P])".into(), span: x.span() })?;
+            p.step = Some(match atom(st, "step")? {
+                "untap" => StepName::Untap,
+                "upkeep" => StepName::Upkeep,
+                "draw" => StepName::Draw,
+                "precombat-main" => StepName::PrecombatMain,
+                "beginning-of-combat" => StepName::BeginningOfCombat,
+                "declare-attackers" => StepName::DeclareAttackers,
+                "declare-blockers" => StepName::DeclareBlockers,
+                "combat-damage" => StepName::CombatDamage,
+                "end-of-combat" => StepName::EndOfCombat,
+                "postcombat-main" => StepName::PostcombatMain,
+                "end" => StepName::End,
+                "cleanup" => StepName::Cleanup,
+                s => return err(st, format!("unknown step {s}")),
+            });
+            if let Some(of) = named.get("of").copied().flatten() {
+                let (e, t) = expr(of, cx)?;
+                expect(of, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+            }
             p
         }
         // 701.8, 701.19c: destroyed (and regenerable).
@@ -1260,6 +1351,7 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "any" => Pred::Any,
             "tapped" => Pred::Tapped,
             "untapped" => Pred::Untapped,
+            "drawn-this-turn" => Pred::DrawnThisTurn,
             "other" => Pred::Other,
             "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
                 Pred::Type(CardType::parse(a).expect("known type"))

@@ -1,0 +1,315 @@
+//! Triggered abilities (v0.5 §5.6; 603).
+//!
+//! - Listeners are the triggered abilities in the *projected* abilities of permanents (a removed
+//!   ability doesn't listen; a granted one does).
+//! - After a batch is applied, each event is matched against the listeners: leaves-the-battlefield
+//!   events against the listeners and characteristics from before the batch (look-back, 603.10a),
+//!   every other event against those after it.
+//! - Granularity: once per matching event (603.2c), or once per batch for "one or more" (v0.5 §5.6).
+//! - Trigger modifiers (603.2d, S1): suppression first, then each instance triggers 1 + Σ
+//!   additional times. Each instance is an `AbilityTriggered` event (S13), recorded in the turn
+//!   history ("only once each turn").
+//! - Pending triggers go on the stack the next time a player would receive priority (603.3), in
+//!   APNAP order, each player choosing the order of their own (603.3b); targets are chosen then,
+//!   and an ability with no legal target is removed (603.3d).
+
+use alloc::collections::BTreeMap;
+use alloc::vec::Vec;
+
+use tcg_ir::{Ability, EventKind, EventPattern, PatCause, Rule, StepName, TriggerAction, TriggerOpts};
+
+use crate::chars::Chars;
+use crate::db::CardId;
+use crate::event::{Cause, DamageTarget, Event};
+use crate::frames::{Frame, Next};
+use crate::game::Game;
+use crate::ids::{ObjectId, PlayerId};
+use crate::interp::{Ctx, zone_of};
+use crate::protocol::{DecisionKind, Reason};
+use crate::state::{Step, Zone};
+use crate::value::Value;
+
+/// A triggered ability that listens: its source, the card and index of the ability, its controller.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) struct Listener {
+    source: ObjectId,
+    card: CardId,
+    ability: u16,
+    controller: PlayerId,
+}
+
+/// What the trigger matching of one batch needs from before it was applied.
+pub(crate) struct Before {
+    listeners: Vec<Listener>,
+    chars: BTreeMap<ObjectId, Chars>,
+}
+
+fn step_name(s: Step) -> StepName {
+    match s {
+        Step::Untap => StepName::Untap,
+        Step::Upkeep => StepName::Upkeep,
+        Step::Draw => StepName::Draw,
+        Step::PrecombatMain => StepName::PrecombatMain,
+        Step::BeginningOfCombat => StepName::BeginningOfCombat,
+        Step::DeclareAttackers => StepName::DeclareAttackers,
+        Step::DeclareBlockers => StepName::DeclareBlockers,
+        Step::CombatDamage => StepName::CombatDamage,
+        Step::EndOfCombat => StepName::EndOfCombat,
+        Step::PostcombatMain => StepName::PostcombatMain,
+        Step::End => StepName::End,
+        Step::Cleanup => StepName::Cleanup,
+    }
+}
+
+/// Kernel-only events never cause triggers (v0.5 §5.3.1).
+fn kernel_only(e: &Event) -> bool {
+    matches!(e, Event::AbilityTriggered { .. } | Event::TriggerStacked { .. } | Event::EndEffect { .. })
+}
+
+impl Game {
+    /// The triggered abilities of permanents, from the projection (v0.5 §5.6).
+    fn listeners(&self) -> Vec<Listener> {
+        let db = self.db.clone();
+        self.with_projection(|p| {
+            let mut out = Vec::new();
+            for &id in self.state.battlefield() {
+                let Some(c) = p.chars.get(&id) else { continue };
+                for a in &c.abilities {
+                    if let crate::chars::AbilityRef::Card { card, index } = a
+                        && matches!(db.def(*card).abilities[*index as usize], Ability::Triggered { .. })
+                    {
+                        out.push(Listener { source: id, card: *card, ability: *index, controller: c.controller });
+                    }
+                }
+            }
+            out
+        })
+    }
+
+    /// Before a batch is applied: what look-back matching will need (M1).
+    pub(crate) fn before_batch(&self, events: &[(Cause, Event, Option<crate::ids::EventId>)]) -> Option<Before> {
+        if events.iter().all(|(_, e, _)| kernel_only(e)) {
+            return None;
+        }
+        let leaves = events.iter().any(|(_, e, _)| {
+            matches!(e, Event::Move { object, .. } if self.state.object(*object).is_some_and(|o| o.zone == Zone::Battlefield))
+        });
+        if !leaves {
+            return Some(Before { listeners: Vec::new(), chars: BTreeMap::new() });
+        }
+        Some(Before { listeners: self.listeners(), chars: self.with_projection(|p| p.chars.clone()) })
+    }
+
+    /// Step 8 of v0.5 §5.3.2: match the events applied since `from` (in the log) against the
+    /// listeners; record each instance as an `AbilityTriggered` event.
+    pub(crate) fn match_triggers(&mut self, from: usize, before: Before) {
+        let applied: Vec<(Cause, Event)> =
+            self.state.log()[from..].iter().map(|e| (e.env.cause, e.env.event.clone())).collect();
+        let after = self.listeners();
+        if after.is_empty() && before.listeners.is_empty() {
+            return;
+        }
+        let db = self.db.clone();
+        let mods: Vec<_> =
+            self.event_rules().into_iter().filter(|r| matches!(r.rule, Rule::TriggerMod { .. })).collect();
+        let mut out: Vec<Event> = Vec::new();
+        let mut batch_done: Vec<Listener> = Vec::new();
+        let once: Vec<(ObjectId, u16)> = Vec::new();
+        let mut fired = once;
+        for (cause, e) in &applied {
+            if kernel_only(e) {
+                continue;
+            }
+            // 603.10a: leaves-the-battlefield abilities look back in time.
+            let look_back = matches!(e, Event::Move { from: Zone::Battlefield, .. });
+            let listeners = if look_back { &before.listeners } else { &after };
+            for l in listeners {
+                let Ability::Triggered { pattern, opts, program } = &db.def(l.card).abilities[l.ability as usize]
+                else {
+                    continue;
+                };
+                if opts.per_batch && batch_done.contains(l) {
+                    continue;
+                }
+                let ctx = Ctx { this: l.source, you: l.controller, it: None };
+                let mut env = alloc::vec![Value::None; program.binds.len()];
+                if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
+                    continue;
+                }
+                // 603.2d (S1): suppression first, then additional times.
+                let mut times = 1u32;
+                let mut suppressed = false;
+                for m in &mods {
+                    let Rule::TriggerMod { pattern: mp, sources, action } = &m.rule else { continue };
+                    let mut menv = m.env.clone();
+                    menv.resize(menv.len().max(16), Value::None);
+                    if !self.trigger_matches(mp, m.ctx, &mut menv, *cause, e, &before.chars) {
+                        continue;
+                    }
+                    if let Some(s) = sources
+                        && !self.eval(m.ctx, &menv, s).objects().contains(&l.source)
+                    {
+                        continue;
+                    }
+                    match action {
+                        TriggerAction::Suppress => suppressed = true,
+                        TriggerAction::Additional(n) => times += n,
+                    }
+                }
+                if suppressed {
+                    continue;
+                }
+                if opts.per_batch {
+                    batch_done.push(*l);
+                }
+                for _ in 0..times {
+                    if !self.once_ok(opts, l, &fired) {
+                        break;
+                    }
+                    fired.push((l.source, l.ability));
+                    out.push(Event::AbilityTriggered {
+                        source: l.source,
+                        card: l.card,
+                        ability: l.ability,
+                        controller: l.controller,
+                        env: env.clone(),
+                    });
+                }
+            }
+        }
+        if !out.is_empty() {
+            self.apply_events(out.into_iter().map(|e| (Cause::Procedure, e, None)).collect());
+        }
+    }
+
+    /// "This ability triggers only once each turn" (turn history, S13).
+    fn once_ok(&self, opts: &TriggerOpts, l: &Listener, fired: &[(ObjectId, u16)]) -> bool {
+        !opts.once_each_turn
+            || (!self.state.triggered_this_turn(l.source, l.ability) && !fired.contains(&(l.source, l.ability)))
+    }
+
+    /// Match a pattern against an applied event, binding its names into `env`.
+    fn trigger_matches(
+        &self,
+        p: &EventPattern,
+        ctx: Ctx,
+        env: &mut Vec<Value>,
+        cause: Cause,
+        e: &Event,
+        before: &BTreeMap<ObjectId, Chars>,
+    ) -> bool {
+        let set = |env: &mut Vec<Value>, b: Option<tcg_ir::Bind>, v: Value| {
+            if let Some(b) = b {
+                if env.len() <= b.0 as usize {
+                    env.resize(b.0 as usize + 1, Value::None);
+                }
+                env[b.0 as usize] = v;
+            }
+        };
+        let player_ok = |env: &[Value], pl: PlayerId| match &p.players {
+            None => true,
+            Some(x) => self.eval(ctx, env, x).players().contains(&pl),
+        };
+        let pre = |o: ObjectId| before.get(&o).cloned().or_else(|| self.chars(o));
+        let now = |o: ObjectId| self.chars(o);
+        match (p.kind, e) {
+            (EventKind::Draw, Event::Draw { player, card: Some(_) })
+            | (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
+                set(env, p.player, Value::Player(*player));
+                player_ok(env, *player)
+            }
+            (EventKind::LifeGain, Event::LifeGain { player, amount })
+            | (EventKind::LifeLoss, Event::LifeLoss { player, amount }) => {
+                set(env, p.player, Value::Player(*player));
+                set(env, p.amount, Value::Int(i64::from(*amount)));
+                player_ok(env, *player)
+            }
+            (EventKind::StepBegan, Event::StepBegan { step }) => {
+                let active = self.state.active();
+                p.step.is_none_or(|s| s == step_name(*step)) && player_ok(env, active)
+            }
+            (EventKind::Move, Event::Move { object, from, to, new: Some(new), .. }) => {
+                if p.from.is_some_and(|z| zone_of(z) != *from) || p.to.is_some_and(|z| zone_of(z) != *to) {
+                    return false;
+                }
+                match p.cause {
+                    Some(PatCause::Discard) if cause != Cause::Discard => return false,
+                    Some(PatCause::Destroy) if cause != Cause::Destroy => return false,
+                    _ => {}
+                }
+                // Leaving the battlefield: the object as it last existed there (603.10a); otherwise
+                // the object it became.
+                let (id, cv): (ObjectId, &dyn Fn(ObjectId) -> Option<Chars>) =
+                    if *from == Zone::Battlefield { (*object, &pre) } else { (*new, &now) };
+                set(env, p.object, Value::Object(id));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(cv, ctx, env, id, q))
+            }
+            (EventKind::Damage, Event::Damage { source, to, amount, .. }) => {
+                set(env, p.source, Value::Object(*source));
+                set(env, p.amount, Value::Int(i64::from(*amount)));
+                if !p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *source, q)) {
+                    return false;
+                }
+                match to {
+                    DamageTarget::Player(pl) => {
+                        set(env, p.player, Value::Player(*pl));
+                        p.object_pred.is_none() && player_ok(env, *pl)
+                    }
+                    DamageTarget::Object(o) => {
+                        set(env, p.object, Value::Object(*o));
+                        p.players.is_none()
+                            && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *o, q))
+                    }
+                }
+            }
+            _ => false,
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // 603.3: putting triggered abilities on the stack
+
+    /// The pending triggers of the first player in APNAP order who has any (603.3b).
+    fn next_triggers(&self) -> Vec<u32> {
+        let ts = self.state.triggers();
+        for p in self.state.turn_order_from(self.state.active()) {
+            let mine: Vec<u32> =
+                ts.iter().enumerate().filter(|(_, t)| t.controller == p).map(|(i, _)| i as u32).collect();
+            if !mine.is_empty() {
+                return mine;
+            }
+        }
+        // Controllers no longer in the game: their abilities are removed (800.4a).
+        (0..ts.len() as u32).collect()
+    }
+
+    pub(crate) fn step_triggers(&mut self) -> Next {
+        let ts = self.state.triggers().to_vec();
+        if ts.is_empty() {
+            return Next::Pop;
+        }
+        let mine = self.next_triggers();
+        let controller = ts[mine[0] as usize].controller;
+        if self.state.player(controller).lost.is_some() {
+            return Next::Call(Frame::Triggers { choices: None }, self.drop_trigger(mine[0]));
+        }
+        if mine.len() > 1 {
+            let sources = mine.iter().map(|&i| ts[i as usize].source).collect();
+            let max = mine.len() as u32 - 1;
+            let kind = DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources }, min: 0, max };
+            return Next::Ask(Frame::Triggers { choices: Some(mine) }, controller, kind);
+        }
+        self.put_trigger(mine[0])
+    }
+
+    /// The pending trigger chosen to go on the stack next.
+    pub(crate) fn put_trigger(&mut self, index: u32) -> Next {
+        let t = self.state.triggers()[index as usize].clone();
+        let cast = self.begin_trigger(t.controller, t.source, t.card, t.ability, index, t.env);
+        Next::Call(Frame::Triggers { choices: None }, cast)
+    }
+
+    fn drop_trigger(&self, index: u32) -> Frame {
+        crate::replace::propose(Cause::Procedure, alloc::vec![Event::TriggerStacked { index }])
+    }
+}
