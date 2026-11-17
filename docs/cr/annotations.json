@@ -152,6 +152,18 @@
       "text_hash": "711af9eee0f299b8"
     },
     {
+      "rule": "106.12",
+      "status": "implemented",
+      "reasoning": "Tapping a permanent for mana: the {T} of a mana ability and its mana have cause TapForMana (Mana Reflection, Overgrowth).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "5681475553431420"
+    },
+    {
       "rule": "113.6",
       "status": "partial",
       "reasoning": "Statics function on the battlefield, on the stack for spells, or in the zone they name; activated abilities can function from graveyards.",
@@ -444,6 +456,30 @@
       "text_hash": "d27047004634bd51"
     },
     {
+      "rule": "303.4a",
+      "status": "implemented",
+      "reasoning": "An Aura spell targets what its enchant ability allows (a synthesized target slot).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "7340966469736877"
+    },
+    {
+      "rule": "303.4f",
+      "status": "partial",
+      "reasoning": "An Aura spell that resolves enters attached to its target (Attach after the Move). Auras entering other ways: later.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "767813a110c4db8d"
+    },
+    {
       "rule": "305.2",
       "status": "implemented",
       "reasoning": "One land per turn (lands_played reset at TurnBegan).",
@@ -510,14 +546,18 @@
     },
     {
       "rule": "400.7f",
-      "status": "needed",
-      "reasoning": "An Aura's 'when enchanted creature dies' trigger finds the Aura's new object in the graveyard (Angelic Destiny). Kernel keeps successor links on every zone change; only Moved bindings (400.7j) and 400.7e/f lookups may follow them.",
+      "status": "implemented",
+      "reasoning": "new-object follows the most recent zone change of this turn, if that object still exists (Angelic Destiny).",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.1",
         "docs/adr/stress-catalog.md S12"
       ],
       "tags": [
-        "identity"
+        "identity",
+        "k4"
       ],
       "text_hash": "90b9dd68f29d8235"
     },
@@ -1009,6 +1049,18 @@
       "text_hash": "49e14d206e35e870"
     },
     {
+      "rule": "605.1b",
+      "status": "implemented",
+      "reasoning": "A triggered ability on tapping for mana or adding mana that could add mana is a triggered mana ability.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "5429b00beeb69148"
+    },
+    {
       "rule": "605.3a",
       "status": "implemented",
       "reasoning": "Mana abilities offered with priority and during payments (casting and resolution).",
@@ -1031,6 +1083,18 @@
         "k2"
       ],
       "text_hash": "3344e78dca8d2bfe"
+    },
+    {
+      "rule": "605.4a",
+      "status": "implemented",
+      "reasoning": "It resolves immediately where it triggered (also inside a payment); its mana has cause TriggeredMana.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "b9d1b524cd929da1"
     },
     {
       "rule": "608.2b",
@@ -1079,6 +1143,18 @@
         "k2"
       ],
       "text_hash": "b83f941f19482ea7"
+    },
+    {
+      "rule": "608.3b",
+      "status": "implemented",
+      "reasoning": "An Aura spell with an illegal target doesn't resolve; it goes to the graveyard.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "0c7ff7a486506bc4"
     },
     {
       "rule": "609.3",
@@ -1671,6 +1747,18 @@
         "k4"
       ],
       "text_hash": "a58bedb7bf76b485"
+    },
+    {
+      "rule": "704.5m",
+      "status": "implemented",
+      "reasoning": "An Aura attached to nothing or to an illegal object goes to its owner's graveyard.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "0c786517fb5b05fd"
     },
     {
       "rule": "707.2",

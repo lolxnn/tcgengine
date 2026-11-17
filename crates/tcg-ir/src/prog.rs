@@ -121,6 +121,11 @@ pub enum Expr {
     Union(Vec<Expr>),
     /// Inside a rule's `affect`: the object or player being affected (ir-v2 §7.1).
     It,
+    /// The object `this` (an Aura) is attached to (303.4).
+    Enchanted,
+    /// 400.7f: the new object an object became by its most recent zone change, if it is still
+    /// that object.
+    NewObject(Box<Expr>),
     /// The object still exists (400.7) and matches the predicate (`holds`).
     Holds(Box<Expr>, Pred),
 }
@@ -337,6 +342,8 @@ pub enum Ability {
         opts: StaticOpts,
         rules: Vec<Rule>,
     },
+    /// 702.5, 303.4: "Enchant [quality]": what an Aura spell targets and can be attached to.
+    Enchant(Pred),
     /// 603: "when/whenever/at …": a pattern and a program put on the stack when it triggers.
     Triggered {
         pattern: EventPattern,
@@ -409,6 +416,8 @@ pub enum EventKind {
     /// 500–514: a step begins (triggers only).
     StepBegan,
     Untap,
+    Tap,
+    AddMana,
     /// 115: an object becomes the target of a spell or ability (`source`: the spell or ability).
     BecomesTarget,
 }
@@ -457,6 +466,8 @@ pub enum PatCause {
     Destroy,
     /// 502.3: untapping during the untap step.
     UntapStep,
+    /// 106.12: tapping a permanent for mana (the tap cost of a mana ability, and its mana).
+    TapForMana,
 }
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.

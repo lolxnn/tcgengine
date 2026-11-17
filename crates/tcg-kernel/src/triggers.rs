@@ -170,6 +170,20 @@ impl Game {
                 if opts.per_batch {
                     batch_done.push(*l);
                 }
+                // 605.1b, 605.4a: a triggered mana ability resolves immediately, without the stack.
+                if matches!(pattern.kind, EventKind::Tap | EventKind::AddMana) && crate::cast::is_mana_ability(program)
+                {
+                    for _ in 0..times {
+                        let mut pf = crate::interp::ProgFrame::new(
+                            crate::interp::ProgKey { card: l.card, ability: l.ability },
+                            ctx,
+                            env.clone(),
+                        );
+                        pf.mana_cause = Some(Cause::TriggeredMana);
+                        self.immediate.push(pf);
+                    }
+                    continue;
+                }
                 for _ in 0..times {
                     if !self.once_ok(opts, l, &fired) {
                         break;
@@ -240,6 +254,21 @@ impl Game {
                 set(env, p.source, Value::Object(*by));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *o, q))
                     && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *by, q))
+            }
+            (EventKind::Tap, Event::Tap { object }) => {
+                if p.cause == Some(PatCause::TapForMana) && cause != Cause::TapForMana {
+                    return false;
+                }
+                set(env, p.object, Value::Object(*object));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
+            }
+            (EventKind::AddMana, Event::AddMana { player, amount, .. }) => {
+                if p.cause == Some(PatCause::TapForMana) && cause != Cause::TapForMana {
+                    return false;
+                }
+                set(env, p.player, Value::Player(*player));
+                set(env, p.amount, Value::Int(i64::from(*amount)));
+                player_ok(env, *player)
             }
             (EventKind::Untap, Event::Untap { object }) => {
                 set(env, p.object, Value::Object(*object));

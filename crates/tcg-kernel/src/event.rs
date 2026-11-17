@@ -37,6 +37,10 @@ pub enum Cause {
     Cast,
     /// Paying a cost (601.2h); costs aren't effects.
     Cost,
+    /// 106.12: tapping a permanent for mana: the mana ability's {T} and the mana it adds.
+    TapForMana,
+    /// 605.1b: mana added by a triggered mana ability.
+    TriggeredMana,
     /// A resolving spell or ability's effect.
     Effect,
     /// 701.6
@@ -241,6 +245,11 @@ pub enum Event {
         ability: u16,
         controller: PlayerId,
         env: Vec<Value>,
+    },
+    /// 701.3: `object` (an Aura) becomes attached to `to`.
+    Attach {
+        object: ObjectId,
+        to: ObjectId,
     },
     /// 610.3: `object` (in exile) returns when `source` leaves the battlefield (kernel-only).
     Link {

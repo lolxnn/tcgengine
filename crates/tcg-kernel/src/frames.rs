@@ -496,6 +496,23 @@ impl Game {
                 out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::EmptyLibrary }));
             }
         }
+        // 704.5m: an Aura attached to nothing, or to an illegal object.
+        for &id in self.state.battlefield() {
+            let Some(o) = self.state.object(id) else { continue };
+            let Some(pred) = self.db.def(o.card).abilities.iter().find_map(|a| match a {
+                tcg_ir::Ability::Enchant(p) => Some(p.clone()),
+                _ => None,
+            }) else {
+                continue;
+            };
+            let ctx = crate::interp::Ctx { this: id, you: self.controller(id), it: None };
+            let ok = o.attached.is_some_and(|t| {
+                self.state.object(t).is_some_and(|x| x.zone == Zone::Battlefield) && self.matches(ctx, &[], t, &pred)
+            });
+            if !ok {
+                out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));
+            }
+        }
         for (id, c) in self.creatures() {
             let toughness = c.toughness.unwrap_or(0);
             let damage = self.state.object(id).map_or(0, |o| o.damage);

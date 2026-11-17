@@ -118,6 +118,8 @@ pub(crate) struct ProgFrame {
     inherit: Option<Inherit>,
     /// The resolving spell or ability (S4 watches).
     pub stack: Option<ObjectId>,
+    /// A mana ability's program: the cause its mana has (106.12, 605.1b).
+    pub mana_cause: Option<Cause>,
 }
 
 impl ProgFrame {
@@ -131,6 +133,7 @@ impl ProgFrame {
             wait: None,
             inherit: None,
             stack: None,
+            mana_cause: None,
         }
     }
 
@@ -156,7 +159,7 @@ pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
     match &g.db.def(key.card).abilities[key.ability as usize] {
         Ability::Spell(p) => p,
         Ability::Activated { program, .. } | Ability::Triggered { program, .. } => program,
-        Ability::Static { .. } | Ability::Keyword(_) => unreachable!("not a program"),
+        Ability::Static { .. } | Ability::Keyword(_) | Ability::Enchant(_) => unreachable!("not a program"),
     }
 }
 
@@ -200,6 +203,10 @@ impl Game {
             Expr::Bool(b) => Value::Bool(*b),
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
+            Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::NewObject(o) => {
+                ev(o).objects().first().and_then(|&id| self.state.successor(id)).map_or(Value::None, Value::Object)
+            }
             Expr::Holds(o, p) => Value::Bool(
                 ev(o)
                     .objects()
@@ -783,7 +790,7 @@ impl Game {
                         if c.generic > 0 {
                             e.push(Event::AddMana { player: p, color: 5, amount: c.generic });
                         }
-                        (Cause::Effect, e, Capture::Moved)
+                        (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
                     }
                     ManaSpec::OneOf(colors) => {
                         f.wait = Some(Wait::Color { who: p, colors: colors.clone() });
@@ -866,7 +873,7 @@ impl Game {
                     buf.push(e);
                     return Next::Keep(Frame::Program(f));
                 }
-                let child = f.propose(Cause::Effect, vec![e]);
+                let child = f.propose(f.mana_cause.unwrap_or(Cause::Effect), vec![e]);
                 Next::Call(Frame::Program(f), child)
             }
             (w, r) => unreachable!("program response {r:?} while waiting for {w:?}"),

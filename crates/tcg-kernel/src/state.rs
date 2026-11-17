@@ -91,6 +91,8 @@ pub(crate) struct Object {
     pub timestamp: u64,
     /// Turn number at which the current controller gained control (302.6); 0 = before the game.
     pub control_turn: u32,
+    /// 303.4, 301.5: the object this Aura or Equipment is attached to.
+    pub attached: Option<ObjectId>,
     /// Players who know which card this is (P8).
     pub known_to: PlayerSet,
 }
@@ -194,6 +196,8 @@ pub(crate) struct Core {
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
     drawn_this_turn: Vec<ObjectId>,
     triggered_this_turn: Vec<(ObjectId, u16)>,
+    /// 400.7f: (old, new) for zone changes this turn.
+    successors: Vec<(ObjectId, ObjectId)>,
     turn_number: u32,
     active: PlayerId,
     step: Option<Step>,
@@ -246,6 +250,7 @@ impl State {
                 triggers: Vec::new(),
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
+                successors: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
                 step: None,
@@ -298,6 +303,10 @@ impl State {
     }
     pub fn triggers(&self) -> &[PendingTrigger] {
         &self.core.triggers
+    }
+    /// 400.7f: the object `id` became by its most recent zone change, if that object still exists.
+    pub fn successor(&self, id: ObjectId) -> Option<ObjectId> {
+        self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b).filter(|b| self.object(*b).is_some())
     }
     pub fn drawn_this_turn(&self, id: ObjectId) -> bool {
         self.core.drawn_this_turn.contains(&id)
@@ -401,6 +410,7 @@ impl State {
             damage: 0,
             timestamp: ts,
             control_turn: 0,
+            attached: None,
             known_to,
         })?);
         match zone {
@@ -529,6 +539,7 @@ impl State {
                 *from = o.zone;
                 let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
                 *new = Some(moved);
+                self.core.successors.push((*object, moved));
                 let owner = self.core.objects.get(moved.0).map(|o| o.owner).unwrap_or(PlayerId(0));
                 if let Cause::PlayLand = env.cause {
                     self.core.players[owner.0 as usize].lands_played += 1;
@@ -573,6 +584,7 @@ impl State {
                 self.core.lki.clear();
                 self.core.drawn_this_turn.clear();
                 self.core.triggered_this_turn.clear();
+                self.core.successors.clear();
                 for p in &mut self.core.players {
                     p.lands_played = 0;
                 }
@@ -634,6 +646,7 @@ impl State {
                             damage: 0,
                             timestamp: ts,
                             control_turn: self.core.turn_number,
+                            attached: None,
                             known_to: all,
                         })
                         .ok_or(Limit::Objects)?,
@@ -692,6 +705,7 @@ impl State {
                 });
             }
             Event::Link { source, object } => self.core.links.push((*source, *object)),
+            Event::Attach { object, to } => self.object_mut(*object).attached = Some(*to),
             Event::ControlChanged { object, .. } => {
                 // 302.6: control since the most recent turn began starts over.
                 let turn = self.core.turn_number;
@@ -791,6 +805,7 @@ impl State {
             damage: 0,
             timestamp: ts,
             control_turn: self.core.turn_number,
+            attached: None,
             known_to,
         };
         if self.core.objects.len() >= self.limits.max_objects {
@@ -832,6 +847,7 @@ impl State {
             s.u32(o.damage);
             s.u64(o.timestamp);
             s.u32(o.control_turn);
+            o.attached.canon(s);
             if knowledge {
                 o.known_to.canon(s);
             }
@@ -925,6 +941,11 @@ impl State {
             t.env.canon(s);
         }
         c.drawn_this_turn.canon(s);
+        s.len(c.successors.len());
+        for (a, b) in &c.successors {
+            a.canon(s);
+            b.canon(s);
+        }
         s.len(c.triggered_this_turn.len());
         for (o, a) in &c.triggered_this_turn {
             o.canon(s);

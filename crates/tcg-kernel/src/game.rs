@@ -68,6 +68,8 @@ pub struct Game {
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
     /// Step 4 of v0.5 §5.3.2: events proposed right after a batch (610.3 returns).
     pub(crate) follow_up: Vec<Event>,
+    /// 605.4a: triggered mana abilities waiting to resolve where they triggered.
+    pub(crate) immediate: Vec<crate::interp::ProgFrame>,
 }
 
 impl Game {
@@ -118,6 +120,7 @@ impl Game {
             hypothetical: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
             follow_up: Vec::new(),
+            immediate: Vec::new(),
         };
         game.run();
         Ok(game)

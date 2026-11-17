@@ -114,6 +114,20 @@ impl Game {
         })
     }
 
+    /// Whether some rule or ability changes how much mana is produced (v0.5 §5.8.3: Unknown).
+    fn mana_can_grow(&self) -> bool {
+        let replaced = self.with_projection(|p| {
+            p.events.iter().any(|r| matches!(&r.rule, tcg_ir::Rule::Replace { pattern, .. } if pattern.kind == tcg_ir::EventKind::AddMana))
+        });
+        replaced
+            || self.state.battlefield().iter().any(|&id| {
+                self.card_abilities(id).iter().any(|&(card, i)| {
+                    matches!(&self.db.def(card).abilities[i as usize], Ability::Triggered { pattern, .. }
+                        if matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana))
+                })
+            })
+    }
+
     /// 601.3, 117.1a, 307.1: cards `p` may begin to cast now.
     pub(crate) fn castable(&self, p: PlayerId) -> Vec<ObjectId> {
         let st = &self.state;
@@ -292,7 +306,9 @@ impl Game {
     /// v0.5 §5.8.3: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
     /// while every mana source gives one unit of one of a set of colors; `Unknown` otherwise.
     pub(crate) fn afford(&self, p: PlayerId, ctx: Ctx, cost: &Cost, source: Option<ObjectId>) -> Afford {
-        let mut unknown = false;
+        // Mana replacement effects and triggered mana abilities (Mana Reflection, Overgrowth)
+        // can make more mana than the sources show: their total isn't known in advance.
+        let mut unknown = self.mana_can_grow();
         // Non-mana components.
         let mut reserved: Vec<ObjectId> = Vec::new();
         for part in &cost.parts {
@@ -427,6 +443,34 @@ impl Game {
         (key.ability != u16::MAX).then(|| program_of(self, key))
     }
 
+    /// 303.4a: an Aura spell targets what it will enchant ("Enchant [quality]").
+    fn enchant_pred(&self, card: crate::db::CardId) -> Option<tcg_ir::Pred> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::Enchant(p) => Some(p.clone()),
+            _ => None,
+        })
+    }
+
+    /// The target slots of what is being cast or activated.
+    fn targets_of(&self, key: ProgKey) -> Vec<tcg_ir::Target> {
+        match self.header(key) {
+            Some(p) => p.header.targets.clone(),
+            None => self
+                .enchant_pred(key.card)
+                .map(|pred| {
+                    alloc::vec![tcg_ir::Target {
+                        bind: tcg_ir::Bind(0),
+                        from: tcg_ir::Expr::Objects {
+                            zones: alloc::vec![tcg_ir::ZoneName::Battlefield],
+                            owner: None,
+                            pred
+                        },
+                    }]
+                })
+                .unwrap_or_default(),
+        }
+    }
+
     pub(crate) fn step_cast(&mut self, mut c: Box<CastFrame>) -> Next {
         match c.stage {
             // 603.3: it leaves the pending list first (outside the scope: an ability that can't
@@ -492,7 +536,7 @@ impl Game {
             // 601.2c: targets, one slot at a time.
             2 => {
                 let object = c.object.expect("on the stack");
-                let targets = self.header(c.key).map(|p| p.header.targets.clone()).unwrap_or_default();
+                let targets = self.targets_of(c.key);
                 if let Some(t) = targets.get(c.slot as usize) {
                     // An ability's `this` is its source (ir-v2 §7.1).
                     let this = if c.ability.is_some() { c.from } else { object };
@@ -569,7 +613,7 @@ impl Game {
                 c.slot += 1;
                 let e = Event::BecameTarget { object, slot, target: t };
                 // Header binding of the target slot.
-                let bind = self.header(c.key).map(|p| p.header.targets[slot as usize].bind.0).unwrap_or(slot);
+                let bind = self.targets_of(c.key).get(slot as usize).map_or(slot, |t| t.bind.0);
                 let v = match t {
                     TargetChoice::Object(o) => Value::Object(o),
                     TargetChoice::Player(p) => Value::Player(p),
@@ -595,21 +639,27 @@ impl Game {
         match (ability, stage) {
             // 305.6: "{T}: Add [mana]": the cost and the mana in one action.
             (ManaAbility::Intrinsic(c), _) => Next::Then(propose(
-                Cause::Effect,
+                Cause::TapForMana,
                 vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
             )),
             (ManaAbility::Printed(_), 0) => Next::Call(
                 Frame::ManaAbility { player, source, ability, stage: 1 },
-                propose(Cause::Cost, vec![Event::Tap { object: source }]),
+                propose(Cause::TapForMana, vec![Event::Tap { object: source }]),
             ),
             (ManaAbility::Printed(i), _) => {
                 let card = self.chars(source).map(|o| o.card);
                 match card {
-                    Some(card) => Next::Then(Frame::Program(Box::new(ProgFrame::new(
-                        ProgKey { card, ability: i },
-                        Ctx { this: source, you: player, it: None },
-                        vec![Value::None; program_of(self, ProgKey { card, ability: i }).binds.len()],
-                    )))),
+                    Some(card) => {
+                        let key = ProgKey { card, ability: i };
+                        let mut pf = ProgFrame::new(
+                            key,
+                            Ctx { this: source, you: player, it: None },
+                            vec![Value::None; program_of(self, key).binds.len()],
+                        );
+                        // 106.12: a {T} mana ability taps its permanent for mana.
+                        pf.mana_cause = Some(Cause::TapForMana);
+                        Next::Then(Frame::Program(Box::new(pf)))
+                    }
                     None => Next::Pop,
                 }
             }
@@ -790,6 +840,19 @@ impl Game {
     // Resolving (608)
 
     pub(crate) fn step_resolve(&mut self, object: ObjectId, stage: u8) -> Next {
+        // 303.4f: an Aura that entered becomes attached to what it targeted.
+        if stage == 2 {
+            let target = self.state.log().iter().rev().find_map(|e| match e.env.event {
+                Event::BecameTarget { object: o, target: TargetChoice::Object(t), .. } if o == object => Some(t),
+                _ => None,
+            });
+            return match (self.state.successor(object), target) {
+                (Some(aura), Some(to)) if self.state.object(aura).is_some_and(|a| a.zone == Zone::Battlefield) => {
+                    Next::Then(propose(Cause::Resolve, vec![Event::Attach { object: aura, to }]))
+                }
+                _ => Next::Pop,
+            };
+        }
         let Some(obj) = self.state.object(object) else { return Next::Pop };
         if obj.zone != Zone::Stack {
             return Next::Pop;
@@ -821,6 +884,30 @@ impl Game {
             return Next::Then(propose(Cause::Resolve, vec![e]));
         }
         let Some(key) = key else {
+            // 608.3b: an Aura spell whose target is illegal doesn't resolve.
+            if let Some(pred) = self.enchant_pred(card) {
+                let legal = data.targets.first().copied().flatten().is_some_and(|t| match t {
+                    TargetChoice::Object(o) => {
+                        self.state.object(o).is_some_and(|x| x.zone == Zone::Battlefield)
+                            && self.matches(Ctx { this: object, you: controller, it: None }, &[], o, &pred)
+                    }
+                    TargetChoice::Player(_) => false,
+                });
+                let e = Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: if legal { Zone::Battlefield } else { Zone::Graveyard },
+                    position: Position::Top,
+                    tapped: false,
+                    controller: if legal { Some(controller) } else { None },
+                    new: None,
+                };
+                if !legal {
+                    return Next::Then(propose(Cause::Fizzle, vec![e]));
+                }
+                return Next::Call(Frame::Resolve { object, stage: 2 }, propose(Cause::Resolve, vec![e]));
+            }
             // 608.3: a permanent spell enters the battlefield under its controller's control.
             return Next::Then(propose(
                 Cause::Resolve,

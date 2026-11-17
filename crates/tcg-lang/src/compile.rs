@@ -150,10 +150,11 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 14] = [
+const BINDERS: [&str; 15] = [
     "dies",
     "untaps",
     "becomes-target",
+    "becomes-tapped",
     "as",
     "let",
     "choose",
@@ -362,7 +363,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 }
             }
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
-            "activated" | "static" | "keyword" | "triggered" => {
+            "activated" | "static" | "keyword" | "triggered" | "enchant" => {
                 card.abilities.push(ability(f, prelude)?.expect("an ability form"));
             }
             other => {
@@ -416,6 +417,11 @@ fn ability(f: &Sx, prelude: &Prelude) -> Result<Option<Ability>, Error> {
             let rules = rest[i..].iter().map(|r| rule(r, &mut cx)).collect::<Result<Vec<_>, _>>()?;
             Ability::Static { opts, rules }
         }
+        // 702.5: (enchant PRED)
+        "enchant" => Ability::Enchant(pred(
+            rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
+            &mut cx,
+        )?),
         // 603: (triggered PATTERN [:once-each-turn] HEADER… BODY…); (one-or-more PATTERN) triggers
         // once per batch (v0.5 §5.6).
         "triggered" => {
@@ -619,7 +625,7 @@ fn head_is(x: &Sx, h: &str) -> bool {
 fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let l = list(x, "an event pattern")?;
     let head = x.head().unwrap_or("");
-    let (pos, named) = args(&l[1..], &["untap-step"]);
+    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana"]);
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
         let (name, set) = match pos[..] {
@@ -723,6 +729,22 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 let (e, t) = expr(of, cx)?;
                 expect(of, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
+            }
+            p
+        }
+        // (becomes-tapped NAME [PRED] [:for-mana])
+        "becomes-tapped" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Tap), cx)?;
+            if l.iter().any(|a| a.atom() == Some(":for-mana")) {
+                p.cause = Some(PatCause::TapForMana);
+            }
+            p
+        }
+        // (adds-mana [NAME] PLAYERS [:amount NAME] [:tapped-for-mana])
+        "adds-mana" => {
+            let mut p = players_kind(EventKind::AddMana, cx, true)?;
+            if l.iter().any(|a| a.atom() == Some(":tapped-for-mana")) {
+                p.cause = Some(PatCause::TapForMana);
             }
             p
         }
@@ -1310,6 +1332,8 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "mana-value" => (Expr::ManaValue(b(one(cx, &[Ty::Object])?)), Ty::Int),
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
         "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Bool),
+        "enchanted" => (Expr::Enchanted, Ty::Object),
+        "new-object" => (Expr::NewObject(b(one(cx, &[Ty::Object])?)), Ty::Object),
         "holds" => {
             let o = one(cx, &[Ty::Object])?;
             let p = pred(l.get(2).ok_or_else(|| Error { message: "(holds OBJECT PRED)".into(), span: x.span() })?, cx)?;

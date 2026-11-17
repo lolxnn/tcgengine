@@ -103,7 +103,14 @@ impl Game {
             }
             let Some(pend) = f.queue.first() else {
                 let done = core::mem::take(&mut f.done);
-                self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
+                if !done.is_empty() {
+                    self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
+                }
+                // 605.4a: triggered mana abilities resolve immediately, where they triggered.
+                if !self.immediate.is_empty() && self.state.outcome().is_none() {
+                    let pf = self.immediate.remove(0);
+                    return Next::Call(Frame::Propose(f), Frame::Program(Box::new(pf)));
+                }
                 // Step 4: 610.3 returns are proposed immediately, as their own batch.
                 let follow = core::mem::take(&mut self.follow_up);
                 if !follow.is_empty() && self.state.outcome().is_none() {
@@ -211,7 +218,8 @@ impl Game {
                         (
                             Event::Damage { amount: a, .. }
                             | Event::LifeGain { amount: a, .. }
-                            | Event::LifeLoss { amount: a, .. },
+                            | Event::LifeLoss { amount: a, .. }
+                            | Event::AddMana { amount: a, .. },
                             Change::Amount(_),
                         ) => *a = amount,
                         _ => {}
@@ -314,6 +322,15 @@ impl Game {
             Some(q) => self.matches(r.ctx, env, o, q),
         };
         match (p.kind, e) {
+            // 106.12: "if you tap a permanent for mana" (not mana from a triggered ability).
+            (EventKind::AddMana, Event::AddMana { player, amount, .. }) => {
+                if p.cause == Some(PatCause::TapForMana) && cause != Cause::TapForMana {
+                    return None;
+                }
+                set(&mut env, p.player, Value::Player(*player));
+                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
+                player_ok(&env, *player).then_some(env)
+            }
             (EventKind::Draw, Event::Draw { player, .. }) | (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
                 set(&mut env, p.player, Value::Player(*player));
                 player_ok(&env, *player).then_some(env)
