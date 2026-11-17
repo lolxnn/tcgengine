@@ -1,0 +1,15 @@
+[package]
+name = "tcg-cli"
+description = "Command line: run and benchmark games, inspect the card pool."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tcg"
+path = "src/main.rs"
+
+[dependencies]
+tcg-base = { path = "../tcg-base" }
+tcg-kernel = { path = "../tcg-kernel" }
+tcg-harness = { path = "../tcg-harness" }

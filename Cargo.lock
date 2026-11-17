@@ -129,12 +129,40 @@ name = "tcg-base"
 version = "0.5.0"
 
 [[package]]
+name = "tcg-cli"
+version = "0.5.0"
+dependencies = [
+ "tcg-base",
+ "tcg-harness",
+ "tcg-kernel",
+]
+
+[[package]]
 name = "tcg-cr"
 version = "0.5.0"
 dependencies = [
  "regex",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "tcg-golden"
+version = "0.5.0"
+dependencies = [
+ "tcg-base",
+ "tcg-ir",
+ "tcg-kernel",
+]
+
+[[package]]
+name = "tcg-harness"
+version = "0.5.0"
+dependencies = [
+ "tcg-base",
+ "tcg-golden",
+ "tcg-ir",
+ "tcg-kernel",
 ]
 
 [[package]]

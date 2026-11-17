@@ -14,6 +14,102 @@
       "text_hash": "afc6f80d2940acca"
     },
     {
+      "rule": "103.1",
+      "status": "implemented",
+      "reasoning": "The engine's agreed method is random: ChooserDetermined (RNG inside apply), then that player chooses who starts.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "bfbd658328aafcd0"
+    },
+    {
+      "rule": "103.3",
+      "status": "implemented",
+      "reasoning": "Every library shuffled in one batch after the starting player is set.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "b6f524ddcf210a39"
+    },
+    {
+      "rule": "103.4",
+      "status": "implemented",
+      "reasoning": "Starting life 20.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "f4c9c18d3a8508c4"
+    },
+    {
+      "rule": "103.5",
+      "status": "implemented",
+      "reasoning": "London mulligan: declarations in turn order from the starting player, simultaneous mulligans, bottom choices one card at a time in APNAP order; no mulligan once the hand would be zero. 103.5c (multiplayer) not reachable: K1 is two-player.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "ae071dbd2ed42b6d"
+    },
+    {
+      "rule": "103.8a",
+      "status": "implemented",
+      "reasoning": "Starting player skips the first draw step in a two-player game (turn plan edit).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "534be0859a95c6b1"
+    },
+    {
+      "rule": "104.2a",
+      "status": "implemented",
+      "reasoning": "Game ends as soon as one player remains (checked after every batch and concession).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "57ae0598b1ef4984"
+    },
+    {
+      "rule": "104.3a",
+      "status": "implemented",
+      "reasoning": "Concession at any time, applied outside replacement/Forbid (stress catalog S15).",
+      "code": [
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "12b435af825ceea7"
+    },
+    {
+      "rule": "104.4a",
+      "status": "implemented",
+      "reasoning": "All remaining players lose simultaneously: draw.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "eb2a6f2239d55807"
+    },
+    {
       "rule": "104.4b",
       "status": "needed",
       "reasoning": "No loop detection (decided 2026-11-17): a mandatory loop runs until a declared limit is reached and the game is a draw, the same result as 104.4b.",
@@ -35,6 +131,66 @@
       "text_hash": "efdbad2310e7a535"
     },
     {
+      "rule": "116.2a",
+      "status": "partial",
+      "reasoning": "Playing a land: active player, main phase, empty stack, land drop left. K1 plays only from hand (no other permissions exist).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "8a0f927d3ab50028"
+    },
+    {
+      "rule": "117.3a",
+      "status": "partial",
+      "reasoning": "Active player gets priority in each step after turn-based actions; none in untap/cleanup. Triggers don't exist in K1.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "8b0bfff2657bc41b"
+    },
+    {
+      "rule": "117.3c",
+      "status": "implemented",
+      "reasoning": "After playing a land the player receives priority again.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "717b348c8de609ec"
+    },
+    {
+      "rule": "117.4",
+      "status": "partial",
+      "reasoning": "All players pass in succession: the step ends. The stack is always empty in K1 (no casting).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "7b319316dc4b0256"
+    },
+    {
+      "rule": "117.5",
+      "status": "partial",
+      "reasoning": "SBAs to a fixpoint before every priority; no triggers in K1.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "23022a1e5c53dfa5"
+    },
+    {
       "rule": "120.3",
       "status": "needed",
       "reasoning": "Results of damage are separate events in the same batch, each replaceable and triggerable (Q15). Lifelink still gains when life can't change (Teferi's Protection ruling).",
@@ -45,6 +201,42 @@
         "events"
       ],
       "text_hash": "378bafc294a365d1"
+    },
+    {
+      "rule": "120.3a",
+      "status": "implemented",
+      "reasoning": "Damage to a player causes a LifeLoss result event in the same batch (Q15).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "208cc22b0fa26b97"
+    },
+    {
+      "rule": "120.3e",
+      "status": "implemented",
+      "reasoning": "Damage to a creature is marked.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "b90e1ede23993b04"
+    },
+    {
+      "rule": "121.2",
+      "status": "implemented",
+      "reasoning": "Each draw is its own event.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "6e77e1f67d7a8e3d"
     },
     {
       "rule": "122.6",
@@ -60,6 +252,18 @@
       "text_hash": "096df965275fd340"
     },
     {
+      "rule": "305.2",
+      "status": "implemented",
+      "reasoning": "One land per turn (lands_played reset at TurnBegan).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "28a4489bc366d4c4"
+    },
+    {
       "rule": "305.7",
       "status": "needed",
       "reasoning": "Setting a basic land type removes the land's abilities in layer 4, before layer 6. Shows that rule-object instantiation can't happen once after layers 1-6 (correction to the second opinion's DAG).",
@@ -71,6 +275,18 @@
         "stress:blood-moon"
       ],
       "text_hash": "1c99b262043a1af4"
+    },
+    {
+      "rule": "400.7",
+      "status": "implemented",
+      "reasoning": "Every zone change frees the arena slot and creates a new object; ids are never reused.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "a6793cacdbdc695a"
     },
     {
       "rule": "400.7f",
@@ -86,13 +302,185 @@
       "text_hash": "90b9dd68f29d8235"
     },
     {
-      "rule": "510.1c",
-      "status": "needed",
-      "reasoning": "Current CR: damage among two or more blockers is divided freely as the controller chooses. There is no damage assignment order (older CR had one; don't recall it).",
+      "rule": "502.3",
+      "status": "implemented",
+      "reasoning": "Untap step untaps all of the active player's permanents in one batch.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
       "tags": [
-        "combat"
+        "k1"
+      ],
+      "text_hash": "7ee55ddcbf79127f"
+    },
+    {
+      "rule": "504.1",
+      "status": "implemented",
+      "reasoning": "Draw step draw as a turn-based action.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "93b7e236e32c8870"
+    },
+    {
+      "rule": "506.2",
+      "status": "partial",
+      "reasoning": "Two-player: the nonactive player is the defending player; no planeswalkers or battles in K1.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "6108000b2a15b5a8"
+    },
+    {
+      "rule": "508.1a",
+      "status": "partial",
+      "reasoning": "Untapped creatures controlled since the turn began; haste doesn't exist yet (K2+ keywords).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "d61947ee2e55b279"
+    },
+    {
+      "rule": "508.1f",
+      "status": "implemented",
+      "reasoning": "Declared attackers become tapped in the declaration batch (vigilance arrives with keywords).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "9d845478f6e14918"
+    },
+    {
+      "rule": "508.8",
+      "status": "implemented",
+      "reasoning": "No attackers: declare-blockers and combat-damage steps are skipped (no StepBegan).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "69c0f70ffe4d94ce"
+    },
+    {
+      "rule": "509.1a",
+      "status": "partial",
+      "reasoning": "Untapped creatures of the defending player, one attacker each; no restrictions or requirements in K1.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "c7ef8e2a6c0d1aee"
+    },
+    {
+      "rule": "509.1h",
+      "status": "implemented",
+      "reasoning": "Blocked attackers stay blocked even if their blockers leave.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "3b1eb4c896a27425"
+    },
+    {
+      "rule": "510.1a",
+      "status": "implemented",
+      "reasoning": "Damage equal to power; 0 or less assigns none.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "d1d0338d12882807"
+    },
+    {
+      "rule": "510.1c",
+      "status": "implemented",
+      "reasoning": "Free division among two or more blockers, one blocker at a time (ChooseNumber); none if no blocker remains.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "combat",
+        "k1"
       ],
       "text_hash": "d99bdd96dd0b11b7"
+    },
+    {
+      "rule": "510.2",
+      "status": "implemented",
+      "reasoning": "All combat damage in one batch.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "a57b49c0d49c1e86"
+    },
+    {
+      "rule": "511.3",
+      "status": "implemented",
+      "reasoning": "CombatEnded as the end of combat step ends.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "44edadc68134b6e1"
+    },
+    {
+      "rule": "514.1",
+      "status": "implemented",
+      "reasoning": "Discard to seven, one card at a time.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "301d053413c7e663"
+    },
+    {
+      "rule": "514.2",
+      "status": "partial",
+      "reasoning": "Damage wears off in one batch; no until-end-of-turn effects exist in K1.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "f9d9f89edd0186f4"
+    },
+    {
+      "rule": "514.3a",
+      "status": "implemented",
+      "reasoning": "If SBAs would apply after cleanup: priority, then another cleanup step.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "bd65511cc427b7d9"
     },
     {
       "rule": "601.2f",
@@ -253,6 +641,66 @@
         "combat"
       ],
       "text_hash": "7ac08e84f71d1efa"
+    },
+    {
+      "rule": "704.3",
+      "status": "implemented",
+      "reasoning": "All applicable SBAs as one batch, repeated until none apply.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "5a7a500c0301cfb1"
+    },
+    {
+      "rule": "704.5a",
+      "status": "implemented",
+      "reasoning": "Life 0 or less loses.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "a30d465feba7d18d"
+    },
+    {
+      "rule": "704.5b",
+      "status": "implemented",
+      "reasoning": "Drawing from an empty library loses at the next SBA check.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "2c3739263c1fcc19"
+    },
+    {
+      "rule": "704.5f",
+      "status": "implemented",
+      "reasoning": "Toughness 0 or less: to the graveyard.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "c927afe810d11228"
+    },
+    {
+      "rule": "704.5g",
+      "status": "partial",
+      "reasoning": "Lethal damage: to the graveyard. A Destroy event (replaceable by regeneration) arrives with replacements (K4).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k1"
+      ],
+      "text_hash": "a58bedb7bf76b485"
     },
     {
       "rule": "724.1",
