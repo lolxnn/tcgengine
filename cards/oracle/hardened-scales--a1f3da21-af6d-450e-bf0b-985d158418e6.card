@@ -1,0 +1,8 @@
+(card "Hardened Scales"
+  (oracle-id "a1f3da21-af6d-450e-bf0b-985d158418e6")
+  (cost {G})
+  (types enchantment)
+  ; If one or more +1/+1 counters would be put on a creature you control, that many plus one
+  ; +1/+1 counters are put on it instead.
+  (static (replace (counters-put x (and creature (controlled-by you)) :kind +1/+1 :amount n)
+            (modify (amount (+ n 1))))))

@@ -323,6 +323,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         subtypes: Vec::new(),
         power: None,
         toughness: None,
+        colors: Vec::new(),
         abilities: Vec::new(),
     };
     for f in &items[2..] {
@@ -355,6 +356,8 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     card.subtypes.push(atom(t, "subtype")?.to_string());
                 }
             }
+            // 202.2e, 111.4: stated colors (color indicator, tokens).
+            "colors" => card.colors = colors(rest)?,
             "pt" => {
                 let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
                 match (n(rest.first()), n(rest.get(1))) {
@@ -566,7 +569,24 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                                 expect(a, t, &[Ty::Int], "a number")?;
                                 Change::Amount(e)
                             }
-                            _ => return err(c, "a change: tapped, (to ZONE), (amount Q)"),
+                            (_, Some("with-counters")) => {
+                                let cl = list(c, "(with-counters KIND Q)")?;
+                                let k = atom(
+                                    cl.get(1).ok_or_else(|| Error {
+                                        message: "(with-counters KIND Q)".into(),
+                                        span: c.span(),
+                                    })?,
+                                    "counter kind",
+                                )?;
+                                let a = cl.get(2).ok_or_else(|| Error {
+                                    message: "(with-counters KIND Q)".into(),
+                                    span: c.span(),
+                                })?;
+                                let (e, t) = expr(a, cx)?;
+                                expect(a, t, &[Ty::Int], "a number")?;
+                                Change::WithCounters(k.to_string(), e)
+                            }
+                            _ => return err(c, "a change: tapped, (to ZONE), (amount Q), (with-counters KIND Q)"),
                         });
                     }
                     ReplaceAction::Modify(changes)
@@ -733,6 +753,17 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p
         }
         // (becomes-tapped NAME [PRED] [:for-mana])
+        // (counters-put NAME [PRED] [:kind K] [:amount N])
+        "counters-put" => {
+            let mut p = object_kind(EventPattern::new(EventKind::PutCounters), cx)?;
+            p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
+            if let Some(a) = named.get("amount").copied().flatten() {
+                p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+            }
+            p
+        }
+        // (tokens-created [NAME] PLAYERS [:amount N]): the player the tokens are created under.
+        "tokens-created" => players_kind(EventKind::CreateTokens, cx, true)?,
         "becomes-tapped" => {
             let mut p = object_kind(EventPattern::new(EventKind::Tap), cx)?;
             if l.iter().any(|a| a.atom() == Some(":for-mana")) {
@@ -1205,6 +1236,44 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
         "remove-damage" => Verb::RemoveDamage(objs(0, cx)?),
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
         "exile-until" => Verb::ExileUntil(objs(0, cx)?),
+        // (create-tokens N (token "Name" FIELD…) [:under P])
+        "create-tokens" => {
+            let def =
+                pos.get(1).ok_or_else(|| Error { message: "(create-tokens N (token …))".into(), span: x.span() })?;
+            let dl = list(def, "(token \"Name\" …)")?;
+            if def.head() != Some("token") {
+                return err(def, "(token \"Name\" …)");
+            }
+            let mut items = dl.to_vec();
+            items[0] = Sx::Atom("card".into(), def.span());
+            let card = compile_card(&Sx::List(items, def.span()), cx.prelude)?;
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    e
+                }
+                None => Expr::You,
+            };
+            Verb::CreateTokens { def: Box::new(card), count: typed(0, &[Ty::Int], cx)?, under }
+        }
+        "put-counters" => Verb::PutCounters {
+            objs: objs(0, cx)?,
+            kind: atom(
+                pos.get(1).ok_or_else(|| Error { message: "(put-counters OBJS KIND N)".into(), span: x.span() })?,
+                "counter kind",
+            )?
+            .to_string(),
+            n: typed(2, &[Ty::Int], cx)?,
+        },
+        "double-counters" => Verb::DoubleCounters {
+            objs: objs(0, cx)?,
+            kind: atom(
+                pos.get(1).ok_or_else(|| Error { message: "(double-counters OBJS KIND)".into(), span: x.span() })?,
+                "counter kind",
+            )?
+            .to_string(),
+        },
         "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
         "discard" => Verb::Discard(objs(0, cx)?),
         "counter" => Verb::Counter(typed(0, &[Ty::Object], cx)?),
@@ -1255,6 +1324,8 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         return match a {
             "this" => Ok((Expr::This, Ty::Object)),
+            // 107.3: X, unless a binding named `x` is in scope.
+            "x" if cx.lookup("x").is_none() => Ok((Expr::X, Ty::Int)),
             "it" if cx.it.is_some() => Ok((Expr::It, cx.it.expect("it"))),
             "you" => Ok((Expr::You, Ty::Player)),
             "true" => Ok((Expr::Bool(true), Ty::Bool)),
@@ -1333,6 +1404,14 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
         "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players])?)), Ty::Bool),
         "enchanted" => (Expr::Enchanted, Ty::Object),
+        "counters" => {
+            let o = one(cx, &[Ty::Object])?;
+            let k = atom(
+                l.get(2).ok_or_else(|| Error { message: "(counters OBJ KIND)".into(), span: x.span() })?,
+                "counter kind",
+            )?;
+            (Expr::Counters(b(o), k.to_string()), Ty::Int)
+        }
         "new-object" => (Expr::NewObject(b(one(cx, &[Ty::Object])?)), Ty::Object),
         "holds" => {
             let o = one(cx, &[Ty::Object])?;
@@ -1455,6 +1534,14 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             if head == "and" { Pred::And(parts) } else { Pred::Or(parts) }
         }
         "not" => Pred::Not(Box::new(pred(arg(1)?, cx)?)),
+        // (counters KIND OP N)
+        "counters" => {
+            let k = atom(arg(1)?, "counter kind")?.to_string();
+            let op = cmp(atom(arg(2)?, "comparison")?);
+            let (e, t) = expr(arg(3)?, cx)?;
+            expect(arg(3)?, t, &[Ty::Int], "a number")?;
+            Pred::Counters(k, op, b(e))
+        }
         "has" => {
             let k = atom(arg(1)?, "keyword")?;
             if !cx.prelude.is_keyword(k) {

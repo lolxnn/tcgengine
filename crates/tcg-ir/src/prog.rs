@@ -7,7 +7,7 @@
 use alloc::boxed::Box;
 use alloc::vec::Vec;
 
-use crate::{CardType, ManaCost, Supertype};
+use crate::{CardDef, CardType, ManaCost, Supertype};
 
 /// A binding slot in a program's environment.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
@@ -70,6 +70,8 @@ pub enum Pred {
     Color(ColorIndex),
     /// A card drawn this turn (turn history, ir-v2 §7.7; Sylvan Library, S8).
     DrawnThisTurn,
+    /// Has a number of counters of a kind (122).
+    Counters(alloc::string::String, Cmp, Box<Expr>),
     And(Vec<Pred>),
     Or(Vec<Pred>),
     Not(Box<Pred>),
@@ -121,6 +123,10 @@ pub enum Expr {
     Union(Vec<Expr>),
     /// Inside a rule's `affect`: the object or player being affected (ir-v2 §7.1).
     It,
+    /// 107.3: the value of X of `this` spell (0 elsewhere).
+    X,
+    /// The number of counters of a kind on an object (122).
+    Counters(Box<Expr>, alloc::string::String),
     /// The object `this` (an Aura) is attached to (303.4).
     Enchanted,
     /// 400.7f: the new object an object became by its most recent zone change, if it is still
@@ -175,6 +181,23 @@ pub enum Verb {
     /// 701.19a: the parts of regeneration besides the replacement itself.
     RemoveDamage(Expr),
     RemoveFromCombat(Expr),
+    /// 111.1: create `count` tokens of this definition under a player's control.
+    CreateTokens {
+        def: Box<CardDef>,
+        count: Expr,
+        under: Expr,
+    },
+    /// 122.1: put counters on objects.
+    PutCounters {
+        objs: Expr,
+        kind: alloc::string::String,
+        n: Expr,
+    },
+    /// 701.10e: double the number of counters of a kind (put that many more).
+    DoubleCounters {
+        objs: Expr,
+        kind: alloc::string::String,
+    },
     /// 610.3: exile until `this` leaves the battlefield (a link; nothing happens if it already
     /// has).
     ExileUntil(Expr),
@@ -418,6 +441,8 @@ pub enum EventKind {
     Untap,
     Tap,
     AddMana,
+    PutCounters,
+    CreateTokens,
     /// 115: an object becomes the target of a spell or ability (`source`: the spell or ability).
     BecomesTarget,
 }
@@ -489,6 +514,8 @@ pub struct EventPattern {
     pub to: Option<ZoneName>,
     pub cause: Option<PatCause>,
     pub step: Option<StepName>,
+    /// The kind of counters (`PutCounters`).
+    pub counter: Option<alloc::string::String>,
 }
 
 impl EventPattern {
@@ -506,6 +533,7 @@ impl EventPattern {
             to: None,
             cause: None,
             step: None,
+            counter: None,
         }
     }
 }
@@ -517,8 +545,11 @@ pub enum Change {
     To(ZoneName, Place),
     /// A permanent enters tapped (614.1c).
     Tapped,
-    /// Damage, life gained or lost, cards drawn: the new amount.
+    /// Damage, life gained or lost, mana, counters, tokens: the new amount.
     Amount(Expr),
+    /// 614.1c, 122.6: the permanent enters with counters (a companion `PutCounters` in the same
+    /// batch, S5).
+    WithCounters(alloc::string::String, Expr),
 }
 
 /// What a replacement or prevention effect does (614, 615).

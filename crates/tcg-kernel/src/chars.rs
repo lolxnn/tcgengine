@@ -222,7 +222,12 @@ impl Game {
             card: o.card,
             name: d.name.clone(),
             mana_cost: d.mana_cost,
-            colors: colors_of(d.mana_cost),
+            // 202.2e, 111.4: stated colors, else the mana cost's.
+            colors: if d.colors.is_empty() {
+                colors_of(d.mana_cost)
+            } else {
+                d.colors.iter().fold(0, |m, c| m | 1 << c)
+            },
             supertypes: d.supertypes.clone(),
             types: d.types.clone(),
             subtypes: d.subtypes.clone(),
@@ -417,6 +422,8 @@ impl Game {
         let recorded = self.recorded();
         // Fast path: no static ability functions anywhere and no recorded effect.
         if recorded.is_empty() && self.instantiate(&partial, Pass::Exists, hyp).is_empty() {
+            let mut partial = partial;
+            self.apply_counters(&mut partial);
             return Projection { chars: partial, ..Projection::default() };
         }
         let mut latched: Vec<Inst> = Vec::new();
@@ -462,6 +469,10 @@ impl Game {
                 } else {
                     latched.push(inst);
                 }
+            }
+            // 613.4c: counters that modify power and toughness apply in layer 7c too.
+            if layer == Layer::PtModify {
+                self.apply_counters(&mut partial);
             }
         }
         // Rules from the final abilities (v0.5 §5.4.3).
@@ -509,6 +520,19 @@ impl Game {
         match after.iter().find(|(i, _)| i.key == a.key) {
             None => true,
             Some((i, _)) => i.set != a.set,
+        }
+    }
+
+    /// 122.1a, 613.4c: +1/+1 and -1/-1 counters.
+    fn apply_counters(&self, partial: &mut Partial) {
+        for (id, c) in partial.iter_mut() {
+            let Some(o) = self.state.object(*id) else { continue };
+            let n = |k: &str| o.counters.iter().find(|(x, _)| x == k).map_or(0, |(_, n)| *n as i32);
+            let d = n("+1/+1") - n("-1/-1");
+            if d != 0 {
+                c.power = c.power.map(|p| p + d);
+                c.toughness = c.toughness.map(|t| t + d);
+            }
         }
     }
 

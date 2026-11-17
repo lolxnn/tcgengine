@@ -164,6 +164,30 @@
       "text_hash": "5681475553431420"
     },
     {
+      "rule": "107.3",
+      "status": "partial",
+      "reasoning": "X is announced while casting (601.2b, ChooseX) and kept on the stack object; (x) reads it. X in other places later.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "cdb89f84cf961cda"
+    },
+    {
+      "rule": "111.1",
+      "status": "implemented",
+      "reasoning": "create-tokens with an inline token definition, registered as a card in the db; CreateTokens events (replaceable).",
+      "code": [
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "971c074e21d32d3f"
+    },
+    {
       "rule": "113.6",
       "status": "partial",
       "reasoning": "Statics function on the battlefield, on the stack for spells, or in the zone they name; activated abilities can function from graveyards.",
@@ -407,15 +431,31 @@
       "text_hash": "6e77e1f67d7a8e3d"
     },
     {
+      "rule": "122.1",
+      "status": "partial",
+      "reasoning": "Counters by kind on objects; PutCounters events (replaceable). Removal and other kinds when cards need them.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "6e689d7cfdc0f4bf"
+    },
+    {
       "rule": "122.6",
-      "status": "needed",
-      "reasoning": "'Enters with counters' are counters put on: a companion PutCounters event in the same batch as the Move, so Doubling Season / Hardened Scales apply.",
+      "status": "implemented",
+      "reasoning": "Enters-with counters are a companion PutCounters in the entering batch, through the replacement step (S5); applied to the object it became.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
       "design": [
         "docs/architectures/v0.5.md §5.3.1",
         "docs/adr/stress-catalog.md S5"
       ],
       "tags": [
-        "events"
+        "events",
+        "k4"
       ],
       "text_hash": "096df965275fd340"
     },
@@ -430,6 +470,18 @@
         "k3"
       ],
       "text_hash": "1aeaca13ec217ec8"
+    },
+    {
+      "rule": "202.2e",
+      "status": "implemented",
+      "reasoning": "Stated colors (color indicator, token colors) replace the mana cost's.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "00bca79f4ec624bf"
     },
     {
       "rule": "205.1a",
@@ -792,6 +844,18 @@
         "k2"
       ],
       "text_hash": "e0d786f30e51c084"
+    },
+    {
+      "rule": "601.2b",
+      "status": "partial",
+      "reasoning": "The value of X is announced; other announcements (modes, splice) later.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "419d483d48b713df"
     },
     {
       "rule": "601.2c",
@@ -1262,6 +1326,18 @@
       "text_hash": "3480886f88a14663"
     },
     {
+      "rule": "613.4c",
+      "status": "implemented",
+      "reasoning": "+1/+1 and -1/-1 counters modify power and toughness in layer 7c.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "14e910cc62ac8c7d"
+    },
+    {
       "rule": "613.6",
       "status": "implemented",
       "reasoning": "Effects latch with their affected set when they start applying; latched effects keep applying and are never treated as dependent by existence (Humility older than Opalescence: 4/4).",
@@ -1547,6 +1623,18 @@
       "text_hash": "da95ff582a29649b"
     },
     {
+      "rule": "701.10e",
+      "status": "implemented",
+      "reasoning": "Double the counters: put as many more of that kind.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "ca2fc9f16897b5fc"
+    },
+    {
       "rule": "701.13",
       "status": "implemented",
       "reasoning": "Exile is a move with cause Exile (keyword actions are lowered, v0.5 §5.3.1).",
@@ -1668,12 +1756,28 @@
     },
     {
       "rule": "702.19b",
-      "status": "needed",
-      "reasoning": "Trample 'lethal' counts damage already marked AND damage being assigned by other creatures in the same combat damage step; not effects that would change the damage actually dealt (prevention, etc.).",
+      "status": "implemented",
+      "reasoning": "Trample: lethal damage to each blocker first (min of the division), the rest may go to the player.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
       "tags": [
-        "combat"
+        "combat",
+        "k4"
       ],
       "text_hash": "7ac08e84f71d1efa"
+    },
+    {
+      "rule": "702.19e",
+      "status": "implemented",
+      "reasoning": "A blocked trampler with no blockers left assigns all its damage to the player.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "37102dd6b0c06e0c"
     },
     {
       "rule": "702.61a",
@@ -1722,6 +1826,18 @@
         "k1"
       ],
       "text_hash": "2c3739263c1fcc19"
+    },
+    {
+      "rule": "704.5d",
+      "status": "implemented",
+      "reasoning": "A token outside the battlefield ceases to exist.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "93ac86d2832cda5d"
     },
     {
       "rule": "704.5f",

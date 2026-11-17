@@ -1,0 +1,12 @@
+(card "Primordial Hydra"
+  (oracle-id "1c36ed3a-c806-47e5-83f9-e44999c67fe5")
+  (cost {X}{G}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; At the beginning of your upkeep, double the number of +1/+1 counters on this creature.
+  (triggered (step-begins upkeep :of you) (double-counters this +1/+1))
+  ; This creature has trample as long as it has ten or more +1/+1 counters on it.
+  (static (affect (permanents (and (is this) (counters +1/+1 >= 10))) (add-ability (keyword trample)))))

@@ -206,9 +206,20 @@ impl Game {
             ReplaceAction::Modify(changes) => {
                 for c in changes {
                     let amount = match c {
-                        Change::Amount(e) => self.eval(rule.ctx, &env, e).int().max(0) as u32,
+                        Change::Amount(e) | Change::WithCounters(_, e) => {
+                            self.eval(rule.ctx, &env, e).int().max(0) as u32
+                        }
                         _ => 0,
                     };
+                    // 122.6, S5: a companion event in the same batch, through this step too.
+                    if let (Event::Move { object, .. }, Change::WithCounters(kind, _)) = (&f.queue[0].event, c) {
+                        if amount > 0 {
+                            let companion = Event::PutCounters { object: *object, kind: kind.clone(), amount };
+                            let cause = f.queue[0].cause;
+                            f.queue.insert(1, Pend { event: companion, cause, lineage: None, applied: Vec::new() });
+                        }
+                        continue;
+                    }
                     match (&mut f.queue[0].event, c) {
                         (Event::Move { to, position, .. }, Change::To(z, place)) => {
                             *to = zone_of(*z);
@@ -219,7 +230,9 @@ impl Game {
                             Event::Damage { amount: a, .. }
                             | Event::LifeGain { amount: a, .. }
                             | Event::LifeLoss { amount: a, .. }
-                            | Event::AddMana { amount: a, .. },
+                            | Event::AddMana { amount: a, .. }
+                            | Event::PutCounters { amount: a, .. }
+                            | Event::CreateTokens { count: a, .. },
                             Change::Amount(_),
                         ) => *a = amount,
                         _ => {}
@@ -231,6 +244,8 @@ impl Game {
                     Event::Damage { amount: 0, .. }
                         | Event::LifeGain { amount: 0, .. }
                         | Event::LifeLoss { amount: 0, .. }
+                        | Event::PutCounters { amount: 0, .. }
+                        | Event::CreateTokens { count: 0, .. }
                 ) {
                     f.queue.remove(0);
                 }
@@ -354,6 +369,19 @@ impl Game {
                 set(&mut env, p.object, Value::Object(*object));
                 object_ok(&env, *object, &p.object_pred).then_some(env)
             }
+            (EventKind::PutCounters, Event::PutCounters { object, kind, amount }) => {
+                if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return None;
+                }
+                set(&mut env, p.object, Value::Object(*object));
+                set(&mut env, p.amount, Value::Int(i64::from(*amount)));
+                object_ok(&env, *object, &p.object_pred).then_some(env)
+            }
+            (EventKind::CreateTokens, Event::CreateTokens { controller, count, .. }) => {
+                set(&mut env, p.player, Value::Player(*controller));
+                set(&mut env, p.amount, Value::Int(i64::from(*count)));
+                player_ok(&env, *controller).then_some(env)
+            }
             // 502.3 ("you may choose not to untap"): the untap step's untaps.
             (EventKind::Untap, Event::Untap { object }) => {
                 if p.cause == Some(PatCause::UntapStep) && self.state.step() != Some(crate::state::Step::Untap) {
@@ -398,7 +426,8 @@ impl Game {
             | Event::LifeGain { player, .. }
             | Event::LifeLoss { player, .. }
             | Event::LoseGame { player, .. } => *player,
-            Event::Move { object, .. } => of(*object),
+            Event::Move { object, .. } | Event::PutCounters { object, .. } => of(*object),
+            Event::CreateTokens { controller, .. } => *controller,
             Event::Damage { to: DamageTarget::Player(p), .. } => *p,
             Event::Damage { to: DamageTarget::Object(o), .. } => of(*o),
             _ => self.state.active(),

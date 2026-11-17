@@ -496,6 +496,17 @@ impl Game {
                 out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::EmptyLibrary }));
             }
         }
+        // 704.5d: a token in a zone other than the battlefield ceases to exist.
+        let mut elsewhere: Vec<ObjectId> = self.state.exile().to_vec();
+        for p in 0..self.state.players() {
+            let pl = self.state.player(PlayerId(p));
+            elsewhere.extend(pl.hand.iter().chain(&pl.graveyard).chain(&pl.library));
+        }
+        for id in elsewhere {
+            if self.state.object(id).is_some_and(|o| o.token) {
+                out.push((Cause::Sba, Event::CeaseToExist { object: id }));
+            }
+        }
         // 704.5m: an Aura attached to nothing, or to an illegal object.
         for &id in self.state.battlefield() {
             let Some(o) = self.state.object(id) else { continue };
@@ -605,15 +616,28 @@ impl Game {
     fn step_damage(&mut self, mut d: Damage) -> Next {
         let defender = self.defending_player();
         if let Some((attacker, blockers, left)) = d.dividing.take() {
-            if blockers.len() > 1 && left > 0 {
-                let kind =
-                    DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(blockers[0]), min: 0, max: left };
+            // 702.19b: with trample, lethal damage to every blocker first, the rest may go to the
+            // player (lethal ignores deathtouch until K5).
+            let trample = self.chars(attacker).is_some_and(|c| c.has("trample"));
+            let lethal = |b: ObjectId| {
+                let t = self.chars(b).and_then(|c| c.toughness).unwrap_or(0);
+                let dmg = self.state.object(b).map_or(0, |o| o.damage as i32);
+                (t - dmg).max(0) as u32
+            };
+            let need: u32 = blockers.iter().map(|&b| lethal(b)).sum();
+            let tramples = trample && left >= need;
+            if left > 0 && !blockers.is_empty() && (blockers.len() > 1 || tramples) {
+                let (min, max) =
+                    if tramples { (lethal(blockers[0]), left - (need - lethal(blockers[0]))) } else { (0, left) };
+                let kind = DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(blockers[0]), min, max };
                 let controller = self.controller(attacker);
                 d.dividing = Some((attacker, blockers, left));
                 return Next::Ask(Frame::Damage(d), controller, kind);
             }
-            if let (Some(&last), true) = (blockers.first(), left > 0) {
-                d.assigned.push((attacker, DamageTarget::Object(last), left));
+            match (blockers.first(), left > 0) {
+                (Some(&last), true) => d.assigned.push((attacker, DamageTarget::Object(last), left)),
+                (None, true) if trample => d.assigned.push((attacker, DamageTarget::Player(defender), left)),
+                _ => {}
             }
             return Next::Keep(Frame::Damage(d));
         }
@@ -640,6 +664,10 @@ impl Game {
             if !blockers.is_empty() {
                 d.dividing = Some((attacker, blockers, power as u32));
                 return Next::Keep(Frame::Damage(d));
+            }
+            // 702.19e: blocked, but no creatures block it: with trample, all to the player.
+            if self.chars(attacker).is_some_and(|c| c.has("trample")) {
+                d.assigned.push((attacker, DamageTarget::Player(defender), power as u32));
             }
         }
         // Blockers deal their damage to the attacker they block.

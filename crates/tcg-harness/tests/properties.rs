@@ -15,7 +15,7 @@ fn vanilla_pool_is_read_from_oracle_data() {
 }
 
 /// Random games terminate with an outcome; at default limits none ends on a limit; card
-/// conservation holds (no tokens in K1, so the object count never changes).
+/// conservation holds (the number of physical cards never changes; tokens aren't cards).
 #[test]
 fn random_games_terminate_and_conserve_cards() {
     let db = db();
@@ -129,5 +129,5 @@ fn spectators_never_see_hidden_cards() {
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
-    assert_eq!(hex, "771d1d90ffe2a6f1a6fa0c36c5847724", "if intentional, re-pin here and nowhere else");
+    assert_eq!(hex, "9f702257d5df8e9207bb17cee685d601", "if intentional, re-pin here and nowhere else");
 }

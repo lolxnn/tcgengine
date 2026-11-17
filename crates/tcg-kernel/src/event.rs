@@ -246,6 +246,27 @@ pub enum Event {
         controller: PlayerId,
         env: Vec<Value>,
     },
+    /// 601.2b: the value of X of a spell being cast.
+    ChooseX {
+        object: ObjectId,
+        x: u32,
+    },
+    /// 122.1: one (object, kind, amount); `object` may be an entering object's previous id (122.6).
+    PutCounters {
+        object: ObjectId,
+        kind: alloc::string::String,
+        amount: u32,
+    },
+    /// 111.1: one (definition, controller, count).
+    CreateTokens {
+        card: CardId,
+        controller: PlayerId,
+        count: u32,
+    },
+    /// 704.5d: a token outside the battlefield ceases to exist (kernel-only).
+    CeaseToExist {
+        object: ObjectId,
+    },
     /// 701.3: `object` (an Aura) becomes attached to `to`.
     Attach {
         object: ObjectId,

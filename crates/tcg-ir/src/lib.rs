@@ -102,10 +102,12 @@ pub struct ManaCost {
     pub generic: u32,
     /// W U B R G
     pub colored: [u32; 5],
+    /// The number of {X} symbols (107.3).
+    pub x: u32,
 }
 
 impl ManaCost {
-    /// Parses `{2}{G}{G}`; anything else (X, hybrid, Phyrexian, {C}) is not K1 and is rejected.
+    /// Parses `{2}{G}{G}` and `{X}`; anything else (hybrid, Phyrexian, {C}) is rejected.
     pub fn parse(s: &str) -> Option<ManaCost> {
         let mut cost = ManaCost::default();
         let mut rest = s.trim();
@@ -119,6 +121,7 @@ impl ManaCost {
                 "B" => cost.colored[2] += 1,
                 "R" => cost.colored[3] += 1,
                 "G" => cost.colored[4] += 1,
+                "X" => cost.x += 1,
                 n => cost.generic += n.parse::<u32>().ok()?,
             }
             rest = &inner[end + 1..];
@@ -147,6 +150,8 @@ pub struct CardDef {
     pub subtypes: Vec<String>,
     pub power: Option<i32>,
     pub toughness: Option<i32>,
+    /// A color indicator or a token's stated colors (202.2e, 111.4), W U B R G = 0..5.
+    pub colors: Vec<u8>,
     pub abilities: Vec<Ability>,
 }
 
@@ -181,6 +186,9 @@ impl Canon for CardDef {
                 for n in c.colored {
                     s.u32(n);
                 }
+                if c.x > 0 {
+                    s.u32(c.x);
+                }
             }
         }
         s.len(self.supertypes.len());
@@ -194,6 +202,12 @@ impl Canon for CardDef {
         self.subtypes.canon(s);
         self.power.canon(s);
         self.toughness.canon(s);
+        if !self.colors.is_empty() {
+            s.len(self.colors.len());
+            for c in &self.colors {
+                s.u8(*c);
+            }
+        }
         // Programs are encoded through their derived `Debug` text: deterministic, identical on
         // every platform, and it changes exactly when the IR does. A hand-written encoding can
         // replace it if a format needs stability across IR versions.
@@ -213,7 +227,9 @@ mod tests {
         let c = ManaCost::parse("{2}{G}{G}").unwrap();
         assert_eq!((c.generic, c.colored, c.mana_value()), (2, [0, 0, 0, 0, 2], 4));
         assert_eq!(ManaCost::parse(""), Some(ManaCost::default()));
-        assert_eq!(ManaCost::parse("{X}{R}"), None);
+        // 107.3, 202.3e: X counts as 0 for mana value.
+        let x = ManaCost::parse("{X}{R}").unwrap();
+        assert_eq!((x.x, x.mana_value()), (1, 1));
         assert_eq!(ManaCost::parse("{W/U}"), None);
     }
 

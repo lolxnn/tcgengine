@@ -6,6 +6,7 @@
 //! (v0.5 §6, Q12): cards that entered a public zone inside a scope stay known to everyone after a
 //! rollback, tracked by physical card (`instance`).
 
+use alloc::string::String;
 use alloc::vec::Vec;
 
 use tcg_base::{Arena, Canon, Pcg64, Sink};
@@ -93,6 +94,10 @@ pub(crate) struct Object {
     pub control_turn: u32,
     /// 303.4, 301.5: the object this Aura or Equipment is attached to.
     pub attached: Option<ObjectId>,
+    /// 122.1: counters by kind, sorted by kind.
+    pub counters: Vec<(String, u32)>,
+    /// 111.1
+    pub token: bool,
     /// Players who know which card this is (P8).
     pub known_to: PlayerSet,
 }
@@ -107,6 +112,8 @@ pub(crate) struct StackData {
     pub env: Vec<Value>,
     /// S4: a "for as long as" condition of its effect failed while it was on the stack.
     pub watch_failed: bool,
+    /// 107.3, 601.2b: the value chosen for X.
+    pub x: u32,
 }
 
 /// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
@@ -358,7 +365,8 @@ impl State {
     }
     /// Objects that are physical cards (abilities on the stack excluded).
     pub fn card_count(&self) -> u32 {
-        self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE).count() as u32
+        // Physical cards: not abilities on the stack, not tokens (111.1).
+        self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE && !o.token).count() as u32
     }
 
     /// Players still in the game, in turn order starting with `from`.
@@ -411,6 +419,8 @@ impl State {
             timestamp: ts,
             control_turn: 0,
             attached: None,
+            counters: Vec::new(),
+            token: false,
             known_to,
         })?);
         match zone {
@@ -647,6 +657,8 @@ impl State {
                             timestamp: ts,
                             control_turn: self.core.turn_number,
                             attached: None,
+                            counters: Vec::new(),
+                            token: false,
                             known_to: all,
                         })
                         .ok_or(Limit::Objects)?,
@@ -706,6 +718,71 @@ impl State {
             }
             Event::Link { source, object } => self.core.links.push((*source, *object)),
             Event::Attach { object, to } => self.object_mut(*object).attached = Some(*to),
+            Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
+            // 122.6: counters put on an object entering in the same batch go on what it became.
+            Event::PutCounters { object, kind, amount } => {
+                let id =
+                    if self.core.objects.get(object.0).is_some() { Some(*object) } else { self.successor(*object) };
+                if let Some(id) = id {
+                    let max = self.limits.max_magnitude;
+                    let o = self.object_mut(id);
+                    match o.counters.iter_mut().find(|(k, _)| k == kind) {
+                        Some((_, n)) => *n = n.saturating_add(*amount).min(max as u32),
+                        None => {
+                            o.counters.push((kind.clone(), *amount));
+                            o.counters.sort();
+                        }
+                    }
+                }
+            }
+            // 111.1: tokens enter the battlefield under that player's control.
+            Event::CreateTokens { card, controller, count } => {
+                for _ in 0..*count {
+                    if self.core.objects.len() >= self.limits.max_objects {
+                        return Err(Limit::Objects);
+                    }
+                    let ts = self.timestamp();
+                    let instance = self.core.next_instance;
+                    self.core.next_instance += 1;
+                    let id = ObjectId(
+                        self.core
+                            .objects
+                            .insert(Object {
+                                card: *card,
+                                instance,
+                                owner: *controller,
+                                controller: *controller,
+                                zone: Zone::Battlefield,
+                                tapped: false,
+                                damage: 0,
+                                timestamp: ts,
+                                control_turn: self.core.turn_number,
+                                attached: None,
+                                counters: Vec::new(),
+                                token: true,
+                                known_to: PlayerSet::all(self.players()),
+                            })
+                            .ok_or(Limit::Objects)?,
+                    );
+                    self.core.battlefield.push(id);
+                }
+            }
+            // 704.5d, 111.7: a token that left the battlefield ceases to exist.
+            Event::CeaseToExist { object } => {
+                if let Some(o) = self.core.objects.remove(object.0) {
+                    let owner = o.owner.0 as usize;
+                    let list = match o.zone {
+                        Zone::Library => &mut self.core.players[owner].library,
+                        Zone::Hand => &mut self.core.players[owner].hand,
+                        Zone::Graveyard => &mut self.core.players[owner].graveyard,
+                        Zone::Battlefield => &mut self.core.battlefield,
+                        Zone::Exile => &mut self.core.exile,
+                        Zone::Stack => &mut self.core.stack,
+                        Zone::Command => &mut self.core.exile,
+                    };
+                    list.retain(|x| x != object);
+                }
+            }
             Event::ControlChanged { object, .. } => {
                 // 302.6: control since the most recent turn began starts over.
                 let turn = self.core.turn_number;
@@ -806,6 +883,8 @@ impl State {
             timestamp: ts,
             control_turn: self.core.turn_number,
             attached: None,
+            counters: Vec::new(),
+            token: old.token,
             known_to,
         };
         if self.core.objects.len() >= self.limits.max_objects {
@@ -848,6 +927,12 @@ impl State {
             s.u64(o.timestamp);
             s.u32(o.control_turn);
             o.attached.canon(s);
+            s.len(o.counters.len());
+            for (k, n) in &o.counters {
+                k.canon(s);
+                s.u32(*n);
+            }
+            s.bool(o.token);
             if knowledge {
                 o.known_to.canon(s);
             }
@@ -892,6 +977,7 @@ impl State {
                 }
             }
             s.bool(d.watch_failed);
+            s.u32(d.x);
             s.len(d.targets.len());
             for t in &d.targets {
                 match t {

@@ -203,6 +203,11 @@ impl Game {
             Expr::Bool(b) => Value::Bool(*b),
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
+            // 107.3: X of the spell (or of the spell an entering permanent was).
+            Expr::X => Value::Int(i64::from(self.state.stack_data(ctx.this).map_or(0, |d| d.x))),
+            Expr::Counters(o, k) => {
+                Value::Int(ev(o).objects().first().map_or(0, |&id| i64::from(self.counters_on(id, k))))
+            }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
             Expr::NewObject(o) => {
                 ev(o).objects().first().and_then(|&id| self.state.successor(id)).map_or(Value::None, Value::Object)
@@ -308,6 +313,11 @@ impl Game {
         }
     }
 
+    /// 122.1: counters of a kind on an object.
+    pub(crate) fn counters_on(&self, id: ObjectId, kind: &str) -> u32 {
+        self.state.object(id).and_then(|o| o.counters.iter().find(|(k, _)| k == kind)).map_or(0, |(_, n)| *n)
+    }
+
     pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> i32 {
         cv(id).and_then(|c| c.power).or_else(|| self.state.lki(id).and_then(|l| l.power)).unwrap_or(0)
     }
@@ -354,6 +364,7 @@ impl Game {
             Pred::Has(k) => c.has(k),
             Pred::Color(i) => c.colors & (1 << i) != 0,
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
+            Pred::Counters(k, op, n) => cmp(*op, i64::from(self.counters_on(id, k)), ev(n).int()),
             Pred::And(ps) => ps.iter().all(|q| self.matches_in(cv, ctx, env, id, q)),
             Pred::Or(ps) => ps.iter().any(|q| self.matches_in(cv, ctx, env, id, q)),
             Pred::Not(q) => !self.matches_in(cv, ctx, env, id, q),
@@ -758,6 +769,37 @@ impl Game {
                 Capture::Moved,
             ),
             // 610.3: exile until this leaves; if it already has, the exile doesn't happen.
+            // 111.1
+            Verb::CreateTokens { def, count, under } => {
+                let n = ev(self, count).int().max(0) as u32;
+                let card = self.db.token_id(def);
+                let e = match (card, player(self, under), n) {
+                    (Some(card), Some(controller), 1..) => vec![Event::CreateTokens { card, controller, count: n }],
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 122.1
+            Verb::PutCounters { objs, kind, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                let e = live(self, objs)
+                    .into_iter()
+                    .filter(|_| n > 0)
+                    .map(|object| Event::PutCounters { object, kind: kind.clone(), amount: n })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 701.10e: put as many more as it has.
+            Verb::DoubleCounters { objs, kind } => {
+                let e = live(self, objs)
+                    .into_iter()
+                    .filter_map(|object| {
+                        let amount = self.counters_on(object, kind);
+                        (amount > 0).then(|| Event::PutCounters { object, kind: kind.clone(), amount })
+                    })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
             Verb::ExileUntil(x) => {
                 let here = self.state.object(ctx.this).is_some_and(|o| o.zone == Zone::Battlefield);
                 let objs = if here { live(self, x) } else { Vec::new() };

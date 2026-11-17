@@ -17,6 +17,7 @@ fn land(name: &str, subtype: &str) -> CardDef {
         subtypes: vec![subtype.into()],
         power: None,
         toughness: None,
+        colors: Vec::new(),
         abilities: vec![],
     }
 }
@@ -31,6 +32,7 @@ fn creature(name: &str, p: i32, t: i32) -> CardDef {
         subtypes: vec!["bear".into()],
         power: Some(p),
         toughness: Some(t),
+        colors: Vec::new(),
         abilities: vec![],
     }
 }

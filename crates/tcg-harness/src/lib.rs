@@ -78,8 +78,18 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
     if !(rules.is_empty() || (is_basic_land && rules.len() == 1 && basic_reminder(&rules[0]))) {
         return Err(Skip::HasRulesText);
     }
-    let mut def =
-        CardDef { name, oracle_id, mana_cost, supertypes, types, subtypes, power, toughness, abilities: Vec::new() };
+    let mut def = CardDef {
+        name,
+        oracle_id,
+        mana_cost,
+        supertypes,
+        types,
+        subtypes,
+        power,
+        toughness,
+        colors: Vec::new(),
+        abilities: Vec::new(),
+    };
     def.normalize();
     Ok(def)
 }

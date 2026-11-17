@@ -173,6 +173,9 @@ impl Game {
     pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {
         let mut m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
         m.generic += self.cost_increase(card);
+        // 107.3: each X is the announced value.
+        m.generic += m.x * self.state.stack_data(card).map_or(0, |d| d.x);
+        m.x = 0;
         m
     }
 
@@ -531,6 +534,18 @@ impl Game {
                     _ => None,
                 });
                 c.stage = if c.trigger.is_some() { 11 } else { 2 };
+                // 601.2b: announce the value of X.
+                if c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0) {
+                    let pool: u32 = self.state.player(c.player).pool.iter().sum();
+                    let sources = self.mana_abilities(c.player).len() as u32;
+                    let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };
+                    let player = c.player;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::ChooseX, min: 0, max },
+                    );
+                }
                 Next::Keep(Frame::Cast(c))
             }
             // 601.2c: targets, one slot at a time.
@@ -620,6 +635,10 @@ impl Game {
                 };
                 let b = Event::Bound { object, slot: bind, value: v };
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e, b]))
+            }
+            Response::Number(x) => {
+                let object = c.object.expect("on the stack");
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::ChooseX { object, x }]))
             }
             Response::Cancel => self.abandon_cast(),
             other => unreachable!("cast response {other:?}"),

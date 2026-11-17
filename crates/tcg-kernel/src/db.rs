@@ -45,11 +45,39 @@ impl CardDb {
         for c in &mut cards {
             c.normalize();
         }
+        // 111.1: token definitions in programs become cards of their own.
+        let mut tokens: Vec<CardDef> = Vec::new();
+        for c in &cards {
+            for a in &c.abilities {
+                let p = match a {
+                    tcg_ir::Ability::Spell(p) => p,
+                    tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => program,
+                    _ => continue,
+                };
+                token_defs(&p.body, &mut tokens);
+            }
+        }
+        for mut t in tokens {
+            t.normalize();
+            if !cards.contains(&t) {
+                cards.push(t);
+            }
+        }
+        if u32::try_from(cards.len()).is_err() {
+            return Err(DbError::TooManyCards);
+        }
         let supported = cards.iter().map(|c| gate(c, &keywords)).collect();
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
         alloc::format!("{keywords:?}").canon(&mut h);
         Ok(CardDb { hash: h.finish(), cards, supported, keywords })
+    }
+
+    /// The card a token definition was registered as.
+    pub(crate) fn token_id(&self, def: &CardDef) -> Option<CardId> {
+        let mut d = def.clone();
+        d.normalize();
+        self.cards.iter().position(|c| *c == d).map(|i| CardId(i as u32))
     }
 
     /// A keyword's prelude definition; empty for intrinsic keywords (read by procedures).
@@ -88,7 +116,7 @@ impl CardDb {
 }
 
 /// Keywords kernel procedures read (v0.5 §5.9, D1) that K3 implements.
-pub(crate) const INTRINSIC: [&str; 4] = ["first-strike", "double-strike", "lifelink", "haste"];
+pub(crate) const INTRINSIC: [&str; 5] = ["first-strike", "double-strike", "lifelink", "haste", "trample"];
 
 /// K3: lands, creatures, artifacts, enchantments, instants and sorceries; spell, activated and
 /// static abilities and keywords in the IR v2 K3 subset. A basic land's mana ability comes from its
@@ -139,4 +167,25 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
         }
     }
     Ok(())
+}
+
+/// Token definitions in program statements (111.1).
+fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
+    use tcg_ir::{Stmt, Verb};
+    for s in stmts {
+        match s {
+            Stmt::Verb(Verb::CreateTokens { def, .. }) => {
+                if !out.contains(def) {
+                    out.push((**def).clone());
+                }
+            }
+            Stmt::As { stmt, .. } => token_defs(core::slice::from_ref(stmt), out),
+            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => token_defs(body, out),
+            Stmt::If { then, otherwise, .. } => {
+                token_defs(then, out);
+                token_defs(otherwise, out);
+            }
+            _ => {}
+        }
+    }
 }

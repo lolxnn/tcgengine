@@ -360,6 +360,7 @@ mod tests {
             subtypes: vec!["forest".into()],
             power: None,
             toughness: None,
+            colors: Vec::new(),
             abilities: vec![],
         };
         let db = Arc::new(CardDb::new(vec![forest]).unwrap());
