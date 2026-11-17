@@ -189,7 +189,7 @@ impl Game {
             }
             Frame::Blockers { declared } => {
                 let defender = self.defending_player();
-                if self.block_options(&declared).is_empty() {
+                if self.block_choices(&declared).0.is_empty() {
                     self.finish_blockers(declared)
                 } else {
                     Next::Ask(Frame::Blockers { declared }, defender, DecisionKind::Declare(DeclareKind::Blockers))
@@ -555,8 +555,11 @@ impl Game {
             if toughness <= 0 {
                 // 704.5f: put into its owner's graveyard (not destroyed: regeneration can't help).
                 out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));
-            } else if damage > 0 && i64::from(damage) >= i64::from(toughness) {
-                // 704.5g: lethal damage destroys it (701.8; regeneration can replace it).
+            } else if (damage > 0 && i64::from(damage) >= i64::from(toughness))
+                || self.state.object(id).is_some_and(|o| o.deathtouched)
+            {
+                // 704.5g lethal damage, 704.5h damage from a deathtouch source: destroyed (701.8;
+                // regeneration can replace it).
                 out.push((Cause::Destroy, move_to(id, Zone::Graveyard, Position::Top)));
             }
         }
@@ -592,8 +595,13 @@ impl Game {
         for &(attacker, defender) in &declared {
             events.push(Event::AttackerDeclared { attacker, defender });
         }
-        // 508.1f: attacking causes the creatures to become tapped.
-        events.extend(declared.iter().map(|&(object, _)| Event::Tap { object }));
+        // 508.1f: attacking causes the creatures to become tapped (702.20b: not with vigilance).
+        events.extend(
+            declared
+                .iter()
+                .filter(|(a, _)| !self.chars(*a).is_some_and(|c| c.has("vigilance")))
+                .map(|&(object, _)| Event::Tap { object }),
+        );
         Next::Then(propose(Cause::Procedure, events))
     }
 
@@ -644,10 +652,13 @@ impl Game {
             // 702.19b: with trample, lethal damage to every blocker first, the rest may go to the
             // player (lethal ignores deathtouch until K5).
             let trample = self.chars(attacker).is_some_and(|c| c.has("trample"));
+            // 702.2c: with deathtouch, any nonzero amount is lethal.
+            let deathtouch = self.chars(attacker).is_some_and(|c| c.has("deathtouch"));
             let lethal = |b: ObjectId| {
                 let t = self.chars(b).and_then(|c| c.toughness).unwrap_or(0);
                 let dmg = self.state.object(b).map_or(0, |o| o.damage as i32);
-                (t - dmg).max(0) as u32
+                let left = (t - dmg).max(0) as u32;
+                if deathtouch { left.min(1) } else { left }
             };
             let need: u32 = blockers.iter().map(|&b| lethal(b)).sum();
             let tramples = trample && left >= need;
@@ -704,8 +715,17 @@ impl Game {
                 d.assigned.push((blocker, DamageTarget::Object(attacker), power as u32));
             }
         }
-        let events: Vec<Event> =
-            d.assigned.iter().map(|&(source, to, amount)| Event::Damage { source, to, amount, combat: true }).collect();
+        let events: Vec<Event> = d
+            .assigned
+            .iter()
+            .map(|&(source, to, amount)| Event::Damage {
+                source,
+                to,
+                amount,
+                combat: true,
+                deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+            })
+            .collect();
         if events.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, events)) }
     }
 
@@ -931,13 +951,15 @@ impl Game {
             }
             DecisionKind::Declare(DeclareKind::Blockers) => {
                 if let Frame::Blockers { declared } = frame {
-                    out.extend(
-                        self.block_options(declared)
-                            .into_iter()
-                            .map(|(b, a)| Response::Block { blocker: b, attacker: a }),
-                    );
+                    // 509.1b–c: only pairs that can lead to a legal declaration; Done when legal.
+                    let (pairs, done) = self.block_choices(declared);
+                    out.extend(pairs.into_iter().map(|(b, a)| Response::Block { blocker: b, attacker: a }));
+                    if done {
+                        out.push(Response::Done);
+                    }
+                } else {
+                    out.push(Response::Done);
                 }
-                out.push(Response::Done);
             }
         }
     }

@@ -1,0 +1,8 @@
+(card "Benalish Veteran"
+  (oracle-id "5da2e5c7-ec04-4f1f-bb2f-7572f877393c")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Whenever this creature attacks, it gets +1/+1 until end of turn.
+  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

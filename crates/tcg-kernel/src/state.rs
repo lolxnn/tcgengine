@@ -98,6 +98,8 @@ pub(crate) struct Object {
     pub counters: Vec<(String, u32)>,
     /// 111.1
     pub token: bool,
+    /// 702.2b: dealt damage by a deathtouch source since damage was last removed.
+    pub deathtouched: bool,
     /// Players who know which card this is (P8).
     pub known_to: PlayerSet,
 }
@@ -212,6 +214,8 @@ pub(crate) struct Core {
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
     drawn_this_turn: Vec<ObjectId>,
     triggered_this_turn: Vec<(ObjectId, u16)>,
+    /// Turn history: players dealt damage this turn (bloodthirst).
+    damaged_players: Vec<PlayerId>,
     /// 400.7f: (old, new) for zone changes this turn.
     successors: Vec<(ObjectId, ObjectId)>,
     /// 614.12a: what objects remember (as-enters choices).
@@ -272,6 +276,7 @@ impl State {
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
                 successors: Vec::new(),
+                damaged_players: Vec::new(),
                 memory: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
@@ -343,6 +348,9 @@ impl State {
     }
     pub fn memory(&self, id: ObjectId) -> Option<&Value> {
         self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
+    }
+    pub fn damaged_this_turn(&self, p: PlayerId) -> bool {
+        self.core.damaged_players.contains(&p)
     }
     pub fn drawn_this_turn(&self, id: ObjectId) -> bool {
         self.core.drawn_this_turn.contains(&id)
@@ -450,6 +458,7 @@ impl State {
             attached: None,
             counters: Vec::new(),
             token: false,
+            deathtouched: false,
             known_to,
         })?);
         match zone {
@@ -613,12 +622,18 @@ impl State {
             Event::Mulligan { player, count } => self.core.players[player.0 as usize].mulligans = *count,
             Event::Tap { object } => self.object_mut(*object).tapped = true,
             Event::Untap { object } => self.object_mut(*object).tapped = false,
-            Event::Damage { to, amount, .. } => {
+            Event::Damage { to, amount, deathtouch, .. } => {
                 // 120.3e; damage to a player causes its result event, proposed in the same batch.
+                if let DamageTarget::Player(p) = to
+                    && !self.core.damaged_players.contains(p)
+                {
+                    self.core.damaged_players.push(*p);
+                }
                 if let DamageTarget::Object(o) = to
                     && let Some(obj) = self.core.objects.get_mut(o.0)
                 {
                     obj.damage = obj.damage.saturating_add(*amount);
+                    obj.deathtouched |= *deathtouch && *amount > 0;
                     if i64::from(obj.damage) > max {
                         return Err(Limit::Magnitude);
                     }
@@ -638,7 +653,11 @@ impl State {
                     return Err(Limit::Magnitude);
                 }
             }
-            Event::DamageRemoved { object } => self.object_mut(*object).damage = 0,
+            Event::DamageRemoved { object } => {
+                let o = self.object_mut(*object);
+                o.damage = 0;
+                o.deathtouched = false;
+            }
             Event::TurnBegan { player, number } => {
                 self.core.turn_number = *number;
                 self.core.active = *player;
@@ -656,6 +675,7 @@ impl State {
                 self.core.drawn_this_turn.clear();
                 self.core.triggered_this_turn.clear();
                 self.core.successors.clear();
+                self.core.damaged_players.clear();
                 for p in &mut self.core.players {
                     p.lands_played = 0;
                 }
@@ -725,6 +745,7 @@ impl State {
                             attached: None,
                             counters: Vec::new(),
                             token: false,
+                            deathtouched: false,
                             known_to: all,
                         })
                         .ok_or(Limit::Objects)?,
@@ -759,6 +780,7 @@ impl State {
                             owner: *controller,
                             timestamp: ts,
                             token: true,
+                            deathtouched: false,
                             ..o
                         })
                         .ok_or(Limit::Objects)?,
@@ -876,6 +898,7 @@ impl State {
                                 attached: None,
                                 counters: Vec::new(),
                                 token: true,
+                                deathtouched: false,
                                 known_to: PlayerSet::all(self.players()),
                             })
                             .ok_or(Limit::Objects)?,
@@ -1001,6 +1024,7 @@ impl State {
             attached: None,
             counters: Vec::new(),
             token: old.token,
+            deathtouched: false,
             known_to,
         };
         if self.core.objects.len() >= self.limits.max_objects {
@@ -1049,6 +1073,7 @@ impl State {
                 s.u32(*n);
             }
             s.bool(o.token);
+            s.bool(o.deathtouched);
             if knowledge {
                 o.known_to.canon(s);
             }
@@ -1161,6 +1186,7 @@ impl State {
             o.canon(s);
             v.canon(s);
         }
+        c.damaged_players.canon(s);
         s.len(c.successors.len());
         for (a, b) in &c.successors {
             a.canon(s);

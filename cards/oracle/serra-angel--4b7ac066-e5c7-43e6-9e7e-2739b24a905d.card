@@ -1,0 +1,8 @@
+(card "Serra Angel"
+  (oracle-id "4b7ac066-e5c7-43e6-9e7e-2739b24a905d")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  (keyword flying)
+  (keyword vigilance))

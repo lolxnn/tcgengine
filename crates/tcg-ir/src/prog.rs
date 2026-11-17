@@ -131,6 +131,8 @@ pub enum Expr {
     X,
     /// 102.1: the player whose turn it is.
     ActivePlayer,
+    /// Turn history: whether any of these players was dealt damage this turn (bloodthirst, 702.54a).
+    DealtDamageThisTurn(Box<Expr>),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).
@@ -487,6 +489,10 @@ pub enum Mod {
     CantActivate {
         non_mana: bool,
     },
+    /// 509.1b, 702.111b: can't be blocked except by this many or more creatures (menace: 2).
+    MinBlockers(u32),
+    /// 509.1c: all creatures able to block it do so (Lure).
+    MustBeBlockedByAll,
     /// Players (402.2)
     NoMaxHandSize,
     /// Players: life total can't change (life gain and loss are forbidden, 119.10).
@@ -507,6 +513,8 @@ pub enum EventKind {
     WinGame,
     /// 500–514: a step begins (triggers only).
     StepBegan,
+    /// 508.1: a creature is declared as an attacker (triggers only).
+    AttackerDeclared,
     Untap,
     Tap,
     AddMana,

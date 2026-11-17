@@ -129,5 +129,5 @@ fn spectators_never_see_hidden_cards() {
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
-    assert_eq!(hex, "9a808b06ca84da7a7805fc5ffdc47691", "if intentional, re-pin here and nowhere else");
+    assert_eq!(hex, "47bb51ed09b38cd2186189b40cb1f6d4", "if intentional, re-pin here and nowhere else");
 }

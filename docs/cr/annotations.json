@@ -736,6 +736,30 @@
       "text_hash": "d61947ee2e55b279"
     },
     {
+      "rule": "508.1c",
+      "status": "partial",
+      "reasoning": "Attack restrictions per creature (defender, can't attack). Whole-declaration attack restrictions when a card needs them.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "8f967d0c5813f2b1"
+    },
+    {
+      "rule": "508.1d",
+      "status": "needed",
+      "reasoning": "Attack requirements ('attacks each combat if able'): no pool card yet.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "2d48f3e7d798f038"
+    },
+    {
       "rule": "508.1f",
       "status": "implemented",
       "reasoning": "Declared attackers become tapped in the declaration batch (vigilance arrives with keywords).",
@@ -746,6 +770,18 @@
         "k1"
       ],
       "text_hash": "9d845478f6e14918"
+    },
+    {
+      "rule": "508.3a",
+      "status": "implemented",
+      "reasoning": "attacks patterns trigger on AttackerDeclared (Benalish Veteran, Grave Titan).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "008ea8349f62c8fc"
     },
     {
       "rule": "508.8",
@@ -770,6 +806,30 @@
         "k1"
       ],
       "text_hash": "c7ef8e2a6c0d1aee"
+    },
+    {
+      "rule": "509.1b",
+      "status": "implemented",
+      "reasoning": "Per-pair restrictions (can't block, block restrictions) and whole-declaration ones (menace's minimum) are checked; legal() offers only pairs leading to a legal declaration.",
+      "code": [
+        "crates/tcg-kernel/src/combat.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "240394521c648b42"
+    },
+    {
+      "rule": "509.1c",
+      "status": "implemented",
+      "reasoning": "Requirements (Lure): a declaration must obey as many as any restriction-respecting declaration; computed over the blockers that could block a constrained attacker. Recorded bound: 65,536 assignments.",
+      "code": [
+        "crates/tcg-kernel/src/combat.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "15ae64192f0c9491"
     },
     {
       "rule": "509.1h",
@@ -1779,6 +1839,42 @@
       "text_hash": "563c327739c38cce"
     },
     {
+      "rule": "702.2b",
+      "status": "implemented",
+      "reasoning": "Damage from a deathtouch source marks the creature; SBA 704.5h destroys it.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "0463b85cc7a04dc9"
+    },
+    {
+      "rule": "702.2c",
+      "status": "implemented",
+      "reasoning": "With deathtouch, 1 damage counts as lethal for trample's division.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "cb89716699f164c6"
+    },
+    {
+      "rule": "702.3b",
+      "status": "implemented",
+      "reasoning": "Defender: a prelude keyword granting cant-attack.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "b18438ccfda76e49"
+    },
+    {
       "rule": "702.4b",
       "status": "implemented",
       "reasoning": "Double strike deals damage in both steps.",
@@ -1864,6 +1960,18 @@
       "text_hash": "37102dd6b0c06e0c"
     },
     {
+      "rule": "702.20b",
+      "status": "implemented",
+      "reasoning": "Vigilance: attacking doesn't tap the creature.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "93b5b5f37919aa8a"
+    },
+    {
       "rule": "702.26b",
       "status": "partial",
       "reasoning": "Phased-out permanents leave the battlefield list (treated as nonexistent) without a zone change; indirect phasing of attachments later.",
@@ -1888,6 +1996,18 @@
       "text_hash": "db9c929fe2f884a5"
     },
     {
+      "rule": "702.54a",
+      "status": "implemented",
+      "reasoning": "Bloodthirst N as an enters-with-counters replacement conditioned on (dealt-damage-this-turn (opponents)) from turn history.",
+      "code": [
+        "cards/oracle"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "fbcf9a1b5b0a83c7"
+    },
+    {
       "rule": "702.61a",
       "status": "implemented",
       "reasoning": "Split second: a prelude keyword; a static functioning on the stack forbids casting and non-mana activations for all players.",
@@ -1898,6 +2018,18 @@
         "k3"
       ],
       "text_hash": "534454e348dea5a2"
+    },
+    {
+      "rule": "702.111b",
+      "status": "implemented",
+      "reasoning": "Menace: a prelude keyword granting min-blockers 2.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "272050042ce01124"
     },
     {
       "rule": "704.3",
@@ -1971,6 +2103,18 @@
         "k4"
       ],
       "text_hash": "a58bedb7bf76b485"
+    },
+    {
+      "rule": "704.5h",
+      "status": "implemented",
+      "reasoning": "A creature dealt damage by a deathtouch source since damage was removed is destroyed.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k5"
+      ],
+      "text_hash": "2a271dfa4804a378"
     },
     {
       "rule": "704.5m",

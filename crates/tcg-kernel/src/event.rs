@@ -129,6 +129,8 @@ pub enum Event {
         to: DamageTarget,
         amount: u32,
         combat: bool,
+        /// 702.2b: the source had deathtouch.
+        deathtouch: bool,
     },
     /// 119.3, 120.3a
     LifeLoss {

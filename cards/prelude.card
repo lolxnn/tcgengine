@@ -50,3 +50,11 @@
   (effect (:next-time :this-turn)
     (replace (destroyed d (is x))
       (instead (remove-damage d) (tap d) (remove-from-combat d)))))
+
+; 702.111b: can't be blocked except by two or more creatures (checked over the whole declaration).
+(defkeyword menace ()
+  (static (affect this (min-blockers 2))))
+
+; 702.3b: can't attack.
+(defkeyword defender ()
+  (static (affect this (cant-attack))))

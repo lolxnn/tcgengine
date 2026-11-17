@@ -1,0 +1,12 @@
+(card "Grave Titan"
+  (oracle-id "f3abd4d1-a975-4e85-8684-aa0fce029670")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes giant)
+  (pt 6 6)
+  (keyword deathtouch)
+  ; Whenever this creature enters or attacks, create two 2/2 black Zombie creature tokens.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  (triggered (attacks x (is this))
+    (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

@@ -1,0 +1,8 @@
+(card "Lure"
+  (oracle-id "7a7425ba-4478-4bc4-855f-abf947ea4fa2")
+  (cost {1}{G}{G})
+  (types enchantment)
+  (subtypes aura)
+  (enchant creature)
+  ; All creatures able to block enchanted creature do so.
+  (static (affect (enchanted) (lure))))

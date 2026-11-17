@@ -17,6 +17,7 @@ extern crate alloc;
 
 mod cast;
 mod chars;
+mod combat;
 mod db;
 mod event;
 mod frames;

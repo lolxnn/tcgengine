@@ -236,6 +236,9 @@ impl Game {
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
+            Expr::DealtDamageThisTurn(ps) => {
+                Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
+            }
             Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
             Expr::X => Value::Int(i64::from(self.state.stack_data(ctx.this).map_or(0, |d| d.x))),
             Expr::Counters(o, k) => {
@@ -834,7 +837,13 @@ impl Game {
                     _ => None,
                 };
                 let e = match (src, to, amount) {
-                    (Some(source), Some(to), 1..) => vec![Event::Damage { source, to, amount, combat: false }],
+                    (Some(source), Some(to), 1..) => vec![Event::Damage {
+                        source,
+                        to,
+                        amount,
+                        combat: false,
+                        deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+                    }],
                     _ => Vec::new(), // 120.8: 0 damage isn't dealt
                 };
                 (Cause::Effect, e, Capture::Amount)

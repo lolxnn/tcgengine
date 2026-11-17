@@ -150,12 +150,13 @@ impl Prelude {
 }
 
 /// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 16] = [
+const BINDERS: [&str; 17] = [
     "dies",
     "untaps",
     "becomes-target",
     "becomes-tapped",
     "gains-control",
+    "attacks",
     "as",
     "let",
     "choose",
@@ -246,7 +247,8 @@ struct Cx<'p> {
 }
 
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
-const INTRINSIC: [&str; 7] = ["first-strike", "double-strike", "trample", "deathtouch", "lifelink", "haste", "infect"];
+const INTRINSIC: [&str; 8] =
+    ["first-strike", "double-strike", "trample", "deathtouch", "lifelink", "haste", "infect", "vigilance"];
 
 impl Cx<'_> {
     fn bind(&mut self, name: &str, ty: Ty, kind: BindKind) -> Bind {
@@ -814,6 +816,8 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p
         }
         // (becomes-tapped NAME [PRED] [:for-mana])
+        // (attacks NAME [PRED]) (508.1, 508.3a)
+        "attacks" => object_kind(EventPattern::new(EventKind::AttackerDeclared), cx)?,
         // (gains-control NAME [PRED]): a permanent's controller changed (to the ability's controller
         // when it's this permanent's own ability).
         "gains-control" => object_kind(EventPattern::new(EventKind::ControlChanged), cx)?,
@@ -990,6 +994,13 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
         "cant-activate" => Mod::CantActivate { non_mana: l.get(1).and_then(Sx::atom) == Some(":non-mana") },
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        "lure" => Mod::MustBeBlockedByAll,
+        "min-blockers" => Mod::MinBlockers(
+            l.get(1)
+                .and_then(Sx::atom)
+                .and_then(|n| n.parse().ok())
+                .ok_or_else(|| Error { message: "(min-blockers N)".into(), span: x.span() })?,
+        ),
         "life-cant-change" => Mod::LifeCantChange,
         "protection-from-everything" => Mod::ProtectionFromEverything,
         other => return err(x, format!("unknown modification `{other}`")),
@@ -1516,6 +1527,7 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         "chosen" => (Expr::Chosen, Ty::Int),
         "active-player" => (Expr::ActivePlayer, Ty::Player),
+        "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;

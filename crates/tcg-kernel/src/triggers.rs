@@ -275,6 +275,10 @@ impl Game {
                 set(env, p.amount, Value::Int(i64::from(*amount)));
                 player_ok(env, *player)
             }
+            (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, .. }) => {
+                set(env, p.object, Value::Object(*attacker));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
+            }
             (EventKind::ControlChanged, Event::ControlChanged { object, .. }) => {
                 set(env, p.object, Value::Object(*object));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
