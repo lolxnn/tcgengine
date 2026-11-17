@@ -19,6 +19,11 @@ fn a_game_plays_and_replays() {
     let (d0, d1) = (deck(&mut s, 1), deck(&mut s, 2));
     let r = s.command(&format!("new 42\n{d0}\n---\n{d1}"));
     assert!(r.contains("\"pending\""), "{r}");
+    // The page sends the answer index followed by the view it shows.
+    let r = s.command("respond 0 -");
+    assert!(!r.contains("\"error\""), "{r}");
+    let r = s.command("respond 0 all");
+    assert!(!r.contains("\"error\""), "{r}");
     let mut last = String::new();
     for _ in 0..60 {
         last = s.command("agent 10");

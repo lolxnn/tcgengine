@@ -190,7 +190,7 @@ impl Session {
             "random-deck" => Ok(self.random_deck(rest.trim().parse().unwrap_or(1))),
             "new" => self.new_game(rest),
             "state" => self.state(rest.trim()),
-            "respond" => match rest.trim().parse::<u32>() {
+            "respond" => match rest.split_whitespace().next().unwrap_or("").parse::<u32>() {
                 Ok(i) => self.respond(i).and_then(|_| self.state(cmd_view(rest))),
                 Err(_) => Err("respond N".into()),
             },
