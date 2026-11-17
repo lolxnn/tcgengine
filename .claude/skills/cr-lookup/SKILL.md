@@ -8,6 +8,10 @@ description: CORE development skill. Look up, search and annotate the Magic Comp
 `crates/tcg-cr` parses `docs/cr/cr.txt` (CR effective Nov 6, 2026) on every run. Our knowledge
 about rules lives in `docs/cr/annotations.json`. Tests per rule come from `/// CR:` comments.
 **Never cite a rule number from memory: look it up.** Rule numbers recalled from memory have
+**An apparent open choice is almost always answered by the CR.** When a rules behaviour looks
+like a design decision or an inconsistency (face-down objects, special actions, ordering,
+visibility, timing), search the CR before asking anyone; bring a decision to the user only when
+the CR genuinely leaves it open.
 been wrong before (shortcuts are 733, not 732; regeneration is 701.19, not 701.15).
 
 `cargo cr …` works from anywhere in the workspace (alias in `.cargo/config.toml`; builds
