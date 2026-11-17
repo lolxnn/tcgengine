@@ -103,3 +103,42 @@
     (add-counter-of-each-kind os)
     (for-each pl (players)
       (if (> (counters pl any) 0) (may :by p (add-counter-of-each-kind pl))))))
+
+; 701.17a Mill: a player puts that many cards from the top of their library into their graveyard.
+(defverb mill (p n)
+  (move (top-of-library p n) :to graveyard))
+
+; 701.22a Scry N: look at the top N cards of your library, then put any number of them on the
+; bottom of your library in any order and the rest on top in any order.
+(defverb scry (p n)
+  (let cs (top-of-library p n))
+  (look-at p cs)
+  (choose under cs :by p :up-to n :hidden :in-order)
+  (move under :to library :position bottom)
+  (let rest (objects library (and (is cs) (not (is under)))))
+  (choose top rest :by p :count (count rest) :hidden :in-order)
+  (move top :to library))
+
+; 701.25a Surveil N: look at the top N cards of your library, then put any number of them into
+; your graveyard and the rest on top of your library in any order.
+(defverb surveil (p n)
+  (let cs (top-of-library p n))
+  (look-at p cs)
+  (choose gone cs :by p :up-to n :hidden)
+  (move gone :to graveyard)
+  (let rest (objects library (and (is cs) (not (is gone)))))
+  (choose top rest :by p :count (count rest) :hidden :in-order)
+  (move top :to library))
+
+; 701.14a-b Fight: each creature deals damage equal to its power to the other (not combat
+; damage); if either isn't a creature on the battlefield any more, neither deals damage.
+(defverb fight (a b)
+  (if (and (holds a (and creature (in-zone battlefield))) (holds b (and creature (in-zone battlefield))))
+    (together (damage a (power a) b) (damage b (power b) a))))
+
+; 701.16a Investigate: create a Clue token (111.10f: a colorless Clue artifact token with
+; "{2}, Sacrifice this token: Draw a card.").
+(defverb investigate ()
+  (create-tokens 1
+    (token "Clue" (types artifact) (subtypes clue)
+      (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1)))))

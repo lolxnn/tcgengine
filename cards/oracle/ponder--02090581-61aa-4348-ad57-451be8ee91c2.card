@@ -6,7 +6,7 @@
   ; Draw a card.
   (spell
     (look-at you (top-of-library you 3))
-    (choose cs (top-of-library you 3) :by you :count 3 :hidden)
+    (choose cs (top-of-library you 3) :by you :count 3 :hidden :in-order)
     (move cs :to library)
     (may :by you (shuffle you))
     (draw you 1)))

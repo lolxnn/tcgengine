@@ -1,0 +1,7 @@
+name: Thraben Inspector
+oracle_id: caa02547-66e3-4e27-a2d3-5e94f3e7a069
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Clue is an artifact type. Even though it appears on some cards with other permanent types, it's never a creature type, a land type, or anything but an artifact type.
+- 2016-04-08 (wotc): If an effect refers to a Clue, it means any Clue artifact, not just a Clue artifact token. For example, you can sacrifice Wrench to pay for Alquist Proft, Master Sleuth's activated ability.
+- 2016-04-08 (wotc): You can't sacrifice a Clue to pay multiple costs. For example, you can't sacrifice a Clue token to activate its own ability and also to activate Alquist Proft, Master Sleuth's ability.

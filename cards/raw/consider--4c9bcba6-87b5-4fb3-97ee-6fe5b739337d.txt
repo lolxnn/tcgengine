@@ -1,0 +1,9 @@
+name: Consider
+oracle_id: 4c9bcba6-87b5-4fb3-97ee-6fe5b739337d
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  Draw a card.
+keywords: Surveil

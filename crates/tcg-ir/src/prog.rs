@@ -360,6 +360,9 @@ pub enum Stmt {
         by: Expr,
         count: Count,
         hidden: bool,
+        /// The order of the choices matters ("in any order", 401.4): even when every object
+        /// must be chosen, the player chooses them one by one.
+        ordered: bool,
     },
     /// P chooses yes or no; the body runs on yes. Result: whether it ran.
     May {

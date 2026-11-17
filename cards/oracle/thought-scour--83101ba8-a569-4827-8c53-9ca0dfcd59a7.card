@@ -1,0 +1,7 @@
+(card "Thought Scour"
+  (oracle-id "83101ba8-a569-4827-8c53-9ca0dfcd59a7")
+  (cost {U})
+  (types instant)
+  ; Target player mills two cards.
+  ; Draw a card.
+  (spell (target p (players)) (mill p 2) (draw you 1)))

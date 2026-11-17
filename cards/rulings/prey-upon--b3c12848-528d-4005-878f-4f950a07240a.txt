@@ -1,0 +1,5 @@
+name: Prey Upon
+oracle_id: b3c12848-528d-4005-878f-4f950a07240a
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If either target is an illegal target as Prey Upon resolves, no creature will deal or be dealt damage.

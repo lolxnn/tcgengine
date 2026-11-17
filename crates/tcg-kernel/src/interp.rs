@@ -631,7 +631,7 @@ impl Game {
                 None
             }
             Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
-            Stmt::Choose { bind, from, by, count, .. } => {
+            Stmt::Choose { bind, from, by, count, ordered, .. } => {
                 let from = self.eval(ctx, &env, from).objects();
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 let (n, can_stop) = match count {
@@ -639,8 +639,9 @@ impl Game {
                     Count::UpTo(e) => (self.eval(ctx, &env, e).int().max(0) as u32, true),
                 };
                 let one = matches!(count, Count::Exactly(Expr::Int(1)));
-                // 609.3: if fewer objects than required exist, all of them are chosen.
-                if !can_stop && (from.len() as u32) <= n {
+                // 609.3: if fewer objects than required exist, all of them are chosen (unless their
+                // order is being chosen).
+                if !can_stop && (from.len() as u32) <= n && !(*ordered && from.len() > 1) {
                     f.env[bind.0 as usize] = if one {
                         from.first().map_or(Value::None, |&o| Value::Object(o))
                     } else {

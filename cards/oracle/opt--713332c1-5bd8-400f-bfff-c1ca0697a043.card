@@ -1,0 +1,7 @@
+(card "Opt"
+  (oracle-id "713332c1-5bd8-400f-bfff-c1ca0697a043")
+  (cost {U})
+  (types instant)
+  ; Scry 1.
+  ; Draw a card.
+  (spell (scry you 1) (draw you 1)))

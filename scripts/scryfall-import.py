@@ -2,6 +2,7 @@
 """Import a set from Scryfall into cards/ (standard library only).
 
     scripts/scryfall-import.py SET [--refresh]
+    scripts/scryfall-import.py --cards NAME... [--list FILE]   (single cards, from the bulk file)
 
 Writes, for every card in the set (one file per Oracle card, keyed by oracle_id):
   cards/raw/<slug>--<oracle_id>.txt      Oracle fields and text (what `parse_raw` reads)
@@ -98,7 +99,48 @@ def image(card):
     return uris.get('normal', '')
 
 
+def import_cards(names, list_name):
+    """Single cards by exact name, from the oracle_cards bulk file: no API request at all."""
+    wanted = set(names)
+    found = {c['name']: c for c in scryfall_bulk.records('oracle_cards') if c['name'] in wanted}
+    missing = sorted(wanted - set(found))
+    if missing:
+        sys.exit(f'not found: {missing}')
+    raw_dir, rulings_dir = os.path.join(ROOT, 'cards/raw'), os.path.join(ROOT, 'cards/rulings')
+    all_rulings = rulings_by_oracle_id()
+    rows = []
+    for name in names:
+        c = found[name]
+        oid = oracle_id(c)
+        stem = f'{slug(c["name"])}--{oid}'
+        with open(os.path.join(raw_dir, stem + '.txt'), 'w') as f:
+            f.write(raw_text(c))
+        rulings = sorted(all_rulings.get(oid, []), key=lambda r: (r['published_at'], r['comment']))
+        if rulings:
+            with open(os.path.join(rulings_dir, stem + '.txt'), 'w') as f:
+                f.write(f'name: {c["name"]}\noracle_id: {oid}\nsource: Scryfall rulings API\n\n')
+                for r in rulings:
+                    f.write(f'- {r["published_at"]} ({r["source"]}): {r["comment"]}\n')
+        rows.append((oid, c['name']))
+    if list_name:
+        path = os.path.join(ROOT, f'cards/sets/{list_name}.tsv')
+        have = open(path).read().splitlines() if os.path.exists(path) else ['# n\toracle_id\tname']
+        known = {l.split('\t')[1] for l in have[1:] if l.strip()}
+        for oid, name in rows:
+            if oid not in known:
+                have.append(f'{len(have)}\t{oid}\t{name}')
+        open(path, 'w').write('\n'.join(have) + '\n')
+    print(f'{len(rows)} cards imported from the bulk file (0 API requests)')
+
+
 def main():
+    if '--cards' in sys.argv:
+        rest = sys.argv[sys.argv.index('--cards') + 1:]
+        list_name = None
+        if '--list' in rest:
+            i = rest.index('--list')
+            list_name, rest = rest[i + 1], rest[:i] + rest[i + 2:]
+        return import_cards(rest, list_name)
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     refresh = '--refresh' in sys.argv
     if len(args) != 1:

@@ -1,0 +1,8 @@
+name: Prey Upon
+oracle_id: b3c12848-528d-4005-878f-4f950a07240a
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+keywords: Fight

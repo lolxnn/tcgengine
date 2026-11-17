@@ -29,6 +29,13 @@ first rung that works:
    - one implementation in the kernel, cited with its CR rule and annotated with `cargo cr`;
    - a one-off verb only for an effect that is truly one of a kind (coin flip, ending the
      turn): judgement, but the default answer is "compose".
+   Keyword actions (scry, surveil, mill, fight, investigate, proliferate, …) are prelude
+   definitions unless they need a missing primitive: `docs/corpus/effects.md` lists the kernel
+   primitives, what is composed, what is composable but unwritten, and which primitives are
+   missing. Check it before proposing any verb.
+   Pitfall: a binding in a prelude definition is renamed by hygiene everywhere it appears, also
+   as the value of an option (`:position bottom` with a binding named `bottom`); the compiler
+   now rejects unknown option values, but name bindings unlike option values.
 4. **Never approximate (P1).** If a card can't be expressed exactly, don't write it: report it
    as blocked with the missing construct.
 

@@ -1,0 +1,5 @@
+name: Consider
+oracle_id: 4c9bcba6-87b5-4fb3-97ee-6fe5b739337d
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

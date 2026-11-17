@@ -761,6 +761,18 @@
       "text_hash": "1a4c84e3b3bb7df9"
     },
     {
+      "rule": "401.4",
+      "status": "implemented",
+      "reasoning": "\"In any order\": choose :in-order keeps the player's choice of order even when every object must be chosen (Ponder, scry, surveil).",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "6ad721c0c0b7145a"
+    },
+    {
       "rule": "402.2",
       "status": "implemented",
       "reasoning": "No maximum hand size is a player mod read by cleanup.",

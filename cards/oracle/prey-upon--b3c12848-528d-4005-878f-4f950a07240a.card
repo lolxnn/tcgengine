@@ -1,0 +1,9 @@
+(card "Prey Upon"
+  (oracle-id "b3c12848-528d-4005-878f-4f950a07240a")
+  (cost {G})
+  (types sorcery)
+  ; Target creature you control fights target creature you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (fight a b)))

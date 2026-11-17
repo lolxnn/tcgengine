@@ -1,0 +1,8 @@
+(card "Thraben Inspector"
+  (oracle-id "caa02547-66e3-4e27-a2d3-5e94f3e7a069")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; When this creature enters, investigate.
+  (triggered (enters x (is this)) (investigate)))

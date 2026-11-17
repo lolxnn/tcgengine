@@ -1392,7 +1392,14 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 _ => return err(x, ":count and :up-to are exclusive"),
             };
             let bind = cx.bind(atom(name, "name")?, if one { Ty::Object } else { Ty::Objects }, BindKind::Live);
-            Stmt::Choose { bind, from, by, count, hidden: named.contains_key("hidden") }
+            Stmt::Choose {
+                bind,
+                from,
+                by,
+                count,
+                hidden: named.contains_key("hidden"),
+                ordered: named.contains_key("in-order"),
+            }
         }
         "may" => {
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
@@ -1616,9 +1623,15 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
                     .flatten()
                     .ok_or_else(|| Error { message: "(move OBJECTS :to ZONE …)".into(), span: x.span() })?,
             )?;
-            let place = match named.get("position").copied().flatten().and_then(Sx::atom) {
-                Some("bottom") => Place::Bottom,
-                _ => Place::Top,
+            // An unknown position is an error, not "top" (a macro binding named like the value
+            // once turned `:position bottom` into top silently).
+            let place = match named.get("position").copied().flatten() {
+                None => Place::Top,
+                Some(v) => match v.atom() {
+                    Some("top") => Place::Top,
+                    Some("bottom") => Place::Bottom,
+                    _ => return err(v, ":position top or :position bottom"),
+                },
             };
             let under = match named.get("under").copied().flatten() {
                 Some(p) => {
