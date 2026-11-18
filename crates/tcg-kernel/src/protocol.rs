@@ -38,6 +38,9 @@ pub enum Reason {
     CreatureType,
     /// 700.2: the mode, 1-based.
     Mode,
+    /// 601.2b, 118.9: how the spell is cast: 0 = paying its mana cost (when that's possible),
+    /// then each alternative cost, in the order the rules offer them.
+    CastingCost,
     /// 704.5j: the legendary permanent to keep.
     LegendRule,
     /// Choose a color: W U B R G = 0..5 (105.1).

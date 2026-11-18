@@ -1,0 +1,6 @@
+(card "Rooftop Storm"
+  (oracle-id "6835bf6d-7197-481b-ac26-276ce363b4ad")
+  (cost {5}{U})
+  (types enchantment)
+  ; You may pay {0} rather than pay the mana cost for Zombie creature spells you cast.
+  (static (affect you (alternative-cost (and creature (subtype zombie)) (cost {0})))))

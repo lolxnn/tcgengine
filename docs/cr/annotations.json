@@ -214,6 +214,18 @@
       "text_hash": "c69e240c93d73d2f"
     },
     {
+      "rule": "113.10",
+      "reasoning": "Granted abilities are instances (definition, arguments, provenance); inline quoted abilities are hoisted by the compiler into definitions of the granting card, closed over granter and the bindings in scope (docs/opinions/granting-abilities.md).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-lang/src/compile.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "9cf4bd4663128791"
+    },
+    {
       "rule": "114.1",
       "status": "implemented",
       "reasoning": "The command zone holds emblems: (create-emblem (emblem NAME ABILITIES)), a card definition like a token's; its abilities function in the command zone (114.4: statics in the projection, triggers as listeners).",
@@ -421,6 +433,18 @@
         "k7"
       ],
       "text_hash": "196ba84e22aa8cc7"
+    },
+    {
+      "rule": "118.9",
+      "status": "implemented",
+      "reasoning": "(alternative-cost SPELLS (cost …)) on players; the ways to cast a card are permission × cost (CastMode); when several are payable, the player chooses as it's cast (Reason::CastingCost, 601.2b).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "a572b91ce0013ccd"
     },
     {
       "rule": "118.12",
@@ -1328,6 +1352,18 @@
         "k6"
       ],
       "text_hash": "1814fbb2b7976a28"
+    },
+    {
+      "rule": "601.3",
+      "status": "implemented",
+      "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "e644c2d20f1cc7e8"
     },
     {
       "rule": "602.2",
@@ -2645,12 +2681,14 @@
     {
       "rule": "702.34a",
       "status": "implemented",
-      "reasoning": "Flashback: castable from the graveyard while the card's projected abilities include it (Yixlid Jailer stops it); the flashback cost replaces the mana cost, increases apply (Thalia); leaving the stack it's exiled instead.",
+      "reasoning": "Flashback is a prelude keyword with a mana parameter: a static ability functioning in the graveyard that gives a casting permission coupled with an alternative cost and an exile rider (may-cast :from graveyard :cost … :exile). The rider is recorded on the spell when it's cast this way (StackData.flashback), so it survives the loss of the ability. Granted flashback with a computed cost: (add-ability (keyword flashback (mana-cost-of it))).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast.rs",
+        "cards/prelude.card"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "db9c929fe2f884a5"
     },

@@ -114,6 +114,8 @@ pub(crate) struct Legal {
     pub subject: Subject,
     pub rule: Mod,
     pub ctx: Ctx,
+    /// The bindings of the ability or effect (a keyword's arguments).
+    pub env: Vec<crate::value::Value>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -606,7 +608,12 @@ impl Game {
                 Rule::Affect { mods, .. } => {
                     for m in mods.into_iter().filter(|m| layer_of(m).is_none()) {
                         for &s in &inst.set {
-                            proj.legal.push(Legal { subject: s, rule: m.clone(), ctx: inst.ctx });
+                            proj.legal.push(Legal {
+                                subject: s,
+                                rule: m.clone(),
+                                ctx: inst.ctx,
+                                env: inst.env.clone(),
+                            });
                         }
                     }
                 }
@@ -889,6 +896,13 @@ impl Game {
 
     pub(crate) fn legal_mods(&self, s: Subject) -> Vec<(Mod, Ctx)> {
         self.with_projection(|p| p.legal.iter().filter(|l| l.subject == s).map(|l| (l.rule.clone(), l.ctx)).collect())
+    }
+
+    /// `legal_mods`, with each rule's bindings.
+    pub(crate) fn legal_mods_env(&self, s: Subject) -> Vec<(Mod, Ctx, Vec<crate::value::Value>)> {
+        self.with_projection(|p| {
+            p.legal.iter().filter(|l| l.subject == s).map(|l| (l.rule.clone(), l.ctx, l.env.clone())).collect()
+        })
     }
 
     /// 601.2f: the change to the generic mana for casting this card (increases minus reductions).

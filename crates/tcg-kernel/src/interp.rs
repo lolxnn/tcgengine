@@ -200,8 +200,7 @@ pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
         | Ability::Enchant(_)
         | Ability::EnchantPlayer(_)
         | Ability::AdditionalCost(_)
-        | Ability::Hidden(_)
-        | Ability::Flashback(_) => {
+        | Ability::Hidden(_) => {
             unreachable!("not a program")
         }
     }

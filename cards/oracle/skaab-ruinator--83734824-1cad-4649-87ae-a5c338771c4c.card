@@ -1,0 +1,12 @@
+(card "Skaab Ruinator"
+  (oracle-id "83734824-1cad-4649-87ae-a5c338771c4c")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 5 6)
+  ; As an additional cost to cast this spell, exile three creature cards from your graveyard.
+  (additional-cost (cost (exile-from g (cards-in you graveyard (and creature (not (is this)))) :count 3)))
+  ; Flying
+  (keyword flying)
+  ; You may cast this card from your graveyard.
+  (static :zone graveyard (affect this (may-cast :from graveyard))))

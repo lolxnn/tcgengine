@@ -649,9 +649,6 @@ pub enum Ability {
         opts: StaticOpts,
         rules: Vec<Rule>,
     },
-    /// 702.34a: Flashback [cost]: it may be cast from its owner's graveyard by paying this cost
-    /// instead of its mana cost; then it's exiled instead of going anywhere else.
-    Flashback(Cost),
     /// 118.8, 601.2f: "As an additional cost to cast this spell, …" on a permanent card (an
     /// instant or sorcery has it in its spell header).
     AdditionalCost(Cost),
@@ -746,6 +743,19 @@ pub enum Mod {
     ActivatedAbilitiesOf(Expr),
     /// Players: may cast spells matching from the top of their library (and it's revealed).
     PlayFromTop(Pred),
+    /// 601.3: a card may be cast from this zone by its owner; with `cost`, only for that
+    /// alternative cost (118.9; flashback couples the two); `exile`: the spell, cast this
+    /// way, is exiled instead of going anywhere else (a rider on its cast record, 702.34a).
+    MayCast {
+        from: ZoneName,
+        cost: Option<Cost>,
+        exile: bool,
+    },
+    /// 118.9: players may pay this rather than the mana cost of spells matching they cast.
+    AltCost {
+        spells: Pred,
+        cost: Cost,
+    },
     /// Players (402.2)
     NoMaxHandSize,
     /// Players: can't search libraries (701.23; Leonin Arbiter).

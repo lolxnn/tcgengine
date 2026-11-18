@@ -1,0 +1,8 @@
+(card "Runic Repetition"
+  (oracle-id "8ab99b5e-c9e0-45c2-8df2-864ab0ad1caf")
+  (cost {2}{U})
+  (types sorcery)
+  ; Return target exiled card with flashback you own to your hand.
+  (spell
+    (target t (objects exile (and (has flashback) (owned-by you))))
+    (move t :to hand)))

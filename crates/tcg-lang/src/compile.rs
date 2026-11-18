@@ -515,7 +515,11 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 let c = rest.first().ok_or_else(|| Error { message: "(… (cost …))".into(), span: f.span() })?;
                 let c = cost(c, &mut cx)?;
                 card.abilities.push(if f.head() == Some("flashback") {
-                    Ability::Flashback(c)
+                    // (flashback (cost M)) is the prelude keyword with its mana cost (702.34a).
+                    if !c.parts.is_empty() {
+                        return err(f, "a flashback cost other than mana (later)");
+                    }
+                    Ability::Keyword("flashback".into(), vec![Expr::Mana(c.mana.unwrap_or_default())])
                 } else {
                     Ability::AdditionalCost(c)
                 });
@@ -1347,6 +1351,32 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             Mod::MustBlock(e)
         }
         "play-from-top" => Mod::PlayFromTop(pred_opt(l.get(1), cx)?),
+        // (may-cast :from ZONE [:cost (cost …)] [:exile]): 601.3, a casting permission.
+        "may-cast" => {
+            let (_, named) = args(&l[1..], &["exile"]);
+            let from = zone(
+                named
+                    .get("from")
+                    .copied()
+                    .flatten()
+                    .ok_or_else(|| Error { message: ":from ZONE".into(), span: x.span() })?,
+            )?;
+            let cost = match named.get("cost").copied().flatten() {
+                Some(c) => Some(cost(c, cx)?),
+                None => None,
+            };
+            Mod::MayCast { from, cost, exile: named.contains_key("exile") }
+        }
+        // (alternative-cost SPELLS (cost …)): 118.9.
+        "alternative-cost" => {
+            let p = l
+                .get(1)
+                .ok_or_else(|| Error { message: "(alternative-cost PRED (cost …))".into(), span: x.span() })?;
+            let c = l
+                .get(2)
+                .ok_or_else(|| Error { message: "(alternative-cost PRED (cost …))".into(), span: x.span() })?;
+            Mod::AltCost { spells: pred(p, cx)?, cost: cost(c, cx)? }
+        }
         "min-blockers" => Mod::MinBlockers(
             l.get(1)
                 .and_then(Sx::atom)

@@ -80,3 +80,148 @@ fn captured_referent_per_instance() {
     assert_eq!(left, vec![torches[0]], "the second Torch was sacrificed, the first stays");
     let _ = equip;
 }
+
+fn pending(g: &Game, f: impl Fn(&DecisionKind) -> bool) -> bool {
+    g.pending().is_some_and(|p| f(&p.kind))
+}
+
+/// Snapcaster Mage: a granted keyword with an argument evaluated for the card ("its mana
+/// cost"); the card is then castable from the graveyard for that cost (a permission coupled
+/// with an alternative cost), and exiled after (the rider on its cast record).
+/// CR: 702.34a, 601.3, 118.9, 611.2c
+#[test]
+fn granted_flashback() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Island"; 2], vec!["Mountain"]].concat(),
+            hand: vec!["Snapcaster Mage"],
+            graveyard: vec!["Shock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let shock = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    assert!(!legal(&d).contains(&Response::Cast(shock)), "no flashback yet");
+    d.cast(P0, "Snapcaster Mage", &[], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Object(shock)));
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(d.game.chars(shock).is_some_and(|c| c.has("flashback")), "it has flashback");
+    assert!(legal(&d).contains(&Response::Cast(shock)), "castable for {{R}} from the graveyard");
+    d.answer(Response::Cast(shock));
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[1].life, 18);
+    assert!(v.players[0].graveyard.is_empty() && v.exile.len() == 1, "exiled, not put into the graveyard");
+}
+
+/// Rooftop Storm: an alternative cost from a static ability, offered as a choice (601.2b);
+/// no permission is involved (the creature is cast from the hand).
+/// CR: 118.9, 601.2b
+#[test]
+fn alternative_cost_choice() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Rooftop Storm"],
+            hand: vec!["Stitched Drake"],
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let drake = d.find(P0, "Stitched Drake", false);
+    assert!(legal(&d).contains(&Response::Cast(drake)), "castable for {{0}} (no lands)");
+    d.answer(Response::Cast(drake));
+    // Only the alternative cost can be paid: no choice to make.
+    let bear = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.pay(vec![Response::Object(bear)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Stitched Drake"))
+    );
+    // With lands, both ways are payable: the player chooses.
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Rooftop Storm"], vec!["Island"; 3]].concat(),
+            hand: vec!["Stitched Drake"],
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let drake = d.find(P0, "Stitched Drake", false);
+    d.answer(Response::Cast(drake));
+    assert!(
+        pending(&d.game, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::CastingCost, max: 1, .. })),
+        "{:?}",
+        d.pending()
+    );
+    d.answer(Response::Number(1));
+    let bear = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.pay(vec![Response::Object(bear)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(
+        v.battlefield.iter().filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Island")).all(|o| !o.tapped),
+        "{{0}} paid"
+    );
+}
+
+/// Skaab Ruinator: a permission without an alternative cost ("you may cast this card from your
+/// graveyard"); it isn't exiled afterwards.
+/// CR: 601.3
+#[test]
+fn permission_without_alternative_cost() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Island"; 3],
+            graveyard: vec!["Skaab Ruinator", "Runeclaw Bear", "Siege Mastodon", "Elite Vanguard"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let ruinator = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    assert!(legal(&d).contains(&Response::Cast(ruinator)));
+    d.answer(Response::Cast(ruinator));
+    let others: Vec<Response> =
+        d.game.view(Audience::Omniscient).players[0].graveyard.iter().map(|o| Response::Object(o.id)).collect();
+    d.pay(others);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.battlefield.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Skaab Ruinator")));
+    assert_eq!(v.exile.len(), 3, "the three creature cards");
+}
+
+/// Runic Repetition: "an exiled card with flashback" reads the keyword on a card in exile.
+/// CR: 702.34a
+#[test]
+fn has_flashback_in_exile() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Mountain"; 2], vec!["Island"; 6]].concat(),
+            hand: vec!["Runic Repetition"],
+            graveyard: vec!["Desperate Ravings"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let ravings = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.answer(Response::Cast(ravings));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0 && !pending(g, |k| matches!(k, DecisionKind::ChooseObject { .. })));
+    let exiled = d.game.view(Audience::Omniscient).exile.first().map(|o| o.id).expect("exiled by flashback");
+    d.cast(P0, "Runic Repetition", &[TargetChoice::Object(exiled)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(
+        d.game.view(Audience::Omniscient).players[0]
+            .hand
+            .iter()
+            .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Desperate Ravings"))
+    );
+}

@@ -1,0 +1,13 @@
+(card "Snapcaster Mage"
+  (oracle-id "2bb2eda7-3b38-4c56-870f-c3218a1056f5")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, target instant or sorcery card in your graveyard gains flashback
+  ; until end of turn. The flashback cost is equal to its mana cost.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (effect :end-of-turn (affect t (add-ability (keyword flashback (mana-cost-of it)))))))

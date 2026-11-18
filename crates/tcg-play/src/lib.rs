@@ -832,6 +832,13 @@ impl Session {
                     sources.get(*n as usize).map_or("?".into(), |s| self.name(*s))
                 }
                 DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => format!("Mode {n}"),
+                DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => {
+                    if *n == 0 {
+                        "The first way offered (usually its mana cost)".into()
+                    } else {
+                        format!("Alternative {n}")
+                    }
+                }
                 DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(_) | Reason::Divide(_), .. } => {
                     format!("{n} damage")
                 }
@@ -860,6 +867,7 @@ impl Session {
                 Reason::CardName { .. } => "Choose a card name".into(),
                 Reason::CreatureType => "Choose a creature type".into(),
                 Reason::Mode => "Choose a mode".into(),
+                Reason::CastingCost => "How to cast it".into(),
                 Reason::LegendRule => "Legend rule: keep which one?".into(),
                 Reason::Divide(t) => format!("Divide: how much to {}", self.target(t)),
             }

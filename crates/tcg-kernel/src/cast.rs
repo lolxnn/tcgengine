@@ -45,8 +45,11 @@ pub(crate) struct CastFrame {
     /// A triggered ability being put on the stack (603.3): its pending index and the bindings
     /// its pattern made.
     trigger: Option<(u32, Vec<Value>)>,
-    /// 702.34a: cast from the graveyard with flashback (marked once on the stack).
-    flashback: bool,
+    /// 601.2b, 118.9: the ways this card may be cast now (permission × cost); one is chosen as
+    /// it's put on the stack when there are several.
+    modes: Vec<CastMode>,
+    /// The way it's being cast, once chosen.
+    mode: Option<CastMode>,
     /// 601.2c: targets picked so far for the current multi-target slot.
     picked: Vec<TargetChoice>,
     /// 601.2d: a division being announced: (slot, shares so far, targets left, amount left).
@@ -59,6 +62,16 @@ pub(crate) struct CastFrame {
     mode_bound: bool,
     /// An activated ability instance's arguments, bound once it's on the stack.
     args: Vec<Value>,
+}
+
+/// 601.2b, 601.3, 118.9: one way to cast a card: an alternative cost (None: its mana cost),
+/// whether the spell is then exiled instead of going anywhere else (702.34a), and whether the
+/// permission requires that cost.
+#[derive(Clone, PartialEq, Debug)]
+pub(crate) struct CastMode {
+    pub alt: Option<Cost>,
+    pub exile: bool,
+    pub coupled: bool,
 }
 
 impl CastFrame {
@@ -158,9 +171,16 @@ impl Game {
         let sorcery_ok =
             p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
         let player_rules = self.legal_mods(Subject::Player(p));
-        // 702.34a: and cards in the graveyard with flashback; cards a rule lets them cast from
-        // the top of their library (Garruk's Horde).
-        let from_graveyard = st.player(p).graveyard.iter().copied().filter(|&o| self.flashback_cost(o).is_some());
+        // 601.3: and cards a permission lets them cast from another zone (flashback, "you may
+        // cast this card from your graveyard"); cards a rule lets them cast from the top of
+        // their library (Garruk's Horde).
+        let from_graveyard = st
+            .player(p)
+            .graveyard
+            .iter()
+            .chain(st.exile())
+            .copied()
+            .filter(|&o| st.object(o).is_some_and(|x| x.owner == p) && !self.permissions(p, o).is_empty());
         let top: Vec<ObjectId> = st
             .player(p)
             .library
@@ -204,30 +224,110 @@ impl Game {
                     ),
                     None => (true, self.card_additional_cost(self.state.object(o).expect("card").card)),
                 };
-                let mut cost = extra.unwrap_or_default();
-                cost.mana = Some(self.prospective_mana_cost(o, p));
-                if let Some(fb) = self.flashback_cost(o) {
-                    // 601.2f: the alternative cost plus increases.
-                    let mut m = fb.mana.unwrap_or_default();
-                    m.generic = m.generic.saturating_add_signed(self.cost_change(o));
-                    cost.mana = Some(m);
-                    cost.parts.extend(fb.parts);
-                }
-                header_ok && self.afford(p, ctx, &cost, None) != Afford::Unpayable
+                header_ok && !self.payable_modes(p, o, extra.as_ref()).is_empty()
             })
             .collect()
     }
 
-    /// 702.34a: the flashback cost of a card in its owner's graveyard, if its projected
-    /// abilities include flashback (Yixlid Jailer removes it).
-    pub(crate) fn flashback_cost(&self, o: ObjectId) -> Option<Cost> {
-        if self.state.object(o)?.zone != Zone::Graveyard {
-            return None;
+    /// 601.3: the permissions to cast `o` from the zone it's in, for `p` (its owner): each
+    /// with the alternative cost it requires, if any, and its exile rider.
+    fn permissions(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
+        let Some(zone) = self.state.object(o).map(|x| x.zone) else { return Vec::new() };
+        self.legal_mods_env(Subject::Object(o))
+            .into_iter()
+            .filter_map(|(m, ctx, env)| match m {
+                Mod::MayCast { from, cost, exile } if crate::interp::zone_of(from) == zone && ctx.you == p => {
+                    Some(CastMode { alt: cost.map(|c| self.fix_cost(ctx, &env, c)), exile, coupled: true })
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// The ways `p` may cast `o` now (601.2b, 601.3, 118.9): the normal permission (from the
+    /// hand, or the top of the library under a rule) and permissions from effects, each with
+    /// the mana cost or an alternative cost.
+    pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
+        let Some(obj) = self.state.object(o) else { return Vec::new() };
+        let alts: Vec<Cost> = self
+            .legal_mods_env(Subject::Player(p))
+            .into_iter()
+            .filter_map(|(m, ctx, env)| match m {
+                Mod::AltCost { spells, cost } if self.matches(ctx, &env, o, &spells) => {
+                    Some(self.fix_cost(ctx, &env, cost))
+                }
+                _ => None,
+            })
+            .collect();
+        let normal =
+            |exile: bool| {
+                core::iter::once(CastMode { alt: None, exile, coupled: false })
+                    .chain(alts.iter().map(move |c| CastMode { alt: Some(c.clone()), exile, coupled: false }))
+            };
+        let mut out: Vec<CastMode> = Vec::new();
+        let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
+        if obj.zone == Zone::Hand || top {
+            out.extend(normal(false));
         }
-        self.card_abilities(o).into_iter().find_map(|(card, i)| match &self.db.def(card).abilities[i as usize] {
-            Ability::Flashback(c) => Some(c.clone()),
-            _ => None,
-        })
+        for perm in self.permissions(p, o) {
+            match perm.alt {
+                Some(_) => out.push(perm),
+                None => out.extend(normal(perm.exile)),
+            }
+        }
+        out
+    }
+
+    /// The cast modes `p` can pay for (with the spell's additional cost).
+    fn payable_modes(&self, p: PlayerId, o: ObjectId, extra: Option<&Cost>) -> Vec<CastMode> {
+        let ctx = Ctx { this: o, you: p, it: None };
+        self.cast_modes(p, o)
+            .into_iter()
+            .filter(|mode| {
+                let mut cost = extra.cloned().unwrap_or_default();
+                let mut m = match &mode.alt {
+                    // 601.2f: the alternative cost plus increases.
+                    Some(alt) => {
+                        let mut m = alt.mana.unwrap_or_default();
+                        m.generic = m.generic.saturating_add_signed(self.cost_change(o));
+                        cost.parts.extend(alt.parts.iter().cloned());
+                        m
+                    }
+                    None => self.prospective_mana_cost(o, p),
+                };
+                m.x = 0;
+                cost.mana = Some(m);
+                self.afford(p, ctx, &cost, None) != Afford::Unpayable
+            })
+            .collect()
+    }
+
+    /// A cost with its mana-valued parts fixed (a keyword's cost parameter, 601.2f).
+    fn fix_cost(&self, ctx: Ctx, env: &[Value], mut c: Cost) -> Cost {
+        let mut m = c.mana.unwrap_or_default();
+        let mut any = c.mana.is_some();
+        c.parts.retain(|part| match part {
+            CostPart::Mana(e) => {
+                if let Value::Mana(v) = self.eval(ctx, env, e) {
+                    m.generic += v.generic;
+                    m.x += v.x;
+                    for k in 0..5 {
+                        m.colored[k] += v.colored[k];
+                    }
+                    any = true;
+                } else {
+                    // No mana cost: this way of casting isn't available (an impossible cost).
+                    m.generic = u32::MAX / 4;
+                    any = true;
+                }
+                false
+            }
+            _ => true,
+        });
+        if any {
+            c.mana = Some(m);
+        }
+        c
     }
 
     /// 601.2f: mana cost plus cost increases.
@@ -259,18 +359,12 @@ impl Game {
     }
 
     pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {
-        let mut m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
-        // 601.2f, 702.34a: an alternative cost replaces the mana cost.
-        if self.state.stack_data(card).is_some_and(|d| d.flashback) {
-            m = self
-                .card_abilities(card)
-                .into_iter()
-                .find_map(|(c, i)| match &self.db.def(c).abilities[i as usize] {
-                    Ability::Flashback(cost) => cost.mana,
-                    _ => None,
-                })
-                .unwrap_or_default();
-        }
+        let m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
+        self.total_from(card, m)
+    }
+
+    /// 601.2f: the total mana cost from a base (the mana cost or an alternative cost).
+    fn total_from(&self, card: ObjectId, mut m: ManaCost) -> ManaCost {
         // 601.2f: increases, then reductions; the generic part can't go below {0}.
         m.generic = m.generic.saturating_add_signed(self.cost_change(card));
         // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
@@ -735,7 +829,11 @@ impl Game {
             card: self.state.object(card).expect("card").card,
             ability: self.spell_program(card).map_or(u16::MAX, |(i, _)| i),
         };
-        let flashback = self.state.object(card).is_some_and(|o| o.zone == Zone::Graveyard);
+        let extra = match self.spell_program(card) {
+            Some((_, prog)) => prog.header.additional_cost.clone(),
+            None => self.card_additional_cost(self.state.object(card).expect("card").card),
+        };
+        let modes = self.payable_modes(player, card, extra.as_ref());
         Frame::Cast(Box::new(CastFrame {
             player,
             from: card,
@@ -745,7 +843,8 @@ impl Game {
             stage: 0,
             slot: 0,
             trigger: None,
-            flashback,
+            mode: (modes.len() == 1).then(|| modes[0].clone()),
+            modes,
             picked: Vec::new(),
             dividing: None,
             rule: None,
@@ -780,7 +879,8 @@ impl Game {
             stage: 0,
             slot: 0,
             trigger: None,
-            flashback: false,
+            modes: Vec::new(),
+            mode: None,
             picked: Vec::new(),
             dividing: None,
             rule: None,
@@ -801,7 +901,8 @@ impl Game {
             stage: 10,
             slot: 0,
             trigger: Some((index, t.env)),
-            flashback: false,
+            modes: Vec::new(),
+            mode: None,
             picked: Vec::new(),
             dividing: None,
             rule: t.program,
@@ -815,7 +916,8 @@ impl Game {
     pub(crate) fn begin_cast_free(&self, player: PlayerId, card: ObjectId) -> Frame {
         let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
         c.free = true;
-        c.flashback = false;
+        c.modes = Vec::new();
+        c.mode = Some(CastMode { alt: None, exile: false, coupled: false });
         Frame::Cast(c)
     }
 
@@ -959,10 +1061,22 @@ impl Game {
                     Event::AbilityOnStack { object: Some(n), .. } => Some(n),
                     _ => None,
                 });
-                if c.flashback {
-                    c.flashback = false;
+                // 601.2b: the way it's cast (an alternative cost), when there's a choice.
+                if c.ability.is_none() && c.trigger.is_none() && c.mode.is_none() && c.modes.len() > 1 {
+                    let player = c.player;
+                    let max = c.modes.len() as u32 - 1;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::CastingCost, min: 0, max },
+                    );
+                }
+                // 702.34a: the exile rider is recorded on the spell.
+                if c.mode.as_ref().is_some_and(|m| m.exile) {
                     let object = c.object.expect("on the stack");
-                    return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Flashback { object }]));
+                    if !self.state.stack_data(object).is_some_and(|d| d.flashback) {
+                        return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Flashback { object }]));
+                    }
                 }
                 // An ability instance's arguments: its first bindings.
                 if !c.args.is_empty() {
@@ -1090,7 +1204,16 @@ impl Game {
                             .and_then(|p| p.header.additional_cost.clone())
                             .or_else(|| self.card_additional_cost(c.key.card))
                             .unwrap_or_default();
-                        let mut m = if c.free { ManaCost::default() } else { self.total_mana_cost(object) };
+                        let alt = c.mode.as_ref().and_then(|m| m.alt.clone());
+                        let mut m = match (&alt, c.free) {
+                            (_, true) => ManaCost::default(),
+                            // 118.9: an alternative cost instead of the mana cost.
+                            (Some(a), false) => {
+                                cost.parts.extend(a.parts.iter().cloned());
+                                self.total_from(object, a.mana.unwrap_or_default())
+                            }
+                            (None, false) => self.total_mana_cost(object),
+                        };
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
@@ -1243,6 +1366,11 @@ impl Game {
                 };
                 let b = Event::Bound { object, slot: bind, value: v };
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e, b]))
+            }
+            // 601.2b: the way it's cast.
+            Response::Number(n) if c.ability.is_none() && c.mode.is_none() && c.modes.len() > 1 => {
+                c.mode = c.modes.get(n as usize).cloned();
+                Next::Keep(Frame::Cast(c))
             }
             Response::Number(n) if !c.mode_bound && self.frame_header(&c).is_some_and(|h| h.modes > 0) => {
                 let object = c.object.expect("on the stack");

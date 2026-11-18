@@ -90,6 +90,13 @@
 (defkeyword intimidate ()
   (static (affect this (block-restriction (or artifact (shares-color-with this))))))
 
+; 702.34a Flashback [cost]: "You may cast this card from your graveyard if the resulting spell
+; is an instant or sorcery spell by paying [cost] rather than paying its mana cost" and "If
+; the flashback cost was paid, exile this card instead of putting it anywhere else any time it
+; would leave the stack" (the rider is recorded on the spell when it's cast this way).
+(defkeyword flashback ((c mana))
+  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost (mana c)) :exile))))
+
 ; 119.5: a player's life total becomes N: they gain or lose the difference.
 (defverb set-life (p n)
   (let d (- (life p) n))
