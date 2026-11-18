@@ -146,7 +146,7 @@ pages, gaps), `images.tsv` and `prelude.card` (shared definitions such as keywor
 
 ## License and data
 
-Code: MIT OR Apache-2.0 (see `Cargo.toml`).
+MIT, for everything in this repository that is ours: see [LICENSE](LICENSE).
 
 Card names, Oracle text and images are © Wizards of the Coast; the data comes from
 [Scryfall](https://scryfall.com) (bulk data and image CDN). This project is unofficial and not
