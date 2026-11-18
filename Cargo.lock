@@ -126,11 +126,11 @@ dependencies = [
 
 [[package]]
 name = "tcg-base"
-version = "0.0.1"
+version = "0.1.0"
 
 [[package]]
 name = "tcg-cli"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "tcg-base",
  "tcg-harness",
@@ -141,7 +141,7 @@ dependencies = [
 
 [[package]]
 name = "tcg-cr"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "regex",
  "serde",
@@ -150,7 +150,7 @@ dependencies = [
 
 [[package]]
 name = "tcg-golden"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "tcg-base",
  "tcg-ir",
@@ -159,7 +159,7 @@ dependencies = [
 
 [[package]]
 name = "tcg-harness"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "tcg-base",
  "tcg-golden",
@@ -170,14 +170,14 @@ dependencies = [
 
 [[package]]
 name = "tcg-ir"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "tcg-base",
 ]
 
 [[package]]
 name = "tcg-kernel"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "tcg-base",
  "tcg-ir",
@@ -185,14 +185,14 @@ dependencies = [
 
 [[package]]
 name = "tcg-lang"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "tcg-ir",
 ]
 
 [[package]]
 name = "tcg-play"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "tcg-base",
  "tcg-harness",
