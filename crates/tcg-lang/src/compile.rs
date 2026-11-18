@@ -739,12 +739,12 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         "cost-increase" | "cost-reduction" => {
             let head = x.head().unwrap_or("");
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?, cx)?;
-            let n: i32 = l
-                .get(2)
-                .and_then(Sx::atom)
-                .and_then(|a| a.parse().ok())
-                .ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?;
-            Ok(Rule::CostChange { spells: p, generic: if head == "cost-reduction" { -n } else { n } })
+            // N: a number or an expression ("{1} less for each creature on the battlefield").
+            let a = l.get(2).ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?;
+            let (n, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Int], "a number")?;
+            let generic = if head == "cost-reduction" { Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)) } else { n };
+            Ok(Rule::CostChange { spells: p, generic })
         }
         "forbid" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
@@ -1286,6 +1286,7 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "set-base-pt" => Mod::SetBasePt(num(1, cx)?, num(2, cx)?),
         "modify-pt" => Mod::ModifyPt(num(1, cx)?, num(2, cx)?),
         "switch-pt" => Mod::SwitchPt,
+        "set-base-toughness" => Mod::SetBaseToughness(num(1, cx)?),
         "cant-attack" => Mod::CantAttack,
         "cant-block" => Mod::CantBlock,
         "block-additional" => Mod::BlockAdditional(match l.get(1) {
@@ -1557,6 +1558,13 @@ fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     n.ok_or_else(|| Error { message: "(pay-life N)".into(), span: part.span() })?,
                 ));
             }
+            // (mill N) (701.17a)
+            "mill" => c.parts.push(CostPart::Mill(
+                pos.first()
+                    .and_then(|a| a.atom())
+                    .and_then(|a| a.parse().ok())
+                    .ok_or_else(|| Error { message: "(mill N)".into(), span: part.span() })?,
+            )),
             "remove-counters" => {
                 let k = pos
                     .first()
@@ -2071,7 +2079,26 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             Verb::AddCounterOfEachKind(typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?)
         }
         "discard" => Verb::Discard(objs(0, cx)?),
-        "counter" => Verb::Counter(typed(0, &[Ty::Object], cx)?),
+        // (counter SPELL [:to exile]) (701.6a)
+        "counter" => Verb::Counter(
+            typed(0, &[Ty::Object], cx)?,
+            match named.get("to").copied().flatten() {
+                Some(z) => Some(zone(z)?),
+                None => None,
+            },
+        ),
+        // (win-game P) (104.2b)
+        "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
+        // (remove-counters OBJECTS KIND N) (122.8)
+        "remove-counters" => Verb::RemoveCounters {
+            objs: objs(0, cx)?,
+            kind: atom(
+                pos.get(1).ok_or_else(|| Error { message: "(remove-counters OBJ KIND N)".into(), span: x.span() })?,
+                "counter kind",
+            )?
+            .to_string(),
+            n: typed(2, &[Ty::Int], cx)?,
+        },
         "draw" => Verb::Draw { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         "damage" => Verb::Damage {
             source: typed(0, &[Ty::Object], cx)?,
@@ -2315,6 +2342,17 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 expr(l.get(2).ok_or_else(|| Error { message: "(top-of-library P N)".into(), span: x.span() })?, cx)?;
             expect(&l[2], nt, &[Ty::Int], "a number")?;
             (Expr::TopOfLibrary(b(p), b(n)), Ty::Objects)
+        }
+        // (life-can-change P) (119.8; 701.12a: an exchange with a life total needs it)
+        "life-can-change" => (Expr::LifeCanChange(b(one(cx, &[Ty::Player])?)), Ty::Bool),
+        // (bottom-of-library P N) (401.2)
+        "bottom-of-library" => {
+            let (p, pt) = expr(&l[1], cx)?;
+            expect(&l[1], pt, &[Ty::Player], "a player")?;
+            let (n, nt) =
+                expr(l.get(2).ok_or_else(|| Error { message: "(bottom-of-library P N)".into(), span: x.span() })?, cx)?;
+            expect(&l[2], nt, &[Ty::Int], "a number")?;
+            (Expr::BottomOfLibrary(b(p), b(n)), Ty::Objects)
         }
         "count" => (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Int),
         "power" => (Expr::Power(b(one(cx, &[Ty::Object])?)), Ty::Int),

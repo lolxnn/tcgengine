@@ -1,0 +1,8 @@
+(card "Deranged Assistant"
+  (oracle-id "9e1b0034-bd2c-4412-8d81-db3306c8814f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {T}, Mill a card: Add {C}.
+  (activated (cost (tap) (mill 1)) (add-mana you {C})))

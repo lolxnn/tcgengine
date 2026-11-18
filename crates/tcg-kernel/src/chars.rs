@@ -123,7 +123,7 @@ pub(crate) struct Projection {
     pub chars: BTreeMap<ObjectId, Chars>,
     pub legal: Vec<Legal>,
     /// 601.2f: (spells matching, extra generic mana, context).
-    pub cost_increases: Vec<(Pred, i32, Ctx)>,
+    pub cost_increases: Vec<(Pred, tcg_ir::Expr, Ctx, Vec<crate::value::Value>)>,
     /// 101.2: players who can't lose / can't win.
     pub cant_lose: Vec<PlayerId>,
     pub cant_win: Vec<PlayerId>,
@@ -194,7 +194,7 @@ fn layer_of(m: &Mod) -> Option<Layer> {
         | Mod::GrantOwn(_)
         | Mod::Grant { .. }
         | Mod::AbilitiesOf { .. } => Layer::Ability,
-        Mod::SetBasePt(..) => Layer::PtSet,
+        Mod::SetBasePt(..) | Mod::SetBaseToughness(_) => Layer::PtSet,
         Mod::ModifyPt(..) => Layer::PtModify,
         Mod::SwitchPt => Layer::PtSwitch,
         _ => return None,
@@ -622,7 +622,9 @@ impl Game {
                         }
                     }
                 }
-                Rule::CostChange { spells, generic } => proj.cost_increases.push((spells, generic, inst.ctx)),
+                Rule::CostChange { spells, generic } => {
+                    proj.cost_increases.push((spells, generic, inst.ctx, inst.env.clone()))
+                }
                 Rule::Forbid(ref pat) => {
                     let who = || match &pat.players {
                         Some(e) => self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &inst.env, e).players(),
@@ -714,6 +716,7 @@ impl Game {
                             (None, self.eval_in(&view, ctx, &inst.env, e).players().first().copied(), 0, 0)
                         }
                         Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) | Mod::CdaPt(a, b) => (None, None, num(a), num(b)),
+                        Mod::SetBaseToughness(t) => (None, None, 0, num(t)),
                         Mod::AddSubtypeValue(e) => (None, None, num(e), 0),
                         _ => (None, None, 0, 0),
                     }
@@ -928,6 +931,7 @@ impl Game {
                         c.toughness = c.toughness.map(|t| t + pt_b);
                     }
                     Mod::SwitchPt => (c.power, c.toughness) = (c.toughness, c.power),
+                    Mod::SetBaseToughness(_) => c.toughness = Some(pt_b),
                     _ => {}
                 }
             }
@@ -951,7 +955,10 @@ impl Game {
     /// 601.2f: the change to the generic mana for casting this card (increases minus reductions).
     pub(crate) fn cost_change(&self, card: ObjectId) -> i32 {
         let incs = self.with_projection(|p| p.cost_increases.clone());
-        incs.iter().filter(|(pred, _, ctx)| self.matches(*ctx, &[], card, pred)).map(|(_, n, _)| *n).sum()
+        incs.iter()
+            .filter(|(pred, _, ctx, env)| self.matches(*ctx, env, card, pred))
+            .map(|(_, n, ctx, env)| self.eval(*ctx, env, n).int() as i32)
+            .sum()
     }
 
     /// `Forbid` and replacement rules from the projection.

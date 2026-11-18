@@ -515,6 +515,18 @@ impl Game {
                 let n = ev(n).int().max(0) as usize;
                 Value::Objects(lib.iter().rev().take(n).copied().collect())
             }
+            Expr::LifeCanChange(p) => Value::Bool(ev(p).players().first().is_some_and(|&p| {
+                !self
+                    .legal_mods(crate::chars::Subject::Player(p))
+                    .iter()
+                    .any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
+            })),
+            // The library's first element is its bottom.
+            Expr::BottomOfLibrary(p, n) => {
+                let lib = ev(p).players().first().map(|&p| self.state.player(p).library.clone()).unwrap_or_default();
+                let n = ev(n).int().max(0) as usize;
+                Value::Objects(lib.iter().take(n).copied().collect())
+            }
             Expr::Count(s) => {
                 let v = ev(s);
                 Value::Int((v.objects().len() + v.players().len()) as i64)
@@ -1225,7 +1237,7 @@ impl Game {
             ),
             // 701.6a: a countered spell goes to its owner's graveyard.
             // 701.6a; an ability is removed from the stack (701.6b); 101.2: "can't be countered".
-            Verb::Counter(x) => (
+            Verb::Counter(x, to) => (
                 Cause::Counter,
                 live(self, x)
                     .into_iter()
@@ -1239,11 +1251,39 @@ impl Game {
                     })
                     .map(|o| match self.state.stack_data(o).and_then(|d| d.ability) {
                         Some(_) => Event::AbilityRemoved { object: o },
-                        None => mv(o, Zone::Graveyard, Place::Top, false, None),
+                        None => mv(o, to.map_or(Zone::Graveyard, zone_of), Place::Top, false, None),
                     })
                     .collect(),
                 Capture::Moved,
             ),
+            // 104.2b: each other player loses.
+            Verb::WinGame(p) => {
+                let winner = player(self, p);
+                let e = self
+                    .state
+                    .turn_order_from(self.state.active())
+                    .into_iter()
+                    .filter(|q| Some(*q) != winner && winner.is_some())
+                    .map(|q| Event::LoseGame { player: q, reason: crate::event::LossReason::OpponentWon })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 122.8: as many as there are, up to N.
+            Verb::RemoveCounters { objs, kind, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                let e = live(self, objs)
+                    .into_iter()
+                    .filter_map(|o| {
+                        let have = self.counters_on(o, kind);
+                        (have > 0 && n > 0).then(|| Event::RemoveCounters {
+                            object: o,
+                            kind: kind.clone(),
+                            amount: n.min(have),
+                        })
+                    })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
             // 701.3
             // 406.3, 708: the players who know the card now keep knowing it face down.
             // 701.27

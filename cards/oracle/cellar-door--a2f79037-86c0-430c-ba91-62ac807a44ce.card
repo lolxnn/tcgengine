@@ -1,0 +1,11 @@
+(card "Cellar Door"
+  (oracle-id "a2f79037-86c0-430c-ba91-62ac807a44ce")
+  (cost {2})
+  (types artifact)
+  ; {3}, {T}: Target player puts the bottom card of their library into their graveyard. If it's
+  ; a creature card, you create a 2/2 black Zombie creature token.
+  (activated (cost {3} (tap))
+    (target p (players))
+    (as m (move (bottom-of-library p 1) :to graveyard))
+    (if (exists (objects graveyard (and (is m) creature)))
+      (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))))

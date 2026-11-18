@@ -73,6 +73,8 @@ pub enum LossReason {
     EmptyLibrary,
     /// 704.5c
     Poison,
+    /// 104.2b: another player won the game by an effect.
+    OpponentWon,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

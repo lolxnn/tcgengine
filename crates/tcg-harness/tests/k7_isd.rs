@@ -245,3 +245,115 @@ fn token_enters_tapped_and_attacking() {
     assert_eq!(v.players[1].life, 14, "2 from Geist, 4 from the Angel");
     assert!(!v.battlefield.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Angel")), "exiled");
 }
+
+/// "If you would draw a card while your library has no cards in it, you win the game instead."
+/// CR: 104.2b, 614.1a
+#[test]
+fn win_the_game_instead_of_drawing() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Laboratory Maniac"], library: Some(vec![]), ..Spec::default() },
+        Spec::default(),
+    );
+    d.pass_until(|g| g.outcome().is_some());
+    assert_eq!(d.game.outcome(), Some(Outcome::Win(P0)));
+}
+
+/// "Exchange your life total with this creature's toughness": both values swap; a toughness
+/// effect sets toughness only.
+/// CR: 701.12a, 701.12g
+#[test]
+fn exchange_life_and_toughness() {
+    let mut d = scenario(Spec { battlefield: vec!["Tree of Redemption"], ..Spec::default() }, Spec::default());
+    let tree = d.find(P0, "Tree of Redemption", true);
+    d.activate(tree);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 13);
+    let c = d.game.chars(tree).expect("tree");
+    assert_eq!((c.power, c.toughness), (Some(0), Some(20)));
+}
+
+/// "Costs {1} less for each creature on the battlefield": a cost reduction by an expression.
+/// CR: 601.2f
+#[test]
+fn cost_reduction_by_count() {
+    let d = scenario(
+        Spec {
+            battlefield: [vec!["Runeclaw Bear"; 4], vec!["Mountain"; 5]].concat(),
+            hand: vec!["Blasphemous Act"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Runeclaw Bear"; 4], ..Spec::default() },
+    );
+    let act = d.find(P0, "Blasphemous Act", false);
+    assert!(legal(&d).contains(&Response::Cast(act)), "{{8}}{{R}} minus 8 = {{R}}");
+}
+
+/// "Exile it instead of putting it into its owner's graveyard."
+/// CR: 701.6a
+#[test]
+fn counter_into_exile() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Island"; 3], hand: vec!["Dissipate"], ..Spec::default() },
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Shock"], ..Spec::default() },
+    );
+    d.answer(Response::Pass);
+    d.cast(P1, "Shock", &[TargetChoice::Player(P0)], vec![]);
+    while d.decider() != P0 {
+        d.answer(Response::Pass);
+    }
+    let shock = d.game.view(Audience::Omniscient).stack[0].id;
+    d.cast(P0, "Dissipate", &[TargetChoice::Object(shock)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.players[1].graveyard.is_empty() && v.exile.len() == 1, "the Shock is exiled");
+    assert_eq!(v.players[0].life, 20);
+}
+
+/// "{T}, Mill a card: Add {C}": mill as a cost, of a mana ability.
+/// CR: 701.17a, 605.1a
+#[test]
+fn mill_as_a_cost() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Deranged Assistant"], hand: vec!["Memnite"], ..Spec::default() },
+        Spec::default(),
+    );
+    let library = d.game.view(Audience::Omniscient).players[0].library;
+    let assistant = d.find(P0, "Deranged Assistant", true);
+    let mana = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == assistant))
+        .expect("its mana ability");
+    d.answer(mana);
+    while pending(&d.game, |k| matches!(k, DecisionKind::Pay { .. })) {
+        let part = legal(&d).into_iter().find(|r| matches!(r, Response::PayPart(_))).expect("a part");
+        d.answer(part);
+    }
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[0].library, library - 1);
+    assert_eq!(v.players[0].graveyard.len(), 1);
+    assert_eq!(d.game.pool(P0)[5], 1, "{{C}}");
+}
+
+/// "Then if there are five or more hatchling counters on it, remove all of them and transform
+/// it": removing counters as an effect.
+/// CR: 122.8, 701.27
+#[test]
+fn remove_counters_and_transform() {
+    let mut d = scenario(
+        Spec { battlefield: [vec!["Ludevic's Test Subject"], vec!["Island"; 10]].concat(), ..Spec::default() },
+        Spec::default(),
+    );
+    let egg = d.find(P0, "Ludevic's Test Subject", true);
+    for _ in 0..5 {
+        d.activate(egg);
+        d.pay(vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+    }
+    let c = d.game.chars(egg).expect("egg");
+    assert_eq!(c.name, "Ludevic's Abomination");
+    assert_eq!(
+        d.game.view(Audience::Omniscient).battlefield.iter().find(|o| o.id == egg).map(|o| o.counters.len()),
+        Some(0)
+    );
+}

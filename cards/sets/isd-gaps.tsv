@@ -1,15 +1,8 @@
 # oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (in this set)	class
 00e36265-0cd8-4084-adf5-d1ed44f0d689	Harvest Pyre	additional cost on a permanent spell (X: Harvest Pyre) (CR 118.8, 601.2b)		5	shared
-53175678-1f5c-4889-9086-66381b3ddc3a	Ludevic's Test Subject	remove counters as an effect (computed amount); prevention with a rider (CR 122, 615.5)		2	shared
 e6cd9203-e4d3-4d9f-b59f-4e454fc5a477	Unbreathing Horde	remove counters as an effect (computed amount); prevention with a rider (CR 122, 615.5)		2	shared
 7cec9021-6f25-4fd8-b40e-adf4ffd3a7b8	Garruk Relentless	state triggers (CR 603.8)		1	one-off
-aa286dd5-aa19-446d-9003-684d81eb57ca	Laboratory Maniac	win the game (effect) (CR 104.2b)		1	one-off
-7a2484a9-04fd-41a0-8224-610c1c07ed10	Blasphemous Act	cost reduction by an expression (CR 601.2f)		1	one-off
 0b8adb9e-97a5-43d9-87d6-993f22edaf3b	Gutter Grime	a token's ability referring to its creator (CR 201.5a)		1	one-off
-1372dd15-cdb9-470c-b3e8-3423697e46e8	Tree of Redemption	exchange life total and toughness (CR 701.12)		1	one-off
 b685fff3-f1b4-42d5-9b7b-e0885bcc92d2	Ghoulcaller's Chant	targets that depend on the chosen mode (CR 601.2c, 700.2)		1	one-off
 704aaf92-590f-46d3-8b39-4ab84e1c766d	Back from the Brink	cost: pay the mana cost of the chosen card (CR 118.8, 202.1)		1	one-off
-4b2e9aa9-6f91-41de-84b6-e9a89be06a53	Dissipate	counter a spell into exile (CR 701.6a)		1	one-off
-a2f79037-86c0-430c-ba91-62ac807a44ce	Cellar Door	bottom card of a library (CR 401.2)		1	one-off
-9e1b0034-bd2c-4412-8d81-db3306c8814f	Deranged Assistant	mill as a cost (CR 701.17a, 118)		1	one-off
 e2375f13-fd45-4087-abd1-c884acc6c736	Creeping Renaissance	choose a card type on resolution (CR 608.2d)		1	one-off

@@ -141,6 +141,10 @@ pub enum Expr {
     },
     /// The top `n` cards of a player's library, top first.
     TopOfLibrary(Box<Expr>, Box<Expr>),
+    /// 119.8: whether a player's life total can change (no "can't change" rule applies).
+    LifeCanChange(Box<Expr>),
+    /// 401.2: the bottom N cards of a player's library.
+    BottomOfLibrary(Box<Expr>, Box<Expr>),
     Count(Box<Expr>),
     Power(Box<Expr>),
     Toughness(Box<Expr>),
@@ -350,7 +354,16 @@ pub enum Verb {
     ExileUntil(Expr),
     Sacrifice(Expr),
     Discard(Expr),
-    Counter(Expr),
+    /// 701.6a: counter; `to`: "exile it instead of putting it into its owner's graveyard".
+    Counter(Expr, Option<ZoneName>),
+    /// 104.2b: a player wins the game (each other player loses).
+    WinGame(Expr),
+    /// 122.8: remove N counters of a kind from objects (as an effect).
+    RemoveCounters {
+        objs: Expr,
+        kind: alloc::string::String,
+        n: Expr,
+    },
     Draw {
         who: Expr,
         n: Expr,
@@ -539,6 +552,8 @@ pub enum CostPart {
         kind: alloc::string::String,
         n: u32,
     },
+    /// 701.17a: mill N cards (as a cost).
+    Mill(u32),
     /// Tap untapped permanents (not {T}: summoning sickness doesn't matter, 302.6).
     TapUntapped {
         bind: Bind,
@@ -728,6 +743,8 @@ pub enum Mod {
     ModifyPt(Expr, Expr),
     /// Layer 7d
     SwitchPt,
+    /// Layer 7b: sets base toughness only (701.12g: an exchange with a life total).
+    SetBaseToughness(Expr),
     /// Legality (ir-v2 §8.4), read by procedures, not layered.
     CantAttack,
     CantBlock,
@@ -981,7 +998,7 @@ pub enum Rule {
     Affect { set: Expr, mods: Vec<Mod> },
     /// 601.2f: spells matching cost {N} more (positive) or less (negative); the generic part
     /// can't go below {0}.
-    CostChange { spells: Pred, generic: i32 },
+    CostChange { spells: Pred, generic: Expr },
     /// 101.2: matching events can't happen.
     Forbid(EventPattern),
     /// 614, 615 (ir-v2 §8.3). `cond` must hold when the event would happen; with `optional`, that

@@ -1,0 +1,8 @@
+(card "Laboratory Maniac"
+  (oracle-id "aa286dd5-aa19-446d-9003-684d81eb57ca")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; If you would draw a card while your library has no cards in it, you win the game instead.
+  (static (replace (draws p you) :if (= (count (cards-in you library)) 0) (instead (win-game you)))))

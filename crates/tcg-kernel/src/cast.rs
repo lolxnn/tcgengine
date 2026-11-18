@@ -360,7 +360,9 @@ impl Game {
             .filter(|(opts, _)| opts.cond.as_ref().is_none_or(|c| self.eval(ctx, &[], c).truthy()))
             .flat_map(|(_, rules)| rules.iter())
             .map(|r| match r {
-                tcg_ir::Rule::CostChange { spells, generic } if self.matches(ctx, &[], card, spells) => *generic,
+                tcg_ir::Rule::CostChange { spells, generic } if self.matches(ctx, &[], card, spells) => {
+                    self.eval(ctx, &[], generic).int() as i32
+                }
                 _ => 0,
             })
             .sum();
@@ -655,6 +657,12 @@ impl Game {
                         return Afford::Unpayable;
                     }
                     reserved.extend(source);
+                }
+                // 701.17b, 118.3: milling N as a cost needs N cards.
+                CostPart::Mill(n) => {
+                    if (self.state.player(p).library.len() as u32) < *n {
+                        return Afford::Unpayable;
+                    }
                 }
                 CostPart::PayLife(n) => {
                     // 119.4
@@ -1622,6 +1630,18 @@ impl Game {
                         f.parts.retain(|(j, _)| *j != i);
                         let object = f.ctx.this;
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Tap { object }]))
+                    }
+                    // 701.17a: the top N cards into the graveyard.
+                    CostPart::Mill(n) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let lib = self.state.player(f.player).library.clone();
+                        let events = lib
+                            .iter()
+                            .rev()
+                            .take(n as usize)
+                            .map(|&o| crate::frames::move_to(o, Zone::Graveyard, Position::Top))
+                            .collect();
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
                     }
                     CostPart::PayLife(n) => {
                         f.parts.retain(|(j, _)| *j != i);

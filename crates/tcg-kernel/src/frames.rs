@@ -1306,7 +1306,7 @@ impl Game {
     }
 }
 
-fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
+pub(crate) fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
     Event::Move { object, card: None, from: to, to, position, tapped: false, controller: None, new: None }
 }
 

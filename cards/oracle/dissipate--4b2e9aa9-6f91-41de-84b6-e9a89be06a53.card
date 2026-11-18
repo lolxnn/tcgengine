@@ -1,0 +1,7 @@
+(card "Dissipate"
+  (oracle-id "4b2e9aa9-6f91-41de-84b6-e9a89be06a53")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. If that spell is countered this way, exile it instead of putting it
+  ; into its owner's graveyard.
+  (spell (target t (spells any)) (counter t :to exile)))

@@ -104,6 +104,18 @@
       "text_hash": "57ae0598b1ef4984"
     },
     {
+      "rule": "104.2b",
+      "status": "implemented",
+      "reasoning": "(win-game P): each other player loses (LossReason::OpponentWon).",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "7f18536d07302d70"
+    },
+    {
       "rule": "104.3a",
       "status": "implemented",
       "reasoning": "Concession at any time, applied outside replacement/Forbid (stress catalog S15).",
@@ -2281,6 +2293,18 @@
       "text_hash": "ca2fc9f16897b5fc"
     },
     {
+      "rule": "701.12g",
+      "status": "implemented",
+      "reasoning": "Composed: an exchange of a life total and a toughness is set-life plus a toughness-setting effect (set-base-toughness, layer 7b), guarded so nothing happens unless the whole exchange can (701.12a: life-can-change, the object still there).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "2e3a2d31855cc618"
+    },
+    {
       "rule": "701.13",
       "status": "implemented",
       "reasoning": "Exile is a move with cause Exile (keyword actions are lowered, v0.5 §5.3.1).",
@@ -2319,9 +2343,10 @@
     {
       "rule": "701.17a",
       "status": "implemented",
-      "reasoning": "A prelude verb (mill) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
+      "reasoning": "Mill is a prelude verb; as a cost, (mill N) is a cost component payable only with N cards (118.3).",
       "code": [
-        "cards/prelude.card"
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
         "k7"
