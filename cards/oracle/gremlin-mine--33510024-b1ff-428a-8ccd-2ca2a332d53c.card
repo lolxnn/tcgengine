@@ -1,0 +1,13 @@
+(card "Gremlin Mine"
+  (oracle-id "33510024-b1ff-428a-8ccd-2ca2a332d53c")
+  (cost {1})
+  (types artifact)
+  ; {1}, {T}, Sacrifice this artifact: It deals 4 damage to target artifact creature.
+  ; {1}, {T}, Sacrifice this artifact: Remove up to four charge counters from target noncreature artifact.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (and artifact creature)))
+    (damage s 4 t))
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (and artifact (not creature))))
+    (choose-number n :by you :max 4)
+    (remove-counters t charge n)))

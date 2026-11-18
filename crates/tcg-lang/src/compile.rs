@@ -1359,7 +1359,10 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             Some(_) => return err(&l[1], "(cant-attack [:defender])"),
         },
         "attacks-despite-defender" => Mod::AttacksDespiteDefender,
-        "cant-have-counters" => Mod::CantHaveCounters,
+        // (cant-have-counters [KIND])
+        "cant-have-counters" => {
+            Mod::CantHaveCounters(l.get(1).map(|k| atom(k, "a counter kind").map(str::to_string)).transpose()?)
+        }
         "flash-for" => Mod::FlashFor(pred(
             l.get(1).ok_or_else(|| Error { message: "(flash-for PRED)".into(), span: x.span() })?,
             cx,

@@ -1,0 +1,13 @@
+(card "Melira, Sylvok Outcast"
+  (oracle-id "a6f72f15-d103-49fb-a808-054b278d00a8")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; You can't get poison counters.
+  ; Creatures you control can't have -1/-1 counters put on them.
+  ; Creatures your opponents control lose infect.
+  (static (affect you (cant-have-counters poison)))
+  (static (affect (permanents (and creature (controlled-by you))) (cant-have-counters -1/-1)))
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (lose-ability infect))))

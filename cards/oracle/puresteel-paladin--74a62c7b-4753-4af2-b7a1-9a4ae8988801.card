@@ -1,0 +1,13 @@
+(card "Puresteel Paladin"
+  (oracle-id "74a62c7b-4753-4af2-b7a1-9a4ae8988801")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Whenever an Equipment you control enters, you may draw a card.
+  ; Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.
+  (triggered (enters x (and (subtype equipment) (controlled-by you))) (may :by you (draw you 1)))
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect (permanents (and (subtype equipment) (controlled-by you)))
+      (add-ability
+        (activated (cost {0}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t))))))

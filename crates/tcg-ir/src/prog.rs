@@ -783,8 +783,9 @@ pub enum Mod {
     CantAttackDefender,
     /// "Can attack as though it didn't have defender" (702.3b).
     AttacksDespiteDefender,
-    /// 122.1: can't have counters put on it.
-    CantHaveCounters,
+    /// 122.1: can't have counters put on it (or a player can't get them); only of this kind
+    /// when given ("-1/-1 counters", "poison counters").
+    CantHaveCounters(Option<alloc::string::String>),
     /// 601.3b: the player may cast spells matching this as though they had flash.
     FlashFor(Pred),
     CantBlock,

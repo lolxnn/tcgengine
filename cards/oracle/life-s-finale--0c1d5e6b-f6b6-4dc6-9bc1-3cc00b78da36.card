@@ -1,0 +1,12 @@
+(card "Life's Finale"
+  (oracle-id "0c1d5e6b-f6b6-4dc6-9bc1-3cc00b78da36")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; Destroy all creatures, then search target opponent's library for up to three creature cards and put them into their graveyard. Then that player shuffles.
+  (spell
+    (target p (opponents))
+    (destroy (permanents creature))
+    (if (some-player q (can-search you) true)
+      (choose cs (cards-in p library creature) :by you :up-to 3 :hidden)
+      (move cs :to graveyard))
+    (shuffle p)))

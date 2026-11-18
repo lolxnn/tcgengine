@@ -78,3 +78,30 @@ fn a_card_revealed_from_the_opening_hand() {
         .count();
     assert_eq!(goblins, 1, "one Goblin at the first upkeep");
 }
+
+/// Melira: you can't get poison counters, your creatures can't have -1/-1 counters put on them.
+/// CR: 122.1
+#[test]
+fn melira_stops_poison_and_minus_counters() {
+    let mut d = tcg_harness::scenario(
+        Spec { battlefield: vec!["Melira, Sylvok Outcast", "Phyrexian Vatmother", "Runeclaw Bear"], ..Spec::default() },
+        Spec { battlefield: vec!["Swamp"], hand: vec!["Virulent Wound"], ..Spec::default() },
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    // P0's upkeep has passed: the Vatmother's poison counter wasn't given.
+    let poison = |d: &tcg_harness::Driver| {
+        d.game.view(Audience::Omniscient).players[0].counters.iter().find(|(k, _)| k == "poison").map_or(0, |c| c.1)
+    };
+    assert_eq!(poison(&d), 0, "no poison counter at the upkeep");
+    d.pass_until(|g| {
+        g.active_player() == P1
+            && g.step() == Some(Step::PrecombatMain)
+            && g.stack_len() == 0
+            && g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority))
+    });
+    d.cast(P1, "Virulent Wound", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    let o = v.battlefield.iter().find(|o| o.id == bear).expect("the Bear");
+    assert!(o.counters.is_empty(), "{:?}", o.counters);
+}

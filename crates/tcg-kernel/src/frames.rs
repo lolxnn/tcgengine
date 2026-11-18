@@ -1318,11 +1318,13 @@ impl Game {
 
     /// Steps 2–5 of v0.5 §5.3.2 for the final events of a batch (with their lineage).
     pub(crate) fn apply_events(&mut self, mut events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
-        // 122.1: counters aren't put on a permanent that can't have them.
+        // 122.1: counters aren't put on a permanent (or given to a player) that can't have them.
+        let blocked = |mods: Vec<(Mod, crate::interp::Ctx)>, kind: &str| {
+            mods.iter().any(|(m, _)| matches!(m, Mod::CantHaveCounters(k) if k.as_deref().is_none_or(|k| k == kind)))
+        };
         events.retain(|(_, e, _)| match e {
-            Event::PutCounters { object, .. } => {
-                !self.legal_mods(Subject::Object(*object)).iter().any(|(m, _)| *m == Mod::CantHaveCounters)
-            }
+            Event::PutCounters { object, kind, .. } => !blocked(self.legal_mods(Subject::Object(*object)), kind),
+            Event::PutPlayerCounters { player, kind, .. } => !blocked(self.legal_mods(Subject::Player(*player)), kind),
             _ => true,
         });
         if events.is_empty() {

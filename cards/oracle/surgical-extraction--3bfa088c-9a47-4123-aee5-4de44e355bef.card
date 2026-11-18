@@ -1,0 +1,13 @@
+(card "Surgical Extraction"
+  (oracle-id "3bfa088c-9a47-4123-aee5-4de44e355bef")
+  (cost {B/P})
+  (types instant)
+  ; ({B/P} can be paid with either {B} or 2 life.)
+  ; Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.
+  (spell
+    (target t (cards-in (players) graveyard (not (and land (supertype basic)))))
+    (let o (owner-of t))
+    (choose cs (objects any (and (owned-by o) (same-name-as t) (or (in-zone graveyard) (in-zone hand) (in-zone library))))
+      :by you :up-to 250 :hidden)
+    (exile cs)
+    (shuffle o)))

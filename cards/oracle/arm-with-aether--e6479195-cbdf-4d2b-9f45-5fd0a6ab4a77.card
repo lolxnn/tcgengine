@@ -1,0 +1,12 @@
+(card "Arm with Aether"
+  (oracle-id "e6479195-cbdf-4d2b-9f45-5fd0a6ab4a77")
+  (cost {2}{U})
+  (types sorcery)
+  ; Until end of turn, creatures you control gain "Whenever this creature deals damage to an opponent, you may return target creature that player controls to its owner's hand."
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability
+          (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+            (target t (permanents (and creature (controlled-by p))))
+            (may :by you (move t :to hand))))))))
