@@ -1208,7 +1208,19 @@ impl Game {
     /// 305.2, 116.2a: the active player, a main phase, an empty stack, a land drop left.
     fn playable_lands(&self, p: PlayerId) -> Vec<ObjectId> {
         let st = &self.state;
-        let main = st.step().is_some_and(Step::is_main);
+        st.player(p)
+            .hand
+            .iter()
+            .copied()
+            .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
+            .filter(|_| self.land_check(p).is_ok())
+            .collect()
+    }
+
+    /// Why `p` can't play a land now (305.1, 305.2), or `Ok`.
+    pub(crate) fn land_check(&self, p: PlayerId) -> Result<(), crate::cast::Unplayable> {
+        use crate::cast::Unplayable;
+        let st = &self.state;
         // 305.2: one land per turn, plus additional land plays from effects.
         let extra: u32 = self
             .legal_mods(Subject::Player(p))
@@ -1218,15 +1230,17 @@ impl Game {
                 _ => 0,
             })
             .sum();
-        if p != st.active() || !main || !st.stack().is_empty() || st.player(p).lands_played > extra {
-            return Vec::new();
+        if p != st.active() {
+            Err(Unplayable::NotYourTurn)
+        } else if !st.step().is_some_and(Step::is_main) {
+            Err(Unplayable::NotMainPhase)
+        } else if !st.stack().is_empty() {
+            Err(Unplayable::LandStackNotEmpty)
+        } else if st.player(p).lands_played > extra {
+            Err(Unplayable::LandPlayed)
+        } else {
+            Ok(())
         }
-        st.player(p)
-            .hand
-            .iter()
-            .copied()
-            .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
-            .collect()
     }
 
     // ---------------------------------------------------------------------------------------

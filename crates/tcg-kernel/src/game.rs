@@ -300,6 +300,18 @@ impl Game {
         self.state.log()
     }
 
+    /// Why `p` couldn't play the card `o` (in their hand) if they had priority now: the first
+    /// rule that stops it (`None`: they could). For hosts explaining greyed-out cards; `legal()`
+    /// stays the authority, and is built from the same checks.
+    pub fn unplayable(&self, p: PlayerId, o: ObjectId) -> Option<crate::cast::Unplayable> {
+        let x = self.state.object(o)?;
+        if self.db.def(x.card).has_type(tcg_ir::CardType::Land) {
+            self.land_check(p).err()
+        } else {
+            self.cast_check(p, o).err()
+        }
+    }
+
     pub(crate) fn viewer(&self, a: Audience) -> Option<PlayerSet> {
         match a {
             Audience::Omniscient => None,

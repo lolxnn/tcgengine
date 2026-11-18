@@ -19,6 +19,49 @@ use crate::replace::propose;
 use crate::state::Zone;
 use crate::value::Value;
 
+/// Why a card can't be played now (a host explains greyed-out cards with it). Each names the
+/// rule that stops it.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Unplayable {
+    /// The card language can't express it yet.
+    Unsupported,
+    /// 305.1: a land is played, not cast.
+    Land,
+    /// 307.1, 117.1a: sorcery timing: the player's own main phase…
+    SorceryTiming,
+    /// 307.1: …with an empty stack.
+    StackNotEmpty,
+    /// 101.2: a "can't cast" rule applies (split second, …).
+    CantCast,
+    /// 601.2c, 115.1: a target it needs has no legal candidate.
+    NoTargets,
+    /// 601.2g–h, 118.3: its cost can't be paid.
+    CantPay,
+    /// 305.2: the land plays for this turn are used.
+    LandPlayed,
+    /// 305.1: only on the player's own turn…
+    NotYourTurn,
+    /// 305.1: …in a main phase…
+    NotMainPhase,
+    /// 305.1: …with an empty stack.
+    LandStackNotEmpty,
+}
+
+impl Unplayable {
+    /// The rule that stops it.
+    pub fn rule(self) -> &'static str {
+        match self {
+            Unplayable::Unsupported => "",
+            Unplayable::Land | Unplayable::NotYourTurn | Unplayable::NotMainPhase | Unplayable::LandStackNotEmpty => "305.1",
+            Unplayable::SorceryTiming | Unplayable::StackNotEmpty => "307.1",
+            Unplayable::CantCast => "101.2",
+            Unplayable::NoTargets => "601.2c",
+            Unplayable::CantPay => "601.2h",
+            Unplayable::LandPlayed => "305.2",
+        }
+    }
+}
+
 /// Three-valued affordability (v0.5 §5.8.3).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum Afford {
@@ -173,9 +216,6 @@ impl Game {
     /// 601.3, 117.1a, 307.1: cards `p` may begin to cast now.
     pub(crate) fn castable(&self, p: PlayerId) -> Vec<ObjectId> {
         let st = &self.state;
-        let sorcery_ok =
-            p == st.active() && st.step().is_some_and(crate::state::Step::is_main) && st.stack().is_empty();
-        let player_rules = self.legal_mods(Subject::Player(p));
         // 601.3: and cards a permission lets them cast from another zone (flashback, "you may
         // cast this card from your graveyard"); cards a rule lets them cast from the top of
         // their library (Garruk's Horde).
@@ -199,38 +239,49 @@ impl Game {
             .into_iter()
             .collect();
         let from_graveyard = from_graveyard.chain(top);
-        st.player(p)
-            .hand
+        st.player(p).hand.iter().copied().chain(from_graveyard).filter(|&o| self.cast_check(p, o).is_ok()).collect()
+    }
+
+    /// Why `p` can't begin to cast `o` now (the first rule that stops it), or `Ok` if they can:
+    /// the checks `castable` makes, in its order. The zone permission (601.3) is the caller's.
+    pub(crate) fn cast_check(&self, p: PlayerId, o: ObjectId) -> Result<(), Unplayable> {
+        let st = &self.state;
+        let Some(c) = self.chars(o) else { return Err(Unplayable::Unsupported) };
+        if c.is(CardType::Land) {
+            return Err(Unplayable::Land);
+        }
+        if self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err()) {
+            return Err(Unplayable::Unsupported);
+        }
+        // 702.8a: flash lets a spell be cast any time an instant could be.
+        if !(c.is(CardType::Instant) || c.has("flash")) {
+            if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
+                return Err(Unplayable::SorceryTiming);
+            }
+            if !st.stack().is_empty() {
+                return Err(Unplayable::StackNotEmpty);
+            }
+        }
+        // 101.2: "can't cast" rules on the player (split second).
+        if self
+            .legal_mods(Subject::Player(p))
             .iter()
-            .copied()
-            .chain(from_graveyard)
-            .filter(|&o| {
-                let Some(c) = self.chars(o) else { return false };
-                if c.is(CardType::Land) || self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err())
-                {
-                    return false;
-                }
-                // 702.8a: flash lets a spell be cast any time an instant could be.
-                if !(c.is(CardType::Instant) || c.has("flash") || sorcery_ok) {
-                    return false;
-                }
-                // 101.2: "can't cast" rules on the player (split second).
-                if player_rules
-                    .iter()
-                    .any(|(m, ctx)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, &[], o, pred)))
-                {
-                    return false;
-                }
-                let ctx = Ctx { this: o, you: p, it: None };
-                let (header_ok, extra) = match self.spell_program(o) {
-                    Some((_, prog)) => {
-                        (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone())
-                    }
-                    None => (true, self.card_additional_cost(self.state.object(o).expect("card").card)),
-                };
-                header_ok && !self.payable_modes(p, o, extra.as_ref()).is_empty()
-            })
-            .collect()
+            .any(|(m, ctx)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, &[], o, pred)))
+        {
+            return Err(Unplayable::CantCast);
+        }
+        let ctx = Ctx { this: o, you: p, it: None };
+        let (header_ok, extra) = match self.spell_program(o) {
+            Some((_, prog)) => (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone()),
+            None => (true, self.card_additional_cost(self.state.object(o).expect("card").card)),
+        };
+        if !header_ok {
+            return Err(Unplayable::NoTargets);
+        }
+        if self.payable_modes(p, o, extra.as_ref()).is_empty() {
+            return Err(Unplayable::CantPay);
+        }
+        Ok(())
     }
 
     /// 601.2c, 115.1: whether each target slot that needs a target has a candidate. A slot

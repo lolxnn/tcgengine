@@ -42,8 +42,8 @@
 <style>
   .playbar {
     position: fixed;
-    left: 230px;
-    right: 220px;
+    left: var(--left-w);
+    right: var(--right-w);
     bottom: 0;
     z-index: 29;
     display: flex;

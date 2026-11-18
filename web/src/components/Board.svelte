@@ -10,7 +10,7 @@
   const last = $derived(new Set(game.state?.recent?.at(-1)?.ids ?? []));
 </script>
 
-<section id="board" data-board class:history={!!game.history}>
+<section id="board" data-board class:history={!!game.history} class:paying={!!game.state?.owed}>
   {#if game.state}
     <HandStrip seat={game.top} top {last} />
     <BoardHalf seat={game.top} top {last} />
@@ -33,10 +33,24 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    overflow: auto;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
   #board > :global(*) {
     flex-shrink: 0;
+    /* The rows fit the board (the hand overlaps, permanents shrink) instead of widening it. */
+    min-width: 0;
+    max-width: 100%;
+  }
+  #board.paying :global(.card.mana-only) {
+    box-shadow: 0 0 0 3px #7ee08a, 0 0 18px rgba(126, 224, 138, 0.7);
+    animation: srcglow 1s ease-in-out infinite alternate;
+  }
+  @keyframes srcglow {
+    to {
+      box-shadow: 0 0 0 3px #7ee08a, 0 0 6px rgba(126, 224, 138, 0.3);
+    }
   }
   #board.history {
     padding-bottom: 64px;

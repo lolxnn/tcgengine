@@ -18,7 +18,16 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   --card-w: 92px;
   --card-h: 128px;
+  --left-w: 230px;
+  --right-w: 220px;
   color-scheme: dark;
+}
+/* Narrow screens: a slimmer left panel; the right panel (turn, phases, log) becomes a drawer. */
+@media (max-width: 1180px) {
+  :root {
+    --left-w: 200px;
+    --right-w: 0px;
+  }
 }
 * {
   box-sizing: border-box;
@@ -217,6 +226,31 @@ textarea {
   transform: translateX(-50%);
   top: -9px;
   z-index: 6;
+}
+.badge.count {
+  right: -6px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 13px;
+  background: var(--pick);
+  color: #111;
+  border-radius: 10px;
+  padding: 1px 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+.card.tapped .badge.count {
+  rotate: -90deg;
+}
+.card.dim {
+  filter: grayscale(0.55) brightness(0.62);
+}
+.card.dim:hover {
+  filter: grayscale(0.2) brightness(0.85);
+}
+.card.lit {
+  box-shadow: 0 0 0 3px #fff, 0 0 22px rgba(255, 255, 255, 0.7);
+  z-index: 4;
 }
 @keyframes pulse {
   0% {

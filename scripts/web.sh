@@ -8,6 +8,8 @@ cargo build -q --release -p tcg-play --target wasm32-unknown-unknown
 mkdir -p web/public
 cp target/wasm32-unknown-unknown/release/tcg_play.wasm web/public/
 cargo run -q --release -p tcg-cli -- bundle
+# The rules text, for the rule references in the log (fetched when one is opened).
+cp docs/cr/cr.txt web/public/
 [ -d web/node_modules ] || npm --prefix web install
 case "${1:-dev}" in
   build) npm --prefix web run build ;;

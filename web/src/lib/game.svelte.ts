@@ -3,6 +3,7 @@
 import { call, isError, loadEngine } from './engine';
 import { settings } from './settings.svelte';
 import { chooseFor } from './ai';
+import { replayFromLink } from './share';
 import type { Debug, Inspect, Option, PathNode, PoolCard, Recent, Seat, State, TreeNode } from './types';
 
 const REWIND = /^(undo|redo|jump|before)\b/;
@@ -40,6 +41,11 @@ class Game {
   /** Bumped when something outside `state` changed and dependents should redraw. */
   tick = $state(0);
   aiThinking = $state(false);
+  /** What the computer said it's doing last (shown on its panel). */
+  aiIntent = $state('');
+  #poolByName = new Map<string, PoolCard>();
+  /** Passing to the end of the turn (hold Space): for this seat, during this turn. */
+  passTurn = $state<{ seat: Seat; turn: number } | null>(null);
 
   #errTimer: ReturnType<typeof setTimeout> | undefined;
   #playTimer: ReturnType<typeof setInterval> | undefined;
@@ -80,6 +86,7 @@ class Game {
       const r = call('init\n' + bundle);
       if (isError(r)) throw new Error(r.error);
       this.pool = call<{ cards: PoolCard[] }>('pool').cards;
+      this.#poolByName = new Map(this.pool.map((c) => [c.name, c]));
       this.loading = false;
       // A reload keeps the game (the replay survives in sessionStorage).
       let saved: string | null = null;
@@ -88,7 +95,11 @@ class Game {
       } catch {
         // No storage.
       }
-      if (saved) {
+      // A shared link opens its game in history mode, at the start; else the last game.
+      addEventListener('hashchange', () => void this.#openLink());
+      if (await this.#openLink()) {
+        // Opened.
+      } else if (saved) {
         const g = call<State>('load-replay ' + saved);
         if (!isError(g)) this.#set(this.#viewed(g), true);
       }
@@ -103,6 +114,17 @@ class Game {
       this.loading = false;
       this.showError(`Failed to start: ${e instanceof Error ? e.message : e}`);
     }
+  }
+
+  /** Open the replay in the page's link (if any) in history mode, at its start. */
+  async #openLink(): Promise<boolean> {
+    const linked = await replayFromLink();
+    if (!linked) return false;
+    this.exitHistory();
+    if (!this.loadReplay(linked)) return false;
+    this.enterHistory();
+    this.seek(0);
+    return true;
   }
 
   #viewed(r: State): State {
@@ -121,6 +143,48 @@ class Game {
       this.life = [...this.life, { answer: s.answers, turn: s.turn, lives }].slice(-600);
     this.tick++;
     this.#scheduleComputer();
+    this.#continuePassTurn();
+  }
+
+  /** Pass priority until the turn ends or something goes on the stack (Arena's F6). */
+  startPassTurn(): void {
+    const s = this.state;
+    if (!s?.pending || this.history || this.computerDecides) return;
+    if (s.stack.length) {
+      // Something to respond to: hold-to-pass passes just this once.
+      const pass = s.pending.options.find((o) => o.cat === 'pass');
+      if (pass) this.respond(pass.i);
+      return;
+    }
+    this.passTurn = { seat: s.pending.decider, turn: s.turn };
+    this.#continuePassTurn();
+  }
+
+  #continuePassTurn(): void {
+    const pt = this.passTurn;
+    const s = this.state;
+    if (!pt || !s) return;
+    const p = s.pending;
+    // It ends with the turn, at game over, when anything is on the stack (to respond to it),
+    // and at a decision other than priority (blocks, choices); declaring no attackers is a pass.
+    if (!p || s.turn !== pt.turn || s.stack.length || this.history) {
+      this.passTurn = null;
+      return;
+    }
+    if (p.decider !== pt.seat) return;
+    const attackersNone = p.type === 'attackers' && !s.battlefield.some((o) => o.attacking);
+    if (p.type !== 'priority' && !attackersNone) {
+      this.passTurn = null;
+      return;
+    }
+    const pass = p.options.find((o) => o.cat === 'pass' || o.cat === 'done');
+    if (!pass) {
+      this.passTurn = null;
+      return;
+    }
+    setTimeout(() => {
+      if (this.passTurn === pt && this.state === s) this.respond(pass.i);
+    }, 60);
   }
 
   newGame(seed: number, deck0: string, deck1: string): boolean {
@@ -131,6 +195,7 @@ class Game {
     }
     this.showError('');
     this.recent = [];
+    this.aiIntent = '';
     this.#set(this.#viewed(r), true);
     return true;
   }
@@ -216,8 +281,9 @@ class Game {
       const s = this.state;
       if (!s?.pending || !this.computerDecides) return;
       if (settings.opponent === 'random') return this.run('agent 1');
-      const i = chooseFor(s, 1);
-      this.run('respond ' + i);
+      const c = chooseFor(s, 1, this.#poolByName);
+      if (c.why) this.aiIntent = c.why;
+      this.run('respond ' + c.i);
     }, settings.aiDelay);
   }
 

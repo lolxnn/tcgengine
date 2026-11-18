@@ -287,3 +287,32 @@ fn transformed_permanents_show_their_back_face() {
     }
     panic!("no Gatstaf Shepherd transformed");
 }
+
+/// The log reads as sentences (no raw event names), with kinds and rules; cards that can't be
+/// played say why; a cost being paid says what's still owed.
+#[test]
+fn log_and_reasons_read_well() {
+    let mut s = Session::new(pool());
+    let (d0, d1) = (deck(&mut s, 11), deck(&mut s, 12));
+    s.command(&format!("new 11\n{d0}\n---\n{d1}"));
+    let mut saw_why = false;
+    let mut saw_owed = false;
+    let mut st = String::new();
+    for _ in 0..300 {
+        st = s.command("agent 3");
+        saw_why |= st.contains("\"why\":{\"");
+        saw_owed |= !st.contains("\"owed\":\"\"");
+        if !st.contains("\"pending\":{") {
+            break;
+        }
+    }
+    let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];
+    assert!(log.contains("\"k\":\"head\"") && log.contains("\"k\":\"turn\"") && log.contains("\"r\":\"601.2i\""), "{log}");
+    for line in log.split("{\"k\":").skip(1) {
+        let t = line.split("\"t\":\"").nth(1).unwrap().split('"').next().unwrap();
+        let camel = t.split(' ').any(|w| w.len() > 3 && w.chars().skip(1).any(|c| c.is_uppercase()) && w.chars().all(char::is_alphabetic));
+        assert!(!camel || line.starts_with("\"step\""), "raw event name in {t:?}");
+    }
+    assert!(saw_why, "no card ever said why it can't be played");
+    assert!(saw_owed, "no cost was ever shown as owed");
+}

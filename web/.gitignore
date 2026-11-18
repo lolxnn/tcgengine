@@ -2,3 +2,4 @@ node_modules
 dist
 public/tcg_play.wasm
 public/pool.bundle
+public/cr.txt

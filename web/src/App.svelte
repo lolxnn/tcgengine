@@ -52,6 +52,18 @@
     shownOver = over;
   });
 
+  let spaceTimer: ReturnType<typeof setTimeout> | undefined;
+  function onKeyUp(e: KeyboardEvent) {
+    if (e.key !== ' ') return;
+    if (spaceTimer) {
+      clearTimeout(spaceTimer);
+      spaceTimer = undefined;
+      const p = game.state?.pending;
+      const o = p?.options.find((x) => x.cat === 'pass' || x.cat === 'done');
+      if (o && !game.computerDecides && !game.history) game.respond(o.i);
+    }
+  }
+
   function typing(e: KeyboardEvent) {
     const t = e.target as HTMLElement;
     return t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable;
@@ -79,12 +91,16 @@
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     switch (e.key) {
-      case ' ': {
-        const p = game.state?.pending;
-        const o = p?.options.find((x) => x.cat === 'pass' || x.cat === 'done');
-        if (o && !game.computerDecides) game.respond(o.i);
+      case ' ':
+        // A tap passes (or confirms) once; holding passes to the end of the turn (on key up,
+        // so the hold can be told apart).
+        if (!e.repeat && !spaceTimer) {
+          spaceTimer = setTimeout(() => {
+            spaceTimer = undefined;
+            game.startPassTurn();
+          }, 450);
+        }
         break;
-      }
       case 'Escape':
         if (ui.menu) ui.closeMenu();
         else ui.engineOpen = false;
@@ -114,7 +130,7 @@
   }
 </script>
 
-<svelte:window onkeydown={onKey} onclick={() => ui.closeMenu()} />
+<svelte:window onkeydown={onKey} onkeyup={onKeyUp} onclick={() => ui.closeMenu()} />
 
 <div id="app-grid">
   <aside id="left">
@@ -130,7 +146,7 @@
     <Settings />
   </aside>
   <Board />
-  <aside id="right">
+  <aside id="right" class:open={ui.rightOpen}>
     {#if game.state}
       <TurnPanel />
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -141,6 +157,12 @@
     {/if}
   </aside>
 </div>
+
+{#if game.state}
+  <button class="drawer" class:open={ui.rightOpen} onclick={(e) => { e.stopPropagation(); ui.rightOpen = !ui.rightOpen; }} title="Turn, phases and log">
+    {ui.rightOpen ? '✕' : `T${game.state.turn} ☰`}
+  </button>
+{/if}
 
 <Arrows />
 <Overlays />
@@ -154,7 +176,7 @@
 <style>
   #app-grid {
     display: grid;
-    grid-template-columns: 230px 1fr 220px;
+    grid-template-columns: var(--left-w) 1fr var(--right-w);
     height: 100vh;
   }
   aside {
@@ -162,7 +184,9 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    overflow: auto;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
   #left {
     border-right: 1px solid var(--line);
@@ -172,6 +196,38 @@
   }
   .grow {
     flex: 1;
+  }
+  .drawer {
+    display: none;
+  }
+  @media (max-width: 1180px) {
+    #right {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 260px;
+      z-index: 35;
+      translate: 100% 0;
+      transition: translate 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+    #right.open {
+      translate: 0 0;
+    }
+    .drawer.open {
+      right: 270px;
+    }
+    .drawer {
+      display: block;
+      position: fixed;
+      right: 10px;
+      top: 10px;
+      transition: right 0.2s ease;
+      z-index: 36;
+      font-weight: 700;
+      border-color: var(--pick);
+    }
   }
   .spark {
     margin: 10px 12px 0;

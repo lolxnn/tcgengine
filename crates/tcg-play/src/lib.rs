@@ -23,6 +23,8 @@ pub struct Pool {
     /// By card name: Oracle text and image URL.
     text: BTreeMap<String, String>,
     image: BTreeMap<String, String>,
+    /// A double-faced card's other face, both ways (for "transforms into").
+    faces: BTreeMap<String, String>,
 }
 
 impl Pool {
@@ -88,6 +90,7 @@ impl Pool {
         defs.sort_by(|a, b| a.name.cmp(&b.name));
         defs.dedup_by(|a, b| a.name == b.name);
         let mut image = BTreeMap::new();
+        let mut faces = BTreeMap::new();
         for l in images.lines().filter(|l| !l.starts_with('#')) {
             let f: Vec<&str> = l.split('\t').collect();
             if f.len() >= 3 {
@@ -97,11 +100,13 @@ impl Pool {
                 if let Some((front, back)) = f[1].split_once(" // ") {
                     image.insert(front.to_string(), f[2].to_string());
                     image.insert(back.to_string(), f[2].replacen("/front/", "/back/", 1));
+                    faces.insert(front.to_string(), back.to_string());
+                    faces.insert(back.to_string(), front.to_string());
                 }
             }
         }
         let db = CardDb::with_keywords(defs, keywords).map_err(|e| format!("{e:?}"))?;
-        Ok(Pool { db: Arc::new(db), text, image })
+        Ok(Pool { db: Arc::new(db), text, image, faces })
     }
 
     /// Playable cards (the capability gate), by name.
@@ -182,6 +187,39 @@ pub struct Session {
     /// Events before this index are not "recent" (the page marks before each answer).
     mark: usize,
     agent: Pcg64,
+}
+
+/// A greyed-out card's reason, for the player.
+fn unplayable_text(u: Unplayable) -> &'static str {
+    match u {
+        Unplayable::Unsupported => "The engine can't play this card yet",
+        Unplayable::Land => "Lands are played, not cast",
+        Unplayable::SorceryTiming => "Only in your own main phase (sorcery speed)",
+        Unplayable::StackNotEmpty => "Only while the stack is empty (sorcery speed)",
+        Unplayable::CantCast => "An effect stops you from casting it",
+        Unplayable::NoTargets => "No legal target for it",
+        Unplayable::CantPay => "You can't pay its cost",
+        Unplayable::LandPlayed => "You already played a land this turn",
+        Unplayable::NotYourTurn => "Lands are played only on your turn",
+        Unplayable::NotMainPhase => "Lands are played only in your main phase",
+        Unplayable::LandStackNotEmpty => "Lands are played only while the stack is empty",
+    }
+}
+
+fn plural(n: u32) -> &'static str {
+    if n == 1 { "" } else { "s" }
+}
+
+/// "Forest, Forest, Mountain" → "2 Forest, Mountain".
+fn fold_names(names: &[String]) -> String {
+    let mut out: Vec<(String, u32)> = Vec::new();
+    for n in names {
+        match out.iter_mut().find(|x| &x.0 == n) {
+            Some(x) => x.1 += 1,
+            None => out.push((n.clone(), 1)),
+        }
+    }
+    out.iter().map(|(n, k)| if *k == 1 { n.clone() } else { format!("{k} {n}") }).collect::<Vec<_>>().join(", ")
 }
 
 fn esc(s: &str) -> String {
@@ -1025,6 +1063,366 @@ impl Session {
         }
     }
 
+    /// The game log for an audience: one line per event worth reading, newest last. Each line
+    /// has a kind (`turn`, `step`, `head`: an action; `detail`: what it did; `quiet`:
+    /// bookkeeping the page folds away), its text, the rule it follows (or ""), and the objects
+    /// it concerns. Mana tapped while casting is folded into the cast ("paid with …"), targets
+    /// and X too.
+    fn log_lines(&self, g: &Game, audience: Audience) -> Vec<String> {
+        let entries = g.log();
+        let events = g.events(audience);
+        let start = events.len().saturating_sub(500);
+        let n = |o: &ObjectId| self.name(*o);
+        let who = |o: &ObjectId| {
+            g.chars(*o)
+                .map(|c| c.controller)
+                .or_else(|| self.controllers.get(o).copied())
+                .map_or(String::new(), |p| format!("Player {} ", p.0 + 1))
+        };
+        let player = |p: &PlayerId| format!("Player {}", p.0 + 1);
+        let target = |t: &TargetChoice| match t {
+            TargetChoice::Object(o) => (n(o), oid(*o)),
+            TargetChoice::Player(p) => (player(p), format!("p{}", p.0)),
+        };
+        let mut out: Vec<(&'static str, String, &'static str, Vec<String>)> = Vec::new();
+        // Mana sources tapped since the last action, targets and X chosen for objects not yet cast.
+        let mut tapped: Vec<String> = Vec::new();
+        let mut chosen: BTreeMap<ObjectId, Vec<(String, String)>> = BTreeMap::new();
+        let mut x_of: BTreeMap<ObjectId, u32> = BTreeMap::new();
+        // Objects whose line is out already (a trigger's targets come after it).
+        let mut announced: Vec<ObjectId> = Vec::new();
+        // The attack line being built: its index, the attackers, whom they attack.
+        let mut attack: Option<(usize, Vec<String>, String)> = None;
+        for (entry, e) in entries[start..].iter().zip(&events[start..]) {
+            let cause = entry.env.cause;
+            let line: Option<(&'static str, String, &'static str, Vec<String>)> = match e {
+                Event::TurnBegan { player: p, number } => {
+                    tapped.clear();
+                    Some(("turn", format!("Turn {number}: {}", player(p)), "", vec![]))
+                }
+                Event::StepBegan { step } => Some(("step", format!("{step:?}"), "", vec![])),
+                Event::CombatDamageStep { first: true, .. } => Some(("step", "First-strike damage".into(), "510.4", vec![])),
+                Event::StartingPlayer { player: p } => Some(("head", format!("{} plays first", player(p)), "103.1", vec![])),
+                Event::Mulligan { player: p, count } => {
+                    Some(("head", format!("{} takes a mulligan ({count})", player(p)), "103.5", vec![]))
+                }
+                Event::Draw { player: p, .. } => Some(("detail", format!("{} draws a card", player(p)), "121.1", vec![])),
+                Event::Shuffle { player: p } => Some(("quiet", format!("{} shuffles", player(p)), "701.24", vec![])),
+                Event::Move { object, card, from, to, controller, new, .. } => {
+                    let name = card.and_then(|c| self.pool.db.get(c)).map_or_else(|| n(object), |d| d.name.clone());
+                    let now = new.unwrap_or(*object);
+                    let id = vec![oid(now)];
+                    let creature = g.chars(now).is_some_and(|c| c.is(CardType::Creature));
+                    use Zone::*;
+                    match (from, to) {
+                        (Hand, Battlefield) if cause == Cause::PlayLand => {
+                            tapped.clear();
+                            let p = controller.map_or_else(|| who(&now), |p| format!("{} ", player(&p)));
+                            Some(("head", format!("{p}plays {name}"), "305.1", id))
+                        }
+                        (_, Stack) => Some(("quiet", format!("{name} goes on the stack"), "601.2a", id)),
+                        (Stack, Battlefield) => Some(("head", format!("{name} resolves"), "608.3", id)),
+                        (Stack, _) if cause == Cause::Fizzle => {
+                            Some(("head", format!("{name} doesn't resolve: no legal targets left"), "608.2b", id))
+                        }
+                        (Stack, _) if cause == Cause::Counter => Some(("detail", format!("{name} is countered"), "701.6", id)),
+                        (Stack, Exile) => Some(("head", format!("{name} resolves and is exiled"), "702.34a", id)),
+                        (Stack, _) => Some(("head", format!("{name} resolves"), "608.2n", id)),
+                        (Battlefield, Graveyard) => Some(match cause {
+                            Cause::Destroy | Cause::DestroyNoRegen => ("detail", format!("{name} is destroyed"), "701.8", id),
+                            Cause::Sacrifice => ("detail", format!("{name} is sacrificed"), "701.21", id),
+                            Cause::Cost => ("detail", format!("{name} is sacrificed as a cost"), "701.21", id),
+                            Cause::Sba if creature => ("detail", format!("{name} dies"), "704.5", id),
+                            Cause::Sba => ("detail", format!("{name} is put into the graveyard"), "704.5", id),
+                            _ if creature => ("detail", format!("{name} dies"), "", id),
+                            _ => ("detail", format!("{name} is put into the graveyard"), "", id),
+                        }),
+                        (Hand, Graveyard) => Some(match cause {
+                            Cause::Cleanup => ("detail", format!("{}discards {name} (hand size)", who(&now)), "514.1", id),
+                            Cause::Cost => ("detail", format!("{}discards {name} as a cost", who(&now)), "701.9", id),
+                            _ => ("detail", format!("{}discards {name}", who(&now)), "701.9", id),
+                        }),
+                        (Library, Graveyard) => Some(("detail", format!("{name} is milled"), "701.17", id)),
+                        (_, Exile) => Some(("detail", format!("{name} is exiled"), "701.13", id)),
+                        (Battlefield, Hand) => Some(("detail", format!("{name} returns to its owner's hand"), "", id)),
+                        (Graveyard, Hand) => Some(("detail", format!("{name} returns to {}hand", who(&now)), "", id)),
+                        (Library, Hand) => Some((
+                            if card.is_some() { "detail" } else { "quiet" },
+                            format!("{name} is put into {}hand", who(&now)),
+                            "",
+                            id,
+                        )),
+                        (Graveyard | Exile, Battlefield) => {
+                            Some(("detail", format!("{name} returns to the battlefield"), "", id))
+                        }
+                        (_, Battlefield) => Some(("detail", format!("{name} enters the battlefield"), "", id)),
+                        (_, Library) => Some(("detail", format!("{name} is put into a library"), "", id)),
+                        (_, Command) => Some(("detail", format!("{name} goes to the command zone"), "", id)),
+                        (_, Graveyard) => Some(("detail", format!("{name} is put into the graveyard"), "", id)),
+                        (_, Hand) => Some(("detail", format!("{name} is put into a hand"), "", id)),
+                    }
+                }
+                Event::Tap { object } if cause == Cause::TapForMana => {
+                    tapped.push(n(object));
+                    Some(("quiet", format!("{} taps for mana", n(object)), "106.4", vec![oid(*object)]))
+                }
+                Event::Tap { object } if cause == Cause::Effect => {
+                    Some(("detail", format!("{} becomes tapped", n(object)), "701.26", vec![oid(*object)]))
+                }
+                Event::Tap { object } => Some(("quiet", format!("{} taps", n(object)), "701.26", vec![oid(*object)])),
+                Event::Untap { object } if cause == Cause::Effect => {
+                    Some(("detail", format!("{} untaps", n(object)), "701.26", vec![oid(*object)]))
+                }
+                Event::Untap { object } => Some(("quiet", format!("{} untaps", n(object)), "502.3", vec![oid(*object)])),
+                Event::AddMana { player: p, color, amount } | Event::AddRestrictedMana { player: p, color, amount, .. } => {
+                    let mana = format!("{{{}}}", COLORS[*color as usize]).repeat(*amount as usize);
+                    let kind = if matches!(cause, Cause::TapForMana | Cause::TriggeredMana) { "quiet" } else { "detail" };
+                    Some((kind, format!("{} adds {mana}", player(p)), "106.4", vec![]))
+                }
+                Event::Damage { source, to, amount, combat, .. } => {
+                    let (t, id) = match to {
+                        DamageTarget::Player(p) => (player(p), format!("p{}", p.0)),
+                        DamageTarget::Object(o) => (n(o), oid(*o)),
+                    };
+                    let what = if *combat { "combat damage" } else { "damage" };
+                    Some((
+                        "detail",
+                        format!("{} deals {amount} {what} to {t}", n(source)),
+                        if *combat { "510.2" } else { "120.3" },
+                        vec![oid(*source), id],
+                    ))
+                }
+                Event::LifeLoss { player: p, amount } => {
+                    Some(("detail", format!("{} loses {amount} life", player(p)), "119.3", vec![format!("p{}", p.0)]))
+                }
+                Event::LifeGain { player: p, amount } => {
+                    Some(("detail", format!("{} gains {amount} life", player(p)), "119.3", vec![format!("p{}", p.0)]))
+                }
+                Event::AttackerDeclared { attacker, defender, planeswalker } => {
+                    let at = planeswalker.map_or_else(|| player(defender), |w| n(&w));
+                    Some(("head", format!("{} attacks {at}", n(attacker)), "508.1", vec![oid(*attacker)]))
+                }
+                Event::BlockerDeclared { blocker, attacker } => Some((
+                    "head",
+                    format!("{} blocks {}", n(blocker), n(attacker)),
+                    "509.1",
+                    vec![oid(*blocker), oid(*attacker)],
+                )),
+                Event::AttackerBlocked { attacker } => {
+                    Some(("quiet", format!("{} is blocked", n(attacker)), "509.1h", vec![oid(*attacker)]))
+                }
+                Event::RemovedFromCombat { object } => {
+                    Some(("detail", format!("{} is removed from combat", n(object)), "506.4", vec![oid(*object)]))
+                }
+                Event::CombatEnded => Some(("quiet", "Combat ends".into(), "511.3", vec![])),
+                Event::BecameTarget { object, target: t, .. } => {
+                    if announced.contains(object) {
+                        let (name, id) = target(t);
+                        Some(("detail", format!("{} targets {name}", n(object)), "115.1", vec![oid(*object), id]))
+                    } else {
+                        chosen.entry(*object).or_default().push(target(t));
+                        None
+                    }
+                }
+                Event::ChooseX { object, x } => {
+                    x_of.insert(*object, *x);
+                    None
+                }
+                Event::Cast { spell: o } | Event::Activated { ability: o } => {
+                    let cast = matches!(e, Event::Cast { .. });
+                    let mut text = format!("{}{} {}", who(o), if cast { "casts" } else { "activates" }, n(o));
+                    let mut ids = vec![oid(*o)];
+                    if let Some(x) = x_of.remove(o) {
+                        let _ = write!(text, " with X = {x}");
+                    }
+                    if let Some(t) = chosen.remove(o) {
+                        let names: Vec<&str> = t.iter().map(|x| x.0.as_str()).collect();
+                        let _ = write!(text, " targeting {}", names.join(", "));
+                        ids.extend(t.into_iter().map(|x| x.1));
+                    }
+                    if !tapped.is_empty() {
+                        let _ = write!(text, " (paid with {})", fold_names(&tapped));
+                        tapped.clear();
+                    }
+                    announced.push(*o);
+                    Some(("head", text, if cast { "601.2i" } else { "602.2" }, ids))
+                }
+                Event::Flashback { object } => {
+                    Some(("detail", format!("{} is cast with flashback", n(object)), "702.34a", vec![oid(*object)]))
+                }
+                Event::AbilityTriggered { source, .. } => {
+                    Some(("head", format!("{} triggers", n(source)), "603.2", vec![oid(*source)]))
+                }
+                Event::AbilityOnStack { source, object, .. } => {
+                    if let Some(o) = object {
+                        announced.push(*o);
+                    }
+                    Some(("quiet", format!("{}'s ability goes on the stack", n(source)), "603.3", vec![]))
+                }
+                Event::AbilityRemoved { object } => Some(match cause {
+                    Cause::Fizzle => ("head", format!("{} doesn't resolve: no legal targets left", n(object)), "608.2b", vec![]),
+                    _ => ("head", format!("{} resolves", n(object)), "608.2n", vec![]),
+                }),
+                Event::PutCounters { object, kind, amount } => Some((
+                    "detail",
+                    format!("{amount} {kind} counter{} on {}", plural(*amount), n(object)),
+                    "122.1",
+                    vec![oid(*object)],
+                )),
+                Event::RemoveCounters { object, kind, amount } => Some((
+                    "detail",
+                    format!("{amount} {kind} counter{} removed from {}", plural(*amount), n(object)),
+                    "122.1",
+                    vec![oid(*object)],
+                )),
+                Event::PutPlayerCounters { player: p, kind, amount } => Some((
+                    "detail",
+                    format!("{} gets {amount} {kind} counter{}", player(p), plural(*amount)),
+                    "122.1",
+                    vec![format!("p{}", p.0)],
+                )),
+                Event::CreateTokens { card, controller, count, created, .. } => Some((
+                    "detail",
+                    format!(
+                        "{} creates {count} {} token{}",
+                        player(controller),
+                        self.pool.db.get(*card).map_or("?", |d| d.name.as_str()),
+                        plural(*count)
+                    ),
+                    "111.1",
+                    created.iter().map(|o| oid(*o)).collect(),
+                )),
+                Event::CreateEmblem { controller, .. } => {
+                    Some(("detail", format!("{} gets an emblem", player(controller)), "114.1", vec![]))
+                }
+                Event::Transform { object } => {
+                    let now = n(object);
+                    let text = match self.pool.faces.get(&now) {
+                        Some(other) => format!("{other} transforms into {now}"),
+                        None => format!("{now} transforms"),
+                    };
+                    Some(("head", text, "701.27", vec![oid(*object)]))
+                }
+                Event::ShieldUsed { amount, .. } => {
+                    Some(("detail", format!("{amount} damage is prevented"), "615.1", vec![]))
+                }
+                Event::Attach { object, to, .. } => {
+                    Some(("detail", format!("{} is attached to {}", n(object), n(to)), "701.3", vec![oid(*object), oid(*to)]))
+                }
+                Event::AttachPlayer { object, to } => {
+                    Some(("detail", format!("{} enchants {}", n(object), player(to)), "303.4", vec![oid(*object)]))
+                }
+                Event::Unattach { object, from } => {
+                    Some(("detail", format!("{} becomes unattached from {}", n(object), n(from)), "701.3d", vec![oid(*object)]))
+                }
+                Event::TurnFace { object, down, .. } => Some((
+                    "detail",
+                    if *down { format!("{} is turned face down", n(object)) } else { format!("{} is turned face up", n(object)) },
+                    "708",
+                    vec![oid(*object)],
+                )),
+                Event::CoinFlip { player: p, won } => Some((
+                    "detail",
+                    match won {
+                        Some(true) => format!("{} wins a coin flip", player(p)),
+                        Some(false) => format!("{} loses a coin flip", player(p)),
+                        None => format!("{} flips a coin", player(p)),
+                    },
+                    "705.1",
+                    vec![],
+                )),
+                Event::RandomObjects { chosen: c, .. } if !c.is_empty() => Some((
+                    "detail",
+                    format!("Chosen at random: {}", c.iter().map(&n).collect::<Vec<_>>().join(", ")),
+                    "701.9b",
+                    c.iter().map(|o| oid(*o)).collect(),
+                )),
+                Event::RandomPlayer { chosen: Some(p), .. } => {
+                    Some(("detail", format!("{} is chosen at random", player(p)), "705", vec![]))
+                }
+                Event::Reveal { objects, .. } => Some((
+                    "detail",
+                    format!("Revealed: {}", objects.iter().map(&n).collect::<Vec<_>>().join(", ")),
+                    "701.20",
+                    objects.iter().map(|o| oid(*o)).collect(),
+                )),
+                Event::SkipCombat { player: p } => {
+                    Some(("detail", format!("{} skips their next combat phase", player(p)), "500.11", vec![]))
+                }
+                Event::ControlPlayer { player: p, controller } => Some((
+                    "detail",
+                    format!("{} will control {} during their next turn", player(controller), player(p)),
+                    "724.1",
+                    vec![],
+                )),
+                Event::EndTurn => Some(("detail", "The turn ends".into(), "725.1", vec![])),
+                Event::CopySpell { original, .. } => {
+                    Some(("detail", format!("{} is copied", n(original)), "707.10", vec![oid(*original)]))
+                }
+                Event::PhaseOut { object } => Some(("detail", format!("{} phases out", n(object)), "702.26a", vec![oid(*object)])),
+                Event::PhaseIn { object } => Some(("detail", format!("{} phases in", n(object)), "702.26a", vec![oid(*object)])),
+                Event::ControlChanged { object, to, .. } => Some((
+                    "detail",
+                    format!("{} gains control of {}", player(to), n(object)),
+                    "613.1b",
+                    vec![oid(*object)],
+                )),
+                Event::Ignore { player: p, source, .. } => {
+                    Some(("detail", format!("{} ignores {} this turn", player(p), n(source)), "116.2d", vec![]))
+                }
+                Event::LoseGame { player: p, reason } => {
+                    let (why, rule) = match reason {
+                        LossReason::Concession => ("concedes", "104.3a"),
+                        LossReason::Life => ("has 0 or less life", "704.5a"),
+                        LossReason::EmptyLibrary => ("drew from an empty library", "704.5b"),
+                        LossReason::Poison => ("has 10 or more poison counters", "704.5c"),
+                        LossReason::OpponentWon => ("lost: an opponent won", "104.2b"),
+                    };
+                    Some(("head", format!("{} loses the game: {why}", player(p)), rule, vec![format!("p{}", p.0)]))
+                }
+                Event::GameOver { outcome } => Some(("head", format!("Game over: {outcome:?}"), "104", vec![])),
+                Event::RolledBack => {
+                    tapped.clear();
+                    Some(("detail", "Cancelled (rolled back)".into(), "734", vec![]))
+                }
+                Event::DamageRemoved { object } => {
+                    Some(("quiet", format!("Damage wears off {}", n(object)), "514.2", vec![]))
+                }
+                // Bookkeeping: shown only when a group is opened, if at all.
+                _ => None,
+            };
+            if let Some((kind, text, rule, ids)) = line {
+                // Several attackers declared together: one line ("A, B attack Player 2").
+                if let Event::AttackerDeclared { attacker, .. } = e {
+                    let at = text.split_once(" attacks ").map_or(String::new(), |x| x.1.to_string());
+                    if let Some((i, names, prev)) = &mut attack
+                        && *i + 1 == out.len()
+                        && *prev == at
+                    {
+                        names.push(n(attacker));
+                        out[*i].1 = format!("{} attack {at}", names.join(", "));
+                        out[*i].3.extend(ids);
+                        continue;
+                    }
+                    attack = Some((out.len(), vec![n(attacker)], at));
+                }
+                if kind == "head" && !matches!(e, Event::Cast { .. } | Event::Activated { .. }) {
+                    tapped.clear();
+                }
+                out.push((kind, text, rule, ids));
+            }
+        }
+        out.iter()
+            .map(|(k, t, r, ids)| {
+                format!(
+                    "{{\"k\":\"{k}\",\"t\":{},\"r\":\"{r}\",\"ids\":[{}]}}",
+                    esc(t),
+                    ids.iter().map(|i| esc(i)).collect::<Vec<_>>().join(",")
+                )
+            })
+            .collect()
+    }
+
     /// The notable public actions since the mark, newest last: text and the objects involved.
     fn recent(&self, g: &Game, events: &[Event]) -> Vec<String> {
         let mut out: Vec<(String, Vec<String>)> = Vec::new();
@@ -1227,6 +1625,25 @@ impl Session {
             objs(&v.stack),
             objs(&v.exile)
         );
+        // Why each known card in a hand couldn't be played by its owner now: [text, rule].
+        let why: Vec<String> = v
+            .players
+            .iter()
+            .enumerate()
+            .flat_map(|(i, p)| p.hand.iter().filter(|x| x.card.is_some()).map(move |x| (PlayerId(i as u8), x.id)))
+            .filter_map(|(p, id)| {
+                g.unplayable(p, id).map(|u| format!("{}:[{},\"{}\"]", esc(&oid(id)), esc(unplayable_text(u)), u.rule()))
+            })
+            .collect();
+        // 601.2h: the mana still owed for the cost being paid.
+        let owed = g.paying().map_or(String::new(), |(generic, colored)| {
+            let mut c = if generic > 0 { format!("{{{generic}}}") } else { String::new() };
+            for (k, n) in colored.iter().enumerate() {
+                c.push_str(&format!("{{{}}}", COLORS[k]).repeat(*n as usize));
+            }
+            c
+        });
+        let _ = write!(o, "\"why\":{{{}}},\"owed\":{},", why.join(","), esc(&owed));
         match g.pending() {
             None => o.push_str("\"pending\":null,"),
             Some(p) => {
@@ -1262,10 +1679,7 @@ impl Session {
                 );
             }
         }
-        let events = g.events(audience);
-        let start = events.len().saturating_sub(300);
-        let log: Vec<String> =
-            events[start..].iter().map(|e| self.event_text(e)).filter(|t| !t.is_empty()).map(|t| esc(&t)).collect();
+        let log = self.log_lines(g, audience);
         let _ = write!(
             o,
             "\"log\":[{}],\"recent\":[{}],\"steps\":[{}],\"answers\":{},\"paying\":{}}}",

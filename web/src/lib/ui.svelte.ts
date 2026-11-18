@@ -13,9 +13,13 @@ export interface MenuState {
 class Ui {
   menu = $state<MenuState | null>(null);
   /** The card under the pointer (for the preview). */
-  zoom = $state<{ name: string; img: string; text: string; left: boolean; top: number } | null>(null);
+  zoom = $state<{ id: string; name: string; img: string; text: string; left: boolean; top: number } | null>(null);
   /** The candidate target under the pointer (a dashed arrow to it). */
   hoverTarget = $state<string | null>(null);
+  /** The objects of the log line under the pointer (lit on the board). */
+  logHover = $state<string[]>([]);
+  /** The side panels on a narrow screen (they become drawers). */
+  rightOpen = $state(false);
   engineOpen = $state(false);
   inspecting = $state<string | null>(null);
   newGame = $state(false);

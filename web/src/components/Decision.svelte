@@ -4,6 +4,7 @@
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
+  import Mana from './Mana.svelte';
   import { outcomeText } from '../lib/format';
 
   const PRIMARY: Record<string, string> = {
@@ -42,6 +43,10 @@
     if (p.type === 'choose' && !boardActs.length) return 'Choose:';
     return HINT[p.type] ?? '';
   });
+  // The decider's mana pool as symbols ("{G}{G}{R}").
+  const pool = $derived(s && p ? s.players[p.decider].pool.map((n, c) => `{${'WUBRGC'[c]}}`.repeat(n)).join('') : '');
+  const sources = $derived(p ? p.options.filter((o) => o.cat === 'mana').length : 0);
+  const canPassTurn = $derived(!!p && p.type === 'priority' && !!primary && !s?.stack.length);
 </script>
 
 {#if game.history}
@@ -60,6 +65,13 @@
     <button onclick={() => (ui.summary = true)}>Game summary</button>
     <button class="primary" onclick={() => (ui.newGame = true)}><span>New game</span><span class="key">N</span></button>
   </div>
+{:else if game.passTurn && p.decider === game.passTurn.seat}
+  <div class="decision d{p.decider}">
+    <div class="who c{p.decider}">Player {p.decider + 1}</div>
+    <div class="q">Passing to the end of the turn…</div>
+    <div class="hint">Stops if anything goes on the stack or you need to decide something.</div>
+    <button onclick={() => (game.passTurn = null)}>Stop passing</button>
+  </div>
 {:else if game.computerDecides}
   <div class="decision d1 thinking">
     <div class="who c1">Player 2 · computer</div>
@@ -73,6 +85,13 @@
     </div>
     <div class="q">{p.type === 'priority' ? (responding ? 'Respond?' : 'Your move') : p.kind}</div>
     <div class="hint">{hint}</div>
+    {#if s.owed}
+      <div class="cost">
+        <div><span class="lbl">Still to pay</span> <Mana cost={s.owed} /></div>
+        {#if pool}<div><span class="lbl">In your pool</span> <Mana cost={pool} /></div>{/if}
+        {#if sources}<div class="hint">{sources} mana source{sources > 1 ? 's' : ''} can still help: they glow on the board.</div>{/if}
+      </div>
+    {/if}
     {#if loose.length}
       <div class="opts">
         {#each loose as o (o.i)}<button onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
@@ -83,6 +102,14 @@
         <span>{PRIMARY[p.type] ?? primary.label}</span><span class="key">SPACE</span>
       </button>
     {/if}
+    <div class="row">
+      {#if canPassTurn}
+        <button class="small" onclick={() => game.startPassTurn()} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)">Pass turn ⏭</button>
+      {/if}
+      {#if settings.rewinds && s.answers > 0}
+        <button class="small" onclick={() => game.undo()} title="Undo your last decision (Ctrl+Z)">↶ Undo</button>
+      {/if}
+    </div>
   </div>
 {/if}
 
@@ -147,6 +174,34 @@
   .d1 .primary {
     background: #22374f;
     border-color: var(--p1);
+  }
+  .cost {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: #0d1211;
+    border: 1px dashed var(--pick);
+  }
+  .lbl {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 4px;
+  }
+  .row {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .row:empty {
+    display: none;
+  }
+  .small {
+    font-size: 11px;
+    padding: 3px 8px;
   }
   .dots i {
     font-style: normal;

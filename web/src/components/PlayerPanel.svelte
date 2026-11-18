@@ -59,6 +59,9 @@
     {#if deciding}<span class="badge-prio c{seat}">● {s.pending?.type === 'priority' ? 'PRIORITY' : 'DECIDING'}</span>{/if}
     {#if p.lost}<span class="lost">LOST</span>{/if}
   </div>
+  {#if computer && game.aiIntent}
+    {#key game.aiIntent}<div class="intent">🤖 {game.aiIntent}</div>{/key}
+  {/if}
   <div>
     <button class="life" class:pick={targetable} data-life={seat} data-id="p{seat}" onclick={clickLife}
       onmouseenter={() => targetable && (ui.hoverTarget = 'p' + seat)} onmouseleave={() => (ui.hoverTarget = null)}>
@@ -146,6 +149,21 @@
   @keyframes glow {
     to {
       box-shadow: 0 0 18px rgba(244, 208, 111, 0.6);
+    }
+  }
+  .intent {
+    font-size: 12px;
+    color: var(--p1);
+    background: rgba(127, 168, 216, 0.08);
+    border: 1px solid rgba(127, 168, 216, 0.3);
+    border-radius: 8px;
+    padding: 3px 8px;
+    animation: say 0.35s ease-out;
+  }
+  @keyframes say {
+    from {
+      opacity: 0;
+      translate: -8px 0;
     }
   }
   .counts {

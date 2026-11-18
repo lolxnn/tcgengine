@@ -13,9 +13,31 @@
   const mine = $derived(s.battlefield.filter((o) => o.controller === seat && !attachedHere(o)));
   const lands = $derived(mine.filter(isLand));
   const perms = $derived(mine.filter((o) => !isLand(o)));
+
+  // Cards shrink as a row fills up, so the board doesn't wrap into a scroll. Lands pile by
+  // name and tapped state; other permanents mostly don't.
+  let width = $state(1000);
+  let height = $state(900);
+  const columns = $derived(
+    Math.max(new Set(lands.map((o) => `${o.name}|${o.tapped}`)).size, perms.length + perms.filter((o) => o.tapped).length * 0.4),
+  );
+  // Two rows per half, four in all, besides the hands, the middle and the margins.
+  const scale = $derived(
+    Math.max(0.55, Math.min(1, (width - 40) / Math.max(1, columns * 108), (height - 330) / (4 * 128 + 60))),
+  );
 </script>
 
-<div class="half s{seat}" class:top class:active={s.active === seat} data-seat={top ? 'top' : 'bottom'}>
+<svelte:window bind:innerHeight={height} />
+
+<div
+  class="half s{seat}"
+  class:top
+  class:active={s.active === seat}
+  data-seat={top ? 'top' : 'bottom'}
+  bind:clientWidth={width}
+  style:--card-w="{Math.round(92 * scale)}px"
+  style:--card-h="{Math.round(128 * scale)}px"
+>
   {#if top}
     <Permanents list={lands} {last} />
     <Permanents list={perms} {last} />
@@ -32,7 +54,7 @@
     flex-direction: column;
     gap: 10px;
     min-height: 170px;
-    flex: 1;
+    flex: 1 0 auto;
     transition: background 0.4s;
   }
   .half.active.s0 {

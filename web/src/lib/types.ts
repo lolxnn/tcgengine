@@ -61,6 +61,15 @@ export interface Recent {
   ids: string[];
 }
 
+export interface LogLine {
+  /** turn, step, head (an action), detail (what it did), quiet (bookkeeping, folded away) */
+  k: 'turn' | 'step' | 'head' | 'detail' | 'quiet';
+  t: string;
+  /** The rule it follows ("" if none). */
+  r: string;
+  ids: string[];
+}
+
 export interface State {
   turn: number;
   active: Seat;
@@ -71,7 +80,11 @@ export interface State {
   stack: Obj[];
   exile: Obj[];
   pending: Pending | null;
-  log: string[];
+  log: LogLine[];
+  /** Why each known card in a hand can't be played by its owner now: [text, rule]. */
+  why: Record<string, [string, string]>;
+  /** The mana still owed for the cost being paid ("" when none). */
+  owed: string;
   recent: Recent[];
   steps: string[];
   answers: number;

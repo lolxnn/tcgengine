@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The game so far in numbers: life totals over time, and counts read from the log.
+  // The game so far in numbers: life totals over time, and counts read from the log (its recent part).
   import LifeChart from './LifeChart.svelte';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
@@ -20,9 +20,9 @@
       });
       return { lost, gained };
     });
-    const casts = log.filter((l) => / is cast$/.test(l)).length;
-    const attacks = log.filter((l) => / attacks$/.test(l)).length;
-    const deaths = log.filter((l) => /Battlefield -> Graveyard/.test(l)).length;
+    const casts = log.filter((l) => l.r === '601.2i').length;
+    const attacks = log.filter((l) => l.r === '508.1').reduce((t, l) => t + l.ids.length, 0);
+    const deaths = log.filter((l) => / dies$| is destroyed$| is sacrificed/.test(l.t)).length;
     return { per, casts, attacks, deaths, turns: s?.turn ?? 0, answers: s?.answers ?? 0 };
   });
 </script>
@@ -39,8 +39,8 @@
       <div class="tile"><b>{stats.turns}</b><span>turns</span></div>
       <div class="tile"><b>{stats.answers}</b><span>decisions</span></div>
       <div class="tile"><b>{stats.casts}</b><span>spells cast</span></div>
-      <div class="tile"><b>{stats.attacks}</b><span>attacks</span></div>
-      <div class="tile"><b>{stats.deaths}</b><span>permanents to graveyards</span></div>
+      <div class="tile"><b>{stats.attacks}</b><span>attackers declared</span></div>
+      <div class="tile"><b>{stats.deaths}</b><span>permanents died</span></div>
       {#each stats.per as p, i (i)}
         <div class="tile c{i}"><b>{p.lost}</b><span>life lost by Player {i + 1}</span></div>
         <div class="tile c{i}"><b>{p.gained}</b><span>life gained by Player {i + 1}</span></div>

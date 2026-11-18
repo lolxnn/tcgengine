@@ -112,8 +112,8 @@
 <style>
   .engine {
     position: fixed;
-    left: 230px;
-    right: 220px;
+    left: var(--left-w);
+    right: var(--right-w);
     bottom: 0;
     height: 44vh;
     z-index: 28;

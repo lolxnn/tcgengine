@@ -3,6 +3,7 @@
   import { game } from '../lib/game.svelte';
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
+  import { replayLink } from '../lib/share';
 
   let file: HTMLInputElement;
 
@@ -23,6 +24,19 @@
     a.href = URL.createObjectURL(new Blob([game.replayText()], { type: 'text/plain' }));
     a.download = `game-turn${game.state.turn}.tcgreplay`;
     a.click();
+  }
+  let linkCopied = $state(false);
+  async function copyLink() {
+    if (!game.state) return;
+    const url = await replayLink(game.replayText());
+    try {
+      await navigator.clipboard.writeText(url);
+      linkCopied = true;
+      setTimeout(() => (linkCopied = false), 1500);
+    } catch {
+      game.showError('The clipboard is blocked here; the link is in the address bar.');
+      history.replaceState(null, '', url);
+    }
   }
   async function loadReplay() {
     const f = file.files?.[0];
@@ -66,6 +80,7 @@
     <button onclick={() => (ui.deckBuilder = { seat: 0 })} title="Build a deck from the card pool">Deck builder</button>
     <button onclick={downloadReplay} disabled={!game.state} title="Save this game as a replay file (send it with bug reports)">Save replay</button>
     <button onclick={() => file.click()}>Load replay</button>
+    <button onclick={copyLink} disabled={!game.state} title="Copy a link that opens this game in history mode">{linkCopied ? 'Link copied ✓' : 'Share link 🔗'}</button>
     <button onclick={() => game.run('agent 1')} disabled={!game.state?.pending} title="The random agent answers the current decision">Random move</button>
     <button class="gold" onclick={() => game.enterHistory()} disabled={!game.state} title="Watch the game so far: step and seek, animated both ways (H)">History ⏱</button>
     <button class="purple" onclick={() => (ui.engineOpen = !ui.engineOpen)} title="Engine panel: timeline, continuation stack, event trace, inspector (D)">Engine ⚙</button>
@@ -87,6 +102,10 @@
     display: flex;
     gap: 6px;
     align-items: center;
+  }
+  label select {
+    min-width: 0;
+    flex: 1;
   }
   label input[type='range'] {
     flex: 1;

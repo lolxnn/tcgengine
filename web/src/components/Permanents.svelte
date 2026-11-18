@@ -1,5 +1,8 @@
 <script lang="ts">
-  // A row of permanents, each with its Auras and Equipment tucked behind it.
+  // A row of permanents. Identical ones (same name, state, counters, nothing attached) are
+  // piled with a count; each card stays its own element (offset a little), so it animates and
+  // can be clicked: the top card of a pile is the one clicked. Auras and Equipment are tucked
+  // behind their host.
   import Card from './Card.svelte';
   import { game } from '../lib/game.svelte';
   import type { Obj } from '../lib/types';
@@ -8,18 +11,43 @@
 
   const all = $derived(game.state?.battlefield ?? []);
   const attachedHere = (o: Obj) => !!o.attached && all.some((h) => h.id === o.attached);
+  const hosts = $derived(new Set(all.map((o) => o.attached).filter((x): x is string => !!x)));
+  const signature = (o: Obj) =>
+    hosts.has(o.id) || o.attacking || o.blocking.length || o.targets.length
+      ? `solo:${o.id}`
+      : [o.name, o.tapped, o.power, o.toughness, o.damage, o.token, JSON.stringify(o.counters), game.byObj[o.id]?.map((x) => x.cat).join()].join('|');
+
+  // Piles in first-seen order; keyed by their first card (a card changing state leaves its pile).
+  const piles = $derived.by(() => {
+    const m = new Map<string, Obj[]>();
+    for (const o of list) {
+      if (attachedHere(o)) continue;
+      const k = signature(o);
+      const p = m.get(k);
+      if (p) p.push(o);
+      else m.set(k, [o]);
+    }
+    return [...m.values()];
+  });
 </script>
 
 <div class="row">
-  {#each list.filter((o) => !attachedHere(o)) as h (h.key)}
-    {@const atts = all.filter((o) => o.attached === h.id)}
-    {#if atts.length}
-      <div class="group">
-        <Card o={h} extra="host" last={last.has(h.id)} />
-        {#each atts as a (a.key)}<Card o={a} extra="attachment" last={last.has(a.id)} />{/each}
+  {#each piles as pile (pile[0].key)}
+    {#if pile.length > 1}
+      <div class="pile" class:tapped={pile[0].tapped}>
+        {#each pile as o, i (o.key)}<Card {o} last={last.has(o.id)} count={i === pile.length - 1 ? pile.length : 0} />{/each}
       </div>
     {:else}
-      <Card o={h} last={last.has(h.id)} />
+      {@const h = pile[0]}
+      {@const atts = all.filter((o) => o.attached === h.id)}
+      {#if atts.length}
+        <div class="group">
+          <Card o={h} extra="host" last={last.has(h.id)} />
+          {#each atts as a (a.key)}<Card o={a} extra="attachment" last={last.has(a.id)} />{/each}
+        </div>
+      {:else}
+        <Card o={h} last={last.has(h.id)} />
+      {/if}
     {/if}
   {/each}
 </div>
@@ -33,13 +61,24 @@
     justify-content: center;
     min-height: 20px;
   }
+  .pile {
+    display: flex;
+    align-items: flex-start;
+    margin-right: 6px;
+  }
+  .pile > :global(.card + .card) {
+    margin-left: calc(7px - var(--card-w));
+  }
+  .pile.tapped > :global(.card + .card) {
+    margin-left: calc(7px - var(--card-w) - 18px);
+  }
   .group {
     display: flex;
     align-items: flex-start;
   }
   .group :global(.card.attachment) {
-    margin-left: -70px;
-    margin-top: 18px;
+    margin-left: calc(22px - var(--card-w));
+    margin-top: calc(var(--card-h) * 0.14);
     z-index: 0;
   }
   .group :global(.card.host) {
