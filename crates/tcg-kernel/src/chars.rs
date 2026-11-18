@@ -193,7 +193,7 @@ fn layer_of(m: &Mod) -> Option<Layer> {
         | Mod::LoseAllAbilities
         | Mod::GrantOwn(_)
         | Mod::Grant { .. }
-        | Mod::ActivatedAbilitiesOf(_) => Layer::Ability,
+        | Mod::AbilitiesOf { .. } => Layer::Ability,
         Mod::SetBasePt(..) => Layer::PtSet,
         Mod::ModifyPt(..) => Layer::PtModify,
         Mod::SwitchPt => Layer::PtSwitch,
@@ -650,7 +650,28 @@ impl Game {
         let after = self.instantiate(&trial, Pass::Layer(layer), hyp);
         match after.iter().find(|(i, _)| i.key == a.key) {
             None => true,
-            Some((i, _)) => i.set != a.set,
+            Some((i, _)) if i.set != a.set => true,
+            // "… or what it does to any of the things it applies to": in layer 6, the abilities
+            // `a` adds (a grant by query reads abilities other effects grant).
+            Some(_) if layer == Layer::Ability => {
+                let added = |base: &Partial| -> Vec<(AbilityRef, Vec<crate::value::Value>)> {
+                    let mut with = base.clone();
+                    self.apply_layer(&mut with, layer, a);
+                    let mut out = Vec::new();
+                    for s in &a.set {
+                        let Subject::Object(id) = s else { continue };
+                        let (Some(x), Some(y)) = (base.get(id), with.get(id)) else { continue };
+                        for inst in &y.abilities {
+                            if !x.abilities.iter().any(|z| z.def == inst.def && z.args == inst.args) {
+                                out.push((inst.def.clone(), inst.args.clone()));
+                            }
+                        }
+                    }
+                    out
+                };
+                added(partial) != added(&trial)
+            }
+            Some(_) => false,
         }
     }
 
@@ -692,16 +713,37 @@ impl Game {
                         _ => (None, None, 0, 0),
                     }
                 };
-                // The cards whose activated abilities this gains (613.1f).
-                let lend: Vec<CardId> = match m {
-                    Mod::ActivatedAbilitiesOf(e) => {
+                // Grant by query (613.1f): the instances the selected objects have now, of the
+                // kinds asked for, with their arguments (a re-granted ability keeps its
+                // referents; its provenance becomes this effect).
+                let lend: Vec<AbilityInst> = match m {
+                    Mod::AbilitiesOf { from, kind } => {
                         let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
-                        self.eval_in(&view, ctx, &inst.env, e)
+                        let db = &self.db;
+                        let wanted = |a: &AbilityInst| match (&a.def, kind) {
+                            (_, tcg_ir::AbilityKind::All) => true,
+                            (AbilityRef::Keyword(_), tcg_ir::AbilityKind::Static) => true,
+                            (AbilityRef::Keyword(_), _) => false,
+                            (AbilityRef::Card { card, index }, k) => {
+                                matches!(
+                                    (db.def(*card).abilities.get(*index as usize).map(|x| x.unhidden()), k),
+                                    (Some(tcg_ir::Ability::Activated { .. }), tcg_ir::AbilityKind::Activated)
+                                        | (Some(tcg_ir::Ability::Triggered { .. }), tcg_ir::AbilityKind::Triggered)
+                                        | (Some(tcg_ir::Ability::Static { .. }), tcg_ir::AbilityKind::Static)
+                                )
+                            }
+                        };
+                        self.eval_in(&view, ctx, &inst.env, from)
                             .objects()
                             .into_iter()
-                            .filter_map(|o| self.state.object(o).map(|x| x.card))
+                            .filter(|&o| o != id)
                             // Only cards the engine supports lend abilities (the capability gate).
-                            .filter(|&card| self.db.support(card).is_some_and(|r| r.is_ok()))
+                            .filter(|&o| {
+                                self.state.object(o).is_some_and(|x| self.db.support(x.card).is_some_and(|r| r.is_ok()))
+                            })
+                            .filter_map(view)
+                            .flat_map(|c| c.abilities.into_iter())
+                            .filter(wanted)
                             .collect()
                     }
                     _ => Vec::new(),
@@ -781,19 +823,15 @@ impl Game {
                             });
                         }
                     }
-                    Mod::ActivatedAbilitiesOf(_) => {
-                        for card in &lend {
-                            for (index, a) in self.db.def(*card).abilities.iter().enumerate() {
-                                let def = AbilityRef::Card { card: *card, index: index as u16 };
-                                if matches!(a, tcg_ir::Ability::Activated { .. })
-                                    && !c.abilities.iter().any(|x| x.def == def)
-                                {
-                                    c.abilities.push(AbilityInst {
-                                        def,
-                                        args: Vec::new(),
-                                        provenance: Provenance::Query { source: inst.ctx.this, key: inst.key },
-                                    });
-                                }
+                    Mod::AbilitiesOf { .. } => {
+                        for a in &lend {
+                            // The same definition with the same arguments only once.
+                            if !c.abilities.iter().any(|x| x.def == a.def && x.args == a.args) {
+                                c.abilities.push(AbilityInst {
+                                    def: a.def.clone(),
+                                    args: a.args.clone(),
+                                    provenance: Provenance::Query { source: inst.ctx.this, key: inst.key },
+                                });
                             }
                         }
                     }

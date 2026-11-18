@@ -1,0 +1,6 @@
+name: Experiment Kraj
+oracle_id: 93cfa771-067f-44ed-9e29-6caf698ee9aa
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): Unlike with cards like Quicksilver Elemental, the costs of the activated abilities Experiment Kraj gains must be paid with the correct colors of mana.
+- 2016-06-08 (wotc): Activated abilities contain a colon. They’re generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.

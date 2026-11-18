@@ -1,0 +1,12 @@
+(card "Experiment Kraj"
+  (oracle-id "93cfa771-067f-44ed-9e29-6caf698ee9aa")
+  (cost {2}{G}{G}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ooze mutant)
+  (pt 4 6)
+  ; Experiment Kraj has all activated abilities of each other creature with a +1/+1 counter on
+  ; it.
+  (static (affect this (abilities-of (permanents (and creature other (counters +1/+1 >= 1))) :kind activated)))
+  ; {T}: Put a +1/+1 counter on target creature.
+  (activated (cost (tap)) (target t creature-permanent) (put-counters t +1/+1 1)))

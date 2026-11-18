@@ -225,3 +225,65 @@ fn has_flashback_in_exile() {
             .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Desperate Ravings"))
     );
 }
+
+/// Grant by query copies instances with their arguments: Experiment Kraj gets the ability a
+/// Blazing Torch granted the Bear; Kraj's instance still names that Torch (the captured
+/// referent) while its provenance is Kraj's static ability.
+/// CR: 613.1f, 113.10
+#[test]
+fn query_grant_keeps_referents() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Experiment Kraj", "Runeclaw Bear", "Blazing Torch"], vec!["Plains"; 2]].concat(),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let kraj = d.find(P0, "Experiment Kraj", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let torch = d.find(P0, "Blazing Torch", true);
+    equip(&mut d, torch, bear);
+    // Kraj puts a +1/+1 counter on the Bear: the Bear's abilities become Kraj's too.
+    let counter = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, card, .. } if *source == kraj && d.game.db().get(*card).is_some_and(|c| c.name == "Experiment Kraj")))
+        .expect("Kraj's own ability");
+    d.answer(counter);
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    // Next turn, Kraj is untapped: it has the Torch's granted ability.
+    d.pass_until(|g| g.active_player() == P1);
+    d.pass_until(|g| {
+        g.active_player() == P0
+            && g.step() == Some(Step::PrecombatMain)
+            && g.stack_len() == 0
+            && g.pending().is_some_and(|p| p.decider == P0 && matches!(p.kind, DecisionKind::Priority))
+    });
+    let borrowed = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, card, .. } if *source == kraj && d.game.db().get(*card).is_some_and(|c| c.name == "Blazing Torch")))
+        .expect("the Torch's ability, by query");
+    d.answer(borrowed);
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    let mut offered = None;
+    for _ in 0..10 {
+        match d.pending() {
+            DecisionKind::ChooseObject { from, .. } => {
+                offered = Some(from.clone());
+                d.answer(Response::Object(from[0]));
+            }
+            DecisionKind::Pay { .. } => {
+                let part = legal(&d).into_iter().find(|r| matches!(r, Response::PayPart(_))).expect("a part");
+                d.answer(part);
+            }
+            DecisionKind::ManaAbilities => d.answer(Response::Done),
+            _ => break,
+        }
+    }
+    assert_eq!(offered, Some(vec![torch]), "Kraj's copy still sacrifices that Torch");
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[1].life, 18);
+    assert!(v.battlefield.iter().find(|o| o.id == kraj).is_some_and(|o| o.tapped), "Kraj tapped ({{T}}: this is Kraj)");
+}

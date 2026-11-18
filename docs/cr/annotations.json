@@ -1940,12 +1940,13 @@
     {
       "rule": "613.8a",
       "status": "partial",
-      "reasoning": "Dependency by existence and by affected set, decided by trial application (Blood Moon + Urborg). 'What it does' changes are not detected yet.",
+      "reasoning": "Dependencies are decided by trial application: existence, the affected set, and, in layer 6, what the effect does (the abilities it adds): a grant by query depends on the effects that grant the abilities it reads.",
       "code": [
         "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
-        "k3"
+        "k3",
+        "k7"
       ],
       "text_hash": "94c713dc44c895b1"
     },

@@ -1336,12 +1336,21 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             }
         },
         // (activated-abilities-of OBJECTS) (613.1f): Necrotic Ooze.
-        "activated-abilities-of" => {
-            let a =
-                l.get(1).ok_or_else(|| Error { message: "(activated-abilities-of OBJECTS)".into(), span: x.span() })?;
+        // (abilities-of OBJECTS [:kind activated|triggered|static|all]): a grant by query;
+        // (activated-abilities-of OBJECTS) is :kind activated.
+        "abilities-of" | "activated-abilities-of" => {
+            let a = l.get(1).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Object, Ty::Objects], "objects")?;
-            Mod::ActivatedAbilitiesOf(e)
+            let (_, named) = args(&l[2..], &[]);
+            let kind = match (head, named.get("kind").copied().flatten().and_then(Sx::atom)) {
+                ("activated-abilities-of", _) | (_, Some("activated")) => AbilityKind::Activated,
+                (_, Some("triggered")) => AbilityKind::Triggered,
+                (_, Some("static")) => AbilityKind::Static,
+                (_, Some("all") | None) => AbilityKind::All,
+                (_, Some(_)) => return err(x, ":kind activated|triggered|static|all"),
+            };
+            Mod::AbilitiesOf { from: e, kind }
         }
         // (must-block ATTACKER) (509.1c)
         "must-block" => {

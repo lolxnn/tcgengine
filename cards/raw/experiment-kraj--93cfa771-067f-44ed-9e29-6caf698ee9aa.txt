@@ -1,0 +1,9 @@
+name: Experiment Kraj
+oracle_id: 93cfa771-067f-44ed-9e29-6caf698ee9aa
+layout: normal
+mana_cost: {2}{G}{G}{U}{U}
+type_line: Legendary Creature — Ooze Mutant
+power/toughness: 4/6
+oracle_text:
+  Experiment Kraj has all activated abilities of each other creature with a +1/+1 counter on it.
+  {T}: Put a +1/+1 counter on target creature.

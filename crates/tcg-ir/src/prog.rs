@@ -674,6 +674,15 @@ pub enum Ability {
 // ---------------------------------------------------------------------------------------------
 // K3: static abilities, keywords, rules (ir-v2 §5, §8, §11)
 
+/// Which abilities a grant by query takes (113.3).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum AbilityKind {
+    Activated,
+    Triggered,
+    Static,
+    All,
+}
+
 /// Colors (105.1), W U B R G as indices 0..5.
 pub type ColorIndex = u8;
 
@@ -739,8 +748,12 @@ pub enum Mod {
     MustAttack(Option<Expr>),
     /// 509.1c: blocks this attacker if able.
     MustBlock(Expr),
-    /// 613.1f: has all activated abilities of these objects (their printed cards).
-    ActivatedAbilitiesOf(Expr),
+    /// 613.1f, grant by query: has the abilities of these kinds that these objects have
+    /// (Necrotic Ooze, Experiment Kraj, Mairsil), each with its arguments.
+    AbilitiesOf {
+        from: Expr,
+        kind: AbilityKind,
+    },
     /// Players: may cast spells matching from the top of their library (and it's revealed).
     PlayFromTop(Pred),
     /// 601.3: a card may be cast from this zone by its owner; with `cost`, only for that
