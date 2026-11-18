@@ -1,0 +1,9 @@
+(card "Spined Thopter"
+  (oracle-id "45f2af87-0235-49f8-a63d-370faff3a097")
+  (cost {2}{U/P})
+  (types artifact creature)
+  (subtypes phyrexian thopter)
+  (pt 2 1)
+  ; ({U/P} can be paid with either {U} or 2 life.)
+  ; Flying
+  (keyword flying))

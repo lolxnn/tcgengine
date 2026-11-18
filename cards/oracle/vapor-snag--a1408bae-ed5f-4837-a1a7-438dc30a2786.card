@@ -1,0 +1,10 @@
+(card "Vapor Snag"
+  (oracle-id "a1408bae-ed5f-4837-a1a7-438dc30a2786")
+  (cost {U})
+  (types instant)
+  ; Return target creature to its owner's hand. Its controller loses 1 life.
+  (spell
+    (target t creature-permanent)
+    (let p (controller-of t))
+    (move t :to hand)
+    (lose-life p 1)))

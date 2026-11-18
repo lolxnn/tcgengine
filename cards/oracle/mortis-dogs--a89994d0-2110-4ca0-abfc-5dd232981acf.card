@@ -1,0 +1,10 @@
+(card "Mortis Dogs"
+  (oracle-id "a89994d0-2110-4ca0-abfc-5dd232981acf")
+  (cost {3}{B})
+  (types creature)
+  (subtypes phyrexian dog)
+  (pt 2 2)
+  ; Whenever this creature attacks, it gets +2/+0 until end of turn.
+  ; When this creature dies, target player loses life equal to its power.
+  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 2 0))))
+  (triggered (dies x (is this)) (target p (players)) (lose-life p (power x))))

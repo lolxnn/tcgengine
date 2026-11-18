@@ -1,0 +1,10 @@
+(card "Caress of Phyrexia"
+  (oracle-id "8253fcac-0c07-41e8-afa4-34021f9ef6f4")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Target player draws three cards, loses 3 life, and gets three poison counters.
+  (spell
+    (target p (players))
+    (draw p 3)
+    (lose-life p 3)
+    (put-counters p poison 3)))

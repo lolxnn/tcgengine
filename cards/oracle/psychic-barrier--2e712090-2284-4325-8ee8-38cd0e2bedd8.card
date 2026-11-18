@@ -1,0 +1,10 @@
+(card "Psychic Barrier"
+  (oracle-id "2e712090-2284-4325-8ee8-38cd0e2bedd8")
+  (cost {U}{U})
+  (types instant)
+  ; Counter target creature spell. Its controller loses 1 life.
+  (spell
+    (target s (spells creature))
+    (let p (controller-of s))
+    (counter s)
+    (lose-life p 1)))

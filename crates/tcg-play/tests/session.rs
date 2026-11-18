@@ -67,7 +67,19 @@ fn auto_pay_pays_colors() {
             assert!(!r.contains("\"error\""), "{r}");
             let r = s.command("auto 1 1");
             // Auto-pay may stop in a payment only when no mana ability is left to activate.
-            if r.contains("\"paying\":true") {
+            // Auto-pay may stop only when no remaining source makes a color still owed (the
+            // payment can't finish: the player cancels), or at a Phyrexian symbol (mana or 2
+            // life is the player's choice, 107.4f).
+            let owed = r.split("\"owed\":\"").nth(1).and_then(|x| x.split('"').next()).unwrap_or("");
+            let mana_labels: Vec<&str> = r.split("{\"i\":").filter(|o| o.contains("\"cat\":\"mana\"")).collect();
+            let helps = ['W', 'U', 'B', 'R', 'G'].iter().any(|c| {
+                owed.contains(&format!("{{{c}}}"))
+                    && mana_labels.iter().any(|l| l.contains(&format!("{{{c}}}")) || l.contains("any color"))
+            });
+            if r.contains("\"paying\":true")
+                && !r.contains("Pay 2 life for")
+                && (helps || !owed.contains(['W', 'U', 'B', 'R', 'G']))
+            {
                 assert!(!r.contains("\"cat\":\"mana\""), "auto-pay stopped with mana available (seed {seed}): {r}");
                 // A cost choice (which creature to sacrifice, …) is the player's, not auto-pay's.
                 assert!(

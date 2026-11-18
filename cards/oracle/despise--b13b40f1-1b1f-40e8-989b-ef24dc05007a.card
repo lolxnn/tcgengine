@@ -1,0 +1,10 @@
+(card "Despise"
+  (oracle-id "b13b40f1-1b1f-40e8-989b-ef24dc05007a")
+  (cost {B})
+  (types sorcery)
+  ; Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.
+  (spell
+    (target p (opponents))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (or creature planeswalker)) :by you)
+    (discard c)))

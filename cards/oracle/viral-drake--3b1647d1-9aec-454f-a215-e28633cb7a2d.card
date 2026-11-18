@@ -1,0 +1,12 @@
+(card "Viral Drake"
+  (oracle-id "3b1647d1-9aec-454f-a215-e28633cb7a2d")
+  (cost {3}{U})
+  (types creature)
+  (subtypes phyrexian drake)
+  (pt 1 4)
+  ; Flying
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  ; {3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (keyword flying)
+  (keyword infect)
+  (activated (cost {3}{U}) (proliferate you)))

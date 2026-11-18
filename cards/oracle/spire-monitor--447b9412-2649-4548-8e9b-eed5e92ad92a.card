@@ -1,0 +1,10 @@
+(card "Spire Monitor"
+  (oracle-id "447b9412-2649-4548-8e9b-eed5e92ad92a")
+  (cost {4}{U})
+  (types creature)
+  (subtypes phyrexian drake)
+  (pt 3 3)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  ; Flying
+  (keyword flash)
+  (keyword flying))

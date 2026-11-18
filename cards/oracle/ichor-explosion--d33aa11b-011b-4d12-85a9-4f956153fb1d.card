@@ -1,0 +1,10 @@
+(card "Ichor Explosion"
+  (oracle-id "d33aa11b-011b-4d12-85a9-4f956153fb1d")
+  (cost {5}{B}{B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; All creatures get -X/-X until end of turn, where X is the sacrificed creature's power.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (let n (power c))
+    (effect :end-of-turn (affect (permanents creature) (modify-pt (- 0 n) (- 0 n))))))

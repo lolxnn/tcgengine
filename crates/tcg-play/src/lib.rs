@@ -2030,6 +2030,14 @@ fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
     let p = g.pending()?;
     let (generic, colored) = g.paying()?;
     let pool = g.pool(p.decider);
+    // 107.4f: Phyrexian symbols still owed, by color: paid with mana when a source makes it;
+    // paying 2 life instead is the player's decision, never auto-pay's.
+    let parts: Vec<(u32, tcg_ir::CostPart)> = match g.decision_context() {
+        Some(DecisionContext::Pay { parts, .. }) => parts.to_vec(),
+        _ => Vec::new(),
+    };
+    let phyrexian: Vec<u32> =
+        (0..5u8).map(|c| parts.iter().filter(|(_, x)| *x == tcg_ir::CostPart::Phyrexian(c)).count() as u32).collect();
     // Colors still missing after the pool, and whether anything is missing at all.
     let need: Vec<bool> = (0..5).map(|c| colored[c] > pool[c]).collect();
     let missing_colored: u32 = (0..5).map(|c| colored[c].saturating_sub(pool[c])).sum();
@@ -2079,7 +2087,11 @@ fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             } else if short {
                 cands.first().map(|c| c.0)
             } else {
-                None
+                // A Phyrexian symbol whose color a source can make (and the pool lacks).
+                cands
+                    .iter()
+                    .find(|c| c.1.iter().any(|&x| x < 5 && phyrexian[x] > pool[x].saturating_sub(colored[x])))
+                    .map(|c| c.0)
             };
             // Lookahead: the greedy choice first, then the other sources; the first after
             // which a greedy finish completes the payment (on a copy) is taken.
@@ -2117,7 +2129,14 @@ fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             .iter()
             .position(|r| matches!(r, Response::Spend(c) if (*c as usize) < 5 && owed[*c as usize] > 0))
             .or_else(|| legal.iter().position(|r| matches!(r, Response::Spend(_))))
-            .or_else(|| legal.iter().position(|r| matches!(r, Response::PayPart(_)))),
+            // Other parts (tapping, sacrificing, …) start their own choices; a Phyrexian symbol
+            // left over would be paid with life, which is the player's choice.
+            .or_else(|| {
+                legal.iter().position(|r| {
+                    matches!(r, Response::PayPart(i)
+                        if !parts.iter().any(|(j, x)| j == i && matches!(x, tcg_ir::CostPart::Phyrexian(_))))
+                })
+            }),
         _ => None,
     }
 }

@@ -1,0 +1,9 @@
+(card "Pith Driller"
+  (oracle-id "62d293a6-4fad-4aaa-af87-62d705e243ca")
+  (cost {4}{B/P})
+  (types artifact creature)
+  (subtypes phyrexian horror)
+  (pt 2 4)
+  ; ({B/P} can be paid with either {B} or 2 life.)
+  ; When this creature enters, put a -1/-1 counter on target creature.
+  (triggered (enters x (is this)) (target t creature-permanent) (put-counters t -1/-1 1)))

@@ -1,0 +1,11 @@
+(card "Enslave"
+  (oracle-id "879ba7c4-4557-4166-adb0-b52454816e5a")
+  (cost {4}{B}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; You control enchanted creature.
+  ; At the beginning of your upkeep, enchanted creature deals 1 damage to its owner.
+  (enchant creature)
+  (static (affect (enchanted) (control you)))
+  (triggered (step-begins upkeep :of you) (damage (enchanted) 1 (owner-of (enchanted)))))

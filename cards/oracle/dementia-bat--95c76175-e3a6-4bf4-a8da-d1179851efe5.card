@@ -1,0 +1,13 @@
+(card "Dementia Bat"
+  (oracle-id "95c76175-e3a6-4bf4-a8da-d1179851efe5")
+  (cost {4}{B})
+  (types creature)
+  (subtypes phyrexian bat)
+  (pt 2 2)
+  ; Flying
+  ; {4}{B}, Sacrifice this creature: Target player discards two cards.
+  (keyword flying)
+  (activated (cost {4}{B} (sacrifice s (permanents (is this))))
+    (target p (players))
+    (choose ds (cards-in p hand) :by p :count 2 :hidden)
+    (discard ds)))

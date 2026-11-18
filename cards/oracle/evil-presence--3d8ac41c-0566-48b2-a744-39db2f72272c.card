@@ -1,0 +1,9 @@
+(card "Evil Presence"
+  (oracle-id "3d8ac41c-0566-48b2-a744-39db2f72272c")
+  (cost {B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  ; Enchanted land is a Swamp.
+  (enchant land)
+  (static (affect (enchanted) (set-subtypes swamp))))

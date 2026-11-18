@@ -1,0 +1,10 @@
+(card "Reaper of Sheoldred"
+  (oracle-id "251cee41-30f5-4bba-93cd-31493a5ea051")
+  (cost {4}{B})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 2 5)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  ; Whenever a source deals damage to this creature, that source's controller gets a poison counter.
+  (keyword infect)
+  (triggered (dealt-damage :source (s any) :to-object (o (is this))) (put-counters (controller-of s) poison 1)))

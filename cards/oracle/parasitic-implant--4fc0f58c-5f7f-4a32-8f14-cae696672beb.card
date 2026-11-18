@@ -1,0 +1,11 @@
+(card "Parasitic Implant"
+  (oracle-id "4fc0f58c-5f7f-4a32-8f14-cae696672beb")
+  (cost {3}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; At the beginning of your upkeep, enchanted creature's controller sacrifices it and you create a 1/1 colorless Phyrexian Myr artifact creature token.
+  (enchant creature)
+  (triggered (step-begins upkeep :of you)
+    (sacrifice (enchanted))
+    (create-tokens 1 (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))
