@@ -140,3 +140,57 @@ fn curse_put_onto_the_battlefield_attached_to_a_player() {
     let v = d.game.view(Audience::Omniscient);
     assert!(v.battlefield.iter().any(|o| o.attached_player == Some(P1)), "the Curse enchants P1");
 }
+
+/// "Return two cards at random from your graveyard": chosen with the game's seeded generator
+/// (the same seed, the same cards).
+/// CR: 701.9b
+#[test]
+fn cards_at_random() {
+    let run = || {
+        let mut d = scenario(
+            Spec {
+                battlefield: vec!["Forest"; 4],
+                hand: vec!["Make a Wish"],
+                graveyard: vec!["Runeclaw Bear", "Shock", "Siege Mastodon", "Doom Blade"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        d.cast(P0, "Make a Wish", &[], vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        let v = d.game.view(Audience::Omniscient);
+        let mut hand: Vec<String> =
+            v.players[0].hand.iter().filter_map(|o| d.game.chars(o.id).map(|c| c.name)).collect();
+        hand.sort();
+        (hand, v.players[0].graveyard.len())
+    };
+    let (hand, graveyard) = run();
+    assert_eq!(graveyard, 3, "two returned, Make a Wish itself added: {hand:?}");
+    assert_eq!(run().0, hand, "deterministic");
+}
+
+/// "Whenever you cast a spell from your graveyard": a flashback cast triggers it, a cast from
+/// the hand doesn't.
+/// CR: 601.2a, 702.34a
+#[test]
+fn cast_from_graveyard_trigger() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Burning Vengeance"], vec!["Mountain"; 2], vec!["Island"; 3]].concat(),
+            hand: vec!["Shock"],
+            graveyard: vec!["Desperate Ravings"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Shock", &[TargetChoice::Player(P1)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 18, "from the hand: no trigger");
+    let ravings = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.answer(Response::Cast(ravings));
+    d.pay(vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 16, "flashback: 2 damage");
+}

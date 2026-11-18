@@ -283,6 +283,12 @@ pub enum Event {
     EndDelayed {
         id: u32,
     },
+    /// 701.9b: `count` objects chosen at random among these; filled in when applied.
+    RandomObjects {
+        among: Vec<ObjectId>,
+        count: u32,
+        chosen: Vec<ObjectId>,
+    },
     /// 705: a player chosen at random among these; filled in when applied.
     RandomPlayer {
         among: Vec<PlayerId>,

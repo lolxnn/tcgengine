@@ -1022,6 +1022,14 @@ impl State {
                 });
             }
             Event::EndDelayed { id } => self.core.delayed.retain(|d| d.id != *id),
+            Event::RandomObjects { among, count, chosen } => {
+                let mut pool = among.clone();
+                chosen.clear();
+                while chosen.len() < *count as usize && !pool.is_empty() {
+                    let i = self.core.rng.below(pool.len() as u64) as usize;
+                    chosen.push(pool.remove(i));
+                }
+            }
             Event::RandomPlayer { among, chosen } => {
                 if !among.is_empty() {
                     *chosen = Some(among[self.core.rng.below(among.len() as u64) as usize]);

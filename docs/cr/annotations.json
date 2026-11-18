@@ -2184,6 +2184,17 @@
       "text_hash": "da95ff582a29649b"
     },
     {
+      "rule": "701.9b",
+      "reasoning": "(choose-random NAME OBJECTS [:count N]): objects chosen with the game's seeded generator when the event is applied (RandomObjects), so replays are exact; discarding at random composes it with discard.",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "f3cccdda1a0ff501"
+    },
+    {
       "rule": "701.10e",
       "status": "implemented",
       "reasoning": "Double the counters: put as many more of that kind.",

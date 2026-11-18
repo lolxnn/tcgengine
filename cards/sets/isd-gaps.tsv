@@ -1,10 +1,4 @@
 # oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (in this set)	class
-8b96c334-82c7-4511-805e-f04c27514d7c	Desperate Ravings	choosing objects at random (CR 701.9b)		6	shared
-8bca5627-27c2-4d10-85c5-2451daa94c5d	Woodland Sleuth	choosing objects at random (CR 701.9b)		6	shared
-888ccda6-896f-40f3-93a1-efc48254af34	Make a Wish	choosing objects at random (CR 701.9b)		6	shared
-614f748b-5d31-440d-a7c0-3ba12dc63c24	Ghoulraiser	choosing objects at random (CR 701.9b)		6	shared
-1b9df437-6988-4ddc-80c4-893e11076067	Charmbreaker Devils	choosing objects at random (CR 701.9b)		6	shared
-3c4d5392-27cf-492e-9ae1-dee330b82223	Moldgraf Monstrosity	choosing objects at random (CR 701.9b)		6	shared
 498707db-258f-423a-9ff6-9e294fce84d6	Skaab Goliath	additional cost on a permanent spell (X: Harvest Pyre) (CR 118.8, 601.2b)		5	shared
 03025ec0-75fe-439d-b0c1-9bdb0f0ff336	Makeshift Mauler	additional cost on a permanent spell (X: Harvest Pyre) (CR 118.8, 601.2b)		5	shared
 83734824-1cad-4649-87ae-a5c338771c4c	Skaab Ruinator	additional cost on a permanent spell (X: Harvest Pyre) (CR 118.8, 601.2b)		5	shared
@@ -23,7 +17,6 @@ aa286dd5-aa19-446d-9003-684d81eb57ca	Laboratory Maniac	win the game (effect) (CR
 7a2484a9-04fd-41a0-8224-610c1c07ed10	Blasphemous Act	cost reduction by an expression (CR 601.2f)		1	one-off
 0b8adb9e-97a5-43d9-87d6-993f22edaf3b	Gutter Grime	a token's ability referring to its creator (CR 201.5a)		1	one-off
 1372dd15-cdb9-470c-b3e8-3423697e46e8	Tree of Redemption	exchange life total and toughness (CR 701.12)		1	one-off
-ef1fb174-9a34-43d0-8caf-9c1938147a12	Burning Vengeance	cast trigger filtered by the zone cast from (:from silently ignored) (CR 601.2a)		1	one-off
 b685fff3-f1b4-42d5-9b7b-e0885bcc92d2	Ghoulcaller's Chant	targets that depend on the chosen mode (CR 601.2c, 700.2)		1	one-off
 704aaf92-590f-46d3-8b39-4ab84e1c766d	Back from the Brink	cost: pay the mana cost of the chosen card (CR 118.8, 202.1)		1	one-off
 4b2e9aa9-6f91-41de-84b6-e9a89be06a53	Dissipate	counter a spell into exile (CR 701.6a)		1	one-off

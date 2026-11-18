@@ -1600,6 +1600,22 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             Stmt::ChooseNumber { bind, by, max }
         }
+        // (choose-random NAME OBJECTS [:count N]): objects chosen at random (701.9b).
+        "choose-random" => {
+            let [name, set] = pos[..] else { return err(x, "(choose-random NAME OBJECTS [:count N])") };
+            let (from, t) = expr(set, cx)?;
+            expect(set, t, &[Ty::Objects], "objects")?;
+            let count = match named.get("count").copied().flatten() {
+                Some(n) => {
+                    let (e, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    e
+                }
+                None => Expr::Int(1),
+            };
+            let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Moved);
+            Stmt::ChooseRandom { bind, from, count }
+        }
         "choose-random-player" => {
             let [name, set] = pos[..] else { return err(x, "(choose-random-player NAME PLAYERS)") };
             let (from, t) = expr(set, cx)?;

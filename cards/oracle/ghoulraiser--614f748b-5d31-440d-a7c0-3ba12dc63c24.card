@@ -1,0 +1,10 @@
+(card "Ghoulraiser"
+  (oracle-id "614f748b-5d31-440d-a7c0-3ba12dc63c24")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 2)
+  ; When this creature enters, return a Zombie card at random from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (choose-random c (cards-in you graveyard (subtype zombie)))
+    (move c :to hand)))

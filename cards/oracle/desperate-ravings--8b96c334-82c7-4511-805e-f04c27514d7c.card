@@ -1,0 +1,11 @@
+(card "Desperate Ravings"
+  (oracle-id "8b96c334-82c7-4511-805e-f04c27514d7c")
+  (cost {1}{R})
+  (types instant)
+  ; Draw two cards, then discard a card at random.
+  (spell
+    (draw you 2)
+    (choose-random c (cards-in you hand))
+    (discard c))
+  ; Flashback {2}{U}
+  (flashback (cost {2}{U})))

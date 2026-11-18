@@ -124,6 +124,7 @@ enum Capture {
     Flip,
     /// The player chosen at random.
     RandomPlayer,
+    RandomObjects,
     Moved,
     Amount,
     Paid,
@@ -968,6 +969,14 @@ impl Game {
                 };
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
+            Stmt::ChooseRandom { bind, from, count } => {
+                let among = self.eval(ctx, &env, from).objects();
+                let count = self.eval(ctx, &env, count).int().max(0) as u32;
+                f.wait =
+                    Some(Wait::Child { bind: bind.0, kind: Capture::RandomObjects, log_from: self.state.log().len() });
+                let child = f.propose(Cause::Effect, vec![Event::RandomObjects { among, count, chosen: Vec::new() }]);
+                Some(Next::Call(Frame::Program(f.clone()), child))
+            }
             // 705
             Stmt::ChooseRandomPlayer { bind, from } => {
                 let among = self.eval(ctx, &env, from).players();
@@ -1094,6 +1103,13 @@ impl Game {
                     })
                     .collect(),
             ),
+            Capture::RandomObjects => self.state.log()[log_from..]
+                .iter()
+                .find_map(|e| match &e.env.event {
+                    Event::RandomObjects { chosen, .. } => Some(Value::Objects(chosen.clone())),
+                    _ => None,
+                })
+                .unwrap_or(Value::Objects(Vec::new())),
             Capture::RandomPlayer => self.state.log()[log_from..]
                 .iter()
                 .find_map(|e| match e.env.event {

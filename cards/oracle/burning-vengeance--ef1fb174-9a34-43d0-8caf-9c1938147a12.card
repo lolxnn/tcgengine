@@ -1,0 +1,8 @@
+(card "Burning Vengeance"
+  (oracle-id "ef1fb174-9a34-43d0-8caf-9c1938147a12")
+  (cost {2}{R})
+  (types enchantment)
+  ; Whenever you cast a spell from your graveyard, this enchantment deals 2 damage to any target.
+  (triggered (casts s any :by you :from graveyard)
+    (target t any-target)
+    (damage this 2 t)))

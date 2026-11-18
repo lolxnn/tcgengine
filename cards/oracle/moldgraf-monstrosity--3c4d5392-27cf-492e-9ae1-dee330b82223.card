@@ -1,0 +1,14 @@
+(card "Moldgraf Monstrosity"
+  (oracle-id "3c4d5392-27cf-492e-9ae1-dee330b82223")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 8 8)
+  ; Trample
+  (keyword trample)
+  ; When this creature dies, exile it, then return two creature cards at random from your
+  ; graveyard to the battlefield.
+  (triggered (dies x (is this))
+    (exile (new-object this))
+    (choose-random cs (cards-in you graveyard creature) :count 2)
+    (move cs :to battlefield)))

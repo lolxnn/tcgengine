@@ -473,6 +473,12 @@ pub enum Stmt {
         by: Expr,
         max: Expr,
     },
+    /// 701.9b and "at random": `count` objects chosen at random among a set.
+    ChooseRandom {
+        bind: Bind,
+        from: Expr,
+        count: Expr,
+    },
     /// 705: choose a player at random.
     ChooseRandomPlayer {
         bind: Bind,

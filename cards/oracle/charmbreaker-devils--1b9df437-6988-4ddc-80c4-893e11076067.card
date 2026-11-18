@@ -1,0 +1,14 @@
+(card "Charmbreaker Devils"
+  (oracle-id "1b9df437-6988-4ddc-80c4-893e11076067")
+  (cost {5}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 4 4)
+  ; At the beginning of your upkeep, return an instant or sorcery card at random from your
+  ; graveyard to your hand.
+  (triggered (step-begins upkeep :of you)
+    (choose-random c (cards-in you graveyard (or instant sorcery)))
+    (move c :to hand))
+  ; Whenever you cast an instant or sorcery spell, this creature gets +4/+0 until end of turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 4 0)))))
