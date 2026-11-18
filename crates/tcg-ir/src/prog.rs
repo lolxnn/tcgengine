@@ -546,6 +546,12 @@ pub enum CostPart {
         from: Expr,
         count: u32,
     },
+    /// "Exile X cards from your graveyard" (Harvest Pyre): X is announced as the spell is
+    /// cast (601.2b); the part becomes `ExileFrom` with that count when the cost is fixed.
+    ExileX {
+        bind: Bind,
+        from: Expr,
+    },
     PayLife(u32),
     /// 606.4: put (+) or remove (−) loyalty counters on this permanent.
     Loyalty(i32),

@@ -1,0 +1,16 @@
+(card "Gutter Grime"
+  (oracle-id "0b8adb9e-97a5-43d9-87d6-993f22edaf3b")
+  (cost {4}{G})
+  (types enchantment)
+  ; Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then
+  ; create a green Ooze creature token with "This token's power and toughness are each equal to
+  ; the number of slime counters on Gutter Grime."
+  ; (The token's ability names this Gutter Grime: an inline ability closed over `granter`, so
+  ; each Ooze follows the Grime that made it, and is 0/0 once it's gone. Recorded deviation:
+  ; it's granted by an effect, so a copy of the token doesn't copy it.)
+  (triggered (dies d (and creature (not token) (controlled-by you)))
+    (put-counters this slime 1)
+    (as oozes (create-tokens 1 (token "Ooze" (types creature) (subtypes ooze) (colors green) (pt 0 0))))
+    (effect :forever
+      (affect oozes
+        (add-ability (static (affect this (cda-pt (counters granter slime) (counters granter slime)))))))))

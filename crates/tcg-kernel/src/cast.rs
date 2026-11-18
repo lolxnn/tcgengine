@@ -695,6 +695,8 @@ impl Game {
                     }
                 }
                 CostPart::GenericMana(_) => unknown = true,
+                // X may be 0 (announced later, 601.2b).
+                CostPart::ExileX { .. } => {}
                 // A mana cost given by an expression: part of the mana to pay (none: unpayable).
                 CostPart::Mana(e) => match self.eval(ctx, env, e) {
                     Value::Mana(c) => {
@@ -1134,6 +1136,28 @@ impl Game {
                     matches!(self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden),
                         Some(Ability::Activated { cost, .. }) if cost.mana.as_ref().is_some_and(|m| m.x > 0))
                 });
+                // An additional cost that exiles X cards: X is at most the cards there are.
+                let exile_x = c
+                    .ability
+                    .is_none()
+                    .then(|| self.header(c.key).and_then(|p| p.header.additional_cost.clone()))
+                    .flatten()
+                    .and_then(|cost| {
+                        cost.parts.iter().find_map(|p| match p {
+                            CostPart::ExileX { from, .. } => Some(from.clone()),
+                            _ => None,
+                        })
+                    });
+                if let Some(from) = exile_x {
+                    let ctx = Ctx { this: c.from, you: c.player, it: None };
+                    let max = self.eval(ctx, &[], &from).objects().len() as u32;
+                    let player = c.player;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::ChooseX, min: 0, max },
+                    );
+                }
                 if ability_x || (c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0)) {
                     let pool: u32 = self.state.player(c.player).pool.iter().sum();
                     let sources = self.mana_abilities(c.player).len() as u32;
@@ -1278,6 +1302,13 @@ impl Game {
                     let mut m = cost.mana.unwrap_or_default();
                     m.generic += extra;
                     cost.mana = Some(m);
+                }
+                // 601.2b: "exile X cards" with the announced X.
+                let announced = self.state.stack_data(object).map_or(0, |d| d.x);
+                for p in cost.parts.iter_mut() {
+                    if let CostPart::ExileX { bind, from } = p {
+                        *p = CostPart::ExileFrom { bind: *bind, from: from.clone(), count: announced };
+                    }
                 }
                 // 601.2f: a mana cost given by an expression is fixed now.
                 let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();

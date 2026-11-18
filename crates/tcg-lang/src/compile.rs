@@ -1615,6 +1615,12 @@ fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 if ty != Ty::Objects {
                     return err(set, "expected a set of objects");
                 }
+                // (exile-from NAME SET :count x): X announced as the spell is cast (601.2b).
+                if k == "exile-from" && named.get("count").copied().flatten().and_then(Sx::atom) == Some("x") {
+                    let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Live);
+                    c.parts.push(CostPart::ExileX { bind, from });
+                    continue;
+                }
                 let n = count(cx)?;
                 // 608.2h: what was paid is read through last known information (Fling).
                 let bind = cx.bind(atom(name, "name")?, if n == 1 { Ty::Object } else { Ty::Objects }, BindKind::Live);

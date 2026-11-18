@@ -1,0 +1,10 @@
+(card "Harvest Pyre"
+  (oracle-id "00e36265-0cd8-4084-adf5-d1ed44f0d689")
+  (cost {1}{R})
+  (types instant)
+  ; As an additional cost to cast this spell, exile X cards from your graveyard.
+  ; Harvest Pyre deals X damage to target creature.
+  (spell
+    (additional-cost (cost (exile-from g (cards-in you graveyard) :count x)))
+    (target t creature-permanent)
+    (damage this x t)))

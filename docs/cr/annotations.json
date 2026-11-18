@@ -683,6 +683,17 @@
       "text_hash": "112745ad88866f7f"
     },
     {
+      "rule": "201.5a",
+      "reasoning": "A token's ability naming the object that created it (Gutter Grime) is an inline granted ability closed over granter (the captured referent); recorded deviation: granted, so not copiable.",
+      "code": [
+        "cards/oracle"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "8c5cceaf13eba70c"
+    },
+    {
       "rule": "202.2",
       "status": "implemented",
       "reasoning": "Colors from the mana cost; color-setting effects in layer 5.",
@@ -1297,12 +1308,13 @@
     {
       "rule": "601.2b",
       "status": "partial",
-      "reasoning": "The value of X is announced; other announcements (modes, splice) later.",
+      "reasoning": "X is also announced for an additional cost that exiles X cards ((exile-from NAME SET :count x), CostPart::ExileX), at most the cards available; the part becomes an exile of X cards when the total cost is fixed.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "419d483d48b713df"
     },

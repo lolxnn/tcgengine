@@ -479,3 +479,63 @@ fn choose_a_permanent_type() {
     assert_eq!(v.players[0].hand.len(), before - 1 + 2, "the two creature cards (the spell left the hand)");
     assert_eq!(v.players[0].graveyard.len(), 3, "the Forest, the Shock and the spell itself");
 }
+
+/// "As an additional cost, exile X cards from your graveyard. Deals X damage": X announced as
+/// it's cast, then the cost exiles that many.
+/// CR: 601.2b, 107.3
+#[test]
+fn exile_x_as_an_additional_cost() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Mountain"; 2],
+            hand: vec!["Harvest Pyre"],
+            graveyard: vec!["Shock", "Shock", "Shock"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Siege Mastodon"], ..Spec::default() },
+    );
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    let pyre = d.find(P0, "Harvest Pyre", false);
+    d.answer(Response::Cast(pyre));
+    assert!(pending(&d.game, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::ChooseX, max: 3, .. })));
+    d.answer(Response::Number(2));
+    d.answer(Response::Target(TargetChoice::Object(mastodon)));
+    let gy: Vec<Response> =
+        d.game.view(Audience::Omniscient).players[0].graveyard.iter().take(2).map(|o| Response::Object(o.id)).collect();
+    d.pay(gy);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.exile.len(), 2);
+    assert_eq!(v.battlefield.iter().find(|o| o.id == mastodon).map(|o| o.damage), Some(2));
+}
+
+/// Gutter Grime: the Ooze's ability names the Gutter Grime that made it (a captured
+/// referent); its power and toughness follow that Grime's counters.
+/// CR: 201.5a, 604.3
+#[test]
+fn token_ability_names_its_creator() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Gutter Grime", "Runeclaw Bear", "Elite Vanguard"], vec!["Mountain"; 2]].concat(),
+            hand: vec!["Shock", "Shock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let vanguard = d.find(P0, "Elite Vanguard", true);
+    d.cast(P0, "Shock", &[TargetChoice::Object(bear)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let oozes = |d: &tcg_harness::Driver| -> Vec<(Option<i32>, Option<i32>)> {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .filter_map(|o| d.game.chars(o.id).filter(|c| c.name == "Ooze").map(|c| (c.power, c.toughness)))
+            .collect()
+    };
+    assert_eq!(oozes(&d), vec![(Some(1), Some(1))]);
+    d.cast(P0, "Shock", &[TargetChoice::Object(vanguard)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(oozes(&d), vec![(Some(2), Some(2)), (Some(2), Some(2))], "both follow the counters");
+}
