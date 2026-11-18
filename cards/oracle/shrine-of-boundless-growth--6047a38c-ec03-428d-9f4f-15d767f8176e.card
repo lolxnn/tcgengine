@@ -1,0 +1,10 @@
+(card "Shrine of Boundless Growth"
+  (oracle-id "6047a38c-ec03-428d-9f4f-15d767f8176e")
+  (cost {3})
+  (types artifact)
+  ; At the beginning of your upkeep and whenever you cast a green spell, put a charge counter on this artifact.
+  ; {T}, Sacrifice this artifact: Add {C} for each charge counter on this artifact.
+  (triggered (step-begins upkeep :of you) (put-counters this charge 1))
+  (triggered (casts s (color green) :by you) (put-counters this charge 1))
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (add-mana you {C} :times (counters s charge))))

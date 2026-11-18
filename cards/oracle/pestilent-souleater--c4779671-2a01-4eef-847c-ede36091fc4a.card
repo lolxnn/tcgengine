@@ -1,0 +1,8 @@
+(card "Pestilent Souleater"
+  (oracle-id "c4779671-2a01-4eef-847c-ede36091fc4a")
+  (cost {5})
+  (types artifact creature)
+  (subtypes phyrexian insect)
+  (pt 3 3)
+  ; {B/P}: This creature gains infect until end of turn. ({B/P} can be paid with either {B} or 2 life. A creature with infect deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (activated (cost {B/P}) (effect :end-of-turn (affect this (add-ability (keyword infect))))))

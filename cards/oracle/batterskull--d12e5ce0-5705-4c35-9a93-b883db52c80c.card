@@ -1,0 +1,13 @@
+(card "Batterskull"
+  (oracle-id "d12e5ce0-5705-4c35-9a93-b883db52c80c")
+  (cost {5})
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  ; Equipped creature gets +4/+4 and has vigilance and lifelink.
+  ; {3}: Return this Equipment to its owner's hand.
+  ; Equip {5}
+  (keyword living-weapon)
+  (static (affect (enchanted) (modify-pt 4 4) (add-ability (keyword vigilance)) (add-ability (keyword lifelink))))
+  (activated (cost {3}) (move this :to hand))
+  (activated (cost {5}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

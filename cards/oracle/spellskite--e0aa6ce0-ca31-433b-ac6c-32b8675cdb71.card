@@ -1,0 +1,10 @@
+(card "Spellskite"
+  (oracle-id "e0aa6ce0-ca31-433b-ac6c-32b8675cdb71")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian horror)
+  (pt 0 4)
+  ; {U/P}: Change a target of target spell or ability to this creature. ({U/P} can be paid with either {U} or 2 life.)
+  (activated (cost {U/P})
+    (target s (objects stack any))
+    (retarget s this)))

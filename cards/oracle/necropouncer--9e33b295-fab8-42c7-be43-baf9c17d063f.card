@@ -1,0 +1,11 @@
+(card "Necropouncer"
+  (oracle-id "9e33b295-fab8-42c7-be43-baf9c17d063f")
+  (cost {6})
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  ; Equipped creature gets +3/+1 and has haste.
+  ; Equip {2}
+  (keyword living-weapon)
+  (static (affect (enchanted) (modify-pt 3 1) (add-ability (keyword haste))))
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

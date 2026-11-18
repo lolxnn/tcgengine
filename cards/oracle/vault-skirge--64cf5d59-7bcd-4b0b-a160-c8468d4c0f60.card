@@ -1,0 +1,11 @@
+(card "Vault Skirge"
+  (oracle-id "64cf5d59-7bcd-4b0b-a160-c8468d4c0f60")
+  (cost {1}{B/P})
+  (types artifact creature)
+  (subtypes phyrexian imp)
+  (pt 1 1)
+  ; ({B/P} can be paid with either {B} or 2 life.)
+  ; Flying
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword flying)
+  (keyword lifelink))

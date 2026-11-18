@@ -1,0 +1,10 @@
+(card "Toxic Nim"
+  (oracle-id "afc2a3a7-eb69-4fcb-b3a3-444dccb735d7")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes phyrexian zombie)
+  (pt 4 1)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  ; {B}: Regenerate this creature.
+  (keyword infect)
+  (activated (cost {B}) (regenerate this)))

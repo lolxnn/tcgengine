@@ -1,0 +1,6 @@
+(card "Darksteel Relic"
+  (oracle-id "2bda1fb1-528c-4e66-89f1-bb1a85e9181e")
+  (cost {0})
+  (types artifact)
+  ; Indestructible (Effects that say "destroy" don't destroy this artifact.)
+  (keyword indestructible))

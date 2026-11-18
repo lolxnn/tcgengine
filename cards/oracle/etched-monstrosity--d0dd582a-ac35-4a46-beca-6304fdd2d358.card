@@ -1,0 +1,10 @@
+(card "Etched Monstrosity"
+  (oracle-id "d0dd582a-ac35-4a46-beca-6304fdd2d358")
+  (cost {5})
+  (types artifact creature)
+  (subtypes phyrexian golem)
+  (pt 10 10)
+  ; This creature enters with five -1/-1 counters on it.
+  ; {W}{U}{B}{R}{G}, Remove five -1/-1 counters from this creature: Target player draws three cards.
+  (static (replace (enters h (is this)) (modify (with-counters -1/-1 5))))
+  (activated (cost {W}{U}{B}{R}{G} (remove-counters -1/-1 5)) (target p (players)) (draw p 3)))

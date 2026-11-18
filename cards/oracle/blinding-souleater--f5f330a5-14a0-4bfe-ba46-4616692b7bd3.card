@@ -1,0 +1,8 @@
+(card "Blinding Souleater"
+  (oracle-id "f5f330a5-14a0-4bfe-ba46-4616692b7bd3")
+  (cost {3})
+  (types artifact creature)
+  (subtypes phyrexian cleric)
+  (pt 1 3)
+  ; {W/P}, {T}: Tap target creature. ({W/P} can be paid with either {W} or 2 life.)
+  (activated (cost {W/P} (tap)) (target t creature-permanent) (tap t)))

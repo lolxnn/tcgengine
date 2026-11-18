@@ -1,0 +1,7 @@
+(card "Phyrexia's Core"
+  (oracle-id "b6cc062c-eb39-46ee-bd6d-17f1db0ac50d")
+  (types land)
+  ; {T}: Add {C}.
+  ; {1}, {T}, Sacrifice an artifact: You gain 1 life.
+  (activated (cost (tap)) (add-mana you {C}))
+  (activated (cost {1} (tap) (sacrifice a (permanents (and artifact (controlled-by you))))) (gain-life you 1)))

@@ -1,0 +1,12 @@
+(card "Lashwrithe"
+  (oracle-id "066ba81e-b32d-4808-97ab-0b5f52d557e4")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  ; Equipped creature gets +1/+1 for each Swamp you control.
+  ; Equip {B/P}{B/P} ({B/P} can be paid with either {B} or 2 life.)
+  (keyword living-weapon)
+  (static (affect (enchanted)
+    (modify-pt (count (permanents (and (subtype swamp) (controlled-by you)))) (count (permanents (and (subtype swamp) (controlled-by you)))))))
+  (activated (cost {B/P}{B/P}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

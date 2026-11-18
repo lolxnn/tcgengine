@@ -1,0 +1,8 @@
+(card "Immolating Souleater"
+  (oracle-id "fb260f5a-b937-435b-ab18-dcc57d6845df")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian dog)
+  (pt 1 1)
+  ; {R/P}: This creature gets +1/+0 until end of turn. ({R/P} can be paid with either {R} or 2 life.)
+  (activated (cost {R/P}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

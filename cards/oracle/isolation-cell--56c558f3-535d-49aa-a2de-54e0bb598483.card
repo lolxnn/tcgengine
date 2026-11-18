@@ -1,0 +1,8 @@
+(card "Isolation Cell"
+  (oracle-id "56c558f3-535d-49aa-a2de-54e0bb598483")
+  (cost {4})
+  (types artifact)
+  ; Whenever an opponent casts a creature spell, that player loses 2 life unless they pay {2}.
+  (triggered (casts s creature :by (opponents))
+    (let p (controller-of s))
+    (unless-pays p (cost {2}) (lose-life p 2))))

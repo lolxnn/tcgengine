@@ -1,0 +1,13 @@
+(card "Sword of War and Peace"
+  (oracle-id "b10ad415-0aae-4d70-82e6-a4055a40cbe4")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from red and from white.
+  ; Whenever equipped creature deals combat damage to a player, this Equipment deals damage to that player equal to the number of cards in their hand and you gain 1 life for each card in your hand.
+  ; Equip {2}
+  (static (affect (enchanted) (modify-pt 2 2) (protection (color red)) (protection (color white))))
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (damage this (count (cards-in p hand)) p)
+    (gain-life you (count (cards-in you hand))))
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

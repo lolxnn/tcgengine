@@ -1,0 +1,16 @@
+(card "Sheoldred, Whispering One"
+  (oracle-id "9218b56d-aaec-482f-99e9-d95d227bfe25")
+  (cost {5}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 6 6)
+  ; Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+  ; At the beginning of your upkeep, return target creature card from your graveyard to the battlefield.
+  ; At the beginning of each opponent's upkeep, that player sacrifices a creature of their choice.
+  (keyword swampwalk)
+  (triggered (step-begins upkeep :of you) (target c (cards-in you graveyard creature)) (move c :to battlefield))
+  (triggered (step-begins upkeep :of (opponents))
+    (let p (active-player))
+    (choose c (permanents (and creature (controlled-by p))) :by p)
+    (sacrifice c)))
