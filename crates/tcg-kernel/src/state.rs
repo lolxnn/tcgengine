@@ -1133,7 +1133,8 @@ impl State {
                 }
             }
             // 111.1: tokens enter the battlefield under that player's control.
-            Event::CreateTokens { card, controller, count, created } => {
+            Event::CreateTokens { card, controller, count, tapped, attacking, created } => {
+                let attacking = *attacking;
                 for _ in 0..*count {
                     if self.core.objects.len() >= self.limits.max_objects {
                         return Err(Limit::Objects);
@@ -1150,7 +1151,7 @@ impl State {
                                 owner: *controller,
                                 controller: *controller,
                                 zone: Zone::Battlefield,
-                                tapped: false,
+                                tapped: *tapped || attacking.is_some(),
                                 damage: 0,
                                 timestamp: ts,
                                 control_turn: self.core.turn_number,
@@ -1168,6 +1169,9 @@ impl State {
                     );
                     self.core.battlefield.push(id);
                     created.push(id);
+                    if let (Some(p), Some(c)) = (attacking, self.core.combat.as_mut()) {
+                        c.attackers.push((id, p));
+                    }
                 }
             }
             // 114.1: an emblem in its owner's command zone.

@@ -197,7 +197,7 @@ impl Game {
                         prog.header.targets.iter().all(|t| !target_candidates(self, ctx, &[], &t.from).is_empty()),
                         prog.header.additional_cost.clone(),
                     ),
-                    None => (true, None),
+                    None => (true, self.card_additional_cost(self.state.object(o).expect("card").card)),
                 };
                 let mut cost = extra.unwrap_or_default();
                 cost.mana = Some(self.prospective_mana_cost(o, p));
@@ -802,6 +802,14 @@ impl Game {
         })
     }
 
+    /// 118.8: a permanent card's "As an additional cost to cast this spell".
+    fn card_additional_cost(&self, card: crate::db::CardId) -> Option<Cost> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::AdditionalCost(c) => Some(c.clone()),
+            _ => None,
+        })
+    }
+
     /// 702.5d: the players an "Enchant player" Aura can enchant.
     pub(crate) fn enchant_players(&self, card: crate::db::CardId) -> Option<tcg_ir::Expr> {
         self.db.def(card).abilities.iter().find_map(|a| match a {
@@ -1022,8 +1030,11 @@ impl Game {
                 let object = c.object.expect("on the stack");
                 let cost = match c.ability {
                     None => {
-                        let mut cost =
-                            self.header(c.key).and_then(|p| p.header.additional_cost.clone()).unwrap_or_default();
+                        let mut cost = self
+                            .header(c.key)
+                            .and_then(|p| p.header.additional_cost.clone())
+                            .or_else(|| self.card_additional_cost(c.key.card))
+                            .unwrap_or_default();
                         let mut m = if c.free { ManaCost::default() } else { self.total_mana_cost(object) };
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {

@@ -194,3 +194,54 @@ fn cast_from_graveyard_trigger() {
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 16, "flashback: 2 damage");
 }
+
+/// "As an additional cost to cast this spell, exile a creature card from your graveyard" on a
+/// creature: it can't be cast without one, and casting it exiles one.
+/// CR: 118.8, 601.2f
+#[test]
+fn additional_cost_on_a_permanent_spell() {
+    let d = scenario(
+        Spec { battlefield: vec!["Island"; 3], hand: vec!["Stitched Drake"], ..Spec::default() },
+        Spec::default(),
+    );
+    let drake = d.find(P0, "Stitched Drake", false);
+    assert!(!legal(&d).contains(&Response::Cast(drake)), "no creature card to exile");
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Island"; 3],
+            hand: vec!["Stitched Drake"],
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let drake = d.find(P0, "Stitched Drake", false);
+    d.answer(Response::Cast(drake));
+    let bear = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.pay(vec![Response::Object(bear)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.players[0].graveyard.is_empty() && v.exile.len() == 1, "the Bear is exiled");
+    assert!(v.battlefield.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Stitched Drake")));
+}
+
+/// "Create a 4/4 … Angel … that's tapped and attacking. Exile that token at end of combat."
+/// CR: 508.4
+#[test]
+fn token_enters_tapped_and_attacking() {
+    let mut d = scenario(Spec { battlefield: vec!["Geist of Saint Traft"], ..Spec::default() }, Spec::default());
+    let geist = d.find(P0, "Geist of Saint Traft", true);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: geist, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.step() == Some(Step::CombatDamage) || g.step() == Some(Step::EndOfCombat));
+    let v = d.game.view(Audience::Omniscient);
+    let angel = v.battlefield.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Angel"));
+    assert!(angel.is_some_and(|a| a.tapped && a.attacking), "tapped and attacking");
+    d.pass_until(|g| g.step() == Some(Step::PostcombatMain));
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[1].life, 14, "2 from Geist, 4 from the Angel");
+    assert!(!v.battlefield.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Angel")), "exiled");
+}

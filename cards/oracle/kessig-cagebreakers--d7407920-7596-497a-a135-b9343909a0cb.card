@@ -1,0 +1,12 @@
+(card "Kessig Cagebreakers"
+  (oracle-id "d7407920-7596-497a-a135-b9343909a0cb")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 4)
+  ; Whenever this creature attacks, create a 2/2 green Wolf creature token that's tapped and
+  ; attacking for each creature card in your graveyard.
+  (triggered (attacks x (is this))
+    (create-tokens (count (cards-in you graveyard creature))
+      (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))
+      :tapped :attacking)))

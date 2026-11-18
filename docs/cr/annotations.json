@@ -412,6 +412,17 @@
       "text_hash": "eea3d5a6b8752627"
     },
     {
+      "rule": "118.8",
+      "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header. Both are part of the total cost (601.2f) and of castability.",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "196ba84e22aa8cc7"
+    },
+    {
       "rule": "118.12",
       "status": "partial",
       "reasoning": "Unless-pays: the player chooses to pay; the payment runs in its own journal scope.",
@@ -1001,6 +1012,17 @@
         "k5"
       ],
       "text_hash": "008ea8349f62c8fc"
+    },
+    {
+      "rule": "508.4",
+      "reasoning": "(create-tokens N TOKEN :tapped :attacking): put onto the battlefield attacking the defending player, not declared as attackers (no attack triggers). Choosing a planeswalker or another player in multiplayer is not offered (recorded bound).",
+      "code": [
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "0dcd0873b89085fd"
     },
     {
       "rule": "508.8",

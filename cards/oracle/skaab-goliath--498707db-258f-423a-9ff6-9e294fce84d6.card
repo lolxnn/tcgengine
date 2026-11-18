@@ -1,0 +1,10 @@
+(card "Skaab Goliath"
+  (oracle-id "498707db-258f-423a-9ff6-9e294fce84d6")
+  (cost {5}{U})
+  (types creature)
+  (subtypes zombie giant)
+  (pt 6 9)
+  ; As an additional cost to cast this spell, exile two creature cards from your graveyard.
+  (additional-cost (cost (exile-from g (cards-in you graveyard creature) :count 2)))
+  ; Trample
+  (keyword trample))

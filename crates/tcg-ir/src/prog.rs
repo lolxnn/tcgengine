@@ -279,6 +279,10 @@ pub enum Verb {
         def: Box<CardDef>,
         count: Expr,
         under: Expr,
+        /// 110.5b: they enter tapped.
+        tapped: bool,
+        /// 508.4: they enter attacking.
+        attacking: bool,
     },
     /// 114.1: a player gets an emblem with these abilities.
     CreateEmblem {
@@ -641,6 +645,9 @@ pub enum Ability {
     /// 702.34a: Flashback [cost]: it may be cast from its owner's graveyard by paying this cost
     /// instead of its mana cost; then it's exiled instead of going anywhere else.
     Flashback(Cost),
+    /// 118.8, 601.2f: "As an additional cost to cast this spell, …" on a permanent card (an
+    /// instant or sorcery has it in its spell header).
+    AdditionalCost(Cost),
     /// An ability the card doesn't have; only an effect of its own can grant it (`GrantOwn`, e.g.
     /// a copy exception, 707.9b).
     Hidden(Box<Ability>),

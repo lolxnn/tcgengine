@@ -363,6 +363,9 @@ pub enum Event {
         card: CardId,
         controller: PlayerId,
         count: u32,
+        tapped: bool,
+        /// 508.4: put onto the battlefield attacking this player (not declared as attackers).
+        attacking: Option<PlayerId>,
         /// The tokens created, filled in when applied (so "create a token … it gains haste" can
         /// refer to them).
         created: Vec<ObjectId>,

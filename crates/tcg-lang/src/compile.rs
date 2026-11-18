@@ -361,7 +361,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         match f.head() {
             Some(
                 "spell" | "activated" | "static" | "keyword" | "triggered" | "enchant" | "flashback"
-                | "loyalty-ability",
+                | "loyalty-ability" | "additional-cost",
             ) => n += 1,
             Some("hidden") => {
                 let name = f.list().and_then(|l| l.get(1)).and_then(Sx::atom).unwrap_or("");
@@ -427,8 +427,8 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             "activated" | "static" | "keyword" | "triggered" | "enchant" | "loyalty-ability" => {
                 card.abilities.push(ability_with(f, prelude, &hidden)?.expect("an ability form"));
             }
-            // 702.34a: (flashback (cost …))
-            "flashback" => {
+            // 702.34a: (flashback (cost …)); 118.8: (additional-cost (cost …)) on a permanent card.
+            "flashback" | "additional-cost" => {
                 let mut cx = Cx {
                     prelude,
                     names: Vec::new(),
@@ -440,9 +440,13 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     shares: Vec::new(),
                     modes: None,
                 };
-                let c =
-                    rest.first().ok_or_else(|| Error { message: "(flashback (cost …))".into(), span: f.span() })?;
-                card.abilities.push(Ability::Flashback(cost(c, &mut cx)?));
+                let c = rest.first().ok_or_else(|| Error { message: "(… (cost …))".into(), span: f.span() })?;
+                let c = cost(c, &mut cx)?;
+                card.abilities.push(if f.head() == Some("flashback") {
+                    Ability::Flashback(c)
+                } else {
+                    Ability::AdditionalCost(c)
+                });
             }
             // (hidden NAME ABILITY): only a `grant-own` effect of the card gives it (707.9b).
             "hidden" => {
@@ -1811,7 +1815,13 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
                 }
                 None => Expr::You,
             };
-            Verb::CreateTokens { def: Box::new(card), count: typed(0, &[Ty::Int], cx)?, under }
+            Verb::CreateTokens {
+                def: Box::new(card),
+                count: typed(0, &[Ty::Int], cx)?,
+                under,
+                tapped: named.contains_key("tapped"),
+                attacking: named.contains_key("attacking"),
+            }
         }
         // (create-emblem (emblem "Name" ABILITY…) [:under P]) (114.1)
         "create-emblem" => {

@@ -199,6 +199,7 @@ pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
         | Ability::Keyword(_)
         | Ability::Enchant(_)
         | Ability::EnchantPlayer(_)
+        | Ability::AdditionalCost(_)
         | Ability::Hidden(_)
         | Ability::Flashback(_) => {
             unreachable!("not a program")
@@ -1395,13 +1396,20 @@ impl Game {
             ),
             // 610.3: exile until this leaves; if it already has, the exile doesn't happen.
             // 111.1
-            Verb::CreateTokens { def, count, under } => {
+            Verb::CreateTokens { def, count, under, tapped, attacking } => {
                 let n = ev(self, count).int().max(0) as u32;
+                // 508.4: attacking the defending player (only during combat).
+                let attacking = (*attacking && self.state.combat().is_some()).then(|| self.defending_player());
                 let card = self.db.token_id(def);
                 let e = match (card, player(self, under), n) {
-                    (Some(card), Some(controller), 1..) => {
-                        vec![Event::CreateTokens { card, controller, count: n, created: Vec::new() }]
-                    }
+                    (Some(card), Some(controller), 1..) => vec![Event::CreateTokens {
+                        card,
+                        controller,
+                        count: n,
+                        tapped: *tapped,
+                        attacking,
+                        created: Vec::new(),
+                    }],
                     _ => Vec::new(),
                 };
                 (Cause::Effect, e, Capture::Moved)
@@ -1427,7 +1435,14 @@ impl Game {
                     .and_then(|&o| self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card)));
                 let e = match (card, player(self, under), n) {
                     (Some(card), Some(controller), 1..) => {
-                        vec![Event::CreateTokens { card, controller, count: n, created: Vec::new() }]
+                        vec![Event::CreateTokens {
+                            card,
+                            controller,
+                            count: n,
+                            tapped: false,
+                            attacking: None,
+                            created: Vec::new(),
+                        }]
                     }
                     _ => Vec::new(),
                 };
