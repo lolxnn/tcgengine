@@ -1,7 +1,8 @@
 # Granting and removing abilities: self-modifying programs
 
 *Opinion, 2026-11-18. Option B accepted in review; four corrections applied (see the end).
-Status: design agreed, not implemented.*
+Status: implemented 2026-11-18 (commits b5c2f69, 44de37c, 5141233, 9c6e0d6); see
+"Implementation notes" at the end.*
 
 ## The problem, named
 
@@ -212,3 +213,41 @@ Option B accepted, with four corrections, all applied above:
 4. **Casting permissions and alternative costs are separate**: Rooftop Storm is only a
    cost, Skaab Ruinator only a permission, flashback one of each; the exile rider lives on
    the spell's cast record, not on the ability.
+
+## Implementation notes (2026-11-18)
+
+What was built, in four stages, each with the M12, SOM and ISD suites green and the golden
+hash unchanged:
+
+1. **Instances.** `Chars.abilities` are `AbilityInst { def, args, provenance }`
+   (`Printed | Granted | Query`). Arguments are a program's first bindings for statics,
+   triggers and activations; costs and targets read them (`PayFrame.env`, `afford_env`).
+   `Response::Activate` gains `nth` to tell two instances of one definition apart.
+2. **Inline abilities and keyword arguments.** `(add-ability ABILITY)` hoists the ability
+   into a hidden definition of the card, closed over `granter` and the bindings in scope
+   (`Mod::Grant { index, args }`). `(keyword NAME ARG…)`, `(defkeyword NAME ((P TYPE)…) …)`.
+   Mana is a value (`{2}{U}`, `(mana-cost-of O)`, cost component `(mana E)`). Resolving
+   effects record their grants' arguments per object when they begin
+   (`RecordedEffect.grant_args`); statics re-evaluate them on every projection.
+3. **Permissions and alternative costs.** `(may-cast :from Z [:cost C] [:exile])`,
+   `(alternative-cost SPELLS C)`; casting computes cast modes (permission × cost) and asks
+   when several are payable (`Reason::CastingCost`); the exile rider is recorded on the
+   spell. Flashback is a prelude keyword; `Ability::Flashback` is gone.
+4. **Grant by query.** `(abilities-of OBJECTS :kind …)` copies the selected objects' current
+   instances with their arguments; 613.8a's "what it does" is checked in layer 6 so the query
+   applies after the grants it reads.
+
+Deviations and limits, to revisit:
+
+- **Redundancy** is decided by equality, not by a per-keyword flag: an identical keyword
+  instance (same name, same arguments) is redundant; one with other arguments is another.
+  That is right for evasion and static keywords (702.9c) and for protection from different
+  qualities (702.16g), but **two grants of a triggered keyword** (exalted, prowess) should
+  each trigger; today the second is dropped. Needs the flag when such a keyword is defined.
+- **Keyword parameter types**: mana, int, object, objects, player. Predicate-valued
+  parameters (protection from X, landwalk of a type) are not yet values; protection stays a
+  modification with a literal predicate.
+- **Printed keyword arguments** must be constants (a compile-time literal).
+- **Closure capture** takes every binding in scope, not only those the ability uses (simple
+  and correct; slightly larger arguments).
+- **Flashback costs** other than mana (sacrifice, tap creatures) are rejected for now.

@@ -126,6 +126,16 @@ fields and abilities. The back face has no mana cost, so give it its color indic
       (transform this))))
 ```
 
+**Granting abilities** (docs/opinions/granting-abilities.md):
+- a keyword: `(add-ability (keyword flying))`; with arguments: `(keyword flashback {2}{U})`,
+  `(add-ability (keyword flashback (mana-cost-of it)))`;
+- a quoted ability, inline: `(add-ability (activated (cost (tap) (sacrifice b (permanents
+  (is granter)))) …))`. Inside it `this` is the object that has it; `granter` is the object
+  whose effect granted it; bindings in scope are captured by value;
+- by query: `(abilities-of OBJECTS :kind activated)` (Necrotic Ooze, Experiment Kraj);
+- casting from other zones: `(may-cast :from graveyard)` (Skaab Ruinator); alternative costs:
+  `(alternative-cost SPELLS (cost {0}))` (Rooftop Storm); flashback is a keyword.
+
 **Recently added forms** (grep the converted cards for examples): `(this-turn PATTERN)` and
 `(last-turn PATTERN)` count events; `(exile-linked X :face-down)`, `turn-face-up`;
 `(create-emblem (emblem NAME ABILITY…))`; `(add-mana P MANA :only PRED)` (spending
