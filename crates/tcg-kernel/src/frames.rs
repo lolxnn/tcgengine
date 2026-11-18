@@ -1004,8 +1004,8 @@ impl Game {
                 let cast = self.begin_cast(player, card);
                 Next::Call(Frame::Priority { player, passes: 0, sba: true }, cast)
             }
-            (Frame::Priority { player, .. }, Response::Activate { source, card, ability }) => {
-                let act = self.begin_activate(player, source, card, ability);
+            (Frame::Priority { player, .. }, Response::Activate { source, card, ability, nth }) => {
+                let act = self.begin_activate(player, source, card, ability, nth);
                 Next::Call(Frame::Priority { player, passes: 0, sba: true }, act)
             }
             // 116.2d; 116.3: the player receives priority again.
@@ -1110,10 +1110,11 @@ impl Game {
                     out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
                     out.extend(self.castable(*player).into_iter().map(Response::Cast));
                     out.extend(
-                        self.activatable(*player).into_iter().map(|(source, card, ability)| Response::Activate {
+                        self.activatable(*player).into_iter().map(|(source, card, ability, nth)| Response::Activate {
                             source,
                             card,
                             ability,
+                            nth,
                         }),
                     );
                     out.extend(

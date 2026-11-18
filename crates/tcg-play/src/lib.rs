@@ -781,7 +781,7 @@ impl Session {
             Response::Object(o) => self.name(*o),
             Response::PlayLand(o) => format!("Play {}", self.name(*o)),
             Response::Cast(o) => format!("Cast {}", self.name(*o)),
-            Response::Activate { source, card, ability } => {
+            Response::Activate { source, card, ability, .. } => {
                 format!("Activate {}: {}", self.name(*source), self.ability_text(*card, *ability))
             }
             Response::Ignore { source, ability } => {

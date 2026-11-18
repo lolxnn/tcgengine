@@ -57,6 +57,8 @@ pub(crate) struct CastFrame {
     free: bool,
     /// 700.2: the mode has been chosen.
     mode_bound: bool,
+    /// An activated ability instance's arguments, bound once it's on the stack.
+    args: Vec<Value>,
 }
 
 impl CastFrame {
@@ -87,6 +89,8 @@ pub(crate) struct PayFrame {
     /// 106.6: the spell being cast or the source of the ability being activated, which
     /// restricted mana is tested against (None: a payment during resolution).
     subject: Option<ObjectId>,
+    /// The bindings the cost reads (the spell's or ability's, its arguments included).
+    env: Vec<Value>,
 }
 
 impl PayFrame {
@@ -116,6 +120,7 @@ impl PayFrame {
             own_scope,
             choosing: None,
             subject: None,
+            env: Vec::new(),
         }
     }
 }
@@ -288,7 +293,7 @@ impl Game {
 
     /// 602.2: non-mana activated abilities `p` may activate now, from the battlefield and from
     /// zones abilities say they function in (113.6).
-    pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, crate::db::CardId, u16)> {
+    pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, crate::db::CardId, u16, u16)> {
         let st = &self.state;
         let mut out = Vec::new();
         let mut objects: Vec<(ObjectId, Zone)> = st.battlefield().iter().map(|&o| (o, Zone::Battlefield)).collect();
@@ -298,11 +303,14 @@ impl Game {
             if zone == Zone::Battlefield && c.controller != p {
                 continue;
             }
-            for (card, i) in self.card_abilities(o) {
+            for (card, i, nth, args) in self.ability_instances(o) {
                 let Ability::Activated { cost, opts, program } = self.db.def(card).abilities[i as usize].unhidden()
                 else {
                     continue;
                 };
+                // The instance's arguments are its program's first bindings.
+                let mut env = args.clone();
+                env.resize(program.binds.len().max(env.len()), Value::None);
                 // 606.3: one loyalty ability per permanent per turn; "only once each turn".
                 if (opts.loyalty && self.state.loyalty_used(o))
                     || (opts.once_each_turn && self.state.activated_this_turn(o, i))
@@ -322,7 +330,7 @@ impl Game {
                 }
                 // 602.5b
                 if let Some(cond) = &opts.cond
-                    && !self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], cond).truthy()
+                    && !self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &env, cond).truthy()
                 {
                     continue;
                 }
@@ -338,12 +346,12 @@ impl Game {
                 // (602.2b): their existence is checked when they're chosen.
                 let x_cost = cost.mana.as_ref().is_some_and(|m| m.x > 0);
                 if !x_cost
-                    && program.header.targets.iter().any(|t| target_candidates(self, ctx, &[], &t.from).is_empty())
+                    && program.header.targets.iter().any(|t| target_candidates(self, ctx, &env, &t.from).is_empty())
                 {
                     continue;
                 }
-                if self.afford(p, ctx, cost, Some(o)) != Afford::Unpayable {
-                    out.push((o, card, i));
+                if self.afford_env(p, ctx, &env, cost, Some(o)) != Afford::Unpayable {
+                    out.push((o, card, i, nth));
                 }
             }
         }
@@ -510,6 +518,18 @@ impl Game {
     /// v0.5 §5.8.3: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
     /// while every mana source gives one unit of one of a set of colors; `Unknown` otherwise.
     pub(crate) fn afford(&self, p: PlayerId, ctx: Ctx, cost: &Cost, source: Option<ObjectId>) -> Afford {
+        self.afford_env(p, ctx, &[], cost, source)
+    }
+
+    /// `afford`, with the bindings the cost reads (an ability instance's arguments).
+    pub(crate) fn afford_env(
+        &self,
+        p: PlayerId,
+        ctx: Ctx,
+        env: &[Value],
+        cost: &Cost,
+        source: Option<ObjectId>,
+    ) -> Afford {
         // Mana replacement effects and triggered mana abilities (Mana Reflection, Overgrowth)
         // can make more mana than the sources show: their total isn't known in advance.
         let mut unknown = self.mana_can_grow();
@@ -553,7 +573,7 @@ impl Game {
                 }
                 CostPart::TapUntapped { from, count, .. } => {
                     let c: Vec<ObjectId> = self
-                        .eval(ctx, &[], from)
+                        .eval(ctx, env, from)
                         .objects()
                         .into_iter()
                         .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped && x.zone == Zone::Battlefield))
@@ -566,7 +586,7 @@ impl Game {
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. } => {
-                    let c = self.eval(ctx, &[], from).objects();
+                    let c = self.eval(ctx, env, from).objects();
                     if (c.len() as u32) < *count {
                         return Afford::Unpayable;
                     }
@@ -716,6 +736,7 @@ impl Game {
             rule: None,
             free: false,
             mode_bound: false,
+            args: Vec::new(),
         }))
     }
 
@@ -725,9 +746,16 @@ impl Game {
         source: ObjectId,
         card: crate::db::CardId,
         ability: u16,
+        nth: u16,
     ) -> Frame {
         // A copy's abilities are the copied card's (707.2); a granted one, the granting card's.
         let key = ProgKey { card, ability };
+        let args = self
+            .ability_instances(source)
+            .into_iter()
+            .find(|x| x.0 == card && x.1 == ability && x.2 == nth)
+            .map(|x| x.3)
+            .unwrap_or_default();
         Frame::Cast(Box::new(CastFrame {
             player,
             from: source,
@@ -743,6 +771,7 @@ impl Game {
             rule: None,
             free: false,
             mode_bound: false,
+            args,
         }))
     }
 
@@ -763,6 +792,7 @@ impl Game {
             rule: t.program,
             free: false,
             mode_bound: false,
+            args: Vec::new(),
         }))
     }
 
@@ -918,6 +948,16 @@ impl Game {
                     c.flashback = false;
                     let object = c.object.expect("on the stack");
                     return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Flashback { object }]));
+                }
+                // An ability instance's arguments: its first bindings.
+                if !c.args.is_empty() {
+                    let object = c.object.expect("on the stack");
+                    let e = core::mem::take(&mut c.args)
+                        .into_iter()
+                        .enumerate()
+                        .map(|(i, value)| Event::Bound { object, slot: i as u16, value })
+                        .collect();
+                    return Next::Call(Frame::Cast(c), propose(Cause::Cast, e));
                 }
                 c.stage = if c.trigger.is_some() { 11 } else { 2 };
                 // 700.2a: the mode is chosen first.
@@ -1078,6 +1118,7 @@ impl Game {
                 }
                 let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
                 pay.subject = Some(ctx.this);
+                pay.env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                 c.stage = 4;
                 self.last_pay = None;
                 Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))
@@ -1323,7 +1364,7 @@ impl Game {
 
     fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
         let cost = Cost { mana: None, parts: vec![part.clone()] };
-        self.afford(f.player, f.ctx, &cost, Some(f.ctx.this)) != Afford::Unpayable
+        self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this)) != Afford::Unpayable
     }
 
     pub(crate) fn step_pay(&mut self, f: Box<PayFrame>) -> Next {
@@ -1341,9 +1382,9 @@ impl Game {
             let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
-                | CostPart::ExileFrom { from, count, .. } => (self.eval(f.ctx, &[], from).objects(), *count),
+                | CostPart::ExileFrom { from, count, .. } => (self.eval(f.ctx, &f.env, from).objects(), *count),
                 CostPart::TapUntapped { from, count, .. } => (
-                    self.eval(f.ctx, &[], from)
+                    self.eval(f.ctx, &f.env, from)
                         .objects()
                         .into_iter()
                         .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
@@ -1510,9 +1551,9 @@ impl Game {
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
                 CostPart::Sacrifice { from, .. }
                 | CostPart::Discard { from, .. }
-                | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &[], from).objects(),
+                | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &f.env, from).objects(),
                 CostPart::TapUntapped { from, .. } => self
-                    .eval(f.ctx, &[], from)
+                    .eval(f.ctx, &f.env, from)
                     .objects()
                     .into_iter()
                     .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))

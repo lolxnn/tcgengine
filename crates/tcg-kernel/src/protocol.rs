@@ -145,6 +145,9 @@ pub enum Response {
         /// The card whose ability it is (the source's own, a copied one, or a granting Aura's).
         card: crate::db::CardId,
         ability: u16,
+        /// Which instance, when the source has this ability more than once (two Equipment
+        /// granting the same ability with different referents): 0, 1, …
+        nth: u16,
     },
     /// 116.2d: pay to ignore the effect of this static ability (index among the source's card
     /// abilities) until end of turn.

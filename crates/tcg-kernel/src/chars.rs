@@ -33,6 +33,47 @@ pub enum AbilityRef {
     Keyword(String),
 }
 
+/// One ability an object has (docs/opinions/granting-abilities.md): a definition, the values
+/// of its parameters (captured referents included), and where it came from. Its identity
+/// is (object, definition, provenance), never the arguments.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct AbilityInst {
+    pub def: AbilityRef,
+    pub args: Vec<crate::value::Value>,
+    pub provenance: Provenance,
+}
+
+/// Where an ability instance came from (metadata: layer order, durations, identity).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Provenance {
+    /// Printed on the object's card (or copied with its copiable values).
+    Printed,
+    /// Granted by a continuous effect: its source and the effect's identity.
+    Granted { source: ObjectId, key: (u8, u64, u32, u32) },
+    /// Selected by a query grant ("has all activated abilities of …").
+    Query { source: ObjectId, key: (u8, u64, u32, u32) },
+}
+
+impl AbilityInst {
+    pub fn printed(def: AbilityRef) -> AbilityInst {
+        AbilityInst { def, args: Vec::new(), provenance: Provenance::Printed }
+    }
+    /// A small stable number for this instance's identity (rule keys, 116.2d): a printed
+    /// ability keeps its index; another instance mixes in its provenance.
+    pub(crate) fn ident(&self, index: u32) -> u32 {
+        match self.provenance {
+            Provenance::Printed => index,
+            p => {
+                let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+                for b in alloc::format!("{p:?}{index}").bytes() {
+                    h = (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
+                }
+                (h as u32) | 0x8000_0000
+            }
+        }
+    }
+}
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Chars {
     /// The card whose copiable values these are (the copied card for a copy).
@@ -48,7 +89,7 @@ pub struct Chars {
     pub toughness: Option<i32>,
     pub mana_value: u32,
     pub controller: PlayerId,
-    pub abilities: Vec<AbilityRef>,
+    pub abilities: Vec<AbilityInst>,
 }
 
 impl Chars {
@@ -56,7 +97,7 @@ impl Chars {
         self.types.contains(&t)
     }
     pub fn has(&self, keyword: &str) -> bool {
-        self.abilities.iter().any(|a| matches!(a, AbilityRef::Keyword(k) if k == keyword))
+        self.abilities.iter().any(|a| matches!(&a.def, AbilityRef::Keyword(k) if k == keyword))
     }
 }
 
@@ -244,10 +285,10 @@ impl Game {
                 .iter()
                 .enumerate()
                 .filter_map(|(i, a)| match a {
-                    Ability::Keyword(k) => Some(AbilityRef::Keyword(k.clone())),
+                    Ability::Keyword(k) => Some(AbilityInst::printed(AbilityRef::Keyword(k.clone()))),
                     // A hidden ability is only granted by an effect of the card (`GrantOwn`).
                     Ability::Hidden(_) => None,
-                    _ => Some(AbilityRef::Card { card, index: i as u16 }),
+                    _ => Some(AbilityInst::printed(AbilityRef::Card { card, index: i as u16 })),
                 })
                 .collect()
         };
@@ -329,8 +370,10 @@ impl Game {
             // 614.12: the entering object as it would exist on the battlefield.
             let o_zone = if hyp.is_some_and(|(h, _)| h == id) { Zone::Battlefield } else { o.zone };
             let spell = c.is(CardType::Instant) || c.is(CardType::Sorcery);
-            for a in &c.abilities {
-                for (ai, opts, rules) in self.statics_of(a) {
+            for inst in &c.abilities {
+                let args = &inst.args;
+                for (ai, opts, rules) in self.statics_of(&inst.def) {
+                    let ai = inst.ident(ai);
                     let zone = match opts.zone {
                         Some(z) => crate::interp::zone_of(z),
                         // 114.4: an emblem's abilities function in the command zone.
@@ -345,7 +388,7 @@ impl Game {
                     // 611.3: a static ability whose condition is false generates no effect.
                     if let Some(cond) = &opts.cond
                         && !self
-                            .eval_in(&|o| partial.get(&o).cloned().or_else(|| self.base_chars(o)), ctx, &[], cond)
+                            .eval_in(&|o| partial.get(&o).cloned().or_else(|| self.base_chars(o)), ctx, args, cond)
                             .truthy()
                     {
                         continue;
@@ -377,7 +420,7 @@ impl Game {
                             return out;
                         }
                         let mut set = match r {
-                            Rule::Affect { set, .. } => self.subjects(partial, ctx, set),
+                            Rule::Affect { set, .. } => self.subjects_env(partial, ctx, args, set),
                             _ => Vec::new(),
                         };
                         // 116.2d: players who paid to ignore this ability's effect.
@@ -389,16 +432,12 @@ impl Game {
                             _ => Vec::new(),
                         };
                         let key = (0u8, (u64::from(id.0.slot) << 32) | u64::from(id.0.generation), ai, ri as u32);
-                        out.push((Inst { key, timestamp: o.timestamp, ctx, env: Vec::new(), set, mods }, r.clone()));
+                        out.push((Inst { key, timestamp: o.timestamp, ctx, env: args.clone(), set, mods }, r.clone()));
                     }
                 }
             }
         }
         out
-    }
-
-    fn subjects(&self, partial: &Partial, ctx: Ctx, set: &tcg_ir::Expr) -> Vec<Subject> {
-        self.subjects_env(partial, ctx, &[], set)
     }
 
     fn subjects_env(
@@ -678,7 +717,14 @@ impl Game {
                                     }
                                     Mod::GrantOwn(i) => {
                                         if let Some(card) = own_card {
-                                            c.abilities.push(AbilityRef::Card { card, index: *i });
+                                            c.abilities.push(AbilityInst {
+                                                def: AbilityRef::Card { card, index: *i },
+                                                args: Vec::new(),
+                                                provenance: Provenance::Granted {
+                                                    source: inst.ctx.this,
+                                                    key: inst.key,
+                                                },
+                                            });
                                         }
                                     }
                                     // "except it's 7/7": the copy's power and toughness; 707.9d: a
@@ -687,7 +733,7 @@ impl Game {
                                         c.power = Some(*p as i32);
                                         c.toughness = Some(*t as i32);
                                         let db = &self.db;
-                                        c.abilities.retain(|a| match a {
+                                        c.abilities.retain(|a| match &a.def {
                                             AbilityRef::Card { card, index } => {
                                                 !db.def(*card).abilities.get(*index as usize).is_some_and(|ab| {
                                                     matches!(ab.unhidden(), tcg_ir::Ability::Static { rules, .. }
@@ -705,15 +751,25 @@ impl Game {
                     }
                     Mod::GrantOwn(i) => {
                         if let Some(card) = own_card {
-                            c.abilities.push(AbilityRef::Card { card, index: *i });
+                            c.abilities.push(AbilityInst {
+                                def: AbilityRef::Card { card, index: *i },
+                                args: Vec::new(),
+                                provenance: Provenance::Granted { source: inst.ctx.this, key: inst.key },
+                            });
                         }
                     }
                     Mod::ActivatedAbilitiesOf(_) => {
                         for card in &lend {
                             for (index, a) in self.db.def(*card).abilities.iter().enumerate() {
-                                let r = AbilityRef::Card { card: *card, index: index as u16 };
-                                if matches!(a, tcg_ir::Ability::Activated { .. }) && !c.abilities.contains(&r) {
-                                    c.abilities.push(r);
+                                let def = AbilityRef::Card { card: *card, index: index as u16 };
+                                if matches!(a, tcg_ir::Ability::Activated { .. })
+                                    && !c.abilities.iter().any(|x| x.def == def)
+                                {
+                                    c.abilities.push(AbilityInst {
+                                        def,
+                                        args: Vec::new(),
+                                        provenance: Provenance::Query { source: inst.ctx.this, key: inst.key },
+                                    });
                                 }
                             }
                         }
@@ -775,10 +831,14 @@ impl Game {
                         if let Ability::Keyword(k) = a.as_ref()
                             && !c.has(k)
                         {
-                            c.abilities.push(AbilityRef::Keyword(k.clone()));
+                            c.abilities.push(AbilityInst {
+                                def: AbilityRef::Keyword(k.clone()),
+                                args: Vec::new(),
+                                provenance: Provenance::Granted { source: inst.ctx.this, key: inst.key },
+                            });
                         }
                     }
-                    Mod::LoseAbility(k) => c.abilities.retain(|a| !matches!(a, AbilityRef::Keyword(x) if x == k)),
+                    Mod::LoseAbility(k) => c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(x) if x == k)),
                     Mod::LoseAllAbilities => c.abilities.clear(),
                     Mod::SetBasePt(..) | Mod::CdaPt(..) => (c.power, c.toughness) = (Some(pt_a), Some(pt_b)),
                     Mod::ModifyPt(..) => {
@@ -815,12 +875,25 @@ impl Game {
     }
 
     /// The abilities of an object as (card, index) of its printed or copied card, for activation.
+    /// An object's card-defined ability instances: (card, index, nth instance of that
+    /// definition, arguments).
+    pub(crate) fn ability_instances(&self, id: ObjectId) -> Vec<(CardId, u16, u16, Vec<crate::value::Value>)> {
+        let mut out: Vec<(CardId, u16, u16, Vec<crate::value::Value>)> = Vec::new();
+        for a in self.chars(id).map(|c| c.abilities).unwrap_or_default() {
+            if let AbilityRef::Card { card, index } = a.def {
+                let nth = out.iter().filter(|x| x.0 == card && x.1 == index).count() as u16;
+                out.push((card, index, nth, a.args));
+            }
+        }
+        out
+    }
+
     pub(crate) fn card_abilities(&self, id: ObjectId) -> Vec<(CardId, u16)> {
         self.chars(id)
             .map(|c| {
                 c.abilities
                     .iter()
-                    .filter_map(|a| match a {
+                    .filter_map(|a| match &a.def {
                         AbilityRef::Card { card, index } => Some((*card, *index)),
                         AbilityRef::Keyword(_) => None,
                     })

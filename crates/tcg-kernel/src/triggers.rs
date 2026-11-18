@@ -30,12 +30,14 @@ use crate::state::{Step, Zone};
 use crate::value::Value;
 
 /// A triggered ability that listens: its source, the card and index of the ability, its controller.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct Listener {
     source: ObjectId,
     card: CardId,
     ability: u16,
     controller: PlayerId,
+    /// The instance's arguments: its program's first bindings.
+    args: Vec<Value>,
 }
 
 /// What the trigger matching of one batch needs from before it was applied.
@@ -91,7 +93,7 @@ impl Game {
             for (id, zone) in objects {
                 let Some(c) = p.chars.get(&id) else { continue };
                 for a in &c.abilities {
-                    if let crate::chars::AbilityRef::Card { card, index } = a
+                    if let crate::chars::AbilityRef::Card { card, index } = &a.def
                         && let Ability::Triggered { opts, .. } = db.def(*card).abilities[*index as usize].unhidden()
                         && opts.zone.filter(|z| *z != tcg_ir::ZoneName::Battlefield) == zone
                     {
@@ -100,7 +102,13 @@ impl Game {
                         } else {
                             c.controller
                         };
-                        out.push(Listener { source: id, card: *card, ability: *index, controller });
+                        out.push(Listener {
+                            source: id,
+                            card: *card,
+                            ability: *index,
+                            controller,
+                            args: a.args.clone(),
+                        });
                     }
                 }
             }
@@ -160,7 +168,8 @@ impl Game {
                     continue;
                 }
                 let ctx = Ctx { this: l.source, you: l.controller, it: None };
-                let mut env = alloc::vec![Value::None; program.binds.len()];
+                let mut env = alloc::vec![Value::None; program.binds.len().max(l.args.len())];
+                env[..l.args.len()].clone_from_slice(&l.args);
                 if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
                     continue;
                 }
@@ -194,7 +203,7 @@ impl Game {
                     continue;
                 }
                 if opts.per_batch {
-                    batch_done.push(*l);
+                    batch_done.push(l.clone());
                 }
                 // 605.1b, 605.4a: a triggered mana ability resolves immediately, without the stack.
                 if matches!(pattern.kind, EventKind::Tap | EventKind::AddMana) && crate::cast::is_mana_ability(program)
