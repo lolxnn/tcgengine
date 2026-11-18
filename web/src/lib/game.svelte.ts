@@ -99,7 +99,10 @@ class Game {
 
   /** Players are clicked on the board only as targets; other player choices are buttons. */
   onBoard(o: Option): boolean {
-    return !!o.obj && (!o.obj.startsWith('p') || this.state?.pending?.type === 'target');
+    if (!o.obj) return false;
+    // Cards the board doesn't show are offered in the decision's picker instead.
+    if (this.state?.pending?.cards?.some((c) => c.id === o.obj)) return false;
+    return !o.obj.startsWith('p') || this.state?.pending?.type === 'target';
   }
 
   notify(m: string): void {
@@ -333,7 +336,7 @@ class Game {
       // the mode it picked, a cost it can't pay): then it doesn't try that card again this step,
       // or it would loop.
       const opt = s.pending.options.find((o) => o.i === c.i);
-      if (opt?.obj && ['cast', 'act', 'play'].includes(opt.cat)) this.#aiStarted = `${step}|${opt.obj}`;
+      if (opt?.obj && ['cast', 'activate', 'play'].includes(opt.cat)) this.#aiStarted = `${step}|${opt.obj}`;
       this.run('respond ' + c.i);
       if (this.#aiStarted && this.state?.recent?.some((r) => r.text === '(cancelled)')) {
         this.#aiFailed.add(this.#aiStarted);

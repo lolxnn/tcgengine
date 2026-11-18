@@ -29,7 +29,7 @@ const COUNTER = /counter target (spell|creature spell|noncreature spell|instant|
 export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, failed: (obj: string) => boolean = () => false): Choice {
   const p = state.pending!;
   // Casts and activations already tried and rolled back this step are left out.
-  const opts = p.options.filter((o) => !(o.obj && ['cast', 'act', 'play'].includes(o.cat) && failed(o.obj)));
+  const opts = p.options.filter((o) => !(o.obj && ['cast', 'activate', 'play'].includes(o.cat) && failed(o.obj)));
   const by = (cat: string) => opts.filter((o) => o.cat === cat);
   const pass = opts.find((o) => o.cat === 'pass' || o.cat === 'done');
   const done = (why = ''): Choice => ({ i: (pass ?? opts[0]).i, why });
@@ -83,7 +83,7 @@ export function chooseFor(state: State, me: Seat, pool: Map<string, PoolCard>, f
         if (proactive) return { i: proactive.o.i, why: `Casting ${proactive.c!.name}` };
       }
       // Abilities that aren't mana, sometimes, on its own turn (not every pass, to avoid loops).
-      const acts = by('act').filter((o) => !/^Pay to ignore/.test(o.label));
+      const acts = by('activate').filter((o) => !/^Pay to ignore/.test(o.label));
       if (acts.length && mainEmpty && Math.random() < 0.4) {
         const a = acts[Math.floor(Math.random() * acts.length)];
         return { i: a.i, why: `Using ${find(a.obj)?.name ?? 'an ability'}` };

@@ -5,6 +5,7 @@
   import { settings } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
   import Mana from './Mana.svelte';
+  import Picker from './Picker.svelte';
   import { outcomeText } from '../lib/format';
 
   const PRIMARY: Record<string, string> = {
@@ -29,7 +30,23 @@
   const s = $derived(game.state);
   const p = $derived(s?.pending ?? null);
   const primary = $derived(p?.options.find((o) => o.cat === 'pass' || o.cat === 'done'));
-  const loose = $derived(p ? p.options.filter((o) => !game.onBoard(o) && o !== primary) : []);
+  // Cards the board doesn't show (a library looked at, a graveyard, exile) come with a picker.
+  const pickIds = $derived(new Set((p?.cards ?? []).map((c) => c.id)));
+  const pickOpts = $derived(p ? p.options.filter((o) => o.obj && pickIds.has(o.obj)) : []);
+  const loose = $derived(p ? p.options.filter((o) => !game.onBoard(o) && o !== primary && !(o.obj && pickIds.has(o.obj))) : []);
+  // Long lists (a card name, a creature type) get a search box.
+  let search = $state('');
+  const LONG = 12;
+  const shownLoose = $derived.by(() => {
+    if (loose.length <= LONG) return loose;
+    const q = search.trim().toLowerCase();
+    const matches = q ? loose.filter((o) => o.label.toLowerCase().includes(q) || o.cat === 'cancel') : loose;
+    return matches.slice(0, 60);
+  });
+  $effect(() => {
+    void p?.kind;
+    search = '';
+  });
   const boardActs = $derived(p ? p.options.filter((o) => game.onBoard(o) && o.cat !== 'mana') : []);
   const responding = $derived(!!p && !!s && p.type === 'priority' && p.decider !== s.active);
   const idle = $derived(!!p && p.type === 'priority' && p.options.every((o) => o.cat === 'pass' || o.cat === 'mana'));
@@ -40,6 +57,7 @@
     if (s.paying && settings.autoPay && (p.type === 'mana' || p.type === 'pay'))
       return "Auto-pay can't pay this cost with the mana available: Cancel, or tap other sources.";
     if (responding) return `Respond during Player ${s.active + 1}'s turn, or pass.`;
+    if (p.cards?.length && p.type !== 'priority') return 'Choose among these cards:';
     if (p.type === 'choose' && !boardActs.length) return 'Choose:';
     return HINT[p.type] ?? '';
   });
@@ -94,10 +112,20 @@
         {#if sources}<div class="hint">{sources} mana source{sources > 1 ? 's' : ''} can still help: they glow on the board.</div>{/if}
       </div>
     {/if}
-    {#if loose.length}
+    {#if p.cards?.length}
+      {#if p.type === 'priority'}<div class="sub">Also playable from other zones:</div>{/if}
+      <Picker cards={p.cards} options={pickOpts} />
+    {/if}
+    {#if loose.length > LONG}
+      <input class="search" placeholder="Search {loose.length} choices…" bind:value={search} />
+    {/if}
+    {#if shownLoose.length}
       <div class="opts">
-        {#each loose as o (o.i)}<button onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+        {#each shownLoose as o (o.i)}<button onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+        {#if loose.length > LONG && shownLoose.length === 60}<span class="hint">Type to narrow the list.</span>{/if}
       </div>
+    {:else if loose.length > LONG}
+      <div class="hint">Nothing matches "{search}".</div>
     {/if}
     {#if primary}
       <button class="primary" onclick={() => game.respond(primary.i)} title="Space">
@@ -183,6 +211,15 @@
   .d1 .primary {
     background: #22374f;
     border-color: var(--p1);
+  }
+  .sub {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .search {
+    min-height: 34px;
   }
   .cost {
     display: flex;

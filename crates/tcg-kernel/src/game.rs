@@ -47,6 +47,18 @@ pub enum ReplayError {
     FinalHash,
 }
 
+/// What a pending decision is about (`Game::decision_context`).
+#[derive(Debug)]
+pub enum DecisionContext<'a> {
+    /// A spell being cast (`ability: None`) or an ability being activated: its card, and the
+    /// ways it may be cast (601.2b: an alternative cost, `None` for its mana cost; whether it's
+    /// then exiled, 702.34a), in the order `Reason::CastingCost` numbers them.
+    Cast { card: crate::db::CardId, ability: Option<u16>, ways: Vec<(Option<&'a tcg_ir::Cost>, bool)> },
+    /// A cost being paid: its non-mana components still to pay (`Response::PayPart(index)`),
+    /// and what it's for (the spell, or the source of the ability).
+    Pay { parts: &'a [(u32, tcg_ir::CostPart)], source: Option<ObjectId> },
+}
+
 /// One game. `Clone` is a snapshot that resumes anywhere, mid-procedure included (P3).
 #[derive(Clone, Debug)]
 pub struct Game {
@@ -274,6 +286,15 @@ impl Game {
     pub fn paying(&self) -> Option<(u32, [u32; 5])> {
         self.frames.iter().rev().find_map(|f| match f {
             Frame::Pay(f) => Some(f.owed()),
+            _ => None,
+        })
+    }
+    /// What the pending decision is about, for hosts describing its options (read-only): the
+    /// innermost spell or ability being cast or activated, or the cost being paid.
+    pub fn decision_context(&self) -> Option<DecisionContext<'_>> {
+        self.frames.iter().rev().find_map(|f| match f {
+            Frame::Pay(p) => Some(DecisionContext::Pay { parts: p.parts(), source: p.source() }),
+            Frame::Cast(c) => Some(c.context()),
             _ => None,
         })
     }

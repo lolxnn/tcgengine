@@ -87,6 +87,10 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo run -q --release -p tcg-golden                  # the golden game's hash
 ```
 
+`node scripts/choice-audit.mjs` plays random games through the simulator's wasm session and
+checks every decision the page has to show: each option points at something on screen or in the
+card picker, and no label or prompt is a placeholder.
+
 The golden game is a fixed game played by a fixed random agent. CI checks that its hash is the
 same natively and in WebAssembly (`scripts/golden-wasm.mjs`), so the two builds can't drift
 apart. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).

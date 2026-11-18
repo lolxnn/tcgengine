@@ -37,7 +37,7 @@ export interface Player {
   graveyard: Obj[];
 }
 
-export type OptionCat = 'play' | 'cast' | 'act' | 'mana' | 'pick' | 'attack' | 'block' | 'pay' | 'pass' | 'done' | 'cancel' | 'other';
+export type OptionCat = 'play' | 'cast' | 'activate' | 'mana' | 'pick' | 'attack' | 'block' | 'pay' | 'pass' | 'done' | 'cancel' | 'other';
 
 export interface Option {
   i: number;
@@ -48,11 +48,25 @@ export interface Option {
 
 export type DecisionType = 'priority' | 'attackers' | 'blockers' | 'mana' | 'pay' | 'target' | 'choose' | string;
 
+/** A card an option refers to that the board doesn't show (in a library, a graveyard, exile, a
+ * hidden hand): the decision offers it in a picker. */
+export interface PickCard {
+  id: string;
+  name: string;
+  img: string;
+  text: string;
+  types: string;
+  power: number | null;
+  toughness: number | null;
+}
+
 export interface Pending {
   decider: Seat;
   for: Seat;
   kind: string;
   type: DecisionType;
+  /** Cards behind options that aren't on the board (shown in the picker instead). */
+  cards: PickCard[];
   options: Option[];
 }
 

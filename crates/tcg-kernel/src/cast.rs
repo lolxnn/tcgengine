@@ -52,7 +52,9 @@ impl Unplayable {
     pub fn rule(self) -> &'static str {
         match self {
             Unplayable::Unsupported => "",
-            Unplayable::Land | Unplayable::NotYourTurn | Unplayable::NotMainPhase | Unplayable::LandStackNotEmpty => "305.1",
+            Unplayable::Land | Unplayable::NotYourTurn | Unplayable::NotMainPhase | Unplayable::LandStackNotEmpty => {
+                "305.1"
+            }
             Unplayable::SorceryTiming | Unplayable::StackNotEmpty => "307.1",
             Unplayable::CantCast => "101.2",
             Unplayable::NoTargets => "601.2c",
@@ -122,6 +124,15 @@ impl CastFrame {
     pub fn is_trigger(&self) -> bool {
         self.trigger.is_some()
     }
+
+    /// For hosts: the card (and activated ability) this is about, and the ways it may be cast.
+    pub(crate) fn context(&self) -> crate::game::DecisionContext<'_> {
+        crate::game::DecisionContext::Cast {
+            card: self.key.card,
+            ability: self.ability,
+            ways: self.modes.iter().map(|m| (m.alt.as_ref(), m.exile)).collect(),
+        }
+    }
 }
 
 /// 601.2g–h, 118: paying a cost. Mana abilities first (601.2g), then every component in any
@@ -157,6 +168,17 @@ impl PayFrame {
     /// Mana still owed: generic, and W U B R G.
     pub fn owed(&self) -> (u32, [u32; 5]) {
         (self.generic, self.colored)
+    }
+
+    /// The cost's non-mana components still to pay, by index (`Response::PayPart`).
+    pub fn parts(&self) -> &[(u32, CostPart)] {
+        &self.parts
+    }
+
+    /// What the cost is for: the spell being cast or the source of the ability being activated
+    /// (a mana ability's cost has no stack object), else the object paying during resolution.
+    pub fn source(&self) -> Option<ObjectId> {
+        self.subject.or(self.object)
     }
 
     pub fn new(
@@ -272,7 +294,9 @@ impl Game {
         }
         let ctx = Ctx { this: o, you: p, it: None };
         let (header_ok, extra) = match self.spell_program(o) {
-            Some((_, prog)) => (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone()),
+            Some((_, prog)) => {
+                (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone())
+            }
             None => (true, self.card_additional_cost(self.state.object(o).expect("card").card)),
         };
         if !header_ok {

@@ -307,12 +307,51 @@ fn log_and_reasons_read_well() {
         }
     }
     let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];
-    assert!(log.contains("\"k\":\"head\"") && log.contains("\"k\":\"turn\"") && log.contains("\"r\":\"601.2i\""), "{log}");
+    assert!(
+        log.contains("\"k\":\"head\"") && log.contains("\"k\":\"turn\"") && log.contains("\"r\":\"601.2i\""),
+        "{log}"
+    );
     for line in log.split("{\"k\":").skip(1) {
         let t = line.split("\"t\":\"").nth(1).unwrap().split('"').next().unwrap();
-        let camel = t.split(' ').any(|w| w.len() > 3 && w.chars().skip(1).any(|c| c.is_uppercase()) && w.chars().all(char::is_alphabetic));
+        let camel = t
+            .split(' ')
+            .any(|w| w.len() > 3 && w.chars().skip(1).any(|c| c.is_uppercase()) && w.chars().all(char::is_alphabetic));
         assert!(!camel || line.starts_with("\"step\""), "raw event name in {t:?}");
     }
     assert!(saw_why, "no card ever said why it can't be played");
     assert!(saw_owed, "no cost was ever shown as owed");
+}
+
+/// Choices among cards the board doesn't show come with those cards (the page's picker), named:
+/// Forbidden Alchemy's top four of the library.
+#[test]
+fn off_board_choices_carry_their_cards() {
+    let mut s = Session::new(pool());
+    s.command("new 4\n30 Forbidden Alchemy\n30 Island\n---\n60 Forest");
+    let mut alchemy = None;
+    for _ in 0..3000 {
+        let st = s.command("state all");
+        if !st.contains("\"pending\":{") {
+            break;
+        }
+        if alchemy.is_none() && st.contains("\"kind\":\"Forbidden Alchemy: choose") {
+            alchemy = Some(st.clone());
+        }
+        let pick = st.find("\"label\":\"Cast Forbidden Alchemy\"").filter(|_| alchemy.is_none()).map(|at| {
+            let i = st[..at].rfind("{\"i\":").unwrap() + 5;
+            st[i..].split(',').next().unwrap().to_string()
+        });
+        match pick {
+            Some(i) => s.command(&format!("respond {i} all")),
+            None => s.command("agent 1"),
+        };
+        if alchemy.is_some() {
+            break;
+        }
+    }
+    let st = alchemy.expect("Forbidden Alchemy asked for its choice");
+    let cards = &st[st.find("\"cards\":[").unwrap()..st.find("],\"options\"").unwrap()];
+    assert_eq!(cards.matches("\"id\":").count(), 4, "{cards}");
+    assert!(cards.contains("\"name\":\"Island\"") || cards.contains("\"name\":\"Forbidden Alchemy\""), "{cards}");
+    assert!(!st.contains("\"label\":\"object "), "unnamed option in {st}");
 }
