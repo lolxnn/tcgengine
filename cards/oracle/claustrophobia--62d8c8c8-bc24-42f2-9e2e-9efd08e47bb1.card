@@ -1,0 +1,11 @@
+(card "Claustrophobia"
+  (oracle-id "62d8c8c8-bc24-42f2-9e2e-9efd08e47bb1")
+  (cost {1}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, tap enchanted creature.
+  (triggered (enters x (is this)) (tap (enchanted)))
+  ; Enchanted creature doesn't untap during its controller's untap step.
+  (static (forbid (untaps u (is (enchanted)) :untap-step))))

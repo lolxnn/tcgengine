@@ -1,0 +1,9 @@
+(card "Kessig Wolf"
+  (oracle-id "7b82045f-5a2b-4e6e-976c-986c80ecd8b2")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wolf)
+  (pt 3 1)
+  ; {1}{R}: This creature gains first strike until end of turn.
+  (activated (cost {1}{R})
+    (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

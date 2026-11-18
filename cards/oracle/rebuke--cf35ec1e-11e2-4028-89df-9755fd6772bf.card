@@ -1,0 +1,6 @@
+(card "Rebuke"
+  (oracle-id "cf35ec1e-11e2-4028-89df-9755fd6772bf")
+  (cost {2}{W})
+  (types instant)
+  ; Destroy target attacking creature.
+  (spell (target t (permanents (and creature attacking))) (destroy t)))

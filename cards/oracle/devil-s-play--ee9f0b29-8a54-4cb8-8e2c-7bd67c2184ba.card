@@ -1,0 +1,10 @@
+(card "Devil's Play"
+  (oracle-id "ee9f0b29-8a54-4cb8-8e2c-7bd67c2184ba")
+  (cost {X}{R})
+  (types sorcery)
+  ; Devil's Play deals X damage to any target.
+  (spell
+    (target t any-target)
+    (damage this x t))
+  ; Flashback {X}{R}{R}{R}
+  (flashback (cost {X}{R}{R}{R})))

@@ -1,0 +1,10 @@
+(card "Vampire Interloper"
+  (oracle-id "b753d7dd-4c6b-4472-a009-671572f927eb")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire scout)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

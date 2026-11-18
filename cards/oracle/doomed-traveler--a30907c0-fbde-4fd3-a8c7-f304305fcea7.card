@@ -1,0 +1,9 @@
+(card "Doomed Traveler"
+  (oracle-id "a30907c0-fbde-4fd3-a8c7-f304305fcea7")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; When this creature dies, create a 1/1 white Spirit creature token with flying.
+  (triggered (dies x (is this))
+    (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

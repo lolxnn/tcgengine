@@ -1,0 +1,19 @@
+(card "Mirror-Mad Phantasm"
+  (oracle-id "fd26127d-6807-41e3-9dcf-20ef257d71d3")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 5 1)
+  ; Flying
+  (keyword flying)
+  ; {1}{U}: This creature's owner shuffles it into their library. If that player does, they reveal cards from the top of that library until a card named Mirror-Mad Phantasm is revealed. The player puts that card onto the battlefield and all other cards revealed this way into their graveyard.
+  (activated (cost {1}{U})
+    (let p (owner-of this))
+    (as shuffled (move (permanents (is this)) :to library))
+    (shuffle p)
+    (if (exists shuffled)
+      (let cs (library-until p (name "Mirror-Mad Phantasm")))
+      (reveal cs)
+      (together
+        (move (objects library (and (is cs) (name "Mirror-Mad Phantasm"))) :to battlefield :under p)
+        (move (objects library (and (is cs) (not (name "Mirror-Mad Phantasm")))) :to graveyard)))))

@@ -1,0 +1,8 @@
+(card "Ancient Grudge"
+  (oracle-id "306593b0-6ea8-476f-a3f2-e17876c1bab4")
+  (cost {1}{R})
+  (types instant)
+  ; Destroy target artifact.
+  (spell (target t (permanents artifact)) (destroy t))
+  ; Flashback {G}
+  (flashback (cost {G})))

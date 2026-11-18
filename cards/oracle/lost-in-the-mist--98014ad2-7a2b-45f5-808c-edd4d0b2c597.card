@@ -1,0 +1,10 @@
+(card "Lost in the Mist"
+  (oracle-id "98014ad2-7a2b-45f5-808c-edd4d0b2c597")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Counter target spell. Return target permanent to its owner's hand.
+  (spell
+    (target s (spells))
+    (target t (permanents))
+    (counter s)
+    (move t :to hand)))

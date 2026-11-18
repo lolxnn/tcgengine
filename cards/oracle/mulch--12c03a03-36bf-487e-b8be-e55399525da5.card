@@ -1,0 +1,11 @@
+(card "Mulch"
+  (oracle-id "12c03a03-36bf-487e-b8be-e55399525da5")
+  (cost {1}{G})
+  (types sorcery)
+  ; Reveal the top four cards of your library. Put all land cards revealed this way into your hand and the rest into your graveyard.
+  (spell
+    (let cs (top-of-library you 4))
+    (reveal cs)
+    (together
+      (move (objects library (and (is cs) land)) :to hand)
+      (move (objects library (and (is cs) (not land))) :to graveyard))))

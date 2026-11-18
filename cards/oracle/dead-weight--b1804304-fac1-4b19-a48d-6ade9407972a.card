@@ -1,0 +1,9 @@
+(card "Dead Weight"
+  (oracle-id "b1804304-fac1-4b19-a48d-6ade9407972a")
+  (cost {B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets -2/-2.
+  (static (affect (enchanted) (modify-pt -2 -2))))

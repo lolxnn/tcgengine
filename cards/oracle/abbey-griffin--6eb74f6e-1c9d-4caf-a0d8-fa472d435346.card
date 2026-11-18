@@ -1,0 +1,9 @@
+(card "Abbey Griffin"
+  (oracle-id "6eb74f6e-1c9d-4caf-a0d8-fa472d435346")
+  (cost {3}{W})
+  (types creature)
+  (subtypes griffin)
+  (pt 2 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

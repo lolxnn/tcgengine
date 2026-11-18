@@ -1,0 +1,8 @@
+(card "Paraselene"
+  (oracle-id "e14ac0f3-00d5-4a95-990c-b7ea157bb87e")
+  (cost {2}{W})
+  (types sorcery)
+  ; Destroy all enchantments. You gain 1 life for each enchantment destroyed this way.
+  (spell
+    (as d (destroy (permanents enchantment)))
+    (gain-life you (count d))))

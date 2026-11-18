@@ -1,0 +1,10 @@
+(card "Pitchburn Devils"
+  (oracle-id "86e2bbdd-a788-4f76-9ebb-ef48d9bc9dcf")
+  (cost {4}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 3 3)
+  ; When this creature dies, it deals 3 damage to any target.
+  (triggered (dies x (is this))
+    (target t any-target)
+    (damage this 3 t)))

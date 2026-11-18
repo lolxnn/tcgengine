@@ -1,0 +1,9 @@
+(card "Sensory Deprivation"
+  (oracle-id "0006faf6-7a61-426c-9034-579f2cfcfa83")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets -3/-0.
+  (static (affect (enchanted) (modify-pt -3 0))))

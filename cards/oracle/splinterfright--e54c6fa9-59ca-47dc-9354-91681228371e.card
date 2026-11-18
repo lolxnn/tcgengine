@@ -1,0 +1,14 @@
+(card "Splinterfright"
+  (oracle-id "e54c6fa9-59ca-47dc-9354-91681228371e")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elemental)
+  ; Trample
+  (keyword trample)
+  ; Splinterfright's power and toughness are each equal to the number of creature cards in your graveyard.
+  (static
+    (affect this
+      (cda-pt (count (cards-in you graveyard creature))
+              (count (cards-in you graveyard creature)))))
+  ; At the beginning of your upkeep, mill two cards.
+  (triggered (step-begins upkeep :of you) (mill you 2)))

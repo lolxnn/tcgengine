@@ -1,0 +1,8 @@
+(card "Ranger's Guile"
+  (oracle-id "694cb93a-bcc5-44b0-a76c-19ae4a4e5e0f")
+  (cost {G})
+  (types instant)
+  ; Target creature you control gets +1/+1 and gains hexproof until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword hexproof))))))

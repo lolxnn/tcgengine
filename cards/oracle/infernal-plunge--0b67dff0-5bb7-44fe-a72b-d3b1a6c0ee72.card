@@ -1,0 +1,9 @@
+(card "Infernal Plunge"
+  (oracle-id "0b67dff0-5bb7-44fe-a72b-d3b1a6c0ee72")
+  (cost {R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Add {R}{R}{R}.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (add-mana you {R}{R}{R})))

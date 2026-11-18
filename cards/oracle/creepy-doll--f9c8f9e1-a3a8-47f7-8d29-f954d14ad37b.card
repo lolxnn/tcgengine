@@ -1,0 +1,12 @@
+(card "Creepy Doll"
+  (oracle-id "f9c8f9e1-a3a8-47f7-8d29-f954d14ad37b")
+  (cost {5})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 1)
+  ; Indestructible
+  (keyword indestructible)
+  ; Whenever this creature deals combat damage to a creature, flip a coin. If you win the flip, destroy that creature.
+  (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
+    (as won (flip-coin you))
+    (if won (destroy o))))

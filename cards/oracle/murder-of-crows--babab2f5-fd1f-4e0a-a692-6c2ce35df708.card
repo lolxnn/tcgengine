@@ -1,0 +1,14 @@
+(card "Murder of Crows"
+  (oracle-id "babab2f5-fd1f-4e0a-a692-6c2ce35df708")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever another creature dies, you may draw a card. If you do, discard a card.
+  (triggered (dies x other)
+    (as drew (may :by you (draw you 1)))
+    (if drew
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

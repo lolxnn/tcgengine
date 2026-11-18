@@ -1,0 +1,13 @@
+(card "Runechanter's Pike"
+  (oracle-id "2efea460-c3e1-4578-a587-134e13bdf264")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has first strike and gets +X/+0, where X is the number of instant and
+  ; sorcery cards in your graveyard.
+  (static
+    (affect (enchanted)
+      (add-ability (keyword first-strike))
+      (modify-pt (count (cards-in you graveyard (or instant sorcery))) 0)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

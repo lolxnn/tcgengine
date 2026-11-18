@@ -1,0 +1,13 @@
+(card "Manor Gargoyle"
+  (oracle-id "edb6c7ea-b4e1-4cb7-b5a9-8c5644a2aad9")
+  (cost {5})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 4 4)
+  ; Defender
+  (keyword defender)
+  ; This creature has indestructible as long as it has defender.
+  (static :if (holds this (has defender)) (affect this (add-ability (keyword indestructible))))
+  ; {1}: Until end of turn, this creature loses defender and gains flying.
+  (activated (cost {1})
+    (effect :end-of-turn (affect this (lose-ability defender) (add-ability (keyword flying))))))

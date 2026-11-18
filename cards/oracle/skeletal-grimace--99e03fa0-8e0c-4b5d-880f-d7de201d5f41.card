@@ -1,0 +1,10 @@
+(card "Skeletal Grimace"
+  (oracle-id "99e03fa0-8e0c-4b5d-880f-d7de201d5f41")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature gets +1/+1 and has "{B}: Regenerate this creature."
+  (enchant creature)
+  (static (affect (enchanted) (modify-pt 1 1) (grant-own regenerate)))
+  (hidden regenerate (activated (cost {B}) (regenerate this))))

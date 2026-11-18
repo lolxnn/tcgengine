@@ -1,0 +1,14 @@
+(card "Ghost Quarter"
+  (oracle-id "2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents land))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (supertype basic)) 1)
+      (move c :to battlefield)
+      (shuffle q))))

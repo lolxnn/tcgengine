@@ -1,0 +1,10 @@
+(card "Traveler's Amulet"
+  (oracle-id "48b561dd-f23d-409a-87c8-e49902b2477b")
+  (cost {1})
+  (types artifact)
+  ; {1}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

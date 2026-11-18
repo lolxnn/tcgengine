@@ -1,0 +1,9 @@
+(card "Ashmouth Hound"
+  (oracle-id "d40fd63b-f55d-49f6-b4e5-a8d00f22e8e1")
+  (cost {1}{R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 2 1)
+  ; Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
+  (triggered (blocks b (is this) :attacker (a creature)) (damage this 1 a))
+  (triggered (blocked-by a (is this) :blocker (b creature)) (damage this 1 b)))

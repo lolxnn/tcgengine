@@ -1,0 +1,18 @@
+(card "Blazing Torch"
+  (oracle-id "cd3d1e5d-db12-4878-92a2-23eb8d23eaf3")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature can't be blocked by Vampires or Zombies.
+  (static (affect (enchanted) (block-restriction (not (or (subtype vampire) (subtype zombie))))))
+  ; Equipped creature has "{T}, Sacrifice Blazing Torch: Blazing Torch deals 2 damage to any target."
+  ; (The granted ability's `this` is the creature; the Torch is the Blazing Torch attached to it.
+  ; With several attached, each grants the same ability, so which one is sacrificed is the same
+  ; choice as which ability is activated.)
+  (static (affect (enchanted) (grant-own torch)))
+  (hidden torch
+    (activated (cost (tap) (sacrifice b (permanents (and (name "Blazing Torch") (attached-to this)))))
+      (target t any-target)
+      (damage b 2 t)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

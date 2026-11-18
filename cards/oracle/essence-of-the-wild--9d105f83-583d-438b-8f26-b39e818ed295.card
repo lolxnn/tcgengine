@@ -1,0 +1,10 @@
+(card "Essence of the Wild"
+  (oracle-id "9d105f83-583d-438b-8f26-b39e818ed295")
+  (cost {3}{G}{G}{G})
+  (types creature)
+  (subtypes avatar)
+  (pt 6 6)
+  ; Creatures you control enter as a copy of this creature.
+  (static
+    (replace (enters h (and creature (controlled-by you)))
+      (as-enters (effect :forever (affect h (copy-of this)))))))

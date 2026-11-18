@@ -1,0 +1,12 @@
+(card "Skirsdag High Priest"
+  (oracle-id "c6064c08-e4e0-49f4-9f0b-55cdecf443af")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 2)
+  ; Morbid — {T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token
+  ; with flying. Activate only if a creature died this turn.
+  (activated (cost (tap) (tap-untapped s (permanents (and creature (controlled-by you) other)) :count 2))
+    :if (> (this-turn (dies d creature)) 0)
+    (create-tokens 1
+      (token "Demon" (types creature) (subtypes demon) (colors black) (pt 5 5) (keyword flying)))))

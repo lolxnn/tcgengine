@@ -666,68 +666,7 @@ impl Session {
     /// colored requirements first. Stops when it doesn't know what to do.
     fn auto_pay(&mut self) -> Result<(), String> {
         for _ in 0..200 {
-            let g = self.game()?;
-            let Some(p) = g.pending() else { break };
-            let Some((generic, colored)) = g.paying() else { break };
-            let pool = g.pool(p.decider);
-            // Colors still missing after the pool, and whether anything is missing at all.
-            let need: Vec<bool> = (0..5).map(|c| colored[c] > pool[c]).collect();
-            let missing_colored: u32 = (0..5).map(|c| colored[c].saturating_sub(pool[c])).sum();
-            let spare: u32 = (0..6).map(|c| pool[c].saturating_sub(if c < 5 { colored[c] } else { 0 })).sum();
-            let short = missing_colored > 0 || spare < generic;
-            let mut legal = Vec::new();
-            g.legal(&mut legal);
-            let is_creature = |o: &ObjectId| g.chars(*o).is_some_and(|c| c.types.contains(&tcg_ir::CardType::Creature));
-            let pick = match &p.kind {
-                DecisionKind::ManaAbilities => {
-                    // What each mana ability can make, found by trying it on a copy (a snapshot
-                    // is cheap, P3): the pool difference, or the colors it lets the player choose.
-                    let produces = |r: &Response| -> Vec<usize> {
-                        let mut h = g.clone();
-                        if h.respond(p.id, r.clone()).is_err() {
-                            return Vec::new();
-                        }
-                        if let Some(DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. }) =
-                            h.pending().map(|q| &q.kind)
-                        {
-                            return colors.iter().map(|&c| c as usize).collect();
-                        }
-                        let after = h.pool(p.decider);
-                        (0..6).filter(|&c| after[c] > pool[c]).collect()
-                    };
-                    // Candidates: (index, colors, from a creature). Lands first, then sources
-                    // making fewer colors (keep flexible ones for later).
-                    let mut cands: Vec<(usize, Vec<usize>, bool)> = legal
-                        .iter()
-                        .enumerate()
-                        .filter_map(|(i, r)| match r {
-                            Response::ActivateMana { source, .. } => Some((i, produces(r), is_creature(source))),
-                            _ => None,
-                        })
-                        .filter(|c| !c.1.is_empty())
-                        .collect();
-                    cands.sort_by_key(|c| (c.2, c.1.len()));
-                    let choice = if missing_colored > 0 {
-                        cands.iter().find(|c| c.1.iter().any(|&x| x < 5 && need[x])).map(|c| c.0)
-                    } else if short {
-                        cands.first().map(|c| c.0)
-                    } else {
-                        None
-                    };
-                    choice.or_else(|| (!short).then(|| legal.iter().position(|r| *r == Response::Done)).flatten())
-                }
-                DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
-                    let i = colors.iter().position(|&c| (c as usize) < 5 && need[c as usize]).unwrap_or(0);
-                    legal.iter().position(|r| *r == Response::Number(i as u32))
-                }
-                DecisionKind::Pay { colored: owed, .. } => legal
-                    .iter()
-                    .position(|r| matches!(r, Response::Spend(c) if (*c as usize) < 5 && owed[*c as usize] > 0))
-                    .or_else(|| legal.iter().position(|r| matches!(r, Response::Spend(_))))
-                    .or_else(|| legal.iter().position(|r| matches!(r, Response::PayPart(_)))),
-                _ => None,
-            };
-            match pick {
+            match pay_pick(self.game()?, true) {
                 Some(i) => self.respond(i as u32)?,
                 None => break,
             }
@@ -1363,5 +1302,104 @@ mod wasm {
             o.extend_from_slice(answer.as_bytes());
             o.as_ptr()
         })
+    }
+}
+
+/// One auto-pay step: the index of the legal response to make, or `None` when it doesn't know
+/// what to do. With `lookahead`, a mana ability is preferred when finishing the payment
+/// greedily after it (on a copy of the game) succeeds.
+fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
+    let p = g.pending()?;
+    let (generic, colored) = g.paying()?;
+    let pool = g.pool(p.decider);
+    // Colors still missing after the pool, and whether anything is missing at all.
+    let need: Vec<bool> = (0..5).map(|c| colored[c] > pool[c]).collect();
+    let missing_colored: u32 = (0..5).map(|c| colored[c].saturating_sub(pool[c])).sum();
+    let spare: u32 = (0..6).map(|c| pool[c].saturating_sub(if c < 5 { colored[c] } else { 0 })).sum();
+    let short = missing_colored > 0 || spare < generic;
+    let mut legal = Vec::new();
+    g.legal(&mut legal);
+    let is_creature = |o: &ObjectId| g.chars(*o).is_some_and(|c| c.types.contains(&tcg_ir::CardType::Creature));
+    match &p.kind {
+        DecisionKind::ManaAbilities => {
+            // What each mana ability can make, found by trying it on a copy (a snapshot
+            // is cheap, P3): the pool difference, or the colors it lets the player choose.
+            let produces = |r: &Response| -> Vec<usize> {
+                let mut h = g.clone();
+                if h.respond(p.id, r.clone()).is_err() {
+                    return Vec::new();
+                }
+                if let Some(DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. }) =
+                    h.pending().map(|q| &q.kind)
+                {
+                    return colors.iter().map(|&c| c as usize).collect();
+                }
+                // An ability with a cost of its own (a filter: "{1}, {T}: Add one mana of
+                // any color") asks for that payment first: count it as any color; it's
+                // tried last (sorted by the number of colors).
+                if matches!(h.pending().map(|q| &q.kind), Some(DecisionKind::ManaAbilities | DecisionKind::Pay { .. }))
+                {
+                    return (0..6).collect();
+                }
+                let after = h.pool(p.decider);
+                (0..6).filter(|&c| after[c] > pool[c]).collect()
+            };
+            // Candidates: (index, colors, from a creature). Lands first, then sources
+            // making fewer colors (keep flexible ones for later).
+            let mut cands: Vec<(usize, Vec<usize>, bool)> = legal
+                .iter()
+                .enumerate()
+                .filter_map(|(i, r)| match r {
+                    Response::ActivateMana { source, .. } => Some((i, produces(r), is_creature(source))),
+                    _ => None,
+                })
+                .filter(|c| !c.1.is_empty())
+                .collect();
+            cands.sort_by_key(|c| (c.2, c.1.len()));
+            let choice = if missing_colored > 0 {
+                cands.iter().find(|c| c.1.iter().any(|&x| x < 5 && need[x])).map(|c| c.0)
+            } else if short {
+                cands.first().map(|c| c.0)
+            } else {
+                None
+            };
+            // Lookahead: the greedy choice first, then the other sources; the first after
+            // which a greedy finish completes the payment (on a copy) is taken.
+            let finishes = |i: usize| {
+                let mut h = g.clone();
+                if h.respond(p.id, legal[i].clone()).is_err() {
+                    return false;
+                }
+                for _ in 0..100 {
+                    if h.paying().is_none() {
+                        return true;
+                    }
+                    let Some(q) = h.pending() else { return false };
+                    let Some(j) = pay_pick(&h, false) else { return false };
+                    let mut l = Vec::new();
+                    h.legal(&mut l);
+                    if h.respond(q.id, l[j].clone()).is_err() {
+                        return false;
+                    }
+                }
+                false
+            };
+            let choice = if lookahead && short && choice.is_none_or(|c| !finishes(c)) {
+                cands.iter().map(|c| c.0).find(|&i| finishes(i)).or(choice)
+            } else {
+                choice
+            };
+            choice.or_else(|| (!short).then(|| legal.iter().position(|r| *r == Response::Done)).flatten())
+        }
+        DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
+            let i = colors.iter().position(|&c| (c as usize) < 5 && need[c as usize]).unwrap_or(0);
+            legal.iter().position(|r| *r == Response::Number(i as u32))
+        }
+        DecisionKind::Pay { colored: owed, .. } => legal
+            .iter()
+            .position(|r| matches!(r, Response::Spend(c) if (*c as usize) < 5 && owed[*c as usize] > 0))
+            .or_else(|| legal.iter().position(|r| matches!(r, Response::Spend(_))))
+            .or_else(|| legal.iter().position(|r| matches!(r, Response::PayPart(_)))),
+        _ => None,
     }
 }

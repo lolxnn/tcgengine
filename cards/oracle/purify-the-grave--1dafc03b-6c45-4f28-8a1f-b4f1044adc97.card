@@ -1,0 +1,8 @@
+(card "Purify the Grave"
+  (oracle-id "1dafc03b-6c45-4f28-8a1f-b4f1044adc97")
+  (cost {W})
+  (types instant)
+  ; Exile target card from a graveyard.
+  (spell (target t (objects graveyard any)) (exile t))
+  ; Flashback {W}
+  (flashback (cost {W})))

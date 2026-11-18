@@ -1,0 +1,10 @@
+(card "Hinterland Harbor"
+  (oracle-id "fb5a3403-7f0b-406c-8c4f-d693be010ca6")
+  (types land)
+  ; This land enters tapped unless you control a Forest or an Island.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (or (subtype forest) (subtype island)) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {G} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G U))))

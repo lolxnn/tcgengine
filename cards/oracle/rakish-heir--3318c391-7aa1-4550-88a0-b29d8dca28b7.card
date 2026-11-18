@@ -1,0 +1,9 @@
+(card "Rakish Heir"
+  (oracle-id "3318c391-7aa1-4550-88a0-b29d8dca28b7")
+  (cost {2}{R})
+  (types creature)
+  (subtypes vampire)
+  (pt 2 2)
+  ; Whenever a Vampire you control deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (and (subtype vampire) (controlled-by you))) :to-player (p (players)) :combat)
+    (put-counters s +1/+1 1)))

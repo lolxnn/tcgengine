@@ -1,0 +1,10 @@
+(card "Night Terrors"
+  (oracle-id "6d720de8-b7b7-478f-ab1a-3487ce76aa00")
+  (cost {2}{B})
+  (types sorcery)
+  ; Target player reveals their hand. You choose a nonland card from it. Exile that card.
+  (spell
+    (target p (players))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (not land)) :by you)
+    (exile c)))

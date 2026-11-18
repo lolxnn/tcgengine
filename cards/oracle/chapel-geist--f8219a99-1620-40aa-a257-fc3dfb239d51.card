@@ -1,0 +1,8 @@
+(card "Chapel Geist"
+  (oracle-id "f8219a99-1620-40aa-a257-fc3dfb239d51")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,10 @@
+(card "Nightbird's Clutches"
+  (oracle-id "d12b875c-0056-4a57-a7ff-09c73d00f8cc")
+  (cost {1}{R})
+  (types sorcery)
+  ; Up to two target creatures can't block this turn.
+  (spell
+    (target ts creature-permanent :up-to 2)
+    (effect :end-of-turn (affect ts (cant-block))))
+  ; Flashback {3}{R}
+  (flashback (cost {3}{R})))

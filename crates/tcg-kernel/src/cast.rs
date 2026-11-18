@@ -439,6 +439,19 @@ impl Game {
         out
     }
 
+    /// A mana ability's cost (an intrinsic one is {T}, 305.6).
+    fn mana_ability_cost(&self, a: ManaAbility) -> Cost {
+        match a {
+            ManaAbility::Intrinsic(_) => Cost { mana: None, parts: alloc::vec![CostPart::Tap] },
+            ManaAbility::Printed { card, ability } => {
+                match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+                    Some(Ability::Activated { cost, .. }) => cost.clone(),
+                    _ => Cost::default(),
+                }
+            }
+        }
+    }
+
     /// 106.6: the spending restriction of a mana ability's mana, if any.
     fn restricted_producer(&self, source: ObjectId, a: ManaAbility) -> Option<tcg_ir::Pred> {
         let _ = source;
@@ -579,6 +592,12 @@ impl Game {
                 units.push(1u8 << c);
             }
         }
+        // A source's {T} abilities share one tap: they're one supply (the union of their
+        // colors). An ability that also costs mana (a filter, "{1}, {T}: Add one mana of any
+        // color") is an alternative use of the tap whose mana cost joins the demand.
+        // Per source: (free colors, free units, filter: (colors, units, its mana cost)).
+        type Filter = Option<(u8, u32, tcg_ir::ManaCost)>;
+        let mut tapped: Vec<(ObjectId, u8, u32, Filter)> = Vec::new();
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
             if let Some(only) = self.restricted_producer(o, a)
@@ -594,21 +613,83 @@ impl Game {
             if n != 1 && mask.count_ones() != 1 {
                 unknown = true;
             }
-            units.extend(core::iter::repeat_n(mask, n as usize));
-        }
-        let need: u32 = m.mana_value();
-        if (units.len() as u32) < need {
-            return if unknown { Afford::Unknown } else { Afford::Unpayable };
-        }
-        // Hall's condition over subsets of the five colors.
-        for subset in 1u8..32 {
-            let demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| m.colored[c]).sum();
-            let supply = units.iter().filter(|&&u| u & subset != 0).count() as u32;
-            if demand > supply {
-                return if unknown { Afford::Unknown } else { Afford::Unpayable };
+            let cost = self.mana_ability_cost(a);
+            if !cost.parts.contains(&CostPart::Tap) {
+                if cost.mana.is_some() {
+                    unknown = true;
+                }
+                units.extend(core::iter::repeat_n(mask, n as usize));
+                continue;
+            }
+            let i = match tapped.iter().position(|t| t.0 == o) {
+                Some(i) => i,
+                None => {
+                    tapped.push((o, 0, 0, None));
+                    tapped.len() - 1
+                }
+            };
+            let t = &mut tapped[i];
+            match cost.mana {
+                Some(c) => {
+                    if t.3.is_some() {
+                        unknown = true; // two filters on one source: not modelled
+                    }
+                    t.3 = Some((mask, n, c));
+                }
+                None => {
+                    if t.2 != 0 && (t.1 != mask || t.2 != n) {
+                        unknown = true;
+                    }
+                    t.1 |= mask;
+                    t.2 = t.2.max(n);
+                }
             }
         }
-        if unknown { Afford::Unknown } else { Afford::Payable }
+        // Which filters are used: every combination (few sources have one).
+        let filters: Vec<usize> = (0..tapped.len()).filter(|&i| tapped[i].3.is_some()).collect();
+        if filters.len() > 6 {
+            unknown = true;
+        }
+        let combos = if filters.len() > 6 { 1u32 } else { 1u32 << filters.len() };
+        let mut any_ok = false;
+        for combo in 0..combos {
+            let mut units = units.clone();
+            let mut m = m;
+            for (i, t) in tapped.iter().enumerate() {
+                let used = filters.iter().position(|&f| f == i).is_some_and(|k| combo & (1 << k) != 0);
+                match (&t.3, used) {
+                    (Some((mask, n, c)), true) => {
+                        units.extend(core::iter::repeat_n(*mask, *n as usize));
+                        m.generic += c.generic;
+                        for k in 0..5 {
+                            m.colored[k] += c.colored[k];
+                        }
+                    }
+                    _ => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
+                }
+            }
+            if Self::hall(&units, &m) {
+                any_ok = true;
+                break;
+            }
+        }
+        match (any_ok, unknown) {
+            (_, true) => Afford::Unknown,
+            (true, false) => Afford::Payable,
+            (false, false) => Afford::Unpayable,
+        }
+    }
+
+    /// Whether these mana units (each a set of colors) can pay `m`: enough units, and Hall's
+    /// condition over subsets of the five colors.
+    fn hall(units: &[u8], m: &tcg_ir::ManaCost) -> bool {
+        if (units.len() as u32) < m.mana_value() {
+            return false;
+        }
+        (1u8..32).all(|subset| {
+            let demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| m.colored[c]).sum();
+            demand <= units.iter().filter(|&&u| u & subset != 0).count() as u32
+        })
     }
 
     // ---------------------------------------------------------------------------------------

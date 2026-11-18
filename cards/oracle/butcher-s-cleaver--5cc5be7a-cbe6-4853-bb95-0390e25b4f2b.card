@@ -1,0 +1,11 @@
+(card "Butcher's Cleaver"
+  (oracle-id "5cc5be7a-cbe6-4853-bb95-0390e25b4f2b")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +3/+0.
+  (static (affect (enchanted) (modify-pt 3 0)))
+  ; As long as equipped creature is a Human, it has lifelink.
+  (static :if (holds (enchanted) (subtype human)) (affect (enchanted) (add-ability (keyword lifelink))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

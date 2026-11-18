@@ -1,0 +1,9 @@
+(card "Spectral Flight"
+  (oracle-id "d127d1e6-f3a6-4f68-bea5-d7b4123476e5")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and has flying.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword flying)))))

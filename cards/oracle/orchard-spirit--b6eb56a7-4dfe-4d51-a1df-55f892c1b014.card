@@ -1,0 +1,8 @@
+(card "Orchard Spirit"
+  (oracle-id "b6eb56a7-4dfe-4d51-a1df-55f892c1b014")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; This creature can't be blocked except by creatures with flying or reach.
+  (static (affect this (block-restriction (or (has flying) (has reach))))))

@@ -1,0 +1,9 @@
+(card "Grave Bramble"
+  (oracle-id "9e2f854b-17f7-4d52-927c-abdfef86c1f8")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes plant)
+  (pt 3 4)
+  ; Defender, protection from Zombies
+  (keyword defender)
+  (static (affect this (protection (subtype zombie)))))

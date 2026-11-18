@@ -1,0 +1,11 @@
+(card "Stromkirk Noble"
+  (oracle-id "c55909d3-1f67-4a4a-9d53-8513d6cf96d8")
+  (cost {R})
+  (types creature)
+  (subtypes vampire noble)
+  (pt 1 1)
+  ; This creature can't be blocked by Humans.
+  (static (affect this (block-restriction (not (subtype human)))))
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (put-counters this +1/+1 1)))

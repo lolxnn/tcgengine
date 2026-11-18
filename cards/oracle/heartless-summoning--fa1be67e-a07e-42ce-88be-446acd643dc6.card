@@ -1,0 +1,8 @@
+(card "Heartless Summoning"
+  (oracle-id "fa1be67e-a07e-42ce-88be-446acd643dc6")
+  (cost {1}{B})
+  (types enchantment)
+  ; Creature spells you cast cost {2} less to cast.
+  (static (cost-reduction (and spell creature (controlled-by you)) 2))
+  ; Creatures you control get -1/-1.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt -1 -1))))

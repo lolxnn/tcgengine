@@ -1,0 +1,8 @@
+(card "Endless Ranks of the Dead"
+  (oracle-id "69d4ecac-4735-4667-bfc1-c8800b436d08")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, create X 2/2 black Zombie creature tokens, where X is half the number of Zombies you control, rounded down.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens (/ (count (permanents (and (subtype zombie) (controlled-by you)))) 2)
+      (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

@@ -1,0 +1,15 @@
+(card "Caravan Vigil"
+  (oracle-id "925a3ded-b7bc-4384-8684-79c20c59ab12")
+  (cost {G})
+  (types sorcery)
+  ; Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  ; Morbid — You may put that card onto the battlefield instead of putting it into your hand if a
+  ; creature died this turn.
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (if (> (this-turn (dies d creature)) 0)
+      (as onto (may :by you (move c :to battlefield)))
+      (if (not onto) (move c :to hand))
+      :else (move c :to hand))
+    (shuffle you)))

@@ -1,0 +1,15 @@
+(card "Cloistered Youth"
+  (oracle-id "7552a9b4-b82f-491f-ad52-e271cf730211")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human)
+  (pt 1 1)
+  ; At the beginning of your upkeep, you may transform this creature.
+  (triggered (step-begins upkeep :of you) (may :by you (transform this)))
+  (back-face "Unholy Fiend"
+    (types creature)
+    (subtypes horror)
+    (colors black)
+    (pt 3 3)
+    ; At the beginning of your end step, you lose 1 life.
+    (triggered (step-begins end :of you) (lose-life you 1))))

@@ -1,0 +1,11 @@
+(card "Tribute to Hunger"
+  (oracle-id "dc5a501c-e16c-4d4b-a510-70a14272473e")
+  (cost {2}{B})
+  (types instant)
+  ; Target opponent sacrifices a creature of their choice. You gain life equal to that creature's
+  ; toughness.
+  (spell
+    (target p (opponents))
+    (choose c (permanents (and creature (controlled-by p))) :by p)
+    (sacrifice c)
+    (gain-life you (toughness c))))

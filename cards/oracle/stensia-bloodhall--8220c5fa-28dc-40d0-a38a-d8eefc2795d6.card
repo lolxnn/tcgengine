@@ -1,0 +1,9 @@
+(card "Stensia Bloodhall"
+  (oracle-id "8220c5fa-28dc-40d0-a38a-d8eefc2795d6")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}{B}{R}, {T}: This land deals 2 damage to target player or planeswalker.
+  (activated (cost {3}{B}{R} (tap))
+    (target t (players-or (permanents planeswalker)))
+    (damage this 2 t)))

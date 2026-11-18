@@ -1,0 +1,9 @@
+(card "Maw of the Mire"
+  (oracle-id "44e9030d-dd49-46b4-a0eb-75a49b6638a2")
+  (cost {4}{B})
+  (types sorcery)
+  ; Destroy target land. You gain 4 life.
+  (spell
+    (target t (permanents land))
+    (destroy t)
+    (gain-life you 4)))

@@ -1,0 +1,10 @@
+(card "Mausoleum Guard"
+  (oracle-id "64f3af46-f8ab-4ba4-9dff-7412cefb4eea")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; When this creature dies, create two 1/1 white Spirit creature tokens with flying.
+  (triggered (dies x (is this))
+    (create-tokens 2
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

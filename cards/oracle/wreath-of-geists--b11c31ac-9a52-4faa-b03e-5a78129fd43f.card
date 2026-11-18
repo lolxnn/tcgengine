@@ -1,0 +1,11 @@
+(card "Wreath of Geists"
+  (oracle-id "b11c31ac-9a52-4faa-b03e-5a78129fd43f")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +X/+X, where X is the number of creature cards in your graveyard.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (cards-in you graveyard creature)) (count (cards-in you graveyard creature))))))

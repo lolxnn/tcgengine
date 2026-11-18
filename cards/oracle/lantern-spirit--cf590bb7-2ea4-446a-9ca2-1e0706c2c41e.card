@@ -1,0 +1,10 @@
+(card "Lantern Spirit"
+  (oracle-id "cf590bb7-2ea4-446a-9ca2-1e0706c2c41e")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; {U}: Return this creature to its owner's hand.
+  (activated (cost {U}) (move this :to hand)))

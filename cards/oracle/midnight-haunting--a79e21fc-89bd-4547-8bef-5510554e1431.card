@@ -1,0 +1,7 @@
+(card "Midnight Haunting"
+  (oracle-id "a79e21fc-89bd-4547-8bef-5510554e1431")
+  (cost {2}{W})
+  (types instant)
+  ; Create two 1/1 white Spirit creature tokens with flying.
+  (spell
+    (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

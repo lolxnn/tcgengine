@@ -1,0 +1,8 @@
+(card "Moon Heron"
+  (oracle-id "57dfe4aa-1e9a-4891-851b-201edd1fc79c")
+  (cost {3}{U})
+  (types creature)
+  (subtypes spirit bird)
+  (pt 3 2)
+  ; Flying
+  (keyword flying))

@@ -1,0 +1,8 @@
+(card "Bump in the Night"
+  (oracle-id "d9f2c571-b357-4d4d-94c5-fd47551bb842")
+  (cost {B})
+  (types sorcery)
+  ; Target opponent loses 3 life.
+  (spell (target p (opponents)) (lose-life p 3))
+  ; Flashback {5}{R}
+  (flashback (cost {5}{R})))

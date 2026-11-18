@@ -1,0 +1,8 @@
+(card "Moment of Heroism"
+  (oracle-id "a167d593-cded-43e1-b9bb-2287dbd0cbec")
+  (cost {1}{W})
+  (types instant)
+  ; Target creature gets +2/+2 and gains lifelink until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword lifelink))))))

@@ -1,0 +1,10 @@
+(card "Cackling Counterpart"
+  (oracle-id "9e2adca5-f39c-4a09-bcce-8238ebac2c4a")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Create a token that's a copy of target creature you control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (create-token-copy t))
+  ; Flashback {5}{U}{U}
+  (flashback (cost {5}{U}{U})))

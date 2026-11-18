@@ -1,0 +1,10 @@
+(card "Crossway Vampire"
+  (oracle-id "543071da-fc89-4274-a2ae-d5d755d1f2a9")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 2)
+  ; When this creature enters, target creature can't block this turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

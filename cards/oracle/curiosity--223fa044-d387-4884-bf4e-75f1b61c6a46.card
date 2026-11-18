@@ -1,0 +1,10 @@
+(card "Curiosity"
+  (oracle-id "223fa044-d387-4884-bf4e-75f1b61c6a46")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Whenever enchanted creature deals damage to an opponent, you may draw a card.
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (opponents)))
+    (may :by you (draw you 1))))

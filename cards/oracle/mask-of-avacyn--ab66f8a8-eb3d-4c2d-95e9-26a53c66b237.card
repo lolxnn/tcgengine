@@ -1,0 +1,9 @@
+(card "Mask of Avacyn"
+  (oracle-id "ab66f8a8-eb3d-4c2d-95e9-26a53c66b237")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+2 and has hexproof.
+  (static (affect (enchanted) (modify-pt 1 2) (add-ability (keyword hexproof))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

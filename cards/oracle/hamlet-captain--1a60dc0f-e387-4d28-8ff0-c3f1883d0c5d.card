@@ -1,0 +1,13 @@
+(card "Hamlet Captain"
+  (oracle-id "1a60dc0f-e387-4d28-8ff0-c3f1883d0c5d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Whenever this creature attacks or blocks, other Humans you control get +1/+1 until end of turn.
+  (triggered (attacks x (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype human) other (controlled-by you))) (modify-pt 1 1))))
+  (triggered (blocks x (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype human) other (controlled-by you))) (modify-pt 1 1)))))

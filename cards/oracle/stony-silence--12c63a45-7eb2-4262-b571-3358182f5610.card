@@ -1,0 +1,6 @@
+(card "Stony Silence"
+  (oracle-id "12c63a45-7eb2-4262-b571-3358182f5610")
+  (cost {1}{W})
+  (types enchantment)
+  ; Activated abilities of artifacts can't be activated.
+  (static (affect (permanents artifact) (cant-activate))))

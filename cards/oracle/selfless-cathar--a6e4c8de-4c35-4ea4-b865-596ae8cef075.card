@@ -1,0 +1,9 @@
+(card "Selfless Cathar"
+  (oracle-id "a6e4c8de-4c35-4ea4-b865-596ae8cef075")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; {1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn.
+  (activated (cost {1}{W} (sacrifice s (permanents (is this))))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

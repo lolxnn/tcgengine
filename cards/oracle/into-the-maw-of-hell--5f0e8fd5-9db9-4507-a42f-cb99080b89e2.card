@@ -1,0 +1,10 @@
+(card "Into the Maw of Hell"
+  (oracle-id "5f0e8fd5-9db9-4507-a42f-cb99080b89e2")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; Destroy target land. Into the Maw of Hell deals 13 damage to target creature.
+  (spell
+    (target l (permanents land))
+    (target t creature-permanent)
+    (destroy l)
+    (damage this 13 t)))

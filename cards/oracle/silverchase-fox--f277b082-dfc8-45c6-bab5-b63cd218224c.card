@@ -1,0 +1,10 @@
+(card "Silverchase Fox"
+  (oracle-id "f277b082-dfc8-45c6-bab5-b63cd218224c")
+  (cost {1}{W})
+  (types creature)
+  (subtypes fox)
+  (pt 2 2)
+  ; {1}{W}, Sacrifice this creature: Exile target enchantment.
+  (activated (cost {1}{W} (sacrifice s (permanents (is this))))
+    (target t (permanents enchantment))
+    (exile t)))

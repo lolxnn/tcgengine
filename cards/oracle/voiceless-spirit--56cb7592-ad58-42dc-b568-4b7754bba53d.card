@@ -1,0 +1,9 @@
+(card "Voiceless Spirit"
+  (oracle-id "56cb7592-ad58-42dc-b568-4b7754bba53d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike))

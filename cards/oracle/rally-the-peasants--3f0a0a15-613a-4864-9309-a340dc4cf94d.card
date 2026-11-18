@@ -1,0 +1,9 @@
+(card "Rally the Peasants"
+  (oracle-id "3f0a0a15-613a-4864-9309-a340dc4cf94d")
+  (cost {2}{W})
+  (types instant)
+  ; Creatures you control get +2/+0 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 0))))
+  ; Flashback {2}{R}
+  (flashback (cost {2}{R})))

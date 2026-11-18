@@ -1,0 +1,8 @@
+(card "Grasp of Phantoms"
+  (oracle-id "0d96e4bc-ff4e-4f37-89b6-8a4e3c1069a0")
+  (cost {3}{U})
+  (types sorcery)
+  ; Put target creature on top of its owner's library.
+  (spell (target t creature-permanent) (move t :to library))
+  ; Flashback {7}{U}
+  (flashback (cost {7}{U})))

@@ -1,0 +1,11 @@
+(card "Elder Cathar"
+  (oracle-id "ba9ac0a9-735d-4bca-9d24-586aca963872")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; When this creature dies, put a +1/+1 counter on target creature you control. If that creature
+  ; is a Human, put two +1/+1 counters on it instead.
+  (triggered (dies x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (if (holds t (subtype human)) (put-counters t +1/+1 2) :else (put-counters t +1/+1 1))))

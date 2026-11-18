@@ -1,0 +1,9 @@
+(card "Vampiric Fury"
+  (oracle-id "1e23457f-1ed9-4597-9f73-6f5b7206f5a1")
+  (cost {1}{R})
+  (types instant)
+  ; Vampire creatures you control get +2/+0 and gain first strike until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype vampire) (controlled-by you)))
+        (modify-pt 2 0) (add-ability (keyword first-strike))))))

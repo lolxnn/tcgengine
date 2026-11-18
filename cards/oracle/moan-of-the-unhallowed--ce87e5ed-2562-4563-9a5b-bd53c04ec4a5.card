@@ -1,0 +1,8 @@
+(card "Moan of the Unhallowed"
+  (oracle-id "ce87e5ed-2562-4563-9a5b-bd53c04ec4a5")
+  (cost {2}{B}{B})
+  (types sorcery)
+  ; Create two 2/2 black Zombie creature tokens.
+  (spell (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  ; Flashback {5}{B}{B}
+  (flashback (cost {5}{B}{B})))

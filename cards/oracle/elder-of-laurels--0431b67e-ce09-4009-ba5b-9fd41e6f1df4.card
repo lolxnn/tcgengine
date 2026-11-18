@@ -1,0 +1,11 @@
+(card "Elder of Laurels"
+  (oracle-id "0431b67e-ce09-4009-ba5b-9fd41e6f1df4")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; {3}{G}: Target creature gets +X/+X until end of turn, where X is the number of creatures you control.
+  (activated (cost {3}{G})
+    (target t creature-permanent)
+    (let n (count (permanents (and creature (controlled-by you)))))
+    (effect :end-of-turn (affect t (modify-pt n n)))))

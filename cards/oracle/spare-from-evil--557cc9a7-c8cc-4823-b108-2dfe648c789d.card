@@ -1,0 +1,9 @@
+(card "Spare from Evil"
+  (oracle-id "557cc9a7-c8cc-4823-b108-2dfe648c789d")
+  (cost {1}{W})
+  (types instant)
+  ; Creatures you control gain protection from non-Human creatures until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (protection (and creature (not (subtype human))))))))

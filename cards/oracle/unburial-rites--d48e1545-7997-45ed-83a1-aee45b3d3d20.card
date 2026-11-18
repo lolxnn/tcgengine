@@ -1,0 +1,8 @@
+(card "Unburial Rites"
+  (oracle-id "d48e1545-7997-45ed-83a1-aee45b3d3d20")
+  (cost {4}{B})
+  (types sorcery)
+  ; Return target creature card from your graveyard to the battlefield.
+  (spell (target t (cards-in you graveyard creature)) (move t :to battlefield))
+  ; Flashback {3}{W}
+  (flashback (cost {3}{W})))

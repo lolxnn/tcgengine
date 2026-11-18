@@ -1,0 +1,21 @@
+(card "Screeching Bat"
+  (oracle-id "209de43d-0cdd-4075-9f41-88e3d2ff90df")
+  (cost {2}{B})
+  (types creature)
+  (subtypes bat)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, you may pay {2}{B}{B}. If you do, transform this creature.
+  (triggered (step-begins upkeep :of you)
+    (as paid (pay (cost {2}{B}{B}) :by you :optional))
+    (if paid (transform this)))
+  (back-face "Stalking Vampire"
+    (types creature)
+    (subtypes vampire)
+    (colors black)
+    (pt 5 5)
+    ; At the beginning of your upkeep, you may pay {2}{B}{B}. If you do, transform this creature.
+    (triggered (step-begins upkeep :of you)
+      (as paid (pay (cost {2}{B}{B}) :by you :optional))
+      (if paid (transform this)))))

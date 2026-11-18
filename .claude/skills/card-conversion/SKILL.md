@@ -98,6 +98,42 @@ set's gaps from the highest count down. When a card is blocked, add its pattern.
   (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))
 ```
 
+**Double-faced cards** (712): one file per card (the raw file's `layout: transform`, both faces
+listed). The front face is the card; the back face is `(back-face "Name" …)` with its own
+fields and abilities. The back face has no mana cost, so give it its color indicator with
+`(colors …)`. `(transform this)` turns it over; `transformed` is a predicate (back face up).
+
+```
+(card "Gatstaf Shepherd"
+  (oracle-id "c05c5375-d0d7-4cf2-92e6-76f86cd0febf")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 2 2)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts s any)) 0) (transform this))
+  (back-face "Gatstaf Howler"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 3 3)
+    ; Intimidate
+    (keyword intimidate)
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
+    ; this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts s any :by q)) 2))
+      (transform this))))
+```
+
+**Recently added forms** (grep the converted cards for examples): `(this-turn PATTERN)` and
+`(last-turn PATTERN)` count events; `(exile-linked X :face-down)`, `turn-face-up`;
+`(create-emblem (emblem NAME ABILITY…))`; `(add-mana P MANA :only PRED)` (spending
+restrictions); `(block-additional N)`; `(static :ignore (cost …) RULE…)` (116.2d) and
+`cant-search`; `(copy-spell S :by P)`, `(retarget C OBJ)`, `(targets-only PRED)`,
+`(could-target SPELL)`; `(prevent PATTERN :amount N)` inside a `:next-time` effect is a shield
+(615.7).
+
 ## Batch conversion with agents
 
 A batch agent converts its list and **does not change the language**: it doesn't edit

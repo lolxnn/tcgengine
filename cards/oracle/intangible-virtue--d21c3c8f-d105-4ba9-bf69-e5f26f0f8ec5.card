@@ -1,0 +1,8 @@
+(card "Intangible Virtue"
+  (oracle-id "d21c3c8f-d105-4ba9-bf69-e5f26f0f8ec5")
+  (cost {1}{W})
+  (types enchantment)
+  ; Creature tokens you control get +1/+1 and have vigilance.
+  (static (affect (permanents (and creature token (controlled-by you)))
+    (modify-pt 1 1)
+    (add-ability (keyword vigilance)))))

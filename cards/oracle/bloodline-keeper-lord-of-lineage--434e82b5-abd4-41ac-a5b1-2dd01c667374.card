@@ -1,0 +1,26 @@
+(card "Bloodline Keeper"
+  (oracle-id "434e82b5-abd4-41ac-a5b1-2dd01c667374")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; {T}: Create a 2/2 black Vampire creature token with flying.
+  (activated (cost (tap))
+    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 2 2) (keyword flying))))
+  ; {B}: Transform this creature. Activate only if you control five or more Vampires.
+  (activated (cost {B}) :if (>= (count (permanents (and (subtype vampire) (controlled-by you)))) 5)
+    (transform this))
+  (back-face "Lord of Lineage"
+    (types creature)
+    (subtypes vampire)
+    (colors black)
+    (pt 5 5)
+    ; Flying
+    (keyword flying)
+    ; Other Vampire creatures you control get +2/+2.
+    (static (affect (permanents (and creature (subtype vampire) (controlled-by you) other)) (modify-pt 2 2)))
+    ; {T}: Create a 2/2 black Vampire creature token with flying.
+    (activated (cost (tap))
+      (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 2 2) (keyword flying))))))

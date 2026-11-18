@@ -1,0 +1,12 @@
+(card "Memory's Journey"
+  (oracle-id "75e9ac31-5993-4039-93b2-9380ced2499a")
+  (cost {1}{U})
+  (types instant)
+  ; Target player shuffles up to three target cards from their graveyard into their library.
+  (spell
+    (target p (players))
+    (target ts (cards-in p graveyard) :up-to 3)
+    (move ts :to library)
+    (shuffle p))
+  ; Flashback {G}
+  (flashback (cost {G})))

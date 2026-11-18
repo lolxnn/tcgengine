@@ -1,0 +1,11 @@
+(card "Sharpened Pitchfork"
+  (oracle-id "409b44fc-fae2-4804-83a7-78cf95038f58")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has first strike.
+  (static (affect (enchanted) (add-ability (keyword first-strike))))
+  ; As long as equipped creature is a Human, it gets +1/+1.
+  (static :if (holds (enchanted) (subtype human)) (affect (enchanted) (modify-pt 1 1)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

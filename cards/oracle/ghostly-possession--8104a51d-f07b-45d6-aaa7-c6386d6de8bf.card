@@ -1,0 +1,12 @@
+(card "Ghostly Possession"
+  (oracle-id "8104a51d-f07b-45d6-aaa7-c6386d6de8bf")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has flying.
+  (static (affect (enchanted) (add-ability (keyword flying))))
+  ; Prevent all combat damage that would be dealt to and dealt by enchanted creature.
+  (static (prevent (dealt-damage :source (s (is (enchanted))) :combat)))
+  (static (prevent (dealt-damage :to-object (o (is (enchanted))) :combat))))

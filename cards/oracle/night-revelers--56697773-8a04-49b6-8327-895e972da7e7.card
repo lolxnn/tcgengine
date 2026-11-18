@@ -1,0 +1,9 @@
+(card "Night Revelers"
+  (oracle-id "56697773-8a04-49b6-8327-895e972da7e7")
+  (cost {4}{R})
+  (types creature)
+  (subtypes vampire)
+  (pt 4 4)
+  ; This creature has haste as long as an opponent controls a Human.
+  (static :if (exists (permanents (and (subtype human) (controlled-by (opponents)))))
+    (affect this (add-ability (keyword haste)))))

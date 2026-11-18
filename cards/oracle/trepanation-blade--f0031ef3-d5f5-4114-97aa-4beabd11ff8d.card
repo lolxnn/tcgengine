@@ -1,0 +1,15 @@
+(card "Trepanation Blade"
+  (oracle-id "f0031ef3-d5f5-4114-97aa-4beabd11ff8d")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks, defending player reveals cards from the top of their library until they reveal a land card. The creature gets +1/+0 until end of turn for each card revealed this way. That player puts the revealed cards into their graveyard.
+  (triggered (attacks x (is (enchanted)))
+    (let p (defending-player))
+    (let cs (library-until p land))
+    (reveal cs)
+    (let n (count cs))
+    (effect :end-of-turn (affect x (modify-pt n 0)))
+    (move cs :to graveyard))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,10 @@
+(card "Moonmist"
+  (oracle-id "2c306e87-e3c8-4066-9be5-570e2f2d6bad")
+  (cost {1}{G})
+  (types instant)
+  ; Transform all Humans. Prevent all combat damage that would be dealt this turn by creatures
+  ; other than Werewolves and Wolves.
+  (spell
+    (transform (permanents (subtype human)))
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (s (and creature (not (or (subtype werewolf) (subtype wolf))))) :combat)))))

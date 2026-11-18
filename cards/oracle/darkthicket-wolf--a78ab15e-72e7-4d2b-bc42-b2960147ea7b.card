@@ -1,0 +1,9 @@
+(card "Darkthicket Wolf"
+  (oracle-id "a78ab15e-72e7-4d2b-bc42-b2960147ea7b")
+  (cost {1}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 2 2)
+  ; {2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+  (activated (cost {2}{G}) :once-each-turn
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

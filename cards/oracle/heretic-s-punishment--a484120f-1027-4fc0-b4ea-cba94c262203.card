@@ -1,0 +1,9 @@
+(card "Heretic's Punishment"
+  (oracle-id "a484120f-1027-4fc0-b4ea-cba94c262203")
+  (cost {4}{R})
+  (types enchantment)
+  ; {3}{R}: Choose any target, then mill three cards. This enchantment deals damage to that permanent or player equal to the greatest mana value among the milled cards.
+  (activated (cost {3}{R})
+    (target t any-target)
+    (as milled (mill you 3))
+    (damage this (max-over c milled (mana-value c)) t)))

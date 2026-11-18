@@ -1,0 +1,8 @@
+(card "Avacyn's Pilgrim"
+  (oracle-id "069f6530-e65c-4d52-85f3-e0a2acd148c5")
+  (cost {G})
+  (types creature)
+  (subtypes human monk)
+  (pt 1 1)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W})))

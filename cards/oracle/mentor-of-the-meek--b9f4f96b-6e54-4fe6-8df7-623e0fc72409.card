@@ -1,0 +1,10 @@
+(card "Mentor of the Meek"
+  (oracle-id "b9f4f96b-6e54-4fe6-8df7-623e0fc72409")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card.
+  (triggered (enters x (and creature (controlled-by you) other (power <= 2)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (draw you 1))))

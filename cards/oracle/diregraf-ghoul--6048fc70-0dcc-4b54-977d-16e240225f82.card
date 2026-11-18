@@ -1,0 +1,8 @@
+(card "Diregraf Ghoul"
+  (oracle-id "6048fc70-0dcc-4b54-977d-16e240225f82")
+  (cost {B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 2)
+  ; This creature enters tapped.
+  (static (replace (enters h (is this)) (modify tapped))))

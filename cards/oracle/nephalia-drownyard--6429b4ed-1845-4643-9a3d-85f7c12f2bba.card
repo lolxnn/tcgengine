@@ -1,0 +1,9 @@
+(card "Nephalia Drownyard"
+  (oracle-id "6429b4ed-1845-4643-9a3d-85f7c12f2bba")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}{U}{B}, {T}: Target player mills three cards.
+  (activated (cost {1}{U}{B} (tap))
+    (target p (players))
+    (mill p 3)))

@@ -1,0 +1,10 @@
+(card "Geistcatcher's Rig"
+  (oracle-id "1bfdbb96-cc18-4609-ba17-d169967df8d0")
+  (cost {6})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 5)
+  ; When this creature enters, you may have it deal 4 damage to target creature with flying.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (has flying))))
+    (may :by you (damage this 4 t))))

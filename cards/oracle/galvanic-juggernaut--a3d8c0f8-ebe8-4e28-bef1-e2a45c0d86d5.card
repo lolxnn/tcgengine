@@ -1,0 +1,12 @@
+(card "Galvanic Juggernaut"
+  (oracle-id "a3d8c0f8-ebe8-4e28-bef1-e2a45c0d86d5")
+  (cost {4})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 5 5)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; This creature doesn't untap during your untap step.
+  (static (forbid (untaps u (is this) :untap-step)))
+  ; Whenever another creature dies, untap this creature.
+  (triggered (dies x other) (untap this)))

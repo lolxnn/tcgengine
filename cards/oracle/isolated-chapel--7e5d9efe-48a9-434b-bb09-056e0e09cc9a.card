@@ -1,0 +1,10 @@
+(card "Isolated Chapel"
+  (oracle-id "7e5d9efe-48a9-434b-bb09-056e0e09cc9a")
+  (types land)
+  ; This land enters tapped unless you control a Plains or a Swamp.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (or (subtype plains) (subtype swamp)) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

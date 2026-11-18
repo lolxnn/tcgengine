@@ -1,0 +1,13 @@
+(card "Bloodgift Demon"
+  (oracle-id "e64b184d-9746-4723-a928-d459b5c3ee6c")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 4)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, target player draws a card and loses 1 life.
+  (triggered (step-begins upkeep :of you)
+    (target p (players))
+    (draw p 1)
+    (lose-life p 1)))

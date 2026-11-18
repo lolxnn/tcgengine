@@ -1,0 +1,10 @@
+(card "Woodland Cemetery"
+  (oracle-id "c9fe1383-1331-4a58-a45a-3320250221a9")
+  (types land)
+  ; This land enters tapped unless you control a Swamp or a Forest.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (or (subtype swamp) (subtype forest))))))
+      (modify tapped)))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G))))

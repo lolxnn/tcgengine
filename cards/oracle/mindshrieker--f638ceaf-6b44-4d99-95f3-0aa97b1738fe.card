@@ -1,0 +1,15 @@
+(card "Mindshrieker"
+  (oracle-id "f638ceaf-6b44-4d99-95f3-0aa97b1738fe")
+  (cost {1}{U})
+  (types creature)
+  (subtypes spirit bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {2}: Target player mills a card. This creature gets +X/+X until end of turn, where X is the
+  ; milled card's mana value.
+  (activated (cost {2})
+    (target p (players))
+    (as m (mill p 1))
+    (let n (sum-over c m (mana-value c)))
+    (effect :end-of-turn (affect this (modify-pt n n)))))

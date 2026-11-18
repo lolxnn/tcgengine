@@ -1,0 +1,12 @@
+(card "Angel of Flight Alabaster"
+  (oracle-id "9b6a74fb-c48f-4d85-b4b3-96eb80b9efc7")
+  (cost {4}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, return target Spirit card from your graveyard to your hand.
+  (triggered (step-begins upkeep :of you)
+    (target t (cards-in you graveyard (subtype spirit)))
+    (move t :to hand)))

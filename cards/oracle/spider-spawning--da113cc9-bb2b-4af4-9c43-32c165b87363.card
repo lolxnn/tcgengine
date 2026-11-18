@@ -1,0 +1,10 @@
+(card "Spider Spawning"
+  (oracle-id "da113cc9-bb2b-4af4-9c43-32c165b87363")
+  (cost {4}{G})
+  (types sorcery)
+  ; Create a 1/2 green Spider creature token with reach for each creature card in your graveyard.
+  (spell
+    (create-tokens (count (cards-in you graveyard creature))
+      (token "Spider" (types creature) (subtypes spider) (colors green) (pt 1 2) (keyword reach))))
+  ; Flashback {6}{B}
+  (flashback (cost {6}{B})))

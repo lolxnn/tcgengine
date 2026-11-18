@@ -1,0 +1,8 @@
+(card "Silent Departure"
+  (oracle-id "c41641f0-1abf-4776-9dec-1882f2d9badd")
+  (cost {U})
+  (types sorcery)
+  ; Return target creature to its owner's hand.
+  (spell (target t creature-permanent) (move t :to hand))
+  ; Flashback {4}{U}
+  (flashback (cost {4}{U})))

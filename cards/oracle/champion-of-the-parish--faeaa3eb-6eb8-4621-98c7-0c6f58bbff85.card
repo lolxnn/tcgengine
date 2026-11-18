@@ -1,0 +1,9 @@
+(card "Champion of the Parish"
+  (oracle-id "faeaa3eb-6eb8-4621-98c7-0c6f58bbff85")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Whenever another Human you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters x (and (subtype human) (controlled-by you) other))
+    (put-counters this +1/+1 1)))

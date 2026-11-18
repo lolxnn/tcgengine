@@ -1,0 +1,9 @@
+(card "Cobbled Wings"
+  (oracle-id "8d8682f3-9ef3-4aa7-9ea6-8a2ce09bff6f")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has flying.
+  (static (affect (enchanted) (add-ability (keyword flying))))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

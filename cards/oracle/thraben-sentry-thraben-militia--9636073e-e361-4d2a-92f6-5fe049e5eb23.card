@@ -1,0 +1,18 @@
+(card "Thraben Sentry"
+  (oracle-id "9636073e-e361-4d2a-92f6-5fe049e5eb23")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever another creature you control dies, you may transform this creature.
+  (triggered (dies x (and other (controlled-by you)))
+    (may :by you (transform this)))
+  (back-face "Thraben Militia"
+    (types creature)
+    (subtypes human soldier)
+    (colors white)
+    (pt 5 4)
+    ; Trample
+    (keyword trample)))

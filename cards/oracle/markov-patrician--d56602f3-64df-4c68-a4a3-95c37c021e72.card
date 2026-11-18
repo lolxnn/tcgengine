@@ -1,0 +1,8 @@
+(card "Markov Patrician"
+  (oracle-id "d56602f3-64df-4c68-a4a3-95c37c021e72")
+  (cost {2}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 1)
+  ; Lifelink
+  (keyword lifelink))

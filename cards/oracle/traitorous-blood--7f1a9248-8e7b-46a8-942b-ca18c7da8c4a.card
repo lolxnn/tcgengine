@@ -1,0 +1,10 @@
+(card "Traitorous Blood"
+  (oracle-id "7f1a9248-8e7b-46a8-942b-ca18c7da8c4a")
+  (cost {1}{R}{R})
+  (types sorcery)
+  ; Gain control of target creature until end of turn. Untap it. It gains trample and haste until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (control you)))
+    (untap t)
+    (effect :end-of-turn (affect t (add-ability (keyword trample)) (add-ability (keyword haste))))))

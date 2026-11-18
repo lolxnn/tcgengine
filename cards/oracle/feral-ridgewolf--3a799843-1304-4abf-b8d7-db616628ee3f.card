@@ -1,0 +1,10 @@
+(card "Feral Ridgewolf"
+  (oracle-id "3a799843-1304-4abf-b8d7-db616628ee3f")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wolf)
+  (pt 1 2)
+  ; Trample
+  (keyword trample)
+  ; {1}{R}: This creature gets +2/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

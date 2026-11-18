@@ -1,0 +1,7 @@
+(card "Shimmering Grotto"
+  (oracle-id "bae49475-fe01-400b-8959-f0dde959577c")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

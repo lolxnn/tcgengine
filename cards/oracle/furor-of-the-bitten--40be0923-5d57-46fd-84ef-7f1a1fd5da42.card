@@ -1,0 +1,9 @@
+(card "Furor of the Bitten"
+  (oracle-id "40be0923-5d57-46fd-84ef-7f1a1fd5da42")
+  (cost {R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and attacks each combat if able.
+  (static (affect (enchanted) (modify-pt 2 2) (must-attack))))

@@ -1,0 +1,9 @@
+(card "Kessig Wolf Run"
+  (oracle-id "c6911265-54ef-4c16-bcf2-1ffb24b7d426")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {X}{R}{G}, {T}: Target creature gets +X/+0 and gains trample until end of turn.
+  (activated (cost {X}{R}{G} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt x 0) (add-ability (keyword trample))))))

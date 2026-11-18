@@ -1,0 +1,12 @@
+(card "Dearly Departed"
+  (oracle-id "539be0f3-0863-4d44-87ee-5912dd003475")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; As long as this creature is in your graveyard, each Human creature you control enters with an additional +1/+1 counter on it.
+  (static :zone graveyard
+    (replace (enters h (and creature (subtype human) (controlled-by you)))
+      (modify (with-counters +1/+1 1)))))

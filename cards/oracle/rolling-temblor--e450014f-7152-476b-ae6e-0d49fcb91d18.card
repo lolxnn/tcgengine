@@ -1,0 +1,9 @@
+(card "Rolling Temblor"
+  (oracle-id "e450014f-7152-476b-ae6e-0d49fcb91d18")
+  (cost {2}{R})
+  (types sorcery)
+  ; Rolling Temblor deals 2 damage to each creature without flying.
+  (spell
+    (together (for-each c (permanents (and creature (not (has flying)))) (damage this 2 c))))
+  ; Flashback {4}{R}{R}
+  (flashback (cost {4}{R}{R})))

@@ -1,0 +1,12 @@
+(card "Elite Inquisitor"
+  (oracle-id "4f7e865b-6ab0-4361-b864-63c38cdb2fed")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; First strike, vigilance
+  (keyword first-strike)
+  (keyword vigilance)
+  ; Protection from Vampires, from Werewolves, and from Zombies
+  (static (affect this
+    (protection (subtype vampire)) (protection (subtype werewolf)) (protection (subtype zombie)))))

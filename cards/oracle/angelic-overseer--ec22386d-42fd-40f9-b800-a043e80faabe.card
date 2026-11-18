@@ -1,0 +1,11 @@
+(card "Angelic Overseer"
+  (oracle-id "ec22386d-42fd-40f9-b800-a043e80faabe")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 3)
+  ; Flying
+  (keyword flying)
+  ; As long as you control a Human, this creature has hexproof and indestructible.
+  (static :if (exists (permanents (and (subtype human) (controlled-by you))))
+    (affect this (add-ability (keyword hexproof)) (add-ability (keyword indestructible)))))

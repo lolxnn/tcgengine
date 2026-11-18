@@ -1,0 +1,11 @@
+(card "Gallows Warden"
+  (oracle-id "06157e34-dbe1-4936-a718-3b1d70726794")
+  (cost {4}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Other Spirit creatures you control get +0/+1.
+  (static
+    (affect (permanents (and creature (subtype spirit) (controlled-by you) other)) (modify-pt 0 1))))

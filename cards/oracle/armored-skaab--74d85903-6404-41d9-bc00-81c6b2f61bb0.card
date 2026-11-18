@@ -1,0 +1,8 @@
+(card "Armored Skaab"
+  (oracle-id "74d85903-6404-41d9-bc00-81c6b2f61bb0")
+  (cost {2}{U})
+  (types creature)
+  (subtypes zombie warrior)
+  (pt 1 4)
+  ; When this creature enters, mill four cards.
+  (triggered (enters x (is this)) (mill you 4)))
