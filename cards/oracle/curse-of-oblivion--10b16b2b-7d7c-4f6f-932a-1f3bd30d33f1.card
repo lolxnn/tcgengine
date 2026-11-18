@@ -1,0 +1,13 @@
+(card "Curse of Oblivion"
+  (oracle-id "10b16b2b-7d7c-4f6f-932a-1f3bd30d33f1")
+  (cost {3}{B})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; At the beginning of enchanted player's upkeep, that player exiles two cards from their
+  ; graveyard.
+  (triggered (step-begins upkeep :of (enchanted-player))
+    (let p (enchanted-player))
+    (choose cs (cards-in p graveyard) :by p :count 2)
+    (exile cs)))

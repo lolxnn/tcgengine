@@ -1,0 +1,13 @@
+(card "Curse of the Pierced Heart"
+  (oracle-id "f22c3624-6bd5-4761-b8ad-ac301ad9351c")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; At the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a
+  ; planeswalker that player controls.
+  (triggered (step-begins upkeep :of (enchanted-player))
+    (let p (enchanted-player))
+    (choose w (permanents (and planeswalker (controlled-by p))) :by you :up-to 1)
+    (if (exists w) (for-each x w (damage this 1 x)) :else (damage this 1 p))))

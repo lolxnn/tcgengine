@@ -685,6 +685,18 @@
       "text_hash": "d27047004634bd51"
     },
     {
+      "rule": "303.4",
+      "reasoning": "(enchant player [PLAYERS]) (702.5d): the Aura spell targets a player (303.4a) and becomes attached to that player (Object.attached_player, AttachPlayer); (enchanted-player); attached-to accepts players; 608.3b and 704.5m check players; (attach AURA PLAYER) for an Aura put onto the battlefield (303.4f).",
+      "code": [
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "345868d773109231"
+    },
+    {
       "rule": "303.4a",
       "status": "implemented",
       "reasoning": "An Aura spell targets what its enchant ability allows (a synthesized target slot).",
@@ -1190,12 +1202,14 @@
     {
       "rule": "601.2a",
       "status": "implemented",
-      "reasoning": "Announce: the card moves to the stack under the caster's control inside a journal scope.",
+      "reasoning": "(casts S PRED :from ZONE): the zone the spell was cast from, read from the move that put it on the stack. :from/:to are rejected on patterns that don't read them.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k7"
       ],
       "text_hash": "e0d786f30e51c084"
     },
@@ -2461,6 +2475,18 @@
         "k6"
       ],
       "text_hash": "51a2538ca998e789"
+    },
+    {
+      "rule": "702.11c",
+      "status": "implemented",
+      "reasoning": "Hexproof on a player: target candidates exclude a player with hexproof for their opponents' spells and abilities.",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "4d94a9965d2c1e31"
     },
     {
       "rule": "702.12b",

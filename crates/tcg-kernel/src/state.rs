@@ -108,6 +108,8 @@ pub(crate) struct Object {
     pub transformed: bool,
     /// 701.27g: the timestamp it last transformed at (0: never).
     pub transformed_at: u64,
+    /// 303.4: the player this Aura is attached to ("Enchant player").
+    pub attached_player: Option<PlayerId>,
 }
 
 /// What a spell or ability on the stack carries besides its card (v0.5 §5.7.2, S14).
@@ -559,6 +561,7 @@ impl State {
             face_down: false,
             transformed: false,
             transformed_at: 0,
+            attached_player: None,
             known_to,
         })?);
         match zone {
@@ -896,6 +899,7 @@ impl State {
                             face_down: false,
                             transformed: false,
                             transformed_at: 0,
+                            attached_player: None,
                             known_to: all,
                         })
                         .ok_or(Limit::Objects)?,
@@ -935,6 +939,7 @@ impl State {
                             face_down: false,
                             transformed: false,
                             transformed_at: 0,
+                            attached_player: None,
                             ..o
                         })
                         .ok_or(Limit::Objects)?,
@@ -1068,6 +1073,13 @@ impl State {
                 o.transformed_at = ts;
             }
             Event::Attach { object, to, .. } => self.object_mut(*object).attached = Some(*to),
+            // 303.4, 613.7e: attached to a player, with a new timestamp.
+            Event::AttachPlayer { object, to } => {
+                let ts = self.timestamp();
+                let o = self.object_mut(*object);
+                o.attached_player = Some(*to);
+                o.timestamp = ts;
+            }
             Event::Unattach { object, .. } => self.object_mut(*object).attached = None,
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
             Event::LoyaltyActivated { object } => self.core.loyalty_used.push(*object),
@@ -1141,6 +1153,7 @@ impl State {
                                 face_down: false,
                                 transformed: false,
                                 transformed_at: 0,
+                                attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
                             })
                             .ok_or(Limit::Objects)?,
@@ -1178,6 +1191,7 @@ impl State {
                                 face_down: false,
                                 transformed: false,
                                 transformed_at: 0,
+                                attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
                             })
                             .ok_or(Limit::Objects)?,
@@ -1314,6 +1328,7 @@ impl State {
             face_down: false,
             transformed: false,
             transformed_at: 0,
+            attached_player: None,
             known_to,
         };
         if self.core.objects.len() >= self.limits.max_objects {
@@ -1364,6 +1379,10 @@ impl State {
             s.bool(o.token);
             s.bool(o.deathtouched);
             s.bool(o.face_down);
+            if let Some(p) = o.attached_player {
+                s.u8(0x50);
+                p.canon(s);
+            }
             if o.transformed_at != 0 {
                 s.u8(0x54);
                 s.bool(o.transformed);

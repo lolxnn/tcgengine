@@ -357,7 +357,15 @@ impl Game {
                 set(env, p.object, Value::Object(*spell));
                 // (History: a spell that has resolved is read through its stand-in in `before`.)
                 let caster = pre(*spell).map(|c| c.controller);
-                caster.is_some_and(|c| player_ok(env, c))
+                // 601.2a: the zone it was cast from (the move that put it on the stack).
+                let from_ok = p.from.is_none_or(|z| {
+                    self.state.log().iter().rev().find_map(|e| match e.env.event {
+                        Event::Move { new: Some(n), from, to: Zone::Stack, .. } if n == *spell => Some(from),
+                        _ => None,
+                    }) == Some(zone_of(z))
+                });
+                from_ok
+                    && caster.is_some_and(|c| player_ok(env, c))
                     && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *spell, q))
             }
             (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, .. }) => {

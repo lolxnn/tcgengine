@@ -802,10 +802,28 @@ impl Game {
         })
     }
 
+    /// 702.5d: the players an "Enchant player" Aura can enchant.
+    pub(crate) fn enchant_players(&self, card: crate::db::CardId) -> Option<tcg_ir::Expr> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::EnchantPlayer(e) => Some(e.clone()),
+            _ => None,
+        })
+    }
+
     /// The target slots of what is being cast or activated.
     fn targets_of(&self, key: ProgKey) -> Vec<tcg_ir::Target> {
         match self.header(key) {
             Some(p) => p.header.targets.clone(),
+            None if self.enchant_players(key.card).is_some() => alloc::vec![tcg_ir::Target {
+                bind: tcg_ir::Bind(0),
+                from: self.enchant_players(key.card).expect("enchant player"),
+                min: 1,
+                max: 1,
+                divide: None,
+                evenly: false,
+                shares: None,
+                other_than: Vec::new(),
+            }],
             None => self
                 .enchant_pred(key.card)
                 .map(|pred| {
@@ -1507,12 +1525,16 @@ impl Game {
         // 303.4f: an Aura that entered becomes attached to what it targeted.
         if stage == 2 {
             let target = self.state.log().iter().rev().find_map(|e| match e.env.event {
-                Event::BecameTarget { object: o, target: TargetChoice::Object(t), .. } if o == object => Some(t),
+                Event::BecameTarget { object: o, target, .. } if o == object => Some(target),
                 _ => None,
             });
             return match (self.state.successor(object), target) {
                 (Some(aura), Some(to)) if self.state.object(aura).is_some_and(|a| a.zone == Zone::Battlefield) => {
-                    Next::Then(propose(Cause::Resolve, vec![Event::Attach { object: aura, to, from: None }]))
+                    let e = match to {
+                        TargetChoice::Object(to) => Event::Attach { object: aura, to, from: None },
+                        TargetChoice::Player(to) => Event::AttachPlayer { object: aura, to },
+                    };
+                    Next::Then(propose(Cause::Resolve, vec![e]))
                 }
                 _ => Next::Pop,
             };
@@ -1549,13 +1571,25 @@ impl Game {
         }
         let Some(key) = key else {
             // 608.3b: an Aura spell whose target is illegal doesn't resolve.
-            if let Some(pred) = self.enchant_pred(card) {
-                let legal = data.targets.first().copied().flatten().is_some_and(|t| match t {
-                    TargetChoice::Object(o) => {
-                        self.state.object(o).is_some_and(|x| x.zone == Zone::Battlefield)
-                            && self.matches(Ctx { this: object, you: controller, it: None }, &[], o, &pred)
-                    }
-                    TargetChoice::Player(_) => false,
+            let players = self.enchant_players(card);
+            let pred = self.enchant_pred(card);
+            if pred.is_some() || players.is_some() {
+                let sctx = Ctx { this: object, you: controller, it: None };
+                let legal = data.targets.first().copied().flatten().is_some_and(|t| {
+                    // Still a legal target (hexproof, protection …) and still enchantable.
+                    let candidates = self.targets_of(ProgKey { card, ability: u16::MAX });
+                    let still = candidates.first().is_some_and(|slot| {
+                        crate::interp::target_candidates(self, sctx, &data.env, &slot.from).contains(&t)
+                    });
+                    still
+                        && match (t, &pred, &players) {
+                            (TargetChoice::Object(o), Some(pred), _) => {
+                                self.state.object(o).is_some_and(|x| x.zone == Zone::Battlefield)
+                                    && self.matches(sctx, &[], o, pred)
+                            }
+                            (TargetChoice::Player(p), _, Some(_)) => self.state.player(p).lost.is_none(),
+                            _ => false,
+                        }
                 });
                 let e = Event::Move {
                     object,

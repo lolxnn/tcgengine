@@ -552,6 +552,15 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
             }
         }
         // 702.5: (enchant PRED)
+        // (enchant player [PLAYERS]): 702.5d, an Aura that enchants a player.
+        "enchant" if rest.first().and_then(Sx::atom) == Some("player") => Ability::EnchantPlayer(match rest.get(1) {
+            Some(ps) => {
+                let (e, t) = expr(ps, &mut cx)?;
+                expect(ps, t, &[Ty::Players], "players")?;
+                e
+            }
+            None => Expr::Players,
+        }),
         "enchant" => Ability::Enchant(pred(
             rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
             &mut cx,
@@ -836,10 +845,18 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             None => None,
         };
         p.object = Some(cx.bind(atom(name, "name")?, Ty::Object, BindKind::Live));
+        // Zones are read for zone changes, and :from for a cast (the zone it was cast from);
+        // anywhere else they'd be silently ignored, so they're rejected.
         if let Some(z) = named.get("from").copied().flatten() {
+            if !matches!(p.kind, EventKind::Move | EventKind::Cast) {
+                return err(z, ":from applies to zone changes and casts");
+            }
             p.from = Some(zone(z)?);
         }
         if let Some(z) = named.get("to").copied().flatten() {
+            if p.kind != EventKind::Move {
+                return err(z, ":to applies to zone changes");
+            }
             p.to = Some(zone(z)?);
         }
         Ok(p)
@@ -1855,7 +1872,8 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
         "transform" => Verb::Transform(objs(0, cx)?),
         "turn-face-down" => Verb::TurnFace { objs: objs(0, cx)?, down: true },
         "turn-face-up" => Verb::TurnFace { objs: objs(0, cx)?, down: false },
-        "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
+        // (attach AURA OBJECT-OR-PLAYER)
+        "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object, Ty::Player], cx)? },
         "exile-linked" => Verb::ExileLinked { objs: objs(0, cx)?, face_down: named.contains_key("face-down") },
         "gain-life" => Verb::GainLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         "lose-life" => Verb::LoseLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
@@ -2086,6 +2104,7 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
         "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Bool),
         "enchanted" => (Expr::Enchanted, Ty::Object),
+        "enchanted-player" => (Expr::EnchantedPlayer, Ty::Player),
         // The counters of KIND on an object or a player; KIND `any` counts every kind.
         "counters" => {
             let o = one(cx, &[Ty::Object, Ty::Player])?;
@@ -2216,7 +2235,7 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         // 301.5a: attached to OBJ (any of a set).
         "attached-to" => {
             let (e, t) = expr(arg(1)?, cx)?;
-            expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], "objects or players")?;
             Pred::AttachedTo(b(e))
         }
         "controlled-by" | "owned-by" => {

@@ -393,6 +393,11 @@ pub enum Event {
         /// What it was attached to before (it becomes unattached from it).
         from: Option<ObjectId>,
     },
+    /// 303.4: `object` (an Aura) becomes attached to a player.
+    AttachPlayer {
+        object: ObjectId,
+        to: PlayerId,
+    },
     /// 406.3, 708: a card turned face down (only `known` may look at it) or face up.
     TurnFace {
         object: ObjectId,

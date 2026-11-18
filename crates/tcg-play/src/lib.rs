@@ -1078,7 +1078,11 @@ impl Session {
             o.toughness.map_or("null".into(), |t| t.to_string()),
             o.controller.0,
             counters.join(","),
-            o.attached.map_or("null".into(), |a| esc(&oid(a))),
+            // An Aura on a player: "p0"/"p1" (the page shows it as a permanent of its own).
+            o.attached
+                .map(|a| esc(&oid(a)))
+                .or_else(|| o.attached_player.map(|p| esc(&format!("p{}", p.0))))
+                .unwrap_or_else(|| "null".into()),
             o.token,
             o.ability,
             o.attacking,

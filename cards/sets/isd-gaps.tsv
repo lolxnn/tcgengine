@@ -1,11 +1,4 @@
 # oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (in this set)	class
-7194cf15-69fc-46f0-987a-2cea8b498f50	Curse of Death's Hold	Auras that enchant players (enchant player, enchanted player) (CR 303.4, 702.5a)		7	shared
-f22c3624-6bd5-4761-b8ad-ac301ad9351c	Curse of the Pierced Heart	Auras that enchant players (enchant player, enchanted player) (CR 303.4, 702.5a)		7	shared
-67466d56-9f28-4bbe-ae54-6fd834581e77	Bitterheart Witch	Auras that enchant players (enchant player, enchanted player) (CR 303.4, 702.5a)		7	shared
-7971a2a6-f89f-46a5-9008-96cfa49de41a	Curse of Stalked Prey	Auras that enchant players (enchant player, enchanted player) (CR 303.4, 702.5a)		7	shared
-5480f855-80b7-45c7-94a9-071c7b5d5ccf	Curse of the Bloody Tome	Auras that enchant players (enchant player, enchanted player) (CR 303.4, 702.5a)		7	shared
-10b16b2b-7d7c-4f6f-932a-1f3bd30d33f1	Curse of Oblivion	Auras that enchant players (enchant player, enchanted player) (CR 303.4, 702.5a)		7	shared
-cc6f2b79-8fcd-4542-904b-943c7493b8ad	Curse of the Nightly Hunt	Auras that enchant players (enchant player, enchanted player) (CR 303.4, 702.5a)		7	shared
 8b96c334-82c7-4511-805e-f04c27514d7c	Desperate Ravings	choosing objects at random (CR 701.9b)		6	shared
 8bca5627-27c2-4d10-85c5-2451daa94c5d	Woodland Sleuth	choosing objects at random (CR 701.9b)		6	shared
 888ccda6-896f-40f3-93a1-efc48254af34	Make a Wish	choosing objects at random (CR 701.9b)		6	shared
@@ -35,7 +28,6 @@ b685fff3-f1b4-42d5-9b7b-e0885bcc92d2	Ghoulcaller's Chant	targets that depend on 
 704aaf92-590f-46d3-8b39-4ab84e1c766d	Back from the Brink	cost: pay the mana cost of the chosen card (CR 118.8, 202.1)		1	one-off
 4b2e9aa9-6f91-41de-84b6-e9a89be06a53	Dissipate	counter a spell into exile (CR 701.6a)		1	one-off
 a2f79037-86c0-430c-ba91-62ac807a44ce	Cellar Door	bottom card of a library (CR 401.2)		1	one-off
-7411a8f4-b736-482f-886e-5fa671e94e0d	Witchbane Orb	hexproof on players (silently ignored) (CR 702.11c)		1	one-off
 6835bf6d-7197-481b-ac26-276ce363b4ad	Rooftop Storm	alternative cost from a static ability (CR 118.9)		1	one-off
 9e1b0034-bd2c-4412-8d81-db3306c8814f	Deranged Assistant	mill as a cost (CR 701.17a, 118)		1	one-off
 e2375f13-fd45-4087-abd1-c884acc6c736	Creeping Renaissance	choose a card type on resolution (CR 608.2d)		1	one-off

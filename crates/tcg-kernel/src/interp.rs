@@ -197,6 +197,7 @@ pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
         Ability::Static { .. }
         | Ability::Keyword(_)
         | Ability::Enchant(_)
+        | Ability::EnchantPlayer(_)
         | Ability::Hidden(_)
         | Ability::Flashback(_) => {
             unreachable!("not a program")
@@ -420,6 +421,9 @@ impl Game {
                 Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::EnchantedPlayer => {
+                self.state.object(ctx.this).and_then(|o| o.attached_player).map_or(Value::None, Value::Player)
+            }
             Expr::NewObject(o) => {
                 ev(o).objects().first().and_then(|&id| self.state.successor(id)).map_or(Value::None, Value::Object)
             }
@@ -610,6 +614,10 @@ impl Game {
             Pred::ControlledBy(pl) => ev(pl).players().contains(&c.controller),
             // 301.5a; for an object that left the battlefield, what was attached to it then
             // (608.2h).
+            Pred::AttachedTo(o) if matches!(ev(o), Value::Player(_) | Value::Players(_)) => {
+                let ps = ev(o).players();
+                self.state.object(id).and_then(|x| x.attached_player).is_some_and(|p| ps.contains(&p))
+            }
             Pred::AttachedTo(o) => ev(o).objects().into_iter().any(|a| {
                 let gone = self.state.object(a).is_none_or(|x| x.zone != Zone::Battlefield);
                 if gone {
@@ -1251,6 +1259,26 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
+            // 303.4: an Aura that enchants players becomes attached to a player it can enchant.
+            Verb::Attach { what, to } if matches!(ev(self, to), Value::Player(_)) => {
+                let w = ev(self, what).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
+                let p = ev(self, to).players().first().copied();
+                let e = match (w, p) {
+                    (Some(object), Some(to)) => {
+                        let card = self.state.object(object).map(|o| o.card);
+                        let set = card.and_then(|c| self.enchant_players(c));
+                        let ctx2 = Ctx { this: object, you: self.controller(object), it: None };
+                        match set {
+                            Some(set) if self.eval(ctx2, &[], &set).players().contains(&to) => {
+                                vec![Event::AttachPlayer { object, to }]
+                            }
+                            _ => Vec::new(),
+                        }
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
             Verb::Attach { what, to } => {
                 let w = ev(self, what).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
                 let t = ev(self, to).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
@@ -1786,9 +1814,17 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
         }),
         _ => true,
     });
-    // 702.16j: a player with protection from everything can't be targeted.
+    // 702.16j: a player with protection from everything can't be targeted; 702.11c: a player
+    // with hexproof can't be targeted by their opponents' spells and abilities.
     out.retain(|t| match t {
-        TargetChoice::Player(p) => !g.protected(*p),
+        TargetChoice::Player(p) => {
+            !g.protected(*p)
+                && (*p == ctx.you
+                    || !g
+                        .legal_mods(crate::chars::Subject::Player(*p))
+                        .iter()
+                        .any(|(m, _)| *m == tcg_ir::Mod::Hexproof))
+        }
         _ => true,
     });
     out

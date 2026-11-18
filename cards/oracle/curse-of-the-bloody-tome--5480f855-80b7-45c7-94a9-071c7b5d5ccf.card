@@ -1,0 +1,9 @@
+(card "Curse of the Bloody Tome"
+  (oracle-id "5480f855-80b7-45c7-94a9-071c7b5d5ccf")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; At the beginning of enchanted player's upkeep, that player mills two cards.
+  (triggered (step-begins upkeep :of (enchanted-player)) (mill (enchanted-player) 2)))

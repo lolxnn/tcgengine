@@ -56,3 +56,87 @@ fn delver_transforms() {
     assert_eq!((c.name.as_str(), c.power, c.toughness), ("Insectile Aberration", Some(3), Some(2)));
     assert!(c.has("flying"));
 }
+
+fn legal(d: &tcg_harness::Driver) -> Vec<Response> {
+    let mut out = Vec::new();
+    d.game.legal(&mut out);
+    out
+}
+
+/// "Enchant player": the Aura spell targets a player and enchants them; its static ability
+/// reads the enchanted player.
+/// CR: 303.4a, 303.4f, 702.5d
+#[test]
+fn curse_enchants_a_player() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Swamp"; 5], hand: vec!["Curse of Death's Hold"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    let bear = d.find(P1, "Runeclaw Bear", true);
+    d.cast(P0, "Curse of Death's Hold", &[TargetChoice::Player(P1)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    let curse = v.battlefield.iter().find(|o| o.attached_player.is_some()).expect("on the battlefield");
+    assert_eq!(curse.attached_player, Some(P1));
+    let c = d.game.chars(bear).expect("bear");
+    assert_eq!((c.power, c.toughness), (Some(1), Some(1)));
+}
+
+/// "You have hexproof"; "destroy all Curses attached to you".
+/// CR: 702.11c, 303.4
+#[test]
+fn player_hexproof_and_curses_attached_to_you() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Swamp"; 5], hand: vec!["Curse of Death's Hold"], ..Spec::default() },
+        Spec { battlefield: vec!["Island"; 4], hand: vec!["Witchbane Orb"], ..Spec::default() },
+    );
+    d.cast(P0, "Curse of Death's Hold", &[TargetChoice::Player(P1)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    main_of(&mut d, P1);
+    d.cast(P1, "Witchbane Orb", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.battlefield.iter().all(|o| o.attached_player.is_none()), "the Curse is destroyed");
+    // P1 has hexproof now: P0's Shock can target only P0.
+    let mut d2 = scenario(
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Shock"], ..Spec::default() },
+        Spec { battlefield: vec!["Witchbane Orb"], ..Spec::default() },
+    );
+    let shock = d2.find(P0, "Shock", false);
+    d2.answer(Response::Cast(shock));
+    let DecisionKind::ChooseTarget { among, .. } = d2.pending() else { panic!("{:?}", d2.pending()) };
+    assert!(!among.contains(&TargetChoice::Player(P1)), "hexproof: {among:?}");
+    assert!(among.contains(&TargetChoice::Player(P0)));
+    let _ = legal(&d2);
+}
+
+/// "Put it onto the battlefield attached to target player": an Aura put onto the battlefield
+/// without being cast, attached to a player.
+/// CR: 303.4f
+#[test]
+fn curse_put_onto_the_battlefield_attached_to_a_player() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Bitterheart Witch", "Mountain"],
+            hand: vec!["Shock"],
+            library: Some([vec!["Curse of Death's Hold"; 2], vec!["Plains"; 28]].concat()),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let witch = d.find(P0, "Bitterheart Witch", true);
+    d.cast(P0, "Shock", &[TargetChoice::Object(witch)], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(true));
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseObject { .. })));
+    let DecisionKind::ChooseObject { from, .. } = d.pending() else { unreachable!() };
+    d.answer(Response::Object(from[0]));
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.battlefield.iter().any(|o| o.attached_player == Some(P1)), "the Curse enchants P1");
+}

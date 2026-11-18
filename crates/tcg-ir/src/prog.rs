@@ -200,6 +200,8 @@ pub enum Expr {
     Counters(Box<Expr>, alloc::string::String),
     /// The object `this` (an Aura or Equipment) is attached to (303.4, 301.5).
     Enchanted,
+    /// 303.4: the player `this` (an Aura) is attached to.
+    EnchantedPlayer,
     /// 607: the objects `this` exiled with a linked ability.
     Linked,
     /// Some player of the set satisfies the condition (`some-player`), binding the player.
@@ -638,6 +640,8 @@ pub enum Ability {
     Hidden(Box<Ability>),
     /// 702.5, 303.4: "Enchant [quality]": what an Aura spell targets and can be attached to.
     Enchant(Pred),
+    /// 702.5d, 303.4: "Enchant player" (the players it can enchant: all, or e.g. opponents).
+    EnchantPlayer(Expr),
     /// 603: "when/whenever/at …": a pattern and a program put on the stack when it triggers.
     Triggered {
         pattern: Box<EventPattern>,

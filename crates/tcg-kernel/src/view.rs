@@ -22,6 +22,8 @@ pub struct ObjectView {
     pub counters: Vec<(alloc::string::String, u32)>,
     /// What this Aura or Equipment is attached to.
     pub attached: Option<ObjectId>,
+    /// 303.4: the player this Aura enchants.
+    pub attached_player: Option<PlayerId>,
     /// 111.1
     pub token: bool,
     /// An ability on the stack (not a card or a copy of one).
@@ -86,6 +88,7 @@ impl Game {
                 toughness: if known { c.as_ref().and_then(|c| c.toughness) } else { None },
                 counters: if known { o.counters.clone() } else { Vec::new() },
                 attached: o.attached,
+                attached_player: o.attached_player,
                 token: o.token,
                 ability: o.instance == crate::state::NO_INSTANCE,
                 attacking: combat.is_some_and(|c| c.attackers.iter().any(|a| a.0 == id))

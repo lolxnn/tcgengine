@@ -1,0 +1,9 @@
+(card "Curse of the Nightly Hunt"
+  (oracle-id "cc6f2b79-8fcd-4542-904b-943c7493b8ad")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; Creatures enchanted player controls attack each combat if able.
+  (static (affect (permanents (and creature (controlled-by (enchanted-player)))) (must-attack))))
