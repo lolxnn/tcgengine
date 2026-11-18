@@ -539,3 +539,30 @@ fn token_ability_names_its_creator() {
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(oozes(&d), vec![(Some(2), Some(2)), (Some(2), Some(2))], "both follow the counters");
 }
+
+/// "Exile a creature card from your graveyard and pay its mana cost": the mana owed is known
+/// once the exile part is paid.
+/// CR: 601.2h, 118.8
+#[test]
+fn pay_the_mana_cost_of_the_exiled_card() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Back from the Brink"], vec!["Forest"; 3]].concat(),
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let brink = d.find(P0, "Back from the Brink", true);
+    let bear_card = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.activate(brink);
+    d.pay(vec![Response::Object(bear_card)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.exile.len(), 1, "the card is exiled");
+    let token = v.battlefield.iter().find(|o| o.token && d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear"));
+    assert!(token.is_some(), "a token copy of it");
+    let tapped =
+        v.battlefield.iter().filter(|o| o.tapped && d.game.chars(o.id).is_some_and(|c| c.name == "Forest")).count();
+    assert_eq!(tapped, 2, "{{1}}{{G}} paid");
+}

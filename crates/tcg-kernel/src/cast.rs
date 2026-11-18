@@ -104,6 +104,10 @@ pub(crate) struct PayFrame {
     subject: Option<ObjectId>,
     /// The bindings the cost reads (the spell's or ability's, its arguments included).
     env: Vec<Value>,
+    /// 400.7j: cards a cost just moved to a public zone (discarded, exiled): rebound to the
+    /// objects they became, which the effects can find. (A sacrifice keeps the permanent as it
+    /// was: its last known information, 608.2h.)
+    rebind: Option<(u16, Vec<ObjectId>, bool)>,
 }
 
 impl PayFrame {
@@ -134,6 +138,7 @@ impl PayFrame {
             choosing: None,
             subject: None,
             env: Vec::new(),
+            rebind: None,
         }
     }
 }
@@ -698,14 +703,16 @@ impl Game {
                 // X may be 0 (announced later, 601.2b).
                 CostPart::ExileX { .. } => {}
                 // A mana cost given by an expression: part of the mana to pay (none: unpayable).
+                // (X in a mana cost paid this way is 0.)
                 CostPart::Mana(e) => match self.eval(ctx, env, e) {
                     Value::Mana(c) => {
-                        extra_mana.generic += c.generic + c.x;
+                        extra_mana.generic += c.generic;
                         for k in 0..5 {
                             extra_mana.colored[k] += c.colored[k];
                         }
                     }
-                    _ => return Afford::Unpayable,
+                    // It depends on a choice made while paying ("pay its mana cost"): unknown.
+                    _ => unknown = true,
                 },
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
@@ -1314,10 +1321,15 @@ impl Game {
                 let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                 let mut added = Vec::new();
                 cost.parts.retain(|p| match p {
-                    CostPart::Mana(e) => {
-                        added.push(self.eval(ctx, &env, e));
-                        false
-                    }
+                    // Known now: fixed; else it depends on another part of this cost (the card
+                    // it exiles) and is added once that's paid.
+                    CostPart::Mana(e) => match self.eval(ctx, &env, e) {
+                        Value::Mana(_) => {
+                            added.push(self.eval(ctx, &env, e));
+                            false
+                        }
+                        _ => true,
+                    },
                     _ => true,
                 });
                 for v in added {
@@ -1582,12 +1594,63 @@ impl Game {
     }
 
     fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
+        // A pending mana part is added to the mana owed, not paid as a part.
+        if matches!(part, CostPart::Mana(_)) {
+            return false;
+        }
         let cost = Cost { mana: None, parts: vec![part.clone()] };
         self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this)) != Afford::Unpayable
     }
 
-    pub(crate) fn step_pay(&mut self, f: Box<PayFrame>) -> Next {
+    pub(crate) fn step_pay(&mut self, mut f: Box<PayFrame>) -> Next {
         let player = f.player;
+        // 400.7j: the cards a cost moved to a public zone, as the objects they became.
+        if let (Some((slot, old, many)), Some(object)) = (f.rebind.take(), f.object) {
+            let new: Vec<ObjectId> = old
+                .iter()
+                .filter_map(|&o| {
+                    self.state.successor(o).filter(|n| self.state.object(*n).is_some_and(|x| x.zone.is_public()))
+                })
+                .collect();
+            if new.len() == old.len() {
+                let value = if many { Value::Objects(new) } else { Value::Object(new[0]) };
+                return Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Bound { object, slot, value }]));
+            }
+        }
+        // A mana cost that depends on what another part chose ("pay its mana cost"): added to
+        // the mana owed once it can be read (the bindings are the spell's or ability's).
+        if f.parts.iter().any(|(_, p)| matches!(p, CostPart::Mana(_))) {
+            if let Some(o) = f.object
+                && let Some(d) = self.state.stack_data(o)
+            {
+                f.env = d.env.clone();
+            }
+            let ctx = f.ctx;
+            let env = f.env.clone();
+            let mut added = tcg_ir::ManaCost::default();
+            let mut any = false;
+            f.parts.retain(|(_, p)| match p {
+                CostPart::Mana(e) => match self.eval(ctx, &env, e) {
+                    Value::Mana(c) => {
+                        added.generic += c.generic;
+                        for k in 0..5 {
+                            added.colored[k] += c.colored[k];
+                        }
+                        any = true;
+                        false
+                    }
+                    _ => true,
+                },
+                _ => true,
+            });
+            if any {
+                f.generic += added.generic;
+                for k in 0..5 {
+                    f.colored[k] += added.colored[k];
+                }
+                f.abilities_phase = added.mana_value() > 0;
+            }
+        }
         if f.abilities_phase {
             if self.mana_abilities(player).is_empty() {
                 let mut f = f;
@@ -1750,6 +1813,9 @@ impl Game {
                 if let Some(object) = f.object {
                     let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
                     events.push(Event::Bound { object, slot: bind.0, value });
+                    if cause != Cause::Sacrifice {
+                        f.rebind = Some((bind.0, chosen.clone(), count != 1));
+                    }
                 }
                 events.extend(chosen.iter().map(|&o| Event::Move {
                     object: o,

@@ -887,12 +887,14 @@
     {
       "rule": "400.7j",
       "status": "implemented",
-      "reasoning": "Moved bindings refer to the objects a move created.",
+      "reasoning": "Cards a cost moves to a public zone (discard, exile) are rebound to the objects they became, so the effects find them; a sacrificed permanent stays bound as it was (its last known information, 608.2h).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp.rs",
+        "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k7"
       ],
       "text_hash": "1a4c84e3b3bb7df9"
     },
@@ -1377,12 +1379,13 @@
     {
       "rule": "601.2h",
       "status": "implemented",
-      "reasoning": "Every component in any order (Spend / PayPart); no partial payments: an incomplete payment can only be cancelled, which reverses the cast.",
+      "reasoning": "A mana cost that depends on another part of the same cost ('exile a card and pay its mana cost') stays pending and is added to the mana owed once that part is paid.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "k7"
       ],
       "text_hash": "b85cee36ef6664a5"
     },

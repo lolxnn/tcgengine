@@ -256,9 +256,13 @@ impl Game {
             Expr::Mana(m) => Value::Mana(*m),
             // 202.1: no mana cost is no value (a spell with none can't be cast for "its mana
             // cost", e.g. with a granted flashback).
-            Expr::ManaCostOf(o) => {
-                ev(o).objects().first().and_then(|&o| cv(o)).and_then(|c| c.mana_cost).map_or(Value::None, Value::Mana)
-            }
+            // A card that has since moved (exiled to pay a cost): the card it became.
+            Expr::ManaCostOf(o) => ev(o)
+                .objects()
+                .first()
+                .and_then(|&o| cv(o).or_else(|| self.state.successor(o).and_then(cv)))
+                .and_then(|c| c.mana_cost)
+                .map_or(Value::None, Value::Mana),
             Expr::CanSearch(p) => Value::Players(
                 ev(p)
                     .players()
