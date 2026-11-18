@@ -1,0 +1,8 @@
+name: Treasure Mage
+oracle_id: 0848bb49-5758-41d6-a3e8-0c62e1768f52
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you may search your library for an artifact card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.

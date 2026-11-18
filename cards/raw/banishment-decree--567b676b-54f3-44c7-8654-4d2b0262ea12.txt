@@ -1,0 +1,7 @@
+name: Banishment Decree
+oracle_id: 567b676b-54f3-44c7-8654-4d2b0262ea12
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Instant
+oracle_text:
+  Put target artifact, creature, or enchantment on top of its owner's library.

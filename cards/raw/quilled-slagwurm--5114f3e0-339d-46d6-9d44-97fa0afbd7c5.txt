@@ -1,0 +1,7 @@
+name: Quilled Slagwurm
+oracle_id: 5114f3e0-339d-46d6-9d44-97fa0afbd7c5
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Phyrexian Wurm
+power/toughness: 8/8
+oracle_text: (none)

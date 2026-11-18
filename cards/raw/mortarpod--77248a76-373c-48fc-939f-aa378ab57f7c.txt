@@ -1,0 +1,10 @@
+name: Mortarpod
+oracle_id: 77248a76-373c-48fc-939f-aa378ab57f7c
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +0/+1 and has "Sacrifice this creature: This creature deals 1 damage to any target."
+  Equip {2}
+keywords: Equip, Living weapon

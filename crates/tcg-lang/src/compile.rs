@@ -278,6 +278,8 @@ struct Cx<'p> {
     kinds: Vec<BindKind>,
     fresh: u32,
     depth: u32,
+    /// How deep inside other statements (`may`, `if`, `for-each`, …) compilation is.
+    nest: u32,
     /// Inside `affect`: the type `it` has.
     it: Option<Ty>,
     /// The card's hidden abilities by name, for `grant-own`.
@@ -335,8 +337,46 @@ fn atom<'a>(x: &'a Sx, what: &str) -> Result<&'a str, Error> {
     x.atom().ok_or_else(|| Error { message: format!("expected {what}"), span: x.span() })
 }
 
+/// `:key value` and `:flag` options of a form, recording which ones the form read: a statement
+/// with an option it never reads is rejected (`finish`), since an unknown or misspelled option
+/// would otherwise be silently ignored and the card would mean something else (P1).
+struct Named<'a> {
+    map: HashMap<&'a str, Option<&'a Sx>>,
+    read: core::cell::RefCell<Vec<&'a str>>,
+}
+
+impl<'a> Named<'a> {
+    fn get(&self, k: &str) -> Option<&Option<&'a Sx>> {
+        self.mark(k);
+        self.map.get(k)
+    }
+    fn contains_key(&self, k: &str) -> bool {
+        self.mark(k);
+        self.map.contains_key(k)
+    }
+    fn mark(&self, k: &str) {
+        if let Some((key, _)) = self.map.get_key_value(k) {
+            self.read.borrow_mut().push(key);
+        }
+    }
+    /// For forms that parse their options by position themselves (and reject unknown ones).
+    fn all_read(&self) {
+        self.read.borrow_mut().extend(self.map.keys().copied());
+    }
+    /// Every option given was read by the form.
+    fn finish(&self, at: &Sx) -> Result<(), Error> {
+        let read = self.read.borrow();
+        let mut unread: Vec<&str> = self.map.keys().filter(|k| !read.contains(k)).copied().collect();
+        unread.sort();
+        match unread.first() {
+            None => Ok(()),
+            Some(k) => err(at, format!("unknown option :{k} here")),
+        }
+    }
+}
+
 /// Split `items` into positional arguments and `:key value` / `:flag` arguments.
-fn args<'a>(items: &'a [Sx], flags: &[&str]) -> (Vec<&'a Sx>, HashMap<&'a str, Option<&'a Sx>>) {
+fn args<'a>(items: &'a [Sx], flags: &[&str]) -> (Vec<&'a Sx>, Named<'a>) {
     let mut pos = Vec::new();
     let mut named = HashMap::new();
     let mut i = 0;
@@ -358,7 +398,7 @@ fn args<'a>(items: &'a [Sx], flags: &[&str]) -> (Vec<&'a Sx>, HashMap<&'a str, O
             }
         }
     }
-    (pos, named)
+    (pos, Named { map: named, read: core::cell::RefCell::new(Vec::new()) })
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -509,6 +549,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     kinds: Vec::new(),
                     fresh: 0,
                     depth: 0,
+                    nest: 0,
                     it: None,
                     hidden: HashMap::new(),
                     shares: Vec::new(),
@@ -566,6 +607,7 @@ fn ability_params(
         kinds: Vec::new(),
         fresh: 0,
         depth: 0,
+        nest: 0,
         it: None,
         hidden: hidden.clone(),
         shares: Vec::new(),
@@ -1308,9 +1350,11 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "cant-attack" => Mod::CantAttack,
         "cant-block" => Mod::CantBlock,
         "block-additional" => Mod::BlockAdditional(match l.get(1) {
-            None => 1,
+            None => Expr::Int(1),
             Some(n) => {
-                atom(n, "a number")?.parse().map_err(|_| Error { message: "a number".into(), span: n.span() })?
+                let (e, t) = expr(n, cx)?;
+                expect(n, t, &[Ty::Int], "a number")?;
+                e
             }
         }),
         "block-restriction" => Mod::BlockRestriction(pred(
@@ -1435,6 +1479,7 @@ fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Progra
         kinds: Vec::new(),
         fresh: 0,
         depth: 0,
+        nest: 0,
         it: None,
         hidden: HashMap::new(),
         shares: Vec::new(),
@@ -1649,7 +1694,10 @@ fn block(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
 }
 
 fn nested(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
-    cx.scoped(|cx| block(items, cx))
+    cx.nest += 1;
+    let r = cx.scoped(|cx| block(items, cx));
+    cx.nest -= 1;
+    r
 }
 
 fn expect(x: &Sx, ty: Ty, want: &[Ty], what: &str) -> Result<(), Error> {
@@ -1670,6 +1718,10 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         return Ok(());
     }
     let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate", "unpreventable", "face-down"]);
+    // These parse their options by position and reject unknown ones themselves.
+    if matches!(head, "effect" | "delayed" | "if") {
+        named.all_read();
+    }
     let s = match head {
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
@@ -1788,6 +1840,14 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         }
         // 700.2: (choose-one (mode BODY…) …): the mode is chosen as it's cast or activated.
         "choose-one" => {
+            // 700.2: modes are chosen as the spell or ability is put on the stack, so they're the
+            // whole body's; a choice made on resolution is a `may` or an `if`, not modes.
+            if cx.nest > 0 {
+                return err(
+                    x,
+                    "(choose-one …) must be the whole body: modes are chosen as it's put on the stack (700.2)",
+                );
+            }
             let n = (l.len() - 1) as u32;
             let bind = cx.bind("%mode", Ty::Int, BindKind::Result);
             cx.modes = Some((n, bind));
@@ -1931,11 +1991,12 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         }
         _ => Stmt::Verb(verb(head, x, &pos, &named, cx)?),
     };
+    named.finish(x)?;
     out.push(s);
     Ok(())
 }
 
-fn named_expr(named: &HashMap<&str, Option<&Sx>>, key: &str, at: &Sx, cx: &mut Cx, want: &[Ty]) -> Result<Expr, Error> {
+fn named_expr(named: &Named, key: &str, at: &Sx, cx: &mut Cx, want: &[Ty]) -> Result<Expr, Error> {
     let v = named
         .get(key)
         .copied()
@@ -1958,7 +2019,7 @@ fn zone(x: &Sx) -> Result<ZoneName, Error> {
     })
 }
 
-fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx: &mut Cx) -> Result<Verb, Error> {
+fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) -> Result<Verb, Error> {
     let objs = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
         let a = pos.get(i).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
         let (e, t) = expr(a, cx)?;
@@ -2050,12 +2111,28 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
                 }
                 None => Expr::You,
             };
+            // :pt (P T): power and toughness given by the effect (111.3), evaluated as it creates.
+            let pt = match named.get("pt").copied().flatten() {
+                Some(v) => {
+                    let l = list(v, ":pt (POWER TOUGHNESS)")?;
+                    if l.len() != 2 {
+                        return err(v, ":pt (POWER TOUGHNESS)");
+                    }
+                    let (p, tp) = expr(&l[0], cx)?;
+                    expect(&l[0], tp, &[Ty::Int], "a number")?;
+                    let (t, tt) = expr(&l[1], cx)?;
+                    expect(&l[1], tt, &[Ty::Int], "a number")?;
+                    Some((p, t))
+                }
+                None => None,
+            };
             Verb::CreateTokens {
                 def: Box::new(card),
                 count: typed(0, &[Ty::Int], cx)?,
                 under,
                 tapped: named.contains_key("tapped"),
                 attacking: named.contains_key("attacking"),
+                pt,
             }
         }
         // (create-emblem (emblem "Name" ABILITY…) [:under P]) (114.1)
@@ -2261,7 +2338,9 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let of = if l.len() > 1 { one(cx, &[Ty::Player])? } else { Expr::You };
             (Expr::Opponents(b(of)), Ty::Players)
         }
-        "controller-of" => (Expr::ControllerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
+        // A target that may be a player ("target player or planeswalker"): a player is their own
+        // ("creatures controlled by that player or by that planeswalker's controller").
+        "controller-of" => (Expr::ControllerOf(b(one(cx, &[Ty::Object, Ty::Target])?)), Ty::Player),
         "owner-of" => (Expr::OwnerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
         "permanents" => (
             Expr::Objects { zones: vec![ZoneName::Battlefield], owner: None, pred: pred_opt(l.get(1), cx)? },

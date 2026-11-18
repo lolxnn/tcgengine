@@ -1,0 +1,5 @@
+name: Phyrexian Crusader
+oracle_id: 91760bdf-a82a-4f3d-b925-3bc81ffbd41f
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Phyrexian Crusader blocks or is blocked by a creature without first strike or double strike, the damage dealt by Phyrexian Crusader results in -1/-1 counters that will affect how much damage the other creature assigns (if it’s still on the battlefield).

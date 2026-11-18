@@ -1,0 +1,5 @@
+name: Rusted Slasher
+oracle_id: 098cc111-493b-470b-929c-67deb981240c
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): You may sacrifice Rusted Slasher to pay for its own regeneration ability. If you do, however, it won’t regenerate. It’ll just end up in its owner’s graveyard as a result of the sacrifice.

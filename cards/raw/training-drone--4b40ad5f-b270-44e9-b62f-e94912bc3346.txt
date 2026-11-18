@@ -1,0 +1,8 @@
+name: Training Drone
+oracle_id: 4b40ad5f-b270-44e9-b62f-e94912bc3346
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Drone
+power/toughness: 4/4
+oracle_text:
+  This creature can't attack or block unless it's equipped.

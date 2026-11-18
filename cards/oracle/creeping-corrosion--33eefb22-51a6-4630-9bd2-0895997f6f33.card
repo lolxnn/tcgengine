@@ -1,0 +1,6 @@
+(card "Creeping Corrosion"
+  (oracle-id "33eefb22-51a6-4630-9bd2-0895997f6f33")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Destroy all artifacts.
+  (spell (destroy (permanents artifact))))

@@ -1,0 +1,10 @@
+(card "Consecrated Sphinx"
+  (oracle-id "311a449d-dc74-46e6-9a47-6a597931f736")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 4 6)
+  ; Flying
+  ; Whenever an opponent draws a card, you may draw two cards.
+  (keyword flying)
+  (triggered (draws (opponents)) (may :by you (draw you 2))))

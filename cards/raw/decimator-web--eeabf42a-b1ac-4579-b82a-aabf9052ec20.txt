@@ -1,0 +1,8 @@
+name: Decimator Web
+oracle_id: eeabf42a-b1ac-4579-b82a-aabf9052ec20
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {4}, {T}: Target opponent loses 2 life, gets a poison counter, then mills six cards.
+keywords: Mill

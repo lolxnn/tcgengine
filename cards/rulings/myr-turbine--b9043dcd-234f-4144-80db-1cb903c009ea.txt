@@ -1,0 +1,5 @@
+name: Myr Turbine
+oracle_id: b9043dcd-234f-4144-80db-1cb903c009ea
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): You can tap a Myr that hasn’t been under your control since your most recent turn began to pay for the cost of the second activated ability.

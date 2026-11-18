@@ -1,0 +1,8 @@
+(card "Fangren Marauder"
+  (oracle-id "e154e612-4041-4fb7-903f-917588dbe58e")
+  (cost {5}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 5)
+  ; Whenever an artifact is put into a graveyard from the battlefield, you may gain 5 life.
+  (triggered (moves x artifact :from battlefield :to graveyard) (may :by you (gain-life you 5))))

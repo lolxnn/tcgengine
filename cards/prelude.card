@@ -97,6 +97,12 @@
 (defkeyword flashback ((c mana))
   (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost (mana c)) :exile))))
 
+; 702.91a Battle cry: "Whenever this creature attacks, each other attacking creature gets +1/+0
+; until end of turn." The creatures affected are fixed as it resolves (611.2c).
+(defkeyword battle-cry ()
+  (triggered (attacks x (is this))
+    (effect :end-of-turn (affect (permanents (and creature attacking other)) (modify-pt 1 0)))))
+
 ; 119.5: a player's life total becomes N: they gain or lose the difference.
 (defverb set-life (p n)
   (let d (- (life p) n))

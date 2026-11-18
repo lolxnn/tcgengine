@@ -1,0 +1,6 @@
+name: Phyrexian Rebirth
+oracle_id: 6ef3c75d-6af2-4ea0-b98d-96c5d7d3af58
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Any triggered abilities that trigger because a creature was destroyed won't be put onto the stack until after Phyrexian Rebirth finishes resolving. This means the Horror creature token can be targeted by those abilities, if applicable.
+- 2013-07-01 (wotc): If a creature regenerates or has indestructible, it won't be counted when determining the value of X.

@@ -225,6 +225,16 @@
       "text_hash": "971c074e21d32d3f"
     },
     {
+      "rule": "111.3",
+      "status": "implemented",
+      "reasoning": "create-tokens :pt (P T) sets a token's power and toughness from the creating effect, as part of its copiable values (Object.base_pt; token copies keep it).",
+      "code": [
+        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "text_hash": "8125b69829be89e1"
+    },
+    {
       "rule": "113.6",
       "status": "partial",
       "reasoning": "Statics function on the battlefield, on the stack for spells, or in the zone they name; activated abilities can function from graveyards.",
@@ -2810,6 +2820,16 @@
         "k7"
       ],
       "text_hash": "3e6765f4a6c999b8"
+    },
+    {
+      "rule": "702.91a",
+      "status": "implemented",
+      "reasoning": "Battle cry is a prelude keyword whose body is a triggered ability; keywords may define triggered abilities (they trigger carrying their program, like delayed triggers).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "text_hash": "66387c366f44e15f"
     },
     {
       "rule": "702.111b",

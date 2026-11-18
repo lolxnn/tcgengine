@@ -1,0 +1,8 @@
+(card "Koth's Courier"
+  (oracle-id "59f57c25-ebb7-49df-8cdd-c6f069d1358d")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 3)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk))

@@ -1,0 +1,6 @@
+name: Nested Ghoul
+oracle_id: e60b6b71-eea8-42b3-81e2-c8fb1af5e218
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If multiple sources deal damage to Nested Ghoul simultaneously (because it was blocked by multiple creatures, for example), the ability will trigger for each source dealing damage to Nested Ghoul.
+- 2011-06-01 (wotc): Nested Ghoul’s ability will trigger if a source with infect deals damage to it.

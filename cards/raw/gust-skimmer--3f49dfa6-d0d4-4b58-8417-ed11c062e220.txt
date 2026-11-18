@@ -1,0 +1,8 @@
+name: Gust-Skimmer
+oracle_id: 3f49dfa6-d0d4-4b58-8417-ed11c062e220
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Insect
+power/toughness: 2/1
+oracle_text:
+  {U}: This creature gains flying until end of turn.

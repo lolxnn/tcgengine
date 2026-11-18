@@ -1,0 +1,8 @@
+(card "Phyrexian Rager"
+  (oracle-id "e409c9be-0c9a-43c3-adb4-8c47afc1d551")
+  (cost {2}{B})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 2 2)
+  ; When this creature enters, you draw a card and you lose 1 life.
+  (triggered (enters x (is this)) (draw you 1) (lose-life you 1)))

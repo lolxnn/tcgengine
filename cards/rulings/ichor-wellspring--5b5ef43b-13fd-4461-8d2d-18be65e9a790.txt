@@ -1,0 +1,5 @@
+name: Ichor Wellspring
+oracle_id: 5b5ef43b-13fd-4461-8d2d-18be65e9a790
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The ability will trigger when Ichor Wellspring is put into a graveyard from the battlefield, even if the ability that triggered when it entered hasn't resolved yet.

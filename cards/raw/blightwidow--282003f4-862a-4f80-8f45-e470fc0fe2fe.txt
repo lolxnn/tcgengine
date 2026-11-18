@@ -1,0 +1,10 @@
+name: Blightwidow
+oracle_id: 282003f4-862a-4f80-8f45-e470fc0fe2fe
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Phyrexian Spider
+power/toughness: 2/4
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Reach, Infect

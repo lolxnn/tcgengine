@@ -1,0 +1,9 @@
+name: Scourge Servant
+oracle_id: 561d514d-060e-491f-a703-8a7f9da5204d
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Phyrexian Zombie
+power/toughness: 3/3
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Infect

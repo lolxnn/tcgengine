@@ -1,0 +1,5 @@
+name: Horrifying Revelation
+oracle_id: 36ee4179-83a1-472a-a48c-394c4c0457bc
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the player has no cards in their hand or no cards in their library, the other effect still happens.

@@ -1,0 +1,11 @@
+(card "Steel Sabotage"
+  (oracle-id "0e71fc56-0332-4e5e-8658-9257cc0d8a1d")
+  (cost {U})
+  (types instant)
+  ; Choose one —
+  ; • Counter target artifact spell.
+  ; • Return target artifact to its owner's hand.
+  (spell
+    (choose-one
+      (mode (target s (spells artifact)) (counter s))
+      (mode (target a (permanents artifact)) (move a :to hand)))))

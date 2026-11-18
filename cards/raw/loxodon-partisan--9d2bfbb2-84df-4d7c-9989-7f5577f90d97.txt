@@ -1,0 +1,9 @@
+name: Loxodon Partisan
+oracle_id: 9d2bfbb2-84df-4d7c-9989-7f5577f90d97
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Elephant Soldier
+power/toughness: 3/4
+oracle_text:
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+keywords: Battle Cry

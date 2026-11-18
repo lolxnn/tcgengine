@@ -1,0 +1,6 @@
+name: Sword of Feast and Famine
+oracle_id: d0901053-6de0-46d0-9ee3-8d40510236c1
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): You can tap your lands for mana while the triggered ability is on the stack. However, you'll lose any mana you produce this way if you don't spend it before the end of the current combat damage step.
+- 2020-08-07 (wotc): You'll untap all lands you control even if the player can't discard a card.

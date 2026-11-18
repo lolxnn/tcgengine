@@ -1,0 +1,5 @@
+name: Crush
+oracle_id: ad4dda1e-2236-45bf-b2f3-f63e790d837d
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the targeted artifact is also a creature when Crush tries to resolve, it won’t resolve.

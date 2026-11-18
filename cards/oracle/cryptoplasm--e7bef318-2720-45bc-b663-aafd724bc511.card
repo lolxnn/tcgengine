@@ -1,0 +1,14 @@
+(card "Cryptoplasm"
+  (oracle-id "e7bef318-2720-45bc-b663-aafd724bc511")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; At the beginning of your upkeep, you may have this creature become a copy of another target creature, except it has this ability.
+  (triggered (step-begins upkeep :of you)
+    (target c (permanents (and creature other)))
+    (may :by you (effect :forever (affect this (copy-of c :except (grant-own become-copy))))))
+  (hidden become-copy
+    (triggered (step-begins upkeep :of you)
+      (target c (permanents (and creature other)))
+      (may :by you (effect :forever (affect this (copy-of c :except (grant-own become-copy))))))))

@@ -1,0 +1,6 @@
+name: Phyrexian Revoker
+oracle_id: 786b3657-b595-4b38-83f2-d40915e51e2b
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Activated abilities are written in the form "Cost: Effect." Some keywords are activated abilities (such as equip) and will have colons in their reminder texts. Static and triggered abilities of sources with the chosen name are unaffected.
+- 2020-08-07 (wotc): Phyrexian Revoker's ability affects sources with the chosen name no matter what zone they are in. For example, a cycling ability of a card with the chosen name can't be activated from hand.

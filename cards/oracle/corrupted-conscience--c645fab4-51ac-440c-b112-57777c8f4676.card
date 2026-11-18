@@ -1,0 +1,10 @@
+(card "Corrupted Conscience"
+  (oracle-id "c645fab4-51ac-440c-b112-57777c8f4676")
+  (cost {3}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; You control enchanted creature.
+  ; Enchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (enchant creature)
+  (static (affect (enchanted) (control you) (add-ability (keyword infect)))))

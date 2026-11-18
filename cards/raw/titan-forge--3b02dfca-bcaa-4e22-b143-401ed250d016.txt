@@ -1,0 +1,8 @@
+name: Titan Forge
+oracle_id: 3b02dfca-bcaa-4e22-b143-401ed250d016
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {3}, {T}: Put a charge counter on this artifact.
+  {T}, Remove three charge counters from this artifact: Create a 9/9 colorless Golem artifact creature token.

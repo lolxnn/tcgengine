@@ -1,0 +1,11 @@
+(card "Gore Vassal"
+  (oracle-id "e4f44a37-1e66-4f60-9af2-1e67ba58445b")
+  (cost {2}{W})
+  (types creature)
+  (subtypes phyrexian dog)
+  (pt 2 1)
+  ; Sacrifice this creature: Put a -1/-1 counter on target creature. Then if that creature's toughness is 1 or greater, regenerate it.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target t creature-permanent)
+    (put-counters t -1/-1 1)
+    (if (>= (toughness t) 1) (regenerate t))))

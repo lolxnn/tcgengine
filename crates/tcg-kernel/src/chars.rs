@@ -313,8 +313,9 @@ impl Game {
             supertypes: d.supertypes.clone(),
             types: d.types.clone(),
             subtypes: d.subtypes.clone(),
-            power: d.power,
-            toughness: d.toughness,
+            // 111.3: a token's P/T set by the effect that created it.
+            power: o.base_pt.map(|p| p.0).or(d.power),
+            toughness: o.base_pt.map(|p| p.1).or(d.toughness),
             // 712.6d: a back face's mana value is the front face's.
             mana_value: self.db.def(o.card).mana_cost.map_or(0, |c| c.mana_value()),
             controller: o.controller,

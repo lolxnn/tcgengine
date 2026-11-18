@@ -1,0 +1,7 @@
+name: Pistus Strike
+oracle_id: 138f9daa-19d4-4290-94a7-09e00dbcebb0
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Destroy target creature with flying. Its controller gets a poison counter.

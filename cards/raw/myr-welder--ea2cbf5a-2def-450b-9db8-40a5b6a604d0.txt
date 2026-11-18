@@ -1,0 +1,10 @@
+name: Myr Welder
+oracle_id: ea2cbf5a-2def-450b-9db8-40a5b6a604d0
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Myr
+power/toughness: 1/4
+oracle_text:
+  Imprint — {T}: Exile target artifact card from a graveyard.
+  This creature has all activated abilities of all cards exiled with it.
+keywords: Imprint

@@ -1,0 +1,12 @@
+(card "Sangromancer"
+  (oracle-id "920445ab-0ac2-4de7-bc1c-f5e58eb4424c")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes vampire shaman)
+  (pt 3 3)
+  ; Flying
+  ; Whenever a creature an opponent controls dies, you may gain 3 life.
+  ; Whenever an opponent discards a card, you may gain 3 life.
+  (keyword flying)
+  (triggered (dies x (and creature (controlled-by (opponents)))) (may :by you (gain-life you 3)))
+  (triggered (discarded d (owned-by (opponents))) (may :by you (gain-life you 3))))

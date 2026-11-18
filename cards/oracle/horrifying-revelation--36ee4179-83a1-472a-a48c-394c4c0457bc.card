@@ -1,0 +1,10 @@
+(card "Horrifying Revelation"
+  (oracle-id "36ee4179-83a1-472a-a48c-394c4c0457bc")
+  (cost {B})
+  (types sorcery)
+  ; Target player discards a card, then mills a card.
+  (spell
+    (target p (players))
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)
+    (mill p 1)))

@@ -1,0 +1,9 @@
+name: Glissa's Courier
+oracle_id: 25fb2a67-fd7f-4a06-bd59-118d82c86d6e
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Phyrexian Horror
+power/toughness: 2/3
+oracle_text:
+  Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+keywords: Landwalk, Mountainwalk

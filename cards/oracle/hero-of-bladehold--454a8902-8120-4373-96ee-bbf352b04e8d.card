@@ -1,0 +1,11 @@
+(card "Hero of Bladehold"
+  (oracle-id "454a8902-8120-4373-96ee-bbf352b04e8d")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 4)
+  ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  ; Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.
+  (keyword battle-cry)
+  (triggered (attacks x (is this))
+    (create-tokens 2 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)) :tapped :attacking)))

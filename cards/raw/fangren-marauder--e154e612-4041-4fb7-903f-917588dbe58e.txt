@@ -1,0 +1,8 @@
+name: Fangren Marauder
+oracle_id: e154e612-4041-4fb7-903f-917588dbe58e
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Whenever an artifact is put into a graveyard from the battlefield, you may gain 5 life.

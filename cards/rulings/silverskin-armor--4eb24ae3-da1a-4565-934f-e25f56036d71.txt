@@ -1,0 +1,5 @@
+name: Silverskin Armor
+oracle_id: 4eb24ae3-da1a-4565-934f-e25f56036d71
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The equipped creature will remain whatever color(s) it was previously. Becoming an artifact doesn’t make the creature colorless.

@@ -1,0 +1,5 @@
+name: Spine of Ish Sah
+oracle_id: 02f062f5-8012-4440-ac12-49fc49822106
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Spine of Ish Sah's last ability doesn't allow you to sacrifice it. You must find another way to get Spine of Ish Sah into the graveyard.

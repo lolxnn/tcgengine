@@ -1,0 +1,9 @@
+name: Viridian Claw
+oracle_id: 11ba27f4-decf-4447-9808-0d58844655cf
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0 and has first strike.
+  Equip {1}
+keywords: Equip

@@ -1,0 +1,7 @@
+name: Lead the Stampede
+oracle_id: ea91be73-40f5-461a-bb39-d60216829a53
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Look at the top five cards of your library. You may reveal any number of creature cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in any order.

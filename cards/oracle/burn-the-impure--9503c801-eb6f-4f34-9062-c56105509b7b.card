@@ -1,0 +1,9 @@
+(card "Burn the Impure"
+  (oracle-id "9503c801-eb6f-4f34-9062-c56105509b7b")
+  (cost {1}{R})
+  (types instant)
+  ; Burn the Impure deals 3 damage to target creature. If that creature has infect, Burn the Impure deals 3 damage to that creature's controller.
+  (spell
+    (target t creature-permanent)
+    (damage this 3 t)
+    (if (holds t (has infect)) (damage this 3 (controller-of t)))))

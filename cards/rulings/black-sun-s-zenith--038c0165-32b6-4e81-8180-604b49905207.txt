@@ -1,0 +1,5 @@
+name: Black Sun's Zenith
+oracle_id: 038c0165-32b6-4e81-8180-604b49905207
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If this spell doesn't resolve, none of its effects occur. In particular, it will go to the graveyard rather than to its owner's library.

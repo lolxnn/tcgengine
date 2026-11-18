@@ -1,0 +1,9 @@
+name: Phyrexian Digester
+oracle_id: 9e7b03ae-dcf5-4892-9000-aee7e2cd2fed
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Phyrexian Construct
+power/toughness: 2/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Infect

@@ -1,0 +1,5 @@
+name: Neurok Commando
+oracle_id: 48936751-429b-4c40-88f5-72acde6278cc
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Only one card is drawn no matter how much combat damage was dealt.

@@ -1,0 +1,5 @@
+name: Spiraling Duelist
+oracle_id: cc803d43-cbbe-4964-8077-ba405a741047
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Spiraling Duelist has double strike as the combat damage step begins, there will be a second combat damage step. As that second combat damage step begins, if Spiraling Duelist no longer has double strike (perhaps because an artifact creature you controlled was destroyed), Spiraling Duelist will not assign combat damage a second time.

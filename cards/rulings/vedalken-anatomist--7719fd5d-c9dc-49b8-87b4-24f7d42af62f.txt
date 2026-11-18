@@ -1,0 +1,5 @@
+name: Vedalken Anatomist
+oracle_id: 7719fd5d-c9dc-49b8-87b4-24f7d42af62f
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the creature is an illegal target when the ability tries to resolve, it won’t resolve. None of its effects happen.

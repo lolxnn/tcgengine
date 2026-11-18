@@ -295,6 +295,9 @@ pub enum Verb {
         tapped: bool,
         /// 508.4: they enter attacking.
         attacking: bool,
+        /// 111.3: power and toughness given by the effect ("an X/X token where X is …"),
+        /// evaluated as it creates them.
+        pt: Option<(Expr, Expr)>,
     },
     /// 114.1: a player gets an emblem with these abilities.
     CreateEmblem {
@@ -771,7 +774,9 @@ pub enum Mod {
     CantAttack,
     CantBlock,
     /// 509.1a: can block this many additional creatures each combat (instances add up).
-    BlockAdditional(u32),
+    /// 509.1a: can block this many additional creatures (an expression: "for each Equipment
+    /// attached to it").
+    BlockAdditional(Expr),
     /// Can be blocked only by creatures matching (flying: `(or (has flying) (has reach))`).
     BlockRestriction(Pred),
     /// Players: can't cast spells matching.

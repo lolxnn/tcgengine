@@ -1,0 +1,8 @@
+name: Oculus
+oracle_id: e793ede9-044a-44e9-bc9c-99b0034503eb
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Phyrexian Homunculus
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, you may draw a card.

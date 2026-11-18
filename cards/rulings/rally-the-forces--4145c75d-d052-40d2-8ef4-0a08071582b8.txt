@@ -1,0 +1,6 @@
+name: Rally the Forces
+oracle_id: 4145c75d-d052-40d2-8ef4-0a08071582b8
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Even though Rally the Forces affects only attacking creatures, the bonus will remain for the rest of the turn.
+- 2011-06-01 (wotc): If Rally the Forces is cast before attackers are declared or after combat ends, it won’t do anything.

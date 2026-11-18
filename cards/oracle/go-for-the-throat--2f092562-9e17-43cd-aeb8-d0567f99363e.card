@@ -1,0 +1,6 @@
+(card "Go for the Throat"
+  (oracle-id "2f092562-9e17-43cd-aeb8-d0567f99363e")
+  (cost {1}{B})
+  (types instant)
+  ; Destroy target nonartifact creature.
+  (spell (target t (permanents (and creature (not artifact)))) (destroy t)))

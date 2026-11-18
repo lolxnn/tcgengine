@@ -1,0 +1,8 @@
+name: Inkmoth Nexus
+oracle_id: 675281ff-b81f-4e5e-9f85-9f8cd202b50b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)

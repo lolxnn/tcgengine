@@ -1,0 +1,8 @@
+(card "Glissa's Courier"
+  (oracle-id "25fb2a67-fd7f-4a06-bd59-118d82c86d6e")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 2 3)
+  ; Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
+  (keyword mountainwalk))

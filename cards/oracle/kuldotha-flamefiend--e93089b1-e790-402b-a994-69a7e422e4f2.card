@@ -1,0 +1,11 @@
+(card "Kuldotha Flamefiend"
+  (oracle-id "e93089b1-e790-402b-a994-69a7e422e4f2")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; When this creature enters, you may sacrifice an artifact. If you do, this creature deals 4 damage divided as you choose among any number of targets.
+  (triggered (enters x (is this))
+    (target ts any-target :any-number :min 1 :divide 4)
+    (as paid (pay (cost (sacrifice a (permanents (and artifact (controlled-by you))))) :by you :optional))
+    (if paid (for-each t ts (damage this (share ts t) t)))))

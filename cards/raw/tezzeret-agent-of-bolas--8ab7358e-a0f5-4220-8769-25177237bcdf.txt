@@ -1,0 +1,10 @@
+name: Tezzeret, Agent of Bolas
+oracle_id: 8ab7358e-a0f5-4220-8769-25177237bcdf
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Planeswalker — Tezzeret
+loyalty: 3
+oracle_text:
+  +1: Look at the top five cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  −1: Target artifact becomes an artifact creature with base power and toughness 5/5.
+  −4: Target player loses X life and you gain X life, where X is twice the number of artifacts you control.

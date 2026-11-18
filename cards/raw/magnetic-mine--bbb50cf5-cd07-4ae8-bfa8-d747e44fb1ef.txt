@@ -1,0 +1,7 @@
+name: Magnetic Mine
+oracle_id: bbb50cf5-cd07-4ae8-bfa8-d747e44fb1ef
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Whenever another artifact is put into a graveyard from the battlefield, this artifact deals 2 damage to that artifact's controller.

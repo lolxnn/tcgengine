@@ -1,0 +1,7 @@
+name: Gore Vassal
+oracle_id: e4f44a37-1e66-4f60-9af2-1e67ba58445b
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Let’s say you activate Gore Vassal’s ability targeting a creature with 3 toughness and 2 damage marked on it. The regeneration shield will be created just before the creature is destroyed for having damage marked on it equal to or greater than its toughness. The creature will then regenerate. That is, all damage will be removed from it and it will become tapped; any counters on the creature, including the -1/-1 counter put on by this ability, remain.
+- 2011-06-01 (wotc): The regeneration shield will last until the turn ends or until it’s used.
+- 2011-06-01 (wotc): You can activate Gore Vassal’s ability targeting itself, but it won’t get a -1/-1 counter or regenerate because it’ll be an illegal target when the ability resolves.

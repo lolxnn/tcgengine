@@ -1,0 +1,9 @@
+name: Slagstorm
+oracle_id: 2ed1879a-83b8-48df-a6d2-fe28e912b4c5
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Slagstorm deals 3 damage to each creature.
+  • Slagstorm deals 3 damage to each player.

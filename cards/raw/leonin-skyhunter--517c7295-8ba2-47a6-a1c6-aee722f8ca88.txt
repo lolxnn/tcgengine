@@ -1,0 +1,9 @@
+name: Leonin Skyhunter
+oracle_id: 517c7295-8ba2-47a6-a1c6-aee722f8ca88
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Cat Knight
+power/toughness: 2/2
+oracle_text:
+  Flying
+keywords: Flying

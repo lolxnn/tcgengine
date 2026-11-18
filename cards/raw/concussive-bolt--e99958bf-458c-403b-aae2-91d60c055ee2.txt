@@ -1,0 +1,9 @@
+name: Concussive Bolt
+oracle_id: e99958bf-458c-403b-aae2-91d60c055ee2
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Concussive Bolt deals 4 damage to target player or planeswalker.
+  Metalcraft — If you control three or more artifacts, creatures controlled by that player or by that planeswalker's controller can't block this turn.
+keywords: Metalcraft

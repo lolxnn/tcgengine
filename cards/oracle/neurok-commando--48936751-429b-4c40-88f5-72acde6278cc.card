@@ -1,0 +1,11 @@
+(card "Neurok Commando"
+  (oracle-id "48936751-429b-4c40-88f5-72acde6278cc")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 1)
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  ; Whenever this creature deals combat damage to a player, you may draw a card.
+  (keyword shroud)
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (may :by you (draw you 1))))

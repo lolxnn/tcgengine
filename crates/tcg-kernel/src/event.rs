@@ -379,6 +379,8 @@ pub enum Event {
         attacking: Option<PlayerId>,
         /// The tokens created, filled in when applied (so "create a token … it gains haste" can
         /// refer to them).
+        /// 111.3: power and toughness set by the creating effect ("an X/X token").
+        pt: Option<(i32, i32)>,
         created: Vec<ObjectId>,
     },
     /// 114.1: a player gets an emblem (`created`: filled in when applied).

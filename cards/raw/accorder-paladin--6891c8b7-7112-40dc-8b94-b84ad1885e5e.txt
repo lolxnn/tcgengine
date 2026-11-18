@@ -1,0 +1,9 @@
+name: Accorder Paladin
+oracle_id: 6891c8b7-7112-40dc-8b94-b84ad1885e5e
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/1
+oracle_text:
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+keywords: Battle Cry

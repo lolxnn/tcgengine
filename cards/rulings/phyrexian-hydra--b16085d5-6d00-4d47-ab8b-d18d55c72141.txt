@@ -1,0 +1,6 @@
+name: Phyrexian Hydra
+oracle_id: b16085d5-6d00-4d47-ab8b-d18d55c72141
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If damage dealt to Phyrexian Hydra can’t be prevented (due to Leyline of Punishment, for example), it will be dealt as normal and won’t cause Phyrexian Hydra to put -1/-1 counters on itself.
+- 2011-06-01 (wotc): If multiple damage prevention effects, including Phyrexian Hydra’s, are attempting to prevent damage that would be dealt to Phyrexian Hydra, its controller chooses which to apply.

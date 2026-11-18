@@ -1,0 +1,6 @@
+name: Piston Sledge
+oracle_id: ba5d8c0d-3e4e-4652-86d2-80ce2f48dc0f
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If there are no creatures on the battlefield that Piston Sledge could be attached to when its "enters" triggered ability resolves, it remains on the battlefield unattached.
+- 2011-06-01 (wotc): You can sacrifice Piston Sledge to pay its own equip cost. It won't become attached as it will be in your graveyard.

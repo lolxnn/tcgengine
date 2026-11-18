@@ -1,0 +1,9 @@
+name: Leonin Relic-Warder
+oracle_id: 8e720216-a980-4a34-8aef-62ac3ef15a6e
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Cat Cleric
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you may exile target artifact or enchantment.
+  When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.

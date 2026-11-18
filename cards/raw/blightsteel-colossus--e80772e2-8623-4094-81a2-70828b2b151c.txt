@@ -1,0 +1,10 @@
+name: Blightsteel Colossus
+oracle_id: e80772e2-8623-4094-81a2-70828b2b151c
+layout: normal
+mana_cost: {12}
+type_line: Artifact Creature — Phyrexian Golem
+power/toughness: 11/11
+oracle_text:
+  Trample, infect, indestructible
+  If Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.
+keywords: Indestructible, Trample, Infect

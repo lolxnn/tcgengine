@@ -1,0 +1,11 @@
+name: Thrun, the Last Troll
+oracle_id: 1149e5ac-554a-41b1-84ae-bac42579c1aa
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Troll Shaman
+power/toughness: 4/4
+oracle_text:
+  This spell can't be countered.
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  {1}{G}: Regenerate Thrun.
+keywords: Hexproof, Regenerate

@@ -1,0 +1,6 @@
+(card "Choking Fumes"
+  (oracle-id "51bd7bc4-12cd-434e-8691-3123a018e634")
+  (cost {2}{W})
+  (types instant)
+  ; Put a -1/-1 counter on each attacking creature.
+  (spell (put-counters (permanents (and creature attacking)) -1/-1 1)))

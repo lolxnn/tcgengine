@@ -1,0 +1,10 @@
+(card "Phyrexian Vatmother"
+  (oracle-id "e9162478-0b10-422a-a11c-7b39b00f026e")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 4 5)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  ; At the beginning of your upkeep, you get a poison counter.
+  (keyword infect)
+  (triggered (step-begins upkeep :of you) (put-counters you poison 1)))

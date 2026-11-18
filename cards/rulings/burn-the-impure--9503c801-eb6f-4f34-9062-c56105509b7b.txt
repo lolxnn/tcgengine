@@ -1,0 +1,5 @@
+name: Burn the Impure
+oracle_id: 9503c801-eb6f-4f34-9062-c56105509b7b
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the creature is an illegal target when Burn the Impure resolves, the spell won’t resolve and none of its effects will happen, even if that creature has infect.

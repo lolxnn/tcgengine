@@ -1,0 +1,9 @@
+name: Phyresis
+oracle_id: 958628af-243c-4eb0-8620-5d483b6da768
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Enchant

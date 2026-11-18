@@ -1,0 +1,10 @@
+name: Core Prowler
+oracle_id: 0ad44727-41c3-471c-b038-1bf43c5f296a
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Phyrexian Horror
+power/toughness: 2/2
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  When this creature dies, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate, Infect

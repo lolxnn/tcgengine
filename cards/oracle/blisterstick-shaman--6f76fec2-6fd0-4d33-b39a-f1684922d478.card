@@ -1,0 +1,8 @@
+(card "Blisterstick Shaman"
+  (oracle-id "6f76fec2-6fd0-4d33-b39a-f1684922d478")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 2 1)
+  ; When this creature enters, it deals 1 damage to any target.
+  (triggered (enters x (is this)) (target t any-target) (damage this 1 t)))

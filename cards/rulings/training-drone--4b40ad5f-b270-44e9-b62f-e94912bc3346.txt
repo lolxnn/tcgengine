@@ -1,0 +1,5 @@
+name: Training Drone
+oracle_id: 4b40ad5f-b270-44e9-b62f-e94912bc3346
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Training Drone has been declared as an attacking or blocking creature, and it stops being equipped later in combat, it won’t stop attacking or blocking.

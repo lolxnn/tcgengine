@@ -1,0 +1,10 @@
+name: Victory's Herald
+oracle_id: e410f80f-cf67-46ff-aeb3-da0204237d66
+layout: normal
+mana_cost: {3}{W}{W}{W}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever this creature attacks, attacking creatures gain flying and lifelink until end of turn.
+keywords: Flying

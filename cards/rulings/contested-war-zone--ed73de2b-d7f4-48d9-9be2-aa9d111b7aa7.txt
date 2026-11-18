@@ -1,0 +1,8 @@
+name: Contested War Zone
+oracle_id: ed73de2b-d7f4-48d9-9be2-aa9d111b7aa7
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Gaining control of Contested War Zone doesn’t cause it to tap or untap.
+- 2011-06-01 (wotc): In some multiplayer formats, creatures controlled by different players may deal combat damage to you simultaneously. If this happens, you control each triggered ability and can put them on the stack in any order. The last ability to resolve will determine who ends up controlling Contested War Zone.
+- 2011-06-01 (wotc): The last activated ability affects all attacking creatures, not just those you control.
+- 2011-06-01 (wotc): The word “you” in a permanent’s trigger condition always refers to the permanent’s current controller.

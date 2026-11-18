@@ -1,0 +1,7 @@
+name: Mirrorworks
+oracle_id: fd9c4ebe-cc9c-427c-8105-adb1703c191b
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  Whenever another nontoken artifact you control enters, you may pay {2}. If you do, create a token that's a copy of that artifact.

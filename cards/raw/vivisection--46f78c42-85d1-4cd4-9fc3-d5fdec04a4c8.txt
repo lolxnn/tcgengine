@@ -1,0 +1,8 @@
+name: Vivisection
+oracle_id: 46f78c42-85d1-4cd4-9fc3-d5fdec04a4c8
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Draw three cards.

@@ -1,0 +1,7 @@
+name: Consecrated Sphinx
+oracle_id: 311a449d-dc74-46e6-9a47-6a597931f736
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If each player controls a Consecrated Sphinx, their abilities will cause each other to trigger until one player chooses not to draw cards.
+- 2017-11-17 (wotc): The ability triggers once for each card an opponent draws. You choose whether to draw two cards as each of those abilities resolves.
+- 2017-11-17 (wotc): You may either draw two cards or not draw at all. You can't choose to draw only one card.

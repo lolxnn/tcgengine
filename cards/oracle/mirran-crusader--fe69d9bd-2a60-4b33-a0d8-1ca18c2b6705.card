@@ -1,0 +1,9 @@
+(card "Mirran Crusader"
+  (oracle-id "fe69d9bd-2a60-4b33-a0d8-1ca18c2b6705")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Double strike, protection from black and from green
+  (keyword double-strike)
+  (static (affect this (protection (color black)) (protection (color green)))))

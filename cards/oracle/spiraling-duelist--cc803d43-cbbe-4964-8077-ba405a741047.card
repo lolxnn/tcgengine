@@ -1,0 +1,9 @@
+(card "Spiraling Duelist"
+  (oracle-id "cc803d43-cbbe-4964-8077-ba405a741047")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 3 1)
+  ; Metalcraft — This creature has double strike as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (add-ability (keyword double-strike)))))

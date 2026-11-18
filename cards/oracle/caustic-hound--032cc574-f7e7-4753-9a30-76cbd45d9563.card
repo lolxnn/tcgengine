@@ -1,0 +1,8 @@
+(card "Caustic Hound"
+  (oracle-id "032cc574-f7e7-4753-9a30-76cbd45d9563")
+  (cost {5}{B})
+  (types creature)
+  (subtypes phyrexian dog)
+  (pt 4 4)
+  ; When this creature dies, each player loses 4 life.
+  (triggered (dies x (is this)) (each-player p (lose-life p 4))))

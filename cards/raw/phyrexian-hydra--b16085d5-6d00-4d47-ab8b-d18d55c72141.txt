@@ -1,0 +1,10 @@
+name: Phyrexian Hydra
+oracle_id: b16085d5-6d00-4d47-ab8b-d18d55c72141
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Phyrexian Hydra
+power/toughness: 7/7
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  If damage would be dealt to this creature, prevent that damage. Put a -1/-1 counter on this creature for each 1 damage prevented this way.
+keywords: Infect

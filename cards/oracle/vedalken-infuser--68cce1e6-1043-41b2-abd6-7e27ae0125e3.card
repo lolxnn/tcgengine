@@ -1,0 +1,10 @@
+(card "Vedalken Infuser"
+  (oracle-id "68cce1e6-1043-41b2-abd6-7e27ae0125e3")
+  (cost {3}{U})
+  (types creature)
+  (subtypes vedalken wizard)
+  (pt 1 4)
+  ; At the beginning of your upkeep, you may put a charge counter on target artifact.
+  (triggered (step-begins upkeep :of you)
+    (target a (permanents artifact))
+    (may :by you (put-counters a charge 1))))

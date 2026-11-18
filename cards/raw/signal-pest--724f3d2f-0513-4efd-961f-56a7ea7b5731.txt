@@ -1,0 +1,10 @@
+name: Signal Pest
+oracle_id: 724f3d2f-0513-4efd-961f-56a7ea7b5731
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Pest
+power/toughness: 0/1
+oracle_text:
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  This creature can't be blocked except by creatures with flying or reach.
+keywords: Battle Cry

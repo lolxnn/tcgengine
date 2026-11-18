@@ -1,0 +1,8 @@
+name: Blisterstick Shaman
+oracle_id: 6f76fec2-6fd0-4d33-b39a-f1684922d478
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Shaman
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, it deals 1 damage to any target.

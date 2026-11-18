@@ -1,0 +1,9 @@
+name: Massacre Wurm
+oracle_id: 93cf50cf-0ecc-4d3e-abea-778c1ebacec4
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Creature — Phyrexian Wurm
+power/toughness: 6/5
+oracle_text:
+  When this creature enters, creatures your opponents control get -2/-2 until end of turn.
+  Whenever a creature an opponent controls dies, that player loses 2 life.

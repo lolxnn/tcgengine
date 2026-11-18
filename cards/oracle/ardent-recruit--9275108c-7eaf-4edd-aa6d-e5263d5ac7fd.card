@@ -1,0 +1,8 @@
+(card "Ardent Recruit"
+  (oracle-id "9275108c-7eaf-4edd-aa6d-e5263d5ac7fd")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3) (affect this (modify-pt 2 2))))

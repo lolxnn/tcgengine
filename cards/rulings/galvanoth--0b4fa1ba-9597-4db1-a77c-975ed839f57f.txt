@@ -1,0 +1,8 @@
+name: Galvanoth
+oracle_id: 0b4fa1ba-9597-4db1-a77c-975ed839f57f
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the card has an X in its mana cost, you must choose 0 as its value.
+- 2011-06-01 (wotc): If the card has any mandatory additional costs, as Kuldotha Rebirth does, you must pay them in order to cast the spell.
+- 2011-06-01 (wotc): If the card you look at isn’t an instant or sorcery card, it remains on top of your library. You don’t reveal it.
+- 2011-06-01 (wotc): You may pay additional costs, such as kicker costs, of the instant or sorcery card.

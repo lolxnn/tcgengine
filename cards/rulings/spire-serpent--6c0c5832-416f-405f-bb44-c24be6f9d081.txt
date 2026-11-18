@@ -1,0 +1,6 @@
+name: Spire Serpent
+oracle_id: 6c0c5832-416f-405f-bb44-c24be6f9d081
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Spire Serpent has been declared as an attacker, and you stop controlling three or more artifacts later in combat, Spire Serpent continues being an attacking creature until combat ends.
+- 2011-06-01 (wotc): Spire Serpent still has defender if you control three or more artifacts, although it will be able to attack.

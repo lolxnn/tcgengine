@@ -1,0 +1,10 @@
+name: Skinwing
+oracle_id: 100c877d-4cce-4b96-8f21-a4f8a43e7d84
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +2/+2 and has flying.
+  Equip {6}
+keywords: Equip, Living weapon

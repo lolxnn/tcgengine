@@ -1,0 +1,5 @@
+name: Glissa, the Traitor
+oracle_id: cafacba9-195c-44ea-ba80-3e489274759c
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If an artifact you own and a creature an opponent controls go to the graveyard at the same time, you may choose that artifact card as the target of Glissa, the Traitor’s ability (even if they’re the same card: an artifact creature you own that an opponent controlled).

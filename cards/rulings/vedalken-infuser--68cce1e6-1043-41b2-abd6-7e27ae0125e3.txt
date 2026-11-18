@@ -1,0 +1,5 @@
+name: Vedalken Infuser
+oracle_id: 68cce1e6-1043-41b2-abd6-7e27ae0125e3
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): You may target and put a charge counter on any artifact, even if it doesn't have an ability that references charge counters.

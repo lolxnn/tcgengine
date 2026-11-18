@@ -1,0 +1,10 @@
+name: Phyrexian Crusader
+oracle_id: 91760bdf-a82a-4f3d-b925-3bc81ffbd41f
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Phyrexian Zombie Knight
+power/toughness: 2/2
+oracle_text:
+  First strike, protection from red and from white
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: First strike, Protection, Infect

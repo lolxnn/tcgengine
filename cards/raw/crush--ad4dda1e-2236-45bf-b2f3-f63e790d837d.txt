@@ -1,0 +1,7 @@
+name: Crush
+oracle_id: ad4dda1e-2236-45bf-b2f3-f63e790d837d
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Destroy target noncreature artifact.

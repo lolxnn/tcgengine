@@ -1,0 +1,8 @@
+(card "Rally the Forces"
+  (oracle-id "4145c75d-d052-40d2-8ef4-0a08071582b8")
+  (cost {2}{R})
+  (types instant)
+  ; Attacking creatures get +1/+0 and gain first strike until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature attacking)) (modify-pt 1 0) (add-ability (keyword first-strike))))))

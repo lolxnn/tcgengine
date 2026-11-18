@@ -1,0 +1,9 @@
+name: Shriekhorn
+oracle_id: 571c1923-790f-48b7-86d2-70c3e79fdba3
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  This artifact enters with three charge counters on it.
+  {T}, Remove a charge counter from this artifact: Target player mills two cards.
+keywords: Mill

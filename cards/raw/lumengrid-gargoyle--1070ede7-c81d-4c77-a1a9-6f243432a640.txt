@@ -1,0 +1,9 @@
+name: Lumengrid Gargoyle
+oracle_id: 1070ede7-c81d-4c77-a1a9-6f243432a640
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Gargoyle
+power/toughness: 4/4
+oracle_text:
+  Flying
+keywords: Flying

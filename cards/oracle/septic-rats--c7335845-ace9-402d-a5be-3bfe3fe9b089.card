@@ -1,0 +1,11 @@
+(card "Septic Rats"
+  (oracle-id "c7335845-ace9-402d-a5be-3bfe3fe9b089")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes phyrexian rat)
+  (pt 2 2)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  ; Whenever this creature attacks, if defending player is poisoned, it gets +1/+1 until end of turn.
+  (keyword infect)
+  (triggered (attacks x (is this)) :if (> (counters (defending-player) poison) 0)
+    (effect :end-of-turn (affect this (modify-pt 1 1)))))

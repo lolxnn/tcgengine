@@ -1,0 +1,8 @@
+name: Peace Strider
+oracle_id: b0e96742-77c0-4de5-84b0-0d59a8bee3e0
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you gain 3 life.

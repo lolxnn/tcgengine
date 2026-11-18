@@ -1,0 +1,8 @@
+name: Melira's Keepers
+oracle_id: 6f2f4c31-74dc-4a52-96ad-94c3d51398d1
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Damage from a source with infect has no effect on Melira's Keepers. No -1/-1 counters are placed on it, and no damage is marked on it. The damage is still dealt for purposes of effects that care about damage, such as lifelink.
+- 2011-06-01 (wotc): If Melira's Keepers would enter with a counter on it, it simply enters without that counter.
+- 2011-06-01 (wotc): If a creature with a counter on it becomes a copy of Melira's Keepers, those counters will remain.
+- 2011-06-01 (wotc): Melira's Keepers can't have any kind of counters placed on it, not just -1/-1 counters.

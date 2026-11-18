@@ -1,0 +1,7 @@
+name: Quicksilver Geyser
+oracle_id: 6ee7b00b-b875-48e2-92f2-889c154b0f82
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  Return up to two target nonland permanents to their owners' hands.

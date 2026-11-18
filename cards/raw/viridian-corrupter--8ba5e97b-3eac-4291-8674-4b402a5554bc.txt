@@ -1,0 +1,10 @@
+name: Viridian Corrupter
+oracle_id: 8ba5e97b-3eac-4291-8674-4b402a5554bc
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Phyrexian Elf Shaman
+power/toughness: 2/2
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  When this creature enters, destroy target artifact.
+keywords: Infect

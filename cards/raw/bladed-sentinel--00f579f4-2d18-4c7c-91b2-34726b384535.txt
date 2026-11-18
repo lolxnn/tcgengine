@@ -1,0 +1,8 @@
+name: Bladed Sentinel
+oracle_id: 00f579f4-2d18-4c7c-91b2-34726b384535
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 2/4
+oracle_text:
+  {W}: This creature gains vigilance until end of turn.

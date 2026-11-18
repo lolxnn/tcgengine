@@ -1,0 +1,6 @@
+name: Septic Rats
+oracle_id: c7335845-ace9-402d-a5be-3bfe3fe9b089
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): A player is poisoned if that player has one or more poison counters.
+- 2011-06-01 (wotc): Septic Rats gets a maximum of +1/+1 from its ability, no matter how many poison counters the defending player has.

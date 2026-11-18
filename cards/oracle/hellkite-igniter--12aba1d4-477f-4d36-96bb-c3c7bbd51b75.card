@@ -1,0 +1,13 @@
+(card "Hellkite Igniter"
+  (oracle-id "12aba1d4-477f-4d36-96bb-c3c7bbd51b75")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying, haste
+  ; {1}{R}: This creature gets +X/+0 until end of turn, where X is the number of artifacts you control.
+  (keyword flying)
+  (keyword haste)
+  (activated (cost {1}{R})
+    (let n (count (permanents (and artifact (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt n 0)))))

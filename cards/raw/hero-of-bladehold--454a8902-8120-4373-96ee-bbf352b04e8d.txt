@@ -1,0 +1,10 @@
+name: Hero of Bladehold
+oracle_id: 454a8902-8120-4373-96ee-bbf352b04e8d
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/4
+oracle_text:
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  Whenever this creature attacks, create two 1/1 white Soldier creature tokens that are tapped and attacking.
+keywords: Battle Cry

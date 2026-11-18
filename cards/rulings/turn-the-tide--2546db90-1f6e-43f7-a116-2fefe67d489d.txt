@@ -1,0 +1,5 @@
+name: Turn the Tide
+oracle_id: 2546db90-1f6e-43f7-a116-2fefe67d489d
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Only creatures your opponents control when Turn the Tide resolves are affected. Creatures that enter later in the turn are not.

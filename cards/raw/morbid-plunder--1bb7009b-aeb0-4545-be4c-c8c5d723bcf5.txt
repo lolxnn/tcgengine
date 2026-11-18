@@ -1,0 +1,7 @@
+name: Morbid Plunder
+oracle_id: 1bb7009b-aeb0-4545-be4c-c8c5d723bcf5
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Return up to two target creature cards from your graveyard to your hand.

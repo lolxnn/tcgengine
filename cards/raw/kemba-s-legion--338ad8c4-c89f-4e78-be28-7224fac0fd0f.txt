@@ -1,0 +1,10 @@
+name: Kemba's Legion
+oracle_id: 338ad8c4-c89f-4e78-be28-7224fac0fd0f
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Creature — Cat Soldier
+power/toughness: 4/6
+oracle_text:
+  Vigilance
+  This creature can block an additional creature each combat for each Equipment attached to this creature.
+keywords: Vigilance

@@ -1,0 +1,13 @@
+(card "Vedalken Anatomist"
+  (oracle-id "7719fd5d-c9dc-49b8-87b4-24f7d42af62f")
+  (cost {2}{U})
+  (types creature)
+  (subtypes phyrexian vedalken wizard)
+  (pt 1 2)
+  ; {2}{U}, {T}: Put a -1/-1 counter on target creature. You may tap or untap that creature.
+  (activated (cost {2}{U} (tap))
+    (target t creature-permanent)
+    (put-counters t -1/-1 1)
+    ; Tapping a tapped creature (or untapping an untapped one) does nothing, so the choice is
+  ; whether to change it.
+  (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t)))))

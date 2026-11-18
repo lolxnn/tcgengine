@@ -1,0 +1,9 @@
+(card "Virulent Wound"
+  (oracle-id "6a555c10-4dc2-455d-87b4-c7fdbf3d29a6")
+  (cost {B})
+  (types instant)
+  ; Put a -1/-1 counter on target creature. When that creature dies this turn, its controller gets a poison counter.
+  (spell
+    (target t creature-permanent)
+    (put-counters t -1/-1 1)
+    (delayed (dies d (is t)) :once :this-turn (put-counters (controller-of d) poison 1))))

@@ -1,0 +1,6 @@
+name: Pistus Strike
+oracle_id: 138f9daa-19d4-4290-94a7-09e00dbcebb0
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the creature is an illegal target when Pistus Strike tries to resolve, the spell doesn’t resolve. No player gets a poison counter.
+- 2013-07-01 (wotc): If the creature with flying regenerates or has indestructible, its controller will still get a poison counter.

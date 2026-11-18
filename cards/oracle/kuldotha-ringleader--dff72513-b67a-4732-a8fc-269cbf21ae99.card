@@ -1,0 +1,10 @@
+(card "Kuldotha Ringleader"
+  (oracle-id "dff72513-b67a-4732-a8fc-269cbf21ae99")
+  (cost {4}{R})
+  (types creature)
+  (subtypes giant berserker)
+  (pt 4 4)
+  ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  ; This creature attacks each combat if able.
+  (keyword battle-cry)
+  (static (affect this (must-attack))))

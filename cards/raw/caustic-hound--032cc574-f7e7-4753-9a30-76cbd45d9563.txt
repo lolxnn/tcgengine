@@ -1,0 +1,8 @@
+name: Caustic Hound
+oracle_id: 032cc574-f7e7-4753-9a30-76cbd45d9563
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Phyrexian Dog
+power/toughness: 4/4
+oracle_text:
+  When this creature dies, each player loses 4 life.

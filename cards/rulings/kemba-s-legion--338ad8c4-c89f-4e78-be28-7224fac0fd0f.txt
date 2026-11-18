@@ -1,0 +1,5 @@
+name: Kemba's Legion
+oracle_id: 338ad8c4-c89f-4e78-be28-7224fac0fd0f
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The number of creatures Kemba's Legion can block is calculated when blocking creatures are declared. Take into account the number of Equipment attached to Kemba's Legion at that time, as well as any other effects that increase the number of creatures Kemba's Legion can block.

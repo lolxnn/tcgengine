@@ -1,0 +1,10 @@
+name: Bonehoard
+oracle_id: 83c69c05-173d-4c1b-9541-1dde474fef5f
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +X/+X, where X is the number of creature cards in all graveyards.
+  Equip {2}
+keywords: Equip, Living weapon

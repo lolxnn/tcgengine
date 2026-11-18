@@ -1,0 +1,7 @@
+name: Burn the Impure
+oracle_id: 9503c801-eb6f-4f34-9062-c56105509b7b
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Burn the Impure deals 3 damage to target creature. If that creature has infect, Burn the Impure deals 3 damage to that creature's controller.

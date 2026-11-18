@@ -1,0 +1,6 @@
+(card "Spread the Sickness"
+  (oracle-id "142af8f1-6d6b-4043-8cc4-6632481972c1")
+  (cost {4}{B})
+  (types sorcery)
+  ; Destroy target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (spell (target t creature-permanent) (destroy t) (proliferate you)))

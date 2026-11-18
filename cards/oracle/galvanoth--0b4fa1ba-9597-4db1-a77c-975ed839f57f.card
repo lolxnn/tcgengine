@@ -1,0 +1,12 @@
+(card "Galvanoth"
+  (oracle-id "0b4fa1ba-9597-4db1-a77c-975ed839f57f")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 3 3)
+  ; At the beginning of your upkeep, you may look at the top card of your library. You may cast it without paying its mana cost if it's an instant or sorcery spell.
+  (triggered (step-begins upkeep :of you)
+    (may :by you
+      (let c (top-of-library you 1))
+      (look-at you c)
+      (for-each o c (if (holds o (or instant sorcery)) (may :by you (play-free o)))))))

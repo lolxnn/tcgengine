@@ -1,0 +1,9 @@
+name: Contested War Zone
+oracle_id: ed73de2b-d7f4-48d9-9be2-aa9d111b7aa7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Whenever a creature deals combat damage to you, that creature's controller gains control of this land.
+  {T}: Add {C}.
+  {1}, {T}: Attacking creatures get +1/+0 until end of turn.

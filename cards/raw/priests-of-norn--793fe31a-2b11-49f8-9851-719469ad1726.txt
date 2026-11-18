@@ -1,0 +1,10 @@
+name: Priests of Norn
+oracle_id: 793fe31a-2b11-49f8-9851-719469ad1726
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Phyrexian Cleric
+power/toughness: 1/4
+oracle_text:
+  Vigilance
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Vigilance, Infect

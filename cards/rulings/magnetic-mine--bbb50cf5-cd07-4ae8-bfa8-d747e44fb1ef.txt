@@ -1,0 +1,5 @@
+name: Magnetic Mine
+oracle_id: bbb50cf5-cd07-4ae8-bfa8-d747e44fb1ef
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Magnetic Mine will not trigger when it is put into a graveyard from the battlefield itself, although it will trigger if another artifact is put into the graveyard from the battlefield at the same time.

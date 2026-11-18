@@ -720,15 +720,15 @@ impl Game {
             if c.controller != defender || o.tapped {
                 continue;
             }
-            let own = self.legal_mods(Subject::Object(id));
-            if own.iter().any(|(m, _)| *m == Mod::CantBlock) {
+            let own = self.legal_mods_env(Subject::Object(id));
+            if own.iter().any(|(m, ..)| *m == Mod::CantBlock) {
                 continue;
             }
             // 509.1a: one attacker each, plus any additional creatures it can block.
             let can_block: u32 = 1 + own
                 .iter()
-                .map(|(m, _)| match m {
-                    Mod::BlockAdditional(n) => *n,
+                .map(|(m, ctx, env)| match m {
+                    Mod::BlockAdditional(n) => self.eval(*ctx, env, n).int().max(0) as u32,
                     _ => 0,
                 })
                 .sum::<u32>();
@@ -749,7 +749,7 @@ impl Game {
                     Mod::Unblockable => false,
                     Mod::Landwalk(t) => !defender_lands(t),
                     _ => true,
-                }) && own.iter().all(|(m, ctx)| match m {
+                }) && own.iter().all(|(m, ctx, _)| match m {
                     Mod::CanBlockOnly(p) => self.matches(*ctx, &[], attacker, p),
                     _ => true,
                 });

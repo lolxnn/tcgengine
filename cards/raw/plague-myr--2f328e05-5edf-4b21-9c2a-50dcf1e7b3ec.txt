@@ -1,0 +1,10 @@
+name: Plague Myr
+oracle_id: 2f328e05-5edf-4b21-9c2a-50dcf1e7b3ec
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Phyrexian Myr
+power/toughness: 1/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  {T}: Add {C}.
+keywords: Infect

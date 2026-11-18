@@ -1,0 +1,5 @@
+name: Red Sun's Zenith
+oracle_id: 82e61db8-4625-488f-8a5f-66ace9bbf34a
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If this spell doesn’t resolve, none of its effects occur. In particular, it will go to the graveyard rather than to its owner’s library.

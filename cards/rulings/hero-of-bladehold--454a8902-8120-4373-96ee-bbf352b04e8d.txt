@@ -1,0 +1,7 @@
+name: Hero of Bladehold
+oracle_id: 454a8902-8120-4373-96ee-bbf352b04e8d
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Although the tokens are attacking, they never were declared as attacking creatures (for purposes of abilities that trigger whenever a creature attacks, for example).
+- 2011-06-01 (wotc): Whenever Hero of Bladehold attacks, both abilities will trigger. You can put them onto the stack in any order. If the token-creating ability resolves first, the tokens each get +1/+0 until end of turn from the battle cry ability.
+- 2011-06-01 (wotc): You choose which opponent or planeswalker an opponent controls that each token is attacking when it is put onto the battlefield.

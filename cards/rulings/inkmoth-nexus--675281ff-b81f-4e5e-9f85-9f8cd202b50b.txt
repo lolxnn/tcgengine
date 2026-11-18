@@ -1,0 +1,6 @@
+name: Inkmoth Nexus
+oracle_id: 675281ff-b81f-4e5e-9f85-9f8cd202b50b
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Inkmoth Nexus entered this turn and it's not a creature, it can be tapped for mana. If it becomes a creature that turn, it can't attack or be tapped for mana.
+- 2011-06-01 (wotc): If you've controlled Inkmoth Nexus continuously since your most recent turn began and it becomes a creature, it can attack or be tapped for mana.

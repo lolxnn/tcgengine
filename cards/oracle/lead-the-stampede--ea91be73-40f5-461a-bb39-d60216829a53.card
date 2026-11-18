@@ -1,0 +1,14 @@
+(card "Lead the Stampede"
+  (oracle-id "ea91be73-40f5-461a-bb39-d60216829a53")
+  (cost {2}{G})
+  (types sorcery)
+  ; Look at the top five cards of your library. You may reveal any number of creature cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in any order.
+  (spell
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose cs (objects library (and (is top) creature)) :by you :up-to 5)
+    (reveal cs)
+    (move cs :to hand)
+    (let rest (top-of-library you (- 5 (count cs))))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

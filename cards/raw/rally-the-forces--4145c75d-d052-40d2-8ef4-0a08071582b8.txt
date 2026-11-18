@@ -1,0 +1,7 @@
+name: Rally the Forces
+oracle_id: 4145c75d-d052-40d2-8ef4-0a08071582b8
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Attacking creatures get +1/+0 and gain first strike until end of turn.

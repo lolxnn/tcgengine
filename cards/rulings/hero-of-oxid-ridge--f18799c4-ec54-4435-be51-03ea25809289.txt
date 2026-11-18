@@ -1,0 +1,6 @@
+name: Hero of Oxid Ridge
+oracle_id: f18799c4-ec54-4435-be51-03ea25809289
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Creatures with power 1 or less can’t block even if they weren’t on the battlefield when the last ability resolved.
+- 2011-06-01 (wotc): The power of each creature is checked only when blocking creatures are declared. If a creature has power 1 or less at that time, it can’t block, even if its power was greater than 1 when the last ability resolved.

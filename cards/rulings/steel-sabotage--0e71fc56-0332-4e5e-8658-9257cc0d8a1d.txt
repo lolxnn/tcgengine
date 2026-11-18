@@ -1,0 +1,5 @@
+name: Steel Sabotage
+oracle_id: 0e71fc56-0332-4e5e-8658-9257cc0d8a1d
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): An artifact spell exists only on the stack. An artifact exists only on the battlefield.

@@ -1,0 +1,6 @@
+name: Divine Offering
+oracle_id: 231f8edb-4ea1-44be-8794-b76a31462dfc
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the target artifact becomes illegal before resolution, you do not gain any life.
+- 2013-07-01 (wotc): If Divine Offering resolves, but the artifact regenerates or has indestructible, you'll still gain the life.

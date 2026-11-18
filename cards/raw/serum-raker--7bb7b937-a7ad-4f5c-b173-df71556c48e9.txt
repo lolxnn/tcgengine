@@ -1,0 +1,10 @@
+name: Serum Raker
+oracle_id: 7bb7b937-a7ad-4f5c-b173-df71556c48e9
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Phyrexian Drake
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature dies, each player discards a card.
+keywords: Flying

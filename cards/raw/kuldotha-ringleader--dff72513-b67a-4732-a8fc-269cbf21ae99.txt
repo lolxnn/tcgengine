@@ -1,0 +1,10 @@
+name: Kuldotha Ringleader
+oracle_id: dff72513-b67a-4732-a8fc-269cbf21ae99
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Giant Berserker
+power/toughness: 4/4
+oracle_text:
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  This creature attacks each combat if able.
+keywords: Battle Cry

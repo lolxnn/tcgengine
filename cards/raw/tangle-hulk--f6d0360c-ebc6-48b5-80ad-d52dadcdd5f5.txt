@@ -1,0 +1,9 @@
+name: Tangle Hulk
+oracle_id: f6d0360c-ebc6-48b5-80ad-d52dadcdd5f5
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Phyrexian Beast
+power/toughness: 5/3
+oracle_text:
+  {2}{G}: Regenerate this creature.
+keywords: Regenerate

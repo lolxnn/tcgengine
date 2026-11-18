@@ -1,0 +1,5 @@
+name: Psychosis Crawler
+oracle_id: 2876e74f-a242-4995-9702-0b737a1ab67a
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If an effect causes you to draw multiple cards, Psychosis Crawler will trigger that many times.

@@ -1,0 +1,10 @@
+(card "Priests of Norn"
+  (oracle-id "793fe31a-2b11-49f8-9851-719469ad1726")
+  (cost {2}{W})
+  (types creature)
+  (subtypes phyrexian cleric)
+  (pt 1 4)
+  ; Vigilance
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (keyword vigilance)
+  (keyword infect))

@@ -1,0 +1,10 @@
+(card "Kemba's Legion"
+  (oracle-id "338ad8c4-c89f-4e78-be28-7224fac0fd0f")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 4 6)
+  ; Vigilance
+  ; This creature can block an additional creature each combat for each Equipment attached to this creature.
+  (keyword vigilance)
+  (static (affect this (block-additional (count (permanents (and (subtype equipment) (attached-to this))))))))

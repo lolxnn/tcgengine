@@ -1,0 +1,10 @@
+(card "Pistus Strike"
+  (oracle-id "138f9daa-19d4-4290-94a7-09e00dbcebb0")
+  (cost {2}{G})
+  (types instant)
+  ; Destroy target creature with flying. Its controller gets a poison counter.
+  (spell
+    (target t (permanents (and creature (has flying))))
+    (let p (controller-of t))
+    (destroy t)
+    (put-counters p poison 1)))

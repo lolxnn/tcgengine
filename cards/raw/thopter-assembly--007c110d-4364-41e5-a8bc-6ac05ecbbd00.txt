@@ -1,0 +1,10 @@
+name: Thopter Assembly
+oracle_id: 007c110d-4364-41e5-a8bc-6ac05ecbbd00
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Thopter
+power/toughness: 5/5
+oracle_text:
+  Flying
+  At the beginning of your upkeep, if you control no Thopters other than this creature, return this creature to its owner's hand and create five 1/1 colorless Thopter artifact creature tokens with flying.
+keywords: Flying

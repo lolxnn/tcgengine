@@ -1,0 +1,8 @@
+name: Green Sun's Zenith
+oracle_id: 0d96b60b-a060-48ee-bb83-93f1c4a10669
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If this spell doesn't resolve, none of its effects occur. In particular, it will go to the graveyard rather than to its owner's library.
+- 2016-06-08 (wotc): If Green Sun's Zenith is countered, none of its effects will happen. Notably, it will be put into its owner's graveyard rather than shuffled into its owner's library.
+- 2016-06-08 (wotc): If you own Green Sun's Zenith, but an opponent casts it (due to Knowledge Pool's effect, for example), that opponent searches their library for an appropriate creature card, then shuffles that library. That opponent then shuffles Green Sun's Zenith into your library. You won't shuffle any library in this case.
+- 2016-06-08 (wotc): In most cases, if you own Green Sun's Zenith and cast it, you'll shuffle your library twice. In practice, shuffling once is sufficient, but effects that care about you shuffling your library (like Psychogenic Probe, for example) will see that you've shuffled twice.

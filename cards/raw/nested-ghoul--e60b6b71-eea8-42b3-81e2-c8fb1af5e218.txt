@@ -1,0 +1,8 @@
+name: Nested Ghoul
+oracle_id: e60b6b71-eea8-42b3-81e2-c8fb1af5e218
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Phyrexian Zombie Warrior
+power/toughness: 4/2
+oracle_text:
+  Whenever a source deals damage to this creature, create a 2/2 black Phyrexian Zombie creature token.

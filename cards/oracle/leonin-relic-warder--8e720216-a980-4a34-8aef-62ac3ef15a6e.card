@@ -1,0 +1,12 @@
+(card "Leonin Relic-Warder"
+  (oracle-id "8e720216-a980-4a34-8aef-62ac3ef15a6e")
+  (cost {W}{W})
+  (types creature)
+  (subtypes cat cleric)
+  (pt 2 2)
+  ; When this creature enters, you may exile target artifact or enchantment.
+  ; When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment)))
+    (may :by you (exile-linked t)))
+  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))

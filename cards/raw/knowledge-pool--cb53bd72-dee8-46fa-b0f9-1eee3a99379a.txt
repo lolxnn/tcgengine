@@ -1,0 +1,9 @@
+name: Knowledge Pool
+oracle_id: cb53bd72-dee8-46fa-b0f9-1eee3a99379a
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  Imprint — When this artifact enters, each player exiles the top three cards of their library.
+  Whenever a player casts a spell from their hand, that player exiles it. If the player does, they may cast a spell from among other cards exiled with this artifact without paying its mana cost.
+keywords: Imprint

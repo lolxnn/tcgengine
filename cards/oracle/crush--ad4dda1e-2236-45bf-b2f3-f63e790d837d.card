@@ -1,0 +1,6 @@
+(card "Crush"
+  (oracle-id "ad4dda1e-2236-45bf-b2f3-f63e790d837d")
+  (cost {R})
+  (types instant)
+  ; Destroy target noncreature artifact.
+  (spell (target t (permanents (and artifact (not creature)))) (destroy t)))

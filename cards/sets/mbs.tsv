@@ -1,0 +1,151 @@
+# collector_number	oracle_id	name
+1	6891c8b7-7112-40dc-8b94-b84ad1885e5e	Accorder Paladin
+2	9275108c-7eaf-4edd-aa6d-e5263d5ac7fd	Ardent Recruit
+3	567b676b-54f3-44c7-8654-4d2b0262ea12	Banishment Decree
+4	51bd7bc4-12cd-434e-8691-3123a018e634	Choking Fumes
+5	231f8edb-4ea1-44be-8794-b76a31462dfc	Divine Offering
+6	9d2e7099-dcd5-428f-a732-2a82b8d1dd1a	Frantic Salvage
+7	e4f44a37-1e66-4f60-9af2-1e67ba58445b	Gore Vassal
+8	454a8902-8120-4373-96ee-bbf352b04e8d	Hero of Bladehold
+9	338ad8c4-c89f-4e78-be28-7224fac0fd0f	Kemba's Legion
+10	8e720216-a980-4a34-8aef-62ac3ef15a6e	Leonin Relic-Warder
+11	517c7295-8ba2-47a6-a1c6-aee722f8ca88	Leonin Skyhunter
+12	9d2bfbb2-84df-4d7c-9989-7f5577f90d97	Loxodon Partisan
+13	d6c9c1f0-050f-40e2-ab6c-6566d0af418c	Master's Call
+14	fe69d9bd-2a60-4b33-a0d8-1ca18c2b6705	Mirran Crusader
+15	6ef3c75d-6af2-4ea0-b98d-96c5d7d3af58	Phyrexian Rebirth
+16	793fe31a-2b11-49f8-9851-719469ad1726	Priests of Norn
+17	e20ad2f7-cb41-4e6e-8f3b-bd260f4a2ecf	Tine Shrike
+18	e410f80f-cf67-46ff-aeb3-da0204237d66	Victory's Herald
+19	ea4a9299-c2b3-4092-89dd-28142b203d60	White Sun's Zenith
+20	613a41b8-0b4f-4995-bf1e-ca41f96e6438	Blue Sun's Zenith
+21	311a449d-dc74-46e6-9a47-6a597931f736	Consecrated Sphinx
+22	c645fab4-51ac-440c-b112-57777c8f4676	Corrupted Conscience
+23	e7bef318-2720-45bc-b663-aafd724bc511	Cryptoplasm
+24	12c78cc4-7fbe-4639-bef7-bf959a0d6d68	Distant Memories
+25	667cffdd-8951-4223-8895-fa46e9f14b96	Fuel for the Cause
+26	8e5d72a1-6ae0-445d-bac7-62da3bd3a8d6	Mirran Spy
+27	69cc006d-172f-4e4c-bb75-10d772b061b1	Mitotic Manipulation
+28	48936751-429b-4c40-88f5-72acde6278cc	Neurok Commando
+29	e793ede9-044a-44e9-bc9c-99b0034503eb	Oculus
+30	6ee7b00b-b875-48e2-92f2-889c154b0f82	Quicksilver Geyser
+31	7bb7b937-a7ad-4f5c-b173-df71556c48e9	Serum Raker
+32	6c0c5832-416f-405f-bb44-c24be6f9d081	Spire Serpent
+33	0e71fc56-0332-4e5e-8658-9257cc0d8a1d	Steel Sabotage
+34	0848bb49-5758-41d6-a3e8-0c62e1768f52	Treasure Mage
+35	2546db90-1f6e-43f7-a116-2fefe67d489d	Turn the Tide
+36	7719fd5d-c9dc-49b8-87b4-24f7d42af62f	Vedalken Anatomist
+37	68cce1e6-1043-41b2-abd6-7e27ae0125e3	Vedalken Infuser
+38	46f78c42-85d1-4cd4-9fc3-d5fdec04a4c8	Vivisection
+39	038c0165-32b6-4e81-8180-604b49905207	Black Sun's Zenith
+40	032cc574-f7e7-4753-9a30-76cbd45d9563	Caustic Hound
+41	4b63bf36-cd0e-41d8-b0ca-aac459d91f3f	Flensermite
+42	b1aae085-2dca-425c-911a-19a89a0a4993	Flesh-Eater Imp
+43	2f092562-9e17-43cd-aeb8-d0567f99363e	Go for the Throat
+44	f87bf51e-6218-4418-ae3e-98055e9601e4	Gruesome Encore
+45	36ee4179-83a1-472a-a48c-394c4c0457bc	Horrifying Revelation
+46	93cf50cf-0ecc-4d3e-abea-778c1ebacec4	Massacre Wurm
+47	1bb7009b-aeb0-4545-be4c-c8c5d723bcf5	Morbid Plunder
+48	e60b6b71-eea8-42b3-81e2-c8fb1af5e218	Nested Ghoul
+49	958628af-243c-4eb0-8620-5d483b6da768	Phyresis
+50	91760bdf-a82a-4f3d-b925-3bc81ffbd41f	Phyrexian Crusader
+51	e409c9be-0c9a-43c3-adb4-8c47afc1d551	Phyrexian Rager
+52	e9162478-0b10-422a-a11c-7b39b00f026e	Phyrexian Vatmother
+53	920445ab-0ac2-4de7-bc1c-f5e58eb4424c	Sangromancer
+54	561d514d-060e-491f-a703-8a7f9da5204d	Scourge Servant
+55	c7335845-ace9-402d-a5be-3bfe3fe9b089	Septic Rats
+56	142af8f1-6d6b-4043-8cc4-6632481972c1	Spread the Sickness
+57	6a555c10-4dc2-455d-87b4-c7fdbf3d29a6	Virulent Wound
+58	6f76fec2-6fd0-4d33-b39a-f1684922d478	Blisterstick Shaman
+59	9503c801-eb6f-4f34-9062-c56105509b7b	Burn the Impure
+60	e99958bf-458c-403b-aae2-91d60c055ee2	Concussive Bolt
+61	ad4dda1e-2236-45bf-b2f3-f63e790d837d	Crush
+62	0b4fa1ba-9597-4db1-a77c-975ed839f57f	Galvanoth
+63	7f52993c-a20a-48fe-b463-2a33873b489a	Gnathosaur
+64	10849bbb-50ca-4194-a7cb-fa872272b29b	Goblin Wardriver
+65	12aba1d4-477f-4d36-96bb-c3c7bbd51b75	Hellkite Igniter
+66	f18799c4-ec54-4435-be51-03ea25809289	Hero of Oxid Ridge
+67	ad08ad3a-bc58-43da-b7f3-4a478132da8a	Into the Core
+68	59f57c25-ebb7-49df-8cdd-c6f069d1358d	Koth's Courier
+69	e93089b1-e790-402b-a994-69a7e422e4f2	Kuldotha Flamefiend
+70	dff72513-b67a-4732-a8fc-269cbf21ae99	Kuldotha Ringleader
+71	7de034a4-a42a-4e60-9ec9-5e9bb9987cfa	Metallic Mastery
+72	d626bd7f-c993-49ff-b05b-262330d8540c	Ogre Resister
+73	4145c75d-d052-40d2-8ef4-0a08071582b8	Rally the Forces
+74	82e61db8-4625-488f-8a5f-66ace9bbf34a	Red Sun's Zenith
+75	2ed1879a-83b8-48df-a6d2-fe28e912b4c5	Slagstorm
+76	cc803d43-cbbe-4964-8077-ba405a741047	Spiraling Duelist
+77	282003f4-862a-4f80-8f45-e470fc0fe2fe	Blightwidow
+78	33eefb22-51a6-4630-9bd2-0895997f6f33	Creeping Corrosion
+79	e154e612-4041-4fb7-903f-917588dbe58e	Fangren Marauder
+80	25fb2a67-fd7f-4a06-bd59-118d82c86d6e	Glissa's Courier
+81	0d96b60b-a060-48ee-bb83-93f1c4a10669	Green Sun's Zenith
+82	ea91be73-40f5-461a-bb39-d60216829a53	Lead the Stampede
+83	6f2f4c31-74dc-4a52-96ad-94c3d51398d1	Melira's Keepers
+84	35506b6b-6476-4830-9baa-4051c18322f0	Mirran Mettle
+85	b16085d5-6d00-4d47-ab8b-d18d55c72141	Phyrexian Hydra
+86	138f9daa-19d4-4290-94a7-09e00dbcebb0	Pistus Strike
+87	22252186-15d0-468f-8cab-c74db9b71439	Plaguemaw Beast
+88	83d8eda7-b8d2-479a-b1ec-de56833a3182	Praetor's Counsel
+89	5114f3e0-339d-46d6-9d44-97fa0afbd7c5	Quilled Slagwurm
+90	7409906d-7111-48fa-bfea-8b95e0fdb7dc	Rot Wolf
+91	d52397bf-e3fb-4894-996d-7c1cc8d92603	Tangle Mantis
+92	1149e5ac-554a-41b1-84ae-bac42579c1aa	Thrun, the Last Troll
+93	120446cc-f55b-40db-915d-2669c1083e56	Unnatural Predation
+94	8ba5e97b-3eac-4291-8674-4b402a5554bc	Viridian Corrupter
+95	c93bce5a-48cc-4dc5-930b-1e084c2bae7d	Viridian Emissary
+96	cafacba9-195c-44ea-ba80-3e489274759c	Glissa, the Traitor
+97	8ab7358e-a0f5-4220-8769-25177237bcdf	Tezzeret, Agent of Bolas
+98	00f579f4-2d18-4c7c-91b2-34726b384535	Bladed Sentinel
+99	e80772e2-8623-4094-81a2-70828b2b151c	Blightsteel Colossus
+100	83c69c05-173d-4c1b-9541-1dde474fef5f	Bonehoard
+101	5a10c3a5-6724-4e5a-ae4f-b27dde12735a	Brass Squire
+102	8ffbff60-a59d-4f71-864e-3c16cb61e43b	Copper Carapace
+103	0ad44727-41c3-471c-b038-1bf43c5f296a	Core Prowler
+104	b5b4cf54-ed5e-42d0-9d98-5fec76b0b0b8	Darksteel Plate
+105	eeabf42a-b1ac-4579-b82a-aabf9052ec20	Decimator Web
+106	bf3b7489-e9d6-4b3c-9fb8-3bb727584db9	Dross Ripper
+107	5cfdfcac-57fb-4507-a97a-cccbac2d1327	Flayer Husk
+108	3f49dfa6-d0d4-4b58-8417-ed11c062e220	Gust-Skimmer
+109	bacb9d63-5950-4bcd-a056-40c02ecf4ce8	Hexplate Golem
+110	5b5ef43b-13fd-4461-8d2d-18be65e9a790	Ichor Wellspring
+111	cb53bd72-dee8-46fa-b0f9-1eee3a99379a	Knowledge Pool
+112	1070ede7-c81d-4c77-a1a9-6f243432a640	Lumengrid Gargoyle
+113	bbb50cf5-cd07-4ae8-bfa8-d747e44fb1ef	Magnetic Mine
+114	fd9c4ebe-cc9c-427c-8105-adb1703c191b	Mirrorworks
+115	77248a76-373c-48fc-939f-aa378ab57f7c	Mortarpod
+116	25794033-bd17-4056-b116-68d3acf52569	Myr Sire
+117	b9043dcd-234f-4144-80db-1cb903c009ea	Myr Turbine
+118	ea2cbf5a-2def-450b-9db8-40a5b6a604d0	Myr Welder
+119	b0e96742-77c0-4de5-84b0-0d59a8bee3e0	Peace Strider
+120	9e7b03ae-dcf5-4892-9000-aee7e2cd2fed	Phyrexian Digester
+121	009fcd1e-5c5f-435b-afc1-099f1622e45c	Phyrexian Juggernaut
+122	786b3657-b595-4b38-83f2-d40915e51e2b	Phyrexian Revoker
+123	e2bbf963-794d-4600-bb92-cb9d1d00205a	Pierce Strider
+124	ba5d8c0d-3e4e-4652-86d2-80ce2f48dc0f	Piston Sledge
+125	2f328e05-5edf-4b21-9c2a-50dcf1e7b3ec	Plague Myr
+126	2876e74f-a242-4995-9702-0b737a1ab67a	Psychosis Crawler
+127	834efbf7-7b93-42ac-ab20-0b7b8ca58a16	Razorfield Rhino
+128	098cc111-493b-470b-929c-67deb981240c	Rusted Slasher
+129	e110ee80-37af-4989-a5fb-95d51dc7f102	Shimmer Myr
+130	571c1923-790f-48b7-86d2-70c3e79fdba3	Shriekhorn
+131	724f3d2f-0513-4efd-961f-56a7ea7b5731	Signal Pest
+132	4eb24ae3-da1a-4565-934f-e25f56036d71	Silverskin Armor
+133	100c877d-4cce-4b96-8f21-a4f8a43e7d84	Skinwing
+134	7c709413-dacf-48af-8ac9-8f61b2699bf1	Sphere of the Suns
+135	88e98269-fe0e-42f8-830d-776aa06a58dc	Spin Engine
+136	02f062f5-8012-4440-ac12-49fc49822106	Spine of Ish Sah
+137	55a4b186-c6d4-4b08-bf45-481429693948	Strandwalker
+138	d0901053-6de0-46d0-9ee3-8d40510236c1	Sword of Feast and Famine
+139	f6d0360c-ebc6-48b5-80ad-d52dadcdd5f5	Tangle Hulk
+140	007c110d-4364-41e5-a8bc-6ac05ecbbd00	Thopter Assembly
+141	3b02dfca-bcaa-4e22-b143-401ed250d016	Titan Forge
+142	4b40ad5f-b270-44e9-b62f-e94912bc3346	Training Drone
+143	11ba27f4-decf-4447-9808-0d58844655cf	Viridian Claw
+144	ed73de2b-d7f4-48d9-9be2-aa9d111b7aa7	Contested War Zone
+145	675281ff-b81f-4e5e-9f85-9f8cd202b50b	Inkmoth Nexus
+146	bc71ebf6-2056-41f7-be35-b2e5c34afa99	Plains
+148	b2c6aa39-2d2a-459c-a555-fb48ba993373	Island
+150	56719f6a-1a6c-4c0a-8d21-18f7d7350b68	Swamp
+152	a3fb7228-e76b-4e96-a40e-20b5fed75685	Mountain
+154	b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6	Forest

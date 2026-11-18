@@ -1,0 +1,10 @@
+name: Darksteel Plate
+oracle_id: b5b4cf54-ed5e-42d0-9d98-5fec76b0b0b8
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Indestructible
+  Equipped creature has indestructible.
+  Equip {2}
+keywords: Indestructible, Equip

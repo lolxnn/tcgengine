@@ -1,0 +1,8 @@
+name: Blightsteel Colossus
+oracle_id: e80772e2-8623-4094-81a2-70828b2b151c
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A player who has ten or more poison counters loses the game. This is a state-based action.
+- 2020-08-07 (wotc): Damage from a source with infect is damage in all respects. If the source with infect also has lifelink, damage dealt by that source also causes its controller to gain that much life. Damage from a source with infect can be prevented or redirected. Abilities that trigger on damage being dealt will trigger if a source with infect deals damage, if appropriate.
+- 2020-08-07 (wotc): Damage that a creature with infect deals doesn't result in damage being marked on a creature or a player losing life. Instead, it results in that many -1/-1 counters being put on that creature or that many poison counters being given to that player. Damage dealt to planeswalkers still results in that planeswalker losing that many loyalty counters.
+- 2020-08-07 (wotc): The -1/-1 counters remain on the creature indefinitely. They're not removed if the creature regenerates or the turn ends.

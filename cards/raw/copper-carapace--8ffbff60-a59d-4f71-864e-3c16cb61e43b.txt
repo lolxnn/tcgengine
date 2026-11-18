@@ -1,0 +1,9 @@
+name: Copper Carapace
+oracle_id: 8ffbff60-a59d-4f71-864e-3c16cb61e43b
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and can't block.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

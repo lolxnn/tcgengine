@@ -1,0 +1,9 @@
+(card "Phyrexian Rebirth"
+  (oracle-id "6ef3c75d-6af2-4ea0-b98d-96c5d7d3af58")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Destroy all creatures, then create an X/X colorless Phyrexian Horror artifact creature token, where X is the number of creatures destroyed this way.
+  (spell
+    (as d (destroy (permanents creature)))
+    (let n (count d))
+    (create-tokens 1 (token "Phyrexian Horror" (types artifact creature) (subtypes phyrexian horror)) :pt (n n))))

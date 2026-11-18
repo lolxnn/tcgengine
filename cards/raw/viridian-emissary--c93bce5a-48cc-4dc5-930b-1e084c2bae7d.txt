@@ -1,0 +1,8 @@
+name: Viridian Emissary
+oracle_id: c93bce5a-48cc-4dc5-930b-1e084c2bae7d
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Phyrexian Elf Scout
+power/toughness: 2/1
+oracle_text:
+  When this creature dies, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

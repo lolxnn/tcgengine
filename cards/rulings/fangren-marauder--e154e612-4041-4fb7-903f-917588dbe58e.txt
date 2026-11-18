@@ -1,0 +1,5 @@
+name: Fangren Marauder
+oracle_id: e154e612-4041-4fb7-903f-917588dbe58e
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Fangren Marauder has itself become an artifact for some reason, you’ll gain 5 life when it is put into a graveyard from the battlefield.

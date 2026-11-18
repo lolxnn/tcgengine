@@ -1,0 +1,8 @@
+name: Massacre Wurm
+oracle_id: 93cf50cf-0ecc-4d3e-abea-778c1ebacec4
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a creature an opponent controls dies at the same time as Massacre Wurm, Massacre Wurm's last ability triggers for that creature.
+- 2020-06-23 (wotc): If your life total is brought to 0 or less at the same time that a creature an opponent controls is dealt lethal damage, you lose the game before Massacre Wurm's last ability goes on the stack.
+- 2020-06-23 (wotc): Massacre Wurm's first ability affects only creatures your opponents control at the time it resolves. Creatures they begin to control later in the turn won't get -2/-2.
+- 2020-06-23 (wotc): Massacre Wurm's triggered ability triggers if a creature an opponent controls dies for any reason, including from its first ability reducing its toughness to 0, as long as Massacre Wurm remains on the battlefield.

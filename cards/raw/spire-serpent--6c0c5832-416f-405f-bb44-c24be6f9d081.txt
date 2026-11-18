@@ -1,0 +1,10 @@
+name: Spire Serpent
+oracle_id: 6c0c5832-416f-405f-bb44-c24be6f9d081
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Serpent
+power/toughness: 3/5
+oracle_text:
+  Defender
+  Metalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and can attack as though it didn't have defender.
+keywords: Metalcraft, Defender

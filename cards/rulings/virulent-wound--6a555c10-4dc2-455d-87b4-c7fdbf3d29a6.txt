@@ -1,0 +1,5 @@
+name: Virulent Wound
+oracle_id: 6a555c10-4dc2-455d-87b4-c7fdbf3d29a6
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the creature is not put into a graveyard on the turn Virulent Wound resolves, its controller won’t get a poison counter.

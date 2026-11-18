@@ -1,0 +1,7 @@
+name: Ichor Wellspring
+oracle_id: 5b5ef43b-13fd-4461-8d2d-18be65e9a790
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters or is put into a graveyard from the battlefield, draw a card.

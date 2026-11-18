@@ -1,0 +1,8 @@
+name: Pierce Strider
+oracle_id: e2bbf963-794d-4600-bb92-cb9d1d00205a
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Phyrexian Construct
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, target opponent loses 3 life.

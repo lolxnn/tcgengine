@@ -1,0 +1,7 @@
+name: Hexplate Golem
+oracle_id: bacb9d63-5950-4bcd-a056-40c02ecf4ce8
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Golem
+power/toughness: 5/7
+oracle_text: (none)

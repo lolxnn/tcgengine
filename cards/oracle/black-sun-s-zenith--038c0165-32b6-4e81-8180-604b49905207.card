@@ -1,0 +1,9 @@
+(card "Black Sun's Zenith"
+  (oracle-id "038c0165-32b6-4e81-8180-604b49905207")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Put X -1/-1 counters on each creature. Shuffle Black Sun's Zenith into its owner's library.
+  (spell
+    (put-counters (permanents creature) -1/-1 x)
+    (move this :to library)
+    (shuffle (owner-of this))))

@@ -1,0 +1,10 @@
+name: Consecrated Sphinx
+oracle_id: 311a449d-dc74-46e6-9a47-6a597931f736
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 4/6
+oracle_text:
+  Flying
+  Whenever an opponent draws a card, you may draw two cards.
+keywords: Flying

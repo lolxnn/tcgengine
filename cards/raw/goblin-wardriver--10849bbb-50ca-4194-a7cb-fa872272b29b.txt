@@ -1,0 +1,9 @@
+name: Goblin Wardriver
+oracle_id: 10849bbb-50ca-4194-a7cb-fa872272b29b
+layout: normal
+mana_cost: {R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+keywords: Battle Cry

@@ -464,9 +464,10 @@ impl Game {
                     self.state.turn_order_from(self.state.active()).into_iter().filter(|p| !me.contains(p)).collect(),
                 )
             }
-            Expr::ControllerOf(o) => {
-                ev(o).objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(cv, id)))
-            }
+            Expr::ControllerOf(o) => match ev(o) {
+                Value::Player(p) => Value::Player(p),
+                v => v.objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(cv, id))),
+            },
             Expr::OwnerOf(o) => ev(o).objects().first().map_or(Value::None, |&id| match self.state.object(id) {
                 Some(x) => Value::Player(x.owner),
                 None => self.state.lki(id).map_or(Value::None, |l| Value::Player(l.owner)),
@@ -1464,8 +1465,9 @@ impl Game {
             ),
             // 610.3: exile until this leaves; if it already has, the exile doesn't happen.
             // 111.1
-            Verb::CreateTokens { def, count, under, tapped, attacking } => {
+            Verb::CreateTokens { def, count, under, tapped, attacking, pt } => {
                 let n = ev(self, count).int().max(0) as u32;
+                let pt = pt.as_ref().map(|(p, t)| (ev(self, p).int() as i32, ev(self, t).int() as i32));
                 // 508.4: attacking the defending player (only during combat).
                 let attacking = (*attacking && self.state.combat().is_some()).then(|| self.defending_player());
                 let card = self.db.token_id(def);
@@ -1476,6 +1478,7 @@ impl Game {
                         count: n,
                         tapped: *tapped,
                         attacking,
+                        pt,
                         created: Vec::new(),
                     }],
                     _ => Vec::new(),
@@ -1497,10 +1500,11 @@ impl Game {
             // of the original card).
             Verb::CreateTokenCopy { of, count, under } => {
                 let n = ev(self, count).int().max(0) as u32;
-                let card = ev(self, of)
-                    .objects()
-                    .first()
-                    .and_then(|&o| self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card)));
+                let source = ev(self, of).objects().first().copied();
+                let card = source
+                    .and_then(|o| self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card)));
+                // 707.2: a token's own power and toughness are copiable values.
+                let pt = source.and_then(|o| self.state.object(o)).and_then(|x| x.base_pt);
                 let e = match (card, player(self, under), n) {
                     (Some(card), Some(controller), 1..) => {
                         vec![Event::CreateTokens {
@@ -1509,6 +1513,7 @@ impl Game {
                             count: n,
                             tapped: false,
                             attacking: None,
+                            pt,
                             created: Vec::new(),
                         }]
                     }

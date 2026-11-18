@@ -1,0 +1,5 @@
+name: Thopter Assembly
+oracle_id: 007c110d-4364-41e5-a8bc-6ac05ecbbd00
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The triggered ability looks for any permanent you control with the creature type Thopter, not just the Thopter tokens previously created by a Thopter Assembly.

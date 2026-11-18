@@ -108,6 +108,9 @@ pub(crate) struct Object {
     pub transformed: bool,
     /// 701.27g: the timestamp it last transformed at (0: never).
     pub transformed_at: u64,
+    /// 111.3, 707.2: a token's power and toughness set by the effect that created it ("an X/X
+    /// token"): part of its copiable values, instead of its definition's.
+    pub base_pt: Option<(i32, i32)>,
     /// 303.4: the player this Aura is attached to ("Enchant player").
     pub attached_player: Option<PlayerId>,
 }
@@ -566,6 +569,7 @@ impl State {
             face_down: false,
             transformed: false,
             transformed_at: 0,
+            base_pt: None,
             attached_player: None,
             known_to,
         })?);
@@ -921,6 +925,7 @@ impl State {
                             face_down: false,
                             transformed: false,
                             transformed_at: 0,
+                            base_pt: None,
                             attached_player: None,
                             known_to: all,
                         })
@@ -961,6 +966,7 @@ impl State {
                             face_down: false,
                             transformed: false,
                             transformed_at: 0,
+                            base_pt: None,
                             attached_player: None,
                             ..o
                         })
@@ -1169,7 +1175,7 @@ impl State {
                 }
             }
             // 111.1: tokens enter the battlefield under that player's control.
-            Event::CreateTokens { card, controller, count, tapped, attacking, created } => {
+            Event::CreateTokens { card, controller, count, tapped, attacking, pt, created } => {
                 let attacking = *attacking;
                 for _ in 0..*count {
                     if self.core.objects.len() >= self.limits.max_objects {
@@ -1198,6 +1204,7 @@ impl State {
                                 face_down: false,
                                 transformed: false,
                                 transformed_at: 0,
+                                base_pt: *pt,
                                 attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
                             })
@@ -1239,6 +1246,7 @@ impl State {
                                 face_down: false,
                                 transformed: false,
                                 transformed_at: 0,
+                                base_pt: None,
                                 attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
                             })
@@ -1376,6 +1384,7 @@ impl State {
             face_down: false,
             transformed: false,
             transformed_at: 0,
+            base_pt: None,
             attached_player: None,
             known_to,
         };
@@ -1430,6 +1439,11 @@ impl State {
             if let Some(p) = o.attached_player {
                 s.u8(0x50);
                 p.canon(s);
+            }
+            if let Some((p, t)) = o.base_pt {
+                s.u8(0x58);
+                s.i64(i64::from(p));
+                s.i64(i64::from(t));
             }
             if o.transformed_at != 0 {
                 s.u8(0x54);

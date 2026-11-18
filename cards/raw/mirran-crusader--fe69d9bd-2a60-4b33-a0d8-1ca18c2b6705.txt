@@ -1,0 +1,9 @@
+name: Mirran Crusader
+oracle_id: fe69d9bd-2a60-4b33-a0d8-1ca18c2b6705
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Double strike, protection from black and from green
+keywords: Protection, Double strike

@@ -1,0 +1,6 @@
+name: Victory's Herald
+oracle_id: e410f80f-cf67-46ff-aeb3-da0204237d66
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Even though the triggered ability affects only attacking creatures, the bonuses will remain for the rest of the turn.
+- 2011-06-01 (wotc): Victory’s Herald also gains flying (which will likely be redundant) and lifelink if it’s still attacking when the ability resolves.

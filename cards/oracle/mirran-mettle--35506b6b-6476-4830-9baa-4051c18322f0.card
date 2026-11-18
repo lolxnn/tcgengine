@@ -1,0 +1,11 @@
+(card "Mirran Mettle"
+  (oracle-id "35506b6b-6476-4830-9baa-4051c18322f0")
+  (cost {G})
+  (types instant)
+  ; Target creature gets +2/+2 until end of turn.
+  ; Metalcraft — That creature gets +4/+4 until end of turn instead if you control three or more artifacts.
+  (spell
+    (target t creature-permanent)
+    (if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+      (effect :end-of-turn (affect t (modify-pt 4 4)))
+      :else (effect :end-of-turn (affect t (modify-pt 2 2))))))

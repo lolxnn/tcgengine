@@ -1,0 +1,7 @@
+name: Concussive Bolt
+oracle_id: e99958bf-458c-403b-aae2-91d60c055ee2
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the player is an illegal target when Concussive Bolt resolves, the spell won’t resolve. None of its effects will happen, even if you control three or more artifacts.
+- 2011-06-01 (wotc): If you controlled three or more artifacts as Concussive Bolt resolved, the targeted player won’t be able to block with any creatures this turn. That is, the set of affected creatures isn’t locked in as the spell resolves.
+- 2011-06-01 (wotc): The number of artifacts you control is checked only once: when Concussive Bolt resolves. If you don’t control three or more artifacts at that time, creatures will be able to block that turn, even if you gain control of more artifacts later in the turn.

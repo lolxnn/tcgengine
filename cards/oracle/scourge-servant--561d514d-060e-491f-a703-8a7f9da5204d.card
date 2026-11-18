@@ -1,0 +1,8 @@
+(card "Scourge Servant"
+  (oracle-id "561d514d-060e-491f-a703-8a7f9da5204d")
+  (cost {4}{B})
+  (types creature)
+  (subtypes phyrexian zombie)
+  (pt 3 3)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (keyword infect))

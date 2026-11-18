@@ -1,0 +1,9 @@
+(card "Gnathosaur"
+  (oracle-id "7f52993c-a20a-48fe-b463-2a33873b489a")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 4)
+  ; Sacrifice an artifact: This creature gains trample until end of turn.
+  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you)))))
+    (effect :end-of-turn (affect this (add-ability (keyword trample))))))

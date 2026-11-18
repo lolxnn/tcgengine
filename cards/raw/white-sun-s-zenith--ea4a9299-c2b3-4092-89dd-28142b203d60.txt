@@ -1,0 +1,7 @@
+name: White Sun's Zenith
+oracle_id: ea4a9299-c2b3-4092-89dd-28142b203d60
+layout: normal
+mana_cost: {X}{W}{W}{W}
+type_line: Instant
+oracle_text:
+  Create X 2/2 white Cat creature tokens. Shuffle White Sun's Zenith into its owner's library.

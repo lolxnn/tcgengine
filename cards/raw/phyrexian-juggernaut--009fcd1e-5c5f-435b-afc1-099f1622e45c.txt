@@ -1,0 +1,10 @@
+name: Phyrexian Juggernaut
+oracle_id: 009fcd1e-5c5f-435b-afc1-099f1622e45c
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Phyrexian Juggernaut
+power/toughness: 5/5
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  This creature attacks each combat if able.
+keywords: Infect

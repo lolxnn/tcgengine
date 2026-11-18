@@ -1,0 +1,13 @@
+(card "Treasure Mage"
+  (oracle-id "0848bb49-5758-41d6-a3e8-0c62e1768f52")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, you may search your library for an artifact card with mana value 6 or greater, reveal it, put it into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and artifact (mana-value >= 6)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

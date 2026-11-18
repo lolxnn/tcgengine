@@ -1,0 +1,9 @@
+name: Mirran Mettle
+oracle_id: 35506b6b-6476-4830-9baa-4051c18322f0
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 until end of turn.
+  Metalcraft — That creature gets +4/+4 until end of turn instead if you control three or more artifacts.
+keywords: Metalcraft

@@ -1,0 +1,6 @@
+name: Plaguemaw Beast
+oracle_id: 22252186-15d0-468f-8cab-c74db9b71439
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): You can activate the ability even if there are no players or permanents with counters on them.
+- 2011-06-01 (wotc): You can sacrifice Plaguemaw Beast to pay the cost of its own activated ability.

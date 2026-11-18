@@ -1,0 +1,7 @@
+name: Distant Memories
+oracle_id: 12c78cc4-7fbe-4639-bef7-bf959a0d6d68
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, exile it, then shuffle. Any opponent may have you put that card into your hand. If no player does, you draw three cards.

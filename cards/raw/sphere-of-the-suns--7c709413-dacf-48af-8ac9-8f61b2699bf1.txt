@@ -1,0 +1,8 @@
+name: Sphere of the Suns
+oracle_id: 7c709413-dacf-48af-8ac9-8f61b2699bf1
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped and with three charge counters on it.
+  {T}, Remove a charge counter from this artifact: Add one mana of any color.

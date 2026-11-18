@@ -1,0 +1,10 @@
+name: Glissa, the Traitor
+oracle_id: cafacba9-195c-44ea-ba80-3e489274759c
+layout: normal
+mana_cost: {B}{G}{G}
+type_line: Legendary Creature — Phyrexian Zombie Elf
+power/toughness: 3/3
+oracle_text:
+  First strike, deathtouch
+  Whenever a creature an opponent controls dies, you may return target artifact card from your graveyard to your hand.
+keywords: First strike, Deathtouch

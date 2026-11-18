@@ -1,0 +1,10 @@
+(card "Divine Offering"
+  (oracle-id "231f8edb-4ea1-44be-8794-b76a31462dfc")
+  (cost {1}{W})
+  (types instant)
+  ; Destroy target artifact. You gain life equal to its mana value.
+  (spell
+    (target t (permanents artifact))
+    (let v (mana-value t))
+    (destroy t)
+    (gain-life you v)))

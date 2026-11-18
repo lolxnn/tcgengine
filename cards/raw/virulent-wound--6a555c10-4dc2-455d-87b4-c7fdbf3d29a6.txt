@@ -1,0 +1,7 @@
+name: Virulent Wound
+oracle_id: 6a555c10-4dc2-455d-87b4-c7fdbf3d29a6
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Put a -1/-1 counter on target creature. When that creature dies this turn, its controller gets a poison counter.

@@ -252,9 +252,24 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             }
         });
         token_defs(&p.body, &mut tokens);
+        // 111.3: tokens whose power and toughness the creating effect gives (`:pt`).
+        let mut sized: Vec<CardDef> = Vec::new();
+        walk(&p.body, &mut |s| {
+            if let tcg_ir::Stmt::Verb(tcg_ir::Verb::CreateTokens { def, pt: Some(_), .. }) = s {
+                sized.push((**def).clone());
+            }
+        });
         rules_ok(&rules)?;
         for t in &tokens {
-            gate(t, keywords).map_err(|e| alloc::format!("token {}: {e}", t.name))?;
+            let checked = if sized.contains(t) {
+                let mut x = t.clone();
+                x.power = x.power.or(Some(0));
+                x.toughness = x.toughness.or(Some(0));
+                x
+            } else {
+                t.clone()
+            };
+            gate(&checked, keywords).map_err(|e| alloc::format!("token {}: {e}", t.name))?;
         }
     }
     for a in &c.abilities {

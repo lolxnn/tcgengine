@@ -1,0 +1,8 @@
+name: Melira's Keepers
+oracle_id: 6f2f4c31-74dc-4a52-96ad-94c3d51398d1
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  This creature can't have counters put on it.

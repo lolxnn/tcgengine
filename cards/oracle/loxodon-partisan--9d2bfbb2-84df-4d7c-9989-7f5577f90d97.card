@@ -1,0 +1,8 @@
+(card "Loxodon Partisan"
+  (oracle-id "9d2bfbb2-84df-4d7c-9989-7f5577f90d97")
+  (cost {4}{W})
+  (types creature)
+  (subtypes elephant soldier)
+  (pt 3 4)
+  ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  (keyword battle-cry))

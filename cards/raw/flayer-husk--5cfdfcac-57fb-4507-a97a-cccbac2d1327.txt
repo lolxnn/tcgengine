@@ -1,0 +1,10 @@
+name: Flayer Husk
+oracle_id: 5cfdfcac-57fb-4507-a97a-cccbac2d1327
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +1/+1.
+  Equip {2}
+keywords: Equip, Living weapon

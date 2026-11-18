@@ -1,0 +1,5 @@
+name: Corrupted Conscience
+oracle_id: c645fab4-51ac-440c-b112-57777c8f4676
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Multiple instances of infect on the same creature are redundant.

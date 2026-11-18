@@ -1,0 +1,7 @@
+name: Ogre Resister
+oracle_id: d626bd7f-c993-49ff-b05b-262330d8540c
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Ogre
+power/toughness: 4/3
+oracle_text: (none)

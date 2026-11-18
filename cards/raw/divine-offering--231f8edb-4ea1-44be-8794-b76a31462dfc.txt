@@ -1,0 +1,7 @@
+name: Divine Offering
+oracle_id: 231f8edb-4ea1-44be-8794-b76a31462dfc
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Destroy target artifact. You gain life equal to its mana value.

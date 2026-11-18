@@ -1,0 +1,8 @@
+name: Cryptoplasm
+oracle_id: e7bef318-2720-45bc-b663-aafd724bc511
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your upkeep, you may have this creature become a copy of another target creature, except it has this ability.

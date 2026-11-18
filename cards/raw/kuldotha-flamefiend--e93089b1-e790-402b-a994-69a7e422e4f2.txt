@@ -1,0 +1,8 @@
+name: Kuldotha Flamefiend
+oracle_id: e93089b1-e790-402b-a994-69a7e422e4f2
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, you may sacrifice an artifact. If you do, this creature deals 4 damage divided as you choose among any number of targets.

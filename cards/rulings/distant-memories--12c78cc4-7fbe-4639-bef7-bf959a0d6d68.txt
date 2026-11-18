@@ -1,0 +1,7 @@
+name: Distant Memories
+oracle_id: 12c78cc4-7fbe-4639-bef7-bf959a0d6d68
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If no opponent has you put the card into your hand, the card remains exiled.
+- 2011-06-01 (wotc): In multiplayer formats, your opponents each make the decision in turn order.
+- 2011-06-01 (wotc): The card is exiled face up. Each opponent will know what the card is when deciding whether to have you put it in your hand.

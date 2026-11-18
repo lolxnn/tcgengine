@@ -1,0 +1,7 @@
+name: Metallic Mastery
+oracle_id: 7de034a4-a42a-4e60-9ec9-5e9bb9987cfa
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Gain control of target artifact until end of turn. Untap that artifact. It gains haste until end of turn.

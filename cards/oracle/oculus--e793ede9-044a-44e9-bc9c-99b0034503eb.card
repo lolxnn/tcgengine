@@ -1,0 +1,8 @@
+(card "Oculus"
+  (oracle-id "e793ede9-044a-44e9-bc9c-99b0034503eb")
+  (cost {1}{U})
+  (types creature)
+  (subtypes phyrexian homunculus)
+  (pt 1 1)
+  ; When this creature dies, you may draw a card.
+  (triggered (dies x (is this)) (may :by you (draw you 1))))

@@ -1,0 +1,6 @@
+name: Viridian Corrupter
+oracle_id: 8ba5e97b-3eac-4291-8674-4b402a5554bc
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If there are no artifacts on the battlefield when Viridian Corrupter enters the battlefield, its enters-the-battlefield does nothing. Viridian Corrupter will simply enter the battlefield.
+- 2011-06-01 (wotc): The enters-the-battlefield ability is not optional. You must target an artifact you control if there are no other artifacts on the battlefield.

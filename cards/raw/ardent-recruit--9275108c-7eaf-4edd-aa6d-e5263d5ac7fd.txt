@@ -1,0 +1,9 @@
+name: Ardent Recruit
+oracle_id: 9275108c-7eaf-4edd-aa6d-e5263d5ac7fd
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+keywords: Metalcraft

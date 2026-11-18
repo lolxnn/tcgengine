@@ -1,0 +1,7 @@
+name: Mitotic Manipulation
+oracle_id: 69cc006d-172f-4e4c-bb75-10d772b061b1
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): No matter how many of the seven cards have the same name as a permanent, you can put only one of them onto the battlefield.
+- 2011-06-01 (wotc): You don’t reveal any of the other cards or the order in which they go to the bottom of your library.
+- 2011-06-01 (wotc): “The same name as a permanent” means the same name as a permanent currently on the battlefield as Mitotic Manipulation resolves.

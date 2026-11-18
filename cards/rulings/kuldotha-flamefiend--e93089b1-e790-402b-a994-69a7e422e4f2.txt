@@ -1,0 +1,8 @@
+name: Kuldotha Flamefiend
+oracle_id: e93089b1-e790-402b-a994-69a7e422e4f2
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If some of the targets become illegal for Kuldotha Flamefiend's ability, the original division of damage still applies, but the damage that would have been dealt to illegal targets isn't dealt at all. If all of the targets become illegal, you can't sacrifice an artifact.
+- 2020-08-07 (wotc): You divide the damage as Kuldotha Flamefiend's triggered ability is put onto the stack, not as it resolves. Each target must be assigned at least 1 damage. You can't choose more than 4 targets and assign 0 damage to a target.
+- 2020-08-07 (wotc): You don't choose whether to sacrifice an artifact or which artifact you're sacrificing until the ability resolves. Once you decide to sacrifice an artifact (or not), it's too late for players to respond.
+- 2020-08-07 (wotc): You may choose zero targets. If you do, Kuldotha Flamefiend deals no damage, but you may sacrifice an artifact.

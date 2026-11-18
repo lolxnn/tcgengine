@@ -1,0 +1,5 @@
+name: Treasure Mage
+oracle_id: 0848bb49-5758-41d6-a3e8-0c62e1768f52
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If a card in a player's library has {X} in its mana cost, X is considered to be 0.

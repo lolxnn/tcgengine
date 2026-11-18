@@ -1,0 +1,5 @@
+name: Rot Wolf
+oracle_id: 7409906d-7111-48fa-bfea-8b95e0fdb7dc
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Rot Wolf and a creature dealt damage by Rot Wolf go to the graveyard at the same time, Rot Wolf’s ability will trigger.

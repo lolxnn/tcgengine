@@ -1,0 +1,10 @@
+name: Corrupted Conscience
+oracle_id: c645fab4-51ac-440c-b112-57777c8f4676
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  You control enchanted creature.
+  Enchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Enchant

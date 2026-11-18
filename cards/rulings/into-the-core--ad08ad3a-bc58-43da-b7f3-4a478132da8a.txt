@@ -1,0 +1,5 @@
+name: Into the Core
+oracle_id: ad08ad3a-bc58-43da-b7f3-4a478132da8a
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): You must be able to target two different artifacts in order to cast Into the Core.

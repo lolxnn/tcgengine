@@ -1,0 +1,6 @@
+name: Brass Squire
+oracle_id: 5a10c3a5-6724-4e5a-ae4f-b27dde12735a
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If one of the targets is illegal when the activated ability resolves, nothing will happen and the Equipment won't move. Notably, if an opponent gains control of either target in response, the Equipment won't move.
+- 2011-06-01 (wotc): Unlike the equip ability, Brass Squire's ability can be activated whenever you could cast an instant.

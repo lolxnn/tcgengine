@@ -1,0 +1,10 @@
+name: Phyrexian Vatmother
+oracle_id: e9162478-0b10-422a-a11c-7b39b00f026e
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 4/5
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  At the beginning of your upkeep, you get a poison counter.
+keywords: Infect

@@ -1,0 +1,5 @@
+name: Leonin Relic-Warder
+oracle_id: 8e720216-a980-4a34-8aef-62ac3ef15a6e
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Leonin Relic-Warder leaves the battlefield before its first ability has resolved, its second ability will trigger and when it resolves, do nothing. Then its first ability will resolve and exile the targeted artifact or enchantment with no way to return it to the battlefield.

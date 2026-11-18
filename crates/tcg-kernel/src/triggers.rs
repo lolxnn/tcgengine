@@ -38,6 +38,10 @@ pub(crate) struct Listener {
     controller: PlayerId,
     /// The instance's arguments: its program's first bindings.
     args: Vec<Value>,
+    /// A keyword's triggered ability (702.91a battle cry, …): the keyword and the ability's index
+    /// in its definition. It triggers like a delayed trigger, carrying its program (`ability`
+    /// is then `u16::MAX`).
+    keyword: Option<(alloc::string::String, usize)>,
 }
 
 /// What the trigger matching of one batch needs from before it was applied.
@@ -92,23 +96,42 @@ impl Game {
             }
             for (id, zone) in objects {
                 let Some(c) = p.chars.get(&id) else { continue };
+                let controller =
+                    if zone.is_some() { self.state.object(id).map_or(c.controller, |o| o.owner) } else { c.controller };
+                let here = |opts: &TriggerOpts| opts.zone.filter(|z| *z != tcg_ir::ZoneName::Battlefield) == zone;
                 for a in &c.abilities {
-                    if let crate::chars::AbilityRef::Card { card, index } = &a.def
-                        && let Ability::Triggered { opts, .. } = db.def(*card).abilities[*index as usize].unhidden()
-                        && opts.zone.filter(|z| *z != tcg_ir::ZoneName::Battlefield) == zone
-                    {
-                        let controller = if zone.is_some() {
-                            self.state.object(id).map_or(c.controller, |o| o.owner)
-                        } else {
-                            c.controller
-                        };
-                        out.push(Listener {
-                            source: id,
-                            card: *card,
-                            ability: *index,
-                            controller,
-                            args: a.args.clone(),
-                        });
+                    match &a.def {
+                        crate::chars::AbilityRef::Card { card, index } => {
+                            if let Ability::Triggered { opts, .. } = db.def(*card).abilities[*index as usize].unhidden()
+                                && here(opts)
+                            {
+                                out.push(Listener {
+                                    source: id,
+                                    card: *card,
+                                    ability: *index,
+                                    controller,
+                                    args: a.args.clone(),
+                                    keyword: None,
+                                });
+                            }
+                        }
+                        // A keyword defined as a triggered ability (702.91a battle cry, …).
+                        crate::chars::AbilityRef::Keyword(k) => {
+                            for (i, ab) in db.keyword(k).iter().enumerate() {
+                                if let Ability::Triggered { opts, .. } = ab.unhidden()
+                                    && here(opts)
+                                {
+                                    out.push(Listener {
+                                        source: id,
+                                        card: c.card,
+                                        ability: u16::MAX,
+                                        controller,
+                                        args: a.args.clone(),
+                                        keyword: Some((k.clone(), i)),
+                                    });
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -197,9 +220,11 @@ impl Game {
             let look_back = matches!(e, Event::Move { from: Zone::Battlefield, .. });
             let listeners = if look_back { &before.listeners } else { &after };
             for l in listeners {
-                let Ability::Triggered { pattern, opts, program } =
-                    db.def(l.card).abilities[l.ability as usize].unhidden()
-                else {
+                let ability = match &l.keyword {
+                    Some((k, i)) => &db.keyword(k)[*i],
+                    None => &db.def(l.card).abilities[l.ability as usize],
+                };
+                let Ability::Triggered { pattern, opts, program } = ability.unhidden() else {
                     continue;
                 };
                 if opts.per_batch && batch_done.contains(l) {
@@ -244,7 +269,9 @@ impl Game {
                     batch_done.push(l.clone());
                 }
                 // 605.1b, 605.4a: a triggered mana ability resolves immediately, without the stack.
-                if matches!(pattern.kind, EventKind::Tap | EventKind::AddMana) && crate::cast::is_mana_ability(program)
+                if l.keyword.is_none()
+                    && matches!(pattern.kind, EventKind::Tap | EventKind::AddMana)
+                    && crate::cast::is_mana_ability(program)
                 {
                     for _ in 0..times {
                         let mut pf = crate::interp::ProgFrame::new(
@@ -268,7 +295,8 @@ impl Game {
                         ability: l.ability,
                         controller: l.controller,
                         env: env.clone(),
-                        program: None,
+                        // A keyword's trigger carries its program, like a delayed trigger's.
+                        program: l.keyword.as_ref().map(|_| alloc::sync::Arc::new(program.clone())),
                     });
                 }
             }

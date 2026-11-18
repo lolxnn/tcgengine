@@ -1,0 +1,10 @@
+name: Tine Shrike
+oracle_id: e20ad2f7-cb41-4e6e-8f3b-bd260f4a2ecf
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Phyrexian Bird
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Flying, Infect

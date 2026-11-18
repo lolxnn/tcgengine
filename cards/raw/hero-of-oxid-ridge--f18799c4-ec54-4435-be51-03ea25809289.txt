@@ -1,0 +1,11 @@
+name: Hero of Oxid Ridge
+oracle_id: f18799c4-ec54-4435-be51-03ea25809289
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Human Knight
+power/toughness: 4/2
+oracle_text:
+  Haste
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  Whenever this creature attacks, creatures with power 1 or less can't block this turn.
+keywords: Battle Cry, Haste

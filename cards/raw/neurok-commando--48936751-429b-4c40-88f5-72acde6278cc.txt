@@ -1,0 +1,10 @@
+name: Neurok Commando
+oracle_id: 48936751-429b-4c40-88f5-72acde6278cc
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Human Rogue
+power/toughness: 2/1
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+  Whenever this creature deals combat damage to a player, you may draw a card.
+keywords: Shroud

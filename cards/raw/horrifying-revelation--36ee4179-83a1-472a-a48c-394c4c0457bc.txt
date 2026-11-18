@@ -1,0 +1,8 @@
+name: Horrifying Revelation
+oracle_id: 36ee4179-83a1-472a-a48c-394c4c0457bc
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target player discards a card, then mills a card.
+keywords: Mill
