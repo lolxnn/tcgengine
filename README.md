@@ -11,8 +11,11 @@ which makes games replayable, rewindable and testable bit for bit.
 
 ## Status and scope
 
-- **Branch `rewrite`**: a from-scratch rewrite following the
-  [v0.5 architecture](docs/architectures/v0.5.md); `master` holds the previous release (0.0.1).
+- **Version 0.1.0** ([release](https://github.com/lolxnn/tcgengine/releases/tag/v0.1.0)): the
+  from-scratch rewrite following the [v0.5 architecture](docs/architectures/v0.5.md). It was
+  developed on the `rewrite` branch and merged into `master` for this release; `master` is where
+  work continues. `v0.0.1` was the rewrite's first release (Magic 2012 complete); the code from
+  before the rewrite is tagged `v0.3-final`.
 - **Cards**: three complete sets, every card playable:
   [Magic 2012](cards/sets/m12.md) (234), [Scars of Mirrodin](cards/sets/som.md) (234),
   [Innistrad](cards/sets/isd.md) (254), plus a small stress set. Each set's page is generated
