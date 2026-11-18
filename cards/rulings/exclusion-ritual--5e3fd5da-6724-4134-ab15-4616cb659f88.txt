@@ -1,0 +1,6 @@
+name: Exclusion Ritual
+oracle_id: 5e3fd5da-6724-4134-ab15-4616cb659f88
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the exiled card somehow leaves exile, the last ability will no longer have any effect.
+- 2011-06-01 (wotc): In a Commander game, a player may put their commander in the command zone once exclusion ritual's triggered ability has finished resolving. If this happens, Exclusion Ritual's last ability will have no effect.

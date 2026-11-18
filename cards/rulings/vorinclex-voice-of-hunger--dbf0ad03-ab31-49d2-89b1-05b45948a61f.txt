@@ -1,0 +1,7 @@
+name: Vorinclex, Voice of Hunger
+oracle_id: dbf0ad03-ab31-49d2-89b1-05b45948a61f
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If Vorinclex leaves the battlefield after its second ability has triggered, that ability still resolves and the affected land won't untap during its controller's next untap step.
+- 2017-11-17 (wotc): If a land you control produces multiple mana of more than one type, Vorinclex's first triggered ability adds one mana of only one of those types. You choose which of those types it adds.
+- 2017-11-17 (wotc): The types of mana are white, blue, black, red, green, and colorless.

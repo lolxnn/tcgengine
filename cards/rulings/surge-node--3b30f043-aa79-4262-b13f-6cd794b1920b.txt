@@ -1,0 +1,6 @@
+name: Surge Node
+oracle_id: 3b30f043-aa79-4262-b13f-6cd794b1920b
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Once Surge Node has run out of charge counters, it remains on the battlefield.
+- 2020-08-07 (wotc): Surge Node can be the target of its own activated ability. Because it doesn't “move” a counter, the ability will remove a counter from Surge Node and then put one onto it.

@@ -1,0 +1,6 @@
+name: Hex Parasite
+oracle_id: c180f21b-f553-4839-80c7-a3ce2fae9b5a
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the permanent has multiple kinds of counters, you choose how many of each to remove when the ability resolves.
+- 2011-06-01 (wotc): You may choose a value for X that’s greater than the number of counters on the targeted permanent. However, Hex Parasite only gets the bonus for counters actually removed.

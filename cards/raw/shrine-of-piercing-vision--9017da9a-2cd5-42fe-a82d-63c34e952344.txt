@@ -1,0 +1,8 @@
+name: Shrine of Piercing Vision
+oracle_id: 9017da9a-2cd5-42fe-a82d-63c34e952344
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep and whenever you cast a blue spell, put a charge counter on this artifact.
+  {T}, Sacrifice this artifact: Look at the top X cards of your library, where X is the number of charge counters on this artifact. Put one of those cards into your hand and the rest on the bottom of your library in any order.

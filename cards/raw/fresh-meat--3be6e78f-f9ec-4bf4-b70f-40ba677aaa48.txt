@@ -1,0 +1,7 @@
+name: Fresh Meat
+oracle_id: 3be6e78f-f9ec-4bf4-b70f-40ba677aaa48
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Create a 3/3 green Beast creature token for each creature put into your graveyard from the battlefield this turn.

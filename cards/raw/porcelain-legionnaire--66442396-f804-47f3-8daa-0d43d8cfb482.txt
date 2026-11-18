@@ -1,0 +1,10 @@
+name: Porcelain Legionnaire
+oracle_id: 66442396-f804-47f3-8daa-0d43d8cfb482
+layout: normal
+mana_cost: {2}{W/P}
+type_line: Artifact Creature — Phyrexian Soldier
+power/toughness: 3/1
+oracle_text:
+  ({W/P} can be paid with either {W} or 2 life.)
+  First strike
+keywords: First strike

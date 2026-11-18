@@ -1,0 +1,7 @@
+name: Psychic Surgery
+oracle_id: e5128230-3535-4f77-8b97-20d0791e7b1d
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If your opponent’s library has one card in it and they are instructed to shuffle that library, Psychic Surgery will trigger. You may’ exile the one card in that library.
+- 2011-06-01 (wotc): In most cases, Green Sun’s Zenith instructs you to shuffle your library twice. Although shuffling that library only once is an acceptable shortcut, Psychic Surgery’s ability will still trigger twice.
+- 2011-06-01 (wotc): You look at the top two cards of that library as the triggered ability resolves. That happens after your opponent is done shuffling.

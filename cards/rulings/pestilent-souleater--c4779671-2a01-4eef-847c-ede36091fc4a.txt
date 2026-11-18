@@ -1,0 +1,5 @@
+name: Pestilent Souleater
+oracle_id: c4779671-2a01-4eef-847c-ede36091fc4a
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Multiple instances of infect are redundant.

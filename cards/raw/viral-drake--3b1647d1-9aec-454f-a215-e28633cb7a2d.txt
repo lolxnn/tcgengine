@@ -1,0 +1,11 @@
+name: Viral Drake
+oracle_id: 3b1647d1-9aec-454f-a215-e28633cb7a2d
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Phyrexian Drake
+power/toughness: 1/4
+oracle_text:
+  Flying
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  {3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Flying, Proliferate, Infect

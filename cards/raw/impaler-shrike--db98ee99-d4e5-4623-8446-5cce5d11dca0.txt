@@ -1,0 +1,10 @@
+name: Impaler Shrike
+oracle_id: db98ee99-d4e5-4623-8446-5cce5d11dca0
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Phyrexian Bird
+power/toughness: 3/1
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, draw three cards.
+keywords: Flying

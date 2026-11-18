@@ -1,0 +1,7 @@
+name: Enslave
+oracle_id: 879ba7c4-4557-4166-adb0-b52454816e5a
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): A token's owner is the player who created it.
+- 2021-03-19 (wotc): Gaining control of a permanent doesn't cause you to gain control of any Auras or Equipment attached to it. They'll remain attached, but their abilities that refer to "you" still refer to its controller rather than you. The controller of such an Equipment can activate its equip ability to move it back to one of their creatures during their main phase.
+- 2021-03-19 (wotc): The owner of a card is the player who started the game with that card in their deck. If the card didn't start the game in a deck, its owner is the player who brought the card into the game, via Living Wish or a similar effect.

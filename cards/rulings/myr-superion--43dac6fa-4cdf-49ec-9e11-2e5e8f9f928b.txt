@@ -1,0 +1,6 @@
+name: Myr Superion
+oracle_id: 43dac6fa-4cdf-49ec-9e11-2e5e8f9f928b
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Mana produced by abilities of creature cards not on the battlefield, such as Chancellor of the Tangle or Elvish Spirit Guide, can’t be used to cast Myr Superion.
+- 2011-06-01 (wotc): Myr Superion can be cast only with mana produced by the abilities of one or more creatures on the battlefield (such as Alloy Myr or Priest of Urabrask in this set).

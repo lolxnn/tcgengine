@@ -1,0 +1,17 @@
+name: Karn Liberated
+oracle_id: 0ca233f4-1b7f-4807-ab6e-2b1f5439b3db
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A game that restarts immediately ends the preceding game. The players in that game then immediately begin a new game. No player wins, loses, or draws the original game as a result of Karn's ability.
+- 2020-08-07 (wotc): After the pregame procedure is complete but before the new game's first turn, Karn's ability finishes resolving and the cards left in exile are put onto the battlefield. If this causes any triggered abilities to trigger, those abilities are put onto the stack at the beginning of the first upkeep step.
+- 2020-08-07 (wotc): Any permanents put onto the battlefield with Karn's ability that entered the battlefield tapped will untap during their controller's first untap step.
+- 2020-08-07 (wotc): If a player leaves the game, all cards that player owns leave as well. If you leave the game, the permanents you control from Karn's ability are exiled.
+- 2020-08-07 (wotc): In a Commander game, each player puts their commander into the command zone before shuffling their deck, unless it was exiled with Karn. In that case, the commander remains in exile and will be put onto the battlefield when Karn's ability finishes resolving.
+- 2020-08-07 (wotc): In a multiplayer game, any player who left the game before it was restarted with Karn's ability won't be involved in the new game.
+- 2020-08-07 (wotc): Karn's first and third abilities are linked. Similarly, Karn's second and third abilities are linked. Only non-Aura permanent cards exiled by either of Karn's first two abilities will remain in exile when the game restarts.
+- 2020-08-07 (wotc): No actions taken in the game that was restarted apply to the new game. For example, if you were dealt damage by Stigma Lasher in the original game, the effect that states you can't gain life doesn't carry over to the new game.
+- 2020-08-07 (wotc): Permanents put onto the battlefield due to Karn's ability will have been under the starting controller's control continuously since the beginning of that player's first turn. Creatures among them can attack and their activated abilities with {T} in the cost can be activated.
+- 2020-08-07 (wotc): Players can't move cards between their deck and sideboard before the new game.
+- 2020-08-07 (wotc): Players won't have any counters or emblems they had in the original game.
+- 2020-08-07 (wotc): The number of times a player has cast their commander from the command zone resets to zero. The amount of combat damage dealt to players by each commander is reset to 0.
+- 2020-08-07 (wotc): The player who controlled the ability that restarted the game is the starting player in the new game. The new game starts like a game normally does: Each player shuffles their deck (except the cards left in exile by Karn's ability). Each player's life total becomes 20 (or the starting life total for whatever format you're playing). Players draw a hand of seven cards. Players may take mulligans. Players may take actions based on cards in their opening hands, such as those of Leylines.

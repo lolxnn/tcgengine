@@ -1,0 +1,10 @@
+name: Razor Swine
+oracle_id: 4d5649a1-5716-4560-a956-84300bf6a2f4
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Phyrexian Boar
+power/toughness: 2/1
+oracle_text:
+  First strike
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: First strike, Infect

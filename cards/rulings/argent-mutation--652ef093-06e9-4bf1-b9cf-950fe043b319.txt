@@ -1,0 +1,6 @@
+name: Argent Mutation
+oracle_id: 652ef093-06e9-4bf1-b9cf-950fe043b319
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the permanent is an illegal target when Argent Mutation tries to resolve, it won’t resolve and none of its effects will happen. You won’t draw a card.
+- 2011-06-01 (wotc): You can target an artifact with Argent Mutation. When it resolves, you’ll simply draw a card.

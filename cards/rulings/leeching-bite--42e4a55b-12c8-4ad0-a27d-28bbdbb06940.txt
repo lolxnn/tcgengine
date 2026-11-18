@@ -1,0 +1,6 @@
+name: Leeching Bite
+oracle_id: 42e4a55b-12c8-4ad0-a27d-28bbdbb06940
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If only one of the targeted creatures is still a legal target when Leeching Bite tries to resolve, that creature will still be affected, but the illegal target won’t be.
+- 2011-06-01 (wotc): You need to be able to choose two different target creatures in order to cast Leeching Bite.

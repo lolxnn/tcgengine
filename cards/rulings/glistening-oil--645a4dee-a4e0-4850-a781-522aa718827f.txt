@@ -1,0 +1,7 @@
+name: Glistening Oil
+oracle_id: 645a4dee-a4e0-4850-a781-522aa718827f
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Multiple instances of infect are redundant.
+- 2011-06-01 (wotc): The last ability will trigger no matter how Glistening Oil is put into the graveyard from the battlefield, not just when the enchanted creature is put into the graveyard.
+- 2011-06-01 (wotc): You choose a target creature for Glistening Oil as you cast it, just as you would with any Aura. If that creature is an illegal target when Glistening Oil tries to resolve, Glistening Oil won't resolve and will be put into its owner's graveyard. It won't enter and its last ability won't trigger.

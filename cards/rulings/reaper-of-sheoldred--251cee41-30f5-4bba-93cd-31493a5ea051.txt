@@ -1,0 +1,5 @@
+name: Reaper of Sheoldred
+oracle_id: 251cee41-30f5-4bba-93cd-31493a5ea051
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The source’s controller will get one poison counter for each time that source deals damage to Reaper of Sheoldred, not one poison counter for each 1 damage dealt.

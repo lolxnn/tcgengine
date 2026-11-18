@@ -1,0 +1,5 @@
+name: Mortis Dogs
+oracle_id: a89994d0-2110-4ca0-abfc-5dd232981acf
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The loss of life is equal to Mortis Dogs’s power as it last existed on the battlefield.

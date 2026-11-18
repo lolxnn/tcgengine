@@ -1,0 +1,9 @@
+name: Hovermyr
+oracle_id: b58722c5-84f2-43c2-be7e-3577c2f2a60a
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Myr
+power/toughness: 1/2
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

@@ -1,0 +1,11 @@
+(card "Gitaxian Probe"
+  (oracle-id "1d67f5ff-1fce-45e5-b6a1-416c569351e2")
+  (cost {U/P})
+  (types sorcery)
+  ; ({U/P} can be paid with either {U} or 2 life.)
+  ; Look at target player's hand.
+  ; Draw a card.
+  (spell
+    (target p (players))
+    (look-at you (cards-in p hand))
+    (draw you 1)))

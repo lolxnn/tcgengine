@@ -1,0 +1,13 @@
+(card "Elesh Norn, Grand Cenobite"
+  (oracle-id "958d71ff-c9f7-46f0-96ca-79e7f4d65a16")
+  (cost {5}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 4 7)
+  ; Vigilance
+  ; Other creatures you control get +2/+2.
+  ; Creatures your opponents control get -2/-2.
+  (keyword vigilance)
+  (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 2 2)))
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -2 -2))))

@@ -1,0 +1,10 @@
+name: Toxic Nim
+oracle_id: afc2a3a7-eb69-4fcb-b3a3-444dccb735d7
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Phyrexian Zombie
+power/toughness: 4/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  {B}: Regenerate this creature.
+keywords: Regenerate, Infect

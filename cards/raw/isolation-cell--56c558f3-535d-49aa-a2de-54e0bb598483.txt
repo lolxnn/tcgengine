@@ -1,0 +1,7 @@
+name: Isolation Cell
+oracle_id: 56c558f3-535d-49aa-a2de-54e0bb598483
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Whenever an opponent casts a creature spell, that player loses 2 life unless they pay {2}.

@@ -1,0 +1,9 @@
+(card "Defensive Stance"
+  (oracle-id "19959b6d-eb8f-4273-94c8-65210e1998ab")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature gets -1/+1.
+  (enchant creature)
+  (static (affect (enchanted) (modify-pt -1 1))))

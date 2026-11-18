@@ -1,0 +1,8 @@
+name: Phyrexia's Core
+oracle_id: b6cc062c-eb39-46ee-bd6d-17f1db0ac50d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice an artifact: You gain 1 life.

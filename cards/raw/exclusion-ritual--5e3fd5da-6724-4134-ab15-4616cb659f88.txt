@@ -1,0 +1,9 @@
+name: Exclusion Ritual
+oracle_id: 5e3fd5da-6724-4134-ab15-4616cb659f88
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Imprint — When this enchantment enters, exile target nonland permanent.
+  Players can't cast spells with the same name as the exiled card.
+keywords: Imprint

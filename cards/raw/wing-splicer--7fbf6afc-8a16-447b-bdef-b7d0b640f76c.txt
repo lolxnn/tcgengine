@@ -1,0 +1,9 @@
+name: Wing Splicer
+oracle_id: 7fbf6afc-8a16-447b-bdef-b7d0b640f76c
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Phyrexian Human Artificer
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+  Golem creatures you control have flying.

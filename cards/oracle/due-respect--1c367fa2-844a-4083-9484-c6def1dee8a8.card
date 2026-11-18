@@ -1,0 +1,9 @@
+(card "Due Respect"
+  (oracle-id "1c367fa2-844a-4083-9484-c6def1dee8a8")
+  (cost {1}{W})
+  (types instant)
+  ; Permanents enter tapped this turn.
+  ; Draw a card.
+  (spell
+    (effect :end-of-turn (replace (enters h any) (modify tapped)))
+    (draw you 1)))

@@ -1,0 +1,8 @@
+name: Volt Charge
+oracle_id: c57907d1-c5a1-45c7-80a8-38fedf86dd19
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Volt Charge deals 3 damage to any target. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

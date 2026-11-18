@@ -1,0 +1,8 @@
+name: Argent Mutation
+oracle_id: 652ef093-06e9-4bf1-b9cf-950fe043b319
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Target permanent becomes an artifact in addition to its other types until end of turn.
+  Draw a card.

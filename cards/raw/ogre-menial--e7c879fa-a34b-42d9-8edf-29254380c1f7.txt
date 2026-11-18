@@ -1,0 +1,10 @@
+name: Ogre Menial
+oracle_id: e7c879fa-a34b-42d9-8edf-29254380c1f7
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Phyrexian Ogre
+power/toughness: 0/4
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Infect

@@ -1,0 +1,10 @@
+name: Puresteel Paladin
+oracle_id: 74a62c7b-4753-4af2-b7a1-9a4ae8988801
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Whenever an Equipment you control enters, you may draw a card.
+  Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.
+keywords: Metalcraft

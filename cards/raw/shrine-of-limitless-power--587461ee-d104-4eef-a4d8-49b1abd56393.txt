@@ -1,0 +1,8 @@
+name: Shrine of Limitless Power
+oracle_id: 587461ee-d104-4eef-a4d8-49b1abd56393
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep and whenever you cast a black spell, put a charge counter on this artifact.
+  {4}, {T}, Sacrifice this artifact: Target player discards a card for each charge counter on this artifact.

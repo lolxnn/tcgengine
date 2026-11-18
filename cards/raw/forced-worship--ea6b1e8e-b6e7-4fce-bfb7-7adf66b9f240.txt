@@ -1,0 +1,10 @@
+name: Forced Worship
+oracle_id: ea6b1e8e-b6e7-4fce-bfb7-7adf66b9f240
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't attack.
+  {2}{W}: Return this Aura to its owner's hand.
+keywords: Enchant

@@ -1,0 +1,9 @@
+name: Caged Sun
+oracle_id: 09b895ff-e729-48d1-bfc1-ea5fd7adda6a
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a color.
+  Creatures you control of the chosen color get +1/+1.
+  Whenever a land's ability causes you to add one or more mana of the chosen color, add an additional one mana of that color.

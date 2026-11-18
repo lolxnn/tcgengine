@@ -1,0 +1,12 @@
+name: Deceiver Exarch
+oracle_id: 3c939ea6-68b7-4965-b1d3-af1d3dc79778
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Phyrexian Cleric
+power/toughness: 1/4
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  When this creature enters, choose one —
+  • Untap target permanent you control.
+  • Tap target permanent an opponent controls.
+keywords: Flash

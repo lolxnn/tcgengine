@@ -1,0 +1,8 @@
+name: Omen Machine
+oracle_id: dbf05c40-7274-4aaa-94d7-1f28cbe15e09
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  Players can't draw cards.
+  At the beginning of each player's draw step, that player exiles the top card of their library. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.

@@ -1,0 +1,6 @@
+name: Remember the Fallen
+oracle_id: 7ed3918d-509a-4fe6-a32d-5899df8f9046
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If you choose both modes, and only one of the targeted cards is still a legal target when Remember the Fallen tries to resolve, only that card is returned to your hand.
+- 2011-06-01 (wotc): You choose which mode you're using — or whether to use both modes — as you're casting the spell. Once this choice is made, it can't be changed later while the spell is on the stack.

@@ -1,0 +1,8 @@
+name: Mutagenic Growth
+oracle_id: c17b9e5b-58b6-4ccf-8283-945ba77429e7
+layout: normal
+mana_cost: {G/P}
+type_line: Instant
+oracle_text:
+  ({G/P} can be paid with either {G} or 2 life.)
+  Target creature gets +2/+2 until end of turn.

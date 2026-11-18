@@ -1,0 +1,10 @@
+name: Slash Panther
+oracle_id: 76558381-c4ae-4bc3-8c7b-fa0b717f0282
+layout: normal
+mana_cost: {4}{R/P}
+type_line: Artifact Creature — Phyrexian Cat
+power/toughness: 4/2
+oracle_text:
+  ({R/P} can be paid with either {R} or 2 life.)
+  Haste
+keywords: Haste

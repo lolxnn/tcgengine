@@ -1,0 +1,8 @@
+(card "Lost Leonin"
+  (oracle-id "c21b5c5b-9191-4748-b111-a51631e0bc5a")
+  (cost {1}{W})
+  (types creature)
+  (subtypes phyrexian cat soldier)
+  (pt 2 1)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (keyword infect))

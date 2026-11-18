@@ -1,0 +1,10 @@
+name: Rage Extractor
+oracle_id: e45f0a12-e1ca-432f-a208-9359dd18513d
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): A card with Phyrexian mana symbols in its mana cost is each color that appears in that mana cost, regardless of how that cost may have been paid.
+- 2011-06-01 (wotc): As you cast a spell or activate an activated ability with one or more Phyrexian mana symbols in its cost, you choose how to pay for each Phyrexian mana symbol at the same time you would choose modes or choose a value for X.
+- 2011-06-01 (wotc): If you're at 1 life or less, you can't pay 2 life.
+- 2011-06-01 (wotc): Phyrexian mana is not a new color. Players can't produce Phyrexian mana.
+- 2011-06-01 (wotc): Rage Extractor's ability checks for any spell you cast with any Phyrexian mana symbol in its mana cost, regardless of that symbol's color or how the cost was paid.
+- 2011-06-01 (wotc): To calculate the mana value of a card with Phyrexian mana symbols in its cost, count each Phyrexian mana symbol as 1.

@@ -1,0 +1,7 @@
+name: Victorious Destruction
+oracle_id: fa5d6c02-53b2-4144-87cb-e223b529ba7d
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target artifact or land. Its controller loses 1 life.

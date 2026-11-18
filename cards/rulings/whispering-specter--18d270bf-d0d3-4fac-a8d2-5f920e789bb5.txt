@@ -1,0 +1,5 @@
+name: Whispering Specter
+oracle_id: 18d270bf-d0d3-4fac-a8d2-5f920e789bb5
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): You choose whether or not to sacrifice Whispering Specter, and the number of poison counters the player has is counted, when the triggered ability resolves.

@@ -1,0 +1,9 @@
+name: Maul Splicer
+oracle_id: b0d0c534-8bd2-4801-aadd-dcc9c92d6ec3
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Phyrexian Human Artificer
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create two 3/3 colorless Phyrexian Golem artifact creature tokens.
+  Golem creatures you control have trample.

@@ -1,0 +1,7 @@
+name: Mindculling
+oracle_id: 955a7f4d-7100-4d8b-818c-be8651d0ebe6
+layout: normal
+mana_cost: {5}{U}
+type_line: Sorcery
+oracle_text:
+  You draw two cards and target opponent discards two cards.

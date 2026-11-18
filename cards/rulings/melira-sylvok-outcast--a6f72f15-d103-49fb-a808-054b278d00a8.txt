@@ -1,0 +1,8 @@
+name: Melira, Sylvok Outcast
+oracle_id: a6f72f15-d103-49fb-a808-054b278d00a8
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Damage dealt to planeswalkers you control causes loyalty counters to be removed from them, regardless of whether Melira is on the battlefield.
+- 2011-06-01 (wotc): If a creature with infect enters under an opponent's control after Melira enters, that creature loses infect.
+- 2011-06-01 (wotc): It's possible for a creature an opponent controls to gain infect after Melira enters. For example, your opponent could cast Glistening Oil on a creature, and then Melira's ability and Glistening Oil's ability would be applied in timestamp order, with the most recent effect winning. The damage dealt to you by such a creature won't result in you losing life (because the creature has infect) or in you getting poison counters (because Melira stops them). Similarly, damage dealt to a creature you control by such a creature won't result in damage being marked on the creature or in -1/-1 counters. However, abilities that check whether damage was dealt (such as lifelink or Whispering Specter's triggered ability) will still see that damage.
+- 2011-06-01 (wotc): Melira doesn't remove any poison counters you already have or any -1/-1 counters already on creatures you control.

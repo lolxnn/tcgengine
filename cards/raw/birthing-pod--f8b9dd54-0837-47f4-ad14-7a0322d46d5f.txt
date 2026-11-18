@@ -1,0 +1,8 @@
+name: Birthing Pod
+oracle_id: f8b9dd54-0837-47f4-ad14-7a0322d46d5f
+layout: normal
+mana_cost: {3}{G/P}
+type_line: Artifact
+oracle_text:
+  ({G/P} can be paid with either {G} or 2 life.)
+  {1}{G/P}, {T}, Sacrifice a creature: Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.

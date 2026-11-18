@@ -1,0 +1,6 @@
+name: Urabrask the Hidden
+oracle_id: 5b2ffb53-86b7-4665-a5c7-b85b035b6c81
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a creature an opponent controls enters the battlefield at the same time that Urabrask the Hidden enters the battlefield under your control, Urabrask's effect doesn't apply to your opponent's creature.
+- 2017-11-17 (wotc): Urabrask the Hidden gives itself haste while it's on the battlefield.

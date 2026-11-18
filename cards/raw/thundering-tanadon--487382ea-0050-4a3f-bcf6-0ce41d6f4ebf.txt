@@ -1,0 +1,10 @@
+name: Thundering Tanadon
+oracle_id: 487382ea-0050-4a3f-bcf6-0ce41d6f4ebf
+layout: normal
+mana_cost: {4}{G/P}{G/P}
+type_line: Artifact Creature — Phyrexian Beast
+power/toughness: 5/4
+oracle_text:
+  ({G/P} can be paid with either {G} or 2 life.)
+  Trample
+keywords: Trample

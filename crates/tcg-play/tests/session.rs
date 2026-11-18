@@ -71,7 +71,10 @@ fn auto_pay_pays_colors() {
                 assert!(!r.contains("\"cat\":\"mana\""), "auto-pay stopped with mana available (seed {seed}): {r}");
                 // A cost choice (which creature to sacrifice, …) is the player's, not auto-pay's.
                 assert!(
-                    r.contains("\"type\":\"mana\"") || r.contains("\"type\":\"pay\"") || r.contains("for the cost") || r.contains("for its cost"),
+                    r.contains("\"type\":\"mana\"")
+                        || r.contains("\"type\":\"pay\"")
+                        || r.contains("for the cost")
+                        || r.contains("for its cost"),
                     "auto-pay stopped at a question (seed {seed}): {r}"
                 );
             }

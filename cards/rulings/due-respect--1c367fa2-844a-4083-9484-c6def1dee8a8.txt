@@ -1,0 +1,5 @@
+name: Due Respect
+oracle_id: 1c367fa2-844a-4083-9484-c6def1dee8a8
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Due Respect won't tap any permanents that have entered before it resolved.

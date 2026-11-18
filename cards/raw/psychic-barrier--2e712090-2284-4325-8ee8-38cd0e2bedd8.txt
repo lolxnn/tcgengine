@@ -1,0 +1,7 @@
+name: Psychic Barrier
+oracle_id: 2e712090-2284-4325-8ee8-38cd0e2bedd8
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  Counter target creature spell. Its controller loses 1 life.

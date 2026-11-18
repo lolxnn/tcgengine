@@ -1,0 +1,8 @@
+name: Furnace Scamp
+oracle_id: d0868a52-5b19-4429-acf1-399f3ae8308c
+layout: normal
+mana_cost: {R}
+type_line: Creature — Phyrexian Beast
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, this creature deals 3 damage to that player.

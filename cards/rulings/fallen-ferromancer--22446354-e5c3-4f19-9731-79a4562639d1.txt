@@ -1,0 +1,5 @@
+name: Fallen Ferromancer
+oracle_id: 22446354-e5c3-4f19-9731-79a4562639d1
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Fallen Ferromancer's ability deals 1 damage to a creature, that damage will cause a -1/-1 counter to be placed on the creature. If it deals 1 damage to a player, that player gets a poison counter.

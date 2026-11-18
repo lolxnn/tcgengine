@@ -1,0 +1,9 @@
+(card "Porcelain Legionnaire"
+  (oracle-id "66442396-f804-47f3-8daa-0d43d8cfb482")
+  (cost {2}{W/P})
+  (types artifact creature)
+  (subtypes phyrexian soldier)
+  (pt 3 1)
+  ; ({W/P} can be paid with either {W} or 2 life.)
+  ; First strike
+  (keyword first-strike))

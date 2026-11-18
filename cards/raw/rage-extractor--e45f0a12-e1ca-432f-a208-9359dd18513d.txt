@@ -1,0 +1,8 @@
+name: Rage Extractor
+oracle_id: e45f0a12-e1ca-432f-a208-9359dd18513d
+layout: normal
+mana_cost: {4}{R/P}
+type_line: Artifact
+oracle_text:
+  ({R/P} can be paid with either {R} or 2 life.)
+  Whenever you cast a spell with {H} in its mana cost, this artifact deals damage equal to that spell's mana value to any target.

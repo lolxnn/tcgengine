@@ -1,0 +1,10 @@
+(card "Dispatch"
+  (oracle-id "133c99c0-3652-410f-8100-68015a47af9f")
+  (cost {W})
+  (types instant)
+  ; Tap target creature.
+  ; Metalcraft — If you control three or more artifacts, exile that creature.
+  (spell
+    (target t creature-permanent)
+    (tap t)
+    (if (>= (count (permanents (and artifact (controlled-by you)))) 3) (exile t))))

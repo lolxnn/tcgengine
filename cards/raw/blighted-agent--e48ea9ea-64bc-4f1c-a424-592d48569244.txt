@@ -1,0 +1,10 @@
+name: Blighted Agent
+oracle_id: e48ea9ea-64bc-4f1c-a424-592d48569244
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Phyrexian Human Rogue
+power/toughness: 1/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  This creature can't be blocked.
+keywords: Infect

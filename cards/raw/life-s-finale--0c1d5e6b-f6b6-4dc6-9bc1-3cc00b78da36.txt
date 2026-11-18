@@ -1,0 +1,7 @@
+name: Life's Finale
+oracle_id: 0c1d5e6b-f6b6-4dc6-9bc1-3cc00b78da36
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures, then search target opponent's library for up to three creature cards and put them into their graveyard. Then that player shuffles.

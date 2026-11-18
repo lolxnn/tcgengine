@@ -1,0 +1,5 @@
+name: Pristine Talisman
+oracle_id: 1b3d7fce-e9fe-4176-9d9a-472415826cdd
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Pristine Talisman has a mana ability. Its ability doesn't use the stack and can't be responded to.

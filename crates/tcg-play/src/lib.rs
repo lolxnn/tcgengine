@@ -215,6 +215,9 @@ fn mana_text(m: &tcg_ir::ManaCost) -> String {
     for (k, n) in m.colored.iter().enumerate() {
         s.push_str(&format!("{{{}}}", "WUBRG".chars().nth(k).unwrap_or('C')).repeat(*n as usize));
     }
+    for (k, n) in m.phyrexian.iter().enumerate() {
+        s.push_str(&format!("{{{}/P}}", "WUBRG".chars().nth(k).unwrap_or('C')).repeat(*n as usize));
+    }
     s
 }
 
@@ -225,6 +228,8 @@ fn part_text(p: &tcg_ir::CostPart) -> String {
     let n = |count: u32, what: &str| format!("{count} {what}{}", plural(count));
     match p {
         Tap => "{T}: tap it".into(),
+        // 107.4f
+        Phyrexian(c) => format!("Pay 2 life for {{{}/P}}", "WUBRG".chars().nth(*c as usize).unwrap_or('C')),
         Sacrifice { count, .. } => format!("Sacrifice {}", n(*count, "permanent")),
         Discard { count, .. } => format!("Discard {}", n(*count, "card")),
         ExileFrom { count, .. } => format!("Exile {}", n(*count, "card")),
@@ -405,7 +410,9 @@ impl Session {
             // For the deck builder: mana cost, mana value, colors (W U B R G), type line.
             let cost = d.mana_cost.as_ref().map_or(String::new(), mana_text);
             let colors: String = (0..5)
-                .filter(|&k| d.colors.contains(&(k as u8)) || d.mana_cost.is_some_and(|m| m.colored[k] > 0))
+                .filter(|&k| {
+                    d.colors.contains(&(k as u8)) || d.mana_cost.is_some_and(|m| m.colored[k] > 0 || m.phyrexian[k] > 0)
+                })
                 .map(|k| "WUBRG".chars().nth(k).unwrap_or('C'))
                 .collect();
             let types = [

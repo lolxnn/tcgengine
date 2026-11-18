@@ -1,0 +1,6 @@
+name: Shrine of Limitless Power
+oracle_id: 587461ee-d104-4eef-a4d8-49b1abd56393
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Unlike most abilities that force a player to discard cards, this ability may be activated whenever you could cast an instant, including during your opponent’s draw step after they have drawn a card.
+- 2011-06-01 (wotc): You can’t force an opponent to discard a card they cast by activating the last ability in response. The spell is on the stack by then.

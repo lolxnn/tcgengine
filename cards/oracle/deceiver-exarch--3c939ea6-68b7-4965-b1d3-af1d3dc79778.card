@@ -1,0 +1,15 @@
+(card "Deceiver Exarch"
+  (oracle-id "3c939ea6-68b7-4965-b1d3-af1d3dc79778")
+  (cost {2}{U})
+  (types creature)
+  (subtypes phyrexian cleric)
+  (pt 1 4)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  ; When this creature enters, choose one —
+  ; • Untap target permanent you control.
+  ; • Tap target permanent an opponent controls.
+  (keyword flash)
+  (triggered (enters x (is this))
+    (choose-one
+      (mode (target t (permanents (controlled-by you))) (untap t))
+      (mode (target t (permanents (controlled-by (opponents)))) (tap t)))))

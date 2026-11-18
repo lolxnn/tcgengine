@@ -1,0 +1,8 @@
+name: Shrine of Loyal Legions
+oracle_id: 9696ad3d-2e17-4ab7-88ee-3c56a632b7a8
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep and whenever you cast a white spell, put a charge counter on this artifact.
+  {3}, {T}, Sacrifice this artifact: Create a 1/1 colorless Phyrexian Myr artifact creature token for each charge counter on this artifact.

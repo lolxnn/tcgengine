@@ -1,0 +1,9 @@
+name: Lost Leonin
+oracle_id: c21b5c5b-9191-4748-b111-a51631e0bc5a
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Phyrexian Cat Soldier
+power/toughness: 2/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Infect

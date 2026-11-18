@@ -1,0 +1,7 @@
+name: Whipflare
+oracle_id: a6b599db-8d45-4a11-9765-ae7eb235b4b2
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Whipflare deals 2 damage to each nonartifact creature.

@@ -1,0 +1,11 @@
+name: Act of Aggression
+oracle_id: 9d7624ea-ffff-470b-928b-bbac66ddbd1c
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): A card with Phyrexian mana symbols in its mana cost is each color that appears in that mana cost, regardless of how that cost may have been paid.
+- 2011-06-01 (wotc): Act of Aggression can target any creature an opponent controls, even one that's untapped.
+- 2011-06-01 (wotc): As you cast a spell or activate an activated ability with one or more Phyrexian mana symbols in its cost, you choose how to pay for each Phyrexian mana symbol at the same time you would choose modes or choose a value for X.
+- 2011-06-01 (wotc): Gaining control of a creature doesn't cause you to gain control of any Auras or Equipment attached to it.
+- 2011-06-01 (wotc): If you're at 1 life or less, you can't pay 2 life.
+- 2011-06-01 (wotc): Phyrexian mana is not a new color. Players can't produce Phyrexian mana.
+- 2011-06-01 (wotc): To calculate the mana value of a card with Phyrexian mana symbols in its cost, count each Phyrexian mana symbol as 1.

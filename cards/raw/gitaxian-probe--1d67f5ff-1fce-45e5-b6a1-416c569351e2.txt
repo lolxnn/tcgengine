@@ -1,0 +1,9 @@
+name: Gitaxian Probe
+oracle_id: 1d67f5ff-1fce-45e5-b6a1-416c569351e2
+layout: normal
+mana_cost: {U/P}
+type_line: Sorcery
+oracle_text:
+  ({U/P} can be paid with either {U} or 2 life.)
+  Look at target player's hand.
+  Draw a card.

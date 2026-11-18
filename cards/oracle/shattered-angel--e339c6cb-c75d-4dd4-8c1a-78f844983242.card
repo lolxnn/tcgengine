@@ -1,0 +1,10 @@
+(card "Shattered Angel"
+  (oracle-id "e339c6cb-c75d-4dd4-8c1a-78f844983242")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes phyrexian angel)
+  (pt 3 3)
+  ; Flying
+  ; Whenever a land an opponent controls enters, you may gain 3 life.
+  (keyword flying)
+  (triggered (enters x (and land (controlled-by (opponents)))) (may :by you (gain-life you 3))))

@@ -1,0 +1,10 @@
+name: Shattered Angel
+oracle_id: e339c6cb-c75d-4dd4-8c1a-78f844983242
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Phyrexian Angel
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever a land an opponent controls enters, you may gain 3 life.
+keywords: Flying

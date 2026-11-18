@@ -1,0 +1,10 @@
+(card "Argent Mutation"
+  (oracle-id "652ef093-06e9-4bf1-b9cf-950fe043b319")
+  (cost {2}{U})
+  (types instant)
+  ; Target permanent becomes an artifact in addition to its other types until end of turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents any))
+    (effect :end-of-turn (affect t (add-types artifact)))
+    (draw you 1)))

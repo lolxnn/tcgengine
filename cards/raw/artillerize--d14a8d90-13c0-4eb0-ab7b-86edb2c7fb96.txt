@@ -1,0 +1,8 @@
+name: Artillerize
+oracle_id: d14a8d90-13c0-4eb0-ab7b-86edb2c7fb96
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice an artifact or creature.
+  Artillerize deals 5 damage to any target.

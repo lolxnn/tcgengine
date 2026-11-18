@@ -1,0 +1,5 @@
+name: Evil Presence
+oracle_id: 3d8ac41c-0566-48b2-a744-39db2f72272c
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): The enchanted land loses its existing land types and any abilities printed on it. It now has the land type Swamp and has the ability “{T}: Add {B}.” Evil Presence doesn’t change the enchanted land’s name or whether it’s legendary, basic, or snow.

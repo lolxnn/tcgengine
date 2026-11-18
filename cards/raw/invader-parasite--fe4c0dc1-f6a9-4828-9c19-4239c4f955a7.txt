@@ -1,0 +1,10 @@
+name: Invader Parasite
+oracle_id: fe4c0dc1-f6a9-4828-9c19-4239c4f955a7
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Phyrexian Insect
+power/toughness: 3/2
+oracle_text:
+  Imprint — When this creature enters, exile target land.
+  Whenever a land an opponent controls with the same name as the exiled card enters, this creature deals 2 damage to that player.
+keywords: Imprint

@@ -1,0 +1,8 @@
+name: Insatiable Souleater
+oracle_id: f81c0ddc-cd3c-42c0-a7d9-0057b69a5df1
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Phyrexian Beast
+power/toughness: 5/1
+oracle_text:
+  {G/P}: This creature gains trample until end of turn. ({G/P} can be paid with either {G} or 2 life.)

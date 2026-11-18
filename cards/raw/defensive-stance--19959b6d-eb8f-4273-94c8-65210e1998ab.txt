@@ -1,0 +1,9 @@
+name: Defensive Stance
+oracle_id: 19959b6d-eb8f-4273-94c8-65210e1998ab
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets -1/+1.
+keywords: Enchant

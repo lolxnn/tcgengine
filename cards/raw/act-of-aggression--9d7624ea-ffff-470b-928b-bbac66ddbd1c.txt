@@ -1,0 +1,8 @@
+name: Act of Aggression
+oracle_id: 9d7624ea-ffff-470b-928b-bbac66ddbd1c
+layout: normal
+mana_cost: {3}{R/P}{R/P}
+type_line: Instant
+oracle_text:
+  ({R/P} can be paid with either {R} or 2 life.)
+  Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.

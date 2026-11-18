@@ -1,0 +1,8 @@
+name: Noxious Revival
+oracle_id: 97cabeda-9fe3-490d-99b4-4c8d87c17157
+layout: normal
+mana_cost: {G/P}
+type_line: Instant
+oracle_text:
+  ({G/P} can be paid with either {G} or 2 life.)
+  Put target card from a graveyard on top of its owner's library.

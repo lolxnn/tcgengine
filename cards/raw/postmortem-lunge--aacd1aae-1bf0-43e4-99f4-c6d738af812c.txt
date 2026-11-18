@@ -1,0 +1,8 @@
+name: Postmortem Lunge
+oracle_id: aacd1aae-1bf0-43e4-99f4-c6d738af812c
+layout: normal
+mana_cost: {X}{B/P}
+type_line: Sorcery
+oracle_text:
+  ({B/P} can be paid with either {B} or 2 life.)
+  Return target creature card with mana value X from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step.

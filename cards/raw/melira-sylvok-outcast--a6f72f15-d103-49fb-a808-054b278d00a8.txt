@@ -1,0 +1,10 @@
+name: Melira, Sylvok Outcast
+oracle_id: a6f72f15-d103-49fb-a808-054b278d00a8
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  You can't get poison counters.
+  Creatures you control can't have -1/-1 counters put on them.
+  Creatures your opponents control lose infect.

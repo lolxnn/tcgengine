@@ -1,0 +1,11 @@
+(card "Forced Worship"
+  (oracle-id "ea6b1e8e-b6e7-4fce-bfb7-7adf66b9f240")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature can't attack.
+  ; {2}{W}: Return this Aura to its owner's hand.
+  (enchant creature)
+  (static (affect (enchanted) (cant-attack)))
+  (activated (cost {2}{W}) (move this :to hand)))

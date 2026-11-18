@@ -1,0 +1,10 @@
+name: Phyrexian Obliterator
+oracle_id: 41820f91-27cf-41c0-bb5e-9adf6845a6a4
+layout: normal
+mana_cost: {B}{B}{B}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Whenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice.
+keywords: Trample

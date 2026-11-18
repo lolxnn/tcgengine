@@ -1,0 +1,11 @@
+name: Elesh Norn, Grand Cenobite
+oracle_id: 958d71ff-c9f7-46f0-96ca-79e7f4d65a16
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Legendary Creature — Phyrexian Praetor
+power/toughness: 4/7
+oracle_text:
+  Vigilance
+  Other creatures you control get +2/+2.
+  Creatures your opponents control get -2/-2.
+keywords: Vigilance

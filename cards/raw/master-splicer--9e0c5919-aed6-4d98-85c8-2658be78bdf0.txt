@@ -1,0 +1,9 @@
+name: Master Splicer
+oracle_id: 9e0c5919-aed6-4d98-85c8-2658be78bdf0
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Phyrexian Human Artificer
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+  Golems you control get +1/+1.

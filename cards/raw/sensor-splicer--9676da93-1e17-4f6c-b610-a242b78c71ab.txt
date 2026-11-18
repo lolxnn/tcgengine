@@ -1,0 +1,9 @@
+name: Sensor Splicer
+oracle_id: 9676da93-1e17-4f6c-b610-a242b78c71ab
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Phyrexian Artificer
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+  Golem creatures you control have vigilance.

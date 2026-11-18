@@ -1,0 +1,8 @@
+name: Lashwrithe
+oracle_id: 066ba81e-b32d-4808-97ab-0b5f52d557e4
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If the Germ token is destroyed, the Equipment remains on the battlefield as with any other Equipment.
+- 2020-08-07 (wotc): If the living weapon trigger causes two Germs to be created (due to an effect such as that of Doubling Season), the Equipment becomes attached to one of them. The other will be put into your graveyard and subsequently cease to exist, unless another effect raises its toughness above 0.
+- 2020-08-07 (wotc): Like other Equipment, each Equipment with living weapon has an equip cost. You can pay this cost to attach an Equipment to another creature you control. Once the Germ token is no longer equipped, it will be put into your graveyard and subsequently cease to exist, unless another effect raises its toughness above 0.
+- 2020-08-07 (wotc): The Germ token enters the battlefield as a 0/0 creature and the Equipment becomes attached to it before state-based actions would cause the token to die. Abilities that trigger as the token enters the battlefield see that a 0/0 creature entered the battlefield.

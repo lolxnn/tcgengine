@@ -1,0 +1,5 @@
+name: Forced Worship
+oracle_id: ea6b1e8e-b6e7-4fce-bfb7-7adf66b9f240
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Forced Worship's activated ability may only be activated if Forced Worship is on the battlefield. If it's no longer on the battlefield when the ability resolves, the ability has no effect.

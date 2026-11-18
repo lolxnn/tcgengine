@@ -1,0 +1,5 @@
+name: Mycosynth Wellspring
+oracle_id: 9ec43ec6-b625-4be8-8f79-3679e6657dbc
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The ability will trigger when Mycosynth Wellspring is put into a graveyard from the battlefield, even if the ability that triggered when it entered hasn't resolved yet.

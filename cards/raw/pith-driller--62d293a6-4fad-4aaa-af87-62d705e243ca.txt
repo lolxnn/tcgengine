@@ -1,0 +1,9 @@
+name: Pith Driller
+oracle_id: 62d293a6-4fad-4aaa-af87-62d705e243ca
+layout: normal
+mana_cost: {4}{B/P}
+type_line: Artifact Creature — Phyrexian Horror
+power/toughness: 2/4
+oracle_text:
+  ({B/P} can be paid with either {B} or 2 life.)
+  When this creature enters, put a -1/-1 counter on target creature.

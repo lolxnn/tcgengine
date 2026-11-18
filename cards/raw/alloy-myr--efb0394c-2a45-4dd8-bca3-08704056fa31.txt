@@ -1,0 +1,8 @@
+name: Alloy Myr
+oracle_id: efb0394c-2a45-4dd8-bca3-08704056fa31
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Myr
+power/toughness: 2/2
+oracle_text:
+  {T}: Add one mana of any color.

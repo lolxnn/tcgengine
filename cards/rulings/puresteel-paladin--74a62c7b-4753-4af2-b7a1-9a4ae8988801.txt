@@ -1,0 +1,6 @@
+name: Puresteel Paladin
+oracle_id: 74a62c7b-4753-4af2-b7a1-9a4ae8988801
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Once the equip {0} ability is activated, causing Puresteel Paladin to leave the battlefield or causing its controller to control fewer than three artifacts won't stop the equip ability from resolving.
+- 2020-08-07 (wotc): You may still activate the Equipment's other equip abilities if you wish.

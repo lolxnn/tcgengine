@@ -1,0 +1,10 @@
+name: Phyrexian Swarmlord
+oracle_id: 4fc2755c-ae7b-4147-a573-b33679a461e8
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Phyrexian Insect Horror
+power/toughness: 4/4
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  At the beginning of your upkeep, create a 1/1 green Phyrexian Insect creature token with infect for each poison counter your opponents have.
+keywords: Infect

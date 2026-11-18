@@ -1,0 +1,11 @@
+name: Moltensteel Dragon
+oracle_id: dc2d67bb-29b3-43d7-8ebf-2100c5287bbf
+layout: normal
+mana_cost: {4}{R/P}{R/P}
+type_line: Artifact Creature — Phyrexian Dragon
+power/toughness: 4/4
+oracle_text:
+  ({R/P} can be paid with either {R} or 2 life.)
+  Flying
+  {R/P}: This creature gets +1/+0 until end of turn.
+keywords: Flying

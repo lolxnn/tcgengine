@@ -1,0 +1,8 @@
+name: Apostle's Blessing
+oracle_id: ea393815-0202-4edc-aa1e-6885fe9b20ab
+layout: normal
+mana_cost: {1}{W/P}
+type_line: Instant
+oracle_text:
+  ({W/P} can be paid with either {W} or 2 life.)
+  Target artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.

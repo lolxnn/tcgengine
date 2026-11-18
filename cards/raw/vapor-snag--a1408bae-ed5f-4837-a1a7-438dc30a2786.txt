@@ -1,0 +1,7 @@
+name: Vapor Snag
+oracle_id: a1408bae-ed5f-4837-a1a7-438dc30a2786
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Return target creature to its owner's hand. Its controller loses 1 life.

@@ -1,0 +1,7 @@
+name: Bludgeon Brawl
+oracle_id: a9aa3bc7-db5a-4792-a53a-40acb6ca4b20
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Each noncreature, non-Equipment artifact is an Equipment with equip {X} and "Equipped creature gets +X/+0," where X is that artifact's mana value.

@@ -1,0 +1,8 @@
+name: Priest of Urabrask
+oracle_id: e4bd8910-770b-4220-8a26-2673491f4a3e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Phyrexian Human Cleric
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, add {R}{R}{R}.

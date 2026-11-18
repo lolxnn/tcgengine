@@ -1,0 +1,5 @@
+name: Scrapyard Salvo
+oracle_id: f63894a8-318f-4cfb-9a17-359fb9153e74
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The number of artifact cards in your graveyard is counted when Scrapyard Salvo resolves.

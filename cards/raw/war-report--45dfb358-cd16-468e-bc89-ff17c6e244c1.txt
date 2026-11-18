@@ -1,0 +1,7 @@
+name: War Report
+oracle_id: 45dfb358-cd16-468e-bc89-ff17c6e244c1
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  You gain life equal to the number of creatures on the battlefield plus the number of artifacts on the battlefield.

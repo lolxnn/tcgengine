@@ -1,0 +1,8 @@
+name: Viridian Betrayers
+oracle_id: 1d5ebb4b-0248-4255-8e1a-bcba4d5eaf7f
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Phyrexian Elf Warrior
+power/toughness: 3/1
+oracle_text:
+  This creature has infect as long as an opponent is poisoned. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)

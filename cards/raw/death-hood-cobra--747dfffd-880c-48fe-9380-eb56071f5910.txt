@@ -1,0 +1,9 @@
+name: Death-Hood Cobra
+oracle_id: 747dfffd-880c-48fe-9380-eb56071f5910
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Phyrexian Snake
+power/toughness: 2/2
+oracle_text:
+  {1}{G}: This creature gains reach until end of turn.
+  {1}{G}: This creature gains deathtouch until end of turn.

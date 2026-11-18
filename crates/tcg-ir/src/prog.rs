@@ -556,6 +556,9 @@ pub enum CostPart {
         from: Expr,
     },
     PayLife(u32),
+    /// 107.4f: one Phyrexian mana symbol of a color (0..5) still owed: one mana of that color
+    /// or 2 life. Not written by cards: a payment makes one per symbol of its mana cost.
+    Phyrexian(u8),
     /// 606.4: put (+) or remove (−) loyalty counters on this permanent.
     Loyalty(i32),
     /// 118.3: remove counters of a kind from this permanent.

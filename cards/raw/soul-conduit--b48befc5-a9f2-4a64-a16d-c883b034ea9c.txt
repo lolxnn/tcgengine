@@ -1,0 +1,7 @@
+name: Soul Conduit
+oracle_id: b48befc5-a9f2-4a64-a16d-c883b034ea9c
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  {6}, {T}: Two target players exchange life totals.

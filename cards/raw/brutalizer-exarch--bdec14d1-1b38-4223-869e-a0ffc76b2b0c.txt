@@ -1,0 +1,10 @@
+name: Brutalizer Exarch
+oracle_id: bdec14d1-1b38-4223-869e-a0ffc76b2b0c
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Phyrexian Cleric
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, choose one —
+  • Search your library for a creature card, reveal it, then shuffle and put that card on top.
+  • Put target noncreature permanent on the bottom of its owner's library.

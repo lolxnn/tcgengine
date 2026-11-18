@@ -1,0 +1,11 @@
+name: Vault Skirge
+oracle_id: 64cf5d59-7bcd-4b0b-a160-c8468d4c0f60
+layout: normal
+mana_cost: {1}{B/P}
+type_line: Artifact Creature — Phyrexian Imp
+power/toughness: 1/1
+oracle_text:
+  ({B/P} can be paid with either {B} or 2 life.)
+  Flying
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Flying, Lifelink

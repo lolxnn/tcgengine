@@ -246,7 +246,8 @@ const BASIC_LAND_TYPES: [&str; 5] = ["plains", "island", "swamp", "mountain", "f
 
 fn colors_of(cost: Option<ManaCost>) -> u8 {
     // 202.2
-    cost.map_or(0, |c| c.colored.iter().enumerate().filter(|(_, n)| **n > 0).fold(0, |m, (i, _)| m | 1 << i))
+    // 202.2: a Phyrexian symbol is of its color.
+    cost.map_or(0, |c| (0..5).filter(|&i| c.colored[i] > 0 || c.phyrexian[i] > 0).fold(0, |m, i| m | 1 << i))
 }
 
 type Partial = BTreeMap<ObjectId, Chars>;

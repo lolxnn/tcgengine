@@ -1,0 +1,7 @@
+name: Xenograft
+oracle_id: 76642e7a-3c8f-45b8-9cd7-dac8086bea87
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Creature cards not on the battlefield and creature spells are not affected.
+- 2011-06-01 (wotc): You must choose an existing _Magic_ creature type.
+- 2017-09-29 (wotc): Replacement effects that modify creatures of a certain type as they enter the battlefield will apply (or not apply) after you apply this effect. For example, if Warrior is the chosen creature type and you control Bramblewood Paragon, a Runeclaw Bear would enter the battlefield with an additional +1/+1 counter.

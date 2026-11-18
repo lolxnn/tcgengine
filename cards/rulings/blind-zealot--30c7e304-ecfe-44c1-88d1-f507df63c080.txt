@@ -1,0 +1,5 @@
+name: Blind Zealot
+oracle_id: 30c7e304-ecfe-44c1-88d1-f507df63c080
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): You’ll choose the target creature when the ability goes on the stack. You’ll choose whether or not to sacrifice Blind Zealot when the ability resolves.

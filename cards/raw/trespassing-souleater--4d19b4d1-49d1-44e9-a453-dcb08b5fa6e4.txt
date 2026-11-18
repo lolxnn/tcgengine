@@ -1,0 +1,8 @@
+name: Trespassing Souleater
+oracle_id: 4d19b4d1-49d1-44e9-a453-dcb08b5fa6e4
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Phyrexian Construct
+power/toughness: 2/2
+oracle_text:
+  {U/P}: This creature can't be blocked this turn. ({U/P} can be paid with either {U} or 2 life.)

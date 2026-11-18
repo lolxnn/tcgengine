@@ -1,0 +1,10 @@
+name: Phyrexian Ingester
+oracle_id: ec9c35f2-6a68-45e7-a86e-9f5af9fe28fc
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Phyrexian Beast
+power/toughness: 3/3
+oracle_text:
+  Imprint — When this creature enters, you may exile target nontoken creature.
+  This creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness.
+keywords: Imprint

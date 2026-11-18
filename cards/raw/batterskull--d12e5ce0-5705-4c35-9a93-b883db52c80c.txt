@@ -1,0 +1,11 @@
+name: Batterskull
+oracle_id: d12e5ce0-5705-4c35-9a93-b883db52c80c
+layout: normal
+mana_cost: {5}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +4/+4 and has vigilance and lifelink.
+  {3}: Return this Equipment to its owner's hand.
+  Equip {5}
+keywords: Equip, Living weapon

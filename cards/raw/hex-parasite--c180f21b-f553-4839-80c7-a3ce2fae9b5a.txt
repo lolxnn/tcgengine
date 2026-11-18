@@ -1,0 +1,8 @@
+name: Hex Parasite
+oracle_id: c180f21b-f553-4839-80c7-a3ce2fae9b5a
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Phyrexian Insect
+power/toughness: 1/1
+oracle_text:
+  {X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way, this creature gets +1/+0 until end of turn. ({B/P} can be paid with either {B} or 2 life.)

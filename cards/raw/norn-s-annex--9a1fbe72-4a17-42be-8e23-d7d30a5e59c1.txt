@@ -1,0 +1,8 @@
+name: Norn's Annex
+oracle_id: 9a1fbe72-4a17-42be-8e23-d7d30a5e59c1
+layout: normal
+mana_cost: {3}{W/P}{W/P}
+type_line: Artifact
+oracle_text:
+  ({W/P} can be paid with either {W} or 2 life.)
+  Creatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures.

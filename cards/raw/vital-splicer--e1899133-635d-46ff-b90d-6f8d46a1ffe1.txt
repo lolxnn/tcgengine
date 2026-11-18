@@ -1,0 +1,10 @@
+name: Vital Splicer
+oracle_id: e1899133-635d-46ff-b90d-6f8d46a1ffe1
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Phyrexian Human Artificer
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+  {1}: Regenerate target Golem you control.
+keywords: Regenerate

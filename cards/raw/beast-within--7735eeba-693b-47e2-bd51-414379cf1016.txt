@@ -1,0 +1,7 @@
+name: Beast Within
+oracle_id: 7735eeba-693b-47e2-bd51-414379cf1016
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Destroy target permanent. Its controller creates a 3/3 green Beast creature token.

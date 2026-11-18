@@ -1,0 +1,10 @@
+name: Blind Zealot
+oracle_id: 30c7e304-ecfe-44c1-88d1-f507df63c080
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Phyrexian Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, destroy target creature that player controls.
+keywords: Intimidate

@@ -1,0 +1,10 @@
+(card "Shriek Raptor"
+  (oracle-id "426bfd00-e727-49f4-be2d-df5289d2cc61")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes phyrexian bird)
+  (pt 2 3)
+  ; Flying
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (keyword flying)
+  (keyword infect))

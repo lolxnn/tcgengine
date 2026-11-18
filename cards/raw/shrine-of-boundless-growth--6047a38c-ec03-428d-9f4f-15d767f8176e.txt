@@ -1,0 +1,8 @@
+name: Shrine of Boundless Growth
+oracle_id: 6047a38c-ec03-428d-9f4f-15d767f8176e
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep and whenever you cast a green spell, put a charge counter on this artifact.
+  {T}, Sacrifice this artifact: Add {C} for each charge counter on this artifact.

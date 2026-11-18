@@ -1,0 +1,171 @@
+# collector_number	oracle_id	name
+1	0ca233f4-1b7f-4807-ab6e-2b1f5439b3db	Karn Liberated
+2	ea393815-0202-4edc-aa1e-6885fe9b20ab	Apostle's Blessing
+3	103b92c7-8f8e-4924-8d7e-fc0a01486e86	Auriok Survivors
+4	194166ad-0179-42a3-86b9-ba7f322ec576	Blade Splicer
+5	0297eeb2-47ec-4f9a-b1ad-4e7286994f00	Cathedral Membrane
+6	85c0a376-da6f-4f69-853c-a093708d0952	Chancellor of the Annex
+7	133c99c0-3652-410f-8100-68015a47af9f	Dispatch
+8	1c367fa2-844a-4083-9484-c6def1dee8a8	Due Respect
+9	958d71ff-c9f7-46f0-96ca-79e7f4d65a16	Elesh Norn, Grand Cenobite
+10	5e3fd5da-6724-4134-ab15-4616cb659f88	Exclusion Ritual
+11	ea6b1e8e-b6e7-4fce-bfb7-7adf66b9f240	Forced Worship
+12	7deae378-9291-487e-9f0b-1deaf37218a8	Inquisitor Exarch
+13	c21b5c5b-9191-4748-b111-a51631e0bc5a	Lost Leonin
+14	d0a80814-c69c-457c-ba19-4e1ba3fbd485	Loxodon Convert
+15	be2ae8dc-afae-4bcf-8a97-08a2764d1148	Marrow Shards
+16	9e0c5919-aed6-4d98-85c8-2658be78bdf0	Master Splicer
+17	9a1fbe72-4a17-42be-8e23-d7d30a5e59c1	Norn's Annex
+18	6598d988-d60e-4441-88b6-8d0995c4675a	Phyrexian Unlife
+19	66442396-f804-47f3-8daa-0d43d8cfb482	Porcelain Legionnaire
+20	74a62c7b-4753-4af2-b7a1-9a4ae8988801	Puresteel Paladin
+21	7ed3918d-509a-4fe6-a32d-5899df8f9046	Remember the Fallen
+22	9676da93-1e17-4f6c-b610-a242b78c71ab	Sensor Splicer
+23	e339c6cb-c75d-4dd4-8c1a-78f844983242	Shattered Angel
+24	426bfd00-e727-49f4-be2d-df5289d2cc61	Shriek Raptor
+25	c4d36522-3ace-4bfb-bf2d-1a366f458698	Suture Priest
+26	45dfb358-cd16-468e-bc89-ff17c6e244c1	War Report
+27	652ef093-06e9-4bf1-b9cf-950fe043b319	Argent Mutation
+28	e6479195-cbdf-4d2b-9f45-5fd0a6ab4a77	Arm with Aether
+29	e48ea9ea-64bc-4f1c-a424-592d48569244	Blighted Agent
+30	f971a597-caa7-4289-ae8f-1efdc9abb593	Chained Throatseeker
+31	e766a7ec-2761-453b-bfba-956de7b5e125	Chancellor of the Spires
+32	87837a94-05db-48fe-b810-26d8f92cfc58	Corrupted Resolve
+33	3c939ea6-68b7-4965-b1d3-af1d3dc79778	Deceiver Exarch
+34	19959b6d-eb8f-4273-94c8-65210e1998ab	Defensive Stance
+35	1d67f5ff-1fce-45e5-b6a1-416c569351e2	Gitaxian Probe
+36	db98ee99-d4e5-4623-8446-5cce5d11dca0	Impaler Shrike
+37	eb23aed0-c450-4e57-96f2-2866dceca004	Jin-Gitaxias, Core Augur
+38	1a0770e6-b093-4439-baff-6889a50ba12e	Mental Misstep
+39	955a7f4d-7100-4d8b-818c-be8651d0ebe6	Mindculling
+40	e42d087e-c999-4f9a-bdc5-4327e8ce94b6	Numbing Dose
+41	ec9c35f2-6a68-45e7-a86e-9f5af9fe28fc	Phyrexian Ingester
+42	340bbe8b-e987-4c3e-ab4e-9dee63e57d4f	Phyrexian Metamorph
+43	2e712090-2284-4325-8ee8-38cd0e2bedd8	Psychic Barrier
+44	e5128230-3535-4f77-8b97-20d0791e7b1d	Psychic Surgery
+45	45f2af87-0235-49f8-a63d-370faff3a097	Spined Thopter
+46	447b9412-2649-4548-8e9b-eed5e92ad92a	Spire Monitor
+47	b33d2b77-f068-4fdc-a1a8-0353a35e3973	Tezzeret's Gambit
+48	a1408bae-ed5f-4837-a1a7-438dc30a2786	Vapor Snag
+49	3b1647d1-9aec-454f-a215-e28633cb7a2d	Viral Drake
+50	7fbf6afc-8a16-447b-bdef-b7d0b640f76c	Wing Splicer
+51	76642e7a-3c8f-45b8-9cd7-dac8086bea87	Xenograft
+52	30c7e304-ecfe-44c1-88d1-f507df63c080	Blind Zealot
+53	8253fcac-0c07-41e8-afa4-34021f9ef6f4	Caress of Phyrexia
+54	8ce2a750-1137-4f8d-803c-9aac30db4193	Chancellor of the Dross
+55	95c76175-e3a6-4bf4-a8da-d1179851efe5	Dementia Bat
+56	b13b40f1-1b1f-40e8-989b-ef24dc05007a	Despise
+57	fd74f8eb-0253-42dd-8277-186d4934da38	Dismember
+58	879ba7c4-4557-4166-adb0-b52454816e5a	Enslave
+59	e820296a-81b0-401f-959c-7aed8abefce1	Entomber Exarch
+60	3d8ac41c-0566-48b2-a744-39db2f72272c	Evil Presence
+61	0f575f18-4606-4b85-9a90-07f8d8d46d06	Geth's Verdict
+62	645a4dee-a4e0-4850-a781-522aa718827f	Glistening Oil
+63	411ba1a2-30bb-4618-b874-6be0d996f07d	Grim Affliction
+64	d33aa11b-011b-4d12-85a9-4f956153fb1d	Ichor Explosion
+65	0c1d5e6b-f6b6-4dc6-9bc1-3cc00b78da36	Life's Finale
+66	a89994d0-2110-4ca0-abfc-5dd232981acf	Mortis Dogs
+67	4fc0f58c-5f7f-4a32-8f14-cae696672beb	Parasitic Implant
+68	41820f91-27cf-41c0-bb5e-9adf6845a6a4	Phyrexian Obliterator
+69	62d293a6-4fad-4aaa-af87-62d705e243ca	Pith Driller
+70	aacd1aae-1bf0-43e4-99f4-c6d738af812c	Postmortem Lunge
+71	6d56aeb1-0a50-46b6-abdb-cd6575a98dc3	Praetor's Grasp
+72	251cee41-30f5-4bba-93cd-31493a5ea051	Reaper of Sheoldred
+73	9218b56d-aaec-482f-99e9-d95d227bfe25	Sheoldred, Whispering One
+74	3bfa088c-9a47-4123-aee5-4de44e355bef	Surgical Extraction
+75	afc2a3a7-eb69-4fcb-b3a3-444dccb735d7	Toxic Nim
+76	64cf5d59-7bcd-4b0b-a160-c8468d4c0f60	Vault Skirge
+77	18d270bf-d0d3-4fac-a8d2-5f920e789bb5	Whispering Specter
+78	9d7624ea-ffff-470b-928b-bbac66ddbd1c	Act of Aggression
+79	d14a8d90-13c0-4eb0-ab7b-86edb2c7fb96	Artillerize
+80	a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	Bludgeon Brawl
+81	0aedf049-db6b-420e-80e7-591ed38d4fba	Chancellor of the Forge
+82	22446354-e5c3-4f19-9731-79a4562639d1	Fallen Ferromancer
+83	3fd2651d-89fb-4bd1-af4a-f7eae7ef9fd2	Flameborn Viron
+84	d0868a52-5b19-4429-acf1-399f3ae8308c	Furnace Scamp
+85	6ec2794f-db1a-4448-a75e-ed7aff565378	Geosurge
+86	9afb3b6e-4909-4efa-aa79-81c0229411c9	Gut Shot
+87	fe4c0dc1-f6a9-4828-9c19-4239c4f955a7	Invader Parasite
+88	dc2d67bb-29b3-43d7-8ebf-2100c5287bbf	Moltensteel Dragon
+89	e7c879fa-a34b-42d9-8edf-29254380c1f7	Ogre Menial
+90	e4bd8910-770b-4220-8a26-2673491f4a3e	Priest of Urabrask
+91	e45f0a12-e1ca-432f-a208-9359dd18513d	Rage Extractor
+92	4d5649a1-5716-4560-a956-84300bf6a2f4	Razor Swine
+93	88bbbc00-0704-4dc0-897f-93184b2e1eed	Ruthless Invasion
+94	f63894a8-318f-4cfb-9a17-359fb9153e74	Scrapyard Salvo
+95	4c5e38ca-39d7-4e27-8bb7-687d86fd67c4	Slag Fiend
+96	76558381-c4ae-4bc3-8c7b-fa0b717f0282	Slash Panther
+97	ebc52f9a-ba0c-48ed-bb04-ed086efeb060	Tormentor Exarch
+98	5b2ffb53-86b7-4665-a5c7-b85b035b6c81	Urabrask the Hidden
+99	fa5d6c02-53b2-4144-87cb-e223b529ba7d	Victorious Destruction
+100	c57907d1-c5a1-45c7-80a8-38fedf86dd19	Volt Charge
+101	7220769a-9d63-4211-9365-9feaf4d9a518	Vulshok Refugee
+102	a6b599db-8d45-4a11-9765-ae7eb235b4b2	Whipflare
+103	7735eeba-693b-47e2-bd51-414379cf1016	Beast Within
+104	f8b9dd54-0837-47f4-ad14-7a0322d46d5f	Birthing Pod
+105	bdec14d1-1b38-4223-869e-a0ffc76b2b0c	Brutalizer Exarch
+106	2a521811-7106-4531-b69c-631e207b8988	Chancellor of the Tangle
+107	6143073f-4110-4a37-bc0c-89fbda2fc839	Corrosive Gale
+108	747dfffd-880c-48fe-9380-eb56071f5910	Death-Hood Cobra
+109	3be6e78f-f9ec-4bf4-b70f-40ba677aaa48	Fresh Meat
+110	f30f17f0-bd2d-4f10-9739-111917acc100	Glissa's Scorn
+111	9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b	Glistener Elf
+112	1d7d340d-fe6f-4314-97ba-e0bf36a4ef6c	Greenhilt Trainee
+113	42e4a55b-12c8-4ad0-a27d-28bbdbb06940	Leeching Bite
+114	b0d0c534-8bd2-4801-aadd-dcc9c92d6ec3	Maul Splicer
+115	a6f72f15-d103-49fb-a808-054b278d00a8	Melira, Sylvok Outcast
+116	c17b9e5b-58b6-4ccf-8283-945ba77429e7	Mutagenic Growth
+117	e7c4bc25-806c-4a75-85bf-a0e66308d5d8	Mycosynth Fiend
+118	97cabeda-9fe3-490d-99b4-4c8d87c17157	Noxious Revival
+119	4fc2755c-ae7b-4147-a573-b33679a461e8	Phyrexian Swarmlord
+120	e600afe3-8d5b-46ab-b98c-f0bacb58ab2a	Rotted Hystrix
+121	9b844a0c-590f-46c7-b53e-c99398e0d8c0	Spinebiter
+122	487382ea-0050-4a3f-bcf6-0ce41d6f4ebf	Thundering Tanadon
+123	3ded0c0c-40ce-4d14-a9a6-b023bc19ee0e	Triumph of the Hordes
+124	1d5ebb4b-0248-4255-8e1a-bcba4d5eaf7f	Viridian Betrayers
+125	48dc8f34-8c73-4155-8a3d-b26a35260e6b	Viridian Harvest
+126	e1899133-635d-46ff-b90d-6f8d46a1ffe1	Vital Splicer
+127	dbf0ad03-ab31-49d2-89b1-05b45948a61f	Vorinclex, Voice of Hunger
+128	7c4dbaa8-e24f-4126-81fe-3f218f520d8c	Jor Kadeen, the Prevailer
+129	efb0394c-2a45-4dd8-bca3-08704056fa31	Alloy Myr
+130	d12e5ce0-5705-4c35-9a93-b883db52c80c	Batterskull
+131	f5f330a5-14a0-4bfe-ba46-4616692b7bd3	Blinding Souleater
+132	09b895ff-e729-48d1-bfc1-ea5fd7adda6a	Caged Sun
+133	46af64c9-2ab5-4e63-98db-cfb885a96109	Conversion Chamber
+134	2bda1fb1-528c-4e66-89f1-bb1a85e9181e	Darksteel Relic
+135	d0dd582a-ac35-4a46-beca-6304fdd2d358	Etched Monstrosity
+136	33510024-b1ff-428a-8ccd-2ca2a332d53c	Gremlin Mine
+137	c180f21b-f553-4839-80c7-a3ce2fae9b5a	Hex Parasite
+138	b58722c5-84f2-43c2-be7e-3577c2f2a60a	Hovermyr
+139	fb260f5a-b937-435b-ab18-dcc57d6845df	Immolating Souleater
+140	f81c0ddc-cd3c-42c0-a7d9-0057b69a5df1	Insatiable Souleater
+141	56c558f3-535d-49aa-a2de-54e0bb598483	Isolation Cell
+142	ca868ac4-6144-402e-ae23-629628d02883	Kiln Walker
+143	066ba81e-b32d-4808-97ab-0b5f52d557e4	Lashwrithe
+144	c73c1d91-0163-49c6-832a-b9327e7a2c9b	Mindcrank
+145	9ec43ec6-b625-4be8-8f79-3679e6657dbc	Mycosynth Wellspring
+146	43dac6fa-4cdf-49ec-9e11-2e5e8f9f928b	Myr Superion
+147	9e33b295-fab8-42c7-be43-baf9c17d063f	Necropouncer
+148	dbf05c40-7274-4aaa-94d7-1f28cbe15e09	Omen Machine
+149	c4779671-2a01-4eef-847c-ede36091fc4a	Pestilent Souleater
+150	a16509da-ad46-4ee3-86f3-06c521c23481	Phyrexian Hulk
+151	1b3d7fce-e9fe-4176-9d9a-472415826cdd	Pristine Talisman
+152	6047a38c-ec03-428d-9f4f-15d767f8176e	Shrine of Boundless Growth
+153	e2535383-79f5-4900-8dce-227b0b3650c4	Shrine of Burning Rage
+154	587461ee-d104-4eef-a4d8-49b1abd56393	Shrine of Limitless Power
+155	9696ad3d-2e17-4ab7-88ee-3c56a632b7a8	Shrine of Loyal Legions
+156	9017da9a-2cd5-42fe-a82d-63c34e952344	Shrine of Piercing Vision
+157	7a004a4b-b53b-4b8e-86f5-528c1082e146	Sickleslicer
+158	b48befc5-a9f2-4a64-a16d-c883b034ea9c	Soul Conduit
+159	e0aa6ce0-ca31-433b-ac6c-32b8675cdb71	Spellskite
+160	3b30f043-aa79-4262-b13f-6cd794b1920b	Surge Node
+161	b10ad415-0aae-4d70-82e6-a4055a40cbe4	Sword of War and Peace
+162	97326cad-b13c-4e52-82ce-850a39e5ff08	Torpor Orb
+163	4d19b4d1-49d1-44e9-a453-dcb08b5fa6e4	Trespassing Souleater
+164	153fac93-5d2b-4348-a468-a5eef6a12da3	Unwinding Clock
+165	b6cc062c-eb39-46ee-bd6d-17f1db0ac50d	Phyrexia's Core
+166	bc71ebf6-2056-41f7-be35-b2e5c34afa99	Plains
+168	b2c6aa39-2d2a-459c-a555-fb48ba993373	Island
+170	56719f6a-1a6c-4c0a-8d21-18f7d7350b68	Swamp
+172	a3fb7228-e76b-4e96-a40e-20b5fed75685	Mountain
+174	b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6	Forest

@@ -1,0 +1,8 @@
+name: Surge Node
+oracle_id: 3b30f043-aa79-4262-b13f-6cd794b1920b
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  This artifact enters with six charge counters on it.
+  {1}, {T}, Remove a charge counter from this artifact: Put a charge counter on target artifact.

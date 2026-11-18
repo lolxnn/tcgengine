@@ -1,0 +1,7 @@
+name: Loxodon Convert
+oracle_id: d0a80814-c69c-457c-ba19-4e1ba3fbd485
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Phyrexian Elephant Soldier
+power/toughness: 4/2
+oracle_text: (none)

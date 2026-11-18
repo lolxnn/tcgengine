@@ -1,0 +1,11 @@
+name: Postmortem Lunge
+oracle_id: aacd1aae-1bf0-43e4-99f4-c6d738af812c
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): A card with Phyrexian mana symbols in its mana cost is each color that appears in that mana cost, regardless of how that cost may have been paid.
+- 2011-06-01 (wotc): As you cast a spell or activate an activated ability with one or more Phyrexian mana symbols in its cost, you choose how to pay for each Phyrexian mana symbol at the same time you would choose modes or choose a value for X.
+- 2011-06-01 (wotc): If the creature card has {X} in its mana cost, that X is 0. Remember that the value of X chosen for Postmortem Lunge is independent of the value of X on other cards.
+- 2011-06-01 (wotc): If the creature is no longer on the battlefield at the beginning of the next end step, it won't be exiled.
+- 2011-06-01 (wotc): If you're at 1 life or less, you can't pay 2 life.
+- 2011-06-01 (wotc): Phyrexian mana is not a new color. Players can't produce Phyrexian mana.
+- 2011-06-01 (wotc): To calculate the mana value of a card with Phyrexian mana symbols in its cost, count each Phyrexian mana symbol as 1.

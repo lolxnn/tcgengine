@@ -1,0 +1,10 @@
+name: Spinebiter
+oracle_id: 9b844a0c-590f-46c7-b53e-c99398e0d8c0
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Phyrexian Beast
+power/toughness: 3/4
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  You may have this creature assign its combat damage as though it weren't blocked.
+keywords: Infect

@@ -1,0 +1,7 @@
+name: Caress of Phyrexia
+oracle_id: 8253fcac-0c07-41e8-afa4-34021f9ef6f4
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player draws three cards, loses 3 life, and gets three poison counters.

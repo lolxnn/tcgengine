@@ -1,0 +1,8 @@
+name: Kiln Walker
+oracle_id: ca868ac4-6144-402e-ae23-629628d02883
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Phyrexian Construct
+power/toughness: 0/3
+oracle_text:
+  Whenever this creature attacks, it gets +3/+0 until end of turn.

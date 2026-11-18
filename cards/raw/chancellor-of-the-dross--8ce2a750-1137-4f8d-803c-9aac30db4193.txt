@@ -1,0 +1,10 @@
+name: Chancellor of the Dross
+oracle_id: 8ce2a750-1137-4f8d-803c-9aac30db4193
+layout: normal
+mana_cost: {4}{B}{B}{B}
+type_line: Creature — Phyrexian Vampire
+power/toughness: 6/6
+oracle_text:
+  You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent loses 3 life, then you gain life equal to the life lost this way.
+  Flying, lifelink
+keywords: Flying, Lifelink

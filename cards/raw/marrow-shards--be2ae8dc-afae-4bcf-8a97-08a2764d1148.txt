@@ -1,0 +1,8 @@
+name: Marrow Shards
+oracle_id: be2ae8dc-afae-4bcf-8a97-08a2764d1148
+layout: normal
+mana_cost: {W/P}
+type_line: Instant
+oracle_text:
+  ({W/P} can be paid with either {W} or 2 life.)
+  Marrow Shards deals 1 damage to each attacking creature.

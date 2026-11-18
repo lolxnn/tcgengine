@@ -1,0 +1,7 @@
+name: Geosurge
+oracle_id: 6ec2794f-db1a-4448-a75e-ed7aff565378
+layout: normal
+mana_cost: {R}{R}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells.

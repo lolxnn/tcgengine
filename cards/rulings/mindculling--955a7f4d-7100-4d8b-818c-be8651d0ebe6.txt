@@ -1,0 +1,6 @@
+name: Mindculling
+oracle_id: 955a7f4d-7100-4d8b-818c-be8651d0ebe6
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the opponent has one card in hand, that player will discard that card and you will draw two cards. If the opponent has no cards in hand, you will draw two cards.
+- 2011-06-01 (wotc): You must be able to target an opponent to cast Mindculling. If that opponent is an illegal target when Mindculling tries to resolve, it’ll be countered and will have no effect. You won’t draw two cards.

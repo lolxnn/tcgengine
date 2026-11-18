@@ -1,0 +1,5 @@
+name: Dismember
+oracle_id: fd74f8eb-0253-42dd-8277-186d4934da38
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A Phyrexian mana symbol contributes 1 toward the mana value of a card, even if life is paid for it. Specifically, Dismember's mana value is always 3.

@@ -1,0 +1,6 @@
+name: Viridian Betrayers
+oracle_id: 1d5ebb4b-0248-4255-8e1a-bcba4d5eaf7f
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): A player is poisoned if that player has one or more poison counters.
+- 2011-06-01 (wotc): The player must be poisoned when Viridian Betrayers deals damage in order for Viridian Betrayers to have infect. If the player has no poison counters, damage dealt to that player by Viridian Betrayers will result in loss of life, even if it's dealt at the same time as damage from another creature with infect.

@@ -1,0 +1,9 @@
+name: Glistener Elf
+oracle_id: 9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b
+layout: normal
+mana_cost: {G}
+type_line: Creature — Phyrexian Elf Warrior
+power/toughness: 1/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+keywords: Infect

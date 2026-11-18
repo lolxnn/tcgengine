@@ -1,0 +1,10 @@
+name: Spire Monitor
+oracle_id: 447b9412-2649-4548-8e9b-eed5e92ad92a
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Phyrexian Drake
+power/toughness: 3/3
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+keywords: Flying, Flash

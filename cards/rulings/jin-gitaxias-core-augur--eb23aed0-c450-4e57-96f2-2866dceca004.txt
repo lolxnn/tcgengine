@@ -1,0 +1,7 @@
+name: Jin-Gitaxias, Core Augur
+oracle_id: eb23aed0-c450-4e57-96f2-2866dceca004
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a player has more cards in their hand than their maximum hand size during the cleanup step of that player's turn, that player discards until they have that many cards. A player's maximum hand size isn't checked at any time other than their own cleanup step.
+- 2017-11-17 (wotc): Jin-Gitaxias doesn't affect the maximum hand size of its controller. Because the cleanup step is after the end step, its controller may have to discard some of the cards that were just drawn.
+- 2017-11-17 (wotc): Unless another spell or ability is affecting your opponent's maximum hand size, Jin-Gitaxias's ability will result in your opponent having a maximum hand size of zero. They will discard each card from their hand during their cleanup step.

@@ -1,0 +1,5 @@
+name: Conversion Chamber
+oracle_id: 46af64c9-2ab5-4e63-98db-cfb885a96109
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the targeted artifact card is no longer in the graveyard when the first ability tries to resolve, it won’t resolve and none of its effects will happen. You won’t put a charge counter on Conversion Chamber.

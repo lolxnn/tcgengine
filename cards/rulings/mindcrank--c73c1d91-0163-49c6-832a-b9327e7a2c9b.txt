@@ -1,0 +1,5 @@
+name: Mindcrank
+oracle_id: c73c1d91-0163-49c6-832a-b9327e7a2c9b
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Damage dealt to an opponent usually causes that opponent to lose life. An opponent paying life also causes loss of life.

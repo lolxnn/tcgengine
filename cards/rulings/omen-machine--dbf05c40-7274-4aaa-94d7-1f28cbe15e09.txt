@@ -1,0 +1,6 @@
+name: Omen Machine
+oracle_id: dbf05c40-7274-4aaa-94d7-1f28cbe15e09
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the player is unable to put the land onto the battlefield (this is rare) or cast the spell (perhaps because there are no legal targets available) as the triggered ability of Omen Machine resolves, the card simply remains in exile.
+- 2011-06-01 (wotc): Putting the land onto the battlefield or casting the card is not optional.

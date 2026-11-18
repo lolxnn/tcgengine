@@ -1,0 +1,6 @@
+name: Dementia Bat
+oracle_id: 95c76175-e3a6-4bf4-a8da-d1179851efe5
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Unlike most abilities that force a player to discard cards, this ability may be activated whenever you could cast an instant, including during your opponent’s draw step after they have drawn a card.
+- 2011-06-01 (wotc): You can’t force an opponent to discard a card they cast by activating Dementia Bat’s ability in response. The spell is on the stack by then.

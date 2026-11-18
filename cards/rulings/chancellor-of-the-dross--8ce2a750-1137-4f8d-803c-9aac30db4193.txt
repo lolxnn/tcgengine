@@ -1,0 +1,5 @@
+name: Chancellor of the Dross
+oracle_id: 8ce2a750-1137-4f8d-803c-9aac30db4193
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): A player’s “opening hand” is the hand of cards the player has after all players have taken mulligans. If players have any cards in hand that allow actions to be taken with them from a player’s opening hand, the starting player takes all such actions first in any order, followed by each other player in turn order. Then the first turn begins.

@@ -1,0 +1,8 @@
+name: Surgical Extraction
+oracle_id: 3bfa088c-9a47-4123-aee5-4de44e355bef
+layout: normal
+mana_cost: {B/P}
+type_line: Instant
+oracle_text:
+  ({B/P} can be paid with either {B} or 2 life.)
+  Choose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.

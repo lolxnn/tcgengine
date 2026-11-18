@@ -1,0 +1,9 @@
+name: Remember the Fallen
+oracle_id: 7ed3918d-509a-4fe6-a32d-5899df8f9046
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Choose one or both —
+  • Return target creature card from your graveyard to your hand.
+  • Return target artifact card from your graveyard to your hand.

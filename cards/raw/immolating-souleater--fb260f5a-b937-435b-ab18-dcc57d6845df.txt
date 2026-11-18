@@ -1,0 +1,8 @@
+name: Immolating Souleater
+oracle_id: fb260f5a-b937-435b-ab18-dcc57d6845df
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Phyrexian Dog
+power/toughness: 1/1
+oracle_text:
+  {R/P}: This creature gets +1/+0 until end of turn. ({R/P} can be paid with either {R} or 2 life.)

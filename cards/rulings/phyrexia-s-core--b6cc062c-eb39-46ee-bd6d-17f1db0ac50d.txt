@@ -1,0 +1,5 @@
+name: Phyrexia's Core
+oracle_id: b6cc062c-eb39-46ee-bd6d-17f1db0ac50d
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Once you activate the ability and sacrifice an artifact, it’s too late for anyone to respond to try and prevent you from paying the cost.

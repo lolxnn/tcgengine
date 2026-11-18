@@ -1,0 +1,8 @@
+name: Soul Conduit
+oracle_id: b48befc5-a9f2-4a64-a16d-c883b034ea9c
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If a player can’t gain life, that player can’t exchange life totals with a player with a higher life total. If a player can’t lose life, that player can’t exchange life totals with a player with a lower life total. In either of these cases, neither player’s life total will change.
+- 2011-06-01 (wotc): If one of the targeted players is an illegal target when the activated ability tries to resolve, the exchange won’t happen. Neither player’s life total will change.
+- 2011-06-01 (wotc): In a Two-Headed Giant game, each player is considered to have the same life total as their team. If the two targeted players are on different teams, the teams will end up exchanging life totals. If the two targeted players are teammates, nothing will happen.
+- 2011-06-01 (wotc): When the life totals are exchanged, each player gains or loses the amount of life necessary to equal the other player’s previous life total. For example, if Player A has 5 life and Player B has 3 life before the exchange, Player A will lose 2 life and Player B will gain 2 life. Replacement effects may modify these gains and losses, and triggered abilities may trigger on them.

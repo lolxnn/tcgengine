@@ -1,0 +1,9 @@
+name: Viridian Harvest
+oracle_id: 48dc8f34-8c73-4155-8a3d-b26a35260e6b
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact
+  When enchanted artifact is put into a graveyard, you gain 6 life.
+keywords: Enchant

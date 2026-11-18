@@ -1,0 +1,8 @@
+name: Auriok Survivors
+oracle_id: 103b92c7-8f8e-4924-8d7e-fc0a01486e86
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Human Soldier
+power/toughness: 4/6
+oracle_text:
+  When this creature enters, you may return target Equipment card from your graveyard to the battlefield. If you do, you may attach it to this creature.

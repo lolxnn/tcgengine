@@ -1,0 +1,7 @@
+name: Pristine Talisman
+oracle_id: 1b3d7fce-e9fe-4176-9d9a-472415826cdd
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}. You gain 1 life.

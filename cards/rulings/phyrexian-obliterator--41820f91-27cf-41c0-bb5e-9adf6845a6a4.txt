@@ -1,0 +1,5 @@
+name: Phyrexian Obliterator
+oracle_id: 41820f91-27cf-41c0-bb5e-9adf6845a6a4
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If creatures an opponent controls are dealt lethal damage at the same time that Phyrexian Obliterator is dealt damage, those creatures will be destroyed before that player chooses permanents to sacrifice.

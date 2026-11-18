@@ -1,0 +1,7 @@
+name: Geth's Verdict
+oracle_id: 0f575f18-4606-4b85-9a90-07f8d8d46d06
+layout: normal
+mana_cost: {B}{B}
+type_line: Instant
+oracle_text:
+  Target player sacrifices a creature of their choice and loses 1 life.

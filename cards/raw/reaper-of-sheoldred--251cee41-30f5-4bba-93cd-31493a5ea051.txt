@@ -1,0 +1,10 @@
+name: Reaper of Sheoldred
+oracle_id: 251cee41-30f5-4bba-93cd-31493a5ea051
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Phyrexian Horror
+power/toughness: 2/5
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  Whenever a source deals damage to this creature, that source's controller gets a poison counter.
+keywords: Infect

@@ -1,0 +1,5 @@
+name: Viridian Harvest
+oracle_id: 48dc8f34-8c73-4155-8a3d-b26a35260e6b
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If the enchanted artifact and Viridian Harvest are put into the graveyard at the same time, you’ll still gain 6 life.

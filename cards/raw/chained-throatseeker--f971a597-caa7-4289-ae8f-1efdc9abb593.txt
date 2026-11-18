@@ -1,0 +1,10 @@
+name: Chained Throatseeker
+oracle_id: f971a597-caa7-4289-ae8f-1efdc9abb593
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Phyrexian Horror
+power/toughness: 5/5
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  This creature can't attack unless defending player is poisoned.
+keywords: Infect

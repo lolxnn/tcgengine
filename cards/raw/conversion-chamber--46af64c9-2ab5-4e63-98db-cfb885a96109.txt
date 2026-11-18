@@ -1,0 +1,8 @@
+name: Conversion Chamber
+oracle_id: 46af64c9-2ab5-4e63-98db-cfb885a96109
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: Exile target artifact card from a graveyard. Put a charge counter on this artifact.
+  {2}, {T}, Remove a charge counter from this artifact: Create a 3/3 colorless Phyrexian Golem artifact creature token.

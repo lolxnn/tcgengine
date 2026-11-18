@@ -1,0 +1,8 @@
+name: Corrosive Gale
+oracle_id: 6143073f-4110-4a37-bc0c-89fbda2fc839
+layout: normal
+mana_cost: {X}{G/P}
+type_line: Sorcery
+oracle_text:
+  ({G/P} can be paid with either {G} or 2 life.)
+  Corrosive Gale deals X damage to each creature with flying.

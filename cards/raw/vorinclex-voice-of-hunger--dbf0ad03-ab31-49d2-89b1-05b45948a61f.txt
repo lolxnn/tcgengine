@@ -1,0 +1,11 @@
+name: Vorinclex, Voice of Hunger
+oracle_id: dbf0ad03-ab31-49d2-89b1-05b45948a61f
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Legendary Creature — Phyrexian Praetor
+power/toughness: 7/6
+oracle_text:
+  Trample
+  Whenever you tap a land for mana, add one mana of any type that land produced.
+  Whenever an opponent taps a land for mana, that land doesn't untap during its controller's next untap step.
+keywords: Trample

@@ -1,0 +1,9 @@
+name: Evil Presence
+oracle_id: 3d8ac41c-0566-48b2-a744-39db2f72272c
+layout: normal
+mana_cost: {B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Enchanted land is a Swamp.
+keywords: Enchant

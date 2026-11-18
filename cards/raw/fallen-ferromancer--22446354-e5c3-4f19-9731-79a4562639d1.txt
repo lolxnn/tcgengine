@@ -1,0 +1,10 @@
+name: Fallen Ferromancer
+oracle_id: 22446354-e5c3-4f19-9731-79a4562639d1
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Phyrexian Human Shaman
+power/toughness: 1/1
+oracle_text:
+  Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  {1}{R}, {T}: This creature deals 1 damage to any target.
+keywords: Infect

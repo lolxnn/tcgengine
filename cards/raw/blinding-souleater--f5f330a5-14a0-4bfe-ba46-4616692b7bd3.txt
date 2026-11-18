@@ -1,0 +1,8 @@
+name: Blinding Souleater
+oracle_id: f5f330a5-14a0-4bfe-ba46-4616692b7bd3
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Phyrexian Cleric
+power/toughness: 1/3
+oracle_text:
+  {W/P}, {T}: Tap target creature. ({W/P} can be paid with either {W} or 2 life.)

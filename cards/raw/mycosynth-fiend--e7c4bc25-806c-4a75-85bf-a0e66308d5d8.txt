@@ -1,0 +1,8 @@
+name: Mycosynth Fiend
+oracle_id: e7c4bc25-806c-4a75-85bf-a0e66308d5d8
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Phyrexian Horror
+power/toughness: 2/2
+oracle_text:
+  This creature gets +1/+1 for each poison counter your opponents have.

@@ -1,0 +1,5 @@
+name: Auriok Survivors
+oracle_id: 103b92c7-8f8e-4924-8d7e-fc0a01486e86
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): If Auriok Survivors is no longer on the battlefield when its "enters" ability resolves, the Equipment will return to the battlefield and remain unattached.

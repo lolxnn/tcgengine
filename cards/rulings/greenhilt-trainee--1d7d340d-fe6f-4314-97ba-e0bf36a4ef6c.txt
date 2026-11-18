@@ -1,0 +1,5 @@
+name: Greenhilt Trainee
+oracle_id: 1d7d340d-fe6f-4314-97ba-e0bf36a4ef6c
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Once Greenhilt Trainee’s ability is activated, it will resolve as normal even if Greenhilt Trainee’s power is less than 4 at that time (perhaps because an Equipment attached to it was destroyed).

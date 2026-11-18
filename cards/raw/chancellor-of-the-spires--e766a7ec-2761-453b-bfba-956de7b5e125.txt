@@ -1,0 +1,11 @@
+name: Chancellor of the Spires
+oracle_id: e766a7ec-2761-453b-bfba-956de7b5e125
+layout: normal
+mana_cost: {4}{U}{U}{U}
+type_line: Creature — Phyrexian Sphinx
+power/toughness: 5/7
+oracle_text:
+  You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent mills seven cards.
+  Flying
+  When this creature enters, you may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.
+keywords: Flying, Mill

@@ -1,0 +1,10 @@
+name: Sickleslicer
+oracle_id: 7a004a4b-b53b-4b8e-86f5-528c1082e146
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +2/+2.
+  Equip {4}
+keywords: Equip, Living weapon

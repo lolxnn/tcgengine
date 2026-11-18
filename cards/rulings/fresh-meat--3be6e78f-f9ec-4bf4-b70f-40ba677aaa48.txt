@@ -1,0 +1,5 @@
+name: Fresh Meat
+oracle_id: 3be6e78f-f9ec-4bf4-b70f-40ba677aaa48
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Fresh Meat counts all creatures you owned that went to the graveyard this turn, including creature tokens that entered under your control and nontoken creatures you owned but didn't control.

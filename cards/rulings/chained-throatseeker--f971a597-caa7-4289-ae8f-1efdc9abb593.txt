@@ -1,0 +1,5 @@
+name: Chained Throatseeker
+oracle_id: f971a597-caa7-4289-ae8f-1efdc9abb593
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): A player is poisoned if that player has one or more poison counters.

@@ -1,0 +1,9 @@
+name: Blade Splicer
+oracle_id: 194166ad-0179-42a3-86b9-ba7f322ec576
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Phyrexian Human Artificer
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+  Golems you control have first strike.

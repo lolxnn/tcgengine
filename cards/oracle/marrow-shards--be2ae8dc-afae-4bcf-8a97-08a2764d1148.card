@@ -1,0 +1,7 @@
+(card "Marrow Shards"
+  (oracle-id "be2ae8dc-afae-4bcf-8a97-08a2764d1148")
+  (cost {W/P})
+  (types instant)
+  ; ({W/P} can be paid with either {W} or 2 life.)
+  ; Marrow Shards deals 1 damage to each attacking creature.
+  (spell (for-each c (permanents (and creature attacking)) (damage this 1 c))))

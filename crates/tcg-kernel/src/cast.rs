@@ -190,13 +190,16 @@ impl PayFrame {
         own_scope: bool,
     ) -> PayFrame {
         let m = cost.mana.unwrap_or_default();
+        // 107.4f: each Phyrexian symbol is a part of its own (its color's mana, or 2 life).
+        let phyrexian =
+            (0..5u8).flat_map(|c| core::iter::repeat_n(CostPart::Phyrexian(c), m.phyrexian[c as usize] as usize));
         PayFrame {
             player,
             object,
             ctx,
             generic: m.generic,
             colored: m.colored,
-            parts: cost.parts.iter().cloned().enumerate().map(|(i, p)| (i as u32, p)).collect(),
+            parts: cost.parts.iter().cloned().chain(phyrexian).enumerate().map(|(i, p)| (i as u32, p)).collect(),
             abilities_phase: m.mana_value() > 0,
             cancellable,
             own_scope,
@@ -409,6 +412,7 @@ impl Game {
                     m.x += v.x;
                     for k in 0..5 {
                         m.colored[k] += v.colored[k];
+                        m.phyrexian[k] += v.phyrexian[k];
                     }
                     any = true;
                 } else {
@@ -756,6 +760,12 @@ impl Game {
                         return Afford::Unpayable;
                     }
                 }
+                // 107.4f: 2 life, or else one mana of its color.
+                CostPart::Phyrexian(c) => {
+                    if self.state.player(p).life < 2 {
+                        extra_mana.colored[*c as usize] += 1;
+                    }
+                }
                 // 606.4, 118.3: counters to remove must be there.
                 CostPart::Loyalty(n) if *n < 0 => {
                     if source.is_none_or(|s| self.counters_on(s, "loyalty") < n.unsigned_abs()) {
@@ -789,6 +799,7 @@ impl Game {
                         extra_mana.generic += c.generic;
                         for k in 0..5 {
                             extra_mana.colored[k] += c.colored[k];
+                            extra_mana.phyrexian[k] += c.phyrexian[k];
                         }
                     }
                     // It depends on a choice made while paying ("pay its mana cost"): unknown.
@@ -809,9 +820,24 @@ impl Game {
         m.generic += extra_mana.generic;
         for k in 0..5 {
             m.colored[k] += extra_mana.colored[k];
+            m.phyrexian[k] += extra_mana.phyrexian[k];
+        }
+        // 107.4f, 119.4: Phyrexian symbols are paid with 2 life each while the life lasts, else
+        // with mana of their color. Life for some but not all: which ones is a choice (Unknown).
+        let phyrexian: u32 = m.phyrexian.iter().sum();
+        if phyrexian > 0 {
+            let life = self.state.player(p).life;
+            if life < 2 {
+                for k in 0..5 {
+                    m.colored[k] += m.phyrexian[k];
+                }
+            } else if life < 2 * i64::from(phyrexian) {
+                unknown = true;
+            }
+            m.phyrexian = [0; 5];
         }
         if m.mana_value() == 0 {
-            return Afford::Payable;
+            return if unknown { Afford::Unknown } else { Afford::Payable };
         }
         // Supply: pool units, then sources (a source reserved by another component, e.g. a
         // creature that might be sacrificed, makes the answer Unknown).
@@ -898,6 +924,7 @@ impl Game {
                         m.generic += c.generic;
                         for k in 0..5 {
                             m.colored[k] += c.colored[k];
+                            m.phyrexian[k] += c.phyrexian[k];
                         }
                     }
                     _ => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
@@ -1418,6 +1445,7 @@ impl Game {
                         m.generic += c.generic;
                         for k in 0..5 {
                             m.colored[k] += c.colored[k];
+                            m.phyrexian[k] += c.phyrexian[k];
                         }
                         cost.mana = Some(m);
                     }
@@ -1660,7 +1688,8 @@ impl Game {
     /// mana whose restriction the payment's subject meets (106.6).
     fn spendable(&self, f: &PayFrame) -> Vec<u8> {
         let p = self.state.player(f.player);
-        let fits = |c: u8| (c < 5 && f.colored[c as usize] > 0) || f.generic > 0;
+        let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
+        let fits = |c: u8| (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c))) || f.generic > 0;
         let mut out: Vec<u8> = (0..6u8).filter(|&c| p.pool[c as usize] > 0 && fits(c)).collect();
         if let Some(s) = f.subject {
             for (i, (c, r)) in p.restricted.iter().enumerate().take(249) {
@@ -1677,6 +1706,11 @@ impl Game {
         // A pending mana part is added to the mana owed, not paid as a part.
         if matches!(part, CostPart::Mana(_)) {
             return false;
+        }
+        // 107.4f, 119.4: paying a Phyrexian symbol as a part is paying 2 life (its mana is
+        // spent like any other).
+        if matches!(part, CostPart::Phyrexian(_)) {
+            return self.state.player(f.player).life >= 2;
         }
         let cost = Cost { mana: None, parts: vec![part.clone()] };
         self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this)) != Afford::Unpayable
@@ -1715,6 +1749,7 @@ impl Game {
                         added.generic += c.generic;
                         for k in 0..5 {
                             added.colored[k] += c.colored[k];
+                            added.phyrexian[k] += c.phyrexian[k];
                         }
                         any = true;
                         false
@@ -1727,6 +1762,14 @@ impl Game {
                 f.generic += added.generic;
                 for k in 0..5 {
                     f.colored[k] += added.colored[k];
+                }
+                // 107.4f: its Phyrexian symbols become parts of their own.
+                let mut next = f.parts.iter().map(|(j, _)| j + 1).max().unwrap_or(0).max(1000);
+                for c in 0..5u8 {
+                    for _ in 0..added.phyrexian[c as usize] {
+                        f.parts.push((next, CostPart::Phyrexian(c)));
+                        next += 1;
+                    }
                 }
                 f.abilities_phase = added.mana_value() > 0;
             }
@@ -1799,8 +1842,13 @@ impl Game {
                 } else {
                     (s, Event::SpendMana { player, color: s })
                 };
+                // Colored first, then a Phyrexian symbol of that color (only its color or life
+                // pays it, so this is never worse than paying generic), then generic.
+                let phyrexian = f.parts.iter().position(|(_, p)| c < 5 && *p == CostPart::Phyrexian(c));
                 if c < 5 && f.colored[c as usize] > 0 {
                     f.colored[c as usize] -= 1;
+                } else if let Some(k) = phyrexian {
+                    f.parts.remove(k);
                 } else {
                     f.generic -= 1;
                 }
@@ -1825,6 +1873,12 @@ impl Game {
                             .map(|&o| crate::frames::move_to(o, Zone::Graveyard, Position::Top))
                             .collect();
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                    }
+                    // 107.4f: a Phyrexian symbol paid with 2 life.
+                    CostPart::Phyrexian(_) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let player = f.player;
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::LifeLoss { player, amount: 2 }]))
                     }
                     CostPart::PayLife(n) => {
                         f.parts.retain(|(j, _)| *j != i);

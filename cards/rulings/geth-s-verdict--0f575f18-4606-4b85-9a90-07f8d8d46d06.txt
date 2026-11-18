@@ -1,0 +1,5 @@
+name: Geth's Verdict
+oracle_id: 0f575f18-4606-4b85-9a90-07f8d8d46d06
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): As long as the player is a legal target when Geth’s Verdict resolves, that player loses 1 life even if they didn’t sacrifice a creature (most likely because they didn’t control any).

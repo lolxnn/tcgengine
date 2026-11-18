@@ -1,0 +1,9 @@
+name: Dispatch
+oracle_id: 133c99c0-3652-410f-8100-68015a47af9f
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Tap target creature.
+  Metalcraft — If you control three or more artifacts, exile that creature.
+keywords: Metalcraft

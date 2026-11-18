@@ -1,0 +1,9 @@
+name: Chancellor of the Forge
+oracle_id: 0aedf049-db6b-420e-80e7-591ed38d4fba
+layout: normal
+mana_cost: {4}{R}{R}{R}
+type_line: Creature — Phyrexian Giant
+power/toughness: 5/5
+oracle_text:
+  You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, create a 1/1 red Phyrexian Goblin creature token with haste.
+  When this creature enters, create X 1/1 red Phyrexian Goblin creature tokens with haste, where X is the number of creatures you control.

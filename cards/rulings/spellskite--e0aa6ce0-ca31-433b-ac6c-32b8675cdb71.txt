@@ -1,0 +1,10 @@
+name: Spellskite
+oracle_id: e0aa6ce0-ca31-433b-ac6c-32b8675cdb71
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If Spellskite leaves the battlefield before its ability resolves or otherwise becomes an illegal target for the target spell or ability before its ability resolves, no targets are changed.
+- 2020-08-07 (wotc): If a spell or ability has a variable number of targets, you can't change the number of targets.
+- 2020-08-07 (wotc): If a spell or ability has multiple targets but doesn't use the word “target” multiple times, such as the ability of Deepglow Skate, you can only change one of the targets to Spellskite.
+- 2020-08-07 (wotc): If changing one target of a spell or ability to Spellskite would make other targets of that spell or ability illegal, that target can't be changed to Spellskite.
+- 2020-08-07 (wotc): If the spell or ability has multiple instances of the word “target,” you choose which one target you're changing to Spellskite as Spellskite's ability resolves.
+- 2020-08-07 (wotc): You can activate Spellskite's ability even if Spellskite isn't a legal target for the target spell or ability—or even if that spell or ability has no targets. In this case, no targets are changed.

@@ -1,0 +1,5 @@
+name: Numbing Dose
+oracle_id: e42d087e-c999-4f9a-bdc5-4327e8ce94b6
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Numbing Dose may target and may enchant an untapped artifact or creature.

@@ -1,0 +1,10 @@
+name: Dementia Bat
+oracle_id: 95c76175-e3a6-4bf4-a8da-d1179851efe5
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Phyrexian Bat
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {4}{B}, Sacrifice this creature: Target player discards two cards.
+keywords: Flying

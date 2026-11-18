@@ -1,0 +1,10 @@
+name: Spined Thopter
+oracle_id: 45f2af87-0235-49f8-a63d-370faff3a097
+layout: normal
+mana_cost: {2}{U/P}
+type_line: Artifact Creature — Phyrexian Thopter
+power/toughness: 2/1
+oracle_text:
+  ({U/P} can be paid with either {U} or 2 life.)
+  Flying
+keywords: Flying

@@ -1,0 +1,6 @@
+name: Priest of Urabrask
+oracle_id: e4bd8910-770b-4220-8a26-2673491f4a3e
+source: Scryfall rulings API
+
+- 2011-01-25 (wotc): The triggered ability isn't a mana ability. It uses the stack and can be responded to.
+- 2011-01-25 (wotc): You get the mana whether you want it or not. If you don't spend it, it will disappear at the end of the current step (or phase).

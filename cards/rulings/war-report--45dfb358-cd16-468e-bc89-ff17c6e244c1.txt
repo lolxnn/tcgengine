@@ -1,0 +1,5 @@
+name: War Report
+oracle_id: 45dfb358-cd16-468e-bc89-ff17c6e244c1
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): Each artifact creature on the battlefield is counted twice.

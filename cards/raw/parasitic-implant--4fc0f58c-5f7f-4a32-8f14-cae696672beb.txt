@@ -1,0 +1,9 @@
+name: Parasitic Implant
+oracle_id: 4fc0f58c-5f7f-4a32-8f14-cae696672beb
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  At the beginning of your upkeep, enchanted creature's controller sacrifices it and you create a 1/1 colorless Phyrexian Myr artifact creature token.
+keywords: Enchant

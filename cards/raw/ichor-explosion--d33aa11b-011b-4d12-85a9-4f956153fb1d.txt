@@ -1,0 +1,8 @@
+name: Ichor Explosion
+oracle_id: d33aa11b-011b-4d12-85a9-4f956153fb1d
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  All creatures get -X/-X until end of turn, where X is the sacrificed creature's power.

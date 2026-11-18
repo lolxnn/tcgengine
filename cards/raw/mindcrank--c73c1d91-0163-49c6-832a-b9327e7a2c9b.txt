@@ -1,0 +1,8 @@
+name: Mindcrank
+oracle_id: c73c1d91-0163-49c6-832a-b9327e7a2c9b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever an opponent loses life, that player mills that many cards. (Damage causes loss of life.)
+keywords: Mill

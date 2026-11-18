@@ -1,0 +1,12 @@
+(card "Phyrexian Ingester"
+  (oracle-id "ec9c35f2-6a68-45e7-a86e-9f5af9fe28fc")
+  (cost {6}{U})
+  (types creature)
+  (subtypes phyrexian beast)
+  (pt 3 3)
+  ; Imprint — When this creature enters, you may exile target nontoken creature.
+  ; This creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not token))))
+    (may :by you (exile-linked t)))
+  (static (affect this (modify-pt (sum-over c (linked) (power c)) (sum-over c (linked) (toughness c))))))

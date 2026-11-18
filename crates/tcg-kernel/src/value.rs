@@ -117,6 +117,12 @@ impl Canon for Value {
                     s.u32(n);
                 }
                 s.u32(m.x);
+                if m.phyrexian != [0; 5] {
+                    s.u8(0x50);
+                    for n in m.phyrexian {
+                        s.u32(n);
+                    }
+                }
             }
         }
     }

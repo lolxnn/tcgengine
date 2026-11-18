@@ -1,0 +1,8 @@
+name: Gut Shot
+oracle_id: 9afb3b6e-4909-4efa-aa79-81c0229411c9
+layout: normal
+mana_cost: {R/P}
+type_line: Instant
+oracle_text:
+  ({R/P} can be paid with either {R} or 2 life.)
+  Gut Shot deals 1 damage to any target.

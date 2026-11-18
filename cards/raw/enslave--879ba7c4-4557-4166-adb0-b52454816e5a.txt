@@ -1,0 +1,10 @@
+name: Enslave
+oracle_id: 879ba7c4-4557-4166-adb0-b52454816e5a
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  You control enchanted creature.
+  At the beginning of your upkeep, enchanted creature deals 1 damage to its owner.
+keywords: Enchant

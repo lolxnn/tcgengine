@@ -104,10 +104,13 @@ pub struct ManaCost {
     pub colored: [u32; 5],
     /// The number of {X} symbols (107.3).
     pub x: u32,
+    /// 107.4f: Phyrexian mana symbols {W/P} … {G/P}, W U B R G: each paid with one mana of its
+    /// color or 2 life.
+    pub phyrexian: [u32; 5],
 }
 
 impl ManaCost {
-    /// Parses `{2}{G}{G}` and `{X}`; anything else (hybrid, Phyrexian, {C}) is rejected.
+    /// Parses `{2}{G}{G}`, `{X}` and Phyrexian `{G/P}`; anything else (hybrid, {C}) is rejected.
     pub fn parse(s: &str) -> Option<ManaCost> {
         let mut cost = ManaCost::default();
         let mut rest = s.trim();
@@ -122,6 +125,11 @@ impl ManaCost {
                 "R" => cost.colored[3] += 1,
                 "G" => cost.colored[4] += 1,
                 "X" => cost.x += 1,
+                "W/P" => cost.phyrexian[0] += 1,
+                "U/P" => cost.phyrexian[1] += 1,
+                "B/P" => cost.phyrexian[2] += 1,
+                "R/P" => cost.phyrexian[3] += 1,
+                "G/P" => cost.phyrexian[4] += 1,
                 n => cost.generic += n.parse::<u32>().ok()?,
             }
             rest = &inner[end + 1..];
@@ -131,7 +139,8 @@ impl ManaCost {
 
     /// 202.3
     pub fn mana_value(&self) -> u32 {
-        self.generic + self.colored.iter().sum::<u32>()
+        // 202.3: a Phyrexian symbol counts 1, like its colored symbol.
+        self.generic + self.colored.iter().sum::<u32>() + self.phyrexian.iter().sum::<u32>()
     }
 }
 

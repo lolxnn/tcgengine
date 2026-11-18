@@ -1,0 +1,5 @@
+name: Artillerize
+oracle_id: d14a8d90-13c0-4eb0-ab7b-86edb2c7fb96
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The artifact or creature is sacrificed as costs are paid. Players can’t respond to the paying of costs by trying to destroy that artifact or creature.

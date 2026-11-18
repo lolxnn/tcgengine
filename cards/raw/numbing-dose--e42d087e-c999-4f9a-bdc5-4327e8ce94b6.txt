@@ -1,0 +1,10 @@
+name: Numbing Dose
+oracle_id: e42d087e-c999-4f9a-bdc5-4327e8ce94b6
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact or creature
+  Enchanted permanent doesn't untap during its controller's untap step.
+  At the beginning of the upkeep of enchanted permanent's controller, that player loses 1 life.
+keywords: Enchant

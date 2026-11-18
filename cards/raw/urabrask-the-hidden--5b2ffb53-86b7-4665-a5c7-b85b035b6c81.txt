@@ -1,0 +1,9 @@
+name: Urabrask the Hidden
+oracle_id: 5b2ffb53-86b7-4665-a5c7-b85b035b6c81
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Phyrexian Praetor
+power/toughness: 4/4
+oracle_text:
+  Creatures you control have haste.
+  Creatures your opponents control enter tapped.

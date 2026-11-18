@@ -1,0 +1,7 @@
+name: Despise
+oracle_id: b13b40f1-1b1f-40e8-989b-ef24dc05007a
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target opponent reveals their hand. You choose a creature or planeswalker card from it. That player discards that card.

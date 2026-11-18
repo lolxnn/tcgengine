@@ -1,0 +1,10 @@
+name: Jor Kadeen, the Prevailer
+oracle_id: 7c4dbaa8-e24f-4126-81fe-3f218f520d8c
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 5/4
+oracle_text:
+  First strike
+  Metalcraft — Creatures you control get +3/+0 as long as you control three or more artifacts.
+keywords: Metalcraft, First strike

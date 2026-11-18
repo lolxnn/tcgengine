@@ -1,0 +1,8 @@
+name: Greenhilt Trainee
+oracle_id: 1d7d340d-fe6f-4314-97ba-e0bf36a4ef6c
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 2/3
+oracle_text:
+  {T}: Target creature gets +4/+4 until end of turn. Activate only if this creature's power is 4 or greater.

@@ -1,0 +1,5 @@
+name: Parasitic Implant
+oracle_id: 4fc0f58c-5f7f-4a32-8f14-cae696672beb
+source: Scryfall rulings API
+
+- 2011-06-01 (wotc): The controller of Parasitic Implant will control the Myr token no matter who controlled and sacrificed the enchanted creature.

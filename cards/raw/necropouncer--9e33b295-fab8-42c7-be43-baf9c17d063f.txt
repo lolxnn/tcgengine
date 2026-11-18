@@ -1,0 +1,10 @@
+name: Necropouncer
+oracle_id: 9e33b295-fab8-42c7-be43-baf9c17d063f
+layout: normal
+mana_cost: {6}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +3/+1 and has haste.
+  Equip {2}
+keywords: Equip, Living weapon
