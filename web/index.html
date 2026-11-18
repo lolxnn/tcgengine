@@ -2,9 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport-fit=cover: edge to edge, the layout keeps clear of notches with env(safe-area-*). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>tcg-engine simulator</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='3' width='20' height='26' rx='3' fill='%23e2b45a'/><rect x='9' y='6' width='14' height='20' rx='2' fill='%237fa8d8'/></svg>" />
+    <meta name="description" content="A deterministic Magic: The Gathering rules engine, playable in the browser." />
+    <meta name="theme-color" content="#0b0f0e" />
+    <!-- Installable (public/manifest.webmanifest): fullscreen where supported, else standalone. -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+    <!-- iOS: home screen icon, full screen without Safari's bars, content under the status bar. -->
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="tcg-engine" />
   </head>
   <body>
     <div id="app"></div>
