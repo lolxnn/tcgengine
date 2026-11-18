@@ -328,7 +328,25 @@ impl Game {
                 None
             }
             // 615.12: damage that can't be prevented.
-            ReplaceAction::Prevent(_) if matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. }) => None,
+            ReplaceAction::Prevent(_) | ReplaceAction::PreventThen(..)
+                if matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. }) =>
+            {
+                None
+            }
+            // 615.5: the prevention, then the additional effect immediately afterward.
+            ReplaceAction::PreventThen(up_to, program) => {
+                let n = up_to.as_ref().map(|e| self.eval(rule.ctx, &env, e).int().max(0) as u32);
+                if let Event::Damage { amount, .. } = &mut f.queue[0].event {
+                    *amount = n.map_or(0, |n| amount.saturating_sub(n));
+                }
+                if matches!(f.queue[0].event, Event::Damage { amount: 0, .. }) {
+                    f.queue.remove(0);
+                }
+                let mut prog_env = env;
+                prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
+                let pf = ProgFrame::rule(Prog::Rule(program.clone()), rule.ctx, prog_env);
+                Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
+            }
             ReplaceAction::Prevent(up_to) => {
                 let n = up_to.as_ref().map(|e| self.eval(rule.ctx, &env, e).int().max(0) as u32);
                 if let Event::Damage { amount, .. } = &mut f.queue[0].event {

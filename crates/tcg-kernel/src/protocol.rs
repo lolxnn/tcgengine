@@ -36,6 +36,9 @@ pub enum Reason {
     Divide(TargetChoice),
     /// 205.3m: a creature type, the index into the database's creature types.
     CreatureType,
+    /// 110.4: a permanent type: artifact, battle, creature, enchantment, land, planeswalker
+    /// (0..5).
+    PermanentType,
     /// 700.2: the mode, 1-based.
     Mode,
     /// 601.2b, 118.9: how the spell is cast: 0 = paying its mana cost (when that's possible),

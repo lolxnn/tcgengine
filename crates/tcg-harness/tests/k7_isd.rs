@@ -357,3 +357,125 @@ fn remove_counters_and_transform() {
         Some(0)
     );
 }
+
+/// "When Garruk has two or fewer loyalty counters on him, transform him": a state trigger.
+/// CR: 603.8
+#[test]
+fn state_trigger_transforms() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Forest"; 4], hand: vec!["Garruk Relentless"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    d.cast(P0, "Garruk Relentless", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let garruk = d.find(P0, "Garruk Relentless", true);
+    let bear = d.find(P1, "Runeclaw Bear", true);
+    let fight = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, ability: 1, .. } if *source == garruk))
+        .expect("the first 0 ability");
+    d.answer(fight);
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let c = d.game.chars(garruk).expect("Garruk");
+    assert_eq!(c.name, "Garruk, the Veil-Cursed", "1 loyalty: the state trigger transformed him");
+}
+
+/// "Choose one — • Return target creature card … • Return two target Zombie cards …": the
+/// targets depend on the mode, chosen first.
+/// CR: 700.2a, 601.2c
+#[test]
+fn targets_depend_on_the_mode() {
+    let play = |mode: u32| {
+        let mut d = scenario(
+            Spec {
+                battlefield: vec!["Swamp"],
+                hand: vec!["Ghoulcaller's Chant"],
+                graveyard: vec!["Runeclaw Bear", "Diregraf Ghoul", "Walking Corpse"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        let chant = d.find(P0, "Ghoulcaller's Chant", false);
+        d.answer(Response::Cast(chant));
+        assert!(pending(&d.game, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::Mode, .. })));
+        d.answer(Response::Number(mode));
+        let mut picked = 0;
+        while let DecisionKind::ChooseTarget { among, .. } = d.pending() {
+            let pick = among
+                .iter()
+                .find(|t| matches!(t, TargetChoice::Object(o) if d.game.chars(*o).is_some_and(|c| mode == 1 || c.subtypes.iter().any(|s| s == "zombie"))))
+                .copied()
+                .expect("a candidate");
+            if mode == 1 {
+                assert_eq!(among.len(), 3, "any creature card");
+            } else {
+                assert!(among.iter().all(|t| matches!(t, TargetChoice::Object(o) if d.game.chars(*o).is_some_and(|c| c.subtypes.iter().any(|s| s == "zombie")))), "Zombies only");
+            }
+            d.answer(Response::Target(pick));
+            picked += 1;
+            if pending(&d.game, |k| matches!(k, DecisionKind::ChooseTarget { .. }))
+                && legal(&d).contains(&Response::Done)
+                && picked >= 2
+            {
+                d.answer(Response::Done);
+            }
+        }
+        d.pay(vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        d.game.view(Audience::Omniscient).players[0].hand.len()
+    };
+    let hand1 = play(1);
+    let hand2 = play(2);
+    assert_eq!(hand2, hand1 + 1, "two cards back with the second mode, one with the first");
+}
+
+/// "Prevent that damage and remove a +1/+1 counter from it": prevention with an additional
+/// effect immediately afterward.
+/// CR: 615.5
+#[test]
+fn prevention_with_an_additional_effect() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Swamp"; 3], vec!["Mountain"]].concat(),
+            hand: vec!["Unbreathing Horde", "Shock"],
+            graveyard: vec!["Diregraf Ghoul", "Walking Corpse"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Unbreathing Horde", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let horde = d.find(P0, "Unbreathing Horde", true);
+    assert_eq!(d.game.chars(horde).and_then(|c| c.power), Some(2), "two Zombie cards in the graveyard");
+    d.cast(P0, "Shock", &[TargetChoice::Object(horde)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    let o = v.battlefield.iter().find(|o| o.id == horde).expect("still there");
+    assert_eq!(o.damage, 0, "prevented");
+    assert_eq!(d.game.chars(horde).and_then(|c| c.power), Some(1), "one counter removed");
+}
+
+/// "Choose a permanent type. Return all cards of the chosen type from your graveyard."
+/// CR: 110.4, 608.2d
+#[test]
+fn choose_a_permanent_type() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Forest"; 5],
+            hand: vec!["Creeping Renaissance"],
+            graveyard: vec!["Runeclaw Bear", "Siege Mastodon", "Forest", "Shock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let before = d.game.view(Audience::Omniscient).players[0].hand.len();
+    d.cast(P0, "Creeping Renaissance", &[], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::PermanentType, .. })));
+    d.answer(Response::Number(2)); // creature
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[0].hand.len(), before - 1 + 2, "the two creature cards (the spell left the hand)");
+    assert_eq!(v.players[0].graveyard.len(), 3, "the Forest, the Shock and the spell itself");
+}

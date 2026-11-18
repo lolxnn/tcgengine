@@ -1,0 +1,15 @@
+(card "Ghoulcaller's Chant"
+  (oracle-id "b685fff3-f1b4-42d5-9b7b-e0885bcc92d2")
+  (cost {B})
+  (types sorcery)
+  ; Choose one —
+  ; • Return target creature card from your graveyard to your hand.
+  ; • Return two target Zombie cards from your graveyard to your hand.
+  (spell
+    (choose-one
+      (mode
+        (target c (cards-in you graveyard creature))
+        (move c :to hand))
+      (mode
+        (target zs (cards-in you graveyard (subtype zombie)) :count 2)
+        (move zs :to hand)))))

@@ -843,6 +843,11 @@ impl Session {
                     format!("{n} damage")
                 }
                 DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. } => format!("X = {n}"),
+                DecisionKind::ChooseNumber { reason: Reason::PermanentType, .. } => {
+                    ["Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker"]
+                        .get(*n as usize)
+                        .map_or_else(|| n.to_string(), |t| (*t).to_string())
+                }
                 _ => n.to_string(),
             },
         }
@@ -866,6 +871,7 @@ impl Session {
                 Reason::ChooseColor => "Choose a color".into(),
                 Reason::CardName { .. } => "Choose a card name".into(),
                 Reason::CreatureType => "Choose a creature type".into(),
+                Reason::PermanentType => "Choose a permanent type".into(),
                 Reason::Mode => "Choose a mode".into(),
                 Reason::CastingCost => "How to cast it".into(),
                 Reason::LegendRule => "Legend rule: keep which one?".into(),

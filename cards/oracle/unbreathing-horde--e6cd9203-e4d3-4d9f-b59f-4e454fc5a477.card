@@ -1,0 +1,17 @@
+(card "Unbreathing Horde"
+  (oracle-id "e6cd9203-e4d3-4d9f-b59f-4e454fc5a477")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 0 0)
+  ; This creature enters with a +1/+1 counter on it for each other Zombie you control and each
+  ; Zombie card in your graveyard.
+  (static
+    (replace (enters h (is this))
+      (modify
+        (with-counters +1/+1
+          (+ (count (permanents (and (subtype zombie) (controlled-by you) other)))
+             (count (cards-in you graveyard (subtype zombie))))))))
+  ; If this creature would be dealt damage, prevent that damage and remove a +1/+1 counter from
+  ; it.
+  (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))

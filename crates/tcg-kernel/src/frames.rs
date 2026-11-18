@@ -206,7 +206,11 @@ impl Game {
                 Next::Ask(Frame::Legend { from }, controller, kind)
             }
             Frame::Sba => match self.sba_events() {
-                events if events.is_empty() => Next::Pop,
+                // 603.8: with no state-based action left, state triggers.
+                events if events.is_empty() => match self.state_triggers() {
+                    t if t.is_empty() => Next::Pop,
+                    t => Next::Then(propose(Cause::Procedure, t)),
+                },
                 events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events)))),
             },
             Frame::Attackers { declared, at } => {

@@ -84,6 +84,8 @@ pub enum Pred {
     NameIs(alloc::string::String),
     /// Has the creature type given as a value (a chosen type).
     SubtypeValue(Box<Expr>),
+    /// The permanent type a choice stored (an index into `PERMANENT_TYPES`, 110.4).
+    TypeValue(Box<Expr>),
     /// Was dealt damage this turn by the object (turn history).
     DealtDamageBy(Box<Expr>),
     /// Is in this zone.
@@ -589,6 +591,8 @@ pub struct Target {
     pub shares: Option<Bind>,
     /// "another target" (115.3): what these earlier slots chose can't be chosen here.
     pub other_than: Vec<Bind>,
+    /// 700.2, 601.2c: a target of one mode only (1-based); chosen only if that mode is.
+    pub mode: Option<u32>,
 }
 
 impl Ability {
@@ -610,7 +614,19 @@ pub enum ValueDomain {
     CardName,
     /// 205.3m: a creature type (an index into the creature types of the database's cards).
     CreatureType,
+    /// 110.4: a permanent type (an index into [`PERMANENT_TYPES`]).
+    PermanentType,
 }
+
+/// 110.4: the six permanent types, in the order a permanent-type choice offers them.
+pub const PERMANENT_TYPES: [CardType; 6] = [
+    CardType::Artifact,
+    CardType::Battle,
+    CardType::Creature,
+    CardType::Enchantment,
+    CardType::Land,
+    CardType::Planeswalker,
+];
 
 /// What is chosen as the ability is put on the stack (ir-v2 §5.1).
 #[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
@@ -844,6 +860,8 @@ pub enum EventKind {
     AttackerBlocked,
     /// 509.3a: a creature blocks (once each combat, however many creatures it blocks).
     Blocks,
+    /// 603.8: a state trigger (no event: its condition is checked).
+    State,
     /// A player lost control of a permanent (its control changed away from them; 108.4).
     ControlLost,
     /// 701.3: became unattached from a permanent (unattached, attached elsewhere, or left the
@@ -939,6 +957,8 @@ pub struct EventPattern {
     pub combat: bool,
     /// The kind of counters (`PutCounters`).
     pub counter: Option<alloc::string::String>,
+    /// 603.8: a state trigger's condition.
+    pub state: Option<Expr>,
 }
 
 impl EventPattern {
@@ -958,6 +978,7 @@ impl EventPattern {
             step: None,
             counter: None,
             combat: false,
+            state: None,
         }
     }
 }
@@ -986,6 +1007,8 @@ pub enum ReplaceAction {
     Instead(alloc::sync::Arc<Program>),
     /// 615.1: prevent the damage (all of it, or up to the amount).
     Prevent(Option<Expr>),
+    /// 615.5: prevent it, then an additional effect immediately afterward.
+    PreventThen(Option<Expr>, alloc::sync::Arc<Program>),
     /// 614.12a: "as ~ enters": the program runs (choices are made) before it enters; the event
     /// then happens, and what `this` remembers or is affected by carries to the new object.
     AsEnters(alloc::sync::Arc<Program>),

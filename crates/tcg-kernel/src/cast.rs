@@ -234,6 +234,7 @@ impl Game {
     fn targets_possible(&self, ctx: Ctx, env: &[Value], slots: &[tcg_ir::Target]) -> bool {
         slots.iter().all(|t| {
             t.min == 0
+                || t.mode.is_some()
                 || alloc::format!("{:?}", t.from).contains("Var(")
                 || !target_candidates(self, ctx, env, &t.from).is_empty()
         })
@@ -939,10 +940,16 @@ impl Game {
 
     /// The target slots of what a cast frame announces.
     fn frame_targets(&self, c: &CastFrame) -> Vec<tcg_ir::Target> {
-        match &c.rule {
+        let all = match &c.rule {
             Some(p) => p.header.targets.clone(),
             None => self.targets_of(c.key),
-        }
+        };
+        // 700.2, 601.2c: a mode's targets only if that mode was chosen.
+        let chosen = c.object.and_then(|o| {
+            let bind = self.frame_header(c)?.mode?;
+            self.state.stack_data(o).and_then(|d| d.env.get(bind.0 as usize).cloned()).map(|v| v.int() as u32)
+        });
+        all.into_iter().filter(|t| t.mode.is_none() || t.mode == chosen).collect()
     }
 
     /// The program header of what a cast frame announces (none for a permanent spell).
@@ -994,6 +1001,7 @@ impl Game {
                 evenly: false,
                 shares: None,
                 other_than: Vec::new(),
+                mode: None,
             }],
             None => self
                 .enchant_pred(key.card)
@@ -1011,6 +1019,7 @@ impl Game {
                         evenly: false,
                         shares: None,
                         other_than: Vec::new(),
+                        mode: None,
                     }]
                 })
                 .unwrap_or_default(),
@@ -1885,9 +1894,12 @@ impl Game {
             }
         }
         env.resize(prog.binds.len(), Value::None);
-        // 608.2b: targets still legal?
-        let mut any_legal = prog.header.targets.is_empty();
-        for (slot, t) in prog.header.targets.iter().enumerate() {
+        // 608.2b: targets still legal? (700.2: only the chosen mode's, indexed as when cast.)
+        let chosen_mode = prog.header.mode.and_then(|b| env.get(b.0 as usize)).map(|v| v.int() as u32);
+        let slots: Vec<&tcg_ir::Target> =
+            prog.header.targets.iter().filter(|t| t.mode.is_none() || t.mode == chosen_mode).collect();
+        let mut any_legal = slots.is_empty();
+        for (slot, t) in slots.into_iter().enumerate() {
             let candidates = target_candidates(self, Ctx { this, you: controller, it: None }, &env, &t.from);
             if !(t.min == 1 && t.max == 1) {
                 // A multi-target slot: illegal targets are dropped (608.2b); with none left it's

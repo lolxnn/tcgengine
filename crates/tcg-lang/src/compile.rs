@@ -286,6 +286,8 @@ struct Cx<'p> {
     shares: Vec<(Bind, Bind)>,
     /// 700.2: a `choose-one` in the body: (number of modes, the mode's binding).
     modes: Option<(u32, Bind)>,
+    /// 700.2, 601.2c: target slots of particular modes, added to the header.
+    mode_targets: Vec<Target>,
 }
 
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
@@ -511,6 +513,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     hidden: HashMap::new(),
                     shares: Vec::new(),
                     modes: None,
+                    mode_targets: Vec::new(),
                 };
                 let c = rest.first().ok_or_else(|| Error { message: "(… (cost …))".into(), span: f.span() })?;
                 let c = cost(c, &mut cx)?;
@@ -567,6 +570,7 @@ fn ability_params(
         hidden: hidden.clone(),
         shares: Vec::new(),
         modes: None,
+        mode_targets: Vec::new(),
     };
     for (n, t) in params {
         cx.bind(n, *t, BindKind::Result);
@@ -758,23 +762,28 @@ fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 if pattern.kind != EventKind::Damage {
                     return err(pat, "prevention applies to damage (615)");
                 }
+                let mut i = 2;
                 let amount = match l.get(2).and_then(Sx::atom) {
                     Some(":amount") => {
                         let a = l.get(3).ok_or_else(|| Error { message: ":amount Q".into(), span: x.span() })?;
                         let (e, t) = expr(a, cx)?;
                         expect(a, t, &[Ty::Int], "a number")?;
+                        i = 4;
                         Some(e)
                     }
                     _ => None,
                 };
+                // 615.5: (prevent PATTERN [:amount Q] :then STMT…): an additional effect.
+                let action = match l.get(i).and_then(Sx::atom) {
+                    Some(":then") => {
+                        let program = program_in(&l[i + 1..], cx)?;
+                        ReplaceAction::PreventThen(amount, std::sync::Arc::new(program))
+                    }
+                    Some(other) => return err(&l[i], format!("unexpected {other}")),
+                    None => ReplaceAction::Prevent(amount),
+                };
                 let binds = cx.kinds.len() as u16;
-                return Ok(Rule::Replace {
-                    pattern,
-                    cond: None,
-                    optional: None,
-                    action: ReplaceAction::Prevent(amount),
-                    binds,
-                });
+                return Ok(Rule::Replace { pattern, cond: None, optional: None, action, binds });
             }
             let (mut cond, mut optional) = (None, None);
             let mut i = 2;
@@ -1012,6 +1021,15 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p
         }
         // (step-begins STEP [:of PLAYERS]): the active player is among PLAYERS (503.1a, 504.1).
+        // (state COND): 603.8, triggers when the game state matches COND.
+        "state" => {
+            let c = pos.first().ok_or_else(|| Error { message: "(state COND)".into(), span: x.span() })?;
+            let (e, t) = expr(c, cx)?;
+            expect(c, t, &[Ty::Bool], "a condition")?;
+            let mut p = EventPattern::new(EventKind::State);
+            p.state = Some(e);
+            p
+        }
         "step-begins" => {
             let mut p = EventPattern::new(EventKind::StepBegan);
             let st =
@@ -1421,8 +1439,72 @@ fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Progra
         hidden: HashMap::new(),
         shares: Vec::new(),
         modes: None,
+        mode_targets: Vec::new(),
     };
     program_in(items, &mut cx)
+}
+
+/// (target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q | :divide-evenly Q]
+/// [:other-than EARLIER]): one target slot (601.2c).
+fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Target, Error> {
+    let l = list(f, "(target NAME SET …)")?;
+    let (name, set) = match l {
+        [_, n, s, ..] => (atom(n, "target name")?, s),
+        _ => return err(f, "(target NAME SET …)"),
+    };
+    let (pos_, named) = args(&l[3..], &["any-number"]);
+    if !pos_.is_empty() {
+        return err(f, "(target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q])");
+    }
+    let num = |k: &str| named.get(k).copied().flatten().and_then(Sx::atom).and_then(|a| a.parse::<u32>().ok());
+    let (mut min, max) = if let Some(n) = num("up-to") {
+        (0, n)
+    } else if let Some(n) = num("count") {
+        (n, n)
+    } else if named.contains_key("any-number") {
+        (0, 255)
+    } else {
+        (1, 1)
+    };
+    if let Some(m) = num("min") {
+        min = m;
+    }
+    let (from, ty) = expr(set, cx)?;
+    let (one, many) = match ty {
+        Ty::Objects => (Ty::Object, Ty::Objects),
+        Ty::Targets => (Ty::Target, Ty::Targets),
+        Ty::Players => (Ty::Player, Ty::Players),
+        _ => return err(set, "a target comes from a set of objects or players"),
+    };
+    let (divide, evenly) = match (named.get("divide").copied().flatten(), named.get("divide-evenly").copied().flatten())
+    {
+        (Some(q), None) | (None, Some(q)) => {
+            let (e, t) = expr(q, cx)?;
+            expect(q, t, &[Ty::Int], "a number")?;
+            (Some(e), named.contains_key("divide-evenly"))
+        }
+        (None, None) => (None, false),
+        _ => return err(f, ":divide and :divide-evenly are exclusive"),
+    };
+    // "another target" (115.3): excludes what an earlier target slot chose.
+    let other_than = match named.get("other-than").copied().flatten() {
+        Some(o) => {
+            let n = atom(o, "an earlier target's name")?;
+
+            match cx.lookup(n) {
+                Some((b, _)) if earlier.contains(&b) => vec![b],
+                _ => return err(o, ":other-than names an earlier target of this ability"),
+            }
+        }
+        None => Vec::new(),
+    };
+    let bind = cx.bind(name, if max == 1 && min == 1 { one } else { many }, BindKind::Live);
+    let shares = divide.as_ref().map(|_| {
+        let s = cx.bind(&format!("{name}%shares"), Ty::Int, BindKind::Result);
+        cx.shares.push((bind, s));
+        s
+    });
+    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None })
 }
 
 /// Header forms first (targets, additional costs), then the body.
@@ -1433,65 +1515,8 @@ fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         match f.head() {
             // (target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q | :divide-evenly Q])
             Some("target") => {
-                let l = list(f, "(target NAME SET …)")?;
-                let (name, set) = match l {
-                    [_, n, s, ..] => (atom(n, "target name")?, s),
-                    _ => return err(f, "(target NAME SET …)"),
-                };
-                let (pos_, named) = args(&l[3..], &["any-number"]);
-                if !pos_.is_empty() {
-                    return err(f, "(target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q])");
-                }
-                let num =
-                    |k: &str| named.get(k).copied().flatten().and_then(Sx::atom).and_then(|a| a.parse::<u32>().ok());
-                let (mut min, max) = if let Some(n) = num("up-to") {
-                    (0, n)
-                } else if let Some(n) = num("count") {
-                    (n, n)
-                } else if named.contains_key("any-number") {
-                    (0, 255)
-                } else {
-                    (1, 1)
-                };
-                if let Some(m) = num("min") {
-                    min = m;
-                }
-                let (from, ty) = expr(set, cx)?;
-                let (one, many) = match ty {
-                    Ty::Objects => (Ty::Object, Ty::Objects),
-                    Ty::Targets => (Ty::Target, Ty::Targets),
-                    Ty::Players => (Ty::Player, Ty::Players),
-                    _ => return err(set, "a target comes from a set of objects or players"),
-                };
-                let (divide, evenly) =
-                    match (named.get("divide").copied().flatten(), named.get("divide-evenly").copied().flatten()) {
-                        (Some(q), None) | (None, Some(q)) => {
-                            let (e, t) = expr(q, cx)?;
-                            expect(q, t, &[Ty::Int], "a number")?;
-                            (Some(e), named.contains_key("divide-evenly"))
-                        }
-                        (None, None) => (None, false),
-                        _ => return err(f, ":divide and :divide-evenly are exclusive"),
-                    };
-                // "another target" (115.3): excludes what an earlier target slot chose.
-                let other_than = match named.get("other-than").copied().flatten() {
-                    Some(o) => {
-                        let n = atom(o, "an earlier target's name")?;
-                        let earlier = header.targets.iter().map(|t| t.bind).collect::<Vec<_>>();
-                        match cx.lookup(n) {
-                            Some((b, _)) if earlier.contains(&b) => vec![b],
-                            _ => return err(o, ":other-than names an earlier target of this ability"),
-                        }
-                    }
-                    None => Vec::new(),
-                };
-                let bind = cx.bind(name, if max == 1 && min == 1 { one } else { many }, BindKind::Live);
-                let shares = divide.as_ref().map(|_| {
-                    let s = cx.bind(&format!("{name}%shares"), Ty::Int, BindKind::Result);
-                    cx.shares.push((bind, s));
-                    s
-                });
-                header.targets.push(Target { bind, from, min, max, divide, evenly, shares, other_than });
+                let earlier: Vec<Bind> = header.targets.iter().map(|t| t.bind).collect();
+                header.targets.push(target_form(f, cx, &earlier)?);
             }
             // "Spend only [color] mana on X".
             Some("x-color") => {
@@ -1514,6 +1539,7 @@ fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         i += 1;
     }
     let body = block(&items[i..], cx)?;
+    header.targets.append(&mut cx.mode_targets);
     if let Some((n, b)) = cx.modes.take() {
         header.modes = n;
         header.mode = Some(b);
@@ -1736,12 +1762,13 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
         }
         "together" => Stmt::Together(nested(&l[1..], cx)?),
         // 614.12a: (choose-color NAME :by P), (choose-card-name NAME :by P)
-        "choose-color" | "choose-card-name" | "choose-creature-type" => {
+        "choose-color" | "choose-card-name" | "choose-creature-type" | "choose-permanent-type" => {
             let [name] = pos[..] else { return err(x, format!("({head} NAME :by P)")) };
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
             let domain = match head {
                 "choose-color" => ValueDomain::Color,
                 "choose-card-name" => ValueDomain::CardName,
+                "choose-permanent-type" => ValueDomain::PermanentType,
                 _ => ValueDomain::CreatureType,
             };
             // (choose-card-name NAME :by P [:of PRED]): PRED on card types ("a nonland card name").
@@ -1763,7 +1790,16 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                 if m.head() != Some("mode") {
                     return err(m, "(mode BODY…)");
                 }
-                let then = nested(&list(m, "(mode BODY…)")?[1..], cx)?;
+                // 700.2, 601.2c: targets at the start of a mode are that mode's.
+                let items = &list(m, "(mode BODY…)")?[1..];
+                let k = items.iter().take_while(|x| x.head() == Some("target")).count();
+                for t in &items[..k] {
+                    let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
+                    let mut slot = target_form(t, cx, &earlier)?;
+                    slot.mode = Some(i as u32 + 1);
+                    cx.mode_targets.push(slot);
+                }
+                let then = nested(&items[k..], cx)?;
                 let cond = Expr::Compare(Cmp::Eq, Box::new(Expr::Var(bind)), Box::new(Expr::Int(i as i64 + 1)));
                 otherwise = vec![Stmt::If { cond, then, otherwise }];
             }
@@ -2563,6 +2599,12 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object], "an object")?;
             Pred::SharesColorWith(b(e))
+        }
+        // (type-value V): has the permanent type V names (110.4).
+        "type-value" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Int], "a chosen type")?;
+            Pred::TypeValue(b(e))
         }
         "subtype-value" | "dealt-damage-by" => {
             let (e, _) = expr(arg(1)?, cx)?;

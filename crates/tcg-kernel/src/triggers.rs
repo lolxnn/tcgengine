@@ -116,6 +116,44 @@ impl Game {
         })
     }
 
+    /// 603.8: state triggers whose condition holds and that aren't already waiting to be put
+    /// on the stack or on it ("doesn't trigger again until the ability has resolved, has been
+    /// countered, or has otherwise left the stack").
+    pub(crate) fn state_triggers(&self) -> Vec<Event> {
+        let mut out = Vec::new();
+        for &id in self.state.battlefield() {
+            let Some(c) = self.chars(id) else { continue };
+            for a in &c.abilities {
+                let crate::chars::AbilityRef::Card { card, index } = &a.def else { continue };
+                let Ability::Triggered { pattern, .. } = self.db.def(*card).abilities[*index as usize].unhidden()
+                else {
+                    continue;
+                };
+                let Some(cond) = pattern.state.as_ref().filter(|_| pattern.kind == EventKind::State) else { continue };
+                let waiting = self.state.triggers().iter().any(|t| t.source == id && t.ability == *index);
+                let on_stack = self
+                    .state
+                    .stack()
+                    .iter()
+                    .any(|&s| self.state.stack_data(s).and_then(|d| d.ability) == Some((id, *index)));
+                let mut env = a.args.clone();
+                let ctx = Ctx { this: id, you: c.controller, it: None };
+                env.resize(env.len().max(16), Value::None);
+                if !waiting && !on_stack && self.eval(ctx, &env, cond).truthy() {
+                    out.push(Event::AbilityTriggered {
+                        source: id,
+                        card: *card,
+                        ability: *index,
+                        controller: c.controller,
+                        env: a.args.clone(),
+                        program: None,
+                    });
+                }
+            }
+        }
+        out
+    }
+
     /// Before a batch is applied: what look-back matching will need (M1).
     pub(crate) fn before_batch(&self, events: &[(Cause, Event, Option<crate::ids::EventId>)]) -> Option<Before> {
         if events.iter().all(|(_, e, _)| kernel_only(e)) {

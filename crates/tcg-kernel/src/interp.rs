@@ -676,6 +676,10 @@ impl Game {
             Pred::Color(i) => c.colors & (1 << i) != 0,
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
             Pred::NameIs(n) => c.name == *n,
+            Pred::TypeValue(v) => {
+                let i = ev(v).int();
+                i >= 0 && tcg_ir::PERMANENT_TYPES.get(i as usize).is_some_and(|t| c.is(*t))
+            }
             Pred::SubtypeValue(v) => {
                 let i = ev(v).int();
                 i >= 0 && self.db.creature_types().get(i as usize).is_some_and(|t| c.subtypes.contains(t))
@@ -1058,6 +1062,7 @@ impl Game {
                     tcg_ir::ValueDomain::CreatureType => {
                         (Reason::CreatureType, (self.db.creature_types().len() as u32).saturating_sub(1))
                     }
+                    tcg_ir::ValueDomain::PermanentType => (Reason::PermanentType, 5),
                 };
                 Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseNumber { reason, min: 0, max })
             }
@@ -1924,15 +1929,18 @@ impl Game {
     /// The target slots of a spell on the stack (its program's header).
     pub(crate) fn spell_targets(&self, spell: ObjectId) -> Vec<tcg_ir::Target> {
         let Some(o) = self.state.object(spell) else { return Vec::new() };
-        self.db
-            .def(o.card)
-            .abilities
-            .iter()
-            .find_map(|a| match a {
-                Ability::Spell(p) => Some(p.header.targets.clone()),
-                _ => None,
-            })
-            .unwrap_or_default()
+        let Some(header) = self.db.def(o.card).abilities.iter().find_map(|a| match a {
+            Ability::Spell(p) => Some(&p.header),
+            _ => None,
+        }) else {
+            return Vec::new();
+        };
+        // 700.2: the chosen mode's targets only, indexed as when it was cast.
+        let mode = header
+            .mode
+            .and_then(|b| self.state.stack_data(spell).and_then(|d| d.env.get(b.0 as usize).cloned()))
+            .map(|v| v.int() as u32);
+        header.targets.iter().filter(|t| t.mode.is_none() || t.mode == mode).cloned().collect()
     }
 
     /// 115.7: ask for the next slot's new target, or go on when all slots are done.

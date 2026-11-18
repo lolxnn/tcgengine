@@ -202,6 +202,17 @@
       "text_hash": "cdb89f84cf961cda"
     },
     {
+      "rule": "110.4",
+      "reasoning": "(choose-permanent-type V :by P) and (type-value V): an index into the six permanent types (tcg_ir::PERMANENT_TYPES).",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "2f1122e30605900f"
+    },
+    {
       "rule": "111.1",
       "status": "implemented",
       "reasoning": "create-tokens with an inline token definition, registered as a card in the db; CreateTokens events (replaceable).",
@@ -1567,17 +1578,19 @@
     },
     {
       "rule": "603.8",
-      "status": "needed",
-      "reasoning": "State triggers arrive with the first card that needs one.",
+      "status": "implemented",
+      "reasoning": "(triggered (state COND) …): checked when no state-based action is left before a player receives priority; triggers unless the same ability is already waiting or on the stack (Game::state_triggers).",
       "code": [
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/frames.rs"
       ],
       "design": [
         "docs/architectures/v0.4.md §5.3.4"
       ],
       "tags": [
         "triggers",
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "a29ffae8174e6b6d"
     },
@@ -2102,6 +2115,18 @@
       "text_hash": "afd166b49929b4f8"
     },
     {
+      "rule": "615.5",
+      "status": "implemented",
+      "reasoning": "(prevent PATTERN [:amount Q] :then STMT…): the prevention, then the additional effect immediately afterward (ReplaceAction::PreventThen).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "49f586b33f60cc4f"
+    },
+    {
       "rule": "615.7",
       "status": "implemented",
       "reasoning": "A next-time prevention effect with an amount is a shield: it records the damage it prevented (ShieldUsed) and ends once used up; it applies to several damage events.",
@@ -2199,12 +2224,14 @@
     {
       "rule": "700.2a",
       "status": "implemented",
-      "reasoning": "Modes are chosen while casting or activating (choose-one), before X and targets.",
+      "reasoning": "Targets at the start of a (mode …) are that mode's (Target.mode); casting asks the mode first, then only its targets; resolution and spell_targets filter by the chosen mode so slot numbers agree.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-lang/src/compile.rs"
       ],
       "tags": [
-        "k6"
+        "k6",
+        "k7"
       ],
       "text_hash": "25a73455cd35984f"
     },
