@@ -178,6 +178,8 @@ pub(crate) struct RecordedEffect {
     /// 611.2c: the arguments of its grants, per (rule, modification, object), fixed when it
     /// began.
     pub grant_args: Vec<(u32, u32, ObjectId, Vec<crate::value::Value>)>,
+    /// 614.12a: created as this object entered: its sets follow it onto the battlefield.
+    pub follows: Option<ObjectId>,
 }
 
 /// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
@@ -709,6 +711,23 @@ impl State {
                         }
                     }
                     for e in &mut self.core.effects {
+                        // Created as it entered, by another source (Essence of the Wild): the
+                        // effect still applies to the permanent it became.
+                        if e.follows == Some(old) {
+                            e.follows = Some(moved);
+                            for set in &mut e.sets {
+                                for x in set.iter_mut() {
+                                    if *x == old {
+                                        *x = moved;
+                                    }
+                                }
+                            }
+                            for g in &mut e.grant_args {
+                                if g.2 == old {
+                                    g.2 = moved;
+                                }
+                            }
+                        }
                         if e.ctx.this == old {
                             e.ctx.this = moved;
                             for set in &mut e.sets {
@@ -827,7 +846,7 @@ impl State {
                 }
             }
             // 509.3c: a trigger point; the blocks themselves are recorded by BlockerDeclared.
-            Event::AttackerBlocked { .. } => {}
+            Event::AttackerBlocked { .. } | Event::Blocks { .. } => {}
             Event::BlockerDeclared { blocker, attacker } => {
                 let c = self.core.combat.get_or_insert_with(Combat::default);
                 c.blocks.push((*blocker, *attacker));
@@ -968,7 +987,19 @@ impl State {
                 }
                 d.env[i] = value.clone();
             }
-            Event::CreateEffect { source, controller, duration, rules, sets, players, env, x, grant_args, id } => {
+            Event::CreateEffect {
+                source,
+                controller,
+                duration,
+                rules,
+                sets,
+                players,
+                env,
+                x,
+                grant_args,
+                follows,
+                id,
+            } => {
                 let ts = self.timestamp();
                 self.core.next_effect += 1;
                 let eid = self.core.next_effect;
@@ -986,6 +1017,7 @@ impl State {
                     env: env.clone(),
                     x: *x,
                     grant_args: grant_args.clone(),
+                    follows: *follows,
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
@@ -1524,6 +1556,10 @@ impl State {
             s.bool(e.started);
             s.u32(e.used);
             s.u32(e.x);
+            if let Some(f) = e.follows {
+                s.u8(0x46);
+                f.canon(s);
+            }
             alloc::format!("{:?}", e.grant_args).canon(s);
         }
         s.u32(c.next_effect);

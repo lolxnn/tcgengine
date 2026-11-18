@@ -343,7 +343,10 @@ impl Game {
             ReplaceAction::AsEnters(program) => {
                 let mut prog_env = env;
                 prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
-                let pf = ProgFrame::rule(Prog::Rule(program.clone()), rule.ctx, prog_env);
+                let mut pf = ProgFrame::rule(Prog::Rule(program.clone()), rule.ctx, prog_env);
+                if let Event::Move { object, .. } = f.queue[0].event {
+                    pf.entering = Some(object);
+                }
                 Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
             }
             ReplaceAction::Instead(program) => {

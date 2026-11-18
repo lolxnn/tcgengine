@@ -187,6 +187,8 @@ pub enum Expr {
     /// 506.2: the defending player: the player an attacking `this` attacks (or whose planeswalker
     /// it attacks); otherwise, in a two-player game, the nonactive player.
     DefendingPlayer,
+    /// 506.2: the player an attacking creature attacks (or who controls what it attacks).
+    DefendingPlayerOf(Box<Expr>),
     /// 508.1b: what an attacking creature attacks: a player or a planeswalker.
     AttackTarget(Box<Expr>),
     /// 701.20 ("reveal cards until …"): the cards of a player's library from the top down to and
@@ -823,6 +825,8 @@ pub enum EventKind {
     BlockedBy,
     /// 509.3c: an attacking creature became blocked (once, however many creatures block it).
     AttackerBlocked,
+    /// 509.3a: a creature blocks (once each combat, however many creatures it blocks).
+    Blocks,
     /// A player lost control of a permanent (its control changed away from them; 108.4).
     ControlLost,
     /// 701.3: became unattached from a permanent (unattached, attached elsewhere, or left the

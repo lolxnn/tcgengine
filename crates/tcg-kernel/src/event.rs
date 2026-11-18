@@ -174,6 +174,10 @@ pub enum Event {
     AttackerBlocked {
         attacker: ObjectId,
     },
+    /// 509.3a: a creature blocks (once, however many attackers it blocks).
+    Blocks {
+        blocker: ObjectId,
+    },
     BlockerDeclared {
         blocker: ObjectId,
         attacker: ObjectId,
@@ -268,6 +272,9 @@ pub enum Event {
         x: u32,
         /// 611.2c: its grants' arguments per (rule, modification, object), fixed now.
         grant_args: Vec<(u32, u32, ObjectId, Vec<Value>)>,
+        /// 614.12a: created as this object enters: its affected set follows the object onto
+        /// the battlefield.
+        follows: Option<ObjectId>,
         id: Option<u32>,
     },
     /// 603.7: a delayed triggered ability is created; `id` is filled in when applied.

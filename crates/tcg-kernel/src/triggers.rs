@@ -357,6 +357,10 @@ impl Game {
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
                     && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, host, q))
             }
+            (EventKind::Blocks, Event::Blocks { blocker }) => {
+                set(env, p.object, Value::Object(*blocker));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *blocker, q))
+            }
             (EventKind::AttackerBlocked, Event::AttackerBlocked { attacker }) => {
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))

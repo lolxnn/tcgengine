@@ -218,15 +218,25 @@ impl Game {
                 }
                 let ctx = Ctx { this: o, you: p, it: None };
                 let (header_ok, extra) = match self.spell_program(o) {
-                    Some((_, prog)) => (
-                        prog.header.targets.iter().all(|t| !target_candidates(self, ctx, &[], &t.from).is_empty()),
-                        prog.header.additional_cost.clone(),
-                    ),
+                    Some((_, prog)) => {
+                        (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone())
+                    }
                     None => (true, self.card_additional_cost(self.state.object(o).expect("card").card)),
                 };
                 header_ok && !self.payable_modes(p, o, extra.as_ref()).is_empty()
             })
             .collect()
+    }
+
+    /// 601.2c, 115.1: whether each target slot that needs a target has a candidate. A slot
+    /// that may take none ("up to three") needs nothing; one whose candidates depend on an
+    /// earlier choice (cards in the targeted player's graveyard) is checked when it's chosen.
+    fn targets_possible(&self, ctx: Ctx, env: &[Value], slots: &[tcg_ir::Target]) -> bool {
+        slots.iter().all(|t| {
+            t.min == 0
+                || alloc::format!("{:?}", t.from).contains("Var(")
+                || !target_candidates(self, ctx, env, &t.from).is_empty()
+        })
     }
 
     /// 601.3: the permissions to cast `o` from the zone it's in, for `p` (its owner): each
@@ -439,9 +449,7 @@ impl Game {
                 // With X in the cost the targets may depend on X, unknown before it's announced
                 // (602.2b): their existence is checked when they're chosen.
                 let x_cost = cost.mana.as_ref().is_some_and(|m| m.x > 0);
-                if !x_cost
-                    && program.header.targets.iter().any(|t| target_candidates(self, ctx, &env, &t.from).is_empty())
-                {
+                if !x_cost && !self.targets_possible(ctx, &env, &program.header.targets) {
                     continue;
                 }
                 if self.afford_env(p, ctx, &env, cost, Some(o)) != Afford::Unpayable {

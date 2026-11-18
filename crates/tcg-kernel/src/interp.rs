@@ -151,6 +151,9 @@ pub(crate) struct ProgFrame {
     pub stack: Option<ObjectId>,
     /// A mana ability's program: the cause its mana has (106.12, 605.1b).
     pub mana_cause: Option<Cause>,
+    /// 614.12a: an "as it enters" program: the entering object, which the effects it creates
+    /// follow onto the battlefield.
+    pub entering: Option<ObjectId>,
 }
 
 impl ProgFrame {
@@ -165,6 +168,7 @@ impl ProgFrame {
             inherit: None,
             stack: None,
             mana_cause: None,
+            entering: None,
         }
     }
 
@@ -316,6 +320,13 @@ impl Game {
                     })
                     .count();
                 Value::Int(n as i64)
+            }
+            Expr::DefendingPlayerOf(a) => {
+                let a = ev(a).objects().first().copied();
+                self.state
+                    .combat()
+                    .and_then(|c| c.attackers.iter().find(|x| Some(x.0) == a).map(|x| x.1))
+                    .map_or(Value::None, Value::Player)
             }
             Expr::DefendingPlayer => {
                 let attacked =
@@ -916,6 +927,7 @@ impl Game {
                     env: env.clone(),
                     x: self.eval(ctx, &env, &Expr::X).int().max(0) as u32,
                     grant_args,
+                    follows: f.entering,
                     id: None,
                 };
                 if let Some(buf) = f.together.last_mut() {

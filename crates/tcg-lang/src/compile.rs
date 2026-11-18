@@ -1092,8 +1092,14 @@ fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         // (blocks NAME [PRED] [:attacker (A PRED)]) (509.1, 509.3d): once per blocked attacker.
         // (blocked-by NAME [PRED] [:blocker (B PRED)]): the attacker, once per blocker (509.3d).
         // The other creature binds as the pattern's source.
+        // (blocks B [PRED]): 509.3a, once each combat; (blocks B [PRED] :attacker (A PRED)):
+        // 509.3b, once for each attacker it blocks.
         "blocks" | "blocked-by" => {
-            let kind = if head == "blocks" { EventKind::BlockerDeclared } else { EventKind::BlockedBy };
+            let kind = match (head, named.contains_key("attacker")) {
+                ("blocks", false) => EventKind::Blocks,
+                ("blocks", true) => EventKind::BlockerDeclared,
+                _ => EventKind::BlockedBy,
+            };
             let mut p = object_kind(EventPattern::new(kind), cx)?;
             let other = if head == "blocks" { "attacker" } else { "blocker" };
             if let Some((n, f)) = named_pair(other, cx)? {
@@ -2266,6 +2272,8 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             expect(a, t, &[Ty::Player, Ty::Players], "players")?;
             (Expr::CanSearch(b(e)), Ty::Players)
         }
+        // (defending-player [ATTACKER]): of this creature, or of the given attacker.
+        "defending-player" if l.len() > 1 => (Expr::DefendingPlayerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
         "defending-player" => (Expr::DefendingPlayer, Ty::Player),
         // (library-until P PRED): from the top of P's library down to the first card matching PRED.
         "library-until" => {
@@ -2313,7 +2321,10 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "toughness" => (Expr::Toughness(b(one(cx, &[Ty::Object])?)), Ty::Int),
         "mana-value" => (Expr::ManaValue(b(one(cx, &[Ty::Object])?)), Ty::Int),
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
-        "exists" => (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Bool),
+        // (exists X): a nonempty set, or a player or object that's there (a target still legal).
+        "exists" => {
+            (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets, Ty::Player, Ty::Object])?)), Ty::Bool)
+        }
         "enchanted" => (Expr::Enchanted, Ty::Object),
         "enchanted-player" => (Expr::EnchantedPlayer, Ty::Player),
         // The counters of KIND on an object or a player; KIND `any` counts every kind.

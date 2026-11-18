@@ -382,8 +382,13 @@ impl Game {
                 let args = &inst.args;
                 for (ai, opts, rules) in self.statics_of(&inst.def) {
                     let ai = inst.ident(ai);
+                    // 604.3: a characteristic-defining ability functions in every zone.
+                    let cda = rules.iter().any(|r| {
+                        matches!(r, Rule::Affect { mods, .. } if !mods.is_empty() && mods.iter().all(|m| matches!(m, Mod::CdaPt(..))))
+                    });
                     let zone = match opts.zone {
                         Some(z) => crate::interp::zone_of(z),
+                        None if cda => o_zone,
                         // 114.4: an emblem's abilities function in the command zone.
                         None if o_zone == Zone::Command => Zone::Command,
                         None if spell => Zone::Stack,

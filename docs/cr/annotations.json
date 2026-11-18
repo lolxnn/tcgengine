@@ -1112,6 +1112,18 @@
       "text_hash": "3b1eb4c896a27425"
     },
     {
+      "rule": "509.3a",
+      "status": "implemented",
+      "reasoning": "(blocks B PRED) triggers once each combat per blocker (Event::Blocks); with :attacker it's 509.3b, once per attacker blocked.",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "ba15c9d9718360c6"
+    },
+    {
       "rule": "509.3c",
       "status": "implemented",
       "reasoning": "AttackerBlocked: one event per attacker that became blocked, in the declaration's batch; pattern (becomes-blocked A PRED).",
@@ -1585,12 +1597,13 @@
     {
       "rule": "604.3",
       "status": "partial",
-      "reasoning": "Characteristic-defining P/T in layer 7a (cda-pt); functioning outside the battlefield when a card needs it.",
+      "reasoning": "A static whose rules are all cda-pt functions in every zone (instantiate).",
       "code": [
         "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
-        "k6"
+        "k6",
+        "k7"
       ],
       "text_hash": "3521f8e89cb1ef2c"
     },
@@ -2053,12 +2066,14 @@
     {
       "rule": "614.12a",
       "status": "implemented",
-      "reasoning": "as-enters programs run before the permanent enters (choices, copy effects); what the object remembers and the effects on it carry to the permanent.",
+      "reasoning": "Effects an \"as it enters\" program creates follow the entering object onto the battlefield (RecordedEffect.follows), whoever their source (Essence of the Wild).",
       "code": [
-        "crates/tcg-kernel/src/replace.rs"
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/state.rs"
       ],
       "tags": [
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "15f3e8a4fe4d9a09"
     },

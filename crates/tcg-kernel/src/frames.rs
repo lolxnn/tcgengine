@@ -769,6 +769,11 @@ impl Game {
         blocked.sort();
         blocked.dedup();
         events.extend(blocked.into_iter().map(|attacker| Event::AttackerBlocked { attacker }));
+        // 509.3a: each blocker "blocks" once, however many attackers it blocks.
+        let mut blockers: Vec<ObjectId> = declared.iter().map(|d| d.0).collect();
+        blockers.sort();
+        blockers.dedup();
+        events.extend(blockers.into_iter().map(|blocker| Event::Blocks { blocker }));
         Next::Then(propose(Cause::Procedure, events))
     }
 

@@ -6,7 +6,9 @@
   (spell
     (target p (players))
     (target ts (cards-in p graveyard) :up-to 3)
-    (move ts :to library)
-    (shuffle p))
+    ; (An illegal player target: the spell does nothing, even with legal cards; ruling.)
+    (if (exists p)
+      (move ts :to library)
+      (shuffle p)))
   ; Flashback {G}
   (flashback (cost {G})))
