@@ -1,0 +1,11 @@
+(card "Moltensteel Dragon"
+  (oracle-id "dc2d67bb-29b3-43d7-8ebf-2100c5287bbf")
+  (cost {4}{R/P}{R/P})
+  (types artifact creature)
+  (subtypes phyrexian dragon)
+  (pt 4 4)
+  ; ({R/P} can be paid with either {R} or 2 life.)
+  ; Flying
+  ; {R/P}: This creature gets +1/+0 until end of turn.
+  (keyword flying)
+  (activated (cost {R/P}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

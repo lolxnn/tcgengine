@@ -1,0 +1,8 @@
+(card "Scrapyard Salvo"
+  (oracle-id "f63894a8-318f-4cfb-9a17-359fb9153e74")
+  (cost {1}{R}{R})
+  (types sorcery)
+  ; Scrapyard Salvo deals damage to target player or planeswalker equal to the number of artifact cards in your graveyard.
+  (spell
+    (target t (players-or (permanents planeswalker)))
+    (damage this (count (cards-in you graveyard artifact)) t)))

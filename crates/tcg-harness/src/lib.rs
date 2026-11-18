@@ -195,7 +195,8 @@ impl Driver {
         while let Some(p) = d.game.pending().cloned() {
             match p.kind {
                 DecisionKind::ChoosePlayer { .. } => d.answer(Response::Player(PlayerId(0))),
-                DecisionKind::YesNo { .. } => d.answer(Response::Bool(false)),
+                // Keep the hands; an opening-hand action (103.6) is the test's to answer.
+                DecisionKind::YesNo { reason: tcg_kernel::Reason::Mulligan } => d.answer(Response::Bool(false)),
                 _ => break,
             }
         }
@@ -349,9 +350,9 @@ pub struct Spec<'a> {
 pub const P0: PlayerId = PlayerId(0);
 pub const P1: PlayerId = PlayerId(1);
 
-/// Start a scenario with the real card pool and stop at P0's first precombat main phase with
-/// priority. Every named card must be supported.
-pub fn scenario(p0: Spec, p1: Spec) -> Driver {
+/// Start a scenario with the real card pool, at its first decision (the start of the game,
+/// 103). Every named card must be supported.
+pub fn scenario_start(p0: Spec, p1: Spec) -> Driver {
     let db = db();
     let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n} not in the pool"));
     for s in [&p0, &p1] {
@@ -369,7 +370,13 @@ pub fn scenario(p0: Spec, p1: Spec) -> Driver {
         graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
     };
     let setup = Setup { players: vec![side(&p0), side(&p1)], seed: 1, limits: Limits::default() };
-    let mut d = Driver::start(db, setup);
+    Driver::start(db, setup)
+}
+
+/// A scenario from its first decision played to the first player's main phase with priority
+/// (opening-hand actions declined).
+pub fn scenario(p0: Spec, p1: Spec) -> Driver {
+    let mut d = scenario_start(p0, p1);
     d.pass_until(|g| {
         g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
     });

@@ -1,0 +1,8 @@
+(card "Fresh Meat"
+  (oracle-id "3be6e78f-f9ec-4bf4-b70f-40ba677aaa48")
+  (cost {3}{G})
+  (types instant)
+  ; Create a 3/3 green Beast creature token for each creature put into your graveyard from the battlefield this turn.
+  (spell
+    (create-tokens (this-turn (dies d (and creature (owned-by you))))
+      (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3)))))

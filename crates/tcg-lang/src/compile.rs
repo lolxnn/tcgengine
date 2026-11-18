@@ -430,6 +430,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                         | "loyalty-ability"
                         | "additional-cost"
                         | "hidden"
+                        | "opening-hand"
                 )
             )
         })
@@ -538,6 +539,8 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 }
             }
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
+            // 103.6b: (opening-hand BODY…)
+            "opening-hand" => card.abilities.push(Ability::OpeningHand(program(rest, None, prelude)?)),
             "activated" | "static" | "keyword" | "triggered" | "enchant" | "loyalty-ability" => {
                 card.abilities.push(ability_with(f, prelude, &hidden)?.expect("an ability form"));
             }

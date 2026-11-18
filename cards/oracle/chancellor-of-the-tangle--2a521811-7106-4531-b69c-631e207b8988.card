@@ -1,0 +1,11 @@
+(card "Chancellor of the Tangle"
+  (oracle-id "2a521811-7106-4531-b69c-631e207b8988")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes phyrexian beast)
+  (pt 6 7)
+  ; You may reveal this card from your opening hand. If you do, at the beginning of your first main phase of the game, add {G}.
+  ; Reach, vigilance
+  (opening-hand (delayed (step-begins precombat-main :of you) :once (add-mana you {G})))
+  (keyword reach)
+  (keyword vigilance))

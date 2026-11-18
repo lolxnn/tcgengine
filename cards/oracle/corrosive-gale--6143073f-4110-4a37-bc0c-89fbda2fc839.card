@@ -1,0 +1,7 @@
+(card "Corrosive Gale"
+  (oracle-id "6143073f-4110-4a37-bc0c-89fbda2fc839")
+  (cost {X}{G/P})
+  (types sorcery)
+  ; ({G/P} can be paid with either {G} or 2 life.)
+  ; Corrosive Gale deals X damage to each creature with flying.
+  (spell (for-each c (permanents (and creature (has flying))) (damage this x c))))

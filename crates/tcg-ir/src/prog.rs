@@ -684,6 +684,10 @@ pub struct ActivationOpts {
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Ability {
     Spell(Program),
+    /// 103.6b: "You may reveal this card from your opening hand. If you do, …": offered once the
+    /// mulligans are done; the program runs if the player reveals it (usually a delayed
+    /// trigger: "at the beginning of the first upkeep").
+    OpeningHand(Program),
     Activated {
         cost: Cost,
         opts: ActivationOpts,

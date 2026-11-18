@@ -1,0 +1,9 @@
+(card "Triumph of the Hordes"
+  (oracle-id "3ded0c0c-40ce-4d14-a9a6-b023bc19ee0e")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Until end of turn, creatures you control get +1/+1 and gain trample and infect. (Creatures with infect deal damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 1) (add-ability (keyword trample)) (add-ability (keyword infect))))))

@@ -1,0 +1,10 @@
+(card "Glissa's Scorn"
+  (oracle-id "f30f17f0-bd2d-4f10-9739-111917acc100")
+  (cost {1}{G})
+  (types instant)
+  ; Destroy target artifact. Its controller loses 1 life.
+  (spell
+    (target t (permanents artifact))
+    (let p (controller-of t))
+    (destroy t)
+    (lose-life p 1)))

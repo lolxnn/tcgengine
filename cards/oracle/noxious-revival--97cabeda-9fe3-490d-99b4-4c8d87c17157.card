@@ -1,0 +1,7 @@
+(card "Noxious Revival"
+  (oracle-id "97cabeda-9fe3-490d-99b4-4c8d87c17157")
+  (cost {G/P})
+  (types instant)
+  ; ({G/P} can be paid with either {G} or 2 life.)
+  ; Put target card from a graveyard on top of its owner's library.
+  (spell (target c (cards-in (players) graveyard any)) (move c :to library)))

@@ -1,0 +1,7 @@
+(card "Gut Shot"
+  (oracle-id "9afb3b6e-4909-4efa-aa79-81c0229411c9")
+  (cost {R/P})
+  (types instant)
+  ; ({R/P} can be paid with either {R} or 2 life.)
+  ; Gut Shot deals 1 damage to any target.
+  (spell (target t any-target) (damage this 1 t)))

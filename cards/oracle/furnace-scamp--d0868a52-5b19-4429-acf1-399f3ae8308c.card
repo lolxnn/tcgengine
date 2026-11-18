@@ -1,0 +1,10 @@
+(card "Furnace Scamp"
+  (oracle-id "d0868a52-5b19-4429-acf1-399f3ae8308c")
+  (cost {R})
+  (types creature)
+  (subtypes phyrexian beast)
+  (pt 1 1)
+  ; Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, this creature deals 3 damage to that player.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
+    (if paid (damage this 3 p))))

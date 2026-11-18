@@ -1,0 +1,10 @@
+(card "Victorious Destruction"
+  (oracle-id "fa5d6c02-53b2-4144-87cb-e223b529ba7d")
+  (cost {4}{R})
+  (types sorcery)
+  ; Destroy target artifact or land. Its controller loses 1 life.
+  (spell
+    (target t (permanents (or artifact land)))
+    (let p (controller-of t))
+    (destroy t)
+    (lose-life p 1)))

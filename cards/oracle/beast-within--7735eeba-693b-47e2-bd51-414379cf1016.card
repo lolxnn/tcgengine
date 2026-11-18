@@ -1,0 +1,10 @@
+(card "Beast Within"
+  (oracle-id "7735eeba-693b-47e2-bd51-414379cf1016")
+  (cost {2}{G})
+  (types instant)
+  ; Destroy target permanent. Its controller creates a 3/3 green Beast creature token.
+  (spell
+    (target t (permanents any))
+    (let p (controller-of t))
+    (destroy t)
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3)) :under p)))

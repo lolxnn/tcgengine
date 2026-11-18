@@ -1,0 +1,9 @@
+(card "Mycosynth Fiend"
+  (oracle-id "e7c4bc25-806c-4a75-85bf-a0e66308d5d8")
+  (cost {2}{G})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 2 2)
+  ; This creature gets +1/+1 for each poison counter your opponents have.
+  (static (affect this
+    (modify-pt (sum-over p (opponents) (counters p poison)) (sum-over p (opponents) (counters p poison))))))

@@ -1,0 +1,8 @@
+(card "Glistener Elf"
+  (oracle-id "9d95d173-5c7f-4e0c-bcdc-9b90fcd7339b")
+  (cost {G})
+  (types creature)
+  (subtypes phyrexian elf warrior)
+  (pt 1 1)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (keyword infect))

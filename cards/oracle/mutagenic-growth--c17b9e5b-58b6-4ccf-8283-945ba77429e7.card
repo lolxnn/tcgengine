@@ -1,0 +1,7 @@
+(card "Mutagenic Growth"
+  (oracle-id "c17b9e5b-58b6-4ccf-8283-945ba77429e7")
+  (cost {G/P})
+  (types instant)
+  ; ({G/P} can be paid with either {G} or 2 life.)
+  ; Target creature gets +2/+2 until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 2)))))

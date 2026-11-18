@@ -1,0 +1,14 @@
+(card "Chancellor of the Annex"
+  (oracle-id "85c0a376-da6f-4f69-853c-a093708d0952")
+  (cost {4}{W}{W}{W})
+  (types creature)
+  (subtypes phyrexian angel)
+  (pt 5 6)
+  ; You may reveal this card from your opening hand. If you do, when each opponent casts their first spell of the game, counter that spell unless that player pays {1}.
+  ; Flying
+  ; Whenever an opponent casts a spell, counter it unless that player pays {1}.
+  (opening-hand
+    (for-each p (opponents)
+      (delayed (casts s any :by p) :once (unless-pays p (cost {1}) (counter s)))))
+  (keyword flying)
+  (triggered (casts s any :by (opponents)) (unless-pays (controller-of s) (cost {1}) (counter s))))

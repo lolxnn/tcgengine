@@ -32,6 +32,13 @@ pub(crate) enum Frame {
     },
     /// 103.5: one round of mulligan declarations, then the mulligans.
     Mulligan(Mulligan),
+    /// 103.6: actions from opening hands, the starting player first: the cards already offered,
+    /// the one being asked about, and one revealed whose program runs next.
+    OpeningHand {
+        asked: Vec<ObjectId>,
+        asking: Option<(ObjectId, u16, PlayerId)>,
+        run: Option<(ObjectId, u16, PlayerId)>,
+    },
     /// Bottom of the stack: begins each turn in turn.
     Turns,
     Turn {
@@ -174,6 +181,7 @@ impl Game {
         match frame {
             Frame::Propose(f) => self.step_propose(f),
             Frame::Start { stage } => self.step_start(stage),
+            Frame::OpeningHand { asked, asking: _, run } => self.step_opening_hand(asked, run),
             Frame::Mulligan(m) => self.step_mulligan(m),
             Frame::Turns => self.step_turns(),
             Frame::Turn { player, number, plan, began } => self.step_turn(player, number, plan, began),
@@ -283,8 +291,50 @@ impl Game {
                     Frame::Mulligan(Mulligan { open, next: 0, taking: Vec::new(), bottom: Vec::new(), stage: 0 }),
                 )
             }
+            // 103.6: once the mulligans are done, actions from opening hands.
+            5 => {
+                Next::Call(Frame::Start { stage: 6 }, Frame::OpeningHand { asked: Vec::new(), asking: None, run: None })
+            }
             _ => Next::Pop,
         }
+    }
+
+    /// 103.6, 103.6b: offer each card with an opening-hand ability once, the starting player's
+    /// first, then each other player's in turn order; a revealed card's program runs.
+    fn step_opening_hand(&mut self, asked: Vec<ObjectId>, run: Option<(ObjectId, u16, PlayerId)>) -> Next {
+        if let Some((card, ability, you)) = run {
+            let Some(c) = self.state.object(card).map(|o| o.card) else {
+                return Next::Keep(Frame::OpeningHand { asked, asking: None, run: None });
+            };
+            let key = crate::interp::ProgKey { card: c, ability };
+            let binds = crate::interp::program_of(self, key).binds.len();
+            let pf = crate::interp::ProgFrame::new(
+                key,
+                crate::interp::Ctx { this: card, you, it: None },
+                vec![crate::value::Value::None; binds],
+            );
+            return Next::Call(Frame::OpeningHand { asked, asking: None, run: None }, Frame::Program(Box::new(pf)));
+        }
+        let first = self.state.starting_player().unwrap_or(PlayerId(0));
+        for p in self.state.turn_order_from(first) {
+            for card in self.hand(p) {
+                if asked.contains(&card) {
+                    continue;
+                }
+                let Some(o) = self.state.object(card) else { continue };
+                let found =
+                    self.db.def(o.card).abilities.iter().position(|a| matches!(a, tcg_ir::Ability::OpeningHand(_)));
+                if let Some(i) = found {
+                    let asking = Some((card, i as u16, p));
+                    return Next::Ask(
+                        Frame::OpeningHand { asked, asking, run: None },
+                        p,
+                        DecisionKind::YesNo { reason: Reason::OpeningHand(card) },
+                    );
+                }
+            }
+        }
+        Next::Pop
     }
 
     /// 103.5: declarations in turn order; all mulligans at the same time; then the bottom cards.
@@ -984,6 +1034,18 @@ impl Game {
         match (frame, r) {
             (Frame::Start { stage }, Response::Player(p)) => {
                 Next::Call(Frame::Start { stage }, propose(Cause::Procedure, vec![Event::StartingPlayer { player: p }]))
+            }
+            // 103.6b: reveal it (it stays revealed until the first turn begins), then its program.
+            (Frame::OpeningHand { mut asked, asking: Some((card, ability, p)), .. }, Response::Bool(reveal)) => {
+                asked.push(card);
+                if !reveal {
+                    return Next::Keep(Frame::OpeningHand { asked, asking: None, run: None });
+                }
+                let to = crate::ids::PlayerSet::all(self.state.players());
+                Next::Call(
+                    Frame::OpeningHand { asked, asking: None, run: Some((card, ability, p)) },
+                    propose(Cause::Procedure, vec![Event::Reveal { objects: vec![card], to }]),
+                )
             }
             (Frame::Mulligan(mut m), Response::Bool(take)) if m.stage == 0 => {
                 if take {

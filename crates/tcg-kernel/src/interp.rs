@@ -197,7 +197,7 @@ fn prog_of<'a>(g: &'a Game, p: &'a Prog) -> &'a Program {
 /// The program of an ability.
 pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
     match g.db.def(key.card).abilities[key.ability as usize].unhidden() {
-        Ability::Spell(p) => p,
+        Ability::Spell(p) | Ability::OpeningHand(p) => p,
         Ability::Activated { program, .. } | Ability::Triggered { program, .. } => program,
         Ability::Static { .. }
         | Ability::Keyword(..)

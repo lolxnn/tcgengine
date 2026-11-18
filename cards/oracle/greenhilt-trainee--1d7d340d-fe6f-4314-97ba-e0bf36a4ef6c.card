@@ -1,0 +1,10 @@
+(card "Greenhilt Trainee"
+  (oracle-id "1d7d340d-fe6f-4314-97ba-e0bf36a4ef6c")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 3)
+  ; {T}: Target creature gets +4/+4 until end of turn. Activate only if this creature's power is 4 or greater.
+  (activated (cost (tap)) :if (>= (power this) 4)
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 4 4)))))

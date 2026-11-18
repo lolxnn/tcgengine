@@ -1,0 +1,8 @@
+(card "Viridian Betrayers"
+  (oracle-id "1d5ebb4b-0248-4255-8e1a-bcba4d5eaf7f")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes phyrexian elf warrior)
+  (pt 3 1)
+  ; This creature has infect as long as an opponent is poisoned. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (static :if (some-player q (opponents) (> (counters q poison) 0)) (affect this (add-ability (keyword infect)))))

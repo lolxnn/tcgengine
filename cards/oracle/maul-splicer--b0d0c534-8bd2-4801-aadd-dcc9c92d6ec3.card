@@ -1,0 +1,11 @@
+(card "Maul Splicer"
+  (oracle-id "b0d0c534-8bd2-4801-aadd-dcc9c92d6ec3")
+  (cost {6}{G})
+  (types creature)
+  (subtypes phyrexian human artificer)
+  (pt 1 1)
+  ; When this creature enters, create two 3/3 colorless Phyrexian Golem artifact creature tokens.
+  ; Golem creatures you control have trample.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3))))
+  (static (affect (permanents (and (subtype golem) creature (controlled-by you))) (add-ability (keyword trample)))))

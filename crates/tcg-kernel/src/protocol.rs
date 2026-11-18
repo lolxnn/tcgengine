@@ -15,6 +15,8 @@ pub enum Reason {
     Mulligan,
     /// 103.5: put cards from the new hand on the bottom of the library, one at a time.
     MulliganBottom,
+    /// 103.6b: reveal this card from the opening hand?
+    OpeningHand(ObjectId),
     /// 514.1: discard down to maximum hand size, one card at a time.
     DiscardToHandSize,
     /// 510.1c: damage the attacker assigns to this blocker.

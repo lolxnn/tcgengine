@@ -1,0 +1,7 @@
+(card "Ruthless Invasion"
+  (oracle-id "88bbbc00-0704-4dc0-897f-93184b2e1eed")
+  (cost {3}{R/P})
+  (types sorcery)
+  ; ({R/P} can be paid with either {R} or 2 life.)
+  ; Nonartifact creatures can't block this turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (not artifact))) (cant-block)))))

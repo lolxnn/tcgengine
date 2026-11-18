@@ -1,0 +1,8 @@
+(card "Priest of Urabrask"
+  (oracle-id "e4bd8910-770b-4220-8a26-2673491f4a3e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes phyrexian human cleric)
+  (pt 2 1)
+  ; When this creature enters, add {R}{R}{R}.
+  (triggered (enters x (is this)) (add-mana you {R}{R}{R})))

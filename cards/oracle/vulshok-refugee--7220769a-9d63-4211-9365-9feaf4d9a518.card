@@ -1,0 +1,8 @@
+(card "Vulshok Refugee"
+  (oracle-id "7220769a-9d63-4211-9365-9feaf4d9a518")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; Protection from red
+  (static (affect this (protection (color red)))))

@@ -78,7 +78,7 @@ impl CardDb {
         let in_keywords = keywords.iter().flat_map(|(_, abilities)| abilities.iter());
         for a in cards.iter().flat_map(|c| c.abilities.iter()).chain(in_keywords) {
             let p = match a.unhidden() {
-                tcg_ir::Ability::Spell(p) => p,
+                tcg_ir::Ability::Spell(p) | tcg_ir::Ability::OpeningHand(p) => p,
                 tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => program,
                 _ => continue,
             };
@@ -304,7 +304,7 @@ fn walk(stmts: &[tcg_ir::Stmt], f: &mut dyn FnMut(&tcg_ir::Stmt)) {
 /// The bodies of a card's programs (spell, activated and triggered abilities).
 fn programs(c: &CardDef) -> impl Iterator<Item = &tcg_ir::Program> {
     c.abilities.iter().filter_map(|a| match a.unhidden() {
-        tcg_ir::Ability::Spell(p) => Some(p),
+        tcg_ir::Ability::Spell(p) | tcg_ir::Ability::OpeningHand(p) => Some(p),
         tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => Some(program),
         _ => None,
     })

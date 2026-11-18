@@ -1,0 +1,10 @@
+(card "Leeching Bite"
+  (oracle-id "42e4a55b-12c8-4ad0-a27d-28bbdbb06940")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature gets +1/+1 until end of turn. Another target creature gets -1/-1 until end of turn.
+  (spell
+    (target a creature-permanent)
+    (target b (permanents (and creature (not (is a)))))
+    (effect :end-of-turn (affect a (modify-pt 1 1)))
+    (effect :end-of-turn (affect b (modify-pt -1 -1)))))

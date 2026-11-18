@@ -1,0 +1,6 @@
+(card "Geosurge"
+  (oracle-id "6ec2794f-db1a-4448-a75e-ed7aff565378")
+  (cost {R}{R}{R}{R})
+  (types sorcery)
+  ; Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells.
+  (spell (add-mana you {R}{R}{R}{R}{R}{R}{R} :only (or artifact creature))))

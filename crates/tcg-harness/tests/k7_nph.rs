@@ -53,3 +53,28 @@ fn phyrexian_symbols_count_for_mana_value_and_color() {
     assert_eq!(c.mana_value, 1);
     assert_eq!(c.colors, 1 << 1, "blue");
 }
+
+/// "You may reveal this card from your opening hand. If you do, at the beginning of the first
+/// upkeep, create a 1/1 red Phyrexian Goblin": offered after the mulligans; the delayed trigger
+/// fires at the first upkeep.
+/// CR: 103.6, 103.6b, 603.7
+#[test]
+fn a_card_revealed_from_the_opening_hand() {
+    let mut d =
+        tcg_harness::scenario_start(Spec { hand: vec!["Chancellor of the Forge"], ..Spec::default() }, Spec::default());
+    d.pass_until(|g| {
+        g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::YesNo { reason: Reason::OpeningHand(_) }))
+    });
+    d.answer(Response::Bool(true));
+    d.pass_until(|g| {
+        g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
+    });
+    let goblins = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Phyrexian Goblin"))
+        .count();
+    assert_eq!(goblins, 1, "one Goblin at the first upkeep");
+}

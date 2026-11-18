@@ -1,0 +1,12 @@
+(card "Jor Kadeen, the Prevailer"
+  (oracle-id "7c4dbaa8-e24f-4126-81fe-3f218f520d8c")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 5 4)
+  ; First strike
+  ; Metalcraft — Creatures you control get +3/+0 as long as you control three or more artifacts.
+  (keyword first-strike)
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect (permanents (and creature (controlled-by you))) (modify-pt 3 0))))
