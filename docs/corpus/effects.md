@@ -63,19 +63,19 @@ The minimal set the prelude composes from. Each changes state in a way nothing e
 
 ## Missing primitives (each is general: many cards wait for it)
 
+Updated 2026-11-18: most of this table was built during Scars of Mirrodin and Innistrad (v0.5
+"K7 status"); what's left, and what the next sets need, is in `docs/plans/next-sets.md`.
+
 | Missing primitive | Cards waiting | Why it can't be composed |
 |---|---:|---|
-| double-faced cards and transform (701.27, 712) | transform 424, incubate, … | the card model: two faces, which is up |
-| face-down objects (708): manifest, cloak, morph, Clone Shell | 59 + 9 + ~100 | characteristics hidden and replaced; turned face up |
-| reveal-until (library loop until a card matches) | discover 33, cascade, ~114 sentences | a bounded loop over a hidden zone |
-| token that's a copy of an object (707.2, 111.10) | copy object 423 (with copy-of effects), populate 26 | copiable values of another object |
+| hybrid mana (107.4e) | 734 | the cost model: a symbol payable two ways (colors, mana value, devotion read it) |
+| Phyrexian mana (107.4f) | 68 | the cost model: a symbol payable with mana or 2 life |
 | designations (monarch, initiative, monstrous, renowned, suspected) | 89 + monstrosity 37 + suspect 19 | a named, permanent mark on a player or object with rules attached |
 | extra turns and extra combats | 56, 46 | turn structure |
-| emblems (114) | 90 | an object in the command zone with abilities |
-| mana spending restrictions (106.6) | 169 | mana that remembers where it may be spent |
-| cost reduction (601.2f) | 521 | the total cost changes, beyond cost-increase |
-| turn history (counts of this turn's events) | 175 | queries over the turn's event log |
-| defending player / what an attacker attacks | 591 | combat state as an expression |
+
+Built since this table was first written: double-faced cards and transform, face-down objects,
+reveal-until, tokens that copy objects, emblems, restricted mana, cost reduction, turn history,
+defending player.
 
 ## Out of scope or true outliers (no kernel verb unless a set needs it)
 
