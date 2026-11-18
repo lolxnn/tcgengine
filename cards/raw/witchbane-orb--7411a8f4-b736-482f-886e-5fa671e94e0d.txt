@@ -1,0 +1,8 @@
+name: Witchbane Orb
+oracle_id: 7411a8f4-b736-482f-886e-5fa671e94e0d
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, destroy all Curses attached to you.
+  You have hexproof. (You can't be the target of spells or abilities your opponents control, including Aura spells.)

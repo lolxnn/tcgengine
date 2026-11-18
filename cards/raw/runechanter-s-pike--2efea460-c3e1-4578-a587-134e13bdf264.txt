@@ -1,0 +1,9 @@
+name: Runechanter's Pike
+oracle_id: 2efea460-c3e1-4578-a587-134e13bdf264
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has first strike and gets +X/+0, where X is the number of instant and sorcery cards in your graveyard.
+  Equip {2}
+keywords: Equip

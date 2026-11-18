@@ -1,0 +1,7 @@
+name: Cellar Door
+oracle_id: a2f79037-86c0-430c-ba91-62ac807a44ce
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {3}, {T}: Target player puts the bottom card of their library into their graveyard. If it's a creature card, you create a 2/2 black Zombie creature token.

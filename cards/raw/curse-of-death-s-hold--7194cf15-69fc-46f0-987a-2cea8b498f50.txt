@@ -1,0 +1,9 @@
+name: Curse of Death's Hold
+oracle_id: 7194cf15-69fc-46f0-987a-2cea8b498f50
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Creatures enchanted player controls get -1/-1.
+keywords: Enchant

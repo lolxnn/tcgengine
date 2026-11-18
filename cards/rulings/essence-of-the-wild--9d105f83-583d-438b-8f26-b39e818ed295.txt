@@ -1,0 +1,12 @@
+name: Essence of the Wild
+oracle_id: 9d105f83-583d-438b-8f26-b39e818ed295
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Because creatures you control enter as copies of Essence of the Wild, any "enters" triggered abilities printed on such creatures won't trigger.
+- 2011-09-22 (wotc): Creatures you control don't copy whether Essence of the Wild is tapped or untapped, whether it has any counters on it or any Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, or so on.
+- 2011-09-22 (wotc): External abilities may still affect how a creature enters. For example, if your opponent controls Urabrask the Hidden, which reads, in part, "Creatures your opponents control enter tapped," a creature entering under your control will be a tapped Essence of the Wild.
+- 2011-09-22 (wotc): If a creature such as Clone is entering under your control, there will be two copy effects to apply: the creature's own and Essence of the Wild's. No matter what order these effects are applied, the creature will be a copy of Essence of the Wild when it enters.
+- 2011-09-22 (wotc): If a creature such as Cryptoplasm that's already on the battlefield copies Essence of the Wild and modifies its own copy effect, that modification is also copied by creatures entering under your control.
+- 2011-09-22 (wotc): If you control more than one Essence of the Wild, creatures you control will enter as a copy of the one whose copy effect you apply last.
+- 2011-09-22 (wotc): Other "enters" replacement abilities printed on the creature entering won't be applied because the creature will already be Essence of the Wild at that point (and therefore it won't have those abilities). For example, a creature that normally enters tapped will enter as an untapped Essence of the Wild, and a creature that would normally enter with counters on it will enter as an Essence of the Wild with no counters.
+- 2011-09-22 (wotc): Replacement effects that modify how a creature enters are applied in the following order: first control-changing effects (such as Gather Specimens), then copy effects (such as the abilities of Essence of the Wild and Clone), then all other effects. This is a minor rules change to make Essence of the Wild and similar cards in the future work intuitively.

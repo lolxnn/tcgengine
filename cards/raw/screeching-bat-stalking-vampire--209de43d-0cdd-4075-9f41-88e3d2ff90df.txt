@@ -1,0 +1,18 @@
+name: Screeching Bat // Stalking Vampire
+oracle_id: 209de43d-0cdd-4075-9f41-88e3d2ff90df
+layout: transform
+faces: 2
+face 1: Screeching Bat
+  mana_cost: {2}{B}
+  type_line: Creature — Bat
+  power/toughness: 2/2
+  oracle_text:
+    Flying
+    At the beginning of your upkeep, you may pay {2}{B}{B}. If you do, transform this creature.
+face 2: Stalking Vampire
+  mana_cost: 
+  type_line: Creature — Vampire
+  power/toughness: 5/5
+  oracle_text:
+    At the beginning of your upkeep, you may pay {2}{B}{B}. If you do, transform this creature.
+keywords: Flying, Transform

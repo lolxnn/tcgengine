@@ -1,0 +1,7 @@
+name: Riot Devils
+oracle_id: 228ee6b0-2012-4ef8-8aab-552feece801d
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Devil
+power/toughness: 2/3
+oracle_text: (none)

@@ -1,0 +1,9 @@
+name: Curse of the Pierced Heart
+oracle_id: f22c3624-6bd5-4761-b8ad-ac301ad9351c
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  At the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a planeswalker that player controls.
+keywords: Enchant

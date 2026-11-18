@@ -1,0 +1,10 @@
+name: Invisible Stalker
+oracle_id: 1a137a67-4156-45c8-aae9-838f688e12bd
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Rogue
+power/toughness: 1/1
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  This creature can't be blocked.
+keywords: Hexproof

@@ -1,0 +1,7 @@
+name: Mulch
+oracle_id: 12c03a03-36bf-487e-b8be-e55399525da5
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Reveal the top four cards of your library. Put all land cards revealed this way into your hand and the rest into your graveyard.

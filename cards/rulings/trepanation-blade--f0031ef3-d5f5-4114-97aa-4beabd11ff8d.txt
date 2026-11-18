@@ -1,0 +1,6 @@
+name: Trepanation Blade
+oracle_id: f0031ef3-d5f5-4114-97aa-4beabd11ff8d
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If the equipped creature is attacking a planeswalker, the controller of the planeswalker is the defending player.
+- 2017-11-17 (wotc): The land card is counted when calculating the bonus, and it will be put into the graveyard with the other revealed cards.

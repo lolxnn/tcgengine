@@ -1,0 +1,5 @@
+name: Maw of the Mire
+oracle_id: 44e9030d-dd49-46b4-a0eb-75a49b6638a2
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If the targeted land is an illegal target by the time Maw of the Mire resolves, it won’t resolve and none of its effects will occur. You won’t gain 4 life.

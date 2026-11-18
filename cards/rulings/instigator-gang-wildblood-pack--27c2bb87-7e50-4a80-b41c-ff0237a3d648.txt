@@ -1,0 +1,5 @@
+name: Instigator Gang // Wildblood Pack
+oracle_id: 27c2bb87-7e50-4a80-b41c-ff0237a3d648
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on double-faced cards, see the Shadows over Innistrad mechanics article (http://magic.wizards.com/en/articles/archive/feature/shadows-over-innistrad-mechanics).

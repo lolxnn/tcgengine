@@ -1,0 +1,11 @@
+name: Falkenrath Marauders
+oracle_id: f819b134-24cd-4863-a46a-0a068e34ca9e
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Vampire Warrior
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  Whenever this creature deals combat damage to a player, put two +1/+1 counters on it.
+keywords: Flying, Haste

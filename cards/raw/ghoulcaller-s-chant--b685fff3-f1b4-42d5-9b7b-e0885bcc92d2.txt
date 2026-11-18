@@ -1,0 +1,9 @@
+name: Ghoulcaller's Chant
+oracle_id: b685fff3-f1b4-42d5-9b7b-e0885bcc92d2
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Return target creature card from your graveyard to your hand.
+  • Return two target Zombie cards from your graveyard to your hand.

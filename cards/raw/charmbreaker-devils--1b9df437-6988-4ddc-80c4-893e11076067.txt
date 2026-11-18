@@ -1,0 +1,9 @@
+name: Charmbreaker Devils
+oracle_id: 1b9df437-6988-4ddc-80c4-893e11076067
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Devil
+power/toughness: 4/4
+oracle_text:
+  At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand.
+  Whenever you cast an instant or sorcery spell, this creature gets +4/+0 until end of turn.

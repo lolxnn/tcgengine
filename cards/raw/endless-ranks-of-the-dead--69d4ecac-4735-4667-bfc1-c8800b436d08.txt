@@ -1,0 +1,7 @@
+name: Endless Ranks of the Dead
+oracle_id: 69d4ecac-4735-4667-bfc1-c8800b436d08
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, create X 2/2 black Zombie creature tokens, where X is half the number of Zombies you control, rounded down.

@@ -1,0 +1,9 @@
+name: Curiosity
+oracle_id: 223fa044-d387-4884-bf4e-75f1b61c6a46
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Whenever enchanted creature deals damage to an opponent, you may draw a card.
+keywords: Enchant

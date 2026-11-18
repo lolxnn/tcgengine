@@ -1,0 +1,17 @@
+name: Cloistered Youth // Unholy Fiend
+oracle_id: 7552a9b4-b82f-491f-ad52-e271cf730211
+layout: transform
+faces: 2
+face 1: Cloistered Youth
+  mana_cost: {1}{W}
+  type_line: Creature — Human
+  power/toughness: 1/1
+  oracle_text:
+    At the beginning of your upkeep, you may transform this creature.
+face 2: Unholy Fiend
+  mana_cost: 
+  type_line: Creature — Horror
+  power/toughness: 3/3
+  oracle_text:
+    At the beginning of your end step, you lose 1 life.
+keywords: Transform

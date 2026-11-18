@@ -457,29 +457,33 @@ impl Game {
         match a {
             ManaAbility::Intrinsic(c) => (1 << c, 1),
             ManaAbility::Printed { card, ability: i } => {
-                let _ = source;
                 let Ability::Activated { program, .. } = self.db.def(card).abilities[i as usize].unhidden() else {
                     return (0, 0);
                 };
                 let mut mask = 0u8;
                 let mut units = 0u32;
                 for s in &program.body {
-                    if let Stmt::Verb(Verb::AddMana { mana, .. }) = s {
+                    if let Stmt::Verb(Verb::AddMana { mana, times, .. }) = s {
+                        // "Add {G} for each …": that many times.
+                        let k = times.as_ref().map_or(1, |t| {
+                            let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
+                            self.eval(Ctx { this: source, you, it: None }, &[], t).int().max(0) as u32
+                        });
                         match mana {
                             ManaSpec::OneOf(cs) => {
                                 cs.iter().for_each(|&c| mask |= 1 << c);
-                                units += 1;
+                                units += k;
                             }
                             ManaSpec::Exactly(m) => {
                                 for (c, n) in m.colored.iter().enumerate() {
                                     if *n > 0 {
                                         mask |= 1 << c;
-                                        units += n;
+                                        units += n * k;
                                     }
                                 }
                                 if m.generic > 0 {
                                     mask |= 1 << 5;
-                                    units += m.generic;
+                                    units += m.generic * k;
                                 }
                             }
                         }
@@ -586,7 +590,8 @@ impl Game {
                 unknown = true;
                 continue;
             }
-            if n != 1 {
+            // Several units of one color ({C}{C}) are exact; mixed or chosen colors aren't.
+            if n != 1 && mask.count_ones() != 1 {
                 unknown = true;
             }
             units.extend(core::iter::repeat_n(mask, n as usize));

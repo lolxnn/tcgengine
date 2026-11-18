@@ -1,0 +1,7 @@
+name: Parallel Lives
+oracle_id: 84dc94b2-95fb-4d53-aaa2-191cb645639f
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.

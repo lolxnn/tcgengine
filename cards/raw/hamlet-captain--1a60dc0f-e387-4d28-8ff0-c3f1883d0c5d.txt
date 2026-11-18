@@ -1,0 +1,8 @@
+name: Hamlet Captain
+oracle_id: 1a60dc0f-e387-4d28-8ff0-c3f1883d0c5d
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature attacks or blocks, other Humans you control get +1/+1 until end of turn.

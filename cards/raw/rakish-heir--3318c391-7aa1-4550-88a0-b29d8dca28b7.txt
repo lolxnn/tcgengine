@@ -1,0 +1,8 @@
+name: Rakish Heir
+oracle_id: 3318c391-7aa1-4550-88a0-b29d8dca28b7
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Vampire
+power/toughness: 2/2
+oracle_text:
+  Whenever a Vampire you control deals combat damage to a player, put a +1/+1 counter on it.

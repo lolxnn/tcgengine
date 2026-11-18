@@ -1,0 +1,7 @@
+name: Into the Maw of Hell
+oracle_id: 5f0e8fd5-9db9-4507-a42f-cb99080b89e2
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land. Into the Maw of Hell deals 13 damage to target creature.

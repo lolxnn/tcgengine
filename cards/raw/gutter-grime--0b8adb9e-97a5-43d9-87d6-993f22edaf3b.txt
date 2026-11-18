@@ -1,0 +1,7 @@
+name: Gutter Grime
+oracle_id: 0b8adb9e-97a5-43d9-87d6-993f22edaf3b
+layout: normal
+mana_cost: {4}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with "This token's power and toughness are each equal to the number of slime counters on Gutter Grime."

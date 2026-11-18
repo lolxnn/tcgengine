@@ -1,0 +1,8 @@
+name: Darkthicket Wolf
+oracle_id: a78ab15e-72e7-4d2b-bc42-b2960147ea7b
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Wolf
+power/toughness: 2/2
+oracle_text:
+  {2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.

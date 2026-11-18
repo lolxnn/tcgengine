@@ -1,0 +1,9 @@
+name: Army of the Damned
+oracle_id: 75d667ec-86f4-4850-a3b6-e7a9fc7053b0
+layout: normal
+mana_cost: {5}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Create thirteen tapped 2/2 black Zombie creature tokens.
+  Flashback {7}{B}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

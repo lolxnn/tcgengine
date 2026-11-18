@@ -27,12 +27,19 @@ pub struct CardDb {
     /// Prelude keyword definitions (v0.5 §5.9), by name.
     keywords: Vec<(String, Vec<tcg_ir::Ability>)>,
     hash: Hash128,
-    /// Cards from index `generated` on are token and emblem definitions (111.1, 114.1), not
-    /// cards a deck can contain.
+    /// Cards from index `generated` on are back faces, token and emblem definitions (712,
+    /// 111.1, 114.1), not cards a deck can contain.
     generated: usize,
+    /// 712: each card's back face, if it's double-faced.
+    back: Vec<Option<CardId>>,
 }
 
 impl CardDb {
+    /// 712: the back face of a double-faced card.
+    pub fn back_of(&self, c: CardId) -> Option<CardId> {
+        self.back.get(c.0 as usize).copied().flatten()
+    }
+
     /// A token or emblem definition registered from a program, not a card for decks.
     pub fn is_generated(&self, c: CardId) -> bool {
         c.0 as usize >= self.generated
@@ -52,6 +59,18 @@ impl CardDb {
         }
         for c in &mut cards {
             c.normalize();
+            if let Some(b) = &mut c.back {
+                b.normalize();
+            }
+        }
+        // 712: back faces become definitions of their own (their abilities refer to them).
+        let printed = cards.len();
+        let mut back = alloc::vec![None; printed];
+        for i in 0..printed {
+            if let Some(b) = cards[i].back.clone() {
+                back[i] = Some(CardId(cards.len() as u32));
+                cards.push(*b);
+            }
         }
         // 111.1: token definitions in programs become cards of their own.
         let mut tokens: Vec<CardDef> = Vec::new();
@@ -65,7 +84,7 @@ impl CardDb {
                 token_defs(&p.body, &mut tokens);
             }
         }
-        let generated = cards.len();
+        let generated = printed;
         for mut t in tokens {
             t.normalize();
             if !cards.contains(&t) {
@@ -75,11 +94,21 @@ impl CardDb {
         if u32::try_from(cards.len()).is_err() {
             return Err(DbError::TooManyCards);
         }
-        let supported = cards.iter().map(|c| gate(c, &keywords)).collect();
+        let mut supported: Vec<Result<(), String>> = cards.iter().map(|c| gate(c, &keywords)).collect();
+        // A double-faced card is supported when both faces are.
+        for (i, b) in back.iter().enumerate() {
+            if let Some(b) = b
+                && let Err(e) = supported[b.0 as usize].clone()
+                && supported[i].is_ok()
+            {
+                supported[i] = Err(alloc::format!("back face: {e}"));
+            }
+        }
+        back.resize(cards.len(), None);
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
         alloc::format!("{keywords:?}").canon(&mut h);
-        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated })
+        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated, back })
     }
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of

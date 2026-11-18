@@ -1,0 +1,5 @@
+name: Mask of Avacyn
+oracle_id: ab66f8a8-eb3d-4c2d-95e9-26a53c66b237
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If Mask of Avacyn somehow becomes attached to a creature an opponent controls, that creature can't be the target of spells or abilities you control.

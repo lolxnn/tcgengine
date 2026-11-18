@@ -1,0 +1,8 @@
+name: Ghoulraiser
+oracle_id: 614f748b-5d31-440d-a7c0-3ba12dc63c24
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, return a Zombie card at random from your graveyard to your hand.

@@ -1,0 +1,9 @@
+name: Hollowhenge Scavenger
+oracle_id: 60116231-cc54-4c74-b3d9-74e517182f1f
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 4/5
+oracle_text:
+  Morbid — When this creature enters, if a creature died this turn, you gain 5 life.
+keywords: Morbid

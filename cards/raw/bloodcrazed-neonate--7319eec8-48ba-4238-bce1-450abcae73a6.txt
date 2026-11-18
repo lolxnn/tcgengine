@@ -1,0 +1,9 @@
+name: Bloodcrazed Neonate
+oracle_id: 7319eec8-48ba-4238-bce1-450abcae73a6
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Vampire
+power/toughness: 2/1
+oracle_text:
+  This creature attacks each combat if able.
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.

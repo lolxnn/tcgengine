@@ -1,0 +1,9 @@
+name: Brimstone Volley
+oracle_id: d12e374d-ed09-4d5e-bb7a-6c7d9ea80a1e
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Brimstone Volley deals 3 damage to any target.
+  Morbid — Brimstone Volley deals 5 damage instead if a creature died this turn.
+keywords: Morbid

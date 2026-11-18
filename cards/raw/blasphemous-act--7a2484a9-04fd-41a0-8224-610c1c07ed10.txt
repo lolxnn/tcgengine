@@ -1,0 +1,8 @@
+name: Blasphemous Act
+oracle_id: 7a2484a9-04fd-41a0-8224-610c1c07ed10
+layout: normal
+mana_cost: {8}{R}
+type_line: Sorcery
+oracle_text:
+  This spell costs {1} less to cast for each creature on the battlefield.
+  Blasphemous Act deals 13 damage to each creature.

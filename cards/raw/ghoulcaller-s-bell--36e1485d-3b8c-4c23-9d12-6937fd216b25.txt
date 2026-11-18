@@ -1,0 +1,8 @@
+name: Ghoulcaller's Bell
+oracle_id: 36e1485d-3b8c-4c23-9d12-6937fd216b25
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}: Each player mills a card.
+keywords: Mill

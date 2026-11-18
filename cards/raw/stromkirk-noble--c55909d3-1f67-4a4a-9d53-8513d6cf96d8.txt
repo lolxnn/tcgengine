@@ -1,0 +1,9 @@
+name: Stromkirk Noble
+oracle_id: c55909d3-1f67-4a4a-9d53-8513d6cf96d8
+layout: normal
+mana_cost: {R}
+type_line: Creature — Vampire Noble
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked by Humans.
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.

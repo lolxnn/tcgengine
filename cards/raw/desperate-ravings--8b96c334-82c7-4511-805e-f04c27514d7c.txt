@@ -1,0 +1,9 @@
+name: Desperate Ravings
+oracle_id: 8b96c334-82c7-4511-805e-f04c27514d7c
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Draw two cards, then discard a card at random.
+  Flashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

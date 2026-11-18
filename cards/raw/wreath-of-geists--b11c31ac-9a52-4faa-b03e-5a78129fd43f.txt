@@ -1,0 +1,9 @@
+name: Wreath of Geists
+oracle_id: b11c31ac-9a52-4faa-b03e-5a78129fd43f
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +X/+X, where X is the number of creature cards in your graveyard.
+keywords: Enchant

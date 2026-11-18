@@ -1,0 +1,5 @@
+name: Heartless Summoning
+oracle_id: fa1be67e-a07e-42ce-88be-446acd643dc6
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): Heartless Summoning’s first ability can only reduce the generic mana portion of a creature spell’s cost.

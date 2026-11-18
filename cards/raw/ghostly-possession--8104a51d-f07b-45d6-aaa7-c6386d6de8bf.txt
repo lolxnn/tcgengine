@@ -1,0 +1,10 @@
+name: Ghostly Possession
+oracle_id: 8104a51d-f07b-45d6-aaa7-c6386d6de8bf
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has flying.
+  Prevent all combat damage that would be dealt to and dealt by enchanted creature.
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: Woodland Sleuth
+oracle_id: 8bca5627-27c2-4d10-85c5-2451daa94c5d
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The creature card isn’t chosen at random until the ability resolves.
+- 2011-09-22 (wotc): Woodland Sleuth could die in response to its own morbid ability. If this happens, the ability could return Woodland Sleuth to its owner’s hand.

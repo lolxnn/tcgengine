@@ -1,0 +1,7 @@
+name: Urgent Exorcism
+oracle_id: 2f87ebc6-68b0-4121-bfaf-b412b077d75b
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Destroy target Spirit or enchantment.

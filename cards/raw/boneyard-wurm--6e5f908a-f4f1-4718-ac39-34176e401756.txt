@@ -1,0 +1,8 @@
+name: Boneyard Wurm
+oracle_id: 6e5f908a-f4f1-4718-ac39-34176e401756
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Wurm
+power/toughness: */*
+oracle_text:
+  Boneyard Wurm's power and toughness are each equal to the number of creature cards in your graveyard.

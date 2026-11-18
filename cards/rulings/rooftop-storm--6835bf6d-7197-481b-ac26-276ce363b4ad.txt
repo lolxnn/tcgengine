@@ -1,0 +1,6 @@
+name: Rooftop Storm
+oracle_id: 6835bf6d-7197-481b-ac26-276ce363b4ad
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The mana cost and mana value of the spell are unchanged. Rooftop Storm only changes what you pay.
+- 2011-09-22 (wotc): You must still pay any mandatory additional costs, such as exiling a creature card from your graveyard for Makeshift Mauler.

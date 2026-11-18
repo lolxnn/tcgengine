@@ -1,0 +1,10 @@
+name: Blazing Torch
+oracle_id: cd3d1e5d-db12-4878-92a2-23eb8d23eaf3
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature can't be blocked by Vampires or Zombies.
+  Equipped creature has "{T}, Sacrifice Blazing Torch: Blazing Torch deals 2 damage to any target."
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,8 @@
+name: Grimoire of the Dead
+oracle_id: 922c6e1b-abcf-40e0-847e-9ebb7d0b6fd4
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact — Book
+oracle_text:
+  {1}, {T}, Discard a card: Put a study counter on Grimoire of the Dead.
+  {T}, Remove three study counters from Grimoire of the Dead and sacrifice it: Put all creature cards from all graveyards onto the battlefield under your control. They're black Zombies in addition to their other colors and types.

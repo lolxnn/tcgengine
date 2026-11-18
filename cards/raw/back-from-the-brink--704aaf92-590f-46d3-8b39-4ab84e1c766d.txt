@@ -1,0 +1,7 @@
+name: Back from the Brink
+oracle_id: 704aaf92-590f-46d3-8b39-4ab84e1c766d
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Exile a creature card from your graveyard and pay its mana cost: Create a token that's a copy of that card. Activate only as a sorcery.

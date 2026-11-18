@@ -1,0 +1,10 @@
+name: Battleground Geist
+oracle_id: 2450d35b-7d87-4885-b396-f8e1d3ac0b22
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Spirit
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Other Spirit creatures you control get +1/+0.
+keywords: Flying

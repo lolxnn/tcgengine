@@ -1,0 +1,7 @@
+name: Spidery Grasp
+oracle_id: 021ce403-cbfa-4d69-a6e9-473d58bd477a
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Untap target creature. It gets +2/+4 and gains reach until end of turn. (It can block creatures with flying.)

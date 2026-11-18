@@ -1,0 +1,7 @@
+name: Runic Repetition
+oracle_id: 8ab99b5e-c9e0-45c2-8df2-864ab0ad1caf
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Return target exiled card with flashback you own to your hand.

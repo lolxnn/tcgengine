@@ -1,0 +1,8 @@
+name: Unruly Mob
+oracle_id: 05d0b904-a680-4f2f-aaa1-e227a7fe7e79
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human
+power/toughness: 1/1
+oracle_text:
+  Whenever another creature you control dies, put a +1/+1 counter on this creature.

@@ -1,0 +1,5 @@
+name: Thraben Sentry // Thraben Militia
+oracle_id: 9636073e-e361-4d2a-92f6-5fe049e5eb23
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If multiple creatures you control die simultaneously, Thraben Sentry's ability will trigger that many times. Only the first one to resolve will cause it to transform.

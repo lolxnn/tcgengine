@@ -1,0 +1,6 @@
+name: Murder of Crows
+oracle_id: babab2f5-fd1f-4e0a-a692-6c2ce35df708
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If another creature dies at the same time as Murder of Crows, its last ability triggers.
+- 2018-03-16 (wotc): You can't do anything in between drawing a card and discarding a card, including casting or cycling the card you drew.

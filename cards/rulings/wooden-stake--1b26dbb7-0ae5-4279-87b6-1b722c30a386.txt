@@ -1,0 +1,5 @@
+name: Wooden Stake
+oracle_id: 1b26dbb7-0ae5-4279-87b6-1b722c30a386
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The Vampire is destroyed before any combat damage is dealt.

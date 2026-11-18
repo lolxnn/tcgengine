@@ -1,0 +1,9 @@
+name: Skirsdag High Priest
+oracle_id: c6064c08-e4e0-49f4-9f0b-55cdecf443af
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Cleric
+power/toughness: 1/2
+oracle_text:
+  Morbid — {T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token with flying. Activate only if a creature died this turn.
+keywords: Morbid

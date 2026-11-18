@@ -1,0 +1,5 @@
+name: Village Bell-Ringer
+oracle_id: d7b50175-b473-452a-bb30-19a71c42e649
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Untapping an attacking creature doesn't remove it from combat.

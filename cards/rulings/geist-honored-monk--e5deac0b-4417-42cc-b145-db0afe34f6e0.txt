@@ -1,0 +1,6 @@
+name: Geist-Honored Monk
+oracle_id: e5deac0b-4417-42cc-b145-db0afe34f6e0
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): As long as Geist-Honored Monk is on the battlefield, its second ability will count itself.
+- 2011-09-22 (wotc): The ability that defines Geist-Honored Monk's power and toughness works in all zones, not just the battlefield.

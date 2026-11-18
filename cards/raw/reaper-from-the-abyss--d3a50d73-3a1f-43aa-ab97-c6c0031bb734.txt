@@ -1,0 +1,10 @@
+name: Reaper from the Abyss
+oracle_id: d3a50d73-3a1f-43aa-ab97-c6c0031bb734
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Morbid — At the beginning of each end step, if a creature died this turn, destroy target non-Demon creature.
+keywords: Flying, Morbid

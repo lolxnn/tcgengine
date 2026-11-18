@@ -1,0 +1,6 @@
+name: Blazing Torch
+oracle_id: cd3d1e5d-db12-4878-92a2-23eb8d23eaf3
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If a Blazing Torch controlled by one player somehow winds up equipping a creature a different player controls, the damage ability can’t be activated by either player. Only the creature’s controller may activate the ability — but since that player can’t sacrifice Blazing Torch (a permanent they don’t control), the ability’s cost can’t be paid.
+- 2009-10-01 (wotc): The source of the damage is Blazing Torch, not the equipped creature. However, the equipped creature’s ability is what targets the permanent or player. If Blazing Torch is equipped to a red creature, for example, the ability couldn’t target a creature with protection from red. It could target a creature with protection from artifacts, but all the damage would be prevented.

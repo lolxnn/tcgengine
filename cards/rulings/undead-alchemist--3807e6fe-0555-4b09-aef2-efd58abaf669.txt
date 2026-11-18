@@ -1,0 +1,6 @@
+name: Undead Alchemist
+oracle_id: 3807e6fe-0555-4b09-aef2-efd58abaf669
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If you control multiple Undead Alchemists, the multiple replacement abilities will have no added effect. Combat damage dealt to a player by a Zombie you control will be replaced only once with cards being put into that player's graveyard.
+- 2011-09-22 (wotc): Whenever a creature card is put into an opponent's graveyard from their library, the triggered ability of each Undead Alchemist you control will trigger. The first such ability to resolve will exile that creature card and create a Zombie token. Subsequent abilities won't exile the creature card, but each will create another Zombie token.

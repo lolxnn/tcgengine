@@ -1,0 +1,6 @@
+name: Claustrophobia
+oracle_id: 62d8c8c8-bc24-42f2-9e2e-9efd08e47bb1
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Claustrophobia can target and enchant a tapped or untapped creature.
+- 2015-06-22 (wotc): The enchanted creature can still be untapped in other ways. Claustrophobia will remain attached, and the creature will continue to not untap during its controller's untap step.

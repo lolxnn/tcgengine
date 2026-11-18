@@ -1,0 +1,6 @@
+name: Burning Vengeance
+oracle_id: ef1fb174-9a34-43d0-8caf-9c1938147a12
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): Burning Vengeance doesn’t trigger when you activate an ability of a card in your graveyard, such as unearth or the ability of Reassembling Skeleton.
+- 2025-01-24 (wotc): Burning Vengeance’s triggered ability will resolve before the spell you cast from your graveyard.

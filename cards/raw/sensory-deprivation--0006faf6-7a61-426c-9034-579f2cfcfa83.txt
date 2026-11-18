@@ -1,0 +1,9 @@
+name: Sensory Deprivation
+oracle_id: 0006faf6-7a61-426c-9034-579f2cfcfa83
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets -3/-0.
+keywords: Enchant

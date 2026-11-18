@@ -1,0 +1,9 @@
+name: Sever the Bloodline
+oracle_id: b9019332-2f02-48d9-be0a-a2b41b79e136
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Exile target creature and all other creatures with the same name as that creature.
+  Flashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

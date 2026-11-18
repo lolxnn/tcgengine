@@ -1,0 +1,6 @@
+name: Dearly Departed
+oracle_id: 539be0f3-0863-4d44-87ee-5912dd003475
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): In most cases, when determining whether a creature entering under your control should get a +1/+1 counter, you'll simply look at what the creature will looklike on the battlefield. You'll consider any effects affecting a creature entering under your control.
+- 2011-09-22 (wotc): The effect is cumulative. Human creatures you control will enter with a +1/+1 counter for each Dearly Departed in your graveyard.

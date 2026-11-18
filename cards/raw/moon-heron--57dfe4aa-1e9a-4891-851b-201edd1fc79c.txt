@@ -1,0 +1,9 @@
+name: Moon Heron
+oracle_id: 57dfe4aa-1e9a-4891-851b-201edd1fc79c
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Spirit Bird
+power/toughness: 3/2
+oracle_text:
+  Flying
+keywords: Flying

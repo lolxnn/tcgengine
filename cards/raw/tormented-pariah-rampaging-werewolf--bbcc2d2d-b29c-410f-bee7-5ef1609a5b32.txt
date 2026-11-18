@@ -1,0 +1,17 @@
+name: Tormented Pariah // Rampaging Werewolf
+oracle_id: bbcc2d2d-b29c-410f-bee7-5ef1609a5b32
+layout: transform
+faces: 2
+face 1: Tormented Pariah
+  mana_cost: {3}{R}
+  type_line: Creature — Human Warrior Werewolf
+  power/toughness: 3/2
+  oracle_text:
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Rampaging Werewolf
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 6/4
+  oracle_text:
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform

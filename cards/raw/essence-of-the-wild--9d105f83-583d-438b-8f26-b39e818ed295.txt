@@ -1,0 +1,8 @@
+name: Essence of the Wild
+oracle_id: 9d105f83-583d-438b-8f26-b39e818ed295
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Creature — Avatar
+power/toughness: 6/6
+oracle_text:
+  Creatures you control enter as a copy of this creature.

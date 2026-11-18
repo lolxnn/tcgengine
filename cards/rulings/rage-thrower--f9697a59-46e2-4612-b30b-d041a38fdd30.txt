@@ -1,0 +1,5 @@
+name: Rage Thrower
+oracle_id: f9697a59-46e2-4612-b30b-d041a38fdd30
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If Rage Thrower dies at the same time as another creature, its ability will trigger.

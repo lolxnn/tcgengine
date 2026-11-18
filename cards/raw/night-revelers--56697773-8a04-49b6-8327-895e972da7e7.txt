@@ -1,0 +1,8 @@
+name: Night Revelers
+oracle_id: 56697773-8a04-49b6-8327-895e972da7e7
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Vampire
+power/toughness: 4/4
+oracle_text:
+  This creature has haste as long as an opponent controls a Human.

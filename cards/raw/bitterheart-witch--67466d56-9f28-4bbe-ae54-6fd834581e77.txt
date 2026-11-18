@@ -1,0 +1,10 @@
+name: Bitterheart Witch
+oracle_id: 67466d56-9f28-4bbe-ae54-6fd834581e77
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Human Shaman
+power/toughness: 1/2
+oracle_text:
+  Deathtouch
+  When this creature dies, you may search your library for a Curse card, put it onto the battlefield attached to target player, then shuffle.
+keywords: Deathtouch

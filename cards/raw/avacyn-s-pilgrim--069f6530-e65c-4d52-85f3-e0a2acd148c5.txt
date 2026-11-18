@@ -1,0 +1,8 @@
+name: Avacyn's Pilgrim
+oracle_id: 069f6530-e65c-4d52-85f3-e0a2acd148c5
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Monk
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {W}.

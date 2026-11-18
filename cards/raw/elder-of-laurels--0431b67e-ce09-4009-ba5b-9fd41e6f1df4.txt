@@ -1,0 +1,8 @@
+name: Elder of Laurels
+oracle_id: 0431b67e-ce09-4009-ba5b-9fd41e6f1df4
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Advisor
+power/toughness: 2/3
+oracle_text:
+  {3}{G}: Target creature gets +X/+X until end of turn, where X is the number of creatures you control.

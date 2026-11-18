@@ -1,0 +1,9 @@
+name: Grave Bramble
+oracle_id: 9e2f854b-17f7-4d52-927c-abdfef86c1f8
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Plant
+power/toughness: 3/4
+oracle_text:
+  Defender, protection from Zombies
+keywords: Protection, Defender

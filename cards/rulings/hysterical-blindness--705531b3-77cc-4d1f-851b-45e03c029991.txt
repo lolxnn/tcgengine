@@ -1,0 +1,6 @@
+name: Hysterical Blindness
+oracle_id: 705531b3-77cc-4d1f-851b-45e03c029991
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Hysterical Blindness's effect will continue to apply to a creature even if you (or a teammate) gains control of that creature later in the turn.
+- 2011-09-22 (wotc): Only creatures controlled by your opponent when Hysterical Blindness resolves will get -4/-0. Creatures that enter or that an opponent gains control of later in the turn will be unaffected.

@@ -1,0 +1,6 @@
+name: Spare from Evil
+oracle_id: 557cc9a7-c8cc-4823-b108-2dfe648c789d
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): A "non-Human creature" is any creature that doesn't have the creature type Human. A creature that is a Human in addition to other creature types is not a non-Human creature.
+- 2011-09-22 (wotc): Only creatures you control when Spare from Evil resolves will be affected. Creatures that enter or that you gain control of later in the turn won't be.

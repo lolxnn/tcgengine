@@ -1,0 +1,10 @@
+name: One-Eyed Scarecrow
+oracle_id: 87b61c1f-18e3-446a-a732-cff40adc5e05
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 2/3
+oracle_text:
+  Defender
+  Creatures with flying your opponents control get -1/-0.
+keywords: Defender

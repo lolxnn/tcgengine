@@ -1,0 +1,10 @@
+name: Butcher's Cleaver
+oracle_id: 5cc5be7a-cbe6-4853-bb95-0390e25b4f2b
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+0.
+  As long as equipped creature is a Human, it has lifelink.
+  Equip {3}
+keywords: Equip

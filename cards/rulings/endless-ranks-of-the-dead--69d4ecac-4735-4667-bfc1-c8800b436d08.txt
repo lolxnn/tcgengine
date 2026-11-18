@@ -1,0 +1,6 @@
+name: Endless Ranks of the Dead
+oracle_id: 69d4ecac-4735-4667-bfc1-c8800b436d08
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If you control fewer than two Zombies, you won't get any tokens.
+- 2011-09-22 (wotc): The number of Zombies you control is counted when the ability resolves. If you control multiple Endless Ranks of the Dead, the tokens you get when the first ability resolves will count for the subsequent abilities (if the tokens are still under your control at that time).

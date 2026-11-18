@@ -1,0 +1,8 @@
+name: Heretic's Punishment
+oracle_id: a484120f-1027-4fc0-b4ea-cba94c262203
+layout: normal
+mana_cost: {4}{R}
+type_line: Enchantment
+oracle_text:
+  {3}{R}: Choose any target, then mill three cards. This enchantment deals damage to that permanent or player equal to the greatest mana value among the milled cards.
+keywords: Mill

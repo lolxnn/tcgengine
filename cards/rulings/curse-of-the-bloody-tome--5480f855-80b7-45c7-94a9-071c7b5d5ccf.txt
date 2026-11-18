@@ -1,0 +1,5 @@
+name: Curse of the Bloody Tome
+oracle_id: 5480f855-80b7-45c7-94a9-071c7b5d5ccf
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If the enchanted player has only one card in their library, they put that card into their graveyard.

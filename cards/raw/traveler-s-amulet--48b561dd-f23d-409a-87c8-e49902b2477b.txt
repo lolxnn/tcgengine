@@ -1,0 +1,7 @@
+name: Traveler's Amulet
+oracle_id: 48b561dd-f23d-409a-87c8-e49902b2477b
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {1}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.

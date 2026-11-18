@@ -1,0 +1,20 @@
+name: Mayor of Avabruck // Howlpack Alpha
+oracle_id: 6e638587-30b3-4c4b-b463-fb415ea048f7
+layout: transform
+faces: 2
+face 1: Mayor of Avabruck
+  mana_cost: {1}{G}
+  type_line: Creature — Human Advisor Werewolf
+  power/toughness: 1/1
+  oracle_text:
+    Other Human creatures you control get +1/+1.
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Howlpack Alpha
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 3/3
+  oracle_text:
+    Each other creature you control that's a Werewolf or a Wolf gets +1/+1.
+    At the beginning of your end step, create a 2/2 green Wolf creature token.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform

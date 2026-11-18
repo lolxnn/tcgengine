@@ -1,0 +1,6 @@
+name: Traitorous Blood
+oracle_id: 7f1a9248-8e7b-46a8-942b-ca18c7da8c4a
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Gaining control of a creature doesn’t cause you gain control of any Auras or Equipment attached to it.
+- 2011-09-22 (wotc): Traitorous Blood can target any creature, even one that’s tapped or one you already control.

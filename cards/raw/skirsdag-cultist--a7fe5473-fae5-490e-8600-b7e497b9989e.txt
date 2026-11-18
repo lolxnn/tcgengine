@@ -1,0 +1,8 @@
+name: Skirsdag Cultist
+oracle_id: a7fe5473-fae5-490e-8600-b7e497b9989e
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  {R}, {T}, Sacrifice a creature: This creature deals 2 damage to any target.

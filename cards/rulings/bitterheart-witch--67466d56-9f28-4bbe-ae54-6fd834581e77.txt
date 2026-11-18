@@ -1,0 +1,5 @@
+name: Bitterheart Witch
+oracle_id: 67466d56-9f28-4bbe-ae54-6fd834581e77
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The Curse must be legally able to enchant the player. For example, if the player has protection from red, you couldn’t put a red Curse onto the battlefield this way.

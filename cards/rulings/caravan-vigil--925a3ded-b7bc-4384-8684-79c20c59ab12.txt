@@ -1,0 +1,5 @@
+name: Caravan Vigil
+oracle_id: 925a3ded-b7bc-4384-8684-79c20c59ab12
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): You can choose to put the basic land card into your hand even if a creature died the turn you cast Caravan Vigil.

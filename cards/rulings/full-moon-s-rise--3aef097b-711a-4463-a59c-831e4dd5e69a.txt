@@ -1,0 +1,5 @@
+name: Full Moon's Rise
+oracle_id: 3aef097b-711a-4463-a59c-831e4dd5e69a
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): In order to regenerate Werewolves involved in combat, you must sacrifice Full Moon’s Rise before combat damage is assigned. This means they will lose the +1/+0 and trample bonuses before combat damage assignment.

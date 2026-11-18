@@ -1,0 +1,5 @@
+name: Skirsdag High Priest
+oracle_id: c6064c08-e4e0-49f4-9f0b-55cdecf443af
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Unlike Skirsdag High Priest itself, the two other creatures you tap to activate its ability aren't required to have been under your control continuously since the beginning of your most recent turn.

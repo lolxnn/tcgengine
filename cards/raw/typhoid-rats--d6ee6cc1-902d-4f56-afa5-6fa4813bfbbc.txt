@@ -1,0 +1,9 @@
+name: Typhoid Rats
+oracle_id: d6ee6cc1-902d-4f56-afa5-6fa4813bfbbc
+layout: normal
+mana_cost: {B}
+type_line: Creature — Rat
+power/toughness: 1/1
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Deathtouch

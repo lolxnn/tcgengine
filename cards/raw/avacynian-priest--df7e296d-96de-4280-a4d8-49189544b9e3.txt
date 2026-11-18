@@ -1,0 +1,8 @@
+name: Avacynian Priest
+oracle_id: df7e296d-96de-4280-a4d8-49189544b9e3
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 1/2
+oracle_text:
+  {1}, {T}: Tap target non-Human creature.

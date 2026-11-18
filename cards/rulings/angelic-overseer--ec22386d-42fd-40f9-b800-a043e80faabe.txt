@@ -1,0 +1,6 @@
+name: Angelic Overseer
+oracle_id: ec22386d-42fd-40f9-b800-a043e80faabe
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If you control a Human, and an effect tries to destroy each Human you control and Angelic Overseer simultaneously, Angelic Overseer won’t be destroyed.
+- 2011-09-22 (wotc): If you control a Human, and lethal damage is dealt to Angelic Overseer, that damage will remain marked on it that turn. If later in the turn you no longer control a Human, Angelic Overseer will be destroyed.

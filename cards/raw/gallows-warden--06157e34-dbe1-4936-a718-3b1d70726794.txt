@@ -1,0 +1,10 @@
+name: Gallows Warden
+oracle_id: 06157e34-dbe1-4936-a718-3b1d70726794
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Spirit
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Other Spirit creatures you control get +0/+1.
+keywords: Flying

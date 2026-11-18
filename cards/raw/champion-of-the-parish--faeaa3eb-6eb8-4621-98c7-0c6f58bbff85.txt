@@ -1,0 +1,8 @@
+name: Champion of the Parish
+oracle_id: faeaa3eb-6eb8-4621-98c7-0c6f58bbff85
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Whenever another Human you control enters, put a +1/+1 counter on this creature.

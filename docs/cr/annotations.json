@@ -2329,6 +2329,19 @@
       "text_hash": "33d4d5509f564ea0"
     },
     {
+      "rule": "701.27",
+      "status": "implemented",
+      "reasoning": "(transform O): Event::Transform toggles the face, same object (701.27c), new timestamp (613.7g); nothing for a single-faced card (701.27d), an instant/sorcery face (701.27e) or a face-down permanent (712.12a); an ability of the permanent only if it hasn't transformed since the ability went on the stack (701.27g); predicate transformed (701.27h).",
+      "code": [
+        "crates/tcg-kernel/src/interp.rs",
+        "crates/tcg-kernel/src/state.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "c1fff4f356dfb2fb"
+    },
+    {
       "rule": "701.34a",
       "status": "implemented",
       "reasoning": "Proliferate is a prelude verb composed of choose, may and the general add-counter-of-each-kind verb, all in one together batch.",
@@ -2864,6 +2877,19 @@
         "k4"
       ],
       "text_hash": "a16f4e224910f647"
+    },
+    {
+      "rule": "712.6",
+      "status": "implemented",
+      "reasoning": "A double-faced card's back face is (back-face NAME …) in its file, registered as its own definition; a transformed permanent has the back face's characteristics, with the front face's mana value (712.6d); anywhere else, the front face (a move makes a new, front-up object).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "9000b1bbe7d07563"
     },
     {
       "rule": "724.1",

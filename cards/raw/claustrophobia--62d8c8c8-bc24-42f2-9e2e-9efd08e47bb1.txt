@@ -1,0 +1,10 @@
+name: Claustrophobia
+oracle_id: 62d8c8c8-bc24-42f2-9e2e-9efd08e47bb1
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

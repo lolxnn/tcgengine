@@ -1,0 +1,7 @@
+name: Charmbreaker Devils
+oracle_id: 1b9df437-6988-4ddc-80c4-893e11076067
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): All players get to see which card you chose at random as it's returned to your hand.
+- 2017-11-17 (wotc): Because the first ability doesn't target the instant or sorcery card, any instants or sorceries put into your graveyard in response to that ability may be returned to your hand.
+- 2017-11-17 (wotc): The instant or sorcery card returned to your hand is chosen at random as Charmbreaker Devils's first ability resolves. If any player responds to the ability, that player won't yet know what card will be returned.

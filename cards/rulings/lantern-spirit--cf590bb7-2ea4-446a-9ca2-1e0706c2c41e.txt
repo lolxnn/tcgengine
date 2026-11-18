@@ -1,0 +1,5 @@
+name: Lantern Spirit
+oracle_id: cf590bb7-2ea4-446a-9ca2-1e0706c2c41e
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Only Lantern Spirit’s controller may activate its ability.

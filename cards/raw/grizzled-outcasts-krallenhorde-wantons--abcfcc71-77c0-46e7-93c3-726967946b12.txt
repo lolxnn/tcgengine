@@ -1,0 +1,17 @@
+name: Grizzled Outcasts // Krallenhorde Wantons
+oracle_id: abcfcc71-77c0-46e7-93c3-726967946b12
+layout: transform
+faces: 2
+face 1: Grizzled Outcasts
+  mana_cost: {4}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 4/4
+  oracle_text:
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Krallenhorde Wantons
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 7/7
+  oracle_text:
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform

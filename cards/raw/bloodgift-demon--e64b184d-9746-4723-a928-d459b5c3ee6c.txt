@@ -1,0 +1,10 @@
+name: Bloodgift Demon
+oracle_id: e64b184d-9746-4723-a928-d459b5c3ee6c
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/4
+oracle_text:
+  Flying
+  At the beginning of your upkeep, target player draws a card and loses 1 life.
+keywords: Flying

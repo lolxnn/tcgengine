@@ -1,0 +1,5 @@
+name: Night Terrors
+oracle_id: 6d720de8-b7b7-478f-ab1a-3487ce76aa00
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): If you target yourself with this spell, you must reveal your entire hand to the other players just as any other player would.

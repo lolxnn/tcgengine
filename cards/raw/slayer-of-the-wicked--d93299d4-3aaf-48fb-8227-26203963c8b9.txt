@@ -1,0 +1,8 @@
+name: Slayer of the Wicked
+oracle_id: d93299d4-3aaf-48fb-8227-26203963c8b9
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you may destroy target Vampire, Werewolf, or Zombie.

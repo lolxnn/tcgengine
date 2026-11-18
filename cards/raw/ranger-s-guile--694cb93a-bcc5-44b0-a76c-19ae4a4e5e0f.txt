@@ -1,0 +1,7 @@
+name: Ranger's Guile
+oracle_id: 694cb93a-bcc5-44b0-a76c-19ae4a4e5e0f
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +1/+1 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)

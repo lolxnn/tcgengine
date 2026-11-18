@@ -1,0 +1,7 @@
+name: Burning Vengeance
+oracle_id: ef1fb174-9a34-43d0-8caf-9c1938147a12
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast a spell from your graveyard, this enchantment deals 2 damage to any target.

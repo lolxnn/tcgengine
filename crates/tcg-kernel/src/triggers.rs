@@ -355,9 +355,10 @@ impl Game {
             // 601.2i: the spell's controller is the player who cast it.
             (EventKind::Cast, Event::Cast { spell }) => {
                 set(env, p.object, Value::Object(*spell));
-                let caster = self.chars(*spell).map(|c| c.controller);
+                // (History: a spell that has resolved is read through its stand-in in `before`.)
+                let caster = pre(*spell).map(|c| c.controller);
                 caster.is_some_and(|c| player_ok(env, c))
-                    && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *spell, q))
+                    && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *spell, q))
             }
             (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, .. }) => {
                 set(env, p.object, Value::Object(*attacker));

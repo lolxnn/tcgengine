@@ -1,0 +1,5 @@
+name: Abattoir Ghoul
+oracle_id: 2b211adb-de44-4468-b65d-907a09aa7e9d
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): You'll gain life equal to the creature's last known toughness before it died. For example, if Abattoir Ghoul deals 3 first-strike damage to a 7/7 creature and then you give the creature -5/-5 before the regular combat damage step, you'll gain 2 life.

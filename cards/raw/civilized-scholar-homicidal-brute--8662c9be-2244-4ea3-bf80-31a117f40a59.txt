@@ -1,0 +1,17 @@
+name: Civilized Scholar // Homicidal Brute
+oracle_id: 8662c9be-2244-4ea3-bf80-31a117f40a59
+layout: transform
+faces: 2
+face 1: Civilized Scholar
+  mana_cost: {2}{U}
+  type_line: Creature — Human Advisor
+  power/toughness: 0/1
+  oracle_text:
+    {T}: Draw a card, then discard a card. If a creature card is discarded this way, untap this creature, then transform it.
+face 2: Homicidal Brute
+  mana_cost: 
+  type_line: Creature — Human Mutant
+  power/toughness: 5/1
+  oracle_text:
+    At the beginning of your end step, if this creature didn't attack this turn, tap this creature, then transform it.
+keywords: Transform

@@ -1,0 +1,8 @@
+name: Sulfur Falls
+oracle_id: 6a6c5e17-6465-4a1f-9d63-8a3ce2edc522
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control an Island or a Mountain.
+  {T}: Add {U} or {R}.

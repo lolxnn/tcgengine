@@ -1,0 +1,5 @@
+name: Falkenrath Noble
+oracle_id: 3739b179-bc81-4737-8376-66a57e16b942
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): If Falkenrath Noble and another creature die at the same time, Falkenrath Noble's triggered ability will trigger for each of them.

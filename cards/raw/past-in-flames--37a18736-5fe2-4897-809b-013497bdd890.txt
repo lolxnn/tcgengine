@@ -1,0 +1,9 @@
+name: Past in Flames
+oracle_id: 37a18736-5fe2-4897-809b-013497bdd890
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.
+  Flashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

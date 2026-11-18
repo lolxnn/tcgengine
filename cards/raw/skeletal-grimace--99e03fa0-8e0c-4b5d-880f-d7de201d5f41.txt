@@ -1,0 +1,9 @@
+name: Skeletal Grimace
+oracle_id: 99e03fa0-8e0c-4b5d-880f-d7de201d5f41
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and has "{B}: Regenerate this creature."
+keywords: Regenerate, Enchant

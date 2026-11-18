@@ -352,6 +352,7 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         colors: Vec::new(),
         loyalty: None,
         abilities: Vec::new(),
+        back: None,
     };
     // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
     let mut hidden: HashMap<String, u16> = HashMap::new();
@@ -408,6 +409,12 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 if card.loyalty.is_none() {
                     return err(f, "(loyalty N)");
                 }
+            }
+            // 712: (back-face "Name" FIELD… ABILITY…), compiled like a card.
+            "back-face" => {
+                let mut items = fl.to_vec();
+                items[0] = Sx::Atom("card".into(), f.span());
+                card.back = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
             }
             "pt" => {
                 let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
@@ -1845,6 +1852,7 @@ fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &HashMap<&str, Option<&Sx>>, cx:
             unpreventable: named.contains_key("unpreventable"),
         },
         "unattach" => Verb::Unattach(objs(0, cx)?),
+        "transform" => Verb::Transform(objs(0, cx)?),
         "turn-face-down" => Verb::TurnFace { objs: objs(0, cx)?, down: true },
         "turn-face-up" => Verb::TurnFace { objs: objs(0, cx)?, down: false },
         "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
@@ -2044,6 +2052,11 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let p = cx.scoped(|cx| pattern(pat, cx))?;
             (Expr::ThisTurn(Box::new(p)), Ty::Int)
         }
+        "last-turn" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(last-turn PATTERN)".into(), span: x.span() })?;
+            let p = cx.scoped(|cx| pattern(pat, cx))?;
+            (Expr::LastTurn(Box::new(p)), Ty::Int)
+        }
         "attack-target" => (Expr::AttackTarget(b(one(cx, &[Ty::Object])?)), Ty::Target),
         "mana-potential" => (Expr::ManaPotential(b(one(cx, &[Ty::Player])?)), Ty::Int),
         // (during STEP): the current step is STEP.
@@ -2172,6 +2185,7 @@ fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "any" => Pred::Any,
             "tapped" => Pred::Tapped,
             "token" => Pred::Token,
+            "transformed" => Pred::Transformed,
             "untapped" => Pred::Untapped,
             "drawn-this-turn" => Pred::DrawnThisTurn,
             "other" => Pred::Other,

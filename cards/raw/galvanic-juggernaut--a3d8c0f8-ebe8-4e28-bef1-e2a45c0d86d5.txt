@@ -1,0 +1,10 @@
+name: Galvanic Juggernaut
+oracle_id: a3d8c0f8-ebe8-4e28-bef1-e2a45c0d86d5
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 5/5
+oracle_text:
+  This creature attacks each combat if able.
+  This creature doesn't untap during your untap step.
+  Whenever another creature dies, untap this creature.

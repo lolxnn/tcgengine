@@ -1,0 +1,7 @@
+name: Fortress Crab
+oracle_id: 075fd933-689c-4199-85bd-e7994d936145
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Crab
+power/toughness: 1/6
+oracle_text: (none)

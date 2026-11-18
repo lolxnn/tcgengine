@@ -1,0 +1,8 @@
+name: Blasphemous Act
+oracle_id: 7a2484a9-04fd-41a0-8224-610c1c07ed10
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Although players may respond to Blasphemous Act once it's been cast, once it's announced, they can't respond before the cost is calculated and paid.
+- 2020-11-10 (wotc): Blasphemous Act's ability can't reduce the total cost to cast the spell below {R}.
+- 2020-11-10 (wotc): The total cost to cast Blasphemous Act is locked in before you pay that cost. For example, if there are three creatures on the battlefield, including one you can sacrifice to add {C}, the total cost of Blasphemous Act is {5}{R}. Then you can sacrifice the creature when you activate mana abilities just before paying the cost.
+- 2020-11-10 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of Blasphemous Act). The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.

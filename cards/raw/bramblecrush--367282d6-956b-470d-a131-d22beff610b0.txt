@@ -1,0 +1,7 @@
+name: Bramblecrush
+oracle_id: 367282d6-956b-470d-a131-d22beff610b0
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Destroy target noncreature permanent.

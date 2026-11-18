@@ -1,0 +1,9 @@
+name: Gnaw to the Bone
+oracle_id: 7b92ac54-3883-48cf-b01e-be9797dc1649
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  You gain 2 life for each creature card in your graveyard.
+  Flashback {2}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

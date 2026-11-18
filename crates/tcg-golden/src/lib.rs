@@ -21,6 +21,7 @@ fn card(name: &str, types: Vec<CardType>, supertypes: Vec<Supertype>, sub: &str,
         colors: Vec::new(),
         loyalty: None,
         abilities: vec![],
+        back: None,
     }
 }
 

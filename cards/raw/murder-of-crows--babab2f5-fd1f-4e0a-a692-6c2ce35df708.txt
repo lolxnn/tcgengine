@@ -1,0 +1,10 @@
+name: Murder of Crows
+oracle_id: babab2f5-fd1f-4e0a-a692-6c2ce35df708
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Bird
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever another creature dies, you may draw a card. If you do, discard a card.
+keywords: Flying

@@ -1,0 +1,18 @@
+name: Ulvenwald Mystics // Ulvenwald Primordials
+oracle_id: 4418ff27-57c0-4c94-8aee-6151e4f8b0f9
+layout: transform
+faces: 2
+face 1: Ulvenwald Mystics
+  mana_cost: {2}{G}{G}
+  type_line: Creature — Human Shaman Werewolf
+  power/toughness: 3/3
+  oracle_text:
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Ulvenwald Primordials
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 5/5
+  oracle_text:
+    {G}: Regenerate this creature.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform, Regenerate

@@ -1,0 +1,9 @@
+name: Chapel Geist
+oracle_id: f8219a99-1620-40aa-a257-fc3dfb239d51
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Flying
+keywords: Flying

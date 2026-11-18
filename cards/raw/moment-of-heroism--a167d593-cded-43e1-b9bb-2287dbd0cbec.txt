@@ -1,0 +1,7 @@
+name: Moment of Heroism
+oracle_id: a167d593-cded-43e1-b9bb-2287dbd0cbec
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 and gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)

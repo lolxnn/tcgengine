@@ -1,0 +1,5 @@
+name: Tribute to Hunger
+oracle_id: dc5a501c-e16c-4d4b-a510-70a14272473e
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Use the sacrificed creature's toughness as it last existed on the battlefield to determine how much life to gain.

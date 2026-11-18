@@ -1,0 +1,17 @@
+name: Reckless Waif // Merciless Predator
+oracle_id: ba57df46-11c9-4f28-8818-175fb52e67bc
+layout: transform
+faces: 2
+face 1: Reckless Waif
+  mana_cost: {R}
+  type_line: Creature — Human Rogue Werewolf
+  power/toughness: 1/1
+  oracle_text:
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Merciless Predator
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 3/2
+  oracle_text:
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform

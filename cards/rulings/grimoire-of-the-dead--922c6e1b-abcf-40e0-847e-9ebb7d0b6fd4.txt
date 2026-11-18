@@ -1,0 +1,5 @@
+name: Grimoire of the Dead
+oracle_id: 922c6e1b-abcf-40e0-847e-9ebb7d0b6fd4
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): “Creature cards” includes each card with the type creature, even if it has additional types, such as artifact.

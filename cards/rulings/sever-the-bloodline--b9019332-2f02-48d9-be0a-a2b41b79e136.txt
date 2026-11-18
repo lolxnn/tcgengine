@@ -1,0 +1,17 @@
+name: Sever the Bloodline
+oracle_id: b9019332-2f02-48d9-be0a-a2b41b79e136
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): A double-faced creature only has the name of the face that's up. For example, if Village Ironsmith is targeted by Sever the Bloodline, Ironfang wouldn't be exiled.
+- 2017-03-14 (wotc): If the targeted creature is an illegal target by the time Sever the Bloodline resolves, it won't resolve and none of its effects will happen. No creatures will be exiled.
+- 2017-03-14 (wotc): Only creatures on the battlefield will be exiled. In other zones, they're "creature cards," not "creatures."
+- 2021-03-19 (wotc): "Flashback [cost]" means "You may cast this card from your graveyard by paying [cost] rather than paying its mana cost" and "If the flashback cost was paid, exile this card instead of putting it anywhere else any time it would leave the stack."
+- 2021-03-19 (wotc): A spell cast using flashback will always be exiled afterward, whether it resolves, is countered, or leaves the stack in some other way.
+- 2021-03-19 (wotc): If a card with flashback is put into your graveyard during your turn, you can cast it if it's legal to do so before any other player can take any actions.
+- 2021-03-19 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a flashback cost) you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.
+- 2021-03-19 (wotc): You can cast a spell using flashback even if it was somehow put into your graveyard without having been cast.
+- 2021-03-19 (wotc): You must still follow any timing restrictions and permissions, including those based on the card's type. For instance, you can cast a sorcery using flashback only when you could normally cast a sorcery.
+- 2022-06-10 (wotc): Unless a token is a copy of another permanent or was explicitly given a name by the effect that created it, its name is the subtypes it was given when it was created plus the word "Token." For example, if an effect creates a 1/1 Soldier creature token, that token is named "Soldier Token."
+- 2025-01-24 (wotc): If the target creature is an illegal target by the time Sever the Bloodline tries to resolve, the spell won’t resolve. You won’t exile any creatures at all.
+- 2025-01-24 (wotc): Sever the Bloodline has only one target. Other creatures with the same name will be exiled even if they have hexproof or protection.
+- 2025-01-24 (wotc): Unless a token is a copy of another permanent or was explicitly given a name by the effect that created it, its name is the subtypes it was given when it was created plus the word “Token.” For example, if an effect creates a 1/1 Soldier creature token, that token is named “Soldier Token.”

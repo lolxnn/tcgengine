@@ -1,0 +1,7 @@
+name: Civilized Scholar // Homicidal Brute
+oracle_id: 8662c9be-2244-4ea3-bf80-31a117f40a59
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If Civilized Scholar attacks, and later in the turn (but before the beginning of your end step), it transforms, Homicidal Brute's last ability won't trigger. This is because the creature attacked that turn, even if had its other face up at the time.
+- 2011-09-22 (wotc): You don't have priority between untapping Civilized Scholar and transforming it. You can't activate the draw-and-discard ability again, for example.
+- 2011-09-22 (wotc): You'll tap and transform Homicidal Brute even if it couldn't attack.

@@ -1,0 +1,9 @@
+name: Mask of Avacyn
+oracle_id: ab66f8a8-eb3d-4c2d-95e9-26a53c66b237
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+2 and has hexproof. (It can't be the target of spells or abilities your opponents control.)
+  Equip {3}
+keywords: Equip

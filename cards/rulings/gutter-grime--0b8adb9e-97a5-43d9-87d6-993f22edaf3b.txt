@@ -1,0 +1,7 @@
+name: Gutter Grime
+oracle_id: 0b8adb9e-97a5-43d9-87d6-993f22edaf3b
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If Gutter Grime leaves the battlefield, the power and toughness of each Ooze token it created will become 0. Unless another effect is raising its toughness above 0, each of these Ooze tokens will be put into its owner's graveyard the next time state-based actions are checked.
+- 2011-09-22 (wotc): If you control more than one Gutter Grime, each Ooze token remembers which one created it. The power and toughness of that Ooze will be equal to the number of slime counters on that Gutter Grime only.
+- 2011-09-22 (wotc): The power and toughness of the Ooze tokens will constantly update as Gutter Grime accumulates slime counters.

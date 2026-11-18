@@ -1,0 +1,7 @@
+name: Traitorous Blood
+oracle_id: 7f1a9248-8e7b-46a8-942b-ca18c7da8c4a
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Gain control of target creature until end of turn. Untap it. It gains trample and haste until end of turn.

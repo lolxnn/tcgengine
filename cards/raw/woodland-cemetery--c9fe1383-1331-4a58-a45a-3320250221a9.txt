@@ -1,0 +1,8 @@
+name: Woodland Cemetery
+oracle_id: c9fe1383-1331-4a58-a45a-3320250221a9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Swamp or a Forest.
+  {T}: Add {B} or {G}.

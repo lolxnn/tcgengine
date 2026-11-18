@@ -1,0 +1,18 @@
+name: Ludevic's Test Subject // Ludevic's Abomination
+oracle_id: 53175678-1f5c-4889-9086-66381b3ddc3a
+layout: transform
+faces: 2
+face 1: Ludevic's Test Subject
+  mana_cost: {1}{U}
+  type_line: Creature — Lizard Egg
+  power/toughness: 0/3
+  oracle_text:
+    Defender
+    {1}{U}: Put a hatchling counter on this creature. Then if there are five or more hatchling counters on it, remove all of them and transform it.
+face 2: Ludevic's Abomination
+  mana_cost: 
+  type_line: Creature — Lizard Horror
+  power/toughness: 13/13
+  oracle_text:
+    Trample
+keywords: Transform, Trample, Defender

@@ -1,0 +1,5 @@
+name: Tormented Pariah // Rampaging Werewolf
+oracle_id: bbcc2d2d-b29c-410f-bee7-5ef1609a5b32
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on double-faced cards, see the Shadows over Innistrad mechanics article (http://magic.wizards.com/en/articles/archive/feature/shadows-over-innistrad-mechanics).

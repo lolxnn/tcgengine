@@ -20,6 +20,7 @@ fn land(name: &str, subtype: &str) -> CardDef {
         colors: Vec::new(),
         loyalty: None,
         abilities: vec![],
+        back: None,
     }
 }
 
@@ -36,6 +37,7 @@ fn creature(name: &str, p: i32, t: i32) -> CardDef {
         colors: Vec::new(),
         loyalty: None,
         abilities: vec![],
+        back: None,
     }
 }
 

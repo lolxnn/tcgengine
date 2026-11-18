@@ -1,0 +1,11 @@
+name: Sturmgeist
+oracle_id: b3045ee5-232b-4e63-8ea8-b5e46b49e71a
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Spirit
+power/toughness: */*
+oracle_text:
+  Flying
+  Sturmgeist's power and toughness are each equal to the number of cards in your hand.
+  Whenever this creature deals combat damage to a player, draw a card.
+keywords: Flying

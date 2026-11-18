@@ -1,0 +1,5 @@
+name: Runechanter's Pike
+oracle_id: 2efea460-c3e1-4578-a587-134e13bdf264
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The value of X is constantly updated as instant cards and sorcery cards are put into or removed from your graveyard.

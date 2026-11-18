@@ -1,0 +1,8 @@
+name: Mausoleum Guard
+oracle_id: 64f3af46-f8ab-4ba4-9dff-7412cefb4eea
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  When this creature dies, create two 1/1 white Spirit creature tokens with flying.

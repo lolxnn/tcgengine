@@ -1,0 +1,11 @@
+name: Geist-Honored Monk
+oracle_id: e5deac0b-4417-42cc-b145-db0afe34f6e0
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Human Monk
+power/toughness: */*
+oracle_text:
+  Vigilance
+  Geist-Honored Monk's power and toughness are each equal to the number of creatures you control.
+  When this creature enters, create two 1/1 white Spirit creature tokens with flying.
+keywords: Vigilance

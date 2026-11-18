@@ -1,0 +1,5 @@
+name: Mayor of Avabruck // Howlpack Alpha
+oracle_id: 6e638587-30b3-4c4b-b463-fb415ea048f7
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): A creature that is both a Werewolf and a Wolf will only get +1/+1 from Howlpack Alpha’s first ability.

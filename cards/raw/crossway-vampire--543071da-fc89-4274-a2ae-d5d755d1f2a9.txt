@@ -1,0 +1,8 @@
+name: Crossway Vampire
+oracle_id: 543071da-fc89-4274-a2ae-d5d755d1f2a9
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Vampire
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, target creature can't block this turn.

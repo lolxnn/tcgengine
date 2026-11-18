@@ -1,0 +1,8 @@
+name: Splinterfright
+oracle_id: e54c6fa9-59ca-47dc-9354-91681228371e
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): If Splinterfright’s controller has only one card in their library when its triggered ability resolves, they put that card into their graveyard.
+- 2025-01-24 (wotc): If Splinterfright’s controller has only one card in their library when its triggered ability resolves, they put that card into their graveyard.
+- 2025-01-24 (wotc): The ability that defines Splinterfright’s power and toughness works in all zones, not just the battlefield. If Splinterfright is in your graveyard, it will count itself.
+- 2025-01-24 (wotc): The ability that defines Splinterfright’s power and toughness works in all zones, not just the battlefield. If Splinterfright is in your graveyard, it will count itself.

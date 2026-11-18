@@ -1,0 +1,8 @@
+name: Hinterland Harbor
+oracle_id: fb5a3403-7f0b-406c-8c4f-d693be010ca6
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Forest or an Island.
+  {T}: Add {G} or {U}.

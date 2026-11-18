@@ -1,0 +1,5 @@
+name: Geistcatcher's Rig
+oracle_id: 1bfdbb96-cc18-4609-ba17-d169967df8d0
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The target creature with flying is chosen when the ability triggers and goes on the stack. You choose whether or not Geistcatcher’s Rig will deal 4 damage to it when then ability resolves.

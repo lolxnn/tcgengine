@@ -1,0 +1,9 @@
+name: Furor of the Bitten
+oracle_id: 40be0923-5d57-46fd-84ef-7f1a1fd5da42
+layout: normal
+mana_cost: {R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2 and attacks each combat if able.
+keywords: Enchant

@@ -1,0 +1,10 @@
+name: Brain Weevil
+oracle_id: dfa8de88-9222-435f-a56e-c32e91fd5289
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+  Sacrifice this creature: Target player discards two cards. Activate only as a sorcery.
+keywords: Intimidate

@@ -1,0 +1,5 @@
+name: Stensia Bloodhall
+oracle_id: 8220c5fa-28dc-40d0-a38a-d8eefc2795d6
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Like other lands, Stensia Bloodhall is colorless. The damage it deals is from a colorless source, even though activating its ability requires colored mana.

@@ -1,0 +1,6 @@
+name: Skaab Ruinator
+oracle_id: 83734824-1cad-4649-87ae-a5c338771c4c
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Skaab Ruinator is on the stack when you pay its costs. It can't be exiled to pay for itself.
+- 2011-09-22 (wotc): You must exile three creature cards from your graveyard no matter what zone you're casting Skaab Ruinator from.

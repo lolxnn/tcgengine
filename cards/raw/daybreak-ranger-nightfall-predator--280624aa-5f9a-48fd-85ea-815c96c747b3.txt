@@ -1,0 +1,19 @@
+name: Daybreak Ranger // Nightfall Predator
+oracle_id: 280624aa-5f9a-48fd-85ea-815c96c747b3
+layout: transform
+faces: 2
+face 1: Daybreak Ranger
+  mana_cost: {2}{G}
+  type_line: Creature — Human Archer Ranger Werewolf
+  power/toughness: 2/2
+  oracle_text:
+    {T}: This creature deals 2 damage to target creature with flying.
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Nightfall Predator
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  oracle_text:
+    {R}, {T}: This creature fights target creature. (Each deals damage equal to its power to the other.)
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform, Fight

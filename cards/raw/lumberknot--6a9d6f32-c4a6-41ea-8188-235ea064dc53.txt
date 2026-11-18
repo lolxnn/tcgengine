@@ -1,0 +1,10 @@
+name: Lumberknot
+oracle_id: 6a9d6f32-c4a6-41ea-8188-235ea064dc53
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Treefolk
+power/toughness: 1/1
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  Whenever a creature dies, put a +1/+1 counter on this creature.
+keywords: Hexproof

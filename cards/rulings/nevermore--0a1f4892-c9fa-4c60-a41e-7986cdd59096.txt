@@ -1,0 +1,10 @@
+name: Nevermore
+oracle_id: 0a1f4892-c9fa-4c60-a41e-7986cdd59096
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Although the named card can't be cast, it can still be put onto the battlefield by a spell or ability (if it's a permanent card).
+- 2011-09-22 (wotc): No one can cast spells or activate abilities between the time a card is named and the time that Nevermore's ability starts to work.
+- 2011-09-22 (wotc): Spells with the chosen name that somehow happen to already be on the stack when Nevermore enters are not affected by Nevermore's ability.
+- 2011-09-22 (wotc): The named card can be cast again once Nevermore leaves the battlefield.
+- 2011-09-22 (wotc): You can name either half of a split card, but not both. If you do so, that half (and both halves, if the split card has fuse) can't be cast. The other half is unaffected.
+- 2021-03-19 (wotc): If you name one of the faces of a modal double-faced card, players may still play the face you didn't name. (Players can never cast the back face of a transforming double-faced card)

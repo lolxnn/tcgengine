@@ -1,0 +1,9 @@
+name: Moan of the Unhallowed
+oracle_id: ce87e5ed-2562-4563-9a5b-bd53c04ec4a5
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Create two 2/2 black Zombie creature tokens.
+  Flashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

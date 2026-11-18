@@ -1,0 +1,8 @@
+name: Liliana of the Veil
+oracle_id: 0ba134d8-ee7d-48ec-8dc6-57942b8e9261
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): A pile can be empty. If the player chooses an empty pile, no permanents will be sacrificed.
+- 2022-09-09 (wotc): When Liliana’s first ability resolves, first the player whose turn it is chooses a card in hand without revealing it, then each other player in turn order does the same. Then all the chosen cards are discarded at the same time.
+- 2022-09-09 (wotc): When Liliana’s third ability resolves, you put each permanent the player controls into one of the two piles. For example, you could put a creature into one pile and an Aura enchanting that creature into the other pile.
+- 2022-09-09 (wotc): You can activate Liliana’s first ability even if some or all players will be unable to discard a card.

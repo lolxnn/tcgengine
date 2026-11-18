@@ -1,0 +1,10 @@
+name: Snapcaster Mage
+oracle_id: 2bb2eda7-3b38-4c56-870f-c3218a1056f5
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  Flash
+  When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flash

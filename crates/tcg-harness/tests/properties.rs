@@ -4,12 +4,12 @@ use tcg_base::Pcg64;
 use tcg_harness::{db, play_out, random_response, random_setup, repo_root, vanilla_pool};
 use tcg_kernel::{Audience, DecisionId, Game, Limits, ObjectId, Outcome, PlayerId, Response, RulesError};
 
-/// The pool's vanilla cards, read from data: the 5 basic lands, the 11 vanilla creatures of M12
-/// and the 7 of Scars of Mirrodin.
+/// The pool's vanilla cards, read from data: the 5 basic lands, the 11 vanilla creatures of M12,
+/// the 7 of Scars of Mirrodin and the 6 of Innistrad.
 #[test]
 fn vanilla_pool_is_read_from_oracle_data() {
     let names: Vec<String> = vanilla_pool(&repo_root()).into_iter().map(|c| c.name).collect();
-    assert_eq!(names.len(), 23, "{names:?}");
+    assert_eq!(names.len(), 29, "{names:?}");
     for n in [
         "Forest",
         "Island",

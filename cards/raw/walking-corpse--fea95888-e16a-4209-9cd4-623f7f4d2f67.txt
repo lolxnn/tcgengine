@@ -1,0 +1,7 @@
+name: Walking Corpse
+oracle_id: fea95888-e16a-4209-9cd4-623f7f4d2f67
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text: (none)

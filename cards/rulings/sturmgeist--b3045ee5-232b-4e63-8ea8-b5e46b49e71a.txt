@@ -1,0 +1,5 @@
+name: Sturmgeist
+oracle_id: b3045ee5-232b-4e63-8ea8-b5e46b49e71a
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The ability that defines Sturmgeist's power and toughness works in all zones, not just the battlefield.

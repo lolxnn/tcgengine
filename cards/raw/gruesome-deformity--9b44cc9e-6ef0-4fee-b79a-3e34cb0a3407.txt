@@ -1,0 +1,9 @@
+name: Gruesome Deformity
+oracle_id: 9b44cc9e-6ef0-4fee-b79a-3e34cb0a3407
+layout: normal
+mana_cost: {B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has intimidate. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+keywords: Enchant

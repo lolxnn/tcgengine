@@ -1,0 +1,7 @@
+name: Paraselene
+oracle_id: e14ac0f3-00d5-4a95-990c-b7ea157bb87e
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all enchantments. You gain 1 life for each enchantment destroyed this way.

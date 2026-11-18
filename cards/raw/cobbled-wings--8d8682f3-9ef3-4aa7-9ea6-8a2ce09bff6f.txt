@@ -1,0 +1,9 @@
+name: Cobbled Wings
+oracle_id: 8d8682f3-9ef3-4aa7-9ea6-8a2ce09bff6f
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has flying.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

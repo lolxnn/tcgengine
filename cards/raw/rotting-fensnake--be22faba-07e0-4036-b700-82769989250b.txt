@@ -1,0 +1,7 @@
+name: Rotting Fensnake
+oracle_id: be22faba-07e0-4036-b700-82769989250b
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Snake
+power/toughness: 5/1
+oracle_text: (none)

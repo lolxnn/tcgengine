@@ -58,6 +58,8 @@ pub enum Pred {
     OwnedBy(Box<Expr>),
     /// 111.1: a token (`(not token)`: nontoken).
     Token,
+    /// 701.27h: a double-faced permanent with its back face up.
+    Transformed,
     Tapped,
     Untapped,
     /// Not `this`.
@@ -176,6 +178,8 @@ pub enum Expr {
     /// How many events this turn matched the pattern (turn history: "creatures that died this
     /// turn", "cards drawn this turn", "another land entered this turn").
     ThisTurn(Box<EventPattern>),
+    /// How many events matching the pattern happened during the previous turn (Werewolves).
+    LastTurn(Box<EventPattern>),
     /// 506.2: the defending player: the player an attacking `this` attacks (or whose planeswalker
     /// it attacks); otherwise, in a two-player game, the nonactive player.
     DefendingPlayer,
@@ -349,6 +353,8 @@ pub enum Verb {
     /// 701.3d: unattach: they stay on the battlefield, attached to nothing.
     Unattach(Expr),
     /// 406.3, 708: turn cards face down (those who know them still do) or face up.
+    /// 701.27: turn a double-faced permanent's other face up.
+    Transform(Expr),
     TurnFace {
         objs: Expr,
         down: bool,

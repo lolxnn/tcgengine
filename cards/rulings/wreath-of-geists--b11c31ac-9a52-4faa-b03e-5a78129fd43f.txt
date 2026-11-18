@@ -1,0 +1,5 @@
+name: Wreath of Geists
+oracle_id: b11c31ac-9a52-4faa-b03e-5a78129fd43f
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The value of X is constantly updated as creature cards are put into or removed from your graveyard.

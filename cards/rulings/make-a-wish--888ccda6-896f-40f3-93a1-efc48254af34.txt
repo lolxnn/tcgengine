@@ -1,0 +1,7 @@
+name: Make a Wish
+oracle_id: 888ccda6-896f-40f3-93a1-efc48254af34
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If you only have one card in your graveyard when Make a Wish resolves, that card will be returned to your hand.
+- 2011-09-22 (wotc): Make a Wish isn’t put into its owner’s graveyard until it is finished resolving, so it can’t be returned by its own effect.
+- 2011-09-22 (wotc): The cards aren’t randomly chosen until Make a Wish resolves.

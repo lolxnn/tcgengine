@@ -1,0 +1,8 @@
+name: Selfless Cathar
+oracle_id: a6e4c8de-4c35-4ea4-b865-596ae8cef075
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  {1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn.

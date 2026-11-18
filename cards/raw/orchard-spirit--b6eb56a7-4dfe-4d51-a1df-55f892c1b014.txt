@@ -1,0 +1,8 @@
+name: Orchard Spirit
+oracle_id: b6eb56a7-4dfe-4d51-a1df-55f892c1b014
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked except by creatures with flying or reach.

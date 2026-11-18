@@ -1,0 +1,9 @@
+name: Bump in the Night
+oracle_id: d9f2c571-b357-4d4d-94c5-fd47551bb842
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target opponent loses 3 life.
+  Flashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

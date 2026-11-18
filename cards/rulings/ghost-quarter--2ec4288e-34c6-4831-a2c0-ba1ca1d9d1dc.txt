@@ -1,0 +1,7 @@
+name: Ghost Quarter
+oracle_id: 2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): If you target Ghost Quarter with its own ability, the ability won't resolve because its target is no longer on the battlefield. You won't get to search for a land card.
+- 2011-09-22 (wotc): If the targeted land is an illegal target by the time Ghost Quarter's ability resolves, it won't resolve and none of its effects will happen. The land's controller won't get to search for a basic land card.
+- 2013-07-01 (wotc): The target land's controller gets to search for a basic land card even if that land wasn't destroyed by Ghost Quarter's ability. This may happen because the land has indestructible or because it was regenerated.

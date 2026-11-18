@@ -1,0 +1,7 @@
+name: Runic Repetition
+oracle_id: 8ab99b5e-c9e0-45c2-8df2-864ab0ad1caf
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): A card that’s exiled face down doesn’t have any characteristics or abilities, so it can’t be the target of Runic Repetition.
+- 2011-09-22 (wotc): An effect that gives flashback to an instant or sorcery card in your graveyard stops applying once that card has left the stack. The card won’t have flashback while exiled and can’t be the target of Runic Repetition (unless it naturally has flashback).
+- 2011-09-22 (wotc): The card could have been exiled for any reason, not just because it was cast using flashback.

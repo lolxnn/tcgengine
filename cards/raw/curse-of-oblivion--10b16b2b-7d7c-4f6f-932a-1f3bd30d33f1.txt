@@ -1,0 +1,9 @@
+name: Curse of Oblivion
+oracle_id: 10b16b2b-7d7c-4f6f-932a-1f3bd30d33f1
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  At the beginning of enchanted player's upkeep, that player exiles two cards from their graveyard.
+keywords: Enchant

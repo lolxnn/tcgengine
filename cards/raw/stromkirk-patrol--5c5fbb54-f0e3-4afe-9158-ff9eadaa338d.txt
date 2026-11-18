@@ -1,0 +1,8 @@
+name: Stromkirk Patrol
+oracle_id: 5c5fbb54-f0e3-4afe-9158-ff9eadaa338d
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Vampire Soldier
+power/toughness: 4/3
+oracle_text:
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.

@@ -1,0 +1,8 @@
+name: Moonmist
+oracle_id: 2c306e87-e3c8-4066-9be5-570e2f2d6bad
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Transform all Humans. Prevent all combat damage that would be dealt this turn by creatures other than Werewolves and Wolves. (Only double-faced cards can be transformed.)
+keywords: Transform

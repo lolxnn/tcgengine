@@ -90,6 +90,7 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
         colors: Vec::new(),
         loyalty: None,
         abilities: Vec::new(),
+        back: None,
     };
     def.normalize();
     Ok(def)

@@ -1,0 +1,9 @@
+name: Markov Patrician
+oracle_id: d56602f3-64df-4c68-a4a3-95c37c021e72
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire
+power/toughness: 3/1
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+keywords: Lifelink

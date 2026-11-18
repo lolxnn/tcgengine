@@ -1,0 +1,9 @@
+name: Devil's Play
+oracle_id: ee9f0b29-8a54-4cb8-8e2c-7bd67c2184ba
+layout: normal
+mana_cost: {X}{R}
+type_line: Sorcery
+oracle_text:
+  Devil's Play deals X damage to any target.
+  Flashback {X}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

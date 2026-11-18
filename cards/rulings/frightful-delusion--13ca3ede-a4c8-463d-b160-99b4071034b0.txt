@@ -1,0 +1,6 @@
+name: Frightful Delusion
+oracle_id: 13ca3ede-a4c8-463d-b160-99b4071034b0
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The player discards a card even if they pay {1}.
+- 2011-09-22 (wotc): You must target a spell in order to cast Frightful Delusion. You can’t cast it without a legal target just to make a player discard a card.

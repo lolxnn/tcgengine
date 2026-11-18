@@ -1,0 +1,8 @@
+name: Altar's Reap
+oracle_id: 6a125750-2b8c-4f9d-8173-ac8d14c91ddb
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Draw two cards.

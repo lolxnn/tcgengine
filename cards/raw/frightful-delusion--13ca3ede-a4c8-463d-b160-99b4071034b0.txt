@@ -1,0 +1,7 @@
+name: Frightful Delusion
+oracle_id: 13ca3ede-a4c8-463d-b160-99b4071034b0
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {1}. That player discards a card.

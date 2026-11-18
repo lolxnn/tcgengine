@@ -1,0 +1,7 @@
+name: Stony Silence
+oracle_id: 12c63a45-7eb2-4262-b571-3358182f5610
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities, such as equip, are activated abilities and will have colons in their reminder text.
+- 2017-03-14 (wotc): No abilities of artifacts can be activated, including mana abilities.
+- 2017-03-14 (wotc): Stony Silence's ability affects only artifacts on the battlefield. Activated abilities that work in other zones (such as cycling) can still be activated. Triggered abilities (starting with "when," "whenever," or "at") are unaffected.

@@ -1,0 +1,10 @@
+name: Tree of Redemption
+oracle_id: 1372dd15-cdb9-470c-b3e8-3423697e46e8
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Plant
+power/toughness: 0/13
+oracle_text:
+  Defender
+  {T}: Exchange your life total with this creature's toughness.
+keywords: Defender

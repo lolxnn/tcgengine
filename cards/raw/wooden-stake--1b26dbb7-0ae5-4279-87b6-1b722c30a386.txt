@@ -1,0 +1,10 @@
+name: Wooden Stake
+oracle_id: 1b26dbb7-0ae5-4279-87b6-1b722c30a386
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+0.
+  Whenever equipped creature blocks or becomes blocked by a Vampire, destroy that creature. It can't be regenerated.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

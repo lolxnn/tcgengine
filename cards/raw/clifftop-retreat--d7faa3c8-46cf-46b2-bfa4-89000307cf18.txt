@@ -1,0 +1,8 @@
+name: Clifftop Retreat
+oracle_id: d7faa3c8-46cf-46b2-bfa4-89000307cf18
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Mountain or a Plains.
+  {T}: Add {R} or {W}.

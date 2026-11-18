@@ -1,0 +1,21 @@
+name: Bloodline Keeper // Lord of Lineage
+oracle_id: 434e82b5-abd4-41ac-a5b1-2dd01c667374
+layout: transform
+faces: 2
+face 1: Bloodline Keeper
+  mana_cost: {2}{B}{B}
+  type_line: Creature — Vampire
+  power/toughness: 3/3
+  oracle_text:
+    Flying
+    {T}: Create a 2/2 black Vampire creature token with flying.
+    {B}: Transform this creature. Activate only if you control five or more Vampires.
+face 2: Lord of Lineage
+  mana_cost: 
+  type_line: Creature — Vampire
+  power/toughness: 5/5
+  oracle_text:
+    Flying
+    Other Vampire creatures you control get +2/+2.
+    {T}: Create a 2/2 black Vampire creature token with flying.
+keywords: Flying, Transform

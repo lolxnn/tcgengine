@@ -1,0 +1,9 @@
+name: Purify the Grave
+oracle_id: 1dafc03b-6c45-4f28-8a1f-b4f1044adc97
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Exile target card from a graveyard.
+  Flashback {W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

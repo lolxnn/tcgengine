@@ -1,0 +1,9 @@
+name: Full Moon's Rise
+oracle_id: 3aef097b-711a-4463-a59c-831e4dd5e69a
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Werewolf creatures you control get +1/+0 and have trample.
+  Sacrifice this enchantment: Regenerate all Werewolf creatures you control.
+keywords: Regenerate

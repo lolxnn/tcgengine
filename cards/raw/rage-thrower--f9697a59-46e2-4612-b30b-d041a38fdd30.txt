@@ -1,0 +1,8 @@
+name: Rage Thrower
+oracle_id: f9697a59-46e2-4612-b30b-d041a38fdd30
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Human Shaman
+power/toughness: 4/2
+oracle_text:
+  Whenever another creature dies, this creature deals 2 damage to target player or planeswalker.

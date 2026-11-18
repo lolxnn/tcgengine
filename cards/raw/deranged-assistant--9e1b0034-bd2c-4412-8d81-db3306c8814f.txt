@@ -1,0 +1,9 @@
+name: Deranged Assistant
+oracle_id: 9e1b0034-bd2c-4412-8d81-db3306c8814f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}, Mill a card: Add {C}. (Activate only as an instant. To mill a card, put the top card of your library into your graveyard.)
+keywords: Mill

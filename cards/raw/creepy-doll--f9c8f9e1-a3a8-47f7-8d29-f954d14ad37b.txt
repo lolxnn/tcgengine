@@ -1,0 +1,10 @@
+name: Creepy Doll
+oracle_id: f9c8f9e1-a3a8-47f7-8d29-f954d14ad37b
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Construct
+power/toughness: 1/1
+oracle_text:
+  Indestructible
+  Whenever this creature deals combat damage to a creature, flip a coin. If you win the flip, destroy that creature.
+keywords: Indestructible

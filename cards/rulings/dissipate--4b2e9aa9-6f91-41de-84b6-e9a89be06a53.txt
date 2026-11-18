@@ -1,0 +1,6 @@
+name: Dissipate
+oracle_id: 4b2e9aa9-6f91-41de-84b6-e9a89be06a53
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the spell is not countered (because the spell it targets can't be countered), then it does not get exiled.
+- 2004-10-04 (wotc): The card does not go to the graveyard before being exiled.

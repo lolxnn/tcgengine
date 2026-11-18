@@ -1,0 +1,6 @@
+name: Olivia Voldaren
+oracle_id: dd27d0f2-fe1e-4b63-9ba0-6264ca3c70f8
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): If Olivia Voldaren deals lethal damage to a creature with its first activated ability, that creature will become a Vampire before dying.
+- 2017-03-14 (wotc): If you activate Olivia Voldaren’s last ability, and before that ability resolves you lose control of Olivia Voldaren, the ability will resolve with no effect. You won’t gain control of the targeted Vampire.

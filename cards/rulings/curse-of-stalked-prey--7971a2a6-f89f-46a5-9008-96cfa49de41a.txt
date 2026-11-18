@@ -1,0 +1,5 @@
+name: Curse of Stalked Prey
+oracle_id: 7971a2a6-f89f-46a5-9008-96cfa49de41a
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The ability will trigger when any creature deals combat damage to the enchanted player, including one controlled by another opponent or even by the enchanted player (if combat damage gets redirected somehow).

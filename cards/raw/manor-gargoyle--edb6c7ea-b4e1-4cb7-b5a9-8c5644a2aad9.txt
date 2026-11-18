@@ -1,0 +1,11 @@
+name: Manor Gargoyle
+oracle_id: edb6c7ea-b4e1-4cb7-b5a9-8c5644a2aad9
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Gargoyle
+power/toughness: 4/4
+oracle_text:
+  Defender
+  This creature has indestructible as long as it has defender.
+  {1}: Until end of turn, this creature loses defender and gains flying.
+keywords: Defender

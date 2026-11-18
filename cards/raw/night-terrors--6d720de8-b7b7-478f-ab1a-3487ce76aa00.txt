@@ -1,0 +1,7 @@
+name: Night Terrors
+oracle_id: 6d720de8-b7b7-478f-ab1a-3487ce76aa00
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Target player reveals their hand. You choose a nonland card from it. Exile that card.

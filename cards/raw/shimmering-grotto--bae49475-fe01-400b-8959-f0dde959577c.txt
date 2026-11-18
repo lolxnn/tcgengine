@@ -1,0 +1,8 @@
+name: Shimmering Grotto
+oracle_id: bae49475-fe01-400b-8959-f0dde959577c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.

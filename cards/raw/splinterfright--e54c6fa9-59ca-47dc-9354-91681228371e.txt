@@ -1,0 +1,11 @@
+name: Splinterfright
+oracle_id: e54c6fa9-59ca-47dc-9354-91681228371e
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elemental
+power/toughness: */*
+oracle_text:
+  Trample
+  Splinterfright's power and toughness are each equal to the number of creature cards in your graveyard.
+  At the beginning of your upkeep, mill two cards. (Put the top two cards of your library into your graveyard.)
+keywords: Trample, Mill

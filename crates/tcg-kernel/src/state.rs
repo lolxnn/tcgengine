@@ -104,6 +104,10 @@ pub(crate) struct Object {
     pub known_to: PlayerSet,
     /// 406.3, 708: face down (no characteristics; only `known_to` may look at it).
     pub face_down: bool,
+    /// 712.6d, 701.27h: a double-faced permanent with its back face up.
+    pub transformed: bool,
+    /// 701.27g: the timestamp it last transformed at (0: never).
+    pub transformed_at: u64,
 }
 
 /// What a spell or ability on the stack carries besides its card (v0.5 §5.7.2, S14).
@@ -553,6 +557,8 @@ impl State {
             token: false,
             deathtouched: false,
             face_down: false,
+            transformed: false,
+            transformed_at: 0,
             known_to,
         })?);
         match zone {
@@ -888,6 +894,8 @@ impl State {
                             token: false,
                             deathtouched: false,
                             face_down: false,
+                            transformed: false,
+                            transformed_at: 0,
                             known_to: all,
                         })
                         .ok_or(Limit::Objects)?,
@@ -925,6 +933,8 @@ impl State {
                             token: true,
                             deathtouched: false,
                             face_down: false,
+                            transformed: false,
+                            transformed_at: 0,
                             ..o
                         })
                         .ok_or(Limit::Objects)?,
@@ -1049,6 +1059,14 @@ impl State {
                     o.known_to = if *down { *known } else { all };
                 }
             }
+            // 701.27a, 701.27c, 613.7g: the other face up, the same object, a new timestamp.
+            Event::Transform { object } => {
+                let ts = self.timestamp();
+                let o = self.object_mut(*object);
+                o.transformed = !o.transformed;
+                o.timestamp = ts;
+                o.transformed_at = ts;
+            }
             Event::Attach { object, to, .. } => self.object_mut(*object).attached = Some(*to),
             Event::Unattach { object, .. } => self.object_mut(*object).attached = None,
             Event::ChooseX { object, x } => self.stack_data_mut(*object).x = *x,
@@ -1121,6 +1139,8 @@ impl State {
                                 token: true,
                                 deathtouched: false,
                                 face_down: false,
+                                transformed: false,
+                                transformed_at: 0,
                                 known_to: PlayerSet::all(self.players()),
                             })
                             .ok_or(Limit::Objects)?,
@@ -1156,6 +1176,8 @@ impl State {
                                 token: false,
                                 deathtouched: false,
                                 face_down: false,
+                                transformed: false,
+                                transformed_at: 0,
                                 known_to: PlayerSet::all(self.players()),
                             })
                             .ok_or(Limit::Objects)?,
@@ -1290,6 +1312,8 @@ impl State {
             token: old.token,
             deathtouched: false,
             face_down: false,
+            transformed: false,
+            transformed_at: 0,
             known_to,
         };
         if self.core.objects.len() >= self.limits.max_objects {
@@ -1340,6 +1364,11 @@ impl State {
             s.bool(o.token);
             s.bool(o.deathtouched);
             s.bool(o.face_down);
+            if o.transformed_at != 0 {
+                s.u8(0x54);
+                s.bool(o.transformed);
+                s.u64(o.transformed_at);
+            }
             if knowledge {
                 o.known_to.canon(s);
             }

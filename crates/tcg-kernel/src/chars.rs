@@ -231,7 +231,12 @@ impl Game {
                 abilities: Vec::new(),
             });
         }
-        let d = self.db.def(o.card);
+        // 712.6c–d: the face that's up (the front everywhere but a transformed permanent).
+        let card = match self.db.back_of(o.card) {
+            Some(b) if o.transformed => b,
+            _ => o.card,
+        };
+        let d = self.db.def(card);
         let abilities = if o.instance == NO_INSTANCE {
             Vec::new() // an ability on the stack has no abilities of its own
         } else {
@@ -242,12 +247,12 @@ impl Game {
                     Ability::Keyword(k) => Some(AbilityRef::Keyword(k.clone())),
                     // A hidden ability is only granted by an effect of the card (`GrantOwn`).
                     Ability::Hidden(_) => None,
-                    _ => Some(AbilityRef::Card { card: o.card, index: i as u16 }),
+                    _ => Some(AbilityRef::Card { card, index: i as u16 }),
                 })
                 .collect()
         };
         Some(Chars {
-            card: o.card,
+            card,
             name: d.name.clone(),
             mana_cost: d.mana_cost,
             // 202.2e, 111.4: stated colors, else the mana cost's.
@@ -261,7 +266,8 @@ impl Game {
             subtypes: d.subtypes.clone(),
             power: d.power,
             toughness: d.toughness,
-            mana_value: d.mana_cost.map_or(0, |c| c.mana_value()),
+            // 712.6d: a back face's mana value is the front face's.
+            mana_value: self.db.def(o.card).mana_cost.map_or(0, |c| c.mana_value()),
             controller: o.controller,
             abilities,
         })

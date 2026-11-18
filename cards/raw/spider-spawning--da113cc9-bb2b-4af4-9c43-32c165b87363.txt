@@ -1,0 +1,9 @@
+name: Spider Spawning
+oracle_id: da113cc9-bb2b-4af4-9c43-32c165b87363
+layout: normal
+mana_cost: {4}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 1/2 green Spider creature token with reach for each creature card in your graveyard.
+  Flashback {6}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

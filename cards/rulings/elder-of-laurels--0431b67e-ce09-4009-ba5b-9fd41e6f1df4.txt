@@ -1,0 +1,6 @@
+name: Elder of Laurels
+oracle_id: 0431b67e-ce09-4009-ba5b-9fd41e6f1df4
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Once the ability has resolved, the bonus won’t change if the number of creatures you control changes later in the turn.
+- 2011-09-22 (wotc): The number of creatures you control is counted as the ability resolves.

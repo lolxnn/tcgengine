@@ -1,0 +1,5 @@
+name: Spidery Grasp
+oracle_id: 021ce403-cbfa-4d69-a6e9-473d58bd477a
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Spidery Grasp can target a creature that’s already untapped. It will still get +2/+4 and gain reach.

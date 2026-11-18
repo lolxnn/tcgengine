@@ -1,0 +1,11 @@
+name: Olivia Voldaren
+oracle_id: dd27d0f2-fe1e-4b63-9ba0-6264ca3c70f8
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Legendary Creature — Vampire
+power/toughness: 3/3
+oracle_text:
+  Flying
+  {1}{R}: Olivia Voldaren deals 1 damage to another target creature. That creature becomes a Vampire in addition to its other types. Put a +1/+1 counter on Olivia Voldaren.
+  {3}{B}{B}: Gain control of target Vampire for as long as you control Olivia Voldaren.
+keywords: Flying

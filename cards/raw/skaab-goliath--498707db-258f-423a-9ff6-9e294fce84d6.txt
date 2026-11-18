@@ -1,0 +1,10 @@
+name: Skaab Goliath
+oracle_id: 498707db-258f-423a-9ff6-9e294fce84d6
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Zombie Giant
+power/toughness: 6/9
+oracle_text:
+  As an additional cost to cast this spell, exile two creature cards from your graveyard.
+  Trample
+keywords: Trample

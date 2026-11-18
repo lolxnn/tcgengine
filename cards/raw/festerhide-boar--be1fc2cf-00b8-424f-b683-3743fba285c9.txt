@@ -1,0 +1,10 @@
+name: Festerhide Boar
+oracle_id: be1fc2cf-00b8-424f-b683-3743fba285c9
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Boar
+power/toughness: 3/3
+oracle_text:
+  Trample
+  Morbid — This creature enters with two +1/+1 counters on it if a creature died this turn.
+keywords: Trample, Morbid

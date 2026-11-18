@@ -1,0 +1,6 @@
+name: Moldgraf Monstrosity
+oracle_id: 3c4d5392-27cf-492e-9ae1-dee330b82223
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If Moldgraf Monstrosity's ability can't exile it (perhaps because it's not still in the graveyard when the ability resolves), the two creature cards are still returned to the battlefield.
+- 2011-09-22 (wotc): If two Moldgraf Monstrosities die simultaneously, the first ability to resolve could return the other Moldgraf Monstrosity to the battlefield. If it does, the second Moldgraf Monstrosity's ability won't exile it but it will return two more creature cards to the battlefield.

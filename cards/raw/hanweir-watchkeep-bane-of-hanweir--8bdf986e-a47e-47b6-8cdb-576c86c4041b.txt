@@ -1,0 +1,19 @@
+name: Hanweir Watchkeep // Bane of Hanweir
+oracle_id: 8bdf986e-a47e-47b6-8cdb-576c86c4041b
+layout: transform
+faces: 2
+face 1: Hanweir Watchkeep
+  mana_cost: {2}{R}
+  type_line: Creature — Human Warrior Werewolf
+  power/toughness: 1/5
+  oracle_text:
+    Defender
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Bane of Hanweir
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 5/5
+  oracle_text:
+    This creature attacks each combat if able.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform, Defender

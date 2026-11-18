@@ -1,0 +1,5 @@
+name: Villagers of Estwald // Howlpack of Estwald
+oracle_id: dcf692f6-baec-4b60-a6e3-2a8b731d7816
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on double-faced cards, see the Shadows over Innistrad mechanics article (http://magic.wizards.com/en/articles/archive/feature/shadows-over-innistrad-mechanics).

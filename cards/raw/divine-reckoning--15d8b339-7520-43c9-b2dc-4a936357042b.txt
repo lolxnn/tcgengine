@@ -1,0 +1,9 @@
+name: Divine Reckoning
+oracle_id: 15d8b339-7520-43c9-b2dc-4a936357042b
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Each player chooses a creature they control. Destroy the rest.
+  Flashback {5}{W}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

@@ -1,0 +1,8 @@
+name: Pitchburn Devils
+oracle_id: 86e2bbdd-a788-4f76-9ebb-ef48d9bc9dcf
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Devil
+power/toughness: 3/3
+oracle_text:
+  When this creature dies, it deals 3 damage to any target.

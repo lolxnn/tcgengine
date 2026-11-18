@@ -1,0 +1,6 @@
+name: Corpse Lunge
+oracle_id: 1392cfbc-ea8a-4eb3-8680-ddd12a3bbb6d
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Players can only respond once this spell has been cast and all its costs have been paid. No one can try to otherwise remove the creature card you exiled in order to prevent you from casting this spell.
+- 2013-04-15 (wotc): You must exile exactly one creature card from your graveyard to cast this spell; you cannot cast it without exiling a creature card, and you cannot exile additional creature cards.

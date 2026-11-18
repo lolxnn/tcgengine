@@ -1,0 +1,5 @@
+name: Kruin Outlaw // Terror of Kruin Pass
+oracle_id: cf518f59-f083-42a0-9953-fac2757bf804
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If Kruin Outlaw somehow transforms after blockers have been declared but before combat ends, any Werewolves you control that are blocked by a single creature will remain blocked.

@@ -1,0 +1,10 @@
+name: Ambush Viper
+oracle_id: 8957f7c2-040c-4048-9f21-efa7c97682b7
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Deathtouch
+keywords: Flash, Deathtouch

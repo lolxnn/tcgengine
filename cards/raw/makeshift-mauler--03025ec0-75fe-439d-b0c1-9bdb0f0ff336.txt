@@ -1,0 +1,8 @@
+name: Makeshift Mauler
+oracle_id: 03025ec0-75fe-439d-b0c1-9bdb0f0ff336
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Zombie Horror
+power/toughness: 4/5
+oracle_text:
+  As an additional cost to cast this spell, exile a creature card from your graveyard.

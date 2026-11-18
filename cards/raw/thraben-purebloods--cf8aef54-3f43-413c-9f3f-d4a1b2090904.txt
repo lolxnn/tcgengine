@@ -1,0 +1,7 @@
+name: Thraben Purebloods
+oracle_id: cf8aef54-3f43-413c-9f3f-d4a1b2090904
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Dog
+power/toughness: 3/5
+oracle_text: (none)

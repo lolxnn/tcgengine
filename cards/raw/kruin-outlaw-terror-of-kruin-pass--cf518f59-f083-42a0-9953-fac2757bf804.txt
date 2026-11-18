@@ -1,0 +1,20 @@
+name: Kruin Outlaw // Terror of Kruin Pass
+oracle_id: cf518f59-f083-42a0-9953-fac2757bf804
+layout: transform
+faces: 2
+face 1: Kruin Outlaw
+  mana_cost: {1}{R}{R}
+  type_line: Creature — Human Rogue Werewolf
+  power/toughness: 2/2
+  oracle_text:
+    First strike
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Terror of Kruin Pass
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 3/3
+  oracle_text:
+    Double strike
+    Werewolves you control have menace. (A creature with menace can't be blocked except by two or more creatures.)
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform, First strike, Double strike

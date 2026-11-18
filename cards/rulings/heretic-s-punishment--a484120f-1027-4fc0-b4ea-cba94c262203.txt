@@ -1,0 +1,8 @@
+name: Heretic's Punishment
+oracle_id: a484120f-1027-4fc0-b4ea-cba94c262203
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): If all three cards have a mana value of 0, no damage will be dealt.
+- 2011-09-22 (wotc): If the targeted permanent or player is an illegal target by the time the ability resolves, the entire ability won't resolve. No cards will be put into your graveyard, and no damage will be dealt.
+- 2011-09-22 (wotc): If you have two or fewer cards in your library when the ability resolves, all of them will be put into your graveyard. Heretic's Punishment will still deal damage equal to the highest mana value among those cards.
+- 2011-09-22 (wotc): The mana value of a double-faced card in your graveyard is the mana value of the front face.

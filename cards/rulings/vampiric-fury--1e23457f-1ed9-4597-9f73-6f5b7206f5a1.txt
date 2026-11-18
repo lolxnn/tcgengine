@@ -1,0 +1,5 @@
+name: Vampiric Fury
+oracle_id: 1e23457f-1ed9-4597-9f73-6f5b7206f5a1
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Only Vampires you control when Vampiric Fury resolves will receive the bonus. Creatures that enter later in the turn, that you gain control of later in the turn, or that become Vampires later in the turn won't be affected.

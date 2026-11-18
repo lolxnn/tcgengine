@@ -1,0 +1,5 @@
+name: Ludevic's Test Subject // Ludevic's Abomination
+oracle_id: 53175678-1f5c-4889-9086-66381b3ddc3a
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on double-faced cards, see the Shadows over Innistrad mechanics article (http://magic.wizards.com/en/articles/archive/feature/shadows-over-innistrad-mechanics).

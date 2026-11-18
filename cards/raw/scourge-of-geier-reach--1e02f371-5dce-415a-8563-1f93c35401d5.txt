@@ -1,0 +1,8 @@
+name: Scourge of Geier Reach
+oracle_id: 1e02f371-5dce-415a-8563-1f93c35401d5
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 3/3
+oracle_text:
+  This creature gets +1/+1 for each creature your opponents control.

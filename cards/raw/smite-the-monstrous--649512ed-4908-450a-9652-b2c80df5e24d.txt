@@ -1,0 +1,7 @@
+name: Smite the Monstrous
+oracle_id: 649512ed-4908-450a-9652-b2c80df5e24d
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Destroy target creature with power 4 or greater.

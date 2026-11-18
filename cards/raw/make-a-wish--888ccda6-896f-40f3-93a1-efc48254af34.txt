@@ -1,0 +1,7 @@
+name: Make a Wish
+oracle_id: 888ccda6-896f-40f3-93a1-efc48254af34
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Return two cards at random from your graveyard to your hand.

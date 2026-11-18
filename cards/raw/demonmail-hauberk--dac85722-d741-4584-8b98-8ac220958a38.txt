@@ -1,0 +1,9 @@
+name: Demonmail Hauberk
+oracle_id: dac85722-d741-4584-8b98-8ac220958a38
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +4/+2.
+  Equip—Sacrifice a creature.
+keywords: Equip

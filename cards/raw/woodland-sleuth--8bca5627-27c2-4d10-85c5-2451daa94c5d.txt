@@ -1,0 +1,9 @@
+name: Woodland Sleuth
+oracle_id: 8bca5627-27c2-4d10-85c5-2451daa94c5d
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Scout
+power/toughness: 2/3
+oracle_text:
+  Morbid — When this creature enters, if a creature died this turn, return a creature card at random from your graveyard to your hand.
+keywords: Morbid

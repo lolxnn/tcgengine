@@ -1,0 +1,20 @@
+name: Garruk Relentless // Garruk, the Veil-Cursed
+oracle_id: 7cec9021-6f25-4fd8-b40e-adf4ffd3a7b8
+layout: transform
+faces: 2
+face 1: Garruk Relentless
+  mana_cost: {3}{G}
+  type_line: Legendary Planeswalker — Garruk
+  loyalty: 3
+  oracle_text:
+    When Garruk has two or fewer loyalty counters on him, transform him.
+    0: Garruk deals 3 damage to target creature. That creature deals damage equal to its power to him.
+    0: Create a 2/2 green Wolf creature token.
+face 2: Garruk, the Veil-Cursed
+  mana_cost: 
+  type_line: Legendary Planeswalker — Garruk
+  oracle_text:
+    +1: Create a 1/1 black Wolf creature token with deathtouch.
+    −1: Sacrifice a creature. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.
+    −3: Creatures you control gain trample and get +X/+X until end of turn, where X is the number of creature cards in your graveyard.
+keywords: Transform

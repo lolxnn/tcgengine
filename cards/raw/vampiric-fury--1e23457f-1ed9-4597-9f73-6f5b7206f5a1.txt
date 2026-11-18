@@ -1,0 +1,7 @@
+name: Vampiric Fury
+oracle_id: 1e23457f-1ed9-4597-9f73-6f5b7206f5a1
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Vampire creatures you control get +2/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)

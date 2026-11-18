@@ -1,0 +1,9 @@
+name: Curse of the Bloody Tome
+oracle_id: 5480f855-80b7-45c7-94a9-071c7b5d5ccf
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  At the beginning of enchanted player's upkeep, that player mills two cards.
+keywords: Enchant, Mill

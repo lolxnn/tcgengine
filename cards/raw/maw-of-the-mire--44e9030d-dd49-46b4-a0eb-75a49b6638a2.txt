@@ -1,0 +1,7 @@
+name: Maw of the Mire
+oracle_id: 44e9030d-dd49-46b4-a0eb-75a49b6638a2
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target land. You gain 4 life.

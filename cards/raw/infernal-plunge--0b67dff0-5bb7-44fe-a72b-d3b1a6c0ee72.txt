@@ -1,0 +1,8 @@
+name: Infernal Plunge
+oracle_id: 0b67dff0-5bb7-44fe-a72b-d3b1a6c0ee72
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Add {R}{R}{R}.

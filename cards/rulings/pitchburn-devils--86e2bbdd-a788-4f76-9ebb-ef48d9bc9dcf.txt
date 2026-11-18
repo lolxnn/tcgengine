@@ -1,0 +1,5 @@
+name: Pitchburn Devils
+oracle_id: 86e2bbdd-a788-4f76-9ebb-ef48d9bc9dcf
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If your life total is brought to 0 or less at the same time that Pitchburn Devils is dealt lethal damage, you lose the game before the ability goes on the stack.

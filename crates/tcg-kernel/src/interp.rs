@@ -259,12 +259,35 @@ impl Game {
                     })
                     .collect(),
             ),
-            Expr::ThisTurn(p) => {
+            Expr::ThisTurn(p) | Expr::LastTurn(p) => {
                 let log = self.state.log();
-                let start =
-                    log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
-                // An object that left the battlefield is read as the card it became (a stand-in for
-                // its last known characteristics, 608.2h, which aren't kept for history).
+                let began =
+                    |before: usize| log[..before].iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. }));
+                let (start, end) = match e {
+                    Expr::ThisTurn(_) => (began(log.len()).map_or(0, |i| i + 1), log.len()),
+                    // The previous turn: between the last two turn beginnings (none on turn 1).
+                    _ => match began(log.len()) {
+                        Some(this) => (began(this).map_or(this, |i| i + 1), this),
+                        None => (0, 0),
+                    },
+                };
+                let full = log;
+                let log = &log[..end];
+                // An object that has since changed zones is read as the card it became (a stand-in
+                // for its last known characteristics, 608.2h, which aren't kept for history): a
+                // permanent that left the battlefield, a spell that was cast and resolved.
+                let stand_in = |mut o: ObjectId| {
+                    for _ in 0..8 {
+                        if self.state.object(o).is_some() {
+                            return self.chars(o);
+                        }
+                        o = full.iter().find_map(|e| match e.env.event {
+                            Event::Move { object, new: Some(n), .. } if object == o => Some(n),
+                            _ => None,
+                        })?;
+                    }
+                    None
+                };
                 let n = log[start..]
                     .iter()
                     .filter(|e| {
@@ -273,6 +296,12 @@ impl Game {
                             && let Some(c) = self.chars(n)
                         {
                             before.insert(object, c);
+                        }
+                        if let Event::Cast { spell } = e.env.event
+                            && self.state.object(spell).is_none()
+                            && let Some(c) = stand_in(spell)
+                        {
+                            before.insert(spell, c);
                         }
                         let mut env2 = env.to_vec();
                         self.trigger_matches(p, ctx, &mut env2, e.env.cause, &e.env.event, &before)
@@ -594,6 +623,7 @@ impl Game {
             // 111.1; a token that left the battlefield is still an object (in its new zone) until
             // 704.5d makes it cease to exist, which is when leave triggers have been matched.
             Pred::Token => self.state.object(id).is_some_and(|o| o.token),
+            Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
             Pred::Untapped => self.state.object(id).is_some_and(|o| !o.tapped),
             Pred::Other => id != ctx.this,
             Pred::Is(x) => ev(x).objects().contains(&id),
@@ -1172,6 +1202,35 @@ impl Game {
             ),
             // 701.3
             // 406.3, 708: the players who know the card now keep knowing it face down.
+            // 701.27
+            Verb::Transform(x) => {
+                // 701.27g: an ability of the permanent transforms it only if it hasn't
+                // transformed since the ability was put on the stack (delayed triggers excepted).
+                let since = f
+                    .stack
+                    .and_then(|s| self.state.object(s).map(|o| (s, o)))
+                    .filter(|(s, o)| {
+                        o.instance == crate::state::NO_INSTANCE
+                            && self.state.stack_data(*s).is_some_and(|d| d.program.is_none())
+                    })
+                    .map(|(_, o)| o.timestamp);
+                let e = live(self, x)
+                    .into_iter()
+                    .filter(|&o| {
+                        let Some(obj) = self.state.object(o) else { return false };
+                        let Some(back) = self.db.back_of(obj.card) else { return false }; // 701.27d
+                        let other = if obj.transformed { obj.card } else { back };
+                        let d = self.db.def(other);
+                        obj.zone == Zone::Battlefield
+                            && !obj.face_down // 712.12a
+                            && !d.has_type(tcg_ir::CardType::Instant) // 701.27e
+                            && !d.has_type(tcg_ir::CardType::Sorcery)
+                            && (o != ctx.this || since.is_none_or(|t| obj.transformed_at <= t))
+                    })
+                    .map(|object| Event::Transform { object })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
             Verb::TurnFace { objs, down } => (
                 Cause::Effect,
                 ev(self, objs)

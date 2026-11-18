@@ -1,0 +1,9 @@
+name: Cackling Counterpart
+oracle_id: 9e2adca5-f39c-4a09-bcce-8238ebac2c4a
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Create a token that's a copy of target creature you control.
+  Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

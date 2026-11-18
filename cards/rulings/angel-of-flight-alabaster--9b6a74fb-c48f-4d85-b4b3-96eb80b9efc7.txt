@@ -1,0 +1,5 @@
+name: Angel of Flight Alabaster
+oracle_id: 9b6a74fb-c48f-4d85-b4b3-96eb80b9efc7
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The Spirit card must already be in your graveyard when the ability triggers at the beginning of your upkeep. If there is no Spirit card in your graveyard when your upkeep begins, the ability will be removed from the stack with no effect.

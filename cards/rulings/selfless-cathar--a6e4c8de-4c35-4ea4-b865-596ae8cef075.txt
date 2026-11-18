@@ -1,0 +1,6 @@
+name: Selfless Cathar
+oracle_id: a6e4c8de-4c35-4ea4-b865-596ae8cef075
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): Only creatures you control when Selfless Cathar's ability resolves will be affected. Creatures that enter or that you gain control of later in the turn will not.
+- 2011-09-22 (wotc): You can activate Selfless Cathar's ability even if you control no other creatures.

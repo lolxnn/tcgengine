@@ -1,0 +1,10 @@
+name: Falkenrath Noble
+oracle_id: 3739b179-bc81-4737-8376-66a57e16b942
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Vampire Noble
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life.
+keywords: Flying

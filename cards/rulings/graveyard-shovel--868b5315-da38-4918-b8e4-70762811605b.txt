@@ -1,0 +1,5 @@
+name: Graveyard Shovel
+oracle_id: 868b5315-da38-4918-b8e4-70762811605b
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The targeted player chooses which card to exile when the ability resolves.

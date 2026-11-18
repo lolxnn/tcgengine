@@ -1,0 +1,5 @@
+name: Boneyard Wurm
+oracle_id: 6e5f908a-f4f1-4718-ac39-34176e401756
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): The ability that defines Boneyard Wurm’s power and toughness works in all zones, not just the battlefield. If Boneyard Wurm is in your graveyard, it will count itself.

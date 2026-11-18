@@ -135,7 +135,7 @@ impl ManaCost {
     }
 }
 
-/// One card (ir-v2 §4). Single-faced in K1.
+/// One card (ir-v2 §4); a double-faced card's back face is `back` (712).
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub struct CardDef {
     pub name: String,
@@ -155,6 +155,8 @@ pub struct CardDef {
     /// 306.5b: printed loyalty.
     pub loyalty: Option<i32>,
     pub abilities: Vec<Ability>,
+    /// 712.1: the back face of a (nonmodal) double-faced card.
+    pub back: Option<alloc::boxed::Box<CardDef>>,
 }
 
 impl CardDef {
@@ -220,6 +222,10 @@ impl Canon for CardDef {
         s.len(self.abilities.len());
         for a in &self.abilities {
             alloc::format!("{a:?}").canon(s);
+        }
+        if let Some(b) = &self.back {
+            s.u8(0x42);
+            b.canon(s);
         }
     }
 }

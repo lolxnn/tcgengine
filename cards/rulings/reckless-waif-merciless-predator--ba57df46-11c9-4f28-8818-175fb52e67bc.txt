@@ -1,0 +1,5 @@
+name: Reckless Waif // Merciless Predator
+oracle_id: ba57df46-11c9-4f28-8818-175fb52e67bc
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on double-faced cards, see the Shadows over Innistrad mechanics article (http://magic.wizards.com/en/articles/archive/feature/shadows-over-innistrad-mechanics).

@@ -1,0 +1,9 @@
+name: Abbey Griffin
+oracle_id: 6eb74f6e-1c9d-4caf-a0d8-fa472d435346
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Griffin
+power/toughness: 2/2
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

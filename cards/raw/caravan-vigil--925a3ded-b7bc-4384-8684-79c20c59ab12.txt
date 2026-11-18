@@ -1,0 +1,9 @@
+name: Caravan Vigil
+oracle_id: 925a3ded-b7bc-4384-8684-79c20c59ab12
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  Morbid — You may put that card onto the battlefield instead of putting it into your hand if a creature died this turn.
+keywords: Morbid

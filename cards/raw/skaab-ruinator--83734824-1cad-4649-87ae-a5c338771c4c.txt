@@ -1,0 +1,11 @@
+name: Skaab Ruinator
+oracle_id: 83734824-1cad-4649-87ae-a5c338771c4c
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Zombie Horror
+power/toughness: 5/6
+oracle_text:
+  As an additional cost to cast this spell, exile three creature cards from your graveyard.
+  Flying
+  You may cast this card from your graveyard.
+keywords: Flying

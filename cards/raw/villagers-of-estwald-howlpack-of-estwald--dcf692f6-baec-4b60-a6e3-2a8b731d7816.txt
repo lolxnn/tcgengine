@@ -1,0 +1,17 @@
+name: Villagers of Estwald // Howlpack of Estwald
+oracle_id: dcf692f6-baec-4b60-a6e3-2a8b731d7816
+layout: transform
+faces: 2
+face 1: Villagers of Estwald
+  mana_cost: {2}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 2/3
+  oracle_text:
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Howlpack of Estwald
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/6
+  oracle_text:
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform

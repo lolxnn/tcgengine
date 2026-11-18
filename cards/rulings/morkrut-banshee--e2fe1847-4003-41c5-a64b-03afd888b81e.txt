@@ -1,0 +1,6 @@
+name: Morkrut Banshee
+oracle_id: e2fe1847-4003-41c5-a64b-03afd888b81e
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If there are no other creatures on the battlefield when the morbid ability triggers, the ability must target Morkrut Banshee itself.
+- 2020-08-07 (wotc): Morkrut Banshee's morbid ability triggers only once, not once for each creature that has died this turn. If no creatures have died by the time it enters the battlefield, its ability won't trigger at all.

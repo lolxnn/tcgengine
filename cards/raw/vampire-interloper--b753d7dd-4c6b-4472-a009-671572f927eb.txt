@@ -1,0 +1,10 @@
+name: Vampire Interloper
+oracle_id: b753d7dd-4c6b-4472-a009-671572f927eb
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire Scout
+power/toughness: 2/1
+oracle_text:
+  Flying
+  This creature can't block.
+keywords: Flying

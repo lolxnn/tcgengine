@@ -1,0 +1,10 @@
+name: Balefire Dragon
+oracle_id: 3d783beb-9ca6-4681-9276-fc3ad13b993f
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, it deals that much damage to each creature that player controls.
+keywords: Flying

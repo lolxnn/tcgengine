@@ -1,0 +1,5 @@
+name: Ulvenwald Mystics // Ulvenwald Primordials
+oracle_id: 4418ff27-57c0-4c94-8aee-6151e4f8b0f9
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): You can regenerate Ulvenwald Primordials in response to the triggered ability that would transform it. If you do, the regeneration shield will apply to Ulvenwald Mystics that turn.

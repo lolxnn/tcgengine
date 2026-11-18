@@ -1,0 +1,8 @@
+name: Ashmouth Hound
+oracle_id: d40fd63b-f55d-49f6-b4e5-a8d00f22e8e1
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Elemental Dog
+power/toughness: 2/1
+oracle_text:
+  Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.

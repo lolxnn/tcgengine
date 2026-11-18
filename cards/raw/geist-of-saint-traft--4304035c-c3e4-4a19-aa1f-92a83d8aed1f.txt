@@ -1,0 +1,10 @@
+name: Geist of Saint Traft
+oracle_id: 4304035c-c3e4-4a19-aa1f-92a83d8aed1f
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Spirit Cleric
+power/toughness: 2/2
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.
+keywords: Hexproof

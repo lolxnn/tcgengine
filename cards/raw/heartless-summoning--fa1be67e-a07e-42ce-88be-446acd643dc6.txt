@@ -1,0 +1,8 @@
+name: Heartless Summoning
+oracle_id: fa1be67e-a07e-42ce-88be-446acd643dc6
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment
+oracle_text:
+  Creature spells you cast cost {2} less to cast.
+  Creatures you control get -1/-1.

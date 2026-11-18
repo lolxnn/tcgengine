@@ -1,0 +1,5 @@
+name: Village Ironsmith // Ironfang
+oracle_id: c7b1aaff-e2c3-427c-8478-1fd053f7ffb2
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on double-faced cards, see the Shadows over Innistrad mechanics article (http://magic.wizards.com/en/articles/archive/feature/shadows-over-innistrad-mechanics).

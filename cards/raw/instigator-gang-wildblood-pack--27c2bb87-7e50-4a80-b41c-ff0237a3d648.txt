@@ -1,0 +1,20 @@
+name: Instigator Gang // Wildblood Pack
+oracle_id: 27c2bb87-7e50-4a80-b41c-ff0237a3d648
+layout: transform
+faces: 2
+face 1: Instigator Gang
+  mana_cost: {3}{R}
+  type_line: Creature — Human Werewolf
+  power/toughness: 2/3
+  oracle_text:
+    Attacking creatures you control get +1/+0.
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Wildblood Pack
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 5/5
+  oracle_text:
+    Trample
+    Attacking creatures you control get +3/+0.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform, Trample

@@ -1,0 +1,10 @@
+name: Sharpened Pitchfork
+oracle_id: 409b44fc-fae2-4804-83a7-78cf95038f58
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has first strike.
+  As long as equipped creature is a Human, it gets +1/+1.
+  Equip {1}
+keywords: Equip

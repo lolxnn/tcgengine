@@ -1,0 +1,5 @@
+name: Manor Gargoyle
+oracle_id: edb6c7ea-b4e1-4cb7-b5a9-8c5644a2aad9
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): Lethal damage dealt to Manor Gargoyle while it has indestructible will stay marked on it that turn. If Manor Gargoyle loses indestructible after having been dealt lethal damage earlier in the turn, it will be destroyed.

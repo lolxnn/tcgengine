@@ -1,0 +1,9 @@
+name: Nephalia Drownyard
+oracle_id: 6429b4ed-1845-4643-9a3d-85f7c12f2bba
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}{U}{B}, {T}: Target player mills three cards.
+keywords: Mill

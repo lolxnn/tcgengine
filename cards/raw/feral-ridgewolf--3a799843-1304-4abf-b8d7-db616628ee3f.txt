@@ -1,0 +1,10 @@
+name: Feral Ridgewolf
+oracle_id: 3a799843-1304-4abf-b8d7-db616628ee3f
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Wolf
+power/toughness: 1/2
+oracle_text:
+  Trample
+  {1}{R}: This creature gets +2/+0 until end of turn.
+keywords: Trample

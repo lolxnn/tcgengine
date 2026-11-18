@@ -1,0 +1,5 @@
+name: Hanweir Watchkeep // Bane of Hanweir
+oracle_id: 8bdf986e-a47e-47b6-8cdb-576c86c4041b
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): For more information on double-faced cards, see the Shadows over Innistrad mechanics article (http://magic.wizards.com/en/articles/archive/feature/shadows-over-innistrad-mechanics).
