@@ -190,6 +190,7 @@ fn layer_of(m: &Mod) -> Option<Layer> {
         | Mod::LoseAbility(_)
         | Mod::LoseAllAbilities
         | Mod::GrantOwn(_)
+        | Mod::Grant { .. }
         | Mod::ActivatedAbilitiesOf(_) => Layer::Ability,
         Mod::SetBasePt(..) => Layer::PtSet,
         Mod::ModifyPt(..) => Layer::PtModify,
@@ -285,7 +286,12 @@ impl Game {
                 .iter()
                 .enumerate()
                 .filter_map(|(i, a)| match a {
-                    Ability::Keyword(k) => Some(AbilityInst::printed(AbilityRef::Keyword(k.clone()))),
+                    // A printed keyword's arguments are constants (`flashback {2}{U}`).
+                    Ability::Keyword(k, args) => Some(AbilityInst {
+                        def: AbilityRef::Keyword(k.clone()),
+                        args: args.iter().map(crate::interp::constant).collect(),
+                        provenance: Provenance::Printed,
+                    }),
                     // A hidden ability is only granted by an effect of the card (`GrantOwn`).
                     Ability::Hidden(_) => None,
                     _ => Some(AbilityInst::printed(AbilityRef::Card { card, index: i as u16 })),
@@ -657,7 +663,7 @@ impl Game {
     fn apply_layer(&self, partial: &mut Partial, layer: Layer, inst: &Inst) {
         for &s in &inst.set {
             let Subject::Object(id) = s else { continue };
-            for m in inst.mods.iter().filter(|m| layer_of(m) == Some(layer)) {
+            for (mi, m) in inst.mods.iter().enumerate().filter(|(_, m)| layer_of(m) == Some(layer)) {
                 let ctx = Ctx { it: Some(id), ..inst.ctx };
                 // Read what the modification needs before changing anything (no copy of the
                 // partial projection).
@@ -695,6 +701,16 @@ impl Game {
                 };
                 // The card of the effect's source, for `GrantOwn`.
                 let own_card = self.state.object(inst.ctx.this).map(|o| o.card);
+                // A grant's arguments: evaluated for this object (`it`), from the effect's
+                // bindings; a resolving effect's were fixed when it began (611.2c).
+                let grant_args: Vec<crate::value::Value> = match m {
+                    Mod::AddAbility(a) if matches!(a.as_ref(), Ability::Keyword(..)) => {
+                        let Ability::Keyword(_, es) = a.as_ref() else { unreachable!() };
+                        self.grant_values(inst, id, mi as u32, es, partial)
+                    }
+                    Mod::Grant { args, .. } => self.grant_values(inst, id, mi as u32, args, partial),
+                    _ => Vec::new(),
+                };
                 let Some(c) = partial.get_mut(&id) else { continue };
                 match m {
                     // 707.2: the copiable values; controller and status aren't copied.
@@ -828,12 +844,28 @@ impl Game {
                     Mod::SetColors(cs) => c.colors = cs.iter().fold(0u8, |m, &x: &ColorIndex| m | 1 << x),
                     Mod::AddColors(cs) => c.colors |= cs.iter().fold(0u8, |m, &x| m | 1 << x),
                     Mod::AddAbility(a) => {
-                        if let Ability::Keyword(k) = a.as_ref()
-                            && !c.has(k)
-                        {
+                        // 702.9c and similar: an identical instance is redundant (a keyword
+                        // without arguments only once); one with other arguments is another.
+                        if let Ability::Keyword(k, _) = a.as_ref() {
+                            let args = grant_args.clone();
+                            if !c
+                                .abilities
+                                .iter()
+                                .any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args == args)
+                            {
+                                c.abilities.push(AbilityInst {
+                                    def: AbilityRef::Keyword(k.clone()),
+                                    args,
+                                    provenance: Provenance::Granted { source: inst.ctx.this, key: inst.key },
+                                });
+                            }
+                        }
+                    }
+                    Mod::Grant { index, .. } => {
+                        if let Some(card) = own_card {
                             c.abilities.push(AbilityInst {
-                                def: AbilityRef::Keyword(k.clone()),
-                                args: Vec::new(),
+                                def: AbilityRef::Card { card, index: *index },
+                                args: grant_args.clone(),
                                 provenance: Provenance::Granted { source: inst.ctx.this, key: inst.key },
                             });
                         }
@@ -875,6 +907,27 @@ impl Game {
     }
 
     /// The abilities of an object as (card, index) of its printed or copied card, for activation.
+    /// The arguments of a grant to `subject`: a resolving effect's, as recorded when it
+    /// began (611.2c); a static ability's, evaluated now (611.3a).
+    fn grant_values(
+        &self,
+        inst: &Inst,
+        subject: ObjectId,
+        mi: u32,
+        es: &[tcg_ir::Expr],
+        partial: &Partial,
+    ) -> Vec<crate::value::Value> {
+        if inst.key.0 == 1
+            && let Some(e) = self.state.effects().iter().find(|e| u64::from(e.id) == inst.key.1)
+            && let Some(g) = e.grant_args.iter().find(|g| g.0 == inst.key.3 && g.1 == mi && g.2 == subject)
+        {
+            return g.3.clone();
+        }
+        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+        let ctx = Ctx { it: Some(subject), ..inst.ctx };
+        es.iter().map(|e| self.eval_in(&view, ctx, &inst.env, e)).collect()
+    }
+
     /// An object's card-defined ability instances: (card, index, nth instance of that
     /// definition, arguments).
     pub(crate) fn ability_instances(&self, id: ObjectId) -> Vec<(CardId, u16, u16, Vec<crate::value::Value>)> {

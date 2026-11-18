@@ -21,6 +21,8 @@ pub enum Value {
     Targets(Vec<crate::protocol::TargetChoice>),
     /// 601.2d: a division among targets.
     Shares(Vec<(crate::protocol::TargetChoice, u32)>),
+    /// A mana cost as a value (202.1: "its mana cost", a flashback cost).
+    Mana(tcg_ir::ManaCost),
 }
 
 impl Value {
@@ -107,6 +109,14 @@ impl Canon for Value {
                     canon_target(t, s);
                     s.u32(*n);
                 }
+            }
+            Value::Mana(m) => {
+                s.u8(9);
+                s.u32(m.generic);
+                for n in m.colored {
+                    s.u32(n);
+                }
+                s.u32(m.x);
             }
         }
     }

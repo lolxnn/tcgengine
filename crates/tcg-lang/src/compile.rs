@@ -32,9 +32,12 @@ struct Macro {
 pub struct Prelude {
     verbs: HashMap<String, Macro>,
     selectors: HashMap<String, Macro>,
-    /// `(defkeyword NAME () ABILITY…)`: compiled by [`Prelude::keywords`].
-    keyword_forms: Vec<(String, Vec<Sx>)>,
+    /// `(defkeyword NAME ((PARAM TYPE)…) ABILITY…)`: compiled by [`Prelude::keywords`].
+    keyword_forms: Vec<KeywordForm>,
 }
+
+/// A `defkeyword`: name, typed parameters, ability forms.
+type KeywordForm = (String, Vec<(String, Ty)>, Vec<Sx>);
 
 impl Prelude {
     pub fn parse(forms: &[Sx]) -> Result<Prelude, Error> {
@@ -45,7 +48,25 @@ impl Prelude {
             if kind == "defkeyword" && items.len() >= 3 {
                 let name =
                     items[1].atom().ok_or_else(|| Error { message: "keyword name".into(), span: items[1].span() })?;
-                p.keyword_forms.push((name.to_string(), items[3..].to_vec()));
+                // Parameters: ((NAME TYPE)…), the keyword's arguments (its first bindings).
+                let mut params = Vec::new();
+                for pdef in items[2].list().unwrap_or(&[]) {
+                    let pl = pdef.list().filter(|l| l.len() == 2);
+                    let (pn, pt) = match pl {
+                        Some([n, t]) => (n.atom(), t.atom()),
+                        _ => (None, None),
+                    };
+                    let ty = match pt {
+                        Some("mana") => Ty::Mana,
+                        Some("int") => Ty::Int,
+                        Some("object") => Ty::Object,
+                        Some("objects") => Ty::Objects,
+                        Some("player") => Ty::Player,
+                        _ => return err(pdef, "(PARAM TYPE), TYPE: mana int object objects player"),
+                    };
+                    params.push((pn.unwrap_or("").to_string(), ty));
+                }
+                p.keyword_forms.push((name.to_string(), params, items[3..].to_vec()));
                 continue;
             }
             if !matches!(kind, "defverb" | "defselector") || items.len() < 4 {
@@ -75,11 +96,11 @@ impl Prelude {
     /// instantiates an object's abilities, never in the card itself). Sorted by name.
     pub fn keywords(&self) -> Result<Vec<(String, Vec<Ability>)>, Error> {
         let mut out = Vec::new();
-        for (name, body) in &self.keyword_forms {
+        for (name, params, body) in &self.keyword_forms {
             let mut abilities = Vec::new();
             for f in body {
                 abilities.push(
-                    ability(f, self)?
+                    ability_params(f, self, &HashMap::new(), params)?
                         .ok_or_else(|| Error { message: "keyword body: abilities only".into(), span: f.span() })?,
                 );
             }
@@ -90,7 +111,15 @@ impl Prelude {
     }
 
     pub fn is_keyword(&self, name: &str) -> bool {
-        self.keyword_forms.iter().any(|(n, _)| n == name) || INTRINSIC.contains(&name)
+        self.keyword_forms.iter().any(|(n, ..)| n == name) || INTRINSIC.contains(&name)
+    }
+
+    /// A keyword's parameter types (none for an intrinsic one).
+    fn keyword_params(&self, name: &str) -> Vec<Ty> {
+        self.keyword_forms
+            .iter()
+            .find(|(n, ..)| n == name)
+            .map_or(Vec::new(), |(_, p, _)| p.iter().map(|x| x.1).collect())
     }
 
     /// R5: the prelude's call graph is acyclic.
@@ -239,6 +268,8 @@ enum Ty {
     /// "Any target": an object or a player (115.4).
     Target,
     Targets,
+    /// A mana cost (202.1).
+    Mana,
 }
 
 struct Cx<'p> {
@@ -331,7 +362,48 @@ fn args<'a>(items: &'a [Sx], flags: &[&str]) -> (Vec<&'a Sx>, HashMap<&'a str, O
 // ---------------------------------------------------------------------------------------------
 // Cards
 
+thread_local! {
+    /// Inline quoted abilities hoisted while a card compiles: (index of the first, the
+    /// definitions), one entry per card being compiled (tokens and faces nest).
+    static HOIST: std::cell::RefCell<Vec<(u16, Vec<Ability>)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
 pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
+    let items = list(form, "(card …)")?;
+    // The card's own ability forms come first; hoisted definitions follow them.
+    let own = items
+        .iter()
+        .skip(2)
+        .filter(|f| {
+            matches!(
+                f.head(),
+                Some(
+                    "spell"
+                        | "activated"
+                        | "static"
+                        | "keyword"
+                        | "triggered"
+                        | "enchant"
+                        | "flashback"
+                        | "loyalty-ability"
+                        | "additional-cost"
+                        | "hidden"
+                )
+            )
+        })
+        .count() as u16;
+    HOIST.with(|h| h.borrow_mut().push((own, Vec::new())));
+    let r = compile_card_inner(form, prelude);
+    let hoisted = HOIST.with(|h| h.borrow_mut().pop()).map(|x| x.1).unwrap_or_default();
+    let mut card = r?;
+    if card.abilities.len() != own as usize {
+        return err(form, "internal: ability count mismatch while hoisting");
+    }
+    card.abilities.extend(hoisted.into_iter().map(|a| Ability::Hidden(Box::new(a))));
+    Ok(card)
+}
+
+fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     let items = list(form, "(card …)")?;
     if form.head() != Some("card") {
         return err(form, "expected (card \"Name\" …)");
@@ -467,12 +539,18 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     Ok(card)
 }
 
-/// An ability form other than `spell` (ir-v2 §5); `None` if `f` isn't one.
-fn ability(f: &Sx, prelude: &Prelude) -> Result<Option<Ability>, Error> {
-    ability_with(f, prelude, &HashMap::new())
+fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Result<Option<Ability>, Error> {
+    ability_params(f, prelude, hidden, &[])
 }
 
-fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Result<Option<Ability>, Error> {
+/// An ability whose first bindings are parameters (a keyword's, or the values an inline
+/// quoted ability captured).
+fn ability_params(
+    f: &Sx,
+    prelude: &Prelude,
+    hidden: &HashMap<String, u16>,
+    params: &[(String, Ty)],
+) -> Result<Option<Ability>, Error> {
     let fl = list(f, "an ability")?;
     let rest = &fl[1..];
     let mut cx = Cx {
@@ -486,6 +564,9 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
         shares: Vec::new(),
         modes: None,
     };
+    for (n, t) in params {
+        cx.bind(n, *t, BindKind::Result);
+    }
     Ok(Some(match f.head().unwrap_or("") {
         "activated" => {
             let cost_form =
@@ -617,7 +698,17 @@ fn ability_with(f: &Sx, prelude: &Prelude, hidden: &HashMap<String, u16>) -> Res
             if !prelude.is_keyword(k) {
                 return err(f, format!("unknown keyword `{k}`"));
             }
-            Ability::Keyword(k.to_string())
+            let want = prelude.keyword_params(k);
+            if want.len() != rest.len() - 1 {
+                return err(f, format!("keyword `{k}` takes {} argument(s)", want.len()));
+            }
+            let mut args = Vec::new();
+            for (a, t) in rest[1..].iter().zip(want) {
+                let (e, got) = expr(a, &mut cx)?;
+                expect(a, got, &[t], "the keyword's parameter type")?;
+                args.push(e);
+            }
+            Ability::Keyword(k.to_string(), args)
         }
         _ => return Ok(None),
     }))
@@ -1128,9 +1219,51 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "add-colors" => Mod::AddColors(colors(&l[1..])?),
         "add-ability" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(add-ability ABILITY)".into(), span: x.span() })?;
-            Mod::AddAbility(Box::new(
-                ability(a, cx.prelude)?.ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?,
-            ))
+            if a.head() == Some("keyword") {
+                // A keyword with its arguments, evaluated in this scope.
+                let k = list(a, "(keyword NAME ARG…)")?;
+                let name = atom(k.get(1).unwrap_or(a), "keyword")?;
+                if !cx.prelude.is_keyword(name) {
+                    return err(a, format!("unknown keyword `{name}`"));
+                }
+                let want = cx.prelude.keyword_params(name);
+                if want.len() != k.len() - 2 {
+                    return err(a, format!("keyword `{name}` takes {} argument(s)", want.len()));
+                }
+                let mut args = Vec::new();
+                for (e, t) in k[2..].iter().zip(want) {
+                    let (v, got) = expr(e, cx)?;
+                    expect(e, got, &[t], "the keyword's parameter type")?;
+                    args.push(v);
+                }
+                Mod::AddAbility(Box::new(Ability::Keyword(name.to_string(), args)))
+            } else {
+                // An inline quoted ability: hoisted into a definition of this card, closed
+                // over `granter` (this effect's source) and every binding in scope, which
+                // become its parameters (docs/opinions/granting-abilities.md).
+                let mut params: Vec<(String, Ty)> = vec![("granter".to_string(), Ty::Object)];
+                let mut args: Vec<Expr> = vec![Expr::This];
+                let mut seen: Vec<&str> = Vec::new();
+                for (n, bnd, t) in cx.names.iter().rev() {
+                    if n == "granter" || seen.contains(&n.as_str()) {
+                        continue;
+                    }
+                    seen.push(n);
+                    params.push((n.clone(), *t));
+                    args.push(Expr::Var(*bnd));
+                }
+                let def = ability_params(a, cx.prelude, &cx.hidden, &params)?
+                    .ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?;
+                let index = HOIST.with(|h| {
+                    let mut h = h.borrow_mut();
+                    let top = h.last_mut()?;
+                    top.1.push(def);
+                    Some(top.0 + top.1.len() as u16 - 1)
+                });
+                let index = index
+                    .ok_or_else(|| Error { message: "an inline ability outside a card".into(), span: a.span() })?;
+                Mod::Grant { index, args }
+            }
         }
         "lose-ability" => Mod::LoseAbility(
             atom(
@@ -1366,6 +1499,13 @@ fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
         };
         match part.head().unwrap_or("") {
             "tap" => c.parts.push(CostPart::Tap),
+            // (mana EXPR): a mana cost given by an expression (a keyword's cost parameter).
+            "mana" => {
+                let a = pos.first().ok_or_else(|| Error { message: "(mana EXPR)".into(), span: part.span() })?;
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Mana], "a mana cost")?;
+                c.parts.push(CostPart::Mana(e));
+            }
             "pay-life" => {
                 let n = pos.first().and_then(|a| a.atom()).and_then(|a| a.parse().ok());
                 c.parts.push(CostPart::PayLife(
@@ -1966,6 +2106,10 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         if let Ok(n) = a.parse::<i64>() {
             return Ok((Expr::Int(n), Ty::Int));
         }
+        // A mana cost literal ({2}{U}).
+        if a.starts_with('{') {
+            return Ok((Expr::Mana(mana(x)?), Ty::Mana));
+        }
         return match a {
             "this" => Ok((Expr::This, Ty::Object)),
             // 107.3: X, unless a binding named `x` is in scope.
@@ -2074,6 +2218,8 @@ fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         "active-player" => (Expr::ActivePlayer, Ty::Player),
         "your-turn" => (Expr::YourTurn, Ty::Bool),
+        // 202.1: (mana-cost-of OBJECT)
+        "mana-cost-of" => (Expr::ManaCostOf(b(one(cx, &[Ty::Object])?)), Ty::Mana),
         // (can-search P): the players among P who can search libraries (701.23).
         "can-search" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(can-search P)".into(), span: x.span() })?;

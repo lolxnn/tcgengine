@@ -171,6 +171,10 @@ pub enum Expr {
     ActivePlayer,
     /// It is `you`'s turn ("during your turn").
     YourTurn,
+    /// A mana cost literal as a value.
+    Mana(crate::ManaCost),
+    /// 202.1: an object's mana cost (None if it has none).
+    ManaCostOf(Box<Expr>),
     /// 701.23: the players among these who can search libraries (none can under `CantSearch`).
     CanSearch(Box<Expr>),
     /// The current step is STEP (500.1).
@@ -541,6 +545,9 @@ pub enum CostPart {
     },
     /// Generic mana chosen during resolution ({X} paid by a resolving ability).
     GenericMana(Expr),
+    /// A mana cost given by an expression ("its mana cost", a keyword's cost parameter),
+    /// fixed when the total cost is (601.2f).
+    Mana(Expr),
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
@@ -663,7 +670,8 @@ pub enum Ability {
     },
     /// 702: identity only; behavior comes from the prelude's definition at instantiation
     /// (v0.5 §5.9), or from a kernel procedure for intrinsic keywords.
-    Keyword(alloc::string::String),
+    /// A keyword ability, with its arguments (`(keyword flashback {2}{U})`).
+    Keyword(alloc::string::String, Vec<Expr>),
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -681,6 +689,12 @@ pub enum Mod {
     CopyOf(Expr, Vec<Mod>),
     /// Layer 6: gain one of the effect source's card's own hidden abilities (by index).
     GrantOwn(u16),
+    /// Layer 6: gain an ability of the effect source's card (an inline quoted ability the
+    /// compiler hoisted), with its arguments (the values it captured).
+    Grant {
+        index: u16,
+        args: Vec<Expr>,
+    },
     /// Layer 2
     Control(Expr),
     /// Layer 4 (205.1a): replaces card types (instant/sorcery kept).

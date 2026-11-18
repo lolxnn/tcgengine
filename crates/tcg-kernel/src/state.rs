@@ -175,6 +175,9 @@ pub(crate) struct RecordedEffect {
     pub used: u32,
     /// 611.2d: X as it was when the effect began.
     pub x: u32,
+    /// 611.2c: the arguments of its grants, per (rule, modification, object), fixed when it
+    /// began.
+    pub grant_args: Vec<(u32, u32, ObjectId, Vec<crate::value::Value>)>,
 }
 
 /// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
@@ -965,7 +968,7 @@ impl State {
                 }
                 d.env[i] = value.clone();
             }
-            Event::CreateEffect { source, controller, duration, rules, sets, players, env, x, id } => {
+            Event::CreateEffect { source, controller, duration, rules, sets, players, env, x, grant_args, id } => {
                 let ts = self.timestamp();
                 self.core.next_effect += 1;
                 let eid = self.core.next_effect;
@@ -982,6 +985,7 @@ impl State {
                     used: 0,
                     env: env.clone(),
                     x: *x,
+                    grant_args: grant_args.clone(),
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
@@ -1520,6 +1524,7 @@ impl State {
             s.bool(e.started);
             s.u32(e.used);
             s.u32(e.x);
+            alloc::format!("{:?}", e.grant_args).canon(s);
         }
         s.u32(c.next_effect);
         s.len(c.triggers.len());

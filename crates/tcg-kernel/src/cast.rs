@@ -535,6 +535,7 @@ impl Game {
         let mut unknown = self.mana_can_grow();
         // Non-mana components.
         let mut reserved: Vec<ObjectId> = Vec::new();
+        let mut extra_mana = tcg_ir::ManaCost::default();
         for part in &cost.parts {
             match part {
                 CostPart::Tap => {
@@ -583,6 +584,16 @@ impl Game {
                     }
                 }
                 CostPart::GenericMana(_) => unknown = true,
+                // A mana cost given by an expression: part of the mana to pay (none: unpayable).
+                CostPart::Mana(e) => match self.eval(ctx, env, e) {
+                    Value::Mana(c) => {
+                        extra_mana.generic += c.generic + c.x;
+                        for k in 0..5 {
+                            extra_mana.colored[k] += c.colored[k];
+                        }
+                    }
+                    _ => return Afford::Unpayable,
+                },
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. } => {
@@ -594,7 +605,11 @@ impl Game {
                 }
             }
         }
-        let m = cost.mana.unwrap_or_default();
+        let mut m = cost.mana.unwrap_or_default();
+        m.generic += extra_mana.generic;
+        for k in 0..5 {
+            m.colored[k] += extra_mana.colored[k];
+        }
         if m.mana_value() == 0 {
             return Afford::Payable;
         }
@@ -1115,6 +1130,26 @@ impl Game {
                     let mut m = cost.mana.unwrap_or_default();
                     m.generic += extra;
                     cost.mana = Some(m);
+                }
+                // 601.2f: a mana cost given by an expression is fixed now.
+                let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                let mut added = Vec::new();
+                cost.parts.retain(|p| match p {
+                    CostPart::Mana(e) => {
+                        added.push(self.eval(ctx, &env, e));
+                        false
+                    }
+                    _ => true,
+                });
+                for v in added {
+                    if let Value::Mana(c) = v {
+                        let mut m = cost.mana.unwrap_or_default();
+                        m.generic += c.generic;
+                        for k in 0..5 {
+                            m.colored[k] += c.colored[k];
+                        }
+                        cost.mana = Some(m);
+                    }
                 }
                 let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
                 pay.subject = Some(ctx.this);

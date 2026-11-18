@@ -196,7 +196,7 @@ pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
         Ability::Spell(p) => p,
         Ability::Activated { program, .. } | Ability::Triggered { program, .. } => program,
         Ability::Static { .. }
-        | Ability::Keyword(_)
+        | Ability::Keyword(..)
         | Ability::Enchant(_)
         | Ability::EnchantPlayer(_)
         | Ability::AdditionalCost(_)
@@ -250,6 +250,12 @@ impl Game {
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::Mana(m) => Value::Mana(*m),
+            // 202.1: no mana cost is no value (a spell with none can't be cast for "its mana
+            // cost", e.g. with a granted flashback).
+            Expr::ManaCostOf(o) => {
+                ev(o).objects().first().and_then(|&o| cv(o)).and_then(|c| c.mana_cost).map_or(Value::None, Value::Mana)
+            }
             Expr::CanSearch(p) => Value::Players(
                 ev(p)
                     .players()
@@ -900,6 +906,7 @@ impl Game {
                         _ => Vec::new(),
                     })
                     .collect();
+                let grant_args = self.grant_args_now(ctx, &env, rules, &sets);
                 let e = Event::CreateEffect {
                     source: ctx.this,
                     controller: ctx.you,
@@ -909,6 +916,7 @@ impl Game {
                     players,
                     env: env.clone(),
                     x: self.eval(ctx, &env, &Expr::X).int().max(0) as u32,
+                    grant_args,
                     id: None,
                 };
                 if let Some(buf) = f.together.last_mut() {
@@ -1921,5 +1929,48 @@ fn def_matches(d: &tcg_ir::CardDef, p: &Pred) -> bool {
         Pred::And(ps) => ps.iter().all(|q| def_matches(d, q)),
         Pred::Or(ps) => ps.iter().any(|q| def_matches(d, q)),
         _ => false,
+    }
+}
+
+impl Game {
+    /// 611.2c: a resolving effect's grant arguments, evaluated for each affected object now.
+    fn grant_args_now(
+        &self,
+        ctx: Ctx,
+        env: &[Value],
+        rules: &[tcg_ir::Rule],
+        sets: &[Vec<ObjectId>],
+    ) -> Vec<(u32, u32, ObjectId, Vec<Value>)> {
+        let mut out = Vec::new();
+        for (ri, r) in rules.iter().enumerate() {
+            let tcg_ir::Rule::Affect { mods, .. } = r else { continue };
+            for (mi, m) in mods.iter().enumerate() {
+                let es: &[Expr] = match m {
+                    tcg_ir::Mod::AddAbility(a) => match a.as_ref() {
+                        tcg_ir::Ability::Keyword(_, es) => es,
+                        _ => continue,
+                    },
+                    tcg_ir::Mod::Grant { args, .. } => args,
+                    _ => continue,
+                };
+                if es.is_empty() {
+                    continue;
+                }
+                for &o in sets.get(ri).map_or(&[][..], |v| v.as_slice()) {
+                    let c = Ctx { it: Some(o), ..ctx };
+                    out.push((ri as u32, mi as u32, o, es.iter().map(|e| self.eval(c, env, e)).collect()));
+                }
+            }
+        }
+        out
+    }
+}
+
+/// A constant expression's value (a printed keyword's arguments); anything else is None.
+pub(crate) fn constant(e: &Expr) -> Value {
+    match e {
+        Expr::Int(n) => Value::Int(*n),
+        Expr::Mana(m) => Value::Mana(*m),
+        _ => Value::None,
     }
 }

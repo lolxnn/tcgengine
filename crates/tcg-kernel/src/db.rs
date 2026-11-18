@@ -218,7 +218,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             if let Rule::Affect { mods, .. } = r {
                 for m in mods {
                     if let Mod::AddAbility(a) = m
-                        && !matches!(a.as_ref(), Ability::Keyword(k) if known(k))
+                        && !matches!(a.as_ref(), Ability::Keyword(k, _) if known(k))
                     {
                         return Err("granting abilities other than keywords (K4)".into());
                     }
@@ -260,7 +260,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     for a in &c.abilities {
         match a {
             Ability::Activated { .. } => {}
-            Ability::Keyword(k) if !known(k) => return Err(alloc::format!("keyword {k} (not implemented yet)")),
+            Ability::Keyword(k, _) if !known(k) => return Err(alloc::format!("keyword {k} (not implemented yet)")),
             Ability::Static { rules, .. } => rules_ok(rules)?,
             _ => {}
         }

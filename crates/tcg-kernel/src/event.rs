@@ -266,6 +266,8 @@ pub enum Event {
         env: Vec<Value>,
         /// 611.2d: the value of X when the effect began (the spell is gone when it applies).
         x: u32,
+        /// 611.2c: its grants' arguments per (rule, modification, object), fixed now.
+        grant_args: Vec<(u32, u32, ObjectId, Vec<Value>)>,
         id: Option<u32>,
     },
     /// 603.7: a delayed triggered ability is created; `id` is filled in when applied.
