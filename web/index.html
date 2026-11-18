@@ -76,7 +76,7 @@
   .card img, .card .noimg { width:92px; height:128px; border-radius:7px; display:block; }
   .card .noimg { background:#26302c; border:1px solid var(--line); padding:6px; font-size:11px; overflow:hidden; }
   .handstrip .card, .handstrip .card img, .handstrip .card .noimg { width:80px; height:111px; }
-  .card.tapped { transform:rotate(90deg); margin:0 18px; }
+  .card.tapped { rotate:90deg; margin:0 18px; }
   .card.back { background:repeating-linear-gradient(45deg,#3a2a1a 0 6px,#4a3622 6px 12px); border:2px solid #6b4e2c; }
   .card.act { box-shadow:0 0 0 3px var(--act), 0 0 14px var(--act); cursor:pointer; }
   .card.pick { box-shadow:0 0 0 3px var(--pick), 0 0 14px var(--pick); cursor:pointer; }
@@ -162,6 +162,28 @@
   .deckhead { display:flex; gap:6px; align-items:center; margin-bottom:4px; flex-wrap:wrap; }
   .deckhead b { margin-right:auto; }
   .foot { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  /* ---- animations ---- */
+  .ghost { position:fixed; z-index:24; pointer-events:none; margin:0 !important; }
+  .float { position:fixed; z-index:27; pointer-events:none; font-weight:900; font-size:26px; letter-spacing:.02em;
+           text-shadow:0 2px 6px rgba(0,0,0,.9), 0 0 14px currentColor; transform:translate(-50%,-50%); }
+  .float.small { font-size:18px; }
+  .float.f-dmg { color:#ff5a4a; } .float.f-gain { color:#7ee08a; } .float.f-ctr { color:#8ec5ff; } .float.f-poison { color:#9be36b; }
+  #banner { position:fixed; left:230px; right:220px; top:42%; z-index:26; pointer-events:none; text-align:center; display:none;
+            font-size:40px; font-weight:900; letter-spacing:.22em; text-transform:uppercase; }
+  #banner span { padding:10px 40px; border-radius:10px; background:rgba(8,10,10,.82); box-shadow:0 0 40px currentColor; border:2px solid currentColor; }
+  /* ---- history mode ---- */
+  #playbar { position:fixed; left:230px; right:220px; bottom:0; z-index:29; display:none; align-items:center; gap:10px;
+             padding:8px 14px; background:linear-gradient(to top, #0b0f0e, #121a17); border-top:2px solid var(--pick);
+             box-shadow:0 -10px 30px rgba(0,0,0,.6); }
+  body.history #playbar { display:flex; }
+  body.history #board { padding-bottom:64px; }
+  #playbar button { font-size:15px; padding:4px 10px; min-width:38px; white-space:nowrap; }
+  #playbar #hplay { background:#4d3c17; border-color:var(--pick); }
+  #playbar input[type=range] { flex:1; accent-color:var(--pick); }
+  #playbar .hl { min-width:240px; max-width:340px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #playbar .hl b { color:var(--pick); }
+  body.history #decision { border-color:var(--pick); }
+  body.history .card { cursor:default; }
   #error { position:fixed; left:50%; top:12px; transform:translateX(-50%); background:#5c1d17; border:1px solid #c0493d; color:#ffd9d4; padding:8px 14px; border-radius:8px; z-index:60; display:none; max-width:80vw; }
 </style>
 </head>
@@ -175,6 +197,7 @@
       <label title="Pay mana costs automatically from your lands"><input type="checkbox" id="autopay" checked> Auto-pay mana</label>
       <label title="Pass priority automatically. Stops: both main phases of the active player; when the other player can respond to something on the stack; and steps marked with a red dot on the phase track (click a step)."><input type="checkbox" id="autopass" checked> Auto-pass (stops: ● on phases)</label>
       <label title="Put the active player at the bottom (flips once per turn)"><input type="checkbox" id="flip" onchange="refresh()"> Active player at bottom</label>
+      <label title="Animate cards moving, damage, life changes and turns"><input type="checkbox" id="anim" checked onchange="saveSetting(this)"> Animations</label>
       <label title="Ctrl+Z undoes your last decision, Ctrl+Shift+Z redoes; the engine panel's timeline jumps anywhere. Rewinding shows you the future: the library order and coin flips are fixed by the seed."><input type="checkbox" id="rewinds" onchange="saveSetting(this)"> Allow rewinds (Ctrl+Z)</label>
       <label>Show <select id="view" onchange="refresh()">
         <option value="all">both hands</option><option value="">deciding player's view</option>
@@ -185,6 +208,7 @@
         <button onclick="downloadReplay()" title="Save this game as a replay file (send it with bug reports)">Save replay</button>
         <button onclick="document.getElementById('rf').click()">Load replay</button>
         <button onclick="cmd('agent 1')" title="The random agent answers the current decision">Random move</button>
+        <button onclick="enterHistory()" title="Watch the game so far: a play bar to step and seek, animated both ways (key H)" style="border-color:var(--pick)">History ⏱</button>
         <button onclick="toggleEngine()" title="Engine panel: timeline, continuation stack, event trace, inspector (key D)" style="border-color:#6b4ea0">Engine ⚙</button>
       </div>
       <input type="file" id="rf" style="display:none" onchange="loadReplay(this)">
@@ -214,6 +238,18 @@
     <div class="col"><h4>Trace: events of the last action</h4><div id="trace"></div></div>
     <div class="col" id="inspect"><h4>Inspector</h4><div class="hint">Right-click a card.</div></div>
   </div>
+</div>
+<div id="banner"></div>
+<div id="playbar">
+  <button onclick="histSeek(0)" title="Start (Home)">⏮</button>
+  <button onclick="histStep(-1)" title="Back (←)">◀</button>
+  <button id="hplay" onclick="histPlay()" title="Play / pause (Space)">▶</button>
+  <button onclick="histStep(1)" title="Forward (→)">▶▏</button>
+  <button onclick="histSeek(hist.steps.length - 1)" title="Now (End)">⏭</button>
+  <input type="range" id="hseek" min="0" value="0" oninput="histSeek(+this.value, true)">
+  <span class="hl" id="hlabel"></span>
+  <select id="hspeed" title="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <button onclick="exitHistory()" title="Back to the game (Esc)">Back to the game</button>
 </div>
 <div id="zoom"></div>
 <div id="menu"></div>
@@ -352,7 +388,7 @@ function startGame() {
   recent = [];
   const r = call(`new ${$('seed').value || 1}\n${$('deck0').value}\n---\n${$('deck1').value}`);
   if (r.error) return showError(r.error);
-  closeNew(); showError(''); state = withView(r); render();
+  closeNew(); showError(''); prevState = null; state = withView(r); render();
 }
 function downloadReplay() {
   if (!state) return;
@@ -365,7 +401,7 @@ async function loadReplay(input) {
   const text = await input.files[0].text(); input.value = '';
   const r = call('load-replay ' + text);
   if (r.error) return showError(r.error);
-  closeNew(); state = withView(r); render();
+  closeNew(); prevState = null; state = withView(r); render();
 }
 
 // ---- drawing ----
@@ -388,7 +424,7 @@ function cardClass(o) {
   return c;
 }
 function cardHtml(o, extra = '', label = '') {
-  if (!o.name) return `<div class="card back ${extra}" title="hidden card"></div>`;
+  if (!o.name) return `<div class="card back ${extra}" data-key="${o.key}" title="hidden card"></div>`;
   const b = [];
   if (o.power !== null) b.push(`<span class="badge pt">${o.power}/${o.toughness}</span>`);
   if (o.damage) b.push(`<span class="badge dmg">${o.damage}</span>`);
@@ -400,7 +436,7 @@ function cardHtml(o, extra = '', label = '') {
   if (label) b.push(`<span class="stacklbl">${label}</span>`);
   const face = o.img ? `<img draggable="false" loading="lazy" src="${esc(o.img)}" alt="${esc(o.name)}">`
                      : `<div class="noimg"><b>${esc(o.name)}</b><br><span class="hint">${esc(o.types)}</span><br>${esc(o.text).slice(0, 160)}</div>`;
-  return `<div class="${cardClass(o)} ${extra}${lastIds.has(o.id) ? ' last' : ''}" data-id="${o.id}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}" onclick="clickObj(event,'${o.id}')">${face}${b.join('')}</div>`;
+  return `<div class="${cardClass(o)} ${extra}${lastIds.has(o.id) ? ' last' : ''}" data-id="${o.id}" data-key="${o.key}" data-name="${esc(o.name)}" data-img="${esc(o.img)}" data-text="${esc(o.text)}" onclick="clickObj(event,'${o.id}')">${face}${b.join('')}</div>`;
 }
 // A permanent with its Auras and Equipment tucked behind it (whoever controls them).
 const isAttached = o => o.attached && state.battlefield.some(h => h.id === o.attached);
@@ -423,8 +459,8 @@ function pinfoHtml(i) {
       ${prio ? `<span class="badge-prio c${i}">● ${s.pending.type === 'priority' ? 'PRIORITY' : 'DECIDING'}</span>` : ''}
       ${p.lost ? '<span class="lost">LOST</span>' : ''}</div>
     <div><span class="life${lifePick}${lastIds.has('p' + i) ? ' last' : ''}" data-id="p${i}" onclick="clickObj(event,'p${i}')">${p.life}<small>LIFE</small></span></div>
-    <div class="counts"><span class="chip" title="Library">Library ${p.library}</span><span class="chip" title="Hand">Hand ${p.hand.length}</span>
-      <span class="chip click" onclick="showZone(${i},'graveyard')">Graveyard ${p.graveyard.length}</span>
+    <div class="counts"><span class="chip" data-zone="lib${i}" title="Library">Library ${p.library}</span><span class="chip" data-zone="hand${i}" title="Hand">Hand ${p.hand.length}</span>
+      <span class="chip click" data-zone="gy${i}" onclick="showZone(${i},'graveyard')">Graveyard ${p.graveyard.length}</span>
       ${pool ? `<span class="chip mana">Pool ${pool}</span>` : ''}
       ${(p.counters || []).map(([k, n]) => `<span class="chip" style="color:${k === 'poison' ? '#9be36b' : 'var(--text)'};border-color:currentColor" title="${esc(k)} counters${k === 'poison' ? ' (10 or more: the player loses, 704.5c)' : ''}">${n} ${esc(k)}</span>`).join('')}</div>`;
 }
@@ -450,7 +486,7 @@ function middleHtml() {
   const stack = s.stack.length
     ? `<div id="stack"><span class="hint">Stack${s.stack.length > 1 ? '<br>top resolves first' : ''}</span><div class="stackpile">${s.stack.map((o, k) => cardHtml(o, k === s.stack.length - 1 ? 'top' : '', k === s.stack.length - 1 ? 'TOP' : '')).join('')}</div></div>`
     : `<div id="stack" class="hint">Stack empty</div>`;
-  const exile = s.exile.length ? `<span class="chip click" onclick="showZone(-1,'exile')">Exile ${s.exile.length}</span>` : '';
+  const exile = `<span class="chip click" data-zone="exile" style="${s.exile.length ? '' : 'visibility:hidden'}" onclick="showZone(-1,'exile')">Exile ${s.exile.length}</span>`;
   return `<div id="middle"><div id="recent">${over}${rec}</div>${exile}${stack}</div>`;
 }
 // The turn box, the priority line and the phase track: whose turn it is is the big signal;
@@ -496,8 +532,9 @@ function animatePhases(steps, final) {
 const onBoard = o => o.obj && (!o.obj.startsWith('p') || state.pending.type === 'target');
 function render() {
   const s = state;
+  const snap = animating() ? snapshot() : null;
   byObj = {};
-  if (s.pending) for (const o of s.pending.options) if (onBoard(o)) (byObj[o.obj] ||= []).push(o);
+  if (s.pending && !hist) for (const o of s.pending.options) if (onBoard(o)) (byObj[o.obj] ||= []).push(o);
   if (!recent.length && s.recent) recent = s.recent;
   lastIds = new Set(s.recent && s.recent.length ? s.recent[s.recent.length - 1].ids : []);
   // Fixed seats: Player 1 at the bottom (or the active player, when chosen).
@@ -505,11 +542,13 @@ function render() {
   $('pinfo-top').className = `pinfo top p${top}`; $('pinfo-top').innerHTML = pinfoHtml(top);
   $('pinfo-bottom').className = `pinfo bottom p${bottom}`; $('pinfo-bottom').innerHTML = pinfoHtml(bottom);
   $('board').innerHTML = handHtml(top, true) + halfHtml(top, true) + middleHtml() + halfHtml(bottom, false) + handHtml(bottom, false);
-  renderDecision();
+  if (hist) renderHistoryPanel(); else renderDecision();
   rightHtml();
   renderLog();
   drawArrows();
-  if (engineOpen) renderEngine();
+  if (engineOpen && !hist) renderEngine();
+  if (snap) animate(snap, prevState, s);
+  prevState = s;
 }
 const PRIMARY = { priority: 'Pass priority', attackers: 'Confirm attackers', blockers: 'Confirm blockers', mana: 'Done with mana', pay: 'Done', target: 'Done choosing targets', choose: 'Done' };
 const HINT = {
@@ -651,6 +690,257 @@ document.addEventListener('contextmenu', e => {
   inspect(c.dataset.id);
 });
 
+// ---- animations ----
+// Every render compares the page before and after (FLIP): a card that moved flies from where it
+// was; one that appeared comes from the zone it was in (library, graveyard, exile, a hidden
+// hand) or materializes (a token); one that left flies to its new zone or dissolves. Damage,
+// life and counters float up; attacks lunge; a new turn gets a banner. Cards are matched by
+// their key (the card's instance: an object changes when it changes zones, the card doesn't).
+let prevState = null;
+try { $('anim').checked = localStorage.getItem('tcg-anim') !== ''; } catch {}
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animating = () => $('anim').checked && !reduced && !!prevState;
+const speed = () => hist ? +$('hspeed').value : 1;
+const dur = ms => ms / Math.max(speed(), 0.5);
+const EASE = 'cubic-bezier(.22,.9,.25,1)';
+function snapshot() {
+  const cards = new Map();
+  for (const el of document.querySelectorAll('#board [data-key]'))
+    cards.set(el.dataset.key, { r: el.getBoundingClientRect(), html: el.outerHTML, tapped: el.classList.contains('tapped') });
+  const zones = {};
+  for (const el of document.querySelectorAll('[data-zone]')) zones[el.dataset.zone] = el.getBoundingClientRect();
+  const lives = {};
+  for (const el of document.querySelectorAll('.life[data-id]')) lives[el.dataset.id] = el.getBoundingClientRect();
+  return { cards, zones, lives, mid: $('middle')?.getBoundingClientRect() };
+}
+// Where each card is in a state: key -> { zone, player, o }.
+function places(s) {
+  const m = new Map();
+  if (!s) return m;
+  s.players.forEach((p, i) => {
+    p.hand.forEach(o => m.set(String(o.key), { zone: 'hand', player: i, o }));
+    p.graveyard.forEach(o => m.set(String(o.key), { zone: 'gy', player: i, o }));
+  });
+  s.battlefield.forEach(o => m.set(String(o.key), { zone: 'bf', player: o.controller, o }));
+  s.stack.forEach(o => m.set(String(o.key), { zone: 'stack', player: o.controller, o }));
+  s.exile.forEach(o => m.set(String(o.key), { zone: 'exile', player: o.controller, o }));
+  (s.command || []).forEach(o => m.set(String(o.key), { zone: 'command', player: o.controller, o }));
+  return m;
+}
+const center = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+// The anchor of a zone that isn't drawn as cards (a chip), in the current page or the snapshot.
+function anchorOf(place, zones) {
+  if (!place) return null;
+  const z = { gy: 'gy', hand: 'hand', lib: 'lib' }[place.zone];
+  if (z) return zones[z + place.player];
+  if (place.zone === 'exile' || place.zone === 'command') return zones.exile;
+  return null;
+}
+function liveZones() {
+  const zones = {};
+  for (const el of document.querySelectorAll('[data-zone]')) zones[el.dataset.zone] = el.getBoundingClientRect();
+  return zones;
+}
+function animate(snap, before, after) {
+  const old = places(before), now = places(after), zones = liveZones();
+  const seen = new Set();
+  // Cards on the page now.
+  for (const el of document.querySelectorAll('#board [data-key]')) {
+    const k = el.dataset.key; seen.add(k);
+    const r = el.getBoundingClientRect(), was = snap.cards.get(k);
+    const rot = el.classList.contains('tapped') ? '90deg' : '0deg';
+    if (was) {
+      const dx = was.r.left + was.r.width / 2 - (r.left + r.width / 2), dy = was.r.top + was.r.height / 2 - (r.top + r.height / 2);
+      const s0 = was.r.width && r.width ? (was.tapped ? was.r.height : was.r.width) / (el.classList.contains('tapped') ? r.height : r.width) : 1;
+      const rot0 = was.tapped ? '90deg' : '0deg';
+      if (Math.abs(dx) + Math.abs(dy) > 1 || rot0 !== rot || Math.abs(s0 - 1) > 0.02)
+        el.animate([{ translate: `${dx}px ${dy}px`, rotate: rot0, scale: s0, zIndex: 20 }, { translate: '0 0', rotate: rot, scale: 1, zIndex: 20 }],
+                   { duration: dur(Math.abs(dx) + Math.abs(dy) > 300 ? 560 : 420), easing: EASE });
+    } else {
+      // New on the page: from its old zone's chip, from the library (a draw), or a token appearing.
+      const from = old.get(k);
+      let a = from ? anchorOf(from, snap.zones) : null;
+      const p = now.get(k);
+      if (!from && p && (p.zone === 'hand' || (p.zone === 'bf' && !p.o.token))) a = snap.zones['lib' + p.player];
+      if (a) {
+        const c = center(a), m = center(r);
+        el.animate([{ translate: `${c.x - m.x}px ${c.y - m.y}px`, scale: 0.25, opacity: 0, rotate: rot },
+                    { offset: 0.35, opacity: 1 }, { translate: '0 0', scale: 1, opacity: 1, rotate: rot }],
+                   { duration: dur(520), easing: EASE });
+      } else {
+        // Materializes (a token, an ability put on the stack).
+        el.animate([{ scale: 0.2, opacity: 0, filter: 'brightness(3) blur(6px)', rotate: rot },
+                    { offset: 0.6, scale: 1.08, opacity: 1, filter: 'brightness(1.6) blur(0)' },
+                    { scale: 1, filter: 'none', rotate: rot }], { duration: dur(560), easing: EASE });
+      }
+    }
+    // Combat: a lunge toward the defender when it starts attacking; damage shakes and floats.
+    const po = old.get(k)?.o, no = now.get(k)?.o;
+    if (no && po) {
+      if (no.attacking && !po.attacking) {
+        const up = el.closest('.half.bottom') ? -1 : 1;
+        el.animate([{ translate: '0 0' }, { translate: `0 ${up * 26}px`, offset: 0.4 }, { translate: '0 0' }],
+                   { duration: dur(500), easing: 'ease-out', composite: 'add' });
+      }
+      if (no.damage > po.damage) {
+        floatText(center(r), `-${no.damage - po.damage}`, 'f-dmg');
+        el.animate([{ translate: '0 0' }, { translate: '-6px 0' }, { translate: '6px 0' }, { translate: '-3px 0' }, { translate: '0 0' }],
+                   { duration: dur(360), composite: 'add' });
+        el.animate([{ filter: 'brightness(2.2) sepia(1) hue-rotate(-40deg) saturate(4)' }, { filter: 'none' }], { duration: dur(500) });
+      }
+      const n = l => (l || []).reduce((t, [, x]) => t + x, 0);
+      if (n(no.counters) !== n(po.counters)) floatText({ x: r.left + r.width / 2, y: r.top + 18 }, `${n(no.counters) > n(po.counters) ? '+' : '−'}${Math.abs(n(no.counters) - n(po.counters))} ●`, 'f-ctr small');
+    }
+  }
+  // Cards that left the page: a ghost flies to where they went, or dissolves.
+  for (const [k, was] of snap.cards) {
+    if (seen.has(k)) continue;
+    const to = now.get(k);
+    const g = document.createElement('div');
+    g.className = 'ghost';
+    g.innerHTML = was.html;
+    const card = g.firstElementChild;
+    card.classList.remove('act', 'pick', 'mana-only', 'last');
+    Object.assign(g.style, { left: `${was.r.left + (was.r.width - card.offsetWidth) / 2}px`, top: `${was.r.top}px` });
+    document.body.appendChild(g);
+    const a = to ? anchorOf(to, zones) : null;
+    const anim = a
+      ? g.animate([{ translate: '0 0', scale: 1, opacity: 1 },
+                   { translate: `${center(a).x - center(was.r).x}px ${center(a).y - center(was.r).y}px`, scale: 0.2, opacity: 0.2 }],
+                  { duration: dur(560), easing: 'cubic-bezier(.5,0,.6,1)' })
+      : g.animate([{ scale: 1, opacity: 1, filter: 'none' }, { scale: 1.25, opacity: 0, filter: 'brightness(3) blur(8px)' }],
+                  { duration: dur(520), easing: 'ease-out' });
+    anim.onfinish = () => g.remove();
+  }
+  // Life totals and poison.
+  if (before) after.players.forEach((p, i) => {
+    const q = before.players[i], el = document.querySelector(`.life[data-id="p${i}"]`);
+    if (!el || !q) return;
+    const d = p.life - q.life, c = center(el.getBoundingClientRect());
+    if (d) {
+      floatText({ x: c.x + 40, y: c.y }, `${d > 0 ? '+' : ''}${d}`, d > 0 ? 'f-gain' : 'f-dmg');
+      el.animate([{ scale: 1 }, { scale: 1.35, color: d > 0 ? '#7ee08a' : '#ff5a4a' }, { scale: 1 }], { duration: dur(520), easing: EASE });
+      countUp(el, q.life, p.life);
+    }
+    const poison = x => (x.counters || []).find(([k]) => k === 'poison')?.[1] || 0;
+    if (poison(p) > poison(q)) floatText({ x: c.x + 40, y: c.y + 30 }, `+${poison(p) - poison(q)} poison`, 'f-poison small');
+  });
+  // A new turn.
+  if (before && after.turn !== before.turn) banner(`Player ${after.active + 1} · turn ${after.turn}`, after.active ? 'var(--p1)' : 'var(--p0)');
+  if (before && !after.pending && before.pending) banner('Game over', 'var(--pick)');
+}
+function floatText(at, text, cls) {
+  const f = document.createElement('div');
+  f.className = 'float ' + cls; f.textContent = text;
+  Object.assign(f.style, { left: `${at.x}px`, top: `${at.y}px` });
+  document.body.appendChild(f);
+  f.animate([{ translate: '0 6px', opacity: 0, scale: 0.6 }, { translate: '0 -10px', opacity: 1, scale: 1.15, offset: 0.25 },
+             { translate: '0 -54px', opacity: 0, scale: 1 }], { duration: dur(1300), easing: 'ease-out' }).onfinish = () => f.remove();
+}
+function countUp(el, from, to) {
+  const t0 = performance.now(), d = dur(500), small = el.querySelector('small')?.outerHTML || '';
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / d);
+    el.innerHTML = Math.round(from + (to - from) * k) + small;
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+let bannerTimer;
+function banner(text, color) {
+  const b = $('banner');
+  b.innerHTML = `<span style="color:${color}">${esc(text)}</span>`;
+  b.style.display = 'block';
+  b.getAnimations().forEach(a => a.cancel());
+  b.animate([{ opacity: 0, translate: '-80px 0', letterSpacing: '.5em' }, { opacity: 1, translate: '0 0', letterSpacing: '.22em', offset: 0.25 },
+             { opacity: 1, offset: 0.75 }, { opacity: 0, translate: '80px 0' }], { duration: dur(1500), easing: 'ease-in-out' });
+  clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.style.display = 'none', dur(1500));
+}
+
+// ---- history mode ----
+// The game so far as a timeline of every answer on the current path (passes skipped). Seeking
+// jumps the session to that answer (the engine replays from a snapshot); the board animates
+// from wherever it was, forward or back. Leaving returns to the live position.
+let hist = null, histTimer = null;
+function enterHistory() {
+  if (!state || hist) return;
+  const p = call('path');
+  if (p.error) return showError(p.error);
+  const nodes = [[0, 0, 0, false, 'Start of the game'], ...p.path];
+  // Passing priority changes nothing on the board: those answers are skipped.
+  const steps = nodes.map((n, i) => i).filter(i => i === 0 || i === nodes.length - 1 || !/^Pass( priority)?$/.test(nodes[i][4]));
+  hist = { nodes, steps, pos: steps.length - 1, live: p.current };
+  document.body.classList.add('history');
+  $('hseek').max = steps.length - 1; $('hseek').value = hist.pos;
+  hideMenu();
+  recent = histRecent();
+  render();
+  histLabel();
+}
+// The middle shows the step being viewed and the two before it.
+function histRecent() {
+  return hist.steps.slice(Math.max(1, hist.pos - 2), hist.pos + 1).map(i => {
+    const n = hist.nodes[i];
+    return { text: `T${n[1]} · Player ${n[2] + 1}: ${n[4]}`, ids: [] };
+  });
+}
+function histLabel() {
+  const n = hist.nodes[hist.steps[hist.pos]];
+  $('hlabel').innerHTML = `<b>${hist.pos}/${hist.steps.length - 1}</b> · ${hist.pos ? `T${n[1]} · P${n[2] + 1}: ` : ''}${esc(n[4])}`;
+  $('hseek').value = hist.pos;
+}
+function histSeek(k, dragging) {
+  if (!hist) return;
+  k = Math.max(0, Math.min(hist.steps.length - 1, k));
+  if (!dragging) histStopPlay();
+  hist.pos = k;
+  const node = hist.nodes[hist.steps[k]][0];
+  const r = call(`jump ${node}`);
+  if (r.error) return showError(r.error);
+  state = view() ? call('state ' + view()) : r;
+  recent = histRecent();
+  render();
+  histLabel();
+}
+function histStep(d) { if (hist) { histStopPlay(); histSeek(hist.pos + d); } }
+function histStopPlay() { clearInterval(histTimer); histTimer = null; $('hplay').textContent = '▶'; }
+function histPlay() {
+  if (!hist) return;
+  if (histTimer) return histStopPlay();
+  if (hist.pos >= hist.steps.length - 1) histSeek(0);
+  $('hplay').textContent = '❚❚';
+  const tick = () => {
+    if (hist.pos >= hist.steps.length - 1) return histStopPlay();
+    hist.pos++;
+    const node = hist.nodes[hist.steps[hist.pos]][0];
+    const r = call(`jump ${node}`);
+    state = view() ? call('state ' + view()) : r;
+    recent = histRecent();
+    render(); histLabel();
+  };
+  histTimer = setInterval(tick, 950 / +$('hspeed').value);
+}
+$('hspeed').onchange = () => { if (histTimer) { histStopPlay(); histPlay(); } };
+function exitHistory() {
+  if (!hist) return;
+  histStopPlay();
+  const live = hist.live;
+  hist = null;
+  document.body.classList.remove('history');
+  const r = call(`jump ${live}`);
+  if (r.error) return showError(r.error);
+  state = view() ? call('state ' + view()) : r;
+  recent = r.recent || [];
+  render();
+}
+function renderHistoryPanel() {
+  const d = $('decision');
+  d.className = '';
+  d.innerHTML = `<div class="who" style="color:var(--pick)">History mode</div>
+    <div class="q">Watching the game</div>
+    <div class="hint">Play stops while you watch. Step with ← →, play with Space, seek with the bar. The game continues from where you left it.</div>
+    <button id="primary" onclick="exitHistory()" style="background:#4d3c17;border-color:var(--pick)"><span>Back to the game</span><span class="key">ESC</span></button>`;
+}
+
 // ---- interaction ----
 function clickObj(ev, id) {
   ev.stopPropagation();
@@ -675,6 +965,16 @@ function showZone(i, zone) {
 document.addEventListener('click', e => { if (!e.target.closest('#menu')) hideMenu(); });
 document.addEventListener('keydown', e => {
   if (e.target.closest('textarea, input, select')) return;
+  if (hist) {
+    if (e.key === ' ') { e.preventDefault(); histPlay(); }
+    else if (e.key === 'ArrowLeft') histStep(-1);
+    else if (e.key === 'ArrowRight') histStep(1);
+    else if (e.key === 'Home') histSeek(0);
+    else if (e.key === 'End') histSeek(hist.steps.length - 1);
+    else if (e.key === 'Escape') exitHistory();
+    return;
+  }
+  if (e.key.toLowerCase() === 'h' && !e.ctrlKey && !e.metaKey && state) return enterHistory();
   if (e.key === ' ' && $('primary')) { e.preventDefault(); $('primary').click(); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && state) {
     e.preventDefault();

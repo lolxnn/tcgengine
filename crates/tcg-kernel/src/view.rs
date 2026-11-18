@@ -11,6 +11,9 @@ use crate::state::Step;
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct ObjectView {
     pub id: ObjectId,
+    /// The card's identity across zones (the object changes, 400.7; the card doesn't): for a
+    /// host that animates a card moving. Abilities on the stack have none (0).
+    pub key: u32,
     /// `None` when the audience doesn't know which card it is.
     pub card: Option<CardId>,
     pub controller: PlayerId,
@@ -79,6 +82,7 @@ impl Game {
             let c = self.chars(id);
             ObjectView {
                 id,
+                key: o.instance,
                 card: known.then_some(o.card),
                 // P5: the projected controller (613.1b).
                 controller: c.as_ref().map_or(o.controller, |c| c.controller),

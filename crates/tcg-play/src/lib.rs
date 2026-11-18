@@ -267,6 +267,8 @@ impl Session {
                 }
             }
             "tree" => Ok(self.tree_json()),
+            // The current path, root first: [node, turn, decider, human, label] per answer.
+            "path" => Ok(self.path_json()),
             "debug" => self.debug_json(),
             "inspect" => self.inspect(rest.trim()),
             "pass-step" => self.pass_until(false).and_then(|_| self.state("")),
@@ -548,6 +550,18 @@ impl Session {
             esc(&projected.chars().take(6000).collect::<String>()),
             esc(&format!("{ov:#?}"))
         ))
+    }
+
+    /// History mode: every answer on the current path (auto-pass included), root first.
+    fn path_json(&self) -> String {
+        let nodes: Vec<String> = self.path[1..]
+            .iter()
+            .map(|&n| {
+                let x = &self.nodes[n];
+                format!("[{n},{},{},{},{}]", x.turn, x.decider, x.human, esc(&x.label))
+            })
+            .collect();
+        format!("{{\"path\":[{}],\"current\":{}}}", nodes.join(","), self.path.last().copied().unwrap_or(0))
     }
 
     /// The person's answers as a tree: id, parent (nearest answer by the person), turn, decider,
@@ -1081,8 +1095,10 @@ impl Session {
             .unwrap_or_default();
         let counters: Vec<String> = o.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect();
         format!(
-            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"blocking\":[{}],\"targets\":[{}]}}",
+            "{{\"id\":{},\"key\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"blocking\":[{}],\"targets\":[{}]}}",
             esc(&oid(o.id)),
+            // A stable key: the card's instance; an ability's (none) falls back to its id.
+            if o.ability { esc(&format!("a{}", oid(o.id))) } else { o.key.to_string() },
             name.map_or("null".into(), |n| esc(&n)),
             esc(&img),
             esc(&text),
