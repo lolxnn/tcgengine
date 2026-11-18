@@ -3,6 +3,7 @@
   // lands at the back. The active player's half is tinted in their color.
   import Permanents from './Permanents.svelte';
   import { game } from '../lib/game.svelte';
+  import { ui } from '../lib/ui.svelte';
   import type { Obj, Seat } from '../lib/types';
 
   let { seat, top, last }: { seat: Seat; top: boolean; last: Set<string> } = $props();
@@ -18,16 +19,22 @@
   // name and tapped state; other permanents mostly don't.
   let width = $state(1000);
   let height = $state(900);
+  let innerW = $state(1200);
+  const landscape = $derived(innerW > height);
   const columns = $derived(
     Math.max(new Set(lands.map((o) => `${o.name}|${o.tapped}`)).size, perms.length + perms.filter((o) => o.tapped).length * 0.4),
   );
   // Two rows per half, four in all, besides the hands, the middle and the margins.
+  // On phones the bars and the decision take ~400px, and the cards may go smaller (the board
+  // scrolls past that).
   const scale = $derived(
-    Math.max(0.55, Math.min(1, (width - 40) / Math.max(1, columns * 108), (height - 330) / (4 * 128 + 60))),
+    ui.compact
+      ? Math.max(0.45, Math.min(0.8, (width - 16) / Math.max(1, columns * 100), (height - (landscape ? 150 : 430)) / (4 * 128 + 40)))
+      : Math.max(0.55, Math.min(1, (width - 40) / Math.max(1, columns * 108), (height - 330) / (4 * 128 + 60))),
   );
 </script>
 
-<svelte:window bind:innerHeight={height} />
+<svelte:window bind:innerHeight={height} bind:innerWidth={innerW} />
 
 <div
   class="half s{seat}"
@@ -48,6 +55,11 @@
 </div>
 
 <style>
+  :global(.compact-shell) .half {
+    padding: 6px 6px;
+    gap: 6px;
+    min-height: 70px;
+  }
   .half {
     padding: 10px 14px;
     display: flex;

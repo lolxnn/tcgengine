@@ -50,7 +50,9 @@ Player 2. Press `?` in the page for the keyboard shortcuts. Highlights:
 - undo, rewind to any decision, and a history mode that replays the game with animations;
 - an engine panel (`D`): decision timeline, continuation stack, event trace, and a card inspector
   showing the printed and projected (613 layers) card;
-- replays as files or links (the game is packed into the link's `#` fragment).
+- replays as files or links (the game is packed into the link's `#` fragment);
+- a phone layout: the decision and the tools at the bottom, cards and menus in bottom sheets
+  (the dev server listens on the local network: open the Network URL it prints).
 
 The page's code is a Svelte 5 app in [`web/`](web/); its design is described in the
 [Simulator section of v0.5](docs/architectures/v0.5.md#simulator-2026-11-17-for-testing-quality-by-hand).

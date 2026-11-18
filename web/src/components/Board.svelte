@@ -10,7 +10,7 @@
   const last = $derived(new Set(game.state?.recent?.at(-1)?.ids ?? []));
 </script>
 
-<section id="board" data-board class:history={!!game.history} class:paying={!!game.state?.owed}>
+<section id="board" data-board class:history={!!game.history && !ui.compact} class:engine={ui.engineOpen && !ui.compact} class:paying={!!game.state?.owed}>
   {#if game.state}
     <HandStrip seat={game.top} top {last} />
     <BoardHalf seat={game.top} top {last} />
@@ -51,6 +51,10 @@
     to {
       box-shadow: 0 0 0 3px #7ee08a, 0 0 6px rgba(126, 224, 138, 0.3);
     }
+  }
+  /* The engine panel takes the bottom 44% of the screen: the board scrolls above it. */
+  #board.engine {
+    padding-bottom: 44vh;
   }
   #board.history {
     padding-bottom: 64px;

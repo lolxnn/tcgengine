@@ -10,7 +10,34 @@ export interface MenuState {
   cards?: Obj[];
 }
 
+/** Phones and other small screens: a one-column layout with sheets instead of side panels. */
+const COMPACT = '(max-width: 760px), (max-height: 520px)';
+
+export type Sheet = 'menu' | 'log' | 'card' | null;
+
 class Ui {
+  compact = $state(typeof matchMedia !== 'undefined' && matchMedia(COMPACT).matches);
+  /** Touch screens have no hover: a tap shows a card instead. */
+  touch = $state(typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches);
+  /** The bottom sheet open on a compact screen (one at a time), and the card it shows. */
+  sheet = $state<Sheet>(null);
+  sheetCard = $state<string | null>(null);
+  /** Or a list of cards (a graveyard, exile) in the card sheet. */
+  sheetCards = $state<{ title: string; cards: Obj[] } | null>(null);
+
+  constructor() {
+    if (typeof matchMedia === 'undefined') return;
+    matchMedia(COMPACT).addEventListener('change', (e) => (this.compact = e.matches));
+    matchMedia('(hover: none)').addEventListener('change', (e) => (this.touch = e.matches));
+  }
+
+  openSheet(s: Sheet, card: string | null = null): void {
+    this.sheet = s;
+    this.sheetCard = card;
+    this.sheetCards = null;
+    this.zoom = null;
+  }
+
   menu = $state<MenuState | null>(null);
   /** The card under the pointer (for the preview). */
   zoom = $state<{ id: string; name: string; img: string; text: string; left: boolean; top: number } | null>(null);

@@ -23,6 +23,27 @@ interface History {
   live: number;
 }
 
+/** The life totals over a loaded game, rebuilt from its log's life changes (the log's recent part,
+ * so a long game starts mid-way). */
+function lifeFromLog(s: State): LifePoint[] {
+  const changes: { turn: number; seat: 0 | 1; d: number }[] = [];
+  let turn = 0;
+  for (const l of s.log) {
+    if (l.k === 'turn') turn = parseInt(/Turn (\d+)/.exec(l.t)?.[1] ?? `${turn}`);
+    const m = l.r === '119.3' ? /^Player ([12]) (loses|gains) (\d+) life/.exec(l.t) : null;
+    if (m) changes.push({ turn, seat: (+m[1] - 1) as 0 | 1, d: (m[2] === 'loses' ? -1 : 1) * +m[3] });
+  }
+  if (!changes.length) return [];
+  const lives: [number, number] = [s.players[0].life, s.players[1].life];
+  for (const c of changes) lives[c.seat] -= c.d;
+  const out: LifePoint[] = [{ answer: 0, turn: changes[0].turn, lives: [...lives] as [number, number] }];
+  for (const c of changes) {
+    lives[c.seat] += c.d;
+    out.push({ answer: 0, turn: c.turn, lives: [...lives] as [number, number] });
+  }
+  return out;
+}
+
 class Game {
   /** The latest state (replaced as a whole: `$state.raw`). */
   state = $state.raw<State | null>(null);
@@ -30,6 +51,8 @@ class Game {
   /** What happened lately (shown in the middle of the board). */
   recent = $state.raw<Recent[]>([]);
   error = $state('');
+  /** Whether `error` is a notice rather than an error. */
+  notice = $state(false);
   loading = $state(true);
   engineMs = $state(0);
   /** Steps auto-pass went through, for the phase track to sweep through. */
@@ -44,6 +67,11 @@ class Game {
   /** What the computer said it's doing last (shown on its panel). */
   aiIntent = $state('');
   #poolByName = new Map<string, PoolCard>();
+  /** Casts and activations of the computer that were rolled back: "turn|step|object". */
+  #aiFailed = new Set<string>();
+  #aiStarted = '';
+  #aiStep = '';
+  #aiCount = 0;
   /** Passing to the end of the turn (hold Space): for this seat, during this turn. */
   passTurn = $state<{ seat: Seat; turn: number } | null>(null);
 
@@ -74,8 +102,14 @@ class Game {
     return !!o.obj && (!o.obj.startsWith('p') || this.state?.pending?.type === 'target');
   }
 
+  notify(m: string): void {
+    this.showError(m);
+    this.notice = true;
+  }
+
   showError(e: string): void {
     this.error = e;
+    this.notice = false;
     clearTimeout(this.#errTimer);
     if (e) this.#errTimer = setTimeout(() => (this.error = ''), 6000);
   }
@@ -133,7 +167,7 @@ class Game {
 
   #set(s: State, fresh = false): void {
     if (fresh) {
-      this.life = [];
+      this.life = lifeFromLog(s);
       this.recent = s.recent ?? [];
     }
     this.state = s;
@@ -261,7 +295,13 @@ class Game {
   }
 
   undo(redo = false): void {
-    if (!settings.rewinds) return this.showError('Rewinds are off: turn on "Allow rewinds" in the settings.');
+    // Pressing undo is asking for rewinds: turn them on (they show what's to come, so they're
+    // off until asked for).
+    if (!settings.rewinds) {
+      settings.rewinds = true;
+      settings.save();
+      this.notify('Rewinds turned on (they can show what comes next: the library order is fixed by the seed).');
+    }
     this.run(redo ? 'redo' : 'undo');
   }
   rewindTo(node: number): void {
@@ -281,9 +321,24 @@ class Game {
       const s = this.state;
       if (!s?.pending || !this.computerDecides) return;
       if (settings.opponent === 'random') return this.run('agent 1');
-      const c = chooseFor(s, 1, this.#poolByName);
+      const step = `${s.turn}|${s.step}`;
+      // A backstop for loops the heuristics don't foresee: past 150 decisions in one step, the
+      // random agent answers (it always moves the game on eventually).
+      this.#aiCount = this.#aiStep === step ? this.#aiCount + 1 : 0;
+      this.#aiStep = step;
+      if (this.#aiCount > 150) return this.run('agent 1');
+      const c = chooseFor(s, 1, this.#poolByName, (obj) => this.#aiFailed.has(`${step}|${obj}`));
       if (c.why) this.aiIntent = c.why;
+      // What it starts (casting, activating) can be rolled back further on (no legal target for
+      // the mode it picked, a cost it can't pay): then it doesn't try that card again this step,
+      // or it would loop.
+      const opt = s.pending.options.find((o) => o.i === c.i);
+      if (opt?.obj && ['cast', 'act', 'play'].includes(opt.cat)) this.#aiStarted = `${step}|${opt.obj}`;
       this.run('respond ' + c.i);
+      if (this.#aiStarted && this.state?.recent?.some((r) => r.text === '(cancelled)')) {
+        this.#aiFailed.add(this.#aiStarted);
+        this.#aiStarted = '';
+      }
     }, settings.aiDelay);
   }
 

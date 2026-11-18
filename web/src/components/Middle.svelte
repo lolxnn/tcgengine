@@ -11,7 +11,10 @@
 
   function showExile(ev: MouseEvent) {
     ev.stopPropagation();
-    ui.menu = { x: 260, y: ev.clientY - 160, title: 'Exile', cards: s.exile };
+    if (ui.compact || ui.touch) {
+      ui.openSheet('card', null);
+      ui.sheetCards = { title: 'Exile', cards: s.exile };
+    } else ui.menu = { x: 260, y: ev.clientY - 160, title: 'Exile', cards: s.exile };
   }
 </script>
 
@@ -67,6 +70,23 @@
   }
   .now.over {
     color: var(--pick);
+  }
+  :global(.compact-shell) #middle {
+    padding: 4px 8px;
+    gap: 8px;
+    min-height: 40px;
+  }
+  :global(.compact-shell) .before {
+    display: none;
+  }
+  :global(.compact-shell) .now {
+    font-size: 12px;
+  }
+  :global(.compact-shell) .pile {
+    padding-left: 30px;
+  }
+  :global(.compact-shell) .pile :global(.card) {
+    margin-left: -30px;
   }
   .before {
     color: var(--muted);

@@ -6,6 +6,7 @@
   import { outcomeText } from '../lib/format';
 
   const s = $derived(game.state);
+  let chartW = $state(980);
   const stats = $derived.by(() => {
     const log = s?.log ?? [];
     // Life lost and gained, from the life totals over the game (damage and life loss alike).
@@ -33,7 +34,7 @@
 <div class="modal" onclick={() => (ui.summary = false)}>
   <div class="box" onclick={(e) => e.stopPropagation()}>
     <h2>{s && !s.pending ? `Game over — ${outcomeText(s.outcome)}` : 'Game statistics'}</h2>
-    <LifeChart points={game.life} width={980} height={220} axes />
+    <div class="chart" bind:clientWidth={chartW}><LifeChart points={game.life} width={Math.max(260, chartW)} height={ui.compact ? 160 : 220} axes /></div>
     <div class="legend"><span class="c0">━ Player 1</span><span class="c1">━ Player 2</span></div>
     <div class="grid">
       <div class="tile"><b>{stats.turns}</b><span>turns</span></div>
@@ -55,6 +56,12 @@
 </div>
 
 <style>
+  .chart {
+    width: 100%;
+  }
+  .foot button {
+    min-height: 40px;
+  }
   .legend {
     display: flex;
     gap: 16px;

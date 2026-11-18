@@ -20,6 +20,8 @@
   let sort = $state<'mv' | 'name' | 'color'>('mv');
   let limit = $state(150);
   let copied = $state(false);
+  /** Phones show one pane at a time. */
+  let tab = $state<'cards' | 'deck'>('cards');
 
   const byName = $derived(new Map(game.pool.map((c) => [c.name, c])));
   const pool = $derived.by(() => {
@@ -156,9 +158,13 @@
       </select>
       <button onclick={() => close()}>Close</button>
     </header>
-    <div class="body">
+    <div class="tabs">
+      <button class:on={tab === 'cards'} onclick={() => (tab = 'cards')}>Cards ({pool.length})</button>
+      <button class:on={tab === 'deck'} onclick={() => (tab = 'deck')}>Deck ({total})</button>
+    </div>
+    <div class="body" data-tab={tab}>
       <div class="gallery">
-        <div class="hint count">{pool.length} cards · click to add, right-click to remove</div>
+        <div class="hint count">{pool.length} cards · {ui.touch || ui.compact ? 'tap to add; remove in the Deck tab' : 'click to add, right-click to remove'}</div>
         <div class="grid">
           {#each pool.slice(0, limit) as c (c.name)}
             {@const n = deck.get(c.name) ?? 0}
@@ -253,6 +259,56 @@
   .pipbtn.on {
     opacity: 1;
     border-color: var(--pick);
+  }
+  .tabs {
+    display: none;
+  }
+  @media (max-width: 760px), (max-height: 520px) {
+    .builder {
+      height: 100dvh;
+    }
+    header {
+      gap: 6px;
+    }
+    header h2 {
+      display: none;
+    }
+    .search {
+      min-width: 0;
+      flex-basis: 100%;
+      order: -1;
+      min-height: 40px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tabs button {
+      flex: 1;
+      min-height: 40px;
+    }
+    .tabs button.on {
+      border-color: var(--pick);
+      background: #4d3c17;
+    }
+    .body {
+      grid-template-columns: 1fr !important;
+    }
+    .body[data-tab='cards'] .deck,
+    .body[data-tab='deck'] .gallery {
+      display: none;
+    }
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important;
+    }
+    .pm {
+      min-width: 36px;
+      min-height: 32px;
+    }
+    .actions button {
+      min-height: 42px;
+    }
   }
   .body {
     flex: 1;

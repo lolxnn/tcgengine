@@ -17,6 +17,7 @@
   import Settings from './components/Settings.svelte';
   import Summary from './components/Summary.svelte';
   import TurnPanel from './components/TurnPanel.svelte';
+  import MobileShell from './components/mobile/MobileShell.svelte';
   import { animate, snapshot, type Snapshot } from './lib/animate';
   import { makeFx } from './lib/fx';
   import { game } from './lib/game.svelte';
@@ -44,12 +45,22 @@
     });
   });
 
-  // The game-over summary opens by itself once.
-  let shownOver = false;
+  // The game-over summary opens by itself when a game ends while you play (not when a finished
+  // game is loaded or restored).
+  let wasPlaying: boolean | null = null;
   $effect(() => {
-    const over = !!game.state && !game.state.pending;
-    if (over && !shownOver && !game.history) setTimeout(() => (ui.summary = true), 1400);
-    shownOver = over;
+    const s = game.state;
+    const playing = !!s?.pending;
+    if (s && !playing && wasPlaying && !game.history) setTimeout(() => (ui.summary = true), 1400);
+    wasPlaying = s ? playing : null;
+  });
+  // One dialog at a time: opening the new-game dialog or the deck builder closes the others.
+  $effect(() => {
+    if (ui.newGame || ui.deckBuilder)
+      untrack(() => {
+        ui.summary = false;
+        ui.help = false;
+      });
   });
 
   let spaceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -132,6 +143,9 @@
 
 <svelte:window onkeydown={onKey} onkeyup={onKeyUp} onclick={() => ui.closeMenu()} />
 
+{#if ui.compact}
+  <MobileShell />
+{:else}
 <div id="app-grid">
   <aside id="left">
     {#if game.state}
@@ -158,7 +172,9 @@
   </aside>
 </div>
 
-{#if game.state}
+{/if}
+
+{#if game.state && !ui.compact}
   <button class="drawer" class:open={ui.rightOpen} onclick={(e) => { e.stopPropagation(); ui.rightOpen = !ui.rightOpen; }} title="Turn, phases and log">
     {ui.rightOpen ? '✕' : `T${game.state.turn} ☰`}
   </button>
@@ -167,7 +183,7 @@
 <Arrows />
 <Overlays />
 {#if ui.engineOpen && game.state && !game.history}<EnginePanel />{/if}
-{#if game.history}<HistoryBar />{/if}
+{#if game.history && !ui.compact}<HistoryBar />{/if}
 {#if ui.newGame}<NewGame />{/if}
 {#if ui.deckBuilder}<DeckBuilder />{/if}
 {#if ui.summary}<Summary />{/if}

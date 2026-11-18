@@ -3,14 +3,19 @@
   // Hovering a card lifts it out of the fan. A hidden hand is a short row of card backs.
   import Card from './Card.svelte';
   import { game } from '../lib/game.svelte';
+  import { ui } from '../lib/ui.svelte';
+  import { settings } from '../lib/settings.svelte';
   import type { Seat } from '../lib/types';
 
   let { seat, top, last }: { seat: Seat; top: boolean; last: Set<string> } = $props();
   const hand = $derived(game.state!.players[seat].hand);
-  const hidden = $derived(hand.length > 0 && hand.every((o) => !o.name));
+  // On phones the computer's hand is shown as backs (no room, and no peeking at it).
+  const forceBacks = $derived(ui.compact && seat === 1 && settings.opponent !== 'human');
+  const hidden = $derived(hand.length > 0 && (forceBacks || hand.every((o) => !o.name)));
   let width = $state(800);
   // Overlap as the hand grows, so it stays one row.
-  const overlap = $derived(Math.max(0, Math.min(46, (hand.length * 86 - (width - 60)) / Math.max(1, hand.length - 1))));
+  const cardPx = $derived(ui.compact ? 66 : 86);
+  const overlap = $derived(Math.max(0, Math.min(cardPx * 0.6, (hand.length * cardPx - (width - 40)) / Math.max(1, hand.length - 1))));
   const mid = $derived((hand.length - 1) / 2);
 </script>
 
@@ -26,7 +31,7 @@
     {#each hand as o, i (o.key)}
       {@const d = i - mid}
       <div class="slot" style:--rot="{(top ? -1 : 1) * d * Math.min(3, 24 / hand.length)}deg" style:--drop="{Math.abs(d) ** 1.6 * 1.6}px">
-        <Card {o} hand last={last.has(o.id)} />
+        {#if forceBacks}<div class="card back" data-key={o.key}></div>{:else}<Card {o} hand last={last.has(o.id)} />{/if}
       </div>
     {/each}
   </div>
@@ -49,6 +54,23 @@
     border-bottom: 1px solid var(--line);
     background: linear-gradient(to bottom, rgba(5, 7, 7, 0.85), rgba(5, 7, 7, 0.55));
     align-items: flex-end;
+  }
+  :global(.compact-shell) .handstrip {
+    --card-w: 60px;
+    --card-h: 84px;
+    padding: 8px 6px 4px;
+  }
+  /* Phones: your hand stays at the bottom of the board while the board scrolls. */
+  :global(.compact-shell) .handstrip:not(.top) {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    background: rgba(8, 11, 10, 0.94);
+  }
+  :global(.compact-shell) .handstrip.hidden {
+    --card-w: 24px;
+    --card-h: 33px;
+    padding: 4px;
   }
   .handstrip.hidden {
     --card-w: 34px;

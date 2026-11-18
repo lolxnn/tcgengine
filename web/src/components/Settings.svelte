@@ -121,6 +121,32 @@
     padding: 3px 8px;
     font-size: 12px;
   }
+  @media (max-width: 760px), (max-height: 520px) {
+    .settings {
+      padding: 0;
+      gap: 8px;
+      font-size: 15px;
+    }
+    label {
+      min-height: 40px;
+    }
+    input[type='checkbox'] {
+      width: 22px;
+      height: 22px;
+    }
+    select {
+      min-height: 40px;
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .row2 button {
+      min-height: 44px;
+      font-size: 14px;
+    }
+  }
   .gold {
     border-color: var(--pick);
   }

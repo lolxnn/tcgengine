@@ -29,6 +29,7 @@
     --right-w: 0px;
   }
 }
+
 * {
   box-sizing: border-box;
 }
@@ -368,4 +369,32 @@ textarea {
 }
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* Phones (the same query as ui.compact): no side panels; dialogs take the whole screen. Last in
+   the file, so it wins over the base styles above. */
+@media (max-width: 760px), (max-height: 520px) {
+  :root {
+    --left-w: 0px !important;
+    --right-w: 0px !important;
+    --card-w: 64px;
+    --card-h: 89px;
+  }
+  .modal {
+    padding: 0;
+  }
+  .modal .box {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  #banner {
+    font-size: 20px !important;
+  }
+  .float {
+    font-size: 20px;
+  }
 }

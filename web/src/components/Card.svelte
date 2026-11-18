@@ -59,6 +59,13 @@
 
   function click(ev: MouseEvent) {
     ev.stopPropagation();
+    // Touch and small screens: a tap shows the card with its actions, except for choices made
+    // on the board (a target, an attacker, a blocker), which a tap makes at once.
+    if (ui.touch || ui.compact) {
+      if (opts.length === 1 && ['pick', 'attack', 'block'].includes(opts[0].cat)) return game.respond(opts[0].i);
+      if (o.name) ui.openSheet('card', o.id);
+      return;
+    }
     if (!opts.length) return;
     if (opts.length === 1) return game.respond(opts[0].i);
     // Several things this card can do: a small menu (non-mana actions first).
@@ -67,7 +74,7 @@
   }
   function enter(ev: MouseEvent) {
     if (opts.some((x) => x.cat === 'pick')) ui.hoverTarget = o.id;
-    if (!o.name) return;
+    if (!o.name || ui.touch || ui.compact) return;
     const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
     ui.zoom = { id: o.id, name: o.name, img: o.img, text: o.text, left: r.left + r.width / 2 > innerWidth / 2, top: r.top };
   }

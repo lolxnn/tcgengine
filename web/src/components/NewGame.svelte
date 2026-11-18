@@ -101,6 +101,30 @@
     font-weight: 700;
     padding: 7px 18px;
   }
+  @media (max-width: 760px), (max-height: 520px) {
+    .cols {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    textarea {
+      height: 130px;
+    }
+    .foot button {
+      min-height: 44px;
+    }
+    /* Start and Cancel stay in reach however tall the deck lists are. */
+    .foot {
+      position: sticky;
+      bottom: calc(-12px - env(safe-area-inset-bottom));
+      background: var(--panel);
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      margin-bottom: calc(-12px - env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+    }
+    .go {
+      flex: 1;
+    }
+  }
   .warn {
     color: var(--atk);
   }

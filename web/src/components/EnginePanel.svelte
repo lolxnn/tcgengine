@@ -124,6 +124,27 @@
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
     font-size: 12px;
   }
+  /* Phones: the whole screen, one column. */
+  @media (max-width: 760px), (max-height: 520px) {
+    .engine {
+      top: 0;
+      height: auto;
+      z-index: 60;
+    }
+    .cols {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+    }
+    .col {
+      max-height: none;
+      overflow: visible;
+      border-right: none;
+      border-bottom: 1px solid #1f2622;
+    }
+    .bar button {
+      min-height: 40px;
+    }
+  }
   .bar {
     display: flex;
     gap: 14px;

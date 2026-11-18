@@ -43,6 +43,8 @@
     if (p.type === 'choose' && !boardActs.length) return 'Choose:';
     return HINT[p.type] ?? '';
   });
+  // Phones are tapped, not clicked.
+  const shownHint = $derived(ui.touch || ui.compact ? hint.replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap') : hint);
   // The decider's mana pool as symbols ("{G}{G}{R}").
   const pool = $derived(s && p ? s.players[p.decider].pool.map((n, c) => `{${'WUBRGC'[c]}}`.repeat(n)).join('') : '');
   const sources = $derived(p ? p.options.filter((o) => o.cat === 'mana').length : 0);
@@ -84,7 +86,7 @@
       Player {p.decider + 1}{responding ? ' · responding' : ''}{p.for !== p.decider ? ` (for Player ${p.for + 1})` : ''}
     </div>
     <div class="q">{p.type === 'priority' ? (responding ? 'Respond?' : 'Your move') : p.kind}</div>
-    <div class="hint">{hint}</div>
+    <div class="hint">{shownHint}</div>
     {#if s.owed}
       <div class="cost">
         <div><span class="lbl">Still to pay</span> <Mana cost={s.owed} /></div>
@@ -102,14 +104,21 @@
         <span>{PRIMARY[p.type] ?? primary.label}</span><span class="key">SPACE</span>
       </button>
     {/if}
-    <div class="row">
-      {#if canPassTurn}
-        <button class="small" onclick={() => game.startPassTurn()} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)">Pass turn ⏭</button>
-      {/if}
-      {#if settings.rewinds && s.answers > 0}
-        <button class="small" onclick={() => game.undo()} title="Undo your last decision (Ctrl+Z)">↶ Undo</button>
-      {/if}
-    </div>
+  </div>
+{/if}
+
+{#if s && !game.history}
+  <!-- Always here during a game: rewinds, passing the turn; on phones also the log and history. -->
+  <div class="tools" class:compact={ui.compact}>
+    <button onclick={() => game.undo()} disabled={!s.answers} title="Undo your last decision (Ctrl+Z)">↶ <span>Undo</span></button>
+    <button onclick={() => game.undo(true)} disabled={!settings.rewinds} title="Redo (Ctrl+Shift+Z)">↷ <span>Redo</span></button>
+    {#if canPassTurn && !game.computerDecides && !game.passTurn}
+      <button onclick={() => game.startPassTurn()} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)">⏭ <span>Pass turn</span></button>
+    {/if}
+    {#if ui.compact}
+      <button onclick={() => ui.openSheet('log')} title="Turn, phases and log">☰ <span>Log</span></button>
+      <button onclick={() => game.enterHistory()} title="Watch the game so far">⏱ <span>History</span></button>
+    {/if}
   </div>
 {/if}
 
@@ -191,17 +200,68 @@
     letter-spacing: 0.08em;
     margin-right: 4px;
   }
-  .row {
+  .tools {
     display: flex;
     gap: 6px;
-    justify-content: flex-end;
+    margin: -2px 10px 8px;
+    flex-wrap: wrap;
   }
-  .row:empty {
+  .tools button {
+    font-size: 12px;
+    padding: 4px 9px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  /* Phones: a row of large, equal buttons. */
+  .tools.compact {
+    margin: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    gap: 6px;
+    flex-wrap: nowrap;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+  }
+  .tools.compact button {
+    min-height: 44px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 2px 4px;
+    line-height: 1.1;
+  }
+  .tools.compact span {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  :global(.compact-shell) .decision {
+    margin: 6px 8px;
+    padding: 8px 10px;
+    gap: 5px;
+    box-shadow: none;
+  }
+  :global(.compact-shell) .q {
+    font-size: 15px;
+  }
+  :global(.compact-shell) .who {
+    font-size: 10px;
+  }
+  :global(.compact-shell) .hint {
+    font-size: 12px;
+  }
+  :global(.compact-shell) .opts {
+    max-height: 26dvh;
+  }
+  :global(.compact-shell) .opts button {
+    min-height: 40px;
+  }
+  :global(.compact-shell) .key {
     display: none;
   }
-  .small {
-    font-size: 11px;
-    padding: 3px 8px;
+  :global(.compact-shell) .primary {
+    min-height: 46px;
   }
   .dots i {
     font-style: normal;
