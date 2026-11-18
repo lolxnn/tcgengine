@@ -3,3 +3,5 @@
 /data
 # macOS Finder metadata.
 .DS_Store
+# Python bytecode caches.
+__pycache__/

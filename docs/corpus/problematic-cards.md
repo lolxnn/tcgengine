@@ -1,0 +1,10 @@
+# Very problematic cards
+
+Cards left out on purpose: each would need machinery of its own that no other card needs, or
+that reaches outside one game. They aren't gaps to close set by set; they're decisions, revisited
+only on purpose. A set's status page counts them as not playable.
+
+| Card | Oracle id | Why | Rules |
+|---|---|---|---|
+| Karn Liberated | `0ca233f4-1b7f-4807-ab6e-2b1f5439b3db` | −14 restarts the game, carrying cards exiled with Karn into the new game: a game that ends and begins again with state kept across, which nothing else in the engine models. | 728 |
+| Shahrazad | — | A subgame played with the players' libraries, inside the game; also outside the corpus scope (`legal:commander OR restricted:vintage` excludes it). | 730 |
