@@ -5,11 +5,12 @@ use tcg_harness::{db, play_out, random_response, random_setup, repo_root, vanill
 use tcg_kernel::{Audience, DecisionId, Game, Limits, ObjectId, Outcome, PlayerId, Response, RulesError};
 
 /// The pool's vanilla cards, read from data: the 5 basic lands, the 11 vanilla creatures of M12,
-/// the 7 of Scars of Mirrodin, the 6 of Innistrad and the 3 of Mirrodin Besieged.
+/// the 7 of Scars of Mirrodin, the 6 of Innistrad, the 3 of Mirrodin Besieged and the 4 of New
+/// Phyrexia.
 #[test]
 fn vanilla_pool_is_read_from_oracle_data() {
     let names: Vec<String> = vanilla_pool(&repo_root()).into_iter().map(|c| c.name).collect();
-    assert_eq!(names.len(), 32, "{names:?}");
+    assert_eq!(names.len(), 36, "{names:?}");
     for n in [
         "Forest",
         "Island",
