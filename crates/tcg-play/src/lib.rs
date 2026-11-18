@@ -992,11 +992,28 @@ impl Session {
                 }
                 // 700.2: a mode in the card's own words (its Oracle text's bullets, in order).
                 DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => {
-                    let bullets = match g.decision_context() {
-                        Some(DecisionContext::Cast { card, .. }) => self.modes_of(card),
-                        _ => Vec::new(),
+                    let (bullets, any) = match g.decision_context() {
+                        Some(DecisionContext::Cast { card, ability, .. }) => {
+                            // 700.2d: "one or more" modes are offered as sets (a bitmask).
+                            let any = g.db().get(card).is_some_and(|d| {
+                                let prog = match ability {
+                                    Some(i) => d.abilities.get(i as usize).map(tcg_ir::Ability::unhidden),
+                                    None => d.abilities.iter().find(|a| matches!(a, tcg_ir::Ability::Spell(_))),
+                                };
+                                matches!(prog, Some(tcg_ir::Ability::Spell(p) | tcg_ir::Ability::Activated { program: p, .. }
+                                    | tcg_ir::Ability::Triggered { program: p, .. }) if p.header.modes_any)
+                            });
+                            (self.modes_of(card), any)
+                        }
+                        _ => (Vec::new(), false),
                     };
-                    bullets.get(*n as usize - 1).map_or_else(|| format!("Mode {n}"), |b| b.clone())
+                    if any {
+                        let chosen: Vec<String> =
+                            (0..bullets.len()).filter(|i| n & (1 << i) != 0).map(|i| bullets[i].clone()).collect();
+                        if chosen.is_empty() { format!("Modes {n}") } else { chosen.join(" + ") }
+                    } else {
+                        bullets.get(*n as usize - 1).map_or_else(|| format!("Mode {n}"), |b| b.clone())
+                    }
                 }
                 // 601.2b: how it's cast: for its mana cost, or an alternative cost (flashback, …).
                 DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => match g.decision_context() {

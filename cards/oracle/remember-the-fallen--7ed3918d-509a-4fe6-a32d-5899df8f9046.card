@@ -1,0 +1,11 @@
+(card "Remember the Fallen"
+  (oracle-id "7ed3918d-509a-4fe6-a32d-5899df8f9046")
+  (cost {2}{W})
+  (types sorcery)
+  ; Choose one or both —
+  ; • Return target creature card from your graveyard to your hand.
+  ; • Return target artifact card from your graveyard to your hand.
+  (spell
+    (choose-one :one-or-more
+      (mode (target c (cards-in you graveyard creature)) (move c :to hand))
+      (mode (target a (cards-in you graveyard artifact)) (move a :to hand)))))

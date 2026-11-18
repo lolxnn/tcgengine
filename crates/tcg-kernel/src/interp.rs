@@ -1953,7 +1953,7 @@ impl Game {
             .mode
             .and_then(|b| self.state.stack_data(spell).and_then(|d| d.env.get(b.0 as usize).cloned()))
             .map(|v| v.int() as u32);
-        header.targets.iter().filter(|t| t.mode.is_none() || t.mode == mode).cloned().collect()
+        header.targets.iter().filter(|t| crate::cast::mode_applies(t.mode, mode, header.modes_any)).cloned().collect()
     }
 
     /// 115.7: ask for the next slot's new target, or go on when all slots are done.

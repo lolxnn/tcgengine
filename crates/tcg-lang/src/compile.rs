@@ -288,6 +288,8 @@ struct Cx<'p> {
     shares: Vec<(Bind, Bind)>,
     /// 700.2: a `choose-one` in the body: (number of modes, the mode's binding).
     modes: Option<(u32, Bind)>,
+    /// 700.2d: the modes are "one or more" (a bitmask).
+    modes_any: bool,
     /// 700.2, 601.2c: target slots of particular modes, added to the header.
     mode_targets: Vec<Target>,
 }
@@ -553,6 +555,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     fresh: 0,
                     depth: 0,
                     nest: 0,
+                    modes_any: false,
                     it: None,
                     hidden: HashMap::new(),
                     shares: Vec::new(),
@@ -611,6 +614,7 @@ fn ability_params(
         fresh: 0,
         depth: 0,
         nest: 0,
+        modes_any: false,
         it: None,
         hidden: hidden.clone(),
         shares: Vec::new(),
@@ -1499,6 +1503,7 @@ fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Progra
         fresh: 0,
         depth: 0,
         nest: 0,
+        modes_any: false,
         it: None,
         hidden: HashMap::new(),
         shares: Vec::new(),
@@ -1607,6 +1612,7 @@ fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
     if let Some((n, b)) = cx.modes.take() {
         header.modes = n;
         header.mode = Some(b);
+        header.modes_any = std::mem::take(&mut cx.modes_any);
     }
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
 }
@@ -1738,7 +1744,7 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
     }
     let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate", "unpreventable", "face-down"]);
     // These parse their options by position and reject unknown ones themselves.
-    if matches!(head, "effect" | "delayed" | "if") {
+    if matches!(head, "effect" | "delayed" | "if" | "choose-one") {
         named.all_read();
     }
     let s = match head {
@@ -1867,28 +1873,63 @@ fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
                     "(choose-one …) must be the whole body: modes are chosen as it's put on the stack (700.2)",
                 );
             }
-            let n = (l.len() - 1) as u32;
+            // `:one-or-more` (700.2d): any number of the modes, at least one; each chosen mode runs,
+            // in order.
+            let any = l.get(1).and_then(Sx::atom) == Some(":one-or-more");
+            let modes = &l[if any { 2 } else { 1 }..];
+            let n = modes.len() as u32;
             let bind = cx.bind("%mode", Ty::Int, BindKind::Result);
             cx.modes = Some((n, bind));
-            let mut otherwise: Vec<Stmt> = Vec::new();
-            for (i, m) in l[1..].iter().enumerate().rev() {
-                if m.head() != Some("mode") {
-                    return err(m, "(mode BODY…)");
+            cx.modes_any = any;
+            if any {
+                // Bit i of the chosen set: (m / 2^i) − 2·(m / 2^(i+1)) = 1.
+                let mut out = Vec::new();
+                for (i, m) in modes.iter().enumerate() {
+                    if m.head() != Some("mode") {
+                        return err(m, "(mode BODY…)");
+                    }
+                    let items = &list(m, "(mode BODY…)")?[1..];
+                    let k = items.iter().take_while(|x| x.head() == Some("target")).count();
+                    for t in &items[..k] {
+                        let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
+                        let mut slot = target_form(t, cx, &earlier)?;
+                        slot.mode = Some(i as u32 + 1);
+                        cx.mode_targets.push(slot);
+                    }
+                    let then = nested(&items[k..], cx)?;
+                    let var = || Box::new(Expr::Var(bind));
+                    let low = Expr::Div(var(), Box::new(Expr::Int(1 << i)));
+                    let high = Expr::Mul(
+                        Box::new(Expr::Int(2)),
+                        Box::new(Expr::Div(var(), Box::new(Expr::Int(1 << (i + 1))))),
+                    );
+                    let bit = Expr::Sub(Box::new(low), Box::new(high));
+                    let cond = Expr::Compare(Cmp::Eq, Box::new(bit), Box::new(Expr::Int(1)));
+                    out.push(Stmt::If { cond, then, otherwise: Vec::new() });
                 }
-                // 700.2, 601.2c: targets at the start of a mode are that mode's.
-                let items = &list(m, "(mode BODY…)")?[1..];
-                let k = items.iter().take_while(|x| x.head() == Some("target")).count();
-                for t in &items[..k] {
-                    let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
-                    let mut slot = target_form(t, cx, &earlier)?;
-                    slot.mode = Some(i as u32 + 1);
-                    cx.mode_targets.push(slot);
+                // In order, as one statement.
+                Stmt::If { cond: Expr::Bool(true), then: out, otherwise: Vec::new() }
+            } else {
+                let mut otherwise: Vec<Stmt> = Vec::new();
+                for (i, m) in modes.iter().enumerate().rev() {
+                    if m.head() != Some("mode") {
+                        return err(m, "(mode BODY…)");
+                    }
+                    // 700.2, 601.2c: targets at the start of a mode are that mode's.
+                    let items = &list(m, "(mode BODY…)")?[1..];
+                    let k = items.iter().take_while(|x| x.head() == Some("target")).count();
+                    for t in &items[..k] {
+                        let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
+                        let mut slot = target_form(t, cx, &earlier)?;
+                        slot.mode = Some(i as u32 + 1);
+                        cx.mode_targets.push(slot);
+                    }
+                    let then = nested(&items[k..], cx)?;
+                    let cond = Expr::Compare(Cmp::Eq, Box::new(Expr::Var(bind)), Box::new(Expr::Int(i as i64 + 1)));
+                    otherwise = vec![Stmt::If { cond, then, otherwise }];
                 }
-                let then = nested(&items[k..], cx)?;
-                let cond = Expr::Compare(Cmp::Eq, Box::new(Expr::Var(bind)), Box::new(Expr::Int(i as i64 + 1)));
-                otherwise = vec![Stmt::If { cond, then, otherwise }];
+                otherwise.pop().expect("a mode")
             }
-            otherwise.pop().expect("a mode")
         }
         // 603.7: (delayed PATTERN [:once] [:this-turn] BODY…)
         "delayed" => {

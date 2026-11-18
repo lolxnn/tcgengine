@@ -308,34 +308,37 @@ fn transformed_permanents_show_their_back_face() {
 #[test]
 fn log_and_reasons_read_well() {
     let mut s = Session::new(pool());
-    let (d0, d1) = (deck(&mut s, 11), deck(&mut s, 12));
-    s.command(&format!("new 11\n{d0}\n---\n{d1}"));
-    let mut saw_why = false;
-    let mut saw_owed = false;
-    let mut st = String::new();
-    // The log is the recent part of the game: what it shows is collected over the whole game.
-    let (mut saw_head, mut saw_turn, mut saw_cast) = (false, false, false);
-    for _ in 0..300 {
-        st = s.command("agent 3");
-        saw_why |= st.contains("\"why\":{\"");
-        saw_owed |= !st.contains("\"owed\":\"\"");
-        let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];
-        saw_head |= log.contains("\"k\":\"head\"");
-        saw_turn |= log.contains("\"k\":\"turn\"");
-        saw_cast |= log.contains("\"r\":\"601.2i\"");
-        if !st.contains("\"pending\":{") {
+    // Random games: what the log shows is collected over a few of them (one may happen to have
+    // no spell cast at all).
+    let (mut saw_why, mut saw_owed, mut saw_head, mut saw_turn, mut saw_cast) = (false, false, false, false, false);
+    for seed in [11u64, 21, 31, 41, 51] {
+        let (d0, d1) = (deck(&mut s, seed), deck(&mut s, seed + 1));
+        s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));
+        for _ in 0..300 {
+            let st = s.command("agent 3");
+            saw_why |= st.contains("\"why\":{\"");
+            saw_owed |= !st.contains("\"owed\":\"\"");
+            let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];
+            saw_head |= log.contains("\"k\":\"head\"");
+            saw_turn |= log.contains("\"k\":\"turn\"");
+            saw_cast |= log.contains("\"r\":\"601.2i\"");
+            // Every line reads as a sentence (step names aside).
+            for line in log.split("{\"k\":").skip(1) {
+                let t = line.split("\"t\":\"").nth(1).unwrap().split('"').next().unwrap();
+                let camel = t.split(' ').any(|w| {
+                    w.len() > 3 && w.chars().skip(1).any(|c| c.is_uppercase()) && w.chars().all(char::is_alphabetic)
+                });
+                assert!(!camel || line.starts_with("\"step\""), "raw event name in {t:?}");
+            }
+            if !st.contains("\"pending\":{") {
+                break;
+            }
+        }
+        if saw_why && saw_owed && saw_head && saw_turn && saw_cast {
             break;
         }
     }
-    let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];
     assert!(saw_head && saw_turn && saw_cast, "head {saw_head}, turn {saw_turn}, cast {saw_cast}");
-    for line in log.split("{\"k\":").skip(1) {
-        let t = line.split("\"t\":\"").nth(1).unwrap().split('"').next().unwrap();
-        let camel = t
-            .split(' ')
-            .any(|w| w.len() > 3 && w.chars().skip(1).any(|c| c.is_uppercase()) && w.chars().all(char::is_alphabetic));
-        assert!(!camel || line.starts_with("\"step\""), "raw event name in {t:?}");
-    }
     assert!(saw_why, "no card ever said why it can't be played");
     assert!(saw_owed, "no cost was ever shown as owed");
 }

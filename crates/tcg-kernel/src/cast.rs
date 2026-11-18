@@ -64,6 +64,16 @@ impl Unplayable {
     }
 }
 
+/// 700.2, 601.2c: whether a target slot of a mode applies, given the chosen mode (or, for "one or
+/// more" modes, 700.2d, the bitmask of the chosen ones).
+pub(crate) fn mode_applies(slot: Option<u32>, chosen: Option<u32>, any: bool) -> bool {
+    match (slot, chosen) {
+        (None, _) => true,
+        (Some(m), Some(c)) if any => m >= 1 && c & (1 << (m - 1)) != 0,
+        (m, c) => m == c,
+    }
+}
+
 /// Three-valued affordability (v0.5 §5.8.3).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum Afford {
@@ -1061,11 +1071,12 @@ impl Game {
             None => self.targets_of(c.key),
         };
         // 700.2, 601.2c: a mode's targets only if that mode was chosen.
+        let any = self.frame_header(c).is_some_and(|h| h.modes_any);
         let chosen = c.object.and_then(|o| {
             let bind = self.frame_header(c)?.mode?;
             self.state.stack_data(o).and_then(|d| d.env.get(bind.0 as usize).cloned()).map(|v| v.int() as u32)
         });
-        all.into_iter().filter(|t| t.mode.is_none() || t.mode == chosen).collect()
+        all.into_iter().filter(|t| mode_applies(t.mode, chosen, any)).collect()
     }
 
     /// The program header of what a cast frame announces (none for a permanent spell).
@@ -1237,7 +1248,8 @@ impl Game {
                     && h.modes > 0
                 {
                     let player = c.player;
-                    let max = h.modes;
+                    // 700.2d: one or more modes: any nonempty set of them, as a bitmask.
+                    let max = if h.modes_any { (1u32 << h.modes) - 1 } else { h.modes };
                     return Next::Ask(
                         Frame::Cast(c),
                         player,
@@ -2128,7 +2140,7 @@ impl Game {
         // 608.2b: targets still legal? (700.2: only the chosen mode's, indexed as when cast.)
         let chosen_mode = prog.header.mode.and_then(|b| env.get(b.0 as usize)).map(|v| v.int() as u32);
         let slots: Vec<&tcg_ir::Target> =
-            prog.header.targets.iter().filter(|t| t.mode.is_none() || t.mode == chosen_mode).collect();
+            prog.header.targets.iter().filter(|t| mode_applies(t.mode, chosen_mode, prog.header.modes_any)).collect();
         let mut any_legal = slots.is_empty();
         for (slot, t) in slots.into_iter().enumerate() {
             let candidates = target_candidates(self, Ctx { this, you: controller, it: None }, &env, &t.from);

@@ -1,0 +1,19 @@
+# oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (all of Magic)	class
+0ca233f4-1b7f-4807-ab6e-2b1f5439b3db	Karn Liberated	very problematic: restarts the game (docs/corpus/problematic-cards.md)	restart the game	1	one-off
+ea393815-0202-4edc-aa1e-6885fe9b20ab	Apostle's Blessing	a resolution choice between a color and a card type (protection from artifacts or a color)	protection from artifacts or from the color of your choice	3	recurring
+0297eeb2-47ec-4f9a-b1ad-4e7286994f00	Cathedral Membrane	the creatures it blocked this combat (509.1)	it blocked this combat	1	one-off
+9a1fbe72-4a17-42be-8e23-d7d30a5e59c1	Norn's Annex	an attack cost per creature (508.1g)	can.t attack you .*unless their controller pays	15	general
+6598d988-d60e-4441-88b6-8d0995c4675a	Phyrexian Unlife	not losing for 0 or less life; damage as though infect (104.3b)	don.t lose the game for having 0 or less life	8	recurring
+f971a597-caa7-4289-ae8f-1efdc9abb593	Chained Throatseeker	can.t attack unless the defending player is poisoned (per defender, 508.1c)	can.t attack unless defending player	37	general
+eb23aed0-c450-4e57-96f2-2866dceca004	Jin-Gitaxias, Core Augur	maximum hand size modified (402.2)	maximum hand size is (reduced|increased)	9	recurring
+e5128230-3535-4f77-8b97-20d0791e7b1d	Psychic Surgery	a trigger on shuffling a library (701.24)	whenever an opponent shuffles	2	recurring
+6d56aeb1-0a50-46b6-abdb-cd6575a98dc3	Praetor's Grasp	play a card exiled face down for as long as it remains exiled (406.3)	you may play that card for as long as it remains exiled	11	general
+a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	Bludgeon Brawl	artifacts become Equipment with a granted equip ability	is an Equipment with equip	1	one-off
+e45f0a12-e1ca-432f-a208-9359dd18513d	Rage Extractor	a spell with a Phyrexian symbol in its mana cost (107.4f)	with \{[HP]\} in its mana cost	1	one-off
+9b844a0c-590f-46c7-b53e-c99398e0d8c0	Spinebiter	assign combat damage as though it weren't blocked (510.1c)	as though it weren.t blocked	16	general
+dbf0ad03-ab31-49d2-89b1-05b45948a61f	Vorinclex, Voice of Hunger	add mana when a land is tapped for mana; doesn't untap next untap step (605.1b)	whenever you tap a land for mana, add	5	recurring
+09b895ff-e729-48d1-bfc1-ea5fd7adda6a	Caged Sun	additional mana when a land's ability adds a chosen color (106.12a)	causes you to add one or more mana of the chosen color	1	one-off
+c180f21b-f553-4839-80c7-a3ce2fae9b5a	Hex Parasite	remove up to X counters of any kinds; count them (122.8)	remove up to [Xx] counters from target	1	one-off
+43dac6fa-4cdf-49ec-9e11-2e5e8f9f928b	Myr Superion	spend only mana produced by creatures (106.6)	spend only mana produced by creatures	1	one-off
+dbf05c40-7274-4aaa-94d7-1f28cbe15e09	Omen Machine	players can't draw cards (121.2)	players can.t draw cards	3	recurring
+153fac93-5d2b-4348-a468-a5eef6a12da3	Unwinding Clock	untap during each other player's untap step (502.3)	during each other player.s untap step	13	general

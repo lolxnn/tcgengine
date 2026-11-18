@@ -651,6 +651,9 @@ pub struct Header {
     /// 700.2: the number of modes; the chosen one (1-based) is bound to `mode`.
     pub modes: u32,
     pub mode: Option<Bind>,
+    /// 700.2d "choose one or more" ("one or both"): `mode` is then the set of chosen modes as a
+    /// bitmask (bit i: mode i + 1), from 1 to 2^modes − 1.
+    pub modes_any: bool,
     /// "Spend only [color] mana on X": X is paid as pips of this color.
     pub x_color: Option<u8>,
 }

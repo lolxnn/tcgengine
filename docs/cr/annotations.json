@@ -80,6 +80,15 @@
       "text_hash": "ae071dbd2ed42b6d"
     },
     {
+      "rule": "103.6b",
+      "status": "implemented",
+      "reasoning": "(opening-hand BODY…): after the mulligans the starting player, then each other player in turn order, is asked once per card; a revealed card's program runs (usually a delayed trigger).",
+      "code": [
+        "crates/tcg-kernel/src/frames.rs"
+      ],
+      "text_hash": "7c586622bd99a037"
+    },
+    {
       "rule": "103.8a",
       "status": "implemented",
       "reasoning": "Starting player skips the first draw step in a two-player game (turn plan edit).",
@@ -2269,6 +2278,16 @@
         "k7"
       ],
       "text_hash": "25a73455cd35984f"
+    },
+    {
+      "rule": "700.2d",
+      "status": "implemented",
+      "reasoning": "(choose-one :one-or-more …): the mode binding is a bitmask (1..2^n−1); each chosen mode runs in order; a mode's targets apply when its bit is set (cast::mode_applies).",
+      "code": [
+        "crates/tcg-lang/src/compile.rs",
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "text_hash": "eeefc9fa4f65990c"
     },
     {
       "rule": "700.4",

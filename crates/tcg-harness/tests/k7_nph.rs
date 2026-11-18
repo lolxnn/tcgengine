@@ -105,3 +105,34 @@ fn melira_stops_poison_and_minus_counters() {
     let o = v.battlefield.iter().find(|o| o.id == bear).expect("the Bear");
     assert!(o.counters.is_empty(), "{:?}", o.counters);
 }
+
+/// "Choose one or both": both modes chosen, each with its own target; both happen, in order.
+/// CR: 700.2, 700.2d, 601.2c
+#[test]
+fn choose_one_or_both_modes() {
+    let mut d = tcg_harness::scenario(
+        Spec {
+            battlefield: vec!["Plains"; 3],
+            hand: vec!["Remember the Fallen"],
+            graveyard: vec!["Runeclaw Bear", "Darksteel Relic"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let spell = d.find(P0, "Remember the Fallen", false);
+    d.answer(Response::Cast(spell));
+    d.answer(Response::Number(3)); // both modes
+    let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();
+    let named =
+        |n: &str| gy.iter().find(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == n)).unwrap().id;
+    let (bear, relic) = (named("Runeclaw Bear"), named("Darksteel Relic"));
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    d.answer(Response::Target(TargetChoice::Object(relic)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    let in_hand = |n: &str| {
+        v.players[0].hand.iter().any(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == n))
+    };
+    assert!(in_hand("Runeclaw Bear") && in_hand("Darksteel Relic"), "both returned");
+}
