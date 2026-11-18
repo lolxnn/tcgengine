@@ -1,0 +1,8 @@
+(card "Bladed Sentinel"
+  (oracle-id "00f579f4-2d18-4c7c-91b2-34726b384535")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 4)
+  ; {W}: This creature gains vigilance until end of turn.
+  (activated (cost {W}) (effect :end-of-turn (affect this (add-ability (keyword vigilance))))))

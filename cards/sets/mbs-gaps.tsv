@@ -1,0 +1,4 @@
+# oracle_id	name	vocabulary gap (v0.5 §7)	Oracle pattern (regex)	cards with it (all of Magic)	class
+12c78cc4-7fbe-4639-bef7-bf959a0d6d68	Distant Memories	"any opponent may": a choice offered to each opponent in turn order until one takes it (101.4)	any opponent may	8	recurring
+69cc006d-172f-4e4c-bb75-10d772b061b1	Mitotic Manipulation	a card with the same name as a permanent: `same-name-as` against a set (201.2)	same name as (a|another) permanent	4	recurring
+cb53bd72-dee8-46fa-b0f9-1eee3a99379a	Knowledge Pool	exile the spell being cast as it's cast, and cast from among other linked cards (601.2i, 607)	exiles it\. If the player does	1	one-off

@@ -275,8 +275,13 @@ impl Game {
         if self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err()) {
             return Err(Unplayable::Unsupported);
         }
-        // 702.8a: flash lets a spell be cast any time an instant could be.
-        if !(c.is(CardType::Instant) || c.has("flash")) {
+        // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
+        // effect letting the player cast it as though it had flash.
+        let flash_for = self
+            .legal_mods(Subject::Player(p))
+            .iter()
+            .any(|(m, ctx)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, &[], o, pred)));
+        if !(c.is(CardType::Instant) || c.has("flash") || flash_for) {
             if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
                 return Err(Unplayable::SorceryTiming);
             }

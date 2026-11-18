@@ -1,0 +1,8 @@
+(card "Razorfield Rhino"
+  (oracle-id "834efbf7-7b93-42ac-ab20-0b7b8ca58a16")
+  (cost {6})
+  (types artifact creature)
+  (subtypes rhino)
+  (pt 4 4)
+  ; Metalcraft — This creature gets +2/+2 as long as you control three or more artifacts.
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3) (affect this (modify-pt 2 2))))

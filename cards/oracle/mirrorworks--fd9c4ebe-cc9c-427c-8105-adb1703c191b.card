@@ -1,0 +1,8 @@
+(card "Mirrorworks"
+  (oracle-id "fd9c4ebe-cc9c-427c-8105-adb1703c191b")
+  (cost {5})
+  (types artifact)
+  ; Whenever another nontoken artifact you control enters, you may pay {2}. If you do, create a token that's a copy of that artifact.
+  (triggered (enters x (and artifact other (not token) (controlled-by you)))
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (create-token-copy x))))

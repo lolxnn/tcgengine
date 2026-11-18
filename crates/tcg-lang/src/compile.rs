@@ -656,6 +656,8 @@ fn ability_params(
             while let Some(k) = rest.get(i).and_then(Sx::atom) {
                 let v = rest.get(i + 1).ok_or_else(|| Error { message: format!("{k} VALUE"), span: f.span() })?;
                 match k {
+                    // 113.6b: `:zone any`: it functions wherever the object is.
+                    ":zone" if v.atom() == Some("any") => opts.anywhere = true,
                     ":zone" => opts.zone = Some(zone(v)?),
                     // 611.3: (static :if COND RULE…)
                     ":if" => {
@@ -1347,7 +1349,18 @@ fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "modify-pt" => Mod::ModifyPt(num(1, cx)?, num(2, cx)?),
         "switch-pt" => Mod::SwitchPt,
         "set-base-toughness" => Mod::SetBaseToughness(num(1, cx)?),
-        "cant-attack" => Mod::CantAttack,
+        // `(cant-attack :defender)`: the restriction defender imposes (702.3b).
+        "cant-attack" => match l.get(1).and_then(Sx::atom) {
+            None => Mod::CantAttack,
+            Some(":defender") => Mod::CantAttackDefender,
+            Some(_) => return err(&l[1], "(cant-attack [:defender])"),
+        },
+        "attacks-despite-defender" => Mod::AttacksDespiteDefender,
+        "cant-have-counters" => Mod::CantHaveCounters,
+        "flash-for" => Mod::FlashFor(pred(
+            l.get(1).ok_or_else(|| Error { message: "(flash-for PRED)".into(), span: x.span() })?,
+            cx,
+        )?),
         "cant-block" => Mod::CantBlock,
         "block-additional" => Mod::BlockAdditional(match l.get(1) {
             None => Expr::Int(1),

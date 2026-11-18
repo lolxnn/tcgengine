@@ -58,7 +58,7 @@
 
 ; 702.3b: can't attack.
 (defkeyword defender ()
-  (static (affect this (cant-attack))))
+  (static (affect this (cant-attack :defender))))
 
 ; 702.11b: can't be the target of spells or abilities your opponents control.
 (defkeyword hexproof ()
@@ -102,6 +102,14 @@
 (defkeyword battle-cry ()
   (triggered (attacks x (is this))
     (effect :end-of-turn (affect (permanents (and creature attacking other)) (modify-pt 1 0)))))
+
+; 702.92a Living weapon: "When this Equipment enters, create a 0/0 black Phyrexian Germ creature
+; token, then attach this Equipment to it."
+(defkeyword living-weapon ()
+  (triggered (enters x (is this))
+    (as g (create-tokens 1
+      (token "Phyrexian Germ" (types creature) (subtypes phyrexian germ) (colors black) (pt 0 0))))
+    (for-each t g (attach this t))))
 
 ; 119.5: a player's life total becomes N: they gain or lose the difference.
 (defverb set-life (p n)

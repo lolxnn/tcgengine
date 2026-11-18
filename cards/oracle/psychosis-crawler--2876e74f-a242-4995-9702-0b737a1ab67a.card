@@ -1,0 +1,9 @@
+(card "Psychosis Crawler"
+  (oracle-id "2876e74f-a242-4995-9702-0b737a1ab67a")
+  (cost {5})
+  (types artifact creature)
+  (subtypes phyrexian horror)
+  ; Psychosis Crawler's power and toughness are each equal to the number of cards in your hand.
+  ; Whenever you draw a card, each opponent loses 1 life.
+  (static (affect this (cda-pt (count (cards-in you hand)) (count (cards-in you hand)))))
+  (triggered (draws you) (for-each p (opponents) (lose-life p 1))))

@@ -1,0 +1,8 @@
+(card "Lumengrid Gargoyle"
+  (oracle-id "1070ede7-c81d-4c77-a1a9-6f243432a640")
+  (cost {6})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 4 4)
+  ; Flying
+  (keyword flying))

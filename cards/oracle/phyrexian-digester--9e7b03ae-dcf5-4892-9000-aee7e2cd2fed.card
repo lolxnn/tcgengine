@@ -1,0 +1,8 @@
+(card "Phyrexian Digester"
+  (oracle-id "9e7b03ae-dcf5-4892-9000-aee7e2cd2fed")
+  (cost {3})
+  (types artifact creature)
+  (subtypes phyrexian construct)
+  (pt 2 1)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  (keyword infect))

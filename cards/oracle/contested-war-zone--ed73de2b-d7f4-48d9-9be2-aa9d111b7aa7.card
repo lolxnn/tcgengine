@@ -1,0 +1,11 @@
+(card "Contested War Zone"
+  (oracle-id "ed73de2b-d7f4-48d9-9be2-aa9d111b7aa7")
+  (types land)
+  ; Whenever a creature deals combat damage to you, that creature's controller gains control of this land.
+  ; {T}: Add {C}.
+  ; {1}, {T}: Attacking creatures get +1/+0 until end of turn.
+  (triggered (dealt-damage :source (s creature) :to-player (p you) :combat)
+    (effect :forever (affect this (control (controller-of s)))))
+  (activated (cost (tap)) (add-mana you {C}))
+  (activated (cost {1} (tap))
+    (effect :end-of-turn (affect (permanents (and creature attacking)) (modify-pt 1 0)))))

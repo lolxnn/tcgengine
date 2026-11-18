@@ -389,6 +389,8 @@ impl Game {
                     });
                     let zone = match opts.zone {
                         Some(z) => crate::interp::zone_of(z),
+                        // 113.6b: an ability that functions everywhere.
+                        None if opts.anywhere => o_zone,
                         None if cda => o_zone,
                         // 114.4: an emblem's abilities function in the command zone.
                         None if o_zone == Zone::Command => Zone::Command,
@@ -530,6 +532,17 @@ impl Game {
             let pl = self.state.player(PlayerId(p));
             ids.extend(&pl.hand);
             ids.extend(&pl.graveyard);
+            // 113.6b: cards in a library with an ability that functions everywhere
+            // (Blightsteel Colossus's "from anywhere").
+            ids.extend(pl.library.iter().filter(|&&o| {
+                self.state.object(o).is_some_and(|x| {
+                    self.db
+                        .def(x.card)
+                        .abilities
+                        .iter()
+                        .any(|a| matches!(a.unhidden(), Ability::Static { opts, .. } if opts.anywhere))
+                })
+            }));
         }
         ids.extend(hyp.map(|(h, _)| h));
         for id in ids {

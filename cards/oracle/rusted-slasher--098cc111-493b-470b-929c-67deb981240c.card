@@ -1,0 +1,8 @@
+(card "Rusted Slasher"
+  (oracle-id "098cc111-493b-470b-929c-67deb981240c")
+  (cost {4})
+  (types artifact creature)
+  (subtypes phyrexian horror)
+  (pt 4 1)
+  ; Sacrifice an artifact: Regenerate this creature.
+  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you))))) (regenerate this)))

@@ -1,0 +1,9 @@
+(card "Silverskin Armor"
+  (oracle-id "4eb24ae3-da1a-4565-934f-e25f56036d71")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 and is an artifact in addition to its other types.
+  ; Equip {2}
+  (static (affect (enchanted) (modify-pt 1 1) (add-types artifact)))
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

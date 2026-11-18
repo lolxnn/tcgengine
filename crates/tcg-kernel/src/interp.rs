@@ -1904,8 +1904,12 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
             v => out.extend(v.objects().into_iter().map(TargetChoice::Object)),
         },
     }
-    // 115.5: a spell or ability on the stack is an illegal target for itself.
-    out.retain(|t| *t != TargetChoice::Object(ctx.this));
+    // 115.5: a spell or ability on the stack is an illegal target for itself. For an activated
+    // or triggered ability `this` is its source, which it may target ("destroy target
+    // permanent" can destroy the Spine of Ish Sah that triggered).
+    if g.state.object(ctx.this).is_some_and(|o| o.zone == crate::state::Zone::Stack) {
+        out.retain(|t| *t != TargetChoice::Object(ctx.this));
+    }
     // 702.11b hexproof (opponents' spells and abilities); 702.16b protection from the source.
     let source = g.chars(ctx.this);
     out.retain(|t| match t {

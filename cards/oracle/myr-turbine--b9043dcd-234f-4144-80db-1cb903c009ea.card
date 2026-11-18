@@ -1,0 +1,11 @@
+(card "Myr Turbine"
+  (oracle-id "b9043dcd-234f-4144-80db-1cb903c009ea")
+  (cost {5})
+  (types artifact)
+  ; {T}: Create a 1/1 colorless Myr artifact creature token.
+  ; {T}, Tap five untapped Myr you control: Search your library for a Myr creature card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap)) (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1))))
+  (activated (cost (tap) (tap-untapped c (permanents (and (subtype myr) (controlled-by you))) :count 5))
+    (search m you library (and creature (subtype myr)) 1)
+    (move m :to battlefield)
+    (shuffle you)))

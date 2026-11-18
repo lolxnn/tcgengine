@@ -1,0 +1,13 @@
+(card "Piston Sledge"
+  (oracle-id "ba5d8c0d-3e4e-4652-86d2-80ce2f48dc0f")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control.
+  ; Equipped creature gets +3/+1.
+  ; Equip—Sacrifice an artifact.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  (static (affect (enchanted) (modify-pt 3 1)))
+  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you))))) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,8 @@
+(card "Unnatural Predation"
+  (oracle-id "120446cc-f55b-40db-915d-2669c1083e56")
+  (cost {G})
+  (types instant)
+  ; Target creature gets +1/+1 and gains trample until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword trample))))))

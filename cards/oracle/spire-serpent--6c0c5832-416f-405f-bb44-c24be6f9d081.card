@@ -1,0 +1,11 @@
+(card "Spire Serpent"
+  (oracle-id "6c0c5832-416f-405f-bb44-c24be6f9d081")
+  (cost {4}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 3 5)
+  ; Defender
+  ; Metalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and can attack as though it didn't have defender.
+  (keyword defender)
+  (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (affect this (modify-pt 2 2) (attacks-despite-defender))))

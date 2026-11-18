@@ -1,0 +1,11 @@
+(card "Skinwing"
+  (oracle-id "100c877d-4cce-4b96-8f21-a4f8a43e7d84")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  ; Equipped creature gets +2/+2 and has flying.
+  ; Equip {6}
+  (keyword living-weapon)
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword flying))))
+  (activated (cost {6}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

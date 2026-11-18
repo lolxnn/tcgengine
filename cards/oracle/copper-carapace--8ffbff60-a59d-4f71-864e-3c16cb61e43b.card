@@ -1,0 +1,9 @@
+(card "Copper Carapace"
+  (oracle-id "8ffbff60-a59d-4f71-864e-3c16cb61e43b")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and can't block.
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (static (affect (enchanted) (modify-pt 2 2) (cant-block)))
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

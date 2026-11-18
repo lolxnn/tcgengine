@@ -1,0 +1,9 @@
+(card "Praetor's Counsel"
+  (oracle-id "83d8eda7-b8d2-479a-b1ec-de56833a3182")
+  (cost {5}{G}{G}{G})
+  (types sorcery)
+  ; Return all cards from your graveyard to your hand. Exile Praetor's Counsel. You have no maximum hand size for the rest of the game.
+  (spell
+    (move (cards-in you graveyard) :to hand)
+    (exile this)
+    (effect :forever (affect you (no-max-hand-size)))))

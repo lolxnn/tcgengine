@@ -1,0 +1,26 @@
+(card "Tezzeret, Agent of Bolas"
+  (oracle-id "8ab7358e-a0f5-4220-8769-25177237bcdf")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes tezzeret)
+  ; +1: Look at the top five cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  ; −1: Target artifact becomes an artifact creature with base power and toughness 5/5.
+  ; −4: Target player loses X life and you gain X life, where X is twice the number of artifacts you control.
+  (loyalty-ability +1
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose cs (objects library (and (is top) artifact)) :by you :up-to 1)
+    (reveal cs)
+    (move cs :to hand)
+    (let rest (top-of-library you (- 5 (count cs))))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom))
+  (loyalty-ability -1
+    (target t (permanents artifact))
+    (effect :forever (affect t (add-types creature) (set-base-pt 5 5))))
+  (loyalty-ability -4
+    (target p (players))
+    (let n (* 2 (count (permanents (and artifact (controlled-by you))))))
+    (lose-life p n)
+    (gain-life you n)))

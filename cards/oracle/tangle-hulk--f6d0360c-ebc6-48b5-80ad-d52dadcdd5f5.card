@@ -1,0 +1,8 @@
+(card "Tangle Hulk"
+  (oracle-id "f6d0360c-ebc6-48b5-80ad-d52dadcdd5f5")
+  (cost {5})
+  (types artifact creature)
+  (subtypes phyrexian beast)
+  (pt 5 3)
+  ; {2}{G}: Regenerate this creature.
+  (activated (cost {2}{G}) (regenerate this)))

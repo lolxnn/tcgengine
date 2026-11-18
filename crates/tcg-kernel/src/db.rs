@@ -72,17 +72,17 @@ impl CardDb {
                 cards.push(*b);
             }
         }
-        // 111.1: token definitions in programs become cards of their own.
+        // 111.1: token definitions in programs become cards of their own: the cards' abilities
+        // (hidden ones included) and the keywords' (living weapon's Germ).
         let mut tokens: Vec<CardDef> = Vec::new();
-        for c in &cards {
-            for a in &c.abilities {
-                let p = match a {
-                    tcg_ir::Ability::Spell(p) => p,
-                    tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => program,
-                    _ => continue,
-                };
-                token_defs(&p.body, &mut tokens);
-            }
+        let in_keywords = keywords.iter().flat_map(|(_, abilities)| abilities.iter());
+        for a in cards.iter().flat_map(|c| c.abilities.iter()).chain(in_keywords) {
+            let p = match a.unhidden() {
+                tcg_ir::Ability::Spell(p) => p,
+                tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => program,
+                _ => continue,
+            };
+            token_defs(&p.body, &mut tokens);
         }
         let generated = printed;
         for mut t in tokens {

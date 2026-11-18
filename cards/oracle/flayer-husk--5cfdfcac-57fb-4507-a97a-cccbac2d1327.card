@@ -1,0 +1,11 @@
+(card "Flayer Husk"
+  (oracle-id "5cfdfcac-57fb-4507-a97a-cccbac2d1327")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  ; Equipped creature gets +1/+1.
+  ; Equip {2}
+  (keyword living-weapon)
+  (static (affect (enchanted) (modify-pt 1 1)))
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

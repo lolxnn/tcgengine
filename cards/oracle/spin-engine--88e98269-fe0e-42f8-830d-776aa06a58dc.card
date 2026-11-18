@@ -1,0 +1,10 @@
+(card "Spin Engine"
+  (oracle-id "88e98269-fe0e-42f8-830d-776aa06a58dc")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 1)
+  ; {R}: Target creature can't block this creature this turn.
+  (activated (cost {R})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect this (block-restriction (not (is t)))))))

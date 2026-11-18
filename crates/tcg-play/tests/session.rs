@@ -71,7 +71,7 @@ fn auto_pay_pays_colors() {
                 assert!(!r.contains("\"cat\":\"mana\""), "auto-pay stopped with mana available (seed {seed}): {r}");
                 // A cost choice (which creature to sacrifice, …) is the player's, not auto-pay's.
                 assert!(
-                    r.contains("\"type\":\"mana\"") || r.contains("\"type\":\"pay\"") || r.contains("for the cost"),
+                    r.contains("\"type\":\"mana\"") || r.contains("\"type\":\"pay\"") || r.contains("for the cost") || r.contains("for its cost"),
                     "auto-pay stopped at a question (seed {seed}): {r}"
                 );
             }
@@ -298,19 +298,22 @@ fn log_and_reasons_read_well() {
     let mut saw_why = false;
     let mut saw_owed = false;
     let mut st = String::new();
+    // The log is the recent part of the game: what it shows is collected over the whole game.
+    let (mut saw_head, mut saw_turn, mut saw_cast) = (false, false, false);
     for _ in 0..300 {
         st = s.command("agent 3");
         saw_why |= st.contains("\"why\":{\"");
         saw_owed |= !st.contains("\"owed\":\"\"");
+        let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];
+        saw_head |= log.contains("\"k\":\"head\"");
+        saw_turn |= log.contains("\"k\":\"turn\"");
+        saw_cast |= log.contains("\"r\":\"601.2i\"");
         if !st.contains("\"pending\":{") {
             break;
         }
     }
     let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];
-    assert!(
-        log.contains("\"k\":\"head\"") && log.contains("\"k\":\"turn\"") && log.contains("\"r\":\"601.2i\""),
-        "{log}"
-    );
+    assert!(saw_head && saw_turn && saw_cast, "head {saw_head}, turn {saw_turn}, cast {saw_cast}");
     for line in log.split("{\"k\":").skip(1) {
         let t = line.split("\"t\":\"").nth(1).unwrap().split('"').next().unwrap();
         let camel = t

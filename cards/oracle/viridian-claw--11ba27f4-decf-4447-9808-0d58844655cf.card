@@ -1,0 +1,9 @@
+(card "Viridian Claw"
+  (oracle-id "11ba27f4-decf-4447-9808-0d58844655cf")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+0 and has first strike.
+  ; Equip {1}
+  (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword first-strike))))
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

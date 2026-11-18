@@ -1,0 +1,14 @@
+(card "Sword of Feast and Famine"
+  (oracle-id "d0901053-6de0-46d0-9ee3-8d40510236c1")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from black and from green.
+  ; Whenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control.
+  ; Equip {2}
+  (static (affect (enchanted) (modify-pt 2 2) (protection (color black)) (protection (color green))))
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)
+    (untap (permanents (and land (controlled-by you)))))
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -772,6 +772,14 @@ pub enum Mod {
     SetBaseToughness(Expr),
     /// Legality (ir-v2 §8.4), read by procedures, not layered.
     CantAttack,
+    /// 702.3b: defender ("can't attack"), which an effect may let it ignore.
+    CantAttackDefender,
+    /// "Can attack as though it didn't have defender" (702.3b).
+    AttacksDespiteDefender,
+    /// 122.1: can't have counters put on it.
+    CantHaveCounters,
+    /// 601.3b: the player may cast spells matching this as though they had flash.
+    FlashFor(Pred),
     CantBlock,
     /// 509.1a: can block this many additional creatures each combat (instances add up).
     /// 509.1a: can block this many additional creatures (an expression: "for each Equipment
@@ -1053,6 +1061,8 @@ pub struct StaticOpts {
     pub cond: Option<Expr>,
     /// 116.2d: a player may pay this to ignore the ability's effect (on them) until end of turn.
     pub ignore: Option<Cost>,
+    /// 113.6b: it functions in every zone ("would be put into a graveyard from anywhere").
+    pub anywhere: bool,
 }
 
 /// Durations of recorded effects (ir-v2 §8.6). K3: end of turn and forever.

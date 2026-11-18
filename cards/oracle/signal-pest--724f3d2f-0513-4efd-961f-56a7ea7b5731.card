@@ -1,0 +1,10 @@
+(card "Signal Pest"
+  (oracle-id "724f3d2f-0513-4efd-961f-56a7ea7b5731")
+  (cost {1})
+  (types artifact creature)
+  (subtypes pest)
+  (pt 0 1)
+  ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  ; This creature can't be blocked except by creatures with flying or reach.
+  (keyword battle-cry)
+  (static (affect this (block-restriction (or (has flying) (has reach))))))

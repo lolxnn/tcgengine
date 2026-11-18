@@ -1,0 +1,13 @@
+(card "Thrun, the Last Troll"
+  (oracle-id "1149e5ac-554a-41b1-84ae-bac42579c1aa")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes troll shaman)
+  (pt 4 4)
+  ; This spell can't be countered.
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  ; {1}{G}: Regenerate Thrun.
+  (static :zone stack (affect this (cant-be-countered)))
+  (keyword hexproof)
+  (activated (cost {1}{G}) (regenerate this)))

@@ -1,0 +1,8 @@
+(card "Peace Strider"
+  (oracle-id "b0e96742-77c0-4de5-84b0-0d59a8bee3e0")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 3)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

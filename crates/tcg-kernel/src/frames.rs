@@ -680,10 +680,18 @@ impl Game {
                     && !o.tapped
                     && (o.control_turn < turn || c.has("haste"))
                     && !declared.iter().any(|d| d.0 == *id)
-                    && !self.legal_mods(Subject::Object(*id)).iter().any(|(m, _)| *m == Mod::CantAttack)
+                    && !self.cant_attack(*id)
             })
             .map(|(id, _)| id)
             .collect()
+    }
+
+    /// 508.1a: a "can't attack" rule applies; defender's only unless an effect lets the creature
+    /// attack as though it didn't have defender (702.3b).
+    fn cant_attack(&self, id: ObjectId) -> bool {
+        let mods = self.legal_mods(Subject::Object(id));
+        let has = |k: &Mod| mods.iter().any(|(m, _)| m == k);
+        has(&Mod::CantAttack) || (has(&Mod::CantAttackDefender) && !has(&Mod::AttacksDespiteDefender))
     }
 
     fn finish_attackers(&mut self, declared: Vec<(ObjectId, PlayerId)>, at: Vec<(ObjectId, ObjectId)>) -> Next {
@@ -1247,7 +1255,17 @@ impl Game {
     // Applying a batch (v0.5 §5.3.2, K1: no replacement, prevention, triggers)
 
     /// Steps 2–5 of v0.5 §5.3.2 for the final events of a batch (with their lineage).
-    pub(crate) fn apply_events(&mut self, events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
+    pub(crate) fn apply_events(&mut self, mut events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
+        // 122.1: counters aren't put on a permanent that can't have them.
+        events.retain(|(_, e, _)| match e {
+            Event::PutCounters { object, .. } => {
+                !self.legal_mods(Subject::Object(*object)).iter().any(|(m, _)| *m == Mod::CantHaveCounters)
+            }
+            _ => true,
+        });
+        if events.is_empty() {
+            return;
+        }
         if let Some(limit) = self.state.count_batch() {
             self.state.end_on_limit(limit);
             return;

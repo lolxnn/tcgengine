@@ -1,0 +1,14 @@
+(card "Glissa, the Traitor"
+  (oracle-id "cafacba9-195c-44ea-ba80-3e489274759c")
+  (cost {B}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian zombie elf)
+  (pt 3 3)
+  ; First strike, deathtouch
+  ; Whenever a creature an opponent controls dies, you may return target artifact card from your graveyard to your hand.
+  (keyword first-strike)
+  (keyword deathtouch)
+  (triggered (dies x (and creature (controlled-by (opponents))))
+    (target a (cards-in you graveyard artifact))
+    (may :by you (move a :to hand))))

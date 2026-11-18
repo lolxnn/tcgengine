@@ -1,0 +1,8 @@
+(card "Melira's Keepers"
+  (oracle-id "6f2f4c31-74dc-4a52-96ad-94c3d51398d1")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; This creature can't have counters put on it.
+  (static (affect this (cant-have-counters))))

@@ -1,0 +1,14 @@
+(card "Blightsteel Colossus"
+  (oracle-id "e80772e2-8623-4094-81a2-70828b2b151c")
+  (cost {12})
+  (types artifact creature)
+  (subtypes phyrexian golem)
+  (pt 11 11)
+  ; Trample, infect, indestructible
+  ; If Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.
+  (keyword trample)
+  (keyword infect)
+  (keyword indestructible)
+  (static :zone any
+    (replace (moves h (is this) :to graveyard)
+      (instead (let o (owner-of h)) (reveal h) (move h :to library) (shuffle o)))))

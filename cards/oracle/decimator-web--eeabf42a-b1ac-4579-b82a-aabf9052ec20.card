@@ -1,0 +1,10 @@
+(card "Decimator Web"
+  (oracle-id "eeabf42a-b1ac-4579-b82a-aabf9052ec20")
+  (cost {4})
+  (types artifact)
+  ; {4}, {T}: Target opponent loses 2 life, gets a poison counter, then mills six cards.
+  (activated (cost {4} (tap))
+    (target p (opponents))
+    (lose-life p 2)
+    (put-counters p poison 1)
+    (mill p 6)))

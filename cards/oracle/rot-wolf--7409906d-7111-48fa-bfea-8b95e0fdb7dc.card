@@ -1,0 +1,10 @@
+(card "Rot Wolf"
+  (oracle-id "7409906d-7111-48fa-bfea-8b95e0fdb7dc")
+  (cost {2}{G})
+  (types creature)
+  (subtypes phyrexian wolf)
+  (pt 2 2)
+  ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
+  ; Whenever a creature dealt damage by Rot Wolf this turn dies, you may draw a card.
+  (keyword infect)
+  (triggered (dies x (and creature (dealt-damage-by this))) (may :by you (draw you 1))))

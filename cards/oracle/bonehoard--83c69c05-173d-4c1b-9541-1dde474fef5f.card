@@ -1,0 +1,12 @@
+(card "Bonehoard"
+  (oracle-id "83c69c05-173d-4c1b-9541-1dde474fef5f")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  ; Equipped creature gets +X/+X, where X is the number of creature cards in all graveyards.
+  ; Equip {2}
+  (keyword living-weapon)
+  (static (affect (enchanted)
+    (modify-pt (count (cards-in (players) graveyard creature)) (count (cards-in (players) graveyard creature)))))
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
