@@ -260,3 +260,30 @@ fn web_presets_load_and_play() {
         assert!(!r.contains("\"error\""), "{name}: {r}");
     }
 }
+
+/// A transformed double-faced permanent shows its back face's image (712.6d: it has only the
+/// back face's characteristics, its name among them).
+#[test]
+fn transformed_permanents_show_their_back_face() {
+    let mut s = Session::new(pool());
+    let r = s.command("new 5\n20 Gatstaf Shepherd\n40 Forest\n---\n60 Forest");
+    assert!(!r.contains("\"error\""), "{r}");
+    for _ in 0..400 {
+        let st = s.command("agent 5");
+        if let Some(at) = st.find("\"name\":\"Gatstaf Howler\"") {
+            let obj = &st[st[..at].rfind('{').unwrap()..];
+            let img = obj.split("\"img\":\"").nth(1).unwrap().split('"').next().unwrap();
+            assert!(img.contains("/back/"), "{img}");
+            let front = st.find("\"name\":\"Gatstaf Shepherd\"").map(|at| {
+                let o = &st[st[..at].rfind('{').unwrap()..];
+                o.split("\"img\":\"").nth(1).unwrap().split('"').next().unwrap().to_string()
+            });
+            if let Some(f) = front {
+                assert!(f.contains("/front/"), "{f}");
+            }
+            return;
+        }
+        assert!(st.contains("\"pending\":{"), "the game ended before a transform");
+    }
+    panic!("no Gatstaf Shepherd transformed");
+}

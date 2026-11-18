@@ -1122,7 +1122,15 @@ impl Session {
     fn obj_json(&self, g: &Game, o: &ObjectView, targets: &BTreeMap<ObjectId, Vec<String>>) -> String {
         let name = self.obj_name(g, o);
         let card_name = o.card.and_then(|c| self.pool.db.get(c)).map(|d| d.name.clone());
-        let img = card_name.as_ref().and_then(|n| self.pool.image.get(n)).cloned().unwrap_or_default();
+        // The face shown now (a transformed permanent has its back face's name, 712.6d), else the
+        // card's own image.
+        let img = g
+            .chars(o.id)
+            .filter(|_| o.card.is_some())
+            .and_then(|c| self.pool.image.get(&c.name))
+            .or_else(|| card_name.as_ref().and_then(|n| self.pool.image.get(n)))
+            .cloned()
+            .unwrap_or_default();
         let text = card_name.as_ref().and_then(|n| self.pool.text.get(n)).cloned().unwrap_or_default();
         let types = g
             .chars(o.id)
