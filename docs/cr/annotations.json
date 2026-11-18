@@ -202,6 +202,16 @@
       "text_hash": "cdb89f84cf961cda"
     },
     {
+      "rule": "107.4f",
+      "status": "implemented",
+      "reasoning": "Phyrexian symbols in ManaCost.phyrexian (mana value, color); a payment makes one CostPart::Phyrexian per symbol: spending its color's mana pays it (colored first, then Phyrexian, then generic), or PayPart pays 2 life (119.4). Castability: payable by life at 2 life per symbol, else by mana; partial life is Unknown.",
+      "code": [
+        "crates/tcg-ir/src/lib.rs",
+        "crates/tcg-kernel/src/cast.rs"
+      ],
+      "text_hash": "bf5d5e5d41f4767e"
+    },
+    {
       "rule": "110.4",
       "reasoning": "(choose-permanent-type V :by P) and (type-value V): an index into the six permanent types (tcg_ir::PERMANENT_TYPES).",
       "code": [

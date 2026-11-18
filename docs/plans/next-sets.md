@@ -1,6 +1,9 @@
 # Plan: the next sets (K7, after Innistrad) — draft
 
-Status: **draft for review** (2026-11-18). Nothing here is decided; §5 lists the decisions.
+Status: **in progress** (2026-11-18). Decisions taken while you were away, following §3's
+recommendation: finish the started blocks first, whole blocks, Dragon's Maze's split cards
+later, no release tag without you. Progress: Mirrodin Besieged 147/150, New Phyrexia 63/170
+(branch `k7-mbs-nph`; v0.5 "K7 status: Mirrodin Besieged and New Phyrexia").
 
 Done so far: Magic 2012 (234), Scars of Mirrodin (234), Innistrad (254): 722 cards, all
 playable. The rule for what comes next is v0.5 §7 and Q5: order the work by **mechanism
