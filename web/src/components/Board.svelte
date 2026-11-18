@@ -1,0 +1,82 @@
+<script lang="ts">
+  // The battlefield column: the top player's hand and half, the middle, the bottom player's.
+  import BoardHalf from './BoardHalf.svelte';
+  import HandStrip from './HandStrip.svelte';
+  import Middle from './Middle.svelte';
+  import { game } from '../lib/game.svelte';
+  import { ui } from '../lib/ui.svelte';
+
+  // The last action's objects pulse.
+  const last = $derived(new Set(game.state?.recent?.at(-1)?.ids ?? []));
+</script>
+
+<section id="board" data-board class:history={!!game.history}>
+  {#if game.state}
+    <HandStrip seat={game.top} top {last} />
+    <BoardHalf seat={game.top} top {last} />
+    <Middle {last} />
+    <BoardHalf seat={game.bottom} top={false} {last} />
+    <HandStrip seat={game.bottom} top={false} {last} />
+  {:else if game.loading}
+    <div class="empty"><div class="spinner"></div><p class="hint">Loading the engine…</p></div>
+  {:else}
+    <div class="empty">
+      <h1>tcg-engine</h1>
+      <p class="hint">A deterministic Magic rules engine, running in this page.</p>
+      <button class="big" onclick={() => (ui.newGame = true)}>New game</button>
+    </div>
+  {/if}
+</section>
+
+<style>
+  #board {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: auto;
+  }
+  #board > :global(*) {
+    flex-shrink: 0;
+  }
+  #board.history {
+    padding-bottom: 64px;
+  }
+  .empty {
+    margin: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 40px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0;
+    background: linear-gradient(90deg, var(--p0), var(--p1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .big {
+    font-size: 16px;
+    padding: 10px 26px;
+    background: #4d3c17;
+    border-color: var(--p0);
+    font-weight: 700;
+  }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid var(--line);
+    border-top-color: var(--pick);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+</style>

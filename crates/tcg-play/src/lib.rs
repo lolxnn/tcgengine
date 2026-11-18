@@ -92,6 +92,12 @@ impl Pool {
             let f: Vec<&str> = l.split('\t').collect();
             if f.len() >= 3 {
                 image.insert(f[1].to_string(), f[2].to_string());
+                // A double-faced card's faces, by their own names: Scryfall serves the back face
+                // at the same path under `back/`.
+                if let Some((front, back)) = f[1].split_once(" // ") {
+                    image.insert(front.to_string(), f[2].to_string());
+                    image.insert(back.to_string(), f[2].replacen("/front/", "/back/", 1));
+                }
             }
         }
         let db = CardDb::with_keywords(defs, keywords).map_err(|e| format!("{e:?}"))?;
@@ -311,13 +317,44 @@ impl Session {
             if i > 0 {
                 o.push(',');
             }
+            // For the deck builder: mana cost, mana value, colors (W U B R G), type line.
+            let cost = d.mana_cost.map_or(String::new(), |m| {
+                let mut s = "{X}".repeat(m.x as usize);
+                if m.generic > 0 || m.mana_value() == 0 {
+                    s.push_str(&format!("{{{}}}", m.generic));
+                }
+                for (k, n) in m.colored.iter().enumerate() {
+                    s.push_str(&format!("{{{}}}", "WUBRG".chars().nth(k).unwrap_or('C')).repeat(*n as usize));
+                }
+                s
+            });
+            let colors: String = (0..5)
+                .filter(|&k| d.colors.contains(&(k as u8)) || d.mana_cost.is_some_and(|m| m.colored[k] > 0))
+                .map(|k| "WUBRG".chars().nth(k).unwrap_or('C'))
+                .collect();
+            let types = [
+                d.supertypes.iter().map(|t| format!("{t:?}")).collect::<Vec<_>>().join(" "),
+                d.types.iter().map(|t| format!("{t:?}")).collect::<Vec<_>>().join(" "),
+            ]
+            .join(" ")
+            .trim()
+            .to_string();
             let _ = write!(
                 o,
-                "{{\"name\":{},\"img\":{},\"text\":{},\"land\":{}}}",
+                "{{\"name\":{},\"img\":{},\"text\":{},\"land\":{},\"cost\":{},\"mv\":{},\"colors\":{},\"types\":{},\"subtypes\":{},\"pt\":{}}}",
                 esc(&d.name),
                 esc(self.pool.image.get(&d.name).map_or("", String::as_str)),
                 esc(self.pool.text.get(&d.name).map_or("", String::as_str)),
-                d.has_type(CardType::Land)
+                d.has_type(CardType::Land),
+                esc(&cost),
+                d.mana_cost.map_or(0, |m| m.mana_value()),
+                esc(&colors),
+                esc(&types),
+                esc(&d.subtypes.join(" ")),
+                match (d.power, d.toughness) {
+                    (Some(p), Some(t)) => esc(&format!("{p}/{t}")),
+                    _ => "null".into(),
+                }
             );
         }
         o.push_str("]}");
@@ -976,6 +1013,9 @@ impl Session {
                 format!("Revealed: {}", objects.iter().map(|o| self.name(*o)).collect::<Vec<_>>().join(", "))
             }
             Event::CombatEnded => "Combat ends".into(),
+            // 510.4: only a first-strike step is worth a line; the regular step has its own.
+            Event::CombatDamageStep { first: true, .. } => "First-strike damage".into(),
+            Event::CombatDamageStep { first: false, .. } => String::new(),
             Event::DamageRemoved { .. } => "Damage wears off".into(),
             Event::SpendMana { .. } | Event::PoolEmptied { .. } | Event::Bound { .. } => String::new(),
             other => {

@@ -238,9 +238,9 @@ fn rewinds_are_exact() {
 /// random play.
 #[test]
 fn web_presets_load_and_play() {
-    let html = std::fs::read_to_string(tcg_harness::repo_root().join("web/index.html")).expect("page");
-    let start = html.find("const PRESETS = {").expect("presets");
-    let block = &html[start..start + html[start..].find("\n};").expect("end of presets")];
+    let src = std::fs::read_to_string(tcg_harness::repo_root().join("web/src/lib/presets.ts")).expect("presets");
+    let start = src.find("export const PRESETS").expect("presets");
+    let block = &src[start..start + src[start..].find("\n};").expect("end of presets")];
     let presets: Vec<(&str, String)> = block
         .lines()
         .filter_map(|l| {

@@ -1,0 +1,299 @@
+// The game as the page sees it: the session's state, the short history of what happened, the
+// history (replay) mode and the opponent. Every rule is the engine's; this only sends answers.
+import { call, isError, loadEngine } from './engine';
+import { settings } from './settings.svelte';
+import { chooseFor } from './ai';
+import type { Debug, Inspect, Option, PathNode, PoolCard, Recent, Seat, State, TreeNode } from './types';
+
+const REWIND = /^(undo|redo|jump|before)\b/;
+
+export interface LifePoint {
+  answer: number;
+  turn: number;
+  lives: [number, number];
+}
+
+interface History {
+  nodes: PathNode[];
+  /** Indexes into `nodes` worth stopping at (priority passes are skipped). */
+  steps: number[];
+  pos: number;
+  /** The live node, returned to on exit. */
+  live: number;
+}
+
+class Game {
+  /** The latest state (replaced as a whole: `$state.raw`). */
+  state = $state.raw<State | null>(null);
+  pool = $state.raw<PoolCard[]>([]);
+  /** What happened lately (shown in the middle of the board). */
+  recent = $state.raw<Recent[]>([]);
+  error = $state('');
+  loading = $state(true);
+  engineMs = $state(0);
+  /** Steps auto-pass went through, for the phase track to sweep through. */
+  sweep = $state.raw<string[]>([]);
+  history = $state<History | null>(null);
+  playing = $state(false);
+  /** Life totals after each answer, for the chart. */
+  life = $state.raw<LifePoint[]>([]);
+  /** Bumped when something outside `state` changed and dependents should redraw. */
+  tick = $state(0);
+  aiThinking = $state(false);
+
+  #errTimer: ReturnType<typeof setTimeout> | undefined;
+  #playTimer: ReturnType<typeof setInterval> | undefined;
+  #aiTimer: ReturnType<typeof setTimeout> | undefined;
+
+  /** Options grouped by the object (or "p0"/"p1") they act on; empty in history mode. */
+  byObj = $derived.by(() => {
+    const m: Record<string, Option[]> = {};
+    const s = this.state;
+    if (!s?.pending || this.history || this.computerDecides) return m;
+    for (const o of s.pending.options) if (this.onBoard(o)) (m[o.obj as string] ||= []).push(o);
+    return m;
+  });
+
+  /** The seat drawn at the bottom. */
+  bottom = $derived<Seat>(settings.flip && this.state ? this.state.active : 0);
+  top = $derived<Seat>(this.bottom === 0 ? 1 : 0);
+
+  /** Whether the pending decision is the computer's to make. */
+  computerDecides = $derived(
+    !!this.state?.pending && settings.opponent !== 'human' && this.state.pending.decider === 1 && !this.history,
+  );
+
+  /** Players are clicked on the board only as targets; other player choices are buttons. */
+  onBoard(o: Option): boolean {
+    return !!o.obj && (!o.obj.startsWith('p') || this.state?.pending?.type === 'target');
+  }
+
+  showError(e: string): void {
+    this.error = e;
+    clearTimeout(this.#errTimer);
+    if (e) this.#errTimer = setTimeout(() => (this.error = ''), 6000);
+  }
+
+  async init(): Promise<void> {
+    try {
+      const { bundle } = await loadEngine();
+      const r = call('init\n' + bundle);
+      if (isError(r)) throw new Error(r.error);
+      this.pool = call<{ cards: PoolCard[] }>('pool').cards;
+      this.loading = false;
+      // A reload keeps the game (the replay survives in sessionStorage).
+      let saved: string | null = null;
+      try {
+        saved = sessionStorage.getItem('tcg-replay');
+      } catch {
+        // No storage.
+      }
+      if (saved) {
+        const g = call<State>('load-replay ' + saved);
+        if (!isError(g)) this.#set(this.#viewed(g), true);
+      }
+      addEventListener('beforeunload', () => {
+        try {
+          if (this.state) sessionStorage.setItem('tcg-replay', this.replayText());
+        } catch {
+          // Not saved.
+        }
+      });
+    } catch (e) {
+      this.loading = false;
+      this.showError(`Failed to start: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+
+  #viewed(r: State): State {
+    return settings.view ? call<State>('state ' + settings.view) : r;
+  }
+
+  #set(s: State, fresh = false): void {
+    if (fresh) {
+      this.life = [];
+      this.recent = s.recent ?? [];
+    }
+    this.state = s;
+    const lives: [number, number] = [s.players[0].life, s.players[1].life];
+    const last = this.life[this.life.length - 1];
+    if (!this.history && (!last || last.lives[0] !== lives[0] || last.lives[1] !== lives[1] || last.turn !== s.turn))
+      this.life = [...this.life, { answer: s.answers, turn: s.turn, lives }].slice(-600);
+    this.tick++;
+    this.#scheduleComputer();
+  }
+
+  newGame(seed: number, deck0: string, deck1: string): boolean {
+    const r = call<State>(`new ${seed}\n${deck0}\n---\n${deck1}`);
+    if (isError(r)) {
+      this.showError(r.error);
+      return false;
+    }
+    this.showError('');
+    this.recent = [];
+    this.#set(this.#viewed(r), true);
+    return true;
+  }
+
+  loadReplay(text: string): boolean {
+    const r = call<State>('load-replay ' + text);
+    if (isError(r)) {
+      this.showError(r.error);
+      return false;
+    }
+    this.#set(this.#viewed(r), true);
+    return true;
+  }
+
+  replayText(): string {
+    return call<{ replay: string }>('replay').replay;
+  }
+
+  /** Every answer goes through here: answer, let the automations run, then draw. */
+  run(command: string): void {
+    if (!this.state || this.history) return;
+    const t0 = performance.now();
+    const rewind = REWIND.test(command);
+    call('mark');
+    let r = call<State>(command);
+    if (isError(r)) return this.showError(r.error);
+    this.showError('');
+    if (!rewind) {
+      const a = call<State>(settings.autoCommand());
+      if (!isError(a)) r = a;
+    }
+    this.engineMs = performance.now() - t0;
+    const v = this.#viewed(r);
+    if (rewind) this.recent = [];
+    else if (r.recent?.length) this.recent = [...this.recent, ...r.recent].slice(-12);
+    if (r.steps?.length > 1 && !rewind) this.sweep = r.steps;
+    this.#set(v);
+  }
+
+  respond = (i: number): void => this.run('respond ' + i);
+
+  /** Redraw with the current view setting. */
+  refresh(): void {
+    if (this.state) this.#set(call<State>('state ' + settings.view));
+  }
+
+  debug(): Debug {
+    return call<Debug>('debug');
+  }
+  tree(): { nodes: TreeNode[]; current: number } {
+    return call('tree');
+  }
+  inspect(id: string): Inspect | null {
+    const r = call<Inspect>('inspect ' + id);
+    if (isError(r)) {
+      this.showError(r.error);
+      return null;
+    }
+    return r;
+  }
+  randomDeck(): string {
+    return call<{ deck: string }>('random-deck ' + Math.floor(Math.random() * 1e9)).deck;
+  }
+
+  undo(redo = false): void {
+    if (!settings.rewinds) return this.showError('Rewinds are off: turn on "Allow rewinds" in the settings.');
+    this.run(redo ? 'redo' : 'undo');
+  }
+  rewindTo(node: number): void {
+    if (!settings.rewinds) return this.showError('Rewinds are off: turn on "Allow rewinds" in the settings.');
+    this.run('before ' + node);
+  }
+
+  // ---- the opponent ----
+
+  #scheduleComputer(): void {
+    clearTimeout(this.#aiTimer);
+    this.aiThinking = false;
+    if (!this.computerDecides) return;
+    this.aiThinking = true;
+    this.#aiTimer = setTimeout(() => {
+      this.aiThinking = false;
+      const s = this.state;
+      if (!s?.pending || !this.computerDecides) return;
+      if (settings.opponent === 'random') return this.run('agent 1');
+      const i = chooseFor(s, 1);
+      this.run('respond ' + i);
+    }, settings.aiDelay);
+  }
+
+  // ---- history mode ----
+  // The game so far as a timeline of the answers on the current path. Seeking jumps the
+  // session (the engine replays from a snapshot); leaving returns to the live position.
+
+  enterHistory(): void {
+    if (!this.state || this.history) return;
+    const p = call<{ path: PathNode[]; current: number }>('path');
+    if (isError(p)) return this.showError(p.error);
+    clearTimeout(this.#aiTimer);
+    const nodes: PathNode[] = [[0, 0, 0, false, 'Start of the game'], ...p.path];
+    const steps = nodes
+      .map((_, i) => i)
+      .filter((i) => i === 0 || i === nodes.length - 1 || !/^Pass( priority)?$/.test(nodes[i][4]));
+    this.history = { nodes, steps, pos: steps.length - 1, live: p.current };
+    this.recent = this.#historyRecent();
+    this.tick++;
+  }
+
+  #historyRecent(): Recent[] {
+    const h = this.history;
+    if (!h) return [];
+    return h.steps.slice(Math.max(1, h.pos - 2), h.pos + 1).map((i) => {
+      const n = h.nodes[i];
+      return { text: `T${n[1]} · Player ${n[2] + 1}: ${n[4]}`, ids: [] };
+    });
+  }
+
+  seek(k: number, keepPlaying = false): void {
+    const h = this.history;
+    if (!h) return;
+    if (!keepPlaying) this.pause();
+    h.pos = Math.max(0, Math.min(h.steps.length - 1, k));
+    const r = call<State>(`jump ${h.nodes[h.steps[h.pos]][0]}`);
+    if (isError(r)) return this.showError(r.error);
+    this.recent = this.#historyRecent();
+    this.state = this.#viewed(r);
+    this.tick++;
+  }
+
+  step(d: number): void {
+    if (this.history) this.seek(this.history.pos + d);
+  }
+
+  play(speed: number): void {
+    const h = this.history;
+    if (!h) return;
+    if (this.playing) return this.pause();
+    if (h.pos >= h.steps.length - 1) this.seek(0);
+    this.playing = true;
+    this.#playTimer = setInterval(() => {
+      const hh = this.history;
+      if (!hh || hh.pos >= hh.steps.length - 1) return this.pause();
+      this.seek(hh.pos + 1, true);
+    }, 950 / speed);
+  }
+
+  pause(): void {
+    clearInterval(this.#playTimer);
+    this.playing = false;
+  }
+
+  exitHistory(): void {
+    const h = this.history;
+    if (!h) return;
+    this.pause();
+    this.history = null;
+    const r = call<State>(`jump ${h.live}`);
+    if (isError(r)) return this.showError(r.error);
+    this.recent = r.recent ?? [];
+    this.state = this.#viewed(r);
+    this.tick++;
+    this.#scheduleComputer();
+  }
+}
+
+export const game = new Game();

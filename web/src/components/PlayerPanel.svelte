@@ -1,0 +1,187 @@
+<script lang="ts">
+  // A player: life (a target when it glows), library, hand, graveyard, mana pool, counters, and
+  // the turn and priority badges.
+  import { untrack } from 'svelte';
+  import { game } from '../lib/game.svelte';
+  import { settings } from '../lib/settings.svelte';
+  import { ui } from '../lib/ui.svelte';
+  import type { Seat } from '../lib/types';
+
+  let { seat, top }: { seat: Seat; top: boolean } = $props();
+
+  const s = $derived(game.state!);
+  const p = $derived(s.players[seat]);
+  const targetable = $derived((game.byObj['p' + seat] ?? []).length > 0);
+  const deciding = $derived(s.pending?.decider === seat);
+  const computer = $derived(seat === 1 && settings.opponent !== 'human');
+  const pool = $derived(
+    p.pool
+      .map((n, c) => (n ? { n, c: 'WUBRGC'[c] } : null))
+      .filter((x): x is { n: number; c: string } => !!x),
+  );
+  // The displayed life counts toward the new total.
+  let shown = $state(0);
+  let raf = 0;
+  $effect(() => {
+    const target = p.life;
+    const from = untrack(() => shown);
+    if (!untrack(() => settings.animations) || from === 0) {
+      shown = target;
+      return;
+    }
+    const t0 = performance.now();
+    cancelAnimationFrame(raf);
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / 500);
+      shown = Math.round(from + (target - from) * k);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  });
+
+  function clickLife(ev: MouseEvent) {
+    ev.stopPropagation();
+    const o = game.byObj['p' + seat] ?? [];
+    if (o.length === 1) game.respond(o[0].i);
+  }
+  function showZone(ev: MouseEvent) {
+    ev.stopPropagation();
+    ui.menu = { x: 240, y: Math.max(20, ev.clientY - 200), title: `Player ${seat + 1}'s graveyard`, cards: p.graveyard };
+  }
+</script>
+
+<div class="pinfo p{seat}" class:top class:deciding>
+  <div class="name c{seat}">
+    <span class="avatar">{computer ? '🤖' : seat === 0 ? '♛' : '♜'}</span>
+    Player {seat + 1}{computer ? ' · computer' : ''}
+    {#if s.active === seat}<span class="badge-turn">TURN</span>{/if}
+    {#if deciding}<span class="badge-prio c{seat}">● {s.pending?.type === 'priority' ? 'PRIORITY' : 'DECIDING'}</span>{/if}
+    {#if p.lost}<span class="lost">LOST</span>{/if}
+  </div>
+  <div>
+    <button class="life" class:pick={targetable} data-life={seat} data-id="p{seat}" onclick={clickLife}
+      onmouseenter={() => targetable && (ui.hoverTarget = 'p' + seat)} onmouseleave={() => (ui.hoverTarget = null)}>
+      {shown}<small>LIFE</small>
+    </button>
+  </div>
+  <div class="counts">
+    <span class="chip" data-zone="lib{seat}" title="Library">📚 {p.library}</span>
+    <span class="chip" data-zone="hand{seat}" title="Hand">✋ {p.hand.length}</span>
+    <button class="chip click" data-zone="gy{seat}" onclick={showZone} title="Graveyard">🪦 {p.graveyard.length}</button>
+    {#each pool as x (x.c)}<span class="chip mana"><span class="pip {x.c}">{x.c === 'C' ? '◇' : x.c}</span>{x.n}</span>{/each}
+    {#each p.counters as [k, n] (k)}
+      <span class="chip" class:poison={k === 'poison'} title="{k} counters{k === 'poison' ? ' (10 or more: the player loses, 704.5c)' : ''}">{n} {k}</span>
+    {/each}
+  </div>
+</div>
+
+<style>
+  .pinfo {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    transition: background 0.3s;
+  }
+  .pinfo.top {
+    border-top: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .pinfo.deciding.p0 {
+    background: linear-gradient(90deg, rgba(226, 180, 90, 0.09), transparent);
+  }
+  .pinfo.deciding.p1 {
+    background: linear-gradient(90deg, rgba(127, 168, 216, 0.09), transparent);
+  }
+  .name {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: currentColor;
+    color: #111;
+    font-size: 14px;
+  }
+  .p0 .avatar {
+    background: var(--p0);
+  }
+  .p1 .avatar {
+    background: var(--p1);
+  }
+  .life {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: none;
+    border: none;
+    color: var(--text);
+    cursor: default;
+  }
+  .life small {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .life.pick {
+    outline: 3px solid var(--pick);
+    cursor: pointer;
+    background: rgba(244, 208, 111, 0.12);
+    animation: glow 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    to {
+      box-shadow: 0 0 18px rgba(244, 208, 111, 0.6);
+    }
+  }
+  .counts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip.mana {
+    color: var(--pick);
+  }
+  .chip.poison {
+    color: #9be36b;
+    border-color: currentColor;
+  }
+  .badge-turn,
+  .badge-prio {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+  .badge-turn {
+    color: #111;
+  }
+  .p0 .badge-turn {
+    background: var(--p0);
+  }
+  .p1 .badge-turn {
+    background: var(--p1);
+  }
+  .badge-prio {
+    border: 1px solid currentColor;
+  }
+  .lost {
+    color: var(--atk);
+    font-weight: 800;
+  }
+</style>

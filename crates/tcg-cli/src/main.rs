@@ -12,7 +12,7 @@ usage:
   tcg pool                         the card pool, with capability status
   tcg check FILE...                compile card files; report errors or the capability status
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
-  tcg bundle                       write web/pool.bundle (the card pool for the simulator page)
+  tcg bundle                       write web/public/pool.bundle (the card pool for the simulator)
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
   tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
   tcg bench [--games N]            random games per second and decisions per second";
@@ -129,7 +129,8 @@ fn main() -> ExitCode {
         }
         Some("bundle") => {
             let root = tcg_harness::repo_root();
-            let out = root.join("web/pool.bundle");
+            let out = root.join("web/public/pool.bundle");
+            std::fs::create_dir_all(root.join("web/public")).expect("web/public");
             std::fs::write(&out, tcg_play::bundle(&root)).expect("write bundle");
             println!("wrote {}", out.display());
         }

@@ -1,2 +1,4 @@
-tcg_play.wasm
-pool.bundle
+node_modules
+dist
+public/tcg_play.wasm
+public/pool.bundle

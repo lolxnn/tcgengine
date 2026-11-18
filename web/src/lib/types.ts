@@ -1,0 +1,119 @@
+// The JSON the session (crates/tcg-play) answers with. Every rule is the engine's; the page
+// only draws this and sends back the index of the chosen option.
+
+export type Seat = 0 | 1;
+
+export interface Obj {
+  id: string;
+  /** The card's identity across zones (an object changes with each zone change, 400.7). */
+  key: string | number;
+  name: string | null;
+  img: string;
+  text: string;
+  types: string;
+  tapped: boolean;
+  damage: number;
+  power: number | null;
+  toughness: number | null;
+  controller: Seat;
+  counters: [string, number][];
+  /** An object id, or "p0"/"p1" for an Aura on a player. */
+  attached: string | null;
+  token: boolean;
+  ability: boolean;
+  attacking: boolean;
+  blocking: string[];
+  targets: string[];
+}
+
+export interface Player {
+  life: number;
+  library: number;
+  lost: boolean;
+  /** W U B R G C */
+  pool: number[];
+  counters: [string, number][];
+  hand: Obj[];
+  graveyard: Obj[];
+}
+
+export type OptionCat = 'play' | 'cast' | 'act' | 'mana' | 'pick' | 'attack' | 'block' | 'pay' | 'pass' | 'done' | 'cancel' | 'other';
+
+export interface Option {
+  i: number;
+  label: string;
+  cat: OptionCat | string;
+  obj: string | null;
+}
+
+export type DecisionType = 'priority' | 'attackers' | 'blockers' | 'mana' | 'pay' | 'target' | 'choose' | string;
+
+export interface Pending {
+  decider: Seat;
+  for: Seat;
+  kind: string;
+  type: DecisionType;
+  options: Option[];
+}
+
+export interface Recent {
+  text: string;
+  ids: string[];
+}
+
+export interface State {
+  turn: number;
+  active: Seat;
+  step: string | null;
+  outcome: string | null;
+  players: [Player, Player];
+  battlefield: Obj[];
+  stack: Obj[];
+  exile: Obj[];
+  pending: Pending | null;
+  log: string[];
+  recent: Recent[];
+  steps: string[];
+  answers: number;
+  paying: boolean;
+}
+
+export interface PoolCard {
+  name: string;
+  img: string;
+  text: string;
+  land: boolean;
+  cost: string;
+  mv: number;
+  /** A subset of "WUBRG". */
+  colors: string;
+  types: string;
+  subtypes: string;
+  pt: string | null;
+}
+
+export interface Debug {
+  frames: { name: string; detail: string }[];
+  batches: { batch: string; events: { id: number; lineage: number; text: string; cause: string; private: boolean; raw: string }[] }[];
+  hash: string;
+  events: number;
+  answers: number;
+  nodes: number;
+  snapshots: number;
+}
+
+/** [id, parent, turn, decider, onPath, label] */
+export type TreeNode = [number, number, number, Seat, boolean, string];
+/** [node, turn, decider, human, label] */
+export type PathNode = [number, number, Seat, boolean, string];
+
+export interface Inspect {
+  name: string;
+  printed: string;
+  projected: string;
+  view: string;
+}
+
+export interface EngineError {
+  error: string;
+}

@@ -1,10 +1,16 @@
 #!/bin/sh
-# Build the simulator (web/): the engine as wasm, the card pool bundle; then serve the folder.
-# Static files only: any web server works; this one is Python's.
+# Build and run the simulator (web/, Svelte 5 + Vite): the engine as wasm and the card pool
+# bundle go to web/public; then the dev server (hot reload). `scripts/web.sh build` makes a
+# static build in web/dist instead (any web server can serve it), and `preview` serves that.
 set -e
 cd "$(dirname "$0")/.."
 cargo build -q --release -p tcg-play --target wasm32-unknown-unknown
-cp target/wasm32-unknown-unknown/release/tcg_play.wasm web/
+mkdir -p web/public
+cp target/wasm32-unknown-unknown/release/tcg_play.wasm web/public/
 cargo run -q --release -p tcg-cli -- bundle
-echo "open http://localhost:${PORT:-8000}"
-exec python3 -m http.server -d web "${PORT:-8000}"
+[ -d web/node_modules ] || npm --prefix web install
+case "${1:-dev}" in
+  build) npm --prefix web run build ;;
+  preview) npm --prefix web run build && exec npm --prefix web run preview ;;
+  *) exec npm --prefix web run dev ;;
+esac

@@ -1,0 +1,96 @@
+// Per-browser preferences (localStorage). Read and written through `settings`, a runes object:
+// components read `settings.autoPay`, write `settings.autoPay = false`, and it's saved.
+
+export type ViewMode = 'all' | '' | 'p1' | 'p2';
+export type Opponent = 'human' | 'ai' | 'random';
+
+interface Saved {
+  autoPay: boolean;
+  autoPass: boolean;
+  flip: boolean;
+  rewinds: boolean;
+  animations: boolean;
+  view: ViewMode;
+  stops: string[];
+  opponent: Opponent;
+  aiDelay: number;
+  sound: boolean;
+}
+
+const DEFAULTS: Saved = {
+  autoPay: true,
+  autoPass: true,
+  flip: false,
+  rewinds: false,
+  animations: true,
+  view: 'all',
+  stops: [],
+  opponent: 'human',
+  aiDelay: 450,
+  sound: false,
+};
+
+const KEY = 'tcg-settings-v2';
+
+function load(): Saved {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Saved>) };
+  } catch {
+    // Storage blocked (private mode): defaults.
+  }
+  return { ...DEFAULTS };
+}
+
+class Settings {
+  autoPay = $state(DEFAULTS.autoPay);
+  autoPass = $state(DEFAULTS.autoPass);
+  flip = $state(DEFAULTS.flip);
+  rewinds = $state(DEFAULTS.rewinds);
+  animations = $state(DEFAULTS.animations);
+  view = $state<ViewMode>(DEFAULTS.view);
+  stops = $state<string[]>(DEFAULTS.stops);
+  /** Who plays Player 2: you (hot seat), the computer, or random moves. */
+  opponent = $state<Opponent>(DEFAULTS.opponent);
+  /** The computer's thinking time per decision, in ms. */
+  aiDelay = $state(DEFAULTS.aiDelay);
+  sound = $state(DEFAULTS.sound);
+
+  constructor() {
+    Object.assign(this, load());
+  }
+
+  save(): void {
+    const s: Saved = {
+      autoPay: this.autoPay,
+      autoPass: this.autoPass,
+      flip: this.flip,
+      rewinds: this.rewinds,
+      animations: this.animations,
+      view: this.view,
+      stops: this.stops,
+      opponent: this.opponent,
+      aiDelay: this.aiDelay,
+      sound: this.sound,
+    };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch {
+      // Not saved; fine.
+    }
+  }
+
+  toggleStop(step: string): void {
+    this.stops = this.stops.includes(step) ? this.stops.filter((x) => x !== step) : [...this.stops, step];
+    this.save();
+  }
+
+  /** The `auto PAY PASS STOPS` command for the session. */
+  autoCommand(): string {
+    return `auto ${this.autoPay ? 1 : 0} ${this.autoPass ? 1 : 0} ${this.stops.join(',') || '-'}`;
+  }
+}
+
+export const settings = new Settings();
+
+export const reducedMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
