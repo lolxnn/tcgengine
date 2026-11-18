@@ -1,6 +1,7 @@
 # Granting and removing abilities: self-modifying programs
 
-*Opinion, 2026-11-18. Status: proposal for review before any implementation.*
+*Opinion, 2026-11-18. Option B accepted in review; four corrections applied (see the end).
+Status: design agreed, not implemented.*
 
 ## The problem, named
 
@@ -11,18 +12,19 @@ Granted abilities can grant abilities in turn, and layer 6 (613.1f) adds and rem
 while the abilities that do the adding and removing are themselves in layer 6. That is
 self-modifying code, with three properties that make it tractable:
 
-1. **The code is never written at run time.** Every ability that can ever be granted is
-   text printed on some card (113.10: an effect "gains" or "has" an ability its text
-   states). The set of definitions is finite and known when the card pool is loaded.
-2. **What changes at run time is values, not code**: which object has a definition, the
-   values its parameters were given, who granted it, and for how long.
+1. **Every definition is written before the game.** An ability that can be granted is text
+   printed on some card (113.10: an effect "gains" or "has" an ability its text states), or
+   an ability of another object chosen by a query (below). Either way the definitions come
+   from the loaded card pool; no ability *text* is composed at run time.
+2. **What changes at run time is values and selections, not definitions**: which object has
+   a definition, its arguments, where the grant came from, for how long, and which existing
+   definitions a query currently selects.
 3. **The circularity is the CR's, and the CR already resolves it**: layers, timestamps
-   (613.7a) and dependencies (613.8), which the projection implements. Nothing new has to
-   be invented for "a granted ability that grants an ability"; it's another rule in layer 6.
+   (613.7a) and dependencies (613.8), which the projection implements.
 
 So the question is not *whether* to support self-modification but **where the line between
-code and data is drawn**. My opinion: code is only what the compiler sees; the game state
-holds references and values, never programs.
+code and data is drawn**: code is only what the compiler sees; the game state holds
+references and values, never programs.
 
 ## How common (corpus, 2026-11-18)
 
@@ -47,66 +49,97 @@ with content**: a parameterized keyword or an inline quoted ability.
 - A keyword is a bare name in layer 6; `lose-ability`, `lose-all-abilities` exist.
 - A card can grant only abilities it declares itself (`hidden` + `grant-own`, as with copy
   exceptions, 707.9b).
+- **Grant by query already exists** for one case: `activated-abilities-of` (Necrotic Ooze)
+  gives an object the activated abilities of the objects a query selects, re-evaluated on
+  every projection.
 - Flashback is a special `Ability::Flashback(Cost)`, so it can't be granted or asked about
-  (Snapcaster Mage, Past in Flames, Runic Repetition are blocked).
+  (Snapcaster Mage, Past in Flames, Runic Repetition are blocked). Its exile rider is
+  already recorded on the spell's stack data (`StackData.flashback`), not on the ability.
 - Abilities are referenced as `AbilityRef::Card { card, index }`: a definition in the
-  database plus an index. **This is already the right shape**; the proposal extends it.
+  database plus an index. **This is already the right shape**; the design extends it.
 
 ## The options
 
-**A. Programs as game data.** A granted ability carries its compiled program in the effect
-(as some engines do by cloning ability objects). Simple to start; but every snapshot, the
-undo journal, the canonical hash and replays then contain programs, identity of "the same
-ability" becomes structural comparison of trees, and the cost grows with every grant.
-Linked abilities (607), "once each turn" tracking and the stack's reference to its ability
-all need an identity that a cloned tree doesn't give for free. I'd rule this out.
+**A. Programs as game data.** A granted ability carries its compiled program in the effect.
+Every snapshot, the undo journal, the canonical hash and replays then contain programs,
+identity of "the same ability" becomes structural comparison of trees, and linked
+abilities (607), "once each turn" tracking and the stack's reference to its ability need an
+identity a cloned tree doesn't give. Ruled out.
 
-**B. Interned definitions with closures (recommended).** At load time, the compiler
-registers every ability definition it finds, including every quoted ability nested inside
-an effect, in the card database, exactly as token definitions, emblems and back faces are
-registered today. A granted ability in the game state is a small value:
+**B. Interned definitions with closures (accepted).** The compiler registers every ability
+definition it finds, including every quoted ability nested inside an effect, in the card
+database, as token definitions, emblems and back faces are registered today. A granted
+ability in the game state is a small value (defunctionalization plus closure conversion).
+
+**C. Per-keyword engine code.** One Rust case per keyword. It is the per-card escape-hatch
+growth rejected for phase-rs. Ruled out, except for keywords whose rules are procedures
+(combat damage, timing, targeting legality).
+
+## The design (B)
+
+### 1. An ability instance: definition, arguments, provenance
 
 ```
-GrantedAbility { def: AbilityId, args: [Value], granted_by: ObjectId, effect: EffectId }
+AbilityInstance {
+    def: AbilityId,            // interned definition (printed, keyword, or quoted)
+    args: [Value],             // closure parameters, captured referents included
+    provenance: Provenance,    // where this instance came from (metadata)
+}
+Provenance = Printed | Granted { effect: EffectKey, source: ObjectId } | Counter | Query { … }
 ```
 
-That is defunctionalization plus closure conversion, the textbook way to make higher-order
-programs serializable.
+Printed, keyword and granted abilities all have this shape; activation, triggers, statics
+and the stack don't care which kind an instance is.
 
-**C. Per-keyword engine code.** Each parameterized keyword handled in Rust (a flashback
-case in casting, a ward case in targeting, …). Fast to write one at a time; it is exactly
-the per-card escape-hatch growth rejected for phase-rs. Ruled out except for the keywords
-whose rules are procedures (combat damage, timing, targeting legality).
+**Identity** (what "once each turn", linked abilities (607) and the stack's reference to
+its ability key on) is **(object, definition, provenance)**, **never the arguments**.
 
-## Recommendation: B, with four rules
+### 2. Provenance and captured referents are different things
 
-### 1. One shape for all abilities: a definition id plus arguments
+Two questions that look alike:
 
-Printed, keyword and granted abilities are all `(definition, arguments)`. Printed abilities
-have no arguments; `(keyword protection (color red))` has one. Layer 6 adds and removes
-instances; the rest of the engine (activation, triggers, statics, the stack) doesn't need
-to know whether an instance was printed or granted.
+- **Provenance** (instance metadata): *which effect gave this object this instance?* It
+  serves layer ordering (613.7a timestamps, 613.8 dependencies), the end of a duration,
+  removal of the grant, and identity.
+- **A captured referent** (an ordinary closure parameter): *which object does the
+  ability's text mean?* Blazing Torch's granted "{T}, Sacrifice Blazing Torch: …" means the
+  Torch. The compiler makes that reference a parameter, filled when the grant is made.
 
-### 2. The compiler closes quoted abilities over what they capture
+They diverge when an ability is **re-granted**: if Necrotic Ooze (or a copy effect) gives
+another object the ability the Torch granted, the new instance's provenance is the Ooze's
+effect, while its parameter still names the Torch. Keeping them separate keeps both
+answers right. (Today Blazing Torch is approximated by name.)
 
-A quoted ability may refer to its surroundings: "the exiled card", "its mana cost", the
-creature the effect targeted. The compiler turns every such reference into an explicit
-**parameter** of the interned definition, and the granting effect fills the parameters
-**when the effect begins** (the same moment 611.2c fixes the affected set). Inside the
-definition only three things are free:
+### 3. When arguments are evaluated
 
-- `this`: the object that has the ability (as for any ability);
-- `granted-by`: the object whose effect granted it (Blazing Torch's "sacrifice Blazing
-  Torch" on the equipped creature; today it's approximated by name);
-- the parameters.
+- **Resolving effects** (a spell or ability that grants for a duration) fix their arguments
+  **when the effect begins**, as 611.2c fixes the affected set: Snapcaster's flashback cost
+  is the card's mana cost at that moment.
+- **Static abilities** (611.3a: not "locked in") don't lock anything: their grants, and the arguments
+  of those grants, are **re-evaluated on every projection** ("creatures you control have
+  ward {X}, where X is …" changes as X changes).
 
-This is the part to get right once, in the compiler. If it's loose, granted abilities read
-the wrong values in ways that only surface in rare interactions.
+Because arguments aren't part of identity, a static grant whose argument changes is still
+the same instance: an activated-this-turn record, a pending trigger or a linked exile isn't
+lost when the value moves.
 
-### 3. Keywords are named prelude definitions; names matter in few places
+### 4. Three ways to grant, one representation
+
+| form | definitions | when evaluated |
+|---|---|---|
+| **literal** (`gains flying`, a quoted ability) | interned from the granting card's text | arguments: 611.2c for effects, every projection for statics |
+| **keyword with arguments** (`protection (color red)`, `ward (cost {2})`) | prelude `defkeyword`, interned | same |
+| **by query** ("has all activated abilities of creature cards in graveyards": Necrotic Ooze, Experiment Kraj, Mairsil) | the definitions of the objects the query selects, already interned | the query, every projection |
+
+A query grant composes the *set* of abilities at run time but never their text: each
+selected instance is an existing definition (with its own arguments, and provenance
+`Query`). `activated-abilities-of` becomes the first instance of a general
+`(abilities-of QUERY :kind activated|triggered|all)` grant.
+
+### 5. Keywords are named prelude definitions; names matter in few places
 
 `(defkeyword NAME (PARAMS) ABILITY…)` already exists; parameters become real. The engine
-reads a keyword's **name** only where a rule needs the name:
+reads a keyword's **name** only where a rule needs it:
 
 - "loses X" / "has X" / "with(out) X": by name;
 - redundancy: one flag per keyword (702.9c: several flying are redundant; 702.16g: each
@@ -114,47 +147,68 @@ reads a keyword's **name** only where a rule needs the name:
 - keyword counters (122.1b): a counter grants the named keyword;
 - the procedural keywords the kernel reads (first strike, trample, deathtouch, flash, …).
 
-Everything else about a keyword is its prelude expansion.
+### 6. Casting permissions and alternative costs are separate primitives
 
-### 4. One new primitive instead of per-keyword engine code: casting permissions
+Two independent things a rule or effect can provide:
 
-Flashback is "you may cast this card from your graveyard [for this alternative cost]" plus
-"if it would leave the stack, exile it instead" (702.34a). The second part is an existing
-replacement. The first is a **casting permission** (601.3: a player can begin to cast a
-spell only if a rule or effect allows it), optionally with an alternative cost (118.9).
-That one primitive also expresses, with no further engine work:
+- a **casting permission** (601.3): this player may begin to cast this card from this zone
+  (and when);
+- an **alternative cost** (118.9): a cost they may pay rather than the mana cost.
 
-| card | in this model |
-|---|---|
-| Snapcaster Mage, Past in Flames | grant `(keyword flashback (cost (mana-cost-of it)))` |
-| Runic Repetition | `(has flashback)` |
-| Skaab Ruinator | a permission to cast this card from the graveyard |
-| Rooftop Storm | a permission with an alternative cost of {0} for Zombie spells |
+| card | permission | alternative cost |
+|---|---|---|
+| Skaab Ruinator ("you may cast this card from your graveyard") | yes | no |
+| Rooftop Storm ("pay {0} rather than … for Zombie creature spells") | no (the normal permission from hand applies) | yes |
+| flashback (702.34a) | yes (from the graveyard) | yes (the flashback cost), coupled: the permission is only for casting with that cost |
 
-Later sets bring escape, jump-start, retrace, disturb, foretell, plot, and "you may cast
-… from exile": all permissions, none needing new engine code.
+Riders that follow from **how a spell was cast** ("if it would leave the stack, exile it
+instead" for flashback) belong to the **spell's cast record** (which permission and which
+cost were used), as `StackData.flashback` already does, not to the ability that allowed
+it. Then a granted flashback, a printed one and a permission from another card all
+produce the same record, and the rider can't be lost if the granting ability disappears
+while the spell is on the stack.
+
+With these: Snapcaster Mage and Past in Flames grant `(keyword flashback (cost
+(mana-cost-of it)))`; Runic Repetition asks `(has flashback)`; Skaab Ruinator is a
+permission; Rooftop Storm is an alternative cost. Later sets (escape, jump-start, retrace,
+disturb, foretell, plot, "cast … from exile") are combinations of the two.
 
 ## What I'd leave out
 
-- **Text-changing effects** (layer 3, "change the text of target card by replacing all
-  instances of one color word"). Rare; they edit words, not abilities, and the design
-  doesn't depend on them.
-- **Abilities composed at run time from parts**, which no card does.
+- **Text-changing effects** (layer 3, replacing color or type words in an object's text).
+  Rare; they edit words, not abilities, and nothing here depends on them.
 
 ## Costs and risks
 
-- Medium refactor: `AbilityRef` gains arguments and a granting source; layer 6 adds
-  instances; `Ability::Flashback` moves to the prelude; casting reads permissions instead of
-  a flashback special case. The golden hash changes; M12 and SOM (468 cards, 179 tests)
-  are the regression net.
+- Medium refactor: `AbilityRef` becomes an instance with arguments and provenance; layer 6
+  adds instances; `activated-abilities-of` generalizes to `abilities-of`;
+  `Ability::Flashback` moves to the prelude; casting reads permissions and alternative costs
+  instead of a flashback special case. The golden hash changes; M12 and SOM (468 cards,
+  179 tests) are the regression net.
 - Interning grows the database by the quoted abilities in the pool (hundreds, not
   thousands); the game state stays as small as today.
-- Risk: closure conversion has edge cases (a quoted ability inside a quoted ability, a
-  captured variable that is itself a set fixed by 611.2c). They should be covered by tests
-  written from the corpus examples, before the conversion of further sets relies on them.
+- Risk: closure conversion has edge cases (a quoted ability inside a quoted ability; a
+  captured set fixed by 611.2c; a re-granted ability whose referent left the battlefield).
+  Tests written from corpus examples should cover them before further sets rely on them.
 
 ## Why now
 
 Ward and protection-from appear in nearly every modern set; kicker, cycling, equip and the
-permission keywords follow. Every set converted before this lands adds workarounds
-(approximations by name, cards left blocked) that would be redone afterwards.
+permission keywords follow. Every set converted before this lands adds workarounds that
+would be redone afterwards.
+
+## Review (2026-11-18)
+
+Option B accepted, with four corrections, all applied above:
+
+1. `granted-by` was one concept; it is two: **provenance** (instance metadata) and the
+   **captured referent** (a closure parameter). They diverge when an ability is re-granted.
+2. **Static grants don't lock arguments**: re-evaluated on every projection; arguments are
+   not part of instance identity.
+3. **Grant by query** ("has all activated abilities of …": Necrotic Ooze, Experiment Kraj,
+   Mairsil) is a form of its own. The original claim that no card composes abilities at run
+   time was false as stated: queries compose the set at run time; only definitions are
+   fixed.
+4. **Casting permissions and alternative costs are separate**: Rooftop Storm is only a
+   cost, Skaab Ruinator only a permission, flashback one of each; the exile rider lives on
+   the spell's cast record, not on the ability.
