@@ -1,0 +1,106 @@
+//! Mana abilities (605.3b: they resolve immediately, no stack) and ignoring a static effect
+//! where allowed (116.2d).
+
+use super::*;
+
+impl Game {
+    pub(crate) fn step_mana_ability(
+        &mut self,
+        player: PlayerId,
+        source: ObjectId,
+        ability: ManaAbility,
+        stage: u8,
+    ) -> Next {
+        match (ability, stage) {
+            // 305.6: "{T}: Add [mana]": the cost and the mana in one action.
+            (ManaAbility::Intrinsic(c), _) => Next::Then(propose(
+                Cause::TapForMana,
+                vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
+            )),
+            (ManaAbility::Printed { card, ability: i }, 0) => {
+                let cost = match self.db.def(card).abilities.get(i as usize).map(Ability::unhidden) {
+                    Some(Ability::Activated { cost, .. }) => cost.clone(),
+                    _ => Cost::default(),
+                };
+                if cost.mana.is_none() && cost.parts == [CostPart::Tap] {
+                    return Next::Call(
+                        Frame::ManaAbility { player, source, ability, stage: 1 },
+                        propose(Cause::TapForMana, vec![Event::Tap { object: source }]),
+                    );
+                }
+                // 605.3: any other cost is paid like a cost, in its own scope (a failed payment
+                // is rolled back); then the ability's effect.
+                self.state.open_scope();
+                let mut pay =
+                    PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
+                pay.subject = Some(source);
+                self.last_pay = None;
+                Next::Call(Frame::ManaAbility { player, source, ability, stage: 2 }, Frame::Pay(Box::new(pay)))
+            }
+            (ManaAbility::Printed { .. }, 2) if self.last_pay.take() != Some(true) => Next::Pop,
+            (ManaAbility::Printed { card, ability: i }, _) => {
+                let tapped_for_mana = stage == 1;
+                match self.chars(source).map(|_| card) {
+                    Some(card) => {
+                        let key = ProgKey { card, ability: i };
+                        let mut pf = ProgFrame::new(
+                            key,
+                            Ctx { this: source, you: player, it: None },
+                            vec![Value::None; program_of(self, key).binds.len()],
+                        );
+                        // 106.12: a {T} mana ability taps its permanent for mana.
+                        if tapped_for_mana {
+                            pf.mana_cause = Some(Cause::TapForMana);
+                        }
+                        Next::Then(Frame::Program(Box::new(pf)))
+                    }
+                    None => Next::Pop,
+                }
+            }
+        }
+    }
+
+    /// 116.2d: static abilities whose effect applies to `p`, that `p` may pay to ignore now.
+    pub(crate) fn ignorable(&self, p: PlayerId) -> Vec<(ObjectId, u16)> {
+        let mods = self.legal_mods(crate::chars::Subject::Player(p));
+        let mut out = Vec::new();
+        for &o in self.state.battlefield() {
+            if !mods.iter().any(|(_, ctx)| ctx.this == o) {
+                continue;
+            }
+            for (card, i) in self.card_abilities(o) {
+                if let Ability::Static { opts, .. } = self.db.def(card).abilities[i as usize].unhidden()
+                    && let Some(cost) = &opts.ignore
+                    && !self.state.ignores(p, o, u32::from(i))
+                    && self.afford(p, Ctx { this: o, you: p, it: None }, cost, None) != Afford::Unpayable
+                {
+                    out.push((o, i));
+                }
+            }
+        }
+        out
+    }
+
+    pub(crate) fn step_ignore(&mut self, player: PlayerId, source: ObjectId, ability: u16, stage: u8) -> Next {
+        match stage {
+            0 => {
+                let cost = self
+                    .chars(source)
+                    .and_then(|c| match self.db.def(c.card).abilities.get(ability as usize).map(Ability::unhidden) {
+                        Some(Ability::Static { opts, .. }) => opts.ignore.clone(),
+                        _ => None,
+                    })
+                    .unwrap_or_default();
+                self.state.open_scope();
+                let pay = PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
+                self.last_pay = None;
+                Next::Call(Frame::Ignore { player, source, ability, stage: 1 }, Frame::Pay(Box::new(pay)))
+            }
+            _ if self.last_pay.take() == Some(true) => Next::Then(propose(
+                Cause::Procedure,
+                vec![Event::Ignore { player, source, ability: u32::from(ability) }],
+            )),
+            _ => Next::Pop,
+        }
+    }
+}

@@ -1,0 +1,333 @@
+//! Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the
+//! checks, the ways and modes a card offers, and the total costs.
+
+use super::*;
+
+impl Game {
+    /// The card's spell program and its index, if it has one.
+    pub(super) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
+        let card = self.state.object(id)?.card;
+        self.db.def(card).abilities.iter().enumerate().find_map(|(i, a)| match a {
+            Ability::Spell(p) => Some((i as u16, p)),
+            _ => None,
+        })
+    }
+
+    /// 601.3, 117.1a, 307.1: cards `p` may begin to cast now.
+    pub(crate) fn castable(&self, p: PlayerId) -> Vec<ObjectId> {
+        let st = &self.state;
+        // 601.3: and cards a permission lets them cast from another zone (flashback, "you may
+        // cast this card from your graveyard"); cards a rule lets them cast from the top of
+        // their library (Garruk's Horde).
+        let from_graveyard = st
+            .player(p)
+            .graveyard
+            .iter()
+            .chain(st.exile())
+            .copied()
+            .filter(|&o| st.object(o).is_some_and(|x| x.owner == p) && !self.permissions(p, o).is_empty());
+        let top: Vec<ObjectId> = st
+            .player(p)
+            .library
+            .last()
+            .copied()
+            .filter(|&o| {
+                self.legal_mods(Subject::Player(p))
+                    .iter()
+                    .any(|(m, ctx)| matches!(m, Mod::PlayFromTop(pr) if self.matches(*ctx, &[], o, pr)))
+            })
+            .into_iter()
+            .collect();
+        let from_graveyard = from_graveyard.chain(top);
+        st.player(p).hand.iter().copied().chain(from_graveyard).filter(|&o| self.cast_check(p, o).is_ok()).collect()
+    }
+
+    /// Why `p` can't begin to cast `o` now (the first rule that stops it), or `Ok` if they can:
+    /// the checks `castable` makes, in its order. The zone permission (601.3) is the caller's.
+    pub(crate) fn cast_check(&self, p: PlayerId, o: ObjectId) -> Result<(), Unplayable> {
+        let st = &self.state;
+        let Some(c) = self.chars(o) else { return Err(Unplayable::Unsupported) };
+        if c.is(CardType::Land) {
+            return Err(Unplayable::Land);
+        }
+        if self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err()) {
+            return Err(Unplayable::Unsupported);
+        }
+        // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
+        // effect letting the player cast it as though it had flash.
+        let flash_for = self
+            .legal_mods(Subject::Player(p))
+            .iter()
+            .any(|(m, ctx)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, &[], o, pred)));
+        if !(c.is(CardType::Instant) || c.has("flash") || flash_for) {
+            if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
+                return Err(Unplayable::SorceryTiming);
+            }
+            if !st.stack().is_empty() {
+                return Err(Unplayable::StackNotEmpty);
+            }
+        }
+        // 101.2: "can't cast" rules on the player (split second).
+        if self
+            .legal_mods(Subject::Player(p))
+            .iter()
+            .any(|(m, ctx)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, &[], o, pred)))
+        {
+            return Err(Unplayable::CantCast);
+        }
+        let ctx = Ctx { this: o, you: p, it: None };
+        let (header_ok, extra) = match self.spell_program(o) {
+            Some((_, prog)) => {
+                (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone())
+            }
+            // A permanent spell: an Aura targets what it will enchant (303.4a).
+            None => {
+                let card = self.state.object(o).expect("card").card;
+                (self.targets_possible(ctx, &[], &self.aura_targets(card)), self.card_additional_cost(card))
+            }
+        };
+        if !header_ok {
+            return Err(Unplayable::NoTargets);
+        }
+        if self.payable_modes(p, o, extra.as_ref()).is_empty() {
+            return Err(Unplayable::CantPay);
+        }
+        Ok(())
+    }
+
+    /// 601.2c, 115.1: whether each target slot that needs a target has a candidate. A slot
+    /// that may take none ("up to three") needs nothing; one whose candidates depend on an
+    /// earlier choice (cards in the targeted player's graveyard) is checked when it's chosen.
+    pub(super) fn targets_possible(&self, ctx: Ctx, env: &[Value], slots: &[tcg_ir::Target]) -> bool {
+        slots.iter().all(|t| {
+            t.min == 0
+                || t.mode.is_some()
+                || alloc::format!("{:?}", t.from).contains("Var(")
+                || !target_candidates(self, ctx, env, &t.from).is_empty()
+        })
+    }
+
+    /// 601.3: the permissions to cast `o` from the zone it's in, for `p` (its owner): each
+    /// with the alternative cost it requires, if any, and its exile rider.
+    pub(super) fn permissions(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
+        let Some(zone) = self.state.object(o).map(|x| x.zone) else { return Vec::new() };
+        self.legal_mods_env(Subject::Object(o))
+            .into_iter()
+            .filter_map(|(m, ctx, env)| match m {
+                Mod::MayCast { from, cost, exile } if crate::interp::zone_of(from) == zone && ctx.you == p => {
+                    Some(CastMode { alt: cost.map(|c| self.fix_cost(ctx, &env, c)), exile, coupled: true })
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// The ways `p` may cast `o` now (601.2b, 601.3, 118.9): the normal permission (from the
+    /// hand, or the top of the library under a rule) and permissions from effects, each with
+    /// the mana cost or an alternative cost.
+    pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
+        let Some(obj) = self.state.object(o) else { return Vec::new() };
+        let alts: Vec<Cost> = self
+            .legal_mods_env(Subject::Player(p))
+            .into_iter()
+            .filter_map(|(m, ctx, env)| match m {
+                Mod::AltCost { spells, cost } if self.matches(ctx, &env, o, &spells) => {
+                    Some(self.fix_cost(ctx, &env, cost))
+                }
+                _ => None,
+            })
+            .collect();
+        let normal =
+            |exile: bool| {
+                core::iter::once(CastMode { alt: None, exile, coupled: false })
+                    .chain(alts.iter().map(move |c| CastMode { alt: Some(c.clone()), exile, coupled: false }))
+            };
+        let mut out: Vec<CastMode> = Vec::new();
+        let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
+        if obj.zone == Zone::Hand || top {
+            out.extend(normal(false));
+        }
+        for perm in self.permissions(p, o) {
+            match perm.alt {
+                Some(_) => out.push(perm),
+                None => out.extend(normal(perm.exile)),
+            }
+        }
+        out
+    }
+
+    /// The cast modes `p` can pay for (with the spell's additional cost).
+    pub(super) fn payable_modes(&self, p: PlayerId, o: ObjectId, extra: Option<&Cost>) -> Vec<CastMode> {
+        let ctx = Ctx { this: o, you: p, it: None };
+        self.cast_modes(p, o)
+            .into_iter()
+            .filter(|mode| {
+                let mut cost = extra.cloned().unwrap_or_default();
+                let mut m = match &mode.alt {
+                    // 601.2f: the alternative cost plus increases.
+                    Some(alt) => {
+                        let mut m = alt.mana.unwrap_or_default();
+                        m.generic = m.generic.saturating_add_signed(self.cost_change(o));
+                        cost.parts.extend(alt.parts.iter().cloned());
+                        m
+                    }
+                    None => self.prospective_mana_cost(o, p),
+                };
+                m.x = 0;
+                cost.mana = Some(m);
+                self.afford(p, ctx, &cost, None) != Afford::Unpayable
+            })
+            .collect()
+    }
+
+    /// A cost with its mana-valued parts fixed (a keyword's cost parameter, 601.2f).
+    pub(super) fn fix_cost(&self, ctx: Ctx, env: &[Value], mut c: Cost) -> Cost {
+        let mut m = c.mana.unwrap_or_default();
+        let mut any = c.mana.is_some();
+        c.parts.retain(|part| match part {
+            CostPart::Mana(e) => {
+                if let Value::Mana(v) = self.eval(ctx, env, e) {
+                    m.generic += v.generic;
+                    m.x += v.x;
+                    for k in 0..5 {
+                        m.colored[k] += v.colored[k];
+                        m.phyrexian[k] += v.phyrexian[k];
+                    }
+                    any = true;
+                } else {
+                    // No mana cost: this way of casting isn't available (an impossible cost).
+                    m.generic = u32::MAX / 4;
+                    any = true;
+                }
+                false
+            }
+            _ => true,
+        });
+        if any {
+            c.mana = Some(m);
+        }
+        c
+    }
+
+    /// 601.2f: mana cost plus cost increases.
+    /// 601.2f for a card not yet cast: its total mana cost as the spell it would become. Rules
+    /// for "spells" see it (the casting probe), and its own cost changes that function on the
+    /// stack (Stoic Rebuttal) count when their condition holds.
+    pub(crate) fn prospective_mana_cost(&self, card: ObjectId, p: PlayerId) -> ManaCost {
+        self.casting_probe.set(Some(card));
+        let mut m = self.total_mana_cost(card);
+        self.casting_probe.set(None);
+        let Some(def) = self.state.object(card).map(|o| self.db.def(o.card)) else { return m };
+        let ctx = Ctx { this: card, you: p, it: None };
+        let own: i32 = def
+            .abilities
+            .iter()
+            .filter_map(|a| match a {
+                Ability::Static { opts, rules } if opts.zone == Some(tcg_ir::ZoneName::Stack) => Some((opts, rules)),
+                _ => None,
+            })
+            .filter(|(opts, _)| opts.cond.as_ref().is_none_or(|c| self.eval(ctx, &[], c).truthy()))
+            .flat_map(|(_, rules)| rules.iter())
+            .map(|r| match r {
+                tcg_ir::Rule::CostChange { spells, generic } if self.matches(ctx, &[], card, spells) => {
+                    self.eval(ctx, &[], generic).int() as i32
+                }
+                _ => 0,
+            })
+            .sum();
+        m.generic = m.generic.saturating_add_signed(own);
+        m
+    }
+
+    pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {
+        let m = self.chars(card).and_then(|c| c.mana_cost).unwrap_or_default();
+        self.total_from(card, m)
+    }
+
+    /// 601.2f: the total mana cost from a base (the mana cost or an alternative cost).
+    pub(super) fn total_from(&self, card: ObjectId, mut m: ManaCost) -> ManaCost {
+        // 601.2f: increases, then reductions; the generic part can't go below {0}.
+        m.generic = m.generic.saturating_add_signed(self.cost_change(card));
+        // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
+        let x = m.x * self.state.stack_data(card).map_or(0, |d| d.x);
+        match self.spell_program(card).and_then(|(_, p)| p.header.x_color) {
+            Some(c) => m.colored[c as usize] += x,
+            None => m.generic += x,
+        }
+        m.x = 0;
+        m
+    }
+
+    /// Whether activating non-mana (or, with `mana`, mana) abilities of `o` is forbidden for `p`.
+    pub(super) fn activation_forbidden(&self, p: PlayerId, o: ObjectId, mana: bool) -> bool {
+        self.legal_mods(Subject::Player(p))
+            .into_iter()
+            .chain(self.legal_mods(Subject::Object(o)))
+            .any(|(m, _)| matches!(m, Mod::CantActivate { non_mana } if !(mana && non_mana)))
+    }
+
+    /// 602.2: non-mana activated abilities `p` may activate now, from the battlefield and from
+    /// zones abilities say they function in (113.6).
+    pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, crate::db::CardId, u16, u16)> {
+        let st = &self.state;
+        let mut out = Vec::new();
+        let mut objects: Vec<(ObjectId, Zone)> = st.battlefield().iter().map(|&o| (o, Zone::Battlefield)).collect();
+        objects.extend(st.player(p).graveyard.iter().map(|&o| (o, Zone::Graveyard)));
+        for (o, zone) in objects {
+            let Some(c) = self.chars(o) else { continue };
+            if zone == Zone::Battlefield && c.controller != p {
+                continue;
+            }
+            for (card, i, nth, args) in self.ability_instances(o) {
+                let Ability::Activated { cost, opts, program } = self.db.def(card).abilities[i as usize].unhidden()
+                else {
+                    continue;
+                };
+                // The instance's arguments are its program's first bindings.
+                let mut env = args.clone();
+                env.resize(program.binds.len().max(env.len()), Value::None);
+                // 606.3: one loyalty ability per permanent per turn; "only once each turn".
+                if (opts.loyalty && self.state.loyalty_used(o))
+                    || (opts.once_each_turn && self.state.activated_this_turn(o, i))
+                {
+                    continue;
+                }
+                let functions_in = opts.zone.map_or(Zone::Battlefield, crate::interp::zone_of);
+                // 605.1a: a loyalty ability is never a mana ability, even when it adds mana.
+                if (is_mana_ability(program) && !opts.loyalty)
+                    || functions_in != zone
+                    || self.activation_forbidden(p, o, false)
+                {
+                    continue;
+                }
+                if opts.your_turn && p != st.active() {
+                    continue;
+                }
+                // 602.5b
+                if let Some(cond) = &opts.cond
+                    && !self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &env, cond).truthy()
+                {
+                    continue;
+                }
+                if opts.sorcery
+                    && !(p == st.active()
+                        && st.step().is_some_and(crate::state::Step::is_main)
+                        && st.stack().is_empty())
+                {
+                    continue;
+                }
+                let ctx = Ctx { this: o, you: p, it: None };
+                // With X in the cost the targets may depend on X, unknown before it's announced
+                // (602.2b): their existence is checked when they're chosen.
+                let x_cost = cost.mana.as_ref().is_some_and(|m| m.x > 0);
+                if !x_cost && !self.targets_possible(ctx, &env, &program.header.targets) {
+                    continue;
+                }
+                if self.afford_env(p, ctx, &env, cost, Some(o)) != Afford::Unpayable {
+                    out.push((o, card, i, nth));
+                }
+            }
+        }
+        out
+    }
+}

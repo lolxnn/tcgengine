@@ -1,0 +1,429 @@
+//! The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a
+//! cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
+
+use super::*;
+
+impl Game {
+    /// Whether some rule or ability changes how much mana is produced (v0.5 §5.8.3: Unknown).
+    pub(super) fn mana_can_grow(&self) -> bool {
+        let replaced = self.with_projection(|p| {
+            p.events.iter().any(|r| matches!(&r.rule, tcg_ir::Rule::Replace { pattern, .. } if pattern.kind == tcg_ir::EventKind::AddMana))
+        });
+        replaced
+            || self.state.battlefield().iter().any(|&id| {
+                self.card_abilities(id).iter().any(|&(card, i)| {
+                    matches!(&self.db.def(card).abilities[i as usize], Ability::Triggered { pattern, .. }
+                        if matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana))
+                })
+            })
+    }
+
+    /// An upper bound on the mana `p` could have now: the pool plus one activation of each mana
+    /// ability they can activate, counting what its `add-mana` statements add (106.4, 605).
+    pub(crate) fn mana_potential(&self, p: PlayerId) -> u32 {
+        fn added(g: &Game, ctx: crate::interp::Ctx, stmts: &[Stmt]) -> u32 {
+            stmts
+                .iter()
+                .map(|s| match s {
+                    Stmt::Verb(Verb::AddMana { mana, times, .. }) => {
+                        let each = match mana {
+                            tcg_ir::ManaSpec::Exactly(m) => m.generic + m.colored.iter().sum::<u32>(),
+                            _ => 1,
+                        };
+                        let n = times.as_ref().map_or(1, |t| g.eval(ctx, &[], t).int().max(0) as u32);
+                        each * n
+                    }
+                    Stmt::As { stmt, .. } => added(g, ctx, core::slice::from_ref(stmt)),
+                    Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => added(g, ctx, body),
+                    Stmt::If { then, otherwise, .. } => added(g, ctx, then).max(added(g, ctx, otherwise)),
+                    _ => 0,
+                })
+                .sum()
+        }
+        let pool: u32 = self.state.player(p).pool.iter().sum();
+        let abilities: u32 = self
+            .mana_abilities(p)
+            .into_iter()
+            .map(|(o, a)| match a {
+                ManaAbility::Intrinsic(_) => 1,
+                ManaAbility::Printed { card, ability } => {
+                    match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+                        Some(Ability::Activated { program, .. }) => {
+                            added(self, crate::interp::Ctx { this: o, you: p, it: None }, &program.body)
+                        }
+                        _ => 1,
+                    }
+                }
+            })
+            .sum();
+        pool + abilities
+    }
+
+    /// 605: mana abilities `p` can activate now (sources untapped; creatures not summoning sick,
+    /// 302.6).
+    pub(crate) fn mana_abilities(&self, p: PlayerId) -> Vec<(ObjectId, ManaAbility)> {
+        let st = &self.state;
+        let mut out = Vec::new();
+        for &o in st.battlefield() {
+            let Some(c) = self.chars(o) else { continue };
+            let obj = st.object(o).expect("permanent");
+            if c.controller != p {
+                continue;
+            }
+            // 302.6, 702.10b: a {T} cost needs an untapped permanent that isn't summoning sick.
+            let sick = c.is(CardType::Creature)
+                && obj.control_turn >= st.turn_number()
+                && obj.control_turn != 0
+                && !c.has("haste");
+            let can_tap = !obj.tapped && !sick;
+            if c.is(CardType::Land) && can_tap {
+                for (i, t) in ["plains", "island", "swamp", "mountain", "forest"].iter().enumerate() {
+                    if c.subtypes.iter().any(|s| s == t) {
+                        out.push((o, ManaAbility::Intrinsic(i as u8)));
+                    }
+                }
+            }
+            if self.activation_forbidden(p, o, true) {
+                continue;
+            }
+            for (card, i) in self.card_abilities(o) {
+                if let Ability::Activated { cost, program, opts } = &self.db.def(card).abilities[i as usize]
+                    && is_mana_ability(program)
+                    && !opts.loyalty
+                    && (can_tap || !cost.parts.contains(&CostPart::Tap))
+                    // 605.3a: its other costs must be payable (no mana: no recursion).
+                    && (cost.mana.is_some()
+                        || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
+                        || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.iter().filter(|x| !matches!(x, CostPart::Tap)).cloned().collect() }, Some(o)) != Afford::Unpayable)
+                    // 602.5b (Mox Opal)
+                    && opts.cond.as_ref().is_none_or(|c| {
+                        self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], c).truthy()
+                    })
+                {
+                    out.push((o, ManaAbility::Printed { card, ability: i }));
+                }
+            }
+        }
+        out
+    }
+
+    /// A mana ability's cost (an intrinsic one is {T}, 305.6).
+    pub(super) fn mana_ability_cost(&self, a: ManaAbility) -> Cost {
+        match a {
+            ManaAbility::Intrinsic(_) => Cost { mana: None, parts: alloc::vec![CostPart::Tap] },
+            ManaAbility::Printed { card, ability } => {
+                match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+                    Some(Ability::Activated { cost, .. }) => cost.clone(),
+                    _ => Cost::default(),
+                }
+            }
+        }
+    }
+
+    /// 106.6: the spending restriction of a mana ability's mana, if any.
+    pub(super) fn restricted_producer(&self, source: ObjectId, a: ManaAbility) -> Option<tcg_ir::Pred> {
+        let _ = source;
+        let ManaAbility::Printed { card, ability } = a else { return None };
+        match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+            Some(Ability::Activated { program, .. }) => program.body.iter().find_map(|s| match s {
+                Stmt::Verb(Verb::AddMana { only: Some(p), .. }) => Some(p.clone()),
+                _ => None,
+            }),
+            _ => None,
+        }
+    }
+
+    /// The colors one activation of a mana ability can produce, and how many units.
+    pub(super) fn produces(&self, source: ObjectId, a: ManaAbility) -> (u8, u32) {
+        match a {
+            ManaAbility::Intrinsic(c) => (1 << c, 1),
+            ManaAbility::Printed { card, ability: i } => {
+                let Ability::Activated { program, .. } = self.db.def(card).abilities[i as usize].unhidden() else {
+                    return (0, 0);
+                };
+                let mut mask = 0u8;
+                let mut units = 0u32;
+                for s in &program.body {
+                    if let Stmt::Verb(Verb::AddMana { mana, times, .. }) = s {
+                        // "Add {G} for each …": that many times.
+                        let k = times.as_ref().map_or(1, |t| {
+                            let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
+                            self.eval(Ctx { this: source, you, it: None }, &[], t).int().max(0) as u32
+                        });
+                        match mana {
+                            ManaSpec::OneOf(cs) => {
+                                cs.iter().for_each(|&c| mask |= 1 << c);
+                                units += k;
+                            }
+                            ManaSpec::Exactly(m) => {
+                                for (c, n) in m.colored.iter().enumerate() {
+                                    if *n > 0 {
+                                        mask |= 1 << c;
+                                        units += n * k;
+                                    }
+                                }
+                                if m.generic > 0 {
+                                    mask |= 1 << 5;
+                                    units += m.generic * k;
+                                }
+                            }
+                        }
+                    }
+                }
+                (mask, units)
+            }
+        }
+    }
+
+    /// v0.5 §5.8.3: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
+    /// while every mana source gives one unit of one of a set of colors; `Unknown` otherwise.
+    pub(crate) fn afford(&self, p: PlayerId, ctx: Ctx, cost: &Cost, source: Option<ObjectId>) -> Afford {
+        self.afford_env(p, ctx, &[], cost, source)
+    }
+
+    /// `afford`, with the bindings the cost reads (an ability instance's arguments).
+    pub(crate) fn afford_env(
+        &self,
+        p: PlayerId,
+        ctx: Ctx,
+        env: &[Value],
+        cost: &Cost,
+        source: Option<ObjectId>,
+    ) -> Afford {
+        // Mana replacement effects and triggered mana abilities (Mana Reflection, Overgrowth)
+        // can make more mana than the sources show: their total isn't known in advance.
+        let mut unknown = self.mana_can_grow();
+        // Non-mana components.
+        let mut reserved: Vec<ObjectId> = Vec::new();
+        let mut extra_mana = tcg_ir::ManaCost::default();
+        for part in &cost.parts {
+            match part {
+                CostPart::Tap => {
+                    // A source that left (e.g. sacrificed as another part of this cost) can't tap.
+                    let ok = source.is_some_and(|s| {
+                        let Some(o) = self.state.object(s) else { return false };
+                        let creature = self.chars(s).is_some_and(|c| c.is(CardType::Creature));
+                        !(o.tapped
+                            || creature
+                                && o.control_turn >= self.state.turn_number()
+                                && o.control_turn != 0
+                                && !self.chars(s).is_some_and(|c| c.has("haste")))
+                    });
+                    if !ok {
+                        return Afford::Unpayable;
+                    }
+                    reserved.extend(source);
+                }
+                // 701.17b, 118.3: milling N as a cost needs N cards.
+                CostPart::Mill(n) => {
+                    if (self.state.player(p).library.len() as u32) < *n {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::PayLife(n) => {
+                    // 119.4
+                    if self.state.player(p).life < i64::from(*n) {
+                        return Afford::Unpayable;
+                    }
+                }
+                // 107.4f: 2 life, or else one mana of its color.
+                CostPart::Phyrexian(c) => {
+                    if self.state.player(p).life < 2 {
+                        extra_mana.colored[*c as usize] += 1;
+                    }
+                }
+                // 606.4, 118.3: counters to remove must be there.
+                CostPart::Loyalty(n) if *n < 0 => {
+                    if source.is_none_or(|s| self.counters_on(s, "loyalty") < n.unsigned_abs()) {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::Loyalty(_) => {}
+                CostPart::RemoveCounters { kind, n } => {
+                    if source.is_none_or(|s| self.counters_on(s, kind) < *n) {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::TapUntapped { from, count, .. } => {
+                    let c: Vec<ObjectId> = self
+                        .eval(ctx, env, from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped && x.zone == Zone::Battlefield))
+                        .collect();
+                    if (c.len() as u32) < *count {
+                        return Afford::Unpayable;
+                    }
+                }
+                CostPart::GenericMana(_) => unknown = true,
+                // X may be 0 (announced later, 601.2b).
+                CostPart::ExileX { .. } => {}
+                // A mana cost given by an expression: part of the mana to pay (none: unpayable).
+                // (X in a mana cost paid this way is 0.)
+                CostPart::Mana(e) => match self.eval(ctx, env, e) {
+                    Value::Mana(c) => {
+                        extra_mana.generic += c.generic;
+                        for k in 0..5 {
+                            extra_mana.colored[k] += c.colored[k];
+                            extra_mana.phyrexian[k] += c.phyrexian[k];
+                        }
+                    }
+                    // It depends on a choice made while paying ("pay its mana cost"): unknown.
+                    _ => unknown = true,
+                },
+                CostPart::Sacrifice { from, count, .. }
+                | CostPart::Discard { from, count, .. }
+                | CostPart::ExileFrom { from, count, .. } => {
+                    let c = self.eval(ctx, env, from).objects();
+                    if (c.len() as u32) < *count {
+                        return Afford::Unpayable;
+                    }
+                    reserved.extend(c);
+                }
+            }
+        }
+        let mut m = cost.mana.unwrap_or_default();
+        m.generic += extra_mana.generic;
+        for k in 0..5 {
+            m.colored[k] += extra_mana.colored[k];
+            m.phyrexian[k] += extra_mana.phyrexian[k];
+        }
+        // 107.4f, 119.4: Phyrexian symbols are paid with 2 life each while the life lasts, else
+        // with mana of their color. Life for some but not all: which ones is a choice (Unknown).
+        let phyrexian: u32 = m.phyrexian.iter().sum();
+        if phyrexian > 0 {
+            let life = self.state.player(p).life;
+            if life < 2 {
+                for k in 0..5 {
+                    m.colored[k] += m.phyrexian[k];
+                }
+            } else if life < 2 * i64::from(phyrexian) {
+                unknown = true;
+            }
+            m.phyrexian = [0; 5];
+        }
+        if m.mana_value() == 0 {
+            return if unknown { Afford::Unknown } else { Afford::Payable };
+        }
+        // Supply: pool units, then sources (a source reserved by another component, e.g. a
+        // creature that might be sacrificed, makes the answer Unknown).
+        let pool = self.state.player(p).pool;
+        let mut units: Vec<u8> = Vec::new();
+        for (c, n) in pool.iter().enumerate() {
+            units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
+        }
+        // 106.6: restricted mana counts when it may pay for this (the spell, or the ability's
+        // source: `ctx.this`).
+        for (c, r) in &self.state.player(p).restricted {
+            if self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], ctx.this, &r.only) {
+                units.push(1u8 << c);
+            }
+        }
+        // A source's {T} abilities share one tap: they're one supply (the union of their
+        // colors). An ability that also costs mana (a filter, "{1}, {T}: Add one mana of any
+        // color") is an alternative use of the tap whose mana cost joins the demand.
+        // Per source: (free colors, free units, filter: (colors, units, its mana cost)).
+        type Filter = Option<(u8, u32, tcg_ir::ManaCost)>;
+        let mut tapped: Vec<(ObjectId, u8, u32, Filter)> = Vec::new();
+        let mut over = false;
+        for (o, a) in self.mana_abilities(p) {
+            let (mask, n) = self.produces(o, a);
+            if let Some(only) = self.restricted_producer(o, a)
+                && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &only)
+            {
+                continue;
+            }
+            if reserved.contains(&o) {
+                unknown = true;
+                continue;
+            }
+            // Several units of one color ({C}{C}) are exact; mixed or chosen colors aren't.
+            if n != 1 && mask.count_ones() != 1 {
+                unknown = true;
+            }
+            let cost = self.mana_ability_cost(a);
+            if !cost.parts.contains(&CostPart::Tap) {
+                if cost.mana.is_some() {
+                    unknown = true;
+                }
+                units.extend(core::iter::repeat_n(mask, n as usize));
+                continue;
+            }
+            let i = match tapped.iter().position(|t| t.0 == o) {
+                Some(i) => i,
+                None => {
+                    tapped.push((o, 0, 0, None));
+                    tapped.len() - 1
+                }
+            };
+            let t = &mut tapped[i];
+            match cost.mana {
+                Some(c) => {
+                    if t.3.is_some() {
+                        unknown = true; // two filters on one source: not modelled
+                    }
+                    t.3 = Some((mask, n, c));
+                }
+                None => {
+                    // One tap, either ability: the union of colors is exact when both make the
+                    // same amount ({W} or {B}: Plains made a Swamp); with different amounts the
+                    // union at the larger amount is an upper bound (it may say yes wrongly,
+                    // never no).
+                    if t.2 != 0 && t.2 != n {
+                        over = true;
+                    }
+                    t.1 |= mask;
+                    t.2 = t.2.max(n);
+                }
+            }
+        }
+        // Which filters are used: every combination (few sources have one).
+        let filters: Vec<usize> = (0..tapped.len()).filter(|&i| tapped[i].3.is_some()).collect();
+        if filters.len() > 6 {
+            unknown = true;
+        }
+        let combos = if filters.len() > 6 { 1u32 } else { 1u32 << filters.len() };
+        let mut any_ok = false;
+        for combo in 0..combos {
+            let mut units = units.clone();
+            let mut m = m;
+            for (i, t) in tapped.iter().enumerate() {
+                let used = filters.iter().position(|&f| f == i).is_some_and(|k| combo & (1 << k) != 0);
+                match (&t.3, used) {
+                    (Some((mask, n, c)), true) => {
+                        units.extend(core::iter::repeat_n(*mask, *n as usize));
+                        m.generic += c.generic;
+                        for k in 0..5 {
+                            m.colored[k] += c.colored[k];
+                            m.phyrexian[k] += c.phyrexian[k];
+                        }
+                    }
+                    _ => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
+                }
+            }
+            if Self::hall(&units, &m) {
+                any_ok = true;
+                break;
+            }
+        }
+        match (any_ok, unknown, over) {
+            (_, true, _) => Afford::Unknown,
+            (true, false, true) => Afford::Unknown,
+            (true, false, false) => Afford::Payable,
+            // Even the upper bound can't pay.
+            (false, false, _) => Afford::Unpayable,
+        }
+    }
+
+    /// Whether these mana units (each a set of colors) can pay `m`: enough units, and Hall's
+    /// condition over subsets of the five colors.
+    pub(super) fn hall(units: &[u8], m: &tcg_ir::ManaCost) -> bool {
+        if (units.len() as u32) < m.mana_value() {
+            return false;
+        }
+        (1u8..32).all(|subset| {
+            let demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| m.colored[c]).sum();
+            demand <= units.iter().filter(|&&u| u & subset != 0).count() as u32
+        })
+    }
+}

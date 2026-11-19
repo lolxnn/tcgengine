@@ -1,0 +1,179 @@
+//! Resolving a spell or ability (608).
+
+use super::*;
+
+impl Game {
+    pub(crate) fn step_resolve(&mut self, object: ObjectId, stage: u8) -> Next {
+        // 303.4f: an Aura that entered becomes attached to what it targeted.
+        if stage == 2 {
+            let target = self.state.log().iter().rev().find_map(|e| match e.env.event {
+                Event::BecameTarget { object: o, target, .. } if o == object => Some(target),
+                _ => None,
+            });
+            return match (self.state.successor(object), target) {
+                (Some(aura), Some(to)) if self.state.object(aura).is_some_and(|a| a.zone == Zone::Battlefield) => {
+                    let e = match to {
+                        TargetChoice::Object(to) => Event::Attach { object: aura, to, from: None },
+                        TargetChoice::Player(to) => Event::AttachPlayer { object: aura, to },
+                    };
+                    Next::Then(propose(Cause::Resolve, vec![e]))
+                }
+                _ => Next::Pop,
+            };
+        }
+        let Some(obj) = self.state.object(object) else { return Next::Pop };
+        if obj.zone != Zone::Stack {
+            return Next::Pop;
+        }
+        let card = obj.card;
+        let controller = obj.controller;
+        let data = self.state.stack_data(object).cloned().unwrap_or_default();
+        let is_ability = data.ability.is_some();
+        let key = match data.ability {
+            Some((_, i)) => Some(ProgKey { card, ability: i }),
+            None => self.spell_program(object).map(|(i, _)| ProgKey { card, ability: i }),
+        };
+        if stage == 1 {
+            // 608.2n: an instant or sorcery goes to its owner's graveyard; an ability ceases to exist.
+            let e = if is_ability {
+                Event::AbilityRemoved { object }
+            } else {
+                Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: Zone::Graveyard,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: None,
+                    new: None,
+                }
+            };
+            return Next::Then(propose(Cause::Resolve, vec![e]));
+        }
+        let Some(key) = key else {
+            // 608.3b: an Aura spell whose target is illegal doesn't resolve.
+            let players = self.enchant_players(card);
+            let pred = self.enchant_pred(card);
+            if pred.is_some() || players.is_some() {
+                let sctx = Ctx { this: object, you: controller, it: None };
+                let legal = data.targets.first().copied().flatten().is_some_and(|t| {
+                    // Still a legal target (hexproof, protection …) and still enchantable.
+                    let candidates = self.targets_of(ProgKey { card, ability: u16::MAX });
+                    let still = candidates.first().is_some_and(|slot| {
+                        crate::interp::target_candidates(self, sctx, &data.env, &slot.from).contains(&t)
+                    });
+                    still
+                        && match (t, &pred, &players) {
+                            (TargetChoice::Object(o), Some(pred), _) => {
+                                self.state.object(o).is_some_and(|x| x.zone == Zone::Battlefield)
+                                    && self.matches(sctx, &[], o, pred)
+                            }
+                            (TargetChoice::Player(p), _, Some(_)) => self.state.player(p).lost.is_none(),
+                            _ => false,
+                        }
+                });
+                let e = Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: if legal { Zone::Battlefield } else { Zone::Graveyard },
+                    position: Position::Top,
+                    tapped: false,
+                    controller: if legal { Some(controller) } else { None },
+                    new: None,
+                };
+                if !legal {
+                    return Next::Then(propose(Cause::Fizzle, vec![e]));
+                }
+                return Next::Call(Frame::Resolve { object, stage: 2 }, propose(Cause::Resolve, vec![e]));
+            }
+            // 608.3: a permanent spell enters the battlefield under its controller's control.
+            return Next::Then(propose(
+                Cause::Resolve,
+                vec![Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: Zone::Battlefield,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: Some(controller),
+                    new: None,
+                }],
+            ));
+        };
+        let prog = match &data.program {
+            Some(p) => (**p).clone(),
+            None => program_of(self, key).clone(),
+        };
+        let this = data.ability.map_or(object, |(src, _)| src);
+        let ctx = Ctx { this, you: controller, it: None };
+        let mut env = data.env.clone();
+        // 603.4: an intervening "if" is checked again as the ability resolves.
+        if let Some((_, i)) = data.ability
+            && data.program.is_none()
+            && let Some(tcg_ir::Ability::Triggered { opts, .. }) =
+                self.db.def(card).abilities.get(i as usize).map(|a| a.unhidden())
+            && let Some(cond) = &opts.cond
+        {
+            let mut e2 = env.clone();
+            e2.resize(prog.binds.len().max(e2.len()), Value::None);
+            if !self.eval(ctx, &e2, cond).truthy() {
+                return Next::Then(propose(Cause::Resolve, vec![Event::AbilityRemoved { object }]));
+            }
+        }
+        env.resize(prog.binds.len(), Value::None);
+        // 608.2b: targets still legal? (700.2: only the chosen mode's, indexed as when cast.)
+        let chosen_mode = prog.header.mode.and_then(|b| env.get(b.0 as usize)).map(|v| v.int() as u32);
+        let slots: Vec<&tcg_ir::Target> =
+            prog.header.targets.iter().filter(|t| mode_applies(t.mode, chosen_mode, prog.header.modes_any)).collect();
+        let mut any_legal = slots.is_empty();
+        for (slot, t) in slots.into_iter().enumerate() {
+            let candidates = target_candidates(self, Ctx { this, you: controller, it: None }, &env, &t.from);
+            if !(t.min == 1 && t.max == 1) {
+                // A multi-target slot: illegal targets are dropped (608.2b); with none left it's
+                // as if it had none.
+                let kept: Vec<TargetChoice> = match &env[t.bind.0 as usize] {
+                    Value::Targets(v) => v.iter().copied().filter(|x| candidates.contains(x)).collect(),
+                    _ => Vec::new(),
+                };
+                if !kept.is_empty() || t.min == 0 {
+                    any_legal = true;
+                }
+                env[t.bind.0 as usize] = Value::Targets(kept);
+                continue;
+            }
+            let chosen = data.targets.get(slot).copied().flatten();
+            let legal = chosen.is_some_and(|c| candidates.contains(&c));
+            if legal {
+                any_legal = true;
+            } else {
+                env[t.bind.0 as usize] = Value::None;
+            }
+        }
+        if !any_legal {
+            let e = if is_ability {
+                Event::AbilityRemoved { object }
+            } else {
+                Event::Move {
+                    object,
+                    card: None,
+                    from: Zone::Stack,
+                    to: Zone::Graveyard,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: None,
+                    new: None,
+                }
+            };
+            return Next::Then(propose(Cause::Fizzle, vec![e]));
+        }
+        let mut pf = match &data.program {
+            Some(p) => ProgFrame::rule(crate::interp::Prog::Rule(p.clone()), ctx, env),
+            None => ProgFrame::new(key, ctx, env),
+        };
+        pf.stack = Some(object);
+        Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(pf)))
+    }
+}

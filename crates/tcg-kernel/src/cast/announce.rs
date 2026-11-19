@@ -1,0 +1,200 @@
+//! Starting to cast or activate (601.2a, 602.2): the frames, and the target slots of what is
+//! being cast, an Aura's from its enchant ability included (303.4a, 702.5d).
+
+use super::*;
+
+impl Game {
+    pub(crate) fn begin_cast(&self, player: PlayerId, card: ObjectId) -> Frame {
+        let key = ProgKey {
+            card: self.state.object(card).expect("card").card,
+            ability: self.spell_program(card).map_or(u16::MAX, |(i, _)| i),
+        };
+        let extra = match self.spell_program(card) {
+            Some((_, prog)) => prog.header.additional_cost.clone(),
+            None => self.card_additional_cost(self.state.object(card).expect("card").card),
+        };
+        let modes = self.payable_modes(player, card, extra.as_ref());
+        Frame::Cast(Box::new(CastFrame {
+            player,
+            from: card,
+            ability: None,
+            key,
+            object: None,
+            stage: 0,
+            slot: 0,
+            trigger: None,
+            mode: (modes.len() == 1).then(|| modes[0].clone()),
+            modes,
+            picked: Vec::new(),
+            dividing: None,
+            rule: None,
+            free: false,
+            mode_bound: false,
+            args: Vec::new(),
+        }))
+    }
+
+    pub(crate) fn begin_activate(
+        &self,
+        player: PlayerId,
+        source: ObjectId,
+        card: crate::db::CardId,
+        ability: u16,
+        nth: u16,
+    ) -> Frame {
+        // A copy's abilities are the copied card's (707.2); a granted one, the granting card's.
+        let key = ProgKey { card, ability };
+        let args = self
+            .ability_instances(source)
+            .into_iter()
+            .find(|x| x.0 == card && x.1 == ability && x.2 == nth)
+            .map(|x| x.3)
+            .unwrap_or_default();
+        Frame::Cast(Box::new(CastFrame {
+            player,
+            from: source,
+            ability: Some(ability),
+            key,
+            object: None,
+            stage: 0,
+            slot: 0,
+            trigger: None,
+            modes: Vec::new(),
+            mode: None,
+            picked: Vec::new(),
+            dividing: None,
+            rule: None,
+            free: false,
+            mode_bound: false,
+            args,
+        }))
+    }
+
+    /// 603.3: put a pending triggered ability on the stack (no cost; targets chosen now).
+    pub(crate) fn begin_trigger(&self, t: crate::state::PendingTrigger, index: u32) -> Frame {
+        Frame::Cast(Box::new(CastFrame {
+            player: t.controller,
+            from: t.source,
+            ability: Some(t.ability),
+            key: ProgKey { card: t.card, ability: t.ability },
+            object: None,
+            stage: 10,
+            slot: 0,
+            trigger: Some((index, t.env)),
+            modes: Vec::new(),
+            mode: None,
+            picked: Vec::new(),
+            dividing: None,
+            rule: t.program,
+            free: false,
+            mode_bound: false,
+            args: Vec::new(),
+        }))
+    }
+
+    /// Cast a card without paying its mana cost, as part of a resolving effect.
+    pub(crate) fn begin_cast_free(&self, player: PlayerId, card: ObjectId) -> Frame {
+        let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
+        c.free = true;
+        c.modes = Vec::new();
+        c.mode = Some(CastMode { alt: None, exile: false, coupled: false });
+        Frame::Cast(c)
+    }
+
+    /// The target slots of what a cast frame announces.
+    pub(super) fn frame_targets(&self, c: &CastFrame) -> Vec<tcg_ir::Target> {
+        let all = match &c.rule {
+            Some(p) => p.header.targets.clone(),
+            None => self.targets_of(c.key),
+        };
+        // 700.2, 601.2c: a mode's targets only if that mode was chosen.
+        let any = self.frame_header(c).is_some_and(|h| h.modes_any);
+        let chosen = c.object.and_then(|o| {
+            let bind = self.frame_header(c)?.mode?;
+            self.state.stack_data(o).and_then(|d| d.env.get(bind.0 as usize).cloned()).map(|v| v.int() as u32)
+        });
+        all.into_iter().filter(|t| mode_applies(t.mode, chosen, any)).collect()
+    }
+
+    /// The program header of what a cast frame announces (none for a permanent spell).
+    pub(super) fn frame_header(&self, c: &CastFrame) -> Option<tcg_ir::Header> {
+        match &c.rule {
+            Some(p) => Some(p.header.clone()),
+            None => self.header(c.key).map(|p| p.header.clone()),
+        }
+    }
+
+    pub(super) fn header(&self, key: ProgKey) -> Option<&Program> {
+        (key.ability != u16::MAX).then(|| program_of(self, key))
+    }
+
+    /// 303.4a: an Aura spell targets what it will enchant ("Enchant [quality]").
+    pub(super) fn enchant_pred(&self, card: crate::db::CardId) -> Option<tcg_ir::Pred> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::Enchant(p) => Some(p.clone()),
+            _ => None,
+        })
+    }
+
+    /// 118.8: a permanent card's "As an additional cost to cast this spell".
+    pub(super) fn card_additional_cost(&self, card: crate::db::CardId) -> Option<Cost> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::AdditionalCost(c) => Some(c.clone()),
+            _ => None,
+        })
+    }
+
+    /// 702.5d: the players an "Enchant player" Aura can enchant.
+    pub(crate) fn enchant_players(&self, card: crate::db::CardId) -> Option<tcg_ir::Expr> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::EnchantPlayer(e) => Some(e.clone()),
+            _ => None,
+        })
+    }
+
+    /// The target slots of what is being cast or activated.
+    pub(super) fn targets_of(&self, key: ProgKey) -> Vec<tcg_ir::Target> {
+        match self.header(key) {
+            Some(p) => p.header.targets.clone(),
+            None => self.aura_targets(key.card),
+        }
+    }
+
+    /// 303.4a, 702.5d: an Aura spell's target slot, from its "Enchant …" ability (none for other
+    /// cards).
+    pub(super) fn aura_targets(&self, card: crate::db::CardId) -> Vec<tcg_ir::Target> {
+        match () {
+            _ if self.enchant_players(card).is_some() => alloc::vec![tcg_ir::Target {
+                bind: tcg_ir::Bind(0),
+                from: self.enchant_players(card).expect("enchant player"),
+                min: 1,
+                max: 1,
+                divide: None,
+                evenly: false,
+                shares: None,
+                other_than: Vec::new(),
+                mode: None,
+            }],
+            _ => self
+                .enchant_pred(card)
+                .map(|pred| {
+                    alloc::vec![tcg_ir::Target {
+                        bind: tcg_ir::Bind(0),
+                        from: tcg_ir::Expr::Objects {
+                            zones: alloc::vec![tcg_ir::ZoneName::Battlefield],
+                            owner: None,
+                            pred
+                        },
+                        min: 1,
+                        max: 1,
+                        divide: None,
+                        evenly: false,
+                        shares: None,
+                        other_than: Vec::new(),
+                        mode: None,
+                    }]
+                })
+                .unwrap_or_default(),
+        }
+    }
+}

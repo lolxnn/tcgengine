@@ -1,0 +1,335 @@
+//! Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other
+//! parts.
+
+use super::*;
+
+impl Game {
+    pub(super) fn finish_pay(&mut self, f: &PayFrame, paid: bool) -> Next {
+        if f.own_scope {
+            if paid {
+                self.state.commit_scope();
+            } else {
+                self.state.rollback_scope();
+            }
+        }
+        self.last_pay = Some(paid);
+        Next::Pop
+    }
+
+    /// What can be spent now: a color of the pool (0..5), or 6 + the index of a restricted
+    /// mana whose restriction the payment's subject meets (106.6).
+    pub(super) fn spendable(&self, f: &PayFrame) -> Vec<u8> {
+        let p = self.state.player(f.player);
+        let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
+        let fits = |c: u8| (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c))) || f.generic > 0;
+        let mut out: Vec<u8> = (0..6u8).filter(|&c| p.pool[c as usize] > 0 && fits(c)).collect();
+        if let Some(s) = f.subject {
+            for (i, (c, r)) in p.restricted.iter().enumerate().take(249) {
+                let ctx = Ctx { this: r.this, you: r.you, it: None };
+                if fits(*c) && self.matches(ctx, &[], s, &r.only) {
+                    out.push(6 + i as u8);
+                }
+            }
+        }
+        out
+    }
+
+    pub(super) fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
+        // A pending mana part is added to the mana owed, not paid as a part.
+        if matches!(part, CostPart::Mana(_)) {
+            return false;
+        }
+        // 107.4f, 119.4: paying a Phyrexian symbol as a part is paying 2 life (its mana is
+        // spent like any other).
+        if matches!(part, CostPart::Phyrexian(_)) {
+            return self.state.player(f.player).life >= 2;
+        }
+        let cost = Cost { mana: None, parts: vec![part.clone()] };
+        self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this)) != Afford::Unpayable
+    }
+
+    pub(crate) fn step_pay(&mut self, mut f: Box<PayFrame>) -> Next {
+        let player = f.player;
+        // 400.7j: the cards a cost moved to a public zone, as the objects they became.
+        if let (Some((slot, old, many)), Some(object)) = (f.rebind.take(), f.object) {
+            let new: Vec<ObjectId> = old
+                .iter()
+                .filter_map(|&o| {
+                    self.state.successor(o).filter(|n| self.state.object(*n).is_some_and(|x| x.zone.is_public()))
+                })
+                .collect();
+            if new.len() == old.len() {
+                let value = if many { Value::Objects(new) } else { Value::Object(new[0]) };
+                return Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Bound { object, slot, value }]));
+            }
+        }
+        // A mana cost that depends on what another part chose ("pay its mana cost"): added to
+        // the mana owed once it can be read (the bindings are the spell's or ability's).
+        if f.parts.iter().any(|(_, p)| matches!(p, CostPart::Mana(_))) {
+            if let Some(o) = f.object
+                && let Some(d) = self.state.stack_data(o)
+            {
+                f.env = d.env.clone();
+            }
+            let ctx = f.ctx;
+            let env = f.env.clone();
+            let mut added = tcg_ir::ManaCost::default();
+            let mut any = false;
+            f.parts.retain(|(_, p)| match p {
+                CostPart::Mana(e) => match self.eval(ctx, &env, e) {
+                    Value::Mana(c) => {
+                        added.generic += c.generic;
+                        for k in 0..5 {
+                            added.colored[k] += c.colored[k];
+                            added.phyrexian[k] += c.phyrexian[k];
+                        }
+                        any = true;
+                        false
+                    }
+                    _ => true,
+                },
+                _ => true,
+            });
+            if any {
+                f.generic += added.generic;
+                for k in 0..5 {
+                    f.colored[k] += added.colored[k];
+                }
+                // 107.4f: its Phyrexian symbols become parts of their own.
+                let mut next = f.parts.iter().map(|(j, _)| j + 1).max().unwrap_or(0).max(1000);
+                for c in 0..5u8 {
+                    for _ in 0..added.phyrexian[c as usize] {
+                        f.parts.push((next, CostPart::Phyrexian(c)));
+                        next += 1;
+                    }
+                }
+                f.abilities_phase = added.mana_value() > 0;
+            }
+        }
+        if f.abilities_phase {
+            if self.mana_abilities(player).is_empty() {
+                let mut f = f;
+                f.abilities_phase = false;
+                return Next::Keep(Frame::Pay(f));
+            }
+            return Next::Ask(Frame::Pay(f), player, DecisionKind::ManaAbilities);
+        }
+        if let Some((i, chosen)) = &f.choosing {
+            let (i, chosen) = (*i, chosen.clone());
+            let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
+                CostPart::Sacrifice { from, count, .. }
+                | CostPart::Discard { from, count, .. }
+                | CostPart::ExileFrom { from, count, .. } => (self.eval(f.ctx, &f.env, from).objects(), *count),
+                CostPart::TapUntapped { from, count, .. } => (
+                    self.eval(f.ctx, &f.env, from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
+                        .collect(),
+                    *count,
+                ),
+                _ => unreachable!("choosing for a non-choice part"),
+            };
+            let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
+            let remaining = count - chosen.len() as u32;
+            return Next::Ask(
+                Frame::Pay(f),
+                player,
+                DecisionKind::ChooseObject { reason: Reason::Cost, from: left, remaining, can_stop: false },
+            );
+        }
+        if f.generic == 0 && f.colored == [0; 5] && f.parts.is_empty() {
+            return self.finish_pay(&f, true);
+        }
+        let can_spend = !self.spendable(&f).is_empty();
+        let can_part = f.parts.iter().any(|(_, p)| self.part_payable(&f, p));
+        if !can_spend && !can_part && !f.cancellable {
+            return self.finish_pay(&f, false);
+        }
+        if !can_spend && !can_part {
+            // Only Cancel remains: the payment can't be completed (118.3).
+            let (generic, colored, parts) = (f.generic, f.colored, f.parts.len() as u32);
+            return Next::Ask(Frame::Pay(f), player, DecisionKind::Pay { generic, colored, parts });
+        }
+        let (generic, colored, parts) = (f.generic, f.colored, f.parts.len() as u32);
+        Next::Ask(Frame::Pay(f), player, DecisionKind::Pay { generic, colored, parts })
+    }
+
+    pub(crate) fn handle_pay(&mut self, mut f: Box<PayFrame>, r: Response) -> Next {
+        match r {
+            Response::ActivateMana { source, ability } => {
+                let player = f.player;
+                Next::Call(Frame::Pay(f), Frame::ManaAbility { player, source, ability, stage: 0 })
+            }
+            Response::Done => {
+                f.abilities_phase = false;
+                Next::Keep(Frame::Pay(f))
+            }
+            Response::Cancel => self.finish_pay(&f, false),
+            Response::Spend(s) => {
+                let player = f.player;
+                let (c, event) = if s >= 6 {
+                    let index = u32::from(s - 6);
+                    (self.state.player(player).restricted[index as usize].0, Event::SpendRestricted { player, index })
+                } else {
+                    (s, Event::SpendMana { player, color: s })
+                };
+                // Colored first, then a Phyrexian symbol of that color (only its color or life
+                // pays it, so this is never worse than paying generic), then generic.
+                let phyrexian = f.parts.iter().position(|(_, p)| c < 5 && *p == CostPart::Phyrexian(c));
+                if c < 5 && f.colored[c as usize] > 0 {
+                    f.colored[c as usize] -= 1;
+                } else if let Some(k) = phyrexian {
+                    f.parts.remove(k);
+                } else {
+                    f.generic -= 1;
+                }
+                Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![event]))
+            }
+            Response::PayPart(i) => {
+                let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
+                match part {
+                    CostPart::Tap => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let object = f.ctx.this;
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Tap { object }]))
+                    }
+                    // 701.17a: the top N cards into the graveyard.
+                    CostPart::Mill(n) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let lib = self.state.player(f.player).library.clone();
+                        let events = lib
+                            .iter()
+                            .rev()
+                            .take(n as usize)
+                            .map(|&o| crate::frames::move_to(o, Zone::Graveyard, Position::Top))
+                            .collect();
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                    }
+                    // 107.4f: a Phyrexian symbol paid with 2 life.
+                    CostPart::Phyrexian(_) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let player = f.player;
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::LifeLoss { player, amount: 2 }]))
+                    }
+                    CostPart::PayLife(n) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let player = f.player;
+                        // 119.4: paying life is losing it.
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::LifeLoss { player, amount: n }]))
+                    }
+                    // 606.4: loyalty counters as the cost (and 606.3's once per turn).
+                    CostPart::Loyalty(n) => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let object = f.ctx.this;
+                        let kind = alloc::string::String::from("loyalty");
+                        let mut events = vec![Event::LoyaltyActivated { object }];
+                        match n {
+                            1.. => events.push(Event::PutCounters { object, kind, amount: n as u32 }),
+                            ..0 => events.push(Event::RemoveCounters { object, kind, amount: n.unsigned_abs() }),
+                            0 => {}
+                        }
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                    }
+                    CostPart::RemoveCounters { kind, n } => {
+                        f.parts.retain(|(j, _)| *j != i);
+                        let object = f.ctx.this;
+                        Next::Call(
+                            Frame::Pay(f),
+                            propose(Cause::Cost, vec![Event::RemoveCounters { object, kind, amount: n }]),
+                        )
+                    }
+                    _ => {
+                        f.choosing = Some((i, Vec::new()));
+                        Next::Keep(Frame::Pay(f))
+                    }
+                }
+            }
+            Response::Object(o) => {
+                let (i, mut chosen) = f.choosing.take().expect("choosing");
+                chosen.push(o);
+                let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
+                if let CostPart::TapUntapped { bind, count, .. } = part {
+                    if (chosen.len() as u32) < count {
+                        f.choosing = Some((i, chosen));
+                        return Next::Keep(Frame::Pay(f));
+                    }
+                    f.parts.retain(|(j, _)| *j != i);
+                    let mut events: Vec<Event> = Vec::new();
+                    if let Some(object) = f.object {
+                        let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
+                        events.push(Event::Bound { object, slot: bind.0, value });
+                    }
+                    events.extend(chosen.iter().map(|&object| Event::Tap { object }));
+                    return Next::Call(Frame::Pay(f), propose(Cause::Cost, events));
+                }
+                let (bind, count, to, cause) = match part {
+                    CostPart::Sacrifice { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Sacrifice),
+                    CostPart::Discard { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Discard),
+                    CostPart::ExileFrom { bind, count, .. } => (bind, count, Zone::Exile, Cause::Exile),
+                    _ => unreachable!(),
+                };
+                if (chosen.len() as u32) < count {
+                    f.choosing = Some((i, chosen));
+                    return Next::Keep(Frame::Pay(f));
+                }
+                f.parts.retain(|(j, _)| *j != i);
+                let mut events: Vec<Event> = Vec::new();
+                // The binding is Live: the objects as they were (608.2h reads their LKI).
+                if let Some(object) = f.object {
+                    let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
+                    events.push(Event::Bound { object, slot: bind.0, value });
+                    if cause != Cause::Sacrifice {
+                        f.rebind = Some((bind.0, chosen.clone(), count != 1));
+                    }
+                }
+                events.extend(chosen.iter().map(|&o| Event::Move {
+                    object: o,
+                    card: None,
+                    from: to,
+                    to,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: None,
+                    new: None,
+                }));
+                // 701.21a: sacrificing as a cost is sacrificing ("whenever you sacrifice"); other
+                // cost moves keep the Cost cause.
+                let cause = if cause == Cause::Sacrifice { Cause::Sacrifice } else { Cause::Cost };
+                Next::Call(Frame::Pay(f), propose(cause, events))
+            }
+            other => unreachable!("pay response {other:?}"),
+        }
+    }
+
+    pub(crate) fn legal_pay(&self, f: &PayFrame, out: &mut Vec<Response>) {
+        if f.abilities_phase {
+            out.extend(
+                self.mana_abilities(f.player)
+                    .into_iter()
+                    .map(|(source, ability)| Response::ActivateMana { source, ability }),
+            );
+            out.push(Response::Done);
+        } else if let Some((i, chosen)) = &f.choosing {
+            let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
+                CostPart::Sacrifice { from, .. }
+                | CostPart::Discard { from, .. }
+                | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &f.env, from).objects(),
+                CostPart::TapUntapped { from, .. } => self
+                    .eval(f.ctx, &f.env, from)
+                    .objects()
+                    .into_iter()
+                    .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
+                    .collect(),
+                _ => Vec::new(),
+            };
+            out.extend(from.into_iter().filter(|o| !chosen.contains(o)).map(Response::Object));
+        } else {
+            out.extend(self.spendable(f).into_iter().map(Response::Spend));
+            out.extend(f.parts.iter().filter(|(_, p)| self.part_payable(f, p)).map(|(i, _)| Response::PayPart(*i)));
+        }
+        if f.cancellable {
+            out.push(Response::Cancel);
+        }
+    }
+}

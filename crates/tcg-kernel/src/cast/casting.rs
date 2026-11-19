@@ -1,0 +1,444 @@
+//! Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a
+//! time, divisions, and the answers to each of those questions.
+
+use super::*;
+
+impl Game {
+    pub(crate) fn step_cast(&mut self, mut c: Box<CastFrame>) -> Next {
+        match c.stage {
+            // 603.3: it leaves the pending list first (outside the scope: an ability that can't
+            // be put on the stack is removed, 603.3d).
+            10 => {
+                let index = c.trigger.as_ref().map_or(0, |t| t.0);
+                c.stage = 0;
+                Next::Call(Frame::Cast(c), propose(Cause::Procedure, vec![Event::TriggerStacked { index }]))
+            }
+            // The bindings its pattern made (ir-v2 §9).
+            11 => {
+                c.stage = 2;
+                let object = c.object.expect("on the stack");
+                let events: Vec<Event> = c
+                    .trigger
+                    .as_ref()
+                    .map(|t| t.1.clone())
+                    .unwrap_or_default()
+                    .into_iter()
+                    .enumerate()
+                    .filter(|(_, v)| *v != Value::None)
+                    .map(|(i, value)| Event::Bound { object, slot: i as u16, value })
+                    .collect();
+                if events.is_empty() {
+                    return Next::Keep(Frame::Cast(c));
+                }
+                Next::Call(Frame::Cast(c), propose(Cause::Procedure, events))
+            }
+            // 601.2a / 602.2a: announce; the journal scope covers everything until 601.2i.
+            0 => {
+                self.state.open_scope();
+                c.stage = 1;
+                let e = match c.ability {
+                    None => Event::Move {
+                        object: c.from,
+                        card: None,
+                        from: Zone::Hand,
+                        to: Zone::Stack,
+                        position: Position::Top,
+                        tapped: false,
+                        controller: Some(c.player),
+                        new: None,
+                    },
+                    Some(i) => Event::AbilityOnStack {
+                        source: c.from,
+                        card: c.key.card,
+                        ability: i,
+                        controller: c.player,
+                        object: None,
+                        program: c.rule.clone(),
+                    },
+                };
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]))
+            }
+            1 => {
+                c.object = self.state.log().iter().rev().find_map(|e| match e.env.event {
+                    Event::Move { new: Some(n), .. } => Some(n),
+                    Event::AbilityOnStack { object: Some(n), .. } => Some(n),
+                    _ => None,
+                });
+                // 601.2b: the way it's cast (an alternative cost), when there's a choice.
+                if c.ability.is_none() && c.trigger.is_none() && c.mode.is_none() && c.modes.len() > 1 {
+                    let player = c.player;
+                    let max = c.modes.len() as u32 - 1;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::CastingCost, min: 0, max },
+                    );
+                }
+                // 702.34a: the exile rider is recorded on the spell.
+                if c.mode.as_ref().is_some_and(|m| m.exile) {
+                    let object = c.object.expect("on the stack");
+                    if !self.state.stack_data(object).is_some_and(|d| d.flashback) {
+                        return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Flashback { object }]));
+                    }
+                }
+                // An ability instance's arguments: its first bindings.
+                if !c.args.is_empty() {
+                    let object = c.object.expect("on the stack");
+                    let e = core::mem::take(&mut c.args)
+                        .into_iter()
+                        .enumerate()
+                        .map(|(i, value)| Event::Bound { object, slot: i as u16, value })
+                        .collect();
+                    return Next::Call(Frame::Cast(c), propose(Cause::Cast, e));
+                }
+                c.stage = if c.trigger.is_some() { 11 } else { 2 };
+                // 700.2a: the mode is chosen first.
+                if !c.mode_bound
+                    && c.trigger.is_none()
+                    && let Some(h) = self.frame_header(&c)
+                    && h.modes > 0
+                {
+                    let player = c.player;
+                    // 700.2d: one or more modes: any nonempty set of them, as a bitmask.
+                    let max = if h.modes_any { (1u32 << h.modes) - 1 } else { h.modes };
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::Mode, min: 1, max },
+                    );
+                }
+                // 601.2b, 602.2b: announce the value of X (a spell's mana cost, or an activation
+                // cost).
+                let ability_x = c.ability.is_some_and(|i| {
+                    matches!(self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden),
+                        Some(Ability::Activated { cost, .. }) if cost.mana.as_ref().is_some_and(|m| m.x > 0))
+                });
+                // An additional cost that exiles X cards: X is at most the cards there are.
+                let exile_x = c
+                    .ability
+                    .is_none()
+                    .then(|| self.header(c.key).and_then(|p| p.header.additional_cost.clone()))
+                    .flatten()
+                    .and_then(|cost| {
+                        cost.parts.iter().find_map(|p| match p {
+                            CostPart::ExileX { from, .. } => Some(from.clone()),
+                            _ => None,
+                        })
+                    });
+                if let Some(from) = exile_x {
+                    let ctx = Ctx { this: c.from, you: c.player, it: None };
+                    let max = self.eval(ctx, &[], &from).objects().len() as u32;
+                    let player = c.player;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::ChooseX, min: 0, max },
+                    );
+                }
+                if ability_x || (c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0)) {
+                    let pool: u32 = self.state.player(c.player).pool.iter().sum();
+                    let sources = self.mana_abilities(c.player).len() as u32;
+                    let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };
+                    let player = c.player;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::ChooseX, min: 0, max },
+                    );
+                }
+                Next::Keep(Frame::Cast(c))
+            }
+            // 601.2c: targets, one slot at a time.
+            2 => {
+                let object = c.object.expect("on the stack");
+                // 601.2d: announcing a division, one target at a time (the last gets the rest).
+                if let Some((slot, shares, left, amount)) = c.dividing.clone() {
+                    if left.len() <= 1 {
+                        let mut shares = shares;
+                        shares.extend(left.first().map(|&t| (t, amount)));
+                        c.dividing = None;
+                        let bind = self.frame_targets(&c)[slot as usize].shares.expect("shares").0;
+                        let e = Event::Bound { object, slot: bind, value: Value::Shares(shares) };
+                        return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]));
+                    }
+                    let max = amount - (left.len() as u32 - 1);
+                    let player = c.player;
+                    let kind = DecisionKind::ChooseNumber { reason: Reason::Divide(left[0]), min: 1, max };
+                    return Next::Ask(Frame::Cast(c), player, kind);
+                }
+                let targets = self.frame_targets(&c);
+                if let Some(t) = targets.get(c.slot as usize) {
+                    // An ability's `this` is its source (ir-v2 §7.1).
+                    let this = if c.ability.is_some() { c.from } else { object };
+                    let ctx = Ctx { this, you: c.player, it: None };
+                    let mut among = target_candidates(self, ctx, &[], &t.from);
+                    among.retain(|x| !c.picked.contains(x));
+                    // "another target" (115.3): not what the named earlier slots chose.
+                    if !t.other_than.is_empty() {
+                        let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                        for b in &t.other_than {
+                            // A single target is bound as the object or player; several as a list.
+                            let taken: Vec<TargetChoice> = match env.get(b.0 as usize) {
+                                Some(Value::Targets(v)) => v.clone(),
+                                Some(Value::Object(o)) => alloc::vec![TargetChoice::Object(*o)],
+                                Some(Value::Player(p)) => alloc::vec![TargetChoice::Player(*p)],
+                                _ => Vec::new(),
+                            };
+                            among.retain(|x| !taken.contains(x));
+                        }
+                    }
+                    let (player, slot) = (c.player, c.slot);
+                    // 601.2d: each target of an uneven division receives at least one, so there
+                    // are at most as many targets as there is to divide.
+                    let mut t = t.clone();
+                    if let Some(q) = &t.divide
+                        && !t.evenly
+                    {
+                        let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                        let amount = self.eval(ctx, &env, q).int().max(0) as u32;
+                        if amount < t.min {
+                            return self.abandon_cast();
+                        }
+                        t.max = t.max.min(amount);
+                    }
+                    if t.max == 1 && t.min == 1 {
+                        if among.is_empty() {
+                            return self.abandon_cast();
+                        }
+                        return Next::Ask(
+                            Frame::Cast(c),
+                            player,
+                            DecisionKind::ChooseTarget { slot, among, can_stop: false },
+                        );
+                    }
+                    let n = c.picked.len() as u32;
+                    if n >= t.max || (among.is_empty() && n >= t.min) {
+                        return self.finish_slot(c, object);
+                    }
+                    if among.is_empty() {
+                        return self.abandon_cast();
+                    }
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseTarget { slot, among, can_stop: n >= t.min },
+                    );
+                }
+                c.stage = 3;
+                Next::Keep(Frame::Cast(c))
+            }
+            // A triggered ability has no cost.
+            3 if c.trigger.is_some() => {
+                c.stage = 4;
+                self.last_pay = Some(true);
+                Next::Keep(Frame::Cast(c))
+            }
+            // 601.2f–h: total cost, then pay it.
+            3 => {
+                let object = c.object.expect("on the stack");
+                let cost = match c.ability {
+                    None => {
+                        let mut cost = self
+                            .header(c.key)
+                            .and_then(|p| p.header.additional_cost.clone())
+                            .or_else(|| self.card_additional_cost(c.key.card))
+                            .unwrap_or_default();
+                        let alt = c.mode.as_ref().and_then(|m| m.alt.clone());
+                        let mut m = match (&alt, c.free) {
+                            (_, true) => ManaCost::default(),
+                            // 118.9: an alternative cost instead of the mana cost.
+                            (Some(a), false) => {
+                                cost.parts.extend(a.parts.iter().cloned());
+                                self.total_from(object, a.mana.unwrap_or_default())
+                            }
+                            (None, false) => self.total_mana_cost(object),
+                        };
+                        // 601.2f: extra generic from the choices made (Fireball).
+                        if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
+                            let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                            m.generic +=
+                                self.eval(Ctx { this: object, you: c.player, it: None }, &env, &e).int().max(0) as u32;
+                        }
+                        cost.mana = Some(m);
+                        cost
+                    }
+                    Some(i) => match self.db.def(c.key.card).abilities[i as usize].unhidden() {
+                        Ability::Activated { cost, .. } => cost.clone(),
+                        _ => Cost::default(),
+                    },
+                };
+                let this = if c.ability.is_some() { c.from } else { object };
+                let ctx = Ctx { this, you: c.player, it: None };
+                // A computed generic amount (Prototype Portal's X = a mana value) is mana: it's
+                // fixed now and added to the generic part (601.2f).
+                let mut cost = cost;
+                // 107.3: each {X} of an activation cost is the announced value.
+                if let Some(m) = cost.mana.as_mut()
+                    && m.x > 0
+                {
+                    m.generic += m.x * self.state.stack_data(object).map_or(0, |d| d.x);
+                    m.x = 0;
+                }
+                let extra: u32 = cost
+                    .parts
+                    .iter()
+                    .map(|p| match p {
+                        CostPart::GenericMana(e) => self.eval(ctx, &[], e).int().max(0) as u32,
+                        _ => 0,
+                    })
+                    .sum();
+                if cost.parts.iter().any(|p| matches!(p, CostPart::GenericMana(_))) {
+                    cost.parts.retain(|p| !matches!(p, CostPart::GenericMana(_)));
+                    let mut m = cost.mana.unwrap_or_default();
+                    m.generic += extra;
+                    cost.mana = Some(m);
+                }
+                // 601.2b: "exile X cards" with the announced X.
+                let announced = self.state.stack_data(object).map_or(0, |d| d.x);
+                for p in cost.parts.iter_mut() {
+                    if let CostPart::ExileX { bind, from } = p {
+                        *p = CostPart::ExileFrom { bind: *bind, from: from.clone(), count: announced };
+                    }
+                }
+                // 601.2f: a mana cost given by an expression is fixed now.
+                let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                let mut added = Vec::new();
+                cost.parts.retain(|p| match p {
+                    // Known now: fixed; else it depends on another part of this cost (the card
+                    // it exiles) and is added once that's paid.
+                    CostPart::Mana(e) => match self.eval(ctx, &env, e) {
+                        Value::Mana(_) => {
+                            added.push(self.eval(ctx, &env, e));
+                            false
+                        }
+                        _ => true,
+                    },
+                    _ => true,
+                });
+                for v in added {
+                    if let Value::Mana(c) = v {
+                        let mut m = cost.mana.unwrap_or_default();
+                        m.generic += c.generic;
+                        for k in 0..5 {
+                            m.colored[k] += c.colored[k];
+                            m.phyrexian[k] += c.phyrexian[k];
+                        }
+                        cost.mana = Some(m);
+                    }
+                }
+                let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
+                pay.subject = Some(ctx.this);
+                pay.env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                c.stage = 4;
+                self.last_pay = None;
+                Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))
+            }
+            // 601.2i / 602.2e: it becomes cast or activated.
+            _ => {
+                if self.last_pay.take() != Some(true) {
+                    return self.abandon_cast();
+                }
+                self.state.commit_scope();
+                if c.trigger.is_some() {
+                    return Next::Pop;
+                }
+                let object = c.object.expect("on the stack");
+                let e = if c.ability.is_some() {
+                    Event::Activated { ability: object }
+                } else {
+                    Event::Cast { spell: object }
+                };
+                Next::Then(propose(Cause::Cast, vec![e]))
+            }
+        }
+    }
+
+    /// 601.2c–d: a multi-target slot is complete: bind its targets, then its division.
+    pub(super) fn finish_slot(&mut self, mut c: Box<CastFrame>, object: ObjectId) -> Next {
+        let t = self.frame_targets(&c)[c.slot as usize].clone();
+        let picked = core::mem::take(&mut c.picked);
+        let slot = c.slot;
+        c.slot += 1;
+        let mut events = vec![Event::Bound { object, slot: t.bind.0, value: Value::Targets(picked.clone()) }];
+        if let (Some(q), Some(sh)) = (&t.divide, t.shares) {
+            let this = if c.ability.is_some() { c.from } else { object };
+            let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+            let amount = self.eval(Ctx { this, you: c.player, it: None }, &env, q).int().max(0) as u32;
+            if t.evenly || picked.len() <= 1 {
+                let each = if t.evenly { amount.checked_div(picked.len() as u32).unwrap_or(0) } else { amount };
+                events.push(Event::Bound {
+                    object,
+                    slot: sh.0,
+                    value: Value::Shares(picked.iter().map(|&p| (p, each)).collect()),
+                });
+            } else {
+                c.dividing = Some((slot, Vec::new(), picked, amount));
+            }
+        }
+        Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
+    }
+
+    /// 734: reverse the whole announcement.
+    pub(super) fn abandon_cast(&mut self) -> Next {
+        self.state.rollback_scope();
+        Next::Pop
+    }
+
+    pub(crate) fn handle_cast(&mut self, mut c: Box<CastFrame>, r: Response) -> Next {
+        match r {
+            // A multi-target slot: one more target (bound when the slot ends).
+            Response::Target(t)
+                if self.frame_targets(&c).get(c.slot as usize).is_some_and(|x| !(x.min == 1 && x.max == 1)) =>
+            {
+                let object = c.object.expect("on the stack");
+                c.picked.push(t);
+                let e = Event::BecameTarget { object, slot: c.slot, target: t };
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]))
+            }
+            Response::Done => {
+                let object = c.object.expect("on the stack");
+                self.finish_slot(c, object)
+            }
+            Response::Number(n) if c.dividing.is_some() => {
+                let (slot, mut shares, mut left, amount) = c.dividing.take().expect("dividing");
+                shares.push((left.remove(0), n));
+                c.dividing = Some((slot, shares, left, amount - n));
+                Next::Keep(Frame::Cast(c))
+            }
+            Response::Target(t) => {
+                let object = c.object.expect("on the stack");
+                let slot = c.slot;
+                c.slot += 1;
+                let e = Event::BecameTarget { object, slot, target: t };
+                // Header binding of the target slot.
+                let bind = self.frame_targets(&c).get(slot as usize).map_or(slot, |t| t.bind.0);
+                let v = match t {
+                    TargetChoice::Object(o) => Value::Object(o),
+                    TargetChoice::Player(p) => Value::Player(p),
+                };
+                let b = Event::Bound { object, slot: bind, value: v };
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e, b]))
+            }
+            // 601.2b: the way it's cast.
+            Response::Number(n) if c.ability.is_none() && c.mode.is_none() && c.modes.len() > 1 => {
+                c.mode = c.modes.get(n as usize).cloned();
+                Next::Keep(Frame::Cast(c))
+            }
+            Response::Number(n) if !c.mode_bound && self.frame_header(&c).is_some_and(|h| h.modes > 0) => {
+                let object = c.object.expect("on the stack");
+                c.mode_bound = true;
+                let bind = self.frame_header(&c).and_then(|h| h.mode).expect("mode binding").0;
+                Next::Call(
+                    Frame::Cast(c),
+                    propose(Cause::Cast, vec![Event::Bound { object, slot: bind, value: Value::Int(i64::from(n)) }]),
+                )
+            }
+            Response::Number(x) => {
+                let object = c.object.expect("on the stack");
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::ChooseX { object, x }]))
+            }
+            Response::Cancel => self.abandon_cast(),
+            other => unreachable!("cast response {other:?}"),
+        }
+    }
+}

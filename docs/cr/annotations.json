@@ -177,7 +177,9 @@
       "status": "implemented",
       "reasoning": "(add-mana P MANA :only PRED): restricted mana is kept per unit with its predicate, the mana ability's source and controller; spendable only when paying for a spell or ability whose spell/source matches. Afford treats restricted supply as unknown.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs",
         "crates/tcg-kernel/src/state.rs"
       ],
       "tags": [
@@ -190,7 +192,7 @@
       "status": "implemented",
       "reasoning": "Tapping a permanent for mana: the {T} of a mana ability and its mana have cause TapForMana (Mana Reflection, Overgrowth).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/abilities.rs"
       ],
       "tags": [
         "k4"
@@ -202,7 +204,8 @@
       "status": "partial",
       "reasoning": "X for spells is announced (601.2b). \"You may pay {X}\" chooses X up to (mana-potential P), an upper bound on payable mana (pool plus one activation of each mana ability); an unpayable X is simply not paid. X in activation costs (602.2b) is gated.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k4",
@@ -216,7 +219,9 @@
       "reasoning": "Phyrexian symbols in ManaCost.phyrexian (mana value, color); a payment makes one CostPart::Phyrexian per symbol: spending its color's mana pays it (colored first, then Phyrexian, then generic), or PayPart pays 2 life (119.4). Castability: payable by life at 2 life per symbol, else by mana; partial life is Unknown.",
       "code": [
         "crates/tcg-ir/src/lib.rs",
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "text_hash": "bf5d5e5d41f4767e"
     },
@@ -310,7 +315,7 @@
       "status": "implemented",
       "reasoning": "A target slot may name earlier slots with :other-than (\"another target\"); their choices aren't offered.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
         "k7"
@@ -383,7 +388,7 @@
       "status": "implemented",
       "reasoning": "(static :ignore (cost …) RULE…): Response::Ignore at priority pays the cost in its own scope and records (player, source, ability) for the turn; the ability's effect skips that player.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/abilities.rs",
         "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
@@ -396,7 +401,8 @@
       "status": "implemented",
       "reasoning": "Instants any time with priority; other spells main phase, own turn, empty stack.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k2"
@@ -468,7 +474,9 @@
       "status": "implemented",
       "reasoning": "A cost component that can't be paid isn't offered; a payment that can't complete can only be cancelled.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2"
@@ -479,7 +487,7 @@
       "rule": "118.8",
       "reasoning": "A permanent card's additional cost is (additional-cost (cost …)) at card level (Ability::AdditionalCost); an instant or sorcery has it in its spell header. Both are part of the total cost (601.2f) and of castability.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/announce.rs"
       ],
       "tags": [
         "k7"
@@ -491,7 +499,9 @@
       "status": "implemented",
       "reasoning": "(alternative-cost SPELLS (cost …)) on players; the ways to cast a card are permission × cost (CastMode); when several are payable, the player chooses as it's cast (Reason::CastingCost, 601.2b).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k7"
@@ -515,7 +525,8 @@
       "status": "implemented",
       "reasoning": "Paying life is a life loss; not offered with less life than the cost.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2"
@@ -786,7 +797,7 @@
       "rule": "303.4",
       "reasoning": "(enchant player [PLAYERS]) (702.5d): the Aura spell targets a player (303.4a) and becomes attached to that player (Object.attached_player, AttachPlayer); (enchanted-player); attached-to accepts players; 608.3b and 704.5m check players; (attach AURA PLAYER) for an Aura put onto the battlefield (303.4f).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast",
         "crates/tcg-kernel/src/frames.rs"
       ],
       "tags": [
@@ -799,7 +810,8 @@
       "status": "implemented",
       "reasoning": "An Aura spell targets what its enchant ability allows (a synthesized target slot). Castability checks the same slot (aura_targets): an Aura with nothing it could enchant isn't offered.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k4"
@@ -811,7 +823,7 @@
       "status": "partial",
       "reasoning": "An Aura spell that resolves enters attached to its target (Attach after the Move). Auras entering other ways: later.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "tags": [
         "k4"
@@ -836,7 +848,8 @@
       "status": "implemented",
       "reasoning": "Basic land types give the intrinsic mana ability; no ability in the card definition.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/abilities.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
       ],
       "tags": [
         "k2"
@@ -877,7 +890,8 @@
       "status": "implemented",
       "reasoning": "Sorcery timing.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k2"
@@ -919,7 +933,8 @@
       "reasoning": "Cards a cost moves to a public zone (discard, exile) are rebound to the objects they became, so the effects find them; a sacrificed permanent stays bound as it was (its last known information, 608.2h).",
       "code": [
         "crates/tcg-kernel/src/interp.rs",
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2",
@@ -1327,7 +1342,8 @@
       "status": "implemented",
       "reasoning": "(casts S PRED :from ZONE): the zone the spell was cast from, read from the move that put it on the stack. :from/:to are rejected on patterns that don't read them.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
@@ -1341,7 +1357,10 @@
       "status": "partial",
       "reasoning": "X is also announced for an additional cost that exiles X cards ((exile-from NAME SET :count x), CostPart::ExileX), at most the cards available; the part becomes an exile of X cards when the total cost is fixed.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k4",
@@ -1354,7 +1373,10 @@
       "status": "implemented",
       "reasoning": "Multi-target slots (:up-to, :count, :any-number) choose targets one at a time, Done when enough.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k2",
@@ -1367,7 +1389,8 @@
       "status": "implemented",
       "reasoning": "Divisions are announced right after the targets (each at least 1), or divided evenly; bound as shares. An uneven division caps its slot at the amount (at most as many targets as there is to divide); fewer than the slot's minimum abandons the cast.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k6"
@@ -1379,7 +1402,8 @@
       "status": "implemented",
       "reasoning": "Cost changes (cost-increase / cost-reduction) add a signed amount to the generic part, never below {0}. A card not yet cast is priced as the spell it would become (casting probe), including its own stack-zone cost changes, so affordability sees reductions.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/chars.rs"
       ],
       "design": [
@@ -1398,7 +1422,9 @@
       "status": "implemented",
       "reasoning": "Mana abilities may be activated first (ManaAbilities decision), then Done.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2"
@@ -1410,7 +1436,7 @@
       "status": "implemented",
       "reasoning": "A mana cost that depends on another part of the same cost ('exile a card and pay its mana cost') stays pending and is added to the mana owed once that part is paid.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k2",
@@ -1423,7 +1449,7 @@
       "status": "partial",
       "reasoning": "casts patterns trigger on Cast events, with the caster as the player.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
@@ -1437,7 +1463,8 @@
       "status": "implemented",
       "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k7"
@@ -1449,7 +1476,9 @@
       "status": "partial",
       "reasoning": "Activated abilities go on the stack as ability objects with the cast procedure. Abilities functioning from other zones (:zone) and loyalty abilities later.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/announce.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k2"
@@ -1461,7 +1490,8 @@
       "status": "implemented",
       "reasoning": "X in an activation cost is announced like a spell's (ChooseX on the ability object); targets that depend on X are checked when chosen, not before; (x) in an ability reads its stack object's X.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/interp.rs"
       ],
       "tags": [
@@ -1474,7 +1504,7 @@
       "status": "partial",
       "reasoning": "cant-activate :non-mana on objects in any zone (Pithing Needle, split second).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k4"
@@ -1486,7 +1516,8 @@
       "status": "implemented",
       "reasoning": "Activated abilities take :if COND (\"Activate only if …\"); checked when offering activations, mana abilities included (Mox Opal).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
       ],
       "tags": [
         "k7"
@@ -1563,7 +1594,8 @@
       "status": "implemented",
       "reasoning": "Targets are chosen as it's put on the stack and can't be declined; with no legal target it's removed.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k4"
@@ -1681,7 +1713,8 @@
       "status": "implemented",
       "reasoning": "Loyalty abilities are never mana abilities, even when they add mana (Koth's -2): they're offered as activations and resolve on the stack.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "tags": [
         "k2",
@@ -1706,7 +1739,7 @@
       "status": "implemented",
       "reasoning": "Mana abilities with costs other than {T} (tap an untapped creature, {1}) are listed when their non-mana costs are payable and paid through a Pay frame in their own scope.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mana.rs"
       ],
       "tags": [
         "k2",
@@ -1719,7 +1752,7 @@
       "status": "implemented",
       "reasoning": "Mana abilities resolve immediately in their own frame, no stack.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/abilities.rs"
       ],
       "tags": [
         "k2"
@@ -1743,7 +1776,8 @@
       "status": "implemented",
       "reasoning": "Loyalty abilities: sorcery timing, one per permanent per turn (turn history).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k6"
@@ -1755,7 +1789,8 @@
       "status": "implemented",
       "reasoning": "The loyalty cost puts or removes loyalty counters; removal needs enough counters.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k6"
@@ -1779,7 +1814,7 @@
       "status": "implemented",
       "reasoning": "Targets rechecked against their target sets; all illegal: the spell doesn't resolve (to the graveyard); illegal ones are unbound (actions do nothing).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "tags": [
         "k2"
@@ -1803,7 +1838,7 @@
       "status": "implemented",
       "reasoning": "Instants and sorceries to the graveyard after resolving; abilities cease to exist.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "tags": [
         "k2"
@@ -1815,7 +1850,7 @@
       "status": "partial",
       "reasoning": "Permanent spells enter under their controller's control. Auras (608.3a) arrive with attachments.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "tags": [
         "k2"
@@ -1827,7 +1862,7 @@
       "status": "implemented",
       "reasoning": "An Aura spell with an illegal target doesn't resolve; it goes to the graveyard.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "tags": [
         "k4"
@@ -2270,7 +2305,7 @@
       "status": "implemented",
       "reasoning": "Targets at the start of a (mode …) are that mode's (Target.mode); casting asks the mode first, then only its targets; resolution and spell_targets filter by the chosen mode so slot numbers agree.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-lang/src/compile.rs"
       ],
       "tags": [
@@ -2285,7 +2320,8 @@
       "reasoning": "(choose-one :one-or-more …): the mode binding is a bitmask (1..2^n−1); each chosen mode runs in order; a mode's targets apply when its bit is set (cast::mode_applies).",
       "code": [
         "crates/tcg-lang/src/compile.rs",
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/mod.rs"
       ],
       "text_hash": "eeefc9fa4f65990c"
     },
@@ -2427,7 +2463,7 @@
       "reasoning": "Mill is a prelude verb; as a cost, (mill N) is a cost component payable only with N cards (118.3).",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k7"
@@ -2476,7 +2512,7 @@
       "reasoning": "Sacrifices keep the Sacrifice cause, as costs too; pattern (sacrificed X PRED).",
       "code": [
         "crates/tcg-kernel/src/interp.rs",
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2",
@@ -2624,7 +2660,7 @@
       "status": "implemented",
       "reasoning": "Flash is an intrinsic keyword read by the casting timing check.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k7"
@@ -2648,7 +2684,7 @@
       "status": "implemented",
       "reasoning": "Haste: an intrinsic keyword read by attack and {T} legality.",
       "code": [
-        "crates/tcg-kernel/src/cast.rs"
+        "crates/tcg-kernel/src/cast/mana.rs"
       ],
       "tags": [
         "k4"
@@ -2805,7 +2841,8 @@
       "status": "implemented",
       "reasoning": "Flashback is a prelude keyword with a mana parameter: a static ability functioning in the graveyard that gives a casting permission coupled with an alternative cost and an exile rider (may-cast :from graveyard :cost … :exile). The rider is recorded on the spell when it's cast this way (StackData.flashback), so it survives the loss of the ability. Granted flashback with a computed cost: (add-ability (keyword flashback (mana-cost-of it))).",
       "code": [
-        "crates/tcg-kernel/src/cast.rs",
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
         "cards/prelude.card"
       ],
       "tags": [
