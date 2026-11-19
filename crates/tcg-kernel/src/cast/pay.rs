@@ -61,6 +61,29 @@ impl Game {
         out
     }
 
+    /// 601.2h: a part still to pay needs the source itself on the battlefield ({T}, loyalty,
+    /// "remove counters from this").
+    fn source_still_needed(&self, f: &PayFrame) -> bool {
+        f.parts.iter().any(|(_, p)| matches!(p, CostPart::Tap | CostPart::Loyalty(_) | CostPart::RemoveCounters { .. }))
+    }
+
+    /// 601.2h (no partial payments, unpayable costs can't be paid): a part that could move the
+    /// source (sacrifice, exile, discard) is offered while another part still needs the source
+    /// only if it can be paid without the source ("{T}, Sacrifice this land": tap first).
+    fn part_keeps_payment_possible(&self, f: &PayFrame, part: &CostPart) -> bool {
+        let (CostPart::Sacrifice { from, count, .. }
+        | CostPart::Discard { from, count, .. }
+        | CostPart::ExileFrom { from, count, .. }) = part
+        else {
+            return true;
+        };
+        if !self.source_still_needed(f) {
+            return true;
+        }
+        let others = self.eval(f.ctx, &f.env, from).objects().into_iter().filter(|&o| o != f.ctx.this).count();
+        others as u32 >= *count
+    }
+
     pub(super) fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
         // A pending mana part is added to the mana owed, not paid as a part.
         if matches!(part, CostPart::Mana(_)) {
@@ -345,6 +368,7 @@ impl Game {
             );
             out.push(Response::Done);
         } else if let Some((i, chosen)) = &f.choosing {
+            let waiting = self.source_still_needed(f);
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
                 CostPart::Sacrifice { from, .. }
                 | CostPart::Discard { from, .. }
@@ -357,10 +381,19 @@ impl Game {
                     .collect(),
                 _ => Vec::new(),
             };
-            out.extend(from.into_iter().filter(|o| !chosen.contains(o)).map(Response::Object));
+            out.extend(
+                from.into_iter()
+                    .filter(|o| !chosen.contains(o) && !(waiting && *o == f.ctx.this))
+                    .map(Response::Object),
+            );
         } else {
             out.extend(self.spendable(f).into_iter().map(Response::Spend));
-            out.extend(f.parts.iter().filter(|(_, p)| self.part_payable(f, p)).map(|(i, _)| Response::PayPart(*i)));
+            out.extend(
+                f.parts
+                    .iter()
+                    .filter(|(_, p)| self.part_payable(f, p) && self.part_keeps_payment_possible(f, p))
+                    .map(|(i, _)| Response::PayPart(*i)),
+            );
         }
         if f.cancellable {
             out.push(Response::Cancel);

@@ -568,3 +568,51 @@ fn praetors_grasp_plays_the_exiled_card() {
         assert_eq!(mine(&d), before + 1, "{target}: under the caster's control");
     }
 }
+
+/// "{T}, Sacrifice this land: Destroy target land. Its controller may search …": the sacrifice
+/// isn't offered before the {T} (sacrificed first, the land couldn't tap: a payment that can't
+/// finish); then the land is destroyed and its controller fetches a basic land.
+/// CR: 601.2h, 602.2b, 701.8, 701.23
+#[test]
+fn ghost_quarter_pays_tap_before_sacrifice_and_resolves() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Ghost Quarter"], ..Spec::default() },
+        Spec {
+            battlefield: vec!["Forest"],
+            library: Some(
+                core::iter::repeat_n("Forest", 20).chain(core::iter::repeat_n("Runeclaw Bear", 20)).collect(),
+            ),
+            ..Spec::default()
+        },
+    );
+    let (gq, forest) = (d.find(P0, "Ghost Quarter", true), d.find(P1, "Forest", true));
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let act =
+        legal.into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == gq)).expect("activate");
+    d.answer(act);
+    d.answer(Response::Target(TargetChoice::Object(forest)));
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let parts: Vec<&Response> = legal.iter().filter(|r| matches!(r, Response::PayPart(_))).collect();
+    assert_eq!(parts.len(), 1, "only the {{T}} first: {legal:?}");
+    d.answer(parts[0].clone());
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let sac = legal.iter().find(|r| matches!(r, Response::PayPart(_))).cloned().expect("then the sacrifice");
+    d.answer(sac);
+    d.answer(Response::Object(gq));
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::YesNo { .. })));
+    assert_eq!(d.game.pending().map(|p| p.decider), Some(P1), "the land's controller may search");
+    d.answer(Response::Bool(true));
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let pick = legal.iter().find(|r| matches!(r, Response::Object(_))).cloned().expect("a basic land");
+    d.answer(pick);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    let name = |o: &ObjectView| o.card.and_then(|c| d.game.db().get(c)).map(|c| c.name.clone()).unwrap_or_default();
+    assert!(!v.battlefield.iter().any(|o| o.id == forest), "the targeted Forest is destroyed");
+    assert!(v.battlefield.iter().any(|o| o.controller == P1 && name(o) == "Forest"), "a new Forest");
+    assert!(v.players[0].graveyard.iter().any(|o| name(o) == "Ghost Quarter"), "Ghost Quarter sacrificed");
+}

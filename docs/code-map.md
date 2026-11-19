@@ -102,8 +102,8 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/cast/mod.rs`** (281 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
   - types: `Unplayable`, `Afford`, `Dividing`, `CastFrame`, `CastMode`, `PayFrame`
   - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `owed`, `parts`, `source`, `new`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `adds`
-- **`src/cast/pay.rs`** (370 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
-  - fns: `finish_pay`, `spendable`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
+- **`src/cast/pay.rs`** (403 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
+  - fns: `finish_pay`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (180 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
 - **`src/chars.rs`** (1074 lines): Characteristics and the projection (P5; v0.5 §5.4).

@@ -1503,9 +1503,10 @@
     {
       "rule": "601.2h",
       "status": "implemented",
-      "reasoning": "A mana cost that depends on another part of the same cost ('exile a card and pay its mana cost') stays pending and is added to the mana owed once that part is paid.",
+      "reasoning": "A mana cost that depends on another part of the same cost ('exile a card and pay its mana cost') stays pending and is added to the mana owed once that part is paid. Parts are paid in any order the player chooses, but only orders that can finish are offered: while a part needs the source ({T}, loyalty, removing its counters), a part that could move it (sacrifice, exile, discard) can't choose the source ('{T}, Sacrifice this': tap first).",
       "code": [
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2",
