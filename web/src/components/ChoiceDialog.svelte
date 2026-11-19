@@ -166,10 +166,20 @@
       hide();
     }
   }
+  // The preview goes beside the dialog where there's room, else beside the hovered card (away
+  // from the window's edge), never over it.
+  const PREVIEW = 306;
   function zoom(ev: MouseEvent, c: PickCard | null) {
     if (!c || ui.touch || ui.compact) return;
-    const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
-    ui.zoom = { id: c.id, name: c.name, img: c.img, text: c.text, left: r.left + r.width / 2 > innerWidth / 2, top: r.top };
+    const el = ev.currentTarget as HTMLElement;
+    const r = el.getBoundingClientRect();
+    const box = el.closest('.box')?.getBoundingClientRect();
+    let x: number;
+    if (box && innerWidth - box.right >= PREVIEW + 12) x = box.right + 10;
+    else if (box && box.left >= PREVIEW + 12) x = box.left - PREVIEW - 10;
+    else if (r.right + PREVIEW + 12 <= innerWidth) x = r.right + 10;
+    else x = Math.max(8, r.left - PREVIEW - 10);
+    ui.zoom = { id: c.id, name: c.name, img: c.img, text: c.text, left: false, top: r.top, x };
   }
 </script>
 

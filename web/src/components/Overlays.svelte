@@ -34,7 +34,13 @@
 {/if}
 
 {#if ui.zoom}
-  <div class="zoom" bind:this={zoomEl} style:left={ui.zoom.left ? 'auto' : 'calc(var(--left-w) + 10px)'} style:right={ui.zoom.left ? 'calc(var(--right-w) + 12px)' : 'auto'} style:top="{zoomTop}px">
+  <div
+    class="zoom"
+    bind:this={zoomEl}
+    style:left={ui.zoom.x !== undefined ? `${ui.zoom.x}px` : ui.zoom.left ? 'auto' : 'calc(var(--left-w) + 10px)'}
+    style:right={ui.zoom.x !== undefined ? 'auto' : ui.zoom.left ? 'calc(var(--right-w) + 12px)' : 'auto'}
+    style:top="{zoomTop}px"
+  >
     {#if ui.zoom.img}<img src={ui.zoom.img} alt={ui.zoom.name} />{:else}<b>{ui.zoom.name}</b>{/if}
     {#if info?.length}
       <div class="info">
@@ -81,7 +87,8 @@
   .zoom {
     position: fixed;
     pointer-events: none;
-    z-index: 30;
+    /* Above the dialogs (.modal is 50): a card hovered in a choice is previewed over it. */
+    z-index: 55;
     width: 290px;
     background: var(--panel);
     border: 1px solid var(--line);
