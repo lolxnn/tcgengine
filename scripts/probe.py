@@ -5,7 +5,9 @@ can't change the language, as the measurement of what the engine supports.
 
     scripts/probe.py draw [--seed N]        draw the sample (once): cards/probe/sample.tsv
     scripts/probe.py import                 write cards/raw and cards/rulings for the sample
-    scripts/probe.py prompt BATCH           the instructions for the agent converting BATCH
+    scripts/probe.py prompt BATCH [--dup]   the instructions for the agent converting BATCH (--dup:
+                                            a second, independent conversion, for agreement)
+    scripts/probe.py agreement              how far two conversions of the same batch agree (M1)
     scripts/probe.py collect                check every sample card, read the reports, validate,
                                             write cards/probe/results.tsv and target/corpus/probe.tsv
     scripts/probe.py cost BATCH TOKENS SECONDS   record what converting BATCH cost
@@ -150,17 +152,20 @@ Read `.claude/skills/card-conversion/SKILL.md` first and follow it. In particula
 - **Never change the language**: don't edit cards/prelude.card, Rust code, or any file except the
   .card files of your batch and your report. Other agents work in parallel.
 - **Never approximate.** A card you can't express exactly is blocked, not written.
-- Check each file with `./target/release/tcg check cards/oracle/<stem>.card` (already built: don't
+- Check each file with `./target/release/tcg check {out_dir}/<stem>.card` (already built: don't
   run cargo). A card counts as converted only when it reports `playable`. If it doesn't, delete the
-  file and report the card blocked.
+  file and report the card blocked.{dup_note}
 - Find how to say things with `scripts/constructs.py --find NAME`, `target/corpus/constructs.tsv`,
   and by grepping converted cards' Oracle comments.
 
 Your batch, {batch} ({n} cards). The input of each is `cards/raw/<stem>.txt` (rulings, when there
-are any, in `cards/rulings/<stem>.txt`); the output is `cards/oracle/<stem>.card`:
+are any, in `cards/rulings/<stem>.txt`); the output is `{out_dir}/<stem>.card`:
 {cards}
 
-For a blocked card, name **every** missing construct, not only the first one you hit. Use the id
+For a blocked card, name **every** missing construct, not only the first one you hit: once you
+find one, keep reading the card as if that construct existed, and list every further gap the same
+way. A card marked "known gap" below is blocked by it for sure: report that id, don't try to
+write the card, and spend your effort on finding its *other* gaps (none is a valid answer). Use the id
 from `cards/gaps.tsv` (`scripts/gaps.py list`) when one fits; otherwise `"id": "NEW"`, with:
 - `proposed_id`: `prose/<rules-concept-in-kebab-case>`, named after the rules concept (not the
   card), so the same gap found by another agent can be merged;
@@ -170,7 +175,7 @@ from `cards/gaps.tsv` (`scripts/gaps.py list`) when one fits; otherwise `"id": "
   `target/corpus/cards.jsonl` (one JSON card per line, its text in `faces[].oracle_text`), and
   look at a few to see that they really share the gap. Put the count in `corpus_matches`.
 
-When you're done, write `cards/probe/reports/{batch}.json`, exactly in this shape:
+When you're done, write `cards/probe/reports/{report}.json`, exactly in this shape:
 {{
   "batch": "{batch}",
   "cards": [
@@ -188,18 +193,39 @@ gaps you found most often.
 """
 
 
-def prompt(batch):
+DUP_NOTE = """
+- **You are the second, independent conversion of this batch** (it measures how far two agents
+  agree, plan M1). Write your files only in `{out_dir}/`, never in `cards/oracle/`, and don't
+  look at `cards/oracle/` files or `cards/probe/reports/` for the cards of this batch."""
+
+
+def dup_dir(batch):
+    return os.path.join(ROOT, 'target/probe-dup', batch)
+
+
+def prompt(batch, dup=False):
     rows = [r for r in read_sample() if r['batch'] == batch]
     if not rows:
         sys.exit(f'no batch {batch}')
-    by_id = {c['id']: c for c in corpus.load()}
-    lines = '\n'.join(f'- {r["name"]}: `{stem(by_id[r["id"]])}`' for r in rows)
-    print(PROMPT.format(batch=batch, n=len(rows), cards=lines))
+    cards = corpus.load()
+    by_id = {c['id']: c for c in cards}
+    cg = _load('certain_gaps', 'scripts/certain-gaps.py')
+    have = cg.defined_keywords(cards)
+
+    def line(r):
+        known = ', '.join(f'{k}/{n}' for k, n in cg.gaps_of(by_id[r['id']], have))
+        return f'- {r["name"]}: `{stem(by_id[r["id"]])}`' + (f' (known gap: {known})' if known else '')
+    out_dir = os.path.relpath(dup_dir(batch), ROOT) if dup else 'cards/oracle'
+    if dup:
+        os.makedirs(dup_dir(batch), exist_ok=True)
+    print(PROMPT.format(batch=batch, n=len(rows), cards='\n'.join(line(r) for r in rows), out_dir=out_dir,
+                        report=batch + ('-dup' if dup else ''),
+                        dup_note=DUP_NOTE.format(out_dir=out_dir) if dup else ''))
 
 
-def check(stems):
+def check(stems, where=None):
     """stem -> `playable`, `gated: …` or an error, from `tcg check` on the files that exist."""
-    files = [os.path.join(ROOT, 'cards/oracle', s + '.card') for s in stems]
+    files = [os.path.join(where or os.path.join(ROOT, 'cards/oracle'), s + '.card') for s in stems]
     files = [f for f in files if os.path.exists(f)]
     out = {}
     if not files:
@@ -232,7 +258,7 @@ def collect():
     gaps = _load('gaps', 'scripts/gaps.py').read()
     reports, problems = {}, []
     for f in sorted(os.listdir(REPORTS)) if os.path.isdir(REPORTS) else []:
-        if f.endswith('.json'):
+        if f.endswith('.json') and not f.endswith('-dup.json'):
             try:
                 rep = json.load(open(os.path.join(REPORTS, f), encoding='utf-8'))
             except json.JSONDecodeError as e:
@@ -284,6 +310,52 @@ def collect():
     return not problems
 
 
+def agreement():
+    """M1, instrument check: for each batch converted twice, how far the two agents agree.
+    Outcome agreement and Cohen's kappa on playable versus blocked; for cards both call blocked,
+    the share with the same set of gap ids (NEW gaps compared by proposed id). The second
+    conversion's playable claims are checked with `tcg check` on its own files."""
+    def load(name):
+        path = os.path.join(REPORTS, name + '.json')
+        return {c['oracle_id']: c for c in json.load(open(path, encoding='utf-8')).get('cards', [])} \
+            if os.path.exists(path) else None
+    def ids(c):
+        return {g.get('proposed_id') or g.get('id') if g.get('id') == 'NEW' else g.get('id') for g in c.get('gaps', [])}
+    by_id = {c['id']: c for c in corpus.load()}
+    pairs = []
+    for f in sorted(os.listdir(REPORTS)):
+        if not f.endswith('-dup.json'):
+            continue
+        batch = f[:-len('-dup.json')]
+        a, b = load(batch), load(batch + '-dup')
+        if a is None or b is None:
+            continue
+        checked = check([stem(by_id[o]) for o in b if o in by_id], where=dup_dir(batch))
+        for o in a.keys() & b.keys():
+            ok = b[o].get('outcome') != 'playable' or checked.get(stem(by_id[o])) == 'playable' or vanilla(stem(by_id[o]))
+            if not ok:
+                print(f'problem: {b[o].get("name")}: the second conversion says playable, tcg check disagrees')
+            pairs.append((batch, a[o], b[o]))
+    if not pairs:
+        print('no batch converted twice yet')
+        return
+    n = len(pairs)
+    pa = [x[1].get('outcome') == 'playable' for x in pairs]
+    pb = [x[2].get('outcome') == 'playable' for x in pairs]
+    agree = sum(x == y for x, y in zip(pa, pb)) / n
+    p1, p2 = sum(pa) / n, sum(pb) / n
+    chance = p1 * p2 + (1 - p1) * (1 - p2)
+    kappa = (agree - chance) / (1 - chance) if chance < 1 else 1.0
+    both = [(x, y) for _, x, y in pairs if x.get('outcome') == 'blocked' and y.get('outcome') == 'blocked']
+    same = sum(ids(x) == ids(y) for x, y in both)
+    print(f'{n} cards converted twice: outcome agreement {agree:.0%}, kappa {kappa:.2f} (stop below about 0.6)')
+    if both:
+        print(f'{len(both)} blocked by both: same gap ids for {same} ({same / len(both):.0%}; stop below about 70%)')
+    for batch, x, y in pairs:
+        if x.get('outcome') != y.get('outcome') or (x.get('outcome') == 'blocked' and ids(x) != ids(y)):
+            print(f'  {batch} {x.get("name")}: {x.get("outcome")} {sorted(ids(x))} | {y.get("outcome")} {sorted(ids(y))}')
+
+
 def cost(batch, tokens, seconds):
     n = sum(1 for r in read_sample() if r['batch'] == batch)
     have = open(COSTS, encoding='utf-8').read().splitlines() if os.path.exists(COSTS) else \
@@ -320,7 +392,9 @@ def main():
     elif a[0] == 'import':
         import_sample()
     elif a[0] == 'prompt':
-        prompt(a[1])
+        prompt(a[1], dup='--dup' in a)
+    elif a[0] == 'agreement':
+        agreement()
     elif a[0] == 'collect':
         sys.exit(0 if collect() else 1)
     elif a[0] == 'cost':
