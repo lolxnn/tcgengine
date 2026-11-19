@@ -1,0 +1,553 @@
+//! Procedures as frames on the one continuation stack (v0.5 §5.2).
+//!
+//! A frame changes the game only by proposing events (a `Propose` child frame) and asks players
+//! only through a decision. `step` advances the top frame; `handle` feeds a response to the frame
+//! that asked.
+
+use alloc::boxed::Box;
+use alloc::vec;
+use alloc::vec::Vec;
+
+use tcg_ir::CardType;
+
+use crate::cast::{CastFrame, PayFrame};
+use crate::chars::Subject;
+use crate::event::{Cause, DamageTarget, Event, LossReason, Position};
+use crate::game::Game;
+use crate::ids::{ObjectId, PlayerId};
+use crate::interp::ProgFrame;
+use crate::protocol::{DecisionKind, DeclareKind, ManaAbility, Outcome, Reason, Response};
+use crate::replace::{ProposeFrame, propose};
+use crate::state::{Step, Zone};
+use tcg_ir::Mod;
+
+mod attack;
+mod events;
+mod sba;
+mod start;
+mod turn;
+
+const HAND_SIZE: u32 = 7; // 103.5
+const MAX_HAND: usize = 7; // 402.2
+
+#[derive(Clone, Debug)]
+pub(crate) enum Frame {
+    /// 103: the start of the game.
+    Start {
+        stage: u8,
+    },
+    /// 103.5: one round of mulligan declarations, then the mulligans.
+    Mulligan(Mulligan),
+    /// 103.6: actions from opening hands, the starting player first: the cards already offered,
+    /// the one being asked about, and one revealed whose program runs next.
+    OpeningHand {
+        asked: Vec<ObjectId>,
+        asking: Option<(ObjectId, u16, PlayerId)>,
+        run: Option<(ObjectId, u16, PlayerId)>,
+    },
+    /// Bottom of the stack: begins each turn in turn.
+    Turns,
+    Turn {
+        player: PlayerId,
+        number: u32,
+        plan: Vec<Step>,
+        began: bool,
+    },
+    Step {
+        step: Step,
+        stage: u8,
+    },
+    /// 117
+    Priority {
+        player: PlayerId,
+        passes: u8,
+        sba: bool,
+    },
+    /// 704.3: state-based actions until none apply.
+    Sba,
+    /// 704.5j: the controller keeps one of these legendary permanents.
+    Legend {
+        from: Vec<ObjectId>,
+    },
+    /// v0.5 §5.3.2: one batch of simultaneous events through the replacement step.
+    Propose(Box<ProposeFrame>),
+    /// 508.1
+    Attackers {
+        declared: Vec<(ObjectId, PlayerId)>,
+        /// 508.1b: (attacker, planeswalker) among `declared`.
+        at: Vec<(ObjectId, ObjectId)>,
+    },
+    /// 509.1
+    Blockers {
+        declared: Vec<(ObjectId, ObjectId)>,
+    },
+    /// 510
+    Damage(Damage),
+    /// 514
+    Cleanup {
+        stage: u8,
+    },
+    /// 601, 602: casting a spell or activating an ability.
+    Cast(Box<CastFrame>),
+    /// 601.2g–h, 118: paying a cost.
+    Pay(Box<PayFrame>),
+    /// 116.2d: paying to ignore a static ability's effect.
+    Ignore {
+        player: PlayerId,
+        source: ObjectId,
+        ability: u16,
+        stage: u8,
+    },
+    /// 605.3b: a mana ability resolving immediately.
+    ManaAbility {
+        player: PlayerId,
+        source: ObjectId,
+        ability: ManaAbility,
+        stage: u8,
+    },
+    /// 608: the top object of the stack resolving.
+    Resolve {
+        object: ObjectId,
+        stage: u8,
+    },
+    /// A program running (v0.5 §5.7.4).
+    Program(Box<ProgFrame>),
+    /// 603.3: put pending triggered abilities on the stack; `choices`: a pending order decision.
+    Triggers {
+        choices: Option<Vec<u32>>,
+    },
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct Mulligan {
+    /// Players still deciding, in turn order from the starting player.
+    open: Vec<PlayerId>,
+    /// Index into `open` of the next declaration.
+    next: usize,
+    taking: Vec<PlayerId>,
+    /// After the mulligans: (player, cards still to put on the bottom), APNAP order.
+    bottom: Vec<(PlayerId, u32)>,
+    stage: u8,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct Damage {
+    /// Assigned so far: (source, recipient, amount).
+    assigned: Vec<(ObjectId, DamageTarget, u32)>,
+    /// Attackers whose assignment is still to be made, in declaration order.
+    todo: Vec<ObjectId>,
+    /// The attacker being divided among its blockers: (attacker, blockers left, damage left).
+    dividing: Option<(ObjectId, Vec<ObjectId>, u32)>,
+    /// 510.4: the creatures that assign combat damage in this step (`None`: all).
+    deals: Option<Vec<ObjectId>>,
+    /// Blockers whose assignment is made (the loop resumes after a 510.1d division).
+    divided: Vec<ObjectId>,
+}
+
+/// What the stack does after a frame step.
+pub(crate) enum Next {
+    Pop,
+    Keep(Frame),
+    /// Keep the frame and run `child` above it first.
+    Call(Frame, Frame),
+    /// Keep the frame and ask `player`.
+    Ask(Frame, PlayerId, DecisionKind),
+    /// Pop the frame and run `child` in its place.
+    Then(Frame),
+}
+
+impl Game {
+    pub(crate) fn step_frame(&mut self, frame: Frame) -> Next {
+        // 725.1c: while the turn is ending, the procedures of the current step stop; the turn
+        // goes on with its cleanup step.
+        if self.state.ending_turn() {
+            match &frame {
+                Frame::Priority { .. } | Frame::Attackers { .. } | Frame::Blockers { .. } | Frame::Damage(_) => {
+                    return Next::Pop;
+                }
+                Frame::Step { step, .. } if *step != Step::Cleanup => return Next::Pop,
+                Frame::Turn { player, number, plan, began } => {
+                    let plan: Vec<Step> = plan.iter().copied().filter(|s| *s == Step::Cleanup).collect();
+                    return self.step_turn(*player, *number, plan, *began);
+                }
+                _ => {}
+            }
+        }
+        match frame {
+            Frame::Propose(f) => self.step_propose(f),
+            Frame::Start { stage } => self.step_start(stage),
+            Frame::OpeningHand { asked, asking: _, run } => self.step_opening_hand(asked, run),
+            Frame::Mulligan(m) => self.step_mulligan(m),
+            Frame::Turns => self.step_turns(),
+            Frame::Turn { player, number, plan, began } => self.step_turn(player, number, plan, began),
+            Frame::Step { step, stage } => self.step_step(step, stage),
+            Frame::Priority { player, passes, sba } => {
+                if sba {
+                    // 117.5: state-based actions before a player receives priority.
+                    Next::Call(Frame::Priority { player, passes, sba: false }, Frame::Sba)
+                } else if !self.state.triggers().is_empty() {
+                    // 603.3: triggered abilities go on the stack before a player receives priority;
+                    // then state-based actions are checked again (117.5).
+                    Next::Call(Frame::Priority { player, passes: 0, sba: true }, Frame::Triggers { choices: None })
+                } else {
+                    Next::Ask(Frame::Priority { player, passes, sba }, player, DecisionKind::Priority)
+                }
+            }
+            // 704.5j: the legend rule needs the controller's choice.
+            Frame::Sba if self.legend_violation().is_some() => {
+                let (_, from) = self.legend_violation().expect("violation");
+                Next::Call(Frame::Sba, Frame::Legend { from })
+            }
+            Frame::Legend { from } => {
+                let controller = self.controller(from[0]);
+                let kind = DecisionKind::ChooseObject {
+                    reason: Reason::LegendRule,
+                    from: from.clone(),
+                    remaining: 1,
+                    can_stop: false,
+                };
+                Next::Ask(Frame::Legend { from }, controller, kind)
+            }
+            Frame::Sba => match self.sba_events() {
+                // 603.8: with no state-based action left, state triggers.
+                events if events.is_empty() => match self.state_triggers() {
+                    t if t.is_empty() => Next::Pop,
+                    t => Next::Then(propose(Cause::Procedure, t)),
+                },
+                events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events)))),
+            },
+            Frame::Attackers { declared, at } => {
+                if self.attack_candidates(&declared).is_empty() {
+                    self.finish_attackers(declared, at)
+                } else {
+                    let active = self.state.active();
+                    Next::Ask(Frame::Attackers { declared, at }, active, DecisionKind::Declare(DeclareKind::Attackers))
+                }
+            }
+            Frame::Blockers { declared } => {
+                let defender = self.defending_player();
+                if self.block_choices(&declared).0.is_empty() {
+                    self.finish_blockers(declared)
+                } else {
+                    Next::Ask(Frame::Blockers { declared }, defender, DecisionKind::Declare(DeclareKind::Blockers))
+                }
+            }
+            Frame::Damage(d) => self.step_damage(d),
+            Frame::Cleanup { stage } => self.step_cleanup(stage),
+            Frame::Cast(c) => self.step_cast(c),
+            Frame::Pay(f) => self.step_pay(f),
+            Frame::ManaAbility { player, source, ability, stage } => {
+                self.step_mana_ability(player, source, ability, stage)
+            }
+            Frame::Ignore { player, source, ability, stage } => self.step_ignore(player, source, ability, stage),
+            Frame::Resolve { object, stage } => self.step_resolve(object, stage),
+            Frame::Program(f) => self.step_program(f),
+            Frame::Triggers { .. } => self.step_triggers(),
+        }
+    }
+
+    /// Feed a validated response to the frame that asked.
+    pub(crate) fn handle(&mut self, frame: Frame, r: Response) -> Next {
+        match (frame, r) {
+            (Frame::Start { stage }, Response::Player(p)) => {
+                Next::Call(Frame::Start { stage }, propose(Cause::Procedure, vec![Event::StartingPlayer { player: p }]))
+            }
+            // 103.6b: reveal it (it stays revealed until the first turn begins), then its program.
+            (Frame::OpeningHand { mut asked, asking: Some((card, ability, p)), .. }, Response::Bool(reveal)) => {
+                asked.push(card);
+                if !reveal {
+                    return Next::Keep(Frame::OpeningHand { asked, asking: None, run: None });
+                }
+                let to = crate::ids::PlayerSet::all(self.state.players());
+                Next::Call(
+                    Frame::OpeningHand { asked, asking: None, run: Some((card, ability, p)) },
+                    propose(Cause::Procedure, vec![Event::Reveal { objects: vec![card], to }]),
+                )
+            }
+            (Frame::Mulligan(mut m), Response::Bool(take)) if m.stage == 0 => {
+                if take {
+                    m.taking.push(m.open[m.next]);
+                }
+                m.next += 1;
+                Next::Keep(Frame::Mulligan(m))
+            }
+            (Frame::Mulligan(mut m), Response::Object(card)) => {
+                m.bottom[0].1 -= 1;
+                Next::Call(
+                    Frame::Mulligan(m),
+                    propose(Cause::Mulligan, vec![move_to(card, Zone::Library, Position::Bottom)]),
+                )
+            }
+            (Frame::Priority { player, passes, .. }, Response::Pass) => {
+                let alive = self.state.turn_order_from(player);
+                if usize::from(passes) + 1 >= alive.len() {
+                    // 117.4: all passed in succession: the top of the stack resolves (then the
+                    // active player receives priority, 117.3b), or the step ends.
+                    match self.state.stack().last().copied() {
+                        Some(object) => Next::Call(
+                            Frame::Priority { player: self.state.active(), passes: 0, sba: true },
+                            Frame::Resolve { object, stage: 0 },
+                        ),
+                        None => Next::Pop,
+                    }
+                } else {
+                    let next = alive.get(1).copied().unwrap_or(player);
+                    Next::Keep(Frame::Priority { player: next, passes: passes + 1, sba: true })
+                }
+            }
+            // 117.3c: after casting or activating, the same player receives priority.
+            (Frame::Priority { player, .. }, Response::Cast(card)) => {
+                let cast = self.begin_cast(player, card);
+                Next::Call(Frame::Priority { player, passes: 0, sba: true }, cast)
+            }
+            (Frame::Priority { player, .. }, Response::Activate { source, card, ability, nth }) => {
+                let act = self.begin_activate(player, source, card, ability, nth);
+                Next::Call(Frame::Priority { player, passes: 0, sba: true }, act)
+            }
+            // 116.2d; 116.3: the player receives priority again.
+            (Frame::Priority { player, .. }, Response::Ignore { source, ability }) => Next::Call(
+                Frame::Priority { player, passes: 0, sba: true },
+                Frame::Ignore { player, source, ability, stage: 0 },
+            ),
+            (Frame::Priority { player, .. }, Response::ActivateMana { source, ability }) => Next::Call(
+                Frame::Priority { player, passes: 0, sba: true },
+                Frame::ManaAbility { player, source, ability, stage: 0 },
+            ),
+            (Frame::Cast(c), r) => self.handle_cast(c, r),
+            (Frame::Pay(f), r) => self.handle_pay(f, r),
+            (Frame::Program(f), r) => self.handle_program(f, r),
+            (Frame::Propose(f), r) => self.handle_propose(f, r),
+            (Frame::Triggers { choices: Some(v) }, Response::Number(n)) => self.put_trigger(v[n as usize]),
+            (Frame::Priority { player, .. }, Response::PlayLand(card)) => {
+                // 116.2a; 117.3c: the player receives priority again.
+                Next::Call(
+                    Frame::Priority { player, passes: 0, sba: true },
+                    propose(Cause::PlayLand, vec![move_to(card, Zone::Battlefield, Position::Top)]),
+                )
+            }
+            (Frame::Attackers { mut declared, at }, Response::Attack { attacker, defender }) => {
+                declared.push((attacker, defender));
+                Next::Keep(Frame::Attackers { declared, at })
+            }
+            (Frame::Attackers { mut declared, mut at }, Response::AttackPlaneswalker { attacker, planeswalker }) => {
+                declared.push((attacker, self.controller(planeswalker)));
+                at.push((attacker, planeswalker));
+                Next::Keep(Frame::Attackers { declared, at })
+            }
+            (Frame::Attackers { declared, at }, Response::Done) => self.finish_attackers(declared, at),
+            // 704.5j: the rest are put into their owners' graveyards.
+            (Frame::Legend { from }, Response::Object(keep)) => {
+                let events = from
+                    .into_iter()
+                    .filter(|&o| o != keep)
+                    .map(|o| move_to(o, Zone::Graveyard, Position::Top))
+                    .collect();
+                Next::Then(propose(Cause::Sba, events))
+            }
+            (Frame::Blockers { mut declared }, Response::Block { blocker, attacker }) => {
+                declared.push((blocker, attacker));
+                Next::Keep(Frame::Blockers { declared })
+            }
+            (Frame::Blockers { declared }, Response::Done) => self.finish_blockers(declared),
+            (Frame::Damage(mut d), Response::Number(n)) => {
+                let (attacker, mut blockers, left) = d.dividing.take().expect("dividing damage");
+                let first = blockers.remove(0);
+                if n > 0 {
+                    d.assigned.push((attacker, DamageTarget::Object(first), n));
+                }
+                d.dividing = Some((attacker, blockers, left - n));
+                Next::Keep(Frame::Damage(d))
+            }
+            (Frame::Cleanup { stage }, Response::Object(card)) => Next::Call(
+                Frame::Cleanup { stage },
+                propose(Cause::Cleanup, vec![move_to(card, Zone::Graveyard, Position::Top)]),
+            ),
+            (frame, r) => unreachable!("validated response {r:?} for frame {frame:?}"),
+        }
+    }
+
+    pub(crate) fn legal_into(&self, frame: &Frame, kind: &DecisionKind, out: &mut Vec<Response>) {
+        match kind {
+            DecisionKind::ChoosePlayer { among, .. } => out.extend(among.iter().map(|&p| Response::Player(p))),
+            DecisionKind::YesNo { .. } => out.extend([Response::Bool(false), Response::Bool(true)]),
+            DecisionKind::ChooseObject { from, can_stop, .. } => {
+                out.extend(from.iter().map(|&o| Response::Object(o)));
+                if *can_stop {
+                    out.push(Response::Done);
+                }
+                if let Frame::Pay(f) = frame {
+                    self.legal_pay(f, out);
+                    out.retain(|r| matches!(r, Response::Object(_) | Response::Cancel));
+                    out.dedup();
+                }
+            }
+            DecisionKind::ChooseTarget { among, .. } => {
+                out.extend(among.iter().map(|&t| Response::Target(t)));
+                if let DecisionKind::ChooseTarget { can_stop: true, .. } = kind {
+                    out.push(Response::Done);
+                }
+                // Abandoning (734) is for a spell or ability being cast or activated.
+                if matches!(frame, Frame::Cast(c) if !c.is_trigger()) {
+                    out.push(Response::Cancel);
+                }
+            }
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => {
+                if let Frame::Pay(f) = frame {
+                    self.legal_pay(f, out);
+                }
+            }
+            DecisionKind::ChooseNumber { min, max, .. } => out.extend((*min..=*max).map(Response::Number)),
+            DecisionKind::Priority => {
+                out.push(Response::Pass);
+                if let Frame::Priority { player, .. } = frame {
+                    out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
+                    out.extend(self.castable(*player).into_iter().map(Response::Cast));
+                    out.extend(
+                        self.activatable(*player).into_iter().map(|(source, card, ability, nth)| Response::Activate {
+                            source,
+                            card,
+                            ability,
+                            nth,
+                        }),
+                    );
+                    out.extend(
+                        self.mana_abilities(*player)
+                            .into_iter()
+                            .map(|(source, ability)| Response::ActivateMana { source, ability }),
+                    );
+                    out.extend(
+                        self.ignorable(*player)
+                            .into_iter()
+                            .map(|(source, ability)| Response::Ignore { source, ability }),
+                    );
+                }
+            }
+            DecisionKind::Declare(DeclareKind::Attackers) => {
+                if let Frame::Attackers { declared, .. } = frame {
+                    let defenders = self.opponents(self.state.active());
+                    // 508.1b: planeswalkers the defending players control can be attacked too.
+                    let walkers: Vec<ObjectId> = self
+                        .state
+                        .battlefield()
+                        .iter()
+                        .copied()
+                        .filter(|&o| {
+                            self.chars(o)
+                                .is_some_and(|c| c.is(CardType::Planeswalker) && defenders.contains(&c.controller))
+                        })
+                        .collect();
+                    // 508.1d: a creature that attacks a player or planeswalker "if able" is offered
+                    // only that attack, and the declaration can't end without it.
+                    let mut required = false;
+                    for a in self.attack_candidates(declared) {
+                        let mods = self.legal_mods(Subject::Object(a));
+                        let must = mods.iter().find_map(|(m, ctx)| match m {
+                            Mod::MustAttack(Some(e)) => match self.eval(*ctx, &[], e) {
+                                crate::value::Value::Player(p) if defenders.contains(&p) => {
+                                    Some(Response::Attack { attacker: a, defender: p })
+                                }
+                                crate::value::Value::Object(w) if walkers.contains(&w) => {
+                                    Some(Response::AttackPlaneswalker { attacker: a, planeswalker: w })
+                                }
+                                _ => None,
+                            },
+                            _ => None,
+                        });
+                        // "attacks each combat if able": any defender, but it must attack.
+                        if must.is_none() && mods.iter().any(|(m, _)| *m == Mod::MustAttack(None)) {
+                            required = true;
+                        }
+                        if let Some(r) = must {
+                            required = true;
+                            out.push(r);
+                            continue;
+                        }
+                        out.extend(defenders.iter().map(|&d| Response::Attack { attacker: a, defender: d }));
+                        out.extend(
+                            walkers.iter().map(|&w| Response::AttackPlaneswalker { attacker: a, planeswalker: w }),
+                        );
+                    }
+                    if !required {
+                        out.push(Response::Done);
+                    }
+                } else {
+                    out.push(Response::Done);
+                }
+            }
+            DecisionKind::Declare(DeclareKind::Blockers) => {
+                if let Frame::Blockers { declared } = frame {
+                    // 509.1b–c: only pairs that can lead to a legal declaration; Done when legal.
+                    let (pairs, done) = self.block_choices(declared);
+                    out.extend(pairs.into_iter().map(|(b, a)| Response::Block { blocker: b, attacker: a }));
+                    if done {
+                        out.push(Response::Done);
+                    }
+                } else {
+                    out.push(Response::Done);
+                }
+            }
+        }
+    }
+
+    /// 305.2, 116.2a: the active player, a main phase, an empty stack, a land drop left.
+    fn playable_lands(&self, p: PlayerId) -> Vec<ObjectId> {
+        let st = &self.state;
+        st.player(p)
+            .hand
+            .iter()
+            .copied()
+            .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
+            .filter(|_| self.land_check(p).is_ok())
+            .collect()
+    }
+
+    /// Why `p` can't play a land now (305.1, 305.2), or `Ok`.
+    pub(crate) fn land_check(&self, p: PlayerId) -> Result<(), crate::cast::Unplayable> {
+        use crate::cast::Unplayable;
+        let st = &self.state;
+        // 305.2: one land per turn, plus additional land plays from effects.
+        let extra: u32 = self
+            .legal_mods(Subject::Player(p))
+            .iter()
+            .map(|(m, _)| match m {
+                Mod::ExtraLandDrops(n) => *n,
+                _ => 0,
+            })
+            .sum();
+        if p != st.active() {
+            Err(Unplayable::NotYourTurn)
+        } else if !st.step().is_some_and(Step::is_main) {
+            Err(Unplayable::NotMainPhase)
+        } else if !st.stack().is_empty() {
+            Err(Unplayable::LandStackNotEmpty)
+        } else if st.player(p).lands_played > extra {
+            Err(Unplayable::LandPlayed)
+        } else {
+            Ok(())
+        }
+    }
+}
+
+pub(crate) fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
+    Event::Move { object, card: None, from: to, to, position, tapped: false, controller: None, new: None }
+}
+
+// -------------------------------------------------------------------------------------------
+// After a batch (v0.5 §5.3.2 steps 4 and 6)
+
+/// The one-way conditions in a program's `effect` statements (S4).
+fn whiles(stmts: &[tcg_ir::Stmt], out: &mut Vec<tcg_ir::Expr>) {
+    use tcg_ir::Stmt;
+    for s in stmts {
+        match s {
+            Stmt::Effect { duration: tcg_ir::Duration::While(c), .. } => out.push(c.clone()),
+            Stmt::As { stmt, .. } => whiles(core::slice::from_ref(stmt), out),
+            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => whiles(body, out),
+            Stmt::If { then, otherwise, .. } => {
+                whiles(then, out);
+                whiles(otherwise, out);
+            }
+            _ => {}
+        }
+    }
+}

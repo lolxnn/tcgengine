@@ -1,0 +1,230 @@
+//! Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2),
+//! control changes, and the checks that run after every batch.
+
+use super::*;
+
+impl Game {
+    /// Steps 2–5 of v0.5 §5.3.2 for the final events of a batch (with their lineage).
+    pub(crate) fn apply_events(&mut self, mut events: Vec<(Cause, Event, Option<crate::ids::EventId>)>) {
+        // 122.1: counters aren't put on a permanent (or given to a player) that can't have them.
+        let blocked = |mods: Vec<(Mod, crate::interp::Ctx)>, kind: &str| {
+            mods.iter().any(|(m, _)| matches!(m, Mod::CantHaveCounters(k) if k.as_deref().is_none_or(|k| k == kind)))
+        };
+        events.retain(|(_, e, _)| match e {
+            Event::PutCounters { object, kind, .. } => !blocked(self.legal_mods(Subject::Object(*object)), kind),
+            Event::PutPlayerCounters { player, kind, .. } => !blocked(self.legal_mods(Subject::Player(*player)), kind),
+            _ => true,
+        });
+        if events.is_empty() {
+            return;
+        }
+        if let Some(limit) = self.state.count_batch() {
+            self.state.end_on_limit(limit);
+            return;
+        }
+        let before = self.before_batch(&events);
+        let controllers = self.controllers();
+        let log_from = self.state.log().len();
+        let batch = self.state.new_batch();
+        let expanded = events;
+        // 608.2h: last known information from the projection as it was before the batch (M1).
+        for (_, e, _) in &expanded {
+            let id = match e {
+                Event::Move { object, .. } | Event::AbilityRemoved { object } => *object,
+                _ => continue,
+            };
+            if let (Some(o), Some(c)) = (self.state.object(id), self.chars(id))
+                && matches!(o.zone, Zone::Battlefield | Zone::Stack)
+            {
+                let lki = crate::state::Lki {
+                    card: o.card,
+                    owner: o.owner,
+                    controller: c.controller,
+                    power: c.power,
+                    toughness: c.toughness,
+                    mana_value: c.mana_value,
+                    attached_to: o.attached,
+                    attachments: self
+                        .state
+                        .battlefield()
+                        .iter()
+                        .copied()
+                        .filter(|&a| self.state.object(a).is_some_and(|x| x.attached == Some(id)))
+                        .collect(),
+                };
+                self.state.remember_lki(id, lki);
+            }
+        }
+        for (cause, event, lineage) in expanded {
+            let mut env = self.state.envelope(batch, cause, event);
+            if let Some(l) = lineage {
+                env.lineage = l;
+            }
+            if let Err(limit) = self.state.apply(&self.db, env) {
+                self.state.end_on_limit(limit);
+                return;
+            }
+        }
+        self.check_game_over();
+        if self.state.outcome().is_none() {
+            self.after_batch(log_from, controllers);
+        }
+        // Step 8: trigger matching.
+        if let Some(b) = before
+            && self.state.outcome().is_none()
+        {
+            self.match_triggers(log_from, batch, b);
+        }
+    }
+
+    /// Projected controllers of permanents.
+    pub(crate) fn controllers(&self) -> Vec<(ObjectId, PlayerId)> {
+        self.with_projection(|p| {
+            self.state.battlefield().iter().filter_map(|id| p.chars.get(id).map(|c| (*id, c.controller))).collect()
+        })
+    }
+
+    pub(super) fn after_batch(&mut self, log_from: usize, before: Vec<(ObjectId, PlayerId)>) {
+        use crate::value::Value;
+        let mut out: Vec<(Cause, Event, Option<crate::ids::EventId>)> = Vec::new();
+        // Step 4, 610.3: a source that left returns what it exiled, right away.
+        let left: Vec<ObjectId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::Move { object, from: Zone::Battlefield, .. } => Some(object),
+                _ => None,
+            })
+            .collect();
+        for (src, obj, auto) in self.state.links().to_vec() {
+            if auto && left.contains(&src) && self.state.object(obj).is_some_and(|o| o.zone == Zone::Exile) {
+                self.follow_up.push(move_to(obj, Zone::Battlefield, Position::Top));
+            }
+        }
+        // Step 6, v0.5 §5.3.5: control changes from the projection diff.
+        let after = self.controllers();
+        for (id, from) in before {
+            if let Some(&(_, to)) = after.iter().find(|(x, _)| *x == id)
+                && to != from
+            {
+                out.push((Cause::Procedure, Event::ControlChanged { object: id, from, to }, None));
+            }
+        }
+        // "Doesn't untap during its controller's next untap step": over once that step is.
+        let upkeep_of: Vec<PlayerId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::StepBegan { step: Step::Upkeep } => Some(self.state.active()),
+                _ => None,
+            })
+            .collect();
+        for e in self.state.effects().to_vec() {
+            if let tcg_ir::Duration::ThroughNextUntapOf(p) = &e.duration
+                && self.eval(e.ctx, &e.env, p).players().iter().any(|p| upkeep_of.contains(p))
+            {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            }
+        }
+        // Delayed start (Gideon Jura): active from the player's next turn, over when it ends.
+        let turn_began: Vec<PlayerId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::TurnBegan { player, .. } => Some(player),
+                _ => None,
+            })
+            .collect();
+        for e in self.state.effects().to_vec() {
+            let tcg_ir::Duration::DuringNextTurnOf(p) = &e.duration else { continue };
+            if e.started && !turn_began.is_empty() {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            } else if !e.started && self.eval(e.ctx, &e.env, p).players().iter().any(|p| turn_began.contains(p)) {
+                out.push((Cause::Procedure, Event::EffectStarted { id: e.id }, None));
+            }
+        }
+        // Garruk's Horde: the top card of the library is revealed.
+        for pl in 0..self.state.players() {
+            let p = PlayerId(pl);
+            if self.legal_mods(Subject::Player(p)).iter().any(|(m, _)| matches!(m, Mod::PlayFromTop(_)))
+                && let Some(&top) = self.state.player(p).library.last()
+                && self
+                    .state
+                    .object(top)
+                    .is_some_and(|o| o.known_to != crate::ids::PlayerSet::all(self.state.players()))
+            {
+                out.push((
+                    Cause::Procedure,
+                    Event::Reveal { objects: vec![top], to: crate::ids::PlayerSet::all(self.state.players()) },
+                    None,
+                ));
+            }
+        }
+        // "Until your next turn": ends as that turn begins.
+        let began: Vec<PlayerId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::TurnBegan { player, .. } => Some(player),
+                _ => None,
+            })
+            .collect();
+        for e in self.state.effects().to_vec() {
+            if e.duration == tcg_ir::Duration::UntilYourNextTurn && began.contains(&e.ctx.you) {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            }
+        }
+        // One-way durations (611.2b, S4): end the first time the condition fails.
+        for e in self.state.effects().to_vec() {
+            if let tcg_ir::Duration::While(c) = &e.duration
+                && !self.eval(e.ctx, &e.env, c).truthy()
+            {
+                out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
+            }
+        }
+        // ... watched from when the spell or ability was put on the stack: once its announcement
+        // is complete (601.2i, 602.2), so not the top object while that is still in progress.
+        let announcing = if self.state.in_scope() { self.state.stack().last().copied() } else { None };
+        for &o in self.state.stack().to_vec().iter() {
+            if Some(o) == announcing {
+                continue;
+            }
+            let Some(obj) = self.state.object(o) else { continue };
+            let Some(data) = self.state.stack_data(o).cloned() else { continue };
+            if data.watch_failed {
+                continue;
+            }
+            let (card, controller) = (obj.card, obj.controller);
+            let def = self.db.def(card);
+            if data.program.is_some() {
+                continue;
+            }
+            let prog = match data.ability {
+                Some((_, i)) => match def.abilities.get(i as usize).map(|a| a.unhidden()) {
+                    Some(tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. }) => {
+                        program
+                    }
+                    _ => continue,
+                },
+                None => match def.abilities.iter().find_map(|a| match a {
+                    tcg_ir::Ability::Spell(p) => Some(p),
+                    _ => None,
+                }) {
+                    Some(p) => p,
+                    None => continue,
+                },
+            };
+            let mut conds = Vec::new();
+            whiles(&prog.body, &mut conds);
+            if conds.is_empty() {
+                continue;
+            }
+            let mut env = data.env.clone();
+            env.resize(prog.binds.len().max(env.len()), Value::None);
+            let this = data.ability.map_or(o, |(s, _)| s);
+            let ctx = crate::interp::Ctx { this, you: controller, it: None };
+            if conds.iter().any(|c| !self.eval(ctx, &env, c).truthy()) {
+                out.push((Cause::Procedure, Event::WatchFailed { object: o }, None));
+            }
+        }
+        if !out.is_empty() {
+            self.apply_events(out);
+        }
+    }
+}

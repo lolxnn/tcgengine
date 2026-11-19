@@ -1,0 +1,264 @@
+//! Turns and steps (500–514): the turn order, each step's turn-based actions, priority, and the
+//! cleanup step (514).
+
+use super::*;
+
+impl Game {
+    pub(super) fn step_turns(&mut self) -> Next {
+        let next = match self.state.turn_number() {
+            0 => self.state.starting_player().unwrap_or(PlayerId(0)),
+            _ => {
+                let order = self.state.turn_order_from(self.state.active());
+                order.get(1).copied().unwrap_or(self.state.active())
+            }
+        };
+        let number = self.state.turn_number() + 1;
+        if number > self.state.limits().max_turns {
+            self.state.end_on_limit(crate::setup::Limit::Turns);
+            return Next::Pop;
+        }
+        let mut plan: Vec<Step> = Step::TURN.to_vec();
+        // 103.8a: in a two-player game the starting player skips the draw step of the first turn.
+        if number == 1 && self.state.players() == 2 {
+            plan.retain(|&s| s != Step::Draw);
+        }
+        plan.reverse();
+        Next::Call(Frame::Turns, Frame::Turn { player: next, number, plan, began: false })
+    }
+
+    pub(super) fn step_turn(&mut self, player: PlayerId, number: u32, mut plan: Vec<Step>, began: bool) -> Next {
+        if !began {
+            let event = Event::TurnBegan { player, number };
+            return Next::Call(
+                Frame::Turn { player, number, plan, began: true },
+                propose(Cause::Procedure, vec![event]),
+            );
+        }
+        match plan.pop() {
+            // 500.11: a skipped combat phase.
+            Some(
+                Step::BeginningOfCombat
+                | Step::DeclareAttackers
+                | Step::DeclareBlockers
+                | Step::CombatDamage
+                | Step::EndOfCombat,
+            ) if self.state.skipping_combat() => Next::Keep(Frame::Turn { player, number, plan, began }),
+            Some(step) => Next::Call(Frame::Turn { player, number, plan, began }, Frame::Step { step, stage: 0 }),
+            None => Next::Pop,
+        }
+    }
+
+    pub(super) fn step_step(&mut self, step: Step, stage: u8) -> Next {
+        let active = self.state.active();
+        let attacking = self.state.combat().is_some_and(|c| !c.attackers.is_empty());
+        match stage {
+            0 => {
+                // 508.8: no attackers, no declare-blockers or combat-damage step.
+                if matches!(step, Step::DeclareBlockers | Step::CombatDamage) && !attacking {
+                    return Next::Pop;
+                }
+                Next::Call(Frame::Step { step, stage: 1 }, propose(Cause::Procedure, vec![Event::StepBegan { step }]))
+            }
+            1 => {
+                let after = Frame::Step { step, stage: 2 };
+                match step {
+                    // 502.3: untap all permanents the active player controls.
+                    Step::Untap => {
+                        // 502.1: the active player's phased-out permanents phase in, then 502.3 untap.
+                        let phasing: Vec<ObjectId> = self
+                            .state
+                            .phased()
+                            .iter()
+                            .copied()
+                            .filter(|&o| self.state.object(o).is_some_and(|x| x.controller == active))
+                            .collect();
+                        let mut untaps: Vec<Event> = phasing.iter().map(|&object| Event::PhaseIn { object }).collect();
+                        untaps.extend(
+                            self.state
+                                .battlefield()
+                                .iter()
+                                .chain(&phasing)
+                                .copied()
+                                .filter(|&o| self.state.object(o).is_some_and(|x| x.tapped && x.controller == active))
+                                .map(|object| Event::Untap { object }),
+                        );
+                        let after = Frame::Step { step, stage: 3 }; // 117.3a: no priority
+                        if untaps.is_empty() {
+                            Next::Keep(after)
+                        } else {
+                            Next::Call(after, propose(Cause::Procedure, untaps))
+                        }
+                    }
+                    // 504.1
+                    Step::Draw => {
+                        Next::Call(after, propose(Cause::Procedure, vec![Event::Draw { player: active, card: None }]))
+                    }
+                    Step::DeclareAttackers => {
+                        Next::Call(after, Frame::Attackers { declared: Vec::new(), at: Vec::new() })
+                    }
+                    Step::DeclareBlockers => Next::Call(after, Frame::Blockers { declared: Vec::new() }),
+                    Step::CombatDamage => {
+                        let combat = self.state.combat().cloned().unwrap_or_default();
+                        let todo = combat.attackers.iter().map(|a| a.0).collect();
+                        let fighting: Vec<ObjectId> =
+                            combat.attackers.iter().map(|a| a.0).chain(combat.blocks.iter().map(|b| b.0)).collect();
+                        let strikes = |o: &ObjectId, k: &str| self.chars(*o).is_some_and(|c| c.has(k));
+                        let first: Vec<ObjectId> = fighting
+                            .iter()
+                            .copied()
+                            .filter(|o| strikes(o, "first-strike") || strikes(o, "double-strike"))
+                            .collect();
+                        // 510.4: a first-strike step, then a second step.
+                        let (deals, mark) = match (&combat.first_strike, combat.second_step) {
+                            (None, _) if !first.is_empty() => {
+                                (Some(first.clone()), Some(Event::CombatDamageStep { first: true, had: first }))
+                            }
+                            (Some(had), false) => {
+                                let had = had.clone();
+                                let rest = fighting
+                                    .into_iter()
+                                    .filter(|o| !had.contains(o) || strikes(o, "double-strike"))
+                                    .collect();
+                                (Some(rest), Some(Event::CombatDamageStep { first: false, had }))
+                            }
+                            _ => (None, None),
+                        };
+                        let damage = Frame::Damage(Damage {
+                            assigned: Vec::new(),
+                            todo,
+                            dividing: None,
+                            deals,
+                            divided: Vec::new(),
+                        });
+                        match mark {
+                            Some(e) => Next::Call(Frame::Step { step, stage: 5 }, propose(Cause::Procedure, vec![e])),
+                            None => Next::Call(after, damage),
+                        }
+                    }
+                    Step::Cleanup => Next::Call(Frame::Step { step, stage: 3 }, Frame::Cleanup { stage: 0 }),
+                    _ => Next::Keep(after),
+                }
+            }
+            2 => Next::Call(Frame::Step { step, stage: 3 }, Frame::Priority { player: active, passes: 0, sba: true }),
+            // After a CombatDamageStep marker: the damage of this step.
+            5 => {
+                let combat = self.state.combat().cloned().unwrap_or_default();
+                let fighting: Vec<ObjectId> =
+                    combat.attackers.iter().map(|a| a.0).chain(combat.blocks.iter().map(|b| b.0)).collect();
+                let had = combat.first_strike.clone().unwrap_or_default();
+                let deals: Vec<ObjectId> = if combat.second_step {
+                    fighting
+                        .into_iter()
+                        .filter(|o| !had.contains(o) || self.chars(*o).is_some_and(|c| c.has("double-strike")))
+                        .collect()
+                } else {
+                    had
+                };
+                let todo = combat.attackers.iter().map(|a| a.0).collect();
+                Next::Call(
+                    Frame::Step { step, stage: 2 },
+                    Frame::Damage(Damage {
+                        assigned: Vec::new(),
+                        todo,
+                        dividing: None,
+                        deals: Some(deals),
+                        divided: Vec::new(),
+                    }),
+                )
+            }
+            3 => {
+                // 511.3: as the end of combat step ends, creatures are removed from combat.
+                if step == Step::EndOfCombat && self.state.combat().is_some() {
+                    return Next::Call(
+                        Frame::Step { step, stage: 4 },
+                        propose(Cause::Procedure, vec![Event::CombatEnded]),
+                    );
+                }
+                Next::Keep(Frame::Step { step, stage: 4 })
+            }
+            _ => {
+                // 106.4: mana pools empty at the end of each step.
+                let empties: Vec<Event> = (0..self.state.players())
+                    .map(PlayerId)
+                    .filter(|&p| self.state.player(p).pool.iter().any(|&n| n > 0))
+                    .map(|player| Event::PoolEmptied { player })
+                    .collect();
+                // 510.4: after a first-strike combat damage step, a second one.
+                let again = step == Step::CombatDamage
+                    && self.state.combat().is_some_and(|c| c.first_strike.is_some() && !c.second_step);
+                let next = if again { Some(Frame::Step { step, stage: 0 }) } else { None };
+                match (empties.is_empty(), next) {
+                    (true, None) => Next::Pop,
+                    (true, Some(f)) => Next::Then(f),
+                    (false, None) => Next::Then(propose(Cause::Procedure, empties)),
+                    (false, Some(f)) => Next::Call(f, propose(Cause::Procedure, empties)),
+                }
+            }
+        }
+    }
+
+    /// 514
+    pub(super) fn step_cleanup(&mut self, stage: u8) -> Next {
+        let active = self.state.active();
+        match stage {
+            // 514.1: discard down to maximum hand size.
+            0 => {
+                let hand = self.hand(active);
+                // 402.2: unless an effect says the player has no maximum hand size.
+                let unlimited =
+                    self.legal_mods(Subject::Player(self.state.active())).iter().any(|(m, _)| *m == Mod::NoMaxHandSize);
+                if hand.len() > MAX_HAND && !unlimited {
+                    let remaining = (hand.len() - MAX_HAND) as u32;
+                    let kind = DecisionKind::ChooseObject {
+                        reason: Reason::DiscardToHandSize,
+                        from: hand,
+                        remaining,
+                        can_stop: false,
+                    };
+                    return Next::Ask(Frame::Cleanup { stage: 0 }, active, kind);
+                }
+                Next::Keep(Frame::Cleanup { stage: 1 })
+            }
+            // 514.2: damage wears off.
+            1 => {
+                let events: Vec<Event> = self
+                    .state
+                    .battlefield()
+                    .iter()
+                    .copied()
+                    .filter(|&o| self.state.object(o).is_some_and(|x| x.damage > 0))
+                    .map(|object| Event::DamageRemoved { object })
+                    // ... and "until end of turn" effects end, in the same batch.
+                    .chain(
+                        self.state
+                            .effects()
+                            .iter()
+                            .filter(|e| {
+                                matches!(
+                                    e.duration,
+                                    tcg_ir::Duration::EndOfTurn | tcg_ir::Duration::NextTime { this_turn: true }
+                                )
+                            })
+                            .map(|e| Event::EndEffect { id: e.id }),
+                    )
+                    // ... and "this turn" delayed triggers.
+                    .chain(self.state.delayed().iter().filter(|d| d.this_turn).map(|d| Event::EndDelayed { id: d.id }))
+                    .collect();
+                let after = Frame::Cleanup { stage: 2 };
+                if events.is_empty() { Next::Keep(after) } else { Next::Call(after, propose(Cause::Procedure, events)) }
+            }
+            // 514.3a: if state-based actions would be performed, they are, players get priority,
+            // and another cleanup step follows.
+            2 => {
+                if self.sba_events().is_empty() {
+                    return Next::Pop;
+                }
+                Next::Call(Frame::Cleanup { stage: 3 }, Frame::Priority { player: active, passes: 0, sba: true })
+            }
+            _ => Next::Call(
+                Frame::Cleanup { stage: 0 },
+                propose(Cause::Procedure, vec![Event::StepBegan { step: Step::Cleanup }]),
+            ),
+        }
+    }
+}

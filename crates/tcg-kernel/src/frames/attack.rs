@@ -1,0 +1,262 @@
+//! Combat (506–511): declaring attackers and blockers with their restrictions and requirements,
+//! and combat damage (510).
+
+use super::*;
+
+impl Game {
+    /// 508.1a: untapped creatures the active player has controlled since the turn began.
+    pub(crate) fn attack_candidates(&self, declared: &[(ObjectId, PlayerId)]) -> Vec<ObjectId> {
+        let active = self.state.active();
+        let turn = self.state.turn_number();
+        self.creatures()
+            .into_iter()
+            .filter(|(id, c)| {
+                let o = self.state.object(*id).expect("battlefield object");
+                c.controller == active
+                    && !o.tapped
+                    && (o.control_turn < turn || c.has("haste"))
+                    && !declared.iter().any(|d| d.0 == *id)
+                    && !self.cant_attack(*id)
+            })
+            .map(|(id, _)| id)
+            .collect()
+    }
+
+    /// 508.1a: a "can't attack" rule applies; defender's only unless an effect lets the creature
+    /// attack as though it didn't have defender (702.3b).
+    pub(super) fn cant_attack(&self, id: ObjectId) -> bool {
+        let mods = self.legal_mods(Subject::Object(id));
+        let has = |k: &Mod| mods.iter().any(|(m, _)| m == k);
+        has(&Mod::CantAttack) || (has(&Mod::CantAttackDefender) && !has(&Mod::AttacksDespiteDefender))
+    }
+
+    pub(super) fn finish_attackers(
+        &mut self,
+        declared: Vec<(ObjectId, PlayerId)>,
+        at: Vec<(ObjectId, ObjectId)>,
+    ) -> Next {
+        if declared.is_empty() {
+            return Next::Pop;
+        }
+        let mut events = Vec::new();
+        for &(attacker, defender) in &declared {
+            let planeswalker = at.iter().find(|x| x.0 == attacker).map(|x| x.1);
+            events.push(Event::AttackerDeclared { attacker, defender, planeswalker });
+        }
+        // 508.1f: attacking causes the creatures to become tapped (702.20b: not with vigilance).
+        events.extend(
+            declared
+                .iter()
+                .filter(|(a, _)| !self.chars(*a).is_some_and(|c| c.has("vigilance")))
+                .map(|&(object, _)| Event::Tap { object }),
+        );
+        Next::Then(propose(Cause::Procedure, events))
+    }
+
+    pub(crate) fn defending_player(&self) -> PlayerId {
+        // 506.2: in a two-player game, the nonactive player.
+        self.opponents(self.state.active()).first().copied().unwrap_or(self.state.active())
+    }
+
+    /// 509.1a: (blocker, attacker) pairs still possible.
+    pub(crate) fn block_options(&self, declared: &[(ObjectId, ObjectId)]) -> Vec<(ObjectId, ObjectId)> {
+        let defender = self.defending_player();
+        let Some(combat) = self.state.combat() else { return Vec::new() };
+        let mut out = Vec::new();
+        for (id, c) in self.creatures() {
+            let o = self.state.object(id).expect("battlefield object");
+            if c.controller != defender || o.tapped {
+                continue;
+            }
+            let own = self.legal_mods_env(Subject::Object(id));
+            if own.iter().any(|(m, ..)| *m == Mod::CantBlock) {
+                continue;
+            }
+            // 509.1a: one attacker each, plus any additional creatures it can block.
+            let can_block: u32 = 1 + own
+                .iter()
+                .map(|(m, ctx, env)| match m {
+                    Mod::BlockAdditional(n) => self.eval(*ctx, env, n).int().max(0) as u32,
+                    _ => 0,
+                })
+                .sum::<u32>();
+            if declared.iter().filter(|d| d.0 == id).count() as u32 >= can_block {
+                continue;
+            }
+            for &(attacker, to) in &combat.attackers {
+                // 509.1b: restrictions on what can block the attacker (flying 702.9b, protection
+                // 702.16, landwalk 702.14, unblockable) and on what the blocker can block.
+                let defender_lands = |t: &str| {
+                    self.state.battlefield().iter().any(|&l| {
+                        self.chars(l).is_some_and(|c| c.controller == defender && c.subtypes.iter().any(|s| s == t))
+                    })
+                };
+                let allowed = self.legal_mods(Subject::Object(attacker)).iter().all(|(m, ctx)| match m {
+                    Mod::BlockRestriction(p) => self.matches(*ctx, &[], id, p),
+                    Mod::Protection(p) => !self.matches(*ctx, &[], id, p),
+                    Mod::Unblockable => false,
+                    Mod::Landwalk(t) => !defender_lands(t),
+                    _ => true,
+                }) && own.iter().all(|(m, ctx, _)| match m {
+                    Mod::CanBlockOnly(p) => self.matches(*ctx, &[], attacker, p),
+                    _ => true,
+                });
+                let again = declared.contains(&(id, attacker));
+                if to == defender && self.state.object(attacker).is_some() && allowed && !again {
+                    out.push((id, attacker));
+                }
+            }
+        }
+        out
+    }
+
+    pub(super) fn finish_blockers(&mut self, declared: Vec<(ObjectId, ObjectId)>) -> Next {
+        if declared.is_empty() {
+            return Next::Pop;
+        }
+        let mut events: Vec<Event> =
+            declared.iter().map(|&(blocker, attacker)| Event::BlockerDeclared { blocker, attacker }).collect();
+        // 509.3c: each blocked attacker "becomes blocked" once, in the same batch.
+        let mut blocked: Vec<ObjectId> = declared.iter().map(|d| d.1).collect();
+        blocked.sort();
+        blocked.dedup();
+        events.extend(blocked.into_iter().map(|attacker| Event::AttackerBlocked { attacker }));
+        // 509.3a: each blocker "blocks" once, however many attackers it blocks.
+        let mut blockers: Vec<ObjectId> = declared.iter().map(|d| d.0).collect();
+        blockers.sort();
+        blockers.dedup();
+        events.extend(blockers.into_iter().map(|blocker| Event::Blocks { blocker }));
+        Next::Then(propose(Cause::Procedure, events))
+    }
+
+    /// 510.1: assignment, then 510.2: all combat damage in one batch.
+    pub(super) fn step_damage(&mut self, mut d: Damage) -> Next {
+        let defender = self.defending_player();
+        if let Some((attacker, blockers, left)) = d.dividing.take() {
+            // 702.19b: with trample, lethal damage to every blocker first, the rest may go to the
+            // player (lethal ignores deathtouch until K5).
+            // (The source is a blocker dividing among attackers when it isn't attacking.)
+            let attacking = self.state.combat().is_some_and(|c| c.attackers.iter().any(|a| a.0 == attacker));
+            let trample = attacking && self.chars(attacker).is_some_and(|c| c.has("trample"));
+            // 702.2c: with deathtouch, any nonzero amount is lethal.
+            let deathtouch = self.chars(attacker).is_some_and(|c| c.has("deathtouch"));
+            let lethal = |b: ObjectId| {
+                let t = self.chars(b).and_then(|c| c.toughness).unwrap_or(0);
+                let dmg = self.state.object(b).map_or(0, |o| o.damage as i32);
+                let left = (t - dmg).max(0) as u32;
+                if deathtouch { left.min(1) } else { left }
+            };
+            let need: u32 = blockers.iter().map(|&b| lethal(b)).sum();
+            let tramples = trample && left >= need;
+            if left > 0 && !blockers.is_empty() && (blockers.len() > 1 || tramples) {
+                let (min, max) =
+                    if tramples { (lethal(blockers[0]), left - (need - lethal(blockers[0]))) } else { (0, left) };
+                let kind = DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(blockers[0]), min, max };
+                let controller = self.controller(attacker);
+                d.dividing = Some((attacker, blockers, left));
+                return Next::Ask(Frame::Damage(d), controller, kind);
+            }
+            match (blockers.first(), left > 0) {
+                (Some(&last), true) => d.assigned.push((attacker, DamageTarget::Object(last), left)),
+                (None, true) if trample => {
+                    if let Some(t) = self.attack_target(attacker, defender) {
+                        d.assigned.push((attacker, t, left));
+                    }
+                }
+                _ => {}
+            }
+            return Next::Keep(Frame::Damage(d));
+        }
+        while let Some(attacker) = (!d.todo.is_empty()).then(|| d.todo.remove(0)) {
+            let power = self.power(attacker);
+            if d.deals.as_ref().is_some_and(|x| !x.contains(&attacker)) {
+                continue;
+            }
+            if self.state.object(attacker).is_none() || power <= 0 {
+                continue; // 510.1a: 0 or less assigns no damage; a removed attacker deals none.
+            }
+            let combat = self.state.combat().expect("combat during combat damage");
+            if !combat.blocked.contains(&attacker) {
+                if let Some(t) = self.attack_target(attacker, defender) {
+                    d.assigned.push((attacker, t, power as u32));
+                }
+                continue;
+            }
+            // 510.1c: blockers still blocking it.
+            let blockers: Vec<ObjectId> = combat
+                .blocks
+                .iter()
+                .filter(|(b, a)| *a == attacker && self.state.object(*b).is_some())
+                .map(|(b, _)| *b)
+                .collect();
+            if !blockers.is_empty() {
+                d.dividing = Some((attacker, blockers, power as u32));
+                return Next::Keep(Frame::Damage(d));
+            }
+            // 702.19e: blocked, but no creatures block it: with trample, all to the player.
+            if self.chars(attacker).is_some_and(|c| c.has("trample"))
+                && let Some(t) = self.attack_target(attacker, defender)
+            {
+                d.assigned.push((attacker, t, power as u32));
+            }
+        }
+        // Blockers deal their damage to the attacker they block; 510.1d: one blocking several
+        // attackers divides its damage among them.
+        let blocks = self.state.combat().map(|c| c.blocks.clone()).unwrap_or_default();
+        let mut blockers: Vec<ObjectId> = blocks.iter().map(|b| b.0).collect();
+        blockers.dedup();
+        for blocker in blockers {
+            let power = self.power(blocker);
+            let deals = d.deals.as_ref().is_none_or(|x| x.contains(&blocker));
+            if !deals || self.state.object(blocker).is_none() || power <= 0 || d.divided.contains(&blocker) {
+                continue;
+            }
+            let attackers: Vec<ObjectId> = blocks
+                .iter()
+                .filter(|(b, a)| *b == blocker && self.state.object(*a).is_some())
+                .map(|(_, a)| *a)
+                .collect();
+            d.divided.push(blocker);
+            match attackers[..] {
+                [] => {}
+                [a] => d.assigned.push((blocker, DamageTarget::Object(a), power as u32)),
+                _ => {
+                    d.dividing = Some((blocker, attackers, power as u32));
+                    return Next::Keep(Frame::Damage(d));
+                }
+            }
+        }
+        let events: Vec<Event> = d
+            .assigned
+            .iter()
+            .map(|&(source, to, amount)| Event::Damage {
+                source,
+                to,
+                amount,
+                combat: true,
+                deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+                wither: self.chars(source).is_some_and(|c| c.has("wither")),
+                infect: self.chars(source).is_some_and(|c| c.has("infect")),
+                unpreventable: false,
+            })
+            .collect();
+        if events.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, events)) }
+    }
+
+    pub(super) fn power(&self, id: ObjectId) -> i32 {
+        self.chars(id).and_then(|c| c.power).unwrap_or(0)
+    }
+
+    pub(crate) fn controller(&self, id: ObjectId) -> PlayerId {
+        self.chars(id).map_or(self.state.active(), |c| c.controller)
+    }
+
+    /// 506.4c, 508.1b: what an unblocked attacker deals its damage to: the planeswalker it
+    /// attacks (nothing if that has left), else the defending player.
+    pub(crate) fn attack_target(&self, attacker: ObjectId, defender: PlayerId) -> Option<DamageTarget> {
+        match self.state.combat().and_then(|c| c.at_planeswalker.iter().find(|x| x.0 == attacker).map(|x| x.1)) {
+            Some(pw) => self.state.battlefield().contains(&pw).then_some(DamageTarget::Object(pw)),
+            None => Some(DamageTarget::Player(defender)),
+        }
+    }
+}

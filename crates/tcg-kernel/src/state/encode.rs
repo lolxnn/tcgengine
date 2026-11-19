@@ -1,0 +1,257 @@
+//! The canonical encoding of the state (P3, P4): what the state hash and snapshots are computed
+//! from; every field that matters is in it, in a fixed order.
+
+use super::*;
+
+impl State {
+    /// Canonical encoding of the rules state. `knowledge` includes who knows which hidden card.
+    pub fn encode<S: Sink>(&self, s: &mut S, knowledge: bool) {
+        let c = &self.core;
+        s.len(c.objects.len() as usize);
+        for (id, o) in c.objects.iter() {
+            id.canon(s);
+            o.card.canon(s);
+            s.u32(o.instance);
+            o.owner.canon(s);
+            o.controller.canon(s);
+            s.u8(o.zone as u8);
+            s.bool(o.tapped);
+            s.u32(o.damage);
+            s.u64(o.timestamp);
+            s.u32(o.control_turn);
+            o.attached.canon(s);
+            s.len(o.counters.len());
+            for (k, n) in &o.counters {
+                k.canon(s);
+                s.u32(*n);
+            }
+            s.bool(o.token);
+            s.bool(o.emblem);
+            s.bool(o.deathtouched);
+            s.bool(o.face_down);
+            if let Some(p) = o.attached_player {
+                s.u8(0x50);
+                p.canon(s);
+            }
+            if let Some((p, t)) = o.base_pt {
+                s.u8(0x58);
+                s.i64(i64::from(p));
+                s.i64(i64::from(t));
+            }
+            if o.transformed_at != 0 {
+                s.u8(0x54);
+                s.bool(o.transformed);
+                s.u64(o.transformed_at);
+            }
+            if knowledge {
+                o.known_to.canon(s);
+            }
+        }
+        s.len(c.players.len());
+        for p in &c.players {
+            s.i64(p.life);
+            for zone in [&p.library, &p.hand, &p.graveyard] {
+                s.len(zone.len());
+                for id in zone {
+                    id.canon(s);
+                }
+            }
+            s.u8(p.lost.map_or(0, |r| r as u8 + 1));
+            s.bool(p.drew_from_empty);
+            s.u32(p.lands_played);
+            s.u32(p.mulligans);
+            for n in p.pool {
+                s.u32(n);
+            }
+            s.len(p.restricted.len());
+            for (c, r) in &p.restricted {
+                s.u32(u32::from(*c));
+                alloc::format!("{r:?}").canon(s);
+            }
+            s.len(p.counters.len());
+            for (k, n) in &p.counters {
+                k.canon(s);
+                s.u32(*n);
+            }
+        }
+        for zone in [&c.battlefield, &c.exile, &c.stack, &c.command] {
+            s.len(zone.len());
+            for id in zone {
+                id.canon(s);
+            }
+        }
+        c.phased.canon(s);
+        s.bool(c.ending);
+        alloc::format!("{:?}", c.delayed).canon(s);
+        s.u32(c.next_delayed);
+        c.skip_combat.canon(s);
+        s.bool(c.skipping_combat);
+        s.len(c.player_control.len());
+        for (p, ctl, t) in &c.player_control {
+            p.canon(s);
+            ctl.canon(s);
+            t.canon(s);
+        }
+        s.len(c.links.len());
+        for (a, b, auto) in &c.links {
+            a.canon(s);
+            b.canon(s);
+            s.bool(*auto);
+        }
+        s.len(c.stack_data.len());
+        for (id, d) in &c.stack_data {
+            id.canon(s);
+            match d.ability {
+                None => s.u8(0),
+                Some((src, i)) => {
+                    s.u8(1);
+                    src.canon(s);
+                    s.u16(i);
+                }
+            }
+            s.bool(d.watch_failed);
+            s.u32(d.x);
+            alloc::format!("{:?}", d.program).canon(s);
+            s.bool(d.flashback);
+            s.len(d.targets.len());
+            for t in &d.targets {
+                match t {
+                    None => s.u8(0),
+                    Some(TargetChoice::Object(o)) => {
+                        s.u8(1);
+                        o.canon(s);
+                    }
+                    Some(TargetChoice::Player(p)) => {
+                        s.u8(2);
+                        p.canon(s);
+                    }
+                }
+            }
+            d.env.canon(s);
+        }
+        s.len(c.lki.len());
+        for (id, l) in &c.lki {
+            id.canon(s);
+            l.card.canon(s);
+            l.owner.canon(s);
+            l.controller.canon(s);
+            l.power.canon(s);
+            l.toughness.canon(s);
+            s.u32(l.mana_value);
+            s.len(l.attachments.len());
+            for a in &l.attachments {
+                a.canon(s);
+            }
+            l.attached_to.canon(s);
+        }
+        s.len(c.effects.len());
+        for e in &c.effects {
+            s.u32(e.id);
+            s.u64(e.timestamp);
+            e.ctx.this.canon(s);
+            e.ctx.you.canon(s);
+            alloc::format!("{:?}{:?}", e.duration, e.rules).canon(s);
+            s.len(e.players.len());
+            for ps in &e.players {
+                ps.canon(s);
+            }
+            s.len(e.sets.len());
+            for set in &e.sets {
+                set.canon(s);
+            }
+            e.env.canon(s);
+            s.bool(e.started);
+            s.u32(e.used);
+            s.u32(e.x);
+            if let Some(f) = e.follows {
+                s.u8(0x46);
+                f.canon(s);
+            }
+            alloc::format!("{:?}", e.grant_args).canon(s);
+        }
+        s.u32(c.next_effect);
+        s.len(c.triggers.len());
+        for t in &c.triggers {
+            t.source.canon(s);
+            t.card.canon(s);
+            s.u32(u32::from(t.ability));
+            t.controller.canon(s);
+            t.env.canon(s);
+            alloc::format!("{:?}", t.program).canon(s);
+        }
+        c.drawn_this_turn.canon(s);
+        s.len(c.memory.len());
+        for (o, v) in &c.memory {
+            o.canon(s);
+            v.canon(s);
+        }
+        c.damaged_players.canon(s);
+        s.len(c.damage_history.len());
+        for (a, b) in &c.damage_history {
+            a.canon(s);
+            b.canon(s);
+        }
+        c.loyalty_used.canon(s);
+        s.len(c.activated.len());
+        for (o, a) in &c.activated {
+            o.canon(s);
+            s.u32(u32::from(*a));
+        }
+        s.len(c.successors.len());
+        for (a, b) in &c.successors {
+            a.canon(s);
+            b.canon(s);
+        }
+        s.len(c.triggered_this_turn.len());
+        for (o, a) in &c.triggered_this_turn {
+            o.canon(s);
+            s.u32(u32::from(*a));
+        }
+        s.len(c.ignoring.len());
+        for (p, o, a) in &c.ignoring {
+            p.canon(s);
+            o.canon(s);
+            s.u32(*a);
+        }
+        s.u32(c.turn_number);
+        c.active.canon(s);
+        s.u8(c.step.map_or(0, |st| st as u8 + 1));
+        c.starting.canon(s);
+        match &c.combat {
+            None => s.u8(0),
+            Some(cb) => {
+                s.u8(1);
+                s.len(cb.attackers.len());
+                for (a, d) in &cb.attackers {
+                    a.canon(s);
+                    d.canon(s);
+                }
+                s.len(cb.blocks.len());
+                for (b, a) in &cb.blocks {
+                    b.canon(s);
+                    a.canon(s);
+                }
+                cb.blocked.canon(s);
+                cb.first_strike.canon(s);
+                s.bool(cb.second_step);
+                s.len(cb.at_planeswalker.len());
+                for (a, p) in &cb.at_planeswalker {
+                    a.canon(s);
+                    p.canon(s);
+                }
+            }
+        }
+        s.u32(c.batches_this_turn);
+        c.rng.canon(s);
+        s.u64(c.next_timestamp);
+        s.u64(c.next_event);
+        s.u64(c.next_batch);
+        s.u32(c.next_instance);
+        s.u8(match c.outcome {
+            None => 0,
+            Some(Outcome::Win(_)) => 1,
+            Some(Outcome::Draw) => 2,
+            Some(Outcome::LimitDraw { .. }) => 3,
+        });
+    }
+}

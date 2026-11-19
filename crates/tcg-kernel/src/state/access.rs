@@ -1,0 +1,354 @@
+//! Reading the state: zones, objects, players, the stack, last known information (608.2h), and
+//! scopes (a batch's changes, committed or rolled back as one).
+
+use super::*;
+
+impl State {
+    pub fn new(players: u8, seed: u64, limits: Limits) -> State {
+        let player = Player {
+            life: 20, // 103.4
+            library: Vec::new(),
+            hand: Vec::new(),
+            graveyard: Vec::new(),
+            lost: None,
+            drew_from_empty: false,
+            lands_played: 0,
+            mulligans: 0,
+            pool: [0; 6],
+            restricted: Vec::new(),
+            counters: Vec::new(),
+        };
+        State {
+            core: Core {
+                objects: Arena::new(),
+                players: (0..players).map(|_| player.clone()).collect(),
+                battlefield: Vec::new(),
+                exile: Vec::new(),
+                command: Vec::new(),
+                stack: Vec::new(),
+                stack_data: Vec::new(),
+                links: Vec::new(),
+                phased: Vec::new(),
+                ending: false,
+                delayed: Vec::new(),
+                next_delayed: 0,
+                skip_combat: Vec::new(),
+                skipping_combat: false,
+                player_control: Vec::new(),
+                lki: Vec::new(),
+                effects: Vec::new(),
+                next_effect: 0,
+                triggers: Vec::new(),
+                drawn_this_turn: Vec::new(),
+                triggered_this_turn: Vec::new(),
+                ignoring: Vec::new(),
+                successors: Vec::new(),
+                damaged_players: Vec::new(),
+                damage_history: Vec::new(),
+                loyalty_used: Vec::new(),
+                activated: Vec::new(),
+                memory: Vec::new(),
+                turn_number: 0,
+                active: PlayerId(0),
+                step: None,
+                starting: None,
+                combat: None,
+                batches_this_turn: 0,
+                rng: Pcg64::new(u128::from(seed), 0x7463_672d_656e_6769_6e65), // stream: "tcg-engine"
+                next_timestamp: 1,
+                next_event: 0,
+                next_batch: 0,
+                next_instance: 0,
+                outcome: None,
+            },
+            log: Vec::new(),
+            scopes: Vec::new(),
+            revealed: Vec::new(),
+            limits,
+        }
+    }
+
+    pub fn object(&self, id: ObjectId) -> Option<&Object> {
+        self.core.objects.get(id.0)
+    }
+
+    pub fn players(&self) -> u8 {
+        self.core.players.len() as u8
+    }
+
+    pub fn player(&self, p: PlayerId) -> &Player {
+        &self.core.players[p.0 as usize]
+    }
+
+    pub fn battlefield(&self) -> &[ObjectId] {
+        &self.core.battlefield
+    }
+
+    pub fn exile(&self) -> &[ObjectId] {
+        &self.core.exile
+    }
+
+    pub fn command(&self) -> &[ObjectId] {
+        &self.core.command
+    }
+
+    pub fn stack(&self) -> &[ObjectId] {
+        &self.core.stack
+    }
+
+    /// 724.1: the player controlling `p` right now, if any.
+    pub fn controlled_by(&self, p: PlayerId) -> Option<PlayerId> {
+        let turn = self.core.turn_number;
+        self.core.player_control.iter().find(|(x, _, t)| *x == p && *t == Some(turn)).map(|(_, c, _)| *c)
+    }
+
+    pub fn delayed(&self) -> &[DelayedTrigger] {
+        &self.core.delayed
+    }
+
+    pub fn skipping_combat(&self) -> bool {
+        self.core.skipping_combat
+    }
+
+    pub fn ending_turn(&self) -> bool {
+        self.core.ending
+    }
+
+    pub fn phased(&self) -> &[ObjectId] {
+        &self.core.phased
+    }
+
+    pub fn links(&self) -> &[(ObjectId, ObjectId, bool)] {
+        &self.core.links
+    }
+
+    pub fn stack_data(&self, id: ObjectId) -> Option<&StackData> {
+        self.core.stack_data.iter().find(|(o, _)| *o == id).map(|(_, d)| d)
+    }
+
+    pub fn effects(&self) -> &[RecordedEffect] {
+        &self.core.effects
+    }
+
+    pub fn triggers(&self) -> &[PendingTrigger] {
+        &self.core.triggers
+    }
+
+    /// 400.7f: the object `id` became by its most recent zone change, if that object still exists.
+    pub fn successor(&self, id: ObjectId) -> Option<ObjectId> {
+        self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b).filter(|b| self.object(*b).is_some())
+    }
+
+    pub fn memory(&self, id: ObjectId) -> Option<&Value> {
+        self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
+    }
+
+    pub fn loyalty_used(&self, o: ObjectId) -> bool {
+        self.core.loyalty_used.contains(&o)
+    }
+
+    pub fn activated_this_turn(&self, o: ObjectId, ability: u16) -> bool {
+        self.core.activated.contains(&(o, ability))
+    }
+
+    pub fn dealt_damage(&self, source: ObjectId, to: ObjectId) -> bool {
+        self.core.damage_history.contains(&(source, to))
+    }
+
+    pub fn damaged_this_turn(&self, p: PlayerId) -> bool {
+        self.core.damaged_players.contains(&p)
+    }
+
+    pub fn drawn_this_turn(&self, id: ObjectId) -> bool {
+        self.core.drawn_this_turn.contains(&id)
+    }
+
+    pub fn triggered_this_turn(&self, source: ObjectId, ability: u16) -> bool {
+        self.core.triggered_this_turn.contains(&(source, ability))
+    }
+
+    /// 608.2h: remember an object's last known information before it leaves (the caller reads the
+    /// projection as it was before the batch).
+    pub fn remember_lki(&mut self, id: ObjectId, lki: Lki) {
+        self.core.lki.push((id, lki));
+    }
+
+    pub fn lki(&self, id: ObjectId) -> Option<&Lki> {
+        self.core.lki.iter().rev().find(|(o, _)| *o == id).map(|(_, l)| l)
+    }
+
+    /// 116.2d: whether a player ignores this static ability's effect this turn.
+    pub fn ignores(&self, p: PlayerId, source: ObjectId, ability: u32) -> bool {
+        self.core.ignoring.contains(&(p, source, ability))
+    }
+
+    pub fn turn_number(&self) -> u32 {
+        self.core.turn_number
+    }
+
+    pub fn active(&self) -> PlayerId {
+        self.core.active
+    }
+
+    pub fn step(&self) -> Option<Step> {
+        self.core.step
+    }
+
+    pub fn starting_player(&self) -> Option<PlayerId> {
+        self.core.starting
+    }
+
+    /// 103.1: the player determined to choose who plays first.
+    pub fn chooser(&self) -> Option<PlayerId> {
+        self.log.iter().rev().find_map(|e| match e.env.event {
+            Event::ChooserDetermined { player } => Some(player),
+            _ => None,
+        })
+    }
+
+    pub fn combat(&self) -> Option<&Combat> {
+        self.core.combat.as_ref()
+    }
+
+    pub fn outcome(&self) -> Option<Outcome> {
+        self.core.outcome
+    }
+
+    pub fn log(&self) -> &[LogEntry] {
+        &self.log
+    }
+
+    pub fn limits(&self) -> &Limits {
+        &self.limits
+    }
+
+    pub fn object_count(&self) -> u32 {
+        self.core.objects.len()
+    }
+
+    /// Objects that are physical cards (abilities on the stack excluded).
+    pub fn card_count(&self) -> u32 {
+        // Physical cards: not abilities on the stack, not tokens (111.1), not emblems (114.1).
+        self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE && !o.token && !o.emblem).count() as u32
+    }
+
+    /// Players still in the game, in turn order starting with `from`.
+    pub fn turn_order_from(&self, from: PlayerId) -> Vec<PlayerId> {
+        let n = self.players();
+        (0..n).map(|i| PlayerId((from.0 + i) % n)).filter(|p| self.player(*p).lost.is_none()).collect()
+    }
+
+    pub fn new_batch(&mut self) -> BatchId {
+        self.core.next_batch += 1;
+        BatchId(self.core.next_batch)
+    }
+
+    /// The id of an event that is replaced and never happens: the lineage of its descendants
+    /// (614.5, v0.5 §5.3.3).
+    pub fn new_lineage(&mut self) -> EventId {
+        self.core.next_event += 1;
+        EventId(self.core.next_event)
+    }
+
+    pub fn envelope(&mut self, batch: BatchId, cause: Cause, event: Event) -> EventEnv {
+        self.core.next_event += 1;
+        let id = EventId(self.core.next_event);
+        EventEnv { id, batch, lineage: id, cause, event }
+    }
+
+    pub fn setup_card(&mut self, card: CardId, owner: PlayerId, zone: Zone) -> Option<ObjectId> {
+        let ts = self.timestamp();
+        let instance = self.core.next_instance;
+        self.core.next_instance += 1;
+        let known_to = match zone {
+            z if z.is_public() => PlayerSet::all(self.players()),
+            Zone::Hand => PlayerSet::only(owner),
+            _ => PlayerSet::EMPTY,
+        };
+        let id = ObjectId(self.core.objects.insert(Object {
+            card,
+            instance,
+            owner,
+            controller: owner,
+            zone,
+            tapped: false,
+            damage: 0,
+            timestamp: ts,
+            control_turn: 0,
+            attached: None,
+            counters: Vec::new(),
+            token: false,
+            emblem: false,
+            deathtouched: false,
+            face_down: false,
+            transformed: false,
+            transformed_at: 0,
+            base_pt: None,
+            attached_player: None,
+            known_to,
+        })?);
+        match zone {
+            Zone::Library => self.core.players[owner.0 as usize].library.push(id),
+            Zone::Battlefield => self.core.battlefield.push(id),
+            Zone::Hand => self.core.players[owner.0 as usize].hand.push(id),
+            Zone::Graveyard => self.core.players[owner.0 as usize].graveyard.push(id),
+            _ => unreachable!("setup places cards in libraries, hands, graveyards and on the battlefield"),
+        }
+        Some(id)
+    }
+
+    pub(super) fn timestamp(&mut self) -> u64 {
+        let t = self.core.next_timestamp;
+        self.core.next_timestamp += 1;
+        t
+    }
+
+    /// Whether an announcement or payment is in progress (734 scopes open).
+    pub fn in_scope(&self) -> bool {
+        !self.scopes.is_empty()
+    }
+
+    pub fn open_scope(&mut self) {
+        self.scopes.push(self.core.clone());
+    }
+
+    pub fn commit_scope(&mut self) {
+        self.scopes.pop();
+        if self.scopes.is_empty() {
+            self.revealed.clear();
+        }
+    }
+
+    /// 734: restore the rules state as it was when the scope opened, keeping what players saw.
+    /// The log is append-only (v0.5 §6, Q12): a `RolledBack` record is appended.
+    pub fn rollback_scope(&mut self) {
+        let Some(saved) = self.scopes.pop() else { return };
+        self.core = saved;
+        let all = PlayerSet::all(self.players());
+        let revealed = core::mem::take(&mut self.revealed);
+        for (id, _) in self
+            .core
+            .objects
+            .iter()
+            .filter(|(_, o)| revealed.contains(&o.instance))
+            .map(|(i, o)| (i, o.instance))
+            .collect::<Vec<_>>()
+        {
+            if let Some(o) = self.core.objects.get_mut(id) {
+                o.known_to = all;
+            }
+        }
+        if !self.scopes.is_empty() {
+            self.revealed = revealed;
+        }
+        // The record takes no ids from the rules state: rollback restores it exactly.
+        let env = EventEnv {
+            id: EventId(0),
+            batch: BatchId(0),
+            lineage: EventId(0),
+            cause: Cause::Procedure,
+            event: Event::RolledBack,
+        };
+        self.log.push(LogEntry { env, visibility: Visibility::Public });
+    }
+}

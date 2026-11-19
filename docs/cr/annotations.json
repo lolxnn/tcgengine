@@ -6,7 +6,7 @@
       "status": "partial",
       "reasoning": "Forbid rules drop matching proposed events before the first replacement and after each one; concession is exempt (104.3a).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/frames/sba.rs",
         "crates/tcg-kernel/src/replace.rs"
       ],
       "design": [
@@ -36,7 +36,7 @@
       "status": "implemented",
       "reasoning": "The engine's agreed method is random: ChooserDetermined (RNG inside apply), then that player chooses who starts.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/start.rs"
       ],
       "tags": [
         "k1"
@@ -48,7 +48,7 @@
       "status": "implemented",
       "reasoning": "Every library shuffled in one batch after the starting player is set.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/start.rs"
       ],
       "tags": [
         "k1"
@@ -60,7 +60,7 @@
       "status": "implemented",
       "reasoning": "Starting life 20.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/access.rs"
       ],
       "tags": [
         "k1"
@@ -72,7 +72,8 @@
       "status": "implemented",
       "reasoning": "London mulligan: declarations in turn order from the starting player, simultaneous mulligans, bottom choices one card at a time in APNAP order; no mulligan once the hand would be zero. 103.5c (multiplayer) not reachable: K1 is two-player.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/start.rs"
       ],
       "tags": [
         "k1"
@@ -84,7 +85,8 @@
       "status": "implemented",
       "reasoning": "(opening-hand BODY…): after the mulligans the starting player, then each other player in turn order, is asked once per card; a revealed card's program runs (usually a delayed trigger).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/start.rs"
       ],
       "text_hash": "7c586622bd99a037"
     },
@@ -93,7 +95,7 @@
       "status": "implemented",
       "reasoning": "Starting player skips the first draw step in a two-player game (turn plan edit).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1"
@@ -105,7 +107,7 @@
       "status": "implemented",
       "reasoning": "Game ends as soon as one player remains (checked after every batch and concession).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k1"
@@ -141,7 +143,7 @@
       "status": "implemented",
       "reasoning": "All remaining players lose simultaneously: draw.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k1"
@@ -165,7 +167,7 @@
       "status": "implemented",
       "reasoning": "Mana goes to the pool; pools empty at the end of every step.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k2"
@@ -180,7 +182,7 @@
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
         "k7"
@@ -253,7 +255,7 @@
       "status": "implemented",
       "reasoning": "create-tokens :pt (P T) sets a token's power and toughness from the creating effect, as part of its copiable values (Object.base_pt; token copies keep it).",
       "code": [
-        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/interp"
       ],
       "text_hash": "8125b69829be89e1"
@@ -287,7 +289,9 @@
       "status": "implemented",
       "reasoning": "The command zone holds emblems: (create-emblem (emblem NAME ABILITIES)), a card definition like a token's; its abilities function in the command zone (114.4: statics in the projection, triggers as listeners).",
       "code": [
-        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/state/access.rs",
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/chars.rs",
         "crates/tcg-kernel/src/triggers.rs"
       ],
@@ -378,7 +382,7 @@
       "status": "partial",
       "reasoning": "Playing a land: active player, main phase, empty stack, land drop left. K1 plays only from hand (no other permissions exist).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k1"
@@ -416,7 +420,7 @@
       "status": "partial",
       "reasoning": "Active player gets priority in each step after turn-based actions; none in untap/cleanup. Triggers don't exist in K1.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1"
@@ -428,7 +432,7 @@
       "status": "implemented",
       "reasoning": "After resolution the active player receives priority.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k2"
@@ -440,7 +444,7 @@
       "status": "implemented",
       "reasoning": "After playing a land the player receives priority again.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k1"
@@ -452,7 +456,7 @@
       "status": "partial",
       "reasoning": "All players pass in succession: the step ends. The stack is always empty in K1 (no casting).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k1"
@@ -464,7 +468,7 @@
       "status": "partial",
       "reasoning": "SBAs to a fixpoint before every priority; no triggers in K1.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k1"
@@ -576,7 +580,7 @@
       "status": "implemented",
       "reasoning": "Damage to a player adds a LifeLoss result event to the batch, through the replacement step.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/frames",
         "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
@@ -615,7 +619,7 @@
       "reasoning": "Damage to a creature from a source with wither or infect isn't marked; a -1/-1 PutCounters result event is added (the Damage event records wither and infect).",
       "code": [
         "crates/tcg-kernel/src/replace.rs",
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/apply.rs"
       ],
       "tags": [
         "k7"
@@ -627,7 +631,7 @@
       "status": "implemented",
       "reasoning": "Damage to a creature is marked.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/apply.rs"
       ],
       "tags": [
         "k1"
@@ -663,7 +667,7 @@
       "status": "implemented",
       "reasoning": "Each draw is its own event.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k1"
@@ -675,7 +679,8 @@
       "status": "partial",
       "reasoning": "Counters by kind on objects; PutCounters events (replaceable). Removal and other kinds when cards need them.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
         "k4"
@@ -687,7 +692,7 @@
       "status": "implemented",
       "reasoning": "Player counters live on the player (sorted by kind, hashed); put-counters accepts players.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
         "k7"
@@ -789,7 +794,7 @@
       "status": "implemented",
       "reasoning": "A projected control change (projection diff) restarts 'controlled since the turn began'; haste exempts.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k4"
@@ -801,7 +806,7 @@
       "reasoning": "(enchant player [PLAYERS]) (702.5d): the Aura spell targets a player (303.4a) and becomes attached to that player (Object.attached_player, AttachPlayer); (enchanted-player); attached-to accepts players; 608.3b and 704.5m check players; (attach AURA PLAYER) for an Aura put onto the battlefield (303.4f).",
       "code": [
         "crates/tcg-kernel/src/cast",
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k7"
@@ -838,7 +843,7 @@
       "status": "implemented",
       "reasoning": "Additional land plays from extra-land-drops player mods.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k1",
@@ -906,7 +911,7 @@
       "status": "implemented",
       "reasoning": "Every zone change frees the arena slot and creates a new object; ids are never reused.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/apply.rs"
       ],
       "tags": [
         "k1"
@@ -918,7 +923,8 @@
       "status": "implemented",
       "reasoning": "new-object follows the most recent zone change of this turn, if that object still exists (Angelic Destiny).",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/access.rs",
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.1",
@@ -962,7 +968,8 @@
       "status": "implemented",
       "reasoning": "No maximum hand size is a player mod read by cleanup.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k4"
@@ -974,7 +981,8 @@
       "status": "implemented",
       "reasoning": "Objects have a face_down status; face-down cards have no characteristics (406.3a), are known only to those who knew them, and are hidden in views despite exile being public. (exile-linked X :face-down), turn-face-down / turn-face-up verbs.",
       "code": [
-        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
@@ -987,7 +995,7 @@
       "status": "implemented",
       "reasoning": "Skipping the next combat phase: the turn's combat steps are skipped once.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k6"
@@ -999,7 +1007,7 @@
       "status": "implemented",
       "reasoning": "The active player's phased-out permanents phase in at the start of the untap step, then untap.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k4"
@@ -1011,7 +1019,7 @@
       "status": "implemented",
       "reasoning": "'You may choose not to untap' is an optional replacement on the untap step's Untap events.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/frames/turn.rs",
         "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
@@ -1025,7 +1033,7 @@
       "status": "implemented",
       "reasoning": "Draw step draw as a turn-based action.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1"
@@ -1037,7 +1045,7 @@
       "status": "implemented",
       "reasoning": "(defending-player): the player an attacking this attacks, else the nonactive player in a two-player game; (attack-target O) is the player or planeswalker an attacker attacks (508.1b).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/frames/attack.rs",
         "crates/tcg-kernel/src/interp"
       ],
       "tags": [
@@ -1051,7 +1059,7 @@
       "status": "partial",
       "reasoning": "Untapped creatures controlled since the turn began; haste doesn't exist yet (K2+ keywords).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k1"
@@ -1063,7 +1071,8 @@
       "status": "implemented",
       "reasoning": "Attackers may attack a planeswalker the defending player controls; unblocked damage goes to it (none if it left, 506.4c).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k6"
@@ -1075,7 +1084,7 @@
       "status": "partial",
       "reasoning": "Attack restrictions per creature (defender, can't attack). Whole-declaration attack restrictions when a card needs them.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k5"
@@ -1087,7 +1096,7 @@
       "status": "implemented",
       "reasoning": "(must-attack X) forces an attack on X; (must-attack) with no argument requires an attack on any player or planeswalker: Done isn't offered until it attacks.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k5",
@@ -1101,7 +1110,7 @@
       "status": "implemented",
       "reasoning": "Declared attackers become tapped in the declaration batch (vigilance arrives with keywords).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k1"
@@ -1124,7 +1133,7 @@
       "rule": "508.4",
       "reasoning": "(create-tokens N TOKEN :tapped :attacking): put onto the battlefield attacking the defending player, not declared as attackers (no attack triggers). Choosing a planeswalker or another player in multiplayer is not offered (recorded bound).",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state"
       ],
       "tags": [
         "k7"
@@ -1136,7 +1145,7 @@
       "status": "implemented",
       "reasoning": "No attackers: declare-blockers and combat-damage steps are skipped (no StepBegan).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1"
@@ -1148,7 +1157,7 @@
       "status": "partial",
       "reasoning": "(block-additional N): a blocker may be declared blocking 1 + N attackers (instances add up); the whole-declaration search treats it per pair.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/frames/attack.rs",
         "crates/tcg-kernel/src/combat.rs"
       ],
       "tags": [
@@ -1187,7 +1196,7 @@
       "status": "implemented",
       "reasoning": "Blocked attackers stay blocked even if their blockers leave.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
         "k1"
@@ -1199,7 +1208,7 @@
       "status": "implemented",
       "reasoning": "(blocks B PRED) triggers once each combat per blocker (Event::Blocks); with :attacker it's 509.3b, once per attacker blocked.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k7"
@@ -1211,7 +1220,7 @@
       "status": "implemented",
       "reasoning": "AttackerBlocked: one event per attacker that became blocked, in the declaration's batch; pattern (becomes-blocked A PRED).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k7"
@@ -1235,7 +1244,7 @@
       "status": "implemented",
       "reasoning": "Damage equal to power; 0 or less assigns none.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k1"
@@ -1247,7 +1256,7 @@
       "status": "implemented",
       "reasoning": "Free division among two or more blockers, one blocker at a time (ChooseNumber); none if no blocker remains.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "combat",
@@ -1260,7 +1269,8 @@
       "status": "implemented",
       "reasoning": "A blocker blocking several attackers divides its combat damage among them; its controller chooses, like an attacker's division (Damage frame, resumable).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k7"
@@ -1272,7 +1282,7 @@
       "status": "implemented",
       "reasoning": "All combat damage in one batch.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k1"
@@ -1284,7 +1294,8 @@
       "status": "implemented",
       "reasoning": "A first-strike combat damage step, then a second one, recorded in the combat state.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k3"
@@ -1296,7 +1307,7 @@
       "status": "implemented",
       "reasoning": "CombatEnded as the end of combat step ends.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1"
@@ -1308,7 +1319,7 @@
       "status": "implemented",
       "reasoning": "Discard to seven, one card at a time.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1"
@@ -1320,7 +1331,7 @@
       "status": "implemented",
       "reasoning": "Damage wears off and until-end-of-turn effects end in one batch.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1",
@@ -1333,7 +1344,7 @@
       "status": "implemented",
       "reasoning": "If SBAs would apply after cleanup: priority, then another cleanup step.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/turn.rs"
       ],
       "tags": [
         "k1"
@@ -1661,7 +1672,7 @@
       "reasoning": "(triggered (state COND) …): checked when no state-based action is left before a player receives priority; triggers unless the same ability is already waiting or on the stack (Game::state_triggers).",
       "code": [
         "crates/tcg-kernel/src/triggers.rs",
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "design": [
         "docs/architectures/v0.4.md §5.3.4"
@@ -1889,7 +1900,7 @@
       "status": "implemented",
       "reasoning": "exile-until records a Link; when the source leaves the battlefield the linked object returns right after the batch (step 4), not as a trigger; nothing is exiled if the source already left.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
         "k4"
@@ -1901,7 +1912,7 @@
       "status": "implemented",
       "reasoning": "The returned object enters under its owner's control.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k4"
@@ -1913,7 +1924,7 @@
       "status": "implemented",
       "reasoning": "A (:while COND) duration does nothing if COND is false when it would begin, ends the first time COND fails after a batch, and is watched from when its spell or ability finished being put on the stack (S4).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4",
@@ -1946,7 +1957,7 @@
       "status": "implemented",
       "reasoning": "Recorded effects keep the program's bindings and the value of X when they began (RecordedEffect.x); X evaluated for an effect whose spell has left the stack reads it (Untamed Might).",
       "code": [
-        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
@@ -2176,7 +2187,8 @@
       "reasoning": "Effects an \"as it enters\" program creates follow the entering object onto the battlefield (RecordedEffect.follows), whoever their source (Essence of the Wild).",
       "code": [
         "crates/tcg-kernel/src/replace.rs",
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
         "k4",
@@ -2394,7 +2406,7 @@
       "rule": "701.9b",
       "reasoning": "(choose-random NAME OBJECTS [:count N]): objects chosen with the game's seeded generator when the event is applied (RandomObjects), so replays are exact; discarding at random composes it with discard.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state"
       ],
       "tags": [
         "k7"
@@ -2503,7 +2515,7 @@
       "status": "implemented",
       "reasoning": "Reveal and look-at widen knowledge (known_to) of the objects.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state"
       ],
       "tags": [
         "k6"
@@ -2579,7 +2591,7 @@
       "reasoning": "(transform O): Event::Transform toggles the face, same object (701.27c), new timestamp (613.7g); nothing for a single-faced card (701.27d), an instant/sorcery face (701.27e) or a face-down permanent (712.12a); an ability of the permanent only if it hasn't transformed since the ability went on the stack (701.27g); predicate transformed (701.27h).",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state"
       ],
       "tags": [
         "k7"
@@ -2604,7 +2616,7 @@
       "status": "implemented",
       "reasoning": "Damage from a deathtouch source marks the creature; SBA 704.5h destroys it.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k5"
@@ -2616,7 +2628,7 @@
       "status": "implemented",
       "reasoning": "With deathtouch, 1 damage counts as lethal for trample's division.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k5"
@@ -2640,7 +2652,7 @@
       "status": "implemented",
       "reasoning": "Double strike deals damage in both steps.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k3"
@@ -2652,7 +2664,7 @@
       "status": "implemented",
       "reasoning": "Only creatures with first or double strike deal damage in the first step.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k3"
@@ -2748,7 +2760,7 @@
       "status": "implemented",
       "reasoning": "Landwalk: can't be blocked while the defending player controls a land of the subtype (islandwalk keyword).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k6"
@@ -2796,7 +2808,7 @@
       "status": "implemented",
       "reasoning": "Trample: lethal damage to each blocker first (min of the division), the rest may go to the player.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "combat",
@@ -2809,7 +2821,7 @@
       "status": "implemented",
       "reasoning": "A blocked trampler with no blockers left assigns all its damage to the player.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k4"
@@ -2821,7 +2833,7 @@
       "status": "implemented",
       "reasoning": "Vigilance: attacking doesn't tap the creature.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
         "k5"
@@ -2833,7 +2845,7 @@
       "status": "partial",
       "reasoning": "Phased-out permanents leave the battlefield list (treated as nonexistent) without a zone change; indirect phasing of attachments later.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state/apply.rs"
       ],
       "tags": [
         "k4"
@@ -2918,7 +2930,8 @@
       "status": "implemented",
       "reasoning": "All applicable SBAs as one batch, repeated until none apply.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k1"
@@ -2930,7 +2943,7 @@
       "status": "implemented",
       "reasoning": "Life 0 or less loses.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k1"
@@ -2942,7 +2955,7 @@
       "status": "implemented",
       "reasoning": "Drawing from an empty library loses at the next SBA check.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k1"
@@ -2954,7 +2967,7 @@
       "status": "implemented",
       "reasoning": "Players hold counters (122.1); ten or more poison counters lose the game (LossReason::Poison).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k7"
@@ -2966,7 +2979,7 @@
       "status": "implemented",
       "reasoning": "A token outside the battlefield ceases to exist.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k4"
@@ -2978,7 +2991,7 @@
       "status": "implemented",
       "reasoning": "Toughness 0 or less: to the graveyard.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k1"
@@ -2990,7 +3003,7 @@
       "status": "implemented",
       "reasoning": "Lethal damage destroys (cause Destroy, so regeneration applies); 704.5f toughness 0 doesn't.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k1",
@@ -3003,7 +3016,7 @@
       "status": "implemented",
       "reasoning": "A creature dealt damage by a deathtouch source since damage was removed is destroyed.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k5"
@@ -3015,7 +3028,7 @@
       "status": "implemented",
       "reasoning": "A planeswalker with 0 loyalty goes to its owner's graveyard.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k6"
@@ -3027,7 +3040,8 @@
       "status": "implemented",
       "reasoning": "Legend rule: the controller chooses which to keep (a Legend frame asking ChooseObject).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k6"
@@ -3039,7 +3053,7 @@
       "status": "implemented",
       "reasoning": "An Aura attached to nothing or to an illegal object goes to its owner's graveyard.",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k4"
@@ -3051,7 +3065,7 @@
       "status": "implemented",
       "reasoning": "An Equipment attached illegally (to a noncreature, to a permanent with protection from it, or to something no longer on the battlefield) becomes unattached; attach itself checks legality (701.3b). Objects leaving the battlefield remember what was attached to them (LKI).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs",
+        "crates/tcg-kernel/src/frames/sba.rs",
         "crates/tcg-kernel/src/interp"
       ],
       "tags": [
@@ -3064,7 +3078,7 @@
       "status": "implemented",
       "reasoning": "A permanent with both +1/+1 and -1/-1 counters loses N of each, N the smaller (two RemoveCounters events in the SBA batch).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames/sba.rs"
       ],
       "tags": [
         "k7"
@@ -3076,7 +3090,7 @@
       "status": "implemented",
       "reasoning": "Random choices (coin flips, random players) consume the game RNG through events.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state"
       ],
       "tags": [
         "k4",
@@ -3127,7 +3141,7 @@
       "status": "implemented",
       "reasoning": "(copy-spell S [:by P]) puts a copy controlled by P on the stack; (retarget C OBJ) sets each object target of the copy and the binding the spell reads it from (Precursor Golem); (choose-new-targets C) for 707.10c.",
       "code": [
-        "crates/tcg-kernel/src/state.rs",
+        "crates/tcg-kernel/src/state/apply.rs",
         "crates/tcg-kernel/src/interp"
       ],
       "tags": [
@@ -3184,7 +3198,7 @@
       "status": "implemented",
       "reasoning": "end-turn exiles every spell and ability on the stack, ends combat, and skips to the cleanup step (frames of the current step stop).",
       "code": [
-        "crates/tcg-kernel/src/frames.rs"
+        "crates/tcg-kernel/src/frames"
       ],
       "tags": [
         "k4"
@@ -3208,7 +3222,7 @@
       "status": "implemented",
       "reasoning": "Journal scopes are copies of the rules state (coarse first, Q3); rollback restores it exactly; cards that entered a public zone stay known (Q12); the log keeps a RolledBack record without consuming ids.",
       "code": [
-        "crates/tcg-kernel/src/state.rs"
+        "crates/tcg-kernel/src/state"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.2",

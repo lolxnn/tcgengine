@@ -1,0 +1,325 @@
+//! Base game state (v0.5 §5.1) and its only writer, [`State::apply`] (P6). Fields are private
+//! to this module; everything else reads through accessors.
+//!
+//! The undo journal (v0.5 §5.2) keeps, per open scope, a copy of the rules state; rolling back
+//! restores it exactly. This is the coarse form v0.5 Q3 asks for first. 734 doesn't un-reveal
+//! (v0.5 §6, Q12): cards that entered a public zone inside a scope stay known to everyone after a
+//! rollback, tracked by physical card (`instance`).
+
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use tcg_base::{Arena, Canon, Pcg64, Sink};
+
+use crate::db::{CardDb, CardId};
+use crate::event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
+use crate::ids::{BatchId, EventId, ObjectId, PlayerId, PlayerSet};
+use crate::interp::Ctx;
+use crate::protocol::{Outcome, TargetChoice};
+use crate::setup::{Limit, Limits};
+use crate::value::Value;
+
+mod access;
+mod apply;
+mod encode;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Zone {
+    Library,
+    Hand,
+    Battlefield,
+    Graveyard,
+    Stack,
+    Exile,
+    Command,
+}
+
+impl Zone {
+    /// 400.2
+    pub fn is_public(self) -> bool {
+        !matches!(self, Zone::Library | Zone::Hand)
+    }
+}
+
+/// Steps of a turn (500.1), in order.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Step {
+    Untap,
+    Upkeep,
+    Draw,
+    PrecombatMain,
+    BeginningOfCombat,
+    DeclareAttackers,
+    DeclareBlockers,
+    CombatDamage,
+    EndOfCombat,
+    PostcombatMain,
+    End,
+    Cleanup,
+}
+
+impl Step {
+    pub const TURN: [Step; 12] = [
+        Step::Untap,
+        Step::Upkeep,
+        Step::Draw,
+        Step::PrecombatMain,
+        Step::BeginningOfCombat,
+        Step::DeclareAttackers,
+        Step::DeclareBlockers,
+        Step::CombatDamage,
+        Step::EndOfCombat,
+        Step::PostcombatMain,
+        Step::End,
+        Step::Cleanup,
+    ];
+
+    pub fn is_main(self) -> bool {
+        matches!(self, Step::PrecombatMain | Step::PostcombatMain)
+    }
+}
+
+/// Physical-card identity of abilities on the stack (they aren't cards).
+pub(crate) const NO_INSTANCE: u32 = u32::MAX;
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct Object {
+    pub card: CardId,
+    /// The physical card; constant across zone changes (`NO_INSTANCE` for abilities).
+    pub instance: u32,
+    pub owner: PlayerId,
+    pub controller: PlayerId,
+    pub zone: Zone,
+    pub tapped: bool,
+    pub damage: u32,
+    /// 613.7d
+    pub timestamp: u64,
+    /// Turn number at which the current controller gained control (302.6); 0 = before the game.
+    pub control_turn: u32,
+    /// 303.4, 301.5: the object this Aura or Equipment is attached to.
+    pub attached: Option<ObjectId>,
+    /// 122.1: counters by kind, sorted by kind.
+    pub counters: Vec<(String, u32)>,
+    /// 111.1
+    pub token: bool,
+    /// 114.1: an emblem, a marker in the command zone (not a card).
+    pub emblem: bool,
+    /// 702.2b: dealt damage by a deathtouch source since damage was last removed.
+    pub deathtouched: bool,
+    /// Players who know which card this is (P8).
+    pub known_to: PlayerSet,
+    /// 406.3, 708: face down (no characteristics; only `known_to` may look at it).
+    pub face_down: bool,
+    /// 712.6d, 701.27h: a double-faced permanent with its back face up.
+    pub transformed: bool,
+    /// 701.27g: the timestamp it last transformed at (0: never).
+    pub transformed_at: u64,
+    /// 111.3, 707.2: a token's power and toughness set by the effect that created it ("an X/X
+    /// token"): part of its copiable values, instead of its definition's.
+    pub base_pt: Option<(i32, i32)>,
+    /// 303.4: the player this Aura is attached to ("Enchant player").
+    pub attached_player: Option<PlayerId>,
+}
+
+/// What a spell or ability on the stack carries besides its card (v0.5 §5.7.2, S14).
+#[derive(Clone, PartialEq, Eq, Debug, Default)]
+pub(crate) struct StackData {
+    /// For an activated ability: (source object, ability index). `None` for a spell.
+    pub ability: Option<(ObjectId, u16)>,
+    pub targets: Vec<Option<TargetChoice>>,
+    /// Header bindings (targets, cost results), by binding slot.
+    pub env: Vec<Value>,
+    /// S4: a "for as long as" condition of its effect failed while it was on the stack.
+    pub watch_failed: bool,
+    /// 107.3, 601.2b: the value chosen for X.
+    pub x: u32,
+    /// A delayed trigger's program (603.7).
+    pub program: Option<alloc::sync::Arc<tcg_ir::Program>>,
+    /// 702.34a: cast with flashback (exiled instead of going anywhere else).
+    pub flashback: bool,
+}
+
+/// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct PendingTrigger {
+    pub source: ObjectId,
+    pub card: CardId,
+    pub ability: u16,
+    pub controller: PlayerId,
+    pub env: Vec<Value>,
+    /// A delayed trigger's program (603.7).
+    pub program: Option<alloc::sync::Arc<tcg_ir::Program>>,
+}
+
+/// 603.7: a delayed triggered ability waiting for its event.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct DelayedTrigger {
+    pub id: u32,
+    pub source: ObjectId,
+    pub controller: PlayerId,
+    pub pattern: tcg_ir::EventPattern,
+    pub once: bool,
+    pub this_turn: bool,
+    pub program: alloc::sync::Arc<tcg_ir::Program>,
+    pub env: Vec<Value>,
+}
+
+/// A recorded continuous effect (611.2): its rules, and the sets they affect, fixed when it began
+/// (611.2c).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct RecordedEffect {
+    pub id: u32,
+    /// 613.7b
+    pub timestamp: u64,
+    pub ctx: Ctx,
+    pub duration: tcg_ir::Duration,
+    pub rules: Vec<tcg_ir::Rule>,
+    pub sets: Vec<Vec<ObjectId>>,
+    pub players: Vec<Vec<PlayerId>>,
+    /// The program's bindings when the effect began (611.2d: values fixed then).
+    pub env: Vec<crate::value::Value>,
+    /// A delayed-start duration has begun.
+    pub started: bool,
+    /// 615.7: damage a prevention shield has already prevented.
+    pub used: u32,
+    /// 611.2d: X as it was when the effect began.
+    pub x: u32,
+    /// 611.2c: the arguments of its grants, per (rule, modification, object), fixed when it
+    /// began.
+    pub grant_args: Vec<(u32, u32, ObjectId, Vec<crate::value::Value>)>,
+    /// 614.12a: created as this object entered: its sets follow it onto the battlefield.
+    pub follows: Option<ObjectId>,
+}
+
+/// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
+/// source matches it, evaluated for the mana ability's source and controller.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Restriction {
+    pub only: tcg_ir::Pred,
+    pub this: ObjectId,
+    pub you: PlayerId,
+}
+
+/// Last known information (608.2h) of an object that left the battlefield or the stack.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct Lki {
+    pub card: CardId,
+    pub owner: PlayerId,
+    pub controller: PlayerId,
+    pub power: Option<i32>,
+    pub toughness: Option<i32>,
+    pub mana_value: u32,
+    /// What was attached to it (Auras, Equipment) when it left (Kemba, Kha Regent).
+    pub attachments: Vec<ObjectId>,
+    /// What it was attached to when it left (it became unattached from it).
+    pub attached_to: Option<ObjectId>,
+}
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct Player {
+    pub life: i64,
+    /// Top of library is the last element.
+    pub library: Vec<ObjectId>,
+    pub hand: Vec<ObjectId>,
+    /// Top is the last element.
+    pub graveyard: Vec<ObjectId>,
+    pub lost: Option<LossReason>,
+    /// 704.5b
+    pub drew_from_empty: bool,
+    pub lands_played: u32,
+    pub mulligans: u32,
+    /// 106.4: mana by color, W U B R G C.
+    pub pool: [u32; 6],
+    /// 106.6: mana with a spending restriction: a color (W U B R G C = 0..5) per unit.
+    pub restricted: Vec<(u8, Restriction)>,
+    /// 122.1: counters on the player (poison, 122.1f), by kind, sorted.
+    pub counters: Vec<(alloc::string::String, u32)>,
+}
+
+#[derive(Clone, PartialEq, Eq, Debug, Default)]
+pub(crate) struct Combat {
+    pub attackers: Vec<(ObjectId, PlayerId)>,
+    /// (blocker, attacker)
+    pub blocks: Vec<(ObjectId, ObjectId)>,
+    /// 509.1h: attackers that became blocked stay blocked.
+    pub blocked: Vec<ObjectId>,
+    /// 510.4: the creatures that had first or double strike as the first-strike step began.
+    pub first_strike: Option<Vec<ObjectId>>,
+    pub second_step: bool,
+    /// 508.1b: (attacker, planeswalker it attacks).
+    pub at_planeswalker: Vec<(ObjectId, ObjectId)>,
+}
+
+/// The rules state: everything that is hashed, snapshotted and rolled back.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct Core {
+    objects: Arena<Object>,
+    players: Vec<Player>,
+    /// In the order permanents entered.
+    battlefield: Vec<ObjectId>,
+    exile: Vec<ObjectId>,
+    /// 114: emblems.
+    command: Vec<ObjectId>,
+    /// Bottom first.
+    stack: Vec<ObjectId>,
+    stack_data: Vec<(ObjectId, StackData)>,
+    /// 725.1c: skipping to the cleanup step.
+    ending: bool,
+    /// 603.7: delayed triggered abilities.
+    delayed: Vec<DelayedTrigger>,
+    next_delayed: u32,
+    /// 500.11: players who skip their next combat phase; whether this turn's is skipped.
+    skip_combat: Vec<PlayerId>,
+    skipping_combat: bool,
+    /// 724.1: (player, controller, the turn it applies to once it began).
+    player_control: Vec<(PlayerId, PlayerId, Option<u32>)>,
+    /// 702.26: phased-out permanents (zone battlefield, not in `battlefield`).
+    phased: Vec<ObjectId>,
+    /// 610.3: (source, exiled object): the object returns when the source leaves the battlefield.
+    links: Vec<(ObjectId, ObjectId, bool)>,
+    /// Kept for the current turn (bindings never outlive a turn in K2).
+    lki: Vec<(ObjectId, Lki)>,
+    effects: Vec<RecordedEffect>,
+    next_effect: u32,
+    /// 603.3: triggered abilities waiting to be put on the stack, in trigger order.
+    triggers: Vec<PendingTrigger>,
+    /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
+    drawn_this_turn: Vec<ObjectId>,
+    triggered_this_turn: Vec<(ObjectId, u16)>,
+    /// 116.2d: (player, source, static ability) effects a player ignores this turn.
+    ignoring: Vec<(PlayerId, ObjectId, u32)>,
+    /// 606.3: permanents whose loyalty ability was activated this turn; (source, ability)
+    /// activated this turn ("only once each turn").
+    loyalty_used: Vec<ObjectId>,
+    activated: Vec<(ObjectId, u16)>,
+    /// Turn history: (source, object) for damage dealt to objects this turn.
+    damage_history: Vec<(ObjectId, ObjectId)>,
+    /// Turn history: players dealt damage this turn (bloodthirst).
+    damaged_players: Vec<PlayerId>,
+    /// 400.7f: (old, new) for zone changes this turn.
+    successors: Vec<(ObjectId, ObjectId)>,
+    /// 614.12a: what objects remember (as-enters choices).
+    memory: Vec<(ObjectId, Value)>,
+    turn_number: u32,
+    active: PlayerId,
+    step: Option<Step>,
+    starting: Option<PlayerId>,
+    combat: Option<Combat>,
+    batches_this_turn: u32,
+    rng: Pcg64,
+    next_timestamp: u64,
+    next_event: u64,
+    next_batch: u64,
+    next_instance: u32,
+    outcome: Option<Outcome>,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct State {
+    core: Core,
+    log: Vec<LogEntry>,
+    scopes: Vec<Core>,
+    /// Physical cards that entered a public zone inside the open scopes (734 doesn't un-reveal).
+    revealed: Vec<u32>,
+    limits: Limits,
+}
