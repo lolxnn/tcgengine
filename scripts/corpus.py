@@ -9,7 +9,8 @@ bulk files, downloaded once and cached by scripts/scryfall_bulk.py; docs/cr/cr.t
 classes; cards/ for what we play. Output, in target/corpus/ (git-ignored):
 
   cards.jsonl     one JSON object per in-scope card (`legal:commander OR restricted:vintage`):
-                    id, name, layout, type_line, mana_cost, faces [{name, type_line, oracle_text}],
+                    id, name, layout, type_line, mana_cost, faces [{name, type_line, mana_cost,
+                    oracle_text}],
                     keywords [{name, rule, class}]: rule is the CR keyword it belongs to (a
                     variant such as swampwalk or typecycling names its keyword: landwalk,
                     cycling); class is 702 (keyword ability), 701 (keyword action), word
@@ -107,8 +108,10 @@ def ours():
 def faces(c):
     if c.get('card_faces') and not c.get('oracle_text'):
         return [{'name': f.get('name', c['name']), 'type_line': f.get('type_line', ''),
-                 'oracle_text': f.get('oracle_text', '')} for f in c['card_faces']]
-    return [{'name': c['name'], 'type_line': c.get('type_line', ''), 'oracle_text': c.get('oracle_text', '')}]
+                 'mana_cost': f.get('mana_cost', ''), 'oracle_text': f.get('oracle_text', '')}
+                for f in c['card_faces']]
+    return [{'name': c['name'], 'type_line': c.get('type_line', ''), 'mana_cost': c.get('mana_cost', ''),
+             'oracle_text': c.get('oracle_text', '')}]
 
 
 def build():

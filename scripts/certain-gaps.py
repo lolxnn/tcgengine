@@ -6,6 +6,11 @@
 
 A card has a certain gap when
   - its layout is one we don't model (we model `normal` and `transform`), or
+  - a mana symbol in its mana cost, or in an activation cost in its text, is one the parser
+    rejects (`ManaCost::parse` takes {W}{U}{B}{R}{G}, numbers, {X} and Phyrexian {W/P}…{G/P}):
+    `cost/hybrid` (107.4e), `cost/colorless` ({C}, 107.4c), `cost/snow` ({S}, 107.4h), or
+  - its type line has a card type the capability gate rejects: `type/kindred` (308),
+    `type/battle` (310), or
   - it carries a keyword ability (CR 702) or keyword action (701) the language doesn't have: no
     prelude `defkeyword`, not intrinsic (crates/tcg-lang/src/compile/mod.rs), and on no card we
     play. Ability words, flavor words and predefined tokens have no rules of their own and are
@@ -38,10 +43,35 @@ def defined_keywords(cards):
     return have
 
 
+# What the mana cost parser takes, and {T}/{Q} (tap and untap symbols, written as cost parts).
+PARSED = {'W', 'U', 'B', 'R', 'G', 'X', 'W/P', 'U/P', 'B/P', 'R/P', 'G/P', 'T', 'Q'}
+
+
+def symbol_gap(sym):
+    if sym in PARSED or sym.isdigit():
+        return None
+    if '/' in sym:
+        return 'hybrid'
+    return {'C': 'colorless', 'S': 'snow', 'E': 'energy'}.get(sym, sym.lower())
+
+
 def gaps_of(card, have):
     out = []
     if card['layout'] not in MODELLED_LAYOUTS:
         out.append(('layout', card['layout']))
+    costs = [card.get('mana_cost') or ''] + [f.get('mana_cost') or '' for f in card.get('faces', [])]
+    for f in card.get('faces', []):
+        for line in (f.get('oracle_text') or '').split('\n'):
+            if ':' in line:
+                costs.append(line.split(':', 1)[0])
+    for c in costs:
+        for sym in re.findall(r'\{([^}]+)\}', c):
+            g = symbol_gap(sym)
+            if g and ('cost', g) not in out:
+                out.append(('cost', g))
+    for t, name in (('Kindred', 'kindred'), ('Tribal', 'kindred'), ('Battle', 'battle')):
+        if re.search(rf'\b{t}\b', card.get('type_line', '')) and ('type', name) not in out:
+            out.append(('type', name))
     own = LAYOUT_KEYWORDS.get(card['layout'], set())
     for k in card['keywords']:
         if k['rule'] in own:
