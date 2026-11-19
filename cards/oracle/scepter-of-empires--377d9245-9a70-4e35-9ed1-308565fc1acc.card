@@ -4,7 +4,7 @@
   (types artifact)
   ; {T}: This artifact deals 1 damage to target player or planeswalker. It deals 3 damage instead if you control artifacts named Crown of Empires and Throne of Empires.
   (activated (cost (tap))
-    (target p (players))
+    (target p (players-or (permanents planeswalker)))
     (if (and (exists (permanents (and artifact (controlled-by you) (name "Crown of Empires"))))
              (exists (permanents (and artifact (controlled-by you) (name "Throne of Empires")))))
       (damage this 3 p)
