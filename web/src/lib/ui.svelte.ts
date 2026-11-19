@@ -54,6 +54,8 @@ class Ui {
   /** The two deck lists of the next game (shared by the new-game dialog and the deck builder). */
   decks = $state<[string, string]>([PRESETS['ISD: Red-Green Werewolves'], PRESETS['ISD: Blue-Black self-mill Zombies']]);
   help = $state(false);
+  /** The choice dialog put aside (to look at the board) for the decision after this many answers. */
+  dialogHidden = $state<number | null>(null);
   summary = $state(false);
   /** Bumped when an animation should play the phase sweep. */
   speed = $state(1);

@@ -87,7 +87,7 @@ impl Game {
                 None
             }
             Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
-            Stmt::Choose { bind, from, by, count, ordered, .. } => {
+            Stmt::Choose { bind, from, by, count, ordered, onto, .. } => {
                 let from = self.eval(ctx, &env, from).objects();
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 let (n, can_stop) = match count {
@@ -109,7 +109,17 @@ impl Game {
                     f.env[bind.0 as usize] = if one { Value::None } else { Value::Objects(Vec::new()) };
                     return None;
                 }
-                f.wait = Some(Wait::Choose { bind: bind.0, from, chosen: Vec::new(), remaining: n, can_stop, by, one });
+                let order = ordered.then(|| onto.map(|p| p == tcg_ir::Place::Bottom));
+                f.wait = Some(Wait::Choose {
+                    bind: bind.0,
+                    from,
+                    chosen: Vec::new(),
+                    remaining: n,
+                    can_stop,
+                    by,
+                    one,
+                    order,
+                });
                 Some(self.ask_wait(f))
             }
             Stmt::May { by, .. } => {
@@ -309,9 +319,13 @@ impl Game {
 
     pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
         match f.wait.clone() {
-            Some(Wait::Choose { from, chosen, remaining, can_stop, by, .. }) => {
+            Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, .. }) => {
                 let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
-                let kind = DecisionKind::ChooseObject { reason: Reason::Effect, from: left, remaining, can_stop };
+                let reason = match order {
+                    Some(bottom) => Reason::Order { bottom },
+                    None => Reason::Effect,
+                };
+                let kind = DecisionKind::ChooseObject { reason, from: left, remaining, can_stop };
                 Next::Ask(Frame::Program(f.clone()), by, kind)
             }
             Some(Wait::Value { domain, by, cards, .. }) => {
@@ -445,11 +459,15 @@ impl Game {
     /// A response to a decision a program asked.
     pub(crate) fn handle_program(&mut self, mut f: Box<ProgFrame>, r: Response) -> Next {
         match (f.wait.take(), r) {
-            (Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one }), Response::Object(o)) => {
+            (
+                Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one, order }),
+                Response::Object(o),
+            ) => {
                 chosen.push(o);
                 let left = from.iter().filter(|x| !chosen.contains(x)).count();
                 if remaining > 1 && left > 0 {
-                    f.wait = Some(Wait::Choose { bind, from, chosen, remaining: remaining - 1, can_stop, by, one });
+                    f.wait =
+                        Some(Wait::Choose { bind, from, chosen, remaining: remaining - 1, can_stop, by, one, order });
                     return self.ask_wait(&mut f);
                 }
                 f.env[bind as usize] = if one { Value::Object(o) } else { Value::Objects(chosen) };

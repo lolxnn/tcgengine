@@ -79,6 +79,8 @@ enum Wait {
         can_stop: bool,
         by: PlayerId,
         one: bool,
+        /// 401.4: an ordered choice, and the library end its objects go to.
+        order: Option<Option<bool>>,
     },
     May {
         at: Path,

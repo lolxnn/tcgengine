@@ -25,6 +25,10 @@ pub enum Reason {
     CombatDamageTo(ObjectId),
     /// A choice an effect asks for (ir-v2 `choose`, `search`).
     Effect,
+    /// 401.4: objects chosen one by one because their order matters ("in any order"); `onto`:
+    /// they're then put onto the top (`Some(false)`) or bottom (`Some(true)`) of a library, each
+    /// after the previous one, so the last chosen ends outermost.
+    Order { bottom: Option<bool> },
     /// A cost component that needs objects chosen (sacrifice, discard, exile-from).
     Cost,
     /// "You may …" (608.2d), or whether to pay an optional cost.
@@ -56,7 +60,7 @@ pub enum Reason {
     CardName { cards: Vec<crate::db::CardId> },
     /// 603.3b: which of your triggered abilities to put on the stack next, answered with the
     /// index into `sources` (the object each ability comes from).
-    TriggerOrder { sources: Vec<ObjectId> },
+    TriggerOrder { sources: Vec<ObjectId>, abilities: Vec<(crate::db::CardId, u16)> },
 }
 
 /// A target (115): an object or a player.

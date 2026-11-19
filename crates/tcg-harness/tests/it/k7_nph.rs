@@ -616,3 +616,19 @@ fn ghost_quarter_pays_tap_before_sacrifice_and_resolves() {
     assert!(v.battlefield.iter().any(|o| o.controller == P1 && name(o) == "Forest"), "a new Forest");
     assert!(v.players[0].graveyard.iter().any(|o| name(o) == "Ghost Quarter"), "Ghost Quarter sacrificed");
 }
+
+/// Choices "in any order" say where the cards go: Ponder's three go back on top; scry's first
+/// choice is the cards for the bottom (the page shows the order as it will be).
+/// CR: 401.4, 701.22a
+#[test]
+fn ordered_choices_name_their_library_end() {
+    for (spell, lands, want) in [("Ponder", vec!["Island"], Some(false)), ("Opt", vec!["Island"], Some(true))] {
+        let mut d = scenario(Spec { battlefield: lands, hand: vec![spell], ..Spec::default() }, Spec::default());
+        d.cast(P0, spell, &[], vec![]);
+        d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. })));
+        match d.pending() {
+            DecisionKind::ChooseObject { reason: Reason::Order { bottom }, .. } => assert_eq!(bottom, want, "{spell}"),
+            k => panic!("{spell}: {k:?}"),
+        }
+    }
+}

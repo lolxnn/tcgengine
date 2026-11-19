@@ -539,8 +539,9 @@ impl Game {
         }
         if mine.len() > 1 {
             let sources = mine.iter().map(|&i| ts[i as usize].source).collect();
+            let abilities = mine.iter().map(|&i| (ts[i as usize].card, ts[i as usize].ability)).collect();
             let max = mine.len() as u32 - 1;
-            let kind = DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources }, min: 0, max };
+            let kind = DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources, abilities }, min: 0, max };
             return Next::Ask(Frame::Triggers { choices: Some(mine) }, controller, kind);
         }
         self.put_trigger(mine[0])

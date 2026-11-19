@@ -274,6 +274,18 @@ class Game {
 
   respond = (i: number): void => this.run('respond ' + i);
 
+  /** Answer several decisions in a row, each found in the newest state (option indices and a
+   * trigger list's numbers change after each answer). Stops at the first step with no match. */
+  answerSequence(steps: ((s: State) => Option | undefined)[]): void {
+    for (const step of steps) {
+      const s = this.state;
+      if (!s?.pending || this.history) return;
+      const o = step(s);
+      if (!o) return;
+      this.respond(o.i);
+    }
+  }
+
   /** Redraw with the current view setting. */
   refresh(): void {
     if (this.state) this.#set(call<State>('state ' + settings.view));

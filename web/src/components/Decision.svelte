@@ -105,6 +105,10 @@
     </div>
     <div class="q">{p.type === 'priority' ? (responding ? 'Respond?' : 'Your move') : p.kind}</div>
     <div class="hint">{shownHint}</div>
+    {#if p.frame}
+      <!-- Shown in the choice dialog (ChoiceDialog.svelte). -->
+      <button class="primary" onclick={() => (ui.dialogHidden = null)}><span>Show the choice</span></button>
+    {:else}
     {#if s.owed}
       <div class="cost">
         <div><span class="lbl">Still to pay</span> <Mana cost={s.owed} /></div>
@@ -131,6 +135,7 @@
       <button class="primary" onclick={() => game.respond(primary.i)} title="Space">
         <span>{PRIMARY[p.type] ?? primary.label}</span><span class="key">SPACE</span>
       </button>
+    {/if}
     {/if}
   </div>
 {/if}

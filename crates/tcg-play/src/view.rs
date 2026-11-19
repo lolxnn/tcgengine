@@ -184,6 +184,49 @@ impl Session {
 
     /// A card the board doesn't show, for a choice among cards: what it is now (its current
     /// characteristics), with its image and Oracle text.
+    /// What a decision that the page shows as a dialog needs, or `null`: arranging cards in
+    /// order (401.4), choosing modes (700.2), ordering triggered abilities (603.3b).
+    fn frame_json(&self, g: &Game, kind: &DecisionKind) -> String {
+        match kind {
+            DecisionKind::ChooseObject { reason: Reason::Order { bottom }, remaining, can_stop, .. } => format!(
+                "{{\"kind\":\"order\",\"place\":\"{}\",\"count\":{remaining},\"upto\":{can_stop}}}",
+                match bottom {
+                    Some(false) => "top",
+                    Some(true) => "bottom",
+                    None => "",
+                }
+            ),
+            DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => {
+                let (modes, any, card) = self.mode_info(g);
+                let name = card.and_then(|c| g.db().get(c)).map_or(String::new(), |d| d.name.clone());
+                let img = self.pool.image.get(&name).cloned().unwrap_or_default();
+                format!(
+                    "{{\"kind\":\"modes\",\"any\":{any},\"name\":{},\"img\":{},\"modes\":[{}]}}",
+                    esc(&name),
+                    esc(&img),
+                    modes.iter().map(|m| esc(m)).collect::<Vec<_>>().join(",")
+                )
+            }
+            DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources, abilities }, .. } => {
+                let items: Vec<String> = sources
+                    .iter()
+                    .zip(abilities)
+                    .enumerate()
+                    .map(|(n, (s, (card, a)))| {
+                        format!(
+                            "{{\"num\":{n},\"source\":{},\"text\":{},\"card\":{}}}",
+                            esc(&oid(*s)),
+                            esc(&self.trigger_text(*card, *a)),
+                            self.card_json(g, *s)
+                        )
+                    })
+                    .collect();
+                format!("{{\"kind\":\"triggers\",\"items\":[{}]}}", items.join(","))
+            }
+            _ => "null".into(),
+        }
+    }
+
     pub(super) fn card_json(&self, g: &Game, id: ObjectId) -> String {
         let c = g.chars(id);
         let name = c.as_ref().map_or_else(|| self.name(id), |c| c.name.clone());
@@ -304,8 +347,13 @@ impl Session {
                     .enumerate()
                     .map(|(i, r)| {
                         let (cat, obj) = Self::option_meta(r);
+                        // A number answer's value: the dialogs (modes, trigger order) map to it.
+                        let num = match r {
+                            Response::Number(n) => n.to_string(),
+                            _ => "null".into(),
+                        };
                         format!(
-                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj}}}",
+                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj},\"num\":{num}}}",
                             esc(&self.label(g, &p.kind, r))
                         )
                     })
@@ -339,7 +387,7 @@ impl Session {
                 }
                 let _ = write!(
                     o,
-                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"cards\":[{}],\"options\":[{}]}},",
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"cards\":[{}],\"options\":[{}],\"frame\":{}}},",
                     p.decider.0,
                     p.for_player.0,
                     esc(&self.kind_text(g, &p.kind)),
@@ -353,7 +401,8 @@ impl Session {
                         _ => "choose",
                     },
                     cards.join(","),
-                    opts.join(",")
+                    opts.join(","),
+                    self.frame_json(g, &p.kind)
                 );
             }
         }

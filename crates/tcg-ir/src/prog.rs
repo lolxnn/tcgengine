@@ -454,6 +454,9 @@ pub enum Stmt {
         /// The order of the choices matters ("in any order", 401.4): even when every object
         /// must be chosen, the player chooses them one by one.
         ordered: bool,
+        /// Where the ordered objects go, when the next statement moves them onto a library (each
+        /// placed after the previous one: the last chosen ends outermost). For presentation.
+        onto: Option<Place>,
     },
     /// P chooses yes or no; the body runs on yes. Result: whether it ran.
     May {

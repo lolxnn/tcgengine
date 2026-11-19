@@ -225,6 +225,19 @@ pub(super) fn block(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
     for x in items {
         stmt(x, cx, &mut out)?;
     }
+    // 401.4: an ordered choice whose objects the next statement puts onto a library records
+    // which end (the player is shown the order as it will be).
+    for i in 1..out.len() {
+        let place = match &out[i] {
+            Stmt::Verb(Verb::Move { objs: Expr::Var(b), to: ZoneName::Library, place, .. }) => Some((*b, *place)),
+            _ => None,
+        };
+        if let (Some((b, p)), Stmt::Choose { bind, ordered: true, onto, .. }) = (place, &mut out[i - 1])
+            && *bind == b
+        {
+            *onto = Some(p);
+        }
+    }
     Ok(out)
 }
 
@@ -313,6 +326,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 count,
                 hidden: named.contains_key("hidden"),
                 ordered: named.contains_key("in-order"),
+                onto: None,
             }
         }
         "may" => {

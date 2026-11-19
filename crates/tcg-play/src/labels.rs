@@ -54,6 +54,35 @@ impl Session {
 
     /// The n-th line of the card's Oracle text that has a cost (activated or loyalty abilities).
     /// A modal card's modes in its own words: the Oracle text's "•" lines, in order.
+    /// 700.2: the modes being chosen: the card's bullets, whether any set of them may be chosen
+    /// (700.2d, a bitmask), and the card.
+    pub(super) fn mode_info(&self, g: &Game) -> (Vec<String>, bool, Option<CardId>) {
+        match g.decision_context() {
+            Some(DecisionContext::Cast { card, ability, .. }) => {
+                let any = g.db().get(card).is_some_and(|d| {
+                    let prog = match ability {
+                        Some(i) => d.abilities.get(i as usize).map(tcg_ir::Ability::unhidden),
+                        None => d.abilities.iter().find(|a| matches!(a, tcg_ir::Ability::Spell(_))),
+                    };
+                    matches!(prog, Some(tcg_ir::Ability::Spell(p) | tcg_ir::Ability::Activated { program: p, .. }
+                        | tcg_ir::Ability::Triggered { program: p, .. }) if p.header.modes_any)
+                });
+                (self.modes_of(card), any, Some(card))
+            }
+            _ => (Vec::new(), false, None),
+        }
+    }
+
+    /// A triggered ability's text; a keyword's trigger (battle cry) or a delayed one has no index
+    /// among the card's abilities.
+    pub(super) fn trigger_text(&self, card: CardId, ability: u16) -> String {
+        match self.pool.db.get(card) {
+            Some(d) if (ability as usize) < d.abilities.len() => self.ability_text(card, ability),
+            Some(_) => "a triggered ability".into(),
+            None => "?".into(),
+        }
+    }
+
     pub(super) fn modes_of(&self, card: CardId) -> Vec<String> {
         let Some(d) = self.pool.db.get(card) else { return Vec::new() };
         let text = self.pool.text.get(&d.name).cloned().unwrap_or_default();
@@ -139,27 +168,19 @@ impl Session {
                 DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
                     g.db().creature_types().get(*n as usize).cloned().unwrap_or_default()
                 }
-                DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. }
-                | DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources }, .. } => {
+                DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. } => {
                     sources.get(*n as usize).map_or("?".into(), |s| self.name(*s))
+                }
+                // 603.3b: the source and the ability (two triggers of one source differ).
+                DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources, abilities }, .. } => {
+                    match (sources.get(*n as usize), abilities.get(*n as usize)) {
+                        (Some(s), Some((card, a))) => format!("{}: {}", self.name(*s), self.trigger_text(*card, *a)),
+                        _ => "?".into(),
+                    }
                 }
                 // 700.2: a mode in the card's own words (its Oracle text's bullets, in order).
                 DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => {
-                    let (bullets, any) = match g.decision_context() {
-                        Some(DecisionContext::Cast { card, ability, .. }) => {
-                            // 700.2d: "one or more" modes are offered as sets (a bitmask).
-                            let any = g.db().get(card).is_some_and(|d| {
-                                let prog = match ability {
-                                    Some(i) => d.abilities.get(i as usize).map(tcg_ir::Ability::unhidden),
-                                    None => d.abilities.iter().find(|a| matches!(a, tcg_ir::Ability::Spell(_))),
-                                };
-                                matches!(prog, Some(tcg_ir::Ability::Spell(p) | tcg_ir::Ability::Activated { program: p, .. }
-                                    | tcg_ir::Ability::Triggered { program: p, .. }) if p.header.modes_any)
-                            });
-                            (self.modes_of(card), any)
-                        }
-                        _ => (Vec::new(), false),
-                    };
+                    let (bullets, any, _) = self.mode_info(g);
                     if any {
                         let chosen: Vec<String> =
                             (0..bullets.len()).filter(|i| n & (1 << i) != 0).map(|i| bullets[i].clone()).collect();
@@ -238,6 +259,14 @@ impl Session {
                 Reason::ManaColor { .. } => "Choose a color of mana".into(),
                 Reason::Replacement { .. } => "Which replacement effect applies first?".into(),
                 Reason::TriggerOrder { .. } => "Which triggered ability goes on the stack next?".into(),
+                Reason::Order { bottom } => {
+                    let what = match bottom {
+                        Some(false) => "put on top of the library",
+                        Some(true) => "put on the bottom of the library",
+                        None => "choose in order",
+                    };
+                    resolving.as_ref().map_or_else(|| format!("Cards to {what}"), |n| format!("{n}: cards to {what}"))
+                }
                 Reason::ChooseX => "Choose X".into(),
                 Reason::ChooseColor => "Choose a color".into(),
                 Reason::CardName { .. } => "Choose a card name".into(),

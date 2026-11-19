@@ -13,6 +13,7 @@
   import Log from './components/Log.svelte';
   import NewGame from './components/NewGame.svelte';
   import Overlays from './components/Overlays.svelte';
+  import ChoiceDialog from './components/ChoiceDialog.svelte';
   import PlayerPanel from './components/PlayerPanel.svelte';
   import Settings from './components/Settings.svelte';
   import Summary from './components/Summary.svelte';
@@ -182,6 +183,7 @@
 
 <Arrows />
 <Overlays />
+<ChoiceDialog />
 {#if ui.engineOpen && game.state && !game.history}<EnginePanel />{/if}
 {#if game.history && !ui.compact}<HistoryBar />{/if}
 {#if ui.newGame}<NewGame />{/if}

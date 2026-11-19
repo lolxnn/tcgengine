@@ -44,7 +44,22 @@ export interface Option {
   label: string;
   cat: OptionCat | string;
   obj: string | null;
+  /** A number answer's value (modes, trigger order), else null. */
+  num: number | null;
 }
+
+/** A decision the page shows as a dialog (crates/tcg-play `frame_json`). */
+export type Frame =
+  | {
+      /** 401.4: cards chosen one by one because their order matters; `place`: they then go on top
+       * of / to the bottom of a library ('' unknown); `upto`: any number of them (scry). */
+      kind: 'order';
+      place: 'top' | 'bottom' | '';
+      count: number;
+      upto: boolean;
+    }
+  | { kind: 'modes'; any: boolean; name: string; img: string; modes: string[] }
+  | { kind: 'triggers'; items: { num: number; source: string; text: string; card: PickCard }[] };
 
 export type DecisionType = 'priority' | 'attackers' | 'blockers' | 'mana' | 'pay' | 'target' | 'choose' | string;
 
@@ -68,6 +83,7 @@ export interface Pending {
   /** Cards behind options that aren't on the board (shown in the picker instead). */
   cards: PickCard[];
   options: Option[];
+  frame: Frame | null;
 }
 
 export interface Recent {
