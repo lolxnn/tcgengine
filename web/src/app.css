@@ -398,3 +398,11 @@ textarea {
     font-size: 20px;
   }
 }
+
+/* Card images (Scryfall's) are rectangles with the card's rounded corners printed inside, the
+   corners outside the curve light: round every card image at a real card's corner (about 3 mm
+   on 63 × 88 mm), so nothing light shows around any card, whatever its container does. */
+img[src*='scryfall.io'] {
+  /* important: components round their containers in pixels, smaller than a big card's corner. */
+  border-radius: 4.8% / 3.45% !important;
+}
