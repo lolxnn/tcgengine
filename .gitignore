@@ -7,4 +7,4 @@
 __pycache__/
 
 # Bug reports from the simulator (web/vite.config.ts); handled ones move to reports/done/.
-reports/
+/reports/

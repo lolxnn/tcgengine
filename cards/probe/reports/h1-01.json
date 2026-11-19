@@ -1,0 +1,46 @@
+{
+  "batch": "h1-01",
+  "cards": [
+    {"oracle_id": "1650d85f-4c65-429d-8952-f68b62935a55", "name": "Belbe's Armor", "outcome": "playable"},
+    {"oracle_id": "588a5bac-dcad-410e-8878-0230500c2e3a", "name": "Blurred Mongoose", "outcome": "playable"},
+    {"oracle_id": "9249adf2-8607-424f-a73b-fcddaf124af9", "name": "Brawler's Plate", "outcome": "playable"},
+    {"oracle_id": "ecd28e2a-e172-4f4c-8416-b9a0d97ee497", "name": "Cloak of the Bat", "outcome": "playable"},
+    {"oracle_id": "f460ff80-8175-43f7-9810-540cf3817085", "name": "Collector's Vault", "outcome": "playable"},
+    {"oracle_id": "11cb509d-21af-48f1-b355-135ebd3e4bd1", "name": "Doomed Dissenter", "outcome": "playable"},
+    {"oracle_id": "84342991-b925-4064-a88f-b6d60fd931e7", "name": "Eon Hub", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "construct": "skip a step (static replacement: players skip their untap/upkeep/draw steps)", "rule": "614.10, 500.11", "pattern": "skips? (their|your) (untap|upkeep|draw) steps?", "sentence": "Players skip their upkeep steps."}]},
+    {"oracle_id": "f1c87913-9374-41d7-ae70-444d427290b4", "name": "Etherwrought Page", "outcome": "playable"},
+    {"oracle_id": "83b43aba-bf9c-4da2-967d-9daa632e97d2", "name": "Helm of the Host", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "construct": "copy with exceptions (copiable modifications to a copy effect: isn't legendary, is also a type, has an ability)", "rule": "707.9", "pattern": "copy of [^.]*, except", "sentence": "At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary."}]},
+    {"oracle_id": "f4bd26d5-4448-451f-9909-b6dea1551af7", "name": "Implement of Combustion", "outcome": "playable"},
+    {"oracle_id": "66914a34-59b3-48a0-9305-ebd956d34f02", "name": "Invasion of Kaldheim // Pyre of the World Tree", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "construct": "battle card type, Siege subtype: defense counters, protector choice, attacking battles, defeat trigger that exiles and casts it transformed", "rule": "310", "pattern": "choose an opponent to protect it", "sentence": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)"},
+              {"id": "NEW", "construct": "effect duration: until the end of your next turn", "rule": "611.2a", "pattern": "until the end of your next turn", "sentence": "Until the end of your next turn, you may play cards exiled this way."}]},
+    {"oracle_id": "f0c4414f-f153-40f6-a3b3-94bcbf1d3e29", "name": "Lantern of the Lost", "outcome": "playable"},
+    {"oracle_id": "60957bfd-2460-429a-a7a7-d99424946f83", "name": "Mizzium Tank", "outcome": "blocked",
+     "gaps": [{"id": "keyword/crew", "sentence": "Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)"}]},
+    {"oracle_id": "f7289e62-ce5e-4f11-8d64-9fb62531b578", "name": "Obelisk Spider", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "construct": "the player who puts counters, in the counters-put event pattern (:by PLAYERS)", "rule": "122.6, 122.6a", "pattern": "whenever you put one or more [^.]*counters on", "sentence": "Whenever you put one or more -1/-1 counters on a creature, each opponent loses 1 life and you gain 1 life."}]},
+    {"oracle_id": "8d907a1b-f301-46a3-aa1c-25fb7f29c949", "name": "Otherworld Atlas", "outcome": "playable"},
+    {"oracle_id": "5d451958-25f3-4e70-8be2-c832f60f39e9", "name": "Serpent's Soul-Jar", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "construct": "one-shot cast permission: may cast one spell from among a set of cards for a duration (used up by the first cast)", "rule": "601.2, 611.2a", "pattern": "may cast (a|an|one) [a-z ]*spells? from among", "sentence": "{T}, Pay 2 life: Until end of turn, you may cast a creature spell from among cards exiled with this artifact."}]},
+    {"oracle_id": "e842a4e5-ea0b-43ae-9ed8-93e30f4e7b8a", "name": "Short Sword", "outcome": "playable"},
+    {"oracle_id": "eea64b1f-d6a9-4f72-8612-efab4b124b63", "name": "Sunglasses of Urza", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "construct": "spend mana as though it were mana of another color/type", "rule": "609.4b", "pattern": "mana as though it were", "sentence": "You may spend white mana as though it were red mana."}]},
+    {"oracle_id": "99720c65-be96-4220-8ed4-720660bf6928", "name": "Thornglint Bridge", "outcome": "playable"},
+    {"oracle_id": "883a4180-9ede-4249-a4b8-3a29c998fb63", "name": "Tithing Blade // Consuming Sepulcher", "outcome": "blocked",
+     "gaps": [{"id": "keyword/craft", "sentence": "Craft with creature {4}{B} ({4}{B}, Exile this artifact, Exile a creature you control or a creature card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)"}]},
+    {"oracle_id": "18d0e6e1-3824-465d-9245-21e0174f551f", "name": "Xira, the Golden Sting", "outcome": "playable"}
+  ],
+  "prelude_proposals": [
+    "(defverb create-treasure (n) (create-tokens n (token \"Treasure\" (types artifact) (subtypes treasure) (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))))) — 111.10a; Collector's Vault (written inline today), and every Treasure-making card",
+    "(defverb equip (cost) …) or (defkeyword equip (c) (activated (cost c) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t))) — 702.6a; Brawler's Plate, Cloak of the Bat, Short Sword (and every Equipment, written inline today)"
+  ],
+  "doubts": [
+    "Xira, the Golden Sting: the delayed trigger's intervening 'if it has an egg counter on it' is folded into the dies pattern's predicate (read through last known information, 603.10a); there is no resolution-time recheck, which matches because the dead creature's LKI can't change.",
+    "Implement of Combustion: 'target player or planeswalker' written as (players-or (permanents planeswalker)); some older converted cards (e.g. Lava Axe's template) use (players) only, which omits planeswalkers.",
+    "Belbe's Armor: -X written as (- 0 x) in modify-pt.",
+    "Lantern of the Lost: 'Exile this artifact' as a cost written as (exile-from e (permanents (is this))); 'all cards from all graveyards' as (objects graveyard any).",
+    "Etherwrought Page: relies on choose-one inside a triggered ability choosing the mode as the trigger is put on the stack (700.2b, ruling)."
+  ]
+}
