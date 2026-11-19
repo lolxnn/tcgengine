@@ -1,0 +1,616 @@
+//! Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments,
+//! new targets 115.7), and the answers; what an action did is captured for `as`/`if paid`.
+
+use super::*;
+
+impl Game {
+    pub(crate) fn step_program(&mut self, mut f: Box<ProgFrame>) -> Next {
+        // 115.7: the next slot of a new-targets choice.
+        if matches!(f.wait, Some(Wait::NewTarget { .. }))
+            && let Some(n) = self.ask_new_target(&mut f)
+        {
+            return n;
+        }
+        // Resume: bind what a child frame produced.
+        if let Some(Wait::Child { bind, kind, log_from }) = f.wait.clone() {
+            f.wait = None;
+            let v = self.capture(kind, log_from);
+            if let Some(slot) = f.env.get_mut(bind as usize) {
+                *slot = v;
+            }
+        }
+        loop {
+            let Some(top) = f.work.last_mut() else { return Next::Pop };
+            match top {
+                Work::EndTogether { capture } => {
+                    let capture = *capture;
+                    f.work.pop();
+                    let events = f.together.pop().unwrap_or_default();
+                    if events.is_empty() {
+                        if let Some(b) = capture {
+                            f.env[b as usize] = Value::Objects(Vec::new());
+                        }
+                        continue;
+                    }
+                    if let Some(b) = capture {
+                        f.wait = Some(Wait::Child { bind: b, kind: Capture::Moved, log_from: self.state.log().len() });
+                    }
+                    let child = f.propose(Cause::Effect, events);
+                    return Next::Call(Frame::Program(f), child);
+                }
+                Work::ForEach { at, items, next, .. } => {
+                    if (*next as usize) >= items.len() {
+                        f.work.pop();
+                        continue;
+                    }
+                    let item = items[*next as usize].clone();
+                    *next += 1;
+                    let at = at.clone();
+                    let p = prog_of(self, &f.prog);
+                    let (i, _) = *at.last().expect("for-each path");
+                    let parent = &at[..at.len() - 1];
+                    let Stmt::ForEach { bind, .. } = unwrap_as(&block_at(p, parent)[i as usize]) else {
+                        unreachable!()
+                    };
+                    f.env[bind.0 as usize] = item;
+                    let mut body = at.clone();
+                    body.last_mut().expect("path").1 = 0;
+                    f.work.push(Work::Block { path: body, next: 0 });
+                    continue;
+                }
+                Work::Block { path, next } => {
+                    let p = prog_of(self, &f.prog);
+                    let block = block_at(p, path);
+                    if (*next as usize) >= block.len() {
+                        f.work.pop();
+                        continue;
+                    }
+                    let i = *next;
+                    *next += 1;
+                    let at: Path = path.iter().copied().chain([(i, 0)]).collect();
+                    let s = block[i as usize].clone();
+                    if let Some(n) = self.exec(&mut f, &s, at, None) {
+                        return n;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Execute one statement. `capture` is the binding of an enclosing `as`. Returns `Some` when
+    /// the program suspends.
+    pub(super) fn exec(&mut self, f: &mut Box<ProgFrame>, s: &Stmt, at: Path, capture: Option<u16>) -> Option<Next> {
+        let (ctx, env) = (f.ctx, f.env.clone());
+        match s {
+            Stmt::Let { bind, expr } => {
+                f.env[bind.0 as usize] = self.eval(ctx, &env, expr);
+                None
+            }
+            Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
+            Stmt::Choose { bind, from, by, count, ordered, .. } => {
+                let from = self.eval(ctx, &env, from).objects();
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                let (n, can_stop) = match count {
+                    Count::Exactly(e) => (self.eval(ctx, &env, e).int().max(0) as u32, false),
+                    Count::UpTo(e) => (self.eval(ctx, &env, e).int().max(0) as u32, true),
+                };
+                let one = matches!(count, Count::Exactly(Expr::Int(1)));
+                // 609.3: if fewer objects than required exist, all of them are chosen (unless their
+                // order is being chosen).
+                if !can_stop && (from.len() as u32) <= n && !(*ordered && from.len() > 1) {
+                    f.env[bind.0 as usize] = if one {
+                        from.first().map_or(Value::None, |&o| Value::Object(o))
+                    } else {
+                        Value::Objects(from)
+                    };
+                    return None;
+                }
+                if n == 0 || from.is_empty() {
+                    f.env[bind.0 as usize] = if one { Value::None } else { Value::Objects(Vec::new()) };
+                    return None;
+                }
+                f.wait = Some(Wait::Choose { bind: bind.0, from, chosen: Vec::new(), remaining: n, can_stop, by, one });
+                Some(self.ask_wait(f))
+            }
+            Stmt::May { by, .. } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                f.wait = Some(Wait::May { at, capture });
+                Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::YesNo { reason: Reason::May }))
+            }
+            Stmt::If { cond, .. } => {
+                let mut path = at;
+                path.last_mut().expect("path").1 = if self.eval(ctx, &env, cond).truthy() { 0 } else { 1 };
+                f.work.push(Work::Block { path, next: 0 });
+                None
+            }
+            Stmt::ForEach { over, .. } => {
+                let v = self.eval(ctx, &env, over);
+                let items: Vec<Value> = match v {
+                    Value::Players(ps) => ps.into_iter().map(Value::Player).collect(),
+                    Value::Objects(os) => os.into_iter().map(Value::Object).collect(),
+                    Value::Targets(ts) => ts
+                        .into_iter()
+                        .map(|t| match t {
+                            crate::protocol::TargetChoice::Object(o) => Value::Object(o),
+                            crate::protocol::TargetChoice::Player(p) => Value::Player(p),
+                        })
+                        .collect(),
+                    _ => Vec::new(),
+                };
+                if let Some(b) = capture {
+                    f.env[b as usize] = Value::Objects(Vec::new());
+                }
+                f.work.push(Work::ForEach { at, items, next: 0, acc: capture });
+                None
+            }
+            Stmt::Yield(e) => {
+                let add = self.eval(ctx, &env, e).objects();
+                let acc = f.work.iter().rev().find_map(|w| match w {
+                    Work::ForEach { acc: Some(a), .. } => Some(*a),
+                    _ => None,
+                });
+                if let Some(a) = acc {
+                    let mut all = f.env[a as usize].objects();
+                    all.extend(add);
+                    f.env[a as usize] = Value::Objects(all);
+                }
+                None
+            }
+            Stmt::Together(_) => {
+                f.work.push(Work::EndTogether { capture });
+                f.together.push(Vec::new());
+                f.work.push(Work::Block { path: at, next: 0 });
+                None
+            }
+            Stmt::Pay { by, optional, .. } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                if *optional {
+                    f.wait = Some(Wait::PayAsk { at, capture });
+                    return Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::YesNo { reason: Reason::May }));
+                }
+                Some(self.start_pay(f, at, capture, by))
+            }
+            // 611.2c: the affected sets are fixed now.
+            Stmt::Effect { duration, rules } => {
+                // 611.2b, S4: a one-way duration that failed (now, or while the spell or ability was
+                // on the stack) means the effect does nothing.
+                if let tcg_ir::Duration::While(c) = duration {
+                    let failed = f.stack.and_then(|o| self.state.stack_data(o)).is_some_and(|d| d.watch_failed);
+                    if failed || !self.eval(ctx, &env, c).truthy() {
+                        return None;
+                    }
+                }
+                let sets: Vec<Vec<ObjectId>> = rules
+                    .iter()
+                    .map(|r| match r {
+                        tcg_ir::Rule::Affect { set, .. } => self.eval(ctx, &env, set).objects(),
+                        _ => Vec::new(),
+                    })
+                    .collect();
+                let players: Vec<Vec<PlayerId>> = rules
+                    .iter()
+                    .map(|r| match r {
+                        tcg_ir::Rule::Affect { set, .. } => self.eval(ctx, &env, set).players(),
+                        _ => Vec::new(),
+                    })
+                    .collect();
+                let grant_args = self.grant_args_now(ctx, &env, rules, &sets);
+                let e = Event::CreateEffect {
+                    source: ctx.this,
+                    controller: ctx.you,
+                    duration: duration.clone(),
+                    rules: rules.clone(),
+                    sets,
+                    players,
+                    env: env.clone(),
+                    x: self.eval(ctx, &env, &Expr::X).int().max(0) as u32,
+                    grant_args,
+                    follows: f.entering,
+                    id: None,
+                };
+                if let Some(buf) = f.together.last_mut() {
+                    buf.push(e);
+                    return None;
+                }
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
+            }
+            Stmt::ChooseValue { bind, domain, by, of } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                // 201.3: the names of real cards (not token definitions), of the given types.
+                let cards: Vec<CardId> = if *domain == tcg_ir::ValueDomain::CardName {
+                    (0..self.db.len())
+                        .map(CardId)
+                        .filter(|&c| {
+                            let d = self.db.def(c);
+                            d.oracle_id.is_some() && of.as_ref().is_none_or(|p| def_matches(d, p))
+                        })
+                        .collect()
+                } else {
+                    Vec::new()
+                };
+                f.wait = Some(Wait::Value { bind: bind.0, domain: *domain, by, cards });
+                Some(self.ask_wait(f))
+            }
+            Stmt::ChoosePlayer { bind, from, by } => {
+                let among = self.eval(ctx, &env, from).players();
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                match among.as_slice() {
+                    [] => {
+                        f.env[bind.0 as usize] = Value::None;
+                        None
+                    }
+                    [one] => {
+                        f.env[bind.0 as usize] = Value::Player(*one);
+                        None
+                    }
+                    _ => {
+                        f.wait = Some(Wait::Player { bind: bind.0 });
+                        Some(Next::Ask(
+                            Frame::Program(f.clone()),
+                            by,
+                            DecisionKind::ChoosePlayer { reason: Reason::Effect, among },
+                        ))
+                    }
+                }
+            }
+            // 603.7a: the delayed trigger keeps this program's bindings.
+            Stmt::Delayed { pattern, once, this_turn, program } => {
+                let e = Event::CreateDelayed {
+                    source: ctx.this,
+                    controller: ctx.you,
+                    pattern: pattern.clone(),
+                    once: *once,
+                    this_turn: *this_turn,
+                    program: program.clone(),
+                    env: env.clone(),
+                    id: None,
+                };
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
+            }
+            Stmt::ChooseRandom { bind, from, count } => {
+                let among = self.eval(ctx, &env, from).objects();
+                let count = self.eval(ctx, &env, count).int().max(0) as u32;
+                f.wait =
+                    Some(Wait::Child { bind: bind.0, kind: Capture::RandomObjects, log_from: self.state.log().len() });
+                let child = f.propose(Cause::Effect, vec![Event::RandomObjects { among, count, chosen: Vec::new() }]);
+                Some(Next::Call(Frame::Program(f.clone()), child))
+            }
+            // 705
+            Stmt::ChooseRandomPlayer { bind, from } => {
+                let among = self.eval(ctx, &env, from).players();
+                f.wait =
+                    Some(Wait::Child { bind: bind.0, kind: Capture::RandomPlayer, log_from: self.state.log().len() });
+                let child = f.propose(Cause::Effect, vec![Event::RandomPlayer { among, chosen: None }]);
+                Some(Next::Call(Frame::Program(f.clone()), child))
+            }
+            Stmt::ChooseNumber { bind, by, max } => {
+                let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                let max = self.eval(ctx, &env, max).int().max(0) as u32;
+                f.wait = Some(Wait::Number { bind: bind.0 });
+                Some(Next::Ask(
+                    Frame::Program(f.clone()),
+                    by,
+                    DecisionKind::ChooseNumber { reason: Reason::Effect, min: 0, max },
+                ))
+            }
+            Stmt::ChooseNewTargets(v) => {
+                let spell = self.eval(ctx, &env, v).objects().first().copied()?;
+                f.wait = Some(Wait::NewTarget { spell, slot: 0, by: ctx.you });
+                self.ask_new_target(f)
+            }
+            Stmt::Remember(v) => {
+                let value = self.eval(ctx, &env, v);
+                let e = Event::Remember { object: ctx.this, value };
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
+            }
+            Stmt::Verb(v) => self.verb(f, v, capture),
+        }
+    }
+
+    pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
+        match f.wait.clone() {
+            Some(Wait::Choose { from, chosen, remaining, can_stop, by, .. }) => {
+                let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
+                let kind = DecisionKind::ChooseObject { reason: Reason::Effect, from: left, remaining, can_stop };
+                Next::Ask(Frame::Program(f.clone()), by, kind)
+            }
+            Some(Wait::Value { domain, by, cards, .. }) => {
+                let (reason, max) = match domain {
+                    tcg_ir::ValueDomain::Color => (Reason::ChooseColor, 4),
+                    tcg_ir::ValueDomain::CardName => {
+                        let max = (cards.len() as u32).saturating_sub(1);
+                        (Reason::CardName { cards }, max)
+                    }
+                    tcg_ir::ValueDomain::CreatureType => {
+                        (Reason::CreatureType, (self.db.creature_types().len() as u32).saturating_sub(1))
+                    }
+                    tcg_ir::ValueDomain::PermanentType => (Reason::PermanentType, 5),
+                };
+                Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseNumber { reason, min: 0, max })
+            }
+            Some(Wait::Color { who, colors }) => {
+                let max = colors.len() as u32 - 1;
+                Next::Ask(
+                    Frame::Program(f.clone()),
+                    who,
+                    DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, min: 0, max },
+                )
+            }
+            _ => unreachable!("ask without a waiting choice"),
+        }
+    }
+
+    /// 118.12, 605.3a: a payment during resolution, inside its own journal scope.
+    pub(super) fn start_pay(&mut self, f: &mut Box<ProgFrame>, at: Path, capture: Option<u16>, by: PlayerId) -> Next {
+        let p = prog_of(self, &f.prog);
+        let Stmt::Pay { cost, .. } = unwrap_as(&block_at(p, &at[..at.len() - 1])[at.last().expect("path").0 as usize])
+        else {
+            unreachable!("pay statement")
+        };
+        let mut cost = cost.clone();
+        // Generic mana chosen during resolution ({X}): its amount is fixed now.
+        let env = f.env.clone();
+        let extra: u32 = cost
+            .parts
+            .iter()
+            .map(|p| match p {
+                tcg_ir::CostPart::GenericMana(e) => self.eval(f.ctx, &env, e).int().max(0) as u32,
+                _ => 0,
+            })
+            .sum();
+        cost.parts.retain(|p| !matches!(p, tcg_ir::CostPart::GenericMana(_)));
+        if extra > 0 {
+            let mut m = cost.mana.unwrap_or_default();
+            m.generic += extra;
+            cost.mana = Some(m);
+        }
+        let bind = capture.unwrap_or(u16::MAX);
+        f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });
+        self.state.open_scope();
+        let pay = crate::cast::PayFrame::new(by, None, f.ctx, &cost, true, true);
+        Next::Call(Frame::Program(f.clone()), Frame::Pay(Box::new(pay)))
+    }
+
+    pub(super) fn capture(&mut self, kind: Capture, log_from: usize) -> Value {
+        match kind {
+            Capture::Link(_) | Capture::LinkedOnly(_) => {
+                let (source, auto) = match kind {
+                    Capture::Link(s) => (s, true),
+                    Capture::LinkedOnly(s) => (s, false),
+                    _ => unreachable!(),
+                };
+                let moved = self.capture(Capture::Moved, log_from);
+                let links: Vec<_> = moved
+                    .objects()
+                    .into_iter()
+                    .filter(|o| self.state.object(*o).is_some_and(|x| x.zone == Zone::Exile))
+                    .map(|object| (Cause::Procedure, Event::Link { source, object, auto }, None))
+                    .collect();
+                if !links.is_empty() {
+                    self.apply_events(links);
+                }
+                moved
+            }
+            Capture::Paid => Value::Bool(self.last_pay.take().unwrap_or(false)),
+            Capture::Moved => Value::Objects(
+                self.state.log()[log_from..]
+                    .iter()
+                    .flat_map(|e| match &e.env.event {
+                        Event::Move { new: Some(n), .. } => vec![*n],
+                        Event::CreateTokens { created, .. } => created.clone(),
+                        _ => Vec::new(),
+                    })
+                    .collect(),
+            ),
+            Capture::RandomObjects => self.state.log()[log_from..]
+                .iter()
+                .find_map(|e| match &e.env.event {
+                    Event::RandomObjects { chosen, .. } => Some(Value::Objects(chosen.clone())),
+                    _ => None,
+                })
+                .unwrap_or(Value::Objects(Vec::new())),
+            Capture::RandomPlayer => self.state.log()[log_from..]
+                .iter()
+                .find_map(|e| match e.env.event {
+                    Event::RandomPlayer { chosen: Some(p), .. } => Some(Value::Player(p)),
+                    _ => None,
+                })
+                .unwrap_or_default(),
+            Capture::Flip => Value::Bool(
+                self.state.log()[log_from..]
+                    .iter()
+                    .any(|e| matches!(e.env.event, Event::CoinFlip { won: Some(true), .. })),
+            ),
+            Capture::Copied => self.state.log()[log_from..]
+                .iter()
+                .find_map(|e| match e.env.event {
+                    Event::CopySpell { object: Some(o), .. } => Some(Value::Object(o)),
+                    _ => None,
+                })
+                .unwrap_or_default(),
+            Capture::Amount => Value::Int(
+                self.state.log()[log_from..]
+                    .iter()
+                    .map(|e| match e.env.event {
+                        Event::Damage { amount, .. }
+                        | Event::LifeGain { amount, .. }
+                        | Event::LifeLoss { amount, .. } => i64::from(amount),
+                        _ => 0,
+                    })
+                    .sum(),
+            ),
+        }
+    }
+
+    /// A response to a decision a program asked.
+    pub(crate) fn handle_program(&mut self, mut f: Box<ProgFrame>, r: Response) -> Next {
+        match (f.wait.take(), r) {
+            (Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one }), Response::Object(o)) => {
+                chosen.push(o);
+                let left = from.iter().filter(|x| !chosen.contains(x)).count();
+                if remaining > 1 && left > 0 {
+                    f.wait = Some(Wait::Choose { bind, from, chosen, remaining: remaining - 1, can_stop, by, one });
+                    return self.ask_wait(&mut f);
+                }
+                f.env[bind as usize] = if one { Value::Object(o) } else { Value::Objects(chosen) };
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::Choose { bind, chosen, one, .. }), Response::Done) => {
+                f.env[bind as usize] = if one {
+                    chosen.first().map_or(Value::None, |&o| Value::Object(o))
+                } else {
+                    Value::Objects(chosen)
+                };
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::May { at, capture }), Response::Bool(yes)) => {
+                if let Some(b) = capture {
+                    f.env[b as usize] = Value::Bool(yes);
+                }
+                if yes {
+                    f.work.push(Work::Block { path: at, next: 0 });
+                }
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::PayAsk { at, capture }), Response::Bool(yes)) => {
+                if !yes {
+                    if let Some(b) = capture {
+                        f.env[b as usize] = Value::Bool(false);
+                    }
+                    return Next::Keep(Frame::Program(f));
+                }
+                let ctx = f.ctx;
+                let p = prog_of(self, &f.prog);
+                let parent = &at[..at.len() - 1];
+                let Stmt::Pay { by, .. } = unwrap_as(&block_at(p, parent)[at.last().expect("path").0 as usize]) else {
+                    unreachable!()
+                };
+                let by = by.clone();
+                let env = f.env.clone();
+                let by = self.eval(ctx, &env, &by).players().first().copied().unwrap_or(ctx.you);
+                self.start_pay(&mut f, at, capture, by)
+            }
+            (Some(Wait::Player { bind }), Response::Player(p)) => {
+                f.env[bind as usize] = Value::Player(p);
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::NewTarget { spell, slot, by }), Response::Target(t)) => {
+                f.wait = Some(Wait::NewTarget { spell, slot: slot + 1, by });
+                let current =
+                    self.state.stack_data(spell).and_then(|d| d.targets.get(slot as usize).copied().flatten());
+                if current == Some(t) {
+                    return Next::Keep(Frame::Program(f));
+                }
+                let bind = self.spell_targets(spell).get(slot as usize).map_or(slot, |x| x.bind.0);
+                let v = match t {
+                    crate::protocol::TargetChoice::Object(o) => Value::Object(o),
+                    crate::protocol::TargetChoice::Player(p) => Value::Player(p),
+                };
+                let events = vec![
+                    Event::BecameTarget { object: spell, slot, target: t },
+                    Event::Bound { object: spell, slot: bind, value: v },
+                ];
+                let child = f.propose(Cause::Effect, events);
+                Next::Call(Frame::Program(f), child)
+            }
+            (Some(Wait::Number { bind }), Response::Number(n)) => {
+                f.env[bind as usize] = Value::Int(i64::from(n));
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::Value { bind, domain, cards, .. }), Response::Number(n)) => {
+                // A card name is stored as its card id.
+                let v =
+                    if domain == tcg_ir::ValueDomain::CardName { cards.get(n as usize).map_or(0, |c| c.0) } else { n };
+                f.env[bind as usize] = Value::Int(i64::from(v));
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::Color { who, colors }), Response::Number(i)) => {
+                let color = colors[i as usize];
+                let e = Event::AddMana { player: who, color, amount: 1 };
+                if let Some(buf) = f.together.last_mut() {
+                    buf.push(e);
+                    return Next::Keep(Frame::Program(f));
+                }
+                let child = f.propose(f.mana_cause.unwrap_or(Cause::Effect), vec![e]);
+                Next::Call(Frame::Program(f), child)
+            }
+            (w, r) => unreachable!("program response {r:?} while waiting for {w:?}"),
+        }
+    }
+
+    /// The target slots of a spell on the stack (its program's header).
+    pub(crate) fn spell_targets(&self, spell: ObjectId) -> Vec<tcg_ir::Target> {
+        let Some(o) = self.state.object(spell) else { return Vec::new() };
+        let Some(header) = self.db.def(o.card).abilities.iter().find_map(|a| match a {
+            Ability::Spell(p) => Some(&p.header),
+            _ => None,
+        }) else {
+            return Vec::new();
+        };
+        // 700.2: the chosen mode's targets only, indexed as when it was cast.
+        let mode = header
+            .mode
+            .and_then(|b| self.state.stack_data(spell).and_then(|d| d.env.get(b.0 as usize).cloned()))
+            .map(|v| v.int() as u32);
+        header.targets.iter().filter(|t| crate::cast::mode_applies(t.mode, mode, header.modes_any)).cloned().collect()
+    }
+
+    /// 115.7: ask for the next slot's new target, or go on when all slots are done.
+    pub(super) fn ask_new_target(&self, f: &mut Box<ProgFrame>) -> Option<Next> {
+        let Some(Wait::NewTarget { spell, slot, by }) = f.wait.clone() else { return None };
+        let slots = self.spell_targets(spell);
+        let Some(t) = slots.get(slot as usize) else {
+            f.wait = None;
+            return None;
+        };
+        let Some(o) = self.state.object(spell).filter(|o| o.zone == Zone::Stack) else {
+            f.wait = None;
+            return None;
+        };
+        let data = self.state.stack_data(spell).cloned().unwrap_or_default();
+        let sctx = Ctx { this: spell, you: o.controller, it: None };
+        let mut among = target_candidates(self, sctx, &data.env, &t.from);
+        if let Some(cur) = data.targets.get(slot as usize).copied().flatten()
+            && !among.contains(&cur)
+        {
+            among.push(cur);
+        }
+        if among.is_empty() {
+            f.wait = None;
+            return None;
+        }
+        Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseTarget { slot, among, can_stop: false }))
+    }
+
+    /// 611.2c: a resolving effect's grant arguments, evaluated for each affected object now.
+    pub(super) fn grant_args_now(
+        &self,
+        ctx: Ctx,
+        env: &[Value],
+        rules: &[tcg_ir::Rule],
+        sets: &[Vec<ObjectId>],
+    ) -> Vec<(u32, u32, ObjectId, Vec<Value>)> {
+        let mut out = Vec::new();
+        for (ri, r) in rules.iter().enumerate() {
+            let tcg_ir::Rule::Affect { mods, .. } = r else { continue };
+            for (mi, m) in mods.iter().enumerate() {
+                let es: &[Expr] = match m {
+                    tcg_ir::Mod::AddAbility(a) => match a.as_ref() {
+                        tcg_ir::Ability::Keyword(_, es) => es,
+                        _ => continue,
+                    },
+                    tcg_ir::Mod::Grant { args, .. } => args,
+                    _ => continue,
+                };
+                if es.is_empty() {
+                    continue;
+                }
+                for &o in sets.get(ri).map_or(&[][..], |v| v.as_slice()) {
+                    let c = Ctx { it: Some(o), ..ctx };
+                    out.push((ri as u32, mi as u32, o, es.iter().map(|e| self.eval(c, env, e)).collect()));
+                }
+            }
+        }
+        out
+    }
+}

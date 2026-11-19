@@ -1,0 +1,513 @@
+//! Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics
+//! (projected, or last known information, 608.2h), and whether an object matches a predicate.
+
+use super::*;
+
+impl Game {
+    pub(crate) fn eval(&self, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
+        self.eval_in(&|id| self.chars(id), ctx, env, e)
+    }
+
+    /// Evaluate against a characteristics view: the projection, or inside the layer loop the
+    /// partial projection (v0.5 §5.4.4).
+    pub(crate) fn eval_in(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
+        let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
+        match e {
+            Expr::Int(n) => Value::Int(*n),
+            Expr::Bool(b) => Value::Bool(*b),
+            Expr::This => Value::Object(ctx.this),
+            Expr::It => ctx.it.map_or(Value::None, Value::Object),
+            // 107.3: X of the spell (or of the spell an entering permanent was).
+            Expr::ActivePlayer => Value::Player(self.state.active()),
+            Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::Mana(m) => Value::Mana(*m),
+            // 202.1: no mana cost is no value (a spell with none can't be cast for "its mana
+            // cost", e.g. with a granted flashback).
+            // A card that has since moved (exiled to pay a cost): the card it became.
+            Expr::ManaCostOf(o) => ev(o)
+                .objects()
+                .first()
+                .and_then(|&o| cv(o).or_else(|| self.state.successor(o).and_then(cv)))
+                .and_then(|c| c.mana_cost)
+                .map_or(Value::None, Value::Mana),
+            Expr::CanSearch(p) => Value::Players(
+                ev(p)
+                    .players()
+                    .into_iter()
+                    .filter(|&q| {
+                        !self
+                            .legal_mods(crate::chars::Subject::Player(q))
+                            .iter()
+                            .any(|(m, _)| *m == tcg_ir::Mod::CantSearch)
+                    })
+                    .collect(),
+            ),
+            Expr::ThisTurn(p) | Expr::LastTurn(p) => {
+                let log = self.state.log();
+                let began =
+                    |before: usize| log[..before].iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. }));
+                let (start, end) = match e {
+                    Expr::ThisTurn(_) => (began(log.len()).map_or(0, |i| i + 1), log.len()),
+                    // The previous turn: between the last two turn beginnings (none on turn 1).
+                    _ => match began(log.len()) {
+                        Some(this) => (began(this).map_or(this, |i| i + 1), this),
+                        None => (0, 0),
+                    },
+                };
+                let full = log;
+                let log = &log[..end];
+                // An object that has since changed zones is read as the card it became (a stand-in
+                // for its last known characteristics, 608.2h, which aren't kept for history): a
+                // permanent that left the battlefield, a spell that was cast and resolved.
+                let stand_in = |mut o: ObjectId| {
+                    for _ in 0..8 {
+                        if self.state.object(o).is_some() {
+                            return self.chars(o);
+                        }
+                        o = full.iter().find_map(|e| match e.env.event {
+                            Event::Move { object, new: Some(n), .. } if object == o => Some(n),
+                            _ => None,
+                        })?;
+                    }
+                    None
+                };
+                let n = log[start..]
+                    .iter()
+                    .filter(|e| {
+                        let mut before = alloc::collections::BTreeMap::new();
+                        if let Event::Move { object, new: Some(n), from: Zone::Battlefield, .. } = e.env.event
+                            && let Some(c) = self.chars(n)
+                        {
+                            before.insert(object, c);
+                        }
+                        if let Event::Cast { spell } = e.env.event
+                            && self.state.object(spell).is_none()
+                            && let Some(c) = stand_in(spell)
+                        {
+                            before.insert(spell, c);
+                        }
+                        let mut env2 = env.to_vec();
+                        self.trigger_matches(p, ctx, &mut env2, e.env.cause, &e.env.event, &before)
+                    })
+                    .count();
+                Value::Int(n as i64)
+            }
+            Expr::DefendingPlayerOf(a) => {
+                let a = ev(a).objects().first().copied();
+                self.state
+                    .combat()
+                    .and_then(|c| c.attackers.iter().find(|x| Some(x.0) == a).map(|x| x.1))
+                    .map_or(Value::None, Value::Player)
+            }
+            Expr::DefendingPlayer => {
+                let attacked =
+                    self.state.combat().and_then(|c| c.attackers.iter().find(|a| a.0 == ctx.this).map(|a| a.1));
+                let nonactive = self.state.turn_order_from(self.state.active()).into_iter().nth(1);
+                attacked.or(nonactive).map_or(Value::None, Value::Player)
+            }
+            Expr::LibraryUntil(p, q) => {
+                let Some(&pl) = ev(p).players().first() else { return Value::Objects(Vec::new()) };
+                let mut out = Vec::new();
+                // The top of a library is its last element.
+                for &o in self.state.player(pl).library.iter().rev() {
+                    out.push(o);
+                    if self.matches(ctx, env, o, q) {
+                        break;
+                    }
+                }
+                Value::Objects(out)
+            }
+            Expr::AttackTarget(o) => {
+                let Some(&a) = ev(o).objects().first() else { return Value::None };
+                let combat = self.state.combat();
+                match combat.and_then(|c| c.at_planeswalker.iter().find(|x| x.0 == a).map(|x| x.1)) {
+                    Some(pw) => Value::Object(pw),
+                    None => combat
+                        .and_then(|c| c.attackers.iter().find(|x| x.0 == a).map(|x| x.1))
+                        .map_or(Value::None, Value::Player),
+                }
+            }
+            Expr::ManaPotential(p) => {
+                let p = ev(p).players().first().copied().unwrap_or(ctx.you);
+                Value::Int(i64::from(self.mana_potential(p)))
+            }
+            Expr::During(st) => Value::Bool(self.state.step().map(crate::triggers::step_name) == Some(*st)),
+            Expr::Linked => Value::Objects(
+                self.state
+                    .links()
+                    .iter()
+                    .filter(|l| l.0 == ctx.this && self.state.object(l.1).is_some())
+                    .map(|l| l.1)
+                    .collect(),
+            ),
+            Expr::SomePlayer { bind, over, cond } => Value::Bool(ev(over).players().into_iter().any(|p| {
+                let mut e = env.to_vec();
+                if e.len() <= bind.0 as usize {
+                    e.resize(bind.0 as usize + 1, Value::None);
+                }
+                e[bind.0 as usize] = Value::Player(p);
+                self.eval_in(cv, ctx, &e, cond).truthy()
+            })),
+            Expr::MaxOver { bind, over, value } | Expr::SumOver { bind, over, value } => {
+                let o = ev(over);
+                let items: Vec<Value> = o
+                    .players()
+                    .into_iter()
+                    .map(Value::Player)
+                    .chain(o.objects().into_iter().map(Value::Object))
+                    .collect();
+                let vals = items.into_iter().map(|v| {
+                    let mut e = env.to_vec();
+                    if e.len() <= bind.0 as usize {
+                        e.resize(bind.0 as usize + 1, Value::None);
+                    }
+                    e[bind.0 as usize] = v;
+                    self.eval_in(cv, ctx, &e, value).int()
+                });
+                Value::Int(if matches!(e, Expr::SumOver { .. }) { vals.sum() } else { vals.max().unwrap_or(0) })
+            }
+            Expr::DealtDamageThisTurn(ps) => {
+                Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
+            }
+            Expr::Chosen => self.state.memory(ctx.this).cloned().unwrap_or_default(),
+            // 107.3: the announced X of this spell; for an ability (whose `this` is its source),
+            // of the ability resolving now, else of its topmost ability on the stack (the one
+            // being activated, 601.2a: its targets may depend on X).
+            Expr::X => {
+                let resolving = self.frames.iter().rev().find_map(|f| match f {
+                    crate::frames::Frame::Resolve { object, .. } => Some(*object),
+                    _ => None,
+                });
+                let own_ability = || {
+                    self.state.stack().iter().rev().copied().find(|&o| {
+                        self.state.stack_data(o).is_some_and(|d| d.ability.is_some_and(|(src, _)| src == ctx.this))
+                    })
+                };
+                let x = self
+                    .state
+                    .stack_data(ctx.this)
+                    .map(|d| d.x)
+                    .or_else(|| {
+                        resolving
+                            .filter(|&o| {
+                                self.state.stack_data(o).is_some_and(|d| d.ability.is_some_and(|(s, _)| s == ctx.this))
+                            })
+                            .or_else(own_ability)
+                            .and_then(|o| self.state.stack_data(o))
+                            .map(|d| d.x)
+                    })
+                    // 611.2d: an effect the spell or ability created keeps the X it had then.
+                    .or_else(|| self.state.effects().iter().rev().find(|e| e.ctx.this == ctx.this).map(|e| e.x))
+                    .unwrap_or(0);
+                Value::Int(i64::from(x))
+            }
+            Expr::Counters(o, k) => {
+                let v = ev(o);
+                let n = match v.players().first() {
+                    Some(&p) if v.objects().is_empty() => self.player_counters(p, k),
+                    _ => v.objects().first().map_or(0, |&id| self.counters_on(id, k)),
+                };
+                Value::Int(i64::from(n))
+            }
+            Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::EnchantedPlayer => {
+                self.state.object(ctx.this).and_then(|o| o.attached_player).map_or(Value::None, Value::Player)
+            }
+            Expr::NewObject(o) => {
+                ev(o).objects().first().and_then(|&id| self.state.successor(id)).map_or(Value::None, Value::Object)
+            }
+            Expr::Holds(o, p) => Value::Bool(
+                ev(o)
+                    .objects()
+                    .first()
+                    .is_some_and(|&id| self.state.object(id).is_some() && self.matches_in(cv, ctx, env, id, p)),
+            ),
+            Expr::You => Value::Player(ctx.you),
+            Expr::Var(b) => env.get(b.0 as usize).cloned().unwrap_or_default(),
+            Expr::Players => Value::Players(self.state.turn_order_from(self.state.active())),
+            Expr::Opponents(of) => {
+                let me = ev(of).players();
+                Value::Players(
+                    self.state.turn_order_from(self.state.active()).into_iter().filter(|p| !me.contains(p)).collect(),
+                )
+            }
+            Expr::ControllerOf(o) => match ev(o) {
+                Value::Player(p) => Value::Player(p),
+                v => v.objects().first().map_or(Value::None, |&id| Value::Player(self.controller_or_lki(cv, id))),
+            },
+            Expr::OwnerOf(o) => ev(o).objects().first().map_or(Value::None, |&id| match self.state.object(id) {
+                Some(x) => Value::Player(x.owner),
+                None => self.state.lki(id).map_or(Value::None, |l| Value::Player(l.owner)),
+            }),
+            Expr::Objects { zones, owner, pred } => {
+                let owners = match owner {
+                    Some(o) => ev(o).players(),
+                    None => self.state.turn_order_from(self.state.active()),
+                };
+                let mut out = Vec::new();
+                for z in zones {
+                    let ids: Vec<ObjectId> = match z {
+                        // 614.12: a hypothetical projection sees the entering object there.
+                        ZoneName::Battlefield => {
+                            let mut v = self.state.battlefield().to_vec();
+                            v.extend(self.hypothetical.get().filter(|h| !v.contains(h)));
+                            v
+                        }
+                        ZoneName::Stack => self
+                            .state
+                            .stack()
+                            .iter()
+                            .rev()
+                            .copied()
+                            .filter(|&o| self.state.object(o).is_some_and(|x| x.instance != NO_INSTANCE))
+                            .collect(),
+                        ZoneName::Exile => self.state.exile().to_vec(),
+                        ZoneName::Hand => owners.iter().flat_map(|&p| self.state.player(p).hand.clone()).collect(),
+                        ZoneName::Library => owners
+                            .iter()
+                            .flat_map(|&p| self.state.player(p).library.iter().rev().copied().collect::<Vec<_>>())
+                            .collect(),
+                        ZoneName::Graveyard => {
+                            owners.iter().flat_map(|&p| self.state.player(p).graveyard.clone()).collect()
+                        }
+                    };
+                    let owned = |id: ObjectId| {
+                        owner.is_none() || self.state.object(id).is_some_and(|o| owners.contains(&o.owner))
+                    };
+                    out.extend(ids.into_iter().filter(|&id| owned(id) && self.matches_in(cv, ctx, env, id, pred)));
+                }
+                Value::Objects(out)
+            }
+            Expr::PlayersOrObjects { objects, .. } => {
+                // Only used as a target set; see `target_candidates`.
+                ev(objects)
+            }
+            Expr::TopOfLibrary(p, n) => {
+                let lib = ev(p).players().first().map(|&p| self.state.player(p).library.clone()).unwrap_or_default();
+                let n = ev(n).int().max(0) as usize;
+                Value::Objects(lib.iter().rev().take(n).copied().collect())
+            }
+            Expr::LifeCanChange(p) => Value::Bool(ev(p).players().first().is_some_and(|&p| {
+                !self
+                    .legal_mods(crate::chars::Subject::Player(p))
+                    .iter()
+                    .any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
+            })),
+            // The library's first element is its bottom.
+            Expr::BottomOfLibrary(p, n) => {
+                let lib = ev(p).players().first().map(|&p| self.state.player(p).library.clone()).unwrap_or_default();
+                let n = ev(n).int().max(0) as usize;
+                Value::Objects(lib.iter().take(n).copied().collect())
+            }
+            Expr::Count(s) => {
+                let v = ev(s);
+                Value::Int((v.objects().len() + v.players().len()) as i64)
+            }
+            Expr::Power(o) => {
+                ev(o).objects().first().map_or(Value::Int(0), |&id| Value::Int(i64::from(self.power_or_lki(cv, id))))
+            }
+            Expr::Toughness(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
+                let t = cv(id).and_then(|c| c.toughness).or_else(|| self.state.lki(id).and_then(|l| l.toughness));
+                Value::Int(i64::from(t.unwrap_or(0)))
+            }),
+            Expr::ManaValue(o) => ev(o).objects().first().map_or(Value::Int(0), |&id| {
+                let mv = cv(id).map(|c| c.mana_value).or_else(|| self.state.lki(id).map(|l| l.mana_value));
+                Value::Int(i64::from(mv.unwrap_or(0)))
+            }),
+            Expr::Life(p) => ev(p).players().first().map_or(Value::Int(0), |&p| Value::Int(self.state.player(p).life)),
+            Expr::Add(a, b) => Value::Int(ev(a).int().saturating_add(ev(b).int())),
+            Expr::Sub(a, b) => Value::Int(ev(a).int().saturating_sub(ev(b).int())),
+            Expr::Mul(a, b) => Value::Int(ev(a).int().saturating_mul(ev(b).int())),
+            Expr::Div(a, b) => Value::Int(ev(a).int().checked_div(ev(b).int()).unwrap_or(0)),
+            Expr::Share { shares, target } => {
+                let t = match ev(target) {
+                    Value::Object(o) => Some(crate::protocol::TargetChoice::Object(o)),
+                    Value::Player(p) => Some(crate::protocol::TargetChoice::Player(p)),
+                    _ => None,
+                };
+                match env.get(shares.0 as usize) {
+                    Some(Value::Shares(v)) => {
+                        Value::Int(i64::from(v.iter().find(|x| Some(x.0) == t).map_or(0, |x| x.1)))
+                    }
+                    _ => Value::Int(0),
+                }
+            }
+            Expr::Compare(op, a, b) => Value::Bool(cmp(*op, ev(a).int(), ev(b).int())),
+            Expr::Exists(s) => {
+                let v = ev(s);
+                Value::Bool(!v.objects().is_empty() || !v.players().is_empty())
+            }
+            Expr::And(xs) => Value::Bool(xs.iter().all(|x| ev(x).truthy())),
+            Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
+            Expr::Not(x) => Value::Bool(!ev(x).truthy()),
+            Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+        }
+    }
+
+    /// 122.1: counters of a kind on an object.
+    /// 701.3b, 301.5c, 303.4: whether `what` can be attached to `to` (on the battlefield): an
+    /// Equipment only to a creature; an Aura only to what its enchant ability allows; neither to
+    /// a permanent with protection from it (702.16c).
+    pub(crate) fn attachment_legal(&self, what: ObjectId, to: ObjectId) -> bool {
+        let on_field = |o: ObjectId| self.state.object(o).is_some_and(|x| x.zone == Zone::Battlefield);
+        if what == to || !on_field(to) {
+            return false;
+        }
+        let (Some(w), Some(t)) = (self.chars(what), self.chars(to)) else { return false };
+        if w.subtypes.iter().any(|s| s == "equipment") && !t.is(tcg_ir::CardType::Creature) {
+            return false;
+        }
+        if let Some(card) = self.state.object(what).map(|o| o.card)
+            && let Some(pred) = self.db.def(card).abilities.iter().find_map(|a| match a {
+                tcg_ir::Ability::Enchant(p) => Some(p),
+                _ => None,
+            })
+        {
+            let ctx = Ctx { this: what, you: w.controller, it: None };
+            if !self.matches(ctx, &[], to, pred) {
+                return false;
+            }
+        }
+        !self
+            .legal_mods(crate::chars::Subject::Object(to))
+            .iter()
+            .any(|(m, ctx)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*ctx, &[], what, p)))
+    }
+
+    /// The counters of `kind` on an object; `any` counts every kind (122.1).
+    pub(crate) fn counters_on(&self, id: ObjectId, kind: &str) -> u32 {
+        self.state.object(id).map_or(0, |o| count_kind(&o.counters, kind))
+    }
+
+    pub(crate) fn player_counters(&self, p: PlayerId, kind: &str) -> u32 {
+        count_kind(&self.state.player(p).counters, kind)
+    }
+
+    pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> i32 {
+        cv(id).and_then(|c| c.power).or_else(|| self.state.lki(id).and_then(|l| l.power)).unwrap_or(0)
+    }
+
+    pub(super) fn controller_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> PlayerId {
+        match cv(id) {
+            Some(c) => c.controller,
+            None => self.state.lki(id).map_or(self.state.active(), |l| l.controller),
+        }
+    }
+
+    pub(crate) fn matches(&self, ctx: Ctx, env: &[Value], id: ObjectId, p: &Pred) -> bool {
+        self.matches_in(&|o| self.chars(o), ctx, env, id, p)
+    }
+
+    pub(crate) fn matches_in(
+        &self,
+        cv: &dyn Fn(ObjectId) -> Option<Chars>,
+        ctx: Ctx,
+        env: &[Value],
+        id: ObjectId,
+        p: &Pred,
+    ) -> bool {
+        let Some(c) = cv(id) else { return false };
+        let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
+        match p {
+            Pred::Any => true,
+            Pred::Type(t) => c.is(*t),
+            Pred::Supertype(s) => c.supertypes.contains(s),
+            Pred::Subtype(s) => c.subtypes.contains(s),
+            Pred::ControlledBy(pl) => ev(pl).players().contains(&c.controller),
+            // 301.5a; for an object that left the battlefield, what was attached to it then
+            // (608.2h).
+            Pred::AttachedTo(o) if matches!(ev(o), Value::Player(_) | Value::Players(_)) => {
+                let ps = ev(o).players();
+                self.state.object(id).and_then(|x| x.attached_player).is_some_and(|p| ps.contains(&p))
+            }
+            Pred::AttachedTo(o) => ev(o).objects().into_iter().any(|a| {
+                let gone = self.state.object(a).is_none_or(|x| x.zone != Zone::Battlefield);
+                if gone {
+                    self.state.lki(a).is_some_and(|l| l.attachments.contains(&id))
+                } else {
+                    self.state.object(id).is_some_and(|x| x.attached == Some(a))
+                }
+            }),
+            Pred::OwnedBy(pl) => self.state.object(id).is_some_and(|o| ev(pl).players().contains(&o.owner)),
+            Pred::Tapped => self.state.object(id).is_some_and(|o| o.tapped),
+            // 111.1; a token that left the battlefield is still an object (in its new zone) until
+            // 704.5d makes it cease to exist, which is when leave triggers have been matched.
+            Pred::Token => self.state.object(id).is_some_and(|o| o.token),
+            Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
+            Pred::Untapped => self.state.object(id).is_some_and(|o| !o.tapped),
+            Pred::Other => id != ctx.this,
+            Pred::Is(x) => ev(x).objects().contains(&id),
+            Pred::SameNameAs(x) => ev(x).objects().first().is_some_and(|&o| {
+                let card = self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card));
+                card.is_some_and(|k| self.db.def(k).name == c.name)
+            }),
+            Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
+            Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
+            Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), ev(x).int()),
+            Pred::Has(k) => c.has(k),
+            Pred::Color(i) => c.colors & (1 << i) != 0,
+            Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
+            Pred::NameIs(n) => c.name == *n,
+            Pred::TypeValue(v) => {
+                let i = ev(v).int();
+                i >= 0 && tcg_ir::PERMANENT_TYPES.get(i as usize).is_some_and(|t| c.is(*t))
+            }
+            Pred::SubtypeValue(v) => {
+                let i = ev(v).int();
+                i >= 0 && self.db.creature_types().get(i as usize).is_some_and(|t| c.subtypes.contains(t))
+            }
+            Pred::DealtDamageBy(o) => ev(o).objects().first().is_some_and(|&src| self.state.dealt_damage(src, id)),
+            Pred::InZone(z) => self.state.object(id).is_some_and(|x| x.zone == zone_of(*z)),
+            Pred::Spell => {
+                self.casting_probe.get() == Some(id)
+                    || self.state.object(id).is_some_and(|x| x.zone == Zone::Stack && x.instance != NO_INSTANCE)
+            }
+            Pred::TargetsOnly(q) => self.state.stack_data(id).is_some_and(|d| {
+                let mut ts: Vec<crate::protocol::TargetChoice> = d.targets.iter().flatten().copied().collect();
+                ts.sort();
+                ts.dedup();
+                matches!(ts[..], [crate::protocol::TargetChoice::Object(o)] if self.matches_in(cv, ctx, env, o, q))
+            }),
+            Pred::CouldTarget(s) => ev(s).objects().first().is_some_and(|&spell| {
+                let Some(o) = self.state.object(spell).filter(|o| o.zone == Zone::Stack) else { return false };
+                let data = self.state.stack_data(spell).cloned().unwrap_or_default();
+                let sctx = Ctx { this: spell, you: o.controller, it: None };
+                self.spell_targets(spell).iter().any(|t| {
+                    target_candidates(self, sctx, &data.env, &t.from)
+                        .contains(&crate::protocol::TargetChoice::Object(id))
+                })
+            }),
+            Pred::Targets(q) => self.state.stack_data(id).is_some_and(|d| {
+                d.targets.iter().flatten().any(|t| match t {
+                    crate::protocol::TargetChoice::Object(o) => self.matches_in(cv, ctx, env, *o, q),
+                    crate::protocol::TargetChoice::Player(_) => false,
+                })
+            }),
+            Pred::SharesTypeWith(o) => ev(o)
+                .objects()
+                .iter()
+                .filter_map(|&x| cv(x))
+                .any(|other| other.types.iter().any(|t| c.types.contains(t))),
+            Pred::SharesColorWith(o) => {
+                ev(o).objects().first().and_then(|&x| cv(x)).is_some_and(|other| other.colors & c.colors != 0)
+            }
+            Pred::Enchanted => {
+                self.state.battlefield().iter().any(|&a| self.state.object(a).is_some_and(|x| x.attached == Some(id)))
+            }
+            Pred::Attacking => self.state.combat().is_some_and(|k| k.attackers.iter().any(|a| a.0 == id)),
+            Pred::Blocking => self.state.combat().is_some_and(|k| k.blocks.iter().any(|b| b.0 == id)),
+            Pred::ColorIs(v) => match ev(v) {
+                Value::Int(i @ 0..=4) => c.colors & (1 << i) != 0,
+                _ => false,
+            },
+            Pred::Named(v) => match ev(v) {
+                Value::Int(i) if i >= 0 => self.db.get(crate::db::CardId(i as u32)).is_some_and(|d| d.name == c.name),
+                _ => false,
+            },
+            Pred::Counters(k, op, n) => cmp(*op, i64::from(self.counters_on(id, k)), ev(n).int()),
+            Pred::And(ps) => ps.iter().all(|q| self.matches_in(cv, ctx, env, id, q)),
+            Pred::Or(ps) => ps.iter().any(|q| self.matches_in(cv, ctx, env, id, q)),
+            Pred::Not(q) => !self.matches_in(cv, ctx, env, id, q),
+        }
+    }
+}

@@ -24,7 +24,7 @@
       "status": "implemented",
       "reasoning": "together: decisions in APNAP order, events in one batch.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k2"
@@ -117,7 +117,7 @@
       "status": "implemented",
       "reasoning": "(win-game P): each other player loses (LossReason::OpponentWon).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k7"
@@ -229,7 +229,7 @@
       "rule": "110.4",
       "reasoning": "(choose-permanent-type V :by P) and (type-value V): an index into the six permanent types (tcg_ir::PERMANENT_TYPES).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k7"
@@ -254,7 +254,7 @@
       "reasoning": "create-tokens :pt (P T) sets a token's power and toughness from the creating effect, as part of its copiable values (Object.base_pt; token copies keep it).",
       "code": [
         "crates/tcg-kernel/src/state.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "text_hash": "8125b69829be89e1"
     },
@@ -302,7 +302,7 @@
       "reasoning": "(could-target SPELL): an object that is a legal candidate for one of the spell's targets; (targets-only PRED): exactly one target, an object matching.",
       "code": [
         "crates/tcg-kernel/src/triggers.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k4",
@@ -339,7 +339,7 @@
       "status": "implemented",
       "reasoning": "A spell or ability on the stack isn't a legal target for itself.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
         "targets",
@@ -352,7 +352,9 @@
       "status": "partial",
       "reasoning": "Changing targets: any legal new target per slot (Redirect). 'Change the target to X' forms later.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/interp/mod.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k4"
@@ -364,7 +366,7 @@
       "status": "implemented",
       "reasoning": "(targets PRED): a spell or ability whose chosen targets include an object matching PRED (Turn Aside).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k7"
@@ -649,7 +651,7 @@
       "status": "implemented",
       "reasoning": "0 damage isn't dealt.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k2"
@@ -714,7 +716,8 @@
       "status": "implemented",
       "reasoning": "Card-name choices offer the names of real cards (not token definitions), optionally filtered by type (:of PRED, \"a nonland card name\"); the answer is an index into the list offered.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
         "k4",
@@ -774,7 +777,7 @@
       "status": "partial",
       "reasoning": "Equipment: equip is an activated sorcery-speed ability attaching it; (enchanted) reads what it's attached to. 704.5n unattachment later.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k6"
@@ -932,7 +935,7 @@
       "status": "implemented",
       "reasoning": "Cards a cost moves to a public zone (discard, exile) are rebound to the objects they became, so the effects find them; a sacrificed permanent stays bound as it was (its last known information, 608.2h).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs",
+        "crates/tcg-kernel/src/interp",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
@@ -947,7 +950,7 @@
       "status": "implemented",
       "reasoning": "\"In any order\": choose :in-order keeps the player's choice of order even when every object must be chosen (Ponder, scry, surveil).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k7"
@@ -1035,7 +1038,7 @@
       "reasoning": "(defending-player): the player an attacking this attacks, else the nonactive player in a two-player game; (attack-target O) is the player or planeswalker an attacker attacks (508.1b).",
       "code": [
         "crates/tcg-kernel/src/frames.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k1",
@@ -1492,7 +1495,7 @@
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k7"
@@ -1802,7 +1805,7 @@
       "status": "implemented",
       "reasoning": "Linked abilities: exile-linked records a non-returning link read by (linked) in the card's other ability (Oblivion Ring).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k6"
@@ -1826,7 +1829,7 @@
       "status": "partial",
       "reasoning": "Characteristic reads of objects that left use last known information, kept for the current turn (enough while bindings never outlive a turn).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
         "k2"
@@ -1874,7 +1877,7 @@
       "status": "implemented",
       "reasoning": "Choices of N among fewer than N objects take all of them.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "tags": [
         "k2"
@@ -1927,7 +1930,7 @@
       "status": "implemented",
       "reasoning": "A recorded effect's affected sets are fixed when it begins.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4"
@@ -1944,7 +1947,7 @@
       "reasoning": "Recorded effects keep the program's bindings and the value of X when they began (RecordedEffect.x); X evaluated for an effect whose spell has left the stack reads it (Untamed Might).",
       "code": [
         "crates/tcg-kernel/src/state.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
         "k3",
@@ -2342,7 +2345,8 @@
       "status": "implemented",
       "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k7"
@@ -2354,7 +2358,7 @@
       "status": "implemented",
       "reasoning": "The unattach verb: an Unattach event; the permanent stays on the battlefield attached to nothing.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k7"
@@ -2366,7 +2370,7 @@
       "status": "implemented",
       "reasoning": "Countered spells go to their owner's graveyard.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k2"
@@ -2378,7 +2382,7 @@
       "status": "partial",
       "reasoning": "Discards by effects have cause Discard (Library of Leng matches them); cost discards have cause Cost.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k2",
@@ -2402,7 +2406,7 @@
       "status": "implemented",
       "reasoning": "Double the counters: put as many more of that kind.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k4"
@@ -2487,7 +2491,7 @@
       "status": "implemented",
       "reasoning": "'Can't be regenerated' is the destruction's cause (DestroyNoRegen); the destroyed pattern doesn't match it.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k4"
@@ -2511,7 +2515,7 @@
       "status": "implemented",
       "reasoning": "Sacrifices keep the Sacrifice cause, as costs too; pattern (sacrificed X PRED).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
@@ -2574,7 +2578,7 @@
       "status": "implemented",
       "reasoning": "(transform O): Event::Transform toggles the face, same object (701.27c), new timestamp (613.7g); nothing for a single-faced card (701.27d), an instant/sorcery face (701.27e) or a face-down permanent (712.12a); an ability of the permanent only if it hasn't transformed since the ability went on the stack (701.27g); predicate transformed (701.27h).",
       "code": [
-        "crates/tcg-kernel/src/interp.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/state.rs"
       ],
       "tags": [
@@ -2588,7 +2592,7 @@
       "reasoning": "Proliferate is a prelude verb composed of choose, may and the general add-counter-of-each-kind verb, all in one together batch.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k7"
@@ -2696,7 +2700,7 @@
       "status": "implemented",
       "reasoning": "Hexproof: a prelude keyword; target candidates exclude it for spells and abilities an opponent controls.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
         "k6"
@@ -2708,7 +2712,7 @@
       "status": "implemented",
       "reasoning": "Hexproof on a player: target candidates exclude a player with hexproof for their opponents' spells and abilities.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
         "k7"
@@ -2756,7 +2760,7 @@
       "status": "partial",
       "reasoning": "Protection on objects: can't be targeted by matching sources, blocked by matching creatures, damage from them is prevented (702.16e). Enchant/equip by matching objects later.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
         "k6"
@@ -3048,7 +3052,7 @@
       "reasoning": "An Equipment attached illegally (to a noncreature, to a permanent with protection from it, or to something no longer on the battlefield) becomes unattached; attach itself checks legality (701.3b). Objects leaving the battlefield remember what was attached to them (LKI).",
       "code": [
         "crates/tcg-kernel/src/frames.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k7"
@@ -3086,7 +3090,7 @@
       "reasoning": "create-token-copy makes tokens from the copied object's card (its copiable values); copy effects on the original aren't followed yet (a copy of a copy copies the original card). Created tokens are recorded on the event, so (as t (create-…)) binds them.",
       "code": [
         "crates/tcg-kernel/src/chars.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k3",
@@ -3124,7 +3128,7 @@
       "reasoning": "(copy-spell S [:by P]) puts a copy controlled by P on the stack; (retarget C OBJ) sets each object target of the copy and the binding the spell reads it from (Precursor Golem); (choose-new-targets C) for 707.10c.",
       "code": [
         "crates/tcg-kernel/src/state.rs",
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k4",
@@ -3137,7 +3141,7 @@
       "status": "implemented",
       "reasoning": "choose-new-targets offers every legal target, the current one included, slot by slot.",
       "code": [
-        "crates/tcg-kernel/src/interp.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k4"

@@ -1,0 +1,345 @@
+//! The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation
+//! (a work stack of blocks, loops and `together` buffers) and an environment of bindings. A
+//! `Program` frame suspends only by asking a decision or by proposing a batch (v0.5 §5.2).
+
+use alloc::boxed::Box;
+use alloc::vec;
+use alloc::vec::Vec;
+
+use tcg_ir::{Ability, Cmp, Count, Expr, ManaSpec, MoveCause, Place, Pred, Program, Stmt, Verb, ZoneName};
+
+use crate::chars::Chars;
+use crate::db::CardId;
+use crate::event::{Cause, DamageTarget, Event, Position};
+use crate::frames::{Frame, Next};
+use crate::game::Game;
+use crate::ids::{ObjectId, PlayerId};
+use crate::protocol::{DecisionKind, Reason, Response};
+use crate::replace::{Inherit, ProposeFrame};
+use crate::state::{NO_INSTANCE, Zone};
+use crate::value::Value;
+
+mod eval;
+mod exec;
+mod verbs;
+
+/// Which program: ability `ability` of `card` (a spell's program is its `Spell` ability).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) struct ProgKey {
+    pub card: CardId,
+    pub ability: u16,
+}
+
+/// Who and what a program is about (ir-v2 §7.1).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) struct Ctx {
+    /// `this`: the spell, or the source of an ability.
+    pub this: ObjectId,
+    pub you: PlayerId,
+    /// Inside a rule's `affect`: the object being affected (ir-v2 §7.1 `it`).
+    pub it: Option<ObjectId>,
+}
+
+/// A position in the program: (statement index, child block) pairs from the body down.
+type Path = Vec<(u16, u8)>;
+
+#[derive(Clone, Debug)]
+enum Work {
+    Block {
+        path: Path,
+        next: u16,
+    },
+    /// A `for-each` in progress: the statement's path, its items, and the next index.
+    ForEach {
+        at: Path,
+        items: Vec<Value>,
+        next: u16,
+        acc: Option<u16>,
+    },
+    /// End of a `together`: propose the collected events as one batch.
+    EndTogether {
+        capture: Option<u16>,
+    },
+}
+
+/// What a suspended program waits for.
+#[derive(Clone, Debug)]
+enum Wait {
+    /// The result of a child frame: bind it when the program resumes.
+    Child {
+        bind: u16,
+        kind: Capture,
+        log_from: usize,
+    },
+    Choose {
+        bind: u16,
+        from: Vec<ObjectId>,
+        chosen: Vec<ObjectId>,
+        remaining: u32,
+        can_stop: bool,
+        by: PlayerId,
+        one: bool,
+    },
+    May {
+        at: Path,
+        capture: Option<u16>,
+    },
+    PayAsk {
+        at: Path,
+        capture: Option<u16>,
+    },
+    Color {
+        who: PlayerId,
+        colors: Vec<u8>,
+    },
+    /// `choose-player`
+    Player {
+        bind: u16,
+    },
+    /// `choose-number`
+    Number {
+        bind: u16,
+    },
+    /// 115.7: a new target for slot `slot` of `spell`.
+    NewTarget {
+        spell: ObjectId,
+        slot: u16,
+        by: PlayerId,
+    },
+    /// `choose-value`: a number in the domain.
+    Value {
+        bind: u16,
+        domain: tcg_ir::ValueDomain,
+        by: PlayerId,
+        /// For card names: the names that may be chosen.
+        cards: Vec<CardId>,
+    },
+}
+
+#[derive(Clone, Copy, Debug)]
+enum Capture {
+    /// The moved objects, linked to this source (610.3).
+    Link(ObjectId),
+    /// The copy a `copy-spell` put on the stack.
+    Copied,
+    /// The moved objects, linked to this source without automatic return (607).
+    LinkedOnly(ObjectId),
+    /// Whether the coin flip was won.
+    Flip,
+    /// The player chosen at random.
+    RandomPlayer,
+    RandomObjects,
+    Moved,
+    Amount,
+    Paid,
+}
+
+/// Which program a frame runs: an ability of a card, or a rule's (a replacement's `instead`).
+#[derive(Clone, Debug)]
+pub(crate) enum Prog {
+    Ability(ProgKey),
+    Rule(alloc::sync::Arc<Program>),
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct ProgFrame {
+    pub prog: Prog,
+    pub ctx: Ctx,
+    pub env: Vec<Value>,
+    work: Vec<Work>,
+    together: Vec<Vec<Event>>,
+    wait: Option<Wait>,
+    /// A replacement program: what its events inherit (614.5).
+    inherit: Option<Inherit>,
+    /// The resolving spell or ability (S4 watches).
+    pub stack: Option<ObjectId>,
+    /// A mana ability's program: the cause its mana has (106.12, 605.1b).
+    pub mana_cause: Option<Cause>,
+    /// 614.12a: an "as it enters" program: the entering object, which the effects it creates
+    /// follow onto the battlefield.
+    pub entering: Option<ObjectId>,
+}
+
+impl ProgFrame {
+    pub fn new(key: ProgKey, ctx: Ctx, env: Vec<Value>) -> ProgFrame {
+        ProgFrame {
+            prog: Prog::Ability(key),
+            ctx,
+            env,
+            work: vec![Work::Block { path: Vec::new(), next: 0 }],
+            together: Vec::new(),
+            wait: None,
+            inherit: None,
+            stack: None,
+            mana_cause: None,
+            entering: None,
+        }
+    }
+
+    /// A rule's program (an as-enters body), with nothing inherited.
+    pub fn rule(prog: Prog, ctx: Ctx, env: Vec<Value>) -> ProgFrame {
+        ProgFrame { prog, ..ProgFrame::new(ProgKey { card: CardId(0), ability: 0 }, ctx, env) }
+    }
+
+    pub fn with_inherit(prog: Prog, ctx: Ctx, env: Vec<Value>, inherit: Inherit) -> ProgFrame {
+        ProgFrame { prog, inherit: Some(inherit), ..ProgFrame::new(ProgKey { card: CardId(0), ability: 0 }, ctx, env) }
+    }
+
+    /// A `Propose` frame for events this program proposes.
+    fn propose(&self, cause: Cause, events: Vec<Event>) -> Frame {
+        Frame::Propose(Box::new(ProposeFrame::new(cause, events, self.inherit.as_ref())))
+    }
+}
+
+fn prog_of<'a>(g: &'a Game, p: &'a Prog) -> &'a Program {
+    match p {
+        Prog::Ability(k) => program_of(g, *k),
+        Prog::Rule(a) => a,
+    }
+}
+
+/// The program of an ability.
+pub(crate) fn program_of(g: &Game, key: ProgKey) -> &Program {
+    match g.db.def(key.card).abilities[key.ability as usize].unhidden() {
+        Ability::Spell(p) | Ability::OpeningHand(p) => p,
+        Ability::Activated { program, .. } | Ability::Triggered { program, .. } => program,
+        Ability::Static { .. }
+        | Ability::Keyword(..)
+        | Ability::Enchant(_)
+        | Ability::EnchantPlayer(_)
+        | Ability::AdditionalCost(_)
+        | Ability::Hidden(_) => {
+            unreachable!("not a program")
+        }
+    }
+}
+
+fn block_at<'p>(p: &'p Program, path: &[(u16, u8)]) -> &'p [Stmt] {
+    let mut block: &[Stmt] = &p.body;
+    for &(i, c) in path {
+        block = child(&block[i as usize], c);
+    }
+    block
+}
+
+fn child(s: &Stmt, c: u8) -> &[Stmt] {
+    match s {
+        Stmt::As { stmt, .. } => child(stmt, c),
+        Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => body,
+        Stmt::If { then, otherwise, .. } => {
+            if c == 0 {
+                then
+            } else {
+                otherwise
+            }
+        }
+        _ => &[],
+    }
+}
+
+fn unwrap_as(s: &Stmt) -> &Stmt {
+    match s {
+        Stmt::As { stmt, .. } => unwrap_as(stmt),
+        other => other,
+    }
+}
+
+fn cmp(op: Cmp, a: i64, b: i64) -> bool {
+    match op {
+        Cmp::Lt => a < b,
+        Cmp::Le => a <= b,
+        Cmp::Eq => a == b,
+        Cmp::Ge => a >= b,
+        Cmp::Gt => a > b,
+    }
+}
+
+pub(crate) fn zone_of(z: ZoneName) -> Zone {
+    match z {
+        ZoneName::Library => Zone::Library,
+        ZoneName::Hand => Zone::Hand,
+        ZoneName::Battlefield => Zone::Battlefield,
+        ZoneName::Graveyard => Zone::Graveyard,
+        ZoneName::Stack => Zone::Stack,
+        ZoneName::Exile => Zone::Exile,
+    }
+}
+
+/// 115.4 targets: the candidates of a target set, players included for "any target".
+pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) -> Vec<crate::protocol::TargetChoice> {
+    use crate::protocol::TargetChoice;
+    let mut out = Vec::new();
+    match from {
+        Expr::PlayersOrObjects { players, objects } => {
+            if *players {
+                out.extend(g.state.turn_order_from(g.state.active()).into_iter().map(TargetChoice::Player));
+            }
+            out.extend(g.eval(ctx, env, objects).objects().into_iter().map(TargetChoice::Object));
+        }
+        e => match g.eval(ctx, env, e) {
+            Value::Players(ps) => out.extend(ps.into_iter().map(TargetChoice::Player)),
+            v => out.extend(v.objects().into_iter().map(TargetChoice::Object)),
+        },
+    }
+    // 115.5: a spell or ability on the stack is an illegal target for itself. For an activated
+    // or triggered ability `this` is its source, which it may target ("destroy target
+    // permanent" can destroy the Spine of Ish Sah that triggered).
+    if g.state.object(ctx.this).is_some_and(|o| o.zone == crate::state::Zone::Stack) {
+        out.retain(|t| *t != TargetChoice::Object(ctx.this));
+    }
+    // 702.11b hexproof (opponents' spells and abilities); 702.16b protection from the source.
+    let source = g.chars(ctx.this);
+    out.retain(|t| match t {
+        TargetChoice::Object(o) => g.legal_mods(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx)| match m {
+            tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
+            tcg_ir::Mod::Protection(p) | tcg_ir::Mod::CantBeTargetedBy(p) => {
+                source.is_none() || !g.matches(*mctx, &[], ctx.this, p)
+            }
+            _ => true,
+        }),
+        _ => true,
+    });
+    // 702.16j: a player with protection from everything can't be targeted; 702.11c: a player
+    // with hexproof can't be targeted by their opponents' spells and abilities.
+    out.retain(|t| match t {
+        TargetChoice::Player(p) => {
+            !g.protected(*p)
+                && (*p == ctx.you
+                    || !g
+                        .legal_mods(crate::chars::Subject::Player(*p))
+                        .iter()
+                        .any(|(m, _)| *m == tcg_ir::Mod::Hexproof))
+        }
+        _ => true,
+    });
+    out
+}
+
+/// 122.1: the counters of `kind` in a counter list; `any` counts every kind.
+fn count_kind(counters: &[(alloc::string::String, u32)], kind: &str) -> u32 {
+    counters.iter().filter(|(k, _)| kind == "any" || k == kind).map(|(_, n)| *n).sum()
+}
+
+/// A type predicate on a card definition (card names, 201.3): types, supertypes, subtypes and
+/// their combinations; anything else doesn't match.
+fn def_matches(d: &tcg_ir::CardDef, p: &Pred) -> bool {
+    match p {
+        Pred::Any => true,
+        Pred::Type(t) => d.types.contains(t),
+        Pred::Supertype(s) => d.supertypes.contains(s),
+        Pred::Subtype(s) => d.subtypes.iter().any(|x| x == s),
+        Pred::Not(q) => !def_matches(d, q),
+        Pred::And(ps) => ps.iter().all(|q| def_matches(d, q)),
+        Pred::Or(ps) => ps.iter().any(|q| def_matches(d, q)),
+        _ => false,
+    }
+}
+
+/// A constant expression's value (a printed keyword's arguments); anything else is None.
+pub(crate) fn constant(e: &Expr) -> Value {
+    match e {
+        Expr::Int(n) => Value::Int(*n),
+        Expr::Mana(m) => Value::Mana(*m),
+        _ => Value::None,
+    }
+}

@@ -1,0 +1,584 @@
+//! The verbs (701 keyword actions and the rest): what each does, as events proposed to the
+//! replacement and prevention rules (614, 615) before they happen.
+
+use super::*;
+
+impl Game {
+    /// Build a verb's events; collect them inside `together`, else propose them now.
+    pub(super) fn verb(&mut self, f: &mut Box<ProgFrame>, v: &Verb, capture: Option<u16>) -> Option<Next> {
+        let (ctx, env) = (f.ctx, f.env.clone());
+        let ev = |g: &Self, e: &Expr| g.eval(ctx, &env, e);
+        let live = |g: &Self, e: &Expr| -> Vec<ObjectId> {
+            ev(g, e).objects().into_iter().filter(|&o| g.state.object(o).is_some()).collect()
+        };
+        let player = |g: &Self, e: &Expr| ev(g, e).players().first().copied();
+        let mv = |o: ObjectId, to: Zone, place: Place, tapped: bool, controller: Option<PlayerId>| Event::Move {
+            object: o,
+            card: None,
+            from: to,
+            to,
+            position: if place == Place::Bottom { Position::Bottom } else { Position::Top },
+            tapped,
+            controller,
+            new: None,
+        };
+        let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
+        let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
+            Verb::Move { objs, to, place, tapped, under, cause } => {
+                let to = zone_of(*to);
+                let under = under.as_ref().and_then(|u| player(self, u));
+                let c = match cause {
+                    MoveCause::Exile => Cause::Exile,
+                    _ => Cause::Effect,
+                };
+                (c, live(self, objs).into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect(), Capture::Moved)
+            }
+            // 701.8: only permanents can be destroyed.
+            // 701.19c: "can't be regenerated" is part of the destruction's cause.
+            Verb::Destroy { objs: x, regenerate } => (
+                if *regenerate { Cause::Destroy } else { Cause::DestroyNoRegen },
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield))
+                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 701.21a: sacrifice moves a permanent its controller controls to its owner's graveyard.
+            Verb::Sacrifice(x) => (
+                Cause::Sacrifice,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield))
+                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 701.9a
+            Verb::Discard(x) => (
+                Cause::Discard,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Hand))
+                    .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None))
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 701.6a: a countered spell goes to its owner's graveyard.
+            // 701.6a; an ability is removed from the stack (701.6b); 101.2: "can't be countered".
+            Verb::Counter(x, to) => (
+                Cause::Counter,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| {
+                        on(self, o, Zone::Stack)
+                            && !self.legal_mods(crate::chars::Subject::Object(o)).iter().any(|(m, mctx)| match m {
+                                tcg_ir::Mod::CantBeCountered => true,
+                                tcg_ir::Mod::CantBeCounteredBy(p) => self.matches(*mctx, &[], ctx.this, p),
+                                _ => false,
+                            })
+                    })
+                    .map(|o| match self.state.stack_data(o).and_then(|d| d.ability) {
+                        Some(_) => Event::AbilityRemoved { object: o },
+                        None => mv(o, to.map_or(Zone::Graveyard, zone_of), Place::Top, false, None),
+                    })
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 104.2b: each other player loses.
+            Verb::WinGame(p) => {
+                let winner = player(self, p);
+                let e = self
+                    .state
+                    .turn_order_from(self.state.active())
+                    .into_iter()
+                    .filter(|q| Some(*q) != winner && winner.is_some())
+                    .map(|q| Event::LoseGame { player: q, reason: crate::event::LossReason::OpponentWon })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 122.8: as many as there are, up to N.
+            Verb::RemoveCounters { objs, kind, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                let e = live(self, objs)
+                    .into_iter()
+                    .filter_map(|o| {
+                        let have = self.counters_on(o, kind);
+                        (have > 0 && n > 0).then(|| Event::RemoveCounters {
+                            object: o,
+                            kind: kind.clone(),
+                            amount: n.min(have),
+                        })
+                    })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 701.3
+            // 406.3, 708: the players who know the card now keep knowing it face down.
+            // 701.27
+            Verb::Transform(x) => {
+                // 701.27g: an ability of the permanent transforms it only if it hasn't
+                // transformed since the ability was put on the stack (delayed triggers excepted).
+                let since = f
+                    .stack
+                    .and_then(|s| self.state.object(s).map(|o| (s, o)))
+                    .filter(|(s, o)| {
+                        o.instance == crate::state::NO_INSTANCE
+                            && self.state.stack_data(*s).is_some_and(|d| d.program.is_none())
+                    })
+                    .map(|(_, o)| o.timestamp);
+                let e = live(self, x)
+                    .into_iter()
+                    .filter(|&o| {
+                        let Some(obj) = self.state.object(o) else { return false };
+                        let Some(back) = self.db.back_of(obj.card) else { return false }; // 701.27d
+                        let other = if obj.transformed { obj.card } else { back };
+                        let d = self.db.def(other);
+                        obj.zone == Zone::Battlefield
+                            && !obj.face_down // 712.12a
+                            && !d.has_type(tcg_ir::CardType::Instant) // 701.27e
+                            && !d.has_type(tcg_ir::CardType::Sorcery)
+                            && (o != ctx.this || since.is_none_or(|t| obj.transformed_at <= t))
+                    })
+                    .map(|object| Event::Transform { object })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
+            Verb::TurnFace { objs, down } => (
+                Cause::Effect,
+                ev(self, objs)
+                    .objects()
+                    .into_iter()
+                    .filter_map(|o| self.state.object(o).map(|x| (o, x.known_to)))
+                    .map(|(object, known)| Event::TurnFace { object, down: *down, known })
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 701.3d
+            Verb::Unattach(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter_map(|o| self.state.object(o).and_then(|ob| ob.attached).map(|from| (o, from)))
+                    .map(|(object, from)| Event::Unattach { object, from })
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 303.4: an Aura that enchants players becomes attached to a player it can enchant.
+            Verb::Attach { what, to } if matches!(ev(self, to), Value::Player(_)) => {
+                let w = ev(self, what).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
+                let p = ev(self, to).players().first().copied();
+                let e = match (w, p) {
+                    (Some(object), Some(to)) => {
+                        let card = self.state.object(object).map(|o| o.card);
+                        let set = card.and_then(|c| self.enchant_players(c));
+                        let ctx2 = Ctx { this: object, you: self.controller(object), it: None };
+                        match set {
+                            Some(set) if self.eval(ctx2, &[], &set).players().contains(&to) => {
+                                vec![Event::AttachPlayer { object, to }]
+                            }
+                            _ => Vec::new(),
+                        }
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            Verb::Attach { what, to } => {
+                let w = ev(self, what).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
+                let t = ev(self, to).objects().first().copied().filter(|&o| on(self, o, Zone::Battlefield));
+                // 701.3b: an attachment that wouldn't be legal doesn't happen.
+                let e = match (w, t) {
+                    (Some(object), Some(to)) if object != to && self.attachment_legal(object, to) => {
+                        let from = self.state.object(object).and_then(|o| o.attached);
+                        vec![Event::Attach { object, to, from }]
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 607: exiled and linked to this object's other abilities.
+            Verb::ExileLinked { objs, face_down } => {
+                let mut e = Vec::new();
+                for o in live(self, objs) {
+                    e.push(mv(o, Zone::Exile, Place::Top, false, None));
+                    // 406.3: face down in the same batch, known to those who knew it.
+                    if *face_down {
+                        let known = self.state.object(o).map_or(crate::ids::PlayerSet::EMPTY, |x| x.known_to);
+                        e.push(Event::TurnFace { object: o, down: true, known });
+                    }
+                }
+                (Cause::Exile, e, Capture::LinkedOnly(ctx.this))
+            }
+            Verb::Draw { who, n } => {
+                let n = ev(self, n).int().max(0);
+                let who = player(self, who);
+                (
+                    Cause::Effect,
+                    who.map(|p| (0..n).map(|_| Event::Draw { player: p, card: None }).collect()).unwrap_or_default(),
+                    Capture::Moved,
+                )
+            }
+            Verb::Damage { source, amount, to, unpreventable } => {
+                let amount = ev(self, amount).int().max(0) as u32;
+                let src = ev(self, source).objects().first().copied();
+                let to = match ev(self, to) {
+                    Value::Object(o) if self.state.object(o).is_some() => Some(DamageTarget::Object(o)),
+                    Value::Player(p) if self.state.player(p).lost.is_none() => Some(DamageTarget::Player(p)),
+                    _ => None,
+                };
+                let e = match (src, to, amount) {
+                    (Some(source), Some(to), 1..) => vec![Event::Damage {
+                        source,
+                        to,
+                        amount,
+                        combat: false,
+                        deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
+                        wither: self.chars(source).is_some_and(|c| c.has("wither")),
+                        infect: self.chars(source).is_some_and(|c| c.has("infect")),
+                        unpreventable: *unpreventable,
+                    }],
+                    _ => Vec::new(), // 120.8: 0 damage isn't dealt
+                };
+                (Cause::Effect, e, Capture::Amount)
+            }
+            Verb::GainLife { who, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                (
+                    Cause::Effect,
+                    ev(self, who)
+                        .players()
+                        .into_iter()
+                        .filter(|_| n > 0)
+                        .map(|p| Event::LifeGain { player: p, amount: n })
+                        .collect(),
+                    Capture::Amount,
+                )
+            }
+            Verb::LoseLife { who, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                (
+                    Cause::Effect,
+                    ev(self, who)
+                        .players()
+                        .into_iter()
+                        .filter(|_| n > 0)
+                        .map(|p| Event::LifeLoss { player: p, amount: n })
+                        .collect(),
+                    Capture::Amount,
+                )
+            }
+            Verb::Shuffle(p) => (
+                Cause::Effect,
+                ev(self, p).players().into_iter().map(|player| Event::Shuffle { player }).collect(),
+                Capture::Moved,
+            ),
+            Verb::Tap(x) => {
+                (Cause::Effect, live(self, x).into_iter().map(|object| Event::Tap { object }).collect(), Capture::Moved)
+            }
+            // 701.19a
+            Verb::RemoveDamage(x) => (
+                Cause::Effect,
+                live(self, x).into_iter().map(|object| Event::DamageRemoved { object }).collect(),
+                Capture::Moved,
+            ),
+            // 610.3: exile until this leaves; if it already has, the exile doesn't happen.
+            // 111.1
+            Verb::CreateTokens { def, count, under, tapped, attacking, pt } => {
+                let n = ev(self, count).int().max(0) as u32;
+                let pt = pt.as_ref().map(|(p, t)| (ev(self, p).int() as i32, ev(self, t).int() as i32));
+                // 508.4: attacking the defending player (only during combat).
+                let attacking = (*attacking && self.state.combat().is_some()).then(|| self.defending_player());
+                let card = self.db.token_id(def);
+                let e = match (card, player(self, under), n) {
+                    (Some(card), Some(controller), 1..) => vec![Event::CreateTokens {
+                        card,
+                        controller,
+                        count: n,
+                        tapped: *tapped,
+                        attacking,
+                        pt,
+                        created: Vec::new(),
+                    }],
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 114.1
+            Verb::CreateEmblem { def, under } => {
+                let e = match (self.db.token_id(def), player(self, under)) {
+                    (Some(card), Some(controller)) => {
+                        vec![Event::CreateEmblem { card, controller, created: Vec::new() }]
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 707.2, 111.10: tokens that are copies of an object: created from its card, the
+            // copiable values (copy effects on it aren't followed yet: a copy of a copy is a copy
+            // of the original card).
+            Verb::CreateTokenCopy { of, count, under } => {
+                let n = ev(self, count).int().max(0) as u32;
+                let source = ev(self, of).objects().first().copied();
+                let card = source
+                    .and_then(|o| self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card)));
+                // 707.2: a token's own power and toughness are copiable values.
+                let pt = source.and_then(|o| self.state.object(o)).and_then(|x| x.base_pt);
+                let e = match (card, player(self, under), n) {
+                    (Some(card), Some(controller), 1..) => {
+                        vec![Event::CreateTokens {
+                            card,
+                            controller,
+                            count: n,
+                            tapped: false,
+                            attacking: None,
+                            pt,
+                            created: Vec::new(),
+                        }]
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 122.1
+            Verb::PutCounters { objs, kind, n } => {
+                let n = ev(self, n).int().max(0) as u32;
+                let mut e: Vec<Event> = live(self, objs)
+                    .into_iter()
+                    .filter(|_| n > 0)
+                    .map(|object| Event::PutCounters { object, kind: kind.clone(), amount: n })
+                    .collect();
+                if n > 0 {
+                    e.extend(ev(self, objs).players().into_iter().map(|player| Event::PutPlayerCounters {
+                        player,
+                        kind: kind.clone(),
+                        amount: n,
+                    }));
+                }
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 701.34a: one more of each kind already there, on each permanent and player.
+            Verb::AddCounterOfEachKind(targets) => {
+                let mut e: Vec<Event> = Vec::new();
+                for object in live(self, targets) {
+                    let kinds: Vec<alloc::string::String> = self
+                        .state
+                        .object(object)
+                        .map(|o| o.counters.iter().filter(|c| c.1 > 0).map(|c| c.0.clone()).collect())
+                        .unwrap_or_default();
+                    e.extend(kinds.into_iter().map(|kind| Event::PutCounters { object, kind, amount: 1 }));
+                }
+                for player in ev(self, targets).players() {
+                    let kinds: Vec<alloc::string::String> =
+                        self.state.player(player).counters.iter().filter(|c| c.1 > 0).map(|c| c.0.clone()).collect();
+                    e.extend(kinds.into_iter().map(|kind| Event::PutPlayerCounters { player, kind, amount: 1 }));
+                }
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 701.10e: put as many more as it has.
+            Verb::DoubleCounters { objs, kind } => {
+                let e = live(self, objs)
+                    .into_iter()
+                    .filter_map(|object| {
+                        let amount = self.counters_on(object, kind);
+                        (amount > 0).then(|| Event::PutCounters { object, kind: kind.clone(), amount })
+                    })
+                    .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 725.1: exile every object on the stack, remove creatures from combat, then skip to
+            // the cleanup step.
+            Verb::EndTurn => {
+                let mut e: Vec<Event> = self
+                    .state
+                    .stack()
+                    .iter()
+                    .rev()
+                    .map(|&o| match self.state.stack_data(o).and_then(|d| d.ability) {
+                        Some(_) => Event::AbilityRemoved { object: o },
+                        None => mv(o, Zone::Exile, Place::Top, false, None),
+                    })
+                    .collect();
+                if self.state.combat().is_some() {
+                    e.push(Event::CombatEnded);
+                }
+                e.push(Event::EndTurn);
+                (Cause::Effect, e, Capture::Moved)
+            }
+            Verb::ControlNextTurn(who) => (
+                Cause::Effect,
+                player(self, who)
+                    .map(|p| Event::ControlPlayer { player: p, controller: ctx.you })
+                    .into_iter()
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 705
+            Verb::FlipCoin(who) => (
+                Cause::Effect,
+                player(self, who).map(|p| Event::CoinFlip { player: p, won: None }).into_iter().collect(),
+                Capture::Flip,
+            ),
+            Verb::CopySpell { spell, by } => {
+                let spell = ev(self, spell).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
+                let controller = match by {
+                    Some(p) => player(self, p).unwrap_or(ctx.you),
+                    None => ctx.you,
+                };
+                (
+                    Cause::Effect,
+                    spell.map(|original| Event::CopySpell { original, controller, object: None }).into_iter().collect(),
+                    Capture::Copied,
+                )
+            }
+            // 115.7: every object target of the spell becomes this one.
+            Verb::Retarget { spell, to } => {
+                let spell = ev(self, spell).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
+                let to = ev(self, to).objects().first().copied();
+                let mut e = Vec::new();
+                if let (Some(s), Some(to)) = (spell, to) {
+                    let targets = self.state.stack_data(s).map(|d| d.targets.clone()).unwrap_or_default();
+                    let slots = self.spell_targets(s);
+                    for (i, t) in targets.iter().enumerate() {
+                        if matches!(t, Some(crate::protocol::TargetChoice::Object(_))) {
+                            // The target and the binding the spell reads it from (as 707.10c).
+                            let bind = slots.get(i).map_or(i as u16, |x| x.bind.0);
+                            let target = crate::protocol::TargetChoice::Object(to);
+                            e.push(Event::BecameTarget { object: s, slot: i as u16, target });
+                            e.push(Event::Bound { object: s, slot: bind, value: Value::Object(to) });
+                        }
+                    }
+                }
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 500.11
+            Verb::SkipNextCombat(who) => (
+                Cause::Effect,
+                player(self, who).map(|p| Event::SkipCombat { player: p }).into_iter().collect(),
+                Capture::Moved,
+            ),
+            // 701.20a
+            Verb::Reveal(x) => (
+                Cause::Effect,
+                vec![Event::Reveal { objects: live(self, x), to: crate::ids::PlayerSet::all(self.state.players()) }],
+                Capture::Moved,
+            ),
+            Verb::LookAt { who, objs } => (
+                Cause::Effect,
+                player(self, who)
+                    .map(|p| Event::Reveal { objects: live(self, objs), to: crate::ids::PlayerSet::only(p) })
+                    .into_iter()
+                    .collect(),
+                Capture::Moved,
+            ),
+            // Play it without paying its mana cost: a land is played (305.1, 305.2: only with a land
+            // play left on your turn), anything else is cast now (601.2b).
+            Verb::PlayFree(x) => {
+                let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
+                let land = self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land));
+                if land {
+                    let st = &self.state;
+                    let ok = st.active() == ctx.you && st.player(ctx.you).lands_played < 1;
+                    let e = if ok {
+                        vec![Event::Move {
+                            object: card,
+                            card: None,
+                            from: Zone::Battlefield,
+                            to: Zone::Battlefield,
+                            position: Position::Top,
+                            tapped: false,
+                            controller: Some(ctx.you),
+                            new: None,
+                        }]
+                    } else {
+                        Vec::new()
+                    };
+                    (Cause::PlayLand, e, Capture::Moved)
+                } else {
+                    let cast = self.begin_cast_free(ctx.you, card);
+                    return Some(Next::Call(Frame::Program(f.clone()), cast));
+                }
+            }
+            Verb::PhaseOut(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield))
+                    .map(|object| Event::PhaseOut { object })
+                    .collect(),
+                Capture::Moved,
+            ),
+            Verb::ExileUntil(x) => {
+                let here = self.state.object(ctx.this).is_some_and(|o| o.zone == Zone::Battlefield);
+                let objs = if here { live(self, x) } else { Vec::new() };
+                (
+                    Cause::Exile,
+                    objs.into_iter().map(|o| mv(o, Zone::Exile, Place::Top, false, None)).collect(),
+                    Capture::Link(ctx.this),
+                )
+            }
+            Verb::RemoveFromCombat(x) => (
+                Cause::Effect,
+                live(self, x).into_iter().map(|object| Event::RemovedFromCombat { object }).collect(),
+                Capture::Moved,
+            ),
+            Verb::Untap(x) => (
+                Cause::Effect,
+                live(self, x).into_iter().map(|object| Event::Untap { object }).collect(),
+                Capture::Moved,
+            ),
+            Verb::AddMana { who, mana, times, only } => {
+                let p = player(self, who)?;
+                let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
+                match mana {
+                    ManaSpec::Exactly(c) => {
+                        let e = c.colored.iter().enumerate().filter(|(_, n)| **n > 0).map(|(i, n)| Event::AddMana {
+                            player: p,
+                            color: i as u8,
+                            amount: *n * k,
+                        });
+                        let mut e: Vec<Event> = e.filter(|x| !matches!(x, Event::AddMana { amount: 0, .. })).collect();
+                        if c.generic > 0 && k > 0 {
+                            e.push(Event::AddMana { player: p, color: 5, amount: c.generic * k });
+                        }
+                        // 106.6: restricted mana.
+                        if let Some(only) = only {
+                            let r = crate::state::Restriction { only: only.clone(), this: ctx.this, you: ctx.you };
+                            e = e
+                                .into_iter()
+                                .map(|x| match x {
+                                    Event::AddMana { player, color, amount } => {
+                                        Event::AddRestrictedMana { player, color, amount, only: r.clone() }
+                                    }
+                                    x => x,
+                                })
+                                .collect();
+                        }
+                        (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
+                    }
+                    ManaSpec::OneOf(colors) => {
+                        f.wait = Some(Wait::Color { who: p, colors: colors.clone() });
+                        return Some(self.ask_wait(f));
+                    }
+                }
+            }
+        };
+        if let Some(buf) = f.together.last_mut() {
+            buf.extend(events);
+            return None;
+        }
+        if events.is_empty() {
+            if let Some(b) = capture {
+                f.env[b as usize] =
+                    if matches!(kind, Capture::Amount) { Value::Int(0) } else { Value::Objects(Vec::new()) };
+            }
+            return None;
+        }
+        // A link is recorded after the move even when nothing binds the result.
+        let bind = capture.or(matches!(kind, Capture::Link(_) | Capture::LinkedOnly(_)).then_some(u16::MAX));
+        if let Some(b) = bind {
+            f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len() });
+        }
+        Some(Next::Call(Frame::Program(f.clone()), f.propose(cause, events)))
+    }
+}
