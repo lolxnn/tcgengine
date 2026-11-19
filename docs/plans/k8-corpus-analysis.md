@@ -1,193 +1,213 @@
 # Plan: K8, corpus analysis (the strategy for all cards) — draft
 
-Status: **draft, revision 2** (2026-11-19). Revision 1 assumed text analysis could predict what
-the engine supports; §1 measures that and finds it can't, so the method changed.
+Status: **draft, revision 3** (2026-11-19). Revision 2 found that text analysis can't predict
+what the engine supports; this revision adds the measurements that shape the method (era,
+certain gaps, calibration, the tail, throughput) and writes the method out in full.
 
-Milestones as redefined on 2026-11-19:
+K7 closed as the MVP: Magic 2012, Scars of Mirrodin, Mirrodin Besieged, New Phyrexia and
+Innistrad, about 1,000 Oracle cards, all playable or rejected with a named gap. K8 builds the
+tools and the statistics that decide how to do the rest of Magic; its product is a strategy, not
+cards. K9 carries it out over the corpus: `legal:commander OR restricted:vintage`, 32,659 Oracle
+cards, of which we play 1,046 and 31,613 remain. This plan supersedes `docs/plans/next-sets.md`
+for everything after K7.
 
-- **K7 MVP** (closed): Magic 2012, Scars of Mirrodin, Mirrodin Besieged, New Phyrexia and
-  Innistrad, every card playable or rejected with a named gap; the simulator plays them.
-- **K8 Analysis** (this plan): the tooling and statistical methods that say *how* to do all of
-  Magic, checked on real conversions. Its product is a strategy, not cards.
-- **K9 All cards**: that strategy over the whole corpus (`legal:commander OR restricted:vintage`,
-  32,659 Oracle cards).
+The numbers below come from Scryfall's `oracle_cards` and `default_cards` bulk files
+(2026-11-19), `scripts/oracle-analysis.py`, `docs/cr/cr.txt`, and the git history of K6–K7. The
+scripts that produced them become K8's first tools (§5).
 
-Supersedes `docs/plans/next-sets.md` for anything after K7.
+## 1. What we know
 
-## 1. What we measured first (2026-11-19)
+**The corpus isn't our era.** Dated by first paper printing, the 31,613 remaining cards are
+5,868 from 1993–2002, 4,512 from 2003–2009, 2,788 from 2010–2014, 4,994 from 2015–2019 and
+13,451 from 2020–2026. Our five sets are all from 2010–2011, which is only 9% of what's left; 43%
+was printed in the 2020s. Every estimate drawn from our history is an estimate about our era,
+and has to be re-measured on the rest.
 
-Scryfall `oracle_cards` bulk file; our cards are the 1,046 Oracle cards we play (converted,
-vanilla, basic). Scripts: `scripts/oracle-analysis.py` and two experiments built on it (§3, T3).
+**Oracle text is compositional below the line.** After normalizing names, numbers, mana,
+colors, types and subtypes, the corpus has 30,006 distinct ability lines, and 26,010 of them occur
+on a single card. Only 8.4% of the remaining cards consist entirely of lines we have already
+converted. No route through line or sentence templates leads to mechanical conversion; agents
+compose, and the compiler checks.
 
-**Whole lines of Oracle text almost never repeat.** After normalization (names, numbers, mana,
-colors, types and subtypes replaced by placeholders) the corpus has 30,006 distinct ability lines;
-26,010 occur on one card only. The top 1,000 cover 45% of line uses. Only 8.4% of the cards we
-don't play are made entirely of lines we've already converted. Matching templates line by line is
-not a viable route to mechanical conversion: Oracle text is compositional below the line.
+**Text analysis can't tell what the engine supports.** We backtested on history: predict the
+first conversion pass of Scars of Mirrodin from Magic 2012 alone, and of Innistrad from the two
+sets before it, then compare with the first-pass blocked lists in git (`445485d`, `a71a8e1`). A
+card counts as predicted blocked when it has a text feature no earlier card had.
 
-**Text features don't predict coverage.** Backtest: predict each set's first conversion pass
-from only the sets converted before it, then compare with the first-pass blocked list kept in git
-(`445485d` SOM, `a71a8e1` ISD).
-
-| Predictor ("blocked if it has a feature not seen before") | SOM recall | SOM precision | ISD recall | ISD precision |
+| Feature | SOM recall | SOM precision | ISD recall | ISD precision |
 |---|---:|---:|---:|---:|
 | whole lines or sentences | 100% | 26% | 100% | 19% |
-| slots (`oracle-analysis.py`: trigger, cost, verb, layer, …) | 87% | 32% | 68% | 21% |
+| slots (trigger, cost, verb, layer, … from `oracle-analysis.py`) | 87% | 32% | 68% | 21% |
 
-Surface text flags almost everything (the language composes far more than the wording suggests:
-77% of SOM and 84% of ISD converted on the first pass). The slots miss gaps the text doesn't show
-(attached-to, at random, enchant player, an additional cost on a permanent spell) and raise
-false alarms on wording the language already handles. Neither is near a usable recall.
+The surface flags nearly every card, because the language handles far more than the wording
+suggests (77% of SOM and 84% of ISD converted on the first pass). The slots miss gaps that aren't
+visible in the words: attached-to, at random, enchant player, an additional cost on a permanent
+spell. Calibrated, the signal is weak. A card with no unseen slot value was blocked 10% of the
+time (95% interval 7–15%, n = 201), one with one unseen value 22% (16–29%), two 35%, three or
+more 30%. A feature that moves the probability from 10% to 30% can order a sample but can't decide
+a card. Applied to the corpus, the calibration would say 79% of cards are playable today, but
+that is how a 2011 set would fare, not a 2024 one.
 
-**Conclusion: the compiler is the only reliable judge of coverage.** A conversion attempt by an
-agent that can't change the language, checked by `tcg check`, is the measuring instrument. Text
-features remain useful as cheap priors: for stratifying samples, batching similar cards, and
-counting the cards that match a *specific* named gap (`scripts/gap-frequency.py` does that well,
-because a named gap has a precise pattern).
+**Some gaps are certain, and they behave well.** Two of Scryfall's fields are structured rather
+than prose. A card whose layout we don't model (saga, adventure, split, modal double-faced,
+prepare, class, mutate, leveler, meld, prototype, flip, case) is blocked. So is a card carrying a
+keyword ability (CR 702) or keyword action (701) that none of our cards has. Ability words
+(207.2c: threshold, landfall, …) have no rules of their own and don't count. These certain gaps
+block 6,184 cards, 20% of the corpus: 8% of 1993–2002 cards, 20%, 14%, 19%, and 26% of the 2020s.
+There are 212 of them, 181 shared by ten or more cards and only 4 by a single card. The top 25
+account for 45% of their occurrences and the top 100 for 80%. For most cards a certain gap is the
+only certain gap: cycling is on 399 cards and the only one on 376, kicker 230 and 225, ward 198 and
+152, sagas 194 and 173. Unlike prose gaps, these are known exactly, card by card, before
+anything is converted.
 
-**Gaps are a long tail.** In the first passes, M12 showed 52 distinct gaps over 79 blocked cards
-(39 seen once), SOM 39 over 53 (30 once), ISD 20 over 40 (14 once). The Good–Turing estimate of
-the chance that the next blocked card shows a gap not seen before was 0.49, 0.57 and 0.35. New
-constructs will keep appearing for a long time; estimating how many is part of the strategy.
+**Prose gaps are a long tail.** In the first passes, Magic 2012 showed 51 distinct gaps over 79
+blocked cards, 39 of them on one card only; SOM 39 over 53 (30 once); ISD 20 over 40 (14 once).
+New gaps per 100 cards attempted fell from 22 to 17 to 8 as the language grew, within one era.
+The share of blocked cards whose gap had been seen before was only 43–65%, and the incidence-based
+Chao2 estimate of distinct gaps in a population like each set was 118–177. So the sets were far
+from exhausting their own gaps; on the corpus the tail can only be estimated, never enumerated
+from a sample.
 
-**Some features are certain.** Scryfall's structured fields need no prediction:
-- 1,186 cards (3.6%) have a layout we don't model: saga 194, adventure 151, split 123, modal
-  double-faced 98, prepare 67, class 34, mutate 34, leveler 25, meld 21, prototype 19, flip 19,
-  case 13;
-- 7,665 cards carry a Scryfall keyword no card we play uses (cycling 399, treasure 358, kicker
-  230, ward 198, crew 182, …). Some are ability words with no rule of their own (threshold,
-  delirium), so this overstates the gap.
-
-**Our five sets are one era.** All are 2010–2011. `oracle_cards` gives the date of the printing
-Scryfall chose, not the first printing, so the era spread needs `default_cards` (T1). Coverage
-will fall with distance from our era; the sample must show by how much.
+**Throughput, in our era.** Scars of Mirrodin went from import to 234 of 234 in about 1 h 40 min
+of session time, Innistrad in about 1 h 35 min for 254, each including 20–40 new constructs.
+That's roughly 130 cards an hour with the agents in parallel. The agents' token cost was never
+recorded, and it's the number a forecast needs most.
 
 ## 2. The method
 
-1. **Probe conversion on a random sample.** Convert a stratified random sample with the K7
-   batch process (agents following `.claude/skills/card-conversion`, no language change). Each
-   card ends `playable` (kept, so no work is wasted) or blocked with **every** missing construct
-   named, not only the first.
-2. **Generalize with statistics.** From the sample: the share of the corpus that is playable
-   today; each named gap's frequency; how many gaps we haven't seen; which gaps occur together.
-3. **Count each named gap over the whole corpus** with its pattern, the pattern's precision and
-   recall checked on the sample cards, where the truth is known.
-4. **Order the constructs** by the cards they fully unlock per unit of cost.
-5. **Check the method on itself:** the sample is drawn in two halves; estimates from the first
-   half are predictions for the second, measured before K9 relies on them.
+The facts above split the corpus into two kinds of difficulty, and the method treats them
+differently.
 
-Text analysis doesn't decide anything; it stratifies, batches, and counts named gaps.
+**Certain gaps are counted, not estimated.** For every card we know whether it carries an
+unmodelled layout or an undefined keyword, which one, and whether it carries others. These 212
+constructs can be ranked today by the cards they could unlock. They don't need a sample.
 
-## 3. Tooling
+**Prose gaps are estimated by probing.** For the 25,406 cards with no certain gap, only a
+conversion attempt tells whether they're playable today. We draw a stratified random sample and
+convert it the K7 way: agents that follow `.claude/skills/card-conversion` and can't change the
+language. Every card ends `playable` (kept, so the work isn't lost) or blocked with **every**
+missing construct named against the gap registry, not only the first one found. The K7 reports
+named one gap per card, which hid the second gaps that an unlock model needs. The sample gives
+the share of cards playable today per era, the frequency of each prose gap with an interval, and
+the gaps that occur together.
 
-**T1. Corpus store.** `oracle_cards` (one record per Oracle card) and `default_cards` (every
-printing) bulk files, cached in `target/scryfall/`, reduced to `target/corpus/cards.jsonl`:
-in-scope cards, Oracle fields and faces, keywords, layout, first-printing date, `edhrec_rank`, and
-every set's card list in the `cards/sets/` format. Then `tcg set leb` (or any set) reports status
-at once, reprints counted.
+**The two meet in the unlock estimate.** A construct unlocks a card when it's the card's last
+missing gap. For a certain gap *g*, the cards for which it's the only certain gap are known; the
+probe tells how likely such a card is to have no prose gap in its era stratum. The expected unlock
+is the sum of those probabilities over its cards. For cycling that's 376 cards times the
+playable-today share of their eras. For a prose gap the sample's co-occurrence gives the same
+quantity, with a wider interval. Each named gap also gets an Oracle pattern, as
+`scripts/gap-frequency.py` already does. For a specific construct a pattern counts well, unlike
+the general features above, and the sample measures its precision and recall, because the truth
+is known for the sample's cards.
 
-**T2. Card layout for scale.** Before any bulk write:
-- `cards/sets/<set>/{cards.tsv, gaps.tsv, status.md}`; non-set lists (`compositions.tsv`,
-  `stress.tsv`) move to `cards/lists/`;
-- `cards/{oracle,raw,rulings}/<first letter>/…`, with every reader (`tcg-harness`, `tcg-play`,
-  `tcg-lang` tests, `tcg set`, the import and image scripts, the card-conversion skill, docs)
-  walking subdirectories. One mechanical commit.
+**The order comes from cost-weighted greedy set cover.** Cards are sets of gaps; repeatedly
+build the construct (or a small bundle that occurs together) with the most expected unlocks per
+unit of cost, respecting dependencies (devotion is exact only once hybrid symbols count). Costs
+are ranges by class: prelude composition, new IR form, kernel primitive, change to the card model.
+The classes are calibrated from K6–K7 and from the probe's measured attempts. Greedy set cover is
+within a known factor of the best order and simple to audit. The output is the order and its
+coverage curve (cards playable against constructs built), with the cost ranges showing how
+stable the order is.
 
-**T3. Gap registry.** Today a gap is a free-text label per set file, and labels for the same
-construct differ between sets ("attached-to predicate (301.5a)" and "…, with last known
-information"). The registry (`cards/gaps.tsv`) gives each construct a stable id, its CR rule, a
-cost class (M3), one or more Oracle patterns, the pattern's measured precision and recall, and
-its corpus count. Set gap files and agent reports refer to ids; an agent proposes a new entry
-when nothing fits, and the coordinator merges duplicates. `gap-frequency.py` reads the registry.
+**The tail sets the stopping point.** Chao2 on the probe's prose-gap frequencies estimates how
+many distinct gaps the corpus holds that the sample hasn't seen, and Good–Turing estimates the
+chance that the next card reveals one. Together they bound the cost of the last few percent:
+where each further construct unlocks a handful of cards. That is where cards go to
+`docs/corpus/problematic-cards.md` or stay gapped by decision, not by default.
 
-**T4. Construct inventory.** A `tcg constructs` command: for each converted `.card`, the IR
-constructs it compiles to (statements, verbs, selectors, keywords, prelude definitions), and the
-complete list of what the language offers (every compiler form, every `def…` in the prelude).
-Uses: the reference an agent reads, the check that a registered gap really is missing, and
-usage counts that show constructs used by only one card (the skill's warning sign).
+**The method checks itself.** The probe is drawn in two halves. Everything estimated from the
+first half (playable share per era, gap frequencies, pattern counts, unlock estimates) is a
+prediction for the second, and is scored before K9 relies on it. The SOM and ISD backtest stays
+as a script, so any new predictor is scored against history first. During K9 the loop continues:
+after each wave the blocked cards are re-attempted, the estimates re-fitted, and the order
+revised.
 
-**T5. Probe runner.** Draws the sample (strata from T1's structured fields: layout, card type,
-color, first-printing era, uncovered keyword yes/no), splits it into agent batches of similar
-cards, collects the reports in a fixed machine-readable form, runs `tcg check`, and writes
-`target/corpus/probe.tsv`: card, stratum, outcome, missing gap ids, and the cost of the attempt
-(agent tokens and time).
+**Quality is sampled too.** A random share of the probe's playable cards is reviewed against
+the Oracle text and rulings, giving a defect rate with an interval. Innistrad's review found
+three engine bugs, so the rate isn't zero. From it comes an acceptance sampling plan for K9: how
+many cards per batch to review so that the defect rate stays below a target, for example 1% at 95%
+confidence, with higher rates for riskier cards (layers, replacements, a construct new in that
+batch).
 
-**T6. Corpus status.** For every corpus card: known status (playable, or blocked with gap ids)
-where converted or probed; otherwise the estimate (certain gaps from T1, named gaps matched by
-their patterns, and the probability that it's playable today, from the sample, per stratum).
-Output `target/corpus/status.tsv` and a summary page.
+## 3. The probe
 
-**T7. Effort ledger.** From git history and the set pages of K6–K7, plus T5's measurements:
-cards per session, gaps per 100 cards, constructs built per gap, review findings per set
-(Innistrad's review found three engine bugs). Regenerated by a script; M5 and M6 read it.
+**Probe A, 320 cards with no certain gap,** stratified by era in proportion to the corpus with a
+floor of 30: 68 from 1993–2002, 45 from 2003–2009, 30 from 2010–2014, 51 from 2015–2019, 125 from
+the 2020s. Whatever the true playable share (60–90%), the corpus-wide estimate is within about ±3
+to ±5 points at 95% confidence; per era within ±5 to ±18 points. That's enough to see how much
+coverage falls outside our era, which is the main unknown.
 
-## 4. Statistical methods
+**Probe B, 85 cards with a certain gap,** in proportion to their eras (45 from the 2020s), to
+measure how often those cards *also* have prose gaps. That is what separates the cards cycling
+could unlock from the cards that merely carry it.
 
-**M1. Backtests, kept as regression tests of the method.** The §1 backtest is a script: any
-predictor (patterns, T6's estimate) is scored against the first-pass lists in git history, and
-against each probe half. A predictor is trusted only for what it measures well.
+**What a sample of this size finds.** A gap present on 300 cards appears in the probe with
+probability 98%, on 100 cards 72%, on 30 cards 32%. The large prose gaps will be named, and the
+smaller ones estimated as a population through Chao2. K9's waves find them as they come, and
+that's acceptable because each is worth little.
 
-**M2. Proportions with intervals.** The playable-today share, per stratum and weighted to the
-corpus, with Wilson intervals. With 400 cards the corpus share is known to about ±5% at 95%
-confidence; strata get wider intervals, which says where to sample more.
+Each half of the probe takes half of each stratum, drawn with a fixed seed recorded in the plan.
 
-**M3. Cost classes.** Each gap gets a class with a cost range from T7: prelude composition, new
-IR form, kernel primitive, change to the card model (layouts, hybrid mana in costs). Ranges, not
-points.
+## 4. Census first, or constructs first?
 
-**M4. Corpus frequency per gap.** Sample frequency × corpus size, with its interval, and the
-pattern count corrected by the pattern's precision and recall measured on the sample. Where the
-two disagree, the pattern is rewritten.
+A playable probe card is finished work, so K9 could begin by attempting every card once (a
+census), then build constructs in order and re-attempt the blocked cards. The cost is the
+attempts on cards that turn out blocked: at least 20% of the corpus (the certain gaps), more for
+prose gaps. Those certain-gap cards needn't be attempted before their construct exists. That
+leaves a census of the 25,406 others against building the top certain gaps first. The probe
+measures what decides it: the blocked share of the 25,406 and the cost of a blocked attempt
+against a playable one.
 
-**M5. The unseen tail.** Good–Turing and the Chao1 estimator on the gap frequencies in the
-sample: how many distinct gaps the corpus holds that we haven't seen, and the chance that a new
-card reveals one. This bounds the long-run cost of one-off constructs, which decides how much of
-the corpus is worth doing exactly versus leaving gapped (with `docs/corpus/problematic-cards.md`).
+## 5. Tooling
 
-**M6. Unlock order.** Cards as sets of gaps; a card unlocks when all its gaps are built. Greedy
-weighted set cover: repeatedly build the gap (or small bundle of gaps that occur together) with
-the most newly unlocked cards per unit of cost, respecting dependencies (devotion is exact only
-with hybrid symbols). It's within a known factor of optimal and easy to explain. Output: the
-order, and the coverage curve (cards playable against constructs built), with the cost ranges
-showing how stable the order is. Weighting by play (`edhrec_rank`) is an option (§6).
+**T1. Corpus store.** `oracle_cards` and `default_cards`, cached in `target/scryfall/`, reduced to
+`target/corpus/cards.jsonl`: in-scope cards, Oracle fields and faces, keywords with their CR class
+(702, 701, ability word), layout, first paper printing (date, set, set type), `edhrec_rank`; and
+every set's card list in the `cards/sets/` format, so `tcg set leb` reports any set at once.
 
-**M7. Forecast.** Combine M2 (cards that need only conversion), M6 (constructs to build, in
-order), M5 (the tail) and the costs from T5 and T7 into K9's duration and cost as a range.
-Re-fitted after each K9 wave: the strategy is a loop of build, re-probe, re-estimate.
+**T2. Card layout for scale.** Before any bulk write: `cards/sets/<set>/{cards.tsv, gaps.tsv,
+status.md}`, non-set lists to `cards/lists/`, and `cards/{oracle,raw,rulings}/<first letter>/…`,
+with every reader walking subdirectories. One mechanical commit.
 
-**M8. Review sampling.** Review a random share of the probe's playable cards against the Oracle
-text and rulings, giving a defect rate. From it, an acceptance sampling plan for K9 batches: how
-many cards to review so that the defect rate is below a target (for example 1%) at 95% confidence,
-with higher rates for riskier cards (layers, replacements, a construct new in that batch).
+**T3. Gap registry** (`cards/gaps.tsv`): one row per construct with a stable id, CR rule, cost
+class, kind (certain: layout or keyword; prose), Oracle patterns with their measured precision and
+recall, and corpus counts. Today's labels are free text and differ between sets for the same
+construct; set gap files and agent reports will cite ids. Certain gaps are generated from T1.
 
-## 5. One decision the probe settles: census first, or constructs first?
+**T4. Construct inventory** (`tcg constructs`): every form the compiler accepts and every `def…`
+in the prelude, and, per converted card, the constructs it compiles to. It is the agents'
+reference, the check that a registered gap really is missing, and the count of constructs used by
+a single card.
 
-Because a playable probe card is finished work, K9 could start by attempting **every** card
-once (a census), then build constructs in unlock order and re-run the blocked cards. The cost of
-that is the attempts on blocked cards. The alternative builds the big constructs first and
-converts afterwards, with fewer wasted attempts but unlock estimates instead of exact data. The
-probe measures the two numbers that decide it: the blocked share and the cost of a blocked
-attempt. K8 recommends one with those numbers.
+**T5. Probe runner.** Draws the strata (seeded), batches similar cards per agent, collects
+reports in a fixed machine-readable form, runs `tcg check`, and records per card the outcome, the
+gap ids, and the attempt's cost (tokens and time). Writes `target/corpus/probe.tsv`.
+
+**T6. Estimators** (`scripts/corpus-estimate.py`): stratified shares with Wilson intervals,
+expected unlocks, greedy order and coverage curve, Chao2 and Good–Turing, the forecast, the
+review sampling plan; the history backtest as a test. Writes `target/corpus/status.tsv` (every
+card: known status, or certain gaps plus estimated playability) and a summary page.
+
+**T7. Effort ledger:** from git history and T5, cards per hour, gaps per 100 cards, constructs per
+gap, review defects, and token cost, by set and by probe stratum.
 
 ## 6. Decisions for you
 
-1. **Sample size**: 400 cards in two halves of 200 (recommended: about ±5% on the corpus share,
-   and the second half checks the first), or another size.
-2. **Weighting by play**: order by unlocked cards only (recommended first), or also by
-   `edhrec_rank`?
-3. **Gap registry**: replace the free-text gap labels with registry ids in the existing set gap
-   files (recommended), or only for new work.
-4. **Layout work**: the 1,186 cards with unmodelled layouts are certain gaps; treat each layout
-   as a construct in M6 like any other (recommended), or plan the card-model changes separately.
+1. **Probe size:** 320 + 85 as above (recommended), or larger in the 2020s stratum, where most of
+   the corpus is.
+2. **Weighting by play:** order by unlocked cards only (recommended first), or weight cards by
+   `edhrec_rank` so popular cards come earlier at equal cost.
+3. **Gap registry:** rewrite the existing set gap files with registry ids (recommended), or use
+   ids only for new work.
+4. **Layouts:** treat each unmodelled layout as a construct in the order like any other
+   (recommended), or plan the card-model changes as their own track.
 
 ## 7. Exit
 
-K8 ends when:
-
-1. T1–T7 run from a clean checkout plus the cached bulk files;
-2. the 400 probe cards are each playable or blocked with registry gap ids;
-3. the first half's estimates are checked against the second half (M1), with the errors stated;
-4. every corpus card has a status, known or estimated (T6);
-5. `docs/plans/k9-all-cards.md` gives the construct order and coverage curve (M6), the forecast
-   with its range (M7), the tail estimate (M5), the review plan (M8), the quarantine list, and
-   the census-or-constructs choice (§5).
+K8 ends when T1–T7 run from a clean checkout plus the cached bulk files; the probe's cards are
+each playable or blocked with registry ids; the first half's estimates have been scored against
+the second, with the errors stated; every corpus card has a known or estimated status; and
+`docs/plans/k9-all-cards.md` gives the construct order with its coverage curve, the forecast with
+its range, the tail estimate, the review plan, the quarantine list, and the census-or-constructs
+choice.
