@@ -99,13 +99,10 @@ impl Session {
             },
             Response::Target(t) => format!("Target {}", self.target(t)),
             Response::Spend(c) if *c < 6 => format!("Spend {{{}}}", COLORS[*c as usize]),
-            // 106.6: restricted mana.
+            // A particular unit of mana: restricted (106.6).
             Response::Spend(c) => {
-                let color = g
-                    .restricted_mana(g.pending().map_or(PlayerId(0), |p| p.decider))
-                    .get(usize::from(*c - 6))
-                    .copied()
-                    .unwrap_or(5);
+                let units = g.mana_units(g.pending().map_or(PlayerId(0), |p| p.decider));
+                let color = units.get(usize::from(*c - 6)).map_or(5, |u| u.0);
                 format!("Spend restricted {{{}}}", COLORS[color as usize])
             }
             Response::PayPart(i) => match g.decision_context() {

@@ -532,27 +532,29 @@ impl Game {
                 let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
                 match mana {
                     ManaSpec::Exactly(c) => {
-                        let e = c.colored.iter().enumerate().filter(|(_, n)| **n > 0).map(|(i, n)| Event::AddMana {
-                            player: p,
-                            color: i as u8,
-                            amount: *n * k,
+                        // 106.3: tagged with what produced it; 106.6: restricted when the ability says.
+                        let source = self.mana_source(ctx.this);
+                        let only = only.as_ref().map(|o| crate::state::Restriction {
+                            only: o.clone(),
+                            this: ctx.this,
+                            you: ctx.you,
                         });
-                        let mut e: Vec<Event> = e.filter(|x| !matches!(x, Event::AddMana { amount: 0, .. })).collect();
+                        let add = |color: u8, amount: u32| Event::AddMana {
+                            player: p,
+                            color,
+                            amount,
+                            source: source.clone(),
+                            only: only.clone(),
+                        };
+                        let mut e: Vec<Event> = c
+                            .colored
+                            .iter()
+                            .enumerate()
+                            .filter(|(_, n)| **n * k > 0)
+                            .map(|(i, n)| add(i as u8, *n * k))
+                            .collect();
                         if c.generic > 0 && k > 0 {
-                            e.push(Event::AddMana { player: p, color: 5, amount: c.generic * k });
-                        }
-                        // 106.6: restricted mana.
-                        if let Some(only) = only {
-                            let r = crate::state::Restriction { only: only.clone(), this: ctx.this, you: ctx.you };
-                            e = e
-                                .into_iter()
-                                .map(|x| match x {
-                                    Event::AddMana { player, color, amount } => {
-                                        Event::AddRestrictedMana { player, color, amount, only: r.clone() }
-                                    }
-                                    x => x,
-                                })
-                                .collect();
+                            e.push(add(5, c.generic * k));
                         }
                         (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
                     }

@@ -85,11 +85,12 @@ case "${1:-quick}" in
     step "harness tests ${filter:-(all)}" 300 cargo test --release -p tcg-harness --test it -- "$filter"
     ;;
   commit)
+    # Cheap checks first: they fail in a second instead of after the tests.
+    step "code map up to date" 30 python3 -I scripts/code-map.py --check
     step fmt 60 cargo fmt --all
     step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
     step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo test --release --workspace
     step "cr check" 120 cargo cr check
-    step "code map up to date" 30 python3 -I scripts/code-map.py --check
     step "golden native == wasm" 400 sh -c \
       'cargo build -q --release -p tcg-golden --target wasm32-unknown-unknown &&
        test "$(cargo run -q --release -p tcg-golden)" = "$(node scripts/golden-wasm.mjs)"'

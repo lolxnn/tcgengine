@@ -42,7 +42,7 @@ impl Session {
             Event::StartingPlayer { player } => format!("Player {} plays first", player.0 + 1),
             Event::Shuffle { player } => format!("Player {} shuffles", player.0 + 1),
             Event::Mulligan { player, count } => format!("Player {} mulligans ({count})", player.0 + 1),
-            Event::AddMana { player, color, amount } => {
+            Event::AddMana { player, color, amount, .. } => {
                 format!(
                     "Player {} adds {}",
                     player.0 + 1,
@@ -218,8 +218,7 @@ impl Session {
                 Event::Untap { object } => {
                     Some(("quiet", format!("{} untaps", n(object)), "502.3", vec![oid(*object)]))
                 }
-                Event::AddMana { player: p, color, amount }
-                | Event::AddRestrictedMana { player: p, color, amount, .. } => {
+                Event::AddMana { player: p, color, amount, .. } => {
                     let mana = format!("{{{}}}", COLORS[*color as usize]).repeat(*amount as usize);
                     let kind =
                         if matches!(cause, Cause::TapForMana | Cause::TriggeredMana) { "quiet" } else { "detail" };

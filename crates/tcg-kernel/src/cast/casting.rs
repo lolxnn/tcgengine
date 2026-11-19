@@ -136,7 +136,7 @@ impl Game {
                     );
                 }
                 if ability_x || (c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0)) {
-                    let pool: u32 = self.state.player(c.player).pool.iter().sum();
+                    let pool: u32 = self.state.player(c.player).pool().iter().sum();
                     let sources = self.mana_abilities(c.player).len() as u32;
                     let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };
                     let player = c.player;

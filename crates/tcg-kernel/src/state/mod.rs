@@ -200,6 +200,25 @@ pub struct Restriction {
     pub you: PlayerId,
 }
 
+/// 106.3: what produced a unit of mana (a spell, or an ability's source), as it was then: what
+/// "spend only mana produced by …", snow mana (107.4h) and "mana from a Treasure" look at.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct ManaSource {
+    pub object: ObjectId,
+    pub types: Vec<tcg_ir::CardType>,
+    pub supertypes: Vec<tcg_ir::Supertype>,
+    pub subtypes: Vec<alloc::string::String>,
+}
+
+/// 106.4: one unit of mana in a pool: its color (W U B R G C = 0..5), what produced it (106.3),
+/// and its spending restriction (106.6).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct ManaUnit {
+    pub color: u8,
+    pub source: Option<ManaSource>,
+    pub only: Option<Restriction>,
+}
+
 /// Last known information (608.2h) of an object that left the battlefield or the stack.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct Lki {
@@ -228,12 +247,21 @@ pub(crate) struct Player {
     pub drew_from_empty: bool,
     pub lands_played: u32,
     pub mulligans: u32,
-    /// 106.4: mana by color, W U B R G C.
-    pub pool: [u32; 6],
-    /// 106.6: mana with a spending restriction: a color (W U B R G C = 0..5) per unit.
-    pub restricted: Vec<(u8, Restriction)>,
+    /// 106.4: the mana pool, unit by unit, in the order it was added.
+    pub mana: Vec<ManaUnit>,
     /// 122.1: counters on the player (poison, 122.1f), by kind, sorted.
     pub counters: Vec<(alloc::string::String, u32)>,
+}
+
+impl Player {
+    /// 106.4: unrestricted mana by color, W U B R G C.
+    pub fn pool(&self) -> [u32; 6] {
+        let mut n = [0u32; 6];
+        for u in self.mana.iter().filter(|u| u.only.is_none()) {
+            n[u.color as usize] += 1;
+        }
+        n
+    }
 }
 
 #[derive(Clone, PartialEq, Eq, Debug, Default)]

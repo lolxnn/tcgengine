@@ -326,6 +326,27 @@ impl Game {
 
     /// An object's characteristics (P5): projected, or copiable values for objects outside the
     /// projected zones (libraries, while no rule ranges over them).
+    /// 106.3: what produces mana, as it is now (the spell, or the ability's source): its
+    /// characteristics, or its card's if it has left (a Treasure sacrificed for its own mana).
+    pub(crate) fn mana_source(&self, id: ObjectId) -> Option<crate::state::ManaSource> {
+        if let Some(c) = self.chars(id) {
+            return Some(crate::state::ManaSource {
+                object: id,
+                types: c.types,
+                supertypes: c.supertypes,
+                subtypes: c.subtypes,
+            });
+        }
+        let card = self.state.object(id).map(|o| o.card).or_else(|| self.state.lki(id).map(|l| l.card))?;
+        let d = self.db.def(card);
+        Some(crate::state::ManaSource {
+            object: id,
+            types: d.types.clone(),
+            supertypes: d.supertypes.clone(),
+            subtypes: d.subtypes.clone(),
+        })
+    }
+
     pub fn chars(&self, id: ObjectId) -> Option<Chars> {
         crate::stats::CHARS.bump();
         self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id))

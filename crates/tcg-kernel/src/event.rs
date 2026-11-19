@@ -201,23 +201,15 @@ pub enum Event {
         player: PlayerId,
         color: u8,
         amount: u32,
+        /// 106.3: what produced it.
+        source: Option<crate::state::ManaSource>,
+        /// 106.6: a spending restriction.
+        only: Option<crate::state::Restriction>,
     },
-    /// 106.6: mana with a spending restriction, one entry per unit.
-    AddRestrictedMana {
-        player: PlayerId,
-        color: u8,
-        amount: u32,
-        only: crate::state::Restriction,
-    },
-    /// 106.6: one restricted mana spent (its index among the player's restricted mana).
-    SpendRestricted {
-        player: PlayerId,
-        index: u32,
-    },
-    /// One mana spent from the pool.
+    /// One unit of mana spent: its index in the player's pool.
     SpendMana {
         player: PlayerId,
-        color: u8,
+        unit: u32,
     },
     /// 106.4: the pool empties at the end of a step or phase.
     PoolEmptied {

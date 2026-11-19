@@ -233,31 +233,20 @@ impl State {
                     c.second_step = true;
                 }
             }
-            Event::AddMana { player, color, amount } => {
-                let pool = &mut self.core.players[player.0 as usize].pool;
-                pool[*color as usize] = pool[*color as usize].saturating_add(*amount);
-                if i64::from(pool[*color as usize]) > max {
+            Event::AddMana { player, color, amount, source, only } => {
+                let mana = &mut self.core.players[player.0 as usize].mana;
+                if mana.len() as i64 + i64::from(*amount) > max {
                     return Err(Limit::Magnitude);
                 }
+                let unit = crate::state::ManaUnit { color: *color, source: source.clone(), only: only.clone() };
+                mana.extend(core::iter::repeat_n(unit, *amount as usize));
             }
-            Event::SpendMana { player, color } => {
-                let pool = &mut self.core.players[player.0 as usize].pool;
-                pool[*color as usize] = pool[*color as usize].checked_sub(1).expect("spending mana in the pool");
+            Event::SpendMana { player, unit } => {
+                self.core.players[player.0 as usize].mana.remove(*unit as usize);
             }
             Event::PoolEmptied { player } => {
                 let p = &mut self.core.players[player.0 as usize];
-                p.pool = [0; 6];
-                p.restricted.clear();
-            }
-            Event::AddRestrictedMana { player, color, amount, only } => {
-                let r = &mut self.core.players[player.0 as usize].restricted;
-                if r.len() as i64 + i64::from(*amount) > max {
-                    return Err(Limit::Magnitude);
-                }
-                r.extend(core::iter::repeat_n((*color, only.clone()), *amount as usize));
-            }
-            Event::SpendRestricted { player, index } => {
-                self.core.players[player.0 as usize].restricted.remove(*index as usize);
+                p.mana.clear();
             }
             Event::AbilityOnStack { source, card, ability, controller, object, program } => {
                 if self.core.objects.len() >= self.limits.max_objects {

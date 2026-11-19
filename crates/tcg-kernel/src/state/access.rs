@@ -14,8 +14,7 @@ impl State {
             drew_from_empty: false,
             lands_played: 0,
             mulligans: 0,
-            pool: [0; 6],
-            restricted: Vec::new(),
+            mana: Vec::new(),
             counters: Vec::new(),
         };
         State {

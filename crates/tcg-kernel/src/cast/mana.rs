@@ -40,7 +40,7 @@ impl Game {
                 })
                 .sum()
         }
-        let pool: u32 = self.state.player(p).pool.iter().sum();
+        let pool: u32 = self.state.player(p).pool().iter().sum();
         let abilities: u32 = self
             .mana_abilities(p)
             .into_iter()
@@ -307,16 +307,18 @@ impl Game {
         }
         // Supply: pool units, then sources (a source reserved by another component, e.g. a
         // creature that might be sacrificed, makes the answer Unknown).
-        let pool = self.state.player(p).pool;
+        let pool = self.state.player(p).pool();
         let mut units: Vec<u8> = Vec::new();
         for (c, n) in pool.iter().enumerate() {
             units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
         }
         // 106.6: restricted mana counts when it may pay for this (the spell, or the ability's
         // source: `ctx.this`).
-        for (c, r) in &self.state.player(p).restricted {
-            if self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], ctx.this, &r.only) {
-                units.push(1u8 << c);
+        for u in &self.state.player(p).mana {
+            if let Some(r) = &u.only
+                && self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], ctx.this, &r.only)
+            {
+                units.push(1u8 << u.color);
             }
         }
         // A source's {T} abilities share one tap: they're one supply (the union of their

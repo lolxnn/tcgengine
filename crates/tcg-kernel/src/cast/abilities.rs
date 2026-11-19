@@ -15,7 +15,10 @@ impl Game {
             // 305.6: "{T}: Add [mana]": the cost and the mana in one action.
             (ManaAbility::Intrinsic(c), _) => Next::Then(propose(
                 Cause::TapForMana,
-                vec![Event::Tap { object: source }, Event::AddMana { player, color: c, amount: 1 }],
+                vec![
+                    Event::Tap { object: source },
+                    Event::AddMana { player, color: c, amount: 1, source: self.mana_source(source), only: None },
+                ],
             )),
             (ManaAbility::Printed { card, ability: i }, 0) => {
                 let cost = match self.db.def(card).abilities.get(i as usize).map(Ability::unhidden) {

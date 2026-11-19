@@ -22,11 +22,13 @@ impl Game {
         let p = self.state.player(f.player);
         let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
         let fits = |c: u8| (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c))) || f.generic > 0;
-        let mut out: Vec<u8> = (0..6u8).filter(|&c| p.pool[c as usize] > 0 && fits(c)).collect();
+        let pool = p.pool();
+        let mut out: Vec<u8> = (0..6u8).filter(|&c| pool[c as usize] > 0 && fits(c)).collect();
         if let Some(s) = f.subject {
-            for (i, (c, r)) in p.restricted.iter().enumerate().take(249) {
+            for (i, u) in p.mana.iter().enumerate().take(249) {
+                let Some(r) = &u.only else { continue };
                 let ctx = Ctx { this: r.this, you: r.you, it: None };
-                if fits(*c) && self.matches(ctx, &[], s, &r.only) {
+                if fits(u.color) && self.matches(ctx, &[], s, &r.only) {
                     out.push(6 + i as u8);
                 }
             }
@@ -168,12 +170,14 @@ impl Game {
             Response::Cancel => self.finish_pay(&f, false),
             Response::Spend(s) => {
                 let player = f.player;
-                let (c, event) = if s >= 6 {
-                    let index = u32::from(s - 6);
-                    (self.state.player(player).restricted[index as usize].0, Event::SpendRestricted { player, index })
+                // A color: its first unrestricted unit; 6 + i: unit i.
+                let mana = &self.state.player(player).mana;
+                let unit = if s >= 6 {
+                    usize::from(s - 6)
                 } else {
-                    (s, Event::SpendMana { player, color: s })
+                    mana.iter().position(|u| u.color == s && u.only.is_none()).expect("spendable")
                 };
+                let (c, event) = (mana[unit].color, Event::SpendMana { player, unit: unit as u32 });
                 // Colored first, then a Phyrexian symbol of that color (only its color or life
                 // pays it, so this is never worse than paying generic), then generic.
                 let phyrexian = f.parts.iter().position(|(_, p)| c < 5 && *p == CostPart::Phyrexian(c));

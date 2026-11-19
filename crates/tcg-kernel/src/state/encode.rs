@@ -60,13 +60,11 @@ impl State {
             s.bool(p.drew_from_empty);
             s.u32(p.lands_played);
             s.u32(p.mulligans);
-            for n in p.pool {
-                s.u32(n);
-            }
-            s.len(p.restricted.len());
-            for (c, r) in &p.restricted {
-                s.u32(u32::from(*c));
-                alloc::format!("{r:?}").canon(s);
+            s.len(p.mana.len());
+            for u in &p.mana {
+                s.u32(u32::from(u.color));
+                alloc::format!("{:?}", u.source).canon(s);
+                alloc::format!("{:?}", u.only).canon(s);
             }
             s.len(p.counters.len());
             for (k, n) in &p.counters {

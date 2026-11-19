@@ -526,7 +526,8 @@ impl Game {
             }
             (Some(Wait::Color { who, colors }), Response::Number(i)) => {
                 let color = colors[i as usize];
-                let e = Event::AddMana { player: who, color, amount: 1 };
+                let source = self.mana_source(f.ctx.this);
+                let e = Event::AddMana { player: who, color, amount: 1, source, only: None };
                 if let Some(buf) = f.together.last_mut() {
                     buf.push(e);
                     return Next::Keep(Frame::Program(f));

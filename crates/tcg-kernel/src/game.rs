@@ -276,11 +276,17 @@ impl Game {
     }
     /// 106.4: a player's mana pool, by color W U B R G C.
     pub fn pool(&self, p: PlayerId) -> [u32; 6] {
-        self.state.player(p).pool
+        self.state.player(p).pool()
     }
-    /// 106.6: the colors of a player's restricted mana, in spending order (`Spend(6 + i)`).
-    pub fn restricted_mana(&self, p: PlayerId) -> Vec<u8> {
-        self.state.player(p).restricted.iter().map(|(c, _)| *c).collect()
+    /// 106.4: a player's mana unit by unit (`Spend(6 + i)` spends unit i): its color, whether
+    /// it's restricted (106.6), and the object that produced it (106.3).
+    pub fn mana_units(&self, p: PlayerId) -> Vec<(u8, bool, Option<ObjectId>)> {
+        self.state
+            .player(p)
+            .mana
+            .iter()
+            .map(|u| (u.color, u.only.is_some(), u.source.as_ref().map(|s| s.object)))
+            .collect()
     }
     /// While a cost is being paid: the mana still owed (generic, W U B R G).
     /// The mana still owed by the cost being paid (601.2g–h), also while a mana ability
