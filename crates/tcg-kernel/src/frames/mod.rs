@@ -403,15 +403,22 @@ impl Game {
         match kind {
             DecisionKind::ChoosePlayer { among, .. } => out.extend(among.iter().map(|&p| Response::Player(p))),
             DecisionKind::YesNo { .. } => out.extend([Response::Bool(false), Response::Bool(true)]),
+            // A cost's choice (sacrifice, discard, exile): what paying allows (601.2h: not the
+            // source while another part needs it), each once, and Cancel.
+            DecisionKind::ChooseObject { .. } if matches!(frame, Frame::Pay(_)) => {
+                let Frame::Pay(f) = frame else { unreachable!() };
+                let mut pay = Vec::new();
+                self.legal_pay(f, &mut pay);
+                for r in pay {
+                    if matches!(r, Response::Object(_) | Response::Cancel) && !out.contains(&r) {
+                        out.push(r);
+                    }
+                }
+            }
             DecisionKind::ChooseObject { from, can_stop, .. } => {
                 out.extend(from.iter().map(|&o| Response::Object(o)));
                 if *can_stop {
                     out.push(Response::Done);
-                }
-                if let Frame::Pay(f) = frame {
-                    self.legal_pay(f, out);
-                    out.retain(|r| matches!(r, Response::Object(_) | Response::Cancel));
-                    out.dedup();
                 }
             }
             DecisionKind::ChooseTarget { among, .. } => {

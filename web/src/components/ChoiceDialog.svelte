@@ -58,7 +58,11 @@
   const tiles = $derived.by((): Tile[] => {
     if (!p || !frame || (frame.kind !== 'order' && frame.kind !== 'pick')) return [];
     const known = new Map([...(frame.kind === 'pick' ? frame.cards : []), ...p.cards].map((c) => [c.id, c]));
-    return p.options.filter((o) => o.obj).map((o) => ({ id: o.obj!, card: known.get(o.obj!) ?? null, label: o.label }));
+    // Each card once (a keyed list fails on a repeated card, and the dialog would not open).
+    const seen = new Set<string>();
+    return p.options
+      .filter((o) => o.obj && !seen.has(o.obj) && seen.add(o.obj))
+      .map((o) => ({ id: o.obj!, card: known.get(o.obj!) ?? null, label: o.label }));
   });
   const count = $derived(frame?.kind === 'pick' || frame?.kind === 'order' ? frame.count : 0);
   const upto = $derived(frame?.kind === 'pick' || frame?.kind === 'order' ? frame.upto : false);

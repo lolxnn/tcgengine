@@ -688,3 +688,59 @@ fn triggers_name_their_origin() {
         "battle cry: {abilities:?}"
     );
 }
+
+/// "As an additional cost to cast this spell, exile a creature card from your graveyard": each
+/// card is offered once (it was offered twice, and the page's dialog failed on the duplicates);
+/// the cast completes.
+/// CR: 601.2b, 601.2h, 118.8
+#[test]
+fn a_cost_choice_offers_each_card_once() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Island", "Island", "Island"],
+            hand: vec!["Stitched Drake"],
+            graveyard: vec!["Runeclaw Bear", "Darksteel Myr"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let drake = d.find(P0, "Stitched Drake", false);
+    d.answer(Response::Cast(drake));
+    for _ in 0..12 {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        match d.pending() {
+            DecisionKind::ChooseObject { .. } => {
+                let mut seen = Vec::new();
+                for r in &legal {
+                    assert!(!seen.contains(r), "offered twice: {r:?} in {legal:?}");
+                    seen.push(r.clone());
+                }
+                let objects = legal.iter().filter(|r| matches!(r, Response::Object(_))).count();
+                assert_eq!(objects, 2, "the two creature cards: {legal:?}");
+                d.answer(legal[0].clone());
+            }
+            DecisionKind::Priority if d.game.stack_len() > 0 => break,
+            // Tap the Islands, then pay.
+            DecisionKind::ManaAbilities => d.answer(
+                legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned().unwrap_or(Response::Done),
+            ),
+            _ => d.answer(
+                legal
+                    .iter()
+                    .find(|r| matches!(r, Response::PayPart(_) | Response::Spend(_) | Response::Done))
+                    .cloned()
+                    .unwrap_or(legal[0].clone()),
+            ),
+        }
+    }
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(
+        v.battlefield
+            .iter()
+            .any(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Stitched Drake")),
+        "the Drake resolved"
+    );
+    assert_eq!(v.players[0].graveyard.len(), 1, "one card exiled for the cost");
+}
