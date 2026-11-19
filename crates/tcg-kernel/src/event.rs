@@ -281,6 +281,8 @@ pub enum Event {
         program: alloc::sync::Arc<tcg_ir::Program>,
         env: Vec<Value>,
         id: Option<u32>,
+        /// The ability that created it (for showing its text).
+        from: Option<u16>,
     },
     /// 603.7c: a delayed trigger is over (kernel-only).
     EndDelayed {
@@ -324,6 +326,8 @@ pub enum Event {
         env: Vec<Value>,
         /// A delayed trigger's program (603.7); `None` for a card's ability.
         program: Option<alloc::sync::Arc<tcg_ir::Program>>,
+        /// What a delayed or keyword trigger comes from (`ability` is then `u16::MAX`).
+        origin: Option<crate::protocol::TriggerOrigin>,
     },
     /// 614.12a: `object` remembers a choice (it carries to the permanent it becomes).
     Remember {

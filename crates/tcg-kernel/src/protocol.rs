@@ -7,6 +7,15 @@ use crate::ids::{DecisionId, ObjectId, PlayerId};
 use crate::setup::Limit;
 
 /// Why a decision is asked; lets hosts present it without engine knowledge.
+/// What a triggered ability that isn't one of its card's own abilities comes from: the ability
+/// that created a delayed trigger (603.7: "at the beginning of the next end step, …"), or a
+/// keyword defined as a triggered ability (702.91a battle cry).
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub enum TriggerOrigin {
+    Ability(u16),
+    Keyword(alloc::string::String),
+}
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Reason {
     /// 103.1: the chosen player decides who takes the first turn.
@@ -60,7 +69,7 @@ pub enum Reason {
     CardName { cards: Vec<crate::db::CardId> },
     /// 603.3b: which of your triggered abilities to put on the stack next, answered with the
     /// index into `sources` (the object each ability comes from).
-    TriggerOrder { sources: Vec<ObjectId>, abilities: Vec<(crate::db::CardId, u16)> },
+    TriggerOrder { sources: Vec<ObjectId>, abilities: Vec<(crate::db::CardId, u16, Option<TriggerOrigin>)> },
 }
 
 /// A target (115): an object or a player.

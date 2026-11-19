@@ -632,3 +632,59 @@ fn ordered_choices_name_their_library_end() {
         }
     }
 }
+
+/// Triggered abilities that aren't their card's own say where they come from, so they can be
+/// shown: the Chancellors' delayed triggers (603.7) name the ability that created them; battle
+/// cry's triggers (702.91a) name the keyword.
+/// CR: 603.3b, 603.7, 702.91a
+#[test]
+fn triggers_name_their_origin() {
+    let mut d = tcg_harness::scenario_start(
+        Spec { hand: vec!["Chancellor of the Forge", "Chancellor of the Forge"], ..Spec::default() },
+        Spec::default(),
+    );
+    for _ in 0..2 {
+        d.pass_until(|g| {
+            g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::YesNo { reason: Reason::OpeningHand(_) }))
+        });
+        d.answer(Response::Bool(true));
+    }
+    d.pass_until(|g| {
+        g.pending()
+            .is_some_and(|p| matches!(p.kind, DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { .. }, .. }))
+    });
+    let DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { abilities, .. }, .. } = d.pending() else {
+        unreachable!()
+    };
+    assert!(abilities.iter().all(|a| matches!(a.2, Some(TriggerOrigin::Ability(_)))), "delayed: {abilities:?}");
+
+    let mut d = scenario(
+        Spec { battlefield: vec!["Goblin Wardriver", "Goblin Wardriver"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    for n in 0..2 {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        let a = legal
+            .iter()
+            .find(|r| matches!(r, Response::Attack { .. }))
+            .cloned()
+            .unwrap_or_else(|| panic!("attacker {n}"));
+        d.answer(a);
+    }
+    if matches!(d.pending(), DecisionKind::Declare(DeclareKind::Attackers)) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| {
+        g.pending()
+            .is_some_and(|p| matches!(p.kind, DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { .. }, .. }))
+    });
+    let DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { abilities, .. }, .. } = d.pending() else {
+        unreachable!()
+    };
+    assert!(
+        abilities.iter().all(|a| a.2 == Some(TriggerOrigin::Keyword("battle-cry".into()))),
+        "battle cry: {abilities:?}"
+    );
+}

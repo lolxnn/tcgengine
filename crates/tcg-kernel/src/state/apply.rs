@@ -391,7 +391,7 @@ impl State {
                     e.started = true;
                 }
             }
-            Event::AbilityTriggered { source, card, ability, controller, env, program } => {
+            Event::AbilityTriggered { source, card, ability, controller, env, program, origin } => {
                 self.core.triggered_this_turn.push((*source, *ability));
                 self.core.triggers.push(PendingTrigger {
                     source: *source,
@@ -400,9 +400,10 @@ impl State {
                     controller: *controller,
                     env: env.clone(),
                     program: program.clone(),
+                    origin: origin.clone(),
                 });
             }
-            Event::CreateDelayed { source, controller, pattern, once, this_turn, program, env, id } => {
+            Event::CreateDelayed { source, controller, pattern, once, this_turn, program, env, id, from } => {
                 self.core.next_delayed += 1;
                 *id = Some(self.core.next_delayed);
                 self.core.delayed.push(DelayedTrigger {
@@ -414,6 +415,7 @@ impl State {
                     this_turn: *this_turn,
                     program: program.clone(),
                     env: env.clone(),
+                    from: *from,
                 });
             }
             Event::EndDelayed { id } => self.core.delayed.retain(|d| d.id != *id),

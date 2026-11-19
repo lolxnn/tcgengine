@@ -212,11 +212,11 @@ impl Session {
                     .iter()
                     .zip(abilities)
                     .enumerate()
-                    .map(|(n, (s, (card, a)))| {
+                    .map(|(n, (s, (card, a, origin)))| {
                         format!(
                             "{{\"num\":{n},\"source\":{},\"text\":{},\"card\":{}}}",
                             esc(&oid(*s)),
-                            esc(&self.trigger_text(*card, *a)),
+                            esc(&self.trigger_text(*card, *a, origin.as_ref())),
                             self.card_json(g, *s)
                         )
                     })

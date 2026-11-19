@@ -149,6 +149,8 @@ pub(crate) struct PendingTrigger {
     pub env: Vec<Value>,
     /// A delayed trigger's program (603.7).
     pub program: Option<alloc::sync::Arc<tcg_ir::Program>>,
+    /// What a delayed or keyword trigger comes from.
+    pub origin: Option<crate::protocol::TriggerOrigin>,
 }
 
 /// 603.7: a delayed triggered ability waiting for its event.
@@ -162,6 +164,8 @@ pub(crate) struct DelayedTrigger {
     pub this_turn: bool,
     pub program: alloc::sync::Arc<tcg_ir::Program>,
     pub env: Vec<Value>,
+    /// The ability that created it.
+    pub from: Option<u16>,
 }
 
 /// A recorded continuous effect (611.2): its rules, and the sets they affect, fixed when it began

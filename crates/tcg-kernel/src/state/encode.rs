@@ -176,6 +176,7 @@ impl State {
             t.controller.canon(s);
             t.env.canon(s);
             alloc::format!("{:?}", t.program).canon(s);
+            alloc::format!("{:?}", t.origin).canon(s);
         }
         c.drawn_this_turn.canon(s);
         s.len(c.memory.len());

@@ -41,6 +41,7 @@ pub use game::{Command, DecisionContext, Game, Replay, ReplayError};
 pub use ids::{BatchId, DecisionId, EventId, ObjectId, PlayerId, PlayerSet};
 pub use protocol::{
     Audience, DecisionKind, DeclareKind, ManaAbility, Outcome, Pending, Reason, Response, RulesError, TargetChoice,
+    TriggerOrigin,
 };
 pub use setup::{Limit, Limits, PlayerSetup, Setup, SetupError};
 pub use state::{Step, Zone};

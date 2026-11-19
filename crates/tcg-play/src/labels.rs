@@ -73,13 +73,39 @@ impl Session {
         }
     }
 
-    /// A triggered ability's text; a keyword's trigger (battle cry) or a delayed one has no index
-    /// among the card's abilities.
-    pub(super) fn trigger_text(&self, card: CardId, ability: u16) -> String {
-        match self.pool.db.get(card) {
-            Some(d) if (ability as usize) < d.abilities.len() => self.ability_text(card, ability),
-            Some(_) => "a triggered ability".into(),
-            None => "?".into(),
+    /// A triggered ability's text: one of the card's abilities; a keyword's trigger (battle cry):
+    /// the card's line for the keyword; a delayed trigger (603.7): the part of the ability that
+    /// created it from "at the beginning of …", or that ability's text.
+    pub(super) fn trigger_text(&self, card: CardId, ability: u16, origin: Option<&TriggerOrigin>) -> String {
+        let Some(d) = self.pool.db.get(card) else { return "?".into() };
+        if (ability as usize) < d.abilities.len() {
+            return self.oracle_line(card, ability).unwrap_or_else(|| "a triggered ability".into());
+        }
+        match origin {
+            Some(TriggerOrigin::Keyword(k)) => {
+                let name = k.replace('-', " ");
+                let text = self.pool.text.get(&d.name).cloned().unwrap_or_default();
+                text.lines()
+                    .map(str::trim)
+                    .find(|l| l.to_lowercase().starts_with(&name))
+                    .map(str::to_string)
+                    .unwrap_or_else(|| {
+                        let mut c = name.chars();
+                        c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
+                    })
+            }
+            Some(TriggerOrigin::Ability(i)) if (*i as usize) < d.abilities.len() => {
+                let Some(text) = self.oracle_line(card, *i) else { return "a delayed triggered ability".into() };
+                match text.to_lowercase().rfind("at the beginning of") {
+                    Some(at) => {
+                        let rest = &text[at..];
+                        let mut c = rest.chars();
+                        c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
+                    }
+                    None => text,
+                }
+            }
+            _ => "a triggered ability".into(),
         }
     }
 
@@ -98,6 +124,32 @@ impl Session {
         let text = self.pool.text.get(&d.name).cloned().unwrap_or_default();
         let lines: Vec<&str> = text.lines().filter(|l| l.contains(':') && !l.starts_with("Enchant")).collect();
         lines.get(k).map_or_else(|| format!("ability {}", ability + 1), |l| l.to_string())
+    }
+
+    /// The Oracle line of one of a card's abilities, by its kind: a triggered ability is the k-th
+    /// line starting "When", "Whenever" or "At" (603.1), a reveal from the opening hand the line
+    /// about it (103.6), an activated ability the k-th line with a cost (602.1).
+    pub(super) fn oracle_line(&self, card: CardId, ability: u16) -> Option<String> {
+        let d = self.pool.db.get(card)?;
+        let a = d.abilities.get(ability as usize)?.unhidden();
+        let text = self.pool.text.get(&d.name).cloned().unwrap_or_default();
+        let lines: Vec<&str> = text.lines().map(str::trim).collect();
+        let before = |f: fn(&tcg_ir::Ability) -> bool| {
+            d.abilities[..ability as usize].iter().filter(|x| f(x.unhidden())).count()
+        };
+        match a {
+            tcg_ir::Ability::Triggered { .. } => {
+                let k = before(|x| matches!(x, tcg_ir::Ability::Triggered { .. }));
+                lines
+                    .iter()
+                    .filter(|l| l.starts_with("When ") || l.starts_with("Whenever ") || l.starts_with("At "))
+                    .nth(k)
+                    .map(|l| l.to_string())
+            }
+            tcg_ir::Ability::OpeningHand(_) => lines.iter().find(|l| l.contains("opening hand")).map(|l| l.to_string()),
+            tcg_ir::Ability::Activated { .. } => Some(self.ability_text(card, ability)),
+            _ => None,
+        }
     }
 
     pub(super) fn label(&self, g: &Game, kind: &DecisionKind, r: &Response) -> String {
@@ -174,7 +226,9 @@ impl Session {
                 // 603.3b: the source and the ability (two triggers of one source differ).
                 DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources, abilities }, .. } => {
                     match (sources.get(*n as usize), abilities.get(*n as usize)) {
-                        (Some(s), Some((card, a))) => format!("{}: {}", self.name(*s), self.trigger_text(*card, *a)),
+                        (Some(s), Some((card, a, origin))) => {
+                            format!("{}: {}", self.name(*s), self.trigger_text(*card, *a, origin.as_ref()))
+                        }
                         _ => "?".into(),
                     }
                 }

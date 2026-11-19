@@ -170,6 +170,7 @@ impl Game {
                         controller: c.controller,
                         env: a.args.clone(),
                         program: None,
+                        origin: None,
                     });
                 }
             }
@@ -297,6 +298,7 @@ impl Game {
                         env: env.clone(),
                         // A keyword's trigger carries its program, like a delayed trigger's.
                         program: l.keyword.as_ref().map(|_| alloc::sync::Arc::new(program.clone())),
+                        origin: l.keyword.as_ref().map(|(k, _)| crate::protocol::TriggerOrigin::Keyword(k.clone())),
                     });
                 }
             }
@@ -324,6 +326,7 @@ impl Game {
                     controller: d.controller,
                     env,
                     program: Some(d.program.clone()),
+                    origin: d.from.map(crate::protocol::TriggerOrigin::Ability),
                 });
                 if d.once {
                     ended.push(d.id);
@@ -539,7 +542,10 @@ impl Game {
         }
         if mine.len() > 1 {
             let sources = mine.iter().map(|&i| ts[i as usize].source).collect();
-            let abilities = mine.iter().map(|&i| (ts[i as usize].card, ts[i as usize].ability)).collect();
+            let abilities = mine
+                .iter()
+                .map(|&i| (ts[i as usize].card, ts[i as usize].ability, ts[i as usize].origin.clone()))
+                .collect();
             let max = mine.len() as u32 - 1;
             let kind = DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources, abilities }, min: 0, max };
             return Next::Ask(Frame::Triggers { choices: Some(mine) }, controller, kind);

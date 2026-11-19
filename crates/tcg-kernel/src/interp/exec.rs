@@ -274,6 +274,10 @@ impl Game {
                     program: program.clone(),
                     env: env.clone(),
                     id: None,
+                    from: match &f.prog {
+                        Prog::Ability(k) => Some(k.ability),
+                        Prog::Rule(_) => None,
+                    },
                 };
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
