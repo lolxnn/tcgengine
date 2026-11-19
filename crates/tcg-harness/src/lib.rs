@@ -166,10 +166,21 @@ pub fn random_setup_n(db: &CardDb, seed: u64, limits: Limits, players: usize, op
 }
 
 /// One random legal response; `None` if no decision is pending.
+///
+/// When passing priority is legal, the agent passes half the time and otherwise picks uniformly
+/// among the other responses. A player eventually stops acting: an agent choosing uniformly
+/// would activate a free repeatable ability ("{0}: …", Hyalopterous Lemure) forever, a loop the
+/// rules leave to the players (no loop detection, v0.5 §5.12).
 pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Option<Response> {
     g.pending()?;
     g.legal(buf);
     assert!(!buf.is_empty(), "a pending decision has at least one legal response");
+    if buf.len() > 1 && buf.contains(&Response::Pass) {
+        if rng.below(2) == 0 {
+            return Some(Response::Pass);
+        }
+        buf.retain(|r| *r != Response::Pass);
+    }
     Some(buf[rng.below(buf.len() as u64) as usize].clone())
 }
 
