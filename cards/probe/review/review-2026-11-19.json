@@ -1,0 +1,222 @@
+{
+  "reviewed": [
+    {
+      "name": "Ronom Serpent",
+      "verdict": "correct",
+      "doubt_answered": "Yes. 'When you control no snow lands' is a state trigger (603.8): it triggers once while the state holds and not again until that instance has left the stack. The kernel's state_triggers skips an ability that is already waiting or on the stack. If the state still holds after the trigger resolves (say the sacrifice was somehow prevented), it triggers again, as 603.8 requires.",
+      "notes": "The attack restriction binds d to the player being considered as defender. may_attack is checked per defending player, which also covers attacking a planeswalker that player controls, so 'defending player controls a snow land' is read correctly (508.1c). The type line and the snow supertype match the raw file.",
+      "rules": [
+        "603.8",
+        "508.1c"
+      ]
+    },
+    {
+      "name": "Desculpting Blast",
+      "verdict": "correct",
+      "doubt_answered": "Yes. 'If it was attacking' must be read before the bounce, since the object is in the hand afterwards. Binding (holds t attacking) in a let before the move does that. If the target is illegal the whole spell fails to resolve (single target, 608.2b), so no token is made.",
+      "notes": "The token is a 1/1 colorless Drone artifact creature (no colors given, so colorless) with flying and the can-block-only (has flying) restriction. That matches the card.",
+      "rules": [
+        "608.2b",
+        "608.2h",
+        "509.1b"
+      ]
+    },
+    {
+      "name": "Lantern of the Lost",
+      "verdict": "correct",
+      "doubt_answered": "Yes. (exile-from e (permanents (is this))) is the cost 'Exile this artifact' (count 1 by default). (objects graveyard any) is every object in every player's graveyard: the second argument is the predicate 'any', not an owner. The ETB target uses the same set, which is 'target card from a graveyard'.",
+      "notes": "Exiling all graveyards and then drawing happen in order, as the card says. Lantern is exiled as a cost, so it isn't in a graveyard when the ability resolves.",
+      "rules": [
+        "608.2c"
+      ]
+    },
+    {
+      "name": "Bladewing, Deathless Tyrant",
+      "verdict": "correct",
+      "doubt_answered": "Yes. In trigger_matches, a Damage event to a player matches when :to-player is given, and a Damage event to an object matches against the :to-object predicate. With both given, either kind of recipient matches: it is an OR, and the planeswalker predicate is read from the pre-damage projection. The count is an expression in the body, so it is evaluated at resolution and includes creatures that died in the same combat damage step, as the 2022-09-09 ruling says.",
+      "notes": "Flying and haste are present. The token is a 2/2 black Zombie Knight with menace.",
+      "rules": [
+        "510.2",
+        "603.2",
+        "608.2h"
+      ]
+    },
+    {
+      "name": "Dionus, Elvish Archdruid",
+      "verdict": "defect",
+      "doubt_answered": "The :if (your-turn) reading is fine. 'during your turn' is part of the trigger event, but writing it as an intervening if changes nothing: the turn can't change before the ability resolves (an end-the-turn effect would remove the ability from the stack anyway). The kernel also checks :if before the once-per-turn bookkeeping, so tapping on an opponent's turn doesn't use up the turn's trigger. The other half of the doubt fails: :once-each-turn does not count per granted instance. The kernel keys 'triggered this turn' on (source object, ability index): triggers.rs once_ok reads triggered_this_turn(l.source, l.ability) and the in-batch `fired` list. A granted ability's index is its index in the granter's card definition (chars.rs, Mod::GrantOwn pushes AbilityRef::Card { card: own_card, index }), and the granter's identity lives only in `provenance`, which the key ignores.",
+      "notes": "Situation 1 (ruling 2024-11-08): you control two Dionus, and one of them (or another Elf) becomes tapped during your turn. Card: both granted abilities trigger, so the Elf untaps twice over and gets two +1/+1 counters. Conversion: the first instance is pushed to `fired` with key (elf, i), and the second has the same key, so it is refused. One trigger, one counter. Situation 2 (same ruling): Dionus triggers for an Elf, then that Dionus leaves and a new Dionus enters in the same turn, and the Elf becomes tapped again. Card: the new ability can trigger. Conversion: triggered_this_turn(elf, i) is already set, so nothing happens. The card file is the natural conversion; the fault is the kernel's once-each-turn key, which must include the grant's provenance (the granting object, or the effect key). This affects every card that grants a 'triggers only once each turn' ability.",
+      "rules": [
+        "603.4",
+        "603.2",
+        "113.2c"
+      ]
+    },
+    {
+      "name": "Sephara, Sky's Blade",
+      "verdict": "correct",
+      "doubt_answered": "Yes. A static with :zone any granting the alternative cost to (is this) is how 113.6d works: an ability that sets an alternative cost for the object itself works wherever the card can be cast from. In cast/pay.rs and cast/mana.rs, tap-untapped checks only that the chosen objects are untapped battlefield objects. It doesn't check summoning sickness, which matches the ruling and 302.6, since this isn't a {T} cost.",
+      "notes": "The total cost is the alternative cost plus increases minus reductions, through the normal cost pipeline (118.9). 'Other creatures you control with flying have indestructible' uses `other`, so Sephara itself is excluded. That is right.",
+      "rules": [
+        "113.6d",
+        "118.9",
+        "302.6"
+      ]
+    },
+    {
+      "name": "Book Devourer",
+      "verdict": "correct",
+      "doubt_answered": "Yes. 'That many' is the number of cards discarded. Counting the hand just before discarding all of it gives that number. A card discarded with madness is still discarded (it goes to exile instead of the graveyard), so counting it is right.",
+      "notes": "dealt-damage with only :to-player doesn't match damage to planeswalkers, which matches 'to a player'. With an empty hand, both readings draw 0.",
+      "rules": [
+        "701.9a",
+        "702.35a",
+        "608.2h",
+        "118.12"
+      ]
+    },
+    {
+      "name": "Fateful Handoff",
+      "verdict": "correct",
+      "doubt_answered": "Yes. 'An opponent' with no stated chooser is a choice made while the effect is applied, and the spell's controller makes it (608.2d). A control change with no stated duration lasts indefinitely (:forever, 611.2a).",
+      "notes": "The draw comes before the control change, in the order written. The mana value is read from the permanent (an X in its cost is 0). If the target is no longer controlled by you, or isn't an artifact or creature, the spell doesn't resolve.",
+      "rules": [
+        "608.2d",
+        "611.2a",
+        "608.2b",
+        "202.3"
+      ]
+    },
+    {
+      "name": "Epicenter",
+      "verdict": "correct",
+      "doubt_answered": "Yes. The target is chosen whether or not threshold will apply, and an illegal target stops the whole spell (608.2b). Threshold replaces the effect with 'each player sacrifices all lands they control'. (sacrifice (permanents land)) has each controller sacrifice their own lands, since sacrifice always belongs to the controller (701.21a). Without threshold, the target player chooses one land and sacrifices it.",
+      "notes": "Threshold counts your graveyard at resolution, when Epicenter is still on the stack, so it isn't counted itself. That is correct.",
+      "rules": [
+        "608.2b",
+        "701.21a",
+        "608.2c"
+      ]
+    },
+    {
+      "name": "Sigil of the New Dawn",
+      "verdict": "correct",
+      "doubt_answered": "Yes. A creature goes to its owner's graveyard, so 'put into your graveyard from the battlefield' is the same as 'dies' with (owned-by you), read through look-back (603.10a). That also covers a creature you own dying under another player's control, and Sigil leaving at the same time (both rulings). (new-object x) finds the card in the graveyard (400.7). If it has left the graveyard, or it was a token, the move does nothing.",
+      "notes": "The optional {1}{W} payment comes first, and the return happens only if it was paid (118.12).",
+      "rules": [
+        "700.4",
+        "603.10a",
+        "400.7",
+        "118.12"
+      ]
+    },
+    {
+      "name": "Ravenous Demon // Archdemon of Greed",
+      "verdict": "correct",
+      "doubt_answered": "Yes. 'If you can't' means the sacrifice didn't happen (118.12). Choosing a Human you control and sacrificing it, then testing whether anything was sacrificed, covers both having no Human and a sacrifice that was stopped.",
+      "notes": "The front face's cost is to sacrifice a Human, its effect transforms it, and it can be activated only as a sorcery. The back face has a black color indicator, flying, trample and 9/9. The upkeep trigger is only on your own upkeep.",
+      "rules": [
+        "118.12",
+        "701.21a",
+        "712"
+      ]
+    },
+    {
+      "name": "Pillory of the Sleepless",
+      "verdict": "correct",
+      "doubt_answered": "Yes for Pillory. Inside a granted triggered ability, `you` is the controller of the object that has it: the listener's controller is the enchanted creature's controller (triggers.rs listeners), which matches the 2018-03-16 ruling. 'its upkeep' is that player's upkeep. The Dual Casting half of the doubt doesn't apply to this card.",
+      "notes": "Enchant creature, plus can't attack and can't block on the enchanted creature, is right.",
+      "rules": [
+        "603.3a",
+        "613.1f",
+        "303.4"
+      ]
+    },
+    {
+      "name": "Lightning Blow",
+      "verdict": "defect",
+      "doubt_answered": "Not exactly. (delayed (step-begins upkeep) :once ...) triggers at the next upkeep step that begins, but the card names one specific upkeep: the next turn's. The two differ when the next turn has no upkeep step, or when another upkeep step begins earlier.",
+      "notes": "Situation: Eon Hub ('Players skip their upkeep steps') is on the battlefield, which the rules allow (Eon Hub is in cards/raw, though not converted yet). You cast Lightning Blow. The next turn's upkeep is skipped (500.11), so on the card the delayed trigger never triggers and no card is drawn. Under the conversion the ability waits, and draws at the first upkeep after Eon Hub leaves, possibly many turns later. The same goes for an additional upkeep step later in the current turn (Paradox Haze style): the conversion draws then, but the card waits for the next turn's upkeep. The conversion needs the delayed trigger limited to the next turn, for example the turn number recorded at creation plus a turn check on the pattern, or a :next-turn lifetime. The first-strike half is correct.",
+      "rules": [
+        "603.7b",
+        "500.11",
+        "503.1"
+      ]
+    },
+    {
+      "name": "Blockbuster",
+      "verdict": "correct",
+      "doubt_answered": "Yes. 'each tapped creature and each player' is a single damage event (simultaneous), and (together …) proposes all the damage as one batch. The source `this` is the sacrificed enchantment, read through last known information (608.2h). Its characteristics as it last existed apply (red source, its controller for lifelink and similar).",
+      "notes": "'Tapped' is evaluated at resolution, and every player is hit, including the controller. Correct.",
+      "rules": [
+        "608.2h",
+        "120.2",
+        "101.4"
+      ]
+    },
+    {
+      "name": "Battalion Foot Soldier",
+      "verdict": "correct",
+      "doubt_answered": "Yes. The search prelude is a hidden choose with :up-to N. N is the number of matching cards in the library, which allows any number from 0 to all of them, and a hidden-zone search may find fewer (701.23b). Found cards are revealed and put into your hand. The shuffle happens only if you chose to search, since 'you may' covers the whole sentence.",
+      "notes": "Matching by name is correct for 'cards named Battalion Foot Soldier'.",
+      "rules": [
+        "701.23",
+        "701.23b",
+        "701.20"
+      ]
+    },
+    {
+      "name": "Kithkin Zealot",
+      "verdict": "correct",
+      "doubt_answered": "Yes. (count (permanents (and (or (color black) (color red)) (controlled-by p)))) counts each permanent once, whatever its colors (the 2008-08-01 ruling: a black-red creature counts once). It is evaluated at resolution, for the targeted opponent.",
+      "notes": "It targets an opponent, and the life gain goes to you.",
+      "rules": [
+        "105.2",
+        "608.2h"
+      ]
+    },
+    {
+      "name": "Realm of Koh",
+      "verdict": "correct",
+      "doubt_answered": "Yes. can-block-only (subtype spirit) is 'can't block non-Spirit creatures'. block-restriction (subtype spirit) is 'can be blocked only by Spirits', that is, 'can't be blocked by non-Spirit creatures' (509.1b).",
+      "notes": "Entering tapped is a replacement on its own entry, with the condition read before it enters, so basic lands entering at the same time aren't counted (the 2025-10-02 ruling, 614.12). The {T}: Add {B} ability is right. The token is a 1/1 colorless Spirit creature.",
+      "rules": [
+        "614.12",
+        "509.1b"
+      ]
+    },
+    {
+      "name": "Death's Caress",
+      "verdict": "correct",
+      "doubt_answered": "Yes. t is a live binding: after the destroy, a creature that left the battlefield is read through last known information (its Human type and toughness as it last existed, the 2011-01-22 ruling). A creature that survived (indestructible, regenerated) is read from the current state (the 2013-07-01 ruling). With an illegal target the spell doesn't resolve and no life is gained.",
+      "notes": "",
+      "rules": [
+        "608.2h",
+        "608.2b"
+      ]
+    },
+    {
+      "name": "Wormfang Crab",
+      "verdict": "correct",
+      "doubt_answered": "Yes. With no stated chooser, the trigger's controller chooses the opponent while the effect is applied (608.2d). That opponent then chooses another permanent you control, and it is exiled with the exile-linked binding. The leaves trigger returns the linked card under its owner's control (607.2a). If you control no other permanent, nothing is exiled.",
+      "notes": "If the Crab leaves before its ETB trigger resolves, the card is exiled with nothing to bring it back, exactly as the printed card works. 'Can't be blocked' is (unblockable).",
+      "rules": [
+        "608.2d",
+        "607.2a",
+        "603.6c"
+      ]
+    },
+    {
+      "name": "Forgotten Ancient",
+      "verdict": "correct",
+      "doubt_answered": "The composition matches 122.5 in every situation I could build. A move is a removal plus a put, and nothing moves if either part is impossible. 'Second object can't have counters' (Solemnity and similar) is detected because the count doesn't go up, and then nothing is removed. 'First object in the wrong zone' is the battlefield check. The amount is capped by the counters left, so the removal is always possible. A replacement that modifies the put (Hardened Scales) applies to the put while k counters are removed, which is what a move under 122.5 does. Putting before removing is unobservable: triggers wait and no SBA runs during resolution. A real move-counters verb would be clearer, and the doubt rightly flags that 29 corpus cards use the phrase, but this conversion isn't wrong.",
+      "notes": "'Other creatures' includes opponents' creatures (no controller restriction), which is correct. The first ability is 'whenever a player casts a spell, you may put a +1/+1 counter' on any player's cast, which is right. Per-creature choose-number from 0 (no minimum) allows moving none, which matches 'you may … any number', and the choices made during resolution match the 2022-12-08 ruling.",
+      "rules": [
+        "122.5",
+        "608.2d",
+        "603.2"
+      ]
+    }
+  ],
+  "summary": "20 cards reviewed: 18 correct, 2 defects, 0 unsure. Dionus, Elvish Archdruid: the card file is the natural conversion, but the kernel keys ':once-each-turn' on (object, ability index). Two Dionus grant two instances with the same key, so only one triggers when an Elf becomes tapped (the ruling says both do). An Elf granted the ability by a new Dionus later in the turn can't trigger again either. This is a kernel fix in triggers.rs once_ok and state triggered_this_turn: include the grant provenance. It affects every granted 'triggers only once each turn' ability. Lightning Blow: the delayed draw triggers at the next upkeep to begin, not specifically at the next turn's upkeep. With the next upkeep skipped (Eon Hub), the card never draws but the conversion draws at a later upkeep. With an extra upkeep later in the same turn, the conversion draws early. The rest, including every recorded doubt except those two, is confirmed."
+}

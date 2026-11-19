@@ -1,0 +1,102 @@
+[
+ {
+  "name": "Ronom Serpent",
+  "stem": "ronom-serpent--ff35e480-8ea2-47bb-bb2a-24cefe9c2139",
+  "doubt": "Ronom Serpent: the sacrifice is a state trigger (603.8) on 'no snow lands you control'; it re-triggers only after the state stops and starts holding again."
+ },
+ {
+  "name": "Desculpting Blast",
+  "stem": "desculpting-blast--2d80ee9c-55d4-4115-8a58-63e8460f9795",
+  "doubt": "Desculpting Blast: 'if it was attacking' is read before the bounce, as (holds t attacking) bound in a let."
+ },
+ {
+  "name": "Lantern of the Lost",
+  "stem": "lantern-of-the-lost--f0c4414f-f153-40f6-a3b3-94bcbf1d3e29",
+  "doubt": "Lantern of the Lost: 'Exile this artifact' as a cost written as (exile-from e (permanents (is this))); 'all cards from all graveyards' as (objects graveyard any)."
+ },
+ {
+  "name": "Bladewing, Deathless Tyrant",
+  "stem": "bladewing-deathless-tyrant--cc4bc5d7-ed37-4a80-a5e7-eb68c255cbef",
+  "doubt": "Bladewing, Deathless Tyrant: 'to a player or planeswalker' written with both :to-player and :to-object planeswalker on dealt-damage, which triggers.rs matches as an OR; the token count is read at resolution (ruling)."
+ },
+ {
+  "name": "Dionus, Elvish Archdruid",
+  "stem": "dionus-elvish-archdruid--d5e5cf55-eb9e-4f01-9056-791215411b27",
+  "doubt": "Dionus, Elvish Archdruid: 'during your turn' written as the trigger's :if (your-turn) (an intervening if; it can't change between trigger and resolution). :once-each-turn must count per granted instance and per object, as the rulings require (two Dionus give two independent abilities; a new Dionus gives a new ability)."
+ },
+ {
+  "name": "Sephara, Sky's Blade",
+  "stem": "sephara-sky-s-blade--ac8952c9-bd30-48cd-b964-7e6271f9cbc8",
+  "doubt": "Sephara, Sky's Blade: the alternative cost is (static :zone any (affect you (alternative-cost (is this) (cost {W} (tap-untapped \u2026 :count 4))))), read under 113.6d so it works wherever the card is cast from; the tapped creatures may be summoning-sick (ruling), which tap-untapped (not {T}) should allow."
+ },
+ {
+  "name": "Book Devourer",
+  "stem": "book-devourer--fb6d24cb-4e79-4d0c-b32f-47d5f709de1b",
+  "doubt": "Book Devourer: 'that many' is the hand size counted just before the discard; a replacement that moves a discarded card elsewhere (madness) would still count it as discarded."
+ },
+ {
+  "name": "Fateful Handoff",
+  "stem": "fateful-handoff--1ecde43f-e418-437b-8b8f-efe120f96cb3",
+  "doubt": "Fateful Handoff: 'An opponent' is read as an opponent the caster chooses on resolution (choose-player :by you); the control change is :forever."
+ },
+ {
+  "name": "Epicenter",
+  "stem": "epicenter--264cb7f6-6d36-4e58-87f4-83ccaa998a32",
+  "doubt": "Epicenter: with threshold the target player is still targeted (the spell fizzles if that player is an illegal target), then every player sacrifices all their lands; without it the target player chooses one land."
+ },
+ {
+  "name": "Sigil of the New Dawn",
+  "stem": "sigil-of-the-new-dawn--cb029c0f-b08a-4952-b236-8166b9f17119",
+  "doubt": "Sigil of the New Dawn: 'a creature is put into your graveyard from the battlefield' written as (dies x (owned-by you)), returning (new-object x) from the graveyard."
+ },
+ {
+  "name": "Ravenous Demon // Archdemon of Greed",
+  "stem": "ravenous-demon-archdemon-of-greed--18932bb9-e054-4ad6-80c8-d2f177312da0",
+  "doubt": "Ravenous Demon // Archdemon of Greed: 'If you can't' read as 'no Human was sacrificed' ((as s (sacrifice h)) then (if (not (exists s)) \u2026)), as Garruk Relentless does."
+ },
+ {
+  "name": "Pillory of the Sleepless",
+  "stem": "pillory-of-the-sleepless--74776491-29c3-46e6-989b-cf9a00bbfcef",
+  "doubt": "Pillory of the Sleepless / Dual Casting: `you` inside the granted ability is the enchanted creature's controller (the ruling for Pillory), and the Dual Casting copy is controlled by that player."
+ },
+ {
+  "name": "Lightning Blow",
+  "stem": "lightning-blow--6b7bbdb7-bdd5-4eb1-912e-f2f810772ac8",
+  "doubt": "Lightning Blow: the draw is a one-shot delayed trigger on the next upkeep step to begin (any player's), which is the next turn's upkeep since the current turn's upkeep has already begun when the spell can resolve."
+ },
+ {
+  "name": "Blockbuster",
+  "stem": "blockbuster--11e50e35-bf4b-4089-b0c9-360d9c014584",
+  "doubt": "Blockbuster: the damage to tapped creatures and to players is one simultaneous batch via (together (for-each \u2026) (for-each \u2026)); the source is the sacrificed enchantment (`this`, last known information)."
+ },
+ {
+  "name": "Battalion Foot Soldier",
+  "stem": "battalion-foot-soldier--f6f39a85-28b9-49f3-ab90-2ff99169de42",
+  "doubt": "Battalion Foot Soldier: 'any number' is the search's :up-to set to the count of matching cards in the library; the search stays hidden (701.23b lets the searcher find fewer)."
+ },
+ {
+  "name": "Kithkin Zealot",
+  "stem": "kithkin-zealot--7445122d-a943-493c-b7b6-3699cc07db0e",
+  "doubt": "Kithkin Zealot: \"black and/or red\" as (or (color black) (color red)), counted once per permanent, read on resolution against the targeted opponent."
+ },
+ {
+  "name": "Realm of Koh",
+  "stem": "realm-of-koh--bb9ce416-eef1-49e8-89a0-2b6837505070",
+  "doubt": "Realm of Koh: the token's \"can't block non-Spirit creatures\" is (can-block-only (subtype spirit)), \"can't be blocked by non-Spirit creatures\" is (block-restriction (subtype spirit))."
+ },
+ {
+  "name": "Death's Caress",
+  "stem": "death-s-caress--aac711d1-2fa0-42f9-9eda-a1642f3ff016",
+  "doubt": "Death's Caress: (holds t (subtype human)) and (toughness t) after (destroy t) are read through last known information if it left, and from the current state if it survived (ruling 2013-07-01)."
+ },
+ {
+  "name": "Wormfang Crab",
+  "stem": "wormfang-crab--4216f9ce-bdd9-4213-8c3f-e2ef4cd848f9",
+  "doubt": "Wormfang Crab: the opponent is picked by the controller with choose-player (2-player: the only opponent); the opponent chooses, the card is exiled with exile-linked so the leaves trigger returns it. If no other permanent exists nothing is exiled."
+ },
+ {
+  "name": "Forgotten Ancient",
+  "stem": "forgotten-ancient--2ef75cf3-30dc-4852-a6d1-1d6391fad022",
+  "doubt": "Forgotten Ancient: 'move any number of counters' composed per other creature as choose-number k (max: counters left), put k, then remove k only if the creature's +1/+1 count went up, all only while this is on the battlefield (122.5). With Hardened Scales-style replacements the put is modified while the removal stays k, which matches 122.5; a reviewer may prefer a real move-counters verb (29 corpus cards say 'move any number of \u2026 counters from')."
+ }
+]
