@@ -1,0 +1,19 @@
+(card "Yuriko, Hope from the Shadows"
+  (oracle-id "983f4fde-ab04-44f0-a294-c3b472de0b19")
+  (cost {U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; When Yuriko enters, choose one —
+  ; • Target creature gets -X/-0 until end of turn, where X is the number of cards in your graveyard.
+  ; • Surveil 2.
+  (triggered (enters x (is this))
+    (choose-one
+      (mode
+        (target t creature-permanent)
+        (let n (count (cards-in you graveyard any)))
+        (effect :end-of-turn (affect t (modify-pt (- 0 n) 0))))
+      (mode (surveil you 2)))))

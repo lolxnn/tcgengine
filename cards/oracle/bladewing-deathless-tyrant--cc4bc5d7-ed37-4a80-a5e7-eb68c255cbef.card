@@ -1,0 +1,14 @@
+(card "Bladewing, Deathless Tyrant"
+  (oracle-id "cc4bc5d7-ed37-4a80-a5e7-eb68c255cbef")
+  (cost {5}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon skeleton)
+  (pt 6 6)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever Bladewing deals combat damage to a player or planeswalker, for each creature card in your graveyard, create a 2/2 black Zombie Knight creature token with menace.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o planeswalker) :combat)
+    (create-tokens (count (cards-in you graveyard creature))
+      (token "Zombie Knight" (types creature) (subtypes zombie knight) (colors black) (pt 2 2) (keyword menace)))))

@@ -1,0 +1,10 @@
+(card "Screeching Sliver"
+  (oracle-id "88485575-e491-4ab7-a020-e52dd92ae085")
+  (cost {U})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; All Slivers have "{T}: Target player mills a card."
+  (static
+    (affect (permanents (subtype sliver))
+      (add-ability (activated (cost (tap)) (target t (players)) (mill t 1))))))

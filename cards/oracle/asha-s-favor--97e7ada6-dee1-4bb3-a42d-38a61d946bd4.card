@@ -1,0 +1,12 @@
+(card "Asha's Favor"
+  (oracle-id "97e7ada6-dee1-4bb3-a42d-38a61d946bd4")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has flying, first strike, and vigilance.
+  (static (affect (enchanted)
+    (add-ability (keyword flying))
+    (add-ability (keyword first-strike))
+    (add-ability (keyword vigilance)))))

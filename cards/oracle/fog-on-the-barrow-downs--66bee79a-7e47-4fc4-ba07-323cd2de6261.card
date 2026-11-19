@@ -1,0 +1,9 @@
+(card "Fog on the Barrow-Downs"
+  (oracle-id "66bee79a-7e47-4fc4-ba07-323cd2de6261")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature is a Spirit and can't attack or block. (It loses all other creature types.)
+  (static (affect (enchanted) (set-subtypes spirit) (cant-attack) (cant-block))))

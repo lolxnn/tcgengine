@@ -1,0 +1,13 @@
+(card "Savage Firecat"
+  (oracle-id "084e11d9-dd1d-4e8e-afc1-9be4ee04a510")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes elemental cat)
+  (pt 0 0)
+  ; Trample
+  (keyword trample)
+  ; This creature enters with seven +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 7))))
+  ; Whenever you tap a land for mana, remove a +1/+1 counter from this creature.
+  (triggered (becomes-tapped l (and land (controlled-by you)) :for-mana)
+    (remove-counters this +1/+1 1)))

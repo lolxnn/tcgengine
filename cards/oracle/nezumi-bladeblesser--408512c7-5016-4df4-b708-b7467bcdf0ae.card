@@ -1,0 +1,12 @@
+(card "Nezumi Bladeblesser"
+  (oracle-id "408512c7-5016-4df4-b708-b7467bcdf0ae")
+  (cost {2}{B})
+  (types creature)
+  (subtypes rat samurai)
+  (pt 3 2)
+  ; This creature has deathtouch as long as you control an artifact.
+  (static :if (exists (permanents (and artifact (controlled-by you))))
+    (affect this (add-ability (keyword deathtouch))))
+  ; This creature has menace as long as you control an enchantment. (It can't be blocked except by two or more creatures.)
+  (static :if (exists (permanents (and enchantment (controlled-by you))))
+    (affect this (add-ability (keyword menace)))))

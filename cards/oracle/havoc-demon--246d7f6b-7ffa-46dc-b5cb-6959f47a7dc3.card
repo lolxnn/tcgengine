@@ -1,0 +1,11 @@
+(card "Havoc Demon"
+  (oracle-id "246d7f6b-7ffa-46dc-b5cb-6959f47a7dc3")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature dies, all creatures get -5/-5 until end of turn.
+  (triggered (dies x (is this))
+    (effect :end-of-turn (affect (permanents creature) (modify-pt -5 -5)))))

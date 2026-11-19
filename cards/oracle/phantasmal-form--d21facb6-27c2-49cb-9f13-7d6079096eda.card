@@ -1,0 +1,11 @@
+(card "Phantasmal Form"
+  (oracle-id "d21facb6-27c2-49cb-9f13-7d6079096eda")
+  (cost {2}{U})
+  (types instant)
+  ; Until end of turn, up to two target creatures each have base power and toughness 3/3, gain flying, and become blue Illusions in addition to their other colors and types.
+  ; Draw a card.
+  (spell
+    (target ts creature-permanent :up-to 2)
+    (effect :end-of-turn
+      (affect ts (set-base-pt 3 3) (add-ability (keyword flying)) (add-colors blue) (add-subtypes illusion)))
+    (draw you 1)))

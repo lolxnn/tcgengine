@@ -1,0 +1,10 @@
+(card "Vodalian Mage"
+  (oracle-id "8dee4577-0315-4c9f-ab1c-0c68e2ab6a76")
+  (cost {2}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; {U}, {T}: Counter target spell unless its controller pays {1}.
+  (activated (cost {U} (tap))
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {1}) (counter s))))

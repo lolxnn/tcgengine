@@ -1,0 +1,16 @@
+(card "Justice, Vance Astrovik"
+  (oracle-id "184dba74-63ed-4820-9174-68adf26bfabf")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant hero)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When Justice enters, return up to one target nonland, nontoken permanent to its owner's hand.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (not token))) :up-to 1)
+    (move t :to hand))
+  ; Whenever another nonland permanent you control is returned to its owner's hand, put a +1/+1 counter on Justice.
+  (triggered (moves x (and other (not land) (controlled-by you)) :from battlefield :to hand)
+    (put-counters this +1/+1 1)))

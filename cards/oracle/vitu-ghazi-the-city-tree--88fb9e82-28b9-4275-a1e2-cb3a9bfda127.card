@@ -1,0 +1,8 @@
+(card "Vitu-Ghazi, the City-Tree"
+  (oracle-id "88fb9e82-28b9-4275-a1e2-cb3a9bfda127")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}{G}{W}, {T}: Create a 1/1 green Saproling creature token.
+  (activated (cost {2}{G}{W} (tap))
+    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

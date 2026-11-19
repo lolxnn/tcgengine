@@ -1,0 +1,12 @@
+(card "Goblin Tinkerer"
+  (oracle-id "0afc2d2f-4fdb-440f-9c35-45bf103c0437")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin artificer)
+  (pt 1 2)
+  ; {R}, {T}: Destroy target artifact. That artifact deals damage equal to its mana value to this creature.
+  ; Once destroyed, the artifact's mana value is its last known information (608.2h).
+  (activated (cost {R} (tap))
+    (target t (permanents artifact))
+    (destroy t)
+    (damage t (mana-value t) this)))

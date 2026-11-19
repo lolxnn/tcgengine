@@ -1,0 +1,9 @@
+(card "Reclamation Specialist"
+  (oracle-id "7c348d24-af26-4171-bfa7-44ce9bd36f06")
+  (cost {2}{B})
+  (types artifact creature)
+  (subtypes borg)
+  (pt 2 2)
+  ; {1}, Sacrifice an artifact creature: Draw a card.
+  (activated (cost {1} (sacrifice s (permanents (and artifact creature (controlled-by you)))))
+    (draw you 1)))

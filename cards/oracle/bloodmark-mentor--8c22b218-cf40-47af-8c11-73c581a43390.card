@@ -1,0 +1,8 @@
+(card "Bloodmark Mentor"
+  (oracle-id "8c22b218-cf40-47af-8c11-73c581a43390")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Red creatures you control have first strike.
+  (static (affect (permanents (and creature (color red) (controlled-by you))) (add-ability (keyword first-strike)))))

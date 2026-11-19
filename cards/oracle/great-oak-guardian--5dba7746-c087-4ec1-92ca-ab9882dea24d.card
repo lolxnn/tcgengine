@@ -1,0 +1,15 @@
+(card "Great Oak Guardian"
+  (oracle-id "5dba7746-c087-4ec1-92ca-ab9882dea24d")
+  (cost {5}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 4 5)
+  ; Flash
+  (keyword flash)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, creatures target player controls get +2/+2 until end of turn. Untap them.
+  (triggered (enters x (is this))
+    (target p (players))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by p))) (modify-pt 2 2)))
+    (untap (permanents (and creature (controlled-by p))))))

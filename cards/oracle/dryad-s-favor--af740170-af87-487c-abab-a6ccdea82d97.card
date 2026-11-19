@@ -1,0 +1,9 @@
+(card "Dryad's Favor"
+  (oracle-id "af740170-af87-487c-abab-a6ccdea82d97")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has forestwalk. (It can't be blocked as long as defending player controls a Forest.)
+  (static (affect (enchanted) (add-ability (keyword forestwalk)))))

@@ -1,0 +1,9 @@
+(card "Wrap in Flames"
+  (oracle-id "b46efd59-eda7-4fe6-ace7-67ca8f6c088d")
+  (cost {3}{R})
+  (types sorcery)
+  ; Wrap in Flames deals 1 damage to each of up to three target creatures. Those creatures can't block this turn.
+  (spell
+    (target ts creature-permanent :up-to 3)
+    (for-each t ts (damage this 1 t))
+    (effect :end-of-turn (affect ts (cant-block)))))

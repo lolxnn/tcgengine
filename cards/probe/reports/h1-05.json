@@ -1,0 +1,170 @@
+{
+  "batch": "h1-05",
+  "cards": [
+    {
+      "oracle_id": "97b386da-4bc0-4c39-a5cc-17e441c45127",
+      "name": "Carnassid",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "67457ecb-5ff2-4f5d-9039-b9e80f54bba8",
+      "name": "Charging Slateback",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/morph",
+          "sentence": "Morph {4}{R}"
+        }
+      ]
+    },
+    {
+      "oracle_id": "82246ef2-4267-4daf-9463-908c2e142e7d",
+      "name": "Crystal Golem",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "80686908-abb5-4728-a5f6-71baca27f467",
+      "name": "Curious Altisaur",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "45657f7f-9760-41f9-bcf7-9fbd2bbdb918",
+      "name": "Drill-Skimmer",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "c7adac8f-8187-49a0-80b2-3281d42f1b92",
+      "name": "Dromad Purebred",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "0ae74149-60fc-407a-8782-8865458606b5",
+      "name": "Fear of Burning Alive",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "NEW",
+          "proposed_id": "prose/noncombat-damage",
+          "construct": "a noncombat filter on damage event patterns (triggers and replacements): damage that isn't combat damage",
+          "rule": "120.2b, 510.2",
+          "pattern": "noncombat damage",
+          "corpus_matches": 40,
+          "sentence": "Delirium — Whenever a source you control deals noncombat damage to an opponent, if there are four or more card types among cards in your graveyard, this creature deals that amount of damage to target creature that player controls."
+        },
+        {
+          "id": "NEW",
+          "proposed_id": "prose/card-types-among",
+          "construct": "an expression counting the distinct card types among a set of cards (delirium and similar)",
+          "rule": "205.2a",
+          "pattern": "card types among cards in",
+          "corpus_matches": 85,
+          "sentence": "Delirium — Whenever a source you control deals noncombat damage to an opponent, if there are four or more card types among cards in your graveyard, this creature deals that amount of damage to target creature that player controls."
+        }
+      ]
+    },
+    {
+      "oracle_id": "8cf88fa8-2f47-4125-a59d-9c2b2d4765a7",
+      "name": "Flexible Waterbender",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/waterbend",
+          "sentence": "Waterbend {3}: This creature has base power and toughness 5/2 until end of turn."
+        }
+      ]
+    },
+    {
+      "oracle_id": "2ef75cf3-30dc-4852-a6d1-1d6391fad022",
+      "name": "Forgotten Ancient",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "131069a6-8f30-4caf-8934-3588837b5f7f",
+      "name": "Goblin Goliath",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "bc3576fb-3c08-456e-b3b6-9eb01b2366d6",
+      "name": "Hyalopterous Lemure",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "6ffbcaba-5437-4fb6-a2d6-e94b1e6dc1d2",
+      "name": "Kavu Mauler",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "d360ce89-d80d-4be6-be8c-7e7758cd5840",
+      "name": "Loathsome Troll",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "NEW",
+          "proposed_id": "prose/roll-a-die",
+          "construct": "a verb rolling an N-sided die (or several) and binding the result, for result tables and comparisons",
+          "rule": "706.1, 706.2",
+          "pattern": "\\broll(s|ed)? (a|one|two|three|four|five|six|x|\\d+|that many) (d\\d+|(\\d+|six|four|twenty)-sided di(c)?e)|\\broll(s)? (a|one|two) d\\d+",
+          "corpus_matches": 89,
+          "sentence": "{3}{G}: Roll a d20. Activate only if this card is in your graveyard."
+        }
+      ]
+    },
+    {
+      "oracle_id": "645005dd-3438-4b88-bb19-561f9679a022",
+      "name": "Oggyar Battle-Seer",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "bf0ee9da-6071-440c-9149-d441f730fcfb",
+      "name": "Persistent Constrictor",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/persist",
+          "sentence": "Persist"
+        }
+      ]
+    },
+    {
+      "oracle_id": "084e11d9-dd1d-4e8e-afc1-9be4ee04a510",
+      "name": "Savage Firecat",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "174cf7cd-3e8c-4f90-abc1-a78a0ce832d2",
+      "name": "Shu Soldier-Farmers",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "bf9a6242-b608-46ef-a059-7e757dd52e9b",
+      "name": "Thundering Mightmare",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/soulbond",
+          "sentence": "Soulbond / As long as Thundering Mightmare is paired with another creature, each of those creatures has \"Whenever an opponent casts a spell, put a +1/+1 counter on this creature.\""
+        }
+      ]
+    },
+    {
+      "oracle_id": "bc89face-92b1-47d3-8cdb-360b7334d3b8",
+      "name": "War-Trained Slasher",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "4216f9ce-bdd9-4213-8c3f-e2ef4cd848f9",
+      "name": "Wormfang Crab",
+      "outcome": "playable"
+    }
+  ],
+  "prelude_proposals": [],
+  "doubts": [
+    "Dromad Purebred: written with (one-or-more (dealt-damage …)) so simultaneous damage from several sources (e.g. two blockers) gains 1 life once, per the 2005 ruling read as one trigger per damage event; check that a batch is one damage event.",
+    "Forgotten Ancient: 'move any number of counters' composed per other creature as choose-number k (max: counters left), put k, then remove k only if the creature's +1/+1 count went up, all only while this is on the battlefield (122.5). With Hardened Scales-style replacements the put is modified while the removal stays k, which matches 122.5; a reviewer may prefer a real move-counters verb (29 corpus cards say 'move any number of … counters from').",
+    "War-Trained Slasher: 'attacks a battle' is (exists (permanents (and battle (is (attack-target x))))); the kernel excludes battles from the pool (db.rs) and only tracks attacks on players and planeswalkers, so the trigger can never fire today. That is correct while no battle exists; doubling uses +X/+0 with X locked at resolution (701.10b/c).",
+    "Savage Firecat: 'you tap a land for mana' read as a land you control becoming tapped for mana (becomes-tapped … :for-mana), as Manabarbs is written.",
+    "Wormfang Crab: the opponent is picked by the controller with choose-player (2-player: the only opponent); the opponent chooses, the card is exiled with exile-linked so the leaves trigger returns it. If no other permanent exists nothing is exiled.",
+    "Goblin Goliath: the doubling is an :end-of-turn replacement over damage from sources controlled by you at the time the damage is dealt, to any opponent.",
+    "Persistent Constrictor (known gap only): the rest composes: (step-begins upkeep :of (opponents)), lose-life (active-player), target :up-to 1 creature controlled by the active player. Flexible Waterbender likewise: set-base-pt 5 2 until end of turn. Charging Slateback: (cant-block). Thundering Mightmare: the 'paired' condition is part of soulbond (702.95), the granted trigger composes."
+  ]
+}

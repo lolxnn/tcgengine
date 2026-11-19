@@ -1,0 +1,16 @@
+(card "Niv-Mizzet, Dracogenius"
+  (oracle-id "899d58dc-60b2-4013-9f91-c1888c585d66")
+  (cost {2}{U}{U}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon wizard)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever Niv-Mizzet deals damage to a player, you may draw a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
+    (may :by you (draw you 1)))
+  ; {U}{R}: Niv-Mizzet deals 1 damage to any target.
+  (activated (cost {U}{R})
+    (target t any-target)
+    (damage this 1 t)))

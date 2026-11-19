@@ -1,0 +1,10 @@
+(card "Sandskin"
+  (oracle-id "13628636-7fc1-426e-abac-07fc35caf81b")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Prevent all combat damage that would be dealt to and dealt by enchanted creature.
+  (static (prevent (dealt-damage :source (s (is (enchanted))) :combat)))
+  (static (prevent (dealt-damage :to-object (o (is (enchanted))) :combat))))

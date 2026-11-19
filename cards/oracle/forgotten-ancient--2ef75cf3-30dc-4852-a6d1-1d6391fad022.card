@@ -1,0 +1,18 @@
+(card "Forgotten Ancient"
+  (oracle-id "2ef75cf3-30dc-4852-a6d1-1d6391fad022")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 0 3)
+  ; Whenever a player casts a spell, you may put a +1/+1 counter on this creature.
+  (triggered (casts s any) (may :by you (put-counters this +1/+1 1)))
+  ; At the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.
+  ; 122.5: moving is removing from this and putting on the other; when the counters can't be put
+  ; on that creature or this creature has left the battlefield, no counter moves.
+  (triggered (step-begins upkeep :of you)
+    (if (holds this (in-zone battlefield))
+      (for-each c (permanents (and creature other))
+        (choose-number k :by you :max (counters this +1/+1))
+        (let before (counters c +1/+1))
+        (put-counters c +1/+1 k)
+        (if (> (counters c +1/+1) before) (remove-counters this +1/+1 k))))))

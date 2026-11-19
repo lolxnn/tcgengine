@@ -1,0 +1,61 @@
+{
+  "batch": "h1-02",
+  "cards": [
+    {"oracle_id": "e05efd01-0202-4bd6-bac6-c6210819d463", "name": "Abby, Merciless Soldier", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/partner", "sentence": "Partner—Survivors (You can have two commanders if both have this ability.)"},
+       {"id": "NEW", "proposed_id": "prose/cast-trigger-of-the-spell-itself", "construct": "a triggered ability of a spell that functions on the stack: \"When you cast this spell\" (triggers are only listened for on the battlefield, command zone and graveyard)", "rule": "113.6k", "pattern": "(^|\\n)When you cast this spell", "corpus_matches": 88, "sentence": "When you cast this spell, create a number of 1/1 black Fungus Zombie creature tokens named Cordyceps Infected equal to the amount of mana spent to cast it."},
+       {"id": "NEW", "proposed_id": "prose/amount-of-mana-spent-to-cast", "construct": "an expression for the amount of mana spent to cast a spell (recorded from the payment)", "rule": "601.2h", "pattern": "(amount|number) of mana (that was )?spent to cast (it|this|that|them)", "corpus_matches": 25, "sentence": "When you cast this spell, create a number of 1/1 black Fungus Zombie creature tokens named Cordyceps Infected equal to the amount of mana spent to cast it."},
+       {"id": "NEW", "proposed_id": "prose/enters-under-control-of-chosen-player", "construct": "a self replacement effect that makes a permanent enter under the control of a chosen player (the as-enters/modify replacement changes have no controller change)", "rule": "614.12, 110.2a", "pattern": "\\benters under the control of", "corpus_matches": 4, "sentence": "Abby enters under the control of an opponent of your choice."}
+     ]},
+    {"oracle_id": "8c22b218-cf40-47af-8c11-73c581a43390", "name": "Bloodmark Mentor", "outcome": "playable"},
+    {"oracle_id": "774dce79-67e0-4820-8013-c7a7347993ce", "name": "Cathar Commando", "outcome": "playable"},
+    {"oracle_id": "14fe4531-96cd-415b-aa4a-b41fd271d902", "name": "Cemetery Illuminator", "outcome": "blocked",
+     "gaps": [
+       {"id": "NEW", "proposed_id": "prose/look-at-top-of-library-any-time", "construct": "a player may look at the top card of their library any time (private knowledge, not revealed to all); play-from-top exists but plays with the top card revealed (Garruk's Horde), which is wrong for these cards", "rule": "401.5", "pattern": "you may look at the top card of your library any time", "corpus_matches": 52, "sentence": "You may look at the top card of your library any time."},
+       {"id": "NEW", "proposed_id": "prose/once-each-turn-cast-permission", "construct": "a casting permission usable only once each turn (the permission is used up by the first spell cast with it each turn)", "rule": "601.3", "pattern": "once each turn, you may (cast|play)", "corpus_matches": 6, "sentence": "Once each turn, you may cast a spell from the top of your library if it shares a card type with a card exiled with this creature."}
+     ]},
+    {"oracle_id": "cb754749-a769-4c9c-b62b-4972dfc5069f", "name": "Dauthi Marauder", "outcome": "blocked",
+     "gaps": [{"id": "keyword/shadow", "sentence": "Shadow (This creature can block or be blocked by only creatures with shadow.)"}]},
+    {"oracle_id": "cbbea4e2-4b36-4965-89b6-00d2a564f146", "name": "First-Time Flyer", "outcome": "playable"},
+    {"oracle_id": "a965898b-9c68-46cb-82a5-a1e11397f68f", "name": "Ghitu Amplifier", "outcome": "blocked",
+     "gaps": [{"id": "keyword/kicker", "sentence": "Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)"}]},
+    {"oracle_id": "0afc2d2f-4fdb-440f-9c35-45bf103c0437", "name": "Goblin Tinkerer", "outcome": "playable"},
+    {"oracle_id": "170adfe9-ffbe-40b1-b665-e756e7eb0302", "name": "Jeering Instigator", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/morph", "sentence": "Morph {2}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)"},
+       {"id": "NEW", "proposed_id": "prose/turned-face-up-trigger", "construct": "a trigger event pattern for a permanent being turned face up (the turn-face-up verb exists, no event pattern matches it)", "rule": "708.8, 702.37e", "pattern": "(^|\\n)(when|whenever) [^.(]* (is|are) turned face up", "corpus_matches": 119, "sentence": "When this creature is turned face up, if it's your turn, gain control of another target creature until end of turn. Untap that creature. It gains haste until end of turn."}
+     ]},
+    {"oracle_id": "bfaf20a7-a11c-4f57-8eb6-b03b5223704d", "name": "Kentaro, the Smiling Cat", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/bushido", "sentence": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)"},
+       {"id": "NEW", "proposed_id": "prose/alternative-cost-from-the-spell", "construct": "an alternative cost granted to other spells whose amount depends on the spell being cast (X = that spell's mana value); alternative-cost's cost is evaluated without a binding for the spell", "rule": "118.9", "pattern": "rather than pay [^.]*mana cost[^.]*where X is", "corpus_matches": 2, "sentence": "You may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that spell's mana value."}
+     ]},
+    {"oracle_id": "7445122d-a943-493c-b7b6-3699cc07db0e", "name": "Kithkin Zealot", "outcome": "playable"},
+    {"oracle_id": "626f1dc3-3b14-4873-902f-ffec5487a97d", "name": "Lone Missionary", "outcome": "playable"},
+    {"oracle_id": "c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2", "name": "Looter il-Kor", "outcome": "blocked",
+     "gaps": [{"id": "keyword/shadow", "sentence": "Shadow (This creature can block or be blocked by only creatures with shadow.)"}]},
+    {"oracle_id": "24b5dbe3-578a-4897-8215-e723f00a8f1a", "name": "Merfolk Branchwalker", "outcome": "blocked",
+     "gaps": [{"id": "keyword/explore", "sentence": "When this creature enters, it explores."}]},
+    {"oracle_id": "9a2bc266-4076-4923-b201-5898b18cbad9", "name": "Passwall Adept", "outcome": "playable"},
+    {"oracle_id": "9485db26-7e03-4a66-beeb-627a3bc6f367", "name": "Propagator Drone", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/devoid", "sentence": "Devoid (This card has no color.)"},
+       {"id": "keyword/evolve", "sentence": "Creature tokens you control have evolve."}
+     ]},
+    {"oracle_id": "93e4308e-e701-440e-861a-a30324654095", "name": "Silverflame Squire // On Alert", "outcome": "blocked",
+     "gaps": [{"id": "layout/adventure", "sentence": "On Alert {2}{W} — Instant — Adventure: Target creature gets +2/+2 until end of turn. Untap it."}]},
+    {"oracle_id": "e23d88c4-8c9c-41cb-b4ff-ebb3f880ab63", "name": "Viashino Bladescout", "outcome": "playable"},
+    {"oracle_id": "47dd7ef4-7645-4878-ab91-261aa8fcf834", "name": "Zodiac Monkey", "outcome": "playable"},
+    {"oracle_id": "ae8773a3-05f2-4074-9a53-033b0c127235", "name": "Zuo Ci, the Mocking Sage", "outcome": "blocked",
+     "gaps": [{"id": "keyword/horsemanship", "sentence": "Zuo Ci can't be blocked by creatures with horsemanship."}]}
+  ],
+  "prelude_proposals": [],
+  "doubts": [
+    "Goblin Tinkerer: (damage t (mana-value t) this) after (destroy t): the destroyed artifact is the damage source and its mana value read from last known information (608.2h); check the kernel deals damage from a source that has left the battlefield (and that an indestructible artifact still deals it).",
+    "Passwall Adept: \"can't be blocked this turn\" written as (effect :end-of-turn (affect t (unblockable))), as in the other converted cards; per the ruling it doesn't unblock an already blocked creature.",
+    "Kithkin Zealot: \"black and/or red\" as (or (color black) (color red)), counted once per permanent, read on resolution against the targeted opponent.",
+    "First-Time Flyer: (subtype lesson) was accepted by the compiler; check it matches Lesson sorceries/instants in the graveyard.",
+    "Zuo Ci: blocked only because horsemanship is not a known keyword, so (has horsemanship) can't be named; with keyword/horsemanship defined it is (block-restriction (not (has horsemanship)))."
+  ]
+}

@@ -1,0 +1,8 @@
+(card "Zodiac Monkey"
+  (oracle-id "47dd7ef4-7645-4878-ab91-261aa8fcf834")
+  (cost {1}{G})
+  (types creature)
+  (subtypes monkey)
+  (pt 2 1)
+  ; Forestwalk
+  (keyword forestwalk))

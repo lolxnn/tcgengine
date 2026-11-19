@@ -1,0 +1,15 @@
+(card "Dragon Tyrant"
+  (oracle-id "6288865d-7f64-411f-a044-ca350cf6fb8d")
+  (cost {8}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Double strike
+  (keyword double-strike)
+  ; At the beginning of your upkeep, sacrifice this creature unless you pay {R}{R}{R}{R}.
+  (triggered (step-begins upkeep :of you) (unless-pays you (cost {R}{R}{R}{R}) (sacrifice this)))
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

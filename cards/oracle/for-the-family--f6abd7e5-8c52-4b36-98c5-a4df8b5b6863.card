@@ -1,0 +1,11 @@
+(card "For the Family"
+  (oracle-id "f6abd7e5-8c52-4b36-98c5-a4df8b5b6863")
+  (cost {G})
+  (types instant)
+  ; Target creature gets +2/+2 until end of turn. If you control four or more creatures, that
+  ; creature gets +4/+4 until end of turn instead.
+  (spell
+    (target t creature-permanent)
+    (if (>= (count (permanents (and creature (controlled-by you)))) 4)
+      (effect :end-of-turn (affect t (modify-pt 4 4)))
+      :else (effect :end-of-turn (affect t (modify-pt 2 2))))))

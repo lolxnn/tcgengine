@@ -1,0 +1,12 @@
+(card "Ancestral Mask"
+  (oracle-id "db5380ed-ba28-4ea2-abc3-4998e2022903")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 for each other enchantment on the battlefield.
+  (static
+    (affect (enchanted)
+      (modify-pt (* 2 (count (permanents (and enchantment other))))
+                 (* 2 (count (permanents (and enchantment other))))))))

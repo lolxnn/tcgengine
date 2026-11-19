@@ -1,0 +1,10 @@
+(card "First-Time Flyer"
+  (oracle-id "cbbea4e2-4b36-4965-89b6-00d2a564f146")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human pilot ally)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; This creature gets +1/+1 as long as there's a Lesson card in your graveyard.
+  (static :if (>= (count (cards-in you graveyard (subtype lesson))) 1) (affect this (modify-pt 1 1))))

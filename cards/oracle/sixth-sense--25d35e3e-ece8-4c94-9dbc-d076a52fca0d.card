@@ -1,0 +1,12 @@
+(card "Sixth Sense"
+  (oracle-id "25d35e3e-ece8-4c94-9dbc-d076a52fca0d")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has "Whenever this creature deals combat damage to a player, you may draw a card."
+  (static (affect (enchanted)
+    (add-ability
+      (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+        (may :by you (draw you 1)))))))

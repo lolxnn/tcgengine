@@ -1,0 +1,8 @@
+(card "Lone Missionary"
+  (oracle-id "626f1dc3-3b14-4873-902f-ffec5487a97d")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kor monk)
+  (pt 2 1)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4)))

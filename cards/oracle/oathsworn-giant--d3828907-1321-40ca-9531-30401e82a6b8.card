@@ -1,0 +1,10 @@
+(card "Oathsworn Giant"
+  (oracle-id "d3828907-1321-40ca-9531-30401e82a6b8")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes giant soldier)
+  (pt 3 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Other creatures you control get +0/+2 and have vigilance.
+  (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 0 2) (add-ability (keyword vigilance)))))

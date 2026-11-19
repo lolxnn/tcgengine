@@ -1,0 +1,13 @@
+(card "Final-Word Phantom"
+  (oracle-id "f07db0f7-7d25-4395-9af3-6b0ca9197b61")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit detective)
+  (pt 1 4)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; During each opponent's end step, you may cast spells as though they had flash.
+  ; (Every other player is an opponent: an opponent's turn is a turn that isn't yours.)
+  (static :if (and (not (your-turn)) (during end)) (affect you (flash-for any))))

@@ -1,0 +1,17 @@
+(card "Beledros Witherbloom"
+  (oracle-id "90194ff1-db61-463f-b5a3-15cd85311d0e")
+  (cost {5}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of each upkeep, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+  (triggered (step-begins upkeep)
+    (create-tokens 1
+      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+        (triggered (dies x (is this)) (gain-life you 1)))))
+  ; Pay 10 life: Untap all lands you control. Activate only once each turn.
+  (activated (cost (pay-life 10)) :once-each-turn
+    (untap (permanents (and land (controlled-by you))))))

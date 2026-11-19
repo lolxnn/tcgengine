@@ -1,0 +1,8 @@
+(card "Dromad Purebred"
+  (oracle-id "c7adac8f-8187-49a0-80b2-3281d42f1b92")
+  (cost {4}{W})
+  (types creature)
+  (subtypes camel beast)
+  (pt 1 5)
+  ; Whenever this creature is dealt damage, you gain 1 life.
+  (triggered (one-or-more (dealt-damage :to-object (o (is this)))) (gain-life you 1)))

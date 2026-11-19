@@ -1,0 +1,10 @@
+(card "Krosan Warchief"
+  (oracle-id "88350861-244c-4634-9bc9-e9a79401bd02")
+  (cost {2}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 2 2)
+  ; Beast spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype beast) (controlled-by you)) 1))
+  ; {1}{G}: Regenerate target Beast.
+  (activated (cost {1}{G}) (target t (permanents (subtype beast))) (regenerate t)))

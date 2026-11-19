@@ -1,0 +1,9 @@
+(card "Frenzied Rage"
+  (oracle-id "1a04c31c-f5e4-43ff-a5b5-207426b8dca6")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+1 and has menace. (It can't be blocked except by two or more creatures.)
+  (static (affect (enchanted) (modify-pt 2 1) (add-ability (keyword menace)))))

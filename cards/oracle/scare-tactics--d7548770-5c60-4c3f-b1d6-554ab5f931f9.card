@@ -1,0 +1,7 @@
+(card "Scare Tactics"
+  (oracle-id "d7548770-5c60-4c3f-b1d6-554ab5f931f9")
+  (cost {B})
+  (types instant)
+  ; Creatures you control get +1/+0 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

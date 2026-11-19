@@ -1,0 +1,11 @@
+(card "Break the Spell"
+  (oracle-id "b9d51e07-851f-4b7b-bffe-7c1efff0714c")
+  (cost {W})
+  (types instant)
+  ; Destroy target enchantment. If a permanent you controlled or a token was destroyed this way,
+  ; draw a card.
+  (spell
+    (target t (permanents enchantment))
+    (as d (destroy t))
+    (if (and (exists d) (or (holds t (controlled-by you)) (holds t token)))
+      (draw you 1))))

@@ -1,0 +1,10 @@
+(card "Restrain"
+  (oracle-id "5aa66cb0-86b9-4e85-9a17-df78416d682d")
+  (cost {2}{W})
+  (types instant)
+  ; Prevent all combat damage that would be dealt by target attacking creature this turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature attacking)))
+    (effect :end-of-turn (prevent (dealt-damage :source (s (is t)) :combat)))
+    (draw you 1)))

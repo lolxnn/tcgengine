@@ -5,204 +5,204 @@
 ecd28e2a-e172-4f4c-8416-b9a0d97ee497	Cloak of the Bat	A	2020-2026	1	h1-01	playable		playable
 f460ff80-8175-43f7-9810-540cf3817085	Collector's Vault	A	2020-2026	1	h1-01	playable		playable
 11cb509d-21af-48f1-b355-135ebd3e4bd1	Doomed Dissenter	A	2015-2019	1	h1-01	playable		playable
-84342991-b925-4064-a88f-b6d60fd931e7	Eon Hub	A	2003-2009	1	h1-01	blocked	NEW:skip a step (static replacement: players skip their untap/upkeep/draw steps)	
+84342991-b925-4064-a88f-b6d60fd931e7	Eon Hub	A	2003-2009	1	h1-01	blocked	prose/skip-step	
 f1c87913-9374-41d7-ae70-444d427290b4	Etherwrought Page	A	2003-2009	1	h1-01	playable		playable
-83b43aba-bf9c-4da2-967d-9daa632e97d2	Helm of the Host	A	2015-2019	1	h1-01	blocked	NEW:copy with exceptions (copiable modifications to a copy effect: isn't legendary, is also a type, has an ability)	
+83b43aba-bf9c-4da2-967d-9daa632e97d2	Helm of the Host	A	2015-2019	1	h1-01	blocked	prose/copy-with-exceptions	
 f4bd26d5-4448-451f-9909-b6dea1551af7	Implement of Combustion	A	2015-2019	1	h1-01	playable		playable
-66914a34-59b3-48a0-9305-ebd956d34f02	Invasion of Kaldheim // Pyre of the World Tree	A	2020-2026	1	h1-01	blocked	NEW:battle card type, Siege subtype: defense counters, protector choice, attacking battles, defeat trigger that exiles and casts it transformed NEW:effect duration: until the end of your next turn	
+66914a34-59b3-48a0-9305-ebd956d34f02	Invasion of Kaldheim // Pyre of the World Tree	A	2020-2026	1	h1-01	blocked	type/battle prose/until-end-of-your-next-turn	
 f0c4414f-f153-40f6-a3b3-94bcbf1d3e29	Lantern of the Lost	A	2020-2026	1	h1-01	playable		playable
 60957bfd-2460-429a-a7a7-d99424946f83	Mizzium Tank	B	2015-2019	1	h1-01	blocked	keyword/crew	
-f7289e62-ce5e-4f11-8d64-9fb62531b578	Obelisk Spider	A	2015-2019	1	h1-01	blocked	NEW:the player who puts counters, in the counters-put event pattern (:by PLAYERS)	
+f7289e62-ce5e-4f11-8d64-9fb62531b578	Obelisk Spider	A	2015-2019	1	h1-01	blocked	prose/counters-put-by-player	
 8d907a1b-f301-46a3-aa1c-25fb7f29c949	Otherworld Atlas	A	2010-2014	1	h1-01	playable		playable
-5d451958-25f3-4e70-8be2-c832f60f39e9	Serpent's Soul-Jar	A	2020-2026	1	h1-01	blocked	NEW:one-shot cast permission: may cast one spell from among a set of cards for a duration (used up by the first cast)	
+5d451958-25f3-4e70-8be2-c832f60f39e9	Serpent's Soul-Jar	A	2020-2026	1	h1-01	blocked	prose/one-shot-cast-permission	
 e842a4e5-ea0b-43ae-9ed8-93e30f4e7b8a	Short Sword	A	2015-2019	1	h1-01	playable		playable
-eea64b1f-d6a9-4f72-8612-efab4b124b63	Sunglasses of Urza	A	1993-2002	1	h1-01	blocked	NEW:spend mana as though it were mana of another color/type	
+eea64b1f-d6a9-4f72-8612-efab4b124b63	Sunglasses of Urza	A	1993-2002	1	h1-01	blocked	prose/spend-mana-as-though	
 99720c65-be96-4220-8ed4-720660bf6928	Thornglint Bridge	A	2020-2026	1	h1-01	playable		playable
 883a4180-9ede-4249-a4b8-3a29c998fb63	Tithing Blade // Consuming Sepulcher	B	2020-2026	1	h1-01	blocked	keyword/craft	
 18d0e6e1-3824-465d-9245-21e0174f551f	Xira, the Golden Sting	A	2020-2026	1	h1-01	playable		playable
-e05efd01-0202-4bd6-bac6-c6210819d463	Abby, Merciless Soldier	B	2020-2026	1	h1-02	missing		
-8c22b218-cf40-47af-8c11-73c581a43390	Bloodmark Mentor	A	2003-2009	1	h1-02	missing		
-774dce79-67e0-4820-8013-c7a7347993ce	Cathar Commando	A	2020-2026	1	h1-02	missing		
-14fe4531-96cd-415b-aa4a-b41fd271d902	Cemetery Illuminator	A	2020-2026	1	h1-02	missing		
-cb754749-a769-4c9c-b62b-4972dfc5069f	Dauthi Marauder	B	1993-2002	1	h1-02	missing		
-cbbea4e2-4b36-4965-89b6-00d2a564f146	First-Time Flyer	A	2020-2026	1	h1-02	missing		
-a965898b-9c68-46cb-82a5-a1e11397f68f	Ghitu Amplifier	B	2020-2026	1	h1-02	missing		
-0afc2d2f-4fdb-440f-9c35-45bf103c0437	Goblin Tinkerer	A	1993-2002	1	h1-02	missing		
-170adfe9-ffbe-40b1-b665-e756e7eb0302	Jeering Instigator	B	2010-2014	1	h1-02	missing		
-bfaf20a7-a11c-4f57-8eb6-b03b5223704d	Kentaro, the Smiling Cat	B	2003-2009	1	h1-02	missing		
-7445122d-a943-493c-b7b6-3699cc07db0e	Kithkin Zealot	A	2003-2009	1	h1-02	missing		
-626f1dc3-3b14-4873-902f-ffec5487a97d	Lone Missionary	A	2010-2014	1	h1-02	missing		
-c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2	Looter il-Kor	B	2003-2009	1	h1-02	missing		
-24b5dbe3-578a-4897-8215-e723f00a8f1a	Merfolk Branchwalker	B	2015-2019	1	h1-02	missing		
-9a2bc266-4076-4923-b201-5898b18cbad9	Passwall Adept	A	2015-2019	1	h1-02	missing		
-9485db26-7e03-4a66-beeb-627a3bc6f367	Propagator Drone	B	2020-2026	1	h1-02	missing		
-93e4308e-e701-440e-861a-a30324654095	Silverflame Squire // On Alert	B	2015-2019	1	h1-02	missing		
-e23d88c4-8c9c-41cb-b4ff-ebb3f880ab63	Viashino Bladescout	A	2003-2009	1	h1-02	missing		
-47dd7ef4-7645-4878-ab91-261aa8fcf834	Zodiac Monkey	A	1993-2002	1	h1-02	missing		
-ae8773a3-05f2-4074-9a53-033b0c127235	Zuo Ci, the Mocking Sage	A	1993-2002	1	h1-02	missing		
-b3b23c58-0b7a-4fe4-a8e8-5320a7605724	Bristling Hydra	A	2015-2019	1	h1-03	missing		
-5528d0f1-4774-419f-ba1e-b2abdbce8735	Cabal Surgeon	A	1993-2002	1	h1-03	missing		
-69cd25d2-206c-4572-95e7-d66973c94358	Dust Stalker	B	2015-2019	1	h1-03	missing		
-7b414f70-a9b1-42c3-9655-6aa520d3b19b	Fallow Wurm	A	1993-2002	1	h1-03	missing		
-6bcdbded-46f0-44b9-86ad-edd6414e7ef6	Heir of the Ancient Fang	A	2020-2026	1	h1-03	missing		
-6e0b3317-394d-42cc-a350-cb5ce051787a	Ill-Tempered Loner // Howlpack Avenger	B	2020-2026	1	h1-03	missing		
-10f274f9-9044-447b-81c9-d4906ad9e6be	Illuminor Szeras	A	2020-2026	1	h1-03	missing		
-98f9b97b-4c15-4d24-895a-a9bebb68e79b	Iroh, Dragon of the West	B	2020-2026	1	h1-03	missing		
-b338d879-189d-4b74-9d63-42920fdb9855	Kaervek, the Spiteful	A	2020-2026	1	h1-03	missing		
-1523671c-0cf4-442c-a5f8-c74ae31016e6	Kezzerdrix	A	1993-2002	1	h1-03	missing		
-88350861-244c-4634-9bc9-e9a79401bd02	Krosan Warchief	A	2003-2009	1	h1-03	missing		
-53c6c6bf-0256-424d-b937-1cc7d9e2d574	Little Bear	A	2020-2026	1	h1-03	missing		
-408512c7-5016-4df4-b708-b7467bcdf0ae	Nezumi Bladeblesser	A	2020-2026	1	h1-03	missing		
-36d04190-7ce3-431a-b18e-3a1895ec6fc7	Nightblade Brigade	B	2020-2026	1	h1-03	missing		
-fbe25c32-db20-464c-a0ed-d90e75b111a9	Pincer Spider	B	1993-2002	1	h1-03	missing		
-7c348d24-af26-4171-bfa7-44ce9bd36f06	Reclamation Specialist	A	2020-2026	1	h1-03	missing		
-d4c1dbc8-23d8-49e0-bc2d-d005e9215172	Sylvia Tilly, Joy of Discovery	A	2020-2026	1	h1-03	missing		
-6b2d1d7b-a4b4-46c3-a50b-df7e60f39ee2	Trygon Prime	A	2020-2026	1	h1-03	missing		
-556dd333-4066-41f7-98f6-41794754de71	Vile Entomber	A	2020-2026	1	h1-03	missing		
-6f477e2e-220e-48d9-9236-9564478e796a	Wort, Boggart Auntie	B	2003-2009	1	h1-03	missing		
-8687948c-456b-495b-9b31-f818c65624b6	Xyris, the Writhing Storm	A	2020-2026	1	h1-03	missing		
-b921a672-721e-4bd8-a10b-a6de8c13c7d8	Achilles Davenport	B	2020-2026	1	h1-04	missing		
-f6f39a85-28b9-49f3-ab90-2ff99169de42	Battalion Foot Soldier	A	2015-2019	1	h1-04	missing		
-77cff683-013c-4568-8ae0-f86ef0590fe1	Blade Instructor	B	2015-2019	1	h1-04	missing		
-79d34537-4633-4728-a1b3-5822119f0c84	Bonded Fetch	A	2003-2009	1	h1-04	missing		
-649300e2-c491-435d-92d5-f1b88f0e2e2e	Elite Javelineer	A	1993-2002	1	h1-04	missing		
-f07db0f7-7d25-4395-9af3-6b0ca9197b61	Final-Word Phantom	A	2020-2026	1	h1-04	missing		
-69fffad0-6469-4623-9977-347143fa7289	Graceful Cat	A	2015-2019	1	h1-04	missing		
-63e596a2-9126-4af6-8782-c38687d664ad	Heliod, Sun-Crowned	A	2020-2026	1	h1-04	missing		
-8b202c63-c961-4590-958f-d17e76610ab5	Indulgent Tormentor	A	2010-2014	1	h1-04	missing		
-294c1fed-9473-4fbe-b10e-71a7a432b98d	Jarl of the Forsaken	B	2020-2026	1	h1-04	missing		
-184dba74-63ed-4820-9174-68adf26bfabf	Justice, Vance Astrovik	A	2020-2026	1	h1-04	missing		
-b3122a15-c7ab-40f1-9632-f5fbc4484c59	Karplusan Minotaur	B	2003-2009	1	h1-04	missing		
-5542afeb-285f-4889-9d09-46ce20d0d189	Lesser Werewolf	A	1993-2002	1	h1-04	missing		
-75f047dc-4a51-494d-8765-fa7502d1fd06	Lost Order of Jarkeld	A	1993-2002	1	h1-04	missing		
-02f8ec49-f490-408b-a76e-58e160a5a5a7	Marsh Flitter	A	2003-2009	1	h1-04	missing		
-43923f24-7e95-4934-9a5c-8d9a5e06ddea	Myr Custodian	A	2020-2026	1	h1-04	missing		
-899d58dc-60b2-4013-9f91-c1888c585d66	Niv-Mizzet, Dracogenius	A	2010-2014	1	h1-04	missing		
-18932bb9-e054-4ad6-80c8-d2f177312da0	Ravenous Demon // Archdemon of Greed	A	2010-2014	1	h1-04	missing		
-8dee4577-0315-4c9f-ab1c-0c68e2ab6a76	Vodalian Mage	A	1993-2002	1	h1-04	missing		
-c566317e-cd82-46c1-b506-f41256d815f6	Wingblade Disciple	A	2020-2026	1	h1-04	missing		
-97b386da-4bc0-4c39-a5cc-17e441c45127	Carnassid	A	1993-2002	1	h1-05	missing		
-67457ecb-5ff2-4f5d-9039-b9e80f54bba8	Charging Slateback	B	1993-2002	1	h1-05	missing		
-82246ef2-4267-4daf-9463-908c2e142e7d	Crystal Golem	A	1993-2002	1	h1-05	missing		
-80686908-abb5-4728-a5f6-71baca27f467	Curious Altisaur	A	2020-2026	1	h1-05	missing		
-45657f7f-9760-41f9-bcf7-9fbd2bbdb918	Drill-Skimmer	A	2003-2009	1	h1-05	missing		
-c7adac8f-8187-49a0-80b2-3281d42f1b92	Dromad Purebred	A	2003-2009	1	h1-05	missing		
-0ae74149-60fc-407a-8782-8865458606b5	Fear of Burning Alive	A	2020-2026	1	h1-05	missing		
-8cf88fa8-2f47-4125-a59d-9c2b2d4765a7	Flexible Waterbender	B	2020-2026	1	h1-05	missing		
-2ef75cf3-30dc-4852-a6d1-1d6391fad022	Forgotten Ancient	A	2003-2009	1	h1-05	missing		
-131069a6-8f30-4caf-8934-3588837b5f7f	Goblin Goliath	A	2015-2019	1	h1-05	missing		
-bc3576fb-3c08-456e-b3b6-9eb01b2366d6	Hyalopterous Lemure	A	1993-2002	1	h1-05	missing		
-6ffbcaba-5437-4fb6-a2d6-e94b1e6dc1d2	Kavu Mauler	A	1993-2002	1	h1-05	missing		
-d360ce89-d80d-4be6-be8c-7e7758cd5840	Loathsome Troll	A	2020-2026	1	h1-05	missing		
-645005dd-3438-4b88-bb19-561f9679a022	Oggyar Battle-Seer	A	2020-2026	1	h1-05	missing		
-bf0ee9da-6071-440c-9149-d441f730fcfb	Persistent Constrictor	B	2020-2026	1	h1-05	missing		
-084e11d9-dd1d-4e8e-afc1-9be4ee04a510	Savage Firecat	A	1993-2002	1	h1-05	missing		
-174cf7cd-3e8c-4f90-abc1-a78a0ce832d2	Shu Soldier-Farmers	A	1993-2002	1	h1-05	missing		
-bf9a6242-b608-46ef-a059-7e757dd52e9b	Thundering Mightmare	B	2020-2026	1	h1-05	missing		
-bc89face-92b1-47d3-8cdb-360b7334d3b8	War-Trained Slasher	A	2020-2026	1	h1-05	missing		
-4216f9ce-bdd9-4213-8c3f-e2ef4cd848f9	Wormfang Crab	A	1993-2002	1	h1-05	missing		
-bd372a53-48f9-4e9a-ab00-0f9c4606d452	Adarkar Sentinel	A	1993-2002	1	h1-06	missing		
-d981d85c-e97b-4fe7-b415-6e73a3e7e35c	Akroan Crusader	A	2010-2014	1	h1-06	missing		
-7e6b9b59-cd68-4e3c-827b-38833c92d6eb	Atraxa, Praetors' Voice	A	2015-2019	1	h1-06	missing		
-90194ff1-db61-463f-b5a3-15cd85311d0e	Beledros Witherbloom	A	2020-2026	1	h1-06	missing		
-cc4bc5d7-ed37-4a80-a5e7-eb68c255cbef	Bladewing, Deathless Tyrant	A	2020-2026	1	h1-06	missing		
-785026c5-3f26-489c-8e26-96dd3ca6bc98	Breaker of Creation	B	2020-2026	1	h1-06	missing		
-6288865d-7f64-411f-a044-ca350cf6fb8d	Dragon Tyrant	A	2003-2009	1	h1-06	missing		
-d14fdc1d-62bc-4e9c-b79b-8c9c3232f0bc	Festerleech	A	2020-2026	1	h1-06	missing		
-ce25dd89-dcc7-4576-b148-ef4c1cd5290c	Fungal Colossus	A	2020-2026	1	h1-06	missing		
-5dba7746-c087-4ec1-92ca-ab9882dea24d	Great Oak Guardian	A	2015-2019	1	h1-06	missing		
-246d7f6b-7ffa-46dc-b5cb-6959f47a7dc3	Havoc Demon	A	2003-2009	1	h1-06	missing		
-67a025eb-6e65-435c-becb-b51085175292	Lantern Bearer // Lanterns' Lift	B	2020-2026	1	h1-06	missing		
-351988f0-59c6-492d-8a39-efa0329e1447	Maelstrom Djinn	B	2003-2009	1	h1-06	missing		
-ebf2974a-963e-425a-8f8c-55f0a36984c3	Nyxborn Rollicker	B	2010-2014	1	h1-06	missing		
-d3828907-1321-40ca-9531-30401e82a6b8	Oathsworn Giant	A	2003-2009	1	h1-06	missing		
-88485575-e491-4ab7-a020-e52dd92ae085	Screeching Sliver	A	2003-2009	1	h1-06	missing		
-bf526a0d-65cc-445f-b2b8-19a2cfdd836b	Sewer Rats	A	1993-2002	1	h1-06	missing		
-0068a341-92a5-470e-a565-9ace69eb04a8	Warden of the First Tree	A	2015-2019	1	h1-06	missing		
-92d17a26-bf73-4b62-b826-4cbe913d5c5e	Woodcloaker	B	2003-2009	1	h1-06	missing		
-9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f	Yidris, Maelstrom Wielder	A	2015-2019	1	h1-06	missing		
-983f4fde-ab04-44f0-a294-c3b472de0b19	Yuriko, Hope from the Shadows	A	2020-2026	1	h1-06	missing		
-db5380ed-ba28-4ea2-abc3-4998e2022903	Ancestral Mask	A	1993-2002	1	h1-07	missing		
-dcd41ed1-4a12-416b-8ba0-51a9c0927ddb	Binding Agony	A	1993-2002	1	h1-07	missing		
-6781166b-f6ab-4076-8e97-0cd9342f1b41	Charmed Stray	A	2015-2019	1	h1-07	missing		
-369aa9a6-af8a-432c-adff-ced2bb203dc7	Construct a Cosmic Cube	A	2020-2026	1	h1-07	missing		
-652e71a9-e46f-41b3-8695-76b3606b1955	Court of Ambition	A	2020-2026	1	h1-07	missing		
-8b85a5d4-1cc3-412d-99e7-778af68d79a5	Durable Handicraft	A	2015-2019	1	h1-07	missing		
-7a51780a-fa28-4ee0-94c7-4330800ca9cb	Endless One	A	2015-2019	1	h1-07	missing		
-8bc7c769-33e0-4482-95fc-b344b772e174	Expedition Envoy	A	2015-2019	1	h1-07	missing		playable (vanilla)
-88d4c611-3211-41b2-8453-6210f8394a0c	Font of Ire	A	2010-2014	1	h1-07	missing		
-1a04c31c-f5e4-43ff-a5b5-207426b8dca6	Frenzied Rage	A	2015-2019	1	h1-07	missing		
-13c1ca1e-cd17-49ef-bc31-97bff99ec1e3	Hopeful Eidolon	B	2010-2014	1	h1-07	missing		
-33fff722-5cc5-4d0e-b788-166b3edb1223	Hopeful Vigil	A	2020-2026	1	h1-07	missing		
-c7986014-30e0-4999-ab95-b86620471419	Mangara's Equity	A	1993-2002	1	h1-07	missing		
-1009d2a2-a145-46e1-ba14-7a42735062fc	Mire's Grasp	A	2020-2026	1	h1-07	missing		
-0feacc7c-b93e-4322-bc8b-b3c19006128e	Sandbender Scavengers	A	2020-2026	1	h1-07	missing		
-b6bde4eb-15f0-4e6e-9d25-459a2f75ccf2	Sheltering Boughs	A	2020-2026	1	h1-07	missing		
-32902854-2c64-431e-9d9c-9a23e52afb1b	Stormchaser Mage	B	2015-2019	1	h1-07	missing		
-398afdf2-4a12-430e-85c9-c68847230939	Sylvan Scavenging	A	2020-2026	1	h1-07	missing		
-7c376ea9-d50a-4cc3-ae40-7bac3a926f20	Tale of Katara and Toph	A	2020-2026	1	h1-07	missing		
-09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb	The Sea Devils	B	2020-2026	1	h1-07	missing		
-97e7ada6-dee1-4bb3-a42d-38a61d946bd4	Asha's Favor	A	2003-2009	1	h1-08	missing		
-11e50e35-bf4b-4089-b0c9-360d9c014584	Blockbuster	A	2003-2009	1	h1-08	missing		
-010e0d5c-e751-4f67-b305-8a598cc1f0de	Chamber of Manipulation	A	1993-2002	1	h1-08	missing		
-34424168-1353-46a9-9e60-d09a344c3573	Crushing Pain	A	2003-2009	1	h1-08	missing		
-a8f5cfa7-4956-4182-8e44-acf3493239f0	Dawn Charm	A	2003-2009	1	h1-08	missing		
-af740170-af87-487c-abab-a6ccdea82d97	Dryad's Favor	A	2010-2014	1	h1-08	missing		
-3f9ab49b-81fc-487e-8613-e30afcae164d	Dust Corona	A	2003-2009	1	h1-08	missing		
-e86870b1-4028-4111-9717-7005f86afe85	Feast of Dreams	A	2010-2014	1	h1-08	missing		
-53129de9-4809-4c8c-9d11-37369899e70a	Fight for the Throne	A	2020-2026	1	h1-08	missing		
-66bee79a-7e47-4fc4-ba07-323cd2de6261	Fog on the Barrow-Downs	A	2020-2026	1	h1-08	missing		
-a5e28749-18ea-4a2b-b7d9-905cf2913d4e	Inscription of Abundance	B	2020-2026	1	h1-08	missing		
-a43e98d1-684a-4198-bc7e-877b9f6d5357	Isildur's Fateful Strike	A	2020-2026	1	h1-08	missing		
-ea8c4a7d-f7fb-4620-b3a4-ae8280dd60d9	Magefire Wings	A	2003-2009	1	h1-08	missing		
-674e2683-31c0-4fee-95fb-98b1201e41e7	Mirrodin Besieged	A	2015-2019	1	h1-08	missing		
-d0bb7a44-f93b-4acb-b69f-81efe0a3ae2d	Motion Sickness	A	2020-2026	1	h1-08	missing		
-d21facb6-27c2-49cb-9f13-7d6079096eda	Phantasmal Form	A	2015-2019	1	h1-08	missing		
-13628636-7fc1-426e-abac-07fc35caf81b	Sandskin	A	1993-2002	1	h1-08	missing		
-fe1b0b19-0994-4bc7-ab6c-d1419d274f40	Search the City	A	2010-2014	1	h1-08	missing		
-cb029c0f-b08a-4952-b236-8166b9f17119	Sigil of the New Dawn	A	1993-2002	1	h1-08	missing		
-25d35e3e-ece8-4c94-9dbc-d076a52fca0d	Sixth Sense	A	2015-2019	1	h1-08	missing		
-4297ab35-9f16-4d9e-af77-010469ec4f59	Wild Wasteland	A	2020-2026	1	h1-08	missing		
-3bb518ff-399b-4ce7-b9ad-a1d563dd7792	Arch of Orazca	B	2015-2019	1	h1-09	missing		
-40ab2b22-9cf6-4a73-a05f-6ce496d10bf7	Bonus Round	A	2015-2019	1	h1-09	missing		
-b9d51e07-851f-4b7b-bffe-7c1efff0714c	Break the Spell	A	2020-2026	1	h1-09	missing		
-8b0a0991-2327-45ea-b47f-c31db367fa1d	Claim the Precious	A	2020-2026	1	h1-09	missing		
-ee81f37b-2a81-46d7-8d2f-9091123846c4	Crackling Doom	A	2010-2014	1	h1-09	missing		
-0456ec64-2c81-4763-a352-8ff64a4c3d6b	Deadly Rollick	A	2020-2026	1	h1-09	missing		
-ee3d1f44-e0ca-4ce9-be76-4b675a115156	Desertion	A	1993-2002	1	h1-09	missing		
-56773795-bd8b-4ac4-8f2c-a9d6275989bb	Elminster	A	2020-2026	1	h1-09	missing		
-f6abd7e5-8c52-4b36-98c5-a4df8b5b6863	For the Family	A	2020-2026	1	h1-09	missing		
-c77c3618-bc12-46a8-a4ef-073e359ff3f9	Gravedig	B	2020-2026	1	h1-09	missing		
-2fc070dc-f2f7-4648-8069-31d74790a39c	Hall of Heliod's Generosity	A	2015-2019	1	h1-09	missing		
-724c29a2-1783-401e-887c-2189afd5a944	Meditation Puzzle	B	2010-2014	1	h1-09	missing		
-c23e5b80-08d2-4e24-9908-fe2aa4f30f6f	Reliquary Tower	A	2003-2009	1	h1-09	missing		
-5aa66cb0-86b9-4e85-9a17-df78416d682d	Restrain	A	1993-2002	1	h1-09	missing		
-d7548770-5c60-4c3f-b1d6-554ab5f931f9	Scare Tactics	A	1993-2002	1	h1-09	missing		
-95bedd11-ed01-4cb1-bcdb-c5f9fdba8c79	Spreading Flames	A	2015-2019	1	h1-09	missing		
-a202276b-1f1b-4277-95ee-26877a204f5e	Sunbillow Verge	A	2020-2026	1	h1-09	missing		
-02418479-9455-417f-a6a1-004356faff37	Tundra	A	1993-2002	1	h1-09	missing		
-88fb9e82-28b9-4275-a1e2-cb3a9bfda127	Vitu-Ghazi, the City-Tree	A	2003-2009	1	h1-09	missing		
-4744b086-fea2-4992-bfef-68c58cdf9cf0	Wax // Wane	B	1993-2002	1	h1-09	missing		
-6cb8c627-6b2f-48a7-b2d9-8772defea560	Aphetto Dredging	A	1993-2002	1	h1-10	missing		
-68281e06-64e3-490b-8691-8f4169614ec0	Basri's Solidarity	A	2020-2026	1	h1-10	missing		
-fc401d42-80fa-4a17-937a-c230e9317543	Blood Feud	A	2010-2014	1	h1-10	missing		
-629f247c-1e64-4c32-8892-0716ed469d1c	Bumi Bash	A	2020-2026	1	h1-10	missing		
-e7a7ba65-ad14-41d5-889b-9bbeae9ab3f7	Crippling Fear	A	2020-2026	1	h1-10	missing		
-4af2e62f-150e-4fd0-98b0-c6e72f5f9a51	Expel the Unworthy	B	2020-2026	1	h1-10	missing		
-1ecde43f-e418-437b-8b8f-efe120f96cb3	Fateful Handoff	A	2020-2026	1	h1-10	missing		
-c3601f22-7b22-4116-8633-ba67841524bd	Feast of Succession	A	2020-2026	1	h1-10	missing		
-f8601f5f-0f7c-4689-9d15-137f1e82c49c	Generous Revival	A	2020-2026	1	h1-10	missing		
-eda60752-d225-4fd0-9f0f-9b99e321b8fa	Howling Fury	A	1993-2002	1	h1-10	missing		
-5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa	In Thrall to the Pit	B	2020-2026	1	h1-10	missing		
-616c7f45-5295-4b8c-a828-ff3a5ba4d917	Increasing Savagery	A	2010-2014	1	h1-10	missing		
-c7ca6371-73bb-4717-a148-0804b8f4c1e6	Kindle the Inner Flame	B	2020-2026	1	h1-10	missing		
-58a2d15f-1b4b-4303-b524-8cc0d1b3e7d2	Painful Truths	A	2015-2019	1	h1-10	missing		
-9f0bd777-f79d-47cd-83e3-85b80d5e7942	Riveteers Confluence	A	2020-2026	1	h1-10	missing		
-6874be51-623d-4eaf-a67a-2fcbb9a8ceca	Tempt with Bunnies	A	2020-2026	1	h1-10	missing		
-07995092-af6c-43b8-b30b-17e020ead37c	Thunderous Debut	B	2020-2026	1	h1-10	missing		
-7aae0a3d-8882-4485-a126-f06ea6593dcb	Titania's Command	A	2020-2026	1	h1-10	missing		
-3d28886c-46bf-4d2e-a257-cb9016cc3573	Waterbending Lesson	B	2020-2026	1	h1-10	missing		
-b46efd59-eda7-4fe6-ace7-67ca8f6c088d	Wrap in Flames	A	2010-2014	1	h1-10	missing		
+e05efd01-0202-4bd6-bac6-c6210819d463	Abby, Merciless Soldier	B	2020-2026	1	h1-02	blocked	keyword/partner prose/cast-trigger-of-the-spell-itself prose/amount-of-mana-spent-to-cast prose/enters-under-control-of-chosen-player	
+8c22b218-cf40-47af-8c11-73c581a43390	Bloodmark Mentor	A	2003-2009	1	h1-02	playable		playable
+774dce79-67e0-4820-8013-c7a7347993ce	Cathar Commando	A	2020-2026	1	h1-02	playable		playable
+14fe4531-96cd-415b-aa4a-b41fd271d902	Cemetery Illuminator	A	2020-2026	1	h1-02	blocked	prose/look-at-top-of-library-any-time prose/once-each-turn-cast-permission	
+cb754749-a769-4c9c-b62b-4972dfc5069f	Dauthi Marauder	B	1993-2002	1	h1-02	blocked	keyword/shadow	
+cbbea4e2-4b36-4965-89b6-00d2a564f146	First-Time Flyer	A	2020-2026	1	h1-02	playable		playable
+a965898b-9c68-46cb-82a5-a1e11397f68f	Ghitu Amplifier	B	2020-2026	1	h1-02	blocked	keyword/kicker	
+0afc2d2f-4fdb-440f-9c35-45bf103c0437	Goblin Tinkerer	A	1993-2002	1	h1-02	playable		playable
+170adfe9-ffbe-40b1-b665-e756e7eb0302	Jeering Instigator	B	2010-2014	1	h1-02	blocked	keyword/morph prose/turned-face-up-trigger	
+bfaf20a7-a11c-4f57-8eb6-b03b5223704d	Kentaro, the Smiling Cat	B	2003-2009	1	h1-02	blocked	keyword/bushido prose/alternative-cost-from-the-spell	
+7445122d-a943-493c-b7b6-3699cc07db0e	Kithkin Zealot	A	2003-2009	1	h1-02	playable		playable
+626f1dc3-3b14-4873-902f-ffec5487a97d	Lone Missionary	A	2010-2014	1	h1-02	playable		playable
+c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2	Looter il-Kor	B	2003-2009	1	h1-02	blocked	keyword/shadow	
+24b5dbe3-578a-4897-8215-e723f00a8f1a	Merfolk Branchwalker	B	2015-2019	1	h1-02	blocked	keyword/explore	
+9a2bc266-4076-4923-b201-5898b18cbad9	Passwall Adept	A	2015-2019	1	h1-02	playable		playable
+9485db26-7e03-4a66-beeb-627a3bc6f367	Propagator Drone	B	2020-2026	1	h1-02	blocked	keyword/devoid keyword/evolve	
+93e4308e-e701-440e-861a-a30324654095	Silverflame Squire // On Alert	B	2015-2019	1	h1-02	blocked	layout/adventure	
+e23d88c4-8c9c-41cb-b4ff-ebb3f880ab63	Viashino Bladescout	A	2003-2009	1	h1-02	playable		playable
+47dd7ef4-7645-4878-ab91-261aa8fcf834	Zodiac Monkey	A	1993-2002	1	h1-02	playable		playable
+ae8773a3-05f2-4074-9a53-033b0c127235	Zuo Ci, the Mocking Sage	A	1993-2002	1	h1-02	blocked	keyword/horsemanship	
+b3b23c58-0b7a-4fe4-a8e8-5320a7605724	Bristling Hydra	A	2015-2019	1	h1-03	blocked	cost/energy	
+5528d0f1-4774-419f-ba1e-b2abdbce8735	Cabal Surgeon	A	1993-2002	1	h1-03	playable		playable
+69cd25d2-206c-4572-95e7-d66973c94358	Dust Stalker	B	2015-2019	1	h1-03	blocked	keyword/devoid	
+7b414f70-a9b1-42c3-9655-6aa520d3b19b	Fallow Wurm	A	1993-2002	1	h1-03	playable		playable
+6bcdbded-46f0-44b9-86ad-edd6414e7ef6	Heir of the Ancient Fang	A	2020-2026	1	h1-03	playable		playable
+6e0b3317-394d-42cc-a350-cb5ce051787a	Ill-Tempered Loner // Howlpack Avenger	B	2020-2026	1	h1-03	blocked	keyword/daybound and nightbound	
+10f274f9-9044-447b-81c9-d4906ad9e6be	Illuminor Szeras	A	2020-2026	1	h1-03	playable		playable
+98f9b97b-4c15-4d24-895a-a9bebb68e79b	Iroh, Dragon of the West	B	2020-2026	1	h1-03	blocked	keyword/mentor keyword/firebending	
+b338d879-189d-4b74-9d63-42920fdb9855	Kaervek, the Spiteful	A	2020-2026	1	h1-03	playable		playable
+1523671c-0cf4-442c-a5f8-c74ae31016e6	Kezzerdrix	A	1993-2002	1	h1-03	playable		playable
+88350861-244c-4634-9bc9-e9a79401bd02	Krosan Warchief	A	2003-2009	1	h1-03	playable		playable
+53c6c6bf-0256-424d-b937-1cc7d9e2d574	Little Bear	A	2020-2026	1	h1-03	playable		playable
+408512c7-5016-4df4-b708-b7467bcdf0ae	Nezumi Bladeblesser	A	2020-2026	1	h1-03	playable		playable
+36d04190-7ce3-431a-b18e-3a1895ec6fc7	Nightblade Brigade	B	2020-2026	1	h1-03	blocked	keyword/mobilize	
+fbe25c32-db20-464c-a0ed-d90e75b111a9	Pincer Spider	B	1993-2002	1	h1-03	blocked	keyword/kicker	
+7c348d24-af26-4171-bfa7-44ce9bd36f06	Reclamation Specialist	A	2020-2026	1	h1-03	playable		playable
+d4c1dbc8-23d8-49e0-bc2d-d005e9215172	Sylvia Tilly, Joy of Discovery	A	2020-2026	1	h1-03	blocked	prose/reflexive-trigger	
+6b2d1d7b-a4b4-46c3-a50b-df7e60f39ee2	Trygon Prime	A	2020-2026	1	h1-03	playable		playable
+556dd333-4066-41f7-98f6-41794754de71	Vile Entomber	A	2020-2026	1	h1-03	playable		playable
+6f477e2e-220e-48d9-9236-9564478e796a	Wort, Boggart Auntie	B	2003-2009	1	h1-03	blocked	keyword/fear	
+8687948c-456b-495b-9b31-f818c65624b6	Xyris, the Writhing Storm	A	2020-2026	1	h1-03	blocked	prose/first-card-drawn-in-draw-step	
+b921a672-721e-4bd8-a10b-a6de8c13c7d8	Achilles Davenport	B	2020-2026	1	h1-04	blocked	keyword/freerunning	
+f6f39a85-28b9-49f3-ab90-2ff99169de42	Battalion Foot Soldier	A	2015-2019	1	h1-04	playable		playable
+77cff683-013c-4568-8ae0-f86ef0590fe1	Blade Instructor	B	2015-2019	1	h1-04	blocked	keyword/mentor	
+79d34537-4633-4728-a1b3-5822119f0c84	Bonded Fetch	A	2003-2009	1	h1-04	playable		playable
+649300e2-c491-435d-92d5-f1b88f0e2e2e	Elite Javelineer	A	1993-2002	1	h1-04	playable		playable
+f07db0f7-7d25-4395-9af3-6b0ca9197b61	Final-Word Phantom	A	2020-2026	1	h1-04	playable		playable
+69fffad0-6469-4623-9977-347143fa7289	Graceful Cat	A	2015-2019	1	h1-04	playable		playable
+63e596a2-9126-4af6-8782-c38687d664ad	Heliod, Sun-Crowned	A	2020-2026	1	h1-04	blocked	prose/devotion	
+8b202c63-c961-4590-958f-d17e76610ab5	Indulgent Tormentor	A	2010-2014	1	h1-04	playable		playable
+294c1fed-9473-4fbe-b10e-71a7a432b98d	Jarl of the Forsaken	B	2020-2026	1	h1-04	blocked	keyword/foretell prose/dealt-damage-this-turn-predicate	
+184dba74-63ed-4820-9174-68adf26bfabf	Justice, Vance Astrovik	A	2020-2026	1	h1-04	playable		playable
+b3122a15-c7ab-40f1-9632-f5fbc4484c59	Karplusan Minotaur	B	2003-2009	1	h1-04	blocked	keyword/cumulative upkeep prose/coin-flip-trigger prose/target-chosen-by-another-player	
+5542afeb-285f-4889-9d09-46ce20d0d189	Lesser Werewolf	A	1993-2002	1	h1-04	blocked	prose/blocking-or-blocked-by prose/pt-counters-other-than-plus-minus-one	
+75f047dc-4a51-494d-8765-fa7502d1fd06	Lost Order of Jarkeld	A	1993-2002	1	h1-04	blocked	prose/chosen-player	
+02f8ec49-f490-408b-a76e-58e160a5a5a7	Marsh Flitter	A	2003-2009	1	h1-04	playable		playable
+43923f24-7e95-4934-9a5c-8d9a5e06ddea	Myr Custodian	A	2020-2026	1	h1-04	blocked	prose/each-player-may-then-act-simultaneously	
+899d58dc-60b2-4013-9f91-c1888c585d66	Niv-Mizzet, Dracogenius	A	2010-2014	1	h1-04	playable		playable
+18932bb9-e054-4ad6-80c8-d2f177312da0	Ravenous Demon // Archdemon of Greed	A	2010-2014	1	h1-04	playable		playable
+8dee4577-0315-4c9f-ab1c-0c68e2ab6a76	Vodalian Mage	A	1993-2002	1	h1-04	playable		playable
+c566317e-cd82-46c1-b506-f41256d815f6	Wingblade Disciple	A	2020-2026	1	h1-04	blocked	prose/nth-event-each-turn-trigger	
+97b386da-4bc0-4c39-a5cc-17e441c45127	Carnassid	A	1993-2002	1	h1-05	playable		playable
+67457ecb-5ff2-4f5d-9039-b9e80f54bba8	Charging Slateback	B	1993-2002	1	h1-05	blocked	keyword/morph	
+82246ef2-4267-4daf-9463-908c2e142e7d	Crystal Golem	A	1993-2002	1	h1-05	playable		playable
+80686908-abb5-4728-a5f6-71baca27f467	Curious Altisaur	A	2020-2026	1	h1-05	playable		playable
+45657f7f-9760-41f9-bcf7-9fbd2bbdb918	Drill-Skimmer	A	2003-2009	1	h1-05	playable		playable
+c7adac8f-8187-49a0-80b2-3281d42f1b92	Dromad Purebred	A	2003-2009	1	h1-05	playable		playable
+0ae74149-60fc-407a-8782-8865458606b5	Fear of Burning Alive	A	2020-2026	1	h1-05	blocked	prose/noncombat-damage prose/card-types-among	
+8cf88fa8-2f47-4125-a59d-9c2b2d4765a7	Flexible Waterbender	B	2020-2026	1	h1-05	blocked	keyword/waterbend	
+2ef75cf3-30dc-4852-a6d1-1d6391fad022	Forgotten Ancient	A	2003-2009	1	h1-05	playable		playable
+131069a6-8f30-4caf-8934-3588837b5f7f	Goblin Goliath	A	2015-2019	1	h1-05	playable		playable
+bc3576fb-3c08-456e-b3b6-9eb01b2366d6	Hyalopterous Lemure	A	1993-2002	1	h1-05	playable		playable
+6ffbcaba-5437-4fb6-a2d6-e94b1e6dc1d2	Kavu Mauler	A	1993-2002	1	h1-05	playable		playable
+d360ce89-d80d-4be6-be8c-7e7758cd5840	Loathsome Troll	A	2020-2026	1	h1-05	blocked	prose/roll-a-die	
+645005dd-3438-4b88-bb19-561f9679a022	Oggyar Battle-Seer	A	2020-2026	1	h1-05	playable		playable
+bf0ee9da-6071-440c-9149-d441f730fcfb	Persistent Constrictor	B	2020-2026	1	h1-05	blocked	keyword/persist	
+084e11d9-dd1d-4e8e-afc1-9be4ee04a510	Savage Firecat	A	1993-2002	1	h1-05	playable		playable
+174cf7cd-3e8c-4f90-abc1-a78a0ce832d2	Shu Soldier-Farmers	A	1993-2002	1	h1-05	playable		playable
+bf9a6242-b608-46ef-a059-7e757dd52e9b	Thundering Mightmare	B	2020-2026	1	h1-05	blocked	keyword/soulbond	
+bc89face-92b1-47d3-8cdb-360b7334d3b8	War-Trained Slasher	A	2020-2026	1	h1-05	playable		playable
+4216f9ce-bdd9-4213-8c3f-e2ef4cd848f9	Wormfang Crab	A	1993-2002	1	h1-05	playable		playable
+bd372a53-48f9-4e9a-ab00-0f9c4606d452	Adarkar Sentinel	A	1993-2002	1	h1-06	playable		playable
+d981d85c-e97b-4fe7-b415-6e73a3e7e35c	Akroan Crusader	A	2010-2014	1	h1-06	playable		playable
+7e6b9b59-cd68-4e3c-827b-38833c92d6eb	Atraxa, Praetors' Voice	A	2015-2019	1	h1-06	playable		playable
+90194ff1-db61-463f-b5a3-15cd85311d0e	Beledros Witherbloom	A	2020-2026	1	h1-06	playable		playable
+cc4bc5d7-ed37-4a80-a5e7-eb68c255cbef	Bladewing, Deathless Tyrant	A	2020-2026	1	h1-06	playable		playable
+785026c5-3f26-489c-8e26-96dd3ca6bc98	Breaker of Creation	B	2020-2026	1	h1-06	blocked	keyword/annihilator prose/hexproof-from-quality cost/colorless	
+6288865d-7f64-411f-a044-ca350cf6fb8d	Dragon Tyrant	A	2003-2009	1	h1-06	playable		playable
+d14fdc1d-62bc-4e9c-b79b-8c9c3232f0bc	Festerleech	A	2020-2026	1	h1-06	playable		playable
+ce25dd89-dcc7-4576-b148-ef4c1cd5290c	Fungal Colossus	A	2020-2026	1	h1-06	blocked	prose/count-different-names	
+5dba7746-c087-4ec1-92ca-ab9882dea24d	Great Oak Guardian	A	2015-2019	1	h1-06	playable		playable
+246d7f6b-7ffa-46dc-b5cb-6959f47a7dc3	Havoc Demon	A	2003-2009	1	h1-06	playable		playable
+67a025eb-6e65-435c-becb-b51085175292	Lantern Bearer // Lanterns' Lift	B	2020-2026	1	h1-06	blocked	keyword/disturb	
+351988f0-59c6-492d-8a39-efa0329e1447	Maelstrom Djinn	B	2003-2009	1	h1-06	blocked	keyword/morph prose/turned-face-up-trigger keyword/vanishing	
+ebf2974a-963e-425a-8f8c-55f0a36984c3	Nyxborn Rollicker	B	2010-2014	1	h1-06	blocked	keyword/bestow	
+d3828907-1321-40ca-9531-30401e82a6b8	Oathsworn Giant	A	2003-2009	1	h1-06	playable		playable
+88485575-e491-4ab7-a020-e52dd92ae085	Screeching Sliver	A	2003-2009	1	h1-06	playable		playable
+bf526a0d-65cc-445f-b2b8-19a2cfdd836b	Sewer Rats	A	1993-2002	1	h1-06	blocked	prose/activation-limit-per-turn	
+0068a341-92a5-470e-a565-9ace69eb04a8	Warden of the First Tree	A	2015-2019	1	h1-06	blocked	cost/hybrid	
+92d17a26-bf73-4b62-b826-4cbe913d5c5e	Woodcloaker	B	2003-2009	1	h1-06	blocked	keyword/morph prose/turned-face-up-trigger	
+9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f	Yidris, Maelstrom Wielder	A	2015-2019	1	h1-06	blocked	keyword/cascade prose/grant-ability-to-later-spells	
+983f4fde-ab04-44f0-a294-c3b472de0b19	Yuriko, Hope from the Shadows	A	2020-2026	1	h1-06	playable		playable
+db5380ed-ba28-4ea2-abc3-4998e2022903	Ancestral Mask	A	1993-2002	1	h1-07	playable		playable
+dcd41ed1-4a12-416b-8ba0-51a9c0927ddb	Binding Agony	A	1993-2002	1	h1-07	playable		playable
+6781166b-f6ab-4076-8e97-0cd9342f1b41	Charmed Stray	A	2015-2019	1	h1-07	playable		playable
+369aa9a6-af8a-432c-adff-ced2bb203dc7	Construct a Cosmic Cube	A	2020-2026	1	h1-07	blocked	prose/nth-event-each-turn-trigger prose/counter-threshold-trigger prose/reflexive-trigger	
+652e71a9-e46f-41b3-8695-76b3606b1955	Court of Ambition	A	2020-2026	1	h1-07	blocked	prose/monarch	
+8b85a5d4-1cc3-412d-99e7-778af68d79a5	Durable Handicraft	A	2015-2019	1	h1-07	playable		playable
+7a51780a-fa28-4ee0-94c7-4330800ca9cb	Endless One	A	2015-2019	1	h1-07	playable		playable
+8bc7c769-33e0-4482-95fc-b344b772e174	Expedition Envoy	A	2015-2019	1	h1-07	playable		playable (vanilla)
+88d4c611-3211-41b2-8453-6210f8394a0c	Font of Ire	A	2010-2014	1	h1-07	playable		playable
+1a04c31c-f5e4-43ff-a5b5-207426b8dca6	Frenzied Rage	A	2015-2019	1	h1-07	playable		playable
+13c1ca1e-cd17-49ef-bc31-97bff99ec1e3	Hopeful Eidolon	B	2010-2014	1	h1-07	blocked	keyword/bestow	
+33fff722-5cc5-4d0e-b788-166b3edb1223	Hopeful Vigil	A	2020-2026	1	h1-07	playable		playable
+c7986014-30e0-4999-ab95-b86620471419	Mangara's Equity	A	1993-2002	1	h1-07	blocked	prose/choose-among-listed-colors	
+1009d2a2-a145-46e1-ba14-7a42735062fc	Mire's Grasp	A	2020-2026	1	h1-07	playable		playable
+0feacc7c-b93e-4322-bc8b-b3c19006128e	Sandbender Scavengers	A	2020-2026	1	h1-07	blocked	prose/reflexive-trigger	
+b6bde4eb-15f0-4e6e-9d25-459a2f75ccf2	Sheltering Boughs	A	2020-2026	1	h1-07	playable		playable
+32902854-2c64-431e-9d9c-9a23e52afb1b	Stormchaser Mage	B	2015-2019	1	h1-07	blocked	keyword/prowess	
+398afdf2-4a12-430e-85c9-c68847230939	Sylvan Scavenging	A	2020-2026	1	h1-07	playable		playable
+7c376ea9-d50a-4cc3-ae40-7bac3a926f20	Tale of Katara and Toph	A	2020-2026	1	h1-07	blocked	prose/nth-event-each-turn-trigger	
+09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb	The Sea Devils	B	2020-2026	1	h1-07	blocked	layout/saga	
+97e7ada6-dee1-4bb3-a42d-38a61d946bd4	Asha's Favor	A	2003-2009	1	h1-08	playable		playable
+11e50e35-bf4b-4089-b0c9-360d9c014584	Blockbuster	A	2003-2009	1	h1-08	playable		playable
+010e0d5c-e751-4f67-b305-8a598cc1f0de	Chamber of Manipulation	A	1993-2002	1	h1-08	playable		playable
+34424168-1353-46a9-9e60-d09a344c3573	Crushing Pain	A	2003-2009	1	h1-08	blocked	prose/dealt-damage-this-turn-predicate	
+a8f5cfa7-4956-4182-8e44-acf3493239f0	Dawn Charm	A	2003-2009	1	h1-08	blocked	prose/targets-a-player	
+af740170-af87-487c-abab-a6ccdea82d97	Dryad's Favor	A	2010-2014	1	h1-08	playable		playable
+3f9ab49b-81fc-487e-8613-e30afcae164d	Dust Corona	A	2003-2009	1	h1-08	playable		playable
+e86870b1-4028-4111-9717-7005f86afe85	Feast of Dreams	A	2010-2014	1	h1-08	playable		playable
+53129de9-4809-4c8c-9d11-37369899e70a	Fight for the Throne	A	2020-2026	1	h1-08	blocked	prose/monarch prose/commander-designation prose/delayed-trigger-intervening-if	
+66bee79a-7e47-4fc4-ba07-323cd2de6261	Fog on the Barrow-Downs	A	2020-2026	1	h1-08	playable		playable
+a5e28749-18ea-4a2b-b7d9-905cf2913d4e	Inscription of Abundance	B	2020-2026	1	h1-08	blocked	keyword/kicker prose/conditional-mode-count	
+a43e98d1-684a-4198-bc7e-877b9f6d5357	Isildur's Fateful Strike	A	2020-2026	1	h1-08	blocked	prose/legendary-spell-casting-restriction	
+ea8c4a7d-f7fb-4620-b3a4-ae8280dd60d9	Magefire Wings	A	2003-2009	1	h1-08	playable		playable
+674e2683-31c0-4fee-95fb-98b1201e41e7	Mirrodin Besieged	A	2015-2019	1	h1-08	blocked	prose/effect-loses-the-game	
+d0bb7a44-f93b-4acb-b69f-81efe0a3ae2d	Motion Sickness	A	2020-2026	1	h1-08	blocked	keyword/roll to visit your attractions	
+d21facb6-27c2-49cb-9f13-7d6079096eda	Phantasmal Form	A	2015-2019	1	h1-08	playable		playable
+13628636-7fc1-426e-abac-07fc35caf81b	Sandskin	A	1993-2002	1	h1-08	playable		playable
+fe1b0b19-0994-4bc7-ab6c-d1419d274f40	Search the City	A	2010-2014	1	h1-08	blocked	prose/land-played-trigger prose/same-name-as-any-of prose/extra-turn	
+cb029c0f-b08a-4952-b236-8166b9f17119	Sigil of the New Dawn	A	1993-2002	1	h1-08	playable		playable
+25d35e3e-ece8-4c94-9dbc-d076a52fca0d	Sixth Sense	A	2015-2019	1	h1-08	playable		playable
+4297ab35-9f16-4d9e-af77-010469ec4f59	Wild Wasteland	A	2020-2026	1	h1-08	blocked	prose/skip-step	
+3bb518ff-399b-4ce7-b9ad-a1d563dd7792	Arch of Orazca	B	2015-2019	1	h1-09	blocked	keyword/ascend	
+40ab2b22-9cf6-4a73-a05f-6ce496d10bf7	Bonus Round	A	2015-2019	1	h1-09	blocked	prose/choose-new-targets-by-copy-controller	
+b9d51e07-851f-4b7b-bffe-7c1efff0714c	Break the Spell	A	2020-2026	1	h1-09	playable		playable
+8b0a0991-2327-45ea-b47f-c31db367fa1d	Claim the Precious	A	2020-2026	1	h1-09	blocked	prose/the-ring-tempts-you	
+ee81f37b-2a81-46d7-8d2f-9091123846c4	Crackling Doom	A	2010-2014	1	h1-09	playable		playable
+0456ec64-2c81-4763-a352-8ff64a4c3d6b	Deadly Rollick	A	2020-2026	1	h1-09	blocked	prose/commander-designation	
+ee3d1f44-e0ca-4ce9-be76-4b675a115156	Desertion	A	1993-2002	1	h1-09	blocked	prose/countered-spell-to-battlefield-under-control	
+56773795-bd8b-4ac4-8f2c-a9d6275989bb	Elminster	A	2020-2026	1	h1-09	blocked	prose/scry-trigger prose/next-spell-cost-reduction prose/can-be-your-commander	
+f6abd7e5-8c52-4b36-98c5-a4df8b5b6863	For the Family	A	2020-2026	1	h1-09	playable		playable
+c77c3618-bc12-46a8-a4ef-073e359ff3f9	Gravedig	B	2020-2026	1	h1-09	blocked	keyword/entwine	
+2fc070dc-f2f7-4648-8069-31d74790a39c	Hall of Heliod's Generosity	A	2015-2019	1	h1-09	playable		playable
+724c29a2-1783-401e-887c-2189afd5a944	Meditation Puzzle	B	2010-2014	1	h1-09	blocked	keyword/convoke	
+c23e5b80-08d2-4e24-9908-fe2aa4f30f6f	Reliquary Tower	A	2003-2009	1	h1-09	playable		playable
+5aa66cb0-86b9-4e85-9a17-df78416d682d	Restrain	A	1993-2002	1	h1-09	playable		playable
+d7548770-5c60-4c3f-b1d6-554ab5f931f9	Scare Tactics	A	1993-2002	1	h1-09	playable		playable
+95bedd11-ed01-4cb1-bcdb-c5f9fdba8c79	Spreading Flames	A	2015-2019	1	h1-09	playable		playable
+a202276b-1f1b-4277-95ee-26877a204f5e	Sunbillow Verge	A	2020-2026	1	h1-09	playable		playable
+02418479-9455-417f-a6a1-004356faff37	Tundra	A	1993-2002	1	h1-09	playable		playable
+88fb9e82-28b9-4275-a1e2-cb3a9bfda127	Vitu-Ghazi, the City-Tree	A	2003-2009	1	h1-09	playable		playable
+4744b086-fea2-4992-bfef-68c58cdf9cf0	Wax // Wane	B	1993-2002	1	h1-09	blocked	layout/split	
+6cb8c627-6b2f-48a7-b2d9-8772defea560	Aphetto Dredging	A	1993-2002	1	h1-10	blocked	prose/choice-before-targets	
+68281e06-64e3-490b-8691-8f4169614ec0	Basri's Solidarity	A	2020-2026	1	h1-10	playable		playable
+fc401d42-80fa-4a17-937a-c230e9317543	Blood Feud	A	2010-2014	1	h1-10	playable		playable
+629f247c-1e64-4c32-8892-0716ed469d1c	Bumi Bash	A	2020-2026	1	h1-10	playable		playable
+e7a7ba65-ad14-41d5-889b-9bbeae9ab3f7	Crippling Fear	A	2020-2026	1	h1-10	playable		playable
+4af2e62f-150e-4fd0-98b0-c6e72f5f9a51	Expel the Unworthy	B	2020-2026	1	h1-10	blocked	keyword/kicker	
+1ecde43f-e418-437b-8b8f-efe120f96cb3	Fateful Handoff	A	2020-2026	1	h1-10	playable		playable
+c3601f22-7b22-4116-8633-ba67841524bd	Feast of Succession	A	2020-2026	1	h1-10	blocked	prose/monarch	
+f8601f5f-0f7c-4689-9d15-137f1e82c49c	Generous Revival	A	2020-2026	1	h1-10	playable		playable
+eda60752-d225-4fd0-9f0f-9b99e321b8fa	Howling Fury	A	1993-2002	1	h1-10	playable		playable
+5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa	In Thrall to the Pit	B	2020-2026	1	h1-10	blocked	keyword/kicker	
+616c7f45-5295-4b8c-a828-ff3a5ba4d917	Increasing Savagery	A	2010-2014	1	h1-10	blocked	prose/cast-from-zone	
+c7ca6371-73bb-4717-a148-0804b8f4c1e6	Kindle the Inner Flame	B	2020-2026	1	h1-10	blocked	keyword/behold prose/copy-with-exceptions type/kindred	
+58a2d15f-1b4b-4303-b524-8cc0d1b3e7d2	Painful Truths	A	2015-2019	1	h1-10	blocked	prose/colors-of-mana-spent-to-cast	
+9f0bd777-f79d-47cd-83e3-85b80d5e7942	Riveteers Confluence	A	2020-2026	1	h1-10	blocked	prose/choose-n-modes prose/repeated-modes	
+6874be51-623d-4eaf-a67a-2fcbb9a8ceca	Tempt with Bunnies	A	2020-2026	1	h1-10	blocked	prose/each-opponent-may-for-each-who-does	
+07995092-af6c-43b8-b30b-17e020ead37c	Thunderous Debut	B	2020-2026	1	h1-10	blocked	keyword/bargain	
+7aae0a3d-8882-4485-a126-f06ea6593dcb	Titania's Command	A	2020-2026	1	h1-10	blocked	prose/choose-n-modes	
+3d28886c-46bf-4d2e-a257-cb9016cc3573	Waterbending Lesson	B	2020-2026	1	h1-10	blocked	keyword/waterbend	
+b46efd59-eda7-4fe6-ace7-67ca8f6c088d	Wrap in Flames	A	2010-2014	1	h1-10	playable		playable
 ffa3b20b-d77b-43d5-86ac-6a591df1877f	Auxiliary Boosters	A	2020-2026	2	h2-01	missing		
 27e04c41-f42c-4d60-8a71-ec2d7c326f64	Azorius Cluestone	A	2010-2014	2	h2-01	missing		
 1ce6ae30-33c3-4f05-9286-69b0871b1c2d	Bloodstone Cameo	A	1993-2002	2	h2-01	missing		

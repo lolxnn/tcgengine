@@ -1,0 +1,14 @@
+(card "Atraxa, Praetors' Voice"
+  (oracle-id "7e6b9b59-cd68-4e3c-827b-38833c92d6eb")
+  (cost {G}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian angel horror)
+  (pt 4 4)
+  ; Flying, vigilance, deathtouch, lifelink
+  (keyword flying)
+  (keyword vigilance)
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; At the beginning of your end step, proliferate.
+  (triggered (step-begins end :of you) (proliferate you)))

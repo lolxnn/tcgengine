@@ -1,0 +1,9 @@
+(card "Magefire Wings"
+  (oracle-id "ea8c4a7d-f7fb-4620-b3a4-ae8280dd60d9")
+  (cost {U}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+0 and has flying.
+  (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword flying)))))

@@ -1,0 +1,9 @@
+(card "Hyalopterous Lemure"
+  (oracle-id "bc3576fb-3c08-456e-b3b6-9eb01b2366d6")
+  (cost {4}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 3)
+  ; {0}: This creature gets -1/-0 and gains flying until end of turn.
+  (activated (cost {0})
+    (effect :end-of-turn (affect this (modify-pt -1 0) (add-ability (keyword flying))))))

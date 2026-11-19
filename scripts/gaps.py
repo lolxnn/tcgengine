@@ -6,10 +6,13 @@
                                       corpus counts for every pattern; hand columns are kept
     scripts/gaps.py list [KIND]       the registry, open gaps first, by corpus count
     scripts/gaps.py show ID           one gap: its row and up to 20 matching cards
+    scripts/gaps.py merge             add the new gaps of the probe reports (cards/probe/reports)
+                                      under their canonical ids (cards/gap-aliases.tsv), then sync
 
 cards/gaps.tsv, one row per gap:
 
-  id          stable: `layout/NAME`, `keyword/NAME` (certain gaps, generated), `prose/NAME`
+  id          stable: `layout/NAME`, `keyword/NAME`, `cost/SYMBOL`, `type/NAME` (certain gaps,
+              generated), `prose/NAME`
               (curated), `quarantine/NAME` (docs/corpus/problematic-cards.md)
   status      open | built | quarantine
   rule        the CR rule(s)
@@ -61,6 +64,58 @@ SEED_IDS = {
 # Rules for seeded gaps whose description names none (checked with `cargo cr`).
 SEED_RULES = {'quarantine/restart-the-game': '728', 'quarantine/granted-equip': '301.5',
               'prose/choose-color-or-card-type': '702.16'}
+
+
+ALIASES = os.path.join(ROOT, 'cards/gap-aliases.tsv')
+
+
+def gap_key(g):
+    """A reported gap as one token: its id, or a new gap's proposed id (else its description)."""
+    if g.get('id') != 'NEW':
+        return g.get('id', '')
+    return re.sub(r'[^a-z0-9/]+', '-', (g.get('proposed_id') or g.get('construct', '?')).lower())[:60]
+
+
+def aliases():
+    """alias -> canonical id: the recorded merge decisions."""
+    if not os.path.exists(ALIASES):
+        return {}
+    out = {}
+    for line in open(ALIASES, encoding='utf-8'):
+        if line.strip() and not line.startswith('#'):
+            f = line.rstrip('\n').split('\t')
+            out[f[0]] = f[1]
+    return out
+
+
+def canonical(g, al=None):
+    """The registry id a reported gap stands for."""
+    k = gap_key(g)
+    return (al if al is not None else aliases()).get(k, k)
+
+
+def merge():
+    """New gaps from the probe reports, under their canonical ids; then `sync` (counts)."""
+    import json, glob
+    rows, al = read(), aliases()
+    for path in sorted(glob.glob(os.path.join(ROOT, 'cards/probe/reports/*.json'))):
+        dup = path.endswith('-dup.json')
+        for c in json.load(open(path, encoding='utf-8')).get('cards', []):
+            for g in c.get('gaps', []):
+                gid = canonical(g, al)
+                if gid.split('/')[0] in ('layout', 'keyword', 'cost', 'type') and gid not in rows:
+                    continue  # a certain gap: its row comes from sync
+                r = rows.setdefault(gid, {k: '' for k in COLUMNS})
+                if not r['id']:
+                    r.update(id=gid, status='open')
+                r['rule'] = r['rule'] or str(g.get('rule', ''))
+                r['pattern'] = r['pattern'] or g.get('pattern', '')
+                r['description'] = r['description'] or g.get('construct', '')
+                if not dup:
+                    blocked = set(filter(None, r['blocked'].split(',')))
+                    r['blocked'] = ','.join(sorted(blocked | {c.get('oracle_id', '')}))
+    write(rows)
+    sync()
 
 
 def read():
@@ -139,13 +194,17 @@ def sync():
         if kind == 'layout':
             r['cost'] = r['cost'] or 'card-model'
             r['description'] = r['description'] or f'the {name} layout (card model)'
+        elif kind == 'cost':
+            r['description'] = r['description'] or f'the {{{name}}} symbol in costs (mana cost parser)'
+        elif kind == 'type':
+            r['description'] = r['description'] or f'the {name} card type (capability gate)'
         else:
             r['description'] = r['description'] or f'the {name} keyword'
         if not r['rule']:
             r['rule'] = rule_of(name, kind)
     for gid in list(rows):
         kind, name = gid.split('/', 1)
-        if kind not in ('layout', 'keyword') or gid in count:
+        if kind not in ('layout', 'keyword', 'cost', 'type') or gid in count:
             continue
         # No card has it any more: built if the language has it now, else a stale row (the gap
         # was reclassified, as a layout's own keyword is) and dropped.
@@ -171,6 +230,10 @@ def rule_of(name, kind):
     global _CR
     if _CR is None:
         _CR = open(os.path.join(ROOT, 'docs/cr/cr.txt'), encoding='utf-8').read()
+    if kind == 'cost':
+        return {'hybrid': '107.4e', 'colorless': '107.4c', 'snow': '107.4h', 'energy': '107.14'}.get(name, '107.4')
+    if kind == 'type':
+        return {'kindred': '308', 'battle': '310'}.get(name, '')
     if kind == 'keyword':
         m = re.search(rf'^(70[12]\.\d+)\. (?:[^\n]* and )?{re.escape(name)}(?: and [^\n]*)?$', _CR, re.M | re.I)
         return m.group(1) if m else ''
@@ -185,6 +248,8 @@ def main():
     args = sys.argv[1:]
     if not args or args[0] == 'sync':
         sync()
+    elif args[0] == 'merge':
+        merge()
     elif args[0] == 'list':
         kind = args[1] if len(args) > 1 else None
         for r in sorted(read().values(), key=lambda r: (r['status'] != 'open', -int(r['cards'] or 0))):

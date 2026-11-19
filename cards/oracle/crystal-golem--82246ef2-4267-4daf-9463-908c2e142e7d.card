@@ -1,0 +1,8 @@
+(card "Crystal Golem"
+  (oracle-id "82246ef2-4267-4daf-9463-908c2e142e7d")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 3)
+  ; At the beginning of your end step, this creature phases out.
+  (triggered (step-begins end :of you) (phase-out this)))

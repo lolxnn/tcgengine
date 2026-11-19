@@ -1,0 +1,11 @@
+(card "Drill-Skimmer"
+  (oracle-id "45657f7f-9760-41f9-bcf7-9fbd2bbdb918")
+  (cost {4})
+  (types artifact creature)
+  (subtypes thopter)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; This creature has shroud as long as you control another artifact creature.
+  (static :if (exists (permanents (and artifact creature other (controlled-by you))))
+    (affect this (add-ability (keyword shroud)))))

@@ -1,0 +1,9 @@
+(card "Akroan Crusader"
+  (oracle-id "d981d85c-e97b-4fe7-b415-6e73a3e7e35c")
+  (cost {R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Heroic — Whenever you cast a spell that targets this creature, create a 1/1 red Soldier creature token with haste.
+  (triggered (casts s (targets (is this)) :by you)
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors red) (pt 1 1) (keyword haste)))))

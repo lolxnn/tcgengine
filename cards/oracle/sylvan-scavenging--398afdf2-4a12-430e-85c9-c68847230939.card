@@ -1,0 +1,15 @@
+(card "Sylvan Scavenging"
+  (oracle-id "398afdf2-4a12-430e-85c9-c68847230939")
+  (cost {1}{G}{G})
+  (types enchantment)
+  ; At the beginning of your end step, choose one —
+  ; • Put a +1/+1 counter on target creature you control.
+  ; • Create a 3/3 green Raccoon creature token if you control a creature with power 4 or greater.
+  (triggered (step-begins end :of you)
+    (choose-one
+      (mode
+        (target t (permanents (and creature (controlled-by you))))
+        (put-counters t +1/+1 1))
+      (mode
+        (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+          (create-tokens 1 (token "Raccoon" (types creature) (subtypes raccoon) (colors green) (pt 3 3))))))))

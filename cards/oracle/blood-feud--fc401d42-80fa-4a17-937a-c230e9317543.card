@@ -1,0 +1,9 @@
+(card "Blood Feud"
+  (oracle-id "fc401d42-80fa-4a17-937a-c230e9317543")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; Target creature fights another target creature.
+  (spell
+    (target a creature-permanent)
+    (target b creature-permanent :other-than a)
+    (fight a b)))

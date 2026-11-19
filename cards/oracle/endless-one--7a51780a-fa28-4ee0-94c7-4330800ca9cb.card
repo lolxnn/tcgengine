@@ -1,0 +1,8 @@
+(card "Endless One"
+  (oracle-id "7a51780a-fa28-4ee0-94c7-4330800ca9cb")
+  (cost {X})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

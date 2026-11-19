@@ -1,0 +1,9 @@
+(card "Kaervek, the Spiteful"
+  (oracle-id "b338d879-189d-4b74-9d63-42920fdb9855")
+  (cost {2}{B}{B})
+  (types creature)
+  (supertypes legendary)
+  (subtypes human warlock)
+  (pt 3 2)
+  ; Other creatures get -1/-1.
+  (static (affect (permanents (and creature other)) (modify-pt -1 -1))))

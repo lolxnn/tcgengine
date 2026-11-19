@@ -1,0 +1,10 @@
+(card "Hall of Heliod's Generosity"
+  (oracle-id "2fc070dc-f2f7-4648-8069-31d74790a39c")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}{W}, {T}: Put target enchantment card from your graveyard on top of your library.
+  (activated (cost {1}{W} (tap))
+    (target t (cards-in you graveyard enchantment))
+    (move t :to library)))

@@ -1,0 +1,15 @@
+(card "Wormfang Crab"
+  (oracle-id "4216f9ce-bdd9-4213-8c3f-e2ef4cd848f9")
+  (cost {3}{U})
+  (types creature)
+  (subtypes nightmare crab)
+  (pt 3 6)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; When this creature enters, an opponent chooses a permanent you control other than this creature and exiles it.
+  (triggered (enters x (is this))
+    (choose-player o (opponents) :by you)
+    (choose c (permanents (and (controlled-by you) other)) :by o)
+    (exile-linked c))
+  ; When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.
+  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))

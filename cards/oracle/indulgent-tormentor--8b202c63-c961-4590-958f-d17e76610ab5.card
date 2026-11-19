@@ -1,0 +1,16 @@
+(card "Indulgent Tormentor"
+  (oracle-id "8b202c63-c961-4590-958f-d17e76610ab5")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 3)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, draw a card unless target opponent sacrifices a creature of their choice or pays 3 life.
+  ; The opponent picks one of the two payments, or neither (then you draw); offering them one
+  ; after the other gives the same three choices, and an impossible one can't be made (118.12).
+  (triggered (step-begins upkeep :of you)
+    (target o (opponents))
+    (unless-pays o (cost (sacrifice c (permanents (and creature (controlled-by o)))))
+      (unless-pays o (cost (pay-life 3))
+        (draw you 1)))))

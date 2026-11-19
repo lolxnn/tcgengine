@@ -1,0 +1,14 @@
+(card "Bonded Fetch"
+  (oracle-id "79d34537-4633-4728-a1b3-5822119f0c84")
+  (cost {2}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 0 2)
+  ; Defender, haste
+  (keyword defender)
+  (keyword haste)
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

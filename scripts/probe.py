@@ -152,9 +152,10 @@ Read `.claude/skills/card-conversion/SKILL.md` first and follow it. In particula
 - **Never change the language**: don't edit cards/prelude.card, Rust code, or any file except the
   .card files of your batch and your report. Other agents work in parallel.
 - **Never approximate.** A card you can't express exactly is blocked, not written.
-- Check each file with `./target/release/tcg check {out_dir}/<stem>.card` (already built: don't
-  run cargo). A card counts as converted only when it reports `playable`. If it doesn't, delete the
-  file and report the card blocked.{dup_note}
+- Check each file with `./target/release/tcg check {out_dir}/<stem>.card` (already built). Don't
+  build anything (no `cargo build`, `cargo test`, `cargo run`); `cargo cr` for rules lookups is
+  fine and expected. A card counts as converted only when it reports `playable`. If it doesn't,
+  delete the file and report the card blocked.{dup_note}
 - Find how to say things with `scripts/constructs.py --find NAME`, `target/corpus/constructs.tsv`,
   and by grepping converted cards' Oracle comments.
 
@@ -165,7 +166,10 @@ are any, in `cards/rulings/<stem>.txt`); the output is `{out_dir}/<stem>.card`:
 For a blocked card, name **every** missing construct, not only the first one you hit: once you
 find one, keep reading the card as if that construct existed, and list every further gap the same
 way. A card marked "known gap" below is blocked by it for sure: report that id, don't try to
-write the card, and spend your effort on finding its *other* gaps (none is a valid answer). Use the id
+write the card, and spend your effort on finding its *other* gaps (none is a valid answer).
+Whenever you say part of a blocked card *can* be written, prove it: write that part in a scratch
+file under `target/probe-scratch/{report}/` and check it with `tcg check` (a claim that a part
+composes, unchecked, is how gaps get missed). Use the id
 from `cards/gaps.tsv` (`scripts/gaps.py list`) when one fits; otherwise `"id": "NEW"`, with:
 - `proposed_id`: `prose/<rules-concept-in-kebab-case>`, named after the rules concept (not the
   card), so the same gap found by another agent can be merged;
@@ -255,7 +259,8 @@ def vanilla(s):
 def collect():
     sample = read_sample()
     by_id = {c['id']: c for c in corpus.load()}
-    gaps = _load('gaps', 'scripts/gaps.py').read()
+    gapreg = _load('gaps', 'scripts/gaps.py')
+    gaps, al = gapreg.read(), gapreg.aliases()
     reports, problems = {}, []
     for f in sorted(os.listdir(REPORTS)) if os.path.isdir(REPORTS) else []:
         if f.endswith('.json') and not f.endswith('-dup.json'):
@@ -276,9 +281,11 @@ def collect():
             outcome, ids = 'missing', []
         else:
             outcome = rep.get('outcome', '')
-            ids = [g.get('id', '') if g.get('id') != 'NEW'
-                   else 'NEW:' + (g.get('proposed_id') or g.get('construct', '?'))
-                   for g in rep.get('gaps', [])]
+            # A new gap is named by its proposed id; a report from before proposed ids (the
+            # pilot) by its description, made one token (the results file splits on spaces).
+            # Canonical registry ids (cards/gap-aliases.tsv); a new gap not merged yet is NEW:key.
+            ids = list(dict.fromkeys(gapreg.canonical(g, al) if gapreg.canonical(g, al) in gaps
+                                     else 'NEW:' + gapreg.canonical(g, al) for g in rep.get('gaps', [])))
             if outcome == 'playable' and chk not in ('playable', 'playable (vanilla)'):
                 problems.append(f'{r["name"]}: reported playable, but tcg check says {chk or "no file"}')
             if outcome == 'blocked':
@@ -287,7 +294,7 @@ def collect():
                 if not ids:
                     problems.append(f'{r["name"]}: blocked with no gap named')
                 for g in rep.get('gaps', []):
-                    if g.get('id') != 'NEW' and g.get('id') not in gaps:
+                    if g.get('id') != 'NEW' and gapreg.canonical(g, al) not in gaps:
                         problems.append(f'{r["name"]}: gap id {g.get("id")!r} is not in cards/gaps.tsv')
                     if g.get('id') == 'NEW' and not g.get('pattern'):
                         problems.append(f'{r["name"]}: NEW gap without a pattern')
@@ -357,7 +364,7 @@ def agreement():
 
 
 def cost(batch, tokens, seconds):
-    n = sum(1 for r in read_sample() if r['batch'] == batch)
+    n = sum(1 for r in read_sample() if r['batch'] == batch.removesuffix('-dup'))
     have = open(COSTS, encoding='utf-8').read().splitlines() if os.path.exists(COSTS) else \
         ['# batch\ttokens\tseconds\tcards']
     have = [l for l in have if not l.startswith(batch + '\t')] + [f'{batch}\t{tokens}\t{seconds}\t{n}']

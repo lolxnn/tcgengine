@@ -1,0 +1,10 @@
+(card "Carnassid"
+  (oracle-id "97b386da-4bc0-4c39-a5cc-17e441c45127")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 4)
+  ; Trample
+  (keyword trample)
+  ; {1}{G}: Regenerate this creature.
+  (activated (cost {1}{G}) (regenerate this)))

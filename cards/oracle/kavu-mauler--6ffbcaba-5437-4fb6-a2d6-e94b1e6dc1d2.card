@@ -1,0 +1,12 @@
+(card "Kavu Mauler"
+  (oracle-id "6ffbcaba-5437-4fb6-a2d6-e94b1e6dc1d2")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes kavu)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature attacks, it gets +1/+1 until end of turn for each other attacking Kavu.
+  (triggered (attacks x (is this))
+    (let n (count (permanents (and attacking (subtype kavu) other))))
+    (effect :end-of-turn (affect this (modify-pt n n)))))

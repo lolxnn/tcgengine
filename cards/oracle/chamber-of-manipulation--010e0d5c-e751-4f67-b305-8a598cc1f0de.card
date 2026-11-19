@@ -1,0 +1,13 @@
+(card "Chamber of Manipulation"
+  (oracle-id "010e0d5c-e751-4f67-b305-8a598cc1f0de")
+  (cost {2}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Enchanted land has "{T}, Discard a card: Gain control of target creature until end of turn."
+  (static (affect (enchanted)
+    (add-ability
+      (activated (cost (tap) (discard d (cards-in you hand)))
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (control you))))))))

@@ -1,0 +1,7 @@
+(card "Reliquary Tower"
+  (oracle-id "c23e5b80-08d2-4e24-9908-fe2aa4f30f6f")
+  (types land)
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

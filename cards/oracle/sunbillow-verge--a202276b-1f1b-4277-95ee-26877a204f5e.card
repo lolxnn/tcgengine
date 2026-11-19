@@ -1,0 +1,9 @@
+(card "Sunbillow Verge"
+  (oracle-id "a202276b-1f1b-4277-95ee-26877a204f5e")
+  (types land)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {T}: Add {R}. Activate only if you control a Mountain or a Plains.
+  (activated (cost (tap))
+    :if (exists (permanents (and (or (subtype mountain) (subtype plains)) (controlled-by you))))
+    (add-mana you {R})))

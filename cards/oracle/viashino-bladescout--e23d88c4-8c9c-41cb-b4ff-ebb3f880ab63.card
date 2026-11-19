@@ -1,0 +1,12 @@
+(card "Viashino Bladescout"
+  (oracle-id "e23d88c4-8c9c-41cb-b4ff-ebb3f880ab63")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes lizard scout)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, target creature gains first strike until end of turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword first-strike))))))

@@ -1,0 +1,10 @@
+(card "Elite Javelineer"
+  (oracle-id "649300e2-c491-435d-92d5-f1b88f0e2e2e")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Whenever this creature blocks, it deals 1 damage to target attacking creature.
+  (triggered (blocks x (is this))
+    (target t (permanents (and creature attacking)))
+    (damage this 1 t)))

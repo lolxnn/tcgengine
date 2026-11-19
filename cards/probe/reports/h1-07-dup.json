@@ -1,0 +1,223 @@
+{
+ "batch": "h1-07",
+ "cards": [
+  {
+   "oracle_id": "db5380ed-ba28-4ea2-abc3-4998e2022903",
+   "name": "Ancestral Mask",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "dcd41ed1-4a12-416b-8ba0-51a9c0927ddb",
+   "name": "Binding Agony",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6781166b-f6ab-4076-8e97-0cd9342f1b41",
+   "name": "Charmed Stray",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "369aa9a6-af8a-432c-adff-ced2bb203dc7",
+   "name": "Construct a Cosmic Cube",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/nth-event-this-turn-trigger",
+     "construct": "a trigger event qualified by its ordinal this turn (\"your second card each turn\", \"for the first time each turn\"): a condition on the event checked only when it triggers, not an intervening if rechecked on resolution",
+     "rule": "603.2, 603.4",
+     "pattern": "for the first time (each turn|during each)|your (second|third|fourth|fifth) (card|spell) each turn",
+     "corpus_matches": 164,
+     "sentence": "Whenever you draw your second card each turn, create a 2/1 black Villain creature token with menace and put a plan counter on this enchantment."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/nth-counter-put-trigger",
+     "construct": "a trigger on the Nth counter of a kind being put on a permanent (the count crossing N), checked when it triggers only",
+     "rule": "603.2, 122.6",
+     "pattern": "when the \\w+ \\S+ counter is put on",
+     "corpus_matches": 11,
+     "sentence": "When the seventh plan counter is put on this enchantment, sacrifice it."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/reflexive-trigger",
+     "construct": "a reflexive triggered ability (\"When you do, …\") created during resolution, with its own targets chosen when it's put on the stack",
+     "rule": "603.12",
+     "pattern": "\\bwhen you do\\b",
+     "corpus_matches": 363,
+     "sentence": "When you do, you control target opponent during their next turn."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/control-another-player",
+     "construct": "controlling another player during their next turn (making all their choices and decisions)",
+     "rule": "724.1",
+     "pattern": "control (target|that) (player|opponent) during (that player's|their) next turn",
+     "corpus_matches": 6,
+     "sentence": "When you do, you control target opponent during their next turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "652e71a9-e46f-41b3-8695-76b3606b1955",
+   "name": "Court of Ambition",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/monarch",
+     "construct": "the monarch designation: becoming the monarch, its two inherent triggers (draw at the monarch's end step; combat damage to the monarch passes it), and the condition \"you're the monarch\" (also used by: If you're the monarch, instead each opponent loses 6 life unless they discard two cards.)",
+     "rule": "726",
+     "pattern": "\\bmonarch\\b",
+     "corpus_matches": 63,
+     "sentence": "When this enchantment enters, you become the monarch."
+    }
+   ]
+  },
+  {
+   "oracle_id": "8b85a5d4-1cc3-412d-99e7-778af68d79a5",
+   "name": "Durable Handicraft",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7a51780a-fa28-4ee0-94c7-4330800ca9cb",
+   "name": "Endless One",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8bc7c769-33e0-4482-95fc-b344b772e174",
+   "name": "Expedition Envoy",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "88d4c611-3211-41b2-8453-6210f8394a0c",
+   "name": "Font of Ire",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "1a04c31c-f5e4-43ff-a5b5-207426b8dca6",
+   "name": "Frenzied Rage",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "13c1ca1e-cd17-49ef-bc31-97bff99ec1e3",
+   "name": "Hopeful Eidolon",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/bestow",
+     "sentence": "Bestow {3}{W}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "33fff722-5cc5-4d0e-b788-166b3edb1223",
+   "name": "Hopeful Vigil",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c7986014-30e0-4999-ab95-b86620471419",
+   "name": "Mangara's Equity",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/choose-color-from-list",
+     "construct": "a color choice restricted to listed colors (choose-color takes any of the five; the language has no color value literal to compose it from a may)",
+     "rule": "105.4",
+     "pattern": "choose (white|blue|black|red|green)(, (white|blue|black|red|green))*,? or (white|blue|black|red|green)",
+     "corpus_matches": 1,
+     "sentence": "As this enchantment enters, choose black or red."
+    }
+   ]
+  },
+  {
+   "oracle_id": "1009d2a2-a145-46e1-ba14-7a42735062fc",
+   "name": "Mire's Grasp",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0feacc7c-b93e-4322-bc8b-b3c19006128e",
+   "name": "Sandbender Scavengers",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/reflexive-trigger",
+     "construct": "a reflexive triggered ability (\"When you do, …\") created during resolution, with its own targets chosen when it's put on the stack",
+     "rule": "603.12",
+     "pattern": "\\bwhen you do\\b",
+     "corpus_matches": 363,
+     "sentence": "When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield."
+    }
+   ]
+  },
+  {
+   "oracle_id": "b6bde4eb-15f0-4e6e-9d25-459a2f75ccf2",
+   "name": "Sheltering Boughs",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "32902854-2c64-431e-9d9c-9a23e52afb1b",
+   "name": "Stormchaser Mage",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/prowess",
+     "sentence": "Prowess"
+    }
+   ]
+  },
+  {
+   "oracle_id": "398afdf2-4a12-430e-85c9-c68847230939",
+   "name": "Sylvan Scavenging",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7c376ea9-d50a-4cc3-ae40-7bac3a926f20",
+   "name": "Tale of Katara and Toph",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/nth-event-this-turn-trigger",
+     "construct": "a trigger event qualified by its ordinal this turn (\"for the first time during each of your turns\"): a condition on the event checked only when it triggers, not an intervening if rechecked on resolution",
+     "rule": "603.2, 603.4",
+     "pattern": "for the first time (each turn|during each)|your (second|third|fourth|fifth) (card|spell) each turn",
+     "corpus_matches": 164,
+     "sentence": "Creatures you control have \"Whenever this creature becomes tapped for the first time during each of your turns, put a +1/+1 counter on it.\""
+    }
+   ]
+  },
+  {
+   "oracle_id": "09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb",
+   "name": "The Sea Devils",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "layout/saga",
+     "sentence": "I, II — Create a 2/2 green Alien Salamander creature token with islandwalk."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/delayed-trigger-targets",
+     "construct": "targets in a delayed triggered ability (delayed programs have an empty header, `target` is rejected in their body)",
+     "rule": "603.7",
+     "pattern": "(until end of turn, whenever|at the beginning of the next [a-z' ]+, )[^.]*\\btarget\\b",
+     "corpus_matches": 5,
+     "sentence": "III — Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Tale of Katara and Toph, Construct a Cosmic Cube: both could be written with an intervening :if on a (this-turn …) count, e.g. :if (and (your-turn) (= (this-turn (becomes-tapped y (is this))) 1)); exact when it triggers, but 603.4 rechecks it on resolution (a second tap or draw in response would wrongly remove the ability), so I reported them blocked. Note the kernel skips the resolution recheck for abilities with a captured program (granted ones), which would make Tale exact by accident.",
+  "Mangara's Equity: it could be composed as (as-enters (as b (may :by you (remember 2))) (if (not b) (remember 3))) using the internal color numbering (black = 2, red = 3); I didn't, since it relies on the encoding rather than a color value. Its third ability would be two triggers (dealt-damage :to-player you / :to-object a white creature you control), which splits one simultaneous damage event to both into two triggers (603.2c).",
+  "Binding Agony: 'that creature's controller' is (controller-of c) with c the live damaged creature; if it left the battlefield, check that it uses last known information.",
+  "Court of Ambition: apart from the monarch, the upkeep trigger composes as (together (for-each p (opponents) (unless-pays p (cost (discard …)) (lose-life p 3)))) with an :else branch for the monarch case, matching the ruling (choices in turn order, discards simultaneous).",
+  "Sylvan Scavenging: the token mode checks 'if you control a creature with power 4 or greater' on resolution, as an (if …) inside the mode.",
+  "Expedition Envoy: vanilla, no .card file."
+ ]
+}
