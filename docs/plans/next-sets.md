@@ -1,6 +1,6 @@
 # Plan: the next sets (K7, after Innistrad) — draft
 
-Status: **in progress** (2026-11-18). Decisions taken while you were away, following §3's
+Status: **closed** (2026-11-19): K7 ended as the MVP; what comes next is `docs/plans/k8-corpus-analysis.md`. Earlier status: in progress (2026-11-18). Decisions taken while you were away, following §3's
 recommendation: finish the started blocks first, whole blocks, Dragon's Maze's split cards
 later, no release tag without you. Progress: Mirrodin Besieged 147/150, New Phyrexia 159/170
 (branch `k7-mbs-nph`; v0.5 "K7 status: Mirrodin Besieged and New Phyrexia").
