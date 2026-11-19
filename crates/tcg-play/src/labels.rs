@@ -1,0 +1,346 @@
+//! Wording: every option, decision, cost and amount of mana as the page shows it.
+
+use super::*;
+
+impl Session {
+    /// What an option is about, for the page: a category and the object or player it concerns.
+    pub(super) fn option_meta(r: &Response) -> (&'static str, String) {
+        let obj = |o: &ObjectId| esc(&oid(*o));
+        match r {
+            Response::Pass => ("pass", "null".into()),
+            Response::Done => ("done", "null".into()),
+            Response::Cancel => ("cancel", "null".into()),
+            Response::PlayLand(o) => ("play", obj(o)),
+            Response::Cast(o) => ("cast", obj(o)),
+            Response::Activate { source, .. } => ("activate", obj(source)),
+            Response::ActivateMana { source, .. } => ("mana", obj(source)),
+            Response::Target(TargetChoice::Object(o)) | Response::Object(o) => ("pick", obj(o)),
+            Response::Target(TargetChoice::Player(p)) | Response::Player(p) => ("pick", esc(&format!("p{}", p.0))),
+            Response::Attack { attacker, .. } | Response::AttackPlaneswalker { attacker, .. } => {
+                ("attack", obj(attacker))
+            }
+            Response::Block { blocker, .. } => ("block", obj(blocker)),
+            Response::Spend(_) | Response::PayPart(_) => ("pay", "null".into()),
+            _ => ("other", "null".into()),
+        }
+    }
+
+    pub(super) fn obj_name(&self, g: &Game, o: &ObjectView) -> Option<String> {
+        let card = o.card?;
+        let base = g.chars(o.id).map_or_else(|| self.pool.db.get(card).expect("card").name.clone(), |c| c.name);
+        Some(if o.ability { format!("{base} (ability)") } else { base })
+    }
+
+    /// A name from the game itself when the session hasn't seen the object yet (a card in a
+    /// library being looked at): the decider may see what they choose among.
+    pub(super) fn name_now(&self, g: &Game, id: ObjectId) -> String {
+        self.names
+            .get(&id)
+            .cloned()
+            .or_else(|| g.chars(id).map(|c| c.name))
+            .unwrap_or_else(|| format!("object {}", oid(id)))
+    }
+
+    pub(super) fn name(&self, id: ObjectId) -> String {
+        self.names.get(&id).cloned().unwrap_or_else(|| format!("object {}", oid(id)))
+    }
+
+    pub(super) fn target(&self, t: &TargetChoice) -> String {
+        match t {
+            TargetChoice::Object(o) => self.name(*o),
+            TargetChoice::Player(p) => format!("Player {}", p.0 + 1),
+        }
+    }
+
+    /// The n-th line of the card's Oracle text that has a cost (activated or loyalty abilities).
+    /// A modal card's modes in its own words: the Oracle text's "•" lines, in order.
+    pub(super) fn modes_of(&self, card: CardId) -> Vec<String> {
+        let Some(d) = self.pool.db.get(card) else { return Vec::new() };
+        let text = self.pool.text.get(&d.name).cloned().unwrap_or_default();
+        text.lines().filter_map(|l| l.trim().strip_prefix('•')).map(|l| l.trim().to_string()).collect()
+    }
+
+    pub(super) fn ability_text(&self, card: CardId, ability: u16) -> String {
+        let d = self.pool.db.get(card).expect("card");
+        let k = d.abilities[..ability as usize]
+            .iter()
+            .filter(|a| matches!(a.unhidden(), tcg_ir::Ability::Activated { .. }))
+            .count();
+        let text = self.pool.text.get(&d.name).cloned().unwrap_or_default();
+        let lines: Vec<&str> = text.lines().filter(|l| l.contains(':') && !l.starts_with("Enchant")).collect();
+        lines.get(k).map_or_else(|| format!("ability {}", ability + 1), |l| l.to_string())
+    }
+
+    pub(super) fn label(&self, g: &Game, kind: &DecisionKind, r: &Response) -> String {
+        match r {
+            Response::Pass => "Pass priority".into(),
+            Response::Done => "Done".into(),
+            Response::Cancel => "Cancel".into(),
+            Response::Bool(b) => (if *b { "Yes" } else { "No" }).into(),
+            Response::Player(p) => format!("Player {}", p.0 + 1),
+            Response::Object(o) => self.name_now(g, *o),
+            Response::PlayLand(o) => format!("Play {}", self.name(*o)),
+            Response::Cast(o) => format!("Cast {}", self.name(*o)),
+            Response::Activate { source, card, ability, .. } => {
+                format!("Activate {}: {}", self.name(*source), self.ability_text(*card, *ability))
+            }
+            Response::Ignore { source, ability } => {
+                format!(
+                    "Pay to ignore {}'s effect this turn: {}",
+                    self.name(*source),
+                    self.ability_text(g.chars(*source).map_or(tcg_kernel::CardId(0), |c| c.card), *ability)
+                )
+            }
+            Response::ActivateMana { source, ability } => match ability {
+                ManaAbility::Intrinsic(c) => format!("Tap {} for {{{}}}", self.name(*source), COLORS[*c as usize]),
+                ManaAbility::Printed { card, ability } => {
+                    format!("{}: {}", self.name(*source), self.ability_text(*card, *ability))
+                }
+            },
+            Response::Target(t) => format!("Target {}", self.target(t)),
+            Response::Spend(c) if *c < 6 => format!("Spend {{{}}}", COLORS[*c as usize]),
+            // 106.6: restricted mana.
+            Response::Spend(c) => {
+                let color = g
+                    .restricted_mana(g.pending().map_or(PlayerId(0), |p| p.decider))
+                    .get(usize::from(*c - 6))
+                    .copied()
+                    .unwrap_or(5);
+                format!("Spend restricted {{{}}}", COLORS[color as usize])
+            }
+            Response::PayPart(i) => match g.decision_context() {
+                Some(DecisionContext::Pay { parts, .. }) => parts
+                    .iter()
+                    .find(|(k, _)| k == i)
+                    .map_or_else(|| format!("Pay cost part {}", i + 1), |(_, p)| part_text(p)),
+                _ => format!("Pay cost part {}", i + 1),
+            },
+            Response::Attack { attacker, defender } => {
+                format!("{} attacks Player {}", self.name(*attacker), defender.0 + 1)
+            }
+            Response::AttackPlaneswalker { attacker, planeswalker } => {
+                format!("{} attacks {}", self.name(*attacker), self.name(*planeswalker))
+            }
+            Response::Block { blocker, attacker } => format!("{} blocks {}", self.name(*blocker), self.name(*attacker)),
+            Response::Number(n) => match kind {
+                DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
+                    format!("{{{}}}", COLORS[colors[*n as usize] as usize])
+                }
+                DecisionKind::ChooseNumber { reason: Reason::ChooseColor, .. } => {
+                    ["White", "Blue", "Black", "Red", "Green"].get(*n as usize).unwrap_or(&"?").to_string()
+                }
+                DecisionKind::ChooseNumber { reason: Reason::CardName { cards }, .. } => {
+                    cards.get(*n as usize).and_then(|c| g.db().get(*c)).map_or("?".into(), |d| d.name.clone())
+                }
+                DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
+                    g.db().creature_types().get(*n as usize).cloned().unwrap_or_default()
+                }
+                DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. }
+                | DecisionKind::ChooseNumber { reason: Reason::TriggerOrder { sources }, .. } => {
+                    sources.get(*n as usize).map_or("?".into(), |s| self.name(*s))
+                }
+                // 700.2: a mode in the card's own words (its Oracle text's bullets, in order).
+                DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => {
+                    let (bullets, any) = match g.decision_context() {
+                        Some(DecisionContext::Cast { card, ability, .. }) => {
+                            // 700.2d: "one or more" modes are offered as sets (a bitmask).
+                            let any = g.db().get(card).is_some_and(|d| {
+                                let prog = match ability {
+                                    Some(i) => d.abilities.get(i as usize).map(tcg_ir::Ability::unhidden),
+                                    None => d.abilities.iter().find(|a| matches!(a, tcg_ir::Ability::Spell(_))),
+                                };
+                                matches!(prog, Some(tcg_ir::Ability::Spell(p) | tcg_ir::Ability::Activated { program: p, .. }
+                                    | tcg_ir::Ability::Triggered { program: p, .. }) if p.header.modes_any)
+                            });
+                            (self.modes_of(card), any)
+                        }
+                        _ => (Vec::new(), false),
+                    };
+                    if any {
+                        let chosen: Vec<String> =
+                            (0..bullets.len()).filter(|i| n & (1 << i) != 0).map(|i| bullets[i].clone()).collect();
+                        if chosen.is_empty() { format!("Modes {n}") } else { chosen.join(" + ") }
+                    } else {
+                        bullets.get(*n as usize - 1).map_or_else(|| format!("Mode {n}"), |b| b.clone())
+                    }
+                }
+                // 601.2b: how it's cast: for its mana cost, or an alternative cost (flashback, …).
+                DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => match g.decision_context() {
+                    Some(DecisionContext::Cast { card, ways, .. }) => {
+                        let printed =
+                            g.db().get(card).and_then(|d| d.mana_cost.as_ref().map(mana_text)).unwrap_or_default();
+                        match ways.get(*n as usize) {
+                            Some((None, _)) => format!("Cast it for its mana cost {printed}"),
+                            Some((Some(c), true)) => format!("Flashback: {} (then exile it)", cost_text(c)),
+                            Some((Some(c), false)) => format!("Cast it for {} instead", cost_text(c)),
+                            None => format!("Way {}", n + 1),
+                        }
+                    }
+                    _ => format!("Way {}", n + 1),
+                },
+                DecisionKind::ChooseNumber { reason: Reason::CombatDamageTo(_) | Reason::Divide(_), .. } => {
+                    format!("{n} damage")
+                }
+                DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. } => format!("X = {n}"),
+                DecisionKind::ChooseNumber { reason: Reason::PermanentType, .. } => {
+                    ["Artifact", "Battle", "Creature", "Enchantment", "Land", "Planeswalker"]
+                        .get(*n as usize)
+                        .map_or_else(|| n.to_string(), |t| (*t).to_string())
+                }
+                _ => n.to_string(),
+            },
+        }
+    }
+
+    pub(super) fn kind_text(&self, g: &Game, kind: &DecisionKind) -> String {
+        // What the choice is for: the spell or ability resolving (the top of the stack), or the
+        // one being cast or activated (for its cost).
+        let resolving = g.stack_top().map(|o| self.name(o).trim_end_matches(" (ability)").to_string());
+        let casting = match g.decision_context() {
+            Some(DecisionContext::Cast { card, .. }) => g.db().get(card).map(|d| d.name.clone()),
+            _ => None,
+        };
+        // A cost names what it's for (a mana ability's cost isn't on the stack).
+        let paying_for = match g.decision_context() {
+            Some(DecisionContext::Pay { source: Some(o), .. }) => {
+                Some(self.name_now(g, o).trim_end_matches(" (ability)").to_string())
+            }
+            _ => None,
+        };
+        let resolving = if matches!(kind, DecisionKind::Pay { .. } | DecisionKind::ManaAbilities)
+            || matches!(kind, DecisionKind::ChooseObject { reason: Reason::Cost, .. })
+        {
+            paying_for.or(resolving)
+        } else {
+            resolving
+        };
+        let reason = |r: &Reason| -> String {
+            match r {
+                Reason::StartingPlayer => "Who plays first?".into(),
+                Reason::Mulligan => "Take a mulligan?".into(),
+                Reason::MulliganBottom => "Put a card on the bottom of your library".into(),
+                Reason::OpeningHand(o) => format!("Reveal {} from your opening hand?", self.name_now(g, *o)),
+                Reason::DiscardToHandSize => "Discard down to seven cards".into(),
+                Reason::CombatDamageTo(o) => format!("Combat damage to {}", self.name(*o)),
+                Reason::Effect => resolving.as_ref().map_or_else(|| "Choose".into(), |n| format!("{n}: choose")),
+                Reason::Cost => resolving
+                    .as_ref()
+                    .or(casting.as_ref())
+                    .map_or_else(|| "Choose for the cost".into(), |n| format!("{n}: choose for its cost")),
+                Reason::May => resolving.as_ref().map_or_else(|| "You may".into(), |n| format!("{n}: you may")),
+                Reason::ManaColor { .. } => "Choose a color of mana".into(),
+                Reason::Replacement { .. } => "Which replacement effect applies first?".into(),
+                Reason::TriggerOrder { .. } => "Which triggered ability goes on the stack next?".into(),
+                Reason::ChooseX => "Choose X".into(),
+                Reason::ChooseColor => "Choose a color".into(),
+                Reason::CardName { .. } => "Choose a card name".into(),
+                Reason::CreatureType => "Choose a creature type".into(),
+                Reason::PermanentType => "Choose a permanent type".into(),
+                Reason::Mode => {
+                    casting.as_ref().map_or_else(|| "Choose a mode".into(), |n| format!("{n}: choose a mode"))
+                }
+                Reason::CastingCost => {
+                    casting.as_ref().map_or_else(|| "How to cast it".into(), |n| format!("How to cast {n}"))
+                }
+                Reason::LegendRule => "Legend rule: keep which one?".into(),
+                Reason::Divide(t) => format!("Divide: how much to {}", self.target(t)),
+            }
+        };
+        match kind {
+            DecisionKind::ChoosePlayer { reason: r, .. } | DecisionKind::YesNo { reason: r } => reason(r),
+            DecisionKind::ChooseObject { reason: r, remaining, .. } => format!("{} ({remaining} left)", reason(r)),
+            DecisionKind::ChooseNumber { reason: r, .. } => reason(r),
+            DecisionKind::ChooseTarget { slot, .. } => format!("Choose target {}", slot + 1),
+            DecisionKind::ManaAbilities => "Activate mana abilities, then Done".into(),
+            DecisionKind::Pay { generic, colored, parts } => {
+                let mut mana = String::new();
+                if *generic > 0 {
+                    let _ = write!(mana, "{{{generic}}}");
+                }
+                for (i, n) in colored.iter().enumerate() {
+                    for _ in 0..*n {
+                        let _ = write!(mana, "{{{}}}", COLORS[i]);
+                    }
+                }
+                let who = resolving.as_ref().map_or(String::new(), |n| format!("{n}: "));
+                match (mana.is_empty(), *parts) {
+                    (false, 0) => format!("{who}pay {mana}"),
+                    (false, k) => format!("{who}pay {mana} and {k} more part{}", plural(k)),
+                    (true, k) => format!("{who}pay the rest of the cost ({k} part{})", plural(k)),
+                }
+            }
+            DecisionKind::Priority => "Priority".into(),
+            DecisionKind::Declare(DeclareKind::Attackers) => "Declare attackers".into(),
+            DecisionKind::Declare(DeclareKind::Blockers) => "Declare blockers".into(),
+        }
+    }
+}
+
+/// A greyed-out card's reason, for the player.
+pub(super) fn unplayable_text(u: Unplayable) -> &'static str {
+    match u {
+        Unplayable::Unsupported => "The engine can't play this card yet",
+        Unplayable::Land => "Lands are played, not cast",
+        Unplayable::SorceryTiming => "Only in your own main phase (sorcery speed)",
+        Unplayable::StackNotEmpty => "Only while the stack is empty (sorcery speed)",
+        Unplayable::CantCast => "An effect stops you from casting it",
+        Unplayable::NoTargets => "No legal target for it",
+        Unplayable::CantPay => "You can't pay its cost",
+        Unplayable::LandPlayed => "You already played a land this turn",
+        Unplayable::NotYourTurn => "Lands are played only on your turn",
+        Unplayable::NotMainPhase => "Lands are played only in your main phase",
+        Unplayable::LandStackNotEmpty => "Lands are played only while the stack is empty",
+    }
+}
+
+/// `{X}{2}{G}{G}`.
+pub(super) fn mana_text(m: &tcg_ir::ManaCost) -> String {
+    let mut s = "{X}".repeat(m.x as usize);
+    if m.generic > 0 || m.mana_value() == 0 {
+        s.push_str(&format!("{{{}}}", m.generic));
+    }
+    for (k, n) in m.colored.iter().enumerate() {
+        s.push_str(&format!("{{{}}}", "WUBRG".chars().nth(k).unwrap_or('C')).repeat(*n as usize));
+    }
+    for (k, n) in m.phyrexian.iter().enumerate() {
+        s.push_str(&format!("{{{}/P}}", "WUBRG".chars().nth(k).unwrap_or('C')).repeat(*n as usize));
+    }
+    s
+}
+
+/// A cost component in words ("Pay 2 life", "Sacrifice 1"). The objects it may use are chosen
+/// next, from the options the engine offers.
+pub(super) fn part_text(p: &tcg_ir::CostPart) -> String {
+    use tcg_ir::CostPart::*;
+    let n = |count: u32, what: &str| format!("{count} {what}{}", plural(count));
+    match p {
+        Tap => "{T}: tap it".into(),
+        // 107.4f
+        Phyrexian(c) => format!("Pay 2 life for {{{}/P}}", "WUBRG".chars().nth(*c as usize).unwrap_or('C')),
+        Sacrifice { count, .. } => format!("Sacrifice {}", n(*count, "permanent")),
+        Discard { count, .. } => format!("Discard {}", n(*count, "card")),
+        ExileFrom { count, .. } => format!("Exile {}", n(*count, "card")),
+        ExileX { .. } => "Exile X cards".into(),
+        PayLife(k) => format!("Pay {k} life"),
+        Loyalty(k) if *k >= 0 => format!("Put {k} loyalty counter{} on it", plural(*k as u32)),
+        Loyalty(k) => format!("Remove {} loyalty counter{} from it", -k, plural(k.unsigned_abs())),
+        RemoveCounters { kind, n: k } => format!("Remove {k} {kind} counter{}", plural(*k)),
+        Mill(k) => format!("Mill {}", n(*k, "card")),
+        TapUntapped { count, .. } => format!("Tap {} untapped permanent{}", count, plural(*count)),
+        other => {
+            let d = format!("{other:?}");
+            d.split([' ', '{', '(']).next().unwrap_or("Pay").to_string()
+        }
+    }
+}
+
+/// A whole cost: mana, then the other components ("{6}{B}", "{0}, sacrifice 1 permanent").
+pub(super) fn cost_text(c: &tcg_ir::Cost) -> String {
+    let mut out: Vec<String> = c.mana.as_ref().map(mana_text).into_iter().collect();
+    out.extend(c.parts.iter().map(|p| {
+        let t = part_text(p);
+        let mut ch = t.chars();
+        ch.next().map_or(t.clone(), |f| f.to_lowercase().collect::<String>() + ch.as_str())
+    }));
+    if out.is_empty() { "nothing".into() } else { out.join(", ") }
+}

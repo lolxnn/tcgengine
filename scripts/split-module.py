@@ -146,7 +146,17 @@ while last_use + 1 < len(tl) and tl[last_use].rstrip().endswith(",") or (last_us
     last_use += 1
 decl = [f"mod {p};" for p in plan["parts"]]
 # Moved free functions: the parent imports them, so every part sees them via `use super::*;`.
-with_free = [p for p in plan["parts"] if parts[p]["free"]]
+def free_names(p):
+    return [ITEM.match(f.split("\n")[[i for i, x in enumerate(f.split("\n")) if ITEM.match(x)][0]]).group(2) for f in parts[p]["free"]]
+
+
+def used_elsewhere(p):
+    others = "\n".join(tl) + "".join(open(os.path.join(d, q + ".rs")).read() for q in plan["parts"] if q != p)
+    return any(re.search(r"\b" + re.escape(n) + r"\s*\(", others) for n in free_names(p))
+
+
+# Only parts whose functions another file calls (an unused import is a warning).
+with_free = [p for p in plan["parts"] if parts[p]["free"] and used_elsewhere(p)]
 if with_free:
     decl += ["", "use " + ("{" + ", ".join(f"{p}::*" for p in with_free) + "}" if len(with_free) > 1 else f"{with_free[0]}::*") + ";"]
 tl[last_use + 1:last_use + 1] = [""] + decl

@@ -1,0 +1,381 @@
+//! The state the page renders (JSON): players, zones, objects, cards, the pending decision and its
+//! options, the debug view.
+
+use super::*;
+
+impl Session {
+    pub(super) fn pool_json(&self) -> String {
+        let mut o = String::from("{\"cards\":[");
+        for (i, c) in self.pool.playable().iter().enumerate() {
+            let d = self.pool.db.get(*c).expect("card");
+            if i > 0 {
+                o.push(',');
+            }
+            // For the deck builder: mana cost, mana value, colors (W U B R G), type line.
+            let cost = d.mana_cost.as_ref().map_or(String::new(), mana_text);
+            let colors: String = (0..5)
+                .filter(|&k| {
+                    d.colors.contains(&(k as u8)) || d.mana_cost.is_some_and(|m| m.colored[k] > 0 || m.phyrexian[k] > 0)
+                })
+                .map(|k| "WUBRG".chars().nth(k).unwrap_or('C'))
+                .collect();
+            let types = [
+                d.supertypes.iter().map(|t| format!("{t:?}")).collect::<Vec<_>>().join(" "),
+                d.types.iter().map(|t| format!("{t:?}")).collect::<Vec<_>>().join(" "),
+            ]
+            .join(" ")
+            .trim()
+            .to_string();
+            let _ = write!(
+                o,
+                "{{\"name\":{},\"img\":{},\"text\":{},\"land\":{},\"cost\":{},\"mv\":{},\"colors\":{},\"types\":{},\"subtypes\":{},\"pt\":{}}}",
+                esc(&d.name),
+                esc(self.pool.image.get(&d.name).map_or("", String::as_str)),
+                esc(self.pool.text.get(&d.name).map_or("", String::as_str)),
+                d.has_type(CardType::Land),
+                esc(&cost),
+                d.mana_cost.map_or(0, |m| m.mana_value()),
+                esc(&colors),
+                esc(&types),
+                esc(&d.subtypes.join(" ")),
+                match (d.power, d.toughness) {
+                    (Some(p), Some(t)) => esc(&format!("{p}/{t}")),
+                    _ => "null".into(),
+                }
+            );
+        }
+        o.push_str("]}");
+        o
+    }
+
+    /// The engine panel: the continuation stack (top first), the events since the mark grouped
+    /// by batch with their envelopes (id, lineage, cause; v0.5 §5.3.3), and the state hash.
+    /// Omniscient by design: it is a debugger.
+    pub(super) fn debug_json(&self) -> Result<String, String> {
+        let g = self.game()?;
+        let short = |t: &str, n: usize| -> String {
+            let t: String = t.chars().filter(|c| *c != '\n').collect();
+            if t.chars().count() > n { format!("{}…", t.chars().take(n).collect::<String>()) } else { t }
+        };
+        let frames: Vec<String> = g
+            .debug_frames()
+            .iter()
+            .rev()
+            .map(|f| {
+                let name: String = f.chars().take_while(|c| c.is_alphanumeric()).collect();
+                format!("{{\"name\":{},\"detail\":{}}}", esc(&name), esc(&short(f, 600)))
+            })
+            .collect();
+        let log = g.log();
+        // The mark counts events visible to everyone; the log has them all, so map by event id.
+        let seen = g.events(Audience::Omniscient).len();
+        let from =
+            log.len().saturating_sub(seen.saturating_sub(self.mark.min(seen))).max(log.len().saturating_sub(400));
+        let mut batches: Vec<(String, Vec<String>)> = Vec::new();
+        for e in &log[from..] {
+            let env = &e.env;
+            let batch = format!("{:?}", env.batch);
+            let text = self.event_text(&env.event);
+            let raw = format!("{:?}", env.event);
+            let ev = format!(
+                "{{\"id\":{},\"lineage\":{},\"cause\":{},\"text\":{},\"raw\":{},\"private\":{}}}",
+                esc(&digits(&format!("{:?}", env.id))),
+                esc(&digits(&format!("{:?}", env.lineage))),
+                esc(&format!("{:?}", env.cause)),
+                esc(&if text.is_empty() { raw.split([' ', '{', '(']).next().unwrap_or("").to_string() } else { text }),
+                esc(&short(&raw, 300)),
+                !matches!(e.visibility, Visibility::Public)
+            );
+            match batches.last_mut() {
+                Some((b, list)) if *b == batch => list.push(ev),
+                _ => batches.push((batch, vec![ev])),
+            }
+        }
+        let batches: Vec<String> = batches
+            .iter()
+            .map(|(b, l)| format!("{{\"batch\":{},\"events\":[{}]}}", esc(&digits(b)), l.join(",")))
+            .collect();
+        Ok(format!(
+            "{{\"frames\":[{}],\"batches\":[{}],\"hash\":{},\"events\":{},\"answers\":{},\"nodes\":{},\"snapshots\":{}}}",
+            frames.join(","),
+            batches.join(","),
+            esc(&g.state_hash().to_string()),
+            log.len(),
+            self.answers.len(),
+            self.nodes.len(),
+            self.snapshots.len()
+        ))
+    }
+
+    /// One object: the printed card and the projected characteristics (613), as debug text.
+    pub(super) fn inspect(&self, id: &str) -> Result<String, String> {
+        let g = self.game()?;
+        let obj = self.names.keys().copied().find(|&o| oid(o) == id).ok_or("unknown object")?;
+        let v = g.view(Audience::Omniscient);
+        let ov = v
+            .battlefield
+            .iter()
+            .chain(&v.stack)
+            .chain(&v.exile)
+            .chain(v.players.iter().flat_map(|p| p.hand.iter().chain(&p.graveyard)))
+            .find(|o| o.id == obj)
+            .ok_or("not in a visible zone")?;
+        let printed = ov.card.and_then(|c| self.pool.db.get(c)).map_or(String::new(), |d| format!("{d:#?}"));
+        let projected = g.chars(obj).map_or("(no characteristics)".into(), |c| format!("{c:#?}"));
+        Ok(format!(
+            "{{\"name\":{},\"printed\":{},\"projected\":{},\"view\":{}}}",
+            esc(&self.name(obj)),
+            esc(&printed.chars().take(6000).collect::<String>()),
+            esc(&projected.chars().take(6000).collect::<String>()),
+            esc(&format!("{ov:#?}"))
+        ))
+    }
+
+    pub(super) fn obj_json(&self, g: &Game, o: &ObjectView, targets: &BTreeMap<ObjectId, Vec<String>>) -> String {
+        let name = self.obj_name(g, o);
+        let card_name = o.card.and_then(|c| self.pool.db.get(c)).map(|d| d.name.clone());
+        // The face shown now (a transformed permanent has its back face's name, 712.6d), else the
+        // card's own image.
+        let img = g
+            .chars(o.id)
+            .filter(|_| o.card.is_some())
+            .and_then(|c| self.pool.image.get(&c.name))
+            .or_else(|| card_name.as_ref().and_then(|n| self.pool.image.get(n)))
+            .cloned()
+            .unwrap_or_default();
+        let text = card_name.as_ref().and_then(|n| self.pool.text.get(n)).cloned().unwrap_or_default();
+        let types = g
+            .chars(o.id)
+            .filter(|_| o.card.is_some())
+            .map(|c| {
+                let mut t: Vec<String> = c.types.iter().map(|t| t.name().to_string()).collect();
+                t.extend(c.subtypes.iter().cloned());
+                t.join(" ")
+            })
+            .unwrap_or_default();
+        let counters: Vec<String> = o.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect();
+        format!(
+            "{{\"id\":{},\"key\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"tapped\":{},\"damage\":{},\"power\":{},\"toughness\":{},\"controller\":{},\"counters\":[{}],\"attached\":{},\"token\":{},\"ability\":{},\"attacking\":{},\"blocking\":[{}],\"targets\":[{}]}}",
+            esc(&oid(o.id)),
+            // A stable key: the card's instance; an ability's (none) falls back to its id.
+            if o.ability { esc(&format!("a{}", oid(o.id))) } else { o.key.to_string() },
+            name.map_or("null".into(), |n| esc(&n)),
+            esc(&img),
+            esc(&text),
+            esc(&types),
+            o.tapped,
+            o.damage,
+            o.power.map_or("null".into(), |p| p.to_string()),
+            o.toughness.map_or("null".into(), |t| t.to_string()),
+            o.controller.0,
+            counters.join(","),
+            // An Aura on a player: "p0"/"p1" (the page shows it as a permanent of its own).
+            o.attached
+                .map(|a| esc(&oid(a)))
+                .or_else(|| o.attached_player.map(|p| esc(&format!("p{}", p.0))))
+                .unwrap_or_else(|| "null".into()),
+            o.token,
+            o.ability,
+            o.attacking,
+            o.blocking.iter().map(|b| esc(&oid(*b))).collect::<Vec<_>>().join(","),
+            targets.get(&o.id).map_or(String::new(), |t| t.iter().map(|x| esc(x)).collect::<Vec<_>>().join(",")),
+        )
+    }
+
+    /// A card the board doesn't show, for a choice among cards: what it is now (its current
+    /// characteristics), with its image and Oracle text.
+    pub(super) fn card_json(&self, g: &Game, id: ObjectId) -> String {
+        let c = g.chars(id);
+        let name = c.as_ref().map_or_else(|| self.name(id), |c| c.name.clone());
+        let printed =
+            c.as_ref().and_then(|c| self.pool.db.get(c.card)).map(|d| d.name.clone()).unwrap_or_else(|| name.clone());
+        let img = self.pool.image.get(&name).or_else(|| self.pool.image.get(&printed)).cloned().unwrap_or_default();
+        let text = self.pool.text.get(&printed).cloned().unwrap_or_default();
+        let types = c.as_ref().map_or(String::new(), |c| {
+            let mut t: Vec<String> = c.types.iter().map(|t| t.name().to_string()).collect();
+            t.extend(c.subtypes.iter().cloned());
+            t.join(" ")
+        });
+        format!(
+            "{{\"id\":{},\"name\":{},\"img\":{},\"text\":{},\"types\":{},\"power\":{},\"toughness\":{}}}",
+            esc(&oid(id)),
+            esc(&name),
+            esc(&img),
+            esc(&text),
+            esc(&types),
+            c.as_ref().and_then(|c| c.power).map_or("null".into(), |p| p.to_string()),
+            c.as_ref().and_then(|c| c.toughness).map_or("null".into(), |t| t.to_string()),
+        )
+    }
+
+    /// The state as an audience sees it: `all`, `p1`/`p2`, or (default) whoever decides now.
+    pub fn state(&self, view: &str) -> Result<String, String> {
+        trace::doing(|| {
+            let g = self.game().ok();
+            format!(
+                "state: turn {:?} step {:?}, pending {}",
+                g.map(|g| g.turn_number()),
+                g.and_then(|g| g.step()),
+                g.and_then(|g| g.pending())
+                    .map_or(String::new(), |p| format!("{:?}", p.kind).chars().take(400).collect())
+            )
+        });
+        let g = self.game()?;
+        let audience = match view {
+            "all" => Audience::Omniscient,
+            "p1" => Audience::Player(PlayerId(0)),
+            "p2" => Audience::Player(PlayerId(1)),
+            _ => g.pending().map_or(Audience::Omniscient, |p| Audience::Player(p.decider)),
+        };
+        let v = g.view(audience);
+        let all_events = g.events(Audience::Omniscient);
+        // 115.1: what each spell or ability targets (stack objects get new ids when they move).
+        let mut targets: BTreeMap<ObjectId, Vec<String>> = BTreeMap::new();
+        for e in &all_events {
+            if let Event::BecameTarget { object, target, .. } = e {
+                let t = match target {
+                    TargetChoice::Object(o) => oid(*o),
+                    TargetChoice::Player(p) => format!("p{}", p.0),
+                };
+                targets.entry(*object).or_default().push(t);
+            }
+        }
+        let objs =
+            |list: &[ObjectView]| list.iter().map(|o| self.obj_json(g, o, &targets)).collect::<Vec<_>>().join(",");
+        let mut o = String::new();
+        let _ = write!(
+            o,
+            "{{\"turn\":{},\"active\":{},\"step\":{},\"outcome\":{},\"players\":[",
+            v.turn,
+            v.active.0,
+            esc(&v.step.map_or(String::new(), |s| format!("{s:?}"))),
+            v.outcome.map_or("null".into(), |x| esc(&format!("{x:?}")))
+        );
+        for (i, p) in v.players.iter().enumerate() {
+            if i > 0 {
+                o.push(',');
+            }
+            let pool: Vec<String> = g.pool(PlayerId(i as u8)).iter().map(u32::to_string).collect();
+            let _ = write!(
+                o,
+                "{{\"life\":{},\"library\":{},\"lost\":{},\"pool\":[{}],\"counters\":[{}],\"hand\":[{}],\"graveyard\":[{}]}}",
+                p.life,
+                p.library,
+                p.lost,
+                pool.join(","),
+                p.counters.iter().map(|(k, n)| format!("[{},{n}]", esc(k))).collect::<Vec<_>>().join(","),
+                objs(&p.hand),
+                objs(&p.graveyard)
+            );
+        }
+        let _ = write!(
+            o,
+            "],\"battlefield\":[{}],\"stack\":[{}],\"exile\":[{}],",
+            objs(&v.battlefield),
+            objs(&v.stack),
+            objs(&v.exile)
+        );
+        // Why each known card in a hand couldn't be played by its owner now: [text, rule].
+        let why: Vec<String> = v
+            .players
+            .iter()
+            .enumerate()
+            .flat_map(|(i, p)| p.hand.iter().filter(|x| x.card.is_some()).map(move |x| (PlayerId(i as u8), x.id)))
+            .filter_map(|(p, id)| {
+                g.unplayable(p, id).map(|u| format!("{}:[{},\"{}\"]", esc(&oid(id)), esc(unplayable_text(u)), u.rule()))
+            })
+            .collect();
+        // 601.2h: the mana still owed for the cost being paid.
+        let owed = g.paying().map_or(String::new(), |(generic, colored)| {
+            let mut c = if generic > 0 { format!("{{{generic}}}") } else { String::new() };
+            for (k, n) in colored.iter().enumerate() {
+                c.push_str(&format!("{{{}}}", COLORS[k]).repeat(*n as usize));
+            }
+            c
+        });
+        let _ = write!(o, "\"why\":{{{}}},\"owed\":{},", why.join(","), esc(&owed));
+        match g.pending() {
+            None => o.push_str("\"pending\":null,"),
+            Some(p) => {
+                let mut legal = Vec::new();
+                g.legal(&mut legal);
+                let opts: Vec<String> = legal
+                    .iter()
+                    .enumerate()
+                    .map(|(i, r)| {
+                        let (cat, obj) = Self::option_meta(r);
+                        format!(
+                            "{{\"i\":{i},\"label\":{},\"cat\":\"{cat}\",\"obj\":{obj}}}",
+                            esc(&self.label(g, &p.kind, r))
+                        )
+                    })
+                    .collect();
+                // Cards the options refer to that the board doesn't show (in a library, a
+                // graveyard, exile, a hidden hand): the page offers them in a picker. The
+                // decider may see them (they're choosing among them).
+                let shown: Vec<ObjectId> = v
+                    .battlefield
+                    .iter()
+                    .chain(&v.stack)
+                    .chain(v.players.iter().flat_map(|pl| pl.hand.iter().filter(|x| x.card.is_some())))
+                    .map(|x| x.id)
+                    .collect();
+                let mut cards: Vec<String> = Vec::new();
+                for r in &legal {
+                    let id = match r {
+                        Response::Object(id)
+                        | Response::Target(TargetChoice::Object(id))
+                        | Response::Cast(id)
+                        | Response::PlayLand(id) => Some(id),
+                        Response::Activate { source, .. } | Response::ActivateMana { source, .. } => Some(source),
+                        _ => None,
+                    };
+                    if let Some(id) = id
+                        && !shown.contains(id)
+                        && !cards.iter().any(|c| c.contains(&format!("\"id\":{}", esc(&oid(*id)))))
+                    {
+                        cards.push(self.card_json(g, *id));
+                    }
+                }
+                let _ = write!(
+                    o,
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"cards\":[{}],\"options\":[{}]}},",
+                    p.decider.0,
+                    p.for_player.0,
+                    esc(&self.kind_text(g, &p.kind)),
+                    match p.kind {
+                        DecisionKind::Priority => "priority",
+                        DecisionKind::Declare(DeclareKind::Attackers) => "attackers",
+                        DecisionKind::Declare(DeclareKind::Blockers) => "blockers",
+                        DecisionKind::ManaAbilities => "mana",
+                        DecisionKind::Pay { .. } => "pay",
+                        DecisionKind::ChooseTarget { .. } => "target",
+                        _ => "choose",
+                    },
+                    cards.join(","),
+                    opts.join(",")
+                );
+            }
+        }
+        let log = self.log_lines(g, audience);
+        let _ = write!(
+            o,
+            "\"log\":[{}],\"recent\":[{}],\"steps\":[{}],\"answers\":{},\"paying\":{}}}",
+            log.join(","),
+            self.recent(g, &all_events).join(","),
+            // The steps begun since the mark, for the page to show what auto-pass went through.
+            all_events
+                .iter()
+                .skip(self.mark.min(all_events.len()))
+                .filter_map(|e| match e {
+                    Event::StepBegan { step } => Some(format!("\"{step:?}\"")),
+                    _ => None,
+                })
+                .collect::<Vec<_>>()
+                .join(","),
+            self.answers.len(),
+            g.paying().is_some()
+        );
+        Ok(o)
+    }
+}
