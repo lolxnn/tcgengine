@@ -159,3 +159,38 @@ fn same_name_reads_the_copied_name() {
     };
     assert!(targets.contains(&TargetChoice::Object(bear)), "the Bear shares the twin's name: {targets:?}");
 }
+
+/// "Triggers only once each turn" is per ability instance: a new Dionus grants a new ability,
+/// which triggers although the old one already did this turn (Dionus's ruling, 2024-11-08).
+/// CR: 603.2h, 400.7, 613.1f
+#[test]
+fn once_each_turn_counts_each_granted_instance() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Plains", "Dionus, Elvish Archdruid", "Llanowar Elves"],
+            hand: vec!["Cloudshift"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let elf = d.find(P0, "Llanowar Elves", true);
+    let tap = |d: &mut Driver| {
+        let r = legal(d).into_iter().find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == elf));
+        d.answer(r.expect("the Elves can tap for mana"));
+        idle(d);
+    };
+    let power = |d: &Driver| d.game.chars(elf).and_then(|c| c.power);
+    let tapped = |d: &Driver| d.game.view(Audience::Omniscient).battlefield.iter().any(|o| o.id == elf && o.tapped);
+    // {W} in the pool first, for Cloudshift (the driver spends the pool before tapping lands).
+    let plains = d.find(P0, "Plains", true);
+    d.tap_for_mana(plains, 0);
+    tap(&mut d);
+    assert_eq!((power(&d), tapped(&d)), (Some(2), false), "triggered: untapped, one counter");
+    let dionus = d.find(P0, "Dionus, Elvish Archdruid", true);
+    d.cast(P0, "Cloudshift", &[TargetChoice::Object(dionus)], vec![]);
+    idle(&mut d);
+    tap(&mut d);
+    assert_eq!((power(&d), tapped(&d)), (Some(3), false), "the new Dionus's ability is a new instance: it triggers");
+    tap(&mut d);
+    assert_eq!((power(&d), tapped(&d)), (Some(3), true), "that instance has triggered this turn: once each turn");
+}

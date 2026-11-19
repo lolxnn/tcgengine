@@ -329,7 +329,8 @@ pub(crate) struct Core {
     triggers: Vec<PendingTrigger>,
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
     drawn_this_turn: Vec<ObjectId>,
-    triggered_this_turn: Vec<(ObjectId, u16)>,
+    /// (source, ability instance), for "only once each turn".
+    triggered_this_turn: Vec<(ObjectId, u32)>,
     /// 116.2d: (player, source, static ability) effects a player ignores this turn.
     ignoring: Vec<(PlayerId, ObjectId, u32)>,
     /// 606.3: permanents whose loyalty ability was activated this turn; (source, ability)

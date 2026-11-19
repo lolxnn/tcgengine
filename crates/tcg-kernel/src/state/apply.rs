@@ -395,8 +395,8 @@ impl State {
                     e.started = true;
                 }
             }
-            Event::AbilityTriggered { source, card, ability, controller, env, program, origin } => {
-                self.core.triggered_this_turn.push((*source, *ability));
+            Event::AbilityTriggered { source, card, ability, controller, env, program, origin, instance } => {
+                self.core.triggered_this_turn.push((*source, *instance));
                 self.core.triggers.push(PendingTrigger {
                     source: *source,
                     card: *card,

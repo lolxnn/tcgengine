@@ -1682,6 +1682,18 @@
       "text_hash": "558abd848e1eea78"
     },
     {
+      "rule": "603.2h",
+      "status": "implemented",
+      "reasoning": ":once-each-turn counts per ability instance (AbilityInst::ident: a printed ability's index, or an identity mixing in what granted it), recorded as (source, instance) for the turn. Fixed 2026-11-19 (review sample): it was keyed by ability index, so a new Dionus's granted ability didn't trigger after the old one's had (ruling 2024-11-08).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "3002fb5a271a6014"
+    },
+    {
       "rule": "603.3",
       "status": "implemented",
       "reasoning": "Pending triggers go on the stack the next time a player would receive priority, then SBAs are checked again.",

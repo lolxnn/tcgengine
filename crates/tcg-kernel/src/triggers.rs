@@ -42,6 +42,9 @@ pub(crate) struct Listener {
     /// in its definition. It triggers like a delayed trigger, carrying its program (`ability`
     /// is then `u16::MAX`).
     keyword: Option<(alloc::string::String, usize)>,
+    /// The ability instance's identity (`AbilityInst::ident`): granted copies from different
+    /// sources are different instances.
+    instance: u32,
 }
 
 /// What the trigger matching of one batch needs from before it was applied.
@@ -112,6 +115,7 @@ impl Game {
                                     controller,
                                     args: a.args.clone(),
                                     keyword: None,
+                                    instance: a.ident(u32::from(*index)),
                                 });
                             }
                         }
@@ -128,6 +132,7 @@ impl Game {
                                         controller,
                                         args: a.args.clone(),
                                         keyword: Some((k.clone(), i)),
+                                        instance: a.ident(0x1_0000 + i as u32),
                                     });
                                 }
                             }
@@ -171,6 +176,7 @@ impl Game {
                         env: a.args.clone(),
                         program: None,
                         origin: None,
+                        instance: a.ident(u32::from(*index)),
                     });
                 }
             }
@@ -212,7 +218,7 @@ impl Game {
         let mut out: Vec<Event> = Vec::new();
         let mut batch_done: Vec<Listener> = Vec::new();
         let mut ended: Vec<u32> = Vec::new();
-        let once: Vec<(ObjectId, u16)> = Vec::new();
+        let once: Vec<(ObjectId, u32)> = Vec::new();
         let mut fired = once;
         for (cause, e) in &applied {
             if kernel_only(e) {
@@ -293,7 +299,7 @@ impl Game {
                     if !self.once_ok(opts, l, &fired) {
                         break;
                     }
-                    fired.push((l.source, l.ability));
+                    fired.push((l.source, l.instance));
                     out.push(Event::AbilityTriggered {
                         source: l.source,
                         card: l.card,
@@ -303,6 +309,7 @@ impl Game {
                         // A keyword's trigger carries its program, like a delayed trigger's.
                         program: l.keyword.as_ref().map(|_| alloc::sync::Arc::new(program.clone())),
                         origin: l.keyword.as_ref().map(|(k, _)| crate::protocol::TriggerOrigin::Keyword(k.clone())),
+                        instance: l.instance,
                     });
                 }
             }
@@ -331,6 +338,7 @@ impl Game {
                     env,
                     program: Some(d.program.clone()),
                     origin: d.from.map(crate::protocol::TriggerOrigin::Ability),
+                    instance: u32::MAX,
                 });
                 if d.once {
                     ended.push(d.id);
@@ -344,9 +352,11 @@ impl Game {
     }
 
     /// "This ability triggers only once each turn" (turn history, S13).
-    fn once_ok(&self, opts: &TriggerOpts, l: &Listener, fired: &[(ObjectId, u16)]) -> bool {
+    /// "This ability triggers only once each turn": per ability instance (a granted copy from
+    /// each source is its own, Dionus's ruling).
+    fn once_ok(&self, opts: &TriggerOpts, l: &Listener, fired: &[(ObjectId, u32)]) -> bool {
         !opts.once_each_turn
-            || (!self.state.triggered_this_turn(l.source, l.ability) && !fired.contains(&(l.source, l.ability)))
+            || (!self.state.triggered_this_turn(l.source, l.instance) && !fired.contains(&(l.source, l.instance)))
     }
 
     /// Match a pattern against an applied event, binding its names into `env`.

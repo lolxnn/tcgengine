@@ -328,6 +328,10 @@ pub enum Event {
         program: Option<alloc::sync::Arc<tcg_ir::Program>>,
         /// What a delayed or keyword trigger comes from (`ability` is then `u16::MAX`).
         origin: Option<crate::protocol::TriggerOrigin>,
+        /// The ability instance (`AbilityInst::ident`): a printed ability's index, or an identity
+        /// mixing in what granted it. "Only once each turn" counts per instance (two Dionus grant
+        /// two abilities that each trigger, its ruling).
+        instance: u32,
     },
     /// 614.12a: `object` remembers a choice (it carries to the permanent it becomes).
     Remember {

@@ -207,7 +207,7 @@ impl State {
         s.len(c.triggered_this_turn.len());
         for (o, a) in &c.triggered_this_turn {
             o.canon(s);
-            s.u32(u32::from(*a));
+            s.u32(*a);
         }
         s.len(c.ignoring.len());
         for (p, o, a) in &c.ignoring {

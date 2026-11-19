@@ -169,8 +169,8 @@ impl State {
         self.core.drawn_this_turn.contains(&id)
     }
 
-    pub fn triggered_this_turn(&self, source: ObjectId, ability: u16) -> bool {
-        self.core.triggered_this_turn.contains(&(source, ability))
+    pub fn triggered_this_turn(&self, source: ObjectId, instance: u32) -> bool {
+        self.core.triggered_this_turn.contains(&(source, instance))
     }
 
     /// 608.2h: remember an object's last known information before it leaves (the caller reads the
