@@ -177,9 +177,10 @@
     {
       "rule": "106.4",
       "status": "implemented",
-      "reasoning": "Mana goes to the pool; pools empty at the end of every step.",
+      "reasoning": "Mana goes to the pool (a list of units); pools empty at the end of every step, restricted mana included.",
       "code": [
-        "crates/tcg-kernel/src/frames/turn.rs"
+        "crates/tcg-kernel/src/frames/turn.rs",
+        "crates/tcg-kernel/src/state/mod.rs"
       ],
       "tags": [
         "k2"

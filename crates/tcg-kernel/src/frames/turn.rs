@@ -180,7 +180,7 @@ impl Game {
                 // 106.4: mana pools empty at the end of each step.
                 let empties: Vec<Event> = (0..self.state.players())
                     .map(PlayerId)
-                    .filter(|&p| self.state.player(p).pool().iter().any(|&n| n > 0))
+                    .filter(|&p| !self.state.player(p).mana.is_empty())
                     .map(|player| Event::PoolEmptied { player })
                     .collect();
                 // 510.4: after a first-strike combat damage step, a second one.

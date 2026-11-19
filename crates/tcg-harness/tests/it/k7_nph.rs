@@ -341,3 +341,22 @@ fn rage_extractor_sees_phyrexian_symbols() {
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(d.game.life(P1), 19, "1 damage: Probe's mana value");
 }
+
+/// Each mana pool empties at the end of each step and phase, restricted mana too: Myr
+/// Reservoir's {C}{C} (spend only on Myr) is gone when the main phase ends.
+/// CR: 106.4, 106.6
+#[test]
+fn restricted_mana_empties_with_the_pool() {
+    let mut d = scenario(Spec { battlefield: vec!["Myr Reservoir"], ..Spec::default() }, Spec::default());
+    let reservoir = d.find(P0, "Myr Reservoir", true);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let tap = legal
+        .into_iter()
+        .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == reservoir))
+        .expect("the Reservoir's mana ability");
+    d.answer(tap);
+    assert_eq!(d.game.mana_units(P0).len(), 2, "{{C}}{{C}}, restricted");
+    d.pass_until(|g| g.step() != Some(Step::PrecombatMain));
+    assert!(d.game.mana_units(P0).is_empty(), "emptied at the end of the step: {:?}", d.game.mana_units(P0));
+}
