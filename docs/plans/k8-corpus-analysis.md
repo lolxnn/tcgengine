@@ -1,8 +1,10 @@
 # Plan: K8, corpus analysis (the strategy for all cards) — draft
 
-Status: **draft, revision 3** (2026-11-19). Revision 2 found that text analysis can't predict
-what the engine supports; this revision adds the measurements that shape the method (era,
-certain gaps, calibration, the tail, throughput) and writes the method out in full.
+Status: **draft, revision 4** (2026-11-19). Revision 2 found that text analysis can't predict
+what the engine supports; revision 3 added the measurements that shape the method (era, certain
+gaps, calibration, the tail, throughput). Revision 4 takes in the outside review
+(`docs/opinions/corpus-strategy-fable.md`, of `docs/opinions/corpus-strategy.md`) and the
+multiplayer work done meanwhile: see §8, which overrides the sections above where they differ.
 
 K7 closed as the MVP: Magic 2012, Scars of Mirrodin, Mirrodin Besieged, New Phyrexia and
 Innistrad, about 1,000 Oracle cards, all playable or rejected with a named gap. K8 builds the
@@ -218,9 +220,83 @@ gap, review defects, and token cost, by set and by probe stratum.
 
 ## 7. Exit
 
-K8 ends when T1–T7 run from a clean checkout plus the cached bulk files; the probe's cards are
-each playable or blocked with registry ids; the first half's estimates have been scored against
-the second, with the errors stated; every corpus card has a known or estimated status; and
-`docs/plans/k9-all-cards.md` gives the construct order with its coverage curve, the forecast with
-its range, the tail estimate, the review plan, the quarantine list, and the census-or-constructs
-choice.
+K8 ends when T1–T7 and T8–T12 (§8) run from a clean checkout plus the cached bulk files; the
+probe's cards are each playable or blocked with every gap named by registry id; the instrument
+check (§8, M1) meets its thresholds; the first half's estimates have been scored against the
+second, with the errors stated; every corpus card has a known or estimated status; the renderer
+has been run over every converted card, with the false-playables found fixed; each spike of §8 has
+ended in a failing test and a diff estimate; and `docs/plans/k9-all-cards.md` gives the construct
+order with its coverage curve, the discovery curve per stratum, the forecast with its range, the
+review plan, the quarantine list, and the census-or-constructs choice.
+
+## 8. Revision 4: the outside review and the multiplayer work (2026-11-19)
+
+**Corrections to the premises.**
+- *Engine change isn't shown to decline.* MBS and NPH share SOM's block, so their lower kernel
+  churn (about 400 lines per 100 cards, against 680 for SOM and 650 for ISD) is mostly reused
+  mechanics; across unrelated sets it is flat. The planning quantity is the **discovery curve**:
+  new kernel-touching gaps per 100 cards, per stratum and per wave. Chao2 stays as a lower bound,
+  not a planning number.
+- *Token cost doesn't decide the strategy.* One pass over the corpus is about 145M tokens at the
+  pilot's rate; the failed attempts that a predictor could avoid are about a third, and they
+  produce the gap labels the plan needs. The binding costs are kernel work per mechanism and
+  catching well-typed wrong cards. So **no predictive semantic model** (parser, CR linking, LLM
+  triage) is built: a blocked card lists all its gap ids and is retried when all have closed.
+- *The CR isn't the key.* Gap and construct ids are; CR numbers are many-to-many attributes for
+  tests and traceability.
+- *Missing facts are one class of three.* Of the pilot's seven new gaps, two are missing facts.
+  The three classes: facts (history facts, folds over events; provenance facts, stamped on the
+  carrier at creation), **broken invariants** (the expensive ones), and effects on rules objects
+  (text-changing effects, abilities as values, entering as a copy).
+
+**The probe (M1, changed and already in `scripts/probe.py`).**
+- Masking: after a gap, the agent reads on as if it were filled, so every gap of a card is listed
+  (otherwise unlock counts are inflated: in the pilot, 6 of 19 cards without a certain gap were
+  blocked on prose alone).
+- Certain-gap cards: their known gap is named in the prompt; the agent reports only the others.
+- Instrument check: two batches of each half are converted twice by independent agents
+  (`prompt --dup`, `agreement`). Stop thresholds: Cohen's kappa on playable versus blocked under
+  about 0.6, or gap ids agreeing on under about 70% of the cards both call blocked.
+- The sample is adequate for the playable share and poor for discovering gaps: a gap on 100
+  cards is seen at least twice with probability 37%, on 30 cards 6%. Gaps are found in waves, not
+  enumerated by the probe. Greedy set cover is trusted for roughly the top 20 to 30 gaps only, and
+  costs are put on the kernel mechanism, not the gap (one mechanism often closes several).
+
+**New tools.**
+- **T8. Renderer:** IR back to Oracle-template English, one template per construct, diffed
+  against the Oracle text (v0.5 §7 already plans it). The scalable check for false-playables; run
+  first over the 1,046 converted cards. Stop threshold: more than 2 to 3% false-playables. (It
+  would have caught Lava Axe, Sorin's Vengeance, Taste of Blood and one more, which target only
+  players where the text says "player or planeswalker".) Random-play fuzzing over the pool stays
+  as the cheap complement.
+- **T9. Invariant inventory and spikes:** write down what the kernel assumes; for each assumption,
+  one card that breaks it, as a time-capped spike ending in a failing test and a diff estimate,
+  **before** bulk conversion. Ranked by blast radius: a kernel-only change costs the same at any
+  card count; a change to the language surface or to a construct's meaning scales with the cards
+  already converted. Candidates: one object is one card with one face (split, adventure, modal
+  double-faced, meld, mutate, face-down, prototype, Rooms); a player decides for themselves (724,
+  hidden information); the turn structure is fixed (extra combats, ending the turn, phasing);
+  casting is atomic (backing out after a mana ability); text-changing effects (layer 3);
+  abilities as values; a single game (728, 730). The two-player assumption was the first found and
+  is removed (commits `46519c4`, `533ef0d`, `5c4b5d7`; open parts in the CR notes of 800.4).
+- **T10. Facts inventory:** event payloads and the facts cards read, beside the construct
+  inventory; a fact is recorded only when a card reads it.
+- **T11. Provenance in card files:** each `.card` records the Oracle text hash and the versions of
+  the constructs it was converted against, so a construct whose meaning changes flags its users
+  for review.
+- **T12. Prior-art mining:** Forge's card scripts and XMage's card classes read as structured
+  fields (effect types, trigger modes, watcher classes) for analysis only, as another predictor
+  scored by the backtest; nothing of their code or architecture enters the engine (Forge is
+  GPL-licensed).
+
+**Engine hygiene before more facts.** State encoding and hashing derived rather than written by
+hand per field: the mana provenance change touched 19 files, and the multiplayer work needed three
+hand-written encoding edits and two golden re-pins.
+
+**Intrinsic keywords.** The boundary is drawn by hook, not by keyword: the kernel owns a closed set
+of extension points (block restriction, damage result, damage assignment, damage-step partition,
+targeting legality, attack tapping, timing permission) and keywords contribute to them. A test:
+could a card grant the behaviour in prose without the keyword? If so, it must be a hook. The
+hook count should plateau while keywords grow. (Fable's grep test, "named by a rule outside its
+own 702 entry", is noisy as stated: flying is named 14 times in examples and lists, and trample
+fails it although it changes damage assignment.)
