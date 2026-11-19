@@ -2,12 +2,14 @@
 //! and combat damage (510).
 
 use super::*;
+use crate::setup::AttackOption;
 
 impl Game {
     /// 508.1a: untapped creatures the active player has controlled since the turn began.
     pub(crate) fn attack_candidates(&self, declared: &[(ObjectId, PlayerId)]) -> Vec<ObjectId> {
         let active = self.state.active();
         let turn = self.state.turn_number();
+        let defenders = self.defending_players();
         self.creatures()
             .into_iter()
             .filter(|(id, c)| {
@@ -17,7 +19,7 @@ impl Game {
                     && (o.control_turn < turn || c.has("haste"))
                     && !declared.iter().any(|d| d.0 == *id)
                     && !self.cant_attack(*id)
-                    && self.opponents(active).into_iter().any(|d| self.may_attack(*id, d))
+                    && defenders.iter().any(|&d| self.may_attack(*id, d))
             })
             .map(|(id, _)| id)
             .collect()
@@ -106,14 +108,54 @@ impl Game {
         Next::Then(propose(Cause::Procedure, events))
     }
 
-    pub(crate) fn defending_player(&self) -> PlayerId {
-        // 506.2: in a two-player game, the nonactive player.
-        self.opponents(self.state.active()).first().copied().unwrap_or(self.state.active())
+    /// 506.2, 802.2, 803.1: the players the active player may attack this combat, in turn order.
+    /// With two players, the nonactive player (506.2); otherwise as the game's attack option says.
+    pub(crate) fn defending_players(&self) -> Vec<PlayerId> {
+        let active = self.state.active();
+        let opponents = self.opponents(active);
+        match self.setup().options.attack {
+            AttackOption::Multiple => opponents,
+            // 803.1a: the next player in turn order is seated to the left (807.4c).
+            AttackOption::Left => opponents.first().copied().into_iter().collect(),
+            AttackOption::Right => opponents.last().copied().into_iter().collect(),
+        }
     }
 
-    /// 509.1a: (blocker, attacker) pairs still possible.
-    pub(crate) fn block_options(&self, declared: &[(ObjectId, ObjectId)]) -> Vec<(ObjectId, ObjectId)> {
-        let defender = self.defending_player();
+    /// 506.2, 802.2a: the defending player an attacking creature attacks (the controller of the
+    /// planeswalker it attacks), or, once removed from combat, the one it was attacking.
+    pub(crate) fn defender_of(&self, attacker: ObjectId) -> Option<PlayerId> {
+        let c = self.state.combat()?;
+        c.attackers.iter().chain(&c.removed).find(|a| a.0 == attacker).map(|a| a.1)
+    }
+
+    /// 802.4b: the blocks of one defending player (blocking creatures they control).
+    pub(crate) fn own_blocks(
+        &self,
+        defender: PlayerId,
+        declared: &[(ObjectId, ObjectId)],
+    ) -> Vec<(ObjectId, ObjectId)> {
+        declared.iter().copied().filter(|&(b, _)| self.controller(b) == defender).collect()
+    }
+
+    /// 802.4: the defending players who are being attacked, in APNAP order (101.4): each
+    /// declares all their blocks in turn.
+    pub(crate) fn attacked_players(&self) -> Vec<PlayerId> {
+        let Some(c) = self.state.combat() else { return Vec::new() };
+        self.state
+            .turn_order_from(self.state.active())
+            .into_iter()
+            .filter(|p| c.attackers.iter().any(|a| a.1 == *p))
+            .collect()
+    }
+
+    /// 509.1a, 802.4a–b: (blocker, attacker) pairs still possible for one defending player: their
+    /// untapped creatures, blocking creatures attacking them or a planeswalker they control.
+    /// Blocks declared by other defending players are ignored (802.4b).
+    pub(crate) fn block_options(
+        &self,
+        defender: PlayerId,
+        declared: &[(ObjectId, ObjectId)],
+    ) -> Vec<(ObjectId, ObjectId)> {
         let Some(combat) = self.state.combat() else { return Vec::new() };
         let mut out = Vec::new();
         for (id, c) in self.creatures() {
@@ -184,7 +226,8 @@ impl Game {
 
     /// 510.1: assignment, then 510.2: all combat damage in one batch.
     pub(super) fn step_damage(&mut self, mut d: Damage) -> Next {
-        let defender = self.defending_player();
+        // 802.2a: each attacker's damage goes to what it attacks, whichever player that is.
+        let defender = |g: &Game, a: ObjectId| g.defender_of(a).unwrap_or(g.state.active());
         if let Some((attacker, blockers, left)) = d.dividing.take() {
             // 702.19b: with trample, lethal damage to every blocker first, the rest may go to the
             // player (lethal ignores deathtouch until K5).
@@ -212,7 +255,7 @@ impl Game {
             match (blockers.first(), left > 0) {
                 (Some(&last), true) => d.assigned.push((attacker, DamageTarget::Object(last), left)),
                 (None, true) if trample => {
-                    if let Some(t) = self.attack_target(attacker, defender) {
+                    if let Some(t) = self.attack_target(attacker, defender(self, attacker)) {
                         d.assigned.push((attacker, t, left));
                     }
                 }
@@ -230,7 +273,7 @@ impl Game {
             }
             let combat = self.state.combat().expect("combat during combat damage");
             if !combat.blocked.contains(&attacker) {
-                if let Some(t) = self.attack_target(attacker, defender) {
+                if let Some(t) = self.attack_target(attacker, defender(self, attacker)) {
                     d.assigned.push((attacker, t, power as u32));
                 }
                 continue;
@@ -245,7 +288,7 @@ impl Game {
                         return Next::Ask(Frame::Damage(d), controller, kind);
                     }
                     Some(true) => {
-                        if let Some(t) = self.attack_target(attacker, defender) {
+                        if let Some(t) = self.attack_target(attacker, defender(self, attacker)) {
                             d.assigned.push((attacker, t, power as u32));
                         }
                         continue;
@@ -266,7 +309,7 @@ impl Game {
             }
             // 702.19e: blocked, but no creatures block it: with trample, all to the player.
             if self.chars(attacker).is_some_and(|c| c.has("trample"))
-                && let Some(t) = self.attack_target(attacker, defender)
+                && let Some(t) = self.attack_target(attacker, defender(self, attacker))
             {
                 d.assigned.push((attacker, t, power as u32));
             }

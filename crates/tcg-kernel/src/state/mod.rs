@@ -282,6 +282,8 @@ pub(crate) struct Combat {
     pub second_step: bool,
     /// 508.1b: (attacker, planeswalker it attacks).
     pub at_planeswalker: Vec<(ObjectId, ObjectId)>,
+    /// 802.2a: (creature removed from combat, the defending player it was attacking).
+    pub removed: Vec<(ObjectId, PlayerId)>,
 }
 
 /// The rules state: everything that is hashed, snapshotted and rolled back.

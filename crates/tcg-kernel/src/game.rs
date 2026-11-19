@@ -88,9 +88,14 @@ pub struct Game {
 }
 
 impl Game {
+    /// The setup the game was started with (players, seed, limits, multiplayer options).
+    pub fn setup(&self) -> &Setup {
+        &self.setup
+    }
+
     pub fn new(db: Arc<CardDb>, setup: Setup) -> Result<Game, SetupError> {
-        // K1: two players. Multiplayer needs 800 (leaving the game, range of influence) first.
-        if setup.players.len() != 2 {
+        // 800.1: a game may begin with two players or more (a player set holds 64).
+        if !(2..=64).contains(&setup.players.len()) {
             return Err(SetupError::PlayerCount);
         }
         let mut state = State::new(setup.players.len() as u8, setup.seed, setup.limits);
@@ -403,7 +408,7 @@ impl Game {
 mod tests {
     use super::*;
     use crate::db::CardId;
-    use crate::setup::{Limits, PlayerSetup};
+    use crate::setup::{Limits, Options, PlayerSetup};
     use tcg_ir::{CardDef, CardType, Supertype};
 
     /// v0.5 §5.2: rolling back a journal scope restores the rules-state hash exactly.
@@ -432,6 +437,7 @@ mod tests {
             ],
             seed: 11,
             limits: Limits::default(),
+            options: Options::default(),
         };
         let mut g = Game::new(db, setup).unwrap();
         let before = g.state_hash();

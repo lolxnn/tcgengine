@@ -27,7 +27,8 @@ fn scenario(p0: Spec, p1: Spec) -> Driver {
             graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
         }
     };
-    let setup = Setup { players: vec![side(&p0), side(&p1)], seed: 1, limits: Limits::default() };
+    let setup =
+        Setup { players: vec![side(&p0), side(&p1)], seed: 1, limits: Limits::default(), options: Options::default() };
     let mut d = Driver::start(db, setup);
     // P0's first main phase.
     d.pass_until(|g| {

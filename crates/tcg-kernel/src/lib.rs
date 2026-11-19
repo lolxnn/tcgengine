@@ -43,7 +43,7 @@ pub use protocol::{
     Audience, DecisionKind, DeclareKind, ManaAbility, Outcome, Pending, Reason, Response, RulesError, TargetChoice,
     TriggerOrigin,
 };
-pub use setup::{Limit, Limits, PlayerSetup, Setup, SetupError};
+pub use setup::{AttackOption, Limit, Limits, Options, PlayerSetup, Setup, SetupError};
 pub use state::{Step, Zone};
 pub use value::Value;
 pub use view::{ObjectView, PlayerView, View};

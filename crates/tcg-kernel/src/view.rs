@@ -73,7 +73,7 @@ impl Game {
             Some(crate::frames::Frame::Attackers { declared, .. }) => {
                 (declared.iter().map(|d| d.0).collect(), Vec::new())
             }
-            Some(crate::frames::Frame::Blockers { declared }) => (Vec::new(), declared.clone()),
+            Some(crate::frames::Frame::Blockers { declared, .. }) => (Vec::new(), declared.clone()),
             _ => (Vec::new(), Vec::new()),
         };
         let object = |id: ObjectId| {

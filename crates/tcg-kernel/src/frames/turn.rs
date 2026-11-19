@@ -102,7 +102,7 @@ impl Game {
                     Step::DeclareAttackers => {
                         Next::Call(after, Frame::Attackers { declared: Vec::new(), at: Vec::new() })
                     }
-                    Step::DeclareBlockers => Next::Call(after, Frame::Blockers { declared: Vec::new() }),
+                    Step::DeclareBlockers => Next::Call(after, Frame::Blockers { declared: Vec::new(), by: 0 }),
                     Step::CombatDamage => {
                         let combat = self.state.combat().cloned().unwrap_or_default();
                         let todo = combat.attackers.iter().map(|a| a.0).collect();

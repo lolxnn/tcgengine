@@ -61,6 +61,7 @@ fn setup(seed: u64, p0_board: Vec<CardId>, p1_board: Vec<CardId>) -> Setup {
         ],
         seed,
         limits: Limits::default(),
+        options: Options::default(),
     }
 }
 
@@ -177,6 +178,7 @@ fn drawing_from_an_empty_library_loses() {
         ],
         seed: 5,
         limits: Limits::default(),
+        options: Options::default(),
     };
     let mut g = Game::new(db(), s).unwrap();
     let mut legal = Vec::new();

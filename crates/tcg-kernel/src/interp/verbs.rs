@@ -287,8 +287,14 @@ impl Game {
             Verb::CreateTokens { def, count, under, tapped, attacking, pt } => {
                 let n = ev(self, count).int().max(0) as u32;
                 let pt = pt.as_ref().map(|(p, t)| (ev(self, p).int() as i32, ev(self, t).int() as i32));
-                // 508.4: attacking the defending player (only during combat).
-                let attacking = (*attacking && self.state.combat().is_some()).then(|| self.defending_player());
+                // 508.4: attacking a defending player (only during combat). Recorded bound: the
+                // controller doesn't choose; the token attacks the player its source attacks, or
+                // else the first defending player in turn order (the only one with two players).
+                let attacking = (*attacking && self.state.combat().is_some()).then(|| {
+                    self.defender_of(ctx.this)
+                        .or_else(|| self.defending_players().first().copied())
+                        .unwrap_or(self.state.active())
+                });
                 let card = self.db.token_id(def);
                 let e = match (card, player(self, under), n) {
                     (Some(card), Some(controller), 1..) => vec![Event::CreateTokens {

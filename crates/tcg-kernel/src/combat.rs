@@ -20,7 +20,7 @@ use tcg_ir::Mod;
 
 use crate::chars::Subject;
 use crate::game::Game;
-use crate::ids::ObjectId;
+use crate::ids::{ObjectId, PlayerId};
 
 const SEARCH_LIMIT: usize = 1 << 16;
 
@@ -31,9 +31,13 @@ type Choice = Option<ObjectId>;
 impl Game {
     /// The block pairs that can still lead to a legal declaration, and whether the declaration so
     /// far is legal as it stands (509.1b–c).
-    pub(crate) fn block_choices(&self, declared: &[(ObjectId, ObjectId)]) -> (Vec<(ObjectId, ObjectId)>, bool) {
-        let open = self.block_options(declared);
-        let all = self.block_options(&[]);
+    pub(crate) fn block_choices(
+        &self,
+        defender: PlayerId,
+        declared: &[(ObjectId, ObjectId)],
+    ) -> (Vec<(ObjectId, ObjectId)>, bool) {
+        let open = self.block_options(defender, declared);
+        let all = self.block_options(defender, &[]);
         let mut attackers: Vec<ObjectId> = all.iter().map(|p| p.1).collect();
         attackers.sort();
         attackers.dedup();

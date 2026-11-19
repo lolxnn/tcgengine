@@ -1,8 +1,10 @@
 //! K1 exit properties (v0.5 §9.4, §9.5) over the real K1 pool from `cards/raw/`.
 
 use tcg_base::Pcg64;
-use tcg_harness::{db, play_out, random_response, random_setup, repo_root, vanilla_pool};
-use tcg_kernel::{Audience, DecisionId, Game, Limits, ObjectId, Outcome, PlayerId, Response, RulesError};
+use tcg_harness::{db, play_out, random_response, random_setup, random_setup_n, repo_root, vanilla_pool};
+use tcg_kernel::{
+    AttackOption, Audience, DecisionId, Game, Limits, ObjectId, Options, Outcome, PlayerId, Response, RulesError,
+};
 
 /// The pool's vanilla cards, read from data: the 5 basic lands, the 11 vanilla creatures of M12,
 /// the 7 of Scars of Mirrodin, the 6 of Innistrad, the 3 of Mirrodin Besieged and the 4 of New
@@ -55,6 +57,59 @@ fn random_games_terminate_and_conserve_cards() {
         }
     }
     assert_eq!(limit_draws, 0, "no real game should reach a default limit");
+}
+
+/// The engine assumes nothing about the number of players (800.1): random games with 2 to 6
+/// players, under each attack option (802, 803), end with an outcome and conserve cards, and
+/// replays reproduce them. Multiplayer games are long, so the turns are capped here (a game may
+/// end on that limit); `TCG_SEEDS` raises the number of games per player count.
+/// CR: 800.1, 802.2, 803.1a, 803.1b, 806.2b
+#[test]
+fn random_games_with_any_number_of_players() {
+    let db = db();
+    let attack = [AttackOption::Multiple, AttackOption::Left, AttackOption::Right];
+    let limits = Limits { max_turns: 24, ..Limits::default() };
+    for players in 2..=6usize {
+        for seed in 0..seeds(3).min(20) {
+            let options = Options { attack: attack[(seed % 3) as usize] };
+            let mut g = Game::new(db.clone(), random_setup_n(&db, seed, limits, players, options)).unwrap();
+            let objects = g.card_count();
+            let mut rng = Pcg64::new(u128::from(seed), 3);
+            let mut buf = Vec::new();
+            while let Some(r) = random_response(&g, &mut rng, &mut buf) {
+                let id = g.pending().unwrap().id;
+                g.respond(id, r).unwrap();
+                assert_eq!(g.card_count(), objects, "{players} players, seed {seed}: cards appeared or vanished");
+            }
+            assert!(g.outcome().is_some(), "{players} players, seed {seed}: no outcome");
+            let again = Game::from_replay(db.clone(), &g.replay()).unwrap();
+            assert_eq!(again.full_hash(), g.full_hash(), "{players} players, seed {seed}: replay diverged");
+        }
+    }
+}
+
+/// P3 with four players: a snapshot taken at every decision of the first turns resumes to the
+/// same game.
+#[test]
+fn snapshot_resume_with_four_players() {
+    let db = db();
+    let limits = Limits { max_turns: 5, ..Limits::default() };
+    let mut g = Game::new(db.clone(), random_setup_n(&db, 3, limits, 4, Options::default())).unwrap();
+    let mut rng = Pcg64::new(3, 4);
+    let mut snaps = Vec::new();
+    let mut buf = Vec::new();
+    while g.pending().is_some() {
+        snaps.push((g.clone(), rng));
+        let r = random_response(&g, &mut rng, &mut buf).unwrap();
+        let id = g.pending().unwrap().id;
+        g.respond(id, r).unwrap();
+    }
+    let end = g.full_hash();
+    assert!(snaps.len() > 50, "too few decisions to be meaningful");
+    for (i, (mut s, mut r)) in snaps.into_iter().enumerate() {
+        play_out(&mut s, &mut r);
+        assert_eq!(s.full_hash(), end, "snapshot {i} diverged");
+    }
 }
 
 /// P3: a snapshot taken at *every* decision resumes to the same game.
@@ -147,5 +202,7 @@ fn spectators_never_see_hidden_cards() {
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
-    assert_eq!(hex, "58b4bac88354512c265f95b54d0606b7", "if intentional, re-pin here and nowhere else");
+    // Re-pinned 2026-11-19: the combat state records creatures removed from combat (802.2a);
+    // the game itself is unchanged (the old hash returns without that field).
+    assert_eq!(hex, "e6cbf443cfcf6febc7c45fe6a55c51b5", "if intentional, re-pin here and nowhere else");
 }

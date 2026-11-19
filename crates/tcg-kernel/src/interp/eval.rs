@@ -92,18 +92,20 @@ impl Game {
                     .count();
                 Value::Int(n as i64)
             }
+            // 802.2a: the player that creature attacks, or was attacking before it was removed.
             Expr::DefendingPlayerOf(a) => {
-                let a = ev(a).objects().first().copied();
-                self.state
-                    .combat()
-                    .and_then(|c| c.attackers.iter().find(|x| Some(x.0) == a).map(|x| x.1))
-                    .map_or(Value::None, Value::Player)
+                ev(a).objects().first().and_then(|&a| self.defender_of(a)).map_or(Value::None, Value::Player)
             }
+            // 506.2, 802.2a: the player `this` attacks (or was attacking); otherwise the defending
+            // player when there is only one (two players, attack left or right). Recorded bound:
+            // with several defending players and `this` not attacking, the controller would
+            // choose one (802.2a); the value is none.
             Expr::DefendingPlayer => {
-                let attacked =
-                    self.state.combat().and_then(|c| c.attackers.iter().find(|a| a.0 == ctx.this).map(|a| a.1));
-                let nonactive = self.state.turn_order_from(self.state.active()).into_iter().nth(1);
-                attacked.or(nonactive).map_or(Value::None, Value::Player)
+                let only = || match self.defending_players().as_slice() {
+                    [one] => Some(*one),
+                    _ => None,
+                };
+                self.defender_of(ctx.this).or_else(only).map_or(Value::None, Value::Player)
             }
             Expr::LibraryUntil(p, q) => {
                 let Some(&pl) = ev(p).players().first() else { return Value::Objects(Vec::new()) };

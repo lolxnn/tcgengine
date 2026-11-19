@@ -223,6 +223,10 @@ impl State {
             Event::CombatEnded => self.core.combat = None,
             Event::RemovedFromCombat { object } => {
                 if let Some(c) = self.core.combat.as_mut() {
+                    // 802.2a: it keeps referring to the player it was attacking.
+                    if let Some(&a) = c.attackers.iter().find(|a| a.0 == *object) {
+                        c.removed.push(a);
+                    }
                     c.attackers.retain(|a| a.0 != *object);
                     c.blocks.retain(|b| b.0 != *object && b.1 != *object);
                 }

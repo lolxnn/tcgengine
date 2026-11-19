@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use tcg_base::Pcg64;
 use tcg_ir::{CardDef, CardType, ManaCost, Supertype};
-use tcg_kernel::{CardDb, CardId, Game, Limits, PlayerSetup, Setup};
+use tcg_kernel::{CardDb, CardId, Game, Limits, Options, PlayerSetup, Setup};
 
 fn card(name: &str, types: Vec<CardType>, supertypes: Vec<Supertype>, sub: &str, pt: Option<(i32, i32)>) -> CardDef {
     CardDef {
@@ -49,6 +49,7 @@ pub fn golden_game() -> Game {
         ],
         seed: 2026,
         limits: Limits::default(),
+        options: Options::default(),
     };
     let mut g = Game::new(db, setup).expect("golden setup");
     let mut rng = Pcg64::new(2026, 11);

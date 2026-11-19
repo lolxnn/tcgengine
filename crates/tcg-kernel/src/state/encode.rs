@@ -238,6 +238,11 @@ impl State {
                     a.canon(s);
                     p.canon(s);
                 }
+                s.len(cb.removed.len());
+                for (a, p) in &cb.removed {
+                    a.canon(s);
+                    p.canon(s);
+                }
             }
         }
         s.u32(c.batches_this_turn);

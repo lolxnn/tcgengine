@@ -51,11 +51,37 @@ impl PlayerSetup {
     }
 }
 
+/// 806.2b: which players the active player may attack. With two players every option means the
+/// same thing: the nonactive player is the defending player (506.2).
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum AttackOption {
+    /// 802: every opponent is a defending player; each attacker chooses whom it attacks. The
+    /// default multiplayer setup of Commander (903.2), Planechase (901.2) and Conspiracy (905.3).
+    #[default]
+    Multiple,
+    /// 803.1a: only the opponent seated immediately to the left (the next player in turn order:
+    /// the turn passes to the left, 807.4c).
+    Left,
+    /// 803.1b: only the opponent seated immediately to the right (the previous player in turn
+    /// order).
+    Right,
+}
+
+/// The multiplayer options the game is played with (800–811), fixed before play begins (806.2).
+/// Options and variants not listed here aren't implemented: limited range of influence (801),
+/// deploy creatures (804), shared team turns (805), and the team variants (807–811).
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub struct Options {
+    pub attack: AttackOption,
+}
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Setup {
+    /// Any number of players from 2 to 64, seated in turn order.
     pub players: Vec<PlayerSetup>,
     pub seed: u64,
     pub limits: Limits,
+    pub options: Options,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -84,5 +110,6 @@ impl Canon for Setup {
         s.i64(self.limits.max_magnitude);
         s.u32(self.limits.max_batches_per_turn);
         s.u32(self.limits.max_turns);
+        s.u8(self.options.attack as u8);
     }
 }

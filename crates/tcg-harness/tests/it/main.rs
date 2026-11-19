@@ -24,5 +24,6 @@ mod k7_som;
 mod k7_som2;
 mod k7_som3;
 mod k7_som4;
+mod k8_multiplayer;
 mod m12;
 mod properties;

@@ -8,8 +8,8 @@ use std::sync::Arc;
 use tcg_base::Pcg64;
 use tcg_ir::{CardDef, CardType, ManaCost, Supertype};
 use tcg_kernel::{
-    CardDb, CardId, DecisionKind, Game, Limits, ManaAbility, ObjectId, PlayerId, PlayerSetup, Response, Setup, Step,
-    TargetChoice,
+    CardDb, CardId, DecisionKind, Game, Limits, ManaAbility, ObjectId, Options, PlayerId, PlayerSetup, Response, Setup,
+    Step, TargetChoice,
 };
 
 /// The repository root: the nearest ancestor of the current directory with `cards/raw`.
@@ -147,8 +147,13 @@ pub fn db() -> Arc<CardDb> {
     Arc::new(CardDb::with_keywords(pool(&root), keywords(&root)).expect("card pool fits"))
 }
 
-/// A random game setup: 40-card decks of 17 basic lands and 23 other playable cards.
+/// A random two-player game setup: 40-card decks of 17 basic lands and 23 other playable cards.
 pub fn random_setup(db: &CardDb, seed: u64, limits: Limits) -> Setup {
+    random_setup_n(db, seed, limits, 2, Options::default())
+}
+
+/// A random game setup for `players` players (800.1) with these multiplayer options.
+pub fn random_setup_n(db: &CardDb, seed: u64, limits: Limits, players: usize, options: Options) -> Setup {
     let (lands, spells): (Vec<CardId>, Vec<CardId>) = (0..db.len())
         .map(CardId)
         .filter(|&c| db.support(c).is_some_and(|s| s.is_ok()) && !db.is_generated(c))
@@ -157,7 +162,7 @@ pub fn random_setup(db: &CardDb, seed: u64, limits: Limits) -> Setup {
     let mut rng = Pcg64::new(u128::from(seed), 0x5e7);
     let mut pick = |from: &[CardId]| from[rng.below(from.len() as u64) as usize];
     let mut player = || PlayerSetup::deck((0..40).map(|i| if i < 17 { pick(&lands) } else { pick(&spells) }).collect());
-    Setup { players: vec![player(), player()], seed, limits }
+    Setup { players: (0..players).map(|_| player()).collect(), seed, limits, options }
 }
 
 /// One random legal response; `None` if no decision is pending.
@@ -349,13 +354,20 @@ pub struct Spec<'a> {
 
 pub const P0: PlayerId = PlayerId(0);
 pub const P1: PlayerId = PlayerId(1);
+pub const P2: PlayerId = PlayerId(2);
 
-/// Start a scenario with the real card pool, at its first decision (the start of the game,
-/// 103). Every named card must be supported.
+/// Start a two-player scenario with the real card pool, at its first decision (the start of
+/// the game, 103). Every named card must be supported.
 pub fn scenario_start(p0: Spec, p1: Spec) -> Driver {
+    scenario_start_n(vec![p0, p1], Options::default())
+}
+
+/// Start a scenario for any number of players (seated in turn order, P0 first), with these
+/// multiplayer options.
+pub fn scenario_start_n(sides: Vec<Spec>, options: Options) -> Driver {
     let db = db();
     let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n} not in the pool"));
-    for s in [&p0, &p1] {
+    for s in &sides {
         for n in s.battlefield.iter().chain(&s.hand).chain(&s.graveyard) {
             assert!(db.support(id(n)).unwrap().is_ok(), "{n} is gated: {:?}", db.support(id(n)));
         }
@@ -369,14 +381,19 @@ pub fn scenario_start(p0: Spec, p1: Spec) -> Driver {
         hand: s.hand.iter().map(|n| id(n)).collect(),
         graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
     };
-    let setup = Setup { players: vec![side(&p0), side(&p1)], seed: 1, limits: Limits::default() };
+    let setup = Setup { players: sides.iter().map(side).collect(), seed: 1, limits: Limits::default(), options };
     Driver::start(db, setup)
 }
 
 /// A scenario from its first decision played to the first player's main phase with priority
 /// (opening-hand actions declined).
 pub fn scenario(p0: Spec, p1: Spec) -> Driver {
-    let mut d = scenario_start(p0, p1);
+    scenario_n(vec![p0, p1], Options::default())
+}
+
+/// `scenario` for any number of players.
+pub fn scenario_n(sides: Vec<Spec>, options: Options) -> Driver {
+    let mut d = scenario_start_n(sides, options);
     d.pass_until(|g| {
         g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
     });

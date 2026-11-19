@@ -103,6 +103,18 @@
       "text_hash": "534be0859a95c6b1"
     },
     {
+      "rule": "103.8c",
+      "status": "implemented",
+      "reasoning": "The first-draw skip is applied only with exactly two players (103.8a); otherwise no one skips.",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "ed8b685f70c339b1"
+    },
+    {
       "rule": "104.2a",
       "status": "implemented",
       "reasoning": "Game ends as soon as one player remains (checked after every batch and concession).",
@@ -1071,16 +1083,24 @@
     {
       "rule": "506.2",
       "status": "implemented",
-      "reasoning": "(defending-player): the player an attacking this attacks, else the nonactive player in a two-player game; (attack-target O) is the player or planeswalker an attacker attacks (508.1b).",
+      "reasoning": "(defending-player): the player an attacking this attacks (or was attacking, 802.2a), else the defending player when there is only one (two players, attack left/right). defending_players() gives the players the active player may attack.",
       "code": [
         "crates/tcg-kernel/src/frames/attack.rs",
-        "crates/tcg-kernel/src/interp"
+        "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
-        "k1",
-        "k7"
+        "multiplayer"
       ],
       "text_hash": "6108000b2a15b5a8"
+    },
+    {
+      "rule": "506.2a",
+      "status": "needed",
+      "reasoning": "Choosing one opponent as the defending player at beginning of combat: only for variants that use none of attack multiple/left/right (806.2b requires one of them in Free-for-All); the team variants aren't modelled.",
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "33e8e7d6bfcfb2fa"
     },
     {
       "rule": "508.1a",
@@ -1174,7 +1194,8 @@
     },
     {
       "rule": "508.4",
-      "reasoning": "(create-tokens N TOKEN :tapped :attacking): put onto the battlefield attacking the defending player, not declared as attackers (no attack triggers). Choosing a planeswalker or another player in multiplayer is not offered (recorded bound).",
+      "status": "partial",
+      "reasoning": "(create-tokens N TOKEN :tapped :attacking): attacking, not declared as attackers (no attack triggers). Recorded bound: the controller doesn't choose what each creature attacks; it attacks the player its source attacks, else the first defending player in turn order (the only one with two players); a planeswalker is never chosen.",
       "code": [
         "crates/tcg-kernel/src/state"
       ],
@@ -3290,6 +3311,154 @@
         "k2"
       ],
       "text_hash": "e99532f86e4826ef"
+    },
+    {
+      "rule": "800.1",
+      "status": "implemented",
+      "reasoning": "Any number of players from 2 to 64 (a PlayerSet is a u64). No code assumes two players: turn order, opponents, APNAP, the game end and combat read the count. Multiplayer options are Setup data (setup::Options). Tested with 2-6 players (properties::random_games_with_any_number_of_players).",
+      "code": [
+        "crates/tcg-kernel/src/setup.rs",
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "910287c811fd1d98"
+    },
+    {
+      "rule": "800.4a",
+      "status": "partial",
+      "reasoning": "Only the departed player's abilities are removed (triggers.rs). Objects they own don't leave, control effects giving them objects don't end; 800.4b-m not implemented. Next multiplayer step.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "cbb631a7356d4a99"
+    },
+    {
+      "rule": "802.2",
+      "status": "implemented",
+      "reasoning": "AttackOption::Multiple (the default, 903.2): every opponent is a defending player.",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/setup.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "e86407bbe7f87993"
+    },
+    {
+      "rule": "802.2a",
+      "status": "partial",
+      "reasoning": "defender_of(): the player each creature attacks, or was attacking before it was removed from combat (Combat::removed); landwalk and blocks are judged per attacker. Recorded bound: with several defending players and the referring object not attacking, the controller doesn't choose one; (defending-player) is none.",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "ac3e6892fe36637b"
+    },
+    {
+      "rule": "802.3",
+      "status": "implemented",
+      "reasoning": "Each attacker is declared with its own defending player or a planeswalker one controls.",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "2980a56ad4a5efe9"
+    },
+    {
+      "rule": "802.4",
+      "status": "implemented",
+      "reasoning": "Frame::Blockers { by }: the attacked players in APNAP order (attacked_players) each declare all their blocks; one batch of block events after the last.",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/attack.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "720f2ab4fa408846"
+    },
+    {
+      "rule": "802.4a",
+      "status": "implemented",
+      "reasoning": "block_options(defender, …): their creatures, against creatures attacking them or their planeswalkers.",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "0ffcbe50d60c3bbd"
+    },
+    {
+      "rule": "802.4b",
+      "status": "implemented",
+      "reasoning": "block_choices judges one defending player's blocks (own_blocks), ignoring other players' attackers and blockers.",
+      "code": [
+        "crates/tcg-kernel/src/combat.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "b9a9b51b4479024c"
+    },
+    {
+      "rule": "802.5",
+      "status": "implemented",
+      "reasoning": "Attackers' damage is assigned first (the active player), then blockers' in declaration order, which is APNAP order (802.4).",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "d91feda43d5624db"
+    },
+    {
+      "rule": "803.1a",
+      "status": "implemented",
+      "reasoning": "AttackOption::Left: the next player in turn order (the turn passes to the left, 807.4c).",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "65091416adaa74c9"
+    },
+    {
+      "rule": "803.1b",
+      "status": "implemented",
+      "reasoning": "AttackOption::Right: the previous player in turn order.",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "c8c0211cd28c15c2"
+    },
+    {
+      "rule": "806.2b",
+      "status": "implemented",
+      "reasoning": "setup::Options { attack }: exactly one of multiple, left, right.",
+      "code": [
+        "crates/tcg-kernel/src/setup.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "1d70437d2a618780"
     }
   ]
 }

@@ -83,9 +83,11 @@ pub(crate) enum Frame {
         declared: Vec<(ObjectId, PlayerId)>,
         at: Vec<(ObjectId, ObjectId)>,
     },
-    /// 509.1
+    /// 509.1, 802.4: the blocks declared so far, by every defending player; `by` indexes the
+    /// attacked players in APNAP order (`attacked_players`): the one declaring now.
     Blockers {
         declared: Vec<(ObjectId, ObjectId)>,
+        by: u8,
     },
     /// 510
     Damage(Damage),
@@ -239,12 +241,15 @@ impl Game {
                     Next::Ask(Frame::Attackers { declared, at }, active, DecisionKind::Declare(DeclareKind::Attackers))
                 }
             }
-            Frame::Blockers { declared } => {
-                let defender = self.defending_player();
-                if self.block_choices(&declared).0.is_empty() {
-                    self.finish_blockers(declared)
+            Frame::Blockers { declared, by } => {
+                // 802.4: each attacked player in APNAP order declares all their blocks.
+                let Some(&defender) = self.attacked_players().get(usize::from(by)) else {
+                    return self.finish_blockers(declared);
+                };
+                if self.block_choices(defender, &self.own_blocks(defender, &declared)).0.is_empty() {
+                    Next::Keep(Frame::Blockers { declared, by: by + 1 })
                 } else {
-                    Next::Ask(Frame::Blockers { declared }, defender, DecisionKind::Declare(DeclareKind::Blockers))
+                    Next::Ask(Frame::Blockers { declared, by }, defender, DecisionKind::Declare(DeclareKind::Blockers))
                 }
             }
             Frame::Damage(d) => self.step_damage(d),
@@ -372,11 +377,11 @@ impl Game {
                     .collect();
                 Next::Then(propose(Cause::Sba, events))
             }
-            (Frame::Blockers { mut declared }, Response::Block { blocker, attacker }) => {
+            (Frame::Blockers { mut declared, by }, Response::Block { blocker, attacker }) => {
                 declared.push((blocker, attacker));
-                Next::Keep(Frame::Blockers { declared })
+                Next::Keep(Frame::Blockers { declared, by })
             }
-            (Frame::Blockers { declared }, Response::Done) => self.finish_blockers(declared),
+            (Frame::Blockers { declared, by }, Response::Done) => Next::Keep(Frame::Blockers { declared, by: by + 1 }),
             (Frame::Damage(mut d), Response::Bool(yes)) => {
                 let attacker = d.todo[0];
                 d.unblocked.push((attacker, yes));
@@ -464,7 +469,7 @@ impl Game {
             }
             DecisionKind::Declare(DeclareKind::Attackers) => {
                 if let Frame::Attackers { declared, .. } = frame {
-                    let defenders = self.opponents(self.state.active());
+                    let defenders = self.defending_players();
                     // 508.1b: planeswalkers the defending players control can be attacked too.
                     let walkers: Vec<ObjectId> = self
                         .state
@@ -534,9 +539,12 @@ impl Game {
                 }
             }
             DecisionKind::Declare(DeclareKind::Blockers) => {
-                if let Frame::Blockers { declared } = frame {
+                if let Frame::Blockers { declared, by } = frame {
                     // 509.1b–c: only pairs that can lead to a legal declaration; Done when legal.
-                    let (pairs, done) = self.block_choices(declared);
+                    // 802.4b: each defending player's declaration is judged on its own.
+                    let defender =
+                        self.attacked_players().get(usize::from(*by)).copied().unwrap_or(self.state.active());
+                    let (pairs, done) = self.block_choices(defender, &self.own_blocks(defender, declared));
                     out.extend(pairs.into_iter().map(|(b, a)| Response::Block { blocker: b, attacker: a }));
                     if done {
                         out.push(Response::Done);

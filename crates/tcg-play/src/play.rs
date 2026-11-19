@@ -24,6 +24,7 @@ impl Session {
             players: decks.iter().map(|d| PlayerSetup::deck(d.clone())).collect(),
             seed,
             limits: Limits::default(),
+            options: Options::default(),
         };
         let g = Game::new(self.pool.db.clone(), setup).map_err(|e| format!("{e:?}"))?;
         self.game = Some(g);
