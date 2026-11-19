@@ -5,7 +5,8 @@
 #   scripts/check.sh quick [FILTER]   seconds: `tcg check` on changed cards, the harness tests
 #                                     matching FILTER (e.g. k7_nph), 30 random games
 #   scripts/check.sh commit           before every commit: fmt, clippy, all tests with 150
-#                                     random games, `cargo cr check`, golden native == wasm, bench
+#                                     random games, `cargo cr check`, the code map (docs/code-map.md),
+#                                     golden native == wasm, bench
 #   scripts/check.sh bench [--save]   decisions/s on fixed random games vs scripts/bench-baseline.txt
 #                                     (fails below 85% of it; --save records a new baseline)
 set -uo pipefail
@@ -88,6 +89,7 @@ case "${1:-quick}" in
     step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
     step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo test --release --workspace
     step "cr check" 120 cargo cr check
+    step "code map up to date" 30 python3 -I scripts/code-map.py --check
     step "golden native == wasm" 400 sh -c \
       'cargo build -q --release -p tcg-golden --target wasm32-unknown-unknown &&
        test "$(cargo run -q --release -p tcg-golden)" = "$(node scripts/golden-wasm.mjs)"'
