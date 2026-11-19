@@ -1,8 +1,9 @@
 <script lang="ts">
-  // Decisions shown as a dialog: arranging cards in order (Ponder, scry: 401.4), choosing modes
-  // (700.2), ordering triggered abilities that trigger together (603.3b). The engine asks them one
-  // pick at a time; the dialog shows the whole arrangement and sends the picks in the order that
-  // produces it (game.answerSequence).
+  // Every effect's choice as a dialog in the middle of the window: choosing cards or permanents
+  // (a search, a discard, a sacrifice for a cost), yes or no, a number, a color, a name, a mode,
+  // the order of cards (401.4) or of triggered abilities (603.3b). Decisions made on the board
+  // (priority, targets, attackers, blockers, mana) stay in the decision box. The engine asks one
+  // pick at a time; the dialog collects them and sends them in order (game.answerSequence).
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
   import type { Frame, Option, PickCard, State } from '../lib/types';
@@ -11,40 +12,62 @@
   const p = $derived(s?.pending ?? null);
   const frame = $derived(p?.frame ?? null);
   const open = $derived(!!frame && !!s && !game.history && !game.computerDecides && !game.passTurn && ui.dialogHidden !== s.answers);
+  $effect(() => {
+    ui.choiceOpen = open;
+  });
   const cancel = $derived(p?.options.find((o) => o.cat === 'cancel'));
+  const done = $derived(p?.options.find((o) => o.cat === 'done'));
   // Phones are tapped, not clicked.
   const verb = $derived(ui.touch || ui.compact ? 'Tap' : 'Click');
-  // The dialog's heading: the whole arrangement, not the next single pick ("(3 left)").
-  const title = $derived.by(() => {
+
+  // The instruction under the source's name.
+  const prompt = $derived.by(() => {
     if (!p || !frame) return '';
-    if (frame.kind === 'triggers') return 'Order your triggered abilities';
-    return p.kind.replace(/\s*\(\d+ left\)$/, '');
+    switch (frame.kind) {
+      case 'pick':
+      case 'options':
+        return frame.prompt;
+      case 'modes':
+        return frame.any ? 'Choose one or more' : 'Choose one';
+      case 'triggers':
+        return 'These trigger at the same time: order them';
+      case 'order':
+        return frame.place === 'top'
+          ? 'Put the cards back on top of the library in any order'
+          : frame.place === 'bottom'
+            ? `Put ${frame.upto ? 'any number of the cards' : 'the cards'} on the bottom of the library in any order`
+            : 'Choose the cards in order';
+    }
   });
 
-  // --- Arranging cards (401.4) -----------------------------------------------------------------
-  type Tile = { id: string; card: PickCard | null; label: string };
-  const tiles = $derived.by((): Tile[] => {
-    if (!p || frame?.kind !== 'order') return [];
-    const byId = new Map(p.cards.map((c) => [c.id, c]));
-    return p.options.filter((o) => o.obj).map((o) => ({ id: o.obj!, card: byId.get(o.obj!) ?? null, label: o.label }));
-  });
-  // The arrangement as shown: for the top, top card first; for the bottom, the very bottom last.
+  // Selections, reset with each new decision (all triggers in the offered order: one Confirm).
   let seq = $state<string[]>([]);
-  // Trigger order: what resolves first (the top of the stack) first.
   let tseq = $state<number[]>([]);
   let mask = $state(0);
+  let search = $state('');
   $effect(() => {
-    // A new decision: start over (all triggers in the offered order, so Confirm is one click).
     void s?.answers;
     seq = [];
     mask = 0;
+    search = '';
     tseq = frame?.kind === 'triggers' ? frame.items.map((t) => t.num) : [];
   });
-  const need = $derived(frame?.kind === 'order' ? (frame.upto ? 0 : tiles.length) : 0);
-  const ready = $derived(frame?.kind === 'order' && seq.length >= need);
 
+  // --- Cards: a pick (any order) or an arrangement (order matters) -----------------------------
+  type Tile = { id: string; card: PickCard | null; label: string };
+  const tiles = $derived.by((): Tile[] => {
+    if (!p || !frame || (frame.kind !== 'order' && frame.kind !== 'pick')) return [];
+    const known = new Map([...(frame.kind === 'pick' ? frame.cards : []), ...p.cards].map((c) => [c.id, c]));
+    return p.options.filter((o) => o.obj).map((o) => ({ id: o.obj!, card: known.get(o.obj!) ?? null, label: o.label }));
+  });
+  const count = $derived(frame?.kind === 'pick' || frame?.kind === 'order' ? frame.count : 0);
+  const upto = $derived(frame?.kind === 'pick' || frame?.kind === 'order' ? frame.upto : false);
+  // Exactly `count` (or the cards there are), unless "up to".
+  const needed = $derived(upto ? 0 : Math.min(count, tiles.length));
   function toggle(id: string) {
-    seq = seq.includes(id) ? seq.filter((x) => x !== id) : [...seq, id];
+    if (seq.includes(id)) seq = seq.filter((x) => x !== id);
+    else if (count === 1) seq = [id];
+    else if (seq.length < count) seq = [...seq, id];
   }
   function move<T>(list: T[], i: number, d: number): T[] {
     const j = i + d;
@@ -54,24 +77,27 @@
     return out;
   }
   function slot(f: Extract<Frame, { kind: 'order' }>, i: number, n: number): string {
-    if (f.place === 'top') return i === 0 ? 'Top' : `${i + 1}${['', 'st', 'nd', 'rd'][i + 1] ?? 'th'} from top`;
-    if (f.place === 'bottom') return i === n - 1 ? 'Bottom' : `${n - i}${['', 'st', 'nd', 'rd'][n - i] ?? 'th'} from bottom`;
+    const nth = (k: number) => `${k}${['', 'st', 'nd', 'rd'][k] ?? 'th'}`;
+    if (f.place === 'top') return i === 0 ? 'Top' : `${nth(i + 1)} from top`;
+    if (f.place === 'bottom') return i === n - 1 ? 'Bottom' : `${nth(n - i)} from bottom`;
     return `${i + 1}`;
   }
-  function confirmOrder(f: Extract<Frame, { kind: 'order' }>) {
-    // Each card is placed after the previous one, so the last pick ends outermost: on top, the
-    // top card is picked last; at the bottom, the very bottom card is picked last.
-    const picks = f.place === 'top' ? [...seq].reverse() : [...seq];
-    const byObj = (id: string) => (st: State) => st.pending?.options.find((o) => o.obj === id);
+  const byObj = (id: string) => (st: State) => st.pending?.options.find((o) => o.obj === id);
+  const thenDone = (st: State) => st.pending?.options.find((o) => o.cat === 'done');
+  function confirmCards() {
+    if (!frame || (frame.kind !== 'order' && frame.kind !== 'pick')) return;
+    // An arrangement: each card is placed after the previous one, so the last pick ends
+    // outermost (on top, the top card is picked last; at the bottom, the very bottom one).
+    const picks = frame.kind === 'order' && frame.place === 'top' ? [...seq].reverse() : [...seq];
     const steps = picks.map(byObj);
-    if (f.upto && seq.length < f.count) steps.push((st: State) => st.pending?.options.find((o) => o.cat === 'done'));
+    if (upto && seq.length < count) steps.push(thenDone);
     game.answerSequence(steps);
   }
 
   // --- Modes (700.2) -----------------------------------------------------------------------------
-  const modeOpts = $derived(p ? p.options.filter((o) => o.num !== null) : []);
-  const maskOpt = $derived(modeOpts.find((o) => o.num === mask));
-  const singleOpt = (i: number): Option | undefined => modeOpts.find((o) => o.num === i + 1);
+  const numbered = $derived(p ? p.options.filter((o) => o.num !== null) : []);
+  const maskOpt = $derived(numbered.find((o) => o.num === mask));
+  const singleOpt = (i: number): Option | undefined => numbered.find((o) => o.num === i + 1);
 
   // --- Trigger order (603.3b) -------------------------------------------------------------------
   const itemOf = (n: number) => (frame?.kind === 'triggers' ? frame.items.find((t) => t.num === n) : undefined);
@@ -90,8 +116,51 @@
     );
   }
 
+  // --- Options: yes or no, a number, a player, a color, a name ----------------------------------
+  const choices = $derived(p && frame?.kind === 'options' ? p.options.filter((o) => o.cat !== 'cancel') : []);
+  const LONG = 12;
+  const shown = $derived.by(() => {
+    if (choices.length <= LONG) return choices;
+    const q = search.trim().toLowerCase();
+    return (q ? choices.filter((o) => o.label.toLowerCase().includes(q)) : choices).slice(0, 60);
+  });
+  const yesNo = $derived(choices.length === 2 && choices.every((o) => o.label === 'Yes' || o.label === 'No'));
+
+  // --- The footer's main button ----------------------------------------------------------------
+  const confirm = $derived.by((): { label: string; ok: boolean; go: () => void } | null => {
+    if (!frame) return null;
+    switch (frame.kind) {
+      case 'pick':
+      case 'order':
+        return { label: 'Confirm', ok: seq.length >= needed && seq.length > 0, go: confirmCards };
+      case 'modes':
+        return frame.any ? { label: 'Confirm', ok: !!maskOpt, go: () => maskOpt && game.respond(maskOpt.i) } : null;
+      case 'triggers':
+        return { label: 'Confirm', ok: true, go: confirmTriggers };
+      default:
+        return null;
+    }
+  });
+  // "Up to": choosing none.
+  const skip = $derived(upto && done ? done : null);
+  const hasFooter = $derived(
+    !!confirm || !!cancel || !!skip || (frame?.kind === 'options' && yesNo) || (frame?.kind === 'order' && seq.length > 0),
+  );
+
   function hide() {
     if (s) ui.dialogHidden = s.answers;
+  }
+  function onKey(e: KeyboardEvent) {
+    if (!open) return;
+    const t = e.target as HTMLElement;
+    if (t.tagName === 'INPUT' && (t as HTMLInputElement).type !== 'checkbox') return;
+    if (e.key === ' ' && confirm?.ok) {
+      e.preventDefault();
+      confirm.go();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      hide();
+    }
   }
   function zoom(ev: MouseEvent, c: PickCard | null) {
     if (!c || ui.touch || ui.compact) return;
@@ -100,146 +169,300 @@
   }
 </script>
 
+<svelte:window onkeydown={onKey} />
+
 {#snippet face(c: PickCard | null, label: string)}
   {#if c?.img}<img src={c.img} alt={c.name} draggable="false" />{:else}<span class="noimg"><b>{c?.name ?? label}</b><br />{c?.types ?? ''}</span>{/if}
 {/snippet}
 
 {#if open && frame && p}
   <div class="modal choice">
-    <div class="box" role="dialog" aria-label={title}>
-      <div class="head">
-        <h2>{title}</h2>
-        <button class="aside" onclick={hide} title="Look at the board; the decision box reopens this">Look at the board</button>
-      </div>
-
-      {#if frame.kind === 'order'}
-        <p class="hint">
-          {#if frame.place === 'top'}{verb} the cards in order, <b>top card first</b>. They go back on top of the library in that order.
-          {:else if frame.place === 'bottom'}{verb} the cards {frame.upto ? 'to put on the bottom' : ''} in order; <b>the last one goes to the very bottom</b>.
-          {:else}{verb} the cards in order.{/if}
-          {#if frame.upto}You may choose none, some or all of them.{/if}
-        </p>
-        <div class="pool">
-          {#each tiles as t (t.id)}
-            {@const at = seq.indexOf(t.id)}
-            <button class="tile" class:placed={at >= 0} onclick={() => toggle(t.id)} onmouseenter={(e) => zoom(e, t.card)} onmouseleave={() => (ui.zoom = null)}>
-              {@render face(t.card, t.label)}
-              {#if at >= 0}<span class="badge">{at + 1}</span>{/if}
-            </button>
-          {/each}
+    <div class="box" role="dialog" aria-label={prompt}>
+      <header>
+        <button class="hide" onclick={hide} title="Look at the board (Esc); the decision box brings this back">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+          Hide
+        </button>
+        <div class="titles">
+          {#if frame.context}<div class="ctx">{frame.context}</div>{/if}
+          {#if frame.source}<div class="src">{frame.source}</div>{/if}
+          <div class="prompt">{prompt}</div>
+          {#if s && p.decider !== s.active}<div class="who c{p.decider}">Player {p.decider + 1} decides</div>{/if}
         </div>
-        {#if seq.length}
-          <div class="lane">
-            {#each seq as id, i (id)}
-              {@const t = tiles.find((x) => x.id === id)}
-              <div class="slot">
-                <span class="pos">{slot(frame, i, seq.length)}</span>
-                <div class="mini">{@render face(t?.card ?? null, t?.label ?? '')}</div>
+      </header>
+
+      <div class="body">
+        {#if frame.kind === 'pick' || frame.kind === 'order'}
+          {#if frame.kind === 'order'}
+            <p class="hint">
+              {#if frame.place === 'top'}{verb} the cards in order, <b>top card first</b>.
+              {:else if frame.place === 'bottom'}{verb} the cards in order; <b>the last one goes to the very bottom</b>.
+              {:else}{verb} the cards in order.{/if}
+            </p>
+          {/if}
+          <div class="grid">
+            {#each tiles as t (t.id)}
+              {@const at = seq.indexOf(t.id)}
+              <button
+                class="tile"
+                class:sel={at >= 0}
+                class:full={at < 0 && count > 1 && seq.length >= count}
+                onclick={() => toggle(t.id)}
+                onmouseenter={(e) => zoom(e, t.card)}
+                onmouseleave={() => (ui.zoom = null)}
+                title={t.label}
+              >
+                {@render face(t.card, t.label)}
+                {#if at >= 0}<span class="mark">{frame.kind === 'order' ? at + 1 : '✓'}</span>{/if}
+              </button>
+            {/each}
+          </div>
+          {#if frame.kind === 'order' && seq.length}
+            <div class="lane">
+              {#each seq as id, i (id)}
+                {@const t = tiles.find((x) => x.id === id)}
+                <div class="slot">
+                  <span class="pos">{slot(frame, i, seq.length)}</span>
+                  <div class="mini">{@render face(t?.card ?? null, t?.label ?? '')}</div>
+                  <div class="arrows">
+                    <button onclick={() => (seq = move(seq, i, -1))} disabled={i === 0} aria-label="Earlier">◀</button>
+                    <button onclick={() => (seq = move(seq, i, 1))} disabled={i === seq.length - 1} aria-label="Later">▶</button>
+                  </div>
+                </div>
+              {/each}
+            </div>
+          {/if}
+        {:else if frame.kind === 'modes'}
+          <div class="modes">
+            {#if frame.img}<img class="spell" src={frame.img} alt={frame.name} />{/if}
+            <div class="mlist">
+              {#each frame.modes as m, i (i)}
+                {#if frame.any}
+                  <label class="mode"><input type="checkbox" checked={(mask & (1 << i)) !== 0} onchange={() => (mask ^= 1 << i)} /> {m}</label>
+                {:else}
+                  {@const o = singleOpt(i)}
+                  <button class="mode" disabled={!o} onclick={() => o && game.respond(o.i)} title={o ? '' : "Can't be chosen now"}>{m}</button>
+                {/if}
+              {/each}
+              {#if !frame.modes.length}
+                {#each numbered as o (o.i)}<button class="mode" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+              {/if}
+            </div>
+          </div>
+        {:else if frame.kind === 'triggers'}
+          <p class="hint">Arrange them: <b>the first resolves first</b> (it goes on the stack last).</p>
+          <div class="lane col">
+            {#each tseq as n, i (n)}
+              {@const t = itemOf(n)}
+              <div class="trig">
+                <span class="pos">{i === 0 ? 'Resolves first' : i === tseq.length - 1 ? 'Resolves last' : `${i + 1}`}</span>
+                <div class="mini small" role="img" onmouseenter={(e) => zoom(e, t?.card ?? null)} onmouseleave={() => (ui.zoom = null)}>
+                  {@render face(t?.card ?? null, '')}
+                </div>
+                <div class="ttext"><b>{t?.card.name}</b><br />{t?.text}</div>
                 <div class="arrows">
-                  <button onclick={() => (seq = move(seq, i, -1))} disabled={i === 0} aria-label="Earlier">◀</button>
-                  <button onclick={() => (seq = move(seq, i, 1))} disabled={i === seq.length - 1} aria-label="Later">▶</button>
+                  <button onclick={() => (tseq = move(tseq, i, -1))} disabled={i === 0} aria-label="Earlier">▲</button>
+                  <button onclick={() => (tseq = move(tseq, i, 1))} disabled={i === tseq.length - 1} aria-label="Later">▼</button>
                 </div>
               </div>
             {/each}
           </div>
-        {/if}
-        <div class="foot">
-          <button class="go" disabled={!ready} onclick={() => confirmOrder(frame)}>
-            {frame.upto && !seq.length ? 'None' : 'Confirm'}{need && seq.length < need ? ` (${need - seq.length} more)` : ''}
-          </button>
-          <button onclick={() => (seq = [])} disabled={!seq.length}>Reset</button>
-          {#if cancel}<button onclick={() => game.respond(cancel.i)}>Cancel</button>{/if}
-        </div>
-      {:else if frame.kind === 'modes'}
-        <div class="modes">
-          {#if frame.img}<img class="spell" src={frame.img} alt={frame.name} />{/if}
-          <div class="mlist">
-            {#if frame.any}
-              <p class="hint">Choose one or more.</p>
-              {#each frame.modes as m, i (i)}
-                <label class="mode"><input type="checkbox" checked={(mask & (1 << i)) !== 0} onchange={() => (mask ^= 1 << i)} /> {m}</label>
+        {:else if frame.kind === 'options'}
+          {#if frame.cards.length}
+            <div class="about">
+              {#each frame.cards as c (c.id)}
+                <div class="mini" role="img" onmouseenter={(e) => zoom(e, c)} onmouseleave={() => (ui.zoom = null)}>{@render face(c, c.name)}</div>
               {/each}
-              <div class="foot">
-                <button class="go" disabled={!maskOpt} onclick={() => maskOpt && game.respond(maskOpt.i)}>Confirm</button>
-                {#if cancel}<button onclick={() => game.respond(cancel.i)}>Cancel</button>{/if}
-              </div>
-            {:else}
-              {#each frame.modes as m, i (i)}
-                {@const o = singleOpt(i)}
-                <button class="mode one" disabled={!o} onclick={() => o && game.respond(o.i)} title={o ? '' : "Can't be chosen now"}>{m}</button>
-              {/each}
-              {#if !frame.modes.length}
-                {#each modeOpts as o (o.i)}<button class="mode one" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
-              {/if}
-              {#if cancel}<div class="foot"><button onclick={() => game.respond(cancel.i)}>Cancel</button></div>{/if}
-            {/if}
-          </div>
-        </div>
-      {:else if frame.kind === 'triggers'}
-        <p class="hint">These trigger at the same time. Arrange them: <b>the first resolves first</b> (it goes on the stack last).</p>
-        <div class="lane col">
-          {#each tseq as n, i (n)}
-            {@const t = itemOf(n)}
-            <div class="trig">
-              <span class="pos">{i === 0 ? 'Resolves first' : i === tseq.length - 1 ? 'Resolves last' : `${i + 1}`}</span>
-              <div class="mini small" role="img" onmouseenter={(e) => zoom(e, t?.card ?? null)} onmouseleave={() => (ui.zoom = null)}>{@render face(t?.card ?? null, '')}</div>
-              <div class="ttext"><b>{t?.card.name}</b><br />{t?.text}</div>
-              <div class="arrows v">
-                <button onclick={() => (tseq = move(tseq, i, -1))} disabled={i === 0} aria-label="Earlier">▲</button>
-                <button onclick={() => (tseq = move(tseq, i, 1))} disabled={i === tseq.length - 1} aria-label="Later">▼</button>
-              </div>
             </div>
-          {/each}
-        </div>
-        <div class="foot"><button class="go" onclick={confirmTriggers}>Confirm</button></div>
+          {/if}
+          {#if !yesNo}
+            {#if choices.length > LONG}<input class="search" placeholder="Search {choices.length} choices…" bind:value={search} />{/if}
+            <div class="olist" class:wide={choices.length > 6}>
+              {#each shown as o (o.i)}<button class="opt" onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+            </div>
+            {#if choices.length > LONG && shown.length === 60}<p class="hint">Type to narrow the list.</p>{/if}
+          {/if}
+        {/if}
+      </div>
+
+      {#if frame.kind === 'pick'}<div class="count">{seq.length} / {count} selected</div>{/if}
+      {#if hasFooter}
+      <footer>
+        {#if frame.kind === 'order' && seq.length}
+          <button class="alt" onclick={() => (seq = [])}>Reset</button>
+        {/if}
+        <span class="grow"></span>
+        {#if cancel}<button class="alt" onclick={() => game.respond(cancel.i)}>Cancel</button>{/if}
+        {#if skip}<button class="alt" onclick={() => game.respond(skip.i)}>{frame.kind === 'order' ? 'None' : 'Skip'}</button>{/if}
+        {#if frame.kind === 'options' && yesNo}
+          {#each choices as o (o.i)}<button class={o.label === 'Yes' ? 'go' : 'alt'} onclick={() => game.respond(o.i)}>{o.label}</button>{/each}
+        {/if}
+        {#if confirm}
+          <button class="go" disabled={!confirm.ok} onclick={confirm.go}>
+            {confirm.label}{frame.kind !== 'triggers' && needed && seq.length < needed ? ` (${needed - seq.length} more)` : ''}
+            <span class="key">Space</span>
+          </button>
+        {/if}
+      </footer>
       {/if}
     </div>
   </div>
 {/if}
 
 <style>
+  .choice {
+    align-items: center;
+    padding: 24px 16px;
+  }
   .choice .box {
-    width: min(880px, 96vw);
-  }
-  .head {
+    width: min(900px, 96vw);
+    max-height: calc(100dvh - 48px);
     display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #6b5422;
+    background: linear-gradient(180deg, #221c12, #17130c);
+  }
+  header {
+    display: flex;
+    gap: 22px;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
+    padding: 22px 26px 16px;
+    border-bottom: 1px solid #3a2f1b;
   }
-  .aside {
+  .hide {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    font-weight: 700;
+    border: 1px solid #6b5422;
+    background: #1a150d;
+    flex: none;
+  }
+  .titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .ctx {
+    color: var(--pick);
     font-size: 12px;
-    white-space: nowrap;
+    font-weight: 800;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
   }
-  .pool {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  .src {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 26px;
+    color: #f3e6c4;
+    line-height: 1.15;
+  }
+  .prompt {
+    font-size: 17px;
+    color: #d8cdb2;
+    margin-top: 4px;
+  }
+  .who {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .body {
+    padding: 16px 26px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+  }
+  footer {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    margin: 10px 0;
+    padding: 14px 26px 20px;
+    border-top: 1px solid #3a2f1b;
+    flex-wrap: wrap;
+  }
+  .grow {
+    flex: 1;
+  }
+  .count {
+    font-family: ui-monospace, Menlo, monospace;
+    color: #b9ad90;
+    text-align: right;
+    padding: 8px 26px 10px;
+  }
+  .alt {
+    padding: 10px 18px;
+    font-size: 15px;
+    border: 1px solid #6b5422;
+    background: #1a150d;
+  }
+  .go {
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #1a1406;
+    background: var(--pick);
+    border-color: var(--pick);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .go:disabled {
+    opacity: 0.45;
+  }
+  .key {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f3e6c4;
+    background: #1a150d;
+    border-radius: 6px;
+    padding: 3px 7px;
+  }
+  .hint {
+    color: #b9ad90;
+    margin: 0 0 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 12px;
   }
   .tile {
     position: relative;
     padding: 0;
-    border: 2px solid var(--pick);
-    border-radius: 9px;
+    border: 2px solid transparent;
+    border-radius: 10px;
     background: none;
     aspect-ratio: 63 / 88;
     overflow: hidden;
+    transition: transform 0.08s;
   }
-  .tile.placed {
-    opacity: 0.55;
-    border-color: var(--line);
+  .tile:hover {
+    transform: translateY(-2px);
   }
-  .tile img,
-  .mini img,
-  .spell {
-    width: 100%;
-    display: block;
+  .tile.sel {
+    border-color: var(--pick);
+    box-shadow: 0 0 14px rgba(244, 208, 111, 0.55);
+  }
+  .tile.full {
+    opacity: 0.45;
   }
   .tile img {
+    width: 100%;
     height: 100%;
+    display: block;
   }
-  .badge {
+  .mark {
     position: absolute;
     top: 6px;
     right: 6px;
@@ -247,61 +470,68 @@
     color: #1a1406;
     font-weight: 800;
     border-radius: 50%;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     display: grid;
     place-items: center;
   }
   .noimg {
     display: block;
-    padding: 6px;
-    font-size: 11px;
+    padding: 8px;
+    font-size: 12px;
     text-align: left;
   }
   .lane {
     display: flex;
     gap: 10px;
     overflow-x: auto;
-    padding: 8px;
+    padding: 10px;
     border: 1px dashed var(--pick);
     border-radius: 10px;
-    margin-bottom: 10px;
+    margin-top: 14px;
   }
   .lane.col {
     flex-direction: column;
-    overflow-x: visible;
+    margin-top: 0;
   }
   .slot {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    width: 92px;
+    width: 96px;
     flex: none;
   }
   .pos {
     font-size: 11px;
-    color: var(--muted);
+    color: #b9ad90;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     white-space: nowrap;
+  }
+  .trig .pos {
+    white-space: normal;
   }
   .mini {
     width: 84px;
     border-radius: 6px;
     overflow: hidden;
-    border: 1px solid var(--line);
     flex: none;
+  }
+  .mini img,
+  .spell {
+    width: 100%;
+    display: block;
+  }
+  .mini.small {
+    width: 52px;
   }
   .arrows {
     display: flex;
     gap: 4px;
   }
-  .arrows.v {
-    flex-direction: column;
-  }
   .arrows button {
-    padding: 2px 8px;
+    padding: 2px 9px;
     min-height: 30px;
   }
   .trig {
@@ -310,75 +540,91 @@
     align-items: center;
     gap: 10px;
   }
-  .mini.small {
-    width: 52px;
-  }
-  .trig .arrows.v {
-    flex-direction: row;
-  }
-  .trig .pos {
-    white-space: normal;
-  }
   .ttext {
     font-size: 13px;
   }
   .modes {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     align-items: flex-start;
   }
   .spell {
-    width: 200px;
+    width: 210px;
     border-radius: 10px;
     flex: none;
   }
-  .mlist {
+  .mlist,
+  .olist {
     display: flex;
     flex-direction: column;
     gap: 8px;
     flex: 1;
   }
-  .mode {
+  .olist.wide {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  .mode,
+  .opt {
     text-align: left;
-    font-size: 14px;
-    padding: 10px;
+    font-size: 15px;
+    padding: 11px 13px;
     display: flex;
-    gap: 8px;
+    gap: 9px;
     align-items: flex-start;
-    border: 1px solid var(--line);
+    border: 1px solid #4a3c22;
     border-radius: 8px;
+    background: #1d1810;
   }
-  .mode.one:not(:disabled):hover {
+  .mode:not(:disabled):hover,
+  .opt:hover {
     border-color: var(--pick);
   }
-  /* Always reachable, however long the list: pinned to the bottom of the scrolling box. */
-  .foot {
+  .about {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
-    position: sticky;
-    bottom: -16px;
-    margin: 0 -16px -16px;
-    padding: 10px 16px 16px;
-    background: var(--panel);
-    border-top: 1px solid var(--line);
+    margin-bottom: 14px;
   }
-  .mlist .foot {
-    position: static;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
+  .about .mini {
+    width: 120px;
   }
-  .go {
-    font-weight: 800;
-    background: #4d3c17;
-    border-color: var(--pick);
+  .search {
+    width: 100%;
+    min-height: 36px;
+    margin-bottom: 10px;
   }
-  /* Phones: smaller cards; the mode list under the card. */
   @media (max-width: 640px) {
-    .pool {
-      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    .choice {
+      padding: 0;
+      align-items: stretch;
+    }
+    .choice .box {
+      width: 100vw;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+    header {
+      padding: 14px 16px 12px;
+      gap: 12px;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+    .src {
+      font-size: 21px;
+    }
+    .prompt {
+      font-size: 15px;
+    }
+    .body {
+      padding: 12px 16px;
+    }
+    footer {
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
     }
     .modes {
       flex-direction: column;
@@ -390,11 +636,11 @@
     .trig {
       grid-template-columns: 64px 44px 1fr auto;
     }
-    .mini {
-      width: 64px;
-    }
     .mini.small {
       width: 44px;
+    }
+    .about .mini {
+      width: 84px;
     }
   }
 </style>

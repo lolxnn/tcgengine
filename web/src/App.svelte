@@ -66,7 +66,7 @@
 
   let spaceTimer: ReturnType<typeof setTimeout> | undefined;
   function onKeyUp(e: KeyboardEvent) {
-    if (e.key !== ' ') return;
+    if (e.key !== ' ' || ui.choiceOpen) return;
     if (spaceTimer) {
       clearTimeout(spaceTimer);
       spaceTimer = undefined;
@@ -80,7 +80,7 @@
     const t = e.target as HTMLElement;
     return t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable;
   }
-  const dialogOpen = () => ui.newGame || !!ui.deckBuilder || ui.help || ui.summary;
+  const dialogOpen = () => ui.newGame || !!ui.deckBuilder || ui.help || ui.summary || ui.choiceOpen;
 
   function onKey(e: KeyboardEvent) {
     if (typing(e) || dialogOpen()) return;

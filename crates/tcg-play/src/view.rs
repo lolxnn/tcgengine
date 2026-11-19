@@ -187,6 +187,53 @@ impl Session {
     /// What a decision that the page shows as a dialog needs, or `null`: arranging cards in
     /// order (401.4), choosing modes (700.2), ordering triggered abilities (603.3b).
     fn frame_json(&self, g: &Game, kind: &DecisionKind) -> String {
+        let body = self.frame_body(g, kind);
+        if body == "null" {
+            return body;
+        }
+        // Every dialog's header: what the choice is part of, and its source.
+        let (context, source) = self.frame_context(g, kind);
+        format!("{{\"context\":{},\"source\":{},{}", esc(&context), esc(&source), &body[1..])
+    }
+
+    /// What a dialog's choice is part of ("Resolving", "Casting", "Paying for", …) and the name
+    /// of the spell or ability it's for.
+    fn frame_context(&self, g: &Game, kind: &DecisionKind) -> (String, String) {
+        let clean = |s: String| s.trim_end_matches(" (ability)").to_string();
+        let casting = match g.decision_context() {
+            Some(DecisionContext::Cast { card, .. }) => g.db().get(card).map(|d| d.name.clone()),
+            _ => None,
+        };
+        let paying = match g.decision_context() {
+            Some(DecisionContext::Pay { source: Some(o), .. }) => Some(clean(self.name_now(g, o))),
+            _ => None,
+        };
+        let resolving = g.stack_top().map(|o| clean(self.name(o)));
+        let reason = match kind {
+            DecisionKind::ChooseObject { reason, .. }
+            | DecisionKind::ChooseNumber { reason, .. }
+            | DecisionKind::ChoosePlayer { reason, .. }
+            | DecisionKind::YesNo { reason } => Some(reason),
+            _ => None,
+        };
+        match reason {
+            Some(Reason::StartingPlayer | Reason::Mulligan | Reason::MulliganBottom | Reason::OpeningHand(_)) => {
+                ("Starting the game".into(), String::new())
+            }
+            Some(Reason::DiscardToHandSize) => ("Cleanup".into(), String::new()),
+            Some(Reason::TriggerOrder { .. }) => ("Triggered abilities".into(), String::new()),
+            Some(Reason::LegendRule) => ("Legend rule".into(), String::new()),
+            Some(Reason::CombatDamageTo(_) | Reason::AsThoughUnblocked(_)) => ("Combat damage".into(), String::new()),
+            Some(Reason::Cost) => ("Paying for".into(), paying.or(casting).or(resolving).unwrap_or_default()),
+            _ if casting.is_some() => ("Casting".into(), casting.unwrap_or_default()),
+            _ => match resolving {
+                Some(r) => ("Resolving".into(), r),
+                None => (String::new(), String::new()),
+            },
+        }
+    }
+
+    fn frame_body(&self, g: &Game, kind: &DecisionKind) -> String {
         match kind {
             DecisionKind::ChooseObject { reason: Reason::Order { bottom }, remaining, can_stop, .. } => format!(
                 "{{\"kind\":\"order\",\"place\":\"{}\",\"count\":{remaining},\"upto\":{can_stop}}}",
@@ -223,7 +270,100 @@ impl Session {
                     .collect();
                 format!("{{\"kind\":\"triggers\",\"items\":[{}]}}", items.join(","))
             }
+            // 609.3 and the choices like it: objects to choose, in a grid with a counter.
+            DecisionKind::ChooseObject { reason, from, remaining, can_stop } => {
+                let cards: Vec<String> = from.iter().map(|&o| self.card_json(g, o)).collect();
+                format!(
+                    "{{\"kind\":\"pick\",\"count\":{remaining},\"upto\":{can_stop},\"prompt\":{},\"cards\":[{}]}}",
+                    esc(&self.pick_prompt(g, reason, from, *remaining, *can_stop)),
+                    cards.join(",")
+                )
+            }
+            // Yes or no, a number, a player, a color, a name: the options, with the cards they're
+            // about.
+            DecisionKind::YesNo { reason }
+            | DecisionKind::ChooseNumber { reason, .. }
+            | DecisionKind::ChoosePlayer { reason, .. } => {
+                let decider = g.pending().map_or(PlayerId(0), |p| p.decider);
+                let about: Vec<ObjectId> = match reason {
+                    Reason::Mulligan => g.view(Audience::Player(decider)).players[decider.0 as usize]
+                        .hand
+                        .iter()
+                        .map(|o| o.id)
+                        .collect(),
+                    Reason::OpeningHand(o) | Reason::AsThoughUnblocked(o) | Reason::CombatDamageTo(o) => vec![*o],
+                    Reason::Replacement { sources } => sources.clone(),
+                    Reason::May | Reason::Effect | Reason::ChooseX | Reason::CastingCost => {
+                        g.stack_top().into_iter().collect()
+                    }
+                    _ => Vec::new(),
+                };
+                let cards: Vec<String> = about.iter().map(|&o| self.card_json(g, o)).collect();
+                format!(
+                    "{{\"kind\":\"options\",\"prompt\":{},\"cards\":[{}]}}",
+                    esc(&self.kind_text(g, kind)),
+                    cards.join(",")
+                )
+            }
             _ => "null".into(),
+        }
+    }
+
+    /// "Select a card from your library", "Put 2 cards from your hand on the bottom of your
+    /// library", "Choose up to 3 permanents": what a choice of objects asks, by its reason and
+    /// where the objects are.
+    fn pick_prompt(&self, g: &Game, reason: &Reason, from: &[ObjectId], n: u32, upto: bool) -> String {
+        let decider = g.pending().map_or(PlayerId(0), |p| p.decider);
+        let v = g.view(Audience::Omniscient);
+        let zone = |o: ObjectId| -> (&'static str, Option<PlayerId>) {
+            if v.battlefield.iter().any(|x| x.id == o) {
+                return ("battlefield", None);
+            }
+            if v.stack.iter().any(|x| x.id == o) {
+                return ("stack", None);
+            }
+            if v.exile.iter().any(|x| x.id == o) {
+                return ("exile", None);
+            }
+            for (i, pl) in v.players.iter().enumerate() {
+                if pl.hand.iter().any(|x| x.id == o) {
+                    return ("hand", Some(PlayerId(i as u8)));
+                }
+                if pl.graveyard.iter().any(|x| x.id == o) {
+                    return ("graveyard", Some(PlayerId(i as u8)));
+                }
+            }
+            // Not in any zone the view lists: a library (its cards are hidden in views).
+            ("library", g.chars(o).map(|c| c.controller))
+        };
+        let zones: Vec<(&str, Option<PlayerId>)> = from.iter().map(|&o| zone(o)).collect();
+        let one_zone = zones.first().copied().filter(|z| zones.iter().all(|x| x == z));
+        let noun = if one_zone.is_some_and(|z| z.0 == "battlefield") { "permanent" } else { "card" };
+        // "Up to one" reads as "a card" (Skip offers none).
+        let count = if upto && n > 1 {
+            format!("up to {n} {noun}s")
+        } else if n == 1 {
+            format!("a {noun}")
+        } else {
+            format!("{n} {noun}s")
+        };
+        let whose = |p: Option<PlayerId>| match p {
+            Some(p) if p == decider => "your".to_string(),
+            Some(p) => format!("Player {}'s", p.0 + 1),
+            None => "a".into(),
+        };
+        match reason {
+            Reason::MulliganBottom => format!("Put {count} from your hand on the bottom of your library"),
+            Reason::DiscardToHandSize => format!("Discard {count}"),
+            Reason::Cost => format!("Choose {count} to pay the cost"),
+            Reason::LegendRule => "Choose the legendary permanent to keep".into(),
+            _ => match one_zone {
+                Some(("battlefield", _)) => format!("Choose {count}"),
+                Some(("exile", _)) => format!("Choose {count} in exile"),
+                Some(("stack", _)) => format!("Choose {count} on the stack"),
+                Some((z, p)) => format!("Select {count} from {} {z}", whose(p)),
+                None => format!("Choose {count}"),
+            },
         }
     }
 

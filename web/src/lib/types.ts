@@ -48,8 +48,9 @@ export interface Option {
   num: number | null;
 }
 
-/** A decision the page shows as a dialog (crates/tcg-play `frame_json`). */
-export type Frame =
+/** A decision the page shows as a dialog (crates/tcg-play `frame_json`): what it's part of
+ * ("Resolving", "Casting", …) and its source's name, then what the kind needs. */
+export type Frame = { context: string; source: string } & (
   | {
       /** 401.4: cards chosen one by one because their order matters; `place`: they then go on top
        * of / to the bottom of a library ('' unknown); `upto`: any number of them (scry). */
@@ -59,7 +60,12 @@ export type Frame =
       upto: boolean;
     }
   | { kind: 'modes'; any: boolean; name: string; img: string; modes: string[] }
-  | { kind: 'triggers'; items: { num: number; source: string; text: string; card: PickCard }[] };
+  | { kind: 'triggers'; items: { num: number; source: string; text: string; card: PickCard }[] }
+  /** Objects to choose: `count` of them (`upto`: or fewer). */
+  | { kind: 'pick'; count: number; upto: boolean; prompt: string; cards: PickCard[] }
+  /** Yes or no, a number, a player, a color, a name: the options, about these cards. */
+  | { kind: 'options'; prompt: string; cards: PickCard[] }
+);
 
 export type DecisionType = 'priority' | 'attackers' | 'blockers' | 'mana' | 'pay' | 'target' | 'choose' | string;
 

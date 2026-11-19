@@ -56,6 +56,8 @@ class Ui {
   help = $state(false);
   /** The choice dialog put aside (to look at the board) for the decision after this many answers. */
   dialogHidden = $state<number | null>(null);
+  /** The choice dialog is open: it has the keyboard (Space confirms it, Esc hides it). */
+  choiceOpen = $state(false);
   summary = $state(false);
   /** Bumped when an animation should play the phase sweep. */
   speed = $state(1);
