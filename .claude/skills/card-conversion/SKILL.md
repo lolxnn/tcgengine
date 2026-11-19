@@ -70,8 +70,11 @@ set's gaps from the highest count down. When a card is blocked, add its pattern.
   `grep -l "deals .* damage to any target" cards/oracle/*.card`,
   `grep -B1 -A3 "When this creature dies" cards/oracle/*.card`.
 - **The prelude** (`cards/prelude.card`) holds the definitions (selectors, verbs, keywords).
-- **The compiler** (`crates/tcg-lang/src/compile.rs`) is the authoritative list of forms: grep
-  for `"form-name" =>`. `docs/architectures/ir-v2.md` describes the IR and its semantics.
+- **The compiler** (`crates/tcg-lang/src/compile/`, one file per form family: `verbs.rs`,
+  `exprs.rs`, `mods.rs`, `patterns.rs`, `programs.rs`, `abilities.rs`) is the authoritative list
+  of forms: `grep -rn '"form-name" =>' crates/tcg-lang/src/compile/`.
+  `docs/architectures/ir-v2.md` describes the IR and its semantics; `docs/code-map.md` says
+  where everything else is (the kernel procedure behind a verb, castability, the mana math).
   (`docs/card-authoring.md` describes the old v0.3 language: don't use it.)
 
 ## Format examples
