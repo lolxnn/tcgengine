@@ -11,7 +11,9 @@ An item is a method (a `fn` inside any `impl … {` block) or a free `fn`, with 
 and attributes. Each part becomes DIR/<part>.rs: its doc, `use super::*;`, the moved methods in
 `impl` blocks with their original headers, then the moved free functions. Private items become
 `pub(super)` so sibling parts can call them; nothing outside the module sees more than before.
-Section dividers (`// ----` and the comment line after it) inside impl blocks are dropped.
+Moved free functions are imported back into the parent (`use {a::*, b::*};`), so the parts
+call each other's functions by name as before. Section dividers (`// ----` and the comment
+line after it) inside impl blocks are dropped.
 
 Refuses to write anything when an item is missing, unknown, or listed twice. Afterwards it
 checks that every non-blank line of the original is still somewhere (dividers aside) and prints
@@ -142,7 +144,12 @@ tl = text.split("\n")
 last_use = max((k for k, l in enumerate(tl) if l.startswith("use ") or l.startswith("pub use ")), default=0)
 while last_use + 1 < len(tl) and tl[last_use].rstrip().endswith(",") or (last_use + 1 < len(tl) and not tl[last_use].rstrip().endswith(";")):
     last_use += 1
-tl[last_use + 1:last_use + 1] = [""] + [f"mod {p};" for p in plan["parts"]]
+decl = [f"mod {p};" for p in plan["parts"]]
+# Moved free functions: the parent imports them, so every part sees them via `use super::*;`.
+with_free = [p for p in plan["parts"] if parts[p]["free"]]
+if with_free:
+    decl += ["", "use " + ("{" + ", ".join(f"{p}::*" for p in with_free) + "}" if len(with_free) > 1 else f"{with_free[0]}::*") + ";"]
+tl[last_use + 1:last_use + 1] = [""] + decl
 open(path, "w").write("\n".join(tl).rstrip("\n") + "\n")
 
 # Check: a pure move.

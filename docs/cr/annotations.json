@@ -277,7 +277,7 @@
       "reasoning": "Granted abilities are instances (definition, arguments, provenance); inline quoted abilities are hoisted by the compiler into definitions of the granting card, closed over granter and the bindings in scope (docs/opinions/granting-abilities.md).",
       "code": [
         "crates/tcg-kernel/src/chars.rs",
-        "crates/tcg-lang/src/compile.rs"
+        "crates/tcg-lang/src/compile"
       ],
       "tags": [
         "k7"
@@ -2321,7 +2321,7 @@
       "reasoning": "Targets at the start of a (mode …) are that mode's (Target.mode); casting asks the mode first, then only its targets; resolution and spell_targets filter by the chosen mode so slot numbers agree.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-lang/src/compile.rs"
+        "crates/tcg-lang/src/compile"
       ],
       "tags": [
         "k6",
@@ -2334,7 +2334,8 @@
       "status": "implemented",
       "reasoning": "(choose-one :one-or-more …): the mode binding is a bitmask (1..2^n−1); each chosen mode runs in order; a mode's targets apply when its bit is set (cast::mode_applies).",
       "code": [
-        "crates/tcg-lang/src/compile.rs",
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-lang/src/compile/programs.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
       ],
@@ -2345,7 +2346,7 @@
       "status": "implemented",
       "reasoning": "dies = put into a graveyard from the battlefield, as a creature (Rest in Peace's exile isn't dying).",
       "code": [
-        "crates/tcg-lang/src/compile.rs"
+        "crates/tcg-lang/src/compile/patterns.rs"
       ],
       "tags": [
         "k4"

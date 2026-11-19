@@ -1,0 +1,590 @@
+//! Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that
+//! nest them.
+
+use super::*;
+
+pub(super) fn mana(x: &Sx) -> Result<ManaCost, Error> {
+    let a = atom(x, "mana cost like {1}{R}")?;
+    ManaCost::parse(a).ok_or_else(|| Error { message: format!("unsupported mana cost {a}"), span: x.span() })
+}
+
+pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Program, Error> {
+    let mut cx = Cx {
+        prelude,
+        names: Vec::new(),
+        kinds: Vec::new(),
+        fresh: 0,
+        depth: 0,
+        nest: 0,
+        modes_any: false,
+        it: None,
+        hidden: HashMap::new(),
+        shares: Vec::new(),
+        modes: None,
+        mode_targets: Vec::new(),
+    };
+    program_in(items, &mut cx)
+}
+
+/// (target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q | :divide-evenly Q]
+/// [:other-than EARLIER]): one target slot (601.2c).
+pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Target, Error> {
+    let l = list(f, "(target NAME SET …)")?;
+    let (name, set) = match l {
+        [_, n, s, ..] => (atom(n, "target name")?, s),
+        _ => return err(f, "(target NAME SET …)"),
+    };
+    let (pos_, named) = args(&l[3..], &["any-number"]);
+    if !pos_.is_empty() {
+        return err(f, "(target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q])");
+    }
+    let num = |k: &str| named.get(k).copied().flatten().and_then(Sx::atom).and_then(|a| a.parse::<u32>().ok());
+    let (mut min, max) = if let Some(n) = num("up-to") {
+        (0, n)
+    } else if let Some(n) = num("count") {
+        (n, n)
+    } else if named.contains_key("any-number") {
+        (0, 255)
+    } else {
+        (1, 1)
+    };
+    if let Some(m) = num("min") {
+        min = m;
+    }
+    let (from, ty) = expr(set, cx)?;
+    let (one, many) = match ty {
+        Ty::Objects => (Ty::Object, Ty::Objects),
+        Ty::Targets => (Ty::Target, Ty::Targets),
+        Ty::Players => (Ty::Player, Ty::Players),
+        _ => return err(set, "a target comes from a set of objects or players"),
+    };
+    let (divide, evenly) = match (named.get("divide").copied().flatten(), named.get("divide-evenly").copied().flatten())
+    {
+        (Some(q), None) | (None, Some(q)) => {
+            let (e, t) = expr(q, cx)?;
+            expect(q, t, &[Ty::Int], "a number")?;
+            (Some(e), named.contains_key("divide-evenly"))
+        }
+        (None, None) => (None, false),
+        _ => return err(f, ":divide and :divide-evenly are exclusive"),
+    };
+    // "another target" (115.3): excludes what an earlier target slot chose.
+    let other_than = match named.get("other-than").copied().flatten() {
+        Some(o) => {
+            let n = atom(o, "an earlier target's name")?;
+
+            match cx.lookup(n) {
+                Some((b, _)) if earlier.contains(&b) => vec![b],
+                _ => return err(o, ":other-than names an earlier target of this ability"),
+            }
+        }
+        None => Vec::new(),
+    };
+    let bind = cx.bind(name, if max == 1 && min == 1 { one } else { many }, BindKind::Live);
+    let shares = divide.as_ref().map(|_| {
+        let s = cx.bind(&format!("{name}%shares"), Ty::Int, BindKind::Result);
+        cx.shares.push((bind, s));
+        s
+    });
+    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None })
+}
+
+/// Header forms first (targets, additional costs), then the body.
+pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
+    let mut header = Header::default();
+    let mut i = 0;
+    while let Some(f) = items.get(i) {
+        match f.head() {
+            // (target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q | :divide-evenly Q])
+            Some("target") => {
+                let earlier: Vec<Bind> = header.targets.iter().map(|t| t.bind).collect();
+                header.targets.push(target_form(f, cx, &earlier)?);
+            }
+            // "Spend only [color] mana on X".
+            Some("x-color") => {
+                let l = list(f, "(x-color COLOR)")?;
+                header.x_color = Some(colors(&l[1..2])?[0]);
+            }
+            Some("extra-generic") => {
+                let l = list(f, "(extra-generic Q)")?;
+                let q = l.get(1).ok_or_else(|| Error { message: "(extra-generic Q)".into(), span: f.span() })?;
+                let (e, t) = expr(q, cx)?;
+                expect(q, t, &[Ty::Int], "a number")?;
+                header.extra_generic = Some(e);
+            }
+            Some("additional-cost") => {
+                let l = list(f, "(additional-cost (cost …))")?;
+                header.additional_cost = Some(cost(l.get(1).unwrap_or(f), cx)?);
+            }
+            _ => break,
+        }
+        i += 1;
+    }
+    let body = block(&items[i..], cx)?;
+    header.targets.append(&mut cx.mode_targets);
+    if let Some((n, b)) = cx.modes.take() {
+        header.modes = n;
+        header.mode = Some(b);
+        header.modes_any = std::mem::take(&mut cx.modes_any);
+    }
+    Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
+}
+
+pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
+    if x.head() != Some("cost") {
+        return err(x, "(cost …)");
+    }
+    let mut c = Cost::default();
+    for part in &list(x, "cost")?[1..] {
+        if part.atom().is_some_and(|a| a.starts_with('{')) {
+            c.mana = Some(mana(part)?);
+            continue;
+        }
+        let l = list(part, "a cost component")?;
+        let (pos, named) = args(&l[1..], &[]);
+        let count = |cx: &Cx| -> Result<u32, Error> {
+            let _ = cx;
+            match named.get("count").copied().flatten() {
+                None => Ok(1),
+                Some(n) => n
+                    .atom()
+                    .and_then(|a| a.parse().ok())
+                    .ok_or_else(|| Error { message: ":count N".into(), span: n.span() }),
+            }
+        };
+        match part.head().unwrap_or("") {
+            "tap" => c.parts.push(CostPart::Tap),
+            // (mana EXPR): a mana cost given by an expression (a keyword's cost parameter).
+            "mana" => {
+                let a = pos.first().ok_or_else(|| Error { message: "(mana EXPR)".into(), span: part.span() })?;
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Mana], "a mana cost")?;
+                c.parts.push(CostPart::Mana(e));
+            }
+            "pay-life" => {
+                let n = pos.first().and_then(|a| a.atom()).and_then(|a| a.parse().ok());
+                c.parts.push(CostPart::PayLife(
+                    n.ok_or_else(|| Error { message: "(pay-life N)".into(), span: part.span() })?,
+                ));
+            }
+            // (mill N) (701.17a)
+            "mill" => c.parts.push(CostPart::Mill(
+                pos.first()
+                    .and_then(|a| a.atom())
+                    .and_then(|a| a.parse().ok())
+                    .ok_or_else(|| Error { message: "(mill N)".into(), span: part.span() })?,
+            )),
+            "remove-counters" => {
+                let k = pos
+                    .first()
+                    .and_then(|a| a.atom())
+                    .ok_or_else(|| Error { message: "(remove-counters KIND N)".into(), span: part.span() })?;
+                let n = pos
+                    .get(1)
+                    .and_then(|a| a.atom())
+                    .and_then(|a| a.parse().ok())
+                    .ok_or_else(|| Error { message: "(remove-counters KIND N)".into(), span: part.span() })?;
+                c.parts.push(CostPart::RemoveCounters { kind: k.to_string(), n });
+            }
+            "mana-x" => {
+                let q = pos.first().ok_or_else(|| Error { message: "(mana-x Q)".into(), span: part.span() })?;
+                let (e, t) = expr(q, cx)?;
+                expect(q, t, &[Ty::Int], "a number")?;
+                c.parts.push(CostPart::GenericMana(e));
+            }
+            k @ ("sacrifice" | "discard" | "exile-from" | "tap-untapped") => {
+                let [name, set] = pos[..] else { return err(part, format!("({k} NAME SET [:count N])")) };
+                let (from, ty) = expr(set, cx)?;
+                if ty != Ty::Objects {
+                    return err(set, "expected a set of objects");
+                }
+                // (exile-from NAME SET :count x): X announced as the spell is cast (601.2b).
+                if k == "exile-from" && named.get("count").copied().flatten().and_then(Sx::atom) == Some("x") {
+                    let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Live);
+                    c.parts.push(CostPart::ExileX { bind, from });
+                    continue;
+                }
+                let n = count(cx)?;
+                // 608.2h: what was paid is read through last known information (Fling).
+                let bind = cx.bind(atom(name, "name")?, if n == 1 { Ty::Object } else { Ty::Objects }, BindKind::Live);
+                c.parts.push(match k {
+                    "sacrifice" => CostPart::Sacrifice { bind, from, count: n },
+                    "discard" => CostPart::Discard { bind, from, count: n },
+                    "tap-untapped" => CostPart::TapUntapped { bind, from, count: n },
+                    _ => CostPart::ExileFrom { bind, from, count: n },
+                });
+            }
+            other => return err(part, format!("unknown cost component `{other}`")),
+        }
+    }
+    Ok(c)
+}
+
+pub(super) fn block(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
+    let mut out = Vec::new();
+    for x in items {
+        stmt(x, cx, &mut out)?;
+    }
+    Ok(out)
+}
+
+pub(super) fn nested(items: &[Sx], cx: &mut Cx) -> Result<Vec<Stmt>, Error> {
+    cx.nest += 1;
+    let r = cx.scoped(|cx| block(items, cx));
+    cx.nest -= 1;
+    r
+}
+
+pub(super) fn expect(x: &Sx, ty: Ty, want: &[Ty], what: &str) -> Result<(), Error> {
+    if want.contains(&ty) { Ok(()) } else { err(x, format!("expected {what}, found {ty:?}")) }
+}
+
+/// Compile one statement; prelude verbs may expand to several.
+pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error> {
+    let l = list(x, "a statement")?;
+    let head = x.head().ok_or_else(|| Error { message: "statement".into(), span: x.span() })?;
+    if let Some(m) = cx.prelude.verbs.get(head).cloned() {
+        cx.enter(x)?;
+        let expanded = expand(&m, &l[1..], x, &mut cx.fresh)?;
+        for e in &expanded {
+            stmt(e, cx, out)?;
+        }
+        cx.depth -= 1;
+        return Ok(());
+    }
+    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate", "unpreventable", "face-down"]);
+    // These parse their options by position and reject unknown ones themselves.
+    if matches!(head, "effect" | "delayed" | "if" | "choose-one") {
+        named.all_read();
+    }
+    let s = match head {
+        "as" => {
+            let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
+            let mut inner_out = Vec::new();
+            stmt(inner, cx, &mut inner_out)?;
+            let [s] = <[Stmt; 1]>::try_from(inner_out)
+                .map_err(|_| Error { message: "`as` binds one statement".into(), span: inner.span() })?;
+            let (ty, kind) = match &s {
+                Stmt::Verb(Verb::Damage { .. } | Verb::GainLife { .. } | Verb::LoseLife { .. }) => {
+                    (Ty::Int, BindKind::Result)
+                }
+                Stmt::Verb(Verb::CopySpell { .. }) => (Ty::Object, BindKind::Moved),
+                Stmt::Verb(Verb::FlipCoin(_)) => (Ty::Bool, BindKind::Result),
+                Stmt::Verb(_) | Stmt::Together(_) => (Ty::Objects, BindKind::Moved),
+                Stmt::ForEach { .. } => (Ty::Objects, BindKind::Live),
+                Stmt::May { .. } | Stmt::Pay { .. } => (Ty::Bool, BindKind::Result),
+                _ => return err(inner, "`as` binds a verb, may, pay, together or for-each"),
+            };
+            let bind = cx.bind(atom(name, "name")?, ty, kind);
+            Stmt::As { bind, stmt: Box::new(s) }
+        }
+        "let" => {
+            let [name, e] = pos[..] else { return err(x, "(let NAME EXPR)") };
+            let (expr, ty) = expr(e, cx)?;
+            let kind = if matches!(ty, Ty::Object | Ty::Objects) { BindKind::Live } else { BindKind::Result };
+            let bind = cx.bind(atom(name, "name")?, ty, kind);
+            Stmt::Let { bind, expr }
+        }
+        "choose" => {
+            let [name, set] = pos[..] else { return err(x, "(choose NAME SET :by P [:count N | :up-to N] [:hidden])") };
+            let (from, ty) = expr(set, cx)?;
+            expect(set, ty, &[Ty::Objects], "a set of objects")?;
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let (count, one) = match (named.get("count").copied().flatten(), named.get("up-to").copied().flatten()) {
+                (Some(n), None) => {
+                    let (e, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    let one = e == Expr::Int(1);
+                    (Count::Exactly(e), one)
+                }
+                (None, Some(n)) => {
+                    let (e, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    (Count::UpTo(e), false)
+                }
+                (None, None) => (Count::Exactly(Expr::Int(1)), true),
+                _ => return err(x, ":count and :up-to are exclusive"),
+            };
+            let bind = cx.bind(atom(name, "name")?, if one { Ty::Object } else { Ty::Objects }, BindKind::Live);
+            Stmt::Choose {
+                bind,
+                from,
+                by,
+                count,
+                hidden: named.contains_key("hidden"),
+                ordered: named.contains_key("in-order"),
+            }
+        }
+        "may" => {
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let body_items: Vec<Sx> = pos.iter().map(|s| (*s).clone()).collect();
+            Stmt::May { by, body: nested(&body_items, cx)? }
+        }
+        "if" => {
+            let cond_sx = pos.first().ok_or_else(|| Error { message: "(if COND …)".into(), span: x.span() })?;
+            let (cond, t) = expr(cond_sx, cx)?;
+            expect(cond_sx, t, &[Ty::Bool], "a condition")?;
+            let else_at = l.iter().position(|i| i.atom() == Some(":else")).unwrap_or(l.len());
+            let then_items: Vec<Sx> = l[2..else_at].to_vec();
+            let else_items: Vec<Sx> = l.get(else_at + 1..).map(<[Sx]>::to_vec).unwrap_or_default();
+            Stmt::If { cond, then: nested(&then_items, cx)?, otherwise: nested(&else_items, cx)? }
+        }
+        "for-each" => {
+            let (name, set) = match l {
+                [_, n, s, ..] => (atom(n, "name")?, s),
+                _ => return err(x, "(for-each NAME SET BODY…)"),
+            };
+            let (over, ty) = expr(set, cx)?;
+            let elem = match ty {
+                Ty::Players => Ty::Player,
+                Ty::Objects => Ty::Object,
+                Ty::Targets => Ty::Target,
+                _ => return err(set, "for-each ranges over players or objects"),
+            };
+            let body_items: Vec<Sx> = l[3..].to_vec();
+            cx.scoped(|cx| {
+                let bind = cx.bind(name, elem, if elem == Ty::Object { BindKind::Live } else { BindKind::Result });
+                Ok(Stmt::ForEach { bind, over, body: block(&body_items, cx)? })
+            })?
+        }
+        "yield" => {
+            let [e] = pos[..] else { return err(x, "(yield EXPR)") };
+            let (v, t) = expr(e, cx)?;
+            expect(e, t, &[Ty::Object, Ty::Objects], "objects")?;
+            Stmt::Yield(v)
+        }
+        "together" => Stmt::Together(nested(&l[1..], cx)?),
+        // 614.12a: (choose-color NAME :by P), (choose-card-name NAME :by P)
+        "choose-color" | "choose-card-name" | "choose-creature-type" | "choose-permanent-type" => {
+            let [name] = pos[..] else { return err(x, format!("({head} NAME :by P)")) };
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let domain = match head {
+                "choose-color" => ValueDomain::Color,
+                "choose-card-name" => ValueDomain::CardName,
+                "choose-permanent-type" => ValueDomain::PermanentType,
+                _ => ValueDomain::CreatureType,
+            };
+            // (choose-card-name NAME :by P [:of PRED]): PRED on card types ("a nonland card name").
+            let of = match named.get("of").copied().flatten() {
+                Some(p) if head == "choose-card-name" => Some(pred(p, cx)?),
+                Some(p) => return err(p, ":of is for choose-card-name"),
+                None => None,
+            };
+            let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
+            Stmt::ChooseValue { bind, domain, by, of }
+        }
+        // 700.2: (choose-one (mode BODY…) …): the mode is chosen as it's cast or activated.
+        "choose-one" => {
+            // 700.2: modes are chosen as the spell or ability is put on the stack, so they're the
+            // whole body's; a choice made on resolution is a `may` or an `if`, not modes.
+            if cx.nest > 0 {
+                return err(
+                    x,
+                    "(choose-one …) must be the whole body: modes are chosen as it's put on the stack (700.2)",
+                );
+            }
+            // `:one-or-more` (700.2d): any number of the modes, at least one; each chosen mode runs,
+            // in order.
+            let any = l.get(1).and_then(Sx::atom) == Some(":one-or-more");
+            let modes = &l[if any { 2 } else { 1 }..];
+            let n = modes.len() as u32;
+            let bind = cx.bind("%mode", Ty::Int, BindKind::Result);
+            cx.modes = Some((n, bind));
+            cx.modes_any = any;
+            if any {
+                // Bit i of the chosen set: (m / 2^i) − 2·(m / 2^(i+1)) = 1.
+                let mut out = Vec::new();
+                for (i, m) in modes.iter().enumerate() {
+                    if m.head() != Some("mode") {
+                        return err(m, "(mode BODY…)");
+                    }
+                    let items = &list(m, "(mode BODY…)")?[1..];
+                    let k = items.iter().take_while(|x| x.head() == Some("target")).count();
+                    for t in &items[..k] {
+                        let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
+                        let mut slot = target_form(t, cx, &earlier)?;
+                        slot.mode = Some(i as u32 + 1);
+                        cx.mode_targets.push(slot);
+                    }
+                    let then = nested(&items[k..], cx)?;
+                    let var = || Box::new(Expr::Var(bind));
+                    let low = Expr::Div(var(), Box::new(Expr::Int(1 << i)));
+                    let high = Expr::Mul(
+                        Box::new(Expr::Int(2)),
+                        Box::new(Expr::Div(var(), Box::new(Expr::Int(1 << (i + 1))))),
+                    );
+                    let bit = Expr::Sub(Box::new(low), Box::new(high));
+                    let cond = Expr::Compare(Cmp::Eq, Box::new(bit), Box::new(Expr::Int(1)));
+                    out.push(Stmt::If { cond, then, otherwise: Vec::new() });
+                }
+                // In order, as one statement.
+                Stmt::If { cond: Expr::Bool(true), then: out, otherwise: Vec::new() }
+            } else {
+                let mut otherwise: Vec<Stmt> = Vec::new();
+                for (i, m) in modes.iter().enumerate().rev() {
+                    if m.head() != Some("mode") {
+                        return err(m, "(mode BODY…)");
+                    }
+                    // 700.2, 601.2c: targets at the start of a mode are that mode's.
+                    let items = &list(m, "(mode BODY…)")?[1..];
+                    let k = items.iter().take_while(|x| x.head() == Some("target")).count();
+                    for t in &items[..k] {
+                        let earlier: Vec<Bind> = cx.mode_targets.iter().map(|t| t.bind).collect();
+                        let mut slot = target_form(t, cx, &earlier)?;
+                        slot.mode = Some(i as u32 + 1);
+                        cx.mode_targets.push(slot);
+                    }
+                    let then = nested(&items[k..], cx)?;
+                    let cond = Expr::Compare(Cmp::Eq, Box::new(Expr::Var(bind)), Box::new(Expr::Int(i as i64 + 1)));
+                    otherwise = vec![Stmt::If { cond, then, otherwise }];
+                }
+                otherwise.pop().expect("a mode")
+            }
+        }
+        // 603.7: (delayed PATTERN [:once] [:this-turn] BODY…)
+        "delayed" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(delayed PATTERN …)".into(), span: x.span() })?;
+            cx.scoped(|cx| {
+                let pattern = pattern(pat, cx)?;
+                let mut i = 2;
+                let (mut once, mut this_turn) = (false, false);
+                while let Some(a) = l.get(i).and_then(Sx::atom) {
+                    match a {
+                        ":once" => once = true,
+                        ":this-turn" => this_turn = true,
+                        _ => return err(&l[i], ":once or :this-turn"),
+                    }
+                    i += 1;
+                }
+                let body = block(&l[i..], cx)?;
+                let program = std::sync::Arc::new(Program { header: Header::default(), body, binds: cx.kinds.clone() });
+                Ok(Stmt::Delayed { pattern, once, this_turn, program })
+            })?
+        }
+        // (choose-number NAME :by P :max Q)
+        "choose-number" => {
+            let [name] = pos[..] else { return err(x, "(choose-number NAME :by P :max Q)") };
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let max = named_expr(&named, "max", x, cx, &[Ty::Int])?;
+            let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
+            Stmt::ChooseNumber { bind, by, max }
+        }
+        // (choose-random NAME OBJECTS [:count N]): objects chosen at random (701.9b).
+        "choose-random" => {
+            let [name, set] = pos[..] else { return err(x, "(choose-random NAME OBJECTS [:count N])") };
+            let (from, t) = expr(set, cx)?;
+            expect(set, t, &[Ty::Objects], "objects")?;
+            let count = match named.get("count").copied().flatten() {
+                Some(n) => {
+                    let (e, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    e
+                }
+                None => Expr::Int(1),
+            };
+            let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Moved);
+            Stmt::ChooseRandom { bind, from, count }
+        }
+        "choose-random-player" => {
+            let [name, set] = pos[..] else { return err(x, "(choose-random-player NAME PLAYERS)") };
+            let (from, t) = expr(set, cx)?;
+            expect(set, t, &[Ty::Players], "players")?;
+            let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
+            Stmt::ChooseRandomPlayer { bind, from }
+        }
+        "choose-player" => {
+            let [name, set] = pos[..] else { return err(x, "(choose-player NAME PLAYERS :by P)") };
+            let (from, t) = expr(set, cx)?;
+            expect(set, t, &[Ty::Players], "players")?;
+            let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
+            let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
+            Stmt::ChoosePlayer { bind, from, by }
+        }
+        "choose-new-targets" => {
+            let [v] = pos[..] else { return err(x, "(choose-new-targets SPELL)") };
+            let (e, t) = expr(v, cx)?;
+            expect(v, t, &[Ty::Object], "a spell")?;
+            Stmt::ChooseNewTargets(e)
+        }
+        "remember" => {
+            let [v] = pos[..] else { return err(x, "(remember VALUE)") };
+            let (e, t) = expr(v, cx)?;
+            expect(v, t, &[Ty::Int], "a value")?;
+            Stmt::Remember(e)
+        }
+        "effect" => {
+            let d = l.get(1).ok_or_else(|| Error { message: "(effect DURATION RULE…)".into(), span: x.span() })?;
+            let duration = match (d.atom(), d.head()) {
+                (Some(":end-of-turn"), _) => Duration::EndOfTurn,
+                (Some(":forever"), _) => Duration::Forever,
+                (Some(":until-your-next-turn"), _) => Duration::UntilYourNextTurn,
+                (_, Some(":during-next-turn-of")) => {
+                    let p = list(d, "(:during-next-turn-of P)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(:during-next-turn-of P)".into(), span: d.span() })?;
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Duration::DuringNextTurnOf(e)
+                }
+                (_, Some(":through-next-untap-of")) => {
+                    let p = list(d, "(:through-next-untap-of P)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(:through-next-untap-of P)".into(), span: d.span() })?;
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Duration::ThroughNextUntapOf(e)
+                }
+                (_, Some(":next-time")) => Duration::NextTime {
+                    this_turn: list(d, "(:next-time)")?[1..].iter().any(|a| a.atom() == Some(":this-turn")),
+                },
+                (_, Some(":while")) => {
+                    let c = list(d, "(:while COND)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(:while COND)".into(), span: d.span() })?;
+                    let (e, t) = expr(c, cx)?;
+                    expect(c, t, &[Ty::Bool], "a condition")?;
+                    Duration::While(e)
+                }
+                _ => return err(x, "(effect :end-of-turn|:forever|(:next-time [:this-turn])|(:while COND) RULE…)"),
+            };
+            let rules = l[2..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
+            Stmt::Effect { duration, rules }
+        }
+        "pay" => {
+            let [c] = pos[..] else { return err(x, "(pay (cost …) :by P [:optional])") };
+            let cost = cost(c, cx)?;
+            Stmt::Pay {
+                cost,
+                by: named_expr(&named, "by", x, cx, &[Ty::Player])?,
+                optional: named.contains_key("optional"),
+            }
+        }
+        _ => Stmt::Verb(verb(head, x, &pos, &named, cx)?),
+    };
+    named.finish(x)?;
+    out.push(s);
+    Ok(())
+}
+
+pub(super) fn named_expr(named: &Named, key: &str, at: &Sx, cx: &mut Cx, want: &[Ty]) -> Result<Expr, Error> {
+    let v = named
+        .get(key)
+        .copied()
+        .flatten()
+        .ok_or_else(|| Error { message: format!(":{key} is required"), span: at.span() })?;
+    let (e, t) = expr(v, cx)?;
+    expect(v, t, want, &format!("{want:?}"))?;
+    Ok(e)
+}
+
+pub(super) fn zone(x: &Sx) -> Result<ZoneName, Error> {
+    Ok(match atom(x, "zone")? {
+        "library" => ZoneName::Library,
+        "hand" => ZoneName::Hand,
+        "battlefield" => ZoneName::Battlefield,
+        "graveyard" => ZoneName::Graveyard,
+        "stack" => ZoneName::Stack,
+        "exile" => ZoneName::Exile,
+        z => return err(x, format!("unknown zone {z}")),
+    })
+}

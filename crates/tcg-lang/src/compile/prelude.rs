@@ -1,0 +1,191 @@
+//! The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with
+//! hygiene, and the checks on them (no cycles, known parameters).
+
+use super::*;
+
+impl Prelude {
+    pub fn parse(forms: &[Sx]) -> Result<Prelude, Error> {
+        let mut p = Prelude::default();
+        for f in forms {
+            let items = f.list().ok_or_else(|| Error { message: "expected a definition".into(), span: f.span() })?;
+            let kind = f.head().unwrap_or("");
+            if kind == "defkeyword" && items.len() >= 3 {
+                let name =
+                    items[1].atom().ok_or_else(|| Error { message: "keyword name".into(), span: items[1].span() })?;
+                // Parameters: ((NAME TYPE)…), the keyword's arguments (its first bindings).
+                let mut params = Vec::new();
+                for pdef in items[2].list().unwrap_or(&[]) {
+                    let pl = pdef.list().filter(|l| l.len() == 2);
+                    let (pn, pt) = match pl {
+                        Some([n, t]) => (n.atom(), t.atom()),
+                        _ => (None, None),
+                    };
+                    let ty = match pt {
+                        Some("mana") => Ty::Mana,
+                        Some("int") => Ty::Int,
+                        Some("object") => Ty::Object,
+                        Some("objects") => Ty::Objects,
+                        Some("player") => Ty::Player,
+                        _ => return err(pdef, "(PARAM TYPE), TYPE: mana int object objects player"),
+                    };
+                    params.push((pn.unwrap_or("").to_string(), ty));
+                }
+                p.keyword_forms.push((name.to_string(), params, items[3..].to_vec()));
+                continue;
+            }
+            if !matches!(kind, "defverb" | "defselector") || items.len() < 4 {
+                return err(f, "expected (defverb NAME (PARAMS) BODY…) or (defselector NAME (PARAMS) EXPR)");
+            }
+            let name =
+                items[1].atom().ok_or_else(|| Error { message: "definition name".into(), span: items[1].span() })?;
+            let params = items[2]
+                .list()
+                .ok_or_else(|| Error { message: "parameter list".into(), span: items[2].span() })?
+                .iter()
+                .map(|x| {
+                    x.atom().map(String::from).ok_or_else(|| Error { message: "parameter".into(), span: x.span() })
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let m = Macro { params, body: items[3..].to_vec() };
+            let table = if kind == "defverb" { &mut p.verbs } else { &mut p.selectors };
+            if table.insert(name.to_string(), m).is_some() {
+                return err(&items[1], format!("{name} defined twice"));
+            }
+        }
+        p.check_acyclic()?;
+        Ok(p)
+    }
+
+    /// Compile every `defkeyword` to its abilities (v0.5 §5.9: expanded when the projection
+    /// instantiates an object's abilities, never in the card itself). Sorted by name.
+    pub fn keywords(&self) -> Result<Vec<(String, Vec<Ability>)>, Error> {
+        let mut out = Vec::new();
+        for (name, params, body) in &self.keyword_forms {
+            let mut abilities = Vec::new();
+            for f in body {
+                abilities.push(
+                    ability_params(f, self, &HashMap::new(), params)?
+                        .ok_or_else(|| Error { message: "keyword body: abilities only".into(), span: f.span() })?,
+                );
+            }
+            out.push((name.clone(), abilities));
+        }
+        out.sort_by(|a, b| a.0.cmp(&b.0));
+        Ok(out)
+    }
+
+    pub fn is_keyword(&self, name: &str) -> bool {
+        self.keyword_forms.iter().any(|(n, ..)| n == name) || INTRINSIC.contains(&name)
+    }
+
+    /// A keyword's parameter types (none for an intrinsic one).
+    pub(super) fn keyword_params(&self, name: &str) -> Vec<Ty> {
+        self.keyword_forms
+            .iter()
+            .find(|(n, ..)| n == name)
+            .map_or(Vec::new(), |(_, p, _)| p.iter().map(|x| x.1).collect())
+    }
+
+    /// R5: the prelude's call graph is acyclic.
+    pub(super) fn check_acyclic(&self) -> Result<(), Error> {
+        /// Names a body may call: verbs only as list heads, selectors anywhere.
+        fn uses(x: &Sx, heads: &mut HashSet<String>, atoms: &mut HashSet<String>) {
+            match x {
+                Sx::Atom(a, _) => {
+                    atoms.insert(a.clone());
+                }
+                Sx::List(items, _) => {
+                    if let Some(h) = items.first().and_then(Sx::atom) {
+                        heads.insert(h.to_string());
+                    }
+                    items.iter().for_each(|i| uses(i, heads, atoms));
+                }
+                Sx::Str(..) => {}
+            }
+        }
+        let all: HashMap<&String, &Macro> = self.verbs.iter().chain(self.selectors.iter()).collect();
+        let verbs: HashSet<&String> = self.verbs.keys().collect();
+        let mut done: HashSet<&String> = HashSet::new();
+        fn visit<'a>(
+            n: &'a String,
+            all: &HashMap<&'a String, &'a Macro>,
+            verbs: &HashSet<&'a String>,
+            path: &mut Vec<&'a String>,
+            done: &mut HashSet<&'a String>,
+        ) -> Result<(), Error> {
+            if done.contains(n) {
+                return Ok(());
+            }
+            if path.contains(&n) {
+                return Err(Error {
+                    message: format!("prelude definitions are recursive through {n} (R5)"),
+                    span: Span::default(),
+                });
+            }
+            path.push(n);
+            let (mut heads, mut atoms) = (HashSet::new(), HashSet::new());
+            all[n].body.iter().for_each(|b| uses(b, &mut heads, &mut atoms));
+            for other in all.keys() {
+                let called = if verbs.contains(*other) { heads.contains(*other) } else { atoms.contains(*other) };
+                if called {
+                    visit(other, all, verbs, path, done)?;
+                }
+            }
+            path.pop();
+            done.insert(n);
+            Ok(())
+        }
+        for n in all.keys() {
+            visit(n, &all, &verbs, &mut Vec::new(), &mut done)?;
+        }
+        Ok(())
+    }
+}
+
+pub(super) fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32) -> Result<Vec<Sx>, Error> {
+    // A last parameter `&rest` takes the remaining arguments and is spliced where it appears.
+    let variadic = m.params.last().is_some_and(|p| p.starts_with('&'));
+    let fixed = m.params.len() - usize::from(variadic);
+    if args.len() < fixed || (!variadic && args.len() != fixed) {
+        return err(
+            at,
+            format!("expected {}{} arguments, found {}", fixed, if variadic { "+" } else { "" }, args.len()),
+        );
+    }
+    // Rename names the template binds, so they can't capture the caller's names.
+    let mut renames: HashMap<String, String> = HashMap::new();
+    fn binders(x: &Sx, params: &[String], out: &mut HashMap<String, String>, fresh: &mut u32) {
+        if let Sx::List(items, _) = x {
+            if let (Some(h), Some(Sx::Atom(n, _))) = (items.first().and_then(Sx::atom), items.get(1))
+                && BINDERS.contains(&h)
+                && !params.contains(n)
+                && !out.contains_key(n)
+            {
+                *fresh += 1;
+                out.insert(n.clone(), format!("{n}%{fresh}"));
+            }
+            items.iter().for_each(|i| binders(i, params, out, fresh));
+        }
+    }
+    m.body.iter().for_each(|b| binders(b, &m.params, &mut renames, fresh));
+    fn subst(x: &Sx, m: &Macro, args: &[Sx], fixed: usize, renames: &HashMap<String, String>) -> Vec<Sx> {
+        match x {
+            Sx::Atom(a, s) => {
+                if a.starts_with('&') && m.params.last() == Some(a) {
+                    args[fixed..].to_vec()
+                } else if let Some(i) = m.params.iter().position(|p| p == a) {
+                    vec![args[i].clone()]
+                } else if let Some(r) = renames.get(a) {
+                    vec![Sx::Atom(r.clone(), *s)]
+                } else {
+                    vec![x.clone()]
+                }
+            }
+            Sx::List(items, s) => {
+                vec![Sx::List(items.iter().flat_map(|i| subst(i, m, args, fixed, renames)).collect(), *s)]
+            }
+            Sx::Str(..) => vec![x.clone()],
+        }
+    }
+    Ok(m.body.iter().flat_map(|b| subst(b, m, args, fixed, &renames)).collect())
+}

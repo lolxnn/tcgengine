@@ -1,0 +1,423 @@
+//! Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13):
+//! types, binding scope, totality (no recursive prelude definitions).
+
+use std::collections::{HashMap, HashSet};
+
+use tcg_ir::*;
+
+use crate::reader::{Span, Sx};
+
+mod abilities;
+mod exprs;
+mod mods;
+mod patterns;
+mod prelude;
+mod programs;
+mod verbs;
+
+use {abilities::*, exprs::*, mods::*, patterns::*, prelude::*, programs::*, verbs::*};
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Error {
+    pub message: String,
+    pub span: Span,
+}
+
+fn err<T>(at: &Sx, message: impl Into<String>) -> Result<T, Error> {
+    Err(Error { message: message.into(), span: at.span() })
+}
+
+// ---------------------------------------------------------------------------------------------
+// Prelude (ir-v2 §1, §12)
+
+#[derive(Clone, Debug)]
+struct Macro {
+    params: Vec<String>,
+    body: Vec<Sx>,
+}
+
+/// Prelude definitions: `(defverb NAME (PARAM…) BODY…)` expands in statement position,
+/// `(defselector NAME (PARAM…) EXPR)` in expression position.
+#[derive(Clone, Debug, Default)]
+pub struct Prelude {
+    verbs: HashMap<String, Macro>,
+    selectors: HashMap<String, Macro>,
+    /// `(defkeyword NAME ((PARAM TYPE)…) ABILITY…)`: compiled by [`Prelude::keywords`].
+    keyword_forms: Vec<KeywordForm>,
+}
+
+/// A `defkeyword`: name, typed parameters, ability forms.
+type KeywordForm = (String, Vec<(String, Ty)>, Vec<Sx>);
+
+/// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
+const BINDERS: [&str; 24] = [
+    "dies",
+    "untaps",
+    "becomes-target",
+    "becomes-tapped",
+    "gains-control",
+    "attacks",
+    "blocks",
+    "blocked-by",
+    "sacrificed",
+    "unattached",
+    "loses-control",
+    "becomes-blocked",
+    "casts",
+    "as",
+    "let",
+    "choose",
+    "for-each",
+    "search",
+    "sacrifice-cost",
+    "target",
+    "moves",
+    "enters",
+    "discarded",
+    "destroyed",
+];
+
+// ---------------------------------------------------------------------------------------------
+// Types and scope
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Ty {
+    Int,
+    Bool,
+    Player,
+    Players,
+    Object,
+    Objects,
+    /// "Any target": an object or a player (115.4).
+    Target,
+    Targets,
+    /// A mana cost (202.1).
+    Mana,
+}
+
+struct Cx<'p> {
+    prelude: &'p Prelude,
+    names: Vec<(String, Bind, Ty)>,
+    kinds: Vec<BindKind>,
+    fresh: u32,
+    depth: u32,
+    /// How deep inside other statements (`may`, `if`, `for-each`, …) compilation is.
+    nest: u32,
+    /// Inside `affect`: the type `it` has.
+    it: Option<Ty>,
+    /// The card's hidden abilities by name, for `grant-own`.
+    hidden: HashMap<String, u16>,
+    /// Multi-target slots with a division: (targets binding, shares binding).
+    shares: Vec<(Bind, Bind)>,
+    /// 700.2: a `choose-one` in the body: (number of modes, the mode's binding).
+    modes: Option<(u32, Bind)>,
+    /// 700.2d: the modes are "one or more" (a bitmask).
+    modes_any: bool,
+    /// 700.2, 601.2c: target slots of particular modes, added to the header.
+    mode_targets: Vec<Target>,
+}
+
+/// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
+const INTRINSIC: [&str; 10] = [
+    "first-strike",
+    "double-strike",
+    "trample",
+    "deathtouch",
+    "lifelink",
+    "haste",
+    "infect",
+    "wither",
+    "vigilance",
+    "flash",
+];
+
+impl Cx<'_> {
+    fn bind(&mut self, name: &str, ty: Ty, kind: BindKind) -> Bind {
+        let b = Bind(self.kinds.len() as u16);
+        self.kinds.push(kind);
+        self.names.push((name.to_string(), b, ty));
+        b
+    }
+    fn lookup(&self, name: &str) -> Option<(Bind, Ty)> {
+        self.names.iter().rev().find(|(n, ..)| n == name).map(|(_, b, t)| (*b, *t))
+    }
+    /// Run `f` in a nested scope: names bound inside aren't visible after it.
+    fn scoped<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T, Error>) -> Result<T, Error> {
+        let mark = self.names.len();
+        let r = f(self);
+        self.names.truncate(mark);
+        r
+    }
+    fn enter(&mut self, at: &Sx) -> Result<(), Error> {
+        self.depth += 1;
+        if self.depth > 64 { err(at, "expansion too deep") } else { Ok(()) }
+    }
+}
+
+fn list<'a>(x: &'a Sx, what: &str) -> Result<&'a [Sx], Error> {
+    x.list().ok_or_else(|| Error { message: format!("expected {what}"), span: x.span() })
+}
+
+fn atom<'a>(x: &'a Sx, what: &str) -> Result<&'a str, Error> {
+    x.atom().ok_or_else(|| Error { message: format!("expected {what}"), span: x.span() })
+}
+
+/// `:key value` and `:flag` options of a form, recording which ones the form read: a statement
+/// with an option it never reads is rejected (`finish`), since an unknown or misspelled option
+/// would otherwise be silently ignored and the card would mean something else (P1).
+struct Named<'a> {
+    map: HashMap<&'a str, Option<&'a Sx>>,
+    read: core::cell::RefCell<Vec<&'a str>>,
+}
+
+impl<'a> Named<'a> {
+    fn get(&self, k: &str) -> Option<&Option<&'a Sx>> {
+        self.mark(k);
+        self.map.get(k)
+    }
+    fn contains_key(&self, k: &str) -> bool {
+        self.mark(k);
+        self.map.contains_key(k)
+    }
+    fn mark(&self, k: &str) {
+        if let Some((key, _)) = self.map.get_key_value(k) {
+            self.read.borrow_mut().push(key);
+        }
+    }
+    /// For forms that parse their options by position themselves (and reject unknown ones).
+    fn all_read(&self) {
+        self.read.borrow_mut().extend(self.map.keys().copied());
+    }
+    /// Every option given was read by the form.
+    fn finish(&self, at: &Sx) -> Result<(), Error> {
+        let read = self.read.borrow();
+        let mut unread: Vec<&str> = self.map.keys().filter(|k| !read.contains(k)).copied().collect();
+        unread.sort();
+        match unread.first() {
+            None => Ok(()),
+            Some(k) => err(at, format!("unknown option :{k} here")),
+        }
+    }
+}
+
+/// Split `items` into positional arguments and `:key value` / `:flag` arguments.
+fn args<'a>(items: &'a [Sx], flags: &[&str]) -> (Vec<&'a Sx>, Named<'a>) {
+    let mut pos = Vec::new();
+    let mut named = HashMap::new();
+    let mut i = 0;
+    while i < items.len() {
+        match items[i].atom() {
+            Some(k) if k.starts_with(':') => {
+                let key = &k[1..];
+                if flags.contains(&key) {
+                    named.insert(key, None);
+                    i += 1;
+                } else {
+                    named.insert(key, items.get(i + 1));
+                    i += 2;
+                }
+            }
+            _ => {
+                pos.push(&items[i]);
+                i += 1;
+            }
+        }
+    }
+    (pos, Named { map: named, read: core::cell::RefCell::new(Vec::new()) })
+}
+
+// ---------------------------------------------------------------------------------------------
+// Cards
+
+thread_local! {
+    /// Inline quoted abilities hoisted while a card compiles: (index of the first, the
+    /// definitions), one entry per card being compiled (tokens and faces nest).
+    static HOIST: std::cell::RefCell<Vec<(u16, Vec<Ability>)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
+    let items = list(form, "(card …)")?;
+    // The card's own ability forms come first; hoisted definitions follow them.
+    let own = items
+        .iter()
+        .skip(2)
+        .filter(|f| {
+            matches!(
+                f.head(),
+                Some(
+                    "spell"
+                        | "activated"
+                        | "static"
+                        | "keyword"
+                        | "triggered"
+                        | "enchant"
+                        | "flashback"
+                        | "loyalty-ability"
+                        | "additional-cost"
+                        | "hidden"
+                        | "opening-hand"
+                )
+            )
+        })
+        .count() as u16;
+    HOIST.with(|h| h.borrow_mut().push((own, Vec::new())));
+    let r = compile_card_inner(form, prelude);
+    let hoisted = HOIST.with(|h| h.borrow_mut().pop()).map(|x| x.1).unwrap_or_default();
+    let mut card = r?;
+    if card.abilities.len() != own as usize {
+        return err(form, "internal: ability count mismatch while hoisting");
+    }
+    card.abilities.extend(hoisted.into_iter().map(|a| Ability::Hidden(Box::new(a))));
+    Ok(card)
+}
+
+fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
+    let items = list(form, "(card …)")?;
+    if form.head() != Some("card") {
+        return err(form, "expected (card \"Name\" …)");
+    }
+    let name = match items.get(1) {
+        Some(Sx::Str(s, _)) => s.clone(),
+        _ => return err(form, "card name string"),
+    };
+    let mut card = CardDef {
+        name,
+        oracle_id: None,
+        mana_cost: None,
+        supertypes: Vec::new(),
+        types: Vec::new(),
+        subtypes: Vec::new(),
+        power: None,
+        toughness: None,
+        colors: Vec::new(),
+        loyalty: None,
+        abilities: Vec::new(),
+        back: None,
+    };
+    // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
+    let mut hidden: HashMap<String, u16> = HashMap::new();
+    let mut n = 0u16;
+    for f in &items[2..] {
+        match f.head() {
+            Some(
+                "spell" | "activated" | "static" | "keyword" | "triggered" | "enchant" | "flashback"
+                | "loyalty-ability" | "additional-cost",
+            ) => n += 1,
+            Some("hidden") => {
+                let name = f.list().and_then(|l| l.get(1)).and_then(Sx::atom).unwrap_or("");
+                hidden.insert(name.to_string(), n);
+                n += 1;
+            }
+            _ => {}
+        }
+    }
+    for f in &items[2..] {
+        let fl = list(f, "a card field or ability")?;
+        let rest = &fl[1..];
+        match f.head().unwrap_or("") {
+            "oracle-id" => match rest.first() {
+                Some(Sx::Str(s, _)) => card.oracle_id = Some(s.clone()),
+                _ => return err(f, "(oracle-id \"uuid\")"),
+            },
+            "cost" => card.mana_cost = Some(mana(rest.first().unwrap_or(f))?),
+            "supertypes" => {
+                for t in rest {
+                    card.supertypes.push(
+                        Supertype::parse(atom(t, "supertype")?)
+                            .ok_or_else(|| Error { message: "unknown supertype".into(), span: t.span() })?,
+                    );
+                }
+            }
+            "types" => {
+                for t in rest {
+                    card.types.push(
+                        CardType::parse(atom(t, "card type")?)
+                            .ok_or_else(|| Error { message: "unknown card type".into(), span: t.span() })?,
+                    );
+                }
+            }
+            "subtypes" => {
+                for t in rest {
+                    card.subtypes.push(atom(t, "subtype")?.to_string());
+                }
+            }
+            // 202.2e, 111.4: stated colors (color indicator, tokens).
+            "colors" => card.colors = colors(rest)?,
+            // 306.5b: printed loyalty.
+            "loyalty" => {
+                card.loyalty = rest.first().and_then(Sx::atom).and_then(|a| a.parse().ok());
+                if card.loyalty.is_none() {
+                    return err(f, "(loyalty N)");
+                }
+            }
+            // 712: (back-face "Name" FIELD… ABILITY…), compiled like a card.
+            "back-face" => {
+                let mut items = fl.to_vec();
+                items[0] = Sx::Atom("card".into(), f.span());
+                card.back = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
+            }
+            "pt" => {
+                let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
+                match (n(rest.first()), n(rest.get(1))) {
+                    (Some(p), Some(t)) => (card.power, card.toughness) = (Some(p), Some(t)),
+                    _ => return err(f, "(pt POWER TOUGHNESS)"),
+                }
+            }
+            "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
+            // 103.6b: (opening-hand BODY…)
+            "opening-hand" => card.abilities.push(Ability::OpeningHand(program(rest, None, prelude)?)),
+            "activated" | "static" | "keyword" | "triggered" | "enchant" | "loyalty-ability" => {
+                card.abilities.push(ability_with(f, prelude, &hidden)?.expect("an ability form"));
+            }
+            // 702.34a: (flashback (cost …)); 118.8: (additional-cost (cost …)) on a permanent card.
+            "flashback" | "additional-cost" => {
+                let mut cx = Cx {
+                    prelude,
+                    names: Vec::new(),
+                    kinds: Vec::new(),
+                    fresh: 0,
+                    depth: 0,
+                    nest: 0,
+                    modes_any: false,
+                    it: None,
+                    hidden: HashMap::new(),
+                    shares: Vec::new(),
+                    modes: None,
+                    mode_targets: Vec::new(),
+                };
+                let c = rest.first().ok_or_else(|| Error { message: "(… (cost …))".into(), span: f.span() })?;
+                let c = cost(c, &mut cx)?;
+                card.abilities.push(if f.head() == Some("flashback") {
+                    // (flashback (cost M)) is the prelude keyword with its mana cost (702.34a).
+                    if !c.parts.is_empty() {
+                        return err(f, "a flashback cost other than mana (later)");
+                    }
+                    Ability::Keyword("flashback".into(), vec![Expr::Mana(c.mana.unwrap_or_default())])
+                } else {
+                    Ability::AdditionalCost(c)
+                });
+            }
+            // (hidden NAME ABILITY): only a `grant-own` effect of the card gives it (707.9b).
+            "hidden" => {
+                let a = rest.get(1).ok_or_else(|| Error { message: "(hidden NAME ABILITY)".into(), span: f.span() })?;
+                let ab = ability_with(a, prelude, &hidden)?
+                    .ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?;
+                card.abilities.push(Ability::Hidden(Box::new(ab)));
+            }
+            other => {
+                return err(
+                    f,
+                    format!("unknown card field or ability `{other}` (K2 has spell and activated abilities)"),
+                );
+            }
+        }
+    }
+    card.normalize();
+    Ok(card)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Statements
+
+// ---------------------------------------------------------------------------------------------
+// Expressions

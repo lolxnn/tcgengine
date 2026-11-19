@@ -1,0 +1,435 @@
+//! Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
+
+use super::*;
+
+pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
+    if let Some(a) = x.atom() {
+        if let Ok(n) = a.parse::<i64>() {
+            return Ok((Expr::Int(n), Ty::Int));
+        }
+        // A mana cost literal ({2}{U}).
+        if a.starts_with('{') {
+            return Ok((Expr::Mana(mana(x)?), Ty::Mana));
+        }
+        return match a {
+            "this" => Ok((Expr::This, Ty::Object)),
+            // 107.3: X, unless a binding named `x` is in scope.
+            "x" if cx.lookup("x").is_none() => Ok((Expr::X, Ty::Int)),
+            "it" if cx.it.is_some() => Ok((Expr::It, cx.it.expect("it"))),
+            "you" => Ok((Expr::You, Ty::Player)),
+            "true" => Ok((Expr::Bool(true), Ty::Bool)),
+            "false" => Ok((Expr::Bool(false), Ty::Bool)),
+            _ => {
+                if let Some((b, t)) = cx.lookup(a) {
+                    Ok((Expr::Var(b), t))
+                } else if let Some(m) = cx.prelude.selectors.get(a).cloned() {
+                    selector_call(&m, &[], x, cx)
+                } else {
+                    err(x, format!("`{a}` is not bound"))
+                }
+            }
+        };
+    }
+    let l = list(x, "an expression")?;
+    let head = x.head().ok_or_else(|| Error { message: "expression".into(), span: x.span() })?;
+    if let Some(m) = cx.prelude.selectors.get(head).cloned() {
+        return selector_call(&m, &l[1..], x, cx);
+    }
+    let one = |cx: &mut Cx, want: &[Ty]| -> Result<Expr, Error> {
+        let a = l.get(1).ok_or_else(|| Error { message: format!("({head} …)"), span: x.span() })?;
+        let (e, t) = expr(a, cx)?;
+        expect(a, t, want, &format!("{want:?}"))?;
+        Ok(e)
+    };
+    let b = Box::new;
+    Ok(match head {
+        "players" => (Expr::Players, Ty::Players),
+        "opponents" => {
+            let of = if l.len() > 1 { one(cx, &[Ty::Player])? } else { Expr::You };
+            (Expr::Opponents(b(of)), Ty::Players)
+        }
+        // A target that may be a player ("target player or planeswalker"): a player is their own
+        // ("creatures controlled by that player or by that planeswalker's controller").
+        "controller-of" => (Expr::ControllerOf(b(one(cx, &[Ty::Object, Ty::Target])?)), Ty::Player),
+        "owner-of" => (Expr::OwnerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
+        "permanents" => (
+            Expr::Objects { zones: vec![ZoneName::Battlefield], owner: None, pred: pred_opt(l.get(1), cx)? },
+            Ty::Objects,
+        ),
+        "spells" => {
+            (Expr::Objects { zones: vec![ZoneName::Stack], owner: None, pred: pred_opt(l.get(1), cx)? }, Ty::Objects)
+        }
+        "cards-in" => {
+            let (p, pt) = expr(
+                l.get(1).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?,
+                cx,
+            )?;
+            expect(&l[1], pt, &[Ty::Player, Ty::Players], "players")?;
+            let z =
+                zone(l.get(2).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?)?;
+            (Expr::Objects { zones: vec![z], owner: Some(b(p)), pred: pred_opt(l.get(3), cx)? }, Ty::Objects)
+        }
+        // Objects in a zone, every player's (ir-v2 §7.3 `objects`).
+        "objects" => {
+            let zs = l.get(1).ok_or_else(|| Error { message: "(objects ZONE|any [PRED])".into(), span: x.span() })?;
+            // `any`: every zone (a rule that applies "in every zone", e.g. Pithing Needle).
+            let zones = if zs.atom() == Some("any") {
+                vec![
+                    ZoneName::Battlefield,
+                    ZoneName::Stack,
+                    ZoneName::Hand,
+                    ZoneName::Graveyard,
+                    ZoneName::Exile,
+                    ZoneName::Library,
+                ]
+            } else {
+                vec![zone(zs)?]
+            };
+            (Expr::Objects { zones, owner: None, pred: pred_opt(l.get(2), cx)? }, Ty::Objects)
+        }
+        "chosen" => (Expr::Chosen, Ty::Int),
+        "linked" => (Expr::Linked, Ty::Objects),
+        // (some-player NAME PLAYERS COND), (max-over NAME PLAYERS EXPR)
+        // (some-player NAME PLAYERS COND), (max-over NAME SET EXPR), (sum-over NAME SET EXPR)
+        "some-player" | "max-over" | "sum-over" => {
+            let [_, n, set, body] = l else { return err(x, format!("({head} NAME SET EXPR)")) };
+            let (over, t) = expr(set, cx)?;
+            let elem = match (head, t) {
+                (_, Ty::Players) => Ty::Player,
+                ("max-over" | "sum-over", Ty::Objects) => Ty::Object,
+                _ => return err(set, "players (or objects for max-over / sum-over)"),
+            };
+            let kind = if elem == Ty::Object { BindKind::Live } else { BindKind::Result };
+            cx.scoped(|cx| {
+                let bind = cx.bind(atom(n, "name")?, elem, kind);
+                let (e, t) = expr(body, cx)?;
+                match head {
+                    "some-player" => {
+                        expect(body, t, &[Ty::Bool], "a condition")?;
+                        Ok((Expr::SomePlayer { bind, over: b(over), cond: b(e) }, Ty::Bool))
+                    }
+                    "max-over" => {
+                        expect(body, t, &[Ty::Int], "a number")?;
+                        Ok((Expr::MaxOver { bind, over: b(over), value: b(e) }, Ty::Int))
+                    }
+                    _ => {
+                        expect(body, t, &[Ty::Int], "a number")?;
+                        Ok((Expr::SumOver { bind, over: b(over), value: b(e) }, Ty::Int))
+                    }
+                }
+            })?
+        }
+        "active-player" => (Expr::ActivePlayer, Ty::Player),
+        "your-turn" => (Expr::YourTurn, Ty::Bool),
+        // 202.1: (mana-cost-of OBJECT)
+        "mana-cost-of" => (Expr::ManaCostOf(b(one(cx, &[Ty::Object])?)), Ty::Mana),
+        // (can-search P): the players among P who can search libraries (701.23).
+        "can-search" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(can-search P)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Player, Ty::Players], "players")?;
+            (Expr::CanSearch(b(e)), Ty::Players)
+        }
+        // (defending-player [ATTACKER]): of this creature, or of the given attacker.
+        "defending-player" if l.len() > 1 => (Expr::DefendingPlayerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
+        "defending-player" => (Expr::DefendingPlayer, Ty::Player),
+        // (library-until P PRED): from the top of P's library down to the first card matching PRED.
+        "library-until" => {
+            let p = one(cx, &[Ty::Player])?;
+            let q =
+                pred(l.get(2).ok_or_else(|| Error { message: "(library-until P PRED)".into(), span: x.span() })?, cx)?;
+            (Expr::LibraryUntil(b(p), q), Ty::Objects)
+        }
+        // (this-turn PATTERN): the number of this turn's events matching a trigger pattern; its
+        // names are local to it.
+        "this-turn" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(this-turn PATTERN)".into(), span: x.span() })?;
+            let p = cx.scoped(|cx| pattern(pat, cx))?;
+            (Expr::ThisTurn(Box::new(p)), Ty::Int)
+        }
+        "last-turn" => {
+            let pat = l.get(1).ok_or_else(|| Error { message: "(last-turn PATTERN)".into(), span: x.span() })?;
+            let p = cx.scoped(|cx| pattern(pat, cx))?;
+            (Expr::LastTurn(Box::new(p)), Ty::Int)
+        }
+        "attack-target" => (Expr::AttackTarget(b(one(cx, &[Ty::Object])?)), Ty::Target),
+        "mana-potential" => (Expr::ManaPotential(b(one(cx, &[Ty::Player])?)), Ty::Int),
+        // (during STEP): the current step is STEP.
+        "during" => {
+            let st = l.get(1).ok_or_else(|| Error { message: "(during STEP)".into(), span: x.span() })?;
+            (Expr::During(step_named(st)?), Ty::Bool)
+        }
+        "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
+        "players-or" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Objects], "objects")?;
+            (Expr::PlayersOrObjects { players: true, objects: b(e) }, Ty::Targets)
+        }
+        "top-of-library" => {
+            let (p, pt) = expr(&l[1], cx)?;
+            expect(&l[1], pt, &[Ty::Player], "a player")?;
+            let (n, nt) =
+                expr(l.get(2).ok_or_else(|| Error { message: "(top-of-library P N)".into(), span: x.span() })?, cx)?;
+            expect(&l[2], nt, &[Ty::Int], "a number")?;
+            (Expr::TopOfLibrary(b(p), b(n)), Ty::Objects)
+        }
+        // (life-can-change P) (119.8; 701.12a: an exchange with a life total needs it)
+        "life-can-change" => (Expr::LifeCanChange(b(one(cx, &[Ty::Player])?)), Ty::Bool),
+        // (bottom-of-library P N) (401.2)
+        "bottom-of-library" => {
+            let (p, pt) = expr(&l[1], cx)?;
+            expect(&l[1], pt, &[Ty::Player], "a player")?;
+            let (n, nt) =
+                expr(l.get(2).ok_or_else(|| Error { message: "(bottom-of-library P N)".into(), span: x.span() })?, cx)?;
+            expect(&l[2], nt, &[Ty::Int], "a number")?;
+            (Expr::BottomOfLibrary(b(p), b(n)), Ty::Objects)
+        }
+        "count" => (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Int),
+        "power" => (Expr::Power(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        "toughness" => (Expr::Toughness(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        "mana-value" => (Expr::ManaValue(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
+        // (exists X): a nonempty set, or a player or object that's there (a target still legal).
+        "exists" => {
+            (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets, Ty::Player, Ty::Object])?)), Ty::Bool)
+        }
+        "enchanted" => (Expr::Enchanted, Ty::Object),
+        "enchanted-player" => (Expr::EnchantedPlayer, Ty::Player),
+        // The counters of KIND on an object or a player; KIND `any` counts every kind.
+        "counters" => {
+            let o = one(cx, &[Ty::Object, Ty::Player])?;
+            let k = atom(
+                l.get(2).ok_or_else(|| Error { message: "(counters OBJ KIND)".into(), span: x.span() })?,
+                "counter kind",
+            )?;
+            (Expr::Counters(b(o), k.to_string()), Ty::Int)
+        }
+        "new-object" => (Expr::NewObject(b(one(cx, &[Ty::Object])?)), Ty::Object),
+        "holds" => {
+            let o = one(cx, &[Ty::Object])?;
+            let p = pred(l.get(2).ok_or_else(|| Error { message: "(holds OBJECT PRED)".into(), span: x.span() })?, cx)?;
+            (Expr::Holds(b(o), p), Ty::Bool)
+        }
+        "not" => (Expr::Not(b(one(cx, &[Ty::Bool])?)), Ty::Bool),
+        // 601.2d: (share TARGETS T)
+        "share" => {
+            let [_, ts, t] = l else { return err(x, "(share TARGETS T)") };
+            let (te, _) = expr(ts, cx)?;
+            let Expr::Var(b0) = te else { return err(ts, "a divided target binding") };
+            let shares = cx
+                .shares
+                .iter()
+                .find(|p| p.0 == b0)
+                .map(|p| p.1)
+                .ok_or_else(|| Error { message: "that target slot has no division".into(), span: ts.span() })?;
+            let (target, _) = expr(t, cx)?;
+            (Expr::Share { shares, target: b(target) }, Ty::Int)
+        }
+        "+" | "-" | "*" | "/" | "<" | "<=" | "=" | ">=" | ">" => {
+            let [_, a, c] = l else { return err(x, format!("({head} A B)")) };
+            let (ea, ta) = expr(a, cx)?;
+            let (ec, tc) = expr(c, cx)?;
+            expect(a, ta, &[Ty::Int], "a number")?;
+            expect(c, tc, &[Ty::Int], "a number")?;
+            match head {
+                "+" => (Expr::Add(b(ea), b(ec)), Ty::Int),
+                "-" => (Expr::Sub(b(ea), b(ec)), Ty::Int),
+                "*" => (Expr::Mul(b(ea), b(ec)), Ty::Int),
+                "/" => (Expr::Div(b(ea), b(ec)), Ty::Int),
+                op => (Expr::Compare(cmp(op), b(ea), b(ec)), Ty::Bool),
+            }
+        }
+        "union" => {
+            let mut parts = Vec::new();
+            for a in &l[1..] {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Objects], "objects")?;
+                parts.push(e);
+            }
+            (Expr::Union(parts), Ty::Objects)
+        }
+        "and" | "or" => {
+            let mut parts = Vec::new();
+            for a in &l[1..] {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Bool], "a condition")?;
+                parts.push(e);
+            }
+            (if head == "and" { Expr::And(parts) } else { Expr::Or(parts) }, Ty::Bool)
+        }
+        other => return err(x, format!("unknown expression `{other}`")),
+    })
+}
+
+pub(super) fn selector_call(m: &Macro, args_: &[Sx], at: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
+    cx.enter(at)?;
+    let body = expand(m, args_, at, &mut cx.fresh)?;
+    let [e] = &body[..] else { return err(at, "a selector expands to one expression") };
+    let r = expr(e, cx);
+    cx.depth -= 1;
+    r
+}
+
+pub(super) fn cmp(op: &str) -> Cmp {
+    match op {
+        "<" => Cmp::Lt,
+        "<=" => Cmp::Le,
+        "=" => Cmp::Eq,
+        ">=" => Cmp::Ge,
+        _ => Cmp::Gt,
+    }
+}
+
+pub(super) fn pred_opt(x: Option<&Sx>, cx: &mut Cx) -> Result<Pred, Error> {
+    match x {
+        None => Ok(Pred::Any),
+        Some(p) => pred(p, cx),
+    }
+}
+
+/// ir-v2 §7.4
+pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
+    if let Some(a) = x.atom() {
+        return Ok(match a {
+            "any" => Pred::Any,
+            "tapped" => Pred::Tapped,
+            "token" => Pred::Token,
+            "transformed" => Pred::Transformed,
+            "untapped" => Pred::Untapped,
+            "drawn-this-turn" => Pred::DrawnThisTurn,
+            "other" => Pred::Other,
+            "enchanted" => Pred::Enchanted,
+            "spell" => Pred::Spell,
+            "attacking" => Pred::Attacking,
+            "blocking" => Pred::Blocking,
+            "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
+                Pred::Type(CardType::parse(a).expect("known type"))
+            }
+            _ => return err(x, format!("unknown predicate `{a}`")),
+        });
+    }
+    let l = list(x, "a predicate")?;
+    let head = x.head().unwrap_or("");
+    let arg = |i: usize| l.get(i).ok_or_else(|| Error { message: format!("({head} …)"), span: x.span() });
+    let b = Box::new;
+    Ok(match head {
+        "type" => Pred::Type(
+            CardType::parse(atom(arg(1)?, "type")?)
+                .ok_or_else(|| Error { message: "unknown card type".into(), span: x.span() })?,
+        ),
+        "supertype" => Pred::Supertype(
+            Supertype::parse(atom(arg(1)?, "supertype")?)
+                .ok_or_else(|| Error { message: "unknown supertype".into(), span: x.span() })?,
+        ),
+        "subtype" => Pred::Subtype(atom(arg(1)?, "subtype")?.to_lowercase()),
+        // 301.5a: attached to OBJ (any of a set).
+        "attached-to" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], "objects or players")?;
+            Pred::AttachedTo(b(e))
+        }
+        "controlled-by" | "owned-by" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Player, Ty::Players], "players")?;
+            if head == "controlled-by" { Pred::ControlledBy(b(e)) } else { Pred::OwnedBy(b(e)) }
+        }
+        "is" | "same-name-as" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            // `is` tests membership: one object, or any of a set.
+            expect(arg(1)?, t, &[Ty::Object, Ty::Target, Ty::Objects, Ty::Targets], "an object or a set")?;
+            if head == "is" { Pred::Is(b(e)) } else { Pred::SameNameAs(b(e)) }
+        }
+        "power" | "toughness" | "mana-value" => {
+            let op = cmp(atom(arg(1)?, "comparison")?);
+            let (e, t) = expr(arg(2)?, cx)?;
+            expect(arg(2)?, t, &[Ty::Int], "a number")?;
+            match head {
+                "power" => Pred::Power(op, b(e)),
+                "toughness" => Pred::Toughness(op, b(e)),
+                _ => Pred::ManaValue(op, b(e)),
+            }
+        }
+        "and" | "or" => {
+            let parts = l[1..].iter().map(|p| pred(p, cx)).collect::<Result<Vec<_>, _>>()?;
+            if head == "and" { Pred::And(parts) } else { Pred::Or(parts) }
+        }
+        "not" => Pred::Not(Box::new(pred(arg(1)?, cx)?)),
+        // (counters KIND OP N)
+        "counters" => {
+            let k = atom(arg(1)?, "counter kind")?.to_string();
+            let op = cmp(atom(arg(2)?, "comparison")?);
+            let (e, t) = expr(arg(3)?, cx)?;
+            expect(arg(3)?, t, &[Ty::Int], "a number")?;
+            Pred::Counters(k, op, b(e))
+        }
+        "has" => {
+            let k = atom(arg(1)?, "keyword")?;
+            if !cx.prelude.is_keyword(k) {
+                return err(x, format!("unknown keyword `{k}`"));
+            }
+            Pred::Has(k.to_string())
+        }
+        "color" => Pred::Color(colors(&l[1..2])?[0]),
+        "name" => match l.get(1) {
+            Some(Sx::Str(n, _)) => Pred::NameIs(n.clone()),
+            _ => return err(x, "(name \"Card Name\")"),
+        },
+        // (targets PRED): a spell or ability that targets an object matching PRED (115.10).
+        "targets" => Pred::Targets(Box::new(pred(arg(1)?, cx)?)),
+        // (targets-only PRED): exactly one target, an object matching PRED.
+        "targets-only" => Pred::TargetsOnly(Box::new(pred(arg(1)?, cx)?)),
+        // (could-target SPELL): a legal candidate for one of SPELL's targets (115.1).
+        "could-target" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object], "a spell")?;
+            Pred::CouldTarget(b(e))
+        }
+        "shares-type-with" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
+            Pred::SharesTypeWith(b(e))
+        }
+        "shares-color-with" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object], "an object")?;
+            Pred::SharesColorWith(b(e))
+        }
+        // (type-value V): has the permanent type V names (110.4).
+        "type-value" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Int], "a chosen type")?;
+            Pred::TypeValue(b(e))
+        }
+        "subtype-value" | "dealt-damage-by" => {
+            let (e, _) = expr(arg(1)?, cx)?;
+            if head == "subtype-value" { Pred::SubtypeValue(b(e)) } else { Pred::DealtDamageBy(b(e)) }
+        }
+        "in-zone" => Pred::InZone(zone(arg(1)?)?),
+        "color-is" | "named" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Int], "a value")?;
+            if head == "color-is" { Pred::ColorIs(b(e)) } else { Pred::Named(b(e)) }
+        }
+        other => return err(x, format!("unknown predicate `{other}`")),
+    })
+}
+
+/// A step's name (500.1).
+pub(super) fn step_named(st: &Sx) -> Result<StepName, Error> {
+    Ok(match atom(st, "step")? {
+        "untap" => StepName::Untap,
+        "upkeep" => StepName::Upkeep,
+        "draw" => StepName::Draw,
+        "precombat-main" => StepName::PrecombatMain,
+        "beginning-of-combat" => StepName::BeginningOfCombat,
+        "declare-attackers" => StepName::DeclareAttackers,
+        "declare-blockers" => StepName::DeclareBlockers,
+        "combat-damage" => StepName::CombatDamage,
+        "end-of-combat" => StepName::EndOfCombat,
+        "postcombat-main" => StepName::PostcombatMain,
+        "end" => StepName::End,
+        "cleanup" => StepName::Cleanup,
+        s => return err(st, format!("unknown step {s}")),
+    })
+}

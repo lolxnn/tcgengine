@@ -1,0 +1,273 @@
+//! The verbs (ir-v2 §6): each verb form and its options.
+
+use super::*;
+
+pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) -> Result<Verb, Error> {
+    let objs = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
+        let a = pos.get(i).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
+        let (e, t) = expr(a, cx)?;
+        expect(a, t, &[Ty::Object, Ty::Objects], "objects")?;
+        Ok(e)
+    };
+    let typed = |i: usize, want: &[Ty], cx: &mut Cx| -> Result<Expr, Error> {
+        let a = pos
+            .get(i)
+            .ok_or_else(|| Error { message: format!("missing argument {} of {head}", i + 1), span: x.span() })?;
+        let (e, t) = expr(a, cx)?;
+        expect(a, t, want, &format!("{want:?}"))?;
+        Ok(e)
+    };
+    Ok(match head {
+        "move" => {
+            let to = zone(
+                named
+                    .get("to")
+                    .copied()
+                    .flatten()
+                    .ok_or_else(|| Error { message: "(move OBJECTS :to ZONE …)".into(), span: x.span() })?,
+            )?;
+            // An unknown position is an error, not "top" (a macro binding named like the value
+            // once turned `:position bottom` into top silently).
+            let place = match named.get("position").copied().flatten() {
+                None => Place::Top,
+                Some(v) => match v.atom() {
+                    Some("top") => Place::Top,
+                    Some("bottom") => Place::Bottom,
+                    _ => return err(v, ":position top or :position bottom"),
+                },
+            };
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Some(e)
+                }
+                None => None,
+            };
+            let cause = match named.get("cause").copied().flatten().and_then(Sx::atom) {
+                Some("exile") => MoveCause::Exile,
+                Some("mill") => MoveCause::Mill,
+                _ => MoveCause::Effect,
+            };
+            Verb::Move { objs: objs(0, cx)?, to, place, tapped: named.contains_key("tapped"), under, cause }
+        }
+        "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },
+        "remove-damage" => Verb::RemoveDamage(objs(0, cx)?),
+        "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
+        "exile-until" => Verb::ExileUntil(objs(0, cx)?),
+        "phase-out" => Verb::PhaseOut(objs(0, cx)?),
+        "skip-next-combat" => Verb::SkipNextCombat(typed(0, &[Ty::Player], cx)?),
+        "reveal" => Verb::Reveal(objs(0, cx)?),
+        "look-at" => Verb::LookAt { who: typed(0, &[Ty::Player], cx)?, objs: objs(1, cx)? },
+        "play-free" => Verb::PlayFree(typed(0, &[Ty::Object], cx)?),
+        "copy-spell" => Verb::CopySpell {
+            spell: typed(0, &[Ty::Object], cx)?,
+            by: match named.get("by").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    Some(e)
+                }
+                None => None,
+            },
+        },
+        "retarget" => Verb::Retarget { spell: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
+        "end-turn" => Verb::EndTurn,
+        "control-next-turn" => Verb::ControlNextTurn(typed(0, &[Ty::Player], cx)?),
+        "flip-coin" => Verb::FlipCoin(typed(0, &[Ty::Player], cx)?),
+        // (create-tokens N (token "Name" FIELD…) [:under P])
+        "create-tokens" => {
+            let def =
+                pos.get(1).ok_or_else(|| Error { message: "(create-tokens N (token …))".into(), span: x.span() })?;
+            let dl = list(def, "(token \"Name\" …)")?;
+            if def.head() != Some("token") {
+                return err(def, "(token \"Name\" …)");
+            }
+            let mut items = dl.to_vec();
+            items[0] = Sx::Atom("card".into(), def.span());
+            let card = compile_card(&Sx::List(items, def.span()), cx.prelude)?;
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    e
+                }
+                None => Expr::You,
+            };
+            // :pt (P T): power and toughness given by the effect (111.3), evaluated as it creates.
+            let pt = match named.get("pt").copied().flatten() {
+                Some(v) => {
+                    let l = list(v, ":pt (POWER TOUGHNESS)")?;
+                    if l.len() != 2 {
+                        return err(v, ":pt (POWER TOUGHNESS)");
+                    }
+                    let (p, tp) = expr(&l[0], cx)?;
+                    expect(&l[0], tp, &[Ty::Int], "a number")?;
+                    let (t, tt) = expr(&l[1], cx)?;
+                    expect(&l[1], tt, &[Ty::Int], "a number")?;
+                    Some((p, t))
+                }
+                None => None,
+            };
+            Verb::CreateTokens {
+                def: Box::new(card),
+                count: typed(0, &[Ty::Int], cx)?,
+                under,
+                tapped: named.contains_key("tapped"),
+                attacking: named.contains_key("attacking"),
+                pt,
+            }
+        }
+        // (create-emblem (emblem "Name" ABILITY…) [:under P]) (114.1)
+        "create-emblem" => {
+            let def =
+                pos.first().ok_or_else(|| Error { message: "(create-emblem (emblem …))".into(), span: x.span() })?;
+            if def.head() != Some("emblem") {
+                return err(def, "(emblem \"Name\" ABILITY…)");
+            }
+            let mut items = list(def, "(emblem …)")?.to_vec();
+            items[0] = Sx::Atom("card".into(), def.span());
+            let card = compile_card(&Sx::List(items, def.span()), cx.prelude)?;
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    e
+                }
+                None => Expr::You,
+            };
+            Verb::CreateEmblem { def: Box::new(card), under }
+        }
+        // (create-token-copy OBJ [:count N] [:under P]) (707.2, 111.10)
+        "create-token-copy" => {
+            let under = match named.get("under").copied().flatten() {
+                Some(p) => {
+                    let (e, t) = expr(p, cx)?;
+                    expect(p, t, &[Ty::Player], "a player")?;
+                    e
+                }
+                None => Expr::You,
+            };
+            let count = match named.get("count").copied().flatten() {
+                Some(c) => {
+                    let (e, t) = expr(c, cx)?;
+                    expect(c, t, &[Ty::Int], "a number")?;
+                    e
+                }
+                None => Expr::Int(1),
+            };
+            Verb::CreateTokenCopy { of: objs(0, cx)?, count, under }
+        }
+        // 122.1: on permanents and/or players (poison counters, 122.1f).
+        "put-counters" => Verb::PutCounters {
+            objs: typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?,
+            kind: atom(
+                pos.get(1).ok_or_else(|| Error { message: "(put-counters OBJS KIND N)".into(), span: x.span() })?,
+                "counter kind",
+            )?
+            .to_string(),
+            n: typed(2, &[Ty::Int], cx)?,
+        },
+        "double-counters" => Verb::DoubleCounters {
+            objs: objs(0, cx)?,
+            kind: atom(
+                pos.get(1).ok_or_else(|| Error { message: "(double-counters OBJS KIND)".into(), span: x.span() })?,
+                "counter kind",
+            )?
+            .to_string(),
+        },
+        "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
+        "add-counter-of-each-kind" => {
+            Verb::AddCounterOfEachKind(typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?)
+        }
+        "discard" => Verb::Discard(objs(0, cx)?),
+        // (counter SPELL [:to exile]) (701.6a)
+        "counter" => Verb::Counter(
+            typed(0, &[Ty::Object], cx)?,
+            match named.get("to").copied().flatten() {
+                Some(z) => Some(zone(z)?),
+                None => None,
+            },
+        ),
+        // (win-game P) (104.2b)
+        "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
+        // (remove-counters OBJECTS KIND N) (122.8)
+        "remove-counters" => Verb::RemoveCounters {
+            objs: objs(0, cx)?,
+            kind: atom(
+                pos.get(1).ok_or_else(|| Error { message: "(remove-counters OBJ KIND N)".into(), span: x.span() })?,
+                "counter kind",
+            )?
+            .to_string(),
+            n: typed(2, &[Ty::Int], cx)?,
+        },
+        "draw" => Verb::Draw { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        "damage" => Verb::Damage {
+            source: typed(0, &[Ty::Object], cx)?,
+            amount: typed(1, &[Ty::Int], cx)?,
+            to: typed(2, &[Ty::Object, Ty::Player, Ty::Target], cx)?,
+            unpreventable: named.contains_key("unpreventable"),
+        },
+        "unattach" => Verb::Unattach(objs(0, cx)?),
+        "transform" => Verb::Transform(objs(0, cx)?),
+        "turn-face-down" => Verb::TurnFace { objs: objs(0, cx)?, down: true },
+        "turn-face-up" => Verb::TurnFace { objs: objs(0, cx)?, down: false },
+        // (attach AURA OBJECT-OR-PLAYER)
+        "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object, Ty::Player], cx)? },
+        "exile-linked" => Verb::ExileLinked { objs: objs(0, cx)?, face_down: named.contains_key("face-down") },
+        "gain-life" => Verb::GainLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        "lose-life" => Verb::LoseLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        "shuffle" => Verb::Shuffle(typed(0, &[Ty::Player], cx)?),
+        "tap" => Verb::Tap(objs(0, cx)?),
+        "untap" => Verb::Untap(objs(0, cx)?),
+        "add-mana" => {
+            let who = typed(0, &[Ty::Player], cx)?;
+            let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
+            let mana = match m.head() {
+                Some("one-of") => {
+                    let mut colors = Vec::new();
+                    for c in &list(m, "one-of")?[1..] {
+                        colors.push(match atom(c, "color")? {
+                            "W" => 0,
+                            "U" => 1,
+                            "B" => 2,
+                            "R" => 3,
+                            "G" => 4,
+                            _ => return err(c, "W U B R or G"),
+                        });
+                    }
+                    ManaSpec::OneOf(colors)
+                }
+                // 106.1b: {C} is colorless mana; produced, it's the generic part of the spec.
+                Some(_) | None if m.atom().is_some_and(|a| a.contains("{C}")) => {
+                    let text = m.atom().unwrap_or("");
+                    let c = text.matches("{C}").count() as u32;
+                    let rest = text.replace("{C}", "");
+                    let mut cost = if rest.is_empty() {
+                        tcg_ir::ManaCost::default()
+                    } else {
+                        tcg_ir::ManaCost::parse(&rest)
+                            .ok_or_else(|| Error { message: format!("unsupported mana {text}"), span: m.span() })?
+                    };
+                    cost.generic += c;
+                    ManaSpec::Exactly(cost)
+                }
+                _ => ManaSpec::Exactly(mana(m)?),
+            };
+            let times = match named.get("times").copied().flatten() {
+                Some(q) => {
+                    let (e, t) = expr(q, cx)?;
+                    expect(q, t, &[Ty::Int], "a number")?;
+                    Some(e)
+                }
+                None => None,
+            };
+            let only = match named.get("only").copied().flatten() {
+                Some(q) => Some(pred(q, cx)?),
+                None => None,
+            };
+            Verb::AddMana { who, mana, times, only }
+        }
+        other => return err(x, format!("unknown statement `{other}`")),
+    })
+}
