@@ -99,11 +99,18 @@ impl Session {
             },
             Response::Target(t) => format!("Target {}", self.target(t)),
             Response::Spend(c) if *c < 6 => format!("Spend {{{}}}", COLORS[*c as usize]),
-            // A particular unit of mana: restricted (106.6).
+            // A particular unit of mana: restricted (106.6), or from a particular kind of source
+            // (106.3, when a card in the game looks at sources).
             Response::Spend(c) => {
                 let units = g.mana_units(g.pending().map_or(PlayerId(0), |p| p.decider));
-                let color = units.get(usize::from(*c - 6)).map_or(5, |u| u.0);
-                format!("Spend restricted {{{}}}", COLORS[color as usize])
+                match units.get(usize::from(*c - 6)) {
+                    Some((color, true, _)) => format!("Spend restricted {{{}}}", COLORS[*color as usize]),
+                    Some((color, false, Some(from))) => {
+                        format!("Spend {{{}}} from {}", COLORS[*color as usize], self.name_now(g, *from))
+                    }
+                    Some((color, false, None)) => format!("Spend {{{}}}", COLORS[*color as usize]),
+                    None => "Spend mana".into(),
+                }
             }
             Response::PayPart(i) => match g.decision_context() {
                 Some(DecisionContext::Pay { parts, .. }) => parts

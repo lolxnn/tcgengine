@@ -294,6 +294,7 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         return Ok(match a {
             "any" => Pred::Any,
             "tapped" => Pred::Tapped,
+            "phyrexian-mana" => Pred::PhyrexianMana,
             "token" => Pred::Token,
             "transformed" => Pred::Transformed,
             "untapped" => Pred::Untapped,

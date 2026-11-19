@@ -143,6 +143,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "cant-have-counters" => {
             Mod::CantHaveCounters(l.get(1).map(|k| atom(k, "a counter kind").map(str::to_string)).transpose()?)
         }
+        "spend-only-from" => Mod::SpendOnlyFrom(pred(
+            l.get(1).ok_or_else(|| Error { message: "(spend-only-from PRED)".into(), span: x.span() })?,
+            cx,
+        )?),
         "flash-for" => Mod::FlashFor(pred(
             l.get(1).ok_or_else(|| Error { message: "(flash-for PRED)".into(), span: x.span() })?,
             cx,

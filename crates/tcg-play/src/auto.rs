@@ -219,18 +219,29 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             let i = colors.iter().position(|&c| (c as usize) < 5 && need[c as usize]).unwrap_or(0);
             legal.iter().position(|r| *r == Response::Number(i as u32))
         }
-        DecisionKind::Pay { colored: owed, .. } => legal
-            .iter()
-            .position(|r| matches!(r, Response::Spend(c) if (*c as usize) < 5 && owed[*c as usize] > 0))
-            .or_else(|| legal.iter().position(|r| matches!(r, Response::Spend(_))))
-            // Other parts (tapping, sacrificing, …) start their own choices; a Phyrexian symbol
-            // left over would be paid with life, which is the player's choice.
-            .or_else(|| {
-                legal.iter().position(|r| {
-                    matches!(r, Response::PayPart(i)
+        DecisionKind::Pay { colored: owed, .. } => {
+            // A spend option's color: a color, or a particular unit's (106.3, 106.6).
+            let units = g.mana_units(p.decider);
+            let color = |r: &Response| match r {
+                Response::Spend(c) if *c < 6 => Some(*c as usize),
+                Response::Spend(c) => units.get(usize::from(*c - 6)).map(|u| u.0 as usize),
+                _ => None,
+            };
+            // Mana of a color still owed; else mana no colored symbol needs; else any.
+            legal
+                .iter()
+                .position(|r| color(r).is_some_and(|c| c < 5 && owed[c] > 0))
+                .or_else(|| legal.iter().position(|r| color(r).is_some_and(|c| c == 5 || owed[c] == 0)))
+                .or_else(|| legal.iter().position(|r| matches!(r, Response::Spend(_))))
+                // Other parts (tapping, sacrificing, …) start their own choices; a Phyrexian symbol
+                // left over would be paid with life, which is the player's choice.
+                .or_else(|| {
+                    legal.iter().position(|r| {
+                        matches!(r, Response::PayPart(i)
                         if !parts.iter().any(|(j, x)| j == i && matches!(x, tcg_ir::CostPart::Phyrexian(_))))
+                    })
                 })
-            }),
+        }
         _ => None,
     }
 }

@@ -4,6 +4,23 @@
 use super::*;
 
 impl Game {
+    /// Whether any card in the game has a rule about where mana came from (cheap: a flag per
+    /// card). Only then can the source of a unit of mana matter.
+    pub(crate) fn sources_matter(&self) -> bool {
+        self.state.all_objects().any(|o| self.db.has_spend_rule(o.card))
+    }
+
+    /// 106.3: "spend only mana produced by …" on the spell or ability being paid for.
+    pub(crate) fn spend_only_from(&self, subject: ObjectId) -> Option<tcg_ir::Pred> {
+        if !self.sources_matter() {
+            return None;
+        }
+        self.legal_mods(Subject::Object(subject)).into_iter().find_map(|(m, _)| match m {
+            Mod::SpendOnlyFrom(p) => Some(p),
+            _ => None,
+        })
+    }
+
     /// Whether some rule or ability changes how much mana is produced (v0.5 §5.8.3: Unknown).
     pub(super) fn mana_can_grow(&self) -> bool {
         let replaced = self.with_projection(|p| {
@@ -307,15 +324,29 @@ impl Game {
         }
         // Supply: pool units, then sources (a source reserved by another component, e.g. a
         // creature that might be sacrificed, makes the answer Unknown).
+        // 106.3: "spend only mana produced by …" on what's being paid for.
+        let only_from = self.spend_only_from(ctx.this);
         let pool = self.state.player(p).pool();
         let mut units: Vec<u8> = Vec::new();
-        for (c, n) in pool.iter().enumerate() {
-            units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
+        match &only_from {
+            None => {
+                for (c, n) in pool.iter().enumerate() {
+                    units.extend(core::iter::repeat_n(1u8 << c, *n as usize));
+                }
+            }
+            Some(from) => {
+                for u in self.state.player(p).mana.iter().filter(|u| u.only.is_none()) {
+                    if unit_from(u, from) {
+                        units.push(1u8 << u.color);
+                    }
+                }
+            }
         }
         // 106.6: restricted mana counts when it may pay for this (the spell, or the ability's
         // source: `ctx.this`).
         for u in &self.state.player(p).mana {
             if let Some(r) = &u.only
+                && only_from.as_ref().is_none_or(|from| unit_from(u, from))
                 && self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], ctx.this, &r.only)
             {
                 units.push(1u8 << u.color);
@@ -332,6 +363,12 @@ impl Game {
             let (mask, n) = self.produces(o, a);
             if let Some(only) = self.restricted_producer(o, a)
                 && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &only)
+            {
+                continue;
+            }
+            // 106.3: the mana this source would make carries what it is now.
+            if let Some(from) = &only_from
+                && !self.mana_source(o).is_some_and(|s| source_from(&s, from))
             {
                 continue;
             }

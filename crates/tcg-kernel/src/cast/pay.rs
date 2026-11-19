@@ -23,12 +23,37 @@ impl Game {
         let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
         let fits = |c: u8| (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c))) || f.generic > 0;
         let pool = p.pool();
-        let mut out: Vec<u8> = (0..6u8).filter(|&c| pool[c as usize] > 0 && fits(c)).collect();
+        let only_from = f.subject.and_then(|s| self.spend_only_from(s));
+        let ok = |u: &crate::state::ManaUnit| only_from.as_ref().is_none_or(|from| unit_from(u, from));
+        let mut out: Vec<u8> = Vec::new();
+        if !self.sources_matter() {
+            out.extend((0..6u8).filter(|&c| pool[c as usize] > 0 && fits(c)));
+        } else {
+            // 106.3: which unit pays can matter (a card in the game looks at sources): a color
+            // made by different kinds of source is one choice per kind; otherwise one per color.
+            for c in (0..6u8).filter(|&c| fits(c)) {
+                let mut kinds: Vec<usize> = Vec::new();
+                for (i, u) in p.mana.iter().enumerate().take(249) {
+                    if u.color == c
+                        && u.only.is_none()
+                        && ok(u)
+                        && !kinds.iter().any(|&k| same_kind(p.mana[k].source.as_ref(), u.source.as_ref()))
+                    {
+                        kinds.push(i);
+                    }
+                }
+                match kinds.len() {
+                    0 => {}
+                    1 => out.push(c),
+                    _ => out.extend(kinds.iter().map(|&i| 6 + i as u8)),
+                }
+            }
+        }
         if let Some(s) = f.subject {
             for (i, u) in p.mana.iter().enumerate().take(249) {
                 let Some(r) = &u.only else { continue };
                 let ctx = Ctx { this: r.this, you: r.you, it: None };
-                if fits(u.color) && self.matches(ctx, &[], s, &r.only) {
+                if fits(u.color) && ok(u) && self.matches(ctx, &[], s, &r.only) {
                     out.push(6 + i as u8);
                 }
             }
@@ -175,7 +200,12 @@ impl Game {
                 let unit = if s >= 6 {
                     usize::from(s - 6)
                 } else {
-                    mana.iter().position(|u| u.color == s && u.only.is_none()).expect("spendable")
+                    let only_from = f.subject.and_then(|x| self.spend_only_from(x));
+                    mana.iter()
+                        .position(|u| {
+                            u.color == s && u.only.is_none() && only_from.as_ref().is_none_or(|from| unit_from(u, from))
+                        })
+                        .expect("spendable")
                 };
                 let (c, event) = (mana[unit].color, Event::SpendMana { player, unit: unit as u32 });
                 // Colored first, then a Phyrexian symbol of that color (only its color or life

@@ -329,9 +329,16 @@ impl Game {
     /// 106.3: what produces mana, as it is now (the spell, or the ability's source): its
     /// characteristics, or its card's if it has left (a Treasure sacrificed for its own mana).
     pub(crate) fn mana_source(&self, id: ObjectId) -> Option<crate::state::ManaSource> {
+        // On the battlefield now, or gone with last known information (it left the battlefield,
+        // like a Treasure sacrificed for its own mana): a permanent.
+        let permanent = match self.state.object(id) {
+            Some(o) => o.zone == crate::state::Zone::Battlefield,
+            None => self.state.lki(id).is_some(),
+        };
         if let Some(c) = self.chars(id) {
             return Some(crate::state::ManaSource {
                 object: id,
+                permanent,
                 types: c.types,
                 supertypes: c.supertypes,
                 subtypes: c.subtypes,
@@ -341,6 +348,7 @@ impl Game {
         let d = self.db.def(card);
         Some(crate::state::ManaSource {
             object: id,
+            permanent,
             types: d.types.clone(),
             supertypes: d.supertypes.clone(),
             subtypes: d.subtypes.clone(),

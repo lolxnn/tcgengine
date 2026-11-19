@@ -32,9 +32,16 @@ pub struct CardDb {
     generated: usize,
     /// 712: each card's back face, if it's double-faced.
     back: Vec<Option<CardId>>,
+    /// 106.3: cards with a rule about where mana came from ("spend only mana produced by …").
+    spend_rules: Vec<bool>,
 }
 
 impl CardDb {
+    /// 106.3: whether the card has a rule about where mana came from.
+    pub(crate) fn has_spend_rule(&self, card: CardId) -> bool {
+        self.spend_rules.get(card.0 as usize).copied().unwrap_or(false)
+    }
+
     /// 712: the back face of a double-faced card.
     pub fn back_of(&self, c: CardId) -> Option<CardId> {
         self.back.get(c.0 as usize).copied().flatten()
@@ -108,7 +115,19 @@ impl CardDb {
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
         alloc::format!("{keywords:?}").canon(&mut h);
-        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated, back })
+        let spend_rules = cards
+            .iter()
+            .map(|c| {
+                c.abilities.iter().any(|a| match a.unhidden() {
+                    tcg_ir::Ability::Static { rules, .. } => rules.iter().any(|r| {
+                        matches!(r, tcg_ir::Rule::Affect { mods, .. }
+                            if mods.iter().any(|m| matches!(m, tcg_ir::Mod::SpendOnlyFrom(_))))
+                    }),
+                    _ => false,
+                })
+            })
+            .collect();
+        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated, back, spend_rules })
     }
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of

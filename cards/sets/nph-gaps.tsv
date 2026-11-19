@@ -9,11 +9,9 @@ eb23aed0-c450-4e57-96f2-2866dceca004	Jin-Gitaxias, Core Augur	maximum hand size 
 e5128230-3535-4f77-8b97-20d0791e7b1d	Psychic Surgery	a trigger on shuffling a library (701.24)	whenever an opponent shuffles	2	recurring
 6d56aeb1-0a50-46b6-abdb-cd6575a98dc3	Praetor's Grasp	play a card exiled face down for as long as it remains exiled (406.3)	you may play that card for as long as it remains exiled	11	general
 a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	Bludgeon Brawl	very problematic (docs/corpus/problematic-cards.md)	is an Equipment with equip	1	one-off
-e45f0a12-e1ca-432f-a208-9359dd18513d	Rage Extractor	a spell with a Phyrexian symbol in its mana cost (107.4f)	with \{[HP]\} in its mana cost	1	one-off
 9b844a0c-590f-46c7-b53e-c99398e0d8c0	Spinebiter	assign combat damage as though it weren't blocked (510.1c)	as though it weren.t blocked	16	general
 dbf0ad03-ab31-49d2-89b1-05b45948a61f	Vorinclex, Voice of Hunger	add mana when a land is tapped for mana; doesn't untap next untap step (605.1b)	whenever you tap a land for mana, add	5	recurring
 09b895ff-e729-48d1-bfc1-ea5fd7adda6a	Caged Sun	additional mana when a land's ability adds a chosen color (106.12a)	causes you to add one or more mana of the chosen color	1	one-off
 c180f21b-f553-4839-80c7-a3ce2fae9b5a	Hex Parasite	remove up to X counters of any kinds; count them (122.8)	remove up to [Xx] counters from target	1	one-off
-43dac6fa-4cdf-49ec-9e11-2e5e8f9f928b	Myr Superion	spend only mana produced by creatures (106.6)	spend only mana produced by creatures	1	one-off
 dbf05c40-7274-4aaa-94d7-1f28cbe15e09	Omen Machine	players can't draw cards (121.2)	players can.t draw cards	3	recurring
 153fac93-5d2b-4348-a468-a5eef6a12da3	Unwinding Clock	untap during each other player's untap step (502.3)	during each other player.s untap step	13	general

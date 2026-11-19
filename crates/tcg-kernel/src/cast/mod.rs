@@ -229,6 +229,42 @@ mod mana;
 mod pay;
 mod resolve;
 
+/// 106.3, 109.2: whether mana from this source may be spent where only mana "produced by
+/// [description]" may: the source was a permanent matching the description when it produced
+/// the mana (types, supertypes, subtypes; and, or, not).
+pub(crate) fn source_from(s: &crate::state::ManaSource, p: &tcg_ir::Pred) -> bool {
+    fn m(s: &crate::state::ManaSource, p: &tcg_ir::Pred) -> bool {
+        use tcg_ir::Pred;
+        match p {
+            Pred::Any => true,
+            Pred::Type(t) => s.types.contains(t),
+            Pred::Supertype(t) => s.supertypes.contains(t),
+            Pred::Subtype(t) => s.subtypes.iter().any(|x| x.eq_ignore_ascii_case(t)),
+            Pred::And(ps) => ps.iter().all(|p| m(s, p)),
+            Pred::Or(ps) => ps.iter().any(|p| m(s, p)),
+            Pred::Not(p) => !m(s, p),
+            _ => false,
+        }
+    }
+    s.permanent && m(s, p)
+}
+
+/// Two units' sources are the same kind for every rule that looks at sources (106.3).
+pub(crate) fn same_kind(a: Option<&crate::state::ManaSource>, b: Option<&crate::state::ManaSource>) -> bool {
+    match (a, b) {
+        (Some(a), Some(b)) => {
+            a.permanent == b.permanent && a.types == b.types && a.supertypes == b.supertypes && a.subtypes == b.subtypes
+        }
+        (None, None) => true,
+        _ => false,
+    }
+}
+
+/// A unit of mana from a source matching `p` (see [`source_from`]).
+pub(crate) fn unit_from(u: &crate::state::ManaUnit, p: &tcg_ir::Pred) -> bool {
+    u.source.as_ref().is_some_and(|s| source_from(s, p))
+}
+
 /// 605.1a: no targets, could add mana.
 pub(crate) fn is_mana_ability(p: &Program) -> bool {
     fn adds(stmts: &[Stmt]) -> bool {

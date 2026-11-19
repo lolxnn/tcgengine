@@ -62,6 +62,8 @@ pub enum Pred {
     Transformed,
     Tapped,
     Untapped,
+    /// 107.4f: a Phyrexian mana symbol in its mana cost ("a spell with {P} in its mana cost").
+    PhyrexianMana,
     /// Not `this`.
     Other,
     Is(Box<Expr>),
@@ -791,6 +793,9 @@ pub enum Mod {
     CantHaveCounters(Option<alloc::string::String>),
     /// 601.3b: the player may cast spells matching this as though they had flash.
     FlashFor(Pred),
+    /// "Spend only mana produced by [permanents matching this] to cast this spell" (106.3; 109.2:
+    /// a description like "creatures" means permanents on the battlefield).
+    SpendOnlyFrom(Pred),
     CantBlock,
     /// 509.1a: can block this many additional creatures each combat (instances add up).
     /// 509.1a: can block this many additional creatures (an expression: "for each Equipment

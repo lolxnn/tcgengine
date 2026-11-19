@@ -228,3 +228,116 @@ fn a_division_has_at_most_as_many_targets_as_its_amount() {
         d.answer(Response::Target(TargetChoice::Object(b)));
     }
 }
+
+/// "Spend only mana produced by creatures to cast this spell": lands' mana can't pay it,
+/// creatures' can.
+/// CR: 106.3, 109.2, 601.2g
+#[test]
+fn spend_only_mana_produced_by_creatures() {
+    let d = scenario(
+        Spec { battlefield: vec!["Forest", "Forest"], hand: vec!["Myr Superion"], ..Spec::default() },
+        Spec::default(),
+    );
+    let myr = d.find(P0, "Myr Superion", false);
+    assert!(!castable(&d, myr), "two lands' mana can't cast it");
+
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Llanowar Elves", "Birds of Paradise", "Forest"],
+            hand: vec!["Myr Superion"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let myr = d.find(P0, "Myr Superion", false);
+    assert!(castable(&d, myr), "two creatures' mana casts it");
+    // The Forest's {G} goes into the pool first: it can't pay, so it's never offered or spent.
+    let forest = d.find(P0, "Forest", true);
+    d.tap_for_mana(forest, 4);
+    d.answer(Response::Cast(myr));
+    for _ in 0..8 {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        match d.pending() {
+            DecisionKind::ManaAbilities => {
+                assert!(
+                    !legal.iter().any(|r| matches!(r, Response::ActivateMana { source, .. } if *source == forest)),
+                    "the Forest isn't offered"
+                );
+                let r = legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned();
+                d.answer(r.unwrap_or(Response::Done));
+            }
+            DecisionKind::ChooseNumber { .. } => d.answer(Response::Number(0)),
+            DecisionKind::Pay { .. } => {
+                let spend = legal.iter().find(|r| matches!(r, Response::Spend(_))).cloned().expect("creature mana");
+                d.answer(spend);
+            }
+            _ => break,
+        }
+    }
+    d.pass_until(|g| g.stack_len() == 0);
+    let on_battlefield = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .any(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == "Myr Superion"));
+    assert!(on_battlefield, "Myr Superion resolved");
+    assert_eq!(d.game.pool(P0)[4], 1, "the Forest's {{G}} is left");
+}
+
+/// With a card in the game that looks at sources, which green pays is the player's choice: green
+/// from a Forest and green from Llanowar Elves are two options (keeping the Elves' for Myr
+/// Superion).
+/// CR: 106.3, 601.2h
+#[test]
+fn which_mana_pays_is_a_choice_when_sources_matter() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Llanowar Elves", "Forest", "Forest"],
+            hand: vec!["Runeclaw Bear", "Myr Superion"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let (elves, forest) = (d.find(P0, "Llanowar Elves", true), d.find(P0, "Forest", true));
+    let elves_ability = {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        legal
+            .into_iter()
+            .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == elves))
+            .expect("Elves")
+    };
+    d.answer(elves_ability);
+    d.tap_for_mana(forest, 4);
+    let bear = d.find(P0, "Runeclaw Bear", false);
+    d.answer(Response::Cast(bear));
+    if matches!(d.pending(), DecisionKind::ManaAbilities) {
+        d.answer(Response::Done);
+    }
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let units: Vec<&Response> = legal.iter().filter(|r| matches!(r, Response::Spend(s) if *s >= 6)).collect();
+    assert_eq!(units.len(), 2, "one green per kind of source: {legal:?}");
+    assert!(!legal.contains(&Response::Spend(4)), "not a bare green: {legal:?}");
+}
+
+/// "Whenever you cast a spell with {P} in its mana cost, this artifact deals damage equal to
+/// that spell's mana value to any target."
+/// CR: 107.4f, 603.2
+#[test]
+fn rage_extractor_sees_phyrexian_symbols() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Rage Extractor"], hand: vec!["Gitaxian Probe"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Gitaxian Probe", &[TargetChoice::Player(P1)], vec![]);
+    d.pass_until(|g| {
+        g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. })) || g.stack_len() == 0
+    });
+    assert!(d.game.stack_len() > 0, "the trigger asks for a target");
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.life(P1), 19, "1 damage: Probe's mana value");
+}

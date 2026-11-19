@@ -205,6 +205,8 @@ pub struct Restriction {
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct ManaSource {
     pub object: ObjectId,
+    /// 109.2: a permanent on the battlefield then (a creature, not a creature card in a hand).
+    pub permanent: bool,
     pub types: Vec<tcg_ir::CardType>,
     pub supertypes: Vec<tcg_ir::Supertype>,
     pub subtypes: Vec<alloc::string::String>,

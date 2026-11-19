@@ -430,6 +430,7 @@ impl Game {
             }),
             Pred::OwnedBy(pl) => self.state.object(id).is_some_and(|o| ev(pl).players().contains(&o.owner)),
             Pred::Tapped => self.state.object(id).is_some_and(|o| o.tapped),
+            Pred::PhyrexianMana => cv(id).and_then(|c| c.mana_cost).is_some_and(|m| m.phyrexian != [0; 5]),
             // 111.1; a token that left the battlefield is still an object (in its new zone) until
             // 704.5d makes it cease to exist, which is when leave triggers have been matched.
             Pred::Token => self.state.object(id).is_some_and(|o| o.token),

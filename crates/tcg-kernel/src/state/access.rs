@@ -67,6 +67,11 @@ impl State {
         }
     }
 
+    /// Every object in the game, in any zone.
+    pub(crate) fn all_objects(&self) -> impl Iterator<Item = &Object> {
+        self.core.objects.iter().map(|(_, o)| o)
+    }
+
     pub fn object(&self, id: ObjectId) -> Option<&Object> {
         self.core.objects.get(id.0)
     }
