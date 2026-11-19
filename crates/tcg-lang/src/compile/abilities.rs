@@ -147,9 +147,16 @@ pub(super) fn ability_params(
                         i += 1;
                     }
                     ":zone" => {
-                        opts.zone = Some(zone(
-                            rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,
-                        )?);
+                        let z =
+                            rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?;
+                        let name = zone(z)?;
+                        // 113.6: the kernel listens for triggered abilities on the battlefield, in
+                        // the command zone (emblems) and in graveyards; a trigger written for
+                        // another zone would compile and never trigger.
+                        if !matches!(name, ZoneName::Battlefield | ZoneName::Graveyard) {
+                            return err(z, "triggered abilities in this zone aren't listened for yet (CR 113.6)");
+                        }
+                        opts.zone = Some(name);
                         i += 1;
                     }
                     _ => return err(&rest[i], "unknown trigger option"),
@@ -303,13 +310,12 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                             }
                             (_, Some("with-counters")) => {
                                 let cl = list(c, "(with-counters KIND Q)")?;
-                                let k = atom(
-                                    cl.get(1).ok_or_else(|| Error {
-                                        message: "(with-counters KIND Q)".into(),
-                                        span: c.span(),
-                                    })?,
-                                    "counter kind",
-                                )?;
+                                let ksx = cl.get(1).ok_or_else(|| Error {
+                                    message: "(with-counters KIND Q)".into(),
+                                    span: c.span(),
+                                })?;
+                                super::counter_kind_supported(ksx)?;
+                                let k = atom(ksx, "counter kind")?;
                                 let a = cl.get(2).ok_or_else(|| Error {
                                     message: "(with-counters KIND Q)".into(),
                                     span: c.span(),

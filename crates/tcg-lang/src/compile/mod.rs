@@ -117,6 +117,55 @@ struct Cx<'p> {
     mode_targets: Vec<Target>,
 }
 
+/// 122.1: a counter kind with rules of its own that the kernel doesn't implement is rejected:
+/// put on a permanent, it would compile and do nothing. The kernel implements +1/+1 and -1/-1
+/// (122.1a), loyalty (122.1e) and poison (122.1f); other kinds have no rules (charge, lore, …).
+pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
+    let Some(k) = kind.atom() else { return Ok(()) };
+    let n: String = k.chars().filter(|c| c.is_alphanumeric() || *c == '+' || *c == '-' || *c == '/').collect();
+    // 122.1b: keyword counters (and their variants).
+    const KEYWORD: [&str; 15] = [
+        "flying",
+        "first-strike",
+        "double-strike",
+        "deathtouch",
+        "decayed",
+        "exalted",
+        "haste",
+        "hexproof",
+        "indestructible",
+        "lifelink",
+        "menace",
+        "reach",
+        "shadow",
+        "trample",
+        "vigilance",
+    ];
+    let rule = if KEYWORD.iter().any(|w| n == *w || n.replace('-', "") == w.replace('-', "")) {
+        Some("122.1b, keyword counters")
+    } else {
+        match n.as_str() {
+            "shield" => Some("122.1c"),
+            "stun" => Some("122.1d"),
+            "defense" => Some("122.1g"),
+            "finality" => Some("122.1h"),
+            "rad" => Some("122.1i"),
+            "hone" => Some("122.1j"),
+            "+1/+1" | "-1/-1" => None,
+            // 122.1a: other +X/+Y and -X/-Y counters.
+            p if p.contains('/') && p.starts_with(['+', '-']) => Some("122.1a, counters other than +1/+1 and -1/-1"),
+            _ => None,
+        }
+    };
+    match rule {
+        Some(r) => Err(Error {
+            message: format!("{k} counters have rules the engine doesn't implement yet (CR {r})"),
+            span: kind.span(),
+        }),
+        None => Ok(()),
+    }
+}
+
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
 const INTRINSIC: [&str; 10] = [
     "first-strike",

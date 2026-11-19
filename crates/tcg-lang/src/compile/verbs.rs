@@ -160,7 +160,12 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         }
         // 122.1: on permanents and/or players (poison counters, 122.1f).
         "put-counters" => Verb::PutCounters {
-            objs: typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?,
+            objs: {
+                if let Some(k) = pos.get(1) {
+                    super::counter_kind_supported(k)?;
+                }
+                typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?
+            },
             kind: atom(
                 pos.get(1).ok_or_else(|| Error { message: "(put-counters OBJS KIND N)".into(), span: x.span() })?,
                 "counter kind",
@@ -169,7 +174,12 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             n: typed(2, &[Ty::Int], cx)?,
         },
         "double-counters" => Verb::DoubleCounters {
-            objs: objs(0, cx)?,
+            objs: {
+                if let Some(k) = pos.get(1) {
+                    super::counter_kind_supported(k)?;
+                }
+                objs(0, cx)?
+            },
             kind: atom(
                 pos.get(1).ok_or_else(|| Error { message: "(double-counters OBJS KIND)".into(), span: x.span() })?,
                 "counter kind",
