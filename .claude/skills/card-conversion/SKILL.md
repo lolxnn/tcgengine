@@ -65,6 +65,9 @@ set's gaps from the highest count down. When a card is blocked, add its pattern.
 
 ## Finding how to say it
 
+- **The construct inventory** (`scripts/constructs.py`): every form, option and prelude
+  definition the language has, by family (`target/corpus/constructs.tsv`), and
+  `scripts/constructs.py --find NAME` for the cards that use one.
 - **Converted cards are the reference.** Every `.card` file carries its Oracle text as comments,
   so search by phrasing:
   `grep -l "deals .* damage to any target" cards/oracle/*.card`,
@@ -157,8 +160,11 @@ no file and reports the card. Its final report:
 ```
 CONVERTED (n): name, name, …
 BLOCKED (n):
-- Card Name — "the Oracle sentence" — needs: <general construct, named after the rules
-  concept> (CR <rule>) — also needed by: <other cards in the batch>
+- Card Name — "the Oracle sentence" — needs: <registry id from cards/gaps.tsv, or NEW: a
+  general construct, named after the rules concept> (CR <rule>) — also needed by: <other cards
+  in the batch>
+  List **every** missing construct of the card, one per line, not only the first found: an
+  unlock estimate needs the full set (docs/plans/k8-corpus-analysis.md).
 - …
 PRELUDE PROPOSALS: (defverb/defselector/defkeyword …) written from existing constructs, with
   the cards that would use them

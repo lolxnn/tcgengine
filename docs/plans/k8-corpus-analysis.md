@@ -170,15 +170,20 @@ every set's card list in the `cards/sets/` format, so `tcg set leb` reports any 
 status.md}`, non-set lists to `cards/lists/`, and `cards/{oracle,raw,rulings}/<first letter>/…`,
 with every reader walking subdirectories. One mechanical commit.
 
-**T3. Gap registry** (`cards/gaps.tsv`): one row per construct with a stable id, CR rule, cost
-class, kind (certain: layout or keyword; prose), Oracle patterns with their measured precision and
-recall, and corpus counts. Today's labels are free text and differ between sets for the same
-construct; set gap files and agent reports will cite ids. Certain gaps are generated from T1.
+**T3. Gap registry** (`cards/gaps.tsv`, `scripts/gaps.py`; built 2026-11-19): one row per gap
+with a stable id (`layout/…`, `keyword/…`, `prose/…`, `quarantine/…`), status, CR rule, cost
+class, corpus count, and, for certain gaps, the cards for which it's the only one. Certain rows
+are generated from T1 and kept in sync (207 of them); a layout's own keyword (mutate, level up,
+prototype, solved, meld) is part of the layout's row. Prose rows are curated: seeded from the 14
+open gaps of the K7 set files, with each one's Oracle pattern; later from probe reports. Still to
+add: each pattern's measured precision and recall, once the probe gives truth to measure them on.
 
-**T4. Construct inventory** (`tcg constructs`): every form the compiler accepts and every `def…`
-in the prelude, and, per converted card, the constructs it compiles to. It is the agents'
-reference, the check that a registered gap really is missing, and the count of constructs used by
-a single card.
+**T4. Construct inventory** (`scripts/constructs.py`; built 2026-11-19): the 386 constructs the
+language offers, read from the compiler's match arms, the options it reads, the prelude's
+definitions and the intrinsic keywords; per converted card, the constructs it uses; `--find NAME`
+for the cards using one. Every symbol a converted card uses as a form is in the inventory (the
+script reports any that aren't: none). 78 constructs are used by one card only. It's a script
+like the other K8 tools rather than a `tcg` subcommand, since it reads sources, not compiled IR.
 
 **T5. Probe runner.** Draws the strata (seeded), batches similar cards per agent, collects
 reports in a fixed machine-readable form, runs `tcg check`, and records per card the outcome, the

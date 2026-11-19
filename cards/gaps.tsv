@@ -1,0 +1,222 @@
+# id	status	rule	cost	cards	sole	blocked	pattern	description  (scripts/gaps.py; docs/plans/k8-corpus-analysis.md)
+layout/saga	open	715	card-model	194	173			the saga layout (card model)
+layout/adventure	open	716	card-model	151	142			the adventure layout (card model)
+layout/split	open	709	card-model	123	74			the split layout (card model)
+layout/modal_dfc	open	712	card-model	98	92			the modal_dfc layout (card model)
+layout/prepare	open	723	card-model	67	61			the prepare layout (card model)
+layout/class	open	717	card-model	34	34			the class layout (card model)
+layout/mutate	open	702.140	card-model	34	34			the mutate layout (card model)
+layout/leveler	open	711	card-model	25	25			the leveler layout (card model)
+layout/meld	open	713	card-model	21	20			the meld layout (card model)
+layout/flip	open	710	card-model	19	18			the flip layout (card model)
+layout/prototype	open	719	card-model	19	17			the prototype layout (card model)
+layout/case	open	720	card-model	13	12			the case layout (card model)
+keyword/cycling	open	702.29		399	376			the cycling keyword
+keyword/kicker	open	702.33		249	244			the kicker keyword
+keyword/ward	open	702.21		198	146			the ward keyword
+keyword/partner	open	702.124		187	173			the partner keyword
+keyword/morph	open	702.37		184	184			the morph keyword
+keyword/crew	open	702.122		182	158			the crew keyword
+keyword/devoid	open	702.114		132	116			the devoid keyword
+keyword/convoke	open	702.51		104	93			the convoke keyword
+keyword/prowess	open	702.108		94	80			the prowess keyword
+keyword/goad	open	701.15		85	69			the goad keyword
+keyword/cumulative upkeep	open	702.24		80	77			the cumulative upkeep keyword
+keyword/affinity	open	702.41		76	70			the affinity keyword
+keyword/amass	open	701.47		71	66			the amass keyword
+keyword/suspend	open	702.62		70	64			the suspend keyword
+keyword/station	open	702.184		66	63			the station keyword
+keyword/changeling	open	702.73		62	57			the changeling keyword
+keyword/madness	open	702.35		61	59			the madness keyword
+keyword/manifest	open	701.40		59	28			the manifest keyword
+keyword/unearth	open	702.84		56	54			the unearth keyword
+keyword/explore	open	701.44		55	50			the explore keyword
+keyword/foretell	open	702.143		51	51			the foretell keyword
+keyword/connive	open	701.50		50	43			the connive keyword
+keyword/echo	open	702.30		50	50			the echo keyword
+keyword/bestow	open	702.103		43	40			the bestow keyword
+keyword/disguise	open	702.168		43	41			the disguise keyword
+keyword/start your engines!	open	702.179		41	6			the start your engines! keyword
+keyword/fear	open	702.36		40	30			the fear keyword
+keyword/shadow	open	702.28		40	37			the shadow keyword
+keyword/buyback	open	702.27		39	37			the buyback keyword
+keyword/plot	open	702.170		39	37			the plot keyword
+keyword/venture into the dungeon	open	701.49		38	37			the venture into the dungeon keyword
+keyword/bushido	open	702.45		37	36			the bushido keyword
+keyword/cascade	open	702.85		37	32			the cascade keyword
+keyword/monstrosity	open	701.37		37	36			the monstrosity keyword
+keyword/power-up	open	702.193		37	36			the power-up keyword
+keyword/toxic	open	702.164		37	35			the toxic keyword
+keyword/earthbend	open	701.66		36	33			the earthbend keyword
+keyword/exert	open	701.43		36	34			the exert keyword
+keyword/exhaust	open	702.177		36	23			the exhaust keyword
+keyword/ninjutsu	open	702.49		36	35			the ninjutsu keyword
+keyword/daybound and nightbound	open	702.145		35	32			the daybound and nightbound keyword
+keyword/empower jace	open	701.71		35	32			the empower jace keyword
+keyword/evoke	open	702.74		35	33			the evoke keyword
+keyword/exalted	open	702.83		35	32			the exalted keyword
+keyword/max speed	open	702.178		35	0			the max speed keyword
+keyword/rebound	open	702.88		34	33			the rebound keyword
+keyword/discover	open	701.57		33	31			the discover keyword
+keyword/incubate	open	701.53		33	31			the incubate keyword
+keyword/storm	open	702.40		33	31			the storm keyword
+keyword/entwine	open	702.42		32	32			the entwine keyword
+keyword/escape	open	702.138		32	30			the escape keyword
+keyword/warp	open	702.185		32	32			the warp keyword
+keyword/manifest dread	open	701.62		30	0			the manifest dread keyword
+keyword/saddle	open	702.171		30	29			the saddle keyword
+keyword/splice	open	702.47		30	29			the splice keyword
+keyword/clash	open	701.30		29	29			the clash keyword
+keyword/flanking	open	702.25		29	26			the flanking keyword
+keyword/delve	open	702.66		28	27			the delve keyword
+keyword/horsemanship	open	702.31		28	28			the horsemanship keyword
+keyword/waterbend	open	701.67		28	22			the waterbend keyword
+keyword/aftermath	open	702.127		27	0			the aftermath keyword
+keyword/ascend	open	702.131		27	27			the ascend keyword
+keyword/overload	open	702.96		27	26			the overload keyword
+keyword/sneak	open	702.190		27	27			the sneak keyword
+keyword/blight	open	701.68		26	24			the blight keyword
+keyword/encore	open	702.141		26	26			the encore keyword
+keyword/firebending	open	702.189		26	22			the firebending keyword
+keyword/populate	open	701.36		26	24			the populate keyword
+keyword/soulshift	open	702.46		26	25			the soulshift keyword
+keyword/adapt	open	701.46		25	22			the adapt keyword
+keyword/backup	open	702.165		25	22			the backup keyword
+keyword/disturb	open	702.146		25	24			the disturb keyword
+keyword/gift	open	702.174		25	25			the gift keyword
+keyword/persist	open	702.79		25	24			the persist keyword
+keyword/soulbond	open	702.95		25	24			the soulbond keyword
+keyword/banding	open	702.22		24	23			the banding keyword
+keyword/bolster	open	701.39		24	23			the bolster keyword
+keyword/craft	open	702.167		24	21			the craft keyword
+keyword/modular	open	702.43		24	20			the modular keyword
+keyword/behold	open	701.4		23	20			the behold keyword
+keyword/devour	open	702.82		23	21			the devour keyword
+keyword/exploit	open	702.110		23	23			the exploit keyword
+keyword/improvise	open	702.126		23	22			the improvise keyword
+keyword/myriad	open	702.116		23	22			the myriad keyword
+keyword/undying	open	702.93		23	22			the undying keyword
+keyword/collect evidence	open	701.59		22	19			the collect evidence keyword
+keyword/dash	open	702.109		22	21			the dash keyword
+keyword/evolve	open	702.100		22	21			the evolve keyword
+keyword/learn	open	701.48		21	21			the learn keyword
+keyword/open an attraction	open	701.51		21	19			the open an attraction keyword
+keyword/spree	open	702.172		21	21			the spree keyword
+keyword/bargain	open	702.166		20	20			the bargain keyword
+keyword/mentor	open	702.134		20	19			the mentor keyword
+keyword/offspring	open	702.175		20	19			the offspring keyword
+keyword/renown	open	702.112		20	20			the renown keyword
+keyword/vanishing	open	702.63		20	19			the vanishing keyword
+keyword/job select	open	702.182		19	19			the job select keyword
+keyword/replicate	open	702.56		19	19			the replicate keyword
+keyword/support	open	701.41		19	17			the support keyword
+keyword/suspect	open	701.60		19	15			the suspect keyword
+keyword/boast	open	702.142		18	17			the boast keyword
+keyword/blitz	open	702.152		17	17			the blitz keyword
+keyword/extort	open	702.101		17	17			the extort keyword
+keyword/fading	open	702.32		17	17			the fading keyword
+keyword/fuse	open	702.102		17	0			the fuse keyword
+keyword/miracle	open	702.94		17	16			the miracle keyword
+keyword/reconfigure	open	702.151		17	15			the reconfigure keyword
+keyword/retrace	open	702.81		17	15			the retrace keyword
+keyword/teamwork	open	702.194		17	17			the teamwork keyword
+keyword/assist	open	702.132		16	15			the assist keyword
+keyword/fabricate	open	702.123		16	15			the fabricate keyword
+keyword/mayhem	open	702.187		16	16			the mayhem keyword
+keyword/skulk	open	702.118		16	15			the skulk keyword
+keyword/squad	open	702.157		16	15			the squad keyword
+keyword/sunburst	open	702.44		16	15			the sunburst keyword
+keyword/awaken	open	702.113		15	15			the awaken keyword
+keyword/casualty	open	702.153		15	15			the casualty keyword
+keyword/cipher	open	702.99		15	15			the cipher keyword
+keyword/convert	open	701.28		15	0			the convert keyword
+keyword/embalm	open	702.128		15	14			the embalm keyword
+keyword/emerge	open	702.119		15	15			the emerge keyword
+keyword/hideaway	open	702.75		15	14			the hideaway keyword
+keyword/more than meets the eye	open	702.162		15	0			the more than meets the eye keyword
+keyword/umbra armor	open	702.89		15	15			the umbra armor keyword
+keyword/dredge	open	702.52		14	14			the dredge keyword
+keyword/scavenge	open	702.97		14	12			the scavenge keyword
+keyword/transmute	open	702.53		14	13			the transmute keyword
+keyword/unleash	open	702.98		14	14			the unleash keyword
+keyword/airbend	open	701.65		13	12			the airbend keyword
+keyword/annihilator	open	702.86		13	10			the annihilator keyword
+keyword/for mirrodin!	open	702.163		13	13			the for mirrodin! keyword
+keyword/graft	open	702.58		13	13			the graft keyword
+keyword/living metal	open	702.161		13	0			the living metal keyword
+keyword/melee	open	702.121		13	13			the melee keyword
+keyword/mobilize	open	702.181		13	13			the mobilize keyword
+keyword/outlast	open	702.107		13	13			the outlast keyword
+keyword/riot	open	702.136		13	12			the riot keyword
+keyword/champion	open	702.72		12	9			the champion keyword
+keyword/cleave	open	702.148		12	12			the cleave keyword
+keyword/detain	open	701.35		12	12			the detain keyword
+keyword/enlist	open	702.154		12	11			the enlist keyword
+keyword/eternalize	open	702.129		12	11			the eternalize keyword
+keyword/freerunning	open	702.173		12	12			the freerunning keyword
+keyword/jump-start	open	702.133		12	12			the jump-start keyword
+keyword/phasing	open	702.26		12	12			the phasing keyword
+keyword/rampage	open	702.23		12	11			the rampage keyword
+keyword/ravenous	open	702.156		12	11			the ravenous keyword
+keyword/afflict	open	702.130		11	10			the afflict keyword
+keyword/afterlife	open	702.135		11	10			the afterlife keyword
+keyword/conspire	open	702.78		11	11			the conspire keyword
+keyword/forecast	open	702.57		11	10			the forecast keyword
+keyword/harmonize	open	702.180		11	11			the harmonize keyword
+keyword/reinforce	open	702.77		11	10			the reinforce keyword
+keyword/spectacle	open	702.137		11	11			the spectacle keyword
+keyword/surge	open	702.117		11	11			the surge keyword
+keyword/training	open	702.149		11	10			the training keyword
+keyword/tribute	open	702.104		11	11			the tribute keyword
+keyword/beam me up	open	702.196		10	10			the beam me up keyword
+keyword/companion	open	702.139		10	10			the companion keyword
+keyword/endure	open	701.63		10	10			the endure keyword
+keyword/haunt	open	702.55		10	10			the haunt keyword
+keyword/prowl	open	702.76		10	10			the prowl keyword
+keyword/read ahead	open	702.155		10	0			the read ahead keyword
+keyword/recruit	open	701.70		10	8			the recruit keyword
+keyword/web-slinging	open	702.188		10	10			the web-slinging keyword
+keyword/amplify	open	702.38		9	8			the amplify keyword
+keyword/cloak	open	701.58		9	8			the cloak keyword
+keyword/dethrone	open	702.105		9	9			the dethrone keyword
+keyword/escalate	open	702.120		9	9			the escalate keyword
+keyword/increment	open	702.191		9	8			the increment keyword
+keyword/ingest	open	702.115		9	0			the ingest keyword
+keyword/provoke	open	702.39		9	7			the provoke keyword
+keyword/storied	open	702.195		9	9			the storied keyword
+keyword/time travel	open	701.56		9	4			the time travel keyword
+keyword/assimilate	open	701.72		8	6			the assimilate keyword
+keyword/compleated	open	702.150		7	7			the compleated keyword
+keyword/forage	open	701.61		7	6			the forage keyword
+keyword/recover	open	702.59		7	7			the recover keyword
+keyword/tiered	open	702.183		7	6			the tiered keyword
+keyword/demonstrate	open	702.144		6	6			the demonstrate keyword
+keyword/offering	open	702.48		6	6			the offering keyword
+keyword/triple	open	701.11		6	3			the triple keyword
+keyword/epic	open	702.50		5	5			the epic keyword
+keyword/impending	open	702.176		5	5			the impending keyword
+keyword/paradigm	open	702.192		5	5			the paradigm keyword
+keyword/ripple	open	702.60		5	5			the ripple keyword
+keyword/undaunted	open	702.125		5	5			the undaunted keyword
+keyword/gravestorm	open	702.69		3	3			the gravestorm keyword
+keyword/roll to visit your attractions	open	701.52		3	1			the roll to visit your attractions keyword
+keyword/fateseal	open	701.29		2	2			the fateseal keyword
+keyword/fortify	open	702.67		2	2			the fortify keyword
+keyword/assemble	open	701.45		1	1			the assemble keyword
+keyword/aura swap	open	702.65		1	1			the aura swap keyword
+keyword/decayed	open	702.147		1	1			the decayed keyword
+keyword/transfigure	open	702.71		1	1			the transfigure keyword
+prose/maximum-hand-size	open	402.2		9		eb23aed0-c450-4e57-96f2-2866dceca004	maximum hand size is (reduced|increased)	maximum hand size modified (402.2)
+prose/any-opponent-may	open	101.4		8		12c78cc4-7fbe-4639-bef7-bf959a0d6d68	any opponent may	"any opponent may": a choice offered to each opponent in turn order until one takes it (101.4)
+prose/no-loss-at-zero-life	open	104.3b		8		6598d988-d60e-4441-88b6-8d0995c4675a	don.t lose the game for having 0 or less life	not losing for 0 or less life; damage as though infect (104.3b)
+prose/tapped-for-mana-trigger	open	605.1b		5		dbf0ad03-ab31-49d2-89b1-05b45948a61f	whenever you tap a land for mana, add	add mana when a land is tapped for mana; doesn't untap next untap step (605.1b)
+prose/same-name-as-any-of	open	201.2		4		69cc006d-172f-4e4c-bb75-10d772b061b1	same name as (a|another) permanent	a card with the same name as a permanent: `same-name-as` against a set (201.2)
+prose/cant-draw	open	121.2		3		dbf05c40-7274-4aaa-94d7-1f28cbe15e09	players can.t draw cards	players can't draw cards (121.2)
+prose/choose-color-or-card-type	open	702.16		3		ea393815-0202-4edc-aa1e-6885fe9b20ab	protection from artifacts or from the color of your choice	a resolution choice between a color and a card type (protection from artifacts or a color)
+prose/shuffle-trigger	open	701.24		2		e5128230-3535-4f77-8b97-20d0791e7b1d	whenever an opponent shuffles	a trigger on shuffling a library (701.24)
+prose/cast-from-among-linked	open	601.2i, 607		1		cb53bd72-dee8-46fa-b0f9-1eee3a99379a	exiles it\. If the player does	exile the spell being cast as it's cast, and cast from among other linked cards (601.2i, 607)
+prose/creatures-it-blocked	open	509.1		1		0297eeb2-47ec-4f9a-b1ad-4e7286994f00	it blocked this combat	the creatures it blocked this combat (509.1)
+prose/mana-added-trigger	open	106.12a		1		09b895ff-e729-48d1-bfc1-ea5fd7adda6a	causes you to add one or more mana of the chosen color	additional mana when a land's ability adds a chosen color (106.12a)
+prose/remove-counters-of-any-kind	open	122.8		1		c180f21b-f553-4839-80c7-a3ce2fae9b5a	remove up to [Xx] counters from target	remove up to X counters of any kinds; count them (122.8)
+quarantine/granted-equip	quarantine	301.5		1		a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	is an Equipment with equip	very problematic (docs/corpus/problematic-cards.md)
+quarantine/restart-the-game	quarantine	728		1		0ca233f4-1b7f-4807-ab6e-2b1f5439b3db	restart the game	very problematic: restarts the game (docs/corpus/problematic-cards.md)

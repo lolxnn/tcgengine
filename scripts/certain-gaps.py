@@ -21,6 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus  # noqa: E402
 
 MODELLED_LAYOUTS = {'normal', 'transform'}
+# A layout's own keyword is part of the layout's construct, not a gap of its own.
+LAYOUT_KEYWORDS = {'mutate': {'mutate'}, 'leveler': {'level up'}, 'prototype': {'prototype'},
+                   'case': {'solved'}, 'meld': {'meld'}}
 INTRINSIC = {'first strike', 'double strike', 'trample', 'deathtouch', 'lifelink', 'haste', 'infect',
              'wither', 'vigilance', 'flash'}
 
@@ -39,7 +42,10 @@ def gaps_of(card, have):
     out = []
     if card['layout'] not in MODELLED_LAYOUTS:
         out.append(('layout', card['layout']))
+    own = LAYOUT_KEYWORDS.get(card['layout'], set())
     for k in card['keywords']:
+        if k['rule'] in own:
+            continue
         if k['class'] in ('702', '701') and k['rule'] not in have and k['name'] not in have:
             g = ('keyword', k['rule'])
             if g not in out:
