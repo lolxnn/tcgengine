@@ -1,0 +1,12 @@
+(card "Pillory of the Sleepless"
+  (oracle-id "74776491-29c3-46e6-989b-cf9a00bbfcef")
+  (cost {1}{W}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature can't attack or block.
+  (static (affect (enchanted) (cant-attack) (cant-block)))
+  ; Enchanted creature has "At the beginning of your upkeep, you lose 1 life."
+  (static (affect (enchanted)
+    (add-ability (triggered (step-begins upkeep :of you) (lose-life you 1))))))

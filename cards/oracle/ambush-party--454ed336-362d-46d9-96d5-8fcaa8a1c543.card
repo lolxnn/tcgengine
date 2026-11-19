@@ -1,0 +1,9 @@
+(card "Ambush Party"
+  (oracle-id "454ed336-362d-46d9-96d5-8fcaa8a1c543")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 1)
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste))

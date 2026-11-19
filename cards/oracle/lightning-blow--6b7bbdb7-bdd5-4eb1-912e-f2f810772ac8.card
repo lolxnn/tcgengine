@@ -1,0 +1,10 @@
+(card "Lightning Blow"
+  (oracle-id "6b7bbdb7-bdd5-4eb1-912e-f2f810772ac8")
+  (cost {1}{W})
+  (types instant)
+  ; Target creature gains first strike until end of turn.
+  ; Draw a card at the beginning of the next turn's upkeep.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword first-strike))))
+    (delayed (step-begins upkeep) :once (draw you 1))))

@@ -1,0 +1,9 @@
+(card "Mephitic Vapors"
+  (oracle-id "5731ecb5-6ddc-4452-990c-b69986367f25")
+  (cost {2}{B})
+  (types sorcery)
+  ; All creatures get -1/-1 until end of turn.
+  ; Surveil 2.
+  (spell
+    (effect :end-of-turn (affect (permanents creature) (modify-pt -1 -1)))
+    (surveil you 2)))

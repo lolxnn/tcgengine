@@ -1,0 +1,9 @@
+(card "Select for Inspection"
+  (oracle-id "cfee4ba9-3cf2-4e8b-a4a7-21974828cd54")
+  (cost {U})
+  (types instant)
+  ; Return target tapped creature to its owner's hand. Scry 1.
+  (spell
+    (target t (permanents (and creature tapped)))
+    (move t :to hand)
+    (scry you 1)))

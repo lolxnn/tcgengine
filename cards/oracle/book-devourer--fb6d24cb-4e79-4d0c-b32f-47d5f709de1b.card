@@ -1,0 +1,14 @@
+(card "Book Devourer"
+  (oracle-id "fb6d24cb-4e79-4d0c-b32f-47d5f709de1b")
+  (cost {5}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 4 5)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, you may discard all the cards in your hand. If you do, draw that many cards.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (may :by you
+      (let n (count (cards-in you hand)))
+      (discard (cards-in you hand))
+      (draw you n))))

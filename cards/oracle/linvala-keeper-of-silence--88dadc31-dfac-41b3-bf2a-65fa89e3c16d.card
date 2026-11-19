@@ -1,0 +1,11 @@
+(card "Linvala, Keeper of Silence"
+  (oracle-id "88dadc31-dfac-41b3-bf2a-65fa89e3c16d")
+  (cost {2}{W}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes angel)
+  (pt 3 4)
+  ; Flying
+  ; Activated abilities of creatures your opponents control can't be activated.
+  (keyword flying)
+  (static (affect (permanents (and creature (controlled-by (opponents)))) (cant-activate))))

@@ -1,0 +1,15 @@
+(card "Alley Evasion"
+  (oracle-id "b59c7c62-ce2f-4062-9790-566191aded69")
+  (cost {W})
+  (types instant)
+  ; Choose one —
+  ; • Target creature you control gets +1/+2 until end of turn.
+  ; • Return target creature you control to its owner's hand.
+  (spell
+    (choose-one
+      (mode
+        (target t (permanents (and creature (controlled-by you))))
+        (effect :end-of-turn (affect t (modify-pt 1 2))))
+      (mode
+        (target t (permanents (and creature (controlled-by you))))
+        (move t :to hand)))))

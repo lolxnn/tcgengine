@@ -1,0 +1,17 @@
+(card "Karn, Silver Golem"
+  (oracle-id "8a7c6391-020a-4d7a-8abb-702631bbee56")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes golem)
+  (pt 4 4)
+  ; Whenever Karn blocks or becomes blocked, it gets -4/+4 until end of turn.
+  ; (A creature can't both block and become blocked in one combat: two patterns, one event each.)
+  (triggered (blocks b (is this)) (effect :end-of-turn (affect this (modify-pt -4 4))))
+  (triggered (becomes-blocked a (is this)) (effect :end-of-turn (affect this (modify-pt -4 4))))
+  ; {1}: Target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value until end of turn.
+  ; (205.1b: "becomes an artifact creature" keeps its other types.)
+  (activated (cost {1})
+    (target t (permanents (and artifact (not creature))))
+    (let n (mana-value t))
+    (effect :end-of-turn (affect t (add-types artifact creature) (set-base-pt n n)))))

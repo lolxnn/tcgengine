@@ -1,0 +1,8 @@
+(card "Walking Dead"
+  (oracle-id "5791456c-7b3c-4e93-a6d1-94ab01858816")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; {B}: Regenerate this creature.
+  (activated (cost {B}) (regenerate this)))

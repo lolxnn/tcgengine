@@ -1,0 +1,13 @@
+(card "Brushfire Elemental"
+  (oracle-id "b33a7ec6-b22b-41cf-9312-65add1529b51")
+  (cost {R}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

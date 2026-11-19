@@ -1,0 +1,12 @@
+(card "Vaultguard Trooper"
+  (oracle-id "e15c78d4-6fb1-4bd3-8219-c66b83fcaba1")
+  (cost {4}{R})
+  (types creature)
+  (subtypes kavu soldier)
+  (pt 5 5)
+  ; At the beginning of your end step, if you control two or more tapped creatures, you may discard your hand. If you do, draw two cards.
+  (triggered (step-begins end :of you)
+    :if (>= (count (permanents (and creature tapped (controlled-by you)))) 2)
+    (may :by you
+      (discard (cards-in you hand))
+      (draw you 2))))

@@ -1,0 +1,10 @@
+(card "Drastic Revelation"
+  (oracle-id "cc519689-031c-48ba-9c79-3f5a435a0848")
+  (cost {2}{U}{B}{R})
+  (types sorcery)
+  ; Discard your hand. Draw seven cards, then discard three cards at random.
+  (spell
+    (discard (cards-in you hand))
+    (draw you 7)
+    (choose-random c (cards-in you hand) :count 3)
+    (discard c)))

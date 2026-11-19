@@ -1,0 +1,16 @@
+(card "Rhino, Terrible Trampler"
+  (oracle-id "4e1c9e10-1cae-4ee5-866e-b7b5bb47bbce")
+  (cost {4}{G}{G})
+  (types creature)
+  (supertypes legendary)
+  (subtypes human villain)
+  (pt 7 6)
+  ; Trample
+  (keyword trample)
+  ; When Rhino enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three other target creatures. They gain trample until end of turn.
+  (triggered (enters x (is this))
+    (target a (permanents (or artifact land)))
+    (target ts (permanents (and creature other)) :up-to 3 :divide 3)
+    (destroy a)
+    (for-each t ts (put-counters t +1/+1 (share ts t)))
+    (effect :end-of-turn (affect ts (add-ability (keyword trample))))))

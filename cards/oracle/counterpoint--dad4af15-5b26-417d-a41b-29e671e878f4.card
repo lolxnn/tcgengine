@@ -1,0 +1,12 @@
+(card "Counterpoint"
+  (oracle-id "dad4af15-5b26-417d-a41b-29e671e878f4")
+  (cost {3}{U}{B})
+  (types instant)
+  ; Counter target spell. You may cast a creature, instant, sorcery, or planeswalker spell from your graveyard with mana value less than or equal to that spell's mana value without paying its mana cost.
+  (spell
+    (target t (spells any))
+    (let n (mana-value t))
+    (counter t)
+    (may :by you
+      (choose c (cards-in you graveyard (and (or creature instant sorcery planeswalker) (mana-value <= n))) :by you)
+      (play-free c))))

@@ -1,0 +1,10 @@
+(card "Mindblade Render"
+  (oracle-id "028dcef2-3de9-4dde-ba17-f9e077b3190d")
+  (cost {1}{B})
+  (types creature)
+  (subtypes azra warrior)
+  (pt 1 3)
+  ; Whenever your opponents are dealt combat damage, if any of that damage was dealt by a Warrior, you draw a card and you lose 1 life.
+  (triggered (one-or-more (dealt-damage :source (s (subtype warrior)) :to-player (p (opponents)) :combat))
+    (draw you 1)
+    (lose-life you 1)))

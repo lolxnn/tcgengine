@@ -1,0 +1,12 @@
+(card "Predatory Nightstalker"
+  (oracle-id "9d2ad65f-fba0-45e9-a5e6-bec63a9db979")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes nightstalker)
+  (pt 3 2)
+  ; When this creature enters, you may have target opponent sacrifice a creature of their choice.
+  (triggered (enters x (is this))
+    (target o (opponents))
+    (may :by you
+      (choose c (permanents (and creature (controlled-by o))) :by o)
+      (sacrifice c))))

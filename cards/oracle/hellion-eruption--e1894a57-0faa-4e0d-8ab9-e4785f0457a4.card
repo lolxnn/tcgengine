@@ -1,0 +1,9 @@
+(card "Hellion Eruption"
+  (oracle-id "e1894a57-0faa-4e0d-8ab9-e4785f0457a4")
+  (cost {5}{R})
+  (types sorcery)
+  ; Sacrifice all creatures you control, then create that many 4/4 red Hellion creature tokens.
+  (spell
+    (as s (sacrifice (permanents (and creature (controlled-by you)))))
+    (create-tokens (count s)
+      (token "Hellion" (types creature) (subtypes hellion) (colors red) (pt 4 4)))))

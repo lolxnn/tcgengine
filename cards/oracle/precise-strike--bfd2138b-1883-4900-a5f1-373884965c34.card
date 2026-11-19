@@ -1,0 +1,8 @@
+(card "Precise Strike"
+  (oracle-id "bfd2138b-1883-4900-a5f1-373884965c34")
+  (cost {R})
+  (types instant)
+  ; Target creature gets +1/+0 and gains first strike until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword first-strike))))))

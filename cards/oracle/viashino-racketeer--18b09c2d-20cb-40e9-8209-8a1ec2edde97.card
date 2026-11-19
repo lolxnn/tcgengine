@@ -1,0 +1,10 @@
+(card "Viashino Racketeer"
+  (oracle-id "18b09c2d-20cb-40e9-8209-8a1ec2edde97")
+  (cost {2}{R})
+  (types creature)
+  (subtypes lizard rogue)
+  (pt 2 1)
+  ; When this creature enters, you may discard a card. If you do, draw a card.
+  (triggered (enters x (is this))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

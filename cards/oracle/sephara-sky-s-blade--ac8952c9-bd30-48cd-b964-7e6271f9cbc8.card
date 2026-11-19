@@ -1,0 +1,20 @@
+(card "Sephara, Sky's Blade"
+  (oracle-id "ac8952c9-bd30-48cd-b964-7e6271f9cbc8")
+  (cost {4}{W}{W}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes angel)
+  (pt 7 7)
+  ; You may pay {W} and tap four untapped creatures you control with flying rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost {W} (tap-untapped c (permanents (and creature (has flying) (controlled-by you))) :count 4)))))
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Other creatures you control with flying have indestructible. (Damage and effects that say "destroy" don't destroy them.)
+  (static
+    (affect (permanents (and creature other (has flying) (controlled-by you)))
+      (add-ability (keyword indestructible)))))

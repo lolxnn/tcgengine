@@ -1,0 +1,15 @@
+(card "Elena, Turk Recruit"
+  (oracle-id "f5b6835b-7ebe-4855-8b3e-bffb74fd50ee")
+  (cost {2}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes human assassin)
+  (pt 1 4)
+  ; When Elena enters, return target non-Assassin historic card from your graveyard to your hand.
+  ; (700.6: historic is artifact, legendary or Saga.)
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (and (not (subtype assassin)) (or artifact (supertype legendary) (subtype saga)))))
+    (move t :to hand))
+  ; Whenever you cast a historic spell, put a +1/+1 counter on Elena.
+  (triggered (casts s (or artifact (supertype legendary) (subtype saga)) :by you)
+    (put-counters this +1/+1 1)))

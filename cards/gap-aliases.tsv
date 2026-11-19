@@ -14,3 +14,6 @@ prose/pay-energy	cost/energy	the {E} symbol in a cost: a certain gap (mana cost 
 prose/hybrid-mana-symbol	cost/hybrid	a certain gap (mana cost parser rejects hybrid symbols, 107.4e)
 prose/colorless-mana-symbol-in-costs	cost/colorless	a certain gap (mana cost parser rejects {C}, 107.4c)
 prose/kindred-card-type	type/kindred	a certain gap (the capability gate rejects the kindred card type, 308)
+prose/unlock-door-trigger	prose/room-door-unlocking	two agents' names for one gap (h2-08 and its second run)
+prose/prepared-designation	layout/prepare	the prepared designation belongs to the prepare layout's rules (723.3)
+prose/untap-symbol-cost	cost/untap	a certain gap: the untap symbol {Q} isn't a cost part (107.6)

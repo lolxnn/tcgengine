@@ -1,0 +1,8 @@
+(card "Greenwood Sentinel"
+  (oracle-id "8178c546-84f8-4563-a804-6489ec016660")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf scout)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance))

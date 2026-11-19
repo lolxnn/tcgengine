@@ -1,0 +1,8 @@
+(card "Lifelace"
+  (oracle-id "eec1de80-4b3d-481d-a235-c299e0381830")
+  (cost {G})
+  (types instant)
+  ; Target spell or permanent becomes green.
+  (spell
+    (target t (union (spells any) (permanents)))
+    (effect :forever (affect t (set-colors green)))))

@@ -1,0 +1,19 @@
+(card "White Orchid Phantom"
+  (oracle-id "6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea")
+  (cost {W}{W})
+  (types creature)
+  (subtypes spirit knight)
+  (pt 2 2)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike)
+  ; When this creature enters, destroy up to one target nonbasic land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters x (is this))
+    (target t (permanents (and land (not (supertype basic)))) :up-to 1)
+    (for-each u t
+      (let q (controller-of u))
+      (destroy u)
+      (may :by q
+        (search c q library (and land (supertype basic)) 1)
+        (move c :to battlefield :tapped)
+        (shuffle q)))))

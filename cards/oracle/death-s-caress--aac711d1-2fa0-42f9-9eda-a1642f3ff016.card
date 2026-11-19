@@ -1,0 +1,11 @@
+(card "Death's Caress"
+  (oracle-id "aac711d1-2fa0-42f9-9eda-a1642f3ff016")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Destroy target creature. If that creature was a Human, you gain life equal to its toughness.
+  ; (Checked whether or not it was destroyed; once it has left, its last known information is
+  ; read, 608.2h.)
+  (spell
+    (target t creature-permanent)
+    (destroy t)
+    (if (holds t (subtype human)) (gain-life you (toughness t)))))

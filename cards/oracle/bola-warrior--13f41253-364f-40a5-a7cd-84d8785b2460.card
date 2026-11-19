@@ -1,0 +1,10 @@
+(card "Bola Warrior"
+  (oracle-id "13f41253-364f-40a5-a7cd-84d8785b2460")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human spellshaper warrior)
+  (pt 1 1)
+  ; {R}, {T}, Discard a card: Target creature can't block this turn.
+  (activated (cost {R} (tap) (discard d (cards-in you hand)))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

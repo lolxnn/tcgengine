@@ -1,0 +1,72 @@
+{
+  "batch": "h2-04",
+  "cards": [
+    {"oracle_id": "0f8b97fe-3e5e-47c2-9a9d-7f77482aa159", "name": "Azami, Lady of Scrolls", "outcome": "playable"},
+    {"oracle_id": "92d8b956-87db-43e4-bbb5-436ba01b5714", "name": "Bant Battlemage", "outcome": "playable"},
+    {"oracle_id": "1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a", "name": "Brutal Cathar // Moonrage Brute", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/daybound and nightbound", "sentence": "Daybound (If a player casts no spells during their own turn, it becomes night next turn.)"},
+       {"id": "keyword/ward", "sentence": "Ward—Pay 3 life."},
+       {"id": "NEW", "proposed_id": "prose/transforms-into-trigger",
+        "construct": "an event pattern for a permanent transforming (into a face with given characteristics), so a trigger can fire on 'enters or transforms into NAME'; there is a transform verb and a transformed predicate, but no transform event pattern",
+        "rule": "701.27f", "pattern": "\\b(whenever|when)\\b[^.]*\\btransforms into\\b", "corpus_matches": 28,
+        "sentence": "Whenever this creature enters or transforms into Brutal Cathar, exile target creature an opponent controls until this creature leaves the battlefield."}
+     ]},
+    {"oracle_id": "bf20bc37-3205-45af-a3be-05d6835c0d87", "name": "Diaochan, Artful Beauty", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/target-chosen-by-another-player", "sentence": "{T}: Destroy target creature of your choice, then destroy target creature of an opponent's choice. Activate only during your turn, before attackers are declared."}
+     ]},
+    {"oracle_id": "d5e5cf55-eb9e-4f01-9056-791215411b27", "name": "Dionus, Elvish Archdruid", "outcome": "playable"},
+    {"oracle_id": "f5b6835b-7ebe-4855-8b3e-bffb74fd50ee", "name": "Elena, Turk Recruit", "outcome": "playable"},
+    {"oracle_id": "1941cf7a-ad53-4bce-beea-104951619a30", "name": "Foggy Swamp Hunters", "outcome": "playable"},
+    {"oracle_id": "9204de14-cbb6-40e5-9dcc-44cce3723e8e", "name": "Galadhrim Guide", "outcome": "playable"},
+    {"oracle_id": "cbb5526b-3aa1-43d9-acdb-bd230ce3fe63", "name": "Glimmer Seeker", "outcome": "playable"},
+    {"oracle_id": "8ca33b31-4707-40d0-b4ed-cbe625793122", "name": "Lancer Sliver", "outcome": "playable"},
+    {"oracle_id": "88dadc31-dfac-41b3-bf2a-65fa89e3c16d", "name": "Linvala, Keeper of Silence", "outcome": "playable"},
+    {"oracle_id": "d91dd07a-93e1-4f88-b5f1-faa56df70ed0", "name": "Menagerie Liberator", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/melee", "sentence": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)"}
+     ]},
+    {"oracle_id": "87a44a87-a2a5-4193-a163-e4846e5b8387", "name": "Nath of the Gilt-Leaf", "outcome": "playable"},
+    {"oracle_id": "e08157e6-a5a3-4b1e-80e0-32702288d8ed", "name": "Night Market Aeronaut", "outcome": "playable"},
+    {"oracle_id": "9d2ad65f-fba0-45e9-a5e6-bec63a9db979", "name": "Predatory Nightstalker", "outcome": "playable"},
+    {"oracle_id": "fbf4ce62-26f1-4886-952a-efdc1f4946b6", "name": "Silkbind Faerie", "outcome": "blocked",
+     "gaps": [
+       {"id": "cost/hybrid", "sentence": "{1}{W/U}, {Q}: Tap target creature."},
+       {"id": "NEW", "proposed_id": "prose/untap-symbol-cost",
+        "construct": "the untap symbol {Q} as an activation cost component ('untap this permanent'; can't be paid if already untapped; subject to the summoning-sickness rule like {T}); neither the mana-cost parser nor (cost …) has it",
+        "rule": "107.6, 602.5a", "pattern": "\\{Q\\}[^\\n\"]*:", "corpus_matches": 18,
+        "sentence": "{1}{W/U}, {Q}: Tap target creature."}
+     ]},
+    {"oracle_id": "9372f286-5ea6-4abb-b695-1ad5f46efe34", "name": "Spinnerette, Arachnobat", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/open an attraction", "sentence": "When Spinnerette enters, open an Attraction."}
+     ]},
+    {"oracle_id": "bf325b3a-0b28-4660-8b51-4334b59a9034", "name": "Steelshaper Apprentice", "outcome": "blocked",
+     "gaps": [
+       {"id": "NEW", "proposed_id": "prose/return-to-hand-cost",
+        "construct": "a cost component returning permanents (this one, or N chosen from a set you control) to their owner's hand; (cost …) has tap, tap-untapped, sacrifice, discard, exile-from, mill, pay-life, remove-counters, but no return-to-hand",
+        "rule": "118.1, 602.1a", "pattern": "(?:^|\\n)[^:\\n.\"]*return [^:\\n.\"]* to (?:its|their) owner'?s'? hands?[^:\\n.\"]*:", "corpus_matches": 42,
+        "sentence": "{W}, {T}, Return this creature to its owner's hand: Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle."}
+     ]},
+    {"oracle_id": "db65f874-6bf3-4fdb-a977-10b01b7ee2e9", "name": "Waterwind Scout", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/explore", "sentence": "When this creature enters, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")"}
+     ]},
+    {"oracle_id": "62511d43-8eaf-405a-9c81-7bd593d3a01e", "name": "Ygra, Eater of All", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/ward", "sentence": "Ward—Sacrifice a Food."}
+     ]}
+  ],
+  "prelude_proposals": [
+    "(defselector historic () (or artifact (supertype legendary) (subtype saga))) — 700.6; Elena, Turk Recruit (written inline here), and every 'historic' card",
+    "(defverb map-token () (create-tokens 1 (token \"Map\" (types artifact) (subtypes map) (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery (target t (permanents (and creature (controlled-by you)))) (explore t))))) — 111.10, once explore exists; Waterwind Scout and the other Map makers"
+  ],
+  "doubts": [
+    "Night Market Aeronaut: revolt is (this-turn (moves x (controlled-by you) :from battlefield)); the kernel reads a past battlefield move through the card it became (eval.rs stand-in), so a stolen permanent that left would count for its owner rather than its controller, and a token that ceased to exist may not match at all (ruling: tokens satisfy revolt). Check that history keeps last known controller.",
+    "Glimmer Seeker: 'your second main phase' as the first postcombat-main of the turn ((= (this-turn (step-begins postcombat-main)) 1)), with 'if this creature is tapped' as an intervening if. Disclosure: a grep by phrasing accidentally showed me cards/oracle/glimmer-seeker--….card, so this conversion is not independent of it.",
+    "Dionus, Elvish Archdruid: 'during your turn' as :if (your-turn) on the granted trigger, with :once-each-turn per granted instance (rulings: several Dionus give independent instances; a new Dionus gives a new ability). Disclosure: the same accidental grep showed me cards/oracle/dionus-….card, so this one is not independent either.",
+    "Linvala, Keeper of Silence: cant-activate on opponents' creatures, mana abilities included (ruling); only battlefield creatures (permanents), as the ruling says.",
+    "Diaochan, Artful Beauty: the timing restriction composes as :your-turn :if (= (this-turn (step-begins declare-attackers)) 0) (checked in scratch), which also covers the ruling about multiple combats; only the opponent-chosen target is missing."
+  ]
+}

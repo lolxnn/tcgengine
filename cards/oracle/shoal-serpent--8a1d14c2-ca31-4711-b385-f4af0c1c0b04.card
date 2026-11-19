@@ -1,0 +1,11 @@
+(card "Shoal Serpent"
+  (oracle-id "8a1d14c2-ca31-4711-b385-f4af0c1c0b04")
+  (cost {5}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 5 5)
+  ; Defender
+  (keyword defender)
+  ; Landfall — Whenever a land you control enters, this creature loses defender until end of turn.
+  (triggered (enters x (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (lose-ability defender)))))

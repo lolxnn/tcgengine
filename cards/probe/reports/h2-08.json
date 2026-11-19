@@ -1,0 +1,52 @@
+{
+  "batch": "h2-08",
+  "cards": [
+    {"oracle_id": "1b9ec782-0ba1-41f1-bc39-d3302494ecb3", "name": "Bake into a Pie", "outcome": "playable"},
+    {"oracle_id": "8e862a8e-7954-43ad-9bc0-09ce7b9859f0", "name": "Bathe in Light", "outcome": "playable"},
+    {"oracle_id": "dad4af15-5b26-417d-a41b-29e671e878f4", "name": "Counterpoint", "outcome": "playable"},
+    {"oracle_id": "2d80ee9c-55d4-4115-8a58-63e8460f9795", "name": "Desculpting Blast", "outcome": "playable"},
+    {"oracle_id": "37783ce6-af58-4ef6-8ab4-587079970307", "name": "Hagra Mauling // Hagra Broodpit", "outcome": "blocked",
+     "gaps": [{"id": "layout/modal_dfc", "sentence": "Hagra Mauling // Hagra Broodpit (modal double-faced card)"}]},
+    {"oracle_id": "8054092a-1940-4f4b-991d-81f4d384cdb1", "name": "Hardlight Containment", "outcome": "blocked",
+     "gaps": [{"id": "keyword/ward", "sentence": "Enchanted permanent has ward {1}."}]},
+    {"oracle_id": "4254c048-7207-4ca0-bd20-ebb418d9ed1a", "name": "Hurl Through Hell", "outcome": "blocked",
+     "gaps": [{"id": "prose/until-end-of-your-next-turn", "sentence": "Until the end of your next turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell."},
+              {"id": "prose/spend-mana-as-though", "sentence": "Until the end of your next turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell."}]},
+    {"oracle_id": "6b7bbdb7-bdd5-4eb1-912e-f2f810772ac8", "name": "Lightning Blow", "outcome": "playable"},
+    {"oracle_id": "077ae62d-ed94-4365-a8b7-97fd99cff028", "name": "Rabid Gnaw", "outcome": "playable"},
+    {"oracle_id": "e6331b3a-81a8-48e8-8a28-237d381f9062", "name": "Recalibrate", "outcome": "playable"},
+    {"oracle_id": "ad470afc-d1a5-4e64-8192-fb6308ed9bfe", "name": "Reviving Dose", "outcome": "playable"},
+    {"oracle_id": "7d0d7480-fddf-4841-bc2a-239e03f97f60", "name": "Secret Plans", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "proposed_id": "prose/face-down-predicate", "construct": "an object predicate for the face-down status of a permanent or spell (the kernel has the status and the turn-face-down/turn-face-up verbs, but no predicate reads it)", "rule": "110.5, 708.2", "pattern": "face-down (creature|permanent|spell)s?", "corpus_matches": 39, "sentence": "Face-down creatures you control get +0/+1."},
+              {"id": "prose/turned-face-up-trigger", "sentence": "Whenever a permanent you control is turned face up, draw a card."}]},
+    {"oracle_id": "b377f717-d0c2-4db5-aba2-fa4bfa35de0f", "name": "Shifting Borders", "outcome": "blocked",
+     "gaps": [{"id": "keyword/splice", "sentence": "Splice onto Arcane {3}{U}"}]},
+    {"oracle_id": "f3d4e48e-5f98-44a6-ad5c-a1c068aa01eb", "name": "Skywhaler's Shot", "outcome": "playable"},
+    {"oracle_id": "095f8dac-15b8-4c28-ae33-6dc71152bcc7", "name": "Squee's Embrace", "outcome": "playable"},
+    {"oracle_id": "61d2f269-8674-4429-a07c-59972afd9ede", "name": "Sunfire Balm", "outcome": "blocked",
+     "gaps": [{"id": "keyword/cycling", "sentence": "Cycling {1}{W}"},
+              {"id": "NEW", "proposed_id": "prose/cycle-trigger", "construct": "an event pattern for a player cycling a card (discarding it to pay the cost of a cycling ability), triggering from the zone the card ends up in", "rule": "702.29c, 702.29d", "pattern": "\\b(when|whenever) (you|a player|an opponent|another player|each player|that player) cycles?\\b", "corpus_matches": 87, "sentence": "When you cycle this card, you may prevent the next 1 damage that would be dealt to any target this turn."}]},
+    {"oracle_id": "ec45caf7-2051-463d-bf70-3dda671d6ce2", "name": "Swift Silence", "outcome": "playable"},
+    {"oracle_id": "74a478c8-7498-43a6-ae0b-3964c5815b3d", "name": "Timeline Inquiry", "outcome": "blocked",
+     "gaps": [{"id": "keyword/teamwork", "sentence": "Teamwork 2 / Then discard a card unless this spell was cast using teamwork."}]},
+    {"oracle_id": "2b46394e-d337-4b1a-88e6-7fdac2ee4ac4", "name": "Underwater Tunnel // Slimy Aquarium", "outcome": "blocked",
+     "gaps": [{"id": "layout/split", "sentence": "Underwater Tunnel // Slimy Aquarium (Room split card)"},
+              {"id": "keyword/manifest", "sentence": "When you unlock this door, manifest dread, then put a +1/+1 counter on that creature."},
+              {"id": "keyword/manifest dread", "sentence": "When you unlock this door, manifest dread, then put a +1/+1 counter on that creature."},
+              {"id": "NEW", "proposed_id": "prose/room-door-unlocking", "construct": "Room doors: the left/right half unlocked designations, unlocking a door as it enters from the cast half and by the special action of paying a locked door's mana cost, and the event pattern 'when you unlock this door'", "rule": "709.5", "pattern": "\\bunlock", "corpus_matches": 52, "sentence": "When you unlock this door, surveil 2."}]},
+    {"oracle_id": "a2ae1a1b-5c4f-46ed-90da-bd50ca914e7c", "name": "Vanishment", "outcome": "blocked",
+     "gaps": [{"id": "keyword/miracle", "sentence": "Miracle {U}"}]}
+  ],
+  "prelude_proposals": [
+    "(defverb exchange-control (a b) (let pa (controller-of a)) (let pb (controller-of b)) (if (and (holds a (in-zone battlefield)) (holds b (in-zone battlefield)) (holds b (not (controlled-by pa)))) (effect :forever (affect a (control pb)) (affect b (control pa))))) — 701.12a-b; Shifting Borders (checked in target/probe-scratch/h2-08/), and every 'exchange control of' card",
+    "(defverb create-food (n) (create-tokens n (token \"Food\" (types artifact) (subtypes food) (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3))))) — 111.10b; Bake into a Pie and every Food maker (written inline today)"
+  ],
+  "doubts": [
+    "Counterpoint: the free cast is (may (choose c …) (play-free c)); choosing commits to the attempt. Check play-free forces X = 0 and ignores timing (rulings), and that (mana-value t) of a spell includes its chosen X.",
+    "Swift Silence: counts the objects the together-counter moved; a countered copy of a spell (which ceases to exist, 707.10a) may not be counted although it was countered this way.",
+    "Recalibrate: (this-turn (discarded d (owned-by you))) — relies on cost discards also carrying the Discard cause (pay.rs does), so discards to pay costs count.",
+    "Desculpting Blast: 'if it was attacking' is read before the bounce, as (holds t attacking) bound in a let.",
+    "Lightning Blow: the draw is a one-shot delayed trigger on the next upkeep step to begin (any player's), which is the next turn's upkeep since the current turn's upkeep has already begun when the spell can resolve.",
+    "Bathe in Light: the affected set (target plus creatures sharing a color with it) is fixed at resolution (611.2c), per the ruling."
+  ]
+}

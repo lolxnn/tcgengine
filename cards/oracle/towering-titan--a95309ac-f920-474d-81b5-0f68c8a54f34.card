@@ -1,0 +1,14 @@
+(card "Towering Titan"
+  (oracle-id "a95309ac-f920-474d-81b5-0f68c8a54f34")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes giant)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it, where X is the total toughness of other creatures you control.
+  (static
+    (replace (enters h (is this))
+      (modify (with-counters +1/+1
+        (sum-over c (permanents (and creature (controlled-by you) other)) (toughness c))))))
+  ; Sacrifice a creature with defender: All creatures gain trample until end of turn.
+  (activated (cost (sacrifice d (permanents (and creature (has defender) (controlled-by you)))))
+    (effect :end-of-turn (affect (permanents creature) (add-ability (keyword trample))))))

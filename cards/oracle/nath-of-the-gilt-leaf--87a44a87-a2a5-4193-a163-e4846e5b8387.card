@@ -1,0 +1,17 @@
+(card "Nath of the Gilt-Leaf"
+  (oracle-id "87a44a87-a2a5-4193-a163-e4846e5b8387")
+  (cost {3}{B}{G})
+  (types creature)
+  (supertypes legendary)
+  (subtypes elf warrior)
+  (pt 4 4)
+  ; At the beginning of your upkeep, you may have target opponent discard a card at random.
+  (triggered (step-begins upkeep :of you)
+    (target o (opponents))
+    (may :by you
+      (choose-random c (cards-in o hand))
+      (discard c)))
+  ; Whenever an opponent discards a card, you may create a 1/1 green Elf Warrior creature token.
+  (triggered (discarded d (owned-by (opponents)))
+    (may :by you
+      (create-tokens 1 (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))))

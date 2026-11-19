@@ -1,0 +1,210 @@
+{
+ "batch": "h2-05",
+ "cards": [
+  {
+   "oracle_id": "454ed336-362d-46d9-96d5-8fcaa8a1c543",
+   "name": "Ambush Party",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "434e58f4-4237-454f-a2d0-61885c9aafaa",
+   "name": "Archon of Redemption",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "08a0e845-9ef9-4de1-b9fe-4530357346ca",
+   "name": "Biblioplex Tomekeeper",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/prepared-designation",
+     "construct": "the prepared designation: a verb making a permanent with a prepare spell become prepared (creating the exile copy that may be cast, 723.3c) or unprepared, and 'enters prepared'; it depends on the prepare spell's alternative characteristics (layout/prepare) existing on the object, and has no effect on a permanent without one",
+     "rule": "723.3a, 723.3b",
+     "pattern": "becomes? (prepared|unprepared)|enters prepared",
+     "corpus_matches": 72,
+     "sentence": "Target creature becomes prepared. (Only creatures with prepare spells can become prepared.) / Target creature becomes unprepared."
+    }
+   ]
+  },
+  {
+   "oracle_id": "c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f",
+   "name": "Crude Rampart",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/morph",
+     "sentence": "Morph {4}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "3992369a-2158-4cf8-b7e5-be517b91c1f5",
+   "name": "Deadshot Minotaur",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/cycling",
+     "sentence": "Cycling {R/G} ({R/G}, Discard this card: Draw a card.)"
+    },
+    {
+     "id": "cost/hybrid",
+     "sentence": "Cycling {R/G} ({R/G}, Discard this card: Draw a card.)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "debce64a-18bd-42f5-9e85-158c2242e9e9",
+   "name": "Deepglow Skate",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/double-each-kind-of-counter",
+     "construct": "doubling every kind of counter on an object (701.10e applied to each kind present): (double-counters OBJS KIND) takes one named kind and add-counter-of-each-kind adds only one of each, so 'each kind' can't be composed (the kinds are open-ended)",
+     "rule": "701.10e",
+     "pattern": "double the number of each kind of counters?",
+     "corpus_matches": 12,
+     "sentence": "When this creature enters, double the number of each kind of counter on any number of target permanents."
+    }
+   ]
+  },
+  {
+   "oracle_id": "59c898d8-14f0-4645-84e7-aeedb2ee6c5e",
+   "name": "Firefiend Elemental",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/renown",
+     "sentence": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "4b02df52-d6c0-4735-b2b8-d637cb41f0ba",
+   "name": "Glen Elendra Pranksters",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b9ca8ead-c267-4170-a6c8-04498330c82b",
+   "name": "Jet, Rebel Leader",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/put-onto-battlefield-attacking",
+     "construct": "moving an existing card onto the battlefield attacking (tapped and attacking): (move … :to battlefield :tapped) has no :attacking option; only create-tokens takes :attacking, though the kernel already implements 508.4 for tokens",
+     "rule": "508.4",
+     "pattern": "\\bput [^.]*onto the battlefield[^.]*\\battacking",
+     "corpus_matches": 57,
+     "sentence": "You may put a creature card with mana value 3 or less from among them onto the battlefield tapped and attacking."
+    }
+   ]
+  },
+  {
+   "oracle_id": "8978a30a-7918-4851-92ef-f40fdf90c379",
+   "name": "Malamet War Scribe",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "979a581b-22a0-4461-8638-d219587323d7",
+   "name": "Marsh Hulk",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/morph",
+     "sentence": "Megamorph {6}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it.)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "5d957045-acb2-4546-8c19-71511fd497ef",
+   "name": "Migrating Ketradon",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/cycling",
+     "sentence": "Cycling {2} ({2}, Discard this card: Draw a card.)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "2cbccc46-bdef-4dfb-90a4-0278c5c8488a",
+   "name": "Quandrix, the Proof",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/cascade",
+     "sentence": "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)"
+    },
+    {
+     "id": "keyword/cascade",
+     "sentence": "Instant and sorcery spells you cast from your hand have cascade."
+    },
+    {
+     "id": "prose/cast-from-zone",
+     "sentence": "Instant and sorcery spells you cast from your hand have cascade."
+    }
+   ]
+  },
+  {
+   "oracle_id": "4e1c9e10-1cae-4ee5-866e-b7b5bb47bbce",
+   "name": "Rhino, Terrible Trampler",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ac8952c9-bd30-48cd-b964-7e6271f9cbc8",
+   "name": "Sephara, Sky's Blade",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d62b8609-78a5-43ef-8e6e-dbfe8c7453ca",
+   "name": "She-Hulk, Jennifer Walters",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "1f499d39-b963-45c0-9604-d3cab98c9e05",
+   "name": "Temple Altisaur",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a95309ac-f920-474d-81b5-0f68c8a54f34",
+   "name": "Towering Titan",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "e15c78d4-6fb1-4bd3-8219-c66b83fcaba1",
+   "name": "Vaultguard Trooper",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8a2946ad-7a7b-4cda-8591-da8c7da5e072",
+   "name": "Wilderland Scrounger",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/trigger-event-condition",
+     "construct": "a condition on the trigger event checked only when the event happens ('whenever this creature attacks while you control …'), not an intervening if: the ruling says it isn't checked again on resolution, while :if (603.4) rechecks it and would wrongly do nothing if the power-4 creature left in response",
+     "rule": "603.2, 603.4",
+     "pattern": "\\b(whenever|when) [^.]* while (you|an opponent|a player|your|there|no|each|another)\\b",
+     "corpus_matches": 22,
+     "sentence": "Ferocious — Whenever this creature attacks while you control a creature with power 4 or greater, put a +1/+1 counter on each creature you control."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Glen Elendra Pranksters: 'during an opponent's turn' is a trigger-time condition written as an intervening :if (not (your-turn)); the 603.4 recheck on resolution can't differ because the turn can't end while the trigger is on the stack (end-turn exiles it), and every other player is an opponent.",
+  "Vaultguard Trooper: 'you may discard your hand. If you do, draw two cards' is (may (discard hand) (draw 2)), so choosing yes with an empty hand still draws two; check that discarding a zero-card hand counts as 'you do'.",
+  "Sephara, Sky's Blade: the alternative cost is (static :zone any (affect you (alternative-cost (is this) (cost {W} (tap-untapped … :count 4))))), read under 113.6d so it works wherever the card is cast from; the tapped creatures may be summoning-sick (ruling), which tap-untapped (not {T}) should allow.",
+  "Temple Altisaur: (prevent (dealt-damage :to-object … :amount n) :amount (- n 1)) per damage event, i.e. per source (ruling: each source is reduced separately, two Altisaurs don't go below 1 since the second sees n = 1).",
+  "Rhino, Terrible Trampler: 'up to three other target creatures' with :up-to 3 :divide 3 (no :min, so zero creature targets is allowed); 'other' is relative to Rhino.",
+  "Towering Titan: X is summed inside the enters replacement over other creatures you control already on the battlefield, so creatures entering simultaneously don't count (ruling).",
+  "Biblioplex Tomekeeper: 'choose up to one' composes as (choose-one … (mode)) with an empty third mode (checked in target/probe-scratch/h2-05/tomekeeper-modes.card); only the prepared designation blocks the card. 7 corpus cards say 'choose up to one —'.",
+  "Quandrix, the Proof: the static grant to spells composes ((static (affect (spells (and (or instant sorcery) (controlled-by you))) (add-ability …))), checked in scratch); missing are cascade itself and 'cast from your hand' as a condition on the spell (prose/cast-from-zone).",
+  "Jet, Rebel Leader: the rest composes (look at top five, choose up to one creature card with mana value <= 3, random bottom order via choose-random :count (count rest) then move :position bottom), checked in target/probe-scratch/h2-05/jet.card; only :attacking on move is missing. The corpus count of 57 includes ninjutsu reminder text (ninjutsu is its own keyword gap) and 'onto the battlefield … attacking' sentences without 'tapped'.",
+  "Deadshot Minotaur, Migrating Ketradon, Crude Rampart, Firefiend Elemental, Marsh Hulk: no gaps beyond the known ones; the other abilities check playable in target/probe-scratch/h2-05/."
+ ]
+}

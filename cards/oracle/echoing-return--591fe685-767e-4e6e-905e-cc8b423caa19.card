@@ -1,0 +1,8 @@
+(card "Echoing Return"
+  (oracle-id "591fe685-767e-4e6e-905e-cc8b423caa19")
+  (cost {B})
+  (types sorcery)
+  ; Return target creature card and all other cards with the same name as that card from your graveyard to your hand.
+  (spell
+    (target t (cards-in you graveyard creature))
+    (move (cards-in you graveyard (or (is t) (same-name-as t))) :to hand)))

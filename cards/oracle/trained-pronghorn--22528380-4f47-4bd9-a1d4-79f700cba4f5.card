@@ -1,0 +1,9 @@
+(card "Trained Pronghorn"
+  (oracle-id "22528380-4f47-4bd9-a1d4-79f700cba4f5")
+  (cost {1}{W})
+  (types creature)
+  (subtypes antelope)
+  (pt 1 1)
+  ; Discard a card: Prevent all damage that would be dealt to this creature this turn.
+  (activated (cost (discard d (cards-in you hand)))
+    (effect :end-of-turn (prevent (dealt-damage :to-object (o (is this)))))))

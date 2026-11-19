@@ -1,0 +1,14 @@
+(card "Mechanized Production"
+  (oracle-id "39d8406a-90c3-460c-b4e8-0f590573db51")
+  (cost {2}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant artifact you control
+  (enchant (and artifact (controlled-by you)))
+  ; At the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.
+  (triggered (step-begins upkeep :of you)
+    (create-token-copy (enchanted))
+    (if (>= (max-over a (permanents (and artifact (controlled-by you)))
+              (count (permanents (and artifact (controlled-by you) (same-name-as a)))))
+            8)
+      (win-game you))))

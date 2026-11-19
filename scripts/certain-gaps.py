@@ -43,8 +43,9 @@ def defined_keywords(cards):
     return have
 
 
-# What the mana cost parser takes, and {T}/{Q} (tap and untap symbols, written as cost parts).
-PARSED = {'W', 'U', 'B', 'R', 'G', 'X', 'W/P', 'U/P', 'B/P', 'R/P', 'G/P', 'T', 'Q'}
+# What the mana cost parser takes, and {T} (the tap symbol, a cost part). The untap symbol {Q}
+# is not a cost part the language has (107.6; found by probe batch h2-04).
+PARSED = {'W', 'U', 'B', 'R', 'G', 'X', 'W/P', 'U/P', 'B/P', 'R/P', 'G/P', 'T'}
 
 
 def symbol_gap(sym):
@@ -52,7 +53,7 @@ def symbol_gap(sym):
         return None
     if '/' in sym:
         return 'hybrid'
-    return {'C': 'colorless', 'S': 'snow', 'E': 'energy'}.get(sym, sym.lower())
+    return {'C': 'colorless', 'S': 'snow', 'E': 'energy', 'Q': 'untap'}.get(sym, sym.lower())
 
 
 def gaps_of(card, have):

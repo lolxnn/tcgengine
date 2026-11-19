@@ -1,0 +1,15 @@
+(card "Wicked Wolf"
+  (oracle-id "19cede61-1982-47d1-9e0e-49ac6de00798")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 3 3)
+  ; When this creature enters, it fights up to one target creature you don't control.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u)))
+  ; Sacrifice a Food: Put a +1/+1 counter on this creature. It gains indestructible until end of turn. Tap it.
+  (activated (cost (sacrifice f (permanents (and (subtype food) (controlled-by you)))))
+    (put-counters this +1/+1 1)
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))
+    (tap this)))

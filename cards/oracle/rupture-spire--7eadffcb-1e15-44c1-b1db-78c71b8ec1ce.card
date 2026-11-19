@@ -1,0 +1,9 @@
+(card "Rupture Spire"
+  (oracle-id "7eadffcb-1e15-44c1-b1db-78c71b8ec1ce")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, sacrifice it unless you pay {1}.
+  (triggered (enters x (is this)) (unless-pays you (cost {1}) (sacrifice this)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

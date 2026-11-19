@@ -1,0 +1,8 @@
+(card "Tormod's Crypt"
+  (oracle-id "1573f7f9-672c-421a-b1ac-3d0d8aea59ca")
+  (cost {0})
+  (types artifact)
+  ; {T}, Sacrifice this artifact: Exile target player's graveyard.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (target p (players))
+    (exile (cards-in p graveyard))))

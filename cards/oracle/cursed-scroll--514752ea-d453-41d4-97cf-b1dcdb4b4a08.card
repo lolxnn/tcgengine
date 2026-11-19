@@ -1,0 +1,11 @@
+(card "Cursed Scroll"
+  (oracle-id "514752ea-d453-41d4-97cf-b1dcdb4b4a08")
+  (cost {1})
+  (types artifact)
+  ; {3}, {T}: Choose a card name, then reveal a card at random from your hand. If that card has the chosen name, this artifact deals 2 damage to any target.
+  (activated (cost {3} (tap))
+    (target t any-target)
+    (choose-card-name n :by you)
+    (choose-random c (cards-in you hand))
+    (reveal c)
+    (if (> (count (cards-in you hand (and (is c) (named n)))) 0) (damage this 2 t))))

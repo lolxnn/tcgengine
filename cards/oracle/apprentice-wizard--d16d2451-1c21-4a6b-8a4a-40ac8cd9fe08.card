@@ -1,0 +1,8 @@
+(card "Apprentice Wizard"
+  (oracle-id "d16d2451-1c21-4a6b-8a4a-40ac8cd9fe08")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 0 1)
+  ; {U}, {T}: Add {C}{C}{C}.
+  (activated (cost {U} (tap)) (add-mana you {C}{C}{C})))

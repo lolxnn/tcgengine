@@ -1,0 +1,10 @@
+(card "Malamet War Scribe"
+  (oracle-id "8978a30a-7918-4851-92ef-f40fdf90c379")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes cat warrior)
+  (pt 4 3)
+  ; When this creature enters, creatures you control get +2/+1 until end of turn.
+  (triggered (enters x (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (modify-pt 2 1)))))

@@ -1,0 +1,6 @@
+(card "Bloodstone Cameo"
+  (oracle-id "1ce6ae30-33c3-4f05-9286-69b0871b1c2d")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R))))

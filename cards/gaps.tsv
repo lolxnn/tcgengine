@@ -1,9 +1,9 @@
 # id	status	rule	cost	cards	sole	blocked	pattern	description  (scripts/gaps.py; docs/plans/k8-corpus-analysis.md)
-layout/saga	open	715	card-model	194	173	09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb		the saga layout (card model)
+layout/saga	open	715	card-model	194	173	09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb,0daefecb-7189-44bb-9ca0-96a9572cd240,c6655e05-9e31-4a74-a97d-1eeb473fe900,fd9cd2b0-3f43-41a6-b963-c781d0f285e8		the saga layout (card model)
 layout/adventure	open	716	card-model	150	139	93e4308e-e701-440e-861a-a30324654095		the adventure layout (card model)
-layout/split	open	709	card-model	123	49	4744b086-fea2-4992-bfef-68c58cdf9cf0		the split layout (card model)
-layout/modal_dfc	open	712	card-model	98	83			the modal_dfc layout (card model)
-layout/prepare	open	723	card-model	67	44			the prepare layout (card model)
+layout/split	open	709	card-model	123	49	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4,4744b086-fea2-4992-bfef-68c58cdf9cf0		the split layout (card model)
+layout/modal_dfc	open	712	card-model	98	83	0b299983-9f0f-404a-acd1-8f142572b1f1,37783ce6-af58-4ef6-8ab4-587079970307,562d71b9-1646-474e-9293-55da6947a758		the modal_dfc layout (card model)
+layout/prepare	open	723	card-model	72	44	08a0e845-9ef9-4de1-b9fe-4530357346ca	becomes? (prepared|unprepared)|enters prepared	the prepare layout (card model)
 layout/class	open	717	card-model	34	34			the class layout (card model)
 layout/mutate	open	702.140	card-model	34	34			the mutate layout (card model)
 layout/leveler	open	711	card-model	25	25			the leveler layout (card model)
@@ -11,50 +11,50 @@ layout/meld	open	713	card-model	21	20			the meld layout (card model)
 layout/flip	open	710	card-model	19	18			the flip layout (card model)
 layout/prototype	open	719	card-model	19	17			the prototype layout (card model)
 layout/case	open	720	card-model	13	12			the case layout (card model)
-keyword/cycling	open	702.29		399	371			the cycling keyword
-keyword/kicker	open	702.33		249	243	4af2e62f-150e-4fd0-98b0-c6e72f5f9a51,5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa,a5e28749-18ea-4a2b-b7d9-905cf2913d4e,a965898b-9c68-46cb-82a5-a1e11397f68f,fbe25c32-db20-464c-a0ed-d90e75b111a9		the kicker keyword
-keyword/ward	open	702.21		198	139			the ward keyword
-keyword/partner	open	702.124		187	172	e05efd01-0202-4bd6-bac6-c6210819d463		the partner keyword
-keyword/morph	open	702.37		184	184	170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,67457ecb-5ff2-4f5d-9039-b9e80f54bba8,92d17a26-bf73-4b62-b826-4cbe913d5c5e		the morph keyword
+keyword/cycling	open	702.29		399	371	3992369a-2158-4cf8-b7e5-be517b91c1f5,5d957045-acb2-4546-8c19-71511fd497ef,61d2f269-8674-4429-a07c-59972afd9ede		the cycling keyword
+keyword/kicker	open	702.33		249	243	4af2e62f-150e-4fd0-98b0-c6e72f5f9a51,5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa,8959a147-75b1-4f4a-a699-cb354ff55e59,a5e28749-18ea-4a2b-b7d9-905cf2913d4e,a965898b-9c68-46cb-82a5-a1e11397f68f,fbe25c32-db20-464c-a0ed-d90e75b111a9		the kicker keyword
+keyword/ward	open	702.21		198	139	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,3f04c38b-d6bd-405f-b69c-009df87801dd,62511d43-8eaf-405a-9c81-7bd593d3a01e,8054092a-1940-4f4b-991d-81f4d384cdb1		the ward keyword
+keyword/partner	open	702.124		187	172	7683c2b2-a06f-4691-9cc5-1968dc032885,e05efd01-0202-4bd6-bac6-c6210819d463		the partner keyword
+keyword/morph	open	702.37		184	184	170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,67457ecb-5ff2-4f5d-9039-b9e80f54bba8,92d17a26-bf73-4b62-b826-4cbe913d5c5e,979a581b-22a0-4461-8638-d219587323d7,c7a60f81-f7cb-4fd7-b422-963290964069,c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f		the morph keyword
 keyword/crew	open	702.122		182	155	60957bfd-2460-429a-a7a7-d99424946f83		the crew keyword
-keyword/devoid	open	702.114		132	94	69cd25d2-206c-4572-95e7-d66973c94358,9485db26-7e03-4a66-beeb-627a3bc6f367		the devoid keyword
-keyword/convoke	open	702.51		104	91	724c29a2-1783-401e-887c-2189afd5a944		the convoke keyword
-keyword/prowess	open	702.108		94	75	32902854-2c64-431e-9d9c-9a23e52afb1b		the prowess keyword
+keyword/devoid	open	702.114		132	94	5168be9b-ffca-41c5-a944-92a1a2e30779,69cd25d2-206c-4572-95e7-d66973c94358,9485db26-7e03-4a66-beeb-627a3bc6f367		the devoid keyword
+keyword/convoke	open	702.51		104	91	18e856b5-aab7-4802-8cec-1d44dd95d9f7,724c29a2-1783-401e-887c-2189afd5a944,a054b6ed-f6ca-4436-a433-89771ffdd2d6		the convoke keyword
+keyword/prowess	open	702.108		94	75	01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7,32902854-2c64-431e-9d9c-9a23e52afb1b		the prowess keyword
 keyword/goad	open	701.15		85	69			the goad keyword
 keyword/cumulative upkeep	open	702.24		80	76	b3122a15-c7ab-40f1-9632-f5fbc4484c59		the cumulative upkeep keyword
-keyword/affinity	open	702.41		76	70			the affinity keyword
+keyword/affinity	open	702.41		76	70	06df923f-916e-49f4-960a-7b3fb108c704,1ab0a315-0d0d-4247-9bb9-107b35b353d6,799f31fc-3b6f-419a-8e70-b41c8e97f000		the affinity keyword
 keyword/amass	open	701.47		71	63			the amass keyword
 keyword/suspend	open	702.62		70	64			the suspend keyword
 keyword/station	open	702.184		66	63			the station keyword
 keyword/changeling	open	702.73		62	45			the changeling keyword
 keyword/madness	open	702.35		61	59			the madness keyword
-keyword/manifest	open	701.40		59	28			the manifest keyword
+keyword/manifest	open	701.40		59	28	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest keyword
 keyword/unearth	open	702.84		56	53			the unearth keyword
-keyword/explore	open	701.44		55	50	24b5dbe3-578a-4897-8215-e723f00a8f1a		the explore keyword
+keyword/explore	open	701.44		55	50	24b5dbe3-578a-4897-8215-e723f00a8f1a,db65f874-6bf3-4fdb-a977-10b01b7ee2e9		the explore keyword
 keyword/foretell	open	702.143		51	51	294c1fed-9473-4fbe-b10e-71a7a432b98d		the foretell keyword
 keyword/connive	open	701.50		50	40			the connive keyword
-keyword/echo	open	702.30		50	49			the echo keyword
+keyword/echo	open	702.30		50	49	ad75efdb-3e36-4253-be47-1df5a3cf8204		the echo keyword
 keyword/bestow	open	702.103		43	40	13c1ca1e-cd17-49ef-bc31-97bff99ec1e3,ebf2974a-963e-425a-8f8c-55f0a36984c3		the bestow keyword
 keyword/disguise	open	702.168		43	41			the disguise keyword
 keyword/start your engines!	open	702.179		41	6			the start your engines! keyword
 keyword/fear	open	702.36		40	29	6f477e2e-220e-48d9-9236-9564478e796a		the fear keyword
 keyword/shadow	open	702.28		40	37	c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2,cb754749-a769-4c9c-b62b-4972dfc5069f		the shadow keyword
-keyword/buyback	open	702.27		39	37			the buyback keyword
+keyword/buyback	open	702.27		39	37	a58adf82-d9e2-4b47-933e-68180f280ba2		the buyback keyword
 keyword/plot	open	702.170		39	37			the plot keyword
 keyword/venture into the dungeon	open	701.49		38	37			the venture into the dungeon keyword
 keyword/bushido	open	702.45		37	36	bfaf20a7-a11c-4f57-8eb6-b03b5223704d		the bushido keyword
-keyword/cascade	open	702.85		37	32	9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f		the cascade keyword
+keyword/cascade	open	702.85		37	32	2cbccc46-bdef-4dfb-90a4-0278c5c8488a,9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f		the cascade keyword
 keyword/monstrosity	open	701.37		37	34			the monstrosity keyword
 keyword/power-up	open	702.193		37	32			the power-up keyword
-keyword/toxic	open	702.164		37	35			the toxic keyword
+keyword/toxic	open	702.164		37	35	9945c7eb-97a9-42df-a051-1ea514973280		the toxic keyword
 keyword/earthbend	open	701.66		36	32			the earthbend keyword
 keyword/exert	open	701.43		36	34			the exert keyword
 keyword/exhaust	open	702.177		36	22			the exhaust keyword
 keyword/ninjutsu	open	702.49		36	35			the ninjutsu keyword
-keyword/daybound and nightbound	open	702.145		35	32	6e0b3317-394d-42cc-a350-cb5ce051787a		the daybound and nightbound keyword
+keyword/daybound and nightbound	open	702.145		35	32	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,58bd02ae-2676-4c9c-b24e-2bd51be8bde7,6e0b3317-394d-42cc-a350-cb5ce051787a		the daybound and nightbound keyword
 keyword/empower jace	open	701.71		35	31			the empower jace keyword
 keyword/evoke	open	702.74		35	28			the evoke keyword
-keyword/exalted	open	702.83		35	32			the exalted keyword
+keyword/exalted	open	702.83		35	32	53d58401-c318-47e0-aab0-60001c071dbb		the exalted keyword
 keyword/max speed	open	702.178		35	0			the max speed keyword
 keyword/rebound	open	702.88		34	33			the rebound keyword
 keyword/discover	open	701.57		33	31			the discover keyword
@@ -63,9 +63,9 @@ keyword/storm	open	702.40		33	31			the storm keyword
 keyword/entwine	open	702.42		32	32	c77c3618-bc12-46a8-a4ef-073e359ff3f9		the entwine keyword
 keyword/escape	open	702.138		32	30			the escape keyword
 keyword/warp	open	702.185		32	32			the warp keyword
-keyword/manifest dread	open	701.62		30	0			the manifest dread keyword
+keyword/manifest dread	open	701.62		30	0	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest dread keyword
 keyword/saddle	open	702.171		30	29			the saddle keyword
-keyword/splice	open	702.47		30	29			the splice keyword
+keyword/splice	open	702.47		30	29	b377f717-d0c2-4db5-aba2-fa4bfa35de0f		the splice keyword
 keyword/clash	open	701.30		29	28			the clash keyword
 keyword/flanking	open	702.25		29	26			the flanking keyword
 keyword/delve	open	702.66		28	26			the delve keyword
@@ -73,26 +73,26 @@ keyword/horsemanship	open	702.31		28	28	ae8773a3-05f2-4074-9a53-033b0c127235		th
 keyword/waterbend	open	701.67		28	20	3d28886c-46bf-4d2e-a257-cb9016cc3573,8cf88fa8-2f47-4125-a59d-9c2b2d4765a7		the waterbend keyword
 keyword/aftermath	open	702.127		27	0			the aftermath keyword
 keyword/ascend	open	702.131		27	27	3bb518ff-399b-4ce7-b9ad-a1d563dd7792		the ascend keyword
-keyword/overload	open	702.96		27	25			the overload keyword
+keyword/overload	open	702.96		27	25	3567c3c8-b3c7-45b7-935b-b1fdbc973720		the overload keyword
 keyword/sneak	open	702.190		27	26			the sneak keyword
 keyword/blight	open	701.68		26	21			the blight keyword
 keyword/encore	open	702.141		26	26			the encore keyword
 keyword/firebending	open	702.189		26	18	98f9b97b-4c15-4d24-895a-a9bebb68e79b		the firebending keyword
-keyword/populate	open	701.36		26	22			the populate keyword
+keyword/populate	open	701.36		26	22	cb3328b5-a759-4c30-8b1f-202980bb6f6d		the populate keyword
 keyword/soulshift	open	702.46		26	25			the soulshift keyword
-keyword/adapt	open	701.46		25	21			the adapt keyword
+keyword/adapt	open	701.46		25	21	3e254cae-6e14-4a40-bc02-7ca23750bb26		the adapt keyword
 keyword/backup	open	702.165		25	22			the backup keyword
 keyword/disturb	open	702.146		25	24	67a025eb-6e65-435c-becb-b51085175292		the disturb keyword
 keyword/gift	open	702.174		25	25			the gift keyword
 keyword/persist	open	702.79		25	14	bf0ee9da-6071-440c-9149-d441f730fcfb		the persist keyword
 keyword/soulbond	open	702.95		25	24	bf9a6242-b608-46ef-a059-7e757dd52e9b		the soulbond keyword
-keyword/banding	open	702.22		24	23			the banding keyword
+keyword/banding	open	702.22		24	23	f71f01bc-caae-426b-a25a-bfbfeb9feb67		the banding keyword
 keyword/bolster	open	701.39		24	23			the bolster keyword
 keyword/craft	open	702.167		24	21	883a4180-9ede-4249-a4b8-3a29c998fb63		the craft keyword
 keyword/modular	open	702.43		24	20			the modular keyword
-keyword/behold	open	701.4		23	19	c7ca6371-73bb-4717-a148-0804b8f4c1e6		the behold keyword
-keyword/devour	open	702.82		23	21			the devour keyword
-keyword/exploit	open	702.110		23	23			the exploit keyword
+keyword/behold	open	701.4		23	19	82aa1402-4b1c-4343-aba5-dd3271cc1ac5,c7ca6371-73bb-4717-a148-0804b8f4c1e6		the behold keyword
+keyword/devour	open	702.82		23	21	a9a6c2ba-30ba-4e45-9ea0-ea9833342069		the devour keyword
+keyword/exploit	open	702.110		23	23	e0f47fe2-9e97-400e-98c1-a80ca8be66f3		the exploit keyword
 keyword/improvise	open	702.126		23	22			the improvise keyword
 keyword/myriad	open	702.116		23	20			the myriad keyword
 keyword/undying	open	702.93		23	22			the undying keyword
@@ -100,12 +100,12 @@ keyword/collect evidence	open	701.59		22	19			the collect evidence keyword
 keyword/dash	open	702.109		22	21			the dash keyword
 keyword/evolve	open	702.100		22	20	9485db26-7e03-4a66-beeb-627a3bc6f367		the evolve keyword
 keyword/learn	open	701.48		21	19			the learn keyword
-keyword/open an attraction	open	701.51		21	19			the open an attraction keyword
+keyword/open an attraction	open	701.51		21	19	9372f286-5ea6-4abb-b695-1ad5f46efe34		the open an attraction keyword
 keyword/spree	open	702.172		21	21			the spree keyword
 keyword/bargain	open	702.166		20	20	07995092-af6c-43b8-b30b-17e020ead37c		the bargain keyword
 keyword/mentor	open	702.134		20	18	77cff683-013c-4568-8ae0-f86ef0590fe1,98f9b97b-4c15-4d24-895a-a9bebb68e79b		the mentor keyword
-keyword/offspring	open	702.175		20	19			the offspring keyword
-keyword/renown	open	702.112		20	20			the renown keyword
+keyword/offspring	open	702.175		20	19	523d075d-b577-4f24-8c14-9a76761a2eaf		the offspring keyword
+keyword/renown	open	702.112		20	20	59c898d8-14f0-4645-84e7-aeedb2ee6c5e		the renown keyword
 keyword/vanishing	open	702.63		20	19	351988f0-59c6-492d-8a39-efa0329e1447		the vanishing keyword
 keyword/job select	open	702.182		19	19			the job select keyword
 keyword/replicate	open	702.56		19	19			the replicate keyword
@@ -116,10 +116,10 @@ keyword/blitz	open	702.152		17	17			the blitz keyword
 keyword/extort	open	702.101		17	16			the extort keyword
 keyword/fading	open	702.32		17	17			the fading keyword
 keyword/fuse	open	702.102		17	0			the fuse keyword
-keyword/miracle	open	702.94		17	16			the miracle keyword
+keyword/miracle	open	702.94		17	16	a2ae1a1b-5c4f-46ed-90da-bd50ca914e7c		the miracle keyword
 keyword/reconfigure	open	702.151		17	14			the reconfigure keyword
 keyword/retrace	open	702.81		17	11			the retrace keyword
-keyword/teamwork	open	702.194		17	17			the teamwork keyword
+keyword/teamwork	open	702.194		17	17	74a478c8-7498-43a6-ae0b-3964c5815b3d		the teamwork keyword
 keyword/assist	open	702.132		16	15			the assist keyword
 keyword/fabricate	open	702.123		16	15			the fabricate keyword
 keyword/mayhem	open	702.187		16	15			the mayhem keyword
@@ -144,13 +144,13 @@ keyword/annihilator	open	702.86		13	8	785026c5-3f26-489c-8e26-96dd3ca6bc98		the 
 keyword/for mirrodin!	open	702.163		13	13			the for mirrodin! keyword
 keyword/graft	open	702.58		13	13			the graft keyword
 keyword/living metal	open	702.161		13	0			the living metal keyword
-keyword/melee	open	702.121		13	13			the melee keyword
+keyword/melee	open	702.121		13	13	d91dd07a-93e1-4f88-b5f1-faa56df70ed0		the melee keyword
 keyword/mobilize	open	702.181		13	12	36d04190-7ce3-431a-b18e-3a1895ec6fc7		the mobilize keyword
 keyword/outlast	open	702.107		13	11			the outlast keyword
 keyword/riot	open	702.136		13	12			the riot keyword
 keyword/champion	open	702.72		12	9			the champion keyword
 keyword/cleave	open	702.148		12	12			the cleave keyword
-keyword/detain	open	701.35		12	12			the detain keyword
+keyword/detain	open	701.35		12	12	6f6bb2dd-c888-43bd-b9ef-8bd451ab669b		the detain keyword
 keyword/enlist	open	702.154		12	11			the enlist keyword
 keyword/eternalize	open	702.129		12	11			the eternalize keyword
 keyword/freerunning	open	702.173		12	12	b921a672-721e-4bd8-a10b-a6de8c13c7d8		the freerunning keyword
@@ -166,7 +166,7 @@ keyword/harmonize	open	702.180		11	11			the harmonize keyword
 keyword/reinforce	open	702.77		11	9			the reinforce keyword
 keyword/spectacle	open	702.137		11	11			the spectacle keyword
 keyword/surge	open	702.117		11	11			the surge keyword
-keyword/training	open	702.149		11	10			the training keyword
+keyword/training	open	702.149		11	9			the training keyword
 keyword/tribute	open	702.104		11	11			the tribute keyword
 keyword/beam me up	open	702.196		10	10			the beam me up keyword
 keyword/companion	open	702.139		10	0			the companion keyword
@@ -206,65 +206,105 @@ keyword/assemble	open	701.45		1	1			the assemble keyword
 keyword/aura swap	open	702.65		1	1			the aura swap keyword
 keyword/decayed	open	702.147		1	1			the decayed keyword
 keyword/transfigure	open	702.71		1	1			the transfigure keyword
-prose/reflexive-trigger	open	603.12		365		0feacc7c-b93e-4322-bc8b-b3c19006128e,369aa9a6-af8a-432c-adff-ced2bb203dc7,d4c1dbc8-23d8-49e0-bc2d-d005e9215172	\bwhen (you|they|that player|he or she|an opponent) (do|does)\b	a reflexive triggered ability: created during resolution, triggers immediately when the player takes (or doesn't take) the action, and chooses its targets as it goes on the stack ("When you do, ...")
-prose/copy-with-exceptions	open	707.9		213		83b43aba-bf9c-4da2-967d-9daa632e97d2,c7ca6371-73bb-4717-a148-0804b8f4c1e6	copy of [^.]*, except	copy with exceptions (copiable modifications to a copy effect: isn't legendary, is also a type, has an ability)
-prose/turned-face-up-trigger	open	708.8, 702.37e		119		170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,92d17a26-bf73-4b62-b826-4cbe913d5c5e	(^|\n)(when|whenever) [^.(]* (is|are) turned face up	a trigger event pattern for a permanent being turned face up (the turn-face-up verb exists, no event pattern matches it)
-prose/until-end-of-your-next-turn	open	611.2a		99		66914a34-59b3-48a0-9305-ebd956d34f02	until the end of your next turn	effect duration: until the end of your next turn
-prose/nth-event-each-turn-trigger	open	603.2, 603.4		93		369aa9a6-af8a-432c-adff-ced2bb203dc7,7c376ea9-d50a-4cc3-ae40-7bac3a926f20,c566317e-cd82-46c1-b506-f41256d815f6	whenever (you|a player|an opponent|each opponent) casts? (your|their) (first|second|third|fourth|fifth)[a-z ,-]* spell (each|during)	a trigger on the Nth spell a player casts each turn, checked when the event happens (not an intervening if: a :if (= (this-turn (casts …)) 2) would fail on resolution after a third spell is cast in response)
+prose/reflexive-trigger	open	603.12		365		0feacc7c-b93e-4322-bc8b-b3c19006128e,369aa9a6-af8a-432c-adff-ced2bb203dc7,620a2037-8bf5-48e0-af94-f4f7d3650c60,d4c1dbc8-23d8-49e0-bc2d-d005e9215172	\bwhen (you|they|that player|he or she|an opponent) (do|does)\b	a reflexive triggered ability: created during resolution, triggers immediately when the player takes (or doesn't take) the action, and chooses its targets as it goes on the stack ("When you do, ...")
+prose/copy-with-exceptions	open	707.9		213		42b10f0f-19cd-45d2-a2db-d5463ddc5e5b,83b43aba-bf9c-4da2-967d-9daa632e97d2,c7ca6371-73bb-4717-a148-0804b8f4c1e6	copy of [^.]*, except	copy with exceptions (copiable modifications to a copy effect: isn't legendary, is also a type, has an ability)
+prose/turned-face-up-trigger	open	708.8, 702.37e		119		170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,7d0d7480-fddf-4841-bc2a-239e03f97f60,92d17a26-bf73-4b62-b826-4cbe913d5c5e	(^|\n)(when|whenever) [^.(]* (is|are) turned face up	a trigger event pattern for a permanent being turned face up (the turn-face-up verb exists, no event pattern matches it)
+prose/keyword-counters	open	122.1b, 613.1f		114		0daefecb-7189-44bb-9ca0-96a9572cd240	(flying|first strike|double strike|deathtouch|decayed|exalted|haste|hexproof|indestructible|lifelink|menace|reach|shadow|trample|vigilance) counters?	keyword counters (flying, vigilance, deathtouch, … counters) granting their keyword to the object they are on; put-counters accepts any counter name but the kernel gives no keyword (only +1/+1 and -1/-1 counters change characteristics, chars.rs apply_counters)
+prose/stun-counter	open	122.1d		99		4c0a8eed-f2e2-4821-8011-6e6ad2081936	stun counters?	the stun counter rule: a permanent with stun counters that would untap has one removed instead (a game rule in the kernel; put-counters accepts `stun` as a free counter name, but nothing enforces it)
+prose/until-end-of-your-next-turn	open	611.2a		99		4254c048-7207-4ca0-bd20-ebb418d9ed1a,66914a34-59b3-48a0-9305-ebd956d34f02	until the end of your next turn	effect duration: until the end of your next turn
+prose/nth-event-each-turn-trigger	open	603.2, 603.4		93		369aa9a6-af8a-432c-adff-ced2bb203dc7,523d075d-b577-4f24-8c14-9a76761a2eaf,53d58401-c318-47e0-aab0-60001c071dbb,7c376ea9-d50a-4cc3-ae40-7bac3a926f20,7ed52301-81ea-4e7f-b985-cfab0593cae4,beb02f49-95a6-49bf-b176-4e4b2ab5b651,c566317e-cd82-46c1-b506-f41256d815f6,f7620c46-b3d8-4694-ac7c-a43933c86c22	whenever (you|a player|an opponent|each opponent) casts? (your|their) (first|second|third|fourth|fifth)[a-z ,-]* spell (each|during)	a trigger on the Nth spell a player casts each turn, checked when the event happens (not an intervening if: a :if (= (this-turn (casts …)) 2) would fail on resolution after a third spell is cast in response)
+prose/mana-of-any-one-color	open	106.1a		89		da307ea2-4df7-4d6b-be0f-9dc6ac93db61	add (x|two|three|four|five|six|seven|eight|ten|that much|an amount of) mana of any one color	adding N mana (N > 1, or an expression) all of one color chosen by the player: (add-mana P (one-of …)) adds exactly one mana and ignores :times, and a chosen color (choose-color) can't be fed into add-mana since there is no color-valued mana spec
 prose/roll-a-die	open	706.1, 706.2		89		d360ce89-d80d-4be6-be8c-7e7758cd5840	\broll(s|ed)? (a|one|two|three|four|five|six|x|\d+|that many) (d\d+|(\d+|six|four|twenty)-sided di(c)?e)|\broll(s)? (a|one|two) d\d+	a verb rolling an N-sided die (or several) and binding the result, for result tables and comparisons
-prose/cast-trigger-of-the-spell-itself	open	113.6k		88		e05efd01-0202-4bd6-bac6-c6210819d463	(^|\n)When you cast this spell	a triggered ability of a spell that functions on the stack: "When you cast this spell" (triggers are only listened for on the battlefield, command zone and graveyard)
-prose/card-types-among	open	205.2a		85		0ae74149-60fc-407a-8782-8865458606b5	card types among cards in	an expression counting the distinct card types among a set of cards (delirium and similar)
+prose/cast-trigger-of-the-spell-itself	open	113.6k		88		5168be9b-ffca-41c5-a944-92a1a2e30779,c0cb1f37-1679-42c7-a794-81e088157eeb,e05efd01-0202-4bd6-bac6-c6210819d463	(^|\n)When you cast this spell	a triggered ability of a spell that functions on the stack: "When you cast this spell" (triggers are only listened for on the battlefield, command zone and graveyard)
+prose/cycle-trigger	open	702.29c		87		61d2f269-8674-4429-a07c-59972afd9ede,620a2037-8bf5-48e0-af94-f4f7d3650c60	when(ever)? (you|a player) cycles?\b	an event pattern for a player cycling a card (discarding it to pay a cycling cost), triggering from the zone the card ends up in
+prose/card-types-among	open	205.2a		85		0ae74149-60fc-407a-8782-8865458606b5,3da5fbe2-e47b-4a1d-9e73-393f37314fa3,99e89098-bc55-4297-9407-ab9256b609da	card types among cards in	an expression counting the distinct card types among a set of cards (delirium and similar)
+prose/activated-ability-cost-reduction	open	602.2b, 601.2f		80		097992a9-7b88-4c3f-8191-1ff10a4a735d,3e254cae-6e14-4a40-bc02-7ca23750bb26	this ability costs \{[0-9x]\} less to activate|abilities[^.]* cost \{[0-9x]\} less to activate	a cost reduction applying to an activated ability's activation cost ('this ability costs {1} less to activate for each …', 'abilities of creatures you control cost {2} less to activate'); (cost-reduction PRED N) only changes spells' costs
+prose/enters-transformed	open	712.11a, 701.27j		67		c6655e05-9e31-4a74-a97d-1eeb473fe900	battlefield transformed	putting a double-faced card onto the battlefield transformed (back face up): move has no :transformed option, and transform only turns a permanent already on the battlefield
 prose/each-player-may-then-act-simultaneously	open	101.4, 101.4b		66		43923f24-7e95-4934-9a5c-8d9a5e06ddea	each (opponent|other player|player) may (scry|draw|search|put|return|create|discard|sacrifice|look|mill|surveil|exile|pay)	each opponent in turn order decides whether to take an optional action, then those who accept act (here: all look at their top card at once, then place it in turn order); (for-each p (opponents) (may :by p …)) lets a later opponent decide after seeing an earlier one's whole action. The first half of prose/each-opponent-may-for-each-who-does (h1-10), without the count
 prose/monarch	open	726		63		53129de9-4809-4c8c-9d11-37369899e70a,652e71a9-e46f-41b3-8695-76b3606b1955,c3601f22-7b22-4116-8633-ba67841524bd	\bmonarch\b	the monarch designation: becoming the monarch, its two inherent triggers (draw at the monarch's end step; combat damage to the monarch passes it), and the condition "you're the monarch" (also used by: If you're the monarch, instead each opponent loses 6 life unless they discard two cards.)
 prose/devotion	open	700.5, 700.5a		61		63e596a2-9126-4af6-8782-c38687d664ad	devotion to	an expression for a player's devotion to a color (or pair of colors): the number of mana symbols of that color among the mana costs of permanents they control, hybrid symbols counted once, computed before type-changing effects (700.5a) so a God's own 'isn't a creature' static doesn't depend on itself
+prose/put-onto-battlefield-attacking	open	508.4		57		40bb7b6b-a75d-4b59-ba45-a5801dcd59a1,b9ca8ead-c267-4170-a6c8-04498330c82b	\bput [^.]*onto the battlefield[^.]*\battacking	moving an existing card onto the battlefield attacking (tapped and attacking): (move … :to battlefield :tapped) has no :attacking option; only create-tokens takes :attacking, though the kernel already implements 508.4 for tokens
 prose/count-different-names	open	201.2b		56		ce25dd89-dcc7-4576-b148-ef4c1cd5290c	differently named|with different names	an expression counting the distinct names among a set of objects (objects without a name don't count, 201.2b)
 prose/choose-n-modes	open	700.2		54		7aae0a3d-8882-4485-a126-f06ea6593dcb,9f0bd777-f79d-47cd-83e3-85b80d5e7942	choose (two|three|four|five|up to (two|three|four|five))( —|\. )	a modal spell choosing exactly N modes (choose-one has only one mode or :one-or-more)
+prose/move-counter-of-any-kind	open	122.5		54		e8fbcafd-3617-4cd7-b55d-457fb7b60162	move (a|one|any number of|all|x) counters? from	moving counters of a kind chosen on resolution (any kind the object has) from one object to another (122.5); counter kinds are fixed atoms in remove-counters / put-counters, so only a named kind can be moved
 prose/the-ring-tempts-you	open	701.54		54		8b0a0991-2327-45ea-b47f-c31db367fa1d	the Ring tempts you	the keyword action 'the Ring tempts you': give the player The Ring emblem if they lack one, advance its level, choose a creature they control as Ring-bearer (a designation); plus 'whenever the Ring tempts you' and 'is your Ring-bearer' checks
 prose/extra-turn	open	500.7		53		fe1b0b19-0994-4bc7-ab6c-d1419d274f40	takes? an extra turn after this one	verb: a player takes an extra turn after this one (adds a turn to the turn order)
+prose/outside-the-game	open	400.11, 400.11a, 400.11b		53		9794e31f-e73d-4aa0-a421-dc496080c987	outside the game	cards outside the game (a player's sideboard) as a set a search or choice can draw from and bring into the game; no expression names objects outside the game's zones
 prose/look-at-top-of-library-any-time	open	401.5		52		14fe4531-96cd-415b-aa4a-b41fd271d902	you may look at the top card of your library any time	a player may look at the top card of their library any time (private knowledge, not revealed to all); play-from-top exists but plays with the top card revealed (Garruk's Horde), which is wrong for these cards
-prose/spend-mana-as-though	open	609.4b		50		eea64b1f-d6a9-4f72-8612-efab4b124b63	mana as though it were	spend mana as though it were mana of another color/type
+prose/spend-mana-as-though	open	609.4b		50		4254c048-7207-4ca0-bd20-ebb418d9ed1a,eea64b1f-d6a9-4f72-8612-efab4b124b63	mana as though it were	spend mana as though it were mana of another color/type
 prose/colors-of-mana-spent-to-cast	open	601.2h		48		58a2d15f-1b4b-4303-b524-8cc0d1b3e7d2	colors? of mana spent to cast	the number of colors of mana spent to cast a spell (converge, sunburst); related to prose/amount-of-mana-spent-to-cast
+prose/additional-combat-phase	open	500.8		46		de8c0e2d-3207-4bc6-83ef-91e33b26a981	additional combat phase	a verb adding phases to the current turn: an additional combat phase after this phase, optionally followed by an additional main phase (only skip-next-combat exists)
+prose/as-enters-pay-or-enters-tapped	open	614.12, 614.1c		45		562d71b9-1646-474e-9293-55da6947a758	as this \w+ enters, you may [^.]*\. if you don't, (it|this \w+) enters tapped	an as-enters replacement whose optional payment decides a modification of the same entering event ("As this land enters, you may pay N life. If you don't, it enters tapped"): (replace (enters …) (modify tapped)) can't depend on a choice made as it enters, and (as-enters …) can't make the permanent enter tapped
+prose/put-onto-battlefield-attacking-specified	open	508.4		43		38515f89-348b-4cf3-b7bd-1f6fe4ce2fba	tapped and attacking (that player|that opponent)	an effect that puts a creature onto the battlefield attacking a specified player (or a planeswalker that player controls): create-tokens :attacking always lets the controller choose among everything attackable (the 508.4 note says the language has no form for an effect that specifies what it attacks)
+prose/return-to-hand-cost	open	118.1, 602.1a		42		bf325b3a-0b28-4660-8b51-4334b59a9034	(?:^|\n)[^:\n."]*return [^:\n."]* to (?:its|their) owner'?s'? hands?[^:\n."]*:	a cost component returning permanents (this one, or N chosen from a set you control) to their owner's hand; (cost …) has tap, tap-untapped, sacrifice, discard, exile-from, mill, pay-life, remove-counters, but no return-to-hand
+prose/target-opponent-or-permanent	open	115.1, 601.2c		42		5168be9b-ffca-41c5-a944-92a1a2e30779	target (opponent or [a-z ]*(planeswalker|permanent|battle|creature)|[a-z ]*(permanent|creature|planeswalker) or opponent)	a target set that mixes a subset of players (opponents) with objects: players-or adds every player, and union takes only objects, so 'target opponent or planeswalker' / 'target permanent or opponent' can't exclude you
 prose/noncombat-damage	open	120.2b, 510.2		40		0ae74149-60fc-407a-8782-8865458606b5	noncombat damage	a noncombat filter on damage event patterns (triggers and replacements): damage that isn't combat damage
-prose/commander-designation	open	903.3		39		0456ec64-2c81-4763-a352-8ff64a4c3d6b,53129de9-4809-4c8c-9d11-37369899e70a	you control (your|a) commander	the commander designation of a card (903.3) and a predicate for it ('you control your commander' / 'a commander')
+prose/room-door-unlocking	open	709.5h, 709.5i		40		2b46394e-d337-4b1a-88e6-7fdac2ee4ac4	when(ever)? you (fully )?unlock (this door|a room)	an event pattern for a player unlocking a half (door) of a permanent with a shared type line, or fully unlocking it (Room designations 709.5c-g)
+prose/commander-designation	open	903.3		39		0456ec64-2c81-4763-a352-8ff64a4c3d6b,53129de9-4809-4c8c-9d11-37369899e70a,f0f79389-95f1-4110-9d3d-91779bc71604	you control (your|a) commander	the commander designation of a card (903.3) and a predicate for it ('you control your commander' / 'a commander')
 prose/effect-loses-the-game	open	104.3e		39		674e2683-31c0-4fee-95fb-98b1201e41e7	(target (player|opponent)|that player|each opponent|each player|you|they) loses? the game	verb: a player loses the game by an effect (there is (win-game P) and a loses-game event pattern, but no lose-game verb)
+prose/face-down-predicate	open	708.2		37		7d0d7480-fddf-4841-bc2a-239e03f97f60	face-down (creatures?|permanents?)	an object predicate for a face-down permanent or spell (the language can turn objects face down/up but no predicate selects face-down ones)
 prose/pt-counters-other-than-plus-minus-one	open	122.1a, 613.4c		36		5542afeb-285f-4889-9d09-46ce20d0d189	(?<![0-9/])(?!\+1/\+1|-1/-1)[+-][0-9]+/[+-][0-9]+ counter	+X/+Y and -X/-Y counters other than +1/+1 and -1/-1 changing power and toughness in layer 7c; the kernel's counter application reads only +1/+1 and -1/-1
+prose/do-this-only-once-each-turn	open	603.2h		35		e8fbcafd-3617-4cd7-b55d-457fb7b60162	do this only once each turn	'Do this only once each turn' on a triggered ability: it triggers only if its controller hasn't yet taken the indicated action this turn (declining leaves it able to trigger again); :once-each-turn limits triggering, not taking the action
 prose/one-shot-cast-permission	open	601.2, 611.2a		35		5d451958-25f3-4e70-8be2-c832f60f39e9	may cast (a|an|one) [a-z ]*spells? from among	one-shot cast permission: may cast one spell from among a set of cards for a duration (used up by the first cast)
+prose/specific-mana-spent-to-cast	open	601.2h		35		42b10f0f-19cd-45d2-a2db-d5463ddc5e5b	if (\{[wubrgc]\})+ (was|were) spent to cast	a condition on the spell that mana of given colors was spent to cast it ("if {R}{G} was spent to cast this spell"), read from the recorded payment; related to prose/colors-of-mana-spent-to-cast but tests specific symbols
+prose/spell-copied-trigger	open	707.10		35		0b299983-9f0f-404a-acd1-8f142572b1f1	whenever (you|a player|an opponent) (casts? or )?cop(y|ies) an? [a-z ]*spell	a trigger event pattern for a player copying a spell (putting a copy on the stack); a copy isn't cast, so (casts …) doesn't see it and the kernel has no copy event (Magecraft: 'whenever you cast or copy')
+prose/vote	open	701.38		35		85ccae95-92c4-41ff-96fd-dcb515dc568e	\bvotes? for\b	the keyword action vote: starting with a given player, each player in turn order votes for one of the listed options, and the result (most votes, ties) is read by the effect
 prose/conditional-mode-count	open	700.2		34		a5e28749-18ea-4a2b-b7d9-905cf2913d4e	choose one\. if [^.]*, (you may )?choose (any number|both|two|three|one or more|up to [a-z]+)( instead)?	the number of modes to choose depends on a condition known as the spell is cast (kicked, controlling a commander): 'choose one; if …, choose any number / both instead'. (choose-one) and (choose-one :one-or-more) fix the count statically
 prose/can-be-your-commander	open	903.3a		32		56773795-bd8b-4ac4-8f2c-a9d6275989bb	can be your commander	the deck-construction ability that lets a non-creature card be a commander (Commander variant); no commander concept exists
+prose/mana-doesnt-empty	open	106.4, 500.5		30		fd9cd2b0-3f43-41a6-b963-c781d0f285e8	mana as steps and phases end	mana that doesn't empty from the pool as steps and phases end (for a duration: until end of turn, or a standing static), an option on add-mana or a player modifier
+prose/transforms-into-trigger	open	701.27f		28		1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a	\b(whenever|when)\b[^.]*\btransforms into\b	an event pattern for a permanent transforming (into a face with given characteristics), so a trigger can fire on 'enters or transforms into NAME'; there is a transform verb and a transformed predicate, but no transform event pattern
 prose/dealt-damage-this-turn-predicate	open	120.3		27		294c1fed-9473-4fbe-b10e-71a7a432b98d,34424168-1353-46a9-9e60-d09a344c3573	(creature|planeswalker|permanent)s?[^.]{0,40} (that was|that were|that's been|that has been) dealt damage this turn	object predicate: was dealt damage this turn by any source; only (dealt-damage-by SOURCE) for one given source exists, and (dealt-damage-this-turn P) takes players only
 prose/amount-of-mana-spent-to-cast	open	601.2h		25		e05efd01-0202-4bd6-bac6-c6210819d463	(amount|number) of mana (that was )?spent to cast (it|this|that|them)	an expression for the amount of mana spent to cast a spell (recorded from the payment)
+prose/attacking-a-given-player	open	506.3, 508.1b		25		7709ed84-ed71-4dd2-b002-b257418dd79e	(that's|that are|that is|creatures?) attacking (you|that player|them)\b	an object predicate: attacking a given player (its attack target is that player, not a planeswalker or battle); only the unary `attacking` predicate and (attack-target X) of a bound object exist, and no predicate can refer to the candidate's own attack target
+prose/blocks-if-able	open	509.1c		25		0cb7f468-070a-463c-b00c-16db3421d16a	blocks? (this turn|each combat|this combat) if able	a blocking requirement with no named attacker ('blocks [this turn/each combat] if able': one requirement, obeyed by blocking any attacker); must-block takes a specific attacker, and (must-block (permanents attacking)) makes one requirement per attacker, which changes the 509.1c maximum when the creature can block several attackers or when other requirements compete
 prose/land-played-trigger	open	305.1, 116.2a		25		fe1b0b19-0994-4bc7-ab6c-d1419d274f40	whenever (you|a player|an opponent|that player|another player) plays? (a|an) [a-z ]*(land|card)\b	event pattern for playing a land (the special action), so 'whenever you play a card/land' can trigger on land plays as well as casts
-prose/cast-from-zone	open	601.2a		23		616c7f45-5295-4b8c-a828-ff3a5ba4d917	(this spell|it|that spell) was(n't| not)? cast from (a|your|their|its owner's) (graveyard|hand|exile|library)	the zone a spell was cast from, as a condition on the spell (no expression reads it)
+prose/batch-trigger-count	open	603.2c, 508.3c		23		40bb7b6b-a75d-4b59-ba45-a5801dcd59a1,4a3fdb8e-4699-4bd9-84e6-3cc7fea0e1ef	whenever (you attack with (two|three|four|five|six|seven|[0-9]+) or more creatures|one or more [^.]* attack[^.]*, [^.]*that many)	the number of events in the batch a one-or-more trigger matched, readable at trigger time ('whenever you attack with three or more creatures', not an intervening if) and in the effect ('whenever one or more Sphinxes you control attack, … that many'); (one-or-more PATTERN) binds only the first matching event
+prose/cast-from-zone	open	601.2a		23		11293f96-3263-45e5-89fc-850df6b25a63,18e856b5-aab7-4802-8cec-1d44dd95d9f7,2cbccc46-bdef-4dfb-90a4-0278c5c8488a,616c7f45-5295-4b8c-a828-ff3a5ba4d917,b850015f-527f-4e5a-87a6-46a0814bdb70	(this spell|it|that spell) was(n't| not)? cast from (a|your|their|its owner's) (graveyard|hand|exile|library)	the zone a spell was cast from, as a condition on the spell (no expression reads it)
+prose/chosen-objects-with-different-values	open	601.2c, 701.23		23		562d71b9-1646-474e-9293-55da6947a758	(target|up to \w+|any number of)[^.]*?(cards?|creatures?|permanents?) (with|that each have|that have|each with) (a )?different (names|mana values?|powers?)	a constraint on a multi-object choice (targets, search, choose) that the chosen objects each have a different value of a characteristic (mana value, name, power); target and :any-number exist, the cross-object distinctness does not
 prose/counters-put-by-player	open	122.6, 122.6a		22		f7289e62-ce5e-4f11-8d64-9fb62531b578	whenever you put one or more [^.]*counters on	the player who puts counters, in the counters-put event pattern (:by PLAYERS)
 prose/repeated-modes	open	700.2d		22		9f0bd777-f79d-47cd-83e3-85b80d5e7942	you may choose the same mode more than once	choosing the same mode more than once; the mode runs that many times in sequence, each with its own targets
 prose/scry-trigger	open	701.22d		22		56773795-bd8b-4ac4-8f2c-a9d6275989bb	whenever (you|a player|an opponent|another player) scr(y|ies)	an event pattern for a player scrying (no scry event exists; scry is a prelude verb), carrying the number of cards looked at
+prose/trigger-event-condition	open	603.2, 603.4		22		8a2946ad-7a7b-4cda-8591-da8c7da5e072	\b(whenever|when) [^.]* while (you|an opponent|a player|your|there|no|each|another)\b	a condition on the trigger event checked only when the event happens ('whenever this creature attacks while you control …'), not an intervening if: the ruling says it isn't checked again on resolution, while :if (603.4) rechecks it and would wrongly do nothing if the power-4 creature left in response
 prose/hexproof-from-quality	open	702.11d, 702.11e, 702.11f		19		785026c5-3f26-489c-8e26-96dd3ca6bc98	hexproof from	the "hexproof from [quality]" variant of hexproof (a hexproof ability for 'loses hexproof' and 'has hexproof' checks, 702.11e); cant-be-targeted-by alone isn't a hexproof ability
+prose/flash-if-additional-cost	open	601.3c		18		82aa1402-4b1c-4343-aba5-dd3271cc1ac5	you may cast this spell as though it had flash if	a spell's own permission to be cast as though it had flash only if an optional additional cost is paid (the cost becomes required once timing relies on it); flash-for is an unconditional player modifier and additional-cost is mandatory
 prose/skip-step	open	614.10, 500.11		18		4297ab35-9f16-4d9e-af77-010469ec4f59,84342991-b925-4064-a88f-b6d60fd931e7	skips? (their|your) (untap|upkeep|draw) steps?	skip a step (static replacement: players skip their untap/upkeep/draw steps)
 prose/chosen-player	open	614.12a		17		75f047dc-4a51-494d-8765-fa7502d1fd06	(^|\n)as [^.(]{1,40} enters, choose (an opponent|a player|another player)	remembering a player chosen as a permanent enters and referring to 'the chosen player' later: (remember V) and (chosen) carry only values (Int), not players; choose-player exists only as a resolution statement
+prose/life-lost-this-turn	open	119.3		16		b09206a4-8b73-4125-8b79-53f6fd511b16	life (that )?(they|you|that player|your opponents|opponents|each opponent|he or she|target opponent|target player|an opponent)( have| has)? lost this turn	an expression for the total amount of life a player lost this turn (the sum of life-loss event amounts; (this-turn PATTERN) only counts events)
+prose/mana-spent-from-source-type	open	601.2h, 400.7d		16		4ba37a9e-6b80-4099-bd79-736123d0554b	mana from an? [a-z]+ (was )?spent|for each mana from an? [a-z]+ spent	an expression for the amount of mana spent to cast a spell that was produced by sources of a given kind (a Treasure, a Cave, an artifact), recorded from the payment and readable by the permanent it became (400.7d)
+prose/cant-play-lands	open	305.1, 101.2		14		a83f25e3-4d84-4c9b-ab12-19b8d326e459	can't (cast spells or )?play lands|can't play (a )?land	a player modifier forbidding playing lands (optionally only land cards matching a predicate or from a zone), the land-play counterpart of cant-cast; the language has cant-cast and extra-land-drops but nothing stops a land play
+prose/repeat-action-n-times	open	608.2c, 701.36a		14		cb3328b5-a759-4c30-8b1f-202980bb6f6d	\b(populate|proliferate|investigate|explores?|connive|amass \w+|venture into the dungeon|incubate \w+|scry \w+|surveil \w+|clash|discover \w+)[^.]{0,20}? (x|that many|n) times\b	a statement repeating a body a computed number of times ("populate X times", "proliferate X times"): for-each ranges over players or objects only, and there is no repeat over an integer
 prose/delayed-trigger-intervening-if	open	603.4, 603.7		13		53129de9-4809-4c8c-9d11-37369899e70a	\b(when|whenever|at the beginning of) [^.]*(this turn|next (end step|upkeep|turn))[^.]*, if 	an intervening-if condition on a delayed triggered ability ((delayed PATTERN :once :this-turn BODY) takes no :if; an (if …) in the body only checks on resolution)
 prose/grant-ability-to-later-spells	open	611.2c, 601.2		13		9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f	as you cast spells|spells you cast this turn (have|gain)|until end of turn, [^.]*spells you cast[^.]* (have|gain)|(the )?next [^.]*spells? you cast this turn [^.]*(has|have|gains?) 	an effect that grants an ability to spells cast later (as they're cast, so their own cast triggers see it): 'as you cast spells … they gain X', 'the next spell you cast this turn has X'; (effect …) fixes its affected set at resolution (611.2c) and a delayed cast trigger would grant it too late
+prose/double-each-kind-of-counter	open	701.10e		12		debce64a-18bd-42f5-9e85-158c2242e9e9	double the number of each kind of counters?	doubling every kind of counter on an object (701.10e applied to each kind present): (double-counters OBJS KIND) takes one named kind and add-counter-of-each-kind adds only one of each, so 'each kind' can't be composed (the kinds are open-ended)
 prose/counter-threshold-trigger	open	603.2, 122.6		11		369aa9a6-af8a-432c-adff-ced2bb203dc7	when the \w+ \S+ counter is put on	a trigger on the Nth counter of a kind being put on a permanent (the count crossing N), checked when it triggers only
-prose/target-chosen-by-another-player	open	601.2c, 603.3d		11		b3122a15-c7ab-40f1-9632-f5fbc4484c59	target[^.]{0,40} of (an|that|target) (opponent|player)'s choice	a target slot whose target is chosen by a player other than the ability's controller (an opponent of their choice); (target …) has no :by option
+prose/target-chosen-by-another-player	open	601.2c, 603.3d		11		b3122a15-c7ab-40f1-9632-f5fbc4484c59,bf20bc37-3205-45af-a3be-05d6835c0d87	target[^.]{0,40} of (an|that|target) (opponent|player)'s choice	a target slot whose target is chosen by a player other than the ability's controller (an opponent of their choice); (target …) has no :by option
 prose/targets-a-player	open	115.1, 115.10		11		a8f5cfa7-4956-4182-8e44-acf3493239f0	(spells?|abilit(y|ies)) that targets? (only )?(you|a player|that player|an opponent|one or more players)	predicate on spells/abilities: one of its targets is a given player ((targets PRED) only matches object targets; player targets always fail)
-prose/blocking-or-blocked-by	open	509.1g, 509.1h		10		5542afeb-285f-4889-9d09-46ce20d0d189	(creature|creatures) blocking or blocked by (this creature|it|~)	object predicate relating two creatures in combat: blocking a given creature, or blocked by it (only the unary `attacking` / `blocking` predicates and the blocks / blocked-by event patterns exist)
+prose/blocking-or-blocked-by	open	509.1g, 509.1h		10		376601b6-fe51-4e2d-8ec6-98f965d649a3,5542afeb-285f-4889-9d09-46ce20d0d189	(creature|creatures) blocking or blocked by (this creature|it|~)	object predicate relating two creatures in combat: blocking a given creature, or blocked by it (only the unary `attacking` / `blocking` predicates and the blocks / blocked-by event patterns exist)
 prose/each-opponent-may-for-each-who-does	open	101.4		10		6874be51-623d-4eaf-a67a-2fcbb9a8ceca	tempting offer —|for each (opponent|player) who (does|doesn't)	each opponent decides in turn order whether to take an action, those who accept act simultaneously, then the number who accepted is counted (for-each with may acts one by one and nothing counts the yeses); not prose/any-opponent-may, which stops at the first taker
 prose/maximum-hand-size	open	402.2		9		eb23aed0-c450-4e57-96f2-2866dceca004	maximum hand size is (reduced|increased)	maximum hand size modified (402.2)
+prose/planeswalk-and-chaos	open	701.31, 311.7, 901		9		85ccae95-92c4-41ff-96fd-dcb515dc568e	\bplaneswalk(s|ed)?\b(?! ability)|chaos ensues	the Planechase actions planeswalk and 'chaos ensues' (the planar deck, plane cards and chaos abilities)
 prose/activation-limit-per-turn	open	602.5b		8		bf526a0d-65cc-445f-b2b8-19a2cfdd836b	activate no more than (twice|[a-z]+ times) each turn	an activation restriction 'no more than N times each turn' (only :once-each-turn exists; no event pattern counts activations for an :if)
 prose/any-opponent-may	open	101.4		8		12c78cc4-7fbe-4639-bef7-bf959a0d6d68	any opponent may	"any opponent may": a choice offered to each opponent in turn order until one takes it (101.4)
+prose/blockable-as-though-no-landwalk	open	702.14c		8		232d7613-4156-4bf5-9746-97fc79e4193d	blocked as though (it|they) didn't have \w+walk	a modifier making creatures blockable as though they didn't have a given landwalk (the evasion is ignored, the ability stays: removing the keyword would not be exact)
 prose/first-card-drawn-in-draw-step	open	504.1		8		8687948c-456b-495b-9b31-f818c65624b6	except the first one	an event condition scoped to the current step: whether a draw is the first card a player drew in their draw step (504.1); (this-turn PATTERN) counts the whole turn, so a draw in upkeep would shift the count
 prose/legendary-spell-casting-restriction	open	205.4e		8		a43e98d1-684a-4198-bc7e-877b9f6d5357	you may cast a legendary (sorcery|instant) only if	the casting restriction of legendary instants and sorceries (castable only while you control a legendary creature or planeswalker); the kernel doesn't enforce it and there is no per-card cast condition to compose it from. The regex only finds the reminder text: 36 cards in the corpus are legendary instants or sorceries by type line
 prose/no-loss-at-zero-life	open	104.3b		8		6598d988-d60e-4441-88b6-8d0995c4675a	don.t lose the game for having 0 or less life	not losing for 0 or less life; damage as though infect (104.3b)
-prose/next-spell-cost-reduction	open	601.2f		7		56773795-bd8b-4ac4-8f2c-a9d6275989bb	next [a-z ]*spell (you cast|that player casts) this turn costs \{?[0-9X]	a one-shot cost reduction created by a resolving effect that applies to the next matching spell its player casts this turn and is then used up (cost-reduction exists only as a static ability)
+prose/ability-functions-in-command-zone	open	113.6b, 408.1		7		4a3fdb8e-4699-4bd9-84e6-3cc7fea0e1ef	is in the command zone or on the battlefield	an ability that functions from the command zone (eminence: 'as long as ~ is in the command zone or on the battlefield'); `:zone` accepts no command zone
+prose/attack-cost-any-defender	open	508.1h		7		ff942899-a70d-4fca-b125-9712aa635fff	can't attack (or block )?unless (its|their) controller	a cost to attack (508.1h) that applies to a creature whichever player or planeswalker it attacks; (attack-tax PLAYER COST) only taxes creatures attacking one given player, and (defending-player it) is unknown while attackers are being declared in multiplayer
+prose/next-spell-cost-reduction	open	601.2f		7		5168be9b-ffca-41c5-a944-92a1a2e30779,56773795-bd8b-4ac4-8f2c-a9d6275989bb	next [a-z ]*spell (you cast|that player casts) this turn costs \{?[0-9X]	a one-shot cost reduction created by a resolving effect that applies to the next matching spell its player casts this turn and is then used up (cost-reduction exists only as a static ability)
 prose/coin-flip-trigger	open	705.2		6		b3122a15-c7ab-40f1-9632-f5fbc4484c59	whenever (you|a player) (win|wins|lose|loses) a coin flip	an event pattern for a player winning or losing a coin flip (flip-coin exists as a statement, but no event pattern matches its outcome)
 prose/control-another-player	open	724.1		6			control (target|that) (player|opponent) during (that player's|their) next turn	controlling another player during their next turn (making all their choices and decisions)
 prose/once-each-turn-cast-permission	open	601.3		6		14fe4531-96cd-415b-aa4a-b41fd271d902	once each turn, you may (cast|play)	a casting permission usable only once each turn (the permission is used up by the first spell cast with it each turn)
+prose/sacrifice-any-number-as-additional-cost	open	601.2b, 601.2f		6		0b299983-9f0f-404a-acd1-8f142572b1f1	as an additional cost to cast this spell, you may sacrifice any number of	an optional additional cost of sacrificing any number of permanents (the number announced as the spell is cast, like (exile-from NAME SET :count x)), whose sacrificed set the spell's own cost reduction ('costs {2} less for each creature sacrificed this way') and effect can read; sacrifice cost parts take only a fixed :count
 prose/delayed-trigger-targets	open	603.7		5			(until end of turn, whenever|at the beginning of the next [a-z' ]+, )[^.]*\btarget\b	targets in a delayed triggered ability (delayed programs have an empty header, `target` is rejected in their body)
 prose/tapped-for-mana-trigger	open	605.1b		5		dbf0ad03-ab31-49d2-89b1-05b45948a61f	whenever you tap a land for mana, add	add mana when a land is tapped for mana; doesn't untap next untap step (605.1b)
 prose/enters-under-control-of-chosen-player	open	614.12, 110.2a		4		e05efd01-0202-4bd6-bac6-c6210819d463	\benters under the control of	a self replacement effect that makes a permanent enter under the control of a chosen player (the as-enters/modify replacement changes have no controller change)
 prose/same-name-as-any-of	open	201.2		4		69cc006d-172f-4e4c-bb75-10d772b061b1,fe1b0b19-0994-4bc7-ab6c-d1419d274f40	same name as (a|another) permanent	a card with the same name as a permanent: `same-name-as` against a set (201.2)
+prose/tapped-by-player	open	701.26a		4		4c0a8eed-f2e2-4821-8011-6e6ad2081936	whenever (you|an opponent|a player) taps? (an untapped|one or more untapped|a|an|one or more)[^.]{0,30}(creature|permanent|artifact)s? (an opponent controls|your opponents control|you don't control)	the player who taps a permanent (the controller of the effect instructing the tap), as a filter on the becomes-tapped event pattern (:by PLAYERS)
 prose/cant-draw	open	121.2		3		dbf05c40-7274-4aaa-94d7-1f28cbe15e09	players can.t draw cards	players can't draw cards (121.2)
 prose/choice-before-targets	open	601.2c		3		6cb8c627-6b2f-48a7-b2d9-8772defea560	target [^.]*of the (creature type|color|card type) of your choice	a value (creature type, color, card type) chosen as the spell is cast, before targets, that the target requirement refers to; choose-creature-type exists only at resolution or as a permanent enters
 prose/choose-color-or-card-type	open	702.16		3		ea393815-0202-4edc-aa1e-6885fe9b20ab	protection from artifacts or from the color of your choice	a resolution choice between a color and a card type (protection from artifacts or a color)
+prose/cost-other-player-gains-life	open	118.9, 118.1		3		e670d1c9-5e28-4df8-aad9-d08d19dc74e9	rather than pay this spell's mana cost, you may have (an opponent|each other player|target opponent|each opponent|target player)	a cost component (here an alternative cost) that has other players gain life: (cost …) has mana, tap, pay-life, mill, remove-counters, sacrifice, discard, exile-from, tap-untapped, no action performed by or for another player
 prose/alternative-cost-from-the-spell	open	118.9		2		bfaf20a7-a11c-4f57-8eb6-b03b5223704d	rather than pay [^.]*mana cost[^.]*where X is	an alternative cost granted to other spells whose amount depends on the spell being cast (X = that spell's mana value); alternative-cost's cost is evaluated without a binding for the spell
 prose/shuffle-trigger	open	701.24		2		e5128230-3535-4f77-8b97-20d0791e7b1d	whenever an opponent shuffles	a trigger on shuffling a library (701.24)
 prose/cast-from-among-linked	open	601.2i, 607		1		cb53bd72-dee8-46fa-b0f9-1eee3a99379a	exiles it\. If the player does	exile the spell being cast as it's cast, and cast from among other linked cards (601.2i, 607)
@@ -273,13 +313,16 @@ prose/choose-new-targets-by-copy-controller	open	707.10c		1		40ab2b22-9cf6-4a73-
 prose/countered-spell-to-battlefield-under-control	open	701.6a		1		ee3d1f44-e0ca-4ce9-be76-4b675a115156	countered this way, put (that card|it) onto the battlefield under your control	countering a spell so that its card goes to the battlefield under a given player's control instead of its owner's graveyard: (counter S :to ZONE) has no :under option, and a counter-then-gain-control composition would have it enter under its owner's control
 prose/creatures-it-blocked	open	509.1		1		0297eeb2-47ec-4f9a-b1ad-4e7286994f00	it blocked this combat	the creatures it blocked this combat (509.1)
 prose/mana-added-trigger	open	106.12a		1		09b895ff-e729-48d1-bfc1-ea5fd7adda6a	causes you to add one or more mana of the chosen color	additional mana when a land's ability adds a chosen color (106.12a)
-prose/remove-counters-of-any-kind	open	122.8		1		c180f21b-f553-4839-80c7-a3ce2fae9b5a	remove up to [Xx] counters from target	remove up to X counters of any kinds; count them (122.8)
-cost/hybrid	open	107.4e		684	529			the {hybrid} symbol in costs (mana cost parser)
-type/kindred	open	308		73	51			the kindred card type (capability gate)
-cost/colorless	open	107.4c		54	23			the {colorless} symbol in costs (mana cost parser)
-cost/energy	open	107.14		54	49			the {energy} symbol in costs (mana cost parser)
+prose/objects-of-events-this-turn	open	603.10a, 608.2h		1		99e89098-bc55-4297-9407-ab9256b609da	among [^.]*(you've|you have) sacrificed this turn	the set of objects (as they last existed) matched by an event pattern this turn, to read a quality among them (card types among permanents sacrificed this turn); (this-turn PATTERN) only counts events
+prose/remove-counters-of-any-kind	open	122.8		1		5168be9b-ffca-41c5-a944-92a1a2e30779,c180f21b-f553-4839-80c7-a3ce2fae9b5a	remove up to [Xx] counters from target	remove up to X counters of any kinds; count them (122.8)
+prose/zone-change-not-by-sacrifice	open	701.21a, 603.10a		1		57f0c89c-79ad-4786-9497-c7e668620fc0	(wasn't|weren't) sacrificed	a negated cause on a zone-change event pattern: put into a graveyard from the battlefield other than by being sacrificed (patterns can require a cause, e.g. (sacrificed …) or (destroyed …), but can't exclude one)
+cost/hybrid	open	107.4e		211	523	0068a341-92a5-470e-a565-9ace69eb04a8,3992369a-2158-4cf8-b7e5-be517b91c1f5,bc899d5c-0a91-4f19-a3e4-3078ae966110,f667b4b6-c97f-47fa-9146-c5c1f3f47e92,fbf4ce62-26f1-4886-952a-efdc1f4946b6,fedcc722-ac5f-464a-bac9-c5f1d4de28d0	\{[WUBRG2C]/[WUBRG]\}	the {hybrid} symbol in costs (mana cost parser)
+cost/energy	open	107.14		118	49	b3b23c58-0b7a-4fe4-a8e8-5320a7605724,df1a8846-b4da-4e9b-8cf3-ee687e4c606b	\bpay (\{E\})+|\bpay (an amount of|any amount of|one or more|x|\w+) \{E\}	the {energy} symbol in costs (mana cost parser)
 cost/snow	open	107.4h		37	35			the {snow} symbol in costs (mana cost parser)
-type/battle	open	310		36	31			the battle card type (capability gate)
+type/battle	open	310		35	31	66914a34-59b3-48a0-9305-ebd956d34f02,9794e31f-e73d-4aa0-a421-dc496080c987	choose an opponent to protect it	the battle card type (capability gate)
+cost/colorless	open	107.4c		25	23	785026c5-3f26-489c-8e26-96dd3ca6bc98	(^|\n)[^.:\n"]*\{C\}[^.:\n"]*:	the {colorless} symbol in costs (mana cost parser)
 cost/tk	open	107.4		24	21			the {tk} symbol in costs (mana cost parser)
+cost/untap	open	107.4		18	11			the {untap} symbol in costs (mana cost parser)
+type/kindred	open	308		5	51	c7ca6371-73bb-4717-a148-0804b8f4c1e6	\bkindred\b	the kindred card type (capability gate)
 quarantine/granted-equip	quarantine	301.5		1		a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	is an Equipment with equip	very problematic (docs/corpus/problematic-cards.md)
 quarantine/restart-the-game	quarantine	728		1		0ca233f4-1b7f-4807-ab6e-2b1f5439b3db	restart the game	very problematic: restarts the game (docs/corpus/problematic-cards.md)

@@ -1,0 +1,6 @@
+(card "Ethereal Guidance"
+  (oracle-id "0e24c0d2-2333-425c-952e-9a13e6519cd3")
+  (cost {2}{W})
+  (types sorcery)
+  ; Creatures you control get +2/+1 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 1)))))

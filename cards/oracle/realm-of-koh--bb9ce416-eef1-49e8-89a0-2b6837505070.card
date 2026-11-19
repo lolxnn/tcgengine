@@ -1,0 +1,16 @@
+(card "Realm of Koh"
+  (oracle-id "bb9ce416-eef1-49e8-89a0-2b6837505070")
+  (types land)
+  ; This land enters tapped unless you control a basic land.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and land (supertype basic) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {3}{B}, {T}: Create a 1/1 colorless Spirit creature token with "This token can't block or be
+  ; blocked by non-Spirit creatures."
+  (activated (cost {3}{B} (tap))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (pt 1 1)
+        (static (affect this (can-block-only (subtype spirit)) (block-restriction (subtype spirit))))))))

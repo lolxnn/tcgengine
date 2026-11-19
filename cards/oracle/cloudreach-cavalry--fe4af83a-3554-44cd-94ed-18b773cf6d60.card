@@ -1,0 +1,9 @@
+(card "Cloudreach Cavalry"
+  (oracle-id "fe4af83a-3554-44cd-94ed-18b773cf6d60")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; As long as you control a Bird, this creature gets +2/+2 and has flying.
+  (static :if (exists (permanents (and (subtype bird) (controlled-by you))))
+    (affect this (modify-pt 2 2) (add-ability (keyword flying)))))

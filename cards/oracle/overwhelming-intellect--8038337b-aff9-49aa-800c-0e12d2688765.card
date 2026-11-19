@@ -1,0 +1,10 @@
+(card "Overwhelming Intellect"
+  (oracle-id "8038337b-aff9-49aa-800c-0e12d2688765")
+  (cost {4}{U}{U})
+  (types instant)
+  ; Counter target creature spell. Draw cards equal to that spell's mana value.
+  (spell
+    (target s (spells creature))
+    (let n (mana-value s))
+    (counter s)
+    (draw you n)))

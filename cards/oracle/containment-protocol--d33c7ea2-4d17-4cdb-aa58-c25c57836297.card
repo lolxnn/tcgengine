@@ -1,0 +1,11 @@
+(card "Containment Protocol"
+  (oracle-id "d33c7ea2-4d17-4cdb-aa58-c25c57836297")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, tap enchanted creature.
+  (triggered (enters x (is this)) (tap (enchanted)))
+  ; Enchanted creature doesn't untap during its controller's untap step.
+  (static (forbid (untaps u (is (enchanted)) :untap-step))))

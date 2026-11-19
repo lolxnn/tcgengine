@@ -1,0 +1,225 @@
+{
+  "batch": "h2-10",
+  "cards": [
+    {
+      "oracle_id": "562d71b9-1646-474e-9293-55da6947a758",
+      "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "layout/modal_dfc",
+          "sentence": "(card layout: modal double-faced card)"
+        },
+        {
+          "id": "NEW",
+          "proposed_id": "prose/chosen-objects-with-different-values",
+          "construct": "a constraint on a multi-object choice (targets, search, choose) that the chosen objects each have a different value of a characteristic (mana value, name, power); target and :any-number exist, the cross-object distinctness does not",
+          "rule": "601.2c, 701.23",
+          "pattern": "(target|up to \\w+|any number of)[^.]*?(cards?|creatures?|permanents?) (with|that each have|that have|each with) (a )?different (names|mana values?|powers?)",
+          "corpus_matches": 23,
+          "sentence": "Return from your graveyard to the battlefield any number of target creature cards that each have a different mana value X or less."
+        },
+        {
+          "id": "NEW",
+          "proposed_id": "prose/as-enters-pay-or-enters-tapped",
+          "construct": "an as-enters replacement whose optional payment decides a modification of the same entering event (\"As this land enters, you may pay N life. If you don't, it enters tapped\"): (replace (enters …) (modify tapped)) can't depend on a choice made as it enters, and (as-enters …) can't make the permanent enter tapped",
+          "rule": "614.12, 614.1c",
+          "pattern": "as this \\w+ enters, you may [^.]*\\. if you don't, (it|this \\w+) enters tapped",
+          "corpus_matches": 45,
+          "sentence": "As this land enters, you may pay 3 life. If you don't, it enters tapped."
+        }
+      ]
+    },
+    {
+      "oracle_id": "3da5fbe2-e47b-4a1d-9e73-393f37314fa3",
+      "name": "Beastie Beatdown",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "prose/card-types-among",
+          "sentence": "Delirium — If there are four or more card types among cards in your graveyard, put two +1/+1 counters on the creature you control."
+        }
+      ]
+    },
+    {
+      "oracle_id": "e6acafb7-856f-4125-a908-a620635b8ba3",
+      "name": "Boundless Realms",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "aac711d1-2fa0-42f9-9eda-a1642f3ff016",
+      "name": "Death's Caress",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "591fe685-767e-4e6e-905e-cc8b423caa19",
+      "name": "Echoing Return",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "264cb7f6-6d36-4e58-87f4-83ccaa998a32",
+      "name": "Epicenter",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "0e24c0d2-2333-425c-952e-9a13e6519cd3",
+      "name": "Ethereal Guidance",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "cb3328b5-a759-4c30-8b1f-202980bb6f6d",
+      "name": "Full Flowering",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/populate",
+          "sentence": "Populate X times."
+        },
+        {
+          "id": "NEW",
+          "proposed_id": "prose/repeat-action-n-times",
+          "construct": "a statement repeating a body a computed number of times (\"populate X times\", \"proliferate X times\"): for-each ranges over players or objects only, and there is no repeat over an integer",
+          "rule": "608.2c, 701.36a",
+          "pattern": "\\b(populate|proliferate|investigate|explores?|connive|amass \\w+|venture into the dungeon|incubate \\w+|scry \\w+|surveil \\w+|clash|discover \\w+)[^.]{0,20}? (x|that many|n) times\\b",
+          "corpus_matches": 14,
+          "sentence": "Populate X times."
+        }
+      ]
+    },
+    {
+      "oracle_id": "a1b87d5d-9493-4001-8c7e-553f40de61ea",
+      "name": "Guan Yu's 1,000-Li March",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "af4d3489-6bba-4538-928c-50c9a7073813",
+      "name": "Hazoret's Undying Fury",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "e1894a57-0faa-4e0d-8ab9-e4785f0457a4",
+      "name": "Hellion Eruption",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "11293f96-3263-45e5-89fc-850df6b25a63",
+      "name": "Increasing Confusion",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "prose/cast-from-zone",
+          "sentence": "If this spell was cast from a graveyard, that player mills twice that many cards instead."
+        }
+      ]
+    },
+    {
+      "oracle_id": "9f2e713f-c7d5-4c91-9934-9e36888244fd",
+      "name": "Leyline Invocation",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "a58adf82-d9e2-4b47-933e-68180f280ba2",
+      "name": "Mystic Speculation",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/buyback",
+          "sentence": "Buyback {2}"
+        }
+      ]
+    },
+    {
+      "oracle_id": "42b10f0f-19cd-45d2-a2db-d5463ddc5e5b",
+      "name": "Mythos of Illuna",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "NEW",
+          "proposed_id": "prose/specific-mana-spent-to-cast",
+          "construct": "a condition on the spell that mana of given colors was spent to cast it (\"if {R}{G} was spent to cast this spell\"), read from the recorded payment; related to prose/colors-of-mana-spent-to-cast but tests specific symbols",
+          "rule": "601.2h",
+          "pattern": "if (\\{[wubrgc]\\})+ (was|were) spent to cast",
+          "corpus_matches": 35,
+          "sentence": "If {R}{G} was spent to cast this spell, instead create a token that's a copy of that permanent, except the token has \"When this token enters, if it's a creature, it fights up to one target creature you don't control.\""
+        },
+        {
+          "id": "prose/copy-with-exceptions",
+          "sentence": "instead create a token that's a copy of that permanent, except the token has \"When this token enters, if it's a creature, it fights up to one target creature you don't control.\""
+        }
+      ]
+    },
+    {
+      "oracle_id": "85ccae95-92c4-41ff-96fd-dcb515dc568e",
+      "name": "Path of the Animist",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "NEW",
+          "proposed_id": "prose/vote",
+          "construct": "the keyword action vote: starting with a given player, each player in turn order votes for one of the listed options, and the result (most votes, ties) is read by the effect",
+          "rule": "701.38",
+          "pattern": "\\bvotes? for\\b",
+          "corpus_matches": 35,
+          "sentence": "Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos."
+        },
+        {
+          "id": "NEW",
+          "proposed_id": "prose/planeswalk-and-chaos",
+          "construct": "the Planechase actions planeswalk and 'chaos ensues' (the planar deck, plane cards and chaos abilities)",
+          "rule": "701.31, 311.7, 901",
+          "pattern": "\\bplaneswalk(s|ed)?\\b(?! ability)|chaos ensues",
+          "corpus_matches": 9,
+          "sentence": "If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues."
+        }
+      ]
+    },
+    {
+      "oracle_id": "e670d1c9-5e28-4df8-aad9-d08d19dc74e9",
+      "name": "Reverent Silence",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "NEW",
+          "proposed_id": "prose/cost-other-player-gains-life",
+          "construct": "a cost component (here an alternative cost) that has other players gain life: (cost …) has mana, tap, pay-life, mill, remove-counters, sacrifice, discard, exile-from, tap-untapped, no action performed by or for another player",
+          "rule": "118.9, 118.1",
+          "pattern": "rather than pay this spell's mana cost, you may have (an opponent|each other player|target opponent|each opponent|target player)",
+          "corpus_matches": 3,
+          "sentence": "If you control a Forest, rather than pay this spell's mana cost, you may have each other player gain 6 life."
+        }
+      ]
+    },
+    {
+      "oracle_id": "c23f260b-b7d3-4c25-a08a-dabdb99e1791",
+      "name": "United Front",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "3567c3c8-b3c7-45b7-935b-b1fdbc973720",
+      "name": "Vandalblast",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/overload",
+          "sentence": "Overload {4}{R}"
+        }
+      ]
+    },
+    {
+      "oracle_id": "5315ed83-cb93-4522-b439-3784e7f31e37",
+      "name": "Virtuous Charge",
+      "outcome": "playable"
+    }
+  ],
+  "prelude_proposals": [
+    "(defverb populate (p) (choose t (permanents (and creature token (controlled-by p))) :by p) (create-token-copy t)) — 701.36a; Full Flowering (with prose/repeat-action-n-times), and every populate card (keyword/populate); the body checks playable in target/probe-scratch/h2-10/fullflowering.card, but what (choose …) does with no creature token (701.36b: nothing) should be confirmed"
+  ],
+  "doubts": [
+    "Hazoret's Undying Fury: 'cast any number of spells from among them' written as four sequential (choose … :up-to 1) + (play-free …) over the cards still in exile, nonland, mana value 5 or less; lands are excluded because play-free would play a land. Untap restriction is (effect (:through-next-untap-of you) (forbid (untaps x (and land (controlled-by you)) :untap-step))), so lands that come later are covered too (ruling).",
+    "Hellion Eruption: 'that many' is (count s) of the sacrificed set bound by (as s (sacrifice …)); check that sacrificed tokens are counted (they're in the graveyard until SBAs).",
+    "Death's Caress: (holds t (subtype human)) and (toughness t) after (destroy t) are read through last known information if it left, and from the current state if it survived (ruling 2013-07-01).",
+    "Epicenter: with threshold the target player is still targeted (the spell fizzles if that player is an illegal target), then every player sacrifices all their lands; without it the target player chooses one land.",
+    "Agadeem, the Undercrypt (back face): an (instead (as paid (pay (cost (pay-life 3)) :by you :optional)) (move h :to battlefield [:tapped])) re-move passes tcg check (target/probe-scratch/h2-10/agadeem-land.card), but it replaces the land-play event with an effect move (changed cause) and isn't the 614.12 modification, so I reported it as a gap rather than a composition.",
+    "Increasing Confusion: everything except the cast-from-graveyard test composes, including (keyword flashback {X}{U}) (target/probe-scratch/h2-10/increasing.card); check that X is bound when the flashback cost is paid."
+  ]
+}

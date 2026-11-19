@@ -1,0 +1,9 @@
+(card "Auriok Glaivemaster"
+  (oracle-id "77ec26f9-c7de-4bd8-bafb-8b9825891015")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; As long as this creature is equipped, it gets +1/+1 and has first strike.
+  (static :if (exists (permanents (and (subtype equipment) (attached-to this))))
+    (affect this (modify-pt 1 1) (add-ability (keyword first-strike)))))

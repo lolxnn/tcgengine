@@ -1,0 +1,12 @@
+(card "Generous Pup"
+  (oracle-id "9ee0d4a0-fd8d-43c4-a2aa-c4e6af5beecc")
+  (cost {1}{W})
+  (types creature)
+  (subtypes dog)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever one or more +1/+1 counters are put on this creature, put a +1/+1 counter on each
+  ; other creature you control. This ability triggers only once each turn.
+  (triggered (one-or-more (counters-put x (is this) :kind +1/+1)) :once-each-turn
+    (put-counters (permanents (and creature other (controlled-by you))) +1/+1 1)))

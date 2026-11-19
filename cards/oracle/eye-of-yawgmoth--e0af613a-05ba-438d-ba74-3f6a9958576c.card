@@ -1,0 +1,11 @@
+(card "Eye of Yawgmoth"
+  (oracle-id "e0af613a-05ba-438d-ba74-3f6a9958576c")
+  (cost {3})
+  (types artifact)
+  ; {3}, {T}, Sacrifice a creature: Reveal a number of cards from the top of your library equal to the sacrificed creature's power. Put one into your hand and exile the rest.
+  (activated (cost {3} (tap) (sacrifice c (permanents (and creature (controlled-by you)))))
+    (let cs (top-of-library you (power c)))
+    (reveal cs)
+    (choose kept cs :by you)
+    (move kept :to hand)
+    (exile (objects library (and (is cs) (not (is kept)))))))

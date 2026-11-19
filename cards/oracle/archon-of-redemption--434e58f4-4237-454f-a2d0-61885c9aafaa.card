@@ -1,0 +1,11 @@
+(card "Archon of Redemption"
+  (oracle-id "434e58f4-4237-454f-a2d0-61885c9aafaa")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes archon)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature or another creature you control with flying enters, you may gain life equal to that creature's power.
+  (triggered (enters x (and creature (controlled-by you) (or (is this) (has flying))))
+    (may :by you (gain-life you (power x)))))

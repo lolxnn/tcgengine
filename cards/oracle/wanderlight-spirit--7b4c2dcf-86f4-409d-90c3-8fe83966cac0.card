@@ -1,0 +1,10 @@
+(card "Wanderlight Spirit"
+  (oracle-id "7b4c2dcf-86f4-409d-90c3-8fe83966cac0")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying)))))

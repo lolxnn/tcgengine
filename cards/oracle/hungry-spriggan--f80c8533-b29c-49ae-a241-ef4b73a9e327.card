@@ -1,0 +1,10 @@
+(card "Hungry Spriggan"
+  (oracle-id "f80c8533-b29c-49ae-a241-ef4b73a9e327")
+  (cost {2}{G})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature attacks, it gets +3/+3 until end of turn.
+  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 3 3)))))

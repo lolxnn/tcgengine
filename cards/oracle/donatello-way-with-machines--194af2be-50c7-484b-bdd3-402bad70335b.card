@@ -1,0 +1,12 @@
+(card "Donatello, Way with Machines"
+  (oracle-id "194af2be-50c7-484b-bdd3-402bad70335b")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever an artifact you control enters, put a +1/+1 counter on Donatello.
+  (triggered (enters x (and artifact (controlled-by you)))
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,13 @@
+(card "Epicenter"
+  (oracle-id "264cb7f6-6d36-4e58-87f4-83ccaa998a32")
+  (cost {4}{R})
+  (types sorcery)
+  ; Target player sacrifices a land of their choice.
+  ; Threshold — Each player sacrifices all lands they control instead if there are seven or more cards in your graveyard.
+  (spell
+    (target p (players))
+    (if (>= (count (cards-in you graveyard any)) 7)
+      (sacrifice (permanents land))
+      :else
+      (choose l (permanents (and land (controlled-by p))) :by p)
+      (sacrifice l))))

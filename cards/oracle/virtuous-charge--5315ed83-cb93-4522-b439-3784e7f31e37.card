@@ -1,0 +1,6 @@
+(card "Virtuous Charge"
+  (oracle-id "5315ed83-cb93-4522-b439-3784e7f31e37")
+  (cost {2}{W})
+  (types sorcery)
+  ; Creatures you control get +1/+1 until end of turn.
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

@@ -1,0 +1,10 @@
+(card "Advocate of the Beast"
+  (oracle-id "1208cb6e-34b4-4a23-9a5b-a01229113e38")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 3)
+  ; At the beginning of your end step, put a +1/+1 counter on target Beast creature you control.
+  (triggered (step-begins end :of you)
+    (target t (permanents (and creature (subtype beast) (controlled-by you))))
+    (put-counters t +1/+1 1)))

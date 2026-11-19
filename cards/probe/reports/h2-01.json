@@ -1,0 +1,199 @@
+{
+  "batch": "h2-01",
+  "cards": [
+    {
+      "oracle_id": "ffa3b20b-d77b-43d5-86ac-6a591df1877f",
+      "name": "Auxiliary Boosters",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "27e04c41-f42c-4d60-8a71-ec2d7c326f64",
+      "name": "Azorius Cluestone",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "1ce6ae30-33c3-4f05-9286-69b0871b1c2d",
+      "name": "Bloodstone Cameo",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "a83f25e3-4d84-4c9b-ab12-19b8d326e459",
+      "name": "City in a Bottle",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "NEW",
+          "proposed_id": "prose/cant-play-lands",
+          "construct": "a player modifier forbidding playing lands (optionally only land cards matching a predicate or from a zone), the land-play counterpart of cant-cast; the language has cant-cast and extra-land-drops but nothing stops a land play",
+          "rule": "305.1, 101.2",
+          "pattern": "can't (cast spells or )?play lands|can't play (a )?land",
+          "corpus_matches": 14,
+          "sentence": "Players can't cast spells or play lands with a name originally printed in the Arabian Nights expansion."
+        }
+      ]
+    },
+    {
+      "oracle_id": "514752ea-d453-41d4-97cf-b1dcdb4b4a08",
+      "name": "Cursed Scroll",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "c0cb1f37-1679-42c7-a794-81e088157eeb",
+      "name": "Desolation Twin",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "prose/cast-trigger-of-the-spell-itself",
+          "sentence": "When you cast this spell, create a 10/10 colorless Eldrazi creature token."
+        }
+      ]
+    },
+    {
+      "oracle_id": "e0af613a-05ba-438d-ba74-3f6a9958576c",
+      "name": "Eye of Yawgmoth",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "1a04f70c-288d-4010-a6d5-24e9778b9b45",
+      "name": "Hoard Robber",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "9794e31f-e73d-4aa0-a421-dc496080c987",
+      "name": "Invasion of Arcavios // Invocation of the Founders",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "type/battle",
+          "sentence": "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)"
+        },
+        {
+          "id": "NEW",
+          "proposed_id": "prose/outside-the-game",
+          "construct": "cards outside the game (a player's sideboard) as a set a search or choice can draw from and bring into the game; no expression names objects outside the game's zones",
+          "rule": "400.11, 400.11a, 400.11b",
+          "pattern": "outside the game",
+          "corpus_matches": 53,
+          "sentence": "When this Siege enters, search your library, graveyard, and/or outside the game for an instant or sorcery card you own, reveal it, and put it into your hand. If you search your library this way, shuffle."
+        }
+      ]
+    },
+    {
+      "oracle_id": "3f04c38b-d6bd-405f-b69c-009df87801dd",
+      "name": "Malfunctioning Holodeck",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/ward",
+          "sentence": "Ward {2}"
+        }
+      ]
+    },
+    {
+      "oracle_id": "028dcef2-3de9-4dde-ba17-f9e077b3190d",
+      "name": "Mindblade Render",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "e0f47fe2-9e97-400e-98c1-a80ca8be66f3",
+      "name": "Mindleech Ghoul",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/exploit",
+          "sentence": "Exploit (When this creature enters, you may sacrifice a creature.) / When this creature exploits a creature, each opponent exiles a card from their hand."
+        }
+      ]
+    },
+    {
+      "oracle_id": "10736ea3-6253-44c3-8a1e-3b9a7f38f3cf",
+      "name": "Misshapen Fiend",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "2c24b7c3-7c90-4109-a4aa-d9cae6febf34",
+      "name": "Orb of Dreams",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "53d58401-c318-47e0-aab0-60001c071dbb",
+      "name": "Rammas Echor, Ancient Shield",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "prose/nth-event-each-turn-trigger",
+          "sentence": "Whenever you cast your second spell each turn, draw a card, then create a 0/3 white Wall creature token with defender."
+        },
+        {
+          "id": "keyword/exalted",
+          "sentence": "At the beginning of combat on your turn, creatures you control with defender gain exalted until end of turn."
+        }
+      ]
+    },
+    {
+      "oracle_id": "1ab0a315-0d0d-4247-9bb9-107b35b353d6",
+      "name": "Scale of Chiss-Goria",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/affinity",
+          "sentence": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)"
+        }
+      ]
+    },
+    {
+      "oracle_id": "dfed42b8-b35e-4c70-9e75-25a4da158e76",
+      "name": "Scrapheap",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "1573f7f9-672c-421a-b1ac-3d0d8aea59ca",
+      "name": "Tormod's Crypt",
+      "outcome": "playable"
+    },
+    {
+      "oracle_id": "ad75efdb-3e36-4253-be47-1df5a3cf8204",
+      "name": "Urza's Blueprints",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "keyword/echo",
+          "sentence": "Echo {6}"
+        }
+      ]
+    },
+    {
+      "oracle_id": "57f0c89c-79ad-4786-9497-c7e668620fc0",
+      "name": "Urza's Miter",
+      "outcome": "blocked",
+      "gaps": [
+        {
+          "id": "NEW",
+          "proposed_id": "prose/zone-change-not-by-sacrifice",
+          "construct": "a negated cause on a zone-change event pattern: put into a graveyard from the battlefield other than by being sacrificed (patterns can require a cause, e.g. (sacrificed …) or (destroyed …), but can't exclude one)",
+          "rule": "701.21a, 603.10a",
+          "pattern": "(wasn't|weren't) sacrificed",
+          "corpus_matches": 1,
+          "sentence": "Whenever an artifact you control is put into a graveyard from the battlefield, if it wasn't sacrificed, you may pay {3}. If you do, draw a card."
+        }
+      ]
+    },
+    {
+      "oracle_id": "fd15a4b0-abd7-4bae-8331-81b85c94fce8",
+      "name": "Wanderer's Twig",
+      "outcome": "playable"
+    }
+  ],
+  "prelude_proposals": [
+    "(defverb create-treasure (n) (create-tokens n (token \"Treasure\" (types artifact) (subtypes treasure) (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))))) -- 111.10a; Hoard Robber, Treasure Mage, Collector's Vault and every other Treasure card now inline the token"
+  ],
+  "doubts": [
+    "City in a Bottle: everything but the land-play half composes (checked in target/probe-scratch/h2-01/): 206.3a lists the Arabian Nights names, so the name test can be written exactly as (or (name \"…\") …) over the 77 names, and the first ability as a state trigger (state (> (count …) 0)) that sacrifices them. 5 of the names (Ifh-Biff Efreet, Jeweled Bird, Jihad, Shahrazad, Stone-Throwing Devils) aren't in target/corpus.",
+    "Desolation Twin: (triggered (casts x (is this)) :zone stack …) compiles and tcg check reports it playable, but the kernel only listens for triggers on the battlefield and in graveyards (crates/tcg-kernel/src/triggers.rs), so it would never fire. Converters can fall into this, and the compiler should reject :zone stack.",
+    "Invasion of Arcavios: in the scratch, the library + graveyard search always shuffles. 'If you search your library this way, shuffle' needs to know which zones the player chose to search, and that belongs with prose/outside-the-game. The back face (casts … :from hand, may copy-spell + choose-new-targets) composes.",
+    "Mindblade Render: written as (triggered (one-or-more (dealt-damage :source (s (subtype warrior)) :to-player (p (opponents)) :combat)) …). It triggers once per combat damage batch if any Warrior (whoever controls it) dealt combat damage to one of your opponents, which matches the rulings. First-strike and regular damage steps are separate batches, so it can trigger twice.",
+    "Orb of Dreams: (static (replace (enters h any) (modify tapped))), as in Due Respect. It assumes the Orb's own replacement doesn't apply to the Orb as it enters, and that tokens enter tapped too.",
+    "Eye of Yawgmoth: uses (power c) of the sacrificed creature (last known information, as in Fling). (top-of-library you N) with N <= 0 should reveal nothing; I didn't check how the kernel treats a negative power.",
+    "Cursed Scroll: choose-random binds a set, so the 'has the chosen name' test is (> (count (cards-in you hand (and (is c) (named n)))) 0). With an empty hand nothing is revealed and no damage is dealt (ruling). The target is chosen on activation."
+  ]
+}

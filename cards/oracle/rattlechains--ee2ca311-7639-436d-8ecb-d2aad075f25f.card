@@ -1,0 +1,16 @@
+(card "Rattlechains"
+  (oracle-id "ee2ca311-7639-436d-8ecb-d2aad075f25f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, target Spirit gains hexproof until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (subtype spirit)))
+    (effect :end-of-turn (affect t (add-ability (keyword hexproof)))))
+  ; You may cast Spirit spells as though they had flash.
+  (static (affect you (flash-for (subtype spirit)))))

@@ -1,0 +1,21 @@
+(card "Hazoret's Undying Fury"
+  (oracle-id "af4d3489-6bba-4538-928c-50c9a7073813")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; Shuffle your library, then exile the top four cards. You may cast any number of spells with mana value 5 or less from among them without paying their mana costs. Lands you control don't untap during your next untap step.
+  ; The spells are cast one at a time during the resolution (rulings); a card cast this way has
+  ; left exile, so each later choice is among the cards still exiled. Four cards give at most
+  ; four casts. The untap restriction applies to every land you control then, including lands
+  ; that enter later (rulings).
+  (spell
+    (shuffle you)
+    (as e (exile (top-of-library you 4)))
+    (choose c1 (objects exile (and (is e) (not land) (mana-value <= 5))) :by you :up-to 1)
+    (for-each o c1 (play-free o))
+    (choose c2 (objects exile (and (is e) (not land) (mana-value <= 5))) :by you :up-to 1)
+    (for-each o c2 (play-free o))
+    (choose c3 (objects exile (and (is e) (not land) (mana-value <= 5))) :by you :up-to 1)
+    (for-each o c3 (play-free o))
+    (choose c4 (objects exile (and (is e) (not land) (mana-value <= 5))) :by you :up-to 1)
+    (for-each o c4 (play-free o))
+    (effect (:through-next-untap-of you) (forbid (untaps x (and land (controlled-by you)) :untap-step)))))

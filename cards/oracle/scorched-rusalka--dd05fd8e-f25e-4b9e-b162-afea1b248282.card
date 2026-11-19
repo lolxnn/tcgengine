@@ -1,0 +1,10 @@
+(card "Scorched Rusalka"
+  (oracle-id "dd05fd8e-f25e-4b9e-b162-afea1b248282")
+  (cost {R})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; {R}, Sacrifice a creature: This creature deals 1 damage to target player or planeswalker.
+  (activated (cost {R} (sacrifice c (permanents (and creature (controlled-by you)))))
+    (target t (players-or (permanents planeswalker)))
+    (damage this 1 t)))

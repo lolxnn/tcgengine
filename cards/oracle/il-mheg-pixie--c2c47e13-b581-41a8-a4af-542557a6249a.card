@@ -1,0 +1,10 @@
+(card "Il Mheg Pixie"
+  (oracle-id "c2c47e13-b581-41a8-a4af-542557a6249a")
+  (cost {1}{U})
+  (types creature)
+  (subtypes faerie)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, surveil 1.
+  (triggered (attacks x (is this)) (surveil you 1)))

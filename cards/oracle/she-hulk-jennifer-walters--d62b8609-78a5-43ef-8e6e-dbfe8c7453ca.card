@@ -1,0 +1,13 @@
+(card "She-Hulk, Jennifer Walters"
+  (oracle-id "d62b8609-78a5-43ef-8e6e-dbfe8c7453ca")
+  (cost {3}{R})
+  (types creature)
+  (supertypes legendary)
+  (subtypes gamma berserker hero)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; {2}{R}, Sacrifice a land: Draw a card and put a +1/+1 counter on She-Hulk.
+  (activated (cost {2}{R} (sacrifice l (permanents (and land (controlled-by you)))))
+    (draw you 1)
+    (put-counters this +1/+1 1)))

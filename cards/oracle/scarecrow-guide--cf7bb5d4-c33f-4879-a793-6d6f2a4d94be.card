@@ -1,0 +1,10 @@
+(card "Scarecrow Guide"
+  (oracle-id "cf7bb5d4-c33f-4879-a793-6d6f2a4d94be")
+  (cost {2})
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 2 1)
+  ; Reach
+  (keyword reach)
+  ; {1}: Add one mana of any color. Activate only once each turn.
+  (activated (cost {1}) :once-each-turn (add-mana you (one-of W U B R G))))

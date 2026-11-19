@@ -1,0 +1,8 @@
+(card "Swift Silence"
+  (oracle-id "ec45caf7-2051-463d-bf70-3dda671d6ce2")
+  (cost {2}{W}{U}{U})
+  (types instant)
+  ; Counter all other spells. Draw a card for each spell countered this way.
+  (spell
+    (as countered (together (for-each s (spells (not (is this))) (counter s))))
+    (draw you (count countered))))

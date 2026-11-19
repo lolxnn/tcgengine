@@ -200,7 +200,9 @@ gaps you found most often.
 DUP_NOTE = """
 - **You are the second, independent conversion of this batch** (it measures how far two agents
   agree, plan M1). Write your files only in `{out_dir}/`, never in `cards/oracle/`, and don't
-  look at `cards/oracle/` files or `cards/probe/reports/` for the cards of this batch."""
+  look at `cards/oracle/` files or `cards/probe/reports/` for the cards of this batch. When you
+  grep converted cards for phrasing, exclude this batch's stems (`grep … | grep -v -f` a list of
+  them): earlier second runs saw the first run's files by accident that way."""
 
 
 def dup_dir(batch):
@@ -326,8 +328,12 @@ def agreement():
         path = os.path.join(REPORTS, name + '.json')
         return {c['oracle_id']: c for c in json.load(open(path, encoding='utf-8')).get('cards', [])} \
             if os.path.exists(path) else None
+    gapreg = _load('gaps', 'scripts/gaps.py')
+    al = gapreg.aliases()
+
     def ids(c):
-        return {g.get('proposed_id') or g.get('id') if g.get('id') == 'NEW' else g.get('id') for g in c.get('gaps', [])}
+        # Canonical ids (cards/gap-aliases.tsv): two names for one gap aren't a disagreement.
+        return {gapreg.canonical(g, al) for g in c.get('gaps', [])}
     by_id = {c['id']: c for c in corpus.load()}
     pairs = []
     for f in sorted(os.listdir(REPORTS)):
