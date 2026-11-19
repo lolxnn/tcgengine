@@ -161,9 +161,14 @@ are any, in `cards/rulings/<stem>.txt`); the output is `cards/oracle/<stem>.card
 {cards}
 
 For a blocked card, name **every** missing construct, not only the first one you hit. Use the id
-from `cards/gaps.tsv` (`scripts/gaps.py list`) when one fits; otherwise `"id": "NEW"`, with the
-construct named after the rules concept (not the card), its CR rule (look it up with `cargo cr`),
-and a case-insensitive regex over Oracle text that matches cards with the same template.
+from `cards/gaps.tsv` (`scripts/gaps.py list`) when one fits; otherwise `"id": "NEW"`, with:
+- `proposed_id`: `prose/<rules-concept-in-kebab-case>`, named after the rules concept (not the
+  card), so the same gap found by another agent can be merged;
+- `construct`: what's missing, in rules terms; `rule`: its CR rule (look it up with `cargo cr`);
+- `pattern`: a case-insensitive regex over Oracle text matching cards with the same template.
+  Check it against the whole corpus, not only `cards/raw`: count the matches in
+  `target/corpus/cards.jsonl` (one JSON card per line, its text in `faces[].oracle_text`), and
+  look at a few to see that they really share the gap. Put the count in `corpus_matches`.
 
 When you're done, write `cards/probe/reports/{batch}.json`, exactly in this shape:
 {{
@@ -172,7 +177,8 @@ When you're done, write `cards/probe/reports/{batch}.json`, exactly in this shap
     {{"oracle_id": "…", "name": "…", "outcome": "playable"}},
     {{"oracle_id": "…", "name": "…", "outcome": "blocked",
      "gaps": [{{"id": "keyword/cycling", "sentence": "the Oracle sentence it blocks"}},
-              {{"id": "NEW", "construct": "…", "rule": "…", "pattern": "…", "sentence": "…"}}]}}
+              {{"id": "NEW", "proposed_id": "prose/…", "construct": "…", "rule": "…", "pattern": "…",
+               "corpus_matches": 0, "sentence": "…"}}]}}
   ],
   "prelude_proposals": ["(defverb …) — cards that would use it"],
   "doubts": ["Card Name: the reading of the rules a reviewer should check"]
@@ -244,7 +250,8 @@ def collect():
             outcome, ids = 'missing', []
         else:
             outcome = rep.get('outcome', '')
-            ids = [g.get('id', '') if g.get('id') != 'NEW' else 'NEW:' + g.get('construct', '?')
+            ids = [g.get('id', '') if g.get('id') != 'NEW'
+                   else 'NEW:' + (g.get('proposed_id') or g.get('construct', '?'))
                    for g in rep.get('gaps', [])]
             if outcome == 'playable' and chk not in ('playable', 'playable (vanilla)'):
                 problems.append(f'{r["name"]}: reported playable, but tcg check says {chk or "no file"}')
