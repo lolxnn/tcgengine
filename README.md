@@ -88,7 +88,12 @@ scripts/check.sh commit           # before a commit: fmt, clippy, all tests (150
 scripts/check.sh bench [--save]   # decisions/s vs scripts/bench-baseline.txt (fails below 85%)
 ```
 
-Each step is timed and has a time limit, so a hang fails instead of running on. The harness's
+Each step is timed and has a time limit, so a hang fails instead of running on.
+
+**Bug reports.** In the simulator, 🐞 Report (or R) saves what you write with the game's replay
+and the decision on screen in `reports/` (the dev server does it; a static build downloads the
+report instead). `scripts/reports.py list` shows the open ones, `replay` turns one back into the
+exact moment it was sent, and `done` files it with its resolution in `reports/done/`. The harness's
 tests are one binary (`crates/tcg-harness/tests/it/`); `TCG_SEEDS=N` sets how many random games
 the property tests play (30 by default).
 

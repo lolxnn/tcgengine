@@ -148,6 +148,7 @@
     {#if canPassTurn && !game.computerDecides && !game.passTurn}
       <button onclick={() => game.startPassTurn()} title="Pass until the end of the turn; stops if anything goes on the stack (hold Space)">⏭ <span>Pass turn</span></button>
     {/if}
+    <button onclick={() => (ui.report = true)} title="Report something that doesn't work (R): it's saved with the game">🐞 <span>Report</span></button>
     {#if ui.compact}
       <button onclick={() => ui.openSheet('log')} title="Turn, phases and log">☰ <span>Log</span></button>
       <button onclick={() => game.enterHistory()} title="Watch the game so far">⏱ <span>History</span></button>

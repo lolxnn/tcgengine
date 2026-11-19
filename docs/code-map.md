@@ -28,6 +28,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 | The simulator session (what the web page talks to) | play `lib.rs` (commands), `play`, `auto`, `labels`, `log`, `view`, `replay` |
 | Tests | harness `lib.rs` (`scenario`, `Driver`); `crates/tcg-harness/tests/it/` (one file per set); `crates/tcg-play/tests/` |
 | Rules lookups and notes | `cargo cr` (crate `tcg-cr`); notes in `docs/cr/annotations.json` |
+| Bug reports from the simulator | the page's 🐞 Report (`web/src/components/Report.svelte`) → `reports/*.json` (the dev server, `web/vite.config.ts`); `scripts/reports.py` (list, show, replay, done) |
 | Debugging a slow or stuck run | `TCG_TRACE=1` (`kernel/stats.rs`, `play/trace.rs`); `crates/tcg-play/tests/inspect.rs` |
 | The dev loop | `scripts/check.sh` (quick, commit, bench); `scripts/split-module.py`, `scripts/code-map.py`, `scripts/repoint-cr-notes.py` |
 

@@ -58,6 +58,8 @@ class Ui {
   dialogHidden = $state<number | null>(null);
   /** The choice dialog is open: it has the keyboard (Space confirms it, Esc hides it). */
   choiceOpen = $state(false);
+  /** The bug report dialog. */
+  report = $state(false);
   summary = $state(false);
   /** Bumped when an animation should play the phase sweep. */
   speed = $state(1);

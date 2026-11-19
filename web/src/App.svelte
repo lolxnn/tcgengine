@@ -14,6 +14,7 @@
   import NewGame from './components/NewGame.svelte';
   import Overlays from './components/Overlays.svelte';
   import ChoiceDialog from './components/ChoiceDialog.svelte';
+  import Report from './components/Report.svelte';
   import PlayerPanel from './components/PlayerPanel.svelte';
   import Settings from './components/Settings.svelte';
   import Summary from './components/Summary.svelte';
@@ -80,7 +81,7 @@
     const t = e.target as HTMLElement;
     return t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable;
   }
-  const dialogOpen = () => ui.newGame || !!ui.deckBuilder || ui.help || ui.summary || ui.choiceOpen;
+  const dialogOpen = () => ui.newGame || !!ui.deckBuilder || ui.help || ui.summary || ui.choiceOpen || ui.report;
 
   function onKey(e: KeyboardEvent) {
     if (typing(e) || dialogOpen()) return;
@@ -125,6 +126,10 @@
         break;
       case 'n':
         ui.newGame = true;
+        break;
+      case 'r':
+        ui.report = true;
+        e.preventDefault();
         break;
       case 'b':
         ui.deckBuilder = { seat: 0 };
@@ -184,6 +189,7 @@
 <Arrows />
 <Overlays />
 <ChoiceDialog />
+{#if ui.report}<Report />{/if}
 {#if ui.engineOpen && game.state && !game.history}<EnginePanel />{/if}
 {#if game.history && !ui.compact}<HistoryBar />{/if}
 {#if ui.newGame}<NewGame />{/if}
