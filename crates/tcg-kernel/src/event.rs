@@ -371,8 +371,10 @@ pub enum Event {
         controller: PlayerId,
         count: u32,
         tapped: bool,
-        /// 508.4: put onto the battlefield attacking this player (not declared as attackers).
-        attacking: Option<PlayerId>,
+        /// 508.4: put onto the battlefield attacking (not declared as attackers): per token, the
+        /// defending player it attacks and the planeswalker, if it attacks one. Empty: not
+        /// attacking.
+        attacking: Vec<(PlayerId, Option<ObjectId>)>,
         /// The tokens created, filled in when applied (so "create a token … it gains haste" can
         /// refer to them).
         /// 111.3: power and toughness set by the creating effect ("an X/X token").

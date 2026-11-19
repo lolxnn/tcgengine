@@ -44,6 +44,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
     let b = Box::new;
     Ok(match head {
         "players" => (Expr::Players, Ty::Players),
+        "defending-players" => (Expr::DefendingPlayers, Ty::Players),
         "opponents" => {
             let of = if l.len() > 1 { one(cx, &[Ty::Player])? } else { Expr::You };
             (Expr::Opponents(b(of)), Ty::Players)

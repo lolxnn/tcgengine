@@ -193,8 +193,12 @@ pub enum Expr {
     /// How many events matching the pattern happened during the previous turn (Werewolves).
     LastTurn(Box<EventPattern>),
     /// 506.2: the defending player: the player an attacking `this` attacks (or whose planeswalker
-    /// it attacks); otherwise, in a two-player game, the nonactive player.
+    /// it attacks); otherwise the only defending player (two players, attack left or right).
     DefendingPlayer,
+    /// 506.2, 802.2: every defending player this combat, in turn order. With several, a card
+    /// whose "defending player" isn't fixed by an attacking creature has its controller choose
+    /// one (802.2a): `(choose-player p (defending-players))`.
+    DefendingPlayers,
     /// 506.2: the player an attacking creature attacks (or who controls what it attacks).
     DefendingPlayerOf(Box<Expr>),
     /// 508.1b: what an attacking creature attacks: a player or a planeswalker.

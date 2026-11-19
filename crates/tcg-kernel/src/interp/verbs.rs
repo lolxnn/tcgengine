@@ -31,7 +31,14 @@ impl Game {
                     MoveCause::Exile => Cause::Exile,
                     _ => Cause::Effect,
                 };
-                (c, live(self, objs).into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect(), Capture::Moved)
+                // 800.4b: an object that would be put onto the battlefield under the control of a
+                // player who left stays where it is.
+                let objs = if under.is_some_and(|p| self.state.player(p).lost.is_some()) {
+                    Vec::new()
+                } else {
+                    live(self, objs)
+                };
+                (c, objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect(), Capture::Moved)
             }
             // 701.8: only permanents can be destroyed.
             // 701.19c: "can't be regenerated" is part of the destruction's cause.
@@ -287,22 +294,40 @@ impl Game {
             Verb::CreateTokens { def, count, under, tapped, attacking, pt } => {
                 let n = ev(self, count).int().max(0) as u32;
                 let pt = pt.as_ref().map(|(p, t)| (ev(self, p).int() as i32, ev(self, t).int() as i32));
-                // 508.4: attacking a defending player (only during combat). Recorded bound: the
-                // controller doesn't choose; the token attacks the player its source attacks, or
-                // else the first defending player in turn order (the only one with two players).
-                let attacking = (*attacking && self.state.combat().is_some()).then(|| {
-                    self.defender_of(ctx.this)
-                        .or_else(|| self.defending_players().first().copied())
-                        .unwrap_or(self.state.active())
-                });
                 let card = self.db.token_id(def);
-                let e = match (card, player(self, under), n) {
+                // 800.4b, 800.4d: no token is created under the control of a player who left.
+                let under = player(self, under).filter(|p| self.state.player(*p).lost.is_none());
+                // 508.4: during combat, each attacks what its controller chooses: a defending
+                // player or a planeswalker one controls.
+                let mut attacks: Vec<(PlayerId, Option<ObjectId>)> = Vec::new();
+                if let Some(by) = under
+                    && *attacking
+                    && self.state.combat().is_some()
+                    && n > 0
+                {
+                    let among = self.attackable();
+                    if among.len() > 1 && f.attacked.len() < n as usize {
+                        return Some(self.ask_attacked(f, by, among, n - f.attacked.len() as u32));
+                    }
+                    let chosen = core::mem::take(&mut f.attacked);
+                    for i in 0..n as usize {
+                        let t = chosen.get(i).or(among.first()).copied();
+                        match t {
+                            Some(crate::protocol::TargetChoice::Player(p)) => attacks.push((p, None)),
+                            Some(crate::protocol::TargetChoice::Object(w)) => {
+                                attacks.push((self.controller(w), Some(w)))
+                            }
+                            None => {}
+                        }
+                    }
+                }
+                let e = match (card, under, n) {
                     (Some(card), Some(controller), 1..) => vec![Event::CreateTokens {
                         card,
                         controller,
                         count: n,
                         tapped: *tapped,
-                        attacking,
+                        attacking: attacks,
                         pt,
                         created: Vec::new(),
                     }],
@@ -313,7 +338,8 @@ impl Game {
             // 114.1
             Verb::CreateEmblem { def, under } => {
                 let e = match (self.db.token_id(def), player(self, under)) {
-                    (Some(card), Some(controller)) => {
+                    // 800.4d: not for a player who left.
+                    (Some(card), Some(controller)) if self.state.player(controller).lost.is_none() => {
                         vec![Event::CreateEmblem { card, controller, created: Vec::new() }]
                     }
                     _ => Vec::new(),
@@ -330,14 +356,16 @@ impl Game {
                     .and_then(|o| self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card)));
                 // 707.2: a token's own power and toughness are copiable values.
                 let pt = source.and_then(|o| self.state.object(o)).and_then(|x| x.base_pt);
-                let e = match (card, player(self, under), n) {
+                // 800.4b, 800.4d: not under the control of a player who left.
+                let under = player(self, under).filter(|p| self.state.player(*p).lost.is_none());
+                let e = match (card, under, n) {
                     (Some(card), Some(controller), 1..) => {
                         vec![Event::CreateTokens {
                             card,
                             controller,
                             count: n,
                             tapped: false,
-                            attacking: None,
+                            attacking: Vec::new(),
                             pt,
                             created: Vec::new(),
                         }]

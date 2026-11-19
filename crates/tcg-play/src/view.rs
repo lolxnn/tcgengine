@@ -537,7 +537,7 @@ impl Session {
                         DecisionKind::Declare(DeclareKind::Blockers) => "blockers",
                         DecisionKind::ManaAbilities => "mana",
                         DecisionKind::Pay { .. } => "pay",
-                        DecisionKind::ChooseTarget { .. } => "target",
+                        DecisionKind::ChooseTarget { .. } | DecisionKind::Attacking { .. } => "target",
                         _ => "choose",
                     },
                     cards.join(","),

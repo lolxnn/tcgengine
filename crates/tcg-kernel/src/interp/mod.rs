@@ -98,6 +98,9 @@ enum Wait {
     Player {
         bind: u16,
     },
+    /// 508.4: what the creatures put onto the battlefield attacking attack (the statement runs
+    /// again once every one is chosen).
+    Attacking,
     /// `choose-number`
     Number {
         bind: u16,
@@ -160,6 +163,9 @@ pub(crate) struct ProgFrame {
     /// 614.12a: an "as it enters" program: the entering object, which the effects it creates
     /// follow onto the battlefield.
     pub entering: Option<ObjectId>,
+    /// 508.4: what each creature the current statement puts onto the battlefield attacking
+    /// attacks, as its controller chose.
+    attacked: Vec<crate::protocol::TargetChoice>,
 }
 
 impl ProgFrame {
@@ -175,6 +181,7 @@ impl ProgFrame {
             stack: None,
             mana_cause: None,
             entering: None,
+            attacked: Vec::new(),
         }
     }
 

@@ -302,3 +302,65 @@ fn a_defending_player_leaves_during_combat() {
     assert_eq!(life(&d, P2), 18, "the vanguard's damage still goes to P2");
     assert_eq!(on_battlefield(&d, bear), Some(P0), "the bear's attack on a player who left deals nothing");
 }
+
+// ---------------------------------------------------------------------------------------------
+// Creatures put onto the battlefield attacking (508.4)
+
+fn to_attacking_choice(d: &mut Driver) {
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::Attacking { .. })));
+}
+
+fn among(d: &Driver) -> Vec<TargetChoice> {
+    match d.pending() {
+        DecisionKind::Attacking { among, .. } => among,
+        other => panic!("not an attacking choice: {other:?}"),
+    }
+}
+
+/// Geist of Saint Traft's Angel enters attacking: its controller chooses which defending player
+/// it attacks, not necessarily the one Geist attacks.
+/// CR: 508.4, 802.2, 802.3
+#[test]
+fn a_creature_entering_attacking_chooses_its_defending_player() {
+    let mut d = three(vec!["Geist of Saint Traft"], vec![], vec![], AttackOption::Multiple);
+    let geist = d.find(P0, "Geist of Saint Traft", true);
+    to_attackers(&mut d);
+    d.answer(Response::Attack { attacker: geist, defender: P1 });
+    done(&mut d);
+    to_attacking_choice(&mut d);
+    assert_eq!(d.decider(), P0, "508.4: its controller chooses");
+    assert_eq!(among(&d), vec![TargetChoice::Player(P1), TargetChoice::Player(P2)]);
+    d.answer(Response::Target(TargetChoice::Player(P2)));
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    assert_eq!(life(&d, P1), 18, "Geist's 2 damage to P1");
+    assert_eq!(life(&d, P2), 16, "the Angel's 4 damage to P2");
+}
+
+/// With two players, a creature entering attacking may attack a planeswalker the defending
+/// player controls.
+/// CR: 508.4, 506.2, 306.5b
+#[test]
+fn a_creature_entering_attacking_may_attack_a_planeswalker() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Geist of Saint Traft"], ..Spec::default() },
+        Spec { battlefield: vec!["Island"; 5], hand: vec!["Jace, Memory Adept"], ..Spec::default() },
+    );
+    d.pass_until(|g| {
+        g.active_player() == P1
+            && g.step() == Some(Step::PrecombatMain)
+            && pending(g, |k| matches!(k, DecisionKind::Priority))
+    });
+    d.cast(P1, "Jace, Memory Adept", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let jace = d.find(P1, "Jace, Memory Adept", true);
+    let geist = d.find(P0, "Geist of Saint Traft", true);
+    to_attackers(&mut d);
+    d.answer(Response::Attack { attacker: geist, defender: P1 });
+    done(&mut d);
+    to_attacking_choice(&mut d);
+    assert_eq!(among(&d), vec![TargetChoice::Player(P1), TargetChoice::Object(jace)]);
+    d.answer(Response::Target(TargetChoice::Object(jace)));
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    assert_eq!(life(&d, P1), 18, "only Geist's damage reached the player");
+    assert_eq!(on_battlefield(&d, jace), None, "4 damage to Jace (loyalty 4): put into the graveyard");
+}

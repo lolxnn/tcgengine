@@ -121,6 +121,25 @@ impl Game {
         }
     }
 
+    /// 508.1b, 508.4: what a creature may attack this combat: a defending player or a
+    /// planeswalker one controls, players first, in turn order.
+    pub(crate) fn attackable(&self) -> Vec<crate::protocol::TargetChoice> {
+        use crate::protocol::TargetChoice;
+        let defenders = self.defending_players();
+        let mut out: Vec<TargetChoice> = defenders.iter().map(|&p| TargetChoice::Player(p)).collect();
+        out.extend(
+            self.state
+                .battlefield()
+                .iter()
+                .copied()
+                .filter(|&o| {
+                    self.chars(o).is_some_and(|c| c.is(CardType::Planeswalker) && defenders.contains(&c.controller))
+                })
+                .map(TargetChoice::Object),
+        );
+        out
+    }
+
     /// 506.2, 802.2a: the defending player an attacking creature attacks (the controller of the
     /// planeswalker it attacks), or, once removed from combat, the one it was attacking.
     pub(crate) fn defender_of(&self, attacker: ObjectId) -> Option<PlayerId> {

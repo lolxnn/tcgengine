@@ -1206,13 +1206,15 @@
     },
     {
       "rule": "508.4",
-      "status": "partial",
-      "reasoning": "(create-tokens N TOKEN :tapped :attacking): attacking, not declared as attackers (no attack triggers). Recorded bound: the controller doesn't choose what each creature attacks; it attacks the player its source attacks, else the first defending player in turn order (the only one with two players); a planeswalker is never chosen.",
+      "status": "implemented",
+      "reasoning": "(create-tokens N TOKEN :tapped :attacking): attacking, not declared as attackers (no attack triggers). When more than one thing can be attacked (attackable(): defending players, then planeswalkers they control), the controller chooses for each creature (DecisionKind::Attacking, the statement runs again with the answers). The language has no form for an effect that specifies what it attacks; none in the pool does.",
       "code": [
-        "crates/tcg-kernel/src/state"
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
-        "k7"
+        "multiplayer"
       ],
       "text_hash": "0dcd0873b89085fd"
     },
@@ -3367,9 +3369,10 @@
     {
       "rule": "800.4b",
       "status": "partial",
-      "reasoning": "Control: an object never changes to the control of a player who left (chars.rs, Mod::Control). Not yet: tokens created under their control, objects put onto the battlefield or stack under their control, players controlled by them (724).",
+      "reasoning": "Control never changes to a player who left (chars.rs, Mod::Control); no token or token copy is created under their control; an object that would be put onto the battlefield under their control stays where it is (verbs.rs). Not yet: a player controlled by them (724) stops being controlled.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "multiplayer"
@@ -3387,10 +3390,11 @@
     },
     {
       "rule": "800.4d",
-      "status": "partial",
-      "reasoning": "Triggered abilities controlled by a player who left aren't put on the stack (step_triggers, drop_trigger). Not yet: objects that would be owned by them aren't created.",
+      "status": "implemented",
+      "reasoning": "Triggered abilities controlled by a player who left aren't put on the stack (step_triggers, drop_trigger); tokens, token copies and emblems they would own aren't created (verbs.rs).",
       "code": [
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "multiplayer"
@@ -3506,8 +3510,8 @@
     },
     {
       "rule": "802.2a",
-      "status": "partial",
-      "reasoning": "defender_of(): the player each creature attacks, or was attacking before it was removed from combat (Combat::removed); landwalk and blocks are judged per attacker. Recorded bound: with several defending players and the referring object not attacking, the controller doesn't choose one; (defending-player) is none.",
+      "status": "implemented",
+      "reasoning": "defender_of(): the player each creature attacks, or was attacking before it was removed from combat (Combat::removed); landwalk, blocks and damage are judged per attacker. (defending-player) is the one its attacking this attacks, else the only defending player; a card with several defending players and no attacking creature to fix one composes the controller's choice: (choose-player p (defending-players)) (every converted card uses it from an attacking creature).",
       "code": [
         "crates/tcg-kernel/src/frames/attack.rs",
         "crates/tcg-kernel/src/interp/eval.rs"

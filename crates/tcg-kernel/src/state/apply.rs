@@ -535,8 +535,8 @@ impl State {
             }
             // 111.1: tokens enter the battlefield under that player's control.
             Event::CreateTokens { card, controller, count, tapped, attacking, pt, created } => {
-                let attacking = *attacking;
-                for _ in 0..*count {
+                for i in 0..*count {
+                    let attacks = attacking.get(i as usize).copied();
                     if self.core.objects.len() >= self.limits.max_objects {
                         return Err(Limit::Objects);
                     }
@@ -552,7 +552,7 @@ impl State {
                                 owner: *controller,
                                 controller: *controller,
                                 zone: Zone::Battlefield,
-                                tapped: *tapped || attacking.is_some(),
+                                tapped: *tapped || attacks.is_some(),
                                 damage: 0,
                                 timestamp: ts,
                                 control_turn: self.core.turn_number,
@@ -572,8 +572,11 @@ impl State {
                     );
                     self.core.battlefield.push(id);
                     created.push(id);
-                    if let (Some(p), Some(c)) = (attacking, self.core.combat.as_mut()) {
+                    if let (Some((p, walker)), Some(c)) = (attacks, self.core.combat.as_mut()) {
                         c.attackers.push((id, p));
+                        if let Some(w) = walker {
+                            c.at_planeswalker.push((id, w));
+                        }
                     }
                 }
             }

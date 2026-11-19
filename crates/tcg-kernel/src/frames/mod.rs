@@ -433,6 +433,7 @@ impl Game {
                     out.push(Response::Done);
                 }
             }
+            DecisionKind::Attacking { among, .. } => out.extend(among.iter().map(|&t| Response::Target(t))),
             DecisionKind::ChooseTarget { among, .. } => {
                 out.extend(among.iter().map(|&t| Response::Target(t)));
                 if let DecisionKind::ChooseTarget { can_stop: true, .. } = kind {

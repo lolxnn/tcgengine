@@ -120,6 +120,12 @@ pub enum DecisionKind {
         min: u32,
         max: u32,
     },
+    /// 508.4: what a creature put onto the battlefield attacking attacks: a defending player or
+    /// a planeswalker one controls. `remaining` such creatures are waiting, this one included.
+    Attacking {
+        among: Vec<TargetChoice>,
+        remaining: u32,
+    },
     /// 601.2c: the target for slot `slot`.
     ChooseTarget {
         slot: u16,

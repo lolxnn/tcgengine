@@ -321,6 +321,22 @@ impl Game {
         }
     }
 
+    /// 508.4: ask `by` what the next creature put onto the battlefield attacking attacks; the
+    /// statement runs again (its block's cursor steps back) once all `remaining` are chosen.
+    pub(super) fn ask_attacked(
+        &self,
+        f: &mut Box<ProgFrame>,
+        by: PlayerId,
+        among: Vec<crate::protocol::TargetChoice>,
+        remaining: u32,
+    ) -> Next {
+        if let Some(Work::Block { next, .. }) = f.work.last_mut() {
+            *next -= 1;
+        }
+        f.wait = Some(Wait::Attacking);
+        Next::Ask(Frame::Program(f.clone()), by, DecisionKind::Attacking { among, remaining })
+    }
+
     pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
         match f.wait.clone() {
             Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, .. }) => {
@@ -511,6 +527,10 @@ impl Game {
                 let env = f.env.clone();
                 let by = self.eval(ctx, &env, &by).players().first().copied().unwrap_or(ctx.you);
                 self.start_pay(&mut f, at, capture, by)
+            }
+            (Some(Wait::Attacking), Response::Target(t)) => {
+                f.attacked.push(t);
+                Next::Keep(Frame::Program(f))
             }
             (Some(Wait::Player { bind }), Response::Player(p)) => {
                 f.env[bind as usize] = Value::Player(p);

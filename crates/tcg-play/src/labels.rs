@@ -341,6 +341,9 @@ impl Session {
             DecisionKind::ChooseObject { reason: r, remaining, .. } => format!("{} ({remaining} left)", reason(r)),
             DecisionKind::ChooseNumber { reason: r, .. } => reason(r),
             DecisionKind::ChooseTarget { slot, .. } => format!("Choose target {}", slot + 1),
+            DecisionKind::Attacking { remaining, .. } => {
+                format!("A creature enters attacking: which player or planeswalker does it attack? ({remaining} left)")
+            }
             DecisionKind::ManaAbilities => "Activate mana abilities, then Done".into(),
             DecisionKind::Pay { generic, colored, parts } => {
                 let mut mana = String::new();

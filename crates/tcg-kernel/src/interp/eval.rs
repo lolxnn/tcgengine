@@ -100,6 +100,7 @@ impl Game {
             // player when there is only one (two players, attack left or right). Recorded bound:
             // with several defending players and `this` not attacking, the controller would
             // choose one (802.2a); the value is none.
+            Expr::DefendingPlayers => Value::Players(self.defending_players()),
             Expr::DefendingPlayer => {
                 let only = || match self.defending_players().as_slice() {
                     [one] => Some(*one),
