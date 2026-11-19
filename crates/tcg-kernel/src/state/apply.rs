@@ -107,8 +107,10 @@ impl State {
                     self.core.memory.retain(|(o, _)| *o != old);
                 }
                 let owner = self.core.objects.get(moved.0).map(|o| o.owner).unwrap_or(PlayerId(0));
+                // 305.2: the land play counts for the player who played it (its controller now).
                 if let Cause::PlayLand = env.cause {
-                    self.core.players[owner.0 as usize].lands_played += 1;
+                    let player = self.core.objects.get(moved.0).map_or(owner, |o| o.controller);
+                    self.core.players[player.0 as usize].lands_played += 1;
                 }
                 if !from.is_public() && !to.is_public() {
                     hidden_move = Some(owner);

@@ -19,13 +19,9 @@ impl Game {
         // 601.3: and cards a permission lets them cast from another zone (flashback, "you may
         // cast this card from your graveyard"); cards a rule lets them cast from the top of
         // their library (Garruk's Horde).
-        let from_graveyard = st
-            .player(p)
-            .graveyard
-            .iter()
-            .chain(st.exile())
-            .copied()
-            .filter(|&o| st.object(o).is_some_and(|x| x.owner == p) && !self.permissions(p, o).is_empty());
+        let from_graveyard = st.player(p).graveyard.iter().chain(st.exile()).copied().filter(|&o| {
+            st.object(o).is_some_and(|x| x.owner == p || self.may_play(p, o)) && !self.permissions(p, o).is_empty()
+        });
         let top: Vec<ObjectId> = st
             .player(p)
             .library
@@ -107,6 +103,11 @@ impl Game {
         })
     }
 
+    /// "You may play that card": an effect lets `p` play `o` from the zone it's in.
+    pub(crate) fn may_play(&self, p: PlayerId, o: ObjectId) -> bool {
+        self.legal_mods_env(Subject::Object(o)).iter().any(|(m, ctx, _)| *m == Mod::MayPlay && ctx.you == p)
+    }
+
     /// 601.3: the permissions to cast `o` from the zone it's in, for `p` (its owner): each
     /// with the alternative cost it requires, if any, and its exile rider.
     pub(super) fn permissions(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
@@ -117,6 +118,7 @@ impl Game {
                 Mod::MayCast { from, cost, exile } if crate::interp::zone_of(from) == zone && ctx.you == p => {
                     Some(CastMode { alt: cost.map(|c| self.fix_cost(ctx, &env, c)), exile, coupled: true })
                 }
+                Mod::MayPlay if ctx.you == p => Some(CastMode { alt: None, exile: false, coupled: false }),
                 _ => None,
             })
             .collect()

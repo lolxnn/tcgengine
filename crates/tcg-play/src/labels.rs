@@ -224,6 +224,9 @@ impl Session {
                 Reason::Mulligan => "Take a mulligan?".into(),
                 Reason::MulliganBottom => "Put a card on the bottom of your library".into(),
                 Reason::OpeningHand(o) => format!("Reveal {} from your opening hand?", self.name_now(g, *o)),
+                Reason::AsThoughUnblocked(o) => {
+                    format!("Have {} assign its combat damage as though it weren't blocked?", self.name_now(g, *o))
+                }
                 Reason::DiscardToHandSize => "Discard down to seven cards".into(),
                 Reason::CombatDamageTo(o) => format!("Combat damage to {}", self.name(*o)),
                 Reason::Effect => resolving.as_ref().map_or_else(|| "Choose".into(), |n| format!("{n}: choose")),

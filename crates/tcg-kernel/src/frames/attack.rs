@@ -17,6 +17,7 @@ impl Game {
                     && (o.control_turn < turn || c.has("haste"))
                     && !declared.iter().any(|d| d.0 == *id)
                     && !self.cant_attack(*id)
+                    && self.opponents(active).into_iter().any(|d| self.may_attack(*id, d))
             })
             .map(|(id, _)| id)
             .collect()
@@ -28,6 +29,58 @@ impl Game {
         let mods = self.legal_mods(Subject::Object(id));
         let has = |k: &Mod| mods.iter().any(|(m, _)| m == k);
         has(&Mod::CantAttack) || (has(&Mod::CantAttackDefender) && !has(&Mod::AttacksDespiteDefender))
+    }
+
+    /// 508.1c: whether the creature's "can't attack unless …" restrictions allow attacking this
+    /// defending player (or a planeswalker they control).
+    pub(crate) fn may_attack(&self, attacker: ObjectId, defender: PlayerId) -> bool {
+        self.legal_mods_env(Subject::Object(attacker)).iter().all(|(m, ctx, env)| match m {
+            Mod::CantAttackUnless { bind, cond } => {
+                let mut e = env.clone();
+                if e.len() <= bind.0 as usize {
+                    e.resize(bind.0 as usize + 1, crate::value::Value::None);
+                }
+                e[bind.0 as usize] = crate::value::Value::Player(defender);
+                self.eval(*ctx, &e, cond).truthy()
+            }
+            _ => true,
+        })
+    }
+
+    /// 508.1h: the total cost to attack: each attacker's taxes for the player it attacks.
+    pub(crate) fn attack_cost(&self, declared: &[(ObjectId, PlayerId)]) -> Option<tcg_ir::Cost> {
+        let mut total = tcg_ir::Cost::default();
+        let mut any = false;
+        for &(attacker, defender) in declared {
+            for (m, ctx, env) in self.legal_mods_env(Subject::Object(attacker)) {
+                let Mod::AttackTax { player, cost } = m else { continue };
+                if self.eval(ctx, &env, &player) != crate::value::Value::Player(defender) {
+                    continue;
+                }
+                any = true;
+                if let Some(c) = cost.mana {
+                    let t = total.mana.get_or_insert_with(Default::default);
+                    t.generic += c.generic;
+                    for k in 0..5 {
+                        t.colored[k] += c.colored[k];
+                        t.phyrexian[k] += c.phyrexian[k];
+                    }
+                }
+                total.parts.extend(cost.parts);
+            }
+        }
+        any.then_some(total)
+    }
+
+    /// 508.1h–j: pay the cost to attack, if any, then declare.
+    pub(super) fn pay_to_attack(&mut self, declared: Vec<(ObjectId, PlayerId)>, at: Vec<(ObjectId, ObjectId)>) -> Next {
+        let Some(cost) = self.attack_cost(&declared) else { return self.finish_attackers(declared, at) };
+        let active = self.state.active();
+        self.state.open_scope();
+        let ctx = crate::interp::Ctx { this: declared[0].0, you: active, it: None };
+        let pay = PayFrame::new(active, None, ctx, &cost, true, true);
+        self.last_pay = None;
+        Next::Call(Frame::AttackTax { declared, at }, Frame::Pay(Box::new(pay)))
     }
 
     pub(super) fn finish_attackers(
@@ -181,6 +234,24 @@ impl Game {
                     d.assigned.push((attacker, t, power as u32));
                 }
                 continue;
+            }
+            // "As though it weren't blocked": its controller chooses (then 510.1b, as unblocked).
+            if self.legal_mods(Subject::Object(attacker)).iter().any(|(m, _)| *m == Mod::AssignAsThoughUnblocked) {
+                match d.unblocked.iter().find(|u| u.0 == attacker).map(|u| u.1) {
+                    None => {
+                        d.todo.insert(0, attacker);
+                        let controller = self.controller(attacker);
+                        let kind = DecisionKind::YesNo { reason: Reason::AsThoughUnblocked(attacker) };
+                        return Next::Ask(Frame::Damage(d), controller, kind);
+                    }
+                    Some(true) => {
+                        if let Some(t) = self.attack_target(attacker, defender) {
+                            d.assigned.push((attacker, t, power as u32));
+                        }
+                        continue;
+                    }
+                    Some(false) => {}
+                }
             }
             // 510.1c: blockers still blocking it.
             let blockers: Vec<ObjectId> = combat

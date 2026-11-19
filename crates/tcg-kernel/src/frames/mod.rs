@@ -77,6 +77,12 @@ pub(crate) enum Frame {
         /// 508.1b: (attacker, planeswalker) among `declared`.
         at: Vec<(ObjectId, ObjectId)>,
     },
+    /// 508.1h–j: the declared attackers' costs are being paid; unpaid, the declaration is
+    /// illegal and is made again (508.1).
+    AttackTax {
+        declared: Vec<(ObjectId, PlayerId)>,
+        at: Vec<(ObjectId, ObjectId)>,
+    },
     /// 509.1
     Blockers {
         declared: Vec<(ObjectId, ObjectId)>,
@@ -142,6 +148,8 @@ pub(crate) struct Damage {
     deals: Option<Vec<ObjectId>>,
     /// Blockers whose assignment is made (the loop resumes after a 510.1d division).
     divided: Vec<ObjectId>,
+    /// Answers to "assign as though it weren't blocked?", by attacker.
+    unblocked: Vec<(ObjectId, bool)>,
 }
 
 /// What the stack does after a frame step.
@@ -216,9 +224,16 @@ impl Game {
                 },
                 events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events)))),
             },
+            Frame::AttackTax { declared, at } => {
+                if self.last_pay.take() == Some(true) {
+                    self.finish_attackers(declared, at)
+                } else {
+                    Next::Keep(Frame::Attackers { declared: Vec::new(), at: Vec::new() })
+                }
+            }
             Frame::Attackers { declared, at } => {
                 if self.attack_candidates(&declared).is_empty() {
-                    self.finish_attackers(declared, at)
+                    self.pay_to_attack(declared, at)
                 } else {
                     let active = self.state.active();
                     Next::Ask(Frame::Attackers { declared, at }, active, DecisionKind::Declare(DeclareKind::Attackers))
@@ -322,7 +337,20 @@ impl Game {
                 // 116.2a; 117.3c: the player receives priority again.
                 Next::Call(
                     Frame::Priority { player, passes: 0, sba: true },
-                    propose(Cause::PlayLand, vec![move_to(card, Zone::Battlefield, Position::Top)]),
+                    // 305.1: under the control of the player who plays it.
+                    propose(
+                        Cause::PlayLand,
+                        vec![Event::Move {
+                            object: card,
+                            card: None,
+                            from: Zone::Battlefield,
+                            to: Zone::Battlefield,
+                            position: Position::Top,
+                            tapped: false,
+                            controller: Some(player),
+                            new: None,
+                        }],
+                    ),
                 )
             }
             (Frame::Attackers { mut declared, at }, Response::Attack { attacker, defender }) => {
@@ -334,7 +362,7 @@ impl Game {
                 at.push((attacker, planeswalker));
                 Next::Keep(Frame::Attackers { declared, at })
             }
-            (Frame::Attackers { declared, at }, Response::Done) => self.finish_attackers(declared, at),
+            (Frame::Attackers { declared, at }, Response::Done) => self.pay_to_attack(declared, at),
             // 704.5j: the rest are put into their owners' graveyards.
             (Frame::Legend { from }, Response::Object(keep)) => {
                 let events = from
@@ -349,6 +377,11 @@ impl Game {
                 Next::Keep(Frame::Blockers { declared })
             }
             (Frame::Blockers { declared }, Response::Done) => self.finish_blockers(declared),
+            (Frame::Damage(mut d), Response::Bool(yes)) => {
+                let attacker = d.todo[0];
+                d.unblocked.push((attacker, yes));
+                Next::Keep(Frame::Damage(d))
+            }
             (Frame::Damage(mut d), Response::Number(n)) => {
                 let (attacker, mut blockers, left) = d.dividing.take().expect("dividing damage");
                 let first = blockers.remove(0);
@@ -439,22 +472,33 @@ impl Game {
                     // 508.1d: a creature that attacks a player or planeswalker "if able" is offered
                     // only that attack, and the declaration can't end without it.
                     let mut required = false;
+                    // An attack the restrictions allow, without a cost to attack (508.1d).
+                    let free =
+                        |a: ObjectId, p: PlayerId| self.may_attack(a, p) && self.attack_cost(&[(a, p)]).is_none();
                     for a in self.attack_candidates(declared) {
                         let mods = self.legal_mods(Subject::Object(a));
                         let must = mods.iter().find_map(|(m, ctx)| match m {
+                            // 508.1d: a requirement is obeyed only as far as the restrictions allow,
+                            // and never by paying a cost to attack.
                             Mod::MustAttack(Some(e)) => match self.eval(*ctx, &[], e) {
-                                crate::value::Value::Player(p) if defenders.contains(&p) => {
+                                crate::value::Value::Player(p) if defenders.contains(&p) && free(a, p) => {
                                     Some(Response::Attack { attacker: a, defender: p })
                                 }
-                                crate::value::Value::Object(w) if walkers.contains(&w) => {
+                                crate::value::Value::Object(w)
+                                    if walkers.contains(&w) && free(a, self.controller(w)) =>
+                                {
                                     Some(Response::AttackPlaneswalker { attacker: a, planeswalker: w })
                                 }
                                 _ => None,
                             },
                             _ => None,
                         });
-                        // "attacks each combat if able": any defender, but it must attack.
-                        if must.is_none() && mods.iter().any(|(m, _)| *m == Mod::MustAttack(None)) {
+                        // "attacks each combat if able": any defender, but it must attack (if it
+                        // can attack one for free, 508.1d).
+                        if must.is_none()
+                            && mods.iter().any(|(m, _)| *m == Mod::MustAttack(None))
+                            && defenders.iter().any(|&d| free(a, d))
+                        {
                             required = true;
                         }
                         if let Some(r) = must {
@@ -462,9 +506,17 @@ impl Game {
                             out.push(r);
                             continue;
                         }
-                        out.extend(defenders.iter().map(|&d| Response::Attack { attacker: a, defender: d }));
                         out.extend(
-                            walkers.iter().map(|&w| Response::AttackPlaneswalker { attacker: a, planeswalker: w }),
+                            defenders
+                                .iter()
+                                .filter(|&&d| self.may_attack(a, d))
+                                .map(|&d| Response::Attack { attacker: a, defender: d }),
+                        );
+                        out.extend(
+                            walkers
+                                .iter()
+                                .filter(|&&w| self.may_attack(a, self.controller(w)))
+                                .map(|&w| Response::AttackPlaneswalker { attacker: a, planeswalker: w }),
                         );
                     }
                     if !required {
@@ -492,10 +544,13 @@ impl Game {
     /// 305.2, 116.2a: the active player, a main phase, an empty stack, a land drop left.
     fn playable_lands(&self, p: PlayerId) -> Vec<ObjectId> {
         let st = &self.state;
+        // 305.1: from the hand, or from exile when an effect lets the player play the card.
+        let exiled = st.exile().iter().copied().filter(|&o| self.may_play(p, o));
         st.player(p)
             .hand
             .iter()
             .copied()
+            .chain(exiled)
             .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
             .filter(|_| self.land_check(p).is_ok())
             .collect()

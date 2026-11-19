@@ -1,0 +1,7 @@
+(card "Norn's Annex"
+  (oracle-id "9a1fbe72-4a17-42be-8e23-d7d30a5e59c1")
+  (cost {3}{W/P}{W/P})
+  (types artifact)
+  ; ({W/P} can be paid with either {W} or 2 life.)
+  ; Creatures can't attack you or planeswalkers you control unless their controller pays {W/P} for each of those creatures.
+  (static (affect (permanents creature) (attack-tax you (cost {W/P})))))

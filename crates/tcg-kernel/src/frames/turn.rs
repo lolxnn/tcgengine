@@ -79,7 +79,13 @@ impl Game {
                                 .iter()
                                 .chain(&phasing)
                                 .copied()
-                                .filter(|&o| self.state.object(o).is_some_and(|x| x.tapped && x.controller == active))
+                                .filter(|&o| {
+                                    self.state.object(o).is_some_and(|x| {
+                                        x.tapped
+                                            && (x.controller == active
+                                                || self.has_mod(o, &Mod::UntapsDuringOthersUntapSteps))
+                                    })
+                                })
                                 .map(|object| Event::Untap { object }),
                         );
                         let after = Frame::Step { step, stage: 3 }; // 117.3a: no priority
@@ -129,6 +135,7 @@ impl Game {
                             dividing: None,
                             deals,
                             divided: Vec::new(),
+                            unblocked: Vec::new(),
                         });
                         match mark {
                             Some(e) => Next::Call(Frame::Step { step, stage: 5 }, propose(Cause::Procedure, vec![e])),
@@ -163,6 +170,7 @@ impl Game {
                         dividing: None,
                         deals: Some(deals),
                         divided: Vec::new(),
+                        unblocked: Vec::new(),
                     }),
                 )
             }

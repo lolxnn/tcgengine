@@ -133,12 +133,32 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "switch-pt" => Mod::SwitchPt,
         "set-base-toughness" => Mod::SetBaseToughness(num(1, cx)?),
         // `(cant-attack :defender)`: the restriction defender imposes (702.3b).
+        // `(cant-attack :unless d COND)`: only a defending player `d` for whom COND holds (508.1c).
         "cant-attack" => match l.get(1).and_then(Sx::atom) {
             None => Mod::CantAttack,
             Some(":defender") => Mod::CantAttackDefender,
-            Some(_) => return err(&l[1], "(cant-attack [:defender])"),
+            Some(":unless") => {
+                let [_, _, n, c] = l else { return err(x, "(cant-attack :unless NAME CONDITION)") };
+                cx.scoped(|cx| {
+                    let bind = cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result);
+                    let (cond, t) = expr(c, cx)?;
+                    expect(c, t, &[Ty::Bool], "a condition")?;
+                    Ok(Mod::CantAttackUnless { bind, cond })
+                })?
+            }
+            Some(_) => return err(&l[1], "(cant-attack [:defender | :unless NAME CONDITION])"),
         },
         "attacks-despite-defender" => Mod::AttacksDespiteDefender,
+        "assign-as-though-unblocked" => Mod::AssignAsThoughUnblocked,
+        "untaps-during-others-untap-steps" => Mod::UntapsDuringOthersUntapSteps,
+        "may-play" => Mod::MayPlay,
+        // (attack-tax PLAYER (cost …)): 508.1h, per creature attacking PLAYER.
+        "attack-tax" => {
+            let [_, p, c] = l else { return err(x, "(attack-tax PLAYER (cost …))") };
+            let (player, t) = expr(p, cx)?;
+            expect(p, t, &[Ty::Player], "a player")?;
+            Mod::AttackTax { player, cost: cost(c, cx)? }
+        }
         // (cant-have-counters [KIND])
         "cant-have-counters" => {
             Mod::CantHaveCounters(l.get(1).map(|k| atom(k, "a counter kind").map(str::to_string)).transpose()?)

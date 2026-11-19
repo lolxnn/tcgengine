@@ -360,3 +360,211 @@ fn restricted_mana_empties_with_the_pool() {
     d.pass_until(|g| g.step() != Some(Step::PrecombatMain));
     assert!(d.game.mana_units(P0).is_empty(), "emptied at the end of the step: {:?}", d.game.mana_units(P0));
 }
+
+/// "This creature can't attack unless defending player is poisoned": no attack while the
+/// opponent has no poison counters (no declaration is even asked); once they have one, it may
+/// attack them.
+/// CR: 508.1c, 122.1f
+#[test]
+fn cant_attack_unless_the_defending_player_is_poisoned() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Chained Throatseeker"], ..Spec::default() },
+        Spec { battlefield: vec!["Phyrexian Vatmother"], ..Spec::default() },
+    );
+    let seeker = d.find(P0, "Chained Throatseeker", true);
+    let declaring =
+        |g: &Game| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers)));
+    let offered = |d: &tcg_harness::Driver| {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        legal.iter().any(|r| matches!(r, Response::Attack { attacker, .. } if *attacker == seeker))
+    };
+    let poison = |d: &tcg_harness::Driver| {
+        d.game.view(Audience::Omniscient).players[1].counters.iter().find(|(k, _)| k == "poison").map_or(0, |c| c.1)
+    };
+    // This turn: the opponent has no poison; combat passes without the Throatseeker attacking.
+    let first = d.game.turn_number();
+    assert_eq!(poison(&d), 0);
+    d.pass_until(|g| g.active_player() == P0 && (declaring(g) || g.step() == Some(Step::PostcombatMain)));
+    assert!(!(declaring(&d.game) && offered(&d)), "the opponent isn't poisoned");
+    // The opponent's upkeep gives them a poison counter (Vatmother); our next combat offers the attack.
+    d.pass_until(|g| g.turn_number() > first + 1 && g.active_player() == P0 && declaring(g));
+    assert_eq!(poison(&d), 1, "Vatmother's counter");
+    assert!(declaring(&d.game) && offered(&d), "the opponent is poisoned now");
+}
+
+/// "You may have this creature assign its combat damage as though it weren't blocked": blocked
+/// by a Bear, its controller says yes and the damage goes to the player (poison: infect); saying
+/// no, it goes to the Bear (-1/-1 counters).
+/// CR: 510.1b, 510.1c, 702.90b
+#[test]
+fn assign_combat_damage_as_though_unblocked() {
+    for yes in [true, false] {
+        let mut d = scenario(
+            Spec { battlefield: vec!["Spinebiter"], ..Spec::default() },
+            Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+        );
+        d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+        let spinebiter = d.find(P0, "Spinebiter", true);
+        d.answer(Response::Attack { attacker: spinebiter, defender: P1 });
+        d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Blockers))));
+        let bear = d.find(P1, "Runeclaw Bear", true);
+        d.answer(Response::Block { blocker: bear, attacker: spinebiter });
+        d.pass_until(|g| {
+            g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::YesNo { reason: Reason::AsThoughUnblocked(_) }))
+        });
+        assert_eq!(d.game.pending().map(|p| p.decider), Some(P0), "the attacker's controller chooses");
+        d.answer(Response::Bool(yes));
+        d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+        let v = d.game.view(Audience::Omniscient);
+        let poison = v.players[1].counters.iter().find(|(k, _)| k == "poison").map_or(0, |c| c.1);
+        let bear_alive = v.battlefield.iter().any(|o| o.id == bear);
+        if yes {
+            assert_eq!(poison, 3, "as though unblocked: 3 poison");
+            assert!(bear_alive, "the Bear takes nothing");
+        } else {
+            assert_eq!(poison, 0);
+            assert!(!bear_alive, "three -1/-1 counters on a 2/2");
+        }
+    }
+}
+
+/// "Creatures can't attack you … unless their controller pays {W/P} for each of those
+/// creatures": the cost is paid after the declaration (2 life here); refusing it makes the
+/// declaration illegal and it's made again.
+/// CR: 508.1h, 508.1j, 508.1, 107.4f
+#[test]
+fn attacking_through_norns_annex_costs_w_p_per_creature() {
+    for pay in [true, false] {
+        let mut d = scenario(
+            Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+            Spec { battlefield: vec!["Norn's Annex"], ..Spec::default() },
+        );
+        d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+        let bear = d.find(P0, "Runeclaw Bear", true);
+        d.answer(Response::Attack { attacker: bear, defender: P1 });
+        if matches!(d.pending(), DecisionKind::Declare(DeclareKind::Attackers)) {
+            d.answer(Response::Done);
+        }
+        assert!(matches!(d.pending(), DecisionKind::Pay { .. }), "the cost to attack: {:?}", d.pending());
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        if pay {
+            let life = legal.iter().find(|r| matches!(r, Response::PayPart(_))).cloned().expect("2 life for {W/P}");
+            d.answer(life);
+            d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+            assert_eq!(d.game.life(P0), 18, "2 life paid");
+            assert_eq!(d.game.life(P1), 18, "the Bear attacked");
+        } else {
+            d.answer(Response::Cancel);
+            assert!(
+                matches!(d.pending(), DecisionKind::Declare(DeclareKind::Attackers)),
+                "the declaration is made again"
+            );
+            d.answer(Response::Done);
+            d.pass_until(|g| g.step() == Some(Step::EndOfCombat) || g.step() == Some(Step::PostcombatMain));
+            assert_eq!((d.game.life(P0), d.game.life(P1)), (20, 20), "no attack, nothing paid");
+        }
+    }
+}
+
+/// "Untap all artifacts you control during each other player's untap step": tapped artifacts
+/// untap in the opponent's untap step, Galvanic Juggernaut too ("doesn't untap during your untap
+/// step" is about your own).
+/// CR: 502.3
+#[test]
+fn artifacts_untap_during_each_other_players_untap_step() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Unwinding Clock", "Myr Reservoir", "Galvanic Juggernaut"], ..Spec::default() },
+        Spec::default(),
+    );
+    let (reservoir, juggernaut) = (d.find(P0, "Myr Reservoir", true), d.find(P0, "Galvanic Juggernaut", true));
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let tap = legal
+        .into_iter()
+        .find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == reservoir))
+        .expect("the Reservoir's mana ability");
+    d.answer(tap);
+    // Juggernaut attacks each combat if able: it taps attacking.
+    d.pass_until(|g| g.active_player() == P0 && g.step() == Some(Step::EndOfCombat));
+    let tapped = |d: &tcg_harness::Driver, o: ObjectId| {
+        d.game.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == o && x.tapped)
+    };
+    assert!(tapped(&d, reservoir) && tapped(&d, juggernaut), "both tapped in our turn");
+    d.pass_until(|g| g.active_player() == P1 && g.step() == Some(Step::Upkeep));
+    assert!(!tapped(&d, reservoir), "the Reservoir untapped in the opponent's untap step");
+    assert!(!tapped(&d, juggernaut), "so did the Juggernaut: it's not our untap step");
+}
+
+/// Praetor's Grasp: the opponent's card is exiled face down and its caster may play it while it
+/// stays exiled: a creature is cast (and enters under the caster's control), a land is played as
+/// the caster's land play.
+/// CR: 406.3, 601.3, 305.1, 400.7
+#[test]
+fn praetors_grasp_plays_the_exiled_card() {
+    for target in ["Runeclaw Bear", "Forest"] {
+        let mut d = scenario(
+            Spec {
+                battlefield: vec!["Swamp", "Swamp", "Swamp", "Forest", "Forest"],
+                hand: vec!["Praetor's Grasp"],
+                ..Spec::default()
+            },
+            // A full library (the opening hand draws seven), three of each card searched for.
+            Spec {
+                library: Some(
+                    core::iter::repeat_n("Plains", 30)
+                        .chain(["Runeclaw Bear", "Forest"].into_iter().flat_map(|c| core::iter::repeat_n(c, 3)))
+                        .collect(),
+                ),
+                ..Spec::default()
+            },
+        );
+        let is = |d: &tcg_harness::Driver, o: ObjectId, n: &str| d.game.chars(o).is_some_and(|c| c.name == n);
+        let mine = |d: &tcg_harness::Driver| {
+            d.game
+                .view(Audience::Omniscient)
+                .battlefield
+                .iter()
+                .filter(|o| o.controller == P0 && is(d, o.id, target))
+                .count()
+        };
+        let before = mine(&d);
+        let grasp = d.find(P0, "Praetor's Grasp", false);
+        d.answer(Response::Cast(grasp));
+        d.answer(Response::Target(TargetChoice::Player(P1)));
+        d.pay(vec![]);
+        d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. })));
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        let card = legal
+            .iter()
+            .find_map(|r| match r {
+                Response::Object(o) if is(&d, *o, target) => Some(*o),
+                _ => None,
+            })
+            .expect("found by the search");
+        d.answer(Response::Object(card));
+        d.pass_until(|g| g.stack_len() == 0);
+        // Face down, it has no name (708.2): find it by its card.
+        let exiled = d
+            .game
+            .view(Audience::Omniscient)
+            .exile
+            .iter()
+            .find(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|c| c.name == target))
+            .map(|o| o.id)
+            .expect("exiled");
+        d.game.legal(&mut legal);
+        if target == "Forest" {
+            assert!(legal.contains(&Response::PlayLand(exiled)), "the land can be played: {legal:?}");
+            d.answer(Response::PlayLand(exiled));
+        } else {
+            assert!(legal.contains(&Response::Cast(exiled)), "the creature can be cast: {legal:?}");
+            d.answer(Response::Cast(exiled));
+            d.pay(vec![]);
+            d.pass_until(|g| g.stack_len() == 0);
+        }
+        assert_eq!(mine(&d), before + 1, "{target}: under the caster's control");
+    }
+}

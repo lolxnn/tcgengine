@@ -853,6 +853,19 @@
       "text_hash": "767813a110c4db8d"
     },
     {
+      "rule": "305.1",
+      "status": "implemented",
+      "reasoning": "A land is played from the hand, or from another zone when an effect lets the player play it (may-play); it enters under the control of the player who plays it, and the land play is theirs (305.2).",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "c6dfe34471669a13"
+    },
+    {
       "rule": "305.2",
       "status": "implemented",
       "reasoning": "Additional land plays from extra-land-drops player mods.",
@@ -1031,14 +1044,15 @@
     {
       "rule": "502.3",
       "status": "implemented",
-      "reasoning": "'You may choose not to untap' is an optional replacement on the untap step's Untap events.",
+      "reasoning": "'You may choose not to untap' is an optional replacement on the untap step's Untap events; '... doesn't untap during its controller's (your) untap step' matches only the untap step of the permanent's controller. (untaps-during-others-untap-steps): such permanents untap in other players' untap steps too.",
       "code": [
         "crates/tcg-kernel/src/frames/turn.rs",
         "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k1",
-        "k4"
+        "k4",
+        "k7"
       ],
       "text_hash": "7ee55ddcbf79127f"
     },
@@ -1096,19 +1110,21 @@
     {
       "rule": "508.1c",
       "status": "partial",
-      "reasoning": "Attack restrictions per creature (defender, can't attack). Whole-declaration attack restrictions when a card needs them.",
+      "reasoning": "Attack restrictions per creature (defender, can't attack), and per defending player: (cant-attack :unless d COND) offers an attack on a player (or a planeswalker they control) only when COND holds for that player (may_attack). Whole-declaration attack restrictions when a card needs them.",
       "code": [
-        "crates/tcg-kernel/src/frames"
+        "crates/tcg-kernel/src/frames",
+        "crates/tcg-kernel/src/frames/attack.rs"
       ],
       "tags": [
-        "k5"
+        "k5",
+        "k7"
       ],
       "text_hash": "8f967d0c5813f2b1"
     },
     {
       "rule": "508.1d",
       "status": "implemented",
-      "reasoning": "(must-attack X) forces an attack on X; (must-attack) with no argument requires an attack on any player or planeswalker: Done isn't offered until it attacks.",
+      "reasoning": "(must-attack X) forces an attack on X; (must-attack) with no argument requires an attack on any player or planeswalker: Done isn't offered until it attacks. A requirement binds only toward a defender the restrictions allow and that costs nothing to attack (no one must pay a cost to attack).",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs"
       ],
@@ -1130,6 +1146,19 @@
         "k1"
       ],
       "text_hash": "9d845478f6e14918"
+    },
+    {
+      "rule": "508.1h",
+      "status": "implemented",
+      "reasoning": "(attack-tax PLAYER (cost ...)) on creatures: the total cost to attack is each attacker's taxes for the player it attacks (or whose planeswalker); it's paid in a Pay frame after the declaration (508.1i-j); unpaid, the declaration is illegal and is made again (508.1).",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/frames/mod.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "ebb36dc759d322ed"
     },
     {
       "rule": "508.3a",
@@ -1264,6 +1293,18 @@
         "k1"
       ],
       "text_hash": "d1d0338d12882807"
+    },
+    {
+      "rule": "510.1b",
+      "status": "implemented",
+      "reasoning": "An unblocked creature assigns its damage to what it attacks; a blocked creature with (assign-as-though-unblocked) does so too if its controller says yes (asked once, at assignment).",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "61fe9a93496a1d8f"
     },
     {
       "rule": "510.1c",
@@ -1489,7 +1530,7 @@
     {
       "rule": "601.3",
       "status": "implemented",
-      "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names.",
+      "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names. (may-play) lets the effect's controller play the object from where it is (an opponent's card exiled by Praetor's Grasp); it ends when the card leaves that zone (400.7).",
       "code": [
         "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/mod.rs"

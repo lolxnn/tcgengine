@@ -1,0 +1,10 @@
+(card "Chained Throatseeker"
+  (oracle-id "f971a597-caa7-4289-ae8f-1efdc9abb593")
+  (cost {5}{U})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 5 5)
+  ; Infect
+  (keyword infect)
+  ; This creature can't attack unless defending player is poisoned.
+  (static (affect this (cant-attack :unless d (> (counters d poison) 0)))))

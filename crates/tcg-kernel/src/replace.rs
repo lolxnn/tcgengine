@@ -509,9 +509,13 @@ impl Game {
                 set(&mut env, p.amount, Value::Int(i64::from(*count)));
                 player_ok(&env, *controller).then_some(env)
             }
-            // 502.3 ("you may choose not to untap"): the untap step's untaps.
+            // 502.3 ("you may choose not to untap"): the untap step's untaps; "doesn't untap during
+            // its controller's (your) untap step": the untap step of the permanent's controller.
             (EventKind::Untap, Event::Untap { object }) => {
-                if p.cause == Some(PatCause::UntapStep) && self.state.step() != Some(crate::state::Step::Untap) {
+                if p.cause == Some(PatCause::UntapStep)
+                    && (self.state.step() != Some(crate::state::Step::Untap)
+                        || self.state.object(*object).is_none_or(|o| o.controller != self.state.active()))
+                {
                     return None;
                 }
                 set(&mut env, p.object, Value::Object(*object));

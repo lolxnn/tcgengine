@@ -786,6 +786,29 @@ pub enum Mod {
     CantAttack,
     /// 702.3b: defender ("can't attack"), which an effect may let it ignore.
     CantAttackDefender,
+    /// 508.1c: "can't attack unless [condition on the defending player]": the creature can attack
+    /// a player (or a planeswalker that player controls) only when `cond` holds with `bind` set to
+    /// that player.
+    CantAttackUnless {
+        bind: Bind,
+        cond: Expr,
+    },
+    /// "You may have this creature assign its combat damage as though it weren't blocked": its
+    /// controller may assign it as an unblocked creature does (510.1b instead of 510.1c).
+    AssignAsThoughUnblocked,
+    /// 508.1h: attacking `player` (or a planeswalker they control) costs `cost` for this creature
+    /// ("creatures can't attack you unless their controller pays … for each").
+    AttackTax {
+        player: Expr,
+        cost: Cost,
+    },
+    /// 502.3: "untap … during each other player's untap step": it untaps in other players' untap
+    /// steps too, with their permanents.
+    UntapsDuringOthersUntapSteps,
+    /// "You may play that card [for as long as it remains exiled]": the effect's controller may
+    /// play this object from the zone it's in (601.3, 305.1); a new object (400.7) has no such
+    /// permission, so it lasts as long as the card stays there.
+    MayPlay,
     /// "Can attack as though it didn't have defender" (702.3b).
     AttacksDespiteDefender,
     /// 122.1: can't have counters put on it (or a player can't get them); only of this kind
