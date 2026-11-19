@@ -226,22 +226,6 @@ struct Inst {
 }
 
 /// 205.3i: land types (setting one replaces the land types, 205.1a).
-const LAND_TYPES: [&str; 14] = [
-    "forest",
-    "island",
-    "mountain",
-    "plains",
-    "swamp",
-    "cave",
-    "desert",
-    "gate",
-    "lair",
-    "locus",
-    "mine",
-    "power-plant",
-    "sphere",
-    "tower",
-];
 const BASIC_LAND_TYPES: [&str; 5] = ["plains", "island", "swamp", "mountain", "forest"];
 
 fn colors_of(cost: Option<ManaCost>) -> u8 {
@@ -914,17 +898,16 @@ impl Game {
                         c.types.sort();
                         c.types.dedup();
                     }
+                    // 205.1a: the new subtypes replace the existing ones of the same set only
+                    // (creature types, land types, artifact types, …): a Spirit Equipment creature
+                    // made a Zombie stays an Equipment.
                     Mod::SetSubtypes(new) => {
-                        let land = new.iter().any(|s| LAND_TYPES.contains(&s.as_str()));
-                        if land {
-                            c.subtypes.retain(|s| !LAND_TYPES.contains(&s.as_str()));
-                            // 305.7: setting a basic land type removes the abilities from its
-                            // rules text.
-                            if c.is(CardType::Land) && new.iter().any(|s| BASIC_LAND_TYPES.contains(&s.as_str())) {
-                                c.abilities.clear();
-                            }
-                        } else {
-                            c.subtypes.retain(|s| LAND_TYPES.contains(&s.as_str()));
+                        use crate::subtypes::{SubtypeSet, set_of};
+                        let sets: Vec<SubtypeSet> = new.iter().map(|s| set_of(s)).collect();
+                        c.subtypes.retain(|s| !sets.contains(&set_of(s)));
+                        // 305.7: setting a basic land type removes the abilities from its rules text.
+                        if c.is(CardType::Land) && new.iter().any(|s| BASIC_LAND_TYPES.contains(&s.as_str())) {
+                            c.abilities.clear();
                         }
                         c.subtypes.extend(new.iter().cloned());
                         c.subtypes.sort();

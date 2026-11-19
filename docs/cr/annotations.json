@@ -805,13 +805,15 @@
     },
     {
       "rule": "205.1a",
-      "status": "partial",
-      "reasoning": "Setting types keeps instant/sorcery; setting land types replaces land types (205.3i list); setting other subtypes replaces non-land subtypes.",
+      "status": "implemented",
+      "reasoning": "Setting subtypes replaces the existing ones of the same set only (creature, land, artifact, enchantment, planeswalker, spell, battle types; subtypes::set_of, generated from 205.3g-k and checked against the CR by subtype_sets_match_the_cr). Fixed 2026-11-19: setting a creature type used to remove every non-land subtype (an Equipment creature made a Frog lost Equipment).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/subtypes.rs"
       ],
       "tags": [
-        "k3"
+        "k3",
+        "layers"
       ],
       "text_hash": "c7413568d5624f3e"
     },
