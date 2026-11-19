@@ -213,8 +213,10 @@ def sync():
         else:
             del rows[gid]
     texts = [oracle_text(c) for c in cards]
+    # Prose gaps are counted by their pattern; a certain gap keeps its exact count (a pattern a
+    # merge brought along is kept, but doesn't replace the count).
     for r in rows.values():
-        if r['pattern']:
+        if r['pattern'] and r['id'].split('/')[0] not in ('layout', 'keyword', 'cost', 'type'):
             rx = re.compile(r['pattern'], re.I)
             r['cards'] = sum(1 for t in texts if rx.search(t))
     write(rows)
