@@ -1,0 +1,11 @@
+name: Motion Sickness
+oracle_id: d0bb7a44-f93b-4acb-b69f-81efe0a3ae2d
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+  Whenever you visit an Attraction, you may attach this Aura to target tapped creature.
+keywords: Enchant

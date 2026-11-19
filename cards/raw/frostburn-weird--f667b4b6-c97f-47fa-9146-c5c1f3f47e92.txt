@@ -1,0 +1,8 @@
+name: Frostburn Weird
+oracle_id: f667b4b6-c97f-47fa-9146-c5c1f3f47e92
+layout: normal
+mana_cost: {U/R}{U/R}
+type_line: Creature — Weird
+power/toughness: 1/4
+oracle_text:
+  {U/R}: This creature gets +1/-1 until end of turn.

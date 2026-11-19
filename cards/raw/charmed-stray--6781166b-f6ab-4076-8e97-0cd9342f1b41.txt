@@ -1,0 +1,10 @@
+name: Charmed Stray
+oracle_id: 6781166b-f6ab-4076-8e97-0cd9342f1b41
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat
+power/toughness: 1/1
+oracle_text:
+  Lifelink
+  When this creature enters, put a +1/+1 counter on each other creature you control named Charmed Stray.
+keywords: Lifelink

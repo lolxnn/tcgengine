@@ -1,0 +1,9 @@
+name: Fog on the Barrow-Downs
+oracle_id: 66bee79a-7e47-4fc4-ba07-323cd2de6261
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature is a Spirit and can't attack or block. (It loses all other creature types.)
+keywords: Enchant

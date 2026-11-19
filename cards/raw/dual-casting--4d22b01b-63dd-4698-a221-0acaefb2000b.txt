@@ -1,0 +1,9 @@
+name: Dual Casting
+oracle_id: 4d22b01b-63dd-4698-a221-0acaefb2000b
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has "{R}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+keywords: Enchant

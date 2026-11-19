@@ -1,0 +1,11 @@
+name: Dust Stalker
+oracle_id: 69cd25d2-206c-4572-95e7-d66973c94358
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Creature — Eldrazi
+power/toughness: 5/3
+oracle_text:
+  Devoid (This card has no color.)
+  Haste
+  At the beginning of each end step, if you control no other colorless creatures, return this creature to its owner's hand.
+keywords: Devoid, Haste

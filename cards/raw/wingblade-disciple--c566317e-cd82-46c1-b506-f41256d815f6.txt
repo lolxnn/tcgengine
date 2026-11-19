@@ -1,0 +1,10 @@
+name: Wingblade Disciple
+oracle_id: c566317e-cd82-46c1-b506-f41256d815f6
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Monk
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Flurry — Whenever you cast your second spell each turn, create a 1/1 white Bird creature token with flying.
+keywords: Flying, Flurry

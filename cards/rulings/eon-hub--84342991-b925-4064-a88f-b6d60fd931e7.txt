@@ -1,0 +1,7 @@
+name: Eon Hub
+oracle_id: 84342991-b925-4064-a88f-b6d60fd931e7
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Any triggered abilities that triggered during the untap step will go onto the stack at the start of the draw step.
+- 2004-12-01 (wotc): The upkeep step is skipped entirely. The turn proceeds from untap step to draw step.
+- 2004-12-01 (wotc): Upkeep-triggered abilities don't trigger, and "activate only during your upkeep" abilities can't be activated.

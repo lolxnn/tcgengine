@@ -1,0 +1,9 @@
+name: Bristling Hydra
+oracle_id: b3b23c58-0b7a-4fe4-a8e8-5320a7605724
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, you get {E}{E}{E} (three energy counters).
+  Pay {E}{E}{E}: Put a +1/+1 counter on this creature. It gains hexproof until end of turn.

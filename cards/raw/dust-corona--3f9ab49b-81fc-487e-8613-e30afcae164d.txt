@@ -1,0 +1,9 @@
+name: Dust Corona
+oracle_id: 3f9ab49b-81fc-487e-8613-e30afcae164d
+layout: normal
+mana_cost: {R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+0 and can't be blocked by creatures with flying.
+keywords: Enchant

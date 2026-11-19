@@ -1,0 +1,7 @@
+name: Linvala, Keeper of Silence
+oracle_id: 88dadc31-dfac-41b3-bf2a-65fa89e3c16d
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Activated abilities contain a colon. They’re generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.
+- 2017-03-14 (wotc): Linvala’s last ability affects only creatures on the battlefield. Activated abilities that work in other zones (such as bloodrush or unearth) can still be activated. Triggered abilities (starting with “when,” “whenever,” or “at”) are unaffected.
+- 2017-03-14 (wotc): No abilities of creatures your opponents control can be activated, including mana abilities.

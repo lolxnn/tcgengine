@@ -1,0 +1,9 @@
+name: Shifting Borders
+oracle_id: b377f717-d0c2-4db5-aba2-fa4bfa35de0f
+source: Scryfall rulings API
+
+- 2005-06-01 (wotc): If one of the targeted lands isn’t a legal target as Shifting Borders resolves (say, because it has left the battlefield or become untargetable), the exchange doesn’t occur.
+- 2013-06-07 (wotc): A card with a splice ability can’t be spliced onto itself because the spell is on the stack (and not in your hand) when you reveal the cards you want to splice onto it.
+- 2013-06-07 (wotc): If all of the spell’s targets are illegal when the spell tries to resolve, it won’t resolve and none of its effects will happen.
+- 2013-06-07 (wotc): You choose all targets for the spell after revealing cards you want to splice, including any targets required by the text of any of those cards. You may choose a different target for each instance of the word “target” on the resulting spell.
+- 2013-06-07 (wotc): You reveal all cards you intend to splice at the same time. Each individual card can be spliced only once onto any one spell.

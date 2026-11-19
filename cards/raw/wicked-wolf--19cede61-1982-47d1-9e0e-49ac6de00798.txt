@@ -1,0 +1,10 @@
+name: Wicked Wolf
+oracle_id: 19cede61-1982-47d1-9e0e-49ac6de00798
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Wolf
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, it fights up to one target creature you don't control.
+  Sacrifice a Food: Put a +1/+1 counter on this creature. It gains indestructible until end of turn. Tap it.
+keywords: Fight

@@ -1,0 +1,10 @@
+name: Night Market Aeronaut
+oracle_id: e08157e6-a5a3-4b1e-80e0-32702288d8ed
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Aetherborn Warrior
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Revolt — This creature enters with a +1/+1 counter on it if a permanent left the battlefield under your control this turn.
+keywords: Flying, Revolt

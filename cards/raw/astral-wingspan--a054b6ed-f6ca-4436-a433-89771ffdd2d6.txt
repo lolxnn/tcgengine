@@ -1,0 +1,11 @@
+name: Astral Wingspan
+oracle_id: a054b6ed-f6ca-4436-a433-89771ffdd2d6
+layout: normal
+mana_cost: {4}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature gets +2/+2 and has flying.
+keywords: Enchant, Convoke

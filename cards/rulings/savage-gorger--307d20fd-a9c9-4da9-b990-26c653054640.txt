@@ -1,0 +1,7 @@
+name: Savage Gorger
+oracle_id: 307d20fd-a9c9-4da9-b990-26c653054640
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): A player loses life if they pay life.
+- 2019-07-12 (wotc): It doesn’t matter whether an opponent has less life than they started the turn with. If a player lost 4 life but also gained 6 life, that player still lost 4 life.
+- 2019-07-12 (wotc): Savage Gorger looks at your entire turn to determine whether an opponent lost any life. It doesn’t matter how many opponents lost life or how much life they lost, only whether any of them did. It also doesn’t matter whether Savage Gorger was on the battlefield when they lost life.

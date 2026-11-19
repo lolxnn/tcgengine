@@ -1,0 +1,8 @@
+name: Heir of the Ancient Fang
+oracle_id: 6bcdbded-46f0-44b9-86ad-edd6414e7ef6
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Snake Samurai
+power/toughness: 2/3
+oracle_text:
+  This creature enters with a +1/+1 counter on it if you control a modified creature. (Equipment, Auras you control, and counters are modifications.)

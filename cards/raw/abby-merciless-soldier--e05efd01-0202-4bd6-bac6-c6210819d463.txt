@@ -1,0 +1,11 @@
+name: Abby, Merciless Soldier
+oracle_id: e05efd01-0202-4bd6-bac6-c6210819d463
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Human Survivor
+power/toughness: 4/4
+oracle_text:
+  When you cast this spell, create a number of 1/1 black Fungus Zombie creature tokens named Cordyceps Infected equal to the amount of mana spent to cast it.
+  Abby enters under the control of an opponent of your choice.
+  Partner—Survivors (You can have two commanders if both have this ability.)
+keywords: Partner

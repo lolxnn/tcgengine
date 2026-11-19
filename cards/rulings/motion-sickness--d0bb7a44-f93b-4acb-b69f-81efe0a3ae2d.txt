@@ -1,0 +1,6 @@
+name: Motion Sickness
+oracle_id: d0bb7a44-f93b-4acb-b69f-81efe0a3ae2d
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If the target creature has become untapped as the last ability tries to resolve, Motion Sickness stays attached to the creature it's already on.
+- 2022-10-07 (wotc): Taking a break and looking at the horizon is said to help those suffering with motion sickness. It won't remove the enchantment, but it can't really hurt either.

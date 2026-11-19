@@ -1,0 +1,5 @@
+name: Bladewing, Deathless Tyrant
+oracle_id: cc4bc5d7-ed37-4a80-a5e7-eb68c255cbef
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): The number of creature cards in your graveyard is determined at the time the triggered ability resolves. If any creature cards are in your graveyard as a result of dying in the same combat damage step that the ability triggered in, they will be counted.

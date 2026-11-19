@@ -1,0 +1,7 @@
+name: Tale of Katara and Toph
+oracle_id: 7c376ea9-d50a-4cc3-ae40-7bac3a926f20
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have "Whenever this creature becomes tapped for the first time during each of your turns, put a +1/+1 counter on it."

@@ -1,0 +1,5 @@
+name: Rabid Gnaw
+oracle_id: 077ae62d-ed94-4365-a8b7-97fd99cff028
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If the creature you control is a legal target but the creature you don’t control isn’t as Rabid Gnaw resolves, the creature you control will get +1/+0 until end of turn, but no damage will be dealt. If instead the creature you control is an illegal target but the creature you don’t control is still a legal target, nothing will happen when Rabid Gnaw resolves.

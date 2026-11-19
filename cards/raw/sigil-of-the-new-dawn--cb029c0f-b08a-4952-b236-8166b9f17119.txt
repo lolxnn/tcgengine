@@ -1,0 +1,7 @@
+name: Sigil of the New Dawn
+oracle_id: cb029c0f-b08a-4952-b236-8166b9f17119
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature is put into your graveyard from the battlefield, you may pay {1}{W}. If you do, return that card to your hand.

@@ -1,0 +1,7 @@
+name: Cursed Scroll
+oracle_id: 514752ea-d453-41d4-97cf-b1dcdb4b4a08
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {3}, {T}: Choose a card name, then reveal a card at random from your hand. If that card has the chosen name, this artifact deals 2 damage to any target.

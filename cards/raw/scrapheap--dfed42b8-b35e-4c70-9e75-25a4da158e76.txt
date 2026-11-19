@@ -1,0 +1,7 @@
+name: Scrapheap
+oracle_id: dfed42b8-b35e-4c70-9e75-25a4da158e76
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever an artifact or enchantment is put into your graveyard from the battlefield, you gain 1 life.

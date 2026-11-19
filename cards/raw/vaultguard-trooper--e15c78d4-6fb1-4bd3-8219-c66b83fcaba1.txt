@@ -1,0 +1,8 @@
+name: Vaultguard Trooper
+oracle_id: e15c78d4-6fb1-4bd3-8219-c66b83fcaba1
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Kavu Soldier
+power/toughness: 5/5
+oracle_text:
+  At the beginning of your end step, if you control two or more tapped creatures, you may discard your hand. If you do, draw two cards.

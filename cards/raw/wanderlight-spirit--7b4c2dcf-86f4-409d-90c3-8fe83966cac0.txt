@@ -1,0 +1,10 @@
+name: Wanderlight Spirit
+oracle_id: 7b4c2dcf-86f4-409d-90c3-8fe83966cac0
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+keywords: Flying

@@ -1,0 +1,9 @@
+name: Ambush Party
+oracle_id: 454ed336-362d-46d9-96d5-8fcaa8a1c543
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Rogue
+power/toughness: 3/1
+oracle_text:
+  First strike, haste
+keywords: First strike, Haste

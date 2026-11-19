@@ -1,0 +1,7 @@
+name: Desertion
+oracle_id: ee3d1f44-e0ca-4ce9-be76-4b675a115156
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the spell is not countered (because the spell it targets can't be countered), then this card's ability does not put the card onto the battlefield. The spell continues to resolve as normal.
+- 2004-10-04 (wotc): The card is put onto the battlefield, but any effects that check if the original card was "cast from your hand" will not trigger or otherwise consider the card to have been cast from your hand. The card was put onto the battlefield by the effect of Desertion instead.
+- 2024-04-12 (wotc): This spell includes a replacement effect. If the target is an artifact or creature spell, it never goes to the graveyard.

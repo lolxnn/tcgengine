@@ -1,0 +1,7 @@
+name: Desertion
+oracle_id: ee3d1f44-e0ca-4ce9-be76-4b675a115156
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. If an artifact or creature spell is countered this way, put that card onto the battlefield under your control instead of into its owner's graveyard.

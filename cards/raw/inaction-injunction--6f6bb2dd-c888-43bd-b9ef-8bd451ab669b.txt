@@ -1,0 +1,9 @@
+name: Inaction Injunction
+oracle_id: 6f6bb2dd-c888-43bd-b9ef-8bd451ab669b
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)
+  Draw a card.
+keywords: Detain

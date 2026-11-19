@@ -1,0 +1,5 @@
+name: Marsh Flitter
+oracle_id: 02f8ec49-f490-408b-a76e-58e160a5a5a7
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): The effect from the ability overwrites other effects that set power and/or toughness if and only if those effects existed before the ability resolved. It will not overwrite effects that modify power or toughness (whether from a static ability, counters, or a resolved spell or ability), nor will it overwrite effects that set power and toughness which come into existence after the ability resolves. Effects that switch the creature's power and toughness are always applied after any other power or toughness changing effects, including this one, regardless of the order in which they are created.

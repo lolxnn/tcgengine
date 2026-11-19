@@ -1,0 +1,7 @@
+name: Strong Back
+oracle_id: 097992a9-7b88-4c3f-8191-1ff10a4a735d
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): Some Equipment creature cards in other sets have reconfigure, a different ability that attaches them to a creature. Reconfigure is not an equip ability, and reconfigure costs are not reduced by Strong Back’s second ability. Equip variants or equip abilities with restrictions, like the “equip Citizen” ability of Ceremonial Groundbreaker from the Streets of New Capenna® set, are still equip abilities, and their costs will be reduced by Strong Back’s second ability.
+- 2024-03-08 (wotc): Strong Back’s abilities reduce only the amount of generic mana in equip abilities that target the enchanted creature and in the total cost of Aura spells that target the enchanted creature. For example, it will reduce the total cost of Animal Friend from {1}{G} to {G}.
+- 2024-03-08 (wotc): Strong Back’s third ability won’t reduce its own cost.

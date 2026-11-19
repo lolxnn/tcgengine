@@ -1,0 +1,6 @@
+name: Hurl Through Hell
+oracle_id: 4254c048-7207-4ca0-bd20-ebb418d9ed1a
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If the creature you exile is actually a land card that was animated, you won't be able to play the land card from exile.
+- 2021-07-23 (wotc): You must still follow all normal timing rules for casting the spell.

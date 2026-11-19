@@ -1,0 +1,10 @@
+name: Deadshot Minotaur
+oracle_id: 3992369a-2158-4cf8-b7e5-be517b91c1f5
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Creature — Minotaur
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, it deals 3 damage to target creature with flying.
+  Cycling {R/G} ({R/G}, Discard this card: Draw a card.)
+keywords: Cycling

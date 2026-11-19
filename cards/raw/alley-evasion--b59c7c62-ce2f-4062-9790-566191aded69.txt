@@ -1,0 +1,9 @@
+name: Alley Evasion
+oracle_id: b59c7c62-ce2f-4062-9790-566191aded69
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target creature you control gets +1/+2 until end of turn.
+  • Return target creature you control to its owner's hand.

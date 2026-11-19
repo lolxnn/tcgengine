@@ -1,0 +1,10 @@
+name: Zulaport Duelist
+oracle_id: e8237d12-2860-4cc8-85a4-458e4c68e69a
+layout: normal
+mana_cost: {U}
+type_line: Creature — Human Rogue
+power/toughness: 1/1
+oracle_text:
+  Flash
+  When this creature enters, up to one target creature gets -2/-0 until end of turn. Its controller mills two cards. (They put the top two cards of their library into their graveyard.)
+keywords: Flash, Mill

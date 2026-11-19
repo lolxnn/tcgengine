@@ -1,0 +1,14 @@
+name: Wax // Wane
+oracle_id: 4744b086-fea2-4992-bfef-68c58cdf9cf0
+layout: split
+faces: 2
+face 1: Wax
+  mana_cost: {G}
+  type_line: Instant
+  oracle_text:
+    Target creature gets +2/+2 until end of turn.
+face 2: Wane
+  mana_cost: {W}
+  type_line: Instant
+  oracle_text:
+    Destroy target enchantment.

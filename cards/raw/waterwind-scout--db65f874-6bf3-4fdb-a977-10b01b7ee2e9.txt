@@ -1,0 +1,10 @@
+name: Waterwind Scout
+oracle_id: db65f874-6bf3-4fdb-a977-10b01b7ee2e9
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk Scout
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, create a Map token. (It's an artifact with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.")
+keywords: Flying, Explore

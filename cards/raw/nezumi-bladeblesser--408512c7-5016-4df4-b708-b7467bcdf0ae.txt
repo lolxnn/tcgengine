@@ -1,0 +1,9 @@
+name: Nezumi Bladeblesser
+oracle_id: 408512c7-5016-4df4-b708-b7467bcdf0ae
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Rat Samurai
+power/toughness: 3/2
+oracle_text:
+  This creature has deathtouch as long as you control an artifact.
+  This creature has menace as long as you control an enchantment. (It can't be blocked except by two or more creatures.)

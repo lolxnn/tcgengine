@@ -1,0 +1,9 @@
+name: Meditation Puzzle
+oracle_id: 724c29a2-1783-401e-887c-2189afd5a944
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  You gain 8 life.
+keywords: Convoke

@@ -1,0 +1,5 @@
+name: Illuminor Szeras
+oracle_id: 10f274f9-9044-447b-81c9-d4906ad9e6be
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Use the mana value of the sacrificed creature as it last existed on the battlefield to determine the amount of {B} to add.

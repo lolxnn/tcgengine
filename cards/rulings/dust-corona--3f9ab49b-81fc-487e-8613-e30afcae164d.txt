@@ -1,0 +1,5 @@
+name: Dust Corona
+oracle_id: 3f9ab49b-81fc-487e-8613-e30afcae164d
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Creatures with the Reach ability (such as Giant Spider) can block this because they don’t actually have Flying.

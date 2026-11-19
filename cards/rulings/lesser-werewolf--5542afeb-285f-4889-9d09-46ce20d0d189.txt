@@ -1,0 +1,5 @@
+name: Lesser Werewolf
+oracle_id: 5542afeb-285f-4889-9d09-46ce20d0d189
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): You may activate Lesser Werewolf’s ability no matter what its power is. However, if Lesser Werewolf’s power is 0 or less at the time the ability resolves, the ability won’t do anything.

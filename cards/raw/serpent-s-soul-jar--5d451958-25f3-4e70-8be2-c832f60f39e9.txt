@@ -1,0 +1,8 @@
+name: Serpent's Soul-Jar
+oracle_id: 5d451958-25f3-4e70-8be2-c832f60f39e9
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact
+oracle_text:
+  Whenever an Elf you control dies, exile it.
+  {T}, Pay 2 life: Until end of turn, you may cast a creature spell from among cards exiled with this artifact.

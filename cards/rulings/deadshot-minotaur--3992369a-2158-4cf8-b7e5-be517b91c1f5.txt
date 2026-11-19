@@ -1,0 +1,5 @@
+name: Deadshot Minotaur
+oracle_id: 3992369a-2158-4cf8-b7e5-be517b91c1f5
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): The "enters" ability is mandatory. If you're the only player who controls a creature with flying, you must target one of those creatures.

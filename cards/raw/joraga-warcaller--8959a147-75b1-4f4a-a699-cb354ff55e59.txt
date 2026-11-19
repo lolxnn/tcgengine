@@ -1,0 +1,11 @@
+name: Joraga Warcaller
+oracle_id: 8959a147-75b1-4f4a-a699-cb354ff55e59
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Warrior
+power/toughness: 1/1
+oracle_text:
+  Multikicker {1}{G} (You may pay an additional {1}{G} any number of times as you cast this spell.)
+  This creature enters with a +1/+1 counter on it for each time it was kicked.
+  Other Elf creatures you control get +1/+1 for each +1/+1 counter on this creature.
+keywords: Multikicker

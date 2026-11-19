@@ -1,0 +1,7 @@
+name: Eon Hub
+oracle_id: 84342991-b925-4064-a88f-b6d60fd931e7
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  Players skip their upkeep steps.

@@ -1,0 +1,20 @@
+name: Jill, Shiva's Dominant // Shiva, Warden of Ice
+oracle_id: c6655e05-9e31-4a74-a97d-1eeb473fe900
+layout: transform
+faces: 2
+face 1: Jill, Shiva's Dominant
+  mana_cost: {2}{U}
+  type_line: Legendary Creature — Human Noble Warrior
+  power/toughness: 2/2
+  oracle_text:
+    When Jill enters, return up to one other target nonland permanent to its owner's hand.
+    {3}{U}{U}, {T}: Exile Jill, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+face 2: Shiva, Warden of Ice
+  mana_cost: 
+  type_line: Legendary Enchantment Creature — Saga Elemental
+  power/toughness: 4/5
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I, II — Mesmerize — Target creature can't be blocked this turn.
+    III — Cold Snap — Tap all lands your opponents control. Exile Shiva, then return it to the battlefield (front face up).
+keywords: Transform

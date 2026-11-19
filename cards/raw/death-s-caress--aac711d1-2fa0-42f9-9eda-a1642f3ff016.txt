@@ -1,0 +1,7 @@
+name: Death's Caress
+oracle_id: aac711d1-2fa0-42f9-9eda-a1642f3ff016
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature. If that creature was a Human, you gain life equal to its toughness.

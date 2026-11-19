@@ -1,0 +1,11 @@
+name: Adeline, Resplendent Cathar
+oracle_id: 38515f89-348b-4cf3-b7bd-1f6fe4ce2fba
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: */4
+oracle_text:
+  Vigilance
+  Adeline's power is equal to the number of creatures you control.
+  Whenever you attack, for each opponent, create a 1/1 white Human creature token that's tapped and attacking that player or a planeswalker they control.
+keywords: Vigilance

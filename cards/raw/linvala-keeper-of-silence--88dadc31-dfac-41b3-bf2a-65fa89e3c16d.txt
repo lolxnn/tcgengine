@@ -1,0 +1,10 @@
+name: Linvala, Keeper of Silence
+oracle_id: 88dadc31-dfac-41b3-bf2a-65fa89e3c16d
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Activated abilities of creatures your opponents control can't be activated.
+keywords: Flying

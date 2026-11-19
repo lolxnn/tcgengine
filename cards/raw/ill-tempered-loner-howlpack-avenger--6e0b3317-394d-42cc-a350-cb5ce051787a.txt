@@ -1,0 +1,21 @@
+name: Ill-Tempered Loner // Howlpack Avenger
+oracle_id: 6e0b3317-394d-42cc-a350-cb5ce051787a
+layout: transform
+faces: 2
+face 1: Ill-Tempered Loner
+  mana_cost: {2}{R}{R}
+  type_line: Creature — Human Werewolf
+  power/toughness: 3/3
+  oracle_text:
+    Whenever this creature is dealt damage, it deals that much damage to any target.
+    {1}{R}: This creature gets +2/+0 until end of turn.
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Howlpack Avenger
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  oracle_text:
+    Whenever a permanent you control is dealt damage, this creature deals that much damage to any target.
+    {1}{R}: This creature gets +2/+0 until end of turn.
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Nightbound

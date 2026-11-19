@@ -1,0 +1,9 @@
+name: Cloak of the Bat
+oracle_id: ecd28e2a-e172-4f4c-8416-b9a0d97ee497
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has flying and haste.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

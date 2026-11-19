@@ -1,0 +1,9 @@
+name: Trygon Prime
+oracle_id: 6b2d1d7b-a4b4-46c3-a50b-df7e60f39ee2
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Creature — Tyranid
+power/toughness: 4/4
+oracle_text:
+  Subterranean Assault — Whenever this creature attacks, put a +1/+1 counter on it and a +1/+1 counter on up to one other target attacking creature. That creature can't be blocked this turn.
+keywords: Subterranean Assault

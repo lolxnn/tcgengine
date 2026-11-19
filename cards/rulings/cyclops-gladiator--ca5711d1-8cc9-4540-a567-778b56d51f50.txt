@@ -1,0 +1,7 @@
+name: Cyclops Gladiator
+oracle_id: ca5711d1-8cc9-4540-a567-778b56d51f50
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): Cyclops Gladiator’s ability triggers and resolves during the declare attackers step, before blockers are declared. If it survives, it continues to attack (presumably with some damage marked on it) and may be blocked.
+- 2010-08-15 (wotc): If the targeted creature leaves the battlefield (or otherwise becomes an illegal target) before the ability resolves, the ability doesn’t resolve. Cyclops Gladiator isn’t dealt damage.
+- 2010-08-15 (wotc): On the other hand, if Cyclops Gladiator leaves the battlefield before the ability resolves, the ability continues to resolve. Cyclops Gladiator deals damage to the targeted creature equal to the power it had as it last existed on the battlefield.

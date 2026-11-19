@@ -1,0 +1,11 @@
+name: The Ur-Sphinx
+oracle_id: 4a3fdb8e-4699-4bd9-84e6-3cc7fea0e1ef
+layout: normal
+mana_cost: {6}{W}{U}{B}
+type_line: Legendary Creature — Sphinx Avatar
+power/toughness: 10/10
+oracle_text:
+  Eminence — As long as The Ur-Sphinx is in the command zone or on the battlefield, other Sphinx spells you cast cost {1} less to cast.
+  Flying
+  Whenever one or more Sphinxes you control attack, each player mills that many cards. For each player, you may cast a card that player milled this way without paying its mana cost.
+keywords: Flying, Eminence, Mill

@@ -1,0 +1,5 @@
+name: Sylvia Tilly, Joy of Discovery
+oracle_id: d4c1dbc8-23d8-49e0-bc2d-d005e9215172
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): You don't choose a target for Sylvia Tilly's last ability at the time it triggers. Rather, a second "reflexive" ability triggers when you pay {1} and exile a card from your graveyard this way. You choose a target for that ability as it goes on the stack. Each player may respond to this triggered ability as normal.

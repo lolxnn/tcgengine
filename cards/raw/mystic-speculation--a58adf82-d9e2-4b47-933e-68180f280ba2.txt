@@ -1,0 +1,9 @@
+name: Mystic Speculation
+oracle_id: a58adf82-d9e2-4b47-933e-68180f280ba2
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Scry 3. (Look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+keywords: Buyback, Scry

@@ -1,0 +1,9 @@
+name: Chamber of Manipulation
+oracle_id: 010e0d5c-e751-4f67-b305-8a598cc1f0de
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Enchanted land has "{T}, Discard a card: Gain control of target creature until end of turn."
+keywords: Enchant

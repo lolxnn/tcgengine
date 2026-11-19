@@ -1,0 +1,5 @@
+name: Final-Word Phantom
+oracle_id: f07db0f7-7d25-4395-9af3-6b0ca9197b61
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Final-Word Phantom’s last ability applies only to casting spells. It does not, for example, change when you may activate abilities that can be activated “only as a sorcery.”

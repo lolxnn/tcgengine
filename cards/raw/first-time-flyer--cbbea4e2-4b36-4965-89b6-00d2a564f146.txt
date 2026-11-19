@@ -1,0 +1,10 @@
+name: First-Time Flyer
+oracle_id: cbbea4e2-4b36-4965-89b6-00d2a564f146
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Pilot Ally
+power/toughness: 1/2
+oracle_text:
+  Flying
+  This creature gets +1/+1 as long as there's a Lesson card in your graveyard.
+keywords: Flying

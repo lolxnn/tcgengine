@@ -1,0 +1,8 @@
+name: Wild Wasteland
+oracle_id: 4297ab35-9f16-4d9e-af77-010469ec4f59
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Skip your draw step.
+  At the beginning of your upkeep, exile the top two cards of your library. You may play those cards this turn.

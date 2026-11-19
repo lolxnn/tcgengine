@@ -1,0 +1,9 @@
+name: Lost Order of Jarkeld
+oracle_id: 75f047dc-4a51-494d-8765-fa7502d1fd06
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 1+*/1+*
+oracle_text:
+  As this creature enters, choose an opponent.
+  Lost Order of Jarkeld's power and toughness are each equal to 1 plus the number of creatures the chosen player controls.

@@ -1,0 +1,7 @@
+name: Check for Traps
+oracle_id: 41b2ea88-b3b9-44f0-8886-7b2f37b22ebf
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Target opponent reveals their hand. You choose a nonland card from it. Exile that card. If an instant card or a card with flash is exiled this way, they lose 1 life. Otherwise, you lose 1 life.

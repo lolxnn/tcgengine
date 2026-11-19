@@ -1,0 +1,10 @@
+name: War-Trained Slasher
+oracle_id: bc89face-92b1-47d3-8cdb-360b7334d3b8
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Wolverine Dinosaur
+power/toughness: 4/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Whenever this creature attacks a battle, double its power until end of turn.
+keywords: Menace, Double

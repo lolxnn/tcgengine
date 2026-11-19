@@ -1,0 +1,11 @@
+name: Etherium Pteramander
+oracle_id: 3e254cae-6e14-4a40-bc02-7ca23750bb26
+layout: normal
+mana_cost: {B}
+type_line: Artifact Creature — Salamander Drake
+power/toughness: 1/1
+oracle_text:
+  Flying
+  This creature can block only creatures with flying.
+  {6}{B}: Adapt 4. This ability costs {1} less to activate for each other artifact you control. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
+keywords: Flying, Adapt

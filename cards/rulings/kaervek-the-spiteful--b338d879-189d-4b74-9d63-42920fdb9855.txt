@@ -1,0 +1,6 @@
+name: Kaervek, the Spiteful
+oracle_id: b338d879-189d-4b74-9d63-42920fdb9855
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to creatures may become lethal if Kaervek enters the battlefield during that turn.
+- 2020-06-23 (wotc): If you control more than one Kaervek, each will give each other creature -1/-1. If these effects cause a creature's toughness to become less than or equal to 0 or the amount of damage marked on it, those creatures die at the same time that the “legend rule” remove your excess Kaerveks.

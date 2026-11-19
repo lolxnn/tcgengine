@@ -1,0 +1,11 @@
+name: Justice, Vance Astrovik
+oracle_id: 184dba74-63ed-4820-9174-68adf26bfabf
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Mutant Hero
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When Justice enters, return up to one target nonland, nontoken permanent to its owner's hand.
+  Whenever another nonland permanent you control is returned to its owner's hand, put a +1/+1 counter on Justice.
+keywords: Flying

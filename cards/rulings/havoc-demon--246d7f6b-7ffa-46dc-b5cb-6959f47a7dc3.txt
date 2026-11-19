@@ -1,0 +1,5 @@
+name: Havoc Demon
+oracle_id: 246d7f6b-7ffa-46dc-b5cb-6959f47a7dc3
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): All creatures on the battlefield when Havoc Demon’s triggered ability resolves are affected. Ones that enter the battlefield or become creatures later in the turn are not.

@@ -1,0 +1,7 @@
+name: Bloodstone Cameo
+oracle_id: 1ce6ae30-33c3-4f05-9286-69b0871b1c2d
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {B} or {R}.

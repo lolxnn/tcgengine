@@ -1,0 +1,9 @@
+name: Towering Titan
+oracle_id: a95309ac-f920-474d-81b5-0f68c8a54f34
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Giant
+power/toughness: 0/0
+oracle_text:
+  This creature enters with X +1/+1 counters on it, where X is the total toughness of other creatures you control.
+  Sacrifice a creature with defender: All creatures gain trample until end of turn.

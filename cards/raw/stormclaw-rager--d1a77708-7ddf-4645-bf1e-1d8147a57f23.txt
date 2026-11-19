@@ -1,0 +1,8 @@
+name: Stormclaw Rager
+oracle_id: d1a77708-7ddf-4645-bf1e-1d8147a57f23
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 2/2
+oracle_text:
+  {1}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature and draw a card. Activate only as a sorcery.

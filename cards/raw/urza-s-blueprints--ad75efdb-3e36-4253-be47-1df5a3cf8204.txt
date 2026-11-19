@@ -1,0 +1,9 @@
+name: Urza's Blueprints
+oracle_id: ad75efdb-3e36-4253-be47-1df5a3cf8204
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  Echo {6} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  {T}: Draw a card.
+keywords: Echo

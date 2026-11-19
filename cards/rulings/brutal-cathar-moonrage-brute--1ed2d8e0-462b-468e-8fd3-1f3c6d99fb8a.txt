@@ -1,0 +1,20 @@
+name: Brutal Cathar // Moonrage Brute
+oracle_id: 1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): A transforming permanent doesn't leave the battlefield as it transforms. If Brutal Cathar transforms into Moonrage Brute, the exiled cards remain exiled. If it transforms with its triggered ability on the stack, that ability will still exile the target creature.
+- 2021-09-24 (wotc): Auras attached to the exiled creature will be put into their owners' graveyards. Equipment attached to the exiled creature will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist.
+- 2021-09-24 (wotc): Before a player untaps their permanents during the untap step, the game checks to see if the day/night designation should change.
+- 2021-09-24 (wotc): Brutal Cathar's ability creates two one-shot effects: one that exiles the creature when the ability resolves, and another that returns the exiled card to the battlefield immediately after Brutal Cathar (or Moonrage Brute) leaves the battlefield.
+- 2021-09-24 (wotc): Day and night are designations that the game itself can have. The game starts as neither. Once the game becomes day (or less commonly, night), the game will be exactly one of them—day or night—going back and forth for the rest of the game.
+- 2021-09-24 (wotc): Double-faced permanents with daybound transform to their nightbound faces as it becomes night. Similarly, double-faced permanents with nightbound transform to their daybound faces as it becomes day. This happens immediately and is not a state-based action. It happens any time it becomes day or night, not just during the untap step.
+- 2021-09-24 (wotc): If Brutal Cathar leaves the battlefield before its enters-the-battlefield/transforms-into ability resolves, the target creature won't be exiled.
+- 2021-09-24 (wotc): If a creature token is exiled, it ceases to exist. It won't be returned to the battlefield.
+- 2021-09-24 (wotc): If it is day, and the active player of the previous turn cast no spells during their turn, it becomes night.
+- 2021-09-24 (wotc): If it is night, and the active player of the previous turn cast two or more spells during their turn, it becomes day.
+- 2021-09-24 (wotc): If it is night, permanents with daybound that enter the battlefield without being cast will enter with their nightbound faces up.
+- 2021-09-24 (wotc): If it's neither day nor night, and a creature with daybound and a creature with nightbound somehow appear on the battlefield at the same time, it becomes day. The creature with nightbound will transform.
+- 2021-09-24 (wotc): If you cast a spell with daybound during night, that spell will be front face up (that is, daybound face up) on the stack. However, it will enter the battlefield with its back face up (that is, with its nightbound face up). It won't enter with its daybound face up and then transform.
+- 2021-09-24 (wotc): In a multiplayer game, if Brutal Cathar's owner leaves the game, the exiled card will return to the battlefield. Because the one-shot effect that returns the card isn't an ability that goes on the stack, it won't cease to exist along with the leaving player's spells and abilities on the stack.
+- 2021-09-24 (wotc): Permanents with daybound and nightbound can't transform via any means other than their daybound and nightbound abilities. Notably, older cards such as Moonmist that instruct a player to transform permanents don't affect permanents with daybound or nightbound.
+- 2021-09-24 (wotc): The exiled card returns to the battlefield immediately after this creature leaves the battlefield. Nothing happens between the two events, including state-based actions. The two creatures aren't on the battlefield at the same time. For example, if the returning creature is a Clone, it can't enter the battlefield as a copy of Brutal Cathar or Moonrage Brute.

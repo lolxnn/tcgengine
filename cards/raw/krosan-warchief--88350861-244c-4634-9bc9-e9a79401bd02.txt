@@ -1,0 +1,10 @@
+name: Krosan Warchief
+oracle_id: 88350861-244c-4634-9bc9-e9a79401bd02
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  Beast spells you cast cost {1} less to cast.
+  {1}{G}: Regenerate target Beast.
+keywords: Regenerate

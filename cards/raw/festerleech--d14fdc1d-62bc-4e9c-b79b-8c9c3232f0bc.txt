@@ -1,0 +1,10 @@
+name: Festerleech
+oracle_id: d14fdc1d-62bc-4e9c-b79b-8c9c3232f0bc
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie Leech
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature deals combat damage to a player, you mill two cards.
+  {1}{B}: This creature gets +2/+2 until end of turn. Activate only once each turn.
+keywords: Mill

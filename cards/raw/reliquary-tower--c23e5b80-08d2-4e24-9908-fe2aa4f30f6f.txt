@@ -1,0 +1,8 @@
+name: Reliquary Tower
+oracle_id: c23e5b80-08d2-4e24-9908-fe2aa4f30f6f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  You have no maximum hand size.
+  {T}: Add {C}.

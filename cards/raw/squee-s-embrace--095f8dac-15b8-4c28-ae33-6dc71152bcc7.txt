@@ -1,0 +1,10 @@
+name: Squee's Embrace
+oracle_id: 095f8dac-15b8-4c28-ae33-6dc71152bcc7
+layout: normal
+mana_cost: {R}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2.
+  When enchanted creature dies, return that card to its owner's hand.
+keywords: Enchant

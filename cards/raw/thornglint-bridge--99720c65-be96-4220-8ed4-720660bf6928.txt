@@ -1,0 +1,10 @@
+name: Thornglint Bridge
+oracle_id: 99720c65-be96-4220-8ed4-720660bf6928
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  Indestructible
+  {T}: Add {G} or {W}.
+keywords: Indestructible

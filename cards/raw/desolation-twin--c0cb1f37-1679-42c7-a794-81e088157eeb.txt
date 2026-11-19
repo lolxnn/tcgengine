@@ -1,0 +1,8 @@
+name: Desolation Twin
+oracle_id: c0cb1f37-1679-42c7-a794-81e088157eeb
+layout: normal
+mana_cost: {10}
+type_line: Creature — Eldrazi
+power/toughness: 10/10
+oracle_text:
+  When you cast this spell, create a 10/10 colorless Eldrazi creature token.

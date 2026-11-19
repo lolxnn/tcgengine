@@ -1,0 +1,9 @@
+name: Myr Custodian
+oracle_id: 43923f24-7e95-4934-9a5c-8d9a5e06ddea
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Myr
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, scry 2. Then each opponent may scry 1. (To scry X, a player looks at the top X cards of their library, then puts any number of them on the bottom and the rest on top in any order.)
+keywords: Scry

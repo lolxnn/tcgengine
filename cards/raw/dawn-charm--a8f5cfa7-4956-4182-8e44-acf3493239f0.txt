@@ -1,0 +1,11 @@
+name: Dawn Charm
+oracle_id: a8f5cfa7-4956-4182-8e44-acf3493239f0
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Prevent all combat damage that would be dealt this turn.
+  • Regenerate target creature.
+  • Counter target spell that targets you.
+keywords: Regenerate

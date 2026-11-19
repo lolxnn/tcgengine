@@ -1,0 +1,8 @@
+name: Kaervek, the Spiteful
+oracle_id: b338d879-189d-4b74-9d63-42920fdb9855
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 3/2
+oracle_text:
+  Other creatures get -1/-1.

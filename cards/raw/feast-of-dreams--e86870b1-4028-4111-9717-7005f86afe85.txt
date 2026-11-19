@@ -1,0 +1,7 @@
+name: Feast of Dreams
+oracle_id: e86870b1-4028-4111-9717-7005f86afe85
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Destroy target enchanted creature or enchantment creature.

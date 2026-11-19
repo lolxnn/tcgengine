@@ -1,0 +1,10 @@
+name: Flexible Waterbender
+oracle_id: 8cf88fa8-2f47-4125-a59d-9c2b2d4765a7
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Warrior Ally
+power/toughness: 2/5
+oracle_text:
+  Vigilance
+  Waterbend {3}: This creature has base power and toughness 5/2 until end of turn. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+keywords: Vigilance, Waterbend

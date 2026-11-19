@@ -1,0 +1,10 @@
+name: Viashino Bladescout
+oracle_id: e23d88c4-8c9c-41cb-b4ff-ebb3f880ab63
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Lizard Scout
+power/toughness: 2/1
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  When this creature enters, target creature gains first strike until end of turn.
+keywords: Flash

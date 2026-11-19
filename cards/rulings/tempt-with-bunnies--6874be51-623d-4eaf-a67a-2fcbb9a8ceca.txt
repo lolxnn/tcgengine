@@ -1,0 +1,6 @@
+name: Tempt with Bunnies
+oracle_id: 6874be51-623d-4eaf-a67a-2fcbb9a8ceca
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): After each opponent has decided, the effect happens simultaneously for each one who accepted the offer. Then the effect happens again for you a number of times equal to the number of opponents who accepted.
+- 2024-07-26 (wotc): Your opponents decide in turn order whether or not they accept the offer, starting with the next opponent in turn order. Each opponent will know the decisions of previous opponents in turn order when making their decision.

@@ -1,0 +1,7 @@
+name: Echoing Return
+oracle_id: 591fe685-767e-4e6e-905e-cc8b423caa19
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card and all other cards with the same name as that card from your graveyard to your hand.

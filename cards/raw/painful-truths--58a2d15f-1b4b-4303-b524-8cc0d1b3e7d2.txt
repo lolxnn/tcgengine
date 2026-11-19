@@ -1,0 +1,8 @@
+name: Painful Truths
+oracle_id: 58a2d15f-1b4b-4303-b524-8cc0d1b3e7d2
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Converge — You draw X cards and lose X life, where X is the number of colors of mana spent to cast this spell.
+keywords: Converge

@@ -1,0 +1,7 @@
+name: Kari Zev, Skyship Raider
+oracle_id: 786baa29-afd4-40f0-95c8-920a972b9175
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Although Ragavan is attacking, it was never declared as an attacking creature (for the purposes of abilities that trigger whenever a creature attacks, for example).
+- 2017-02-09 (wotc): The delayed triggered ability that exiles Ragavan triggers at end of combat even if Kari Zev is no longer on the battlefield.
+- 2017-02-09 (wotc): You choose which opponent or opposing planeswalker Ragavan is attacking as you create the token. It doesn't have to be the same player or planeswalker Kari Zev is attacking.

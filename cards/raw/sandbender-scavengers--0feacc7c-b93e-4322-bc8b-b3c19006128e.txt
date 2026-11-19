@@ -1,0 +1,9 @@
+name: Sandbender Scavengers
+oracle_id: 0feacc7c-b93e-4322-bc8b-b3c19006128e
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Human Rogue
+power/toughness: 1/1
+oracle_text:
+  Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
+  When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.

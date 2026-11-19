@@ -1,0 +1,10 @@
+name: Sylvia Tilly, Joy of Discovery
+oracle_id: d4c1dbc8-23d8-49e0-bc2d-d005e9215172
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Scientist Artificer
+power/toughness: 2/2
+oracle_text:
+  When Sylvia Tilly enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  At the beginning of combat on your turn, you may pay {1} and exile a card from your graveyard. When you do, put a +1/+1 counter on target creature.
+keywords: Surveil

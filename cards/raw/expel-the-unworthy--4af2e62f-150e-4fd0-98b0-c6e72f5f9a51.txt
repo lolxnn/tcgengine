@@ -1,0 +1,9 @@
+name: Expel the Unworthy
+oracle_id: 4af2e62f-150e-4fd0-98b0-c6e72f5f9a51
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)
+  Choose target creature with mana value 3 or less. If this spell was kicked, instead choose target creature. Exile the chosen creature, then its controller gains life equal to its mana value.
+keywords: Kicker

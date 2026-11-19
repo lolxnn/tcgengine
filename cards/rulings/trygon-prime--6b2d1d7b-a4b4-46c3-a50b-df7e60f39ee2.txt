@@ -1,0 +1,5 @@
+name: Trygon Prime
+oracle_id: 6b2d1d7b-a4b4-46c3-a50b-df7e60f39ee2
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): "That creature" refers to the other target attacking creature. It doesn't refer to Trygon Prime, even if you didn't choose a target.

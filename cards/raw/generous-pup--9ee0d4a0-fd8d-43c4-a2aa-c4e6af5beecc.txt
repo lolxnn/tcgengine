@@ -1,0 +1,10 @@
+name: Generous Pup
+oracle_id: 9ee0d4a0-fd8d-43c4-a2aa-c4e6af5beecc
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dog
+power/toughness: 2/2
+oracle_text:
+  Vigilance
+  Whenever one or more +1/+1 counters are put on this creature, put a +1/+1 counter on each other creature you control. This ability triggers only once each turn.
+keywords: Vigilance

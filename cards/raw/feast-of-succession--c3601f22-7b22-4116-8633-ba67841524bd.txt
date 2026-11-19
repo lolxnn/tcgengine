@@ -1,0 +1,7 @@
+name: Feast of Succession
+oracle_id: c3601f22-7b22-4116-8633-ba67841524bd
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  All creatures get -4/-4 until end of turn. You become the monarch.

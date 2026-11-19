@@ -1,0 +1,7 @@
+name: Aphetto Dredging
+oracle_id: 6cb8c627-6b2f-48a7-b2d9-8772defea560
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Return up to three target creature cards of the creature type of your choice from your graveyard to your hand.

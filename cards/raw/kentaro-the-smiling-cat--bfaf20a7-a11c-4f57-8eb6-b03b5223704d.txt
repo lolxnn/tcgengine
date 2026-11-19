@@ -1,0 +1,10 @@
+name: Kentaro, the Smiling Cat
+oracle_id: bfaf20a7-a11c-4f57-8eb6-b03b5223704d
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human Samurai
+power/toughness: 2/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  You may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that spell's mana value.
+keywords: Bushido

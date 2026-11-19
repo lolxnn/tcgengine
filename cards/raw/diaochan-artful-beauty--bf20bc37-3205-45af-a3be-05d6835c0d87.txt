@@ -1,0 +1,8 @@
+name: Diaochan, Artful Beauty
+oracle_id: bf20bc37-3205-45af-a3be-05d6835c0d87
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 1/1
+oracle_text:
+  {T}: Destroy target creature of your choice, then destroy target creature of an opponent's choice. Activate only during your turn, before attackers are declared.

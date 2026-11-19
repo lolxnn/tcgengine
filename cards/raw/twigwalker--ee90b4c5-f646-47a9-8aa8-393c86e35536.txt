@@ -1,0 +1,8 @@
+name: Twigwalker
+oracle_id: ee90b4c5-f646-47a9-8aa8-393c86e35536
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Insect
+power/toughness: 2/2
+oracle_text:
+  {1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn.

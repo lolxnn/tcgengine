@@ -1,0 +1,9 @@
+name: Nath of the Gilt-Leaf
+oracle_id: 87a44a87-a2a5-4193-a163-e4846e5b8387
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 4/4
+oracle_text:
+  At the beginning of your upkeep, you may have target opponent discard a card at random.
+  Whenever an opponent discards a card, you may create a 1/1 green Elf Warrior creature token.

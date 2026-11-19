@@ -1,0 +1,6 @@
+name: Fateful Handoff
+oracle_id: 1ecde43f-e418-437b-8b8f-efe120f96cb3
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If an artifact or creature on the battlefield has {X} in its mana cost, X is 0.
+- 2022-10-14 (wotc): The mana value of an artifact creature that was cast as a prototype is based on the prototype mana cost rather than the card's usual mana cost.

@@ -1,0 +1,10 @@
+name: Oathsworn Giant
+oracle_id: d3828907-1321-40ca-9531-30401e82a6b8
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Giant Soldier
+power/toughness: 3/4
+oracle_text:
+  Vigilance
+  Other creatures you control get +0/+2 and have vigilance.
+keywords: Vigilance

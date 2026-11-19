@@ -1,0 +1,8 @@
+name: Malamet War Scribe
+oracle_id: 8978a30a-7918-4851-92ef-f40fdf90c379
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Cat Warrior
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, creatures you control get +2/+1 until end of turn.

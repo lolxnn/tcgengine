@@ -1,0 +1,5 @@
+name: Sandbender Scavengers
+oracle_id: 0feacc7c-b93e-4322-bc8b-b3c19006128e
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Use Sandbender Scavengers's power as it last existed on the battlefield to determine which creature cards may be targeted with its last ability.

@@ -1,0 +1,6 @@
+name: Etherwrought Page
+oracle_id: f1c87913-9374-41d7-ae70-444d427290b4
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): You choose a mode when the ability triggers.
+- 2009-05-01 (wotc): You may choose a different mode each time it triggers.

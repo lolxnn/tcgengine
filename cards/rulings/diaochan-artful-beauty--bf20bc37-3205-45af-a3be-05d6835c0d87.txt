@@ -1,0 +1,5 @@
+name: Diaochan, Artful Beauty
+oracle_id: bf20bc37-3205-45af-a3be-05d6835c0d87
+source: Scryfall rulings API
+
+- 2013-09-20 (wotc): If a turn has multiple combat phases, the ability can only be activated before the beginning of the declare attackers step of the first combat phase in that turn.

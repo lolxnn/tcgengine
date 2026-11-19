@@ -1,0 +1,5 @@
+name: Bonded Fetch
+oracle_id: 79d34537-4633-4728-a1b3-5822119f0c84
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): You draw a card and discard a card all while Bonded Fetch's ability is resolving. Nothing can happen in between, and no player can take actions.

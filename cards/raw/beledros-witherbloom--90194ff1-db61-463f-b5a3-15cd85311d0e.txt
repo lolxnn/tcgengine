@@ -1,0 +1,11 @@
+name: Beledros Witherbloom
+oracle_id: 90194ff1-db61-463f-b5a3-15cd85311d0e
+layout: normal
+mana_cost: {5}{B}{G}
+type_line: Legendary Creature — Elder Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  At the beginning of each upkeep, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+  Pay 10 life: Untap all lands you control. Activate only once each turn.
+keywords: Flying

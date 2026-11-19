@@ -1,0 +1,8 @@
+name: Fight for the Throne
+oracle_id: 53129de9-4809-4c8c-9d11-37369899e70a
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Put a +1/+1 counter on target creature you control. Then it fights target creature an opponent controls. When the creature an opponent controls dies this turn, if you control your commander, you become the monarch.
+keywords: Fight

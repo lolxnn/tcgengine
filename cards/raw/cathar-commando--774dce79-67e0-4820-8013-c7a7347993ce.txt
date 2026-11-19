@@ -1,0 +1,10 @@
+name: Cathar Commando
+oracle_id: 774dce79-67e0-4820-8013-c7a7347993ce
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/1
+oracle_text:
+  Flash
+  {1}, Sacrifice this creature: Destroy target artifact or enchantment.
+keywords: Flash

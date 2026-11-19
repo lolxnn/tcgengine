@@ -1,0 +1,9 @@
+name: Brawler's Plate
+oracle_id: 9249adf2-8607-424f-a73b-fcddaf124af9
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+  Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

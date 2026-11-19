@@ -1,0 +1,17 @@
+name: Invasion of Kaldheim // Pyre of the World Tree
+oracle_id: 66914a34-59b3-48a0-9305-ebd956d34f02
+layout: transform
+faces: 2
+face 1: Invasion of Kaldheim
+  mana_cost: {3}{R}
+  type_line: Battle — Siege
+  oracle_text:
+    (As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)
+    When this Siege enters, exile all cards from your hand, then draw that many cards. Until the end of your next turn, you may play cards exiled this way.
+face 2: Pyre of the World Tree
+  mana_cost: 
+  type_line: Enchantment
+  oracle_text:
+    Discard a land card: This enchantment deals 2 damage to any target.
+    Whenever you discard a land card, exile the top card of your library. You may play that card this turn.
+keywords: Transform

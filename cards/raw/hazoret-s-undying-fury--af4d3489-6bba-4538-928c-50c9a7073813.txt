@@ -1,0 +1,7 @@
+name: Hazoret's Undying Fury
+oracle_id: af4d3489-6bba-4538-928c-50c9a7073813
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Shuffle your library, then exile the top four cards. You may cast any number of spells with mana value 5 or less from among them without paying their mana costs. Lands you control don't untap during your next untap step.

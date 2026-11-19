@@ -1,0 +1,10 @@
+name: Hearthborn Battler
+oracle_id: beb02f49-95a6-49bf-b176-4e4b2ab5b651
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Lizard Warlock
+power/toughness: 2/3
+oracle_text:
+  Haste
+  Whenever a player casts their second spell each turn, this creature deals 2 damage to target opponent.
+keywords: Haste

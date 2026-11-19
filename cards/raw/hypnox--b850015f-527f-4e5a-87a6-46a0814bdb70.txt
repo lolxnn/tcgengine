@@ -1,0 +1,11 @@
+name: Hypnox
+oracle_id: b850015f-527f-4e5a-87a6-46a0814bdb70
+layout: normal
+mana_cost: {8}{B}{B}{B}
+type_line: Creature — Nightmare Horror
+power/toughness: 8/8
+oracle_text:
+  Flying
+  When this creature enters, if you cast it from your hand, exile all cards from target opponent's hand.
+  When this creature leaves the battlefield, return the exiled cards to their owner's hand.
+keywords: Flying

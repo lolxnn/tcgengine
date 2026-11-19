@@ -1,0 +1,7 @@
+name: Hellion Eruption
+oracle_id: e1894a57-0faa-4e0d-8ab9-e4785f0457a4
+layout: normal
+mana_cost: {5}{R}
+type_line: Sorcery
+oracle_text:
+  Sacrifice all creatures you control, then create that many 4/4 red Hellion creature tokens.

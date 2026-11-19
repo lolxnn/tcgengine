@@ -1,0 +1,5 @@
+name: Passwall Adept
+oracle_id: 9a2bc266-4076-4923-b201-5898b18cbad9
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Activating Passwall Adept’s ability after a creature has become blocked won’t cause that creature to become unblocked.

@@ -1,0 +1,6 @@
+name: Karn, Silver Golem
+oracle_id: 8a7c6391-020a-4d7a-8abb-702631bbee56
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The blocking ability triggers only once no matter how many blockers are declared.
+- 2008-08-01 (wotc): A noncreature permanent that turns into a creature can attack, and its {T} abilities can be activated, only if its controller has continuously controlled that permanent since the beginning of their most recent turn. It doesn't matter how long the permanent has been a creature.

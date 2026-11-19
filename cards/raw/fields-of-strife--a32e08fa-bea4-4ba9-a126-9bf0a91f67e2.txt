@@ -1,0 +1,10 @@
+name: Fields of Strife
+oracle_id: a32e08fa-bea4-4ba9-a126-9bf0a91f67e2
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {W}.
+  {2}{R}{W}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil

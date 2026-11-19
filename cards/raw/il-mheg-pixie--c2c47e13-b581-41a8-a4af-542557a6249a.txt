@@ -1,0 +1,10 @@
+name: Il Mheg Pixie
+oracle_id: c2c47e13-b581-41a8-a4af-542557a6249a
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Faerie
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Whenever this creature attacks, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Flying, Surveil

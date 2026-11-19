@@ -1,0 +1,5 @@
+name: Hearthborn Battler
+oracle_id: beb02f49-95a6-49bf-b176-4e4b2ab5b651
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): The target of Hearthborn Battler’s last ability doesn’t have to be the same player who cast their second spell.

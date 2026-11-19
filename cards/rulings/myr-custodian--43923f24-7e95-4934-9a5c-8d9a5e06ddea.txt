@@ -1,0 +1,5 @@
+name: Myr Custodian
+oracle_id: 43923f24-7e95-4934-9a5c-8d9a5e06ddea
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): As the enters-the battlefield ability resolves, first you scry 2. Then each opponent in turn order chooses whether or not to scry 1. Those who do (likely all of them) look at the top card of their library at the same time, then they decide in turn order where their card goes. Each opponent will know the choices of previous players in turn order before making their own choices.

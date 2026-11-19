@@ -1,0 +1,6 @@
+name: Sigil of the New Dawn
+oracle_id: cb029c0f-b08a-4952-b236-8166b9f17119
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If a creature you own dies at the same time that Sigil of the New Dawn leaves the battlefield, Sigil of the New Dawn's ability triggers for that creature.
+- 2018-12-07 (wotc): Sigil of the New Dawn's ability triggers if a creature you own dies under another player's control.

@@ -1,0 +1,7 @@
+name: Hurl Through Hell
+oracle_id: 4254c048-7207-4ca0-bd20-ebb418d9ed1a
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Instant
+oracle_text:
+  Exile target creature. Until the end of your next turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.

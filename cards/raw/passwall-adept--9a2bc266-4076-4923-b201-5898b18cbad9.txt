@@ -1,0 +1,8 @@
+name: Passwall Adept
+oracle_id: 9a2bc266-4076-4923-b201-5898b18cbad9
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/3
+oracle_text:
+  {2}{U}: Target creature can't be blocked this turn.

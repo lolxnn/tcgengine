@@ -1,0 +1,11 @@
+name: Breaker of Creation
+oracle_id: 785026c5-3f26-489c-8e26-96dd3ca6bc98
+layout: normal
+mana_cost: {6}{C}{C}
+type_line: Creature — Eldrazi
+power/toughness: 8/4
+oracle_text:
+  When you cast this spell, you gain 1 life for each colorless permanent you control.
+  Hexproof from each color
+  Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)
+keywords: Annihilator, Hexproof from, Hexproof

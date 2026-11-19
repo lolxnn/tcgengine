@@ -1,0 +1,8 @@
+name: Elena, Turk Recruit
+oracle_id: f5b6835b-7ebe-4855-8b3e-bffb74fd50ee
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): A historic spell is a spell that is legendary, is an artifact, or is a Saga.
+- 2025-06-06 (wotc): An ability that triggers "whenever you cast a historic spell" doesn't trigger if a historic card is put onto the battlefield without being cast.
+- 2025-06-06 (wotc): Lands are never cast, so abilities that trigger "whenever you cast a historic spell" won't trigger if you play a legendary land. They also won't trigger if a card on the battlefield transforms into a legendary permanent.
+- 2025-06-06 (wotc): Some abilities trigger "whenever you cast a historic spell." Such an ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

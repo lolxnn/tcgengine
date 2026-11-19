@@ -1,0 +1,10 @@
+name: Savage Gorger
+oracle_id: 307d20fd-a9c9-4da9-b990-26c653054640
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 1/1
+oracle_text:
+  Flying
+  At the beginning of your end step, if an opponent lost life this turn, put a +1/+1 counter on this creature. (Damage causes loss of life.)
+keywords: Flying

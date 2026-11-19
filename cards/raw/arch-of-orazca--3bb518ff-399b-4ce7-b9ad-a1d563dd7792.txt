@@ -1,0 +1,10 @@
+name: Arch of Orazca
+oracle_id: 3bb518ff-399b-4ce7-b9ad-a1d563dd7792
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  {T}: Add {C}.
+  {5}, {T}: Draw a card. Activate only if you have the city's blessing.
+keywords: Ascend

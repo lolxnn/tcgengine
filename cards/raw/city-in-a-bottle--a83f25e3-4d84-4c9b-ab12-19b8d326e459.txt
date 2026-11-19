@@ -1,0 +1,8 @@
+name: City in a Bottle
+oracle_id: a83f25e3-4d84-4c9b-ab12-19b8d326e459
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever one or more other nontoken permanents with a name originally printed in the Arabian Nights expansion are on the battlefield, their controllers sacrifice them.
+  Players can't cast spells or play lands with a name originally printed in the Arabian Nights expansion.

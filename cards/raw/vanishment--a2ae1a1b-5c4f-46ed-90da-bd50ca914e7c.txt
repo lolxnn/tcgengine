@@ -1,0 +1,9 @@
+name: Vanishment
+oracle_id: a2ae1a1b-5c4f-46ed-90da-bd50ca914e7c
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  Put target nonland permanent on top of its owner's library.
+  Miracle {U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

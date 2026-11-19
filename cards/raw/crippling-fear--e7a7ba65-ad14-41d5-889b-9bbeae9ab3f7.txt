@@ -1,0 +1,7 @@
+name: Crippling Fear
+oracle_id: e7a7ba65-ad14-41d5-889b-9bbeae9ab3f7
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose a creature type. Creatures that aren't of the chosen type get -3/-3 until end of turn.

@@ -1,0 +1,7 @@
+name: Blockbuster
+oracle_id: 11e50e35-bf4b-4089-b0c9-360d9c014584
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  {1}{R}, Sacrifice this enchantment: It deals 3 damage to each tapped creature and each player.

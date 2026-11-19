@@ -1,0 +1,8 @@
+name: Scorched Rusalka
+oracle_id: dd05fd8e-f25e-4b9e-b162-afea1b248282
+layout: normal
+mana_cost: {R}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  {R}, Sacrifice a creature: This creature deals 1 damage to target player or planeswalker.

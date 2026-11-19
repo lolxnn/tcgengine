@@ -1,0 +1,11 @@
+name: Final-Word Phantom
+oracle_id: f07db0f7-7d25-4395-9af3-6b0ca9197b61
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Spirit Detective
+power/toughness: 1/4
+oracle_text:
+  Flash
+  Flying
+  During each opponent's end step, you may cast spells as though they had flash.
+keywords: Flying, Flash

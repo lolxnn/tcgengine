@@ -1,0 +1,10 @@
+name: Pir, Imaginative Rascal
+oracle_id: 7683c2b2-a06f-4691-9cc5-1968dc032885
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human
+power/toughness: 1/1
+oracle_text:
+  Partner with Toothy, Imaginary Friend (When this creature enters, target player may put Toothy into their hand from their library, then shuffle.)
+  If one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.
+keywords: Partner with, Partner

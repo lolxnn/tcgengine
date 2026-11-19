@@ -1,0 +1,7 @@
+name: Hardlight Containment
+oracle_id: 8054092a-1940-4f4b-991d-81f4d384cdb1
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Auras attached to the exiled creature will be put into their owners’ graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist. When the card returns to the battlefield, it will be a new object with no connection to the card that was exiled.
+- 2025-07-25 (wotc): If Hardlight Containment leaves the battlefield before its triggered ability resolves, the target creature won’t be exiled.
+- 2025-07-25 (wotc): If a token is exiled this way, it will cease to exist and won’t return to the battlefield.

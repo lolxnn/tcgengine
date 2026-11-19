@@ -1,0 +1,10 @@
+name: Havoc Demon
+oracle_id: 246d7f6b-7ffa-46dc-b5cb-6959f47a7dc3
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature dies, all creatures get -5/-5 until end of turn.
+keywords: Flying

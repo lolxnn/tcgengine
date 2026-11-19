@@ -1,0 +1,8 @@
+name: Auriok Glaivemaster
+oracle_id: 77ec26f9-c7de-4bd8-bafb-8b9825891015
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  As long as this creature is equipped, it gets +1/+1 and has first strike.

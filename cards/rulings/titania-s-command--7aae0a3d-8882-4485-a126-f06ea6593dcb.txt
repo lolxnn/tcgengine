@@ -1,0 +1,5 @@
+name: Titania's Command
+oracle_id: 7aae0a3d-8882-4485-a126-f06ea6593dcb
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If you choose the first mode and that player is an illegal target by the time Titania's Command would resolve, the spell is removed from the stack and none of its effects happen.

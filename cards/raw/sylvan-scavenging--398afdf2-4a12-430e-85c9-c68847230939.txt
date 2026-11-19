@@ -1,0 +1,9 @@
+name: Sylvan Scavenging
+oracle_id: 398afdf2-4a12-430e-85c9-c68847230939
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your end step, choose one —
+  • Put a +1/+1 counter on target creature you control.
+  • Create a 3/3 green Raccoon creature token if you control a creature with power 4 or greater.

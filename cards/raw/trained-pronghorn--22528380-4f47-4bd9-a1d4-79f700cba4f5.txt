@@ -1,0 +1,8 @@
+name: Trained Pronghorn
+oracle_id: 22528380-4f47-4bd9-a1d4-79f700cba4f5
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Antelope
+power/toughness: 1/1
+oracle_text:
+  Discard a card: Prevent all damage that would be dealt to this creature this turn.

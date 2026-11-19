@@ -1,0 +1,10 @@
+name: Jeering Instigator
+oracle_id: 170adfe9-ffbe-40b1-b665-e756e7eb0302
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 2/1
+oracle_text:
+  Morph {2}{R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  When this creature is turned face up, if it's your turn, gain control of another target creature until end of turn. Untap that creature. It gains haste until end of turn.
+keywords: Morph

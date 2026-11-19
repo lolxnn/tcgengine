@@ -1,0 +1,11 @@
+name: Jarl of the Forsaken
+oracle_id: 294c1fed-9473-4fbe-b10e-71a7a432b98d
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Cleric
+power/toughness: 3/2
+oracle_text:
+  Flash
+  When this creature enters, destroy target creature or planeswalker an opponent controls that was dealt damage this turn.
+  Foretell {1}{B} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Flash, Foretell

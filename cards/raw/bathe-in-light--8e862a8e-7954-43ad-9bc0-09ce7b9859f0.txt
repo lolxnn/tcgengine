@@ -1,0 +1,8 @@
+name: Bathe in Light
+oracle_id: 8e862a8e-7954-43ad-9bc0-09ce7b9859f0
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Radiance — Choose a color. Target creature and each other creature that shares a color with it gain protection from the chosen color until end of turn.
+keywords: Radiance

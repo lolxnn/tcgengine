@@ -1,0 +1,8 @@
+name: Crystal Golem
+oracle_id: 82246ef2-4267-4daf-9463-908c2e142e7d
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: 3/3
+oracle_text:
+  At the beginning of your end step, this creature phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before you untap during your next untap step.)

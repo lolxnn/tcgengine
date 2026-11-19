@@ -1,0 +1,10 @@
+name: Kezzerdrix
+oracle_id: 1523671c-0cf4-442c-a5f8-c74ae31016e6
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Rabbit Beast
+power/toughness: 4/4
+oracle_text:
+  First strike
+  At the beginning of your upkeep, if your opponents control no creatures, this creature deals 4 damage to you.
+keywords: First strike

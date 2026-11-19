@@ -1,0 +1,5 @@
+name: Wild Wasteland
+oracle_id: 4297ab35-9f16-4d9e-af77-010469ec4f59
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): You pay all costs and follow all normal timing rules for cards played from exile with Wild Wasteland’s ability. For example, if one of the exiled cards is a land card, you may play it only during your main phase while the stack is empty.

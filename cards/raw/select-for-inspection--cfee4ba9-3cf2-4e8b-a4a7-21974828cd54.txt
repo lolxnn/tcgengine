@@ -1,0 +1,8 @@
+name: Select for Inspection
+oracle_id: cfee4ba9-3cf2-4e8b-a4a7-21974828cd54
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Return target tapped creature to its owner's hand. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry

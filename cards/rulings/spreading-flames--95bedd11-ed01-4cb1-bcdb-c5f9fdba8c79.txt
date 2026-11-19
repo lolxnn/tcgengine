@@ -1,0 +1,6 @@
+name: Spreading Flames
+oracle_id: 95bedd11-ed01-4cb1-bcdb-c5f9fdba8c79
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): If Spreading Flames has multiple targets, and some, but not all, are illegal targets when Spreading Flames tries to resolve, Spreading Flames will still deal damage to the remaining legal targets according to the original damage division. If all the targets are illegal, the spell won’t resolve.
+- 2016-07-13 (wotc): You announce how the damage will be divided as part of casting Spreading Flames. Each chosen target must receive at least 1 damage.

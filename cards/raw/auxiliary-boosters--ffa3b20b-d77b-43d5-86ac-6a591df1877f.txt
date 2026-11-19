@@ -1,0 +1,10 @@
+name: Auxiliary Boosters
+oracle_id: ffa3b20b-d77b-43d5-86ac-6a591df1877f
+layout: normal
+mana_cost: {4}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, create a 2/2 colorless Robot artifact creature token and attach this Equipment to it.
+  Equipped creature gets +1/+2 and has flying.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,6 @@
+name: Ill-Tempered Loner // Howlpack Avenger
+oracle_id: 6e0b3317-394d-42cc-a350-cb5ce051787a
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If the damage causes this creature to die before the triggered ability resolves, use last known information to determine whether or not this creature had abilities such as deathtouch and lifelink. If it did, those abilities will apply to the damage
+- 2021-11-19 (wotc): The triggered ability on each face still works even if that damage causes this creature to die.

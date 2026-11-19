@@ -1,0 +1,10 @@
+name: Scarecrow Guide
+oracle_id: cf7bb5d4-c33f-4879-a793-6d6f2a4d94be
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 2/1
+oracle_text:
+  Reach
+  {1}: Add one mana of any color. Activate only once each turn.
+keywords: Reach

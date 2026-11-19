@@ -1,0 +1,15 @@
+name: Mechanized Production
+oracle_id: 39d8406a-90c3-460c-b4e8-0f590573db51
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): All eight of the permanents sharing a name must be artifacts. If you control only seven artifacts with the same name and a nonartifact permanent with that same name, you won't win the game.
+- 2017-02-09 (wotc): Any abilities that trigger on the token being created won't resolve until after Mechanized Production's triggered ability has finished resolving entirely and performed its check for eight artifacts with the same name.
+- 2017-02-09 (wotc): Any enters-the-battlefield abilities of the copied artifact trigger when the artifact token enters the battlefield. The artifact token also has any "this enters the battlefield with" or "as this enters the battlefield" abilities that the copied artifact has.
+- 2017-02-09 (wotc): If Mechanized Production and the enchanted artifact leave the battlefield simultaneously in response to the triggered ability, then the effect creates a token that's a copy of the artifact as it last existed on the battlefield.
+- 2017-02-09 (wotc): If the copied artifact has {X} in its mana cost, X is considered to be zero.
+- 2017-02-09 (wotc): If the copied artifact is a token, the token that's created copies the original characteristics of that token as stated by the effect that created it.
+- 2017-02-09 (wotc): If the copied artifact is copying something else (for example, if the copied artifact is a Sculpting Steel), then the token enters the battlefield as whatever that artifact copied.
+- 2017-02-09 (wotc): If the enchanted artifact leaves the battlefield in response to Mechanized Production's triggered ability but Mechanized Production does not, Mechanized Production is put into its owner's graveyard as a state-based action with no enchanted artifact. The triggered ability creates no token, but you can still win the game if you control enough artifacts with the same name.
+- 2017-02-09 (wotc): If you control eight or more artifacts that share a name while you control Mechanized Production, you won't win the game yet. You'll win the game while resolving its triggered ability during your upkeep.
+- 2017-02-09 (wotc): The eight artifacts with the same name don't have to have the same name as the enchanted artifact. For example, you win the game if you control eight Thopter artifact creature tokens as Mechanized Production's ability resolves, even if Mechanized Production isn't attached to a Thopter.
+- 2017-02-09 (wotc): The token copies exactly what was printed on the original artifact and nothing else (unless that artifact is copying something else or is a token; see below). It doesn't copy whether that artifact is tapped or untapped, whether it has any counters on it or Auras attached to it, or any non-copy effects that have changed its types, color, or so on.

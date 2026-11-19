@@ -1,0 +1,8 @@
+name: Solitary Sanctuary
+oracle_id: 4c0a8eed-f2e2-4821-8011-6e6ad2081936
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  Whenever you tap an untapped creature an opponent controls, put a +1/+1 counter on target creature you control.

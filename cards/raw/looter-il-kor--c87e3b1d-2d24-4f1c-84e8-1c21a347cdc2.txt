@@ -1,0 +1,10 @@
+name: Looter il-Kor
+oracle_id: c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Kor Rogue
+power/toughness: 1/1
+oracle_text:
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+  Whenever this creature deals damage to an opponent, draw a card, then discard a card.
+keywords: Shadow

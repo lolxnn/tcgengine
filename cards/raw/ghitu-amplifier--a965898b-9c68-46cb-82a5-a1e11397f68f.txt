@@ -1,0 +1,11 @@
+name: Ghitu Amplifier
+oracle_id: a965898b-9c68-46cb-82a5-a1e11397f68f
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)
+  When this creature enters, if it was kicked, return target creature an opponent controls to its owner's hand.
+  Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.
+keywords: Kicker

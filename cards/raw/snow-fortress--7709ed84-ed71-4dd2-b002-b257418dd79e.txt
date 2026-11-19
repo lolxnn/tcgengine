@@ -1,0 +1,12 @@
+name: Snow Fortress
+oracle_id: 7709ed84-ed71-4dd2-b002-b257418dd79e
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+  {1}: This creature gets +1/+0 until end of turn.
+  {1}: This creature gets +0/+1 until end of turn.
+  {3}: This creature deals 1 damage to target creature without flying that's attacking you.
+keywords: Defender

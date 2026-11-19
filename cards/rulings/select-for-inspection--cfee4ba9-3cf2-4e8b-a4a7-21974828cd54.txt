@@ -1,0 +1,5 @@
+name: Select for Inspection
+oracle_id: cfee4ba9-3cf2-4e8b-a4a7-21974828cd54
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): If the target creature becomes untapped or otherwise becomes an illegal target before Select for Inspection resolves, the spell doesn't resolve. The creature remains on the battlefield and you won't scry 1.

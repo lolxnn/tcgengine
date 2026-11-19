@@ -1,0 +1,9 @@
+name: Rupture Spire
+oracle_id: 7eadffcb-1e15-44c1-b1db-78c71b8ec1ce
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, sacrifice it unless you pay {1}.
+  {T}: Add one mana of any color.

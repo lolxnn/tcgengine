@@ -1,0 +1,8 @@
+name: Search the City
+oracle_id: fe1b0b19-0994-4bc7-ab6c-d1419d274f40
+layout: normal
+mana_cost: {4}{U}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile the top five cards of your library.
+  Whenever you play a card with the same name as one of the exiled cards, you may put one of those cards with that name into its owner's hand. Then if there are no cards exiled with this enchantment, sacrifice it. If you do, take an extra turn after this one.

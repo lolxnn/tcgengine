@@ -1,0 +1,8 @@
+name: Reclamation Specialist
+oracle_id: 7c348d24-af26-4171-bfa7-44ce9bd36f06
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact Creature — Borg
+power/toughness: 2/2
+oracle_text:
+  {1}, Sacrifice an artifact creature: Draw a card.

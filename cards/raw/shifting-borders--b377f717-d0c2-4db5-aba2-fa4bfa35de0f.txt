@@ -1,0 +1,9 @@
+name: Shifting Borders
+oracle_id: b377f717-d0c2-4db5-aba2-fa4bfa35de0f
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant — Arcane
+oracle_text:
+  Exchange control of two target lands.
+  Splice onto Arcane {3}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)
+keywords: Splice

@@ -1,0 +1,7 @@
+name: Reclamation
+oracle_id: ff942899-a70d-4fca-b125-9712aa635fff
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Enchantment
+oracle_text:
+  Black creatures can't attack unless their controller sacrifices a land of their choice for each black creature they control that's attacking. (This cost is paid as attackers are declared.)

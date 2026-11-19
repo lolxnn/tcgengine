@@ -1,0 +1,8 @@
+name: All-Out Assault
+oracle_id: de8c0e2d-3207-4bc6-83ef-91e33b26a981
+layout: normal
+mana_cost: {2}{R}{W}{B}
+type_line: Enchantment
+oracle_text:
+  Creatures you control get +1/+1 and have deathtouch.
+  When this enchantment enters, if it's your main phase, there is an additional combat phase after this phase followed by an additional main phase. When you next attack this turn, untap each creature you control.

@@ -1,0 +1,19 @@
+name: Lantern Bearer // Lanterns' Lift
+oracle_id: 67a025eb-6e65-435c-becb-b51085175292
+layout: transform
+faces: 2
+face 1: Lantern Bearer
+  mana_cost: {U}
+  type_line: Creature — Spirit
+  power/toughness: 1/1
+  oracle_text:
+    Flying
+    Disturb {2}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Lanterns' Lift
+  mana_cost: 
+  type_line: Enchantment — Aura
+  oracle_text:
+    Enchant creature
+    Enchanted creature gets +1/+1 and has flying.
+    If Lanterns' Lift would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Transform, Enchant, Disturb

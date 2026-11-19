@@ -1,0 +1,7 @@
+name: Fear of Burning Alive
+oracle_id: 0ae74149-60fc-407a-8782-8865458606b5
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Combat damage is the damage that's dealt automatically by attacking and blocking creatures. Any other damage is noncombat damage, even if it's dealt during a combat phase by an attacking or blocking creature.
+- 2024-09-20 (wotc): Fear of Burning Alive's last ability deals damage equal to the amount of noncombat damage dealt by the source that dealt damage to an opponent.
+- 2024-09-20 (wotc): If a source you control deals noncombat damage to multiple opponents simultaneously while there are four or more card types among cards in your graveyard, Fear of Burning Alive's last ability will trigger once for each opponent dealt noncombat damage this way.

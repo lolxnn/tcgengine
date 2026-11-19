@@ -1,0 +1,12 @@
+name: Inscription of Abundance
+oracle_id: a5e28749-18ea-4a2b-b7d9-905cf2913d4e
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Kicker {2}{G}
+  Choose one. If this spell was kicked, choose any number instead.
+  • Put two +1/+1 counters on target creature.
+  • Target player gains X life, where X is the greatest power among creatures they control.
+  • Target creature you control fights target creature you don't control.
+keywords: Fight, Kicker

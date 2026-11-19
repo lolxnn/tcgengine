@@ -1,0 +1,12 @@
+name: Yuriko, Hope from the Shadows
+oracle_id: 983f4fde-ab04-44f0-a294-c3b472de0b19
+layout: normal
+mana_cost: {U}
+type_line: Legendary Creature — Human Ninja
+power/toughness: 1/1
+oracle_text:
+  Flash
+  When Yuriko enters, choose one —
+  • Target creature gets -X/-0 until end of turn, where X is the number of cards in your graveyard.
+  • Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil, Flash

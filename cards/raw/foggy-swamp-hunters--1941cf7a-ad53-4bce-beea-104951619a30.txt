@@ -1,0 +1,8 @@
+name: Foggy Swamp Hunters
+oracle_id: 1941cf7a-ad53-4bce-beea-104951619a30
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Ranger Ally
+power/toughness: 3/4
+oracle_text:
+  As long as you've drawn two or more cards this turn, this creature has lifelink and menace. (It can't be blocked except by two or more creatures.)

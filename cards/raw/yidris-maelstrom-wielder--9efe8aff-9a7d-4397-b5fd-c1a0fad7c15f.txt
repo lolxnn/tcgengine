@@ -1,0 +1,10 @@
+name: Yidris, Maelstrom Wielder
+oracle_id: 9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f
+layout: normal
+mana_cost: {U}{B}{R}{G}
+type_line: Legendary Creature — Ogre Wizard
+power/toughness: 5/4
+oracle_text:
+  Trample
+  Whenever Yidris deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Trample

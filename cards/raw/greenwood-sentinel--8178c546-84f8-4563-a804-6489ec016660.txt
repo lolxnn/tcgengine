@@ -1,0 +1,9 @@
+name: Greenwood Sentinel
+oracle_id: 8178c546-84f8-4563-a804-6489ec016660
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Scout
+power/toughness: 2/2
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+keywords: Vigilance

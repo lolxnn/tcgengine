@@ -1,0 +1,10 @@
+name: Hopeful Vigil
+oracle_id: 33fff722-5cc5-4d0e-b788-166b3edb1223
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create a 2/2 white Knight creature token with vigilance.
+  When this enchantment is put into a graveyard from the battlefield, scry 2.
+  {2}{W}: Sacrifice this enchantment.
+keywords: Scry

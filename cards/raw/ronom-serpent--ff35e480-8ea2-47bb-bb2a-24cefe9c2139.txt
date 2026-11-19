@@ -1,0 +1,9 @@
+name: Ronom Serpent
+oracle_id: ff35e480-8ea2-47bb-bb2a-24cefe9c2139
+layout: normal
+mana_cost: {5}{U}
+type_line: Snow Creature — Serpent
+power/toughness: 5/6
+oracle_text:
+  This creature can't attack unless defending player controls a snow land.
+  When you control no snow lands, sacrifice this creature.

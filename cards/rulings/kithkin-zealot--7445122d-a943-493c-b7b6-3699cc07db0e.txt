@@ -1,0 +1,5 @@
+name: Kithkin Zealot
+oracle_id: 7445122d-a943-493c-b7b6-3699cc07db0e
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): Each permanent is counted only once. For example, if the targeted player controls a black creature, a red enchantment, and a black-red creature, you’ll gain 3 life.

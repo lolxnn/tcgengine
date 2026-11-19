@@ -1,0 +1,5 @@
+name: Skywhaler's Shot
+oracle_id: f3d4e48e-5f98-44a6-ad5c-a1c068aa01eb
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If the target creature is an illegal target by the time Skywhaler's Shot tries to resolve, the spell doesn't resolve. You don't scry 1.

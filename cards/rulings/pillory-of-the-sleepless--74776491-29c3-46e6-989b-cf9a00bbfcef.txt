@@ -1,0 +1,5 @@
+name: Pillory of the Sleepless
+oracle_id: 74776491-29c3-46e6-989b-cf9a00bbfcef
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): The controller of the enchanted creature will lose 1 life, not the controller of Pillory of the Sleepless.

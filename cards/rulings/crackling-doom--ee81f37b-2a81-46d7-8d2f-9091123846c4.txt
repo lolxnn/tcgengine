@@ -1,0 +1,8 @@
+name: Crackling Doom
+oracle_id: ee81f37b-2a81-46d7-8d2f-9091123846c4
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Crackling Doom doesn't target any player or creature. For example, a creature with protection from black could be sacrificed.
+- 2014-09-20 (wotc): If a player controls two or more creatures tied for the greatest power among creatures they control, that player chooses one of them to sacrifice.
+- 2014-09-20 (wotc): In a multiplayer game, each opponent, starting with the active player and proceeding in turn order, chooses which creature they will sacrifice and then all creatures are sacrificed at the same time. Each successive player will know what the players before them chose to sacrifice.
+- 2014-09-20 (wotc): The sacrifice is not dependent on the damage being dealt. It doesn't matter if that damage is prevented or redirected.

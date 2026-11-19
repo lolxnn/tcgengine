@@ -1,0 +1,9 @@
+name: Into Thin Air
+oracle_id: 06df923f-916e-49f4-960a-7b3fb108c704
+layout: normal
+mana_cost: {5}{U}
+type_line: Instant
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  Return target artifact to its owner's hand.
+keywords: Affinity

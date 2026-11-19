@@ -1,0 +1,10 @@
+name: Xira, the Golden Sting
+oracle_id: 18d0e6e1-3824-465d-9245-21e0174f551f
+layout: normal
+mana_cost: {1}{B}{R}{G}
+type_line: Legendary Creature — Insect Assassin
+power/toughness: 3/3
+oracle_text:
+  Flying, haste
+  Whenever Xira attacks, put an egg counter on another target creature without an egg counter on it. When that creature dies, if it has an egg counter on it, draw a card and create a 1/1 black Insect creature token with flying.
+keywords: Flying, Haste

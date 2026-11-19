@@ -1,0 +1,8 @@
+name: Dromad Purebred
+oracle_id: c7adac8f-8187-49a0-80b2-3281d42f1b92
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Camel Beast
+power/toughness: 1/5
+oracle_text:
+  Whenever this creature is dealt damage, you gain 1 life.

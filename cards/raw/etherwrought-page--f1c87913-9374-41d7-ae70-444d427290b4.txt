@@ -1,0 +1,11 @@
+name: Etherwrought Page
+oracle_id: f1c87913-9374-41d7-ae70-444d427290b4
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep, choose one —
+  • You gain 2 life.
+  • Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)
+  • Each opponent loses 1 life.
+keywords: Surveil

@@ -1,0 +1,8 @@
+name: Lone Missionary
+oracle_id: 626f1dc3-3b14-4873-902f-ffec5487a97d
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kor Monk
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, you gain 4 life.

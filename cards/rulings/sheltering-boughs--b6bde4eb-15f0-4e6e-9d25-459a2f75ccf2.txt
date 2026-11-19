@@ -1,0 +1,5 @@
+name: Sheltering Boughs
+oracle_id: b6bde4eb-15f0-4e6e-9d25-459a2f75ccf2
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If the creature the Aura spell targets isn't a legal target as it tries to resolve, Sheltering Boughs is put into its owner's graveyard from the stack. It doesn't enter the battlefield and you won't draw a card.

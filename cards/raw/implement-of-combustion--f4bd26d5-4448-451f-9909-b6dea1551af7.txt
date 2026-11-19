@@ -1,0 +1,8 @@
+name: Implement of Combustion
+oracle_id: f4bd26d5-4448-451f-9909-b6dea1551af7
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {R}, Sacrifice this artifact: It deals 1 damage to target player or planeswalker.
+  When this artifact is put into a graveyard from the battlefield, draw a card.

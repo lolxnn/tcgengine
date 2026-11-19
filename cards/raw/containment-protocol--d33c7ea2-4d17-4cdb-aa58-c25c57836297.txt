@@ -1,0 +1,10 @@
+name: Containment Protocol
+oracle_id: d33c7ea2-4d17-4cdb-aa58-c25c57836297
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+keywords: Enchant

@@ -1,0 +1,11 @@
+name: Marsh Flitter
+oracle_id: 02f8ec49-f490-408b-a76e-58e160a5a5a7
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Faerie Rogue
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, create two 1/1 black Goblin Rogue creature tokens.
+  Sacrifice a Goblin: This creature has base power and toughness 3/3 until end of turn.
+keywords: Flying

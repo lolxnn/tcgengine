@@ -1,0 +1,5 @@
+name: Crude Rampart
+oracle_id: c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If it attacks while face down and is turned face up during combat, this will not remove it from combat.

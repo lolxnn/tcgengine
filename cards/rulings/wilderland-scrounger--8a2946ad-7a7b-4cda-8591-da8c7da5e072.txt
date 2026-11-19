@@ -1,0 +1,5 @@
+name: Wilderland Scrounger
+oracle_id: 8a2946ad-7a7b-4cda-8591-da8c7da5e072
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Wilderland Scrounger's triggered ability will check when it attacks to see if you control a creature with power 4 or greater. If you don't, the ability won't trigger at all. It will not check again when it resolves, so the trigger will resolve even if you no longer control a creature with power 4 or greater.

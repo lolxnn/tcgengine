@@ -1,0 +1,9 @@
+name: Screeching Sliver
+oracle_id: 88485575-e491-4ab7-a020-e52dd92ae085
+layout: normal
+mana_cost: {U}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Slivers have "{T}: Target player mills a card."
+keywords: Mill

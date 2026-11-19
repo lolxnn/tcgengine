@@ -1,0 +1,6 @@
+name: Mizzium Tank
+oracle_id: 60957bfd-2460-429a-a7a7-d99424946f83
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Mizzium Tank's triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2019-05-03 (wotc): Mizzium Tank's triggered ability triggers even if it's already a creature. In this case, it gets an additional +1/+1 until end of turn.

@@ -1,0 +1,11 @@
+name: Ygra, Eater of All
+oracle_id: 62511d43-8eaf-405a-9c81-7bd593d3a01e
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Elemental Cat
+power/toughness: 6/6
+oracle_text:
+  Ward—Sacrifice a Food.
+  Other creatures are Food artifacts in addition to their other types and have "{2}, {T}, Sacrifice this permanent: You gain 3 life."
+  Whenever a Food is put into a graveyard from the battlefield, put two +1/+1 counters on Ygra.
+keywords: Ward

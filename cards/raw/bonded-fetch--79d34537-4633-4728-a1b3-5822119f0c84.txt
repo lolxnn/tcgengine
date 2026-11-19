@@ -1,0 +1,10 @@
+name: Bonded Fetch
+oracle_id: 79d34537-4633-4728-a1b3-5822119f0c84
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Homunculus
+power/toughness: 0/2
+oracle_text:
+  Defender, haste
+  {T}: Draw a card, then discard a card.
+keywords: Haste, Defender

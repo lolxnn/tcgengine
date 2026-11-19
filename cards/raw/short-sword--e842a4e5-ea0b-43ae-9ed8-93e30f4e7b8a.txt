@@ -1,0 +1,9 @@
+name: Short Sword
+oracle_id: e842a4e5-ea0b-43ae-9ed8-93e30f4e7b8a
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

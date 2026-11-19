@@ -1,0 +1,8 @@
+name: Lantern of the Lost
+oracle_id: f0c4414f-f153-40f6-a3b3-94bcbf1d3e29
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, exile target card from a graveyard.
+  {1}, {T}, Exile this artifact: Exile all cards from all graveyards, then draw a card.

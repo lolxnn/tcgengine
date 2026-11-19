@@ -1,0 +1,8 @@
+name: Mythos of Illuna
+oracle_id: 42b10f0f-19cd-45d2-a2db-d5463ddc5e5b
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target permanent. If {R}{G} was spent to cast this spell, instead create a token that's a copy of that permanent, except the token has "When this token enters, if it's a creature, it fights up to one target creature you don't control."
+keywords: Fight

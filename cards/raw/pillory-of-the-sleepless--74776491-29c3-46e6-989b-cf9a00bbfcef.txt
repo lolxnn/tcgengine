@@ -1,0 +1,10 @@
+name: Pillory of the Sleepless
+oracle_id: 74776491-29c3-46e6-989b-cf9a00bbfcef
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't attack or block.
+  Enchanted creature has "At the beginning of your upkeep, you lose 1 life."
+keywords: Enchant

@@ -1,0 +1,9 @@
+name: Deepglow Skate
+oracle_id: debce64a-18bd-42f5-9e85-158c2242e9e9
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Fish
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, double the number of each kind of counter on any number of target permanents.
+keywords: Double

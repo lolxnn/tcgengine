@@ -1,0 +1,8 @@
+name: Collector's Vault
+oracle_id: f460ff80-8175-43f7-9810-540cf3817085
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: Draw a card, then discard a card. Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

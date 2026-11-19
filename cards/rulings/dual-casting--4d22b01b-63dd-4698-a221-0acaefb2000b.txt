@@ -1,0 +1,10 @@
+name: Dual Casting
+oracle_id: 4d22b01b-63dd-4698-a221-0acaefb2000b
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): If the spell being copied has an X whose value was determined as it was cast (like Earthquake does), the copy has the same value of X.
+- 2012-05-01 (wotc): If the spell being copied is modal (that is, it says “Choose one —” or the like), the copy will have the same mode(s). You can’t choose different ones.
+- 2012-05-01 (wotc): The ability granted by Dual Casting can target (and copy) any instant or sorcery spell you control, not just one with targets.
+- 2012-05-01 (wotc): The copy is created on the stack, so it’s not “cast.” Abilities that trigger when a player casts a spell won’t trigger. The copy will then resolve like a normal spell, after players get a chance to cast spells and activate abilities.
+- 2012-05-01 (wotc): The copy will have the same targets as the spell it’s copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If, for one of the targets, you can’t choose a new legal target, then it remains unchanged (even if the current target is illegal).
+- 2012-05-01 (wotc): You can’t choose to pay any additional costs for the copy. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copy too. For example, if you sacrifice a 3/3 creature to cast Fling and then copy it with the ability granted by Dual Casting, the copy of Fling will also deal 3 damage to its target.

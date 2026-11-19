@@ -1,0 +1,9 @@
+name: Forgotten Ancient
+oracle_id: 2ef75cf3-30dc-4852-a6d1-1d6391fad022
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elemental
+power/toughness: 0/3
+oracle_text:
+  Whenever a player casts a spell, you may put a +1/+1 counter on this creature.
+  At the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.

@@ -1,0 +1,9 @@
+name: Sixth Sense
+oracle_id: 25d35e3e-ece8-4c94-9dbc-d076a52fca0d
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has "Whenever this creature deals combat damage to a player, you may draw a card."
+keywords: Enchant

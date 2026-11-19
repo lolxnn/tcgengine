@@ -1,0 +1,8 @@
+name: Advocate of the Beast
+oracle_id: 1208cb6e-34b4-4a23-9a5b-a01229113e38
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 2/3
+oracle_text:
+  At the beginning of your end step, put a +1/+1 counter on target Beast creature you control.

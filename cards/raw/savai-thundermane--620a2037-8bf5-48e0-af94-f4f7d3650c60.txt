@@ -1,0 +1,8 @@
+name: Savai Thundermane
+oracle_id: 620a2037-8bf5-48e0-af94-f4f7d3650c60
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Elemental Cat
+power/toughness: 3/2
+oracle_text:
+  Whenever you cycle a card, you may pay {2}. When you do, this creature deals 2 damage to target creature and you gain 2 life.

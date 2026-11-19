@@ -1,0 +1,6 @@
+name: Blurred Mongoose
+oracle_id: 588a5bac-dcad-410e-8878-0230500c2e3a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Counterspells can be cast that target it, but when they resolve they simply don’t counter it since it can’t be countered.
+- 2004-10-04 (wotc): It can be targeted while on the stack. Shroud only works while it is on the battlefield.

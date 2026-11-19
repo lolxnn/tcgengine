@@ -1,0 +1,5 @@
+name: Leyline Invocation
+oracle_id: 9f2e713f-c7d5-4c91-9934-9e36888244fd
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): The number of lands you control is counted as Leyline Invocation resolves.

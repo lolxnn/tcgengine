@@ -1,0 +1,17 @@
+name: Underwater Tunnel // Slimy Aquarium
+oracle_id: 2b46394e-d337-4b1a-88e6-7fdac2ee4ac4
+layout: split
+faces: 2
+face 1: Underwater Tunnel
+  mana_cost: {U}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Slimy Aquarium
+  mana_cost: {3}{U}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, manifest dread, then put a +1/+1 counter on that creature.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+keywords: Surveil, Manifest, Manifest dread

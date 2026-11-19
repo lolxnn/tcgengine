@@ -1,0 +1,8 @@
+name: Azorius Cluestone
+oracle_id: 27e04c41-f42c-4d60-8a71-ec2d7c326f64
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {W} or {U}.
+  {W}{U}, {T}, Sacrifice this artifact: Draw a card.

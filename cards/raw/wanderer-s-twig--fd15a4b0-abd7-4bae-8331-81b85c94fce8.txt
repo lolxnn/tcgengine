@@ -1,0 +1,7 @@
+name: Wanderer's Twig
+oracle_id: fd15a4b0-abd7-4bae-8331-81b85c94fce8
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {1}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.

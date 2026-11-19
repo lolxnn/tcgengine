@@ -1,0 +1,11 @@
+name: Strong Back
+oracle_id: 097992a9-7b88-4c3f-8191-1ff10a4a735d
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Equip abilities you activate that target enchanted creature cost {3} less to activate.
+  Aura spells you cast that target enchanted creature cost {3} less to cast.
+  Enchanted creature gets +2/+2 for each Aura and Equipment attached to it.
+keywords: Enchant

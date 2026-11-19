@@ -1,0 +1,9 @@
+name: The Sea Devils
+oracle_id: 09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb
+layout: saga
+mana_cost: {2}{G}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I, II — Create a 2/2 green Alien Salamander creature token with islandwalk. (It can't be blocked as long as defending player controls an Island.)
+  III — Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.

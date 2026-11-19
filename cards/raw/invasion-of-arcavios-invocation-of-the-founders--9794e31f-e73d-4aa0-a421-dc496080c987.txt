@@ -1,0 +1,16 @@
+name: Invasion of Arcavios // Invocation of the Founders
+oracle_id: 9794e31f-e73d-4aa0-a421-dc496080c987
+layout: transform
+faces: 2
+face 1: Invasion of Arcavios
+  mana_cost: {3}{U}{U}
+  type_line: Battle — Siege
+  oracle_text:
+    (As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's defeated, exile it, then cast it transformed.)
+    When this Siege enters, search your library, graveyard, and/or outside the game for an instant or sorcery card you own, reveal it, and put it into your hand. If you search your library this way, shuffle.
+face 2: Invocation of the Founders
+  mana_cost: 
+  type_line: Enchantment
+  oracle_text:
+    Whenever you cast an instant or sorcery spell from your hand, you may copy that spell. You may choose new targets for the copy.
+keywords: Transform

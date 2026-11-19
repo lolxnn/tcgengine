@@ -1,0 +1,8 @@
+name: Bake into a Pie
+oracle_id: 1b9ec782-0ba1-41f1-bc39-d3302494ecb3
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature. Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

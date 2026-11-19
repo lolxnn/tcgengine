@@ -1,0 +1,10 @@
+name: Quicksilver Behemoth
+oracle_id: 799f31fc-3b6f-419a-8e70-b41c8e97f000
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Beast
+power/toughness: 4/5
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+keywords: Affinity

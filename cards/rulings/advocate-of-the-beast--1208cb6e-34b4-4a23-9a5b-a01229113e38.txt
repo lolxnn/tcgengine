@@ -1,0 +1,5 @@
+name: Advocate of the Beast
+oracle_id: 1208cb6e-34b4-4a23-9a5b-a01229113e38
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): If you don't control any Beast creatures as your end step begins, the ability will be removed from the stack and will have no effect.

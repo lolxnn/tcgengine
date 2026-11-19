@@ -1,0 +1,12 @@
+name: Cemetery Illuminator
+oracle_id: 14fe4531-96cd-415b-aa4a-b41fd271d902
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Whenever this creature enters or attacks, exile a card from a graveyard.
+  You may look at the top card of your library any time.
+  Once each turn, you may cast a spell from the top of your library if it shares a card type with a card exiled with this creature.
+keywords: Flying

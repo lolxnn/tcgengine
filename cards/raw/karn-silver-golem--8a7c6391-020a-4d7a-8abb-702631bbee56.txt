@@ -1,0 +1,9 @@
+name: Karn, Silver Golem
+oracle_id: 8a7c6391-020a-4d7a-8abb-702631bbee56
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact Creature — Golem
+power/toughness: 4/4
+oracle_text:
+  Whenever Karn blocks or becomes blocked, it gets -4/+4 until end of turn.
+  {1}: Target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value until end of turn.

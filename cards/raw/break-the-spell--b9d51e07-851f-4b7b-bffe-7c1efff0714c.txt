@@ -1,0 +1,7 @@
+name: Break the Spell
+oracle_id: b9d51e07-851f-4b7b-bffe-7c1efff0714c
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Destroy target enchantment. If a permanent you controlled or a token was destroyed this way, draw a card.

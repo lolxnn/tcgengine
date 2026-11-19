@@ -1,0 +1,5 @@
+name: Echoing Return
+oracle_id: 591fe685-767e-4e6e-905e-cc8b423caa19
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): If the target is illegal as Echoing Return tries to resolve (most likely because it is no longer in your graveyard), it will be removed from the stack and do nothing, even if there are cards with the same name in your graveyard.

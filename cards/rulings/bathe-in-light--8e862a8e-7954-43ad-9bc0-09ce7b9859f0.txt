@@ -1,0 +1,10 @@
+name: Bathe in Light
+oracle_id: 8e862a8e-7954-43ad-9bc0-09ce7b9859f0
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): A creature “shares a color” with any creature that is at least one of its colors. For example, a green-white creature shares a color with creatures that are green, white, green-white, red-white, black-green, and so on.
+- 2005-10-01 (wotc): All creatures that share a color are affected, even your own.
+- 2005-10-01 (wotc): If it targets a colorless creature, it doesn’t affect any other creatures. A colorless creature shares a color with nothing, not even other colorless creatures.
+- 2005-10-01 (wotc): Only one creature is targeted. If that creature leaves the battlefield or otherwise becomes an illegal target, the entire spell doesn’t resolve. No other creatures are affected.
+- 2005-10-01 (wotc): The color you choose as the spell resolves has nothing to do with the color or colors shared by the affected creatures.
+- 2005-10-01 (wotc): You check which creatures share a color with the target when the spell resolves.

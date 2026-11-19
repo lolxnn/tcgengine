@@ -1,0 +1,8 @@
+name: Menagerie Liberator
+oracle_id: d91dd07a-93e1-4f88-b5f1-faa56df70ed0
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): Creatures that enter the battlefield attacking were never declared as attackers, so they won’t count toward melee’s effect. Similarly, if a creature with melee enters the battlefield attacking, melee won’t trigger.
+- 2016-08-23 (wotc): It doesn’t matter how many creatures you attacked a player with, only that you attacked a player with at least one creature. For example, if you attack one player with Wings of the Guard and another player with five creatures, Wings of the Guard will get +2/+2 until end of turn.
+- 2016-08-23 (wotc): Melee will trigger if the creature with melee attacks a planeswalker. However, the effect counts only opponents (and not planeswalkers) that you attacked with a creature when determining the bonus.
+- 2016-08-23 (wotc): You determine the size of the bonus as the melee ability resolves. Count each opponent that you attacked with one or more creatures. It doesn’t matter if the attacking creatures are still attacking or even if they are still on the battlefield. It also doesn’t matter if the opponent you attacked is still in the game.

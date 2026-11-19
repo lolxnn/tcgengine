@@ -1,0 +1,6 @@
+name: Phoenix Chick
+oracle_id: 40bb7b6b-a75d-4b59-ba45-a5801dcd59a1
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): As Phoenix Chick returns to the battlefield because of its triggered ability, you choose which opponent or opposing planeswalker it's attacking. It doesn't have to attack the same opponent or opposing planeswalker as your other attacking creatures.
+- 2022-09-09 (wotc): If Phoenix Chick enters the battlefield attacking, it wasn't declared as an attacking creature that turn. Abilities that trigger when a creature attacks won't trigger.

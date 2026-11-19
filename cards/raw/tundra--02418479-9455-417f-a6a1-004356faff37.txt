@@ -1,0 +1,7 @@
+name: Tundra
+oracle_id: 02418479-9455-417f-a6a1-004356faff37
+layout: normal
+mana_cost: 
+type_line: Land — Plains Island
+oracle_text:
+  ({T}: Add {W} or {U}.)

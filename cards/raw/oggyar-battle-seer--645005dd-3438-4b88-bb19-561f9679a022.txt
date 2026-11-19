@@ -1,0 +1,10 @@
+name: Oggyar Battle-Seer
+oracle_id: 645005dd-3438-4b88-bb19-561f9679a022
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Creature — Ogre Shaman
+power/toughness: 3/4
+oracle_text:
+  Haste
+  {T}: Scry 1.
+keywords: Haste, Scry

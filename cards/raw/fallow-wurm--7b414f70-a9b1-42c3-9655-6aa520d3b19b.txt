@@ -1,0 +1,8 @@
+name: Fallow Wurm
+oracle_id: 7b414f70-a9b1-42c3-9655-6aa520d3b19b
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Wurm
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, sacrifice it unless you discard a land card.

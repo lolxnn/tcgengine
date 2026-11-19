@@ -1,0 +1,8 @@
+name: Deadly Rollick
+oracle_id: 0456ec64-2c81-4763-a352-8ff64a4c3d6b
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  If you control a commander, you may cast this spell without paying its mana cost.
+  Exile target creature.

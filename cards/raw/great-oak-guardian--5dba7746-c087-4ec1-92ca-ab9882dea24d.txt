@@ -1,0 +1,11 @@
+name: Great Oak Guardian
+oracle_id: 5dba7746-c087-4ec1-92ca-ab9882dea24d
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Treefolk
+power/toughness: 4/5
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Reach
+  When this creature enters, creatures target player controls get +2/+2 until end of turn. Untap them.
+keywords: Reach, Flash

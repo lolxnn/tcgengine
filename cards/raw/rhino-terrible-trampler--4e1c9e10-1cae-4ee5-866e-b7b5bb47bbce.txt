@@ -1,0 +1,10 @@
+name: Rhino, Terrible Trampler
+oracle_id: 4e1c9e10-1cae-4ee5-866e-b7b5bb47bbce
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Human Villain
+power/toughness: 7/6
+oracle_text:
+  Trample
+  When Rhino enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three other target creatures. They gain trample until end of turn.
+keywords: Trample

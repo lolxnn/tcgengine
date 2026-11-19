@@ -1,0 +1,15 @@
+name: Agadeem's Awakening // Agadeem, the Undercrypt
+oracle_id: 562d71b9-1646-474e-9293-55da6947a758
+layout: modal_dfc
+faces: 2
+face 1: Agadeem's Awakening
+  mana_cost: {X}{B}{B}{B}
+  type_line: Sorcery
+  oracle_text:
+    Return from your graveyard to the battlefield any number of target creature cards that each have a different mana value X or less.
+face 2: Agadeem, the Undercrypt
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    {T}: Add {B}.

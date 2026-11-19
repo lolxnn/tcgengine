@@ -1,0 +1,8 @@
+name: Otherworld Atlas
+oracle_id: 8d907a1b-f301-46a3-aa1c-25fb7f29c949
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Book
+oracle_text:
+  {T}: Put a charge counter on this artifact.
+  {T}: Each player draws a card for each charge counter on this artifact.

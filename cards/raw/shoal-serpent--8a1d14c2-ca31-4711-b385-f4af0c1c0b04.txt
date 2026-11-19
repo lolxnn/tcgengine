@@ -1,0 +1,10 @@
+name: Shoal Serpent
+oracle_id: 8a1d14c2-ca31-4711-b385-f4af0c1c0b04
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Serpent
+power/toughness: 5/5
+oracle_text:
+  Defender
+  Landfall — Whenever a land you control enters, this creature loses defender until end of turn.
+keywords: Defender, Landfall

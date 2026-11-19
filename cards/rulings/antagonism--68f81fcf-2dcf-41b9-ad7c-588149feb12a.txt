@@ -1,0 +1,5 @@
+name: Antagonism
+oracle_id: 68f81fcf-2dcf-41b9-ad7c-588149feb12a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It looks back over the entire turn even if this card was not on the battlefield at the time.

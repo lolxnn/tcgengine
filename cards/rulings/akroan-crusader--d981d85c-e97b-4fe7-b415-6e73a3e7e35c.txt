@@ -1,0 +1,7 @@
+name: Akroan Crusader
+oracle_id: d981d85c-e97b-4fe7-b415-6e73a3e7e35c
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Heroic abilities will resolve before the spell that caused them to trigger.
+- 2013-09-15 (wotc): Heroic abilities will trigger only once per spell, even if that spell targets the creature with the heroic ability multiple times.
+- 2013-09-15 (wotc): Heroic abilities won't trigger when a copy of a spell is created on the stack or when a spell's targets are changed to include a creature with a heroic ability.

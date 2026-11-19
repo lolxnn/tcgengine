@@ -1,0 +1,9 @@
+name: Realm of Koh
+oracle_id: bb9ce416-eef1-49e8-89a0-2b6837505070
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a basic land.
+  {T}: Add {B}.
+  {3}{B}, {T}: Create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures."

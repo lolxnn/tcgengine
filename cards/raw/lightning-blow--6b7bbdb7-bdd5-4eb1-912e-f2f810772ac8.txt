@@ -1,0 +1,8 @@
+name: Lightning Blow
+oracle_id: 6b7bbdb7-bdd5-4eb1-912e-f2f810772ac8
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature gains first strike until end of turn.
+  Draw a card at the beginning of the next turn's upkeep.

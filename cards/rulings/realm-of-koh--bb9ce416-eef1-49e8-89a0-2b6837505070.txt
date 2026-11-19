@@ -1,0 +1,5 @@
+name: Realm of Koh
+oracle_id: bb9ce416-eef1-49e8-89a0-2b6837505070
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If one of these lands enters at the same time as any number of basic lands, those other lands are not counted when determining if this land enters tapped or untapped.

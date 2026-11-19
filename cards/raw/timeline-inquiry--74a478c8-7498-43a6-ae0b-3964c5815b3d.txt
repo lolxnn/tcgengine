@@ -1,0 +1,9 @@
+name: Timeline Inquiry
+oracle_id: 74a478c8-7498-43a6-ae0b-3964c5815b3d
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Teamwork 2 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 2 or more.)
+  Draw three cards. Then discard a card unless this spell was cast using teamwork.
+keywords: Teamwork

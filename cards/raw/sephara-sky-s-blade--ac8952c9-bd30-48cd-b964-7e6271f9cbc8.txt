@@ -1,0 +1,11 @@
+name: Sephara, Sky's Blade
+oracle_id: ac8952c9-bd30-48cd-b964-7e6271f9cbc8
+layout: normal
+mana_cost: {4}{W}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 7/7
+oracle_text:
+  You may pay {W} and tap four untapped creatures you control with flying rather than pay this spell's mana cost.
+  Flying, lifelink
+  Other creatures you control with flying have indestructible. (Damage and effects that say "destroy" don't destroy them.)
+keywords: Flying, Lifelink

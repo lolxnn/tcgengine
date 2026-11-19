@@ -1,0 +1,9 @@
+name: Increasing Confusion
+oracle_id: 11293f96-3263-45e5-89fc-850df6b25a63
+layout: normal
+mana_cost: {X}{U}
+type_line: Sorcery
+oracle_text:
+  Target player mills X cards. If this spell was cast from a graveyard, that player mills twice that many cards instead.
+  Flashback {X}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback, Mill

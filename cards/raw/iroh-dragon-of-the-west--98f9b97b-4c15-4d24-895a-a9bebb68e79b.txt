@@ -1,0 +1,11 @@
+name: Iroh, Dragon of the West
+oracle_id: 98f9b97b-4c15-4d24-895a-a9bebb68e79b
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 4/4
+oracle_text:
+  Haste
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  At the beginning of combat on your turn, each creature you control with a counter on it gains firebending 2 until end of turn. (Whenever it attacks, add {R}{R}. This mana lasts until end of combat.)
+keywords: Mentor, Haste

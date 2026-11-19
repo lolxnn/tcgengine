@@ -1,0 +1,8 @@
+name: Doomed Dissenter
+oracle_id: 11cb509d-21af-48f1-b355-135ebd3e4bd1
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, create a 2/2 black Zombie creature token.

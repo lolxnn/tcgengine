@@ -1,0 +1,8 @@
+name: Rammas Echor, Ancient Shield
+oracle_id: 53d58401-c318-47e0-aab0-60001c071dbb
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Artifact
+oracle_text:
+  Whenever you cast your second spell each turn, draw a card, then create a 0/3 white Wall creature token with defender.
+  At the beginning of combat on your turn, creatures you control with defender gain exalted until end of turn. (Whenever a creature you control attacks alone, it gets +1/+1 until end of turn for each instance of exalted among permanents you control.)

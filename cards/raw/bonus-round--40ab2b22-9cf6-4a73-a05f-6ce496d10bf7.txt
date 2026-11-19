@@ -1,0 +1,7 @@
+name: Bonus Round
+oracle_id: 40ab2b22-9cf6-4a73-a05f-6ce496d10bf7
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.

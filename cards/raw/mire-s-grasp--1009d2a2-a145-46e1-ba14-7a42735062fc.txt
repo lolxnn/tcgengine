@@ -1,0 +1,9 @@
+name: Mire's Grasp
+oracle_id: 1009d2a2-a145-46e1-ba14-7a42735062fc
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets -3/-3.
+keywords: Enchant

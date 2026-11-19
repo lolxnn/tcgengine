@@ -1,0 +1,9 @@
+name: Elena, Turk Recruit
+oracle_id: f5b6835b-7ebe-4855-8b3e-bffb74fd50ee
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 1/4
+oracle_text:
+  When Elena enters, return target non-Assassin historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)
+  Whenever you cast a historic spell, put a +1/+1 counter on Elena.

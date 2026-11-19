@@ -1,0 +1,9 @@
+name: Mechanized Production
+oracle_id: 39d8406a-90c3-460c-b4e8-0f590573db51
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact you control
+  At the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.
+keywords: Enchant

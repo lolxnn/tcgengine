@@ -1,0 +1,12 @@
+name: Rattlechains
+oracle_id: ee2ca311-7639-436d-8ecb-d2aad075f25f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, target Spirit gains hexproof until end of turn.
+  You may cast Spirit spells as though they had flash.
+keywords: Flying, Flash

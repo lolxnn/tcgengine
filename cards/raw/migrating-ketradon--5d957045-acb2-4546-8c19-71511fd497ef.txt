@@ -1,0 +1,11 @@
+name: Migrating Ketradon
+oracle_id: 5d957045-acb2-4546-8c19-71511fd497ef
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/6
+oracle_text:
+  Reach
+  When this creature enters, you gain 4 life.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Reach, Cycling

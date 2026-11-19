@@ -1,0 +1,7 @@
+name: Belbe's Armor
+oracle_id: 1650d85f-4c65-429d-8952-f68b62935a55
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {X}, {T}: Target creature gets -X/+X until end of turn.

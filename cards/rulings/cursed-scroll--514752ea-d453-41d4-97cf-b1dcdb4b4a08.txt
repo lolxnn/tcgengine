@@ -1,0 +1,5 @@
+name: Cursed Scroll
+oracle_id: 514752ea-d453-41d4-97cf-b1dcdb4b4a08
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): If you have no cards in hand, you still have to name a card. Then you fail to reveal one (since there aren’t any). Since the named card wasn’t revealed, no damage is dealt.

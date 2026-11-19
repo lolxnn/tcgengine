@@ -1,0 +1,8 @@
+name: Apprentice Wizard
+oracle_id: d16d2451-1c21-4a6b-8a4a-40ac8cd9fe08
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 0/1
+oracle_text:
+  {U}, {T}: Add {C}{C}{C}.

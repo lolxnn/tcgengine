@@ -1,0 +1,10 @@
+name: Atraxa, Praetors' Voice
+oracle_id: 7e6b9b59-cd68-4e3c-827b-38833c92d6eb
+layout: normal
+mana_cost: {G}{W}{U}{B}
+type_line: Legendary Creature — Phyrexian Angel Horror
+power/toughness: 4/4
+oracle_text:
+  Flying, vigilance, deathtouch, lifelink
+  At the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Deathtouch, Flying, Lifelink, Vigilance, Proliferate

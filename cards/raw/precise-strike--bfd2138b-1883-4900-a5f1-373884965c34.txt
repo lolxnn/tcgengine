@@ -1,0 +1,7 @@
+name: Precise Strike
+oracle_id: bfd2138b-1883-4900-a5f1-373884965c34
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target creature gets +1/+0 and gains first strike until end of turn.

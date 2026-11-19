@@ -1,0 +1,5 @@
+name: Archon of Redemption
+oracle_id: 434e58f4-4237-454f-a2d0-61885c9aafaa
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): The creature’s power is determined as the triggered ability resolves, so it will take into account any effects that modify it. If the creature has left the battlefield by the time the triggered ability resolves, its last existence on the battlefield is checked to determine its power.

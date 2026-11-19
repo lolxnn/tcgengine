@@ -1,0 +1,7 @@
+name: Drastic Revelation
+oracle_id: cc519689-031c-48ba-9c79-3f5a435a0848
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): If there are fewer than seven cards left in your library, you’ll draw all the cards in your library, then you’ll discard three cards at random. Then you’ll lose the game as a state-based action.
+- 2009-05-01 (wotc): You discard your hand as part of Drastic Revelation’s effect, not as an additional cost. If you have no cards in hand at this point, you simply don’t discard any; the rest of the spell will still have its effect.
+- 2009-05-01 (wotc): You’ll discard three cards at random even if some other effect replaces your seven draws.

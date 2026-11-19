@@ -1,0 +1,8 @@
+name: Vitu-Ghazi, the City-Tree
+oracle_id: 88fb9e82-28b9-4275-a1e2-cb3a9bfda127
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}{G}{W}, {T}: Create a 1/1 green Saproling creature token.

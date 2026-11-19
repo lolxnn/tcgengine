@@ -1,0 +1,8 @@
+name: Cloudreach Cavalry
+oracle_id: fe4af83a-3554-44cd-94ed-18b773cf6d60
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  As long as you control a Bird, this creature gets +2/+2 and has flying.

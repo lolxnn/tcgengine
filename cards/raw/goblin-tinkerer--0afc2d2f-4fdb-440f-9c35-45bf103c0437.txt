@@ -1,0 +1,8 @@
+name: Goblin Tinkerer
+oracle_id: 0afc2d2f-4fdb-440f-9c35-45bf103c0437
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Artificer
+power/toughness: 1/2
+oracle_text:
+  {R}, {T}: Destroy target artifact. That artifact deals damage equal to its mana value to this creature.

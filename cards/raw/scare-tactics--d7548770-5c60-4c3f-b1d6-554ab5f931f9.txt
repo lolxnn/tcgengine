@@ -1,0 +1,7 @@
+name: Scare Tactics
+oracle_id: d7548770-5c60-4c3f-b1d6-554ab5f931f9
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Creatures you control get +1/+0 until end of turn.

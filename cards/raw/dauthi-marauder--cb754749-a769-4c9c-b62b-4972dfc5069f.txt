@@ -1,0 +1,9 @@
+name: Dauthi Marauder
+oracle_id: cb754749-a769-4c9c-b62b-4972dfc5069f
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Dauthi Minion
+power/toughness: 3/1
+oracle_text:
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+keywords: Shadow

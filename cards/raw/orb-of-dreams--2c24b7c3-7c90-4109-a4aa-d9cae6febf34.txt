@@ -1,0 +1,7 @@
+name: Orb of Dreams
+oracle_id: 2c24b7c3-7c90-4109-a4aa-d9cae6febf34
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Permanents enter tapped.

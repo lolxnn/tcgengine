@@ -1,0 +1,10 @@
+name: Riveteers Confluence
+oracle_id: 9f0bd777-f79d-47cd-83e3-85b80d5e7942
+layout: normal
+mana_cost: {2}{B}{R}{G}
+type_line: Sorcery
+oracle_text:
+  Choose three. You may choose the same mode more than once.
+  • You draw a card and you lose 1 life.
+  • Riveteers Confluence deals 1 damage to each creature and planeswalker you don't control.
+  • You may put a land card from your hand or graveyard onto the battlefield tapped.

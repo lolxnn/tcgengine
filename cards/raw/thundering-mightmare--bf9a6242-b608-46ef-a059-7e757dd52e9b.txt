@@ -1,0 +1,10 @@
+name: Thundering Mightmare
+oracle_id: bf9a6242-b608-46ef-a059-7e757dd52e9b
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Horse Spirit
+power/toughness: 3/3
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as Thundering Mightmare is paired with another creature, each of those creatures has "Whenever an opponent casts a spell, put a +1/+1 counter on this creature."
+keywords: Soulbond

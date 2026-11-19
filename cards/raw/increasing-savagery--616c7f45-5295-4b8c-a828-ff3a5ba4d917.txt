@@ -1,0 +1,9 @@
+name: Increasing Savagery
+oracle_id: 616c7f45-5295-4b8c-a828-ff3a5ba4d917
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Put five +1/+1 counters on target creature. If this spell was cast from a graveyard, put ten +1/+1 counters on that creature instead.
+  Flashback {5}{G}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

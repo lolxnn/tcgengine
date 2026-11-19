@@ -1,0 +1,16 @@
+name: Tithing Blade // Consuming Sepulcher
+oracle_id: 883a4180-9ede-4249-a4b8-3a29c998fb63
+layout: transform
+faces: 2
+face 1: Tithing Blade
+  mana_cost: {1}{B}
+  type_line: Artifact
+  oracle_text:
+    When this artifact enters, each opponent sacrifices a creature of their choice.
+    Craft with creature {4}{B} ({4}{B}, Exile this artifact, Exile a creature you control or a creature card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)
+face 2: Consuming Sepulcher
+  mana_cost: 
+  type_line: Artifact
+  oracle_text:
+    At the beginning of your upkeep, each opponent loses 1 life and you gain 1 life.
+keywords: Craft, Transform

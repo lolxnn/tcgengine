@@ -1,0 +1,10 @@
+name: Hungry Spriggan
+oracle_id: f80c8533-b29c-49ae-a241-ef4b73a9e327
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  Trample
+  Whenever this creature attacks, it gets +3/+3 until end of turn.
+keywords: Trample

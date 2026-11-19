@@ -1,0 +1,5 @@
+name: Hypnox
+oracle_id: b850015f-527f-4e5a-87a6-46a0814bdb70
+source: Scryfall rulings API
+
+- 2013-09-20 (wotc): If a creature (such as Clone) enters the battlefield as a copy of this creature, the copy’s “enters-the-battlefield” ability will still trigger as long as you cast that creature spell from your hand.

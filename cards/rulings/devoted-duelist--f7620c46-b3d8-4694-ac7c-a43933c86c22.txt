@@ -1,0 +1,5 @@
+name: Devoted Duelist
+oracle_id: f7620c46-b3d8-4694-ac7c-a43933c86c22
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Spells that were cast before a permanent with flurry count. If that permanent was the first spell you cast that turn, the next spell you cast that turn is your second spell.

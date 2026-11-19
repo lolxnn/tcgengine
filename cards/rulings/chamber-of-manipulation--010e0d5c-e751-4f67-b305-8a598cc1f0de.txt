@@ -1,0 +1,6 @@
+name: Chamber of Manipulation
+oracle_id: 010e0d5c-e751-4f67-b305-8a598cc1f0de
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Remember that the creature does not gain Haste, so you can’t attack with that creature or use any ability with {T} in the activation cost during the turn you take control of it.
+- 2004-10-04 (wotc): The creature does not untap if it is tapped.

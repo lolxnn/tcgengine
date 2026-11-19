@@ -1,0 +1,7 @@
+name: Wrap in Flames
+oracle_id: b46efd59-eda7-4fe6-ace7-67ca8f6c088d
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Wrap in Flames deals 1 damage to each of up to three target creatures. Those creatures can't block this turn.

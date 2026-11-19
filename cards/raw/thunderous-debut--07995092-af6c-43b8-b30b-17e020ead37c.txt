@@ -1,0 +1,9 @@
+name: Thunderous Debut
+oracle_id: 07995092-af6c-43b8-b30b-17e020ead37c
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Look at the top twenty cards of your library. You may reveal up to two creature cards from among them. If this spell was bargained, put the revealed cards onto the battlefield. Otherwise, put the revealed cards into your hand. Then shuffle.
+keywords: Bargain

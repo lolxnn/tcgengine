@@ -1,0 +1,8 @@
+name: Vodalian Mage
+oracle_id: 8dee4577-0315-4c9f-ab1c-0c68e2ab6a76
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 1/1
+oracle_text:
+  {U}, {T}: Counter target spell unless its controller pays {1}.

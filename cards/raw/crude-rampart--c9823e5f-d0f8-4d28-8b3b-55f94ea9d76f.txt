@@ -1,0 +1,10 @@
+name: Crude Rampart
+oracle_id: c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Wall
+power/toughness: 4/5
+oracle_text:
+  Defender (This creature can't attack.)
+  Morph {4}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, Defender

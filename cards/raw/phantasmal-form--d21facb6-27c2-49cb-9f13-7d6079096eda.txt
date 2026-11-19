@@ -1,0 +1,8 @@
+name: Phantasmal Form
+oracle_id: d21facb6-27c2-49cb-9f13-7d6079096eda
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Until end of turn, up to two target creatures each have base power and toughness 3/3, gain flying, and become blue Illusions in addition to their other colors and types.
+  Draw a card.

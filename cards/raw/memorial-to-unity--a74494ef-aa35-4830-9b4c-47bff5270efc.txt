@@ -1,0 +1,9 @@
+name: Memorial to Unity
+oracle_id: a74494ef-aa35-4830-9b4c-47bff5270efc
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  {2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.

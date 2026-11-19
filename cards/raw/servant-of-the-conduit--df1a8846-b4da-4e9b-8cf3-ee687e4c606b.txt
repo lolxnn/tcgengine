@@ -1,0 +1,9 @@
+name: Servant of the Conduit
+oracle_id: df1a8846-b4da-4e9b-8cf3-ee687e4c606b
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you get {E}{E} (two energy counters).
+  {T}, Pay {E}: Add one mana of any color.

@@ -1,0 +1,9 @@
+name: Blade Instructor
+oracle_id: 77cff683-013c-4568-8ae0-f86ef0590fe1
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/1
+oracle_text:
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+keywords: Mentor

@@ -1,0 +1,10 @@
+name: Book Devourer
+oracle_id: fb6d24cb-4e79-4d0c-b32f-47d5f709de1b
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Beast
+power/toughness: 4/5
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, you may discard all the cards in your hand. If you do, draw that many cards.
+keywords: Trample

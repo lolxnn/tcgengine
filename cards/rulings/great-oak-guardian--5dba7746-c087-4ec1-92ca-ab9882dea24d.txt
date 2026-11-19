@@ -1,0 +1,6 @@
+name: Great Oak Guardian
+oracle_id: 5dba7746-c087-4ec1-92ca-ab9882dea24d
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): Any creatures controlled by the player that are already untapped will just get +2/+2 until end of turn.
+- 2015-11-04 (wotc): Great Oak Guardian's last ability targets only the player, not any creatures. Creatures with shroud that player controls will be affected, for example.

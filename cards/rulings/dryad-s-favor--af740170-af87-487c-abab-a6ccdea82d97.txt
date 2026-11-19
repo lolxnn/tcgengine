@@ -1,0 +1,5 @@
+name: Dryad's Favor
+oracle_id: af740170-af87-487c-abab-a6ccdea82d97
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): Forestwalk cares about lands with the land type Forest, not necessarily lands named Forest.

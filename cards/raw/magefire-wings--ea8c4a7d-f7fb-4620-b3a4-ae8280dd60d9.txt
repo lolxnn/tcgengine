@@ -1,0 +1,9 @@
+name: Magefire Wings
+oracle_id: ea8c4a7d-f7fb-4620-b3a4-ae8280dd60d9
+layout: normal
+mana_cost: {U}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+0 and has flying.
+keywords: Enchant

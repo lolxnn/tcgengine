@@ -1,0 +1,7 @@
+name: Expedition Envoy
+oracle_id: 8bc7c769-33e0-4482-95fc-b344b772e174
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Scout Ally
+power/toughness: 2/1
+oracle_text: (none)

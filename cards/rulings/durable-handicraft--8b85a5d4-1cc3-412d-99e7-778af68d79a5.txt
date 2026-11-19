@@ -1,0 +1,6 @@
+name: Durable Handicraft
+oracle_id: 8b85a5d4-1cc3-412d-99e7-778af68d79a5
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): You can pay {1} only once each time Durable Handicraft's triggered ability resolves. You can't pay more to put multiple +1/+1 counters on a creature.
+- 2016-09-20 (wotc): You don't choose whether to pay {1} until Durable Handicraft's triggered ability is resolving. No player may take actions between the time you choose to pay and the time the creature gets a +1/+1 counter.

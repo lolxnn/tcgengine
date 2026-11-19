@@ -1,0 +1,5 @@
+name: Ethereal Guidance
+oracle_id: 0e24c0d2-2333-425c-952e-9a13e6519cd3
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): The set of creatures affected by Ethereal Guidance is determined as the spell resolves. Creatures you begin to control later in the turn won’t get +2/+1.

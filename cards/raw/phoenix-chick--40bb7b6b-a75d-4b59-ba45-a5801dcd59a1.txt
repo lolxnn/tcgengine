@@ -1,0 +1,11 @@
+name: Phoenix Chick
+oracle_id: 40bb7b6b-a75d-4b59-ba45-a5801dcd59a1
+layout: normal
+mana_cost: {R}
+type_line: Creature — Phoenix
+power/toughness: 1/1
+oracle_text:
+  Flying, haste
+  This creature can't block.
+  Whenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.
+keywords: Flying, Haste

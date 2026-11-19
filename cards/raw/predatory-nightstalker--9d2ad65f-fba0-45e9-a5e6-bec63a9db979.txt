@@ -1,0 +1,8 @@
+name: Predatory Nightstalker
+oracle_id: 9d2ad65f-fba0-45e9-a5e6-bec63a9db979
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Nightstalker
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you may have target opponent sacrifice a creature of their choice.

@@ -1,0 +1,9 @@
+name: Viral Spawning
+oracle_id: 9945c7eb-97a9-42df-a051-1ea514973280
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 3/3 green Phyrexian Beast creature token with toxic 1. (Players dealt combat damage by it also get a poison counter.)
+  Corrupted — As long as an opponent has three or more poison counters and this card is in your graveyard, it has flashback {2}{G}. (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Corrupted

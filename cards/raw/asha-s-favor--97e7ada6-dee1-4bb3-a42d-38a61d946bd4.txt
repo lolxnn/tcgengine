@@ -1,0 +1,9 @@
+name: Asha's Favor
+oracle_id: 97e7ada6-dee1-4bb3-a42d-38a61d946bd4
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has flying, first strike, and vigilance.
+keywords: First strike, Enchant

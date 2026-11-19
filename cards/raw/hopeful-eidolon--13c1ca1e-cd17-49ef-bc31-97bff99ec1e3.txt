@@ -1,0 +1,11 @@
+name: Hopeful Eidolon
+oracle_id: 13c1ca1e-cd17-49ef-bc31-97bff99ec1e3
+layout: normal
+mana_cost: {W}
+type_line: Enchantment Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Bestow {3}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  Enchanted creature gets +1/+1 and has lifelink.
+keywords: Lifelink, Bestow

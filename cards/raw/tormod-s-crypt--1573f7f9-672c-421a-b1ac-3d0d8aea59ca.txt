@@ -1,0 +1,7 @@
+name: Tormod's Crypt
+oracle_id: 1573f7f9-672c-421a-b1ac-3d0d8aea59ca
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice this artifact: Exile target player's graveyard.

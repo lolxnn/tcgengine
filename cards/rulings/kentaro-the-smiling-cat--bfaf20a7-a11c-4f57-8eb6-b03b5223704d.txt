@@ -1,0 +1,6 @@
+name: Kentaro, the Smiling Cat
+oracle_id: bfaf20a7-a11c-4f57-8eb6-b03b5223704d
+source: Scryfall rulings API
+
+- 2005-02-01 (wotc): Kentaro doesn’t change when you can cast Samurai. It just makes Samurai castable for generic mana.
+- 2005-02-01 (wotc): Kentaro’s ability only applies while Kentaro is on the battlefield. You have to pay for Kentaro normally. It still costs {1}{W}.

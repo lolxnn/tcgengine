@@ -1,0 +1,5 @@
+name: Reliquary Tower
+oracle_id: c23e5b80-08d2-4e24-9908-fe2aa4f30f6f
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): If multiple effects modify your hand size, apply them in timestamp order. For example, if you put Null Profusion (an enchantment that says your maximum hand size is two) onto the battlefield and then put Reliquary Tower onto the battlefield, you'll have no maximum hand size. However, if those permanents enter in the opposite order, your maximum hand size would be two.

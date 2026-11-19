@@ -1,0 +1,8 @@
+name: Sewer Rats
+oracle_id: bf526a0d-65cc-445f-b2b8-19a2cfdd836b
+layout: normal
+mana_cost: {B}
+type_line: Creature — Rat
+power/toughness: 1/1
+oracle_text:
+  {B}, Pay 1 life: This creature gets +1/+0 until end of turn. Activate no more than three times each turn.

@@ -1,0 +1,9 @@
+name: Frenzied Rage
+oracle_id: 1a04c31c-f5e4-43ff-a5b5-207426b8dca6
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+1 and has menace. (It can't be blocked except by two or more creatures.)
+keywords: Enchant

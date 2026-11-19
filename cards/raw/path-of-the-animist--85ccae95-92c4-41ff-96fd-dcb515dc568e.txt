@@ -1,0 +1,9 @@
+name: Path of the Animist
+oracle_id: 85ccae95-92c4-41ff-96fd-dcb515dc568e
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  Will of the Planeswalkers — Starting with you, each player votes for planeswalk or chaos. If planeswalk gets more votes, planeswalk. If chaos gets more votes or the vote is tied, chaos ensues.
+keywords: Will of the Planeswalkers

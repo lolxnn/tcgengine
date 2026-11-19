@@ -1,0 +1,9 @@
+name: Bumi Bash
+oracle_id: 629f247c-1e64-4c32-8892-0716ed469d1c
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Bumi Bash deals damage equal to the number of lands you control to target creature.
+  • Destroy target land creature or nonbasic land.

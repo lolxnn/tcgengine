@@ -1,0 +1,9 @@
+name: Galadhrim Guide
+oracle_id: 9204de14-cbb6-40e5-9dcc-44cce3723e8e
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Scout
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, scry 2.
+keywords: Scry

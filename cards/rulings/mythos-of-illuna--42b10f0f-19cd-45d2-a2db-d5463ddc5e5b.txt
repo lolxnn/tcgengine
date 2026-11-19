@@ -1,0 +1,17 @@
+name: Mythos of Illuna
+oracle_id: 42b10f0f-19cd-45d2-a2db-d5463ddc5e5b
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Any enters-the-battlefield abilities of the copied permanent will trigger when the token enters the battlefield. Any "As [this permanent] enters the battlefield" or "[This permanent] enters the battlefield with" abilities of the copied permanent will also work.
+- 2020-04-17 (wotc): If an Aura is put onto the battlefield without being cast, such as by being created as a token, the Aura's controller-to-be chooses what it will enchant as it enters the battlefield. An Aura put onto the battlefield this way doesn't target anything (so it could be attached to an opponent's permanent with hexproof, for example), but the Aura's enchant ability restricts what it can be attached to. If an Aura token can't legally be attached to anything, it isn't created.
+- 2020-04-17 (wotc): If an effect allows you to cast a spell without paying its mana cost, you can't choose to cast it and pay unless another rule or effect allows you to cast that spell for a cost. Similarly, you can't waive a cost reduction unless that effect says you may. 
+- 2020-04-17 (wotc): If an effect copies the Mythos spell, no mana was spent to cast the copy, so the copy won't receive the bonus.
+- 2020-04-17 (wotc): If the copied permanent has {X} in its mana cost, X is 0.
+- 2020-04-17 (wotc): If the copied permanent is copying something else, the token enters the battlefield as whatever that permanent is copying.
+- 2020-04-17 (wotc): If the copied permanent is itself a token, the token created by Mythos of Illuna copies the original characteristics of that token as stated by the effect that created it.
+- 2020-04-17 (wotc): If the target creature is an illegal target or if the token is no longer a creature when the token's granted ability tries to resolve, the ability doesn't resolve. If it's a legal target but the token is no longer on the battlefield when the ability resolves, the target creature won't deal or be dealt damage.
+- 2020-04-17 (wotc): If the token isn't a creature immediately after it enters the battlefield, the granted ability won't trigger. You can't take actions to make that token into a creature after it has entered the battlefield.
+- 2020-04-17 (wotc): If {R}{G} was spent to cast the spell, the token has the extra ability. If something copies the token later, the copy will also have that ability.
+- 2020-04-17 (wotc): The abilities of the Mythos check what colors of mana were spent to cast the spell. It's not an alternative cost to cast the spell.
+- 2020-04-17 (wotc): The ability checks what mana was actually spent to cast a spell. If an effect allows you to spend mana "as though it were mana" of any color or type, that allows you to spend mana you couldn't otherwise spend, but it doesn't change what mana you spent to cast the spell.
+- 2020-04-17 (wotc): The token copies exactly what is printed on the permanent and nothing else (unless that permanent is copying something else or is a token; see below). It doesn't copy whether that permanent is tapped or untapped, whether it has any counters on it or Auras and/or Equipment attached to it, or any non-copy effects that changed its power, toughness, types, color, and so on.

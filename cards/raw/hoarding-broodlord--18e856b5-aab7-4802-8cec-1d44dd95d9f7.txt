@@ -1,0 +1,12 @@
+name: Hoarding Broodlord
+oracle_id: 18e856b5-aab7-4802-8cec-1d44dd95d9f7
+layout: normal
+mana_cost: {5}{B}{B}{B}
+type_line: Creature — Dragon
+power/toughness: 7/6
+oracle_text:
+  Convoke
+  Flying
+  When this creature enters, search your library for a card, exile it face down, then shuffle. For as long as that card remains exiled, you may play it.
+  Spells you cast from exile have convoke.
+keywords: Flying, Convoke

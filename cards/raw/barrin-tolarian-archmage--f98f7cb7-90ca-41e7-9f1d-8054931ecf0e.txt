@@ -1,0 +1,9 @@
+name: Barrin, Tolarian Archmage
+oracle_id: f98f7cb7-90ca-41e7-9f1d-8054931ecf0e
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When Barrin enters, return up to one other target creature or planeswalker to its owner's hand.
+  At the beginning of your end step, if a permanent was put into your hand from the battlefield this turn, draw a card.

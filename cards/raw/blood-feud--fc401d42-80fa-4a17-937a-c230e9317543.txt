@@ -1,0 +1,8 @@
+name: Blood Feud
+oracle_id: fc401d42-80fa-4a17-937a-c230e9317543
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Target creature fights another target creature. (Each deals damage equal to its power to the other.)
+keywords: Fight

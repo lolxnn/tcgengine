@@ -1,0 +1,5 @@
+name: Boundless Realms
+oracle_id: e6acafb7-856f-4125-a908-a620635b8ba3
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): The number of basic land cards you put onto the battlefield is equal to the number of lands you control when Boundless Realms begins resolving.

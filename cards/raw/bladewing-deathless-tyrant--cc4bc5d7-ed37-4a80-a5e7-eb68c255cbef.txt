@@ -1,0 +1,10 @@
+name: Bladewing, Deathless Tyrant
+oracle_id: cc4bc5d7-ed37-4a80-a5e7-eb68c255cbef
+layout: normal
+mana_cost: {5}{B}{R}
+type_line: Legendary Creature — Dragon Skeleton
+power/toughness: 6/6
+oracle_text:
+  Flying, haste
+  Whenever Bladewing deals combat damage to a player or planeswalker, for each creature card in your graveyard, create a 2/2 black Zombie Knight creature token with menace.
+keywords: Flying, Haste

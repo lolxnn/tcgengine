@@ -1,0 +1,8 @@
+name: Temple Altisaur
+oracle_id: 1f499d39-b963-45c0-9604-d3cab98c9e05
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Dinosaur
+power/toughness: 3/4
+oracle_text:
+  If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.

@@ -1,0 +1,12 @@
+name: Elminster
+oracle_id: 56773795-bd8b-4ac4-8f2c-a9d6275989bb
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Legendary Planeswalker — Elminster
+loyalty: 5
+oracle_text:
+  Whenever you scry, the next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of cards looked at while scrying this way.
+  +2: Draw a card, then scry 2.
+  −3: Exile the top card of your library. Create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to that card's mana value.
+  Elminster can be your commander.
+keywords: Scry

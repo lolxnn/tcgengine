@@ -1,0 +1,7 @@
+name: Phantasmal Form
+oracle_id: d21facb6-27c2-49cb-9f13-7d6079096eda
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Effects that modify the target creatures' power or toughness (such as the effects of Force of Virtue or Giant Growth) will apply no matter when they started to take effect. The same is true for counters that change the creatures' power or toughness (such as +1/+1 counters).
+- 2019-06-14 (wotc): Phantasmal Form overwrites all previous effects that set the target creatures' power and toughness to specific values. Other effects that set their power or toughness to specific values that start to apply after Phantasmal Form resolves will overwrite this effect.
+- 2019-06-14 (wotc): You may cast Phantasmal Form without choosing any target creatures. You'll just draw a card. However, if you choose any targets and all of those targets become illegal before the spell tries to resolve, the spell won't resolve and you won't draw a card.

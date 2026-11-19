@@ -1,0 +1,11 @@
+name: Mizzium Tank
+oracle_id: 60957bfd-2460-429a-a7a7-d99424946f83
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Artifact — Vehicle
+power/toughness: 3/2
+oracle_text:
+  Trample
+  Whenever you cast a noncreature spell, this Vehicle becomes an artifact creature and gets +1/+1 until end of turn.
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew, Trample

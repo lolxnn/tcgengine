@@ -1,0 +1,7 @@
+name: Fateful Handoff
+oracle_id: 1ecde43f-e418-437b-8b8f-efe120f96cb3
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Draw cards equal to the mana value of target artifact or creature you control. An opponent gains control of that permanent.

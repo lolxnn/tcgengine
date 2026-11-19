@@ -1,0 +1,10 @@
+name: Fear of Burning Alive
+oracle_id: 0ae74149-60fc-407a-8782-8865458606b5
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Enchantment Creature — Nightmare
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, it deals 4 damage to each opponent.
+  Delirium — Whenever a source you control deals noncombat damage to an opponent, if there are four or more card types among cards in your graveyard, this creature deals that amount of damage to target creature that player controls.
+keywords: Delirium

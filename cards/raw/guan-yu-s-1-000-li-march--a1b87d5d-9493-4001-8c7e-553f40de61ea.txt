@@ -1,0 +1,7 @@
+name: Guan Yu's 1,000-Li March
+oracle_id: a1b87d5d-9493-4001-8c7e-553f40de61ea
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all tapped creatures.

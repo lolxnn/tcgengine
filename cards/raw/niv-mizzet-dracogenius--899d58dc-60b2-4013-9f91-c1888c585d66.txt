@@ -1,0 +1,11 @@
+name: Niv-Mizzet, Dracogenius
+oracle_id: 899d58dc-60b2-4013-9f91-c1888c585d66
+layout: normal
+mana_cost: {2}{U}{U}{R}{R}
+type_line: Legendary Creature — Dragon Wizard
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever Niv-Mizzet deals damage to a player, you may draw a card.
+  {U}{R}: Niv-Mizzet deals 1 damage to any target.
+keywords: Flying

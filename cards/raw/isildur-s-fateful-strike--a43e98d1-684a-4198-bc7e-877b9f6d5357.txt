@@ -1,0 +1,8 @@
+name: Isildur's Fateful Strike
+oracle_id: a43e98d1-684a-4198-bc7e-877b9f6d5357
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Instant
+oracle_text:
+  (You may cast a legendary instant only if you control a legendary creature or planeswalker.)
+  Destroy target creature. If its controller has more than four cards in hand, they exile cards from their hand equal to the difference.

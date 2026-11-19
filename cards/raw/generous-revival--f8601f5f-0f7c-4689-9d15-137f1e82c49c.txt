@@ -1,0 +1,9 @@
+name: Generous Revival
+oracle_id: f8601f5f-0f7c-4689-9d15-137f1e82c49c
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Return target creature card with mana value 3 or less from your graveyard to the battlefield with an additional +1/+1 counter on it.
+  Flashback {4}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

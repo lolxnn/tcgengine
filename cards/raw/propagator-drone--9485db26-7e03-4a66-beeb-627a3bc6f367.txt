@@ -1,0 +1,11 @@
+name: Propagator Drone
+oracle_id: 9485db26-7e03-4a66-beeb-627a3bc6f367
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/2
+oracle_text:
+  Devoid (This card has no color.)
+  Creature tokens you control have evolve. (They have "Whenever a creature you control enters, if it has greater power or toughness than this token, put a +1/+1 counter on this token." They see this creature enter.)
+  {3}{G}: Create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+keywords: Devoid

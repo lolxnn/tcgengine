@@ -1,0 +1,9 @@
+name: Dryad's Favor
+oracle_id: af740170-af87-487c-abab-a6ccdea82d97
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has forestwalk. (It can't be blocked as long as defending player controls a Forest.)
+keywords: Enchant

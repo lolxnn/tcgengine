@@ -1,0 +1,10 @@
+name: She-Hulk, Jennifer Walters
+oracle_id: d62b8609-78a5-43ef-8e6e-dbfe8c7453ca
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Gamma Berserker Hero
+power/toughness: 4/4
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player she's attacking.)
+  {2}{R}, Sacrifice a land: Draw a card and put a +1/+1 counter on She-Hulk.
+keywords: Trample

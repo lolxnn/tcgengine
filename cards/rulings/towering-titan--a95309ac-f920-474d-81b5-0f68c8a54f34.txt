@@ -1,0 +1,6 @@
+name: Towering Titan
+oracle_id: a95309ac-f920-474d-81b5-0f68c8a54f34
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If another creature is entering the battlefield at the same time as Towering Titan, its toughness won’t contribute to the +1/+1 counters on Towering Titan.
+- 2020-06-23 (wotc): Once Towering Titan has entered the battlefield, it doesn’t gain or lose counters as the total toughness of other creatures you control changes.

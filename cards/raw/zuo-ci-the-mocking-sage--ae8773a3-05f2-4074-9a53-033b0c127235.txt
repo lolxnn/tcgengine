@@ -1,0 +1,10 @@
+name: Zuo Ci, the Mocking Sage
+oracle_id: ae8773a3-05f2-4074-9a53-033b0c127235
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 1/2
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  Zuo Ci can't be blocked by creatures with horsemanship.
+keywords: Hexproof

@@ -1,0 +1,7 @@
+name: Ethereal Guidance
+oracle_id: 0e24c0d2-2333-425c-952e-9a13e6519cd3
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +2/+1 until end of turn.

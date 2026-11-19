@@ -1,0 +1,12 @@
+name: Dragon Tyrant
+oracle_id: 6288865d-7f64-411f-a044-ca350cf6fb8d
+layout: normal
+mana_cost: {8}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  Double strike (This creature deals both first-strike and regular combat damage.)
+  At the beginning of your upkeep, sacrifice this creature unless you pay {R}{R}{R}{R}.
+  {R}: This creature gets +1/+0 until end of turn.
+keywords: Flying, Trample, Double strike

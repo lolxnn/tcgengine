@@ -185,9 +185,17 @@ for the cards using one. Every symbol a converted card uses as a form is in the 
 script reports any that aren't: none). 78 constructs are used by one card only. It's a script
 like the other K8 tools rather than a `tcg` subcommand, since it reads sources, not compiled IR.
 
-**T5. Probe runner.** Draws the strata (seeded), batches similar cards per agent, collects
-reports in a fixed machine-readable form, runs `tcg check`, and records per card the outcome, the
-gap ids, and the attempt's cost (tokens and time). Writes `target/corpus/probe.tsv`.
+**T5. Probe runner** (`scripts/probe.py`; built 2026-11-19): `draw` drew the sample once, seed
+20261119, into `cards/probe/sample.tsv`: probe A 320 cards (68, 46, 30, 51 and 125 by era), probe
+B 85 (8, 12, 8, 13, 44), each stratum split into half 1 (202 cards) and half 2 (203), each half
+cut into ten batches of about 20 cards of similar type. `import` wrote their raw and rulings
+files from the bulk files. `prompt BATCH` gives an agent its instructions and the report format
+(`cards/probe/reports/BATCH.json`: every card playable or blocked, every gap by registry id or
+NEW with rule and pattern). `collect` runs `tcg check` on every sample card and validates the
+reports against it and the registry (a card reported playable must check playable; a blocked one
+must have no file and a named gap; ids must exist), writing `cards/probe/results.tsv`. `cost`
+records each batch's tokens and time in `cards/probe/costs.tsv`. Vanilla cards (3 in the sample)
+are playable with no file.
 
 **T6. Estimators** (`scripts/corpus-estimate.py`): stratified shares with Wilson intervals,
 expected unlocks, greedy order and coverage curve, Chao2 and Good–Turing, the forecast, the

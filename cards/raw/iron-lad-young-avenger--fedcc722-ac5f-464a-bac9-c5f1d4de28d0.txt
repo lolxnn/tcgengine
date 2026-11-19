@@ -1,0 +1,10 @@
+name: Iron Lad, Young Avenger
+oracle_id: fedcc722-ac5f-464a-bac9-c5f1d4de28d0
+layout: normal
+mana_cost: {2}{U/R}
+type_line: Legendary Artifact Creature — Human Hero
+power/toughness: 2/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  Noncreature spells you cast cost {1} less to cast.
+keywords: Flying

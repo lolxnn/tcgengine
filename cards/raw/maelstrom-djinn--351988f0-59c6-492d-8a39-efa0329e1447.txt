@@ -1,0 +1,11 @@
+name: Maelstrom Djinn
+oracle_id: 351988f0-59c6-492d-8a39-efa0329e1447
+layout: normal
+mana_cost: {7}{U}
+type_line: Creature — Djinn
+power/toughness: 5/6
+oracle_text:
+  Flying
+  Morph {2}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  When this creature is turned face up, put two time counters on it and it gains vanishing. (At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)
+keywords: Flying, Morph

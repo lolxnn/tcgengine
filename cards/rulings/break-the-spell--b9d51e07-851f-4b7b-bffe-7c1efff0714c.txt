@@ -1,0 +1,6 @@
+name: Break the Spell
+oracle_id: b9d51e07-851f-4b7b-bffe-7c1efff0714c
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If a permanent you controlled or a token is destroyed with Break the Spell but is put into a zone other than a graveyard as a result, you will draw a card.
+- 2023-09-01 (wotc): If the enchantment has indestructible, it won't be destroyed. You won't draw a card.

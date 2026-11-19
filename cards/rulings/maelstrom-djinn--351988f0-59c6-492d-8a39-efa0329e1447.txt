@@ -1,0 +1,5 @@
+name: Maelstrom Djinn
+oracle_id: 351988f0-59c6-492d-8a39-efa0329e1447
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): If Maelstrom Djinn turns face up and then is somehow turned face down, it will still have vanishing and time counters. The vanishing ability will continue to work as normal. If it’s turned face up again, it will get more time counters on it, but it will also get another copy of vanishing. Both abilities would trigger during its controller’s upkeep.

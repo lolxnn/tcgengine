@@ -1,0 +1,13 @@
+name: Hazoret's Undying Fury
+oracle_id: af4d3489-6bba-4538-928c-50c9a7073813
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): Each individual spell you cast this way must have mana value 5 or less. Their total mana value could be greater.
+- 2017-07-14 (wotc): If a spell you cast this way targets another spell, it may target a spell you cast earlier during the resolution of Hazoret's Undying Fury. It may target Hazoret's Undying Fury as well, but Hazoret's Undying Fury will be put into your graveyard soon afterwards and the spell's target will become illegal.
+- 2017-07-14 (wotc): If any abilities trigger as you cast any of those cards, they won't be put on the stack until after you're done casting them. They'll resolve before any of those spells.
+- 2017-07-14 (wotc): If more than one spell says that lands you control don't untap during your next untap step, the effects will all wear off during that untap step. You'll untap lands you control during your untap step after that one. 
+- 2017-07-14 (wotc): If the card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2017-07-14 (wotc): If you cast a card "without paying its mana cost," you can't choose to cast it for any alternative costs, such as emerge costs. You can, however, pay additional costs. If the card has any mandatory additional costs, such as that of Tormenting Voice, you must pay those to cast the card.
+- 2017-07-14 (wotc): If you cast any of those cards, you do so as part of the resolution of Hazoret's Undying Fury. You can't wait to cast them later in the turn.
+- 2017-07-14 (wotc): No lands that you control will untap during your next untap step, even lands that aren't tapped as this spell resolves. This includes lands that enter the battlefield after this spell resolves.
+- 2017-07-14 (wotc): No player may take any actions between the time you shuffle your library and the time you exile the top four cards.

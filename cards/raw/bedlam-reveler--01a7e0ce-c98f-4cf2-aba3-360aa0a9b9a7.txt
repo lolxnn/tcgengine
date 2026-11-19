@@ -1,0 +1,11 @@
+name: Bedlam Reveler
+oracle_id: 01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7
+layout: normal
+mana_cost: {6}{R}{R}
+type_line: Creature — Devil Horror
+power/toughness: 3/4
+oracle_text:
+  This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  When this creature enters, discard your hand, then draw three cards.
+keywords: Prowess

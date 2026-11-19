@@ -1,0 +1,10 @@
+name: Menagerie Liberator
+oracle_id: d91dd07a-93e1-4f88-b5f1-faa56df70ed0
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  Trample
+  Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+keywords: Trample, Melee

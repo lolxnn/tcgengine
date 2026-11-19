@@ -1,0 +1,9 @@
+name: Walking Dead
+oracle_id: 5791456c-7b3c-4e93-a6d1-94ab01858816
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  {B}: Regenerate this creature.
+keywords: Regenerate

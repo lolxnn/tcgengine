@@ -1,0 +1,5 @@
+name: Generous Pup
+oracle_id: 9ee0d4a0-fd8d-43c4-a2aa-c4e6af5beecc
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Generous Pup's last ability puts only one +1/+1 counter on each other creature you control, no matter how many +1/+1 counters were put on Generous Pup.

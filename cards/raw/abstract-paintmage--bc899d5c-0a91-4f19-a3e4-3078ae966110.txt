@@ -1,0 +1,8 @@
+name: Abstract Paintmage
+oracle_id: bc899d5c-0a91-4f19-a3e4-3078ae966110
+layout: normal
+mana_cost: {U}{U/R}{R}
+type_line: Creature — Djinn Sorcerer
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your first main phase, add {U}{R}. Spend this mana only to cast instant and sorcery spells.

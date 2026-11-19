@@ -1,0 +1,8 @@
+name: Cyclops Gladiator
+oracle_id: ca5711d1-8cc9-4540-a567-778b56d51f50
+layout: normal
+mana_cost: {1}{R}{R}{R}
+type_line: Creature — Cyclops Warrior
+power/toughness: 4/4
+oracle_text:
+  Whenever this creature attacks, you may have it deal damage equal to its power to target creature defending player controls. If you do, that creature deals damage equal to its power to this creature.

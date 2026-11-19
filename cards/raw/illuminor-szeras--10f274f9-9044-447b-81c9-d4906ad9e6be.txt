@@ -1,0 +1,9 @@
+name: Illuminor Szeras
+oracle_id: 10f274f9-9044-447b-81c9-d4906ad9e6be
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Artifact Creature — Necron
+power/toughness: 3/3
+oracle_text:
+  Secrets of the Soul — {T}, Sacrifice another creature: Add an amount of {B} equal to the sacrificed creature's mana value.
+keywords: Secrets of the Soul

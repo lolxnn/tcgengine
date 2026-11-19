@@ -1,0 +1,6 @@
+name: White Orchid Phantom
+oracle_id: 6edd2a36-3d65-4bf9-bd82-b6d03a7e8fea
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If the target land is an illegal target when White Orchid Phantom's last ability tries to resolve, it won't resolve and none of its effects will happen. That land's controller won't get to search for a basic land card.
+- 2024-06-07 (wotc): If the target land isn't destroyed by White Orchid Phantom's last ability (perhaps because the land has indestructible), its controller still gets to search for a basic land card.

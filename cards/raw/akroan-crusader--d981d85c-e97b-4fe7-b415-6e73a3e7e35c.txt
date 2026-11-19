@@ -1,0 +1,9 @@
+name: Akroan Crusader
+oracle_id: d981d85c-e97b-4fe7-b415-6e73a3e7e35c
+layout: normal
+mana_cost: {R}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Heroic — Whenever you cast a spell that targets this creature, create a 1/1 red Soldier creature token with haste. (It can attack and {T} as soon as it comes under your control.)
+keywords: Heroic

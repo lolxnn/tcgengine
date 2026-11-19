@@ -1,0 +1,8 @@
+name: Lesser Werewolf
+oracle_id: 5542afeb-285f-4889-9d09-46ce20d0d189
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Werewolf
+power/toughness: 2/4
+oracle_text:
+  {B}: If this creature's power is 1 or more, it gets -1/-0 until end of turn and put a -0/-1 counter on target creature blocking or blocked by this creature. Activate only during the declare blockers step.

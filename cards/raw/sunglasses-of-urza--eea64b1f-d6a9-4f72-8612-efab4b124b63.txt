@@ -1,0 +1,7 @@
+name: Sunglasses of Urza
+oracle_id: eea64b1f-d6a9-4f72-8612-efab4b124b63
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  You may spend white mana as though it were red mana.

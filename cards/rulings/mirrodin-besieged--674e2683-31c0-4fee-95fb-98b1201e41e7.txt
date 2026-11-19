@@ -1,0 +1,8 @@
+name: Mirrodin Besieged
+oracle_id: 674e2683-31c0-4fee-95fb-98b1201e41e7
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If you somehow control Mirrodin Besieged and no choice was made for it, it has neither of the two triggered abilities.
+- 2019-06-14 (wotc): If you support the Mirrans, Mirrodin Besieged’s ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2019-06-14 (wotc): If you support the Phyrexians, you must choose a target opponent as your end step begins. Whether that player loses the game is determined only as the ability resolves. This means that the card you discard may be the fifteenth artifact card that causes the target player to lose the game, but it also means that if there is no legal target opponent, you won’t draw or discard.
+- 2019-06-14 (wotc): In a Two-Headed Giant game, if one player on a team loses the game, that team loses the game.

@@ -1,0 +1,11 @@
+name: Spinnerette, Arachnobat
+oracle_id: 9372f286-5ea6-4abb-b695-1ad5f46efe34
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Spider Performer
+power/toughness: 2/4
+oracle_text:
+  Reach
+  When Spinnerette enters, open an Attraction.
+  As long as you control three or more Attractions, Spinnerette gets +2/+0 and has menace.
+keywords: Open an Attraction, Reach

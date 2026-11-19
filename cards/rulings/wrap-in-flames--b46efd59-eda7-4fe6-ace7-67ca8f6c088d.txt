@@ -1,0 +1,6 @@
+name: Wrap in Flames
+oracle_id: b46efd59-eda7-4fe6-ace7-67ca8f6c088d
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If any of the targeted creatures is an illegal target by the time Wrap in Flames resolves, it won’t be dealt damage and will be able to block. The other targeted creatures will still be affected.
+- 2020-01-24 (wotc): The “can’t block” effect applies to each of the targeted creatures—and to only those creatures—even if Wrap in Flames deals no damage to one or more of them (due to a prevention effect, for example) or if Wrap in Flames deals damage to a different creature (due to a redirection effect).

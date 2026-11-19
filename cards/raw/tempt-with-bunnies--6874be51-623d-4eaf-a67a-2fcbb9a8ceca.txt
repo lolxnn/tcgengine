@@ -1,0 +1,8 @@
+name: Tempt with Bunnies
+oracle_id: 6874be51-623d-4eaf-a67a-2fcbb9a8ceca
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Tempting Offer — Draw a card and create a 1/1 white Rabbit creature token. Then each opponent may draw a card and create a 1/1 white Rabbit creature token. For each opponent who does, you draw a card and you create a 1/1 white Rabbit creature token.
+keywords: Tempting offer

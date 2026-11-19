@@ -1,0 +1,8 @@
+name: Sunbillow Verge
+oracle_id: a202276b-1f1b-4277-95ee-26877a204f5e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {W}.
+  {T}: Add {R}. Activate only if you control a Mountain or a Plains.

@@ -1,0 +1,7 @@
+name: Great Wall
+oracle_id: 232d7613-4156-4bf5-9746-97fc79e4193d
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures with plainswalk can be blocked as though they didn't have plainswalk.

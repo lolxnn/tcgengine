@@ -1,0 +1,10 @@
+name: Vengevine
+oracle_id: 7ed52301-81ea-4e7f-b985-cfab0593cae4
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 4/3
+oracle_text:
+  Haste
+  Whenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.
+keywords: Haste

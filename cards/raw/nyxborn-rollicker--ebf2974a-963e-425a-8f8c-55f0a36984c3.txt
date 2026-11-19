@@ -1,0 +1,10 @@
+name: Nyxborn Rollicker
+oracle_id: ebf2974a-963e-425a-8f8c-55f0a36984c3
+layout: normal
+mana_cost: {R}
+type_line: Enchantment Creature — Satyr
+power/toughness: 1/1
+oracle_text:
+  Bestow {1}{R} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Enchanted creature gets +1/+1.
+keywords: Bestow

@@ -1,0 +1,10 @@
+name: Wormfang Crab
+oracle_id: 4216f9ce-bdd9-4213-8c3f-e2ef4cd848f9
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Nightmare Crab
+power/toughness: 3/6
+oracle_text:
+  This creature can't be blocked.
+  When this creature enters, an opponent chooses a permanent you control other than this creature and exiles it.
+  When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.

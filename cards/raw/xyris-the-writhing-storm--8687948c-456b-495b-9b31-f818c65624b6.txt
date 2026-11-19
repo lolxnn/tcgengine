@@ -1,0 +1,11 @@
+name: Xyris, the Writhing Storm
+oracle_id: 8687948c-456b-495b-9b31-f818c65624b6
+layout: normal
+mana_cost: {2}{G}{U}{R}
+type_line: Legendary Creature — Snake Leviathan
+power/toughness: 3/5
+oracle_text:
+  Flying
+  Whenever an opponent draws a card except the first one they draw in each of their draw steps, create a 1/1 green Snake creature token.
+  Whenever Xyris deals combat damage to a player, you and that player each draw that many cards.
+keywords: Flying

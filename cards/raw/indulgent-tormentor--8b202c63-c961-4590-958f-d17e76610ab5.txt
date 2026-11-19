@@ -1,0 +1,10 @@
+name: Indulgent Tormentor
+oracle_id: 8b202c63-c961-4590-958f-d17e76610ab5
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Demon
+power/toughness: 5/3
+oracle_text:
+  Flying
+  At the beginning of your upkeep, draw a card unless target opponent sacrifices a creature of their choice or pays 3 life.
+keywords: Flying

@@ -1,0 +1,8 @@
+name: Azami, Lady of Scrolls
+oracle_id: 0f8b97fe-3e5e-47c2-9a9d-7f77482aa159
+layout: normal
+mana_cost: {2}{U}{U}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 0/2
+oracle_text:
+  Tap an untapped Wizard you control: Draw a card.

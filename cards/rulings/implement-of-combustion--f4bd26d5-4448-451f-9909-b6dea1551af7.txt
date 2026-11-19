@@ -1,0 +1,6 @@
+name: Implement of Combustion
+oracle_id: f4bd26d5-4448-451f-9909-b6dea1551af7
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): An Implement’s last ability triggers no matter why it’s put into a graveyard from the battlefield. You don’t have to activate its first ability.
+- 2017-02-09 (wotc): If you activate an Implement’s first ability, you’ll draw a card from its second ability before the first ability resolves. If the first ability has a target, you need a legal target to activate that ability, and you choose that target before seeing what card you’ll draw.

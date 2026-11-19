@@ -1,0 +1,13 @@
+name: Cromat
+oracle_id: 376601b6-fe51-4e2d-8ec6-98f965d649a3
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — Illusion
+power/toughness: 5/5
+oracle_text:
+  {W}{B}: Destroy target creature blocking or blocked by Cromat.
+  {U}{R}: Cromat gains flying until end of turn.
+  {B}{G}: Regenerate Cromat.
+  {R}{W}: Cromat gets +1/+1 until end of turn.
+  {G}{U}: Put Cromat on top of its owner's library.
+keywords: Regenerate

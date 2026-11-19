@@ -1,0 +1,10 @@
+name: Carnassid
+oracle_id: 97b386da-4bc0-4c39-a5cc-17e441c45127
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/4
+oracle_text:
+  Trample
+  {1}{G}: Regenerate this creature.
+keywords: Regenerate, Trample

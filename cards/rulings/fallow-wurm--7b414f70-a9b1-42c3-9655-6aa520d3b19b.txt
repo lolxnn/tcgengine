@@ -1,0 +1,6 @@
+name: Fallow Wurm
+oracle_id: 7b414f70-a9b1-42c3-9655-6aa520d3b19b
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): If the creature is no longer on the battlefield when the ability resolves, you may still perform the action if you want.
+- 2008-04-01 (wotc): When the ability resolves, you choose whether to sacrifice the creature or perform the other action. If you can’t perform the other action, then you must sacrifice the creature.

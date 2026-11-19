@@ -1,0 +1,5 @@
+name: Aphetto Dredging
+oracle_id: 6cb8c627-6b2f-48a7-b2d9-8772defea560
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You need to choose the creature type before choosing the targets.

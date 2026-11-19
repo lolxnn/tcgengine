@@ -1,0 +1,8 @@
+name: Durable Handicraft
+oracle_id: 8b85a5d4-1cc3-412d-99e7-778af68d79a5
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, you may pay {1}. If you do, put a +1/+1 counter on that creature.
+  {5}{G}, Sacrifice this enchantment: Put a +1/+1 counter on each creature you control.

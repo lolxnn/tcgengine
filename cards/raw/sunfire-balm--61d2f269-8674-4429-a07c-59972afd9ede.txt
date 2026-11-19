@@ -1,0 +1,10 @@
+name: Sunfire Balm
+oracle_id: 61d2f269-8674-4429-a07c-59972afd9ede
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Prevent the next 4 damage that would be dealt to any target this turn.
+  Cycling {1}{W} ({1}{W}, Discard this card: Draw a card.)
+  When you cycle this card, you may prevent the next 1 damage that would be dealt to any target this turn.
+keywords: Cycling

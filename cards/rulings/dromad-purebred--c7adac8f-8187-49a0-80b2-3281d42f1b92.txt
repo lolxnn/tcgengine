@@ -1,0 +1,5 @@
+name: Dromad Purebred
+oracle_id: c7adac8f-8187-49a0-80b2-3281d42f1b92
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): Each time Dromad Purebred is dealt damage, including from multiple sources at once, you gain 1 life. You don’t gain life equal to the damage dealt.

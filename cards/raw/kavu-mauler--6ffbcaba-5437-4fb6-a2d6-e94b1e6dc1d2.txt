@@ -1,0 +1,10 @@
+name: Kavu Mauler
+oracle_id: 6ffbcaba-5437-4fb6-a2d6-e94b1e6dc1d2
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Kavu
+power/toughness: 4/4
+oracle_text:
+  Trample
+  Whenever this creature attacks, it gets +1/+1 until end of turn for each other attacking Kavu.
+keywords: Trample
