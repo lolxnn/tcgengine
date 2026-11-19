@@ -1,0 +1,10 @@
+(card "Blurred Mongoose"
+  (oracle-id "588a5bac-dcad-410e-8878-0230500c2e3a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes mongoose)
+  (pt 2 1)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Shroud (This creature can't be the target of spells or abilities.)
+  (keyword shroud))

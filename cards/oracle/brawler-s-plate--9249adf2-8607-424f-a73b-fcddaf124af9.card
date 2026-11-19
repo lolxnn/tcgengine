@@ -1,0 +1,9 @@
+(card "Brawler's Plate"
+  (oracle-id "9249adf2-8607-424f-a73b-fcddaf124af9")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword trample))))
+  ; Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

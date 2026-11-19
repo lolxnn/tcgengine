@@ -1,0 +1,9 @@
+(card "Doomed Dissenter"
+  (oracle-id "11cb509d-21af-48f1-b355-135ebd3e4bd1")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human)
+  (pt 1 1)
+  ; When this creature dies, create a 2/2 black Zombie creature token.
+  (triggered (dies x (is this))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

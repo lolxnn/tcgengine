@@ -1,0 +1,10 @@
+(card "Implement of Combustion"
+  (oracle-id "f4bd26d5-4448-451f-9909-b6dea1551af7")
+  (cost {1})
+  (types artifact)
+  ; {R}, Sacrifice this artifact: It deals 1 damage to target player or planeswalker.
+  (activated (cost {R} (sacrifice s (permanents (is this))))
+    (target t (players-or (permanents planeswalker)))
+    (damage this 1 t))
+  ; When this artifact is put into a graveyard from the battlefield, draw a card.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (draw you 1)))

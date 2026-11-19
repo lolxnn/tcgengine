@@ -1,0 +1,8 @@
+(card "Belbe's Armor"
+  (oracle-id "1650d85f-4c65-429d-8952-f68b62935a55")
+  (cost {3})
+  (types artifact)
+  ; {X}, {T}: Target creature gets -X/+X until end of turn.
+  (activated (cost {X} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt (- 0 x) x)))))

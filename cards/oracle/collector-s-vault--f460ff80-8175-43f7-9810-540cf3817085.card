@@ -1,0 +1,13 @@
+(card "Collector's Vault"
+  (oracle-id "f460ff80-8175-43f7-9810-540cf3817085")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}: Draw a card, then discard a card. Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (activated (cost {2} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)
+    ; 111.10a: a Treasure is a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one mana of any color."
+    (create-tokens 1
+      (token "Treasure" (types artifact) (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))))))

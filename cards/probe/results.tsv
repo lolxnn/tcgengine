@@ -1,25 +1,25 @@
 # oracle_id	name	probe	era	half	batch	outcome	gaps	checked  (scripts/probe.py collect)
-1650d85f-4c65-429d-8952-f68b62935a55	Belbe's Armor	A	1993-2002	1	h1-01	missing		
-588a5bac-dcad-410e-8878-0230500c2e3a	Blurred Mongoose	A	1993-2002	1	h1-01	missing		
-9249adf2-8607-424f-a73b-fcddaf124af9	Brawler's Plate	A	2010-2014	1	h1-01	missing		
-ecd28e2a-e172-4f4c-8416-b9a0d97ee497	Cloak of the Bat	A	2020-2026	1	h1-01	missing		
-f460ff80-8175-43f7-9810-540cf3817085	Collector's Vault	A	2020-2026	1	h1-01	missing		
-11cb509d-21af-48f1-b355-135ebd3e4bd1	Doomed Dissenter	A	2015-2019	1	h1-01	missing		
-84342991-b925-4064-a88f-b6d60fd931e7	Eon Hub	A	2003-2009	1	h1-01	missing		
-f1c87913-9374-41d7-ae70-444d427290b4	Etherwrought Page	A	2003-2009	1	h1-01	missing		
-83b43aba-bf9c-4da2-967d-9daa632e97d2	Helm of the Host	A	2015-2019	1	h1-01	missing		
-f4bd26d5-4448-451f-9909-b6dea1551af7	Implement of Combustion	A	2015-2019	1	h1-01	missing		
-66914a34-59b3-48a0-9305-ebd956d34f02	Invasion of Kaldheim // Pyre of the World Tree	A	2020-2026	1	h1-01	missing		
-f0c4414f-f153-40f6-a3b3-94bcbf1d3e29	Lantern of the Lost	A	2020-2026	1	h1-01	missing		
-60957bfd-2460-429a-a7a7-d99424946f83	Mizzium Tank	B	2015-2019	1	h1-01	missing		
-f7289e62-ce5e-4f11-8d64-9fb62531b578	Obelisk Spider	A	2015-2019	1	h1-01	missing		
-8d907a1b-f301-46a3-aa1c-25fb7f29c949	Otherworld Atlas	A	2010-2014	1	h1-01	missing		
-5d451958-25f3-4e70-8be2-c832f60f39e9	Serpent's Soul-Jar	A	2020-2026	1	h1-01	missing		
-e842a4e5-ea0b-43ae-9ed8-93e30f4e7b8a	Short Sword	A	2015-2019	1	h1-01	missing		
-eea64b1f-d6a9-4f72-8612-efab4b124b63	Sunglasses of Urza	A	1993-2002	1	h1-01	missing		
-99720c65-be96-4220-8ed4-720660bf6928	Thornglint Bridge	A	2020-2026	1	h1-01	missing		
-883a4180-9ede-4249-a4b8-3a29c998fb63	Tithing Blade // Consuming Sepulcher	B	2020-2026	1	h1-01	missing		
-18d0e6e1-3824-465d-9245-21e0174f551f	Xira, the Golden Sting	A	2020-2026	1	h1-01	missing		
+1650d85f-4c65-429d-8952-f68b62935a55	Belbe's Armor	A	1993-2002	1	h1-01	playable		playable
+588a5bac-dcad-410e-8878-0230500c2e3a	Blurred Mongoose	A	1993-2002	1	h1-01	playable		playable
+9249adf2-8607-424f-a73b-fcddaf124af9	Brawler's Plate	A	2010-2014	1	h1-01	playable		playable
+ecd28e2a-e172-4f4c-8416-b9a0d97ee497	Cloak of the Bat	A	2020-2026	1	h1-01	playable		playable
+f460ff80-8175-43f7-9810-540cf3817085	Collector's Vault	A	2020-2026	1	h1-01	playable		playable
+11cb509d-21af-48f1-b355-135ebd3e4bd1	Doomed Dissenter	A	2015-2019	1	h1-01	playable		playable
+84342991-b925-4064-a88f-b6d60fd931e7	Eon Hub	A	2003-2009	1	h1-01	blocked	NEW:skip a step (static replacement: players skip their untap/upkeep/draw steps)	
+f1c87913-9374-41d7-ae70-444d427290b4	Etherwrought Page	A	2003-2009	1	h1-01	playable		playable
+83b43aba-bf9c-4da2-967d-9daa632e97d2	Helm of the Host	A	2015-2019	1	h1-01	blocked	NEW:copy with exceptions (copiable modifications to a copy effect: isn't legendary, is also a type, has an ability)	
+f4bd26d5-4448-451f-9909-b6dea1551af7	Implement of Combustion	A	2015-2019	1	h1-01	playable		playable
+66914a34-59b3-48a0-9305-ebd956d34f02	Invasion of Kaldheim // Pyre of the World Tree	A	2020-2026	1	h1-01	blocked	NEW:battle card type, Siege subtype: defense counters, protector choice, attacking battles, defeat trigger that exiles and casts it transformed NEW:effect duration: until the end of your next turn	
+f0c4414f-f153-40f6-a3b3-94bcbf1d3e29	Lantern of the Lost	A	2020-2026	1	h1-01	playable		playable
+60957bfd-2460-429a-a7a7-d99424946f83	Mizzium Tank	B	2015-2019	1	h1-01	blocked	keyword/crew	
+f7289e62-ce5e-4f11-8d64-9fb62531b578	Obelisk Spider	A	2015-2019	1	h1-01	blocked	NEW:the player who puts counters, in the counters-put event pattern (:by PLAYERS)	
+8d907a1b-f301-46a3-aa1c-25fb7f29c949	Otherworld Atlas	A	2010-2014	1	h1-01	playable		playable
+5d451958-25f3-4e70-8be2-c832f60f39e9	Serpent's Soul-Jar	A	2020-2026	1	h1-01	blocked	NEW:one-shot cast permission: may cast one spell from among a set of cards for a duration (used up by the first cast)	
+e842a4e5-ea0b-43ae-9ed8-93e30f4e7b8a	Short Sword	A	2015-2019	1	h1-01	playable		playable
+eea64b1f-d6a9-4f72-8612-efab4b124b63	Sunglasses of Urza	A	1993-2002	1	h1-01	blocked	NEW:spend mana as though it were mana of another color/type	
+99720c65-be96-4220-8ed4-720660bf6928	Thornglint Bridge	A	2020-2026	1	h1-01	playable		playable
+883a4180-9ede-4249-a4b8-3a29c998fb63	Tithing Blade // Consuming Sepulcher	B	2020-2026	1	h1-01	blocked	keyword/craft	
+18d0e6e1-3824-465d-9245-21e0174f551f	Xira, the Golden Sting	A	2020-2026	1	h1-01	playable		playable
 e05efd01-0202-4bd6-bac6-c6210819d463	Abby, Merciless Soldier	B	2020-2026	1	h1-02	missing		
 8c22b218-cf40-47af-8c11-73c581a43390	Bloodmark Mentor	A	2003-2009	1	h1-02	missing		
 774dce79-67e0-4820-8013-c7a7347993ce	Cathar Commando	A	2020-2026	1	h1-02	missing		

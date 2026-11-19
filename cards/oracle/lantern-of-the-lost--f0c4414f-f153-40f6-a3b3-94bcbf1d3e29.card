@@ -1,0 +1,10 @@
+(card "Lantern of the Lost"
+  (oracle-id "f0c4414f-f153-40f6-a3b3-94bcbf1d3e29")
+  (cost {1})
+  (types artifact)
+  ; When this artifact enters, exile target card from a graveyard.
+  (triggered (enters x (is this)) (target t (objects graveyard any)) (exile t))
+  ; {1}, {T}, Exile this artifact: Exile all cards from all graveyards, then draw a card.
+  (activated (cost {1} (tap) (exile-from e (permanents (is this))))
+    (exile (objects graveyard any))
+    (draw you 1)))
