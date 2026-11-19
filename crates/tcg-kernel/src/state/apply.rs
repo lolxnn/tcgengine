@@ -657,10 +657,42 @@ impl State {
                 p.drew_from_empty = false; // K4 (Forbid on losing) needs a per-check reset here.
             }
             Event::GameOver { outcome } => self.core.outcome = Some(*outcome),
+            Event::PlayerLeft { player } => self.core.players[player.0 as usize].left = true,
+            // 800.4a: out of the game, with no successor (outside the game is not a zone, 400.11).
+            Event::LeftGame { object, card, from } => {
+                let o = self.core.objects.get(object.0).expect("an object that leaves the game");
+                *card = Some(o.card);
+                *from = o.zone;
+                let (owner, physical) = (o.owner, o.instance != NO_INSTANCE && !o.token && !o.emblem);
+                let gone = *object;
+                // 610.3: what it exiled until it leaves stays linked (it returns, 800.4a then
+                // 610.3); links to it as the exiled object end.
+                self.core.links.retain(|(_, x, _)| *x != gone);
+                self.core.memory.retain(|(x, _)| *x != gone);
+                self.core.phased.retain(|&x| x != gone);
+                self.core.stack_data.retain(|(x, _)| *x != gone);
+                let list = match *from {
+                    Zone::Library => &mut self.core.players[owner.0 as usize].library,
+                    Zone::Hand => &mut self.core.players[owner.0 as usize].hand,
+                    Zone::Graveyard => &mut self.core.players[owner.0 as usize].graveyard,
+                    Zone::Battlefield => &mut self.core.battlefield,
+                    Zone::Exile => &mut self.core.exile,
+                    Zone::Stack => &mut self.core.stack,
+                    Zone::Command => &mut self.core.command,
+                };
+                list.retain(|&x| x != gone);
+                self.core.objects.remove(gone.0);
+                if physical {
+                    self.core.left_game += 1;
+                }
+                if !from.is_public() {
+                    hidden_move = Some(owner);
+                }
+            }
         }
         if let Some(owner) = hidden_move {
             let mut redacted = env.event.clone();
-            if let Event::Move { card, .. } = &mut redacted {
+            if let Event::Move { card, .. } | Event::LeftGame { card, .. } = &mut redacted {
                 *card = None;
             }
             visibility = Visibility::Private { to: PlayerSet::only(owner), redacted: alloc::boxed::Box::new(redacted) };

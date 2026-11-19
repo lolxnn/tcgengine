@@ -60,10 +60,10 @@ fn random_games_terminate_and_conserve_cards() {
 }
 
 /// The engine assumes nothing about the number of players (800.1): random games with 2 to 6
-/// players, under each attack option (802, 803), end with an outcome and conserve cards, and
-/// replays reproduce them. Multiplayer games are long, so the turns are capped here (a game may
+/// players, under each attack option (802, 803), with players conceding at random moments (800.4),
+/// end with an outcome and conserve cards, and replays reproduce them. Multiplayer games are long, so the turns are capped here (a game may
 /// end on that limit); `TCG_SEEDS` raises the number of games per player count.
-/// CR: 800.1, 802.2, 803.1a, 803.1b, 806.2b
+/// CR: 800.1, 800.4a, 802.2, 803.1a, 803.1b, 806.2b, 104.3a
 #[test]
 fn random_games_with_any_number_of_players() {
     let db = db();
@@ -76,7 +76,15 @@ fn random_games_with_any_number_of_players() {
             let objects = g.card_count();
             let mut rng = Pcg64::new(u128::from(seed), 3);
             let mut buf = Vec::new();
+            // 104.3a, 800.4: now and then a random player concedes, whatever is going on.
+            let mut quit = Pcg64::new(u128::from(seed), 9);
             while let Some(r) = random_response(&g, &mut rng, &mut buf) {
+                if players > 2 && quit.below(400) == 0 {
+                    let p = PlayerId(quit.below(players as u64) as u8);
+                    let _ = g.concede(p);
+                    assert_eq!(g.card_count(), objects, "{players} players, seed {seed}: cards lost on leaving");
+                    continue;
+                }
                 let id = g.pending().unwrap().id;
                 g.respond(id, r).unwrap();
                 assert_eq!(g.card_count(), objects, "{players} players, seed {seed}: cards appeared or vanished");
@@ -202,7 +210,8 @@ fn spectators_never_see_hidden_cards() {
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
-    // Re-pinned 2026-11-19: the combat state records creatures removed from combat (802.2a);
-    // the game itself is unchanged (the old hash returns without that field).
-    assert_eq!(hex, "e6cbf443cfcf6febc7c45fe6a55c51b5", "if intentional, re-pin here and nowhere else");
+    // Re-pinned 2026-11-19, twice: the state records creatures removed from combat (802.2a),
+    // then players who left the game and the cards that left with them (800.4a). The game itself
+    // is unchanged each time (the previous hash returns without the new fields).
+    assert_eq!(hex, "86731b908f19ece70cdf911d94b01d3a", "if intentional, re-pin here and nowhere else");
 }

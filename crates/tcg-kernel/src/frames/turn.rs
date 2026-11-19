@@ -8,8 +8,21 @@ impl Game {
         let next = match self.state.turn_number() {
             0 => self.state.starting_player().unwrap_or(PlayerId(0)),
             _ => {
-                let order = self.state.turn_order_from(self.state.active());
-                order.get(1).copied().unwrap_or(self.state.active())
+                // 800.4k: a player who left doesn't begin a turn. The turn order lists only
+                // players still in the game, so it starts with the active player only if they
+                // are still in it (800.4j: the turn went on without them).
+                let active = self.state.active();
+                let order = self.state.turn_order_from(active);
+                let next = if order.first() == Some(&active) { order.get(1) } else { order.first() };
+                let next = next.copied().unwrap_or(active);
+                // 800.4m: the turns of players who left that would have begun before it.
+                let n = self.state.players();
+                let mut seat = PlayerId((active.0 + 1) % n);
+                while seat != next && seat != active {
+                    self.turn_would_have_begun(seat);
+                    seat = PlayerId((seat.0 + 1) % n);
+                }
+                next
             }
         };
         let number = self.state.turn_number() + 1;
@@ -95,7 +108,8 @@ impl Game {
                             Next::Call(after, propose(Cause::Procedure, untaps))
                         }
                     }
-                    // 504.1
+                    // 504.1; 800.4j: no active player left to draw.
+                    Step::Draw if self.state.player(active).lost.is_some() => Next::Keep(after),
                     Step::Draw => {
                         Next::Call(after, propose(Cause::Procedure, vec![Event::Draw { player: active, card: None }]))
                     }

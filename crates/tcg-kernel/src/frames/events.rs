@@ -30,7 +30,9 @@ impl Game {
         // 608.2h: last known information from the projection as it was before the batch (M1).
         for (_, e, _) in &expanded {
             let id = match e {
-                Event::Move { object, .. } | Event::AbilityRemoved { object } => *object,
+                Event::Move { object, .. } | Event::AbilityRemoved { object } | Event::LeftGame { object, .. } => {
+                    *object
+                }
                 _ => continue,
             };
             if let (Some(o), Some(c)) = (self.state.object(id), self.chars(id))
@@ -75,6 +77,11 @@ impl Game {
         {
             self.match_triggers(log_from, batch, b);
         }
+        // 800.4a: a player who lost in this batch leaves the game as soon as they do.
+        let leaving = self.departing();
+        if !leaving.is_empty() && self.state.outcome().is_none() {
+            self.leave_game(&leaving);
+        }
     }
 
     /// Projected controllers of permanents.
@@ -91,7 +98,8 @@ impl Game {
         let left: Vec<ObjectId> = self.state.log()[log_from..]
             .iter()
             .filter_map(|e| match e.env.event {
-                Event::Move { object, from: Zone::Battlefield, .. } => Some(object),
+                Event::Move { object, from: Zone::Battlefield, .. }
+                | Event::LeftGame { object, from: Zone::Battlefield, .. } => Some(object),
                 _ => None,
             })
             .collect();

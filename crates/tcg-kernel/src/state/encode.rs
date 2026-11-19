@@ -57,6 +57,7 @@ impl State {
                 }
             }
             s.u8(p.lost.map_or(0, |r| r as u8 + 1));
+            s.bool(p.left);
             s.bool(p.drew_from_empty);
             s.u32(p.lands_played);
             s.u32(p.mulligans);
@@ -168,6 +169,7 @@ impl State {
             alloc::format!("{:?}", e.grant_args).canon(s);
         }
         s.u32(c.next_effect);
+        s.u32(c.left_game);
         s.len(c.triggers.len());
         for t in &c.triggers {
             t.source.canon(s);

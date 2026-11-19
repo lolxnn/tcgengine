@@ -758,8 +758,11 @@ impl Game {
                             0,
                             0,
                         ),
+                        // 800.4a-b: an effect giving control to a player who left the game has
+                        // ended; an object never changes to their control.
                         Mod::Control(e) => {
-                            (None, self.eval_in(&view, ctx, &inst.env, e).players().first().copied(), 0, 0)
+                            let to = self.eval_in(&view, ctx, &inst.env, e).players().first().copied();
+                            (None, to.filter(|p| self.state.player(*p).lost.is_none()), 0, 0)
                         }
                         Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) | Mod::CdaPt(a, b) => (None, None, num(a), num(b)),
                         Mod::SetBaseToughness(t) => (None, None, 0, num(t)),

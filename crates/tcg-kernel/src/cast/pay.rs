@@ -100,6 +100,10 @@ impl Game {
 
     pub(crate) fn step_pay(&mut self, mut f: Box<PayFrame>) -> Next {
         let player = f.player;
+        // 800.4f: a cost a player who left would pay (or choose whether to pay) isn't paid.
+        if self.state.player(player).lost.is_some() {
+            return self.finish_pay(&f, false);
+        }
         // 400.7j: the cards a cost moved to a public zone, as the objects they became.
         if let (Some((slot, old, many)), Some(object)) = (f.rebind.take(), f.object) {
             let new: Vec<ObjectId> = old

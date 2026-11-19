@@ -23,6 +23,7 @@ use tcg_ir::Mod;
 
 mod attack;
 mod events;
+mod leave;
 mod sba;
 mod start;
 mod turn;
@@ -192,6 +193,12 @@ impl Game {
             Frame::Turn { player, number, plan, began } => self.step_turn(player, number, plan, began),
             Frame::Step { step, stage } => self.step_step(step, stage),
             Frame::Priority { player, passes, sba } => {
+                // 800.4a, 800.4j: a player who left doesn't receive priority (the active player
+                // included): the next player in turn order still in the game does.
+                if self.state.player(player).lost.is_some() {
+                    let next = self.state.turn_order_from(player).first().copied().unwrap_or(player);
+                    return Next::Keep(Frame::Priority { player: next, passes, sba });
+                }
                 if sba {
                     // 117.5: state-based actions before a player receives priority.
                     Next::Call(Frame::Priority { player, passes, sba: false }, Frame::Sba)

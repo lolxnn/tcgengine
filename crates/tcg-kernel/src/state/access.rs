@@ -16,6 +16,7 @@ impl State {
             mulligans: 0,
             mana: Vec::new(),
             counters: Vec::new(),
+            left: false,
         };
         State {
             core: Core {
@@ -37,6 +38,7 @@ impl State {
                 lki: Vec::new(),
                 effects: Vec::new(),
                 next_effect: 0,
+                left_game: 0,
                 triggers: Vec::new(),
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
@@ -233,7 +235,8 @@ impl State {
     /// Objects that are physical cards (abilities on the stack excluded).
     pub fn card_count(&self) -> u32 {
         // Physical cards: not abilities on the stack, not tokens (111.1), not emblems (114.1).
-        self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE && !o.token && !o.emblem).count() as u32
+        let here = self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE && !o.token && !o.emblem).count();
+        here as u32 + self.core.left_game
     }
 
     /// Players still in the game, in turn order starting with `from`.

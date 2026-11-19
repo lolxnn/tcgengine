@@ -184,7 +184,8 @@ impl Game {
             return None;
         }
         let leaves = events.iter().any(|(_, e, _)| {
-            matches!(e, Event::Move { object, .. } if self.state.object(*object).is_some_and(|o| o.zone == Zone::Battlefield))
+            matches!(e, Event::Move { object, .. } | Event::LeftGame { object, .. }
+                if self.state.object(*object).is_some_and(|o| o.zone == Zone::Battlefield))
         });
         if !leaves {
             return Some(Before { listeners: Vec::new(), chars: BTreeMap::new() });
@@ -218,7 +219,10 @@ impl Game {
                 continue;
             }
             // 603.10a: leaves-the-battlefield abilities look back in time.
-            let look_back = matches!(e, Event::Move { from: Zone::Battlefield, .. });
+            let look_back = matches!(
+                e,
+                Event::Move { from: Zone::Battlefield, .. } | Event::LeftGame { from: Zone::Battlefield, .. }
+            );
             let listeners = if look_back { &before.listeners } else { &after };
             for l in listeners {
                 let ability = match &l.keyword {
@@ -487,6 +491,21 @@ impl Game {
                     if *from == Zone::Battlefield { (*object, &pre) } else { (*new, &now) };
                 set(env, p.object, Value::Object(id));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(cv, ctx, env, id, q))
+            }
+            // 603.6c: a permanent that leaves the game because its owner left triggers
+            // leaves-the-battlefield abilities (looking back, 603.10a); it goes to no zone, so a
+            // pattern naming a destination ("dies", "is put into exile") doesn't match.
+            (EventKind::Move, Event::LeftGame { object, from: Zone::Battlefield, .. }) => {
+                // Only a phased-in permanent (603.6c): one projected before the batch.
+                if p.to.is_some()
+                    || p.from.is_some_and(|z| zone_of(z) != Zone::Battlefield)
+                    || p.cause.is_some()
+                    || !before.contains_key(object)
+                {
+                    return false;
+                }
+                set(env, p.object, Value::Object(*object));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
             }
             (EventKind::Damage, Event::Damage { source, to, amount, combat, .. }) => {
                 if p.combat && !*combat {

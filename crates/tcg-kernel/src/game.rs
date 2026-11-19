@@ -171,6 +171,14 @@ impl Game {
             Next::Ask(f, player, kind) => {
                 self.frames.push(f);
                 self.next_decision += 1;
+                // 800.4h: a choice a player who left would make is made by the next player in
+                // turn order. Recorded bound: 800.4g (an object's choice: its controller picks
+                // another player, an opponent if it was an opponent's) uses the same rule.
+                let player = if self.state.player(player).lost.is_some() {
+                    self.state.turn_order_from(player).first().copied().unwrap_or(player)
+                } else {
+                    player
+                };
                 // 724.1: a player controlled by another has their decisions made by that player.
                 let decider = self.state.controlled_by(player).unwrap_or(player);
                 self.pending = Some(Pending { id: DecisionId(self.next_decision), decider, for_player: player, kind });
@@ -243,6 +251,29 @@ impl Game {
         self.check_game_over();
         if self.state.outcome().is_some() {
             self.pending = None;
+            return Ok(());
+        }
+        // 800.4a: the game goes on without them. A decision that was theirs passes on (800.4a
+        // priority, 800.4h choices): the frame that asked is stepped again.
+        self.leave_game(&[p]);
+        if self.state.outcome().is_some() {
+            self.pending = None;
+            return Ok(());
+        }
+        // What leaving caused is carried out before play goes on: returns (610.3), then, as a
+        // player would receive priority again, state-based actions and triggers (117.5, 603.3).
+        let follow = core::mem::take(&mut self.follow_up);
+        let priority = matches!(self.frames.last(), Some(Frame::Priority { .. }));
+        let theirs = self.pending.as_ref().is_some_and(|q| q.for_player == p || q.decider == p);
+        if priority || theirs || !follow.is_empty() {
+            self.pending = None;
+            if let Some(Frame::Priority { sba, .. }) = self.frames.last_mut() {
+                *sba = true;
+            }
+            if !follow.is_empty() {
+                self.frames.push(crate::replace::propose(Cause::Procedure, follow));
+            }
+            self.run();
         }
         Ok(())
     }

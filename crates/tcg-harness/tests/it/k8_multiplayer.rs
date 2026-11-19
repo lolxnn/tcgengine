@@ -154,3 +154,151 @@ fn first_draw_is_skipped_only_with_two_players() {
     let d = three(vec![], vec![], vec![], AttackOption::Multiple);
     assert_eq!(d.game.view(Audience::Omniscient).players[0].hand.len(), 8, "103.8c: three players");
 }
+
+// ---------------------------------------------------------------------------------------------
+// Leaving the game (800.4)
+
+fn sides(p0: Spec<'static>, p1: Spec<'static>, p2: Spec<'static>) -> Driver {
+    scenario_n(vec![p0, p1, p2], Options::default())
+}
+
+fn on_battlefield(d: &Driver, id: ObjectId) -> Option<PlayerId> {
+    d.game.view(Audience::Omniscient).battlefield.iter().find(|o| o.id == id).map(|o| o.controller)
+}
+
+fn main_with_priority(d: &mut Driver) {
+    d.pass_until(|g| g.stack_len() == 0 && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority)));
+}
+
+/// A player who leaves takes every object they own with them; the game goes on, and the cards
+/// are still counted (they left the game, they didn't vanish).
+/// CR: 800.4, 800.4a, 104.3a, 104.5
+#[test]
+fn a_player_who_leaves_takes_their_objects_and_the_game_goes_on() {
+    let mut d = sides(
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+        Spec { battlefield: vec!["Siege Mastodon", "Plains"], ..Spec::default() },
+        Spec { battlefield: vec!["Walking Corpse"], ..Spec::default() },
+    );
+    let cards = d.game.card_count();
+    d.game.concede(P1).unwrap();
+    assert_eq!(d.game.outcome(), None, "800.4: two players remain");
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.players[1].lost);
+    assert!(v.players[1].hand.is_empty() && v.players[1].library == 0 && v.players[1].graveyard.is_empty());
+    assert!(v.battlefield.iter().all(|o| o.controller != P1), "800.4a: their permanents left the game");
+    assert_eq!(v.battlefield.len(), 2, "the others' permanents stay");
+    assert_eq!(d.game.card_count(), cards, "cards that left the game are still counted");
+    d.game.concede(P2).unwrap();
+    assert_eq!(d.game.outcome(), Some(Outcome::Win(P0)), "104.2a: the last player in the game wins");
+}
+
+/// The active player leaves: the turn goes on without them, priority goes to the next player,
+/// and the next turn is the next player's in turn order (not one seat further).
+/// CR: 800.4a, 800.4j, 800.4k
+#[test]
+fn the_turn_goes_on_without_the_active_player() {
+    let mut d = sides(Spec::default(), Spec::default(), Spec::default());
+    assert_eq!(d.decider(), P0);
+    d.game.concede(P0).unwrap();
+    assert_eq!(d.decider(), P1, "800.4a: priority passes to the next player still in the game");
+    assert_eq!(d.game.active_player(), P0, "800.4j: the turn goes on without an active player");
+    d.pass_until(|g| g.turn_number() == 2);
+    assert_eq!(d.game.active_player(), P1, "800.4k: the next turn is the next player's");
+    d.pass_until(|g| g.turn_number() == 3);
+    assert_eq!(d.game.active_player(), P2);
+    d.pass_until(|g| g.turn_number() == 4);
+    assert_eq!(d.game.active_player(), P1, "800.4k: P0's turns don't begin");
+}
+
+/// The rule's Act of Treason example: the control effect ends when its controller leaves, and
+/// the creature reverts to its owner.
+/// CR: 800.4a, 800.4b
+#[test]
+fn control_effects_of_a_player_who_left_end() {
+    let mut d = sides(
+        Spec { battlefield: vec!["Mountain", "Mountain", "Mountain"], hand: vec!["Act of Treason"], ..Spec::default() },
+        Spec::default(),
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    let bear = d.find(P2, "Runeclaw Bear", true);
+    d.cast(P0, "Act of Treason", &[TargetChoice::Object(bear)], vec![]);
+    main_with_priority(&mut d);
+    assert_eq!(on_battlefield(&d, bear), Some(P0));
+    d.game.concede(P0).unwrap();
+    assert_eq!(on_battlefield(&d, bear), Some(P2), "800.4a: it reverts to Bianca's control");
+}
+
+/// The rule's Mind Control example, both ways: the Aura's owner leaves (it leaves the game and
+/// the creature reverts), or the creature's owner leaves (it leaves the game and the Aura goes
+/// to the graveyard).
+/// CR: 800.4a, 303.4c, 704.5m
+#[test]
+fn mind_control_when_either_player_leaves() {
+    let start = || {
+        let mut d = sides(
+            Spec { battlefield: vec!["Island"; 5], hand: vec!["Mind Control"], ..Spec::default() },
+            Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+            Spec::default(),
+        );
+        let bear = d.find(P1, "Runeclaw Bear", true);
+        d.cast(P0, "Mind Control", &[TargetChoice::Object(bear)], vec![]);
+        main_with_priority(&mut d);
+        assert_eq!(on_battlefield(&d, bear), Some(P0));
+        (d, bear)
+    };
+    let (mut d, bear) = start();
+    d.game.concede(P0).unwrap();
+    assert_eq!(on_battlefield(&d, bear), Some(P1), "Alex leaves: so does Mind Control; the bear reverts");
+    let (mut d, bear) = start();
+    let gy = d.game.view(Audience::Omniscient).players[0].graveyard.len();
+    d.game.concede(P1).unwrap();
+    main_with_priority(&mut d);
+    assert_eq!(on_battlefield(&d, bear), None, "Bianca leaves: so does her bear");
+    assert_eq!(
+        d.game.view(Audience::Omniscient).players[0].graveyard.len(),
+        gy + 1,
+        "Mind Control goes to the graveyard"
+    );
+}
+
+/// "Until this leaves the battlefield": the exiling permanent leaves the game with its owner, so
+/// what it exiled returns.
+/// CR: 800.4a, 610.3, 603.6c
+#[test]
+fn exiled_until_it_leaves_returns_when_its_owner_leaves() {
+    let mut d = sides(
+        Spec { battlefield: vec!["Plains", "Plains", "Plains"], hand: vec!["Banishing Light"], ..Spec::default() },
+        Spec { battlefield: vec!["Siege Mastodon"], ..Spec::default() },
+        Spec::default(),
+    );
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    d.cast(P0, "Banishing Light", &[], vec![]);
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Object(mastodon)));
+    main_with_priority(&mut d);
+    assert_eq!(on_battlefield(&d, mastodon), None, "exiled");
+    d.game.concede(P0).unwrap();
+    let back = d.game.view(Audience::Omniscient).battlefield.iter().any(|o| o.controller == P1);
+    assert!(back, "610.3: the Mastodon returns under its owner's control");
+}
+
+/// A defending player leaves while declaring blocks: the declaration passes to the next attacked
+/// player, and no combat damage is assigned to the player who left.
+/// CR: 800.4a, 800.4e, 802.4
+#[test]
+fn a_defending_player_leaves_during_combat() {
+    let mut d = three(vec!["Runeclaw Bear", "Elite Vanguard"], vec!["Siege Mastodon"], vec![], AttackOption::Multiple);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let vanguard = d.find(P0, "Elite Vanguard", true);
+    to_attackers(&mut d);
+    d.answer(Response::Attack { attacker: bear, defender: P1 });
+    d.answer(Response::Attack { attacker: vanguard, defender: P2 });
+    done(&mut d);
+    to_blockers(&mut d);
+    assert_eq!(d.decider(), P1);
+    d.game.concede(P1).unwrap();
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    assert_eq!(life(&d, P2), 18, "the vanguard's damage still goes to P2");
+    assert_eq!(on_battlefield(&d, bear), Some(P0), "the bear's attack on a player who left deals nothing");
+}

@@ -175,6 +175,18 @@
       "text_hash": "167405681ac386cb"
     },
     {
+      "rule": "104.5",
+      "status": "implemented",
+      "reasoning": "A player who loses leaves the game: 800.4 procedure (leave_game).",
+      "code": [
+        "crates/tcg-kernel/src/frames/leave.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "63b9001f99d3805d"
+    },
+    {
       "rule": "106.3",
       "status": "implemented",
       "reasoning": "Every unit of mana in a pool records its source as it was when it produced the mana (the spell, or the ability's source; ManaUnit, ManaSource: types, supertypes, subtypes, and whether it was a permanent on the battlefield, 109.2). (spend-only-from PRED) admits only units from a permanent matching PRED, in castability (pool and untapped sources) and spending; when a card in the game has such a rule, a color made by different kinds of source is one spend choice per kind.",
@@ -3326,16 +3338,158 @@
       "text_hash": "910287c811fd1d98"
     },
     {
+      "rule": "800.4",
+      "status": "implemented",
+      "reasoning": "A multiplayer game goes on after a player leaves: Game::leave_game runs as soon as a player has lost (end of apply_events) or concedes.",
+      "code": [
+        "crates/tcg-kernel/src/frames/leave.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "1cb7324dbaa32f08"
+    },
+    {
       "rule": "800.4a",
       "status": "partial",
-      "reasoning": "Only the departed player's abilities are removed (triggers.rs). Objects they own don't leave, control effects giving them objects don't end; 800.4b-m not implemented. Next multiplayer step.",
+      "reasoning": "leave_game: PlayerLeft, then LeftGame for every object they own (all zones, phased-out included) and for spell copies and abilities they control on the stack; effects giving them control end (the projection ignores Mod::Control to a player who left); then what they still control is exiled. LeftGame: out of the game with no successor (400.11), counted for card conservation; leaves-the-battlefield triggers see it (603.6c). Priority passes on (the priority frame skips them). Recorded bound: that exile is applied as a procedure, not proposed to replacement effects.",
+      "code": [
+        "crates/tcg-kernel/src/frames/leave.rs",
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "cbb631a7356d4a99"
+    },
+    {
+      "rule": "800.4b",
+      "status": "partial",
+      "reasoning": "Control: an object never changes to the control of a player who left (chars.rs, Mod::Control). Not yet: tokens created under their control, objects put onto the battlefield or stack under their control, players controlled by them (724).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "01b28eef15812cf0"
+    },
+    {
+      "rule": "800.4c",
+      "status": "needed",
+      "reasoning": "Exiling an object when a control effect ends and its default controller has left: not implemented (their objects are exiled when they leave, but a later end of another player's control effect isn't checked).",
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "d64c9ea626078f4f"
+    },
+    {
+      "rule": "800.4d",
+      "status": "partial",
+      "reasoning": "Triggered abilities controlled by a player who left aren't put on the stack (step_triggers, drop_trigger). Not yet: objects that would be owned by them aren't created.",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
         "multiplayer"
       ],
-      "text_hash": "cbb631a7356d4a99"
+      "text_hash": "e66b9403ea4464d8"
+    },
+    {
+      "rule": "800.4e",
+      "status": "implemented",
+      "reasoning": "attack_target: no combat damage is assigned to a player who left.",
+      "code": [
+        "crates/tcg-kernel/src/frames/attack.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "062ad6bcf5f0081f"
+    },
+    {
+      "rule": "800.4f",
+      "status": "implemented",
+      "reasoning": "step_pay: a cost a player who left would pay isn't paid.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "e0bd53cd47caf090"
+    },
+    {
+      "rule": "800.4g",
+      "status": "partial",
+      "reasoning": "Recorded bound: a choice an object requires of a player who left goes to the next player in turn order (as 800.4h), not to another player chosen by the object's controller.",
+      "code": [
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "7dfd074f02880b7d"
+    },
+    {
+      "rule": "800.4h",
+      "status": "implemented",
+      "reasoning": "Game::push: a decision of a player who left goes to the next player in turn order still in the game.",
+      "code": [
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "17f6202fcd28018c"
+    },
+    {
+      "rule": "800.4i",
+      "status": "partial",
+      "reasoning": "A player who left keeps their player record (life, counters) as last known information, and the log keeps what they did. Not yet: the 'last turn' limit on finding their actions.",
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "3790ea833544b79e"
+    },
+    {
+      "rule": "800.4j",
+      "status": "implemented",
+      "reasoning": "The turn goes on with the active player gone: the priority frame gives priority to the next player still in the game; their draw step draws nothing.",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "3a92637ef5713a2f"
+    },
+    {
+      "rule": "800.4k",
+      "status": "implemented",
+      "reasoning": "step_turns: the next turn is the next player in turn order still in the game (fixed: with the active player gone, the old code skipped one player).",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "a34919ccad97fbff"
+    },
+    {
+      "rule": "800.4m",
+      "status": "implemented",
+      "reasoning": "turn_would_have_begun: when step_turns passes the seat of a player who left, their until-your-next-turn, during-next-turn and through-next-untap effects end. No test: the pool's only such card (Teferi's Protection) affects only its controller.",
+      "code": [
+        "crates/tcg-kernel/src/frames/leave.rs"
+      ],
+      "tags": [
+        "multiplayer"
+      ],
+      "text_hash": "548f963e3e719c3d"
     },
     {
       "rule": "802.2",

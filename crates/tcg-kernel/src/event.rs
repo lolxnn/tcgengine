@@ -479,6 +479,19 @@ pub enum Event {
         player: PlayerId,
         reason: LossReason,
     },
+    /// 800.4a, 104.5: a player who lost leaves the game (the procedure of 800.4a follows).
+    PlayerLeft {
+        player: PlayerId,
+    },
+    /// 800.4a: an object leaves the game (its owner left), or ceases to exist (a spell copy or
+    /// ability on the stack controlled by a player who left). Outside the game is not a zone
+    /// (400.11): the object is gone, with no successor. `card` and `from` are filled in when it
+    /// is applied. A permanent leaving the game triggers leaves-the-battlefield abilities (603.6c).
+    LeftGame {
+        object: ObjectId,
+        card: Option<CardId>,
+        from: Zone,
+    },
     /// 104
     GameOver {
         outcome: Outcome,

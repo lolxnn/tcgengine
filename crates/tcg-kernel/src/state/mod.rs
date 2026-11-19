@@ -257,6 +257,8 @@ pub(crate) struct Player {
     pub mana: Vec<ManaUnit>,
     /// 122.1: counters on the player (poison, 122.1f), by kind, sorted.
     pub counters: Vec<(alloc::string::String, u32)>,
+    /// 800.4a: the player left the game and the procedure of 800.4a was carried out.
+    pub left: bool,
 }
 
 impl Player {
@@ -317,6 +319,8 @@ pub(crate) struct Core {
     lki: Vec<(ObjectId, Lki)>,
     effects: Vec<RecordedEffect>,
     next_effect: u32,
+    /// 800.4a: physical cards that left the game with their owner (card conservation counts them).
+    left_game: u32,
     /// 603.3: triggered abilities waiting to be put on the stack, in trigger order.
     triggers: Vec<PendingTrigger>,
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.
