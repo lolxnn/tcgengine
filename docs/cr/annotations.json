@@ -2496,14 +2496,16 @@
     },
     {
       "rule": "701.9a",
-      "status": "partial",
-      "reasoning": "Discards by effects have cause Discard (Library of Leng matches them); cost discards have cause Cost.",
+      "status": "implemented",
+      "reasoning": "A discard is a move from hand to graveyard with the Discard cause, also when it pays a cost (fixed 2026-11-19: cost discards had the Cost cause, so 'if you've discarded a card this turn' and discard triggers missed them; madness will need the same).",
       "code": [
-        "crates/tcg-kernel/src/interp/verbs.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
         "k2",
-        "k4"
+        "k4",
+        "costs"
       ],
       "text_hash": "da95ff582a29649b"
     },

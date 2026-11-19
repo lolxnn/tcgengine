@@ -354,9 +354,10 @@ impl Game {
                     controller: None,
                     new: None,
                 }));
-                // 701.21a: sacrificing as a cost is sacrificing ("whenever you sacrifice"); other
-                // cost moves keep the Cost cause.
-                let cause = if cause == Cause::Sacrifice { Cause::Sacrifice } else { Cause::Cost };
+                // 701.21a: sacrificing as a cost is sacrificing ("whenever you sacrifice"); 701.9a:
+                // discarding as a cost is discarding ("if you've discarded a card this turn",
+                // madness). Exiling as a cost keeps the Cost cause.
+                let cause = if matches!(cause, Cause::Sacrifice | Cause::Discard) { cause } else { Cause::Cost };
                 Next::Call(Frame::Pay(f), propose(cause, events))
             }
             other => unreachable!("pay response {other:?}"),
