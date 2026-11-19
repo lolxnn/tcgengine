@@ -11,6 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 tcg-base = { path = "../tcg-base" }
+tcg-ir = { path = "../tcg-ir" }
 tcg-kernel = { path = "../tcg-kernel" }
 tcg-harness = { path = "../tcg-harness" }
 tcg-play = { path = "../tcg-play" }

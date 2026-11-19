@@ -134,6 +134,7 @@ version = "0.1.0"
 dependencies = [
  "tcg-base",
  "tcg-harness",
+ "tcg-ir",
  "tcg-kernel",
  "tcg-lang",
  "tcg-play",

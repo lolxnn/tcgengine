@@ -17,6 +17,37 @@ usage:
   tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
   tcg bench [--games N]            random games per second and decisions per second";
 
+/// Printed fields of a card's front face that differ from its raw file: starting loyalty,
+/// power and toughness (when printed as numbers), mana cost.
+fn raw_mismatches(d: &tcg_ir::CardDef, raw: &str) -> Vec<String> {
+    let field = |key: &str| raw.lines().map(str::trim).find_map(|l| l.strip_prefix(key)).map(str::trim);
+    let mut out = Vec::new();
+    let loyalty = field("loyalty:").and_then(|v| v.parse::<i32>().ok());
+    if loyalty != d.loyalty && (loyalty.is_some() || d.loyalty.is_some()) {
+        out.push(format!("starting loyalty {:?}, printed {:?}", d.loyalty, loyalty));
+    }
+    if let Some((p, t)) = field("power/toughness:").and_then(|v| v.split_once('/')) {
+        if let Ok(p) = p.parse::<i32>()
+            && d.power != Some(p)
+        {
+            out.push(format!("power {:?}, printed {p}", d.power));
+        }
+        if let Ok(t) = t.parse::<i32>()
+            && d.toughness != Some(t)
+        {
+            out.push(format!("toughness {:?}, printed {t}", d.toughness));
+        }
+    }
+    if let Some(cost) = field("mana_cost:")
+        && !cost.is_empty()
+        && let Some(printed) = tcg_ir::ManaCost::parse(cost)
+        && d.mana_cost.as_ref() != Some(&printed)
+    {
+        out.push(format!("mana cost {:?}, printed {cost}", d.mana_cost));
+    }
+    out
+}
+
 fn flag(args: &[String], name: &str) -> Option<u64> {
     args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).and_then(|v| v.parse().ok())
 }
@@ -60,6 +91,15 @@ fn main() -> ExitCode {
                     {
                         println!("{file}: {}: oracle-id doesn't match cards/raw/{stem}.txt", d.name);
                         failed = true;
+                    }
+                    // The printed fields of the front face against the raw file: a card that
+                    // compiles can still say the wrong thing (Tezzeret, Agent of Bolas had no
+                    // starting loyalty).
+                    if let Some(raw) = &raw {
+                        for problem in raw_mismatches(d, raw) {
+                            println!("{file}: {}: {problem} (cards/raw/{stem}.txt)", d.name);
+                            failed = true;
+                        }
                     }
                 }
                 let n = defs.len();
