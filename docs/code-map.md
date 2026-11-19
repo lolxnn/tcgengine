@@ -121,7 +121,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `canon`, `visible_to`
 - **`src/frames/attack.rs`** (397 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
   - fns: `attack_candidates`, `cant_attack`, `may_attack`, `attack_cost`, `pay_to_attack`, `finish_attackers`, `defending_players`, `attackable`, `defender_of`, `own_blocks`, `attacked_players`, `block_options`, `finish_blockers`, `step_damage`, `power`, `controller`, `attack_target`
-- **`src/frames/events.rs`** (239 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
+- **`src/frames/events.rs`** (240 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
   - fns: `apply_events`, `controllers`, `after_batch`
 - **`src/frames/leave.rs`** (96 lines): Leaving the game (800.4): unlike a two-player game, a multiplayer game goes on after a player leaves it (104.5: a player who loses leaves the game).
   - fns: `departing`, `leave_game`, `turn_would_have_begun`
@@ -140,7 +140,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/eval.rs`** (518 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
+- **`src/interp/eval.rs`** (532 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`
 - **`src/interp/exec.rs`** (660 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `ask_wait`, `start_pay`, `capture`, `handle_program`, `spell_targets`, `ask_new_target`, `grant_args_now`
@@ -162,9 +162,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `new`, `all_objects`, `object`, `players`, `player`, `battlefield`, `exile`, `command`, `stack`, `controlled_by`, `delayed`, `skipping_combat`, `ending_turn`, `phased`, `links`, `stack_data`, `effects`, `triggers`, `successor`, `memory`, `loyalty_used`, `activated_this_turn`, `dealt_damage`, `damaged_this_turn`, `drawn_this_turn`, `triggered_this_turn`, `remember_lki`, `lki`, `ignores`, `turn_number`, `active`, `step`, `starting_player`, `chooser`, `combat`, `outcome`, `log`, `limits`, `object_count`, `card_count`, `turn_order_from`, `new_batch`, `new_lineage`, `envelope`, `setup_card`, `timestamp`, `in_scope`, `open_scope`, `commit_scope`, `rollback_scope`
 - **`src/state/apply.rs`** (809 lines): Applying one event to the state (v0.5 §5.3.4: every write is an event): every event kind's effect on objects, zones, players and the stack, within the limits (a limit reached …
   - fns: `count_batch`, `apply`, `end_on_limit`, `object_mut`, `stack_data_mut`, `relocate`
-- **`src/state/encode.rs`** (264 lines): The canonical encoding of the state (P3, P4): what the state hash and snapshots are computed from; every field that matters is in it, in a fixed order.
+- **`src/state/encode.rs`** (265 lines): The canonical encoding of the state (P3, P4): what the state hash and snapshots are computed from; every field that matters is in it, in a fixed order.
   - fns: `encode`
-- **`src/state/mod.rs`** (366 lines): Base game state (v0.5 §5.1) and its only writer, [`State::apply`] (P6).
+- **`src/state/mod.rs`** (370 lines): Base game state (v0.5 §5.1) and its only writer, [`State::apply`] (P6).
   - types: `Zone`, `Step`, `Object`, `StackData`, `PendingTrigger`, `DelayedTrigger`, `RecordedEffect`, `Restriction`, `ManaSource`, `ManaUnit`, `Lki`, `Player`, `Combat`, `Core`, `State`
   - fns: `is_public`, `is_main`, `pool`
 - **`src/stats.rs`** (41 lines): Work counters for instrumentation: how often the expensive operations run.
@@ -185,13 +185,13 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (377 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (383 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - fns: `ability_with`, `ability_params`, `rule`
 - **`src/compile/exprs.rs`** (438 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`
-- **`src/compile/mod.rs`** (424 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (473 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
-  - fns: `err`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `compile_card`, `compile_card_inner`
+  - fns: `err`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `compile_card`, `compile_card_inner`
 - **`src/compile/mods.rs`** (292 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (266 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
@@ -200,7 +200,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (605 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `cost`, `block`, `nested`, `expect`, `stmt`, `named_expr`, `zone`
-- **`src/compile/verbs.rs`** (274 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs.rs`** (284 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `verb`
 - **`src/lib.rs`** (37 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `line_col`

@@ -142,6 +142,7 @@ impl State {
                 a.canon(s);
             }
             l.attached_to.canon(s);
+            alloc::format!("{:?}", l.chars).canon(s);
         }
         s.len(c.effects.len());
         for e in &c.effects {

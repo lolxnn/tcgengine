@@ -238,6 +238,10 @@ pub(crate) struct Lki {
     pub attachments: Vec<ObjectId>,
     /// What it was attached to when it left (it became unattached from it).
     pub attached_to: Option<ObjectId>,
+    /// 608.2h: its characteristics as it last existed, for turn history ("a creature died this
+    /// turn" counts a token that has since ceased to exist; "you controlled" reads its controller
+    /// then, not its owner).
+    pub chars: crate::chars::Chars,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]

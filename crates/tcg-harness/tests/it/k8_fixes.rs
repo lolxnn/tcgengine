@@ -79,3 +79,83 @@ fn subtype_sets_match_the_cr() {
     assert_eq!(ours(&st::PLANESWALKER), list("205.3j"));
     assert_eq!(ours(&st::SPELL), list("205.3k"));
 }
+
+/// Morbid counts a creature token that died, although the token has ceased to exist (704.5d)
+/// by the time the condition is checked: turn history reads the permanent as it last existed.
+/// CR: 608.2h, 704.5d, 700.4
+#[test]
+fn morbid_counts_a_token_that_died() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Plains"], vec!["Mountain"; 6]].concat(),
+            hand: vec!["Master's Call", "Shock", "Brimstone Volley"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Master's Call", &[], vec![]);
+    idle(&mut d);
+    let v = d.game.view(Audience::Omniscient);
+    let token = v
+        .battlefield
+        .iter()
+        .find(|o| o.controller == P0 && o.card.is_none() || d.game.chars(o.id).is_some_and(|c| c.name == "Myr"))
+        .map(|o| o.id)
+        .expect("a Myr token");
+    d.cast(P0, "Shock", &[TargetChoice::Object(token)], vec![]);
+    idle(&mut d);
+    d.cast(P0, "Brimstone Volley", &[TargetChoice::Player(tcg_harness::P1)], vec![]);
+    idle(&mut d);
+    assert_eq!(
+        d.game.view(Audience::Omniscient).players[1].life,
+        15,
+        "morbid: 5 damage, a creature (a token) died this turn"
+    );
+}
+
+/// "The same name as this creature" is this creature's name now: Evil Twin, a copy of Runeclaw
+/// Bear, can destroy the Bear (a probe agent's doubt about same-name-as).
+/// CR: 201.2, 707.2
+#[test]
+fn same_name_reads_the_copied_name() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Swamp"; 3], vec!["Island"; 3]].concat(),
+            hand: vec!["Evil Twin"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    let bear = d.find(tcg_harness::P1, "Runeclaw Bear", true);
+    d.cast(P0, "Evil Twin", &[], vec![]);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(true));
+    // With one creature to copy, the choice makes itself.
+    if matches!(d.pending(), DecisionKind::ChooseObject { .. }) {
+        d.answer(Response::Object(bear));
+    }
+    idle(&mut d);
+    let twin = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .find(|o| o.controller == P0 && d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .map(|o| o.id)
+        .expect("the twin");
+    d.pass_until(|g| {
+        g.turn_number() == 3
+            && g.step() == Some(Step::PrecombatMain)
+            && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
+    });
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == twin))
+        .expect("the twin's ability");
+    d.answer(act);
+    let targets = match d.pending() {
+        DecisionKind::ChooseTarget { among, .. } => among,
+        k => panic!("{k:?}"),
+    };
+    assert!(targets.contains(&TargetChoice::Object(bear)), "the Bear shares the twin's name: {targets:?}");
+}

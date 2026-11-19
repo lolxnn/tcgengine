@@ -39,6 +39,7 @@ impl Game {
                 && matches!(o.zone, Zone::Battlefield | Zone::Stack)
             {
                 let lki = crate::state::Lki {
+                    chars: c.clone(),
                     card: o.card,
                     owner: o.owner,
                     controller: c.controller,

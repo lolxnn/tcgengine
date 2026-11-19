@@ -75,10 +75,22 @@ impl Game {
                     .iter()
                     .filter(|e| {
                         let mut before = alloc::collections::BTreeMap::new();
-                        if let Event::Move { object, new: Some(n), from: Zone::Battlefield, .. } = e.env.event
-                            && let Some(c) = self.chars(n)
-                        {
-                            before.insert(object, c);
+                        // 608.2h: a permanent that left is read as it last existed (its LKI, kept
+                        // for the turn), else as the card it became.
+                        match e.env.event {
+                            Event::Move { object, new: Some(n), from: Zone::Battlefield, .. } => {
+                                if let Some(c) =
+                                    self.state.lki(object).map(|l| l.chars.clone()).or_else(|| self.chars(n))
+                                {
+                                    before.insert(object, c);
+                                }
+                            }
+                            Event::LeftGame { object, from: Zone::Battlefield, .. } => {
+                                if let Some(l) = self.state.lki(object) {
+                                    before.insert(object, l.chars.clone());
+                                }
+                            }
+                            _ => {}
                         }
                         if let Event::Cast { spell } = e.env.event
                             && self.state.object(spell).is_none()
@@ -441,9 +453,11 @@ impl Game {
             Pred::Untapped => self.state.object(id).is_some_and(|o| !o.tapped),
             Pred::Other => id != ctx.this,
             Pred::Is(x) => ev(x).objects().contains(&id),
+            // 201.2: the names as they are now (a copy has the copied name, 707.2), or as the
+            // object last existed; an object with no name (face down, 708.2) shares none.
             Pred::SameNameAs(x) => ev(x).objects().first().is_some_and(|&o| {
-                let card = self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card));
-                card.is_some_and(|k| self.db.def(k).name == c.name)
+                let name = self.chars(o).map(|x| x.name).or_else(|| self.state.lki(o).map(|l| l.chars.name.clone()));
+                name.is_some_and(|n| !n.is_empty() && n == c.name)
             }),
             Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
             Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),

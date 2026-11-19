@@ -755,6 +755,15 @@
       "text_hash": "096df965275fd340"
     },
     {
+      "rule": "201.2",
+      "status": "implemented",
+      "reasoning": "same-name-as compares current names (a copy has the copied name, 707.2), or last known ones; an object with no name (face down) shares none. Fixed 2026-11-19: it compared the reference object's printed name, so Evil Twin couldn't target what it copied.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "3763fcc87104c7dc"
+    },
+    {
       "rule": "201.3",
       "status": "implemented",
       "reasoning": "Card-name choices offer the names of real cards (not token definitions), optionally filtered by type (:of PRED, \"a nonland card name\"); the answer is an index into the list offered.",
@@ -1931,12 +1940,14 @@
     {
       "rule": "608.2h",
       "status": "partial",
-      "reasoning": "Characteristic reads of objects that left use last known information, kept for the current turn (enough while bindings never outlive a turn).",
+      "reasoning": "Last known information: kept per turn for objects that leave the battlefield or stack (Lki), with the full projected characteristics; turn history ('a creature died this turn', 'you controlled') reads it (fixed 2026-11-19: a token that died and ceased to exist wasn't counted, a stolen permanent counted for its owner). Recorded bound: 'last turn' history falls back to the card the object became (LKI isn't kept past the turn).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "history"
       ],
       "text_hash": "46af0f92323caa0e"
     },
