@@ -136,3 +136,95 @@ fn choose_one_or_both_modes() {
     };
     assert!(in_hand("Runeclaw Bear") && in_hand("Darksteel Relic"), "both returned");
 }
+
+fn castable(d: &tcg_harness::Driver, card: ObjectId) -> bool {
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    legal.contains(&Response::Cast(card))
+}
+
+/// A spell isn't offered when no source can make a color it needs: with Urborg, Seachrome
+/// Coast taps for {B}, {W} or {U}; nothing makes {R}, so Crimson Mage ({1}{R}) can't be cast.
+/// CR: 601.2, 601.2g, 305.6
+#[test]
+fn not_castable_without_a_source_of_its_color() {
+    let d = scenario(
+        Spec {
+            battlefield: vec!["Seachrome Coast", "Urborg, Tomb of Yawgmoth"],
+            hand: vec!["Crimson Mage"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let mage = d.find(P0, "Crimson Mage", false);
+    assert!(!castable(&d, mage), "no source makes {{R}}");
+}
+
+/// A land with two mana abilities (Plains made a Swamp by Urborg) taps once, for one of their
+/// colors: exact, not a guess. With a source of {R}, Crimson Mage is castable; without, it isn't.
+/// CR: 305.6, 106.12, 601.2g
+#[test]
+fn a_land_with_two_mana_abilities_is_one_exact_source() {
+    for (bf, ok) in [
+        (vec!["Plains", "Urborg, Tomb of Yawgmoth"], false),
+        (vec!["Seachrome Coast", "Urborg, Tomb of Yawgmoth"], false),
+        (vec!["Mountain", "Urborg, Tomb of Yawgmoth"], true),
+        (vec!["Plains", "Mountain"], true),
+    ] {
+        let d =
+            scenario(Spec { battlefield: bf.clone(), hand: vec!["Crimson Mage"], ..Spec::default() }, Spec::default());
+        let mage = d.find(P0, "Crimson Mage", false);
+        assert_eq!(castable(&d, mage), ok, "{bf:?}");
+    }
+}
+
+/// An Aura spell targets what it will enchant: with nothing to enchant it can't be cast.
+/// CR: 303.4a, 601.2c
+#[test]
+fn an_aura_needs_something_to_enchant() {
+    for (bf, ok) in [(vec!["Forest"], false), (vec!["Forest", "Darksteel Relic"], true)] {
+        let d = scenario(
+            Spec { battlefield: bf.clone(), hand: vec!["Viridian Harvest"], ..Spec::default() },
+            Spec::default(),
+        );
+        let h = d.find(P0, "Viridian Harvest", false);
+        assert_eq!(castable(&d, h), ok, "{bf:?}");
+    }
+}
+
+/// "4 damage divided as you choose among any number of targets": each target receives at least
+/// one (601.2d), so at most four targets; with more creatures around, the fifth isn't offered.
+/// CR: 601.2c, 601.2d
+#[test]
+fn a_division_has_at_most_as_many_targets_as_its_amount() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec![
+                "Mountain",
+                "Mountain",
+                "Mountain",
+                "Mountain",
+                "Mountain",
+                "Mountain",
+                "Darksteel Relic",
+            ],
+            hand: vec!["Kuldotha Flamefiend"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Runeclaw Bear"; 5], ..Spec::default() },
+    );
+    d.cast(P0, "Kuldotha Flamefiend", &[], vec![]);
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. })));
+    let bears: Vec<ObjectId> =
+        d.game.view(Audience::Omniscient).battlefield.iter().filter(|o| o.controller == P1).map(|o| o.id).collect();
+    assert_eq!(bears.len(), 5);
+    for (i, &b) in bears.iter().enumerate() {
+        let asking = d.game.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. }));
+        if i == 4 {
+            assert!(!asking, "a fifth target for 4 damage");
+            break;
+        }
+        assert!(asking, "target {} asked", i + 1);
+        d.answer(Response::Target(TargetChoice::Object(b)));
+    }
+}

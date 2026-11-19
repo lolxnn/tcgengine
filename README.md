@@ -82,10 +82,15 @@ cargo cr check               # every rule cited in code and notes still matches 
 ### Tests
 
 ```sh
-cargo test --workspace --release
-cargo clippy --workspace --all-targets -- -D warnings
-cargo run -q --release -p tcg-golden                  # the golden game's hash
+scripts/check.sh quick [FILTER]   # seconds: changed cards, the harness tests matching FILTER
+scripts/check.sh commit           # before a commit: fmt, clippy, all tests (150 random games),
+                                  # cargo cr check, golden native == wasm, benchmark
+scripts/check.sh bench [--save]   # decisions/s vs scripts/bench-baseline.txt (fails below 85%)
 ```
+
+Each step is timed and has a time limit, so a hang fails instead of running on. The harness's
+tests are one binary (`crates/tcg-harness/tests/it/`); `TCG_SEEDS=N` sets how many random games
+the property tests play (30 by default).
 
 `node scripts/choice-audit.mjs` plays random games through the simulator's wasm session and
 checks every decision the page has to show: each option points at something on screen or in the

@@ -28,11 +28,17 @@ fn vanilla_pool_is_read_from_oracle_data() {
 
 /// Random games terminate with an outcome; at default limits none ends on a limit; card
 /// conservation holds (the number of physical cards never changes; tokens aren't cards).
+/// How many random games the property tests play: 30 while iterating, `TCG_SEEDS=150` (the
+/// commit gate, `scripts/check.sh commit`) for the full sweep.
+fn seeds(default: u64) -> u64 {
+    std::env::var("TCG_SEEDS").ok().and_then(|s| s.parse().ok()).unwrap_or(default)
+}
+
 #[test]
 fn random_games_terminate_and_conserve_cards() {
     let db = db();
     let mut limit_draws = 0;
-    for seed in 0..150 {
+    for seed in 0..seeds(30) {
         let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
         let objects = g.card_count();
         let mut rng = Pcg64::new(u128::from(seed), 3);
@@ -81,7 +87,7 @@ fn snapshot_resume_at_every_suspension() {
 #[test]
 fn replays_round_trip_and_detect_tampering() {
     let db = db();
-    for seed in 0..30 {
+    for seed in 0..seeds(30).min(30) {
         let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
         play_out(&mut g, &mut Pcg64::new(u128::from(seed), 5));
         let mut replay = g.replay();
@@ -141,5 +147,5 @@ fn spectators_never_see_hidden_cards() {
 #[test]
 fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
-    assert_eq!(hex, "9998cfbab2d14598573bc602b3ae1936", "if intentional, re-pin here and nowhere else");
+    assert_eq!(hex, "e1fdf26d27464a2c2fcaa7bed868fd43", "if intentional, re-pin here and nowhere else");
 }

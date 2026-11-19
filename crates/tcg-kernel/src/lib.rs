@@ -28,6 +28,7 @@ mod protocol;
 mod replace;
 mod setup;
 mod state;
+pub mod stats;
 mod triggers;
 mod value;
 mod view;

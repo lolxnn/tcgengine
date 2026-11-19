@@ -327,6 +327,7 @@ impl Game {
     /// An object's characteristics (P5): projected, or copiable values for objects outside the
     /// projected zones (libraries, while no rule ranges over them).
     pub fn chars(&self, id: ObjectId) -> Option<Chars> {
+        crate::stats::CHARS.bump();
         self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id))
     }
 
@@ -522,6 +523,7 @@ impl Game {
     }
 
     fn project_with(&self, hyp: Hyp) -> Projection {
+        crate::stats::PROJECT.bump();
         // Projected zones: everything but libraries (no K3 rule ranges over a library).
         let mut partial: Partial = BTreeMap::new();
         let mut ids: Vec<ObjectId> = Vec::new();

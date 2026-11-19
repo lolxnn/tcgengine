@@ -315,7 +315,11 @@ impl Game {
             Some((_, prog)) => {
                 (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone())
             }
-            None => (true, self.card_additional_cost(self.state.object(o).expect("card").card)),
+            // A permanent spell: an Aura targets what it will enchant (303.4a).
+            None => {
+                let card = self.state.object(o).expect("card").card;
+                (self.targets_possible(ctx, &[], &self.aura_targets(card)), self.card_additional_cost(card))
+            }
         };
         if !header_ok {
             return Err(Unplayable::NoTargets);
@@ -869,6 +873,7 @@ impl Game {
         // Per source: (free colors, free units, filter: (colors, units, its mana cost)).
         type Filter = Option<(u8, u32, tcg_ir::ManaCost)>;
         let mut tapped: Vec<(ObjectId, u8, u32, Filter)> = Vec::new();
+        let mut over = false;
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
             if let Some(only) = self.restricted_producer(o, a)
@@ -908,8 +913,12 @@ impl Game {
                     t.3 = Some((mask, n, c));
                 }
                 None => {
-                    if t.2 != 0 && (t.1 != mask || t.2 != n) {
-                        unknown = true;
+                    // One tap, either ability: the union of colors is exact when both make the
+                    // same amount ({W} or {B}: Plains made a Swamp); with different amounts the
+                    // union at the larger amount is an upper bound (it may say yes wrongly,
+                    // never no).
+                    if t.2 != 0 && t.2 != n {
+                        over = true;
                     }
                     t.1 |= mask;
                     t.2 = t.2.max(n);
@@ -945,10 +954,12 @@ impl Game {
                 break;
             }
         }
-        match (any_ok, unknown) {
-            (_, true) => Afford::Unknown,
-            (true, false) => Afford::Payable,
-            (false, false) => Afford::Unpayable,
+        match (any_ok, unknown, over) {
+            (_, true, _) => Afford::Unknown,
+            (true, false, true) => Afford::Unknown,
+            (true, false, false) => Afford::Payable,
+            // Even the upper bound can't pay.
+            (false, false, _) => Afford::Unpayable,
         }
     }
 
@@ -1119,9 +1130,17 @@ impl Game {
     fn targets_of(&self, key: ProgKey) -> Vec<tcg_ir::Target> {
         match self.header(key) {
             Some(p) => p.header.targets.clone(),
-            None if self.enchant_players(key.card).is_some() => alloc::vec![tcg_ir::Target {
+            None => self.aura_targets(key.card),
+        }
+    }
+
+    /// 303.4a, 702.5d: an Aura spell's target slot, from its "Enchant …" ability (none for other
+    /// cards).
+    fn aura_targets(&self, card: crate::db::CardId) -> Vec<tcg_ir::Target> {
+        match () {
+            _ if self.enchant_players(card).is_some() => alloc::vec![tcg_ir::Target {
                 bind: tcg_ir::Bind(0),
-                from: self.enchant_players(key.card).expect("enchant player"),
+                from: self.enchant_players(card).expect("enchant player"),
                 min: 1,
                 max: 1,
                 divide: None,
@@ -1130,8 +1149,8 @@ impl Game {
                 other_than: Vec::new(),
                 mode: None,
             }],
-            None => self
-                .enchant_pred(key.card)
+            _ => self
+                .enchant_pred(card)
                 .map(|pred| {
                     alloc::vec![tcg_ir::Target {
                         bind: tcg_ir::Bind(0),
@@ -1337,6 +1356,19 @@ impl Game {
                         }
                     }
                     let (player, slot) = (c.player, c.slot);
+                    // 601.2d: each target of an uneven division receives at least one, so there
+                    // are at most as many targets as there is to divide.
+                    let mut t = t.clone();
+                    if let Some(q) = &t.divide
+                        && !t.evenly
+                    {
+                        let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                        let amount = self.eval(ctx, &env, q).int().max(0) as u32;
+                        if amount < t.min {
+                            return self.abandon_cast();
+                        }
+                        t.max = t.max.min(amount);
+                    }
                     if t.max == 1 && t.min == 1 {
                         if among.is_empty() {
                             return self.abandon_cast();

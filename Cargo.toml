@@ -6,3 +6,8 @@ members = ["crates/tcg-base", "crates/tcg-ir", "crates/tcg-kernel", "crates/tcg-
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
+
+# Tests and tools run optimised (random games are CPU-bound); incremental so a kernel edit
+# doesn't rebuild everything from scratch. Determinism doesn't depend on it.
+[profile.release]
+incremental = true

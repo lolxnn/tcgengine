@@ -183,6 +183,7 @@ impl Game {
 
     /// Every acceptable response to the pending decision, in a canonical order (v0.5 B.5).
     pub fn legal(&self, out: &mut Vec<Response>) {
+        crate::stats::LEGAL.bump();
         out.clear();
         let Some(p) = &self.pending else { return };
         let epoch = self.state.log().len();
@@ -201,6 +202,7 @@ impl Game {
 
     /// Answer the pending decision. On error the game is unchanged.
     pub fn respond(&mut self, id: DecisionId, r: Response) -> Result<(), RulesError> {
+        crate::stats::RESPOND.bump();
         let pending = self.pending.as_ref().ok_or(RulesError::GameOver)?;
         if pending.id != id {
             return Err(RulesError::WrongDecision { expected: pending.id });

@@ -147,12 +147,39 @@ fn auto_pass_stops_are_predictable() {
         };
         let mut mains = std::collections::BTreeSet::new();
         let mut st = s.command("auto 1 1 -");
+        // Progress: the same position (turn, step, stack) for 50 answers in a row is a cycle.
+        let (mut at, mut same) = (String::new(), 0);
+        // Like a player: a spell given up on (its payment cancelled: auto-pay leaves some routes,
+        // through filter lands, to the player) isn't tried again that turn.
+        let mut casting: Option<(u32, String)> = None;
+        let mut gave_up: Vec<(u32, String)> = Vec::new();
         for _ in 0..1500 {
             if st.contains("\"pending\":null") {
                 break;
             }
             let step = st.split("\"step\":\"").nth(1).unwrap().split('"').next().unwrap().to_string();
             let (turn, active) = (num(&st, "\"turn\":"), num(&st, "\"active\":"));
+            let pos = format!("{turn} {step} {}", st.matches("\"oid\"").count());
+            same = if pos == at { same + 1 } else { 0 };
+            at = pos;
+            if same == 50 {
+                // The game so far, to reproduce the cycle (`Session::load_replay`).
+                let path = tcg_harness::repo_root().join("target/session-cycle.replay");
+                std::fs::write(&path, s.replay_text()).unwrap();
+                eprintln!("replay written to {}", path.display());
+            }
+            assert!(
+                same < 50,
+                "seed {seed}: no progress at {at}; pending: {}; pools: {:?}; objects: {:?}",
+                st.split("\"pending\":").nth(1).map_or(String::new(), |x| x.chars().take(300).collect()),
+                st.match_indices("\"pool\":")
+                    .map(|(i, _)| st[i..].chars().take(40).collect::<String>())
+                    .collect::<Vec<_>>(),
+                st.split("{\"id\":")
+                    .filter(|o| o.contains("\"zone\":\"battlefield\"") || o.contains("\"tapped\""))
+                    .map(|o| o.chars().take(160).collect::<String>())
+                    .collect::<Vec<_>>()
+            );
             let decider = num(&st, "\"pending\":{\"decider\":");
             if st.contains("\"type\":\"priority\"") && st.contains("\"stack\":[]") {
                 assert!(
@@ -165,12 +192,37 @@ fn auto_pass_stops_are_predictable() {
             let opts: Vec<&str> = st.split("{\"i\":").skip(1).collect();
             let find =
                 |p: &dyn Fn(&str) -> bool| opts.iter().find(|o| p(o)).map(|o| o.split(',').next().unwrap().to_string());
-            let pick = find(&|o| o.contains("\"cat\":\"play\"") || o.contains("\"cat\":\"cast\""))
-                .or_else(|| find(&|o| o.contains("\"cat\":\"attack\"") || o.contains("\"cat\":\"pick\"")))
-                .or_else(|| find(&|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
-                .unwrap_or_else(|| "0".into());
+            let label =
+                |o: &str| o.split("\"label\":\"").nth(1).and_then(|l| l.split('"').next()).unwrap_or("").to_string();
+            let pick = find(&|o| {
+                (o.contains("\"cat\":\"play\"") || o.contains("\"cat\":\"cast\""))
+                    && !gave_up.contains(&(turn, label(o)))
+            })
+            .or_else(|| find(&|o| o.contains("\"cat\":\"attack\"") || o.contains("\"cat\":\"pick\"")))
+            .or_else(|| find(&|o| o.contains("\"cat\":\"pass\"") || o.contains("\"cat\":\"done\"")))
+            .unwrap_or_else(|| "0".into());
+            let chosen = opts.iter().find(|o| o.split(',').next() == Some(pick.as_str())).copied().unwrap_or("");
+            if chosen.contains("\"cat\":\"cast\"") {
+                casting = Some((turn, label(chosen)));
+            } else if chosen.contains("\"cat\":\"cancel\"") {
+                gave_up.extend(casting.take());
+            } else if chosen.contains("\"cat\":\"pass\"") {
+                casting = None;
+            }
+            // Every command answers fast: a slow one fails here, naming where (not a silent hang).
+            let option: String = opts
+                .iter()
+                .find(|o| o.split(',').next() == Some(pick.as_str()))
+                .map_or(String::new(), |o| o.chars().take(200).collect());
+            let t = std::time::Instant::now();
             s.command(&format!("respond {pick} -"));
             st = s.command("auto 1 1 -");
+            let took = t.elapsed();
+            assert!(
+                took < std::time::Duration::from_secs(1),
+                "seed {seed} turn {turn}: answering {pick} took {took:?}; option: {option}; now: {}",
+                st.split("\"pending\":").nth(1).map_or(String::new(), |x| x.chars().take(300).collect())
+            );
         }
         let last = num(&st, "\"turn\":");
         for t in 1..last {

@@ -17,6 +17,8 @@ use tcg_base::Pcg64;
 use tcg_ir::{CardDef, CardType};
 use tcg_kernel::*;
 
+pub mod trace;
+
 /// A pool of cards with what the UI shows about them.
 pub struct Pool {
     pub db: Arc<CardDb>,
@@ -301,6 +303,7 @@ const COLORS: [&str; 6] = ["W", "U", "B", "R", "G", "C"];
 
 impl Session {
     pub fn new(pool: Pool) -> Session {
+        trace::watch();
         Session {
             pool,
             game: None,
@@ -320,6 +323,8 @@ impl Session {
 
     /// Handle one text command; the answer is JSON.
     pub fn command(&mut self, cmd: &str) -> String {
+        trace::COMMAND.bump();
+        trace::doing(|| format!("command {}", cmd.lines().next().unwrap_or("").chars().take(60).collect::<String>()));
         let (head, rest) = cmd.split_once(|c: char| c.is_whitespace()).unwrap_or((cmd, ""));
         let r = match head {
             "pool" => Ok(self.pool_json()),
@@ -713,7 +718,18 @@ impl Session {
     ///   putting it there themselves (they hold priority only by choice);
     /// - any other step stops only if it is one of `stops` and the player has something to do.
     fn auto(&mut self, pay: bool, pass: bool, stops: &[Step]) -> Result<(), String> {
-        for _ in 0..3000 {
+        for k in 0..3000 {
+            trace::AUTO_ITER.bump();
+            trace::doing(|| {
+                let g = self.game().ok();
+                format!(
+                    "auto iteration {k}: turn {:?} step {:?}, stack {:?}, pending {:?}",
+                    g.map(|g| g.turn_number()),
+                    g.and_then(|g| g.step()),
+                    g.map(|g| g.stack_len()),
+                    g.and_then(|g| g.pending()).map(|p| format!("{:?}", p.kind).chars().take(120).collect::<String>())
+                )
+            });
             let before = self.answers.len();
             if pay {
                 self.auto_pay()?;
@@ -801,7 +817,10 @@ impl Session {
     fn auto_pay(&mut self) -> Result<(), String> {
         for _ in 0..200 {
             match pay_pick(self.game()?, true) {
-                Some(i) => self.respond(i as u32)?,
+                Some(i) => {
+                    trace::AUTO_PAY.bump();
+                    self.respond(i as u32)?
+                }
                 None => break,
             }
         }
@@ -1781,6 +1800,16 @@ impl Session {
 
     /// The state as an audience sees it: `all`, `p1`/`p2`, or (default) whoever decides now.
     pub fn state(&self, view: &str) -> Result<String, String> {
+        trace::doing(|| {
+            let g = self.game().ok();
+            format!(
+                "state: turn {:?} step {:?}, pending {}",
+                g.map(|g| g.turn_number()),
+                g.and_then(|g| g.step()),
+                g.and_then(|g| g.pending())
+                    .map_or(String::new(), |p| format!("{:?}", p.kind).chars().take(400).collect())
+            )
+        });
         let g = self.game()?;
         let audience = match view {
             "all" => Audience::Omniscient,
@@ -2045,6 +2074,7 @@ mod wasm {
 /// what to do. With `lookahead`, a mana ability is preferred when finishing the payment
 /// greedily after it (on a copy of the game) succeeds.
 fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
+    trace::PAY_PICK.bump();
     let p = g.pending()?;
     let (generic, colored) = g.paying()?;
     let pool = g.pool(p.decider);
@@ -2069,6 +2099,7 @@ fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             // What each mana ability can make, found by trying it on a copy (a snapshot
             // is cheap, P3): the pool difference, or the colors it lets the player choose.
             let produces = |r: &Response| -> Vec<usize> {
+                trace::COPY.bump();
                 let mut h = g.clone();
                 if h.respond(p.id, r.clone()).is_err() {
                     return Vec::new();
@@ -2114,6 +2145,7 @@ fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             // Lookahead: the greedy choice first, then the other sources; the first after
             // which a greedy finish completes the payment (on a copy) is taken.
             let finishes = |i: usize| {
+                trace::COPY.bump();
                 let mut h = g.clone();
                 if h.respond(p.id, legal[i].clone()).is_err() {
                     return false;

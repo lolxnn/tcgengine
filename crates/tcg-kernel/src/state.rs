@@ -98,6 +98,8 @@ pub(crate) struct Object {
     pub counters: Vec<(String, u32)>,
     /// 111.1
     pub token: bool,
+    /// 114.1: an emblem, a marker in the command zone (not a card).
+    pub emblem: bool,
     /// 702.2b: dealt damage by a deathtouch source since damage was last removed.
     pub deathtouched: bool,
     /// Players who know which card this is (P8).
@@ -509,8 +511,8 @@ impl State {
     }
     /// Objects that are physical cards (abilities on the stack excluded).
     pub fn card_count(&self) -> u32 {
-        // Physical cards: not abilities on the stack, not tokens (111.1).
-        self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE && !o.token).count() as u32
+        // Physical cards: not abilities on the stack, not tokens (111.1), not emblems (114.1).
+        self.core.objects.iter().filter(|(_, o)| o.instance != NO_INSTANCE && !o.token && !o.emblem).count() as u32
     }
 
     /// Players still in the game, in turn order starting with `from`.
@@ -565,6 +567,7 @@ impl State {
             attached: None,
             counters: Vec::new(),
             token: false,
+            emblem: false,
             deathtouched: false,
             face_down: false,
             transformed: false,
@@ -921,6 +924,7 @@ impl State {
                             attached: None,
                             counters: Vec::new(),
                             token: false,
+                            emblem: false,
                             deathtouched: false,
                             face_down: false,
                             transformed: false,
@@ -962,6 +966,7 @@ impl State {
                             owner: *controller,
                             timestamp: ts,
                             token: true,
+                            emblem: false,
                             deathtouched: false,
                             face_down: false,
                             transformed: false,
@@ -1200,6 +1205,7 @@ impl State {
                                 attached: None,
                                 counters: Vec::new(),
                                 token: true,
+                                emblem: false,
                                 deathtouched: false,
                                 face_down: false,
                                 transformed: false,
@@ -1242,6 +1248,7 @@ impl State {
                                 attached: None,
                                 counters: Vec::new(),
                                 token: false,
+                                emblem: true,
                                 deathtouched: false,
                                 face_down: false,
                                 transformed: false,
@@ -1380,6 +1387,7 @@ impl State {
             attached: None,
             counters: Vec::new(),
             token: old.token,
+            emblem: false,
             deathtouched: false,
             face_down: false,
             transformed: false,
@@ -1434,6 +1442,7 @@ impl State {
                 s.u32(*n);
             }
             s.bool(o.token);
+            s.bool(o.emblem);
             s.bool(o.deathtouched);
             s.bool(o.face_down);
             if let Some(p) = o.attached_player {

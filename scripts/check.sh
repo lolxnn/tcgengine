@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# The development loop, in tiers. Every step is timed and has a time limit: a step that runs
+# past it is killed and reported (a hang, or a regression worth looking at), never waited out.
+#
+#   scripts/check.sh quick [FILTER]   seconds: `tcg check` on changed cards, the harness tests
+#                                     matching FILTER (e.g. k7_nph), 30 random games
+#   scripts/check.sh commit           before every commit: fmt, clippy, all tests with 150
+#                                     random games, `cargo cr check`, golden native == wasm, bench
+#   scripts/check.sh bench [--save]   decisions/s on fixed random games vs scripts/bench-baseline.txt
+#                                     (fails below 85% of it; --save records a new baseline)
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+# Everything is also appended to target/check.log: `tail -f target/check.log` follows a run live.
+LOG=target/check.log
+mkdir -p target
+note() { echo "$@" | tee -a "$LOG"; }
+
+# step NAME LIMIT_SECONDS CMD...: run CMD with a time limit, streaming its output (each test
+# prints as it finishes; libtest warns about a test running over 60 s), with a heartbeat every
+# 15 s naming the step and its last line. Stops on failure.
+step() {
+  local name=$1 limit=$2; shift 2
+  local start=$SECONDS out
+  out=$(mktemp)
+  note "▶ $name (limit ${limit}s)"
+  perl -e '$SIG{ALRM} = sub { kill "TERM", -$$; exit 124 }; alarm shift; setpgrp(0, 0); system(@ARGV) == 0 or exit 1; exit 0' \
+    "$limit" "$@" > >(tee -a "$LOG" "$out" | sed -u 's/^/    /') 2>&1 &
+  local pid=$!
+  while kill -0 $pid 2>/dev/null; do
+    sleep 1
+    local t=$((SECONDS - start))
+    if [ $((t % 15)) -eq 0 ]; then
+      note "  … $name: ${t}s — $(grep -v '^$' "$out" | tail -1 | cut -c1-100)"
+    fi
+  done
+  wait $pid
+  local rc=$?
+  local took=$((SECONDS - start))
+  rm -f "$out"
+  if [ $rc -eq 0 ]; then
+    note "✔ $name ${took}s"
+  else
+    if [ $rc -eq 124 ]; then note "✘ $name: TIME LIMIT (${limit}s)"; else note "✘ $name: FAILED after ${took}s"; fi
+    exit 1
+  fi
+}
+
+bench() {
+  cargo build -q --release -p tcg-cli || exit 1
+  # Best of two runs (the machine's noise only ever slows a run down).
+  local best=0 r
+  for _ in 1 2; do
+    r=$(./target/release/tcg bench --games 40 | sed -E 's/.* ([0-9]+) decisions\/s.*/\1/')
+    [ "$r" -gt "$best" ] && best=$r
+  done
+  local file=scripts/bench-baseline.txt
+  if [ "${1:-}" = "--save" ] || [ ! -f "$file" ]; then
+    echo "$best" >"$file"
+    echo "  bench: $best decisions/s (saved as the baseline)"
+    return 0
+  fi
+  local base
+  base=$(cat "$file")
+  local pct=$((best * 100 / base))
+  echo "  bench: $best decisions/s, ${pct}% of the baseline ($base)"
+  if [ "$pct" -lt 85 ]; then
+    echo "  REGRESSION: more than 15% slower (if intended: scripts/check.sh bench --save)"
+    return 1
+  fi
+}
+
+note "=== check.sh ${1:-quick} $(date +%T)"
+case "${1:-quick}" in
+  quick)
+    filter=${2:-}
+    step build 300 cargo build -q --release -p tcg-cli
+    cards=$(git status --porcelain -- cards/oracle | awk '{print $NF}' | grep '\.card$' || true)
+    if [ -n "$cards" ]; then
+      # shellcheck disable=SC2086
+      step "tcg check ($(echo "$cards" | wc -l | tr -d ' ') cards)" 120 \
+        sh -c "./target/release/tcg check $(echo $cards) | grep -v ': playable' | grep . && exit 1 || exit 0"
+    fi
+    step "harness tests ${filter:-(all)}" 300 cargo test --release -p tcg-harness --test it -- "$filter"
+    ;;
+  commit)
+    step fmt 60 cargo fmt --all
+    step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
+    step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo test --release --workspace
+    step "cr check" 120 cargo cr check
+    step "golden native == wasm" 400 sh -c \
+      'cargo build -q --release -p tcg-golden --target wasm32-unknown-unknown &&
+       test "$(cargo run -q --release -p tcg-golden)" = "$(node scripts/golden-wasm.mjs)"'
+    bench || exit 1
+    echo "  all green"
+    ;;
+  bench)
+    bench "${2:-}" || exit 1
+    ;;
+  *)
+    sed -n 2,12p "$0"
+    exit 2
+    ;;
+esac

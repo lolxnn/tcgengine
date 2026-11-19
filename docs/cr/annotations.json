@@ -797,7 +797,7 @@
     {
       "rule": "303.4a",
       "status": "implemented",
-      "reasoning": "An Aura spell targets what its enchant ability allows (a synthesized target slot).",
+      "reasoning": "An Aura spell targets what its enchant ability allows (a synthesized target slot). Castability checks the same slot (aura_targets): an Aura with nothing it could enchant isn't offered.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],
@@ -1365,7 +1365,7 @@
     {
       "rule": "601.2d",
       "status": "implemented",
-      "reasoning": "Divisions are announced right after the targets (each at least 1), or divided evenly; bound as shares.",
+      "reasoning": "Divisions are announced right after the targets (each at least 1), or divided evenly; bound as shares. An uneven division caps its slot at the amount (at most as many targets as there is to divide); fewer than the slot's minimum abandons the cast.",
       "code": [
         "crates/tcg-kernel/src/cast.rs"
       ],

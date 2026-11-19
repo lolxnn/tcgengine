@@ -8,7 +8,7 @@ f971a597-caa7-4289-ae8f-1efdc9abb593	Chained Throatseeker	can.t attack unless th
 eb23aed0-c450-4e57-96f2-2866dceca004	Jin-Gitaxias, Core Augur	maximum hand size modified (402.2)	maximum hand size is (reduced|increased)	9	recurring
 e5128230-3535-4f77-8b97-20d0791e7b1d	Psychic Surgery	a trigger on shuffling a library (701.24)	whenever an opponent shuffles	2	recurring
 6d56aeb1-0a50-46b6-abdb-cd6575a98dc3	Praetor's Grasp	play a card exiled face down for as long as it remains exiled (406.3)	you may play that card for as long as it remains exiled	11	general
-a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	Bludgeon Brawl	artifacts become Equipment with a granted equip ability	is an Equipment with equip	1	one-off
+a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	Bludgeon Brawl	very problematic (docs/corpus/problematic-cards.md)	is an Equipment with equip	1	one-off
 e45f0a12-e1ca-432f-a208-9359dd18513d	Rage Extractor	a spell with a Phyrexian symbol in its mana cost (107.4f)	with \{[HP]\} in its mana cost	1	one-off
 9b844a0c-590f-46c7-b53e-c99398e0d8c0	Spinebiter	assign combat damage as though it weren't blocked (510.1c)	as though it weren.t blocked	16	general
 dbf0ad03-ab31-49d2-89b1-05b45948a61f	Vorinclex, Voice of Hunger	add mana when a land is tapped for mana; doesn't untap next untap step (605.1b)	whenever you tap a land for mana, add	5	recurring

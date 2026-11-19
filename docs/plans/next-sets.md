@@ -2,7 +2,7 @@
 
 Status: **in progress** (2026-11-18). Decisions taken while you were away, following §3's
 recommendation: finish the started blocks first, whole blocks, Dragon's Maze's split cards
-later, no release tag without you. Progress: Mirrodin Besieged 147/150, New Phyrexia 63/170
+later, no release tag without you. Progress: Mirrodin Besieged 147/150, New Phyrexia 152/170
 (branch `k7-mbs-nph`; v0.5 "K7 status: Mirrodin Besieged and New Phyrexia").
 
 Done so far: Magic 2012 (234), Scars of Mirrodin (234), Innistrad (254): 722 cards, all
@@ -21,7 +21,7 @@ work; they aren't exact.
 | Primitive | Cards | Note |
 |---|---:|---|
 | Hybrid mana `{W/U}`, `{2/W}` (107.4e, 202.2d) | 734 | `ManaCost::parse` rejects it today; paying, colors, mana value, devotion all read it |
-| Phyrexian mana `{W/P}` (107.4f) | 68 | the same cost model, plus paying 2 life |
+| Phyrexian mana `{W/P}` (107.4f) | 68 | **done** (New Phyrexia) |
 | Designations: monstrous, monarch, renowned, … (`docs/corpus/effects.md`) | ~190 | a named mark on an object or player with rules attached |
 | Extra turns, additional combat phases (500.7, 500.8) | 59 + 46 | turn structure |
 | Split cards and fuse (709, 702.102) | set-dependent | the card model: two halves on one card |
