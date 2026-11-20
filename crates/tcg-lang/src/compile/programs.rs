@@ -39,6 +39,15 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
         return err(f, "(target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q])");
     }
     let num = |k: &str| named.get(k).copied().flatten().and_then(Sx::atom).and_then(|a| a.parse::<u32>().ok());
+    // A target count is a number written on the card; a computed one ("up to X target
+    // creatures") isn't supported and was silently read as one target (Nyssa of Traken, c1).
+    for k in ["up-to", "count", "min"] {
+        if let Some(v) = named.get(k).copied().flatten()
+            && num(k).is_none()
+        {
+            return err(v, format!(":{k} takes a number; a computed number of targets isn't supported yet"));
+        }
+    }
     let (mut min, max) = if let Some(n) = num("up-to") {
         (0, n)
     } else if let Some(n) = num("count") {
