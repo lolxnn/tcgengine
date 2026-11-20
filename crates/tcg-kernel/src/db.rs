@@ -268,6 +268,39 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     if !spell_card && spells > 0 {
         return Err("a permanent card with a spell ability".into());
     }
+    // Every trigger pattern it has must be one the kernel can match (triggers.rs, triggerable):
+    // its triggered abilities, the delayed triggers its effects create, and trigger modifiers.
+    let pattern_ok = |p: &tcg_ir::EventPattern| -> Result<(), String> {
+        if crate::triggers::triggerable(p.kind) {
+            Ok(())
+        } else {
+            Err(alloc::format!("a trigger on {:?} events, which never trigger", p.kind))
+        }
+    };
+    for a in &c.abilities {
+        match a.unhidden() {
+            Ability::Triggered { pattern, .. } => pattern_ok(pattern)?,
+            Ability::Static { rules, .. } => {
+                for r in rules {
+                    if let Rule::TriggerMod { pattern, .. } = r {
+                        pattern_ok(pattern)?;
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    for p in programs(c) {
+        let mut bad = Ok(());
+        walk(&p.body, &mut |s| {
+            if let tcg_ir::Stmt::Delayed { pattern, .. } = s
+                && bad.is_ok()
+            {
+                bad = pattern_ok(pattern);
+            }
+        });
+        bad?;
+    }
     let known = |k: &str| INTRINSIC.contains(&k) || keywords.iter().any(|(n, _)| n == k);
     let rules_ok = |rules: &[Rule]| -> Result<(), String> {
         for r in rules {

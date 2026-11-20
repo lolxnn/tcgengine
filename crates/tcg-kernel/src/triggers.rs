@@ -110,6 +110,41 @@ fn kernel_only(e: &Event) -> bool {
     )
 }
 
+/// Whether a trigger pattern of this kind can trigger: `trigger_matches` has a case for it, or
+/// (state triggers, 603.8) the kernel checks it itself. A kind that can't is refused by the
+/// capability gate (db.rs), so a card naming it isn't playable instead of silently never
+/// triggering (M1: `PutCounters` compiled and never matched). Exhaustive on purpose: a new kind
+/// needs a decision here, and a sample event in the test below.
+pub(crate) fn triggerable(k: EventKind) -> bool {
+    match k {
+        EventKind::Draw
+        | EventKind::Move
+        | EventKind::Damage
+        | EventKind::LifeGain
+        | EventKind::LifeLoss
+        | EventKind::LoseGame
+        | EventKind::StepBegan
+        | EventKind::AttackerDeclared
+        | EventKind::BlockerDeclared
+        | EventKind::BlockedBy
+        | EventKind::AttackerBlocked
+        | EventKind::Blocks
+        | EventKind::State
+        | EventKind::ControlLost
+        | EventKind::Unattached
+        | EventKind::Cast
+        | EventKind::Untap
+        | EventKind::Tap
+        | EventKind::AddMana
+        | EventKind::ControlChanged
+        | EventKind::PutCounters
+        | EventKind::CreateTokens
+        | EventKind::BecomesTarget => true,
+        // 104.3: winning ends the game; nothing would resolve. A forbid rule only (Platinum Angel).
+        EventKind::WinGame => false,
+    }
+}
+
 impl Game {
     /// The triggered abilities of permanents, from the projection (v0.5 §5.6).
     fn listeners(&self) -> Vec<Listener> {
@@ -647,6 +682,12 @@ impl Game {
                     }
                 }
             }
+            // 111.1: tokens created under a player's control ("whenever you create one or more tokens").
+            (EventKind::CreateTokens, Event::CreateTokens { controller, count, .. }) => {
+                set(env, p.player, Value::Player(*controller));
+                set(env, p.amount, Value::Int(i64::from(*count)));
+                player_ok(env, *controller)
+            }
             // 122.6: counters given to an object as it enters are "put" on it: the event names the
             // object it was, the trigger sees the permanent it became.
             (EventKind::PutCounters, Event::PutCounters { object, kind, amount }) => {
@@ -714,5 +755,143 @@ impl Game {
 
     fn drop_trigger(&self, index: u32) -> Frame {
         crate::replace::propose(Cause::Procedure, alloc::vec![Event::TriggerStacked { index }])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::event::Position;
+    use crate::event::{DamageTarget, LossReason};
+    use crate::protocol::TargetChoice;
+    use crate::state::{Step, Zone};
+    use alloc::sync::Arc;
+    use tcg_ir::CardDef;
+    use tcg_ir::CardType;
+
+    /// Every kind a trigger can name matches a sample event of that kind with an otherwise
+    /// unconstrained pattern. Catches a kind with no case in `trigger_matches`.
+    #[test]
+    fn every_triggerable_kind_can_match() {
+        let forest = CardDef {
+            name: "Forest".into(),
+            oracle_id: None,
+            mana_cost: None,
+            supertypes: alloc::vec![tcg_ir::Supertype::Basic],
+            types: alloc::vec![CardType::Land],
+            subtypes: alloc::vec!["forest".into()],
+            power: None,
+            toughness: None,
+            colors: Vec::new(),
+            loyalty: None,
+            abilities: Vec::new(),
+            back: None,
+        };
+        let db = Arc::new(crate::db::CardDb::new(alloc::vec![forest]).unwrap());
+        let deck = alloc::vec![crate::db::CardId(0); 30];
+        let side = || crate::setup::PlayerSetup {
+            deck: deck.clone(),
+            battlefield: Vec::new(),
+            hand: Vec::new(),
+            graveyard: Vec::new(),
+        };
+        let setup = crate::setup::Setup {
+            players: alloc::vec![side(), side()],
+            seed: 3,
+            limits: crate::setup::Limits::default(),
+            options: crate::setup::Options::default(),
+        };
+        let g = Game::new(db, setup).unwrap();
+        let o = g.state.player(PlayerId(0)).library[0];
+        let q = g.state.player(PlayerId(1)).library[0];
+        let p = PlayerId(0);
+        let all = [
+            EventKind::Draw,
+            EventKind::Move,
+            EventKind::Damage,
+            EventKind::LifeGain,
+            EventKind::LifeLoss,
+            EventKind::LoseGame,
+            EventKind::WinGame,
+            EventKind::StepBegan,
+            EventKind::AttackerDeclared,
+            EventKind::BlockerDeclared,
+            EventKind::BlockedBy,
+            EventKind::AttackerBlocked,
+            EventKind::Blocks,
+            EventKind::State,
+            EventKind::ControlLost,
+            EventKind::Unattached,
+            EventKind::Cast,
+            EventKind::Untap,
+            EventKind::Tap,
+            EventKind::AddMana,
+            EventKind::ControlChanged,
+            EventKind::PutCounters,
+            EventKind::CreateTokens,
+            EventKind::BecomesTarget,
+        ];
+        for k in all {
+            let sample = match k {
+                EventKind::Draw => Event::Draw { player: p, card: Some(o) },
+                EventKind::Move => Event::Move {
+                    object: o,
+                    card: None,
+                    from: Zone::Library,
+                    to: Zone::Hand,
+                    position: Position::Top,
+                    tapped: false,
+                    controller: None,
+                    new: Some(q), // applied moves name the new object
+                },
+                EventKind::Damage => Event::Damage {
+                    source: o,
+                    to: DamageTarget::Player(p),
+                    amount: 1,
+                    combat: false,
+                    deathtouch: false,
+                    wither: false,
+                    infect: false,
+                    unpreventable: false,
+                },
+                EventKind::LifeGain => Event::LifeGain { player: p, amount: 1 },
+                EventKind::LifeLoss => Event::LifeLoss { player: p, amount: 1 },
+                EventKind::LoseGame => Event::LoseGame { player: p, reason: LossReason::Life },
+                EventKind::StepBegan => Event::StepBegan { step: Step::Upkeep },
+                EventKind::AttackerDeclared => Event::AttackerDeclared { attacker: o, defender: p, planeswalker: None },
+                EventKind::BlockerDeclared | EventKind::BlockedBy => Event::BlockerDeclared { blocker: o, attacker: q },
+                EventKind::AttackerBlocked => Event::AttackerBlocked { attacker: o },
+                EventKind::Blocks => Event::Blocks { blocker: o },
+                EventKind::ControlLost | EventKind::ControlChanged => {
+                    Event::ControlChanged { object: o, from: p, to: PlayerId(1) }
+                }
+                EventKind::Unattached => Event::Unattach { object: o, from: q },
+                EventKind::Cast => Event::Cast { spell: o },
+                EventKind::Untap => Event::Untap { object: o },
+                EventKind::Tap => Event::Tap { object: o },
+                EventKind::AddMana => Event::AddMana { player: p, color: 0, amount: 1, source: None, only: None },
+                EventKind::PutCounters => Event::PutCounters { object: o, kind: "+1/+1".into(), amount: 1 },
+                EventKind::CreateTokens => Event::CreateTokens {
+                    card: crate::db::CardId(0),
+                    controller: p,
+                    count: 1,
+                    tapped: false,
+                    attacking: Vec::new(),
+                    pt: None,
+                    created: Vec::new(),
+                },
+                EventKind::BecomesTarget => Event::BecameTarget { object: q, slot: 0, target: TargetChoice::Object(o) },
+                // Not matched against events: state triggers are checked by the kernel (603.8),
+                // and a win can't trigger.
+                EventKind::State | EventKind::WinGame => continue,
+            };
+            assert!(triggerable(k), "{k:?}");
+            let ctx = Ctx { this: o, you: p, it: None };
+            let mut env = Vec::new();
+            assert!(
+                g.trigger_matches(&EventPattern::new(k), ctx, &mut env, Cause::Effect, &sample, &BTreeMap::new()),
+                "a {k:?} pattern never matches a {k:?} event"
+            );
+        }
     }
 }

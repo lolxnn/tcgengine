@@ -113,7 +113,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/combat.rs`** (165 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `enumerate`
-- **`src/db.rs`** (379 lines): The card database and the capability gate (v0.5 B.12).
+- **`src/db.rs`** (412 lines): The card database and the capability gate (v0.5 B.12).
   - types: `CardId`, `DbError`, `CardDb`
   - fns: `canon`, `has_spend_rule`, `back_of`, `is_generated`, `new`, `with_keywords`, `creature_types`, `token_id`, `keyword_holder`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `walk`, `programs`, `token_defs`
 - **`src/event.rs`** (572 lines): Events: the only way the game changes (v0.5 §5.3).
@@ -173,9 +173,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/subtypes.rs`** (205 lines): Subtype sets (205.3), generated from `docs/cr/cr.txt` (CR effective Nov 6, 2026) by the list in each rule; `subtype_sets_match_the_cr` (tcg-harness) checks them against the CR.
   - types: `SubtypeSet`
   - fns: `normalized`, `set_of`
-- **`src/triggers.rs`** (719 lines): Triggered abilities (v0.5 §5.6; 603).
+- **`src/triggers.rs`** (858 lines): Triggered abilities (v0.5 §5.6; 603).
   - types: `Listener`, `Before`
-  - fns: `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `listeners`, `state_triggers`, `before_batch`, `match_triggers`, `chapter_crossed`, `chapters`, `once_ok`, `trigger_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `drop_trigger`
+  - fns: `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `triggerable`, `listeners`, `state_triggers`, `before_batch`, `match_triggers`, `chapter_crossed`, `chapters`, `once_ok`, `trigger_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `drop_trigger`, `every_triggerable_kind_can_match`
 - **`src/value.rs`** (157 lines): Runtime values of program bindings (ir-v2 §6.2).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`

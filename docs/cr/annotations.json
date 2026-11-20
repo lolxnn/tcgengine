@@ -1671,9 +1671,10 @@
     {
       "rule": "603.2",
       "status": "implemented",
-      "reasoning": "After each batch, applied events are matched against listeners from projected abilities; each instance is an AbilityTriggered event.",
+      "reasoning": "triggers.rs triggerable(): the pattern kinds trigger matching handles, exhaustive; the capability gate refuses triggers, delayed triggers and trigger modifiers of any other kind; a unit test matches a sample event of every triggerable kind (M1: catches a kind that compiles and never triggers).",
       "code": [
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/db.rs"
       ],
       "tags": [
         "k4"
