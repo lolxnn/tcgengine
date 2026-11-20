@@ -34,8 +34,25 @@ impl Game {
             }
             // 601.2a / 602.2a: announce; the journal scope covers everything until 601.2i.
             0 => {
+                // 702.37c, 708.4: casting face down is decided before the card moves: it is turned
+                // face down first, so its identity never reaches the stack.
+                if c.ability.is_none()
+                    && c.trigger.is_none()
+                    && c.mode.is_none()
+                    && c.modes.len() > 1
+                    && c.modes.iter().any(|m| m.face_down)
+                {
+                    let player = c.player;
+                    let max = c.modes.len() as u32 - 1;
+                    return Next::Ask(
+                        Frame::Cast(c),
+                        player,
+                        DecisionKind::ChooseNumber { reason: Reason::CastingCost, min: 0, max },
+                    );
+                }
                 self.state.open_scope();
                 c.stage = 1;
+                let face_down = c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face_down);
                 let e = match c.ability {
                     None => Event::Move {
                         object: c.from,
@@ -56,7 +73,12 @@ impl Game {
                         program: c.rule.clone(),
                     },
                 };
-                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e]))
+                let mut events = vec![e];
+                if face_down {
+                    let known = crate::ids::PlayerSet::only(c.player);
+                    events.insert(0, Event::TurnFace { object: c.from, down: true, known });
+                }
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
             }
             1 => {
                 c.object = self.state.log().iter().rev().find_map(|e| match e.env.event {

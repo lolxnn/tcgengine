@@ -1,0 +1,13 @@
+(card "Exalted Angel"
+  (oracle-id "2f6e9ab8-6951-4c5f-bcde-0e96e0fe87f2")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals damage, you gain that much life.
+  (triggered (dealt-damage :source (s (is this)) :amount n)
+    (gain-life you n))
+  ; Morph {2}{W}{W} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {2}{W}{W}))

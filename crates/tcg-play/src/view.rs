@@ -514,7 +514,8 @@ impl Session {
                         Response::Object(id)
                         | Response::Target(TargetChoice::Object(id))
                         | Response::Cast(id)
-                        | Response::PlayLand(id) => Some(id),
+                        | Response::PlayLand(id)
+                        | Response::TurnFaceUp(id) => Some(id),
                         Response::Activate { source, .. } | Response::ActivateMana { source, .. } => Some(source),
                         _ => None,
                     };

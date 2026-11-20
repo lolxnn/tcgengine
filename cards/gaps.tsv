@@ -11,7 +11,6 @@ layout/flip	open	710	card-model	19	18			the flip layout (card model)
 layout/prototype	open	719	card-model	19	19			the prototype layout (card model)
 layout/case	open	720	card-model	13	12			the case layout (card model)
 keyword/partner	open	702.124		187	176	7683c2b2-a06f-4691-9cc5-1968dc032885,e05efd01-0202-4bd6-bac6-c6210819d463		the partner keyword
-keyword/morph	open	702.37		184	184	170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,67457ecb-5ff2-4f5d-9039-b9e80f54bba8,92d17a26-bf73-4b62-b826-4cbe913d5c5e,979a581b-22a0-4461-8638-d219587323d7,c7a60f81-f7cb-4fd7-b422-963290964069,c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f		the morph keyword
 keyword/goad	open	701.15		85	72			the goad keyword
 keyword/cumulative upkeep	open	702.24		80	76	b3122a15-c7ab-40f1-9632-f5fbc4484c59		the cumulative upkeep keyword
 keyword/amass	open	701.47		71	70			the amass keyword
@@ -326,6 +325,7 @@ keyword/crew	built	702.122		0	0	60957bfd-2460-429a-a7a7-d99424946f83		the crew k
 keyword/cycling	built	702.29		0	0	3992369a-2158-4cf8-b7e5-be517b91c1f5,5d957045-acb2-4546-8c19-71511fd497ef,61d2f269-8674-4429-a07c-59972afd9ede		the cycling keyword
 keyword/devoid	built	702.114		0	0	5168be9b-ffca-41c5-a944-92a1a2e30779,69cd25d2-206c-4572-95e7-d66973c94358,9485db26-7e03-4a66-beeb-627a3bc6f367		the devoid keyword
 keyword/kicker	built	702.33		0	0	4af2e62f-150e-4fd0-98b0-c6e72f5f9a51,5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa,8959a147-75b1-4f4a-a699-cb354ff55e59,a5e28749-18ea-4a2b-b7d9-905cf2913d4e,a965898b-9c68-46cb-82a5-a1e11397f68f,fbe25c32-db20-464c-a0ed-d90e75b111a9		the kicker keyword
+keyword/morph	built	702.37		0	0	170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,67457ecb-5ff2-4f5d-9039-b9e80f54bba8,92d17a26-bf73-4b62-b826-4cbe913d5c5e,979a581b-22a0-4461-8638-d219587323d7,c7a60f81-f7cb-4fd7-b422-963290964069,c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f		the morph keyword
 keyword/prowess	built	702.108		0	0	01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7,32902854-2c64-431e-9d9c-9a23e52afb1b		the prowess keyword
 keyword/shadow	built	702.28		0	0	c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2,cb754749-a769-4c9c-b62b-4972dfc5069f		the shadow keyword
 keyword/ward	built	702.21		0	0	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,3f04c38b-d6bd-405f-b69c-009df87801dd,62511d43-8eaf-405a-9c81-7bd593d3a01e,8054092a-1940-4f4b-991d-81f4d384cdb1		the ward keyword

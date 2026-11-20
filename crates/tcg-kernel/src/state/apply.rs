@@ -112,7 +112,10 @@ impl State {
                     let player = self.core.objects.get(moved.0).map_or(owner, |o| o.controller);
                     self.core.players[player.0 as usize].lands_played += 1;
                 }
-                if !from.is_public() && !to.is_public() {
+                // 708.5: a card that stays face down (cast or put onto the battlefield face down) is
+                // known only to whom it was; the others see the move without the card.
+                let down = self.core.objects.get(moved.0).is_some_and(|o| o.face_down);
+                if (!from.is_public() && !to.is_public()) || down {
                     hidden_move = Some(owner);
                 }
             }
@@ -763,12 +766,18 @@ impl State {
         list.retain(|&x| x != id);
         let ts = self.timestamp();
         let all = PlayerSet::all(self.players());
+        // 708.4, 708.3: a card turned face down to be cast or put onto the battlefield face down
+        // stays face down onto the stack and the battlefield, known to whom it was; anywhere else
+        // it is revealed (708.9). A card exiled face down (406.3) is another status: cast or put
+        // onto the battlefield from exile, it is face up (Praetor's Grasp).
+        let stays_down = old.face_down && old.zone != Zone::Exile && matches!(to, Zone::Stack | Zone::Battlefield);
         let known_to = match to {
+            _ if stays_down => old.known_to,
             z if z.is_public() => all,
             Zone::Hand => PlayerSet::only(old.owner),
             _ => PlayerSet::EMPTY,
         };
-        if to.is_public() && !self.scopes.is_empty() {
+        if to.is_public() && !stays_down && !self.scopes.is_empty() {
             self.revealed.push(old.instance);
         }
         // 110.2a: the player who puts it onto the battlefield (or casts it) controls it.
@@ -787,7 +796,7 @@ impl State {
             token: old.token,
             emblem: false,
             deathtouched: false,
-            face_down: false,
+            face_down: stays_down,
             transformed: false,
             transformed_at: 0,
             base_pt: None,

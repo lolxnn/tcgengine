@@ -103,7 +103,7 @@ impl Game {
         let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
         c.free = true;
         c.modes = Vec::new();
-        c.mode = Some(CastMode { alt: None, exile: false, coupled: false });
+        c.mode = Some(CastMode { alt: None, exile: false, coupled: false, face_down: false });
         Frame::Cast(c)
     }
 

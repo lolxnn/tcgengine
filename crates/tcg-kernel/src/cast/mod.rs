@@ -130,6 +130,8 @@ pub(crate) struct CastMode {
     pub alt: Option<Cost>,
     pub exile: bool,
     pub coupled: bool,
+    /// 702.37c: cast face down (a morph ability), as a 2/2 creature; `alt` is {3}.
+    pub face_down: bool,
 }
 
 impl CastFrame {

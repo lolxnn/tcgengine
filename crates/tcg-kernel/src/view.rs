@@ -80,6 +80,9 @@ impl Game {
             let o = self.state.object(id).expect("listed object");
             let known = viewer.is_none_or(|v| o.known_to.0 & v.0 != 0 || (o.zone.is_public() && !o.face_down));
             let c = self.chars(id);
+            // 708.2a: a face-down spell's or permanent's characteristics (a 2/2) and its counters
+            // are public; only which card it is isn't.
+            let shown = known || (o.face_down && o.zone.is_public());
             ObjectView {
                 id,
                 key: o.instance,
@@ -88,9 +91,9 @@ impl Game {
                 controller: c.as_ref().map_or(o.controller, |c| c.controller),
                 tapped: o.tapped,
                 damage: o.damage,
-                power: if known { c.as_ref().and_then(|c| c.power) } else { None },
-                toughness: if known { c.as_ref().and_then(|c| c.toughness) } else { None },
-                counters: if known { o.counters.clone() } else { Vec::new() },
+                power: if shown { c.as_ref().and_then(|c| c.power) } else { None },
+                toughness: if shown { c.as_ref().and_then(|c| c.toughness) } else { None },
+                counters: if shown { o.counters.clone() } else { Vec::new() },
                 attached: o.attached,
                 attached_player: o.attached_player,
                 token: o.token,

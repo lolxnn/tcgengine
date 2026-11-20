@@ -243,18 +243,21 @@ impl Game {
     /// The copiable values of an object (613.1): its card's printed characteristics.
     pub(crate) fn base_chars(&self, id: ObjectId) -> Option<Chars> {
         let o = self.state.object(id)?;
-        // 406.3a, 708.2: a face-down card has no characteristics.
+        // 406.3a, 708.2: a face-down card has no characteristics; 708.2a: a face-down spell or
+        // permanent is a 2/2 creature with no text, no name, no subtypes and no mana cost (its
+        // copiable values: other effects apply on top).
         if o.face_down {
+            let two = matches!(o.zone, Zone::Stack | Zone::Battlefield);
             return Some(Chars {
                 card: o.card,
                 name: String::new(),
                 mana_cost: None,
                 colors: 0,
                 supertypes: Vec::new(),
-                types: Vec::new(),
+                types: if two { alloc::vec![tcg_ir::CardType::Creature] } else { Vec::new() },
                 subtypes: Vec::new(),
-                power: None,
-                toughness: None,
+                power: two.then_some(2),
+                toughness: two.then_some(2),
                 mana_value: 0,
                 controller: o.controller,
                 abilities: Vec::new(),

@@ -1055,3 +1055,103 @@ fn crew_any_number_and_attack() {
     d.pass_until(|g| g.step() == Some(Step::EndOfCombat) || g.turn_number() == 2);
     assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 18);
 }
+
+/// Morph: cast face down for {3} as a 2/2 creature with no name, text, subtypes or mana cost;
+/// nothing an opponent sees (the view, the log) names the card while it's face down; its
+/// controller may turn it face up any time they have priority by paying its morph cost, a
+/// special action (no stack), and it is the same permanent, now with its own characteristics.
+/// CR: 702.37a, 702.37c, 702.37e, 708.2a, 708.4, 708.5, 708.8, 116.2b
+#[test]
+fn morph() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Plains"; 7], hand: vec!["Exalted Angel"], ..Spec::default() },
+        Spec::default(),
+    );
+    let held = d.find(P0, "Exalted Angel", false);
+    let card = d.game.view(Audience::Omniscient).players[0].hand.iter().find(|o| o.id == held).unwrap().card.unwrap();
+    d.answer(Response::Cast(held));
+    // The way to cast it, before it moves: the face-down way is offered (the last one).
+    let DecisionKind::ChooseNumber { reason: Reason::CastingCost, max, .. } = d.pending() else {
+        panic!("the way to cast it first: {:?}", d.pending())
+    };
+    d.answer(Response::Number(max));
+    d.pay(vec![]);
+    idle(&mut d);
+    let down = *d
+        .game
+        .battlefield()
+        .iter()
+        .find(|&&o| d.game.view(Audience::Player(P0)).battlefield.iter().any(|x| x.id == o && x.card == Some(card)))
+        .expect("on the battlefield");
+    let c = d.game.chars(down).unwrap();
+    assert_eq!((c.name.as_str(), c.power, c.toughness), ("", Some(2), Some(2)), "a nameless 2/2");
+    assert!(c.is(tcg_ir::CardType::Creature) && c.subtypes.is_empty() && c.mana_cost.is_none() && !c.has("flying"));
+    let untapped = |d: &Driver| d.game.view(Audience::Omniscient).battlefield.iter().filter(|o| !o.tapped).count();
+    assert_eq!(untapped(&d), 4 + 1, "{{3}} paid: four Plains left, and the face-down creature");
+    // The invariant: P1 never sees which card it is.
+    let theirs = d.game.view(Audience::Player(P1));
+    let seen = theirs.battlefield.iter().find(|o| o.id == down).unwrap();
+    assert_eq!(seen.card, None, "the opponent's view doesn't name it");
+    assert_eq!((seen.power, seen.toughness), (Some(2), Some(2)), "its face-down characteristics are public");
+    let leak = format!("{:?}", d.game.events(Audience::Player(P1)));
+    assert!(!leak.contains(&format!("{card:?}")), "the opponent's log never names it");
+    assert!(!format!("{:?}", d.game.events(Audience::Player(P0))).is_empty());
+    // P1 can't turn it face up; P0 can, at priority, as a special action.
+    let up = Response::TurnFaceUp(down);
+    assert!(legal(&d).contains(&up), "its controller may turn it face up");
+    d.answer(up);
+    d.pay(vec![]);
+    assert_eq!(d.game.stack_len(), 0, "no stack");
+    let c = d.game.chars(down).expect("the same permanent (708.8)");
+    assert_eq!((c.name.as_str(), c.power, c.toughness), ("Exalted Angel", Some(4), Some(5)));
+    assert!(c.has("flying"));
+    assert_eq!(d.game.view(Audience::Player(P1)).battlefield.iter().find(|o| o.id == down).unwrap().card, Some(card));
+    assert_eq!(untapped(&d), 1, "{{2}}{{W}}{{W}} paid");
+    assert!(!legal(&d).contains(&Response::TurnFaceUp(down)), "face up: nothing to turn");
+}
+
+/// A face-down permanent that leaves the battlefield is revealed to all (708.9): once the 2/2
+/// dies, the opponent's view of the graveyard and their log name the card.
+/// CR: 708.9
+#[test]
+fn face_down_revealed_when_it_leaves() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Plains"; 3], hand: vec!["Exalted Angel"], ..Spec::default() },
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Shock"], ..Spec::default() },
+    );
+    let held = d.find(P0, "Exalted Angel", false);
+    let card = d.game.view(Audience::Omniscient).players[0].hand.iter().find(|o| o.id == held).unwrap().card.unwrap();
+    // {3} only: the face-down way is the only one, chosen without a question.
+    d.answer(Response::Cast(held));
+    d.pay(vec![]);
+    idle(&mut d);
+    let down = *d.game.battlefield().iter().find(|&&o| d.game.chars(o).is_some_and(|c| c.name.is_empty())).unwrap();
+    assert!(!format!("{:?}", d.game.events(Audience::Player(P1))).contains(&format!("{card:?}")));
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+    d.cast(P1, "Shock", &[TargetChoice::Object(down)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let theirs = d.game.view(Audience::Player(P1));
+    assert!(theirs.players[0].graveyard.iter().any(|o| o.card == Some(card)), "revealed in the graveyard");
+    assert!(format!("{:?}", d.game.events(Audience::Player(P1))).contains(&format!("{card:?}")), "and in the log");
+}
+
+/// Megamorph: turned face up for its megamorph cost, it gets a +1/+1 counter as it turns.
+/// CR: 702.37b, 708.11
+#[test]
+fn megamorph() {
+    let mut d = scenario(
+        Spec { battlefield: [vec!["Island"; 4]].concat(), hand: vec!["Gudul Lurker"], ..Spec::default() },
+        Spec::default(),
+    );
+    let held = d.find(P0, "Gudul Lurker", false);
+    d.answer(Response::Cast(held));
+    let DecisionKind::ChooseNumber { max, .. } = d.pending() else { panic!("{{U}} or face down for {{3}}") };
+    d.answer(Response::Number(max));
+    d.pay(vec![]);
+    idle(&mut d);
+    let down = *d.game.battlefield().iter().find(|&&o| d.game.chars(o).is_some_and(|c| c.name.is_empty())).unwrap();
+    d.answer(Response::TurnFaceUp(down));
+    d.pay(vec![]);
+    let c = d.game.chars(down).unwrap();
+    assert_eq!((c.name.as_str(), c.power, c.toughness), ("Gudul Lurker", Some(2), Some(2)), "1/1 and a counter");
+}

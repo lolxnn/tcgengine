@@ -443,6 +443,18 @@
       "text_hash": "8a0f927d3ab50028"
     },
     {
+      "rule": "116.2b",
+      "status": "implemented",
+      "reasoning": "Turning a face-down permanent face up (702.37e): Response::TurnFaceUp.",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "62467c2c0804f776"
+    },
+    {
       "rule": "116.2d",
       "status": "implemented",
       "reasoning": "(static :ignore (cost …) RULE…): Response::Ignore at priority pays the cost in its own scope and records (player, source, ability) for the turn; the ability's effect skips that player.",
@@ -3126,6 +3138,56 @@
       "text_hash": "db9c929fe2f884a5"
     },
     {
+      "rule": "702.37a",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword morph ((c cost)), read by the kernel from the card's definition (a face-down permanent has no abilities): cast_modes adds a face-down way for {3} wherever the card could be cast.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "b0b084bc74c586e6"
+    },
+    {
+      "rule": "702.37b",
+      "status": "implemented",
+      "reasoning": "defkeyword megamorph ((c cost)): a morph cost; turning it face up by paying it puts a +1/+1 counter on it first (708.11).",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "f77706c51014aa74"
+    },
+    {
+      "rule": "702.37c",
+      "status": "partial",
+      "reasoning": "The way is chosen before the card moves; TurnFace (known to the caster) precedes the move to the stack. Recorded bound: castability and timing are checked against the face-up card (a face-up card with flash could be cast face down at instant speed).",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "dadbd17980a67968"
+    },
+    {
+      "rule": "702.37e",
+      "status": "implemented",
+      "reasoning": "Response::TurnFaceUp at priority for face-down permanents the player controls with an affordable morph cost; a kernel-made program pays the cost (given, payer = controller) then turns it face up; no stack, priority again.",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "ea4d3ce8bce0d0e1"
+    },
+    {
       "rule": "702.41a",
       "status": "implemented",
       "reasoning": "Prelude defkeyword affinity ((kind pred)): a stack-zone cost reduction counting permanents matching (and kind (controlled-by you)). The parameter is a predicate (Expr::PredLit, bound as Value::Pred, read by Pred::Param in the keyword instance's context); the castability check evaluates a keyword's statics with its arguments.",
@@ -3534,6 +3596,67 @@
         "k4"
       ],
       "text_hash": "a16f4e224910f647"
+    },
+    {
+      "rule": "708.2a",
+      "status": "implemented",
+      "reasoning": "base_chars: a face-down object on the stack or battlefield is a colorless nameless 2/2 creature with no abilities, subtypes or mana cost (its copiable values; effects and copies apply on top, 708.10); in exile it has no characteristics (406.3a).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "e37ce8980bac30f5"
+    },
+    {
+      "rule": "708.4",
+      "status": "implemented",
+      "reasoning": "A card turned face down to be cast stays face down from hand to stack to battlefield (relocate: not from exile, 406.3 is another status).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "6c3a93baa06ecd28"
+    },
+    {
+      "rule": "708.5",
+      "status": "partial",
+      "reasoning": "known_to is the caster; its move's log entry is private to the owner, the others see it without the card; the view shows its face-down characteristics and counters to all, the card only to who knows it. Recorded bound: known_to doesn't follow a change of control.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/view.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "b44aa954cdb4a927"
+    },
+    {
+      "rule": "708.8",
+      "status": "implemented",
+      "reasoning": "Turning face up is a TurnFace event on the same object: effects and counters stay.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "fd4ae9efe157f7fd"
+    },
+    {
+      "rule": "708.9",
+      "status": "implemented",
+      "reasoning": "Leaving the stack or battlefield for another zone, the new object is face up and the move is public.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "f05ac0f4fd85bfb9"
     },
     {
       "rule": "712.6",

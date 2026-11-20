@@ -345,6 +345,16 @@ impl Game {
             (Frame::Program(f), r) => self.handle_program(f, r),
             (Frame::Propose(f), r) => self.handle_propose(f, r),
             (Frame::Triggers { choices: Some(v) }, Response::Number(n)) => self.put_trigger(v[n as usize]),
+            // 116.2b, 702.37e: pay the morph cost, then turn it face up; no stack, and the player
+            // receives priority again (117.3c).
+            (Frame::Priority { player, .. }, Response::TurnFaceUp(object)) => {
+                let card = self.state.object(object).expect("face-down permanent").card;
+                let (cost, mega) = self.morph(card).expect("a morph cost");
+                Next::Call(
+                    Frame::Priority { player, passes: 0, sba: true },
+                    Frame::Program(Box::new(turn_face_up(object, player, cost, mega))),
+                )
+            }
             (Frame::Priority { player, .. }, Response::PlayLand(card)) => {
                 // 116.2a; 117.3c: the player receives priority again.
                 Next::Call(
@@ -457,6 +467,7 @@ impl Game {
                 out.push(Response::Pass);
                 if let Frame::Priority { player, .. } = frame {
                     out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
+                    out.extend(self.turnable_face_up(*player).into_iter().map(Response::TurnFaceUp));
                     out.extend(self.castable(*player).into_iter().map(Response::Cast));
                     out.extend(
                         self.activatable(*player).into_iter().map(|(source, card, ability, nth)| Response::Activate {
@@ -631,4 +642,37 @@ fn whiles(stmts: &[tcg_ir::Stmt], out: &mut Vec<tcg_ir::Expr>) {
             _ => {}
         }
     }
+}
+
+/// 702.37e: "pay [the morph cost], then turn it face up", as a kernel-made program (the cost is
+/// bound as a given cost: its payer is the controller).
+/// 702.37b, 708.11: with a megamorph cost, a +1/+1 counter is put on it as it is turned face up.
+fn turn_face_up(object: ObjectId, player: PlayerId, cost: tcg_ir::Cost, mega: bool) -> crate::interp::ProgFrame {
+    use tcg_ir::{Bind, BindKind, CostPart, Expr, Header, Program, Stmt, Verb};
+    let program = Program {
+        header: Header::default(),
+        body: alloc::vec![
+            Stmt::As {
+                bind: Bind(0),
+                stmt: alloc::boxed::Box::new(Stmt::Pay {
+                    cost: tcg_ir::Cost { mana: None, parts: alloc::vec![CostPart::Given(Expr::Var(Bind(1)))] },
+                    by: Expr::You,
+                    optional: false,
+                }),
+            },
+            Stmt::If {
+                cond: Expr::Var(Bind(0)),
+                then: mega
+                    .then(|| Stmt::Verb(Verb::PutCounters { objs: Expr::This, kind: "+1/+1".into(), n: Expr::Int(1) }))
+                    .into_iter()
+                    .chain([Stmt::Verb(Verb::TurnFace { objs: Expr::This, down: false })])
+                    .collect(),
+                otherwise: Vec::new(),
+            },
+        ],
+        binds: alloc::vec![BindKind::Result, BindKind::Result],
+    };
+    let ctx = crate::interp::Ctx { this: object, you: player, it: None };
+    let env = alloc::vec![crate::Value::None, crate::Value::Cost(alloc::sync::Arc::new(cost))];
+    crate::interp::ProgFrame::rule(crate::interp::Prog::Rule(alloc::sync::Arc::new(program)), ctx, env)
 }

@@ -168,6 +168,9 @@ pub enum Response {
     Pass,
     /// 116.2a, 305.1
     PlayLand(ObjectId),
+    /// 116.2b, 702.37e: turn this face-down permanent face up (a special action), paying its
+    /// morph cost.
+    TurnFaceUp(ObjectId),
     /// 601: cast this card.
     Cast(ObjectId),
     /// 602: activate a non-mana activated ability (index among the card's abilities).

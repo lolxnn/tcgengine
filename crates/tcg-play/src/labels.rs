@@ -11,6 +11,7 @@ impl Session {
             Response::Done => ("done", "null".into()),
             Response::Cancel => ("cancel", "null".into()),
             Response::PlayLand(o) => ("play", obj(o)),
+            Response::TurnFaceUp(o) => ("activate", obj(o)),
             Response::Cast(o) => ("cast", obj(o)),
             Response::Activate { source, .. } => ("activate", obj(source)),
             Response::ActivateMana { source, .. } => ("mana", obj(source)),
@@ -161,6 +162,7 @@ impl Session {
             Response::Player(p) => format!("Player {}", p.0 + 1),
             Response::Object(o) => self.name_now(g, *o),
             Response::PlayLand(o) => format!("Play {}", self.name(*o)),
+            Response::TurnFaceUp(o) => format!("Turn {} face up", self.name(*o)),
             Response::Cast(o) => format!("Cast {}", self.name(*o)),
             Response::Activate { source, card, ability, .. } => {
                 format!("Activate {}: {}", self.name(*source), self.ability_text(*card, *ability))

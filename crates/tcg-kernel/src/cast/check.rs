@@ -6,7 +6,13 @@ use super::*;
 impl Game {
     /// The card's spell program and its index, if it has one.
     pub(super) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
-        let card = self.state.object(id)?.card;
+        let o = self.state.object(id)?;
+        // 708.2a: a face-down spell has no text: it resolves as the permanent its
+        // characteristics say (a 2/2 creature).
+        if o.face_down {
+            return None;
+        }
+        let card = o.card;
         self.db.def(card).abilities.iter().enumerate().find_map(|(i, a)| match a {
             Ability::Spell(p) => Some((i as u16, p)),
             _ => None,
@@ -116,9 +122,16 @@ impl Game {
             .into_iter()
             .filter_map(|(m, ctx, env)| match m {
                 Mod::MayCast { from, cost, exile } if crate::interp::zone_of(from) == zone && ctx.you == p => {
-                    Some(CastMode { alt: cost.map(|c| self.fix_cost(ctx, &env, c)), exile, coupled: true })
+                    Some(CastMode {
+                        alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
+                        exile,
+                        coupled: true,
+                        face_down: false,
+                    })
                 }
-                Mod::MayPlay if ctx.you == p => Some(CastMode { alt: None, exile: false, coupled: false }),
+                Mod::MayPlay if ctx.you == p => {
+                    Some(CastMode { alt: None, exile: false, coupled: false, face_down: false })
+                }
                 _ => None,
             })
             .collect()
@@ -127,6 +140,43 @@ impl Game {
     /// The ways `p` may cast `o` now (601.2b, 601.3, 118.9): the normal permission (from the
     /// hand, or the top of the library under a rule) and permissions from effects, each with
     /// the mana cost or an alternative cost.
+    /// 702.37e: the face-down permanents `p` controls that have morph and whose morph cost they
+    /// can pay now.
+    pub(crate) fn turnable_face_up(&self, p: PlayerId) -> Vec<ObjectId> {
+        self.state
+            .battlefield()
+            .iter()
+            .copied()
+            .filter(|&o| {
+                let Some(x) = self.state.object(o) else { return false };
+                x.face_down
+                    && self.controller(o) == p
+                    && self.morph_cost(x.card).is_some_and(|c| {
+                        self.afford(p, Ctx { this: o, you: p, it: None }, &c, Some(o)) != Afford::Unpayable
+                    })
+            })
+            .collect()
+    }
+
+    /// 702.37a: a card's morph cost, if it has morph (its printed keyword); 702.37b: a megamorph
+    /// cost is a morph cost (`megamorph` tells which).
+    pub(crate) fn morph_cost(&self, card: crate::db::CardId) -> Option<Cost> {
+        self.morph(card).map(|m| m.0)
+    }
+
+    /// The morph cost and whether it is a megamorph cost (702.37b).
+    pub(crate) fn morph(&self, card: crate::db::CardId) -> Option<(Cost, bool)> {
+        self.db.def(card).abilities.iter().find_map(|a| match a {
+            Ability::Keyword(k, args) if k == "morph" || k == "megamorph" => {
+                match args.first().map(crate::interp::constant) {
+                    Some(Value::Cost(c)) => Some(((*c).clone(), k == "megamorph")),
+                    _ => None,
+                }
+            }
+            _ => None,
+        })
+    }
+
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(obj) = self.state.object(o) else { return Vec::new() };
         let alts: Vec<Cost> = self
@@ -139,11 +189,20 @@ impl Game {
                 _ => None,
             })
             .collect();
-        let normal =
-            |exile: bool| {
-                core::iter::once(CastMode { alt: None, exile, coupled: false })
-                    .chain(alts.iter().map(move |c| CastMode { alt: Some(c.clone()), exile, coupled: false }))
-            };
+        // 702.37a, 702.37c: a card with morph may also be cast face down for {3}, from any zone
+        // it could be cast from (the keyword is the card's own: read from its definition).
+        let morph = self.morph_cost(obj.card).is_some() && !obj.face_down;
+        let three = Cost { mana: Some(tcg_ir::ManaCost { generic: 3, ..Default::default() }), parts: Vec::new() };
+        let normal = |exile: bool| {
+            core::iter::once(CastMode { alt: None, exile, coupled: false, face_down: false })
+                .chain(alts.iter().map(move |c| CastMode {
+                    alt: Some(c.clone()),
+                    exile,
+                    coupled: false,
+                    face_down: false,
+                }))
+                .chain(morph.then(|| CastMode { alt: Some(three.clone()), exile, coupled: false, face_down: true }))
+        };
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
         if obj.zone == Zone::Hand || top {
