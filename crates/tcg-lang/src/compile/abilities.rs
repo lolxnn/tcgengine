@@ -178,9 +178,13 @@ pub(super) fn ability_params(
                             rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?;
                         let name = zone(z)?;
                         // 113.6: the kernel listens for triggered abilities on the battlefield, in
-                        // the command zone (emblems) and in graveyards; a trigger written for
-                        // another zone would compile and never trigger.
-                        if !matches!(name, ZoneName::Battlefield | ZoneName::Graveyard | ZoneName::Command) {
+                        // the command zone (emblems), in graveyards and on the stack (a spell's own
+                        // "when you cast this spell", 113.6k); a trigger written for another zone
+                        // would compile and never trigger.
+                        if !matches!(
+                            name,
+                            ZoneName::Battlefield | ZoneName::Graveyard | ZoneName::Command | ZoneName::Stack
+                        ) {
                             return err(z, "triggered abilities in this zone aren't listened for yet (CR 113.6)");
                         }
                         opts.zone = Some(name);

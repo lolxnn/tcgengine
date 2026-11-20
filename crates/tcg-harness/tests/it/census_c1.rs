@@ -1443,3 +1443,70 @@ fn colors_among() {
     idle(&mut d);
     assert_eq!(d.game.life(P0), 23, "white, blue, green; the land is colorless");
 }
+
+/// "When you cast this spell": a spell's triggered ability that functions on the stack (113.6k)
+/// triggers on its own casting and resolves before it.
+/// CR: 113.6k, 601.2i, 603.2
+#[test]
+fn cast_trigger_of_the_spell_itself() {
+    let src = r#"(card "Echo Spell" (cost {0}) (types sorcery)
+  (triggered (casts s (is this)) :zone stack (gain-life you 3))
+  (spell (gain-life you 10)))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Echo Spell"], ..Spec::default() }, Spec::default());
+    d.cast(P0, "Echo Spell", &[], vec![]);
+    assert_eq!(d.game.stack_len(), 2, "the spell and its cast trigger above it");
+    d.answer(Response::Pass);
+    d.answer(Response::Pass);
+    assert_eq!(d.game.life(P0), 23, "the trigger resolved first");
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 33);
+}
+
+/// 702.85a Cascade: on casting, exile from the top until a nonland card with lesser mana value,
+/// cast it free, put the rest on the bottom; the cascade spell resolves after.
+/// CR: 702.85a
+#[test]
+fn cascade() {
+    let src = r#"(card "Cascader" (cost {0}) (types sorcery) (keyword cascade) (spell (gain-life you 0)))
+(card "Big Cascader" (cost {3}) (types sorcery) (keyword cascade) (spell (gain-life you 1)))
+(card "Cheap Gift" (cost {1}) (types sorcery) (spell (gain-life you 5)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Forest", "Forest", "Forest"],
+            hand: vec!["Big Cascader"],
+            library: Some({
+                let mut l = vec!["Forest"; 29];
+                l.push("Cheap Gift");
+                l
+            }),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let lib = d.game.view(Audience::Omniscient).players[0].library;
+    let card = d.find(P0, "Big Cascader", false);
+    d.answer(Response::Cast(card));
+    d.pay(vec![]);
+    // The cascade trigger resolves: choose to cast Cheap Gift (the one card offered).
+    for _ in 0..20 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseObject { .. }) => {
+                let r = legal(&d).into_iter().find(|r| matches!(r, Response::Object(_))).unwrap();
+                d.answer(r);
+            }
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            Some(_) => {
+                let r = legal(&d)[0].clone();
+                d.answer(r);
+            }
+            None => break,
+        }
+        if d.game.stack_len() == 0 {
+            break;
+        }
+    }
+    assert_eq!(d.game.life(P0), 26, "Cheap Gift (5) cast free and the cascade spell (1)");
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].library, lib - 1, "the exiled Forests went back");
+}

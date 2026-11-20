@@ -99,8 +99,12 @@ fn silent_forms_are_rejected() {
             "{kind} has no rule of its own, or is implemented"
         );
     }
+    // A spell's own cast trigger is listened for on the stack (113.6k).
     let stack = "(card \"T\" (cost {1}) (types instant) (triggered (casts x (is this)) :zone stack (draw you 1)) (spell (draw you 1)))";
-    assert!(one(stack).unwrap_err().contains("113.6"));
+    assert!(one(stack).is_ok(), "stack triggers are listened for");
+    let library =
+        "(card \"T\" (cost {1}) (types creature) (pt 1 1) (triggered (step-begins upkeep) :zone library (draw you 1)))";
+    assert!(one(library).unwrap_err().contains("113.6"), "library triggers aren't");
     let graveyard = "(card \"T\" (cost {1}) (types creature) (pt 1 1) (triggered (step-begins upkeep) :zone graveyard (draw you 1)))";
     assert!(one(graveyard).is_ok(), "graveyard triggers are listened for");
 }

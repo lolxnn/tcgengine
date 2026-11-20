@@ -354,8 +354,8 @@
 <rect x="18.0" y="403.3" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="406.6" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="410.0" width="294.2" height="3.3" class="s-warning"/>
-<rect x="18.0" y="413.3" width="99.2" height="3.3" class="s-warning"/>
-<rect x="117.2" y="413.3" width="195.0" height="3.3" class="s-none"/>
+<rect x="18.0" y="413.3" width="62.8" height="3.3" class="s-warning"/>
+<rect x="80.8" y="413.3" width="231.4" height="3.3" class="s-none"/>
 <rect x="18.0" y="416.6" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="420.0" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="423.3" width="294.2" height="3.3" class="s-none"/>
@@ -539,8 +539,8 @@
 <rect x="522.6" y="234.9" width="55.0" height="3.3" class="s-good"/>
 <rect x="577.6" y="234.9" width="9.2" height="3.3" class="s-warning"/>
 <rect x="522.6" y="238.3" width="64.1" height="3.3" class="s-warning"/>
-<rect x="522.6" y="241.6" width="21.4" height="3.3" class="s-warning"/>
-<rect x="544.0" y="241.6" width="42.7" height="3.3" class="s-none"/>
+<rect x="522.6" y="241.6" width="12.2" height="3.3" class="s-warning"/>
+<rect x="534.8" y="241.6" width="51.9" height="3.3" class="s-none"/>
 <rect x="522.6" y="244.9" width="64.1" height="3.3" class="s-none"/>
 <rect x="522.6" y="248.3" width="64.1" height="3.3" class="s-none"/>
 <rect x="522.6" y="251.6" width="64.1" height="3.3" class="s-none"/>
@@ -709,8 +709,8 @@
 <rect x="495.5" y="482.8" width="49.2" height="3.5" class="s-warning"/>
 <rect x="495.5" y="486.3" width="49.2" height="3.5" class="s-warning"/>
 <rect x="495.5" y="489.9" width="49.2" height="3.5" class="s-warning"/>
-<rect x="495.5" y="493.4" width="43.0" height="3.5" class="s-warning"/>
-<rect x="538.5" y="493.4" width="6.1" height="3.5" class="s-none"/>
+<rect x="495.5" y="493.4" width="40.0" height="3.5" class="s-warning"/>
+<rect x="535.4" y="493.4" width="9.2" height="3.5" class="s-none"/>
 <rect x="495.5" y="497.0" width="49.2" height="3.5" class="s-none"/>
 <rect x="495.5" y="500.5" width="49.2" height="3.5" class="s-none"/>
 <rect x="495.5" y="504.0" width="49.2" height="3.5" class="s-none"/>
@@ -844,9 +844,9 @@
 <rect x="590.7" y="403.7" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="407.2" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="410.7" width="158.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="414.1" width="107.8" height="3.5" class="s-warning"/>
-<rect x="698.5" y="414.1" width="16.8" height="3.5" class="s-critical"/>
-<rect x="715.3" y="414.1" width="33.7" height="3.5" class="s-none"/>
+<rect x="590.7" y="414.1" width="94.3" height="3.5" class="s-warning"/>
+<rect x="685.0" y="414.1" width="16.8" height="3.5" class="s-critical"/>
+<rect x="701.9" y="414.1" width="47.2" height="3.5" class="s-none"/>
 <rect x="590.7" y="417.6" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="421.1" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="424.6" width="158.3" height="3.5" class="s-none"/>
@@ -954,10 +954,10 @@
 <rect x="866.8" y="396.4" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="399.8" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="403.3" width="115.2" height="3.4" class="s-warning"/>
-<rect x="866.8" y="406.7" width="81.3" height="3.4" class="s-warning"/>
-<rect x="948.1" y="406.7" width="33.9" height="3.4" class="s-critical"/>
-<rect x="866.8" y="410.2" width="54.2" height="3.4" class="s-critical"/>
-<rect x="921.0" y="410.2" width="61.0" height="3.4" class="s-none"/>
+<rect x="866.8" y="406.7" width="30.5" height="3.4" class="s-warning"/>
+<rect x="897.3" y="406.7" width="84.7" height="3.4" class="s-critical"/>
+<rect x="866.8" y="410.2" width="3.4" height="3.4" class="s-critical"/>
+<rect x="870.2" y="410.2" width="111.8" height="3.4" class="s-none"/>
 <rect x="866.8" y="413.6" width="115.2" height="3.4" class="s-none"/>
 <rect x="866.8" y="417.0" width="115.2" height="3.4" class="s-none"/>
 <rect x="866.8" y="420.5" width="115.2" height="3.4" class="s-none"/>
@@ -1018,7 +1018,7 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 13.2% (420 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 13.3% (422 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
 <rect x="18.0" y="659.0" width="17.9" height="9.8" class="s-good"/>
 <rect x="35.9" y="659.0" width="9.0" height="9.8" class="s-warning"/>
@@ -1030,9 +1030,9 @@
 <rect x="18.0" y="707.9" width="35.9" height="9.8" class="s-none"/>
 <rect x="18.0" y="659.0" width="80.7" height="48.9" class="grid" fill="url(#g18)"/>
 <rect x="18.0" y="707.9" width="35.9" height="9.8" class="grid" fill="url(#g18)"/>
-<rect x="100.7" y="659.0" width="28.8" height="9.8" class="s-good"/>
-<rect x="129.5" y="659.0" width="9.6" height="9.8" class="s-warning"/>
-<rect x="139.1" y="659.0" width="28.8" height="9.8" class="s-none"/>
+<rect x="100.7" y="659.0" width="38.4" height="9.8" class="s-good"/>
+<rect x="139.1" y="659.0" width="9.6" height="9.8" class="s-warning"/>
+<rect x="148.7" y="659.0" width="19.2" height="9.8" class="s-none"/>
 <rect x="100.7" y="668.8" width="67.2" height="9.8" class="s-none"/>
 <rect x="100.7" y="678.6" width="67.2" height="9.8" class="s-none"/>
 <rect x="100.7" y="688.3" width="67.2" height="9.8" class="s-none"/>
@@ -1631,10 +1631,10 @@
 <text x="283.1" y="768.1" class="bl" font-size="12" text-anchor="start">6. Spells, Abilitie…</text>
 <rect x="424.7" y="659.0" width="232.5" height="10.3" class="s-good"/>
 <rect x="424.7" y="669.3" width="232.5" height="10.3" class="s-good"/>
-<rect x="424.7" y="679.5" width="58.1" height="10.3" class="s-good"/>
-<rect x="482.8" y="679.5" width="77.5" height="10.3" class="s-good-untested"/>
-<rect x="560.3" y="679.5" width="48.4" height="10.3" class="s-warning"/>
-<rect x="608.8" y="679.5" width="48.4" height="10.3" class="s-none"/>
+<rect x="424.7" y="679.5" width="67.8" height="10.3" class="s-good"/>
+<rect x="492.5" y="679.5" width="77.5" height="10.3" class="s-good-untested"/>
+<rect x="570.0" y="679.5" width="48.4" height="10.3" class="s-warning"/>
+<rect x="618.4" y="679.5" width="38.7" height="10.3" class="s-none"/>
 <rect x="424.7" y="689.8" width="232.5" height="10.3" class="s-none"/>
 <rect x="424.7" y="700.1" width="232.5" height="10.3" class="s-none"/>
 <rect x="424.7" y="710.4" width="232.5" height="10.3" class="s-none"/>
@@ -1892,7 +1892,7 @@
 <text x="829.3" y="929.1" class="bl" font-size="10" text-anchor="start">714…</text>
 <text x="862.1" y="929.1" class="bl" font-size="10" text-anchor="start">717…</text>
 <rect x="422.7" y="640.0" width="469.1" height="360.0" class="frame"/>
-<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 11% (167/1,542)</text>
+<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 11% (168/1,542)</text>
 <rect x="893.8" y="659.0" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="668.5" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="678.1" width="43.9" height="9.5" class="s-none"/>
@@ -2021,528 +2021,530 @@
 <text x="501.0" y="1014.0" class="t" font-size="12" text-anchor="start">known missing</text>
 <rect x="604.8" y="1004.0" width="12.0" height="12.0" class="s-none"/>
 <text x="621.8" y="1014.0" class="t" font-size="12" text-anchor="start">not reviewed yet</text>
-<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 366 open, 51 built, 7 quarantined</text>
+<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 364 open, 53 built, 7 quarantined</text>
 <text x="16.0" y="1077.0" class="m" font-size="12" text-anchor="start">Each piece the engine lacks, sized by how many cards use it (a card can need several).</text>
-<rect x="17.5" y="1106.5" width="102.6" height="137.1" class="s-good"><title>cost increases on free cast: 556 cards</title></rect>
+<rect x="17.5" y="1106.5" width="102.9" height="137.1" class="s-good"><title>cost increases on free cast: 556 cards</title></rect>
 <text x="20.0" y="1117.0" class="bl" font-size="10" text-anchor="start">cost increases o…</text>
-<rect x="17.5" y="1244.6" width="102.6" height="89.2" class="s-good"><title>reflexive trigger: 363 cards</title></rect>
+<rect x="17.5" y="1244.6" width="102.9" height="89.2" class="s-good"><title>reflexive trigger: 363 cards</title></rect>
 <text x="20.0" y="1255.1" class="bl" font-size="10" text-anchor="start">reflexive trigger</text>
-<rect x="17.5" y="1334.8" width="102.6" height="51.7" class="s-warning"><title>copy with exceptions: 212 cards</title></rect>
+<rect x="17.5" y="1334.8" width="102.9" height="51.7" class="s-warning"><title>copy with exceptions: 212 cards</title></rect>
 <text x="20.0" y="1345.3" class="bl" font-size="10" text-anchor="start">copy with except…</text>
-<rect x="121.1" y="1106.5" width="53.9" height="79.6" class="s-good"><title>nth event each turn trigger: 172 cards</title></rect>
-<text x="123.6" y="1117.0" class="bl" font-size="10" text-anchor="start">nth eve…</text>
-<rect x="121.1" y="1187.1" width="53.9" height="54.7" class="s-warning"><title>turned face up trigger: 119 cards</title></rect>
-<text x="123.6" y="1197.6" class="bl" font-size="10" text-anchor="start">turned …</text>
-<rect x="121.1" y="1242.8" width="53.9" height="51.9" class="s-good"><title>keyword counters: 113 cards</title></rect>
-<text x="123.6" y="1253.3" class="bl" font-size="10" text-anchor="start">keyword…</text>
-<rect x="121.1" y="1295.7" width="53.9" height="45.4" class="s-good"><title>stun counter: 99 cards</title></rect>
-<text x="123.6" y="1306.2" class="bl" font-size="10" text-anchor="start">stun co…</text>
-<rect x="121.1" y="1342.1" width="53.9" height="44.4" class="s-good"><title>until end of your next turn: 97 cards</title></rect>
-<text x="123.6" y="1352.6" class="bl" font-size="10" text-anchor="start">until e…</text>
-<rect x="176.0" y="1106.5" width="46.8" height="46.9" class="s-good"><title>mana of any one color: 89 cards</title></rect>
-<text x="178.5" y="1117.0" class="bl" font-size="10" text-anchor="start">mana o…</text>
-<rect x="176.0" y="1154.4" width="46.8" height="46.9" class="s-warning"><title>cast trigger of the spell itself: 89 cards</title></rect>
-<text x="178.5" y="1164.9" class="bl" font-size="10" text-anchor="start">cast t…</text>
-<rect x="176.0" y="1202.3" width="46.8" height="45.8" class="s-good"><title>cycle trigger: 87 cards</title></rect>
-<text x="178.5" y="1212.8" class="bl" font-size="10" text-anchor="start">cycle …</text>
-<rect x="176.0" y="1249.2" width="46.8" height="45.8" class="s-good"><title>roll a die: 87 cards</title></rect>
-<text x="178.5" y="1259.7" class="bl" font-size="10" text-anchor="start">roll a…</text>
-<rect x="176.0" y="1296.0" width="46.8" height="44.8" class="s-good"><title>attacks alone: 85 cards</title></rect>
-<text x="178.5" y="1306.5" class="bl" font-size="10" text-anchor="start">attack…</text>
-<rect x="176.0" y="1341.7" width="46.8" height="44.8" class="s-good"><title>card types among: 85 cards</title></rect>
-<text x="178.5" y="1352.2" class="bl" font-size="10" text-anchor="start">card t…</text>
-<rect x="223.8" y="1106.5" width="44.1" height="44.1" class="s-good"><title>activated ability cost reduction: 79 cards</title></rect>
-<text x="226.3" y="1117.0" class="bl" font-size="10" text-anchor="start">activ…</text>
-<rect x="223.8" y="1151.6" width="44.1" height="44.1" class="s-warning"><title>copy spell that left stack: 79 cards</title></rect>
-<text x="226.3" y="1162.1" class="bl" font-size="10" text-anchor="start">copy …</text>
-<rect x="223.8" y="1196.7" width="44.1" height="40.1" class="s-good"><title>one or more damage per player: 72 cards</title></rect>
-<text x="226.3" y="1207.2" class="bl" font-size="10" text-anchor="start">one o…</text>
-<rect x="223.8" y="1237.9" width="44.1" height="37.3" class="s-warning"><title>enters transformed: 67 cards</title></rect>
-<text x="226.3" y="1248.4" class="bl" font-size="10" text-anchor="start">enter…</text>
-<rect x="223.8" y="1276.1" width="44.1" height="36.1" class="s-good"><title>player attacked trigger: 65 cards</title></rect>
-<text x="226.3" y="1286.6" class="bl" font-size="10" text-anchor="start">playe…</text>
-<rect x="223.8" y="1313.3" width="44.1" height="36.1" class="s-warning"><title>choose damage source: 65 cards</title></rect>
-<text x="226.3" y="1323.8" class="bl" font-size="10" text-anchor="start">choos…</text>
-<rect x="223.8" y="1350.4" width="44.1" height="36.1" class="s-warning"><title>each player may then act simultaneously: 65 cards</title></rect>
-<text x="226.3" y="1360.9" class="bl" font-size="10" text-anchor="start">each …</text>
-<rect x="268.9" y="1106.5" width="36.2" height="41.9" class="s-good"><title>monarch: 62 cards</title></rect>
-<text x="271.4" y="1117.0" class="bl" font-size="10" text-anchor="start">mona…</text>
-<rect x="268.9" y="1149.4" width="36.2" height="41.2" class="s-warning"><title>devotion: 61 cards</title></rect>
-<text x="271.4" y="1159.9" class="bl" font-size="10" text-anchor="start">devo…</text>
-<rect x="268.9" y="1191.6" width="36.2" height="39.8" class="s-good"><title>computed target count: 59 cards</title></rect>
-<text x="271.4" y="1202.1" class="bl" font-size="10" text-anchor="start">comp…</text>
-<rect x="268.9" y="1232.5" width="36.2" height="38.5" class="s-warning"><title>next turns upkeep: 57 cards</title></rect>
-<text x="271.4" y="1243.0" class="bl" font-size="10" text-anchor="start">next…</text>
-<rect x="268.9" y="1271.9" width="36.2" height="38.5" class="s-warning"><title>put onto battlefield attacking: 57 cards</title></rect>
-<text x="271.4" y="1282.4" class="bl" font-size="10" text-anchor="start">put …</text>
-<rect x="268.9" y="1311.4" width="36.2" height="37.8" class="s-warning"><title>count different names: 56 cards</title></rect>
-<text x="271.4" y="1321.9" class="bl" font-size="10" text-anchor="start">coun…</text>
-<rect x="268.9" y="1350.1" width="36.2" height="36.4" class="s-good"><title>shares a creature type: 54 cards</title></rect>
-<text x="271.4" y="1360.6" class="bl" font-size="10" text-anchor="start">shar…</text>
-<rect x="306.0" y="1106.5" width="37.3" height="35.3" class="s-warning"><title>extra turn: 54 cards</title></rect>
-<text x="308.5" y="1117.0" class="bl" font-size="10" text-anchor="start">extr…</text>
-<rect x="344.4" y="1106.5" width="37.3" height="35.3" class="s-warning"><title>move counter of any kind: 54 cards</title></rect>
-<text x="346.9" y="1117.0" class="bl" font-size="10" text-anchor="start">move…</text>
-<rect x="382.7" y="1106.5" width="37.3" height="35.3" class="s-warning"><title>the ring tempts you: 54 cards</title></rect>
-<text x="385.2" y="1117.0" class="bl" font-size="10" text-anchor="start">the …</text>
-<rect x="421.0" y="1106.5" width="36.6" height="35.3" class="s-good"><title>target for each player: 53 cards</title></rect>
-<text x="423.5" y="1117.0" class="bl" font-size="10" text-anchor="start">targ…</text>
-<rect x="458.6" y="1106.5" width="36.6" height="35.3" class="s-warning"><title>choose n modes: 53 cards</title></rect>
-<text x="461.1" y="1117.0" class="bl" font-size="10" text-anchor="start">choo…</text>
-<rect x="496.2" y="1106.5" width="36.6" height="35.3" class="s-warning"><title>outside the game: 53 cards</title></rect>
-<text x="498.7" y="1117.0" class="bl" font-size="10" text-anchor="start">outs…</text>
-<rect x="533.9" y="1106.5" width="35.9" height="35.3" class="s-warning"><title>look at top of library any time: 52 cards</title></rect>
-<text x="536.4" y="1117.0" class="bl" font-size="10" text-anchor="start">look…</text>
-<rect x="306.0" y="1142.8" width="33.0" height="36.9" class="s-warning"><title>spend mana as though: 50 cards</title></rect>
-<text x="308.5" y="1153.3" class="bl" font-size="10" text-anchor="start">spe…</text>
-<rect x="306.0" y="1180.6" width="33.0" height="36.1" class="s-good"><title>life gained this turn: 49 cards</title></rect>
-<text x="308.5" y="1191.1" class="bl" font-size="10" text-anchor="start">lif…</text>
-<rect x="306.0" y="1217.8" width="33.0" height="35.4" class="s-warning"><title>colors of mana spent to cast: 48 cards</title></rect>
-<text x="308.5" y="1228.3" class="bl" font-size="10" text-anchor="start">col…</text>
-<rect x="306.0" y="1254.1" width="33.0" height="33.1" class="s-warning"><title>additional combat phase: 45 cards</title></rect>
-<text x="308.5" y="1264.6" class="bl" font-size="10" text-anchor="start">add…</text>
-<rect x="306.0" y="1288.2" width="33.0" height="33.1" class="s-warning"><title>as enters pay or enters tapped: 45 cards</title></rect>
-<text x="308.5" y="1298.7" class="bl" font-size="10" text-anchor="start">as …</text>
-<rect x="306.0" y="1322.3" width="33.0" height="31.6" class="s-warning"><title>put onto battlefield attacking specified: 43 cards</title></rect>
-<text x="308.5" y="1332.8" class="bl" font-size="10" text-anchor="start">put…</text>
-<rect x="306.0" y="1354.9" width="33.0" height="31.6" class="s-warning"><title>return to hand cost: 43 cards</title></rect>
-<text x="308.5" y="1365.4" class="bl" font-size="10" text-anchor="start">ret…</text>
-<rect x="340.0" y="1142.8" width="33.1" height="30.7" class="s-good"><title>each other opponent: 42 cards</title></rect>
-<text x="342.5" y="1153.3" class="bl" font-size="10" text-anchor="start">each…</text>
-<rect x="374.1" y="1142.8" width="33.1" height="30.7" class="s-good"><title>party size: 42 cards</title></rect>
-<text x="376.6" y="1153.3" class="bl" font-size="10" text-anchor="start">part…</text>
-<rect x="408.3" y="1142.8" width="33.1" height="30.7" class="s-warning"><title>target opponent or permanent: 42 cards</title></rect>
-<text x="410.8" y="1153.3" class="bl" font-size="10" text-anchor="start">targ…</text>
-<rect x="442.4" y="1142.8" width="31.5" height="30.7" class="s-warning"><title>noncombat damage: 40 cards</title></rect>
-<text x="444.9" y="1153.3" class="bl" font-size="10" text-anchor="start">non…</text>
-<rect x="474.9" y="1142.8" width="31.5" height="30.7" class="s-warning"><title>room door unlocking: 40 cards</title></rect>
-<text x="477.4" y="1153.3" class="bl" font-size="10" text-anchor="start">roo…</text>
-<rect x="507.4" y="1142.8" width="30.7" height="30.7" class="s-warning"><title>commander designation: 39 cards</title></rect>
-<text x="509.9" y="1153.3" class="bl" font-size="10" text-anchor="start">com…</text>
-<rect x="539.1" y="1142.8" width="30.7" height="30.7" class="s-warning"><title>enters with characteristics: 39 cards</title></rect>
-<text x="541.6" y="1153.3" class="bl" font-size="10" text-anchor="start">ent…</text>
-<rect x="340.0" y="1174.4" width="29.7" height="30.9" class="s-good"><title>pay computed amount of life: 38 cards</title></rect>
-<text x="342.5" y="1184.9" class="bl" font-size="10" text-anchor="start">pay…</text>
-<rect x="340.0" y="1206.3" width="29.7" height="30.9" class="s-warning"><title>effect loses the game: 38 cards</title></rect>
-<text x="342.5" y="1216.8" class="bl" font-size="10" text-anchor="start">eff…</text>
-<rect x="340.0" y="1238.2" width="29.7" height="29.2" class="s-warning"><title>activate ability trigger: 36 cards</title></rect>
-<text x="342.5" y="1248.7" class="bl" font-size="10" text-anchor="start">act…</text>
-<rect x="340.0" y="1268.4" width="29.7" height="29.2" class="s-warning"><title>face down predicate: 36 cards</title></rect>
-<text x="342.5" y="1278.9" class="bl" font-size="10" text-anchor="start">fac…</text>
-<rect x="340.0" y="1298.6" width="29.7" height="29.2" class="s-warning"><title>pt counters other than plus minus one: 36 cards</title></rect>
-<text x="342.5" y="1309.1" class="bl" font-size="10" text-anchor="start">pt …</text>
-<rect x="340.0" y="1328.8" width="29.7" height="28.4" class="s-warning"><title>aura enters attached: 35 cards</title></rect>
-<text x="342.5" y="1339.3" class="bl" font-size="10" text-anchor="start">aur…</text>
-<rect x="340.0" y="1358.1" width="29.7" height="28.4" class="s-warning"><title>specific mana spent to cast: 35 cards</title></rect>
-<text x="342.5" y="1368.6" class="bl" font-size="10" text-anchor="start">spe…</text>
-<rect x="370.7" y="1174.4" width="28.4" height="29.6" class="s-warning"><title>vote: 35 cards</title></rect>
-<rect x="400.1" y="1174.4" width="27.6" height="29.6" class="s-good"><title>conditional mode count: 34 cards</title></rect>
-<rect x="428.7" y="1174.4" width="27.6" height="29.6" class="s-good"><title>must be blocked if able: 34 cards</title></rect>
-<rect x="457.3" y="1174.4" width="27.6" height="29.6" class="s-good"><title>put into graveyard this turn predicate: 34 cards</title></rect>
-<rect x="485.9" y="1174.4" width="27.6" height="29.6" class="s-warning"><title>one shot cast permission: 34 cards</title></rect>
-<rect x="514.4" y="1174.4" width="27.6" height="29.6" class="s-warning"><title>spell copied trigger: 34 cards</title></rect>
-<rect x="543.0" y="1174.4" width="26.7" height="29.6" class="s-warning"><title>do this only once each turn: 33 cards</title></rect>
-<rect x="370.7" y="1205.0" width="25.7" height="28.0" class="s-warning"><title>mana doesnt empty: 30 cards</title></rect>
-<rect x="370.7" y="1234.0" width="25.7" height="26.0" class="s-warning"><title>transforms into trigger: 28 cards</title></rect>
-<rect x="370.7" y="1261.0" width="25.7" height="25.1" class="s-warning"><title>dealt damage this turn predicate: 27 cards</title></rect>
-<rect x="370.7" y="1287.1" width="25.7" height="25.1" class="s-warning"><title>targets from single zone: 27 cards</title></rect>
-<rect x="370.7" y="1313.2" width="25.7" height="24.1" class="s-warning"><title>land played trigger: 26 cards</title></rect>
-<rect x="370.7" y="1338.3" width="25.7" height="24.1" class="s-critical"><title>the initiative: 26 cards</title></rect>
-<rect x="370.7" y="1363.4" width="25.7" height="23.1" class="s-warning"><title>attacking a given player: 25 cards</title></rect>
-<rect x="397.3" y="1205.0" width="25.1" height="23.6" class="s-warning"><title>blocks if able: 25 cards</title></rect>
-<rect x="423.4" y="1205.0" width="25.1" height="23.6" class="s-warning"><title>cast copy of card: 25 cards</title></rect>
-<rect x="449.6" y="1205.0" width="24.1" height="23.6" class="s-warning"><title>attacked or blocked this combat: 24 cards</title></rect>
-<rect x="474.6" y="1205.0" width="23.0" height="23.6" class="s-warning"><title>amount of mana spent to cast: 23 cards</title></rect>
-<rect x="498.7" y="1205.0" width="23.0" height="23.6" class="s-warning"><title>batch trigger count: 23 cards</title></rect>
-<rect x="522.7" y="1205.0" width="23.0" height="23.6" class="s-warning"><title>cast from zone: 23 cards</title></rect>
-<rect x="546.7" y="1205.0" width="23.0" height="23.6" class="s-warning"><title>chosen objects with different values: 23 cards</title></rect>
-<rect x="397.3" y="1229.7" width="23.8" height="21.8" class="s-good"><title>can be your commander: 22 cards</title></rect>
-<rect x="397.3" y="1252.5" width="23.8" height="21.8" class="s-warning"><title>combat damage by toughness: 22 cards</title></rect>
-<rect x="397.3" y="1275.3" width="23.8" height="21.8" class="s-warning"><title>counters put by player: 22 cards</title></rect>
-<rect x="397.3" y="1298.2" width="23.8" height="21.8" class="s-warning"><title>repeated modes: 22 cards</title></rect>
-<rect x="397.3" y="1321.0" width="23.8" height="21.8" class="s-warning"><title>scry trigger: 22 cards</title></rect>
-<rect x="397.3" y="1343.9" width="23.8" height="21.8" class="s-warning"><title>trigger event condition: 22 cards</title></rect>
-<rect x="397.3" y="1366.7" width="23.8" height="19.8" class="s-warning"><title>unattach non attachment permanent: 20 cards</title></rect>
-<rect x="422.1" y="1229.7" width="21.6" height="20.6" class="s-warning"><title>hexproof from quality: 19 cards</title></rect>
-<rect x="444.7" y="1229.7" width="21.6" height="20.6" class="s-warning"><title>multikicker: 19 cards</title></rect>
-<rect x="467.3" y="1229.7" width="21.6" height="20.6" class="s-warning"><title>skip step: 19 cards</title></rect>
-<rect x="489.9" y="1229.7" width="20.4" height="20.6" class="s-warning"><title>flash if additional cost: 18 cards</title></rect>
-<rect x="511.3" y="1229.7" width="19.2" height="20.6" class="s-warning"><title>cast from zone other than: 17 cards</title></rect>
-<rect x="531.5" y="1229.7" width="19.2" height="20.6" class="s-warning"><title>chosen player: 17 cards</title></rect>
-<rect x="551.7" y="1229.7" width="18.0" height="20.6" class="s-good"><title>counters as last existed: 16 cards</title></rect>
-<rect x="422.1" y="1251.3" width="19.6" height="19.0" class="s-good"><title>life lost this turn: 16 cards</title></rect>
-<rect x="422.1" y="1271.3" width="19.6" height="19.0" class="s-warning"><title>ability kind cost reduction: 16 cards</title></rect>
-<rect x="422.1" y="1291.3" width="19.6" height="19.0" class="s-warning"><title>mana spent from source type: 16 cards</title></rect>
-<rect x="422.1" y="1311.3" width="19.6" height="19.0" class="s-warning"><title>times kicked: 16 cards</title></rect>
-<rect x="422.1" y="1331.3" width="19.6" height="17.7" class="s-good"><title>last known counters: 15 cards</title></rect>
-<rect x="422.1" y="1350.0" width="19.6" height="17.7" class="s-warning"><title>becomes crewed: 15 cards</title></rect>
-<rect x="422.1" y="1368.8" width="19.6" height="17.7" class="s-warning"><title>cant play lands: 15 cards</title></rect>
-<rect x="442.7" y="1251.3" width="18.0" height="19.3" class="s-warning"><title>copy ability: 15 cards</title></rect>
-<rect x="461.7" y="1251.3" width="18.0" height="19.3" class="s-warning"><title>trigger doubling any event: 15 cards</title></rect>
-<rect x="480.7" y="1251.3" width="18.0" height="19.3" class="s-critical"><title>completed dungeon: 15 cards</title></rect>
-<rect x="499.8" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>mana another permanent could produce: 14 cards</title></rect>
-<rect x="517.5" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>repeat action n times: 14 cards</title></rect>
-<rect x="535.3" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>spells you cast have cost keyword: 14 cards</title></rect>
-<rect x="553.0" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>your team: 14 cards</title></rect>
-<rect x="442.7" y="1271.6" width="15.9" height="18.8" class="s-warning"><title>departed object was: 13 cards</title></rect>
-<rect x="442.7" y="1291.4" width="15.9" height="18.8" class="s-warning"><title>grant ability to later spells: 13 cards</title></rect>
-<rect x="442.7" y="1311.2" width="15.9" height="18.8" class="s-warning"><title>remove all counters: 13 cards</title></rect>
-<rect x="442.7" y="1331.1" width="15.9" height="18.8" class="s-warning"><title>until your next end step: 13 cards</title></rect>
-<rect x="442.7" y="1350.9" width="15.9" height="17.3" class="s-good"><title>change targets of ability: 12 cards</title></rect>
-<rect x="442.7" y="1369.2" width="15.9" height="17.3" class="s-warning"><title>delayed trigger intervening if: 12 cards</title></rect>
-<rect x="459.6" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>double each kind of counter: 12 cards</title></rect>
-<rect x="478.6" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>mill trigger: 12 cards</title></rect>
-<rect x="497.7" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>set base power: 12 cards</title></rect>
-<rect x="516.8" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>stack ability filter: 12 cards</title></rect>
-<rect x="535.8" y="1271.6" width="16.5" height="15.2" class="s-warning"><title>counter threshold trigger: 11 cards</title></rect>
-<rect x="553.3" y="1271.6" width="16.5" height="15.2" class="s-warning"><title>seat direction: 11 cards</title></rect>
-<rect x="459.6" y="1287.8" width="15.3" height="16.4" class="s-warning"><title>target chosen by another player: 11 cards</title></rect>
-<rect x="459.6" y="1305.2" width="15.3" height="16.4" class="s-warning"><title>targets a player: 11 cards</title></rect>
-<rect x="459.6" y="1322.6" width="15.3" height="16.4" class="s-warning"><title>token creation replacement additional tokens: 11 cards</title></rect>
-<rect x="459.6" y="1340.0" width="15.3" height="14.8" class="s-warning"><title>blocking or blocked by: 10 cards</title></rect>
-<rect x="459.6" y="1355.8" width="15.3" height="14.8" class="s-warning"><title>die roll trigger: 10 cards</title></rect>
-<rect x="459.6" y="1371.7" width="15.3" height="14.8" class="s-warning"><title>each opponent may for each who does: 10 cards</title></rect>
-<rect x="475.8" y="1287.8" width="15.7" height="14.4" class="s-warning"><title>legend rule exemption: 10 cards</title></rect>
-<rect x="492.5" y="1287.8" width="15.7" height="14.4" class="s-warning"><title>mana spent trigger: 10 cards</title></rect>
-<rect x="509.1" y="1287.8" width="15.7" height="14.4" class="s-warning"><title>put counter as cost: 10 cards</title></rect>
-<rect x="525.8" y="1287.8" width="14.0" height="14.4" class="s-warning"><title>cast during resolution: 9 cards</title></rect>
-<rect x="540.8" y="1287.8" width="14.0" height="14.4" class="s-warning"><title>first card drawn in draw step: 9 cards</title></rect>
-<rect x="555.8" y="1287.8" width="14.0" height="14.4" class="s-warning"><title>maximum hand size: 9 cards</title></rect>
-<rect x="475.8" y="1303.2" width="14.9" height="13.6" class="s-warning"><title>planeswalk and chaos: 9 cards</title></rect>
-<rect x="475.8" y="1317.8" width="14.9" height="13.6" class="s-warning"><title>sacrifice x cost: 9 cards</title></rect>
-<rect x="475.8" y="1332.4" width="14.9" height="13.6" class="s-warning"><title>tap x cost: 9 cards</title></rect>
-<rect x="475.8" y="1347.0" width="14.9" height="13.6" class="s-warning"><title>token copy enters tapped: 9 cards</title></rect>
-<rect x="475.8" y="1361.6" width="14.9" height="12.0" class="s-warning"><title>activation limit per turn: 8 cards</title></rect>
-<rect x="475.8" y="1374.5" width="14.9" height="12.0" class="s-warning"><title>any opponent may: 8 cards</title></rect>
-<rect x="491.7" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>blockable as though no landwalk: 8 cards</title></rect>
-<rect x="505.4" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>cast permission spell filter: 8 cards</title></rect>
-<rect x="519.2" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>mana spent rider: 8 cards</title></rect>
-<rect x="533.0" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>no loss at zero life: 8 cards</title></rect>
-<rect x="546.7" y="1303.2" width="11.0" height="14.0" class="s-warning"><title>attack cost any defender: 7 cards</title></rect>
-<rect x="558.7" y="1303.2" width="11.0" height="14.0" class="s-warning"><title>damage amount this turn: 7 cards</title></rect>
-<rect x="491.7" y="1318.2" width="12.0" height="12.9" class="s-warning"><title>distribute among untargeted: 7 cards</title></rect>
-<rect x="491.7" y="1332.1" width="12.0" height="12.9" class="s-warning"><title>exiled by player: 7 cards</title></rect>
-<rect x="491.7" y="1345.9" width="12.0" height="12.9" class="s-warning"><title>grant protection abilities of objects: 7 cards</title></rect>
-<rect x="491.7" y="1359.8" width="12.0" height="12.9" class="s-warning"><title>legendary spell casting restriction: 7 cards</title></rect>
-<rect x="491.7" y="1373.6" width="12.0" height="12.9" class="s-warning"><title>next spell cost reduction: 7 cards</title></rect>
-<rect x="504.7" y="1318.2" width="13.5" height="11.5" class="s-warning"><title>player counters event pattern: 7 cards</title></rect>
-<rect x="519.1" y="1318.2" width="13.5" height="11.5" class="s-warning"><title>targets constrained by each other: 7 cards</title></rect>
-<rect x="533.6" y="1318.2" width="11.4" height="11.5" class="s-warning"><title>ability functions in command zone: 6 cards</title></rect>
-<rect x="546.0" y="1318.2" width="11.4" height="11.5" class="s-warning"><title>coin flip trigger: 6 cards</title></rect>
-<rect x="558.4" y="1318.2" width="11.4" height="11.5" class="s-warning"><title>conditional play permission: 6 cards</title></rect>
-<rect x="504.7" y="1330.7" width="9.9" height="13.2" class="s-warning"><title>control another player: 6 cards</title></rect>
-<rect x="504.7" y="1344.9" width="9.9" height="13.2" class="s-warning"><title>cost reduction for casting method: 6 cards</title></rect>
-<rect x="504.7" y="1359.1" width="9.9" height="13.2" class="s-warning"><title>once each turn cast permission: 6 cards</title></rect>
-<rect x="504.7" y="1373.3" width="9.9" height="13.2" class="s-warning"><title>sacrifice any number as additional cost: 6 cards</title></rect>
-<rect x="515.5" y="1330.7" width="10.0" height="10.6" class="s-warning"><title>delayed trigger targets: 5 cards</title></rect>
-<rect x="526.6" y="1330.7" width="10.0" height="10.6" class="s-warning"><title>named cost kind reduction: 5 cards</title></rect>
-<rect x="537.6" y="1330.7" width="10.0" height="10.6" class="s-warning"><title>put onto battlefield face down with characteristics: 5 cards</title></rect>
-<rect x="548.7" y="1330.7" width="10.0" height="10.6" class="s-warning"><title>repeat until condition: 5 cards</title></rect>
-<rect x="559.7" y="1330.7" width="10.0" height="10.6" class="s-warning"><title>tapped for mana trigger: 5 cards</title></rect>
-<rect x="515.5" y="1342.3" width="8.1" height="10.3" class="s-warning"><title>enters under control of chosen player: 4 cards</title></rect>
-<rect x="515.5" y="1353.6" width="8.1" height="10.3" class="s-warning"><title>first time each turn replacement: 4 cards</title></rect>
-<rect x="515.5" y="1364.9" width="8.1" height="10.3" class="s-warning"><title>for each kind of counter: 4 cards</title></rect>
-<rect x="515.5" y="1376.2" width="8.1" height="10.3" class="s-warning"><title>loyalty ability timing permission: 4 cards</title></rect>
-<rect x="524.7" y="1342.3" width="9.2" height="9.0" class="s-warning"><title>player protection from quality: 4 cards</title></rect>
-<rect x="524.7" y="1352.3" width="9.2" height="9.0" class="s-warning"><title>same name as any of: 4 cards</title></rect>
-<rect x="524.7" y="1362.4" width="9.2" height="9.0" class="s-warning"><title>tapped by player: 4 cards</title></rect>
-<rect x="524.7" y="1372.4" width="9.2" height="6.5" class="s-warning"><title>cant draw: 3 cards</title></rect>
-<rect x="524.7" y="1380.0" width="9.2" height="6.5" class="s-warning"><title>choice before targets: 3 cards</title></rect>
-<rect x="534.9" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>choose color or card type: 3 cards</title></rect>
-<rect x="543.9" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>cost other player gains life: 3 cards</title></rect>
-<rect x="552.8" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>die roll replacement: 3 cards</title></rect>
-<rect x="561.8" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>noted information: 3 cards</title></rect>
-<rect x="534.9" y="1350.9" width="8.8" height="6.9" class="s-warning"><title>pregame choice for cda: 3 cards</title></rect>
-<rect x="544.7" y="1350.9" width="8.8" height="6.9" class="s-warning"><title>remove counters from among cost: 3 cards</title></rect>
-<rect x="554.5" y="1350.9" width="8.8" height="6.9" class="s-warning"><title>tokens created this turn: 3 cards</title></rect>
-<rect x="564.2" y="1350.9" width="5.5" height="6.9" class="s-good"><title>commander cast count of object: 2 cards</title></rect>
-<rect x="534.9" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>alternative cost from the spell: 2 cards</title></rect>
-<rect x="534.9" y="1366.0" width="6.2" height="6.2" class="s-warning"><title>batch trigger players: 2 cards</title></rect>
-<rect x="534.9" y="1373.2" width="6.2" height="6.2" class="s-warning"><title>cant attack planeswalker: 2 cards</title></rect>
-<rect x="534.9" y="1380.3" width="6.2" height="6.2" class="s-warning"><title>commander color identity: 2 cards</title></rect>
-<rect x="542.1" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>cost change amount of the spell: 2 cards</title></rect>
-<rect x="549.3" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>flash conditioned on proposal choices: 2 cards</title></rect>
-<rect x="556.4" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>kicker dependent target: 2 cards</title></rect>
-<rect x="563.6" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>life total as turn began: 2 cards</title></rect>
-<rect x="542.1" y="1366.0" width="6.2" height="6.2" class="s-warning"><title>scry replacement: 2 cards</title></rect>
-<rect x="542.1" y="1373.2" width="6.2" height="6.2" class="s-warning"><title>shuffle trigger: 2 cards</title></rect>
-<rect x="542.1" y="1380.3" width="6.2" height="6.2" class="s-warning"><title>tapped by attack declaration: 2 cards</title></rect>
-<rect x="549.3" y="1366.0" width="4.4" height="3.8" class="s-warning"><title>block as though untapped: 1 cards</title></rect>
-<rect x="554.6" y="1366.0" width="4.4" height="3.8" class="s-warning"><title>cast from among linked: 1 cards</title></rect>
-<rect x="560.0" y="1366.0" width="4.4" height="3.8" class="s-warning"><title>choose among listed colors: 1 cards</title></rect>
-<rect x="565.4" y="1366.0" width="4.4" height="3.8" class="s-warning"><title>choose new targets by copy controller: 1 cards</title></rect>
-<rect x="549.3" y="1370.8" width="3.6" height="4.6" class="s-warning"><title>choose subtype of object: 1 cards</title></rect>
-<rect x="549.3" y="1376.3" width="3.6" height="4.6" class="s-warning"><title>commander tax alternative payment: 1 cards</title></rect>
-<rect x="549.3" y="1381.9" width="3.6" height="4.6" class="s-warning"><title>countered spell to battlefield under control: 1 cards</title></rect>
-<rect x="553.9" y="1370.8" width="3.6" height="4.6" class="s-warning"><title>creatures it blocked: 1 cards</title></rect>
-<rect x="553.9" y="1376.3" width="3.6" height="4.6" class="s-warning"><title>gain activated abilities except mana: 1 cards</title></rect>
-<rect x="553.9" y="1381.9" width="3.6" height="4.6" class="s-warning"><title>has protection predicate: 1 cards</title></rect>
-<rect x="558.5" y="1370.8" width="5.1" height="3.2" class="s-warning"><title>mana added trigger: 1 cards</title></rect>
-<rect x="564.6" y="1370.8" width="5.1" height="3.2" class="s-warning"><title>mana burn: 1 cards</title></rect>
-<rect x="558.5" y="1374.9" width="5.1" height="3.2" class="s-warning"><title>must be blocked by n if able: 1 cards</title></rect>
-<rect x="564.6" y="1374.9" width="5.1" height="3.2" class="s-warning"><title>objects of events this turn: 1 cards</title></rect>
-<rect x="558.5" y="1379.1" width="5.1" height="3.2" class="s-warning"><title>protection from values among: 1 cards</title></rect>
-<rect x="558.5" y="1383.3" width="5.1" height="3.2" class="s-warning"><title>remove counters of any kind: 1 cards</title></rect>
-<rect x="564.6" y="1379.1" width="5.1" height="3.2" class="s-warning"><title>zone change caused by this ability: 1 cards</title></rect>
-<rect x="564.6" y="1383.3" width="5.1" height="3.2" class="s-warning"><title>zone change not by sacrifice: 1 cards</title></rect>
-<rect x="16.0" y="1088.0" width="555.3" height="300.0" class="frame"/>
+<rect x="121.4" y="1106.5" width="54.1" height="79.6" class="s-good"><title>nth event each turn trigger: 172 cards</title></rect>
+<text x="123.9" y="1117.0" class="bl" font-size="10" text-anchor="start">nth eve…</text>
+<rect x="121.4" y="1187.1" width="54.1" height="54.7" class="s-warning"><title>turned face up trigger: 119 cards</title></rect>
+<text x="123.9" y="1197.6" class="bl" font-size="10" text-anchor="start">turned …</text>
+<rect x="121.4" y="1242.8" width="54.1" height="51.9" class="s-good"><title>keyword counters: 113 cards</title></rect>
+<text x="123.9" y="1253.3" class="bl" font-size="10" text-anchor="start">keyword…</text>
+<rect x="121.4" y="1295.7" width="54.1" height="45.4" class="s-good"><title>stun counter: 99 cards</title></rect>
+<text x="123.9" y="1306.2" class="bl" font-size="10" text-anchor="start">stun co…</text>
+<rect x="121.4" y="1342.1" width="54.1" height="44.4" class="s-good"><title>until end of your next turn: 97 cards</title></rect>
+<text x="123.9" y="1352.6" class="bl" font-size="10" text-anchor="start">until e…</text>
+<rect x="176.6" y="1106.5" width="47.0" height="46.9" class="s-good"><title>cast trigger of the spell itself: 89 cards</title></rect>
+<text x="179.1" y="1117.0" class="bl" font-size="10" text-anchor="start">cast t…</text>
+<rect x="176.6" y="1154.4" width="47.0" height="46.9" class="s-good"><title>mana of any one color: 89 cards</title></rect>
+<text x="179.1" y="1164.9" class="bl" font-size="10" text-anchor="start">mana o…</text>
+<rect x="176.6" y="1202.3" width="47.0" height="45.8" class="s-good"><title>cycle trigger: 87 cards</title></rect>
+<text x="179.1" y="1212.8" class="bl" font-size="10" text-anchor="start">cycle …</text>
+<rect x="176.6" y="1249.2" width="47.0" height="45.8" class="s-good"><title>roll a die: 87 cards</title></rect>
+<text x="179.1" y="1259.7" class="bl" font-size="10" text-anchor="start">roll a…</text>
+<rect x="176.6" y="1296.0" width="47.0" height="44.8" class="s-good"><title>attacks alone: 85 cards</title></rect>
+<text x="179.1" y="1306.5" class="bl" font-size="10" text-anchor="start">attack…</text>
+<rect x="176.6" y="1341.7" width="47.0" height="44.8" class="s-good"><title>card types among: 85 cards</title></rect>
+<text x="179.1" y="1352.2" class="bl" font-size="10" text-anchor="start">card t…</text>
+<rect x="224.5" y="1106.5" width="44.2" height="44.1" class="s-good"><title>activated ability cost reduction: 79 cards</title></rect>
+<text x="227.0" y="1117.0" class="bl" font-size="10" text-anchor="start">activa…</text>
+<rect x="224.5" y="1151.6" width="44.2" height="44.1" class="s-warning"><title>copy spell that left stack: 79 cards</title></rect>
+<text x="227.0" y="1162.1" class="bl" font-size="10" text-anchor="start">copy s…</text>
+<rect x="224.5" y="1196.7" width="44.2" height="40.1" class="s-good"><title>one or more damage per player: 72 cards</title></rect>
+<text x="227.0" y="1207.2" class="bl" font-size="10" text-anchor="start">one or…</text>
+<rect x="224.5" y="1237.9" width="44.2" height="37.3" class="s-warning"><title>enters transformed: 67 cards</title></rect>
+<text x="227.0" y="1248.4" class="bl" font-size="10" text-anchor="start">enters…</text>
+<rect x="224.5" y="1276.1" width="44.2" height="36.1" class="s-good"><title>player attacked trigger: 65 cards</title></rect>
+<text x="227.0" y="1286.6" class="bl" font-size="10" text-anchor="start">player…</text>
+<rect x="224.5" y="1313.3" width="44.2" height="36.1" class="s-warning"><title>choose damage source: 65 cards</title></rect>
+<text x="227.0" y="1323.8" class="bl" font-size="10" text-anchor="start">choose…</text>
+<rect x="224.5" y="1350.4" width="44.2" height="36.1" class="s-warning"><title>each player may then act simultaneously: 65 cards</title></rect>
+<text x="227.0" y="1360.9" class="bl" font-size="10" text-anchor="start">each p…</text>
+<rect x="269.7" y="1106.5" width="36.3" height="41.9" class="s-good"><title>monarch: 62 cards</title></rect>
+<text x="272.2" y="1117.0" class="bl" font-size="10" text-anchor="start">mona…</text>
+<rect x="269.7" y="1149.4" width="36.3" height="41.2" class="s-warning"><title>devotion: 61 cards</title></rect>
+<text x="272.2" y="1159.9" class="bl" font-size="10" text-anchor="start">devo…</text>
+<rect x="269.7" y="1191.6" width="36.3" height="39.8" class="s-good"><title>computed target count: 59 cards</title></rect>
+<text x="272.2" y="1202.1" class="bl" font-size="10" text-anchor="start">comp…</text>
+<rect x="269.7" y="1232.5" width="36.3" height="38.5" class="s-warning"><title>next turns upkeep: 57 cards</title></rect>
+<text x="272.2" y="1243.0" class="bl" font-size="10" text-anchor="start">next…</text>
+<rect x="269.7" y="1271.9" width="36.3" height="38.5" class="s-warning"><title>put onto battlefield attacking: 57 cards</title></rect>
+<text x="272.2" y="1282.4" class="bl" font-size="10" text-anchor="start">put …</text>
+<rect x="269.7" y="1311.4" width="36.3" height="37.8" class="s-warning"><title>count different names: 56 cards</title></rect>
+<text x="272.2" y="1321.9" class="bl" font-size="10" text-anchor="start">coun…</text>
+<rect x="269.7" y="1350.1" width="36.3" height="36.4" class="s-good"><title>shares a creature type: 54 cards</title></rect>
+<text x="272.2" y="1360.6" class="bl" font-size="10" text-anchor="start">shar…</text>
+<rect x="307.0" y="1106.5" width="37.5" height="35.3" class="s-warning"><title>extra turn: 54 cards</title></rect>
+<text x="309.5" y="1117.0" class="bl" font-size="10" text-anchor="start">extr…</text>
+<rect x="345.5" y="1106.5" width="37.5" height="35.3" class="s-warning"><title>move counter of any kind: 54 cards</title></rect>
+<text x="348.0" y="1117.0" class="bl" font-size="10" text-anchor="start">move…</text>
+<rect x="383.9" y="1106.5" width="37.5" height="35.3" class="s-warning"><title>the ring tempts you: 54 cards</title></rect>
+<text x="386.4" y="1117.0" class="bl" font-size="10" text-anchor="start">the …</text>
+<rect x="422.4" y="1106.5" width="36.7" height="35.3" class="s-good"><title>target for each player: 53 cards</title></rect>
+<text x="424.9" y="1117.0" class="bl" font-size="10" text-anchor="start">targ…</text>
+<rect x="460.2" y="1106.5" width="36.7" height="35.3" class="s-warning"><title>choose n modes: 53 cards</title></rect>
+<text x="462.7" y="1117.0" class="bl" font-size="10" text-anchor="start">choo…</text>
+<rect x="497.9" y="1106.5" width="36.7" height="35.3" class="s-warning"><title>outside the game: 53 cards</title></rect>
+<text x="500.4" y="1117.0" class="bl" font-size="10" text-anchor="start">outs…</text>
+<rect x="535.6" y="1106.5" width="36.0" height="35.3" class="s-warning"><title>look at top of library any time: 52 cards</title></rect>
+<text x="538.1" y="1117.0" class="bl" font-size="10" text-anchor="start">look…</text>
+<rect x="307.0" y="1142.8" width="33.1" height="36.9" class="s-warning"><title>spend mana as though: 50 cards</title></rect>
+<text x="309.5" y="1153.3" class="bl" font-size="10" text-anchor="start">spen…</text>
+<rect x="307.0" y="1180.6" width="33.1" height="36.1" class="s-good"><title>life gained this turn: 49 cards</title></rect>
+<text x="309.5" y="1191.1" class="bl" font-size="10" text-anchor="start">life…</text>
+<rect x="307.0" y="1217.8" width="33.1" height="35.4" class="s-warning"><title>colors of mana spent to cast: 48 cards</title></rect>
+<text x="309.5" y="1228.3" class="bl" font-size="10" text-anchor="start">colo…</text>
+<rect x="307.0" y="1254.1" width="33.1" height="33.1" class="s-warning"><title>additional combat phase: 45 cards</title></rect>
+<text x="309.5" y="1264.6" class="bl" font-size="10" text-anchor="start">addi…</text>
+<rect x="307.0" y="1288.2" width="33.1" height="33.1" class="s-warning"><title>as enters pay or enters tapped: 45 cards</title></rect>
+<text x="309.5" y="1298.7" class="bl" font-size="10" text-anchor="start">as e…</text>
+<rect x="307.0" y="1322.3" width="33.1" height="31.6" class="s-warning"><title>put onto battlefield attacking specified: 43 cards</title></rect>
+<text x="309.5" y="1332.8" class="bl" font-size="10" text-anchor="start">put …</text>
+<rect x="307.0" y="1354.9" width="33.1" height="31.6" class="s-warning"><title>return to hand cost: 43 cards</title></rect>
+<text x="309.5" y="1365.4" class="bl" font-size="10" text-anchor="start">retu…</text>
+<rect x="341.1" y="1142.8" width="33.2" height="30.7" class="s-good"><title>each other opponent: 42 cards</title></rect>
+<text x="343.6" y="1153.3" class="bl" font-size="10" text-anchor="start">each…</text>
+<rect x="375.4" y="1142.8" width="33.2" height="30.7" class="s-good"><title>party size: 42 cards</title></rect>
+<text x="377.9" y="1153.3" class="bl" font-size="10" text-anchor="start">part…</text>
+<rect x="409.6" y="1142.8" width="33.2" height="30.7" class="s-warning"><title>target opponent or permanent: 42 cards</title></rect>
+<text x="412.1" y="1153.3" class="bl" font-size="10" text-anchor="start">targ…</text>
+<rect x="443.8" y="1142.8" width="31.6" height="30.7" class="s-warning"><title>noncombat damage: 40 cards</title></rect>
+<text x="446.3" y="1153.3" class="bl" font-size="10" text-anchor="start">non…</text>
+<rect x="476.5" y="1142.8" width="31.6" height="30.7" class="s-warning"><title>room door unlocking: 40 cards</title></rect>
+<text x="479.0" y="1153.3" class="bl" font-size="10" text-anchor="start">roo…</text>
+<rect x="509.1" y="1142.8" width="30.8" height="30.7" class="s-warning"><title>commander designation: 39 cards</title></rect>
+<text x="511.6" y="1153.3" class="bl" font-size="10" text-anchor="start">com…</text>
+<rect x="540.9" y="1142.8" width="30.8" height="30.7" class="s-warning"><title>enters with characteristics: 39 cards</title></rect>
+<text x="543.4" y="1153.3" class="bl" font-size="10" text-anchor="start">ent…</text>
+<rect x="341.1" y="1174.4" width="29.8" height="30.9" class="s-good"><title>pay computed amount of life: 38 cards</title></rect>
+<text x="343.6" y="1184.9" class="bl" font-size="10" text-anchor="start">pay…</text>
+<rect x="341.1" y="1206.3" width="29.8" height="30.9" class="s-warning"><title>effect loses the game: 38 cards</title></rect>
+<text x="343.6" y="1216.8" class="bl" font-size="10" text-anchor="start">eff…</text>
+<rect x="341.1" y="1238.2" width="29.8" height="29.2" class="s-warning"><title>activate ability trigger: 36 cards</title></rect>
+<text x="343.6" y="1248.7" class="bl" font-size="10" text-anchor="start">act…</text>
+<rect x="341.1" y="1268.4" width="29.8" height="29.2" class="s-warning"><title>face down predicate: 36 cards</title></rect>
+<text x="343.6" y="1278.9" class="bl" font-size="10" text-anchor="start">fac…</text>
+<rect x="341.1" y="1298.6" width="29.8" height="29.2" class="s-warning"><title>pt counters other than plus minus one: 36 cards</title></rect>
+<text x="343.6" y="1309.1" class="bl" font-size="10" text-anchor="start">pt …</text>
+<rect x="341.1" y="1328.8" width="29.8" height="28.4" class="s-warning"><title>aura enters attached: 35 cards</title></rect>
+<text x="343.6" y="1339.3" class="bl" font-size="10" text-anchor="start">aur…</text>
+<rect x="341.1" y="1358.1" width="29.8" height="28.4" class="s-warning"><title>specific mana spent to cast: 35 cards</title></rect>
+<text x="343.6" y="1368.6" class="bl" font-size="10" text-anchor="start">spe…</text>
+<rect x="371.9" y="1174.4" width="28.5" height="29.6" class="s-warning"><title>vote: 35 cards</title></rect>
+<rect x="401.4" y="1174.4" width="27.7" height="29.6" class="s-good"><title>conditional mode count: 34 cards</title></rect>
+<rect x="430.1" y="1174.4" width="27.7" height="29.6" class="s-good"><title>must be blocked if able: 34 cards</title></rect>
+<rect x="458.8" y="1174.4" width="27.7" height="29.6" class="s-good"><title>put into graveyard this turn predicate: 34 cards</title></rect>
+<rect x="487.5" y="1174.4" width="27.7" height="29.6" class="s-warning"><title>one shot cast permission: 34 cards</title></rect>
+<rect x="516.1" y="1174.4" width="27.7" height="29.6" class="s-warning"><title>spell copied trigger: 34 cards</title></rect>
+<rect x="544.8" y="1174.4" width="26.8" height="29.6" class="s-warning"><title>do this only once each turn: 33 cards</title></rect>
+<rect x="371.9" y="1205.0" width="25.7" height="28.0" class="s-warning"><title>mana doesnt empty: 30 cards</title></rect>
+<rect x="371.9" y="1234.0" width="25.7" height="26.0" class="s-warning"><title>transforms into trigger: 28 cards</title></rect>
+<rect x="371.9" y="1261.0" width="25.7" height="25.1" class="s-warning"><title>dealt damage this turn predicate: 27 cards</title></rect>
+<rect x="371.9" y="1287.1" width="25.7" height="25.1" class="s-warning"><title>targets from single zone: 27 cards</title></rect>
+<rect x="371.9" y="1313.2" width="25.7" height="24.1" class="s-warning"><title>land played trigger: 26 cards</title></rect>
+<rect x="371.9" y="1338.3" width="25.7" height="24.1" class="s-critical"><title>the initiative: 26 cards</title></rect>
+<rect x="371.9" y="1363.4" width="25.7" height="23.1" class="s-warning"><title>attacking a given player: 25 cards</title></rect>
+<rect x="398.6" y="1205.0" width="25.2" height="23.6" class="s-warning"><title>blocks if able: 25 cards</title></rect>
+<rect x="424.8" y="1205.0" width="25.2" height="23.6" class="s-warning"><title>cast copy of card: 25 cards</title></rect>
+<rect x="451.1" y="1205.0" width="24.2" height="23.6" class="s-warning"><title>attacked or blocked this combat: 24 cards</title></rect>
+<rect x="476.2" y="1205.0" width="23.1" height="23.6" class="s-warning"><title>amount of mana spent to cast: 23 cards</title></rect>
+<rect x="500.3" y="1205.0" width="23.1" height="23.6" class="s-warning"><title>batch trigger count: 23 cards</title></rect>
+<rect x="524.4" y="1205.0" width="23.1" height="23.6" class="s-warning"><title>cast from zone: 23 cards</title></rect>
+<rect x="548.6" y="1205.0" width="23.1" height="23.6" class="s-warning"><title>chosen objects with different values: 23 cards</title></rect>
+<rect x="398.6" y="1229.7" width="23.9" height="21.8" class="s-good"><title>can be your commander: 22 cards</title></rect>
+<rect x="398.6" y="1252.5" width="23.9" height="21.8" class="s-warning"><title>combat damage by toughness: 22 cards</title></rect>
+<rect x="398.6" y="1275.3" width="23.9" height="21.8" class="s-warning"><title>counters put by player: 22 cards</title></rect>
+<rect x="398.6" y="1298.2" width="23.9" height="21.8" class="s-warning"><title>repeated modes: 22 cards</title></rect>
+<rect x="398.6" y="1321.0" width="23.9" height="21.8" class="s-warning"><title>scry trigger: 22 cards</title></rect>
+<rect x="398.6" y="1343.9" width="23.9" height="21.8" class="s-warning"><title>trigger event condition: 22 cards</title></rect>
+<rect x="398.6" y="1366.7" width="23.9" height="19.8" class="s-warning"><title>unattach non attachment permanent: 20 cards</title></rect>
+<rect x="423.5" y="1229.7" width="21.7" height="20.6" class="s-warning"><title>hexproof from quality: 19 cards</title></rect>
+<rect x="446.2" y="1229.7" width="21.7" height="20.6" class="s-warning"><title>multikicker: 19 cards</title></rect>
+<rect x="468.8" y="1229.7" width="21.7" height="20.6" class="s-warning"><title>skip step: 19 cards</title></rect>
+<rect x="491.5" y="1229.7" width="20.5" height="20.6" class="s-warning"><title>flash if additional cost: 18 cards</title></rect>
+<rect x="513.0" y="1229.7" width="19.3" height="20.6" class="s-warning"><title>cast from zone other than: 17 cards</title></rect>
+<rect x="533.3" y="1229.7" width="19.3" height="20.6" class="s-warning"><title>chosen player: 17 cards</title></rect>
+<rect x="553.6" y="1229.7" width="18.1" height="20.6" class="s-good"><title>counters as last existed: 16 cards</title></rect>
+<rect x="423.5" y="1251.3" width="19.7" height="19.0" class="s-good"><title>life lost this turn: 16 cards</title></rect>
+<rect x="423.5" y="1271.3" width="19.7" height="19.0" class="s-warning"><title>ability kind cost reduction: 16 cards</title></rect>
+<rect x="423.5" y="1291.3" width="19.7" height="19.0" class="s-warning"><title>mana spent from source type: 16 cards</title></rect>
+<rect x="423.5" y="1311.3" width="19.7" height="19.0" class="s-warning"><title>times kicked: 16 cards</title></rect>
+<rect x="423.5" y="1331.3" width="19.7" height="17.7" class="s-good"><title>last known counters: 15 cards</title></rect>
+<rect x="423.5" y="1350.0" width="19.7" height="17.7" class="s-warning"><title>becomes crewed: 15 cards</title></rect>
+<rect x="423.5" y="1368.8" width="19.7" height="17.7" class="s-warning"><title>cant play lands: 15 cards</title></rect>
+<rect x="444.2" y="1251.3" width="18.1" height="19.3" class="s-warning"><title>copy ability: 15 cards</title></rect>
+<rect x="463.2" y="1251.3" width="18.1" height="19.3" class="s-warning"><title>trigger doubling any event: 15 cards</title></rect>
+<rect x="482.3" y="1251.3" width="18.1" height="19.3" class="s-critical"><title>completed dungeon: 15 cards</title></rect>
+<rect x="501.4" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>mana another permanent could produce: 14 cards</title></rect>
+<rect x="519.2" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>repeat action n times: 14 cards</title></rect>
+<rect x="537.0" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>spells you cast have cost keyword: 14 cards</title></rect>
+<rect x="554.9" y="1251.3" width="16.8" height="19.3" class="s-warning"><title>your team: 14 cards</title></rect>
+<rect x="444.2" y="1271.6" width="15.9" height="18.8" class="s-warning"><title>departed object was: 13 cards</title></rect>
+<rect x="444.2" y="1291.4" width="15.9" height="18.8" class="s-warning"><title>grant ability to later spells: 13 cards</title></rect>
+<rect x="444.2" y="1311.2" width="15.9" height="18.8" class="s-warning"><title>remove all counters: 13 cards</title></rect>
+<rect x="444.2" y="1331.1" width="15.9" height="18.8" class="s-warning"><title>until your next end step: 13 cards</title></rect>
+<rect x="444.2" y="1350.9" width="15.9" height="17.3" class="s-good"><title>change targets of ability: 12 cards</title></rect>
+<rect x="444.2" y="1369.2" width="15.9" height="17.3" class="s-warning"><title>delayed trigger intervening if: 12 cards</title></rect>
+<rect x="461.1" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>double each kind of counter: 12 cards</title></rect>
+<rect x="480.2" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>mill trigger: 12 cards</title></rect>
+<rect x="499.3" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>set base power: 12 cards</title></rect>
+<rect x="518.5" y="1271.6" width="18.1" height="15.2" class="s-warning"><title>stack ability filter: 12 cards</title></rect>
+<rect x="537.6" y="1271.6" width="16.5" height="15.2" class="s-warning"><title>counter threshold trigger: 11 cards</title></rect>
+<rect x="555.1" y="1271.6" width="16.5" height="15.2" class="s-warning"><title>seat direction: 11 cards</title></rect>
+<rect x="461.1" y="1287.8" width="15.3" height="16.4" class="s-warning"><title>target chosen by another player: 11 cards</title></rect>
+<rect x="461.1" y="1305.2" width="15.3" height="16.4" class="s-warning"><title>targets a player: 11 cards</title></rect>
+<rect x="461.1" y="1322.6" width="15.3" height="16.4" class="s-warning"><title>token creation replacement additional tokens: 11 cards</title></rect>
+<rect x="461.1" y="1340.0" width="15.3" height="14.8" class="s-warning"><title>blocking or blocked by: 10 cards</title></rect>
+<rect x="461.1" y="1355.8" width="15.3" height="14.8" class="s-warning"><title>die roll trigger: 10 cards</title></rect>
+<rect x="461.1" y="1371.7" width="15.3" height="14.8" class="s-warning"><title>each opponent may for each who does: 10 cards</title></rect>
+<rect x="477.4" y="1287.8" width="15.7" height="14.4" class="s-warning"><title>legend rule exemption: 10 cards</title></rect>
+<rect x="494.1" y="1287.8" width="15.7" height="14.4" class="s-warning"><title>mana spent trigger: 10 cards</title></rect>
+<rect x="510.8" y="1287.8" width="15.7" height="14.4" class="s-warning"><title>put counter as cost: 10 cards</title></rect>
+<rect x="527.5" y="1287.8" width="14.0" height="14.4" class="s-warning"><title>cast during resolution: 9 cards</title></rect>
+<rect x="542.6" y="1287.8" width="14.0" height="14.4" class="s-warning"><title>first card drawn in draw step: 9 cards</title></rect>
+<rect x="557.6" y="1287.8" width="14.0" height="14.4" class="s-warning"><title>maximum hand size: 9 cards</title></rect>
+<rect x="477.4" y="1303.2" width="14.9" height="13.6" class="s-warning"><title>planeswalk and chaos: 9 cards</title></rect>
+<rect x="477.4" y="1317.8" width="14.9" height="13.6" class="s-warning"><title>sacrifice x cost: 9 cards</title></rect>
+<rect x="477.4" y="1332.4" width="14.9" height="13.6" class="s-warning"><title>tap x cost: 9 cards</title></rect>
+<rect x="477.4" y="1347.0" width="14.9" height="13.6" class="s-warning"><title>token copy enters tapped: 9 cards</title></rect>
+<rect x="477.4" y="1361.6" width="14.9" height="12.0" class="s-warning"><title>activation limit per turn: 8 cards</title></rect>
+<rect x="477.4" y="1374.5" width="14.9" height="12.0" class="s-warning"><title>any opponent may: 8 cards</title></rect>
+<rect x="493.3" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>blockable as though no landwalk: 8 cards</title></rect>
+<rect x="507.1" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>cast permission spell filter: 8 cards</title></rect>
+<rect x="520.9" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>mana spent rider: 8 cards</title></rect>
+<rect x="534.7" y="1303.2" width="12.8" height="14.0" class="s-warning"><title>no loss at zero life: 8 cards</title></rect>
+<rect x="548.5" y="1303.2" width="11.1" height="14.0" class="s-warning"><title>attack cost any defender: 7 cards</title></rect>
+<rect x="560.6" y="1303.2" width="11.1" height="14.0" class="s-warning"><title>damage amount this turn: 7 cards</title></rect>
+<rect x="493.3" y="1318.2" width="12.0" height="12.9" class="s-warning"><title>distribute among untargeted: 7 cards</title></rect>
+<rect x="493.3" y="1332.1" width="12.0" height="12.9" class="s-warning"><title>exiled by player: 7 cards</title></rect>
+<rect x="493.3" y="1345.9" width="12.0" height="12.9" class="s-warning"><title>grant protection abilities of objects: 7 cards</title></rect>
+<rect x="493.3" y="1359.8" width="12.0" height="12.9" class="s-warning"><title>legendary spell casting restriction: 7 cards</title></rect>
+<rect x="493.3" y="1373.6" width="12.0" height="12.9" class="s-warning"><title>next spell cost reduction: 7 cards</title></rect>
+<rect x="506.4" y="1318.2" width="13.5" height="11.5" class="s-warning"><title>player counters event pattern: 7 cards</title></rect>
+<rect x="520.9" y="1318.2" width="13.5" height="11.5" class="s-warning"><title>targets constrained by each other: 7 cards</title></rect>
+<rect x="535.4" y="1318.2" width="11.4" height="11.5" class="s-warning"><title>ability functions in command zone: 6 cards</title></rect>
+<rect x="547.8" y="1318.2" width="11.4" height="11.5" class="s-warning"><title>coin flip trigger: 6 cards</title></rect>
+<rect x="560.2" y="1318.2" width="11.4" height="11.5" class="s-warning"><title>conditional play permission: 6 cards</title></rect>
+<rect x="506.4" y="1330.7" width="9.9" height="13.2" class="s-warning"><title>control another player: 6 cards</title></rect>
+<rect x="506.4" y="1344.9" width="9.9" height="13.2" class="s-warning"><title>cost reduction for casting method: 6 cards</title></rect>
+<rect x="506.4" y="1359.1" width="9.9" height="13.2" class="s-warning"><title>once each turn cast permission: 6 cards</title></rect>
+<rect x="506.4" y="1373.3" width="9.9" height="13.2" class="s-warning"><title>sacrifice any number as additional cost: 6 cards</title></rect>
+<rect x="517.3" y="1330.7" width="10.1" height="10.6" class="s-warning"><title>delayed trigger targets: 5 cards</title></rect>
+<rect x="528.3" y="1330.7" width="10.1" height="10.6" class="s-warning"><title>named cost kind reduction: 5 cards</title></rect>
+<rect x="539.4" y="1330.7" width="10.1" height="10.6" class="s-warning"><title>put onto battlefield face down with characteristics: 5 cards</title></rect>
+<rect x="550.5" y="1330.7" width="10.1" height="10.6" class="s-warning"><title>repeat until condition: 5 cards</title></rect>
+<rect x="561.6" y="1330.7" width="10.1" height="10.6" class="s-warning"><title>tapped for mana trigger: 5 cards</title></rect>
+<rect x="517.3" y="1342.3" width="8.1" height="10.3" class="s-warning"><title>enters under control of chosen player: 4 cards</title></rect>
+<rect x="517.3" y="1353.6" width="8.1" height="10.3" class="s-warning"><title>first time each turn replacement: 4 cards</title></rect>
+<rect x="517.3" y="1364.9" width="8.1" height="10.3" class="s-warning"><title>for each kind of counter: 4 cards</title></rect>
+<rect x="517.3" y="1376.2" width="8.1" height="10.3" class="s-warning"><title>loyalty ability timing permission: 4 cards</title></rect>
+<rect x="526.4" y="1342.3" width="9.3" height="9.0" class="s-warning"><title>player protection from quality: 4 cards</title></rect>
+<rect x="526.4" y="1352.3" width="9.3" height="9.0" class="s-warning"><title>same name as any of: 4 cards</title></rect>
+<rect x="526.4" y="1362.4" width="9.3" height="9.0" class="s-warning"><title>tapped by player: 4 cards</title></rect>
+<rect x="526.4" y="1372.4" width="9.3" height="6.5" class="s-warning"><title>cant draw: 3 cards</title></rect>
+<rect x="526.4" y="1380.0" width="9.3" height="6.5" class="s-warning"><title>choice before targets: 3 cards</title></rect>
+<rect x="536.7" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>choose color or card type: 3 cards</title></rect>
+<rect x="545.7" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>cost other player gains life: 3 cards</title></rect>
+<rect x="554.7" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>die roll replacement: 3 cards</title></rect>
+<rect x="563.7" y="1342.3" width="8.0" height="7.6" class="s-warning"><title>noted information: 3 cards</title></rect>
+<rect x="536.7" y="1350.9" width="8.8" height="6.9" class="s-warning"><title>pregame choice for cda: 3 cards</title></rect>
+<rect x="546.5" y="1350.9" width="8.8" height="6.9" class="s-warning"><title>remove counters from among cost: 3 cards</title></rect>
+<rect x="556.3" y="1350.9" width="8.8" height="6.9" class="s-warning"><title>tokens created this turn: 3 cards</title></rect>
+<rect x="566.1" y="1350.9" width="5.5" height="6.9" class="s-good"><title>commander cast count of object: 2 cards</title></rect>
+<rect x="536.7" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>alternative cost from the spell: 2 cards</title></rect>
+<rect x="536.7" y="1366.0" width="6.2" height="6.2" class="s-warning"><title>batch trigger players: 2 cards</title></rect>
+<rect x="536.7" y="1373.2" width="6.2" height="6.2" class="s-warning"><title>cant attack planeswalker: 2 cards</title></rect>
+<rect x="536.7" y="1380.3" width="6.2" height="6.2" class="s-warning"><title>commander color identity: 2 cards</title></rect>
+<rect x="543.9" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>cost change amount of the spell: 2 cards</title></rect>
+<rect x="543.9" y="1366.0" width="6.2" height="6.2" class="s-warning"><title>flash conditioned on proposal choices: 2 cards</title></rect>
+<rect x="543.9" y="1373.2" width="6.2" height="6.2" class="s-warning"><title>kicker dependent target: 2 cards</title></rect>
+<rect x="543.9" y="1380.3" width="6.2" height="6.2" class="s-warning"><title>life total as turn began: 2 cards</title></rect>
+<rect x="551.1" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>scry replacement: 2 cards</title></rect>
+<rect x="558.3" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>shuffle trigger: 2 cards</title></rect>
+<rect x="565.5" y="1358.8" width="6.2" height="6.2" class="s-warning"><title>tapped by attack declaration: 2 cards</title></rect>
+<rect x="551.1" y="1366.0" width="3.8" height="4.4" class="s-warning"><title>block as though untapped: 1 cards</title></rect>
+<rect x="551.1" y="1371.4" width="3.8" height="4.4" class="s-warning"><title>cast from among linked: 1 cards</title></rect>
+<rect x="551.1" y="1376.7" width="3.8" height="4.4" class="s-warning"><title>choose among listed colors: 1 cards</title></rect>
+<rect x="551.1" y="1382.1" width="3.8" height="4.4" class="s-warning"><title>choose new targets by copy controller: 1 cards</title></rect>
+<rect x="555.9" y="1366.0" width="4.6" height="3.6" class="s-warning"><title>choose subtype of object: 1 cards</title></rect>
+<rect x="561.5" y="1366.0" width="4.6" height="3.6" class="s-warning"><title>commander tax alternative payment: 1 cards</title></rect>
+<rect x="567.1" y="1366.0" width="4.6" height="3.6" class="s-warning"><title>countered spell to battlefield under control: 1 cards</title></rect>
+<rect x="555.9" y="1370.6" width="4.6" height="3.6" class="s-warning"><title>creatures it blocked: 1 cards</title></rect>
+<rect x="561.5" y="1370.6" width="4.6" height="3.6" class="s-warning"><title>gain activated abilities except mana: 1 cards</title></rect>
+<rect x="567.1" y="1370.6" width="4.6" height="3.6" class="s-warning"><title>has protection predicate: 1 cards</title></rect>
+<rect x="555.9" y="1375.2" width="3.2" height="5.1" class="s-warning"><title>mana added trigger: 1 cards</title></rect>
+<rect x="555.9" y="1381.4" width="3.2" height="5.1" class="s-warning"><title>mana burn: 1 cards</title></rect>
+<rect x="560.1" y="1375.2" width="3.2" height="5.1" class="s-warning"><title>must be blocked by n if able: 1 cards</title></rect>
+<rect x="560.1" y="1381.4" width="3.2" height="5.1" class="s-warning"><title>objects of events this turn: 1 cards</title></rect>
+<rect x="564.3" y="1375.2" width="3.2" height="5.1" class="s-warning"><title>protection from values among: 1 cards</title></rect>
+<rect x="568.5" y="1375.2" width="3.2" height="5.1" class="s-warning"><title>remove counters of any kind: 1 cards</title></rect>
+<rect x="564.3" y="1381.4" width="3.2" height="5.1" class="s-warning"><title>zone change caused by this ability: 1 cards</title></rect>
+<rect x="568.5" y="1381.4" width="3.2" height="5.1" class="s-warning"><title>zone change not by sacrifice: 1 cards</title></rect>
+<rect x="16.0" y="1088.0" width="557.2" height="300.0" class="frame"/>
 <text x="19.0" y="1101.0" class="bl" font-size="12" text-anchor="start">Rules templates (found by conversion attempts)</text>
-<rect x="572.8" y="1106.5" width="44.1" height="46.3" class="s-warning"><title>goad: 83 cards</title></rect>
-<text x="575.3" y="1117.0" class="bl" font-size="10" text-anchor="start">goad</text>
-<rect x="572.8" y="1153.8" width="44.1" height="44.6" class="s-warning"><title>cumulative upkeep: 80 cards</title></rect>
-<text x="575.3" y="1164.3" class="bl" font-size="10" text-anchor="start">cumul…</text>
-<rect x="572.8" y="1199.4" width="44.1" height="39.5" class="s-warning"><title>amass: 71 cards</title></rect>
-<text x="575.3" y="1209.9" class="bl" font-size="10" text-anchor="start">amass</text>
-<rect x="572.8" y="1239.9" width="44.1" height="38.9" class="s-warning"><title>suspend: 70 cards</title></rect>
-<text x="575.3" y="1250.4" class="bl" font-size="10" text-anchor="start">suspe…</text>
-<rect x="572.8" y="1279.8" width="44.1" height="36.6" class="s-warning"><title>station: 66 cards</title></rect>
-<text x="575.3" y="1290.3" class="bl" font-size="10" text-anchor="start">stati…</text>
-<rect x="572.8" y="1317.4" width="44.1" height="34.3" class="s-warning"><title>changeling: 62 cards</title></rect>
-<text x="575.3" y="1327.9" class="bl" font-size="10" text-anchor="start">chang…</text>
-<rect x="572.8" y="1352.7" width="44.1" height="33.8" class="s-warning"><title>madness: 61 cards</title></rect>
-<text x="575.3" y="1363.2" class="bl" font-size="10" text-anchor="start">madne…</text>
-<rect x="617.8" y="1106.5" width="34.2" height="39.9" class="s-warning"><title>unearth: 56 cards</title></rect>
-<text x="620.3" y="1117.0" class="bl" font-size="10" text-anchor="start">unea…</text>
-<rect x="617.8" y="1147.4" width="34.2" height="39.1" class="s-warning"><title>explore: 55 cards</title></rect>
-<text x="620.3" y="1157.9" class="bl" font-size="10" text-anchor="start">expl…</text>
-<rect x="617.8" y="1187.5" width="34.2" height="36.2" class="s-warning"><title>foretell: 51 cards</title></rect>
-<text x="620.3" y="1198.0" class="bl" font-size="10" text-anchor="start">fore…</text>
-<rect x="617.8" y="1224.7" width="34.2" height="35.5" class="s-warning"><title>connive: 50 cards</title></rect>
-<text x="620.3" y="1235.2" class="bl" font-size="10" text-anchor="start">conn…</text>
-<rect x="617.8" y="1261.2" width="34.2" height="35.5" class="s-warning"><title>echo: 50 cards</title></rect>
-<text x="620.3" y="1271.7" class="bl" font-size="10" text-anchor="start">echo</text>
-<rect x="617.8" y="1297.7" width="34.2" height="30.4" class="s-warning"><title>bestow: 43 cards</title></rect>
-<text x="620.3" y="1308.2" class="bl" font-size="10" text-anchor="start">best…</text>
-<rect x="617.8" y="1329.1" width="34.2" height="28.2" class="s-warning"><title>fear: 40 cards</title></rect>
-<text x="620.3" y="1339.6" class="bl" font-size="10" text-anchor="start">fear</text>
-<rect x="617.8" y="1358.3" width="34.2" height="28.2" class="s-warning"><title>start your engines!: 40 cards</title></rect>
-<text x="620.3" y="1368.8" class="bl" font-size="10" text-anchor="start">star…</text>
-<rect x="653.0" y="1106.5" width="30.8" height="30.5" class="s-warning"><title>buyback: 39 cards</title></rect>
-<text x="655.5" y="1117.0" class="bl" font-size="10" text-anchor="start">buy…</text>
-<rect x="684.8" y="1106.5" width="30.8" height="30.5" class="s-warning"><title>plot: 39 cards</title></rect>
-<text x="687.3" y="1117.0" class="bl" font-size="10" text-anchor="start">plot</text>
-<rect x="716.6" y="1106.5" width="30.0" height="30.5" class="s-critical"><title>venture into the dungeon: 38 cards</title></rect>
-<text x="719.1" y="1117.0" class="bl" font-size="10" text-anchor="start">ven…</text>
-<rect x="747.5" y="1106.5" width="29.1" height="30.5" class="s-warning"><title>cascade: 37 cards</title></rect>
-<text x="750.0" y="1117.0" class="bl" font-size="10" text-anchor="start">cas…</text>
-<rect x="777.7" y="1106.5" width="29.1" height="30.5" class="s-warning"><title>power up: 37 cards</title></rect>
-<text x="780.2" y="1117.0" class="bl" font-size="10" text-anchor="start">pow…</text>
-<rect x="807.8" y="1106.5" width="29.1" height="30.5" class="s-warning"><title>toxic: 37 cards</title></rect>
-<text x="810.3" y="1117.0" class="bl" font-size="10" text-anchor="start">tox…</text>
-<rect x="838.0" y="1106.5" width="28.3" height="30.5" class="s-warning"><title>bushido: 36 cards</title></rect>
-<rect x="867.3" y="1106.5" width="28.3" height="30.5" class="s-warning"><title>earthbend: 36 cards</title></rect>
-<rect x="896.6" y="1106.5" width="28.3" height="30.5" class="s-warning"><title>exert: 36 cards</title></rect>
-<rect x="653.0" y="1138.0" width="27.9" height="31.0" class="s-warning"><title>exhaust: 36 cards</title></rect>
-<rect x="653.0" y="1170.0" width="27.9" height="31.0" class="s-warning"><title>monstrosity: 36 cards</title></rect>
-<rect x="653.0" y="1201.9" width="27.9" height="31.0" class="s-warning"><title>ninjutsu: 36 cards</title></rect>
-<rect x="653.0" y="1233.9" width="27.9" height="30.1" class="s-warning"><title>daybound and nightbound: 35 cards</title></rect>
-<rect x="653.0" y="1265.0" width="27.9" height="30.1" class="s-warning"><title>empower jace: 35 cards</title></rect>
-<rect x="653.0" y="1296.1" width="27.9" height="30.1" class="s-warning"><title>evoke: 35 cards</title></rect>
-<rect x="653.0" y="1327.1" width="27.9" height="29.2" class="s-warning"><title>max speed: 34 cards</title></rect>
-<rect x="653.0" y="1357.3" width="27.9" height="29.2" class="s-warning"><title>rebound: 34 cards</title></rect>
-<rect x="681.9" y="1138.0" width="27.4" height="28.9" class="s-warning"><title>incubate: 33 cards</title></rect>
-<rect x="710.3" y="1138.0" width="27.4" height="28.9" class="s-warning"><title>storm: 33 cards</title></rect>
-<rect x="738.6" y="1138.0" width="26.5" height="28.9" class="s-warning"><title>discover: 32 cards</title></rect>
-<rect x="766.1" y="1138.0" width="26.5" height="28.9" class="s-warning"><title>entwine: 32 cards</title></rect>
-<rect x="793.6" y="1138.0" width="26.5" height="28.9" class="s-warning"><title>escape: 32 cards</title></rect>
-<rect x="821.1" y="1138.0" width="26.5" height="28.9" class="s-warning"><title>warp: 32 cards</title></rect>
-<rect x="848.6" y="1138.0" width="24.8" height="28.9" class="s-warning"><title>manifest dread: 30 cards</title></rect>
-<rect x="874.4" y="1138.0" width="24.8" height="28.9" class="s-warning"><title>saddle: 30 cards</title></rect>
-<rect x="900.2" y="1138.0" width="24.8" height="28.9" class="s-warning"><title>splice: 30 cards</title></rect>
-<rect x="681.9" y="1167.9" width="25.1" height="27.6" class="s-warning"><title>clash: 29 cards</title></rect>
-<rect x="681.9" y="1196.5" width="25.1" height="27.6" class="s-warning"><title>flanking: 29 cards</title></rect>
-<rect x="681.9" y="1225.0" width="25.1" height="26.6" class="s-warning"><title>delve: 28 cards</title></rect>
-<rect x="681.9" y="1252.6" width="25.1" height="26.6" class="s-warning"><title>horsemanship: 28 cards</title></rect>
-<rect x="681.9" y="1280.2" width="25.1" height="26.6" class="s-warning"><title>waterbend: 28 cards</title></rect>
-<rect x="681.9" y="1307.7" width="25.1" height="25.6" class="s-warning"><title>aftermath: 27 cards</title></rect>
-<rect x="681.9" y="1334.3" width="25.1" height="25.6" class="s-warning"><title>ascend: 27 cards</title></rect>
-<rect x="681.9" y="1360.9" width="25.1" height="25.6" class="s-warning"><title>overload: 27 cards</title></rect>
-<rect x="708.0" y="1167.9" width="24.4" height="26.3" class="s-warning"><title>sneak: 27 cards</title></rect>
-<rect x="733.4" y="1167.9" width="23.4" height="26.3" class="s-warning"><title>blight: 26 cards</title></rect>
-<rect x="757.8" y="1167.9" width="23.4" height="26.3" class="s-warning"><title>encore: 26 cards</title></rect>
-<rect x="782.2" y="1167.9" width="23.4" height="26.3" class="s-warning"><title>firebending: 26 cards</title></rect>
-<rect x="806.7" y="1167.9" width="23.4" height="26.3" class="s-warning"><title>populate: 26 cards</title></rect>
-<rect x="831.1" y="1167.9" width="23.4" height="26.3" class="s-warning"><title>soulshift: 26 cards</title></rect>
-<rect x="855.5" y="1167.9" width="22.5" height="26.3" class="s-warning"><title>adapt: 25 cards</title></rect>
-<rect x="879.0" y="1167.9" width="22.5" height="26.3" class="s-warning"><title>backup: 25 cards</title></rect>
-<rect x="902.5" y="1167.9" width="22.5" height="26.3" class="s-warning"><title>disturb: 25 cards</title></rect>
-<rect x="708.0" y="1195.2" width="24.6" height="24.0" class="s-warning"><title>gift: 25 cards</title></rect>
-<rect x="708.0" y="1220.3" width="24.6" height="24.0" class="s-warning"><title>soulbond: 25 cards</title></rect>
-<rect x="708.0" y="1245.3" width="24.6" height="23.0" class="s-warning"><title>banding: 24 cards</title></rect>
-<rect x="708.0" y="1269.3" width="24.6" height="23.0" class="s-warning"><title>craft: 24 cards</title></rect>
-<rect x="708.0" y="1293.4" width="24.6" height="23.0" class="s-warning"><title>modular: 24 cards</title></rect>
-<rect x="708.0" y="1317.4" width="24.6" height="23.0" class="s-warning"><title>persist: 24 cards</title></rect>
-<rect x="708.0" y="1341.4" width="24.6" height="22.0" class="s-warning"><title>behold: 23 cards</title></rect>
-<rect x="708.0" y="1364.5" width="24.6" height="22.0" class="s-warning"><title>bolster: 23 cards</title></rect>
-<rect x="733.6" y="1195.2" width="23.0" height="23.6" class="s-warning"><title>devour: 23 cards</title></rect>
-<rect x="733.6" y="1219.8" width="23.0" height="23.6" class="s-warning"><title>exploit: 23 cards</title></rect>
-<rect x="733.6" y="1244.4" width="23.0" height="23.6" class="s-warning"><title>improvise: 23 cards</title></rect>
-<rect x="733.6" y="1268.9" width="23.0" height="23.6" class="s-warning"><title>myriad: 23 cards</title></rect>
-<rect x="733.6" y="1293.5" width="23.0" height="22.5" class="s-warning"><title>collect evidence: 22 cards</title></rect>
-<rect x="733.6" y="1317.0" width="23.0" height="22.5" class="s-warning"><title>dash: 22 cards</title></rect>
-<rect x="733.6" y="1340.5" width="23.0" height="22.5" class="s-warning"><title>evolve: 22 cards</title></rect>
-<rect x="733.6" y="1364.0" width="23.0" height="22.5" class="s-warning"><title>undying: 22 cards</title></rect>
-<rect x="757.7" y="1195.2" width="24.1" height="20.5" class="s-warning"><title>learn: 21 cards</title></rect>
-<rect x="782.8" y="1195.2" width="24.1" height="20.5" class="s-warning"><title>spree: 21 cards</title></rect>
-<rect x="807.8" y="1195.2" width="22.9" height="20.5" class="s-warning"><title>bargain: 20 cards</title></rect>
-<rect x="831.7" y="1195.2" width="22.9" height="20.5" class="s-warning"><title>offspring: 20 cards</title></rect>
-<rect x="855.6" y="1195.2" width="22.9" height="20.5" class="s-warning"><title>renown: 20 cards</title></rect>
-<rect x="879.4" y="1195.2" width="22.9" height="20.5" class="s-warning"><title>vanishing: 20 cards</title></rect>
-<rect x="903.3" y="1195.2" width="21.7" height="20.5" class="s-warning"><title>job select: 19 cards</title></rect>
-<rect x="757.7" y="1216.7" width="21.1" height="21.1" class="s-warning"><title>mentor: 19 cards</title></rect>
-<rect x="779.7" y="1216.7" width="21.1" height="21.1" class="s-warning"><title>replicate: 19 cards</title></rect>
-<rect x="801.8" y="1216.7" width="21.1" height="21.1" class="s-warning"><title>support: 19 cards</title></rect>
-<rect x="823.8" y="1216.7" width="21.1" height="21.1" class="s-warning"><title>suspect: 19 cards</title></rect>
-<rect x="845.9" y="1216.7" width="19.9" height="21.1" class="s-warning"><title>boast: 18 cards</title></rect>
-<rect x="866.8" y="1216.7" width="18.7" height="21.1" class="s-warning"><title>blitz: 17 cards</title></rect>
-<rect x="886.5" y="1216.7" width="18.7" height="21.1" class="s-warning"><title>extort: 17 cards</title></rect>
-<rect x="906.2" y="1216.7" width="18.7" height="21.1" class="s-warning"><title>fading: 17 cards</title></rect>
-<rect x="757.7" y="1238.9" width="19.2" height="20.6" class="s-warning"><title>fuse: 17 cards</title></rect>
-<rect x="757.7" y="1260.5" width="19.2" height="20.6" class="s-warning"><title>miracle: 17 cards</title></rect>
-<rect x="757.7" y="1282.1" width="19.2" height="20.6" class="s-warning"><title>reconfigure: 17 cards</title></rect>
-<rect x="757.7" y="1303.7" width="19.2" height="20.6" class="s-warning"><title>retrace: 17 cards</title></rect>
-<rect x="757.7" y="1325.3" width="19.2" height="20.6" class="s-warning"><title>teamwork: 17 cards</title></rect>
-<rect x="757.7" y="1346.8" width="19.2" height="19.3" class="s-warning"><title>assist: 16 cards</title></rect>
-<rect x="757.7" y="1367.2" width="19.2" height="19.3" class="s-warning"><title>fabricate: 16 cards</title></rect>
-<rect x="777.9" y="1238.9" width="20.9" height="17.7" class="s-warning"><title>mayhem: 16 cards</title></rect>
-<rect x="799.8" y="1238.9" width="20.9" height="17.7" class="s-warning"><title>squad: 16 cards</title></rect>
-<rect x="821.8" y="1238.9" width="20.9" height="17.7" class="s-warning"><title>sunburst: 16 cards</title></rect>
-<rect x="843.7" y="1238.9" width="19.6" height="17.7" class="s-warning"><title>awaken: 15 cards</title></rect>
-<rect x="864.3" y="1238.9" width="19.6" height="17.7" class="s-warning"><title>casualty: 15 cards</title></rect>
-<rect x="884.8" y="1238.9" width="19.6" height="17.7" class="s-warning"><title>cipher: 15 cards</title></rect>
-<rect x="905.4" y="1238.9" width="19.6" height="17.7" class="s-warning"><title>convert: 15 cards</title></rect>
-<rect x="777.9" y="1257.6" width="19.6" height="17.7" class="s-warning"><title>embalm: 15 cards</title></rect>
-<rect x="777.9" y="1276.3" width="19.6" height="17.7" class="s-warning"><title>emerge: 15 cards</title></rect>
-<rect x="777.9" y="1295.1" width="19.6" height="17.7" class="s-warning"><title>hideaway: 15 cards</title></rect>
-<rect x="777.9" y="1313.8" width="19.6" height="17.7" class="s-warning"><title>more than meets the eye: 15 cards</title></rect>
-<rect x="777.9" y="1332.5" width="19.6" height="17.7" class="s-warning"><title>skulk: 15 cards</title></rect>
-<rect x="777.9" y="1351.3" width="19.6" height="17.7" class="s-warning"><title>umbra armor: 15 cards</title></rect>
-<rect x="777.9" y="1370.0" width="19.6" height="16.5" class="s-warning"><title>annihilator: 14 cards</title></rect>
-<rect x="798.5" y="1257.6" width="17.8" height="18.1" class="s-warning"><title>dredge: 14 cards</title></rect>
-<rect x="817.3" y="1257.6" width="17.8" height="18.1" class="s-warning"><title>scavenge: 14 cards</title></rect>
-<rect x="836.0" y="1257.6" width="17.8" height="18.1" class="s-warning"><title>transmute: 14 cards</title></rect>
-<rect x="854.8" y="1257.6" width="17.8" height="18.1" class="s-warning"><title>unleash: 14 cards</title></rect>
-<rect x="873.6" y="1257.6" width="16.4" height="18.1" class="s-warning"><title>airbend: 13 cards</title></rect>
-<rect x="891.1" y="1257.6" width="16.4" height="18.1" class="s-warning"><title>for mirrodin!: 13 cards</title></rect>
-<rect x="908.5" y="1257.6" width="16.4" height="18.1" class="s-warning"><title>graft: 13 cards</title></rect>
-<rect x="798.5" y="1276.7" width="16.6" height="17.9" class="s-warning"><title>living metal: 13 cards</title></rect>
-<rect x="798.5" y="1295.7" width="16.6" height="17.9" class="s-warning"><title>melee: 13 cards</title></rect>
-<rect x="798.5" y="1314.6" width="16.6" height="17.9" class="s-warning"><title>mobilize: 13 cards</title></rect>
-<rect x="798.5" y="1333.6" width="16.6" height="17.9" class="s-warning"><title>riot: 13 cards</title></rect>
-<rect x="798.5" y="1352.5" width="16.6" height="16.5" class="s-warning"><title>champion: 12 cards</title></rect>
-<rect x="798.5" y="1370.0" width="16.6" height="16.5" class="s-warning"><title>cleave: 12 cards</title></rect>
-<rect x="816.1" y="1276.7" width="17.3" height="15.8" class="s-warning"><title>detain: 12 cards</title></rect>
-<rect x="834.4" y="1276.7" width="17.3" height="15.8" class="s-warning"><title>enlist: 12 cards</title></rect>
-<rect x="852.7" y="1276.7" width="17.3" height="15.8" class="s-warning"><title>eternalize: 12 cards</title></rect>
-<rect x="871.0" y="1276.7" width="17.3" height="15.8" class="s-warning"><title>freerunning: 12 cards</title></rect>
-<rect x="889.3" y="1276.7" width="17.3" height="15.8" class="s-warning"><title>jump start: 12 cards</title></rect>
-<rect x="907.7" y="1276.7" width="17.3" height="15.8" class="s-warning"><title>outlast: 12 cards</title></rect>
-<rect x="816.1" y="1293.6" width="14.9" height="18.4" class="s-warning"><title>phasing: 12 cards</title></rect>
-<rect x="816.1" y="1313.0" width="14.9" height="18.4" class="s-warning"><title>rampage: 12 cards</title></rect>
-<rect x="816.1" y="1332.4" width="14.9" height="18.4" class="s-warning"><title>ravenous: 12 cards</title></rect>
-<rect x="816.1" y="1351.9" width="14.9" height="16.8" class="s-warning"><title>afterlife: 11 cards</title></rect>
-<rect x="816.1" y="1369.7" width="14.9" height="16.8" class="s-warning"><title>conspire: 11 cards</title></rect>
-<rect x="831.9" y="1293.6" width="17.0" height="14.7" class="s-warning"><title>forecast: 11 cards</title></rect>
-<rect x="831.9" y="1309.2" width="17.0" height="14.7" class="s-warning"><title>harmonize: 11 cards</title></rect>
-<rect x="831.9" y="1324.9" width="17.0" height="14.7" class="s-warning"><title>reinforce: 11 cards</title></rect>
-<rect x="831.9" y="1340.5" width="17.0" height="14.7" class="s-warning"><title>spectacle: 11 cards</title></rect>
-<rect x="831.9" y="1356.2" width="17.0" height="14.7" class="s-warning"><title>surge: 11 cards</title></rect>
-<rect x="831.9" y="1371.8" width="17.0" height="14.7" class="s-warning"><title>training: 11 cards</title></rect>
-<rect x="850.0" y="1293.6" width="15.4" height="16.2" class="s-warning"><title>tribute: 11 cards</title></rect>
-<rect x="866.4" y="1293.6" width="13.9" height="16.2" class="s-warning"><title>afflict: 10 cards</title></rect>
-<rect x="881.3" y="1293.6" width="13.9" height="16.2" class="s-warning"><title>beam me up: 10 cards</title></rect>
-<rect x="896.2" y="1293.6" width="13.9" height="16.2" class="s-warning"><title>companion: 10 cards</title></rect>
-<rect x="911.1" y="1293.6" width="13.9" height="16.2" class="s-warning"><title>endure: 10 cards</title></rect>
-<rect x="850.0" y="1310.8" width="14.2" height="15.9" class="s-warning"><title>haunt: 10 cards</title></rect>
-<rect x="865.2" y="1310.8" width="14.2" height="15.9" class="s-warning"><title>prowl: 10 cards</title></rect>
-<rect x="880.4" y="1310.8" width="14.2" height="15.9" class="s-warning"><title>read ahead: 10 cards</title></rect>
-<rect x="895.6" y="1310.8" width="14.2" height="15.9" class="s-warning"><title>recruit: 10 cards</title></rect>
-<rect x="910.8" y="1310.8" width="14.2" height="15.9" class="s-warning"><title>web slinging: 10 cards</title></rect>
-<rect x="850.0" y="1327.7" width="14.5" height="14.0" class="s-warning"><title>amplify: 9 cards</title></rect>
-<rect x="850.0" y="1342.6" width="14.5" height="14.0" class="s-warning"><title>dethrone: 9 cards</title></rect>
-<rect x="850.0" y="1357.6" width="14.5" height="14.0" class="s-warning"><title>escalate: 9 cards</title></rect>
-<rect x="850.0" y="1372.5" width="14.5" height="14.0" class="s-warning"><title>increment: 9 cards</title></rect>
-<rect x="865.4" y="1327.7" width="14.0" height="14.4" class="s-warning"><title>ingest: 9 cards</title></rect>
-<rect x="865.4" y="1343.1" width="14.0" height="14.4" class="s-warning"><title>storied: 9 cards</title></rect>
-<rect x="865.4" y="1358.4" width="14.0" height="14.4" class="s-warning"><title>time travel: 9 cards</title></rect>
-<rect x="865.4" y="1373.8" width="14.0" height="12.7" class="s-warning"><title>assimilate: 8 cards</title></rect>
-<rect x="880.5" y="1327.7" width="15.5" height="11.4" class="s-warning"><title>provoke: 8 cards</title></rect>
-<rect x="897.0" y="1327.7" width="13.5" height="11.4" class="s-warning"><title>compleated: 7 cards</title></rect>
-<rect x="911.5" y="1327.7" width="13.5" height="11.4" class="s-warning"><title>forage: 7 cards</title></rect>
-<rect x="880.5" y="1340.1" width="11.3" height="13.7" class="s-warning"><title>recover: 7 cards</title></rect>
-<rect x="892.7" y="1340.1" width="11.3" height="13.7" class="s-warning"><title>tiered: 7 cards</title></rect>
-<rect x="905.0" y="1340.1" width="9.5" height="13.7" class="s-warning"><title>demonstrate: 6 cards</title></rect>
-<rect x="915.5" y="1340.1" width="9.5" height="13.7" class="s-warning"><title>offering: 6 cards</title></rect>
-<rect x="880.5" y="1354.8" width="11.6" height="11.3" class="s-warning"><title>triple: 6 cards</title></rect>
-<rect x="880.5" y="1367.0" width="11.6" height="9.2" class="s-warning"><title>epic: 5 cards</title></rect>
-<rect x="880.5" y="1377.3" width="11.6" height="9.2" class="s-warning"><title>impending: 5 cards</title></rect>
-<rect x="893.0" y="1354.8" width="10.8" height="9.9" class="s-warning"><title>paradigm: 5 cards</title></rect>
-<rect x="893.0" y="1365.7" width="10.8" height="9.9" class="s-warning"><title>ripple: 5 cards</title></rect>
-<rect x="893.0" y="1376.6" width="10.8" height="9.9" class="s-warning"><title>undaunted: 5 cards</title></rect>
-<rect x="904.8" y="1354.8" width="8.1" height="7.5" class="s-warning"><title>gravestorm: 3 cards</title></rect>
-<rect x="913.9" y="1354.8" width="5.1" height="7.5" class="s-warning"><title>fateseal: 2 cards</title></rect>
-<rect x="919.9" y="1354.8" width="5.1" height="7.5" class="s-warning"><title>fortify: 2 cards</title></rect>
-<rect x="904.8" y="1363.3" width="4.3" height="3.8" class="s-good"><title>affinity: 1 cards</title></rect>
-<rect x="910.1" y="1363.3" width="4.3" height="3.8" class="s-good"><title>cloak: 1 cards</title></rect>
-<rect x="915.4" y="1363.3" width="4.3" height="3.8" class="s-good"><title>convoke: 1 cards</title></rect>
-<rect x="920.7" y="1363.3" width="4.3" height="3.8" class="s-good"><title>crew: 1 cards</title></rect>
-<rect x="904.8" y="1368.1" width="4.3" height="3.8" class="s-good"><title>cycling: 1 cards</title></rect>
-<rect x="904.8" y="1373.0" width="4.3" height="3.8" class="s-good"><title>devoid: 1 cards</title></rect>
-<rect x="904.8" y="1377.8" width="4.3" height="3.8" class="s-good"><title>disguise: 1 cards</title></rect>
-<rect x="904.8" y="1382.7" width="4.3" height="3.8" class="s-good"><title>exalted: 1 cards</title></rect>
-<rect x="910.1" y="1368.1" width="4.3" height="3.8" class="s-good"><title>kicker: 1 cards</title></rect>
-<rect x="915.4" y="1368.1" width="4.3" height="3.8" class="s-good"><title>manifest: 1 cards</title></rect>
-<rect x="920.7" y="1368.1" width="4.3" height="3.8" class="s-good"><title>morph: 1 cards</title></rect>
-<rect x="910.1" y="1373.0" width="4.3" height="3.8" class="s-good"><title>partner: 1 cards</title></rect>
-<rect x="910.1" y="1377.8" width="4.3" height="3.8" class="s-good"><title>partner with: 1 cards</title></rect>
-<rect x="910.1" y="1382.7" width="4.3" height="3.8" class="s-good"><title>prowess: 1 cards</title></rect>
-<rect x="915.4" y="1373.0" width="4.3" height="3.8" class="s-good"><title>shadow: 1 cards</title></rect>
-<rect x="920.7" y="1373.0" width="4.3" height="3.8" class="s-good"><title>ward: 1 cards</title></rect>
-<rect x="915.4" y="1377.8" width="4.3" height="3.8" class="s-warning"><title>assemble: 1 cards</title></rect>
-<rect x="915.4" y="1382.7" width="4.3" height="3.8" class="s-warning"><title>aura swap: 1 cards</title></rect>
-<rect x="920.7" y="1377.8" width="4.3" height="3.8" class="s-warning"><title>decayed: 1 cards</title></rect>
-<rect x="920.7" y="1382.7" width="4.3" height="3.8" class="s-warning"><title>transfigure: 1 cards</title></rect>
-<rect x="571.3" y="1088.0" width="355.2" height="300.0" class="frame"/>
-<text x="574.3" y="1101.0" class="bl" font-size="12" text-anchor="start">Keywords</text>
-<rect x="928.0" y="1089.5" width="54.5" height="30.6" class="s-warning"><title>prepare: 67 cards</title></rect>
-<text x="930.5" y="1100.0" class="bl" font-size="10" text-anchor="start">prepare</text>
-<rect x="928.0" y="1121.1" width="26.8" height="31.1" class="s-warning"><title>class: 34 cards</title></rect>
-<rect x="955.7" y="1121.1" width="26.8" height="31.1" class="s-warning"><title>mutate: 34 cards</title></rect>
-<rect x="928.0" y="1153.2" width="28.3" height="24.0" class="s-warning"><title>room: 28 cards</title></rect>
-<rect x="957.3" y="1153.2" width="25.2" height="24.0" class="s-warning"><title>leveler: 25 cards</title></rect>
-<rect x="928.0" y="1178.2" width="28.6" height="17.6" class="s-warning"><title>meld: 21 cards</title></rect>
-<rect x="928.0" y="1196.8" width="28.6" height="16.7" class="s-warning"><title>flip: 20 cards</title></rect>
-<rect x="957.5" y="1178.2" width="25.0" height="18.2" class="s-warning"><title>prototype: 19 cards</title></rect>
-<rect x="957.5" y="1197.3" width="18.9" height="16.2" class="s-warning"><title>case: 13 cards</title></rect>
+<rect x="574.7" y="1106.5" width="44.2" height="46.3" class="s-warning"><title>goad: 83 cards</title></rect>
+<text x="577.2" y="1117.0" class="bl" font-size="10" text-anchor="start">goad 83</text>
+<rect x="574.7" y="1153.8" width="44.2" height="44.6" class="s-warning"><title>cumulative upkeep: 80 cards</title></rect>
+<text x="577.2" y="1164.3" class="bl" font-size="10" text-anchor="start">cumula…</text>
+<rect x="574.7" y="1199.4" width="44.2" height="39.5" class="s-warning"><title>amass: 71 cards</title></rect>
+<text x="577.2" y="1209.9" class="bl" font-size="10" text-anchor="start">amass</text>
+<rect x="574.7" y="1239.9" width="44.2" height="38.9" class="s-warning"><title>suspend: 70 cards</title></rect>
+<text x="577.2" y="1250.4" class="bl" font-size="10" text-anchor="start">suspend</text>
+<rect x="574.7" y="1279.8" width="44.2" height="36.6" class="s-warning"><title>station: 66 cards</title></rect>
+<text x="577.2" y="1290.3" class="bl" font-size="10" text-anchor="start">station</text>
+<rect x="574.7" y="1317.4" width="44.2" height="34.3" class="s-warning"><title>changeling: 62 cards</title></rect>
+<text x="577.2" y="1327.9" class="bl" font-size="10" text-anchor="start">change…</text>
+<rect x="574.7" y="1352.7" width="44.2" height="33.8" class="s-warning"><title>madness: 61 cards</title></rect>
+<text x="577.2" y="1363.2" class="bl" font-size="10" text-anchor="start">madness</text>
+<rect x="619.9" y="1106.5" width="34.3" height="39.9" class="s-warning"><title>unearth: 56 cards</title></rect>
+<text x="622.4" y="1117.0" class="bl" font-size="10" text-anchor="start">unea…</text>
+<rect x="619.9" y="1147.4" width="34.3" height="39.1" class="s-warning"><title>explore: 55 cards</title></rect>
+<text x="622.4" y="1157.9" class="bl" font-size="10" text-anchor="start">expl…</text>
+<rect x="619.9" y="1187.5" width="34.3" height="36.2" class="s-warning"><title>foretell: 51 cards</title></rect>
+<text x="622.4" y="1198.0" class="bl" font-size="10" text-anchor="start">fore…</text>
+<rect x="619.9" y="1224.7" width="34.3" height="35.5" class="s-warning"><title>connive: 50 cards</title></rect>
+<text x="622.4" y="1235.2" class="bl" font-size="10" text-anchor="start">conn…</text>
+<rect x="619.9" y="1261.2" width="34.3" height="35.5" class="s-warning"><title>echo: 50 cards</title></rect>
+<text x="622.4" y="1271.7" class="bl" font-size="10" text-anchor="start">echo</text>
+<rect x="619.9" y="1297.7" width="34.3" height="30.4" class="s-warning"><title>bestow: 43 cards</title></rect>
+<text x="622.4" y="1308.2" class="bl" font-size="10" text-anchor="start">best…</text>
+<rect x="619.9" y="1329.1" width="34.3" height="28.2" class="s-warning"><title>fear: 40 cards</title></rect>
+<text x="622.4" y="1339.6" class="bl" font-size="10" text-anchor="start">fear</text>
+<rect x="619.9" y="1358.3" width="34.3" height="28.2" class="s-warning"><title>start your engines!: 40 cards</title></rect>
+<text x="622.4" y="1368.8" class="bl" font-size="10" text-anchor="start">star…</text>
+<rect x="655.2" y="1106.5" width="30.6" height="30.8" class="s-warning"><title>buyback: 39 cards</title></rect>
+<text x="657.7" y="1117.0" class="bl" font-size="10" text-anchor="start">buy…</text>
+<rect x="686.8" y="1106.5" width="30.6" height="30.8" class="s-warning"><title>plot: 39 cards</title></rect>
+<text x="689.3" y="1117.0" class="bl" font-size="10" text-anchor="start">plot</text>
+<rect x="718.4" y="1106.5" width="29.8" height="30.8" class="s-critical"><title>venture into the dungeon: 38 cards</title></rect>
+<text x="720.9" y="1117.0" class="bl" font-size="10" text-anchor="start">ven…</text>
+<rect x="749.2" y="1106.5" width="29.0" height="30.8" class="s-warning"><title>power up: 37 cards</title></rect>
+<rect x="779.1" y="1106.5" width="29.0" height="30.8" class="s-warning"><title>toxic: 37 cards</title></rect>
+<rect x="809.1" y="1106.5" width="28.2" height="30.8" class="s-warning"><title>bushido: 36 cards</title></rect>
+<rect x="838.3" y="1106.5" width="28.2" height="30.8" class="s-warning"><title>earthbend: 36 cards</title></rect>
+<rect x="867.4" y="1106.5" width="28.2" height="30.8" class="s-warning"><title>exert: 36 cards</title></rect>
+<rect x="896.6" y="1106.5" width="28.2" height="30.8" class="s-warning"><title>exhaust: 36 cards</title></rect>
+<rect x="655.2" y="1138.3" width="27.7" height="31.3" class="s-warning"><title>monstrosity: 36 cards</title></rect>
+<rect x="655.2" y="1170.6" width="27.7" height="31.3" class="s-warning"><title>ninjutsu: 36 cards</title></rect>
+<rect x="655.2" y="1202.8" width="27.7" height="30.4" class="s-warning"><title>daybound and nightbound: 35 cards</title></rect>
+<rect x="655.2" y="1234.2" width="27.7" height="30.4" class="s-warning"><title>empower jace: 35 cards</title></rect>
+<rect x="655.2" y="1265.6" width="27.7" height="30.4" class="s-warning"><title>evoke: 35 cards</title></rect>
+<rect x="655.2" y="1297.0" width="27.7" height="29.5" class="s-warning"><title>max speed: 34 cards</title></rect>
+<rect x="655.2" y="1327.4" width="27.7" height="29.5" class="s-warning"><title>rebound: 34 cards</title></rect>
+<rect x="655.2" y="1357.9" width="27.7" height="28.6" class="s-warning"><title>incubate: 33 cards</title></rect>
+<rect x="683.9" y="1138.3" width="30.8" height="25.7" class="s-warning"><title>storm: 33 cards</title></rect>
+<text x="686.4" y="1148.8" class="bl" font-size="10" text-anchor="start">sto…</text>
+<rect x="715.7" y="1138.3" width="29.8" height="25.7" class="s-warning"><title>discover: 32 cards</title></rect>
+<text x="718.2" y="1148.8" class="bl" font-size="10" text-anchor="start">dis…</text>
+<rect x="746.6" y="1138.3" width="29.8" height="25.7" class="s-warning"><title>entwine: 32 cards</title></rect>
+<text x="749.1" y="1148.8" class="bl" font-size="10" text-anchor="start">ent…</text>
+<rect x="777.4" y="1138.3" width="29.8" height="25.7" class="s-warning"><title>escape: 32 cards</title></rect>
+<text x="779.9" y="1148.8" class="bl" font-size="10" text-anchor="start">esc…</text>
+<rect x="808.2" y="1138.3" width="29.8" height="25.7" class="s-warning"><title>warp: 32 cards</title></rect>
+<text x="810.7" y="1148.8" class="bl" font-size="10" text-anchor="start">warp</text>
+<rect x="839.1" y="1138.3" width="27.9" height="25.7" class="s-warning"><title>manifest dread: 30 cards</title></rect>
+<rect x="868.0" y="1138.3" width="27.9" height="25.7" class="s-warning"><title>saddle: 30 cards</title></rect>
+<rect x="896.9" y="1138.3" width="27.9" height="25.7" class="s-warning"><title>splice: 30 cards</title></rect>
+<rect x="683.9" y="1165.0" width="24.8" height="27.9" class="s-warning"><title>clash: 29 cards</title></rect>
+<rect x="683.9" y="1194.0" width="24.8" height="27.9" class="s-warning"><title>flanking: 29 cards</title></rect>
+<rect x="683.9" y="1222.9" width="24.8" height="26.9" class="s-warning"><title>delve: 28 cards</title></rect>
+<rect x="683.9" y="1250.8" width="24.8" height="26.9" class="s-warning"><title>horsemanship: 28 cards</title></rect>
+<rect x="683.9" y="1278.8" width="24.8" height="26.9" class="s-warning"><title>waterbend: 28 cards</title></rect>
+<rect x="683.9" y="1306.7" width="24.8" height="25.9" class="s-warning"><title>aftermath: 27 cards</title></rect>
+<rect x="683.9" y="1333.6" width="24.8" height="25.9" class="s-warning"><title>ascend: 27 cards</title></rect>
+<rect x="683.9" y="1360.6" width="24.8" height="25.9" class="s-warning"><title>overload: 27 cards</title></rect>
+<rect x="709.8" y="1165.0" width="27.2" height="23.7" class="s-warning"><title>sneak: 27 cards</title></rect>
+<rect x="737.9" y="1165.0" width="26.1" height="23.7" class="s-warning"><title>blight: 26 cards</title></rect>
+<rect x="765.1" y="1165.0" width="26.1" height="23.7" class="s-warning"><title>encore: 26 cards</title></rect>
+<rect x="792.2" y="1165.0" width="26.1" height="23.7" class="s-warning"><title>firebending: 26 cards</title></rect>
+<rect x="819.3" y="1165.0" width="26.1" height="23.7" class="s-warning"><title>populate: 26 cards</title></rect>
+<rect x="846.5" y="1165.0" width="26.1" height="23.7" class="s-warning"><title>soulshift: 26 cards</title></rect>
+<rect x="873.6" y="1165.0" width="25.1" height="23.7" class="s-warning"><title>adapt: 25 cards</title></rect>
+<rect x="899.7" y="1165.0" width="25.1" height="23.7" class="s-warning"><title>backup: 25 cards</title></rect>
+<rect x="709.8" y="1189.7" width="24.3" height="24.5" class="s-warning"><title>disturb: 25 cards</title></rect>
+<rect x="709.8" y="1215.2" width="24.3" height="24.5" class="s-warning"><title>gift: 25 cards</title></rect>
+<rect x="709.8" y="1240.7" width="24.3" height="24.5" class="s-warning"><title>soulbond: 25 cards</title></rect>
+<rect x="709.8" y="1266.2" width="24.3" height="23.5" class="s-warning"><title>banding: 24 cards</title></rect>
+<rect x="709.8" y="1290.7" width="24.3" height="23.5" class="s-warning"><title>craft: 24 cards</title></rect>
+<rect x="709.8" y="1315.1" width="24.3" height="23.5" class="s-warning"><title>modular: 24 cards</title></rect>
+<rect x="709.8" y="1339.6" width="24.3" height="23.5" class="s-warning"><title>persist: 24 cards</title></rect>
+<rect x="709.8" y="1364.1" width="24.3" height="22.4" class="s-warning"><title>behold: 23 cards</title></rect>
+<rect x="735.0" y="1189.7" width="23.2" height="23.5" class="s-warning"><title>bolster: 23 cards</title></rect>
+<rect x="759.3" y="1189.7" width="23.2" height="23.5" class="s-warning"><title>devour: 23 cards</title></rect>
+<rect x="783.5" y="1189.7" width="23.2" height="23.5" class="s-warning"><title>exploit: 23 cards</title></rect>
+<rect x="807.7" y="1189.7" width="23.2" height="23.5" class="s-warning"><title>improvise: 23 cards</title></rect>
+<rect x="832.0" y="1189.7" width="23.2" height="23.5" class="s-warning"><title>myriad: 23 cards</title></rect>
+<rect x="856.2" y="1189.7" width="22.2" height="23.5" class="s-warning"><title>collect evidence: 22 cards</title></rect>
+<rect x="879.4" y="1189.7" width="22.2" height="23.5" class="s-warning"><title>dash: 22 cards</title></rect>
+<rect x="902.6" y="1189.7" width="22.2" height="23.5" class="s-warning"><title>evolve: 22 cards</title></rect>
+<rect x="735.0" y="1214.2" width="23.2" height="22.4" class="s-warning"><title>undying: 22 cards</title></rect>
+<rect x="735.0" y="1237.6" width="23.2" height="21.3" class="s-warning"><title>learn: 21 cards</title></rect>
+<rect x="735.0" y="1259.9" width="23.2" height="21.3" class="s-warning"><title>spree: 21 cards</title></rect>
+<rect x="735.0" y="1282.2" width="23.2" height="20.3" class="s-warning"><title>bargain: 20 cards</title></rect>
+<rect x="735.0" y="1303.5" width="23.2" height="20.3" class="s-warning"><title>offspring: 20 cards</title></rect>
+<rect x="735.0" y="1324.8" width="23.2" height="20.3" class="s-warning"><title>renown: 20 cards</title></rect>
+<rect x="735.0" y="1346.0" width="23.2" height="20.3" class="s-warning"><title>vanishing: 20 cards</title></rect>
+<rect x="735.0" y="1367.3" width="23.2" height="19.2" class="s-warning"><title>job select: 19 cards</title></rect>
+<rect x="759.3" y="1214.2" width="20.8" height="21.4" class="s-warning"><title>mentor: 19 cards</title></rect>
+<rect x="781.1" y="1214.2" width="20.8" height="21.4" class="s-warning"><title>replicate: 19 cards</title></rect>
+<rect x="802.9" y="1214.2" width="20.8" height="21.4" class="s-warning"><title>support: 19 cards</title></rect>
+<rect x="824.7" y="1214.2" width="20.8" height="21.4" class="s-warning"><title>suspect: 19 cards</title></rect>
+<rect x="846.5" y="1214.2" width="19.7" height="21.4" class="s-warning"><title>boast: 18 cards</title></rect>
+<rect x="867.2" y="1214.2" width="18.5" height="21.4" class="s-warning"><title>blitz: 17 cards</title></rect>
+<rect x="886.7" y="1214.2" width="18.5" height="21.4" class="s-warning"><title>extort: 17 cards</title></rect>
+<rect x="906.3" y="1214.2" width="18.5" height="21.4" class="s-warning"><title>fading: 17 cards</title></rect>
+<rect x="759.3" y="1236.6" width="19.0" height="20.9" class="s-warning"><title>fuse: 17 cards</title></rect>
+<rect x="759.3" y="1258.5" width="19.0" height="20.9" class="s-warning"><title>miracle: 17 cards</title></rect>
+<rect x="759.3" y="1280.5" width="19.0" height="20.9" class="s-warning"><title>reconfigure: 17 cards</title></rect>
+<rect x="759.3" y="1302.4" width="19.0" height="20.9" class="s-warning"><title>retrace: 17 cards</title></rect>
+<rect x="759.3" y="1324.3" width="19.0" height="20.9" class="s-warning"><title>teamwork: 17 cards</title></rect>
+<rect x="759.3" y="1346.2" width="19.0" height="19.6" class="s-warning"><title>assist: 16 cards</title></rect>
+<rect x="759.3" y="1366.9" width="19.0" height="19.6" class="s-warning"><title>fabricate: 16 cards</title></rect>
+<rect x="779.2" y="1236.6" width="20.7" height="18.0" class="s-warning"><title>mayhem: 16 cards</title></rect>
+<rect x="801.0" y="1236.6" width="20.7" height="18.0" class="s-warning"><title>squad: 16 cards</title></rect>
+<rect x="822.7" y="1236.6" width="20.7" height="18.0" class="s-warning"><title>sunburst: 16 cards</title></rect>
+<rect x="844.4" y="1236.6" width="19.4" height="18.0" class="s-warning"><title>awaken: 15 cards</title></rect>
+<rect x="864.7" y="1236.6" width="19.4" height="18.0" class="s-warning"><title>casualty: 15 cards</title></rect>
+<rect x="885.1" y="1236.6" width="19.4" height="18.0" class="s-warning"><title>cipher: 15 cards</title></rect>
+<rect x="905.4" y="1236.6" width="19.4" height="18.0" class="s-warning"><title>convert: 15 cards</title></rect>
+<rect x="779.2" y="1255.6" width="19.3" height="18.0" class="s-warning"><title>embalm: 15 cards</title></rect>
+<rect x="779.2" y="1274.6" width="19.3" height="18.0" class="s-warning"><title>emerge: 15 cards</title></rect>
+<rect x="779.2" y="1293.7" width="19.3" height="18.0" class="s-warning"><title>hideaway: 15 cards</title></rect>
+<rect x="779.2" y="1312.7" width="19.3" height="18.0" class="s-warning"><title>more than meets the eye: 15 cards</title></rect>
+<rect x="779.2" y="1331.7" width="19.3" height="18.0" class="s-warning"><title>skulk: 15 cards</title></rect>
+<rect x="779.2" y="1350.7" width="19.3" height="18.0" class="s-warning"><title>umbra armor: 15 cards</title></rect>
+<rect x="779.2" y="1369.7" width="19.3" height="16.8" class="s-warning"><title>annihilator: 14 cards</title></rect>
+<rect x="799.6" y="1255.6" width="17.6" height="18.4" class="s-warning"><title>dredge: 14 cards</title></rect>
+<rect x="818.2" y="1255.6" width="17.6" height="18.4" class="s-warning"><title>scavenge: 14 cards</title></rect>
+<rect x="836.8" y="1255.6" width="17.6" height="18.4" class="s-warning"><title>transmute: 14 cards</title></rect>
+<rect x="855.4" y="1255.6" width="17.6" height="18.4" class="s-warning"><title>unleash: 14 cards</title></rect>
+<rect x="874.0" y="1255.6" width="16.3" height="18.4" class="s-warning"><title>airbend: 13 cards</title></rect>
+<rect x="891.2" y="1255.6" width="16.3" height="18.4" class="s-warning"><title>for mirrodin!: 13 cards</title></rect>
+<rect x="908.5" y="1255.6" width="16.3" height="18.4" class="s-warning"><title>graft: 13 cards</title></rect>
+<rect x="799.6" y="1275.0" width="16.4" height="18.2" class="s-warning"><title>living metal: 13 cards</title></rect>
+<rect x="799.6" y="1294.3" width="16.4" height="18.2" class="s-warning"><title>melee: 13 cards</title></rect>
+<rect x="799.6" y="1313.5" width="16.4" height="18.2" class="s-warning"><title>mobilize: 13 cards</title></rect>
+<rect x="799.6" y="1332.7" width="16.4" height="18.2" class="s-warning"><title>riot: 13 cards</title></rect>
+<rect x="799.6" y="1352.0" width="16.4" height="16.8" class="s-warning"><title>champion: 12 cards</title></rect>
+<rect x="799.6" y="1369.7" width="16.4" height="16.8" class="s-warning"><title>cleave: 12 cards</title></rect>
+<rect x="817.0" y="1275.0" width="17.1" height="16.1" class="s-warning"><title>detain: 12 cards</title></rect>
+<rect x="835.1" y="1275.0" width="17.1" height="16.1" class="s-warning"><title>enlist: 12 cards</title></rect>
+<rect x="853.2" y="1275.0" width="17.1" height="16.1" class="s-warning"><title>eternalize: 12 cards</title></rect>
+<rect x="871.4" y="1275.0" width="17.1" height="16.1" class="s-warning"><title>freerunning: 12 cards</title></rect>
+<rect x="889.5" y="1275.0" width="17.1" height="16.1" class="s-warning"><title>jump start: 12 cards</title></rect>
+<rect x="907.6" y="1275.0" width="17.1" height="16.1" class="s-warning"><title>outlast: 12 cards</title></rect>
+<rect x="817.0" y="1292.1" width="17.6" height="15.6" class="s-warning"><title>phasing: 12 cards</title></rect>
+<rect x="817.0" y="1308.7" width="17.6" height="15.6" class="s-warning"><title>rampage: 12 cards</title></rect>
+<rect x="817.0" y="1325.3" width="17.6" height="15.6" class="s-warning"><title>ravenous: 12 cards</title></rect>
+<rect x="817.0" y="1341.9" width="17.6" height="14.2" class="s-warning"><title>afterlife: 11 cards</title></rect>
+<rect x="817.0" y="1357.1" width="17.6" height="14.2" class="s-warning"><title>conspire: 11 cards</title></rect>
+<rect x="817.0" y="1372.3" width="17.6" height="14.2" class="s-warning"><title>forecast: 11 cards</title></rect>
+<rect x="835.6" y="1292.1" width="17.0" height="14.7" class="s-warning"><title>harmonize: 11 cards</title></rect>
+<rect x="853.6" y="1292.1" width="17.0" height="14.7" class="s-warning"><title>reinforce: 11 cards</title></rect>
+<rect x="871.7" y="1292.1" width="17.0" height="14.7" class="s-warning"><title>spectacle: 11 cards</title></rect>
+<rect x="889.7" y="1292.1" width="17.0" height="14.7" class="s-warning"><title>surge: 11 cards</title></rect>
+<rect x="907.7" y="1292.1" width="17.0" height="14.7" class="s-warning"><title>training: 11 cards</title></rect>
+<rect x="835.6" y="1307.8" width="15.5" height="16.2" class="s-warning"><title>tribute: 11 cards</title></rect>
+<rect x="835.6" y="1325.0" width="15.5" height="14.6" class="s-warning"><title>afflict: 10 cards</title></rect>
+<rect x="835.6" y="1340.6" width="15.5" height="14.6" class="s-warning"><title>beam me up: 10 cards</title></rect>
+<rect x="835.6" y="1356.2" width="15.5" height="14.6" class="s-warning"><title>companion: 10 cards</title></rect>
+<rect x="835.6" y="1371.9" width="15.5" height="14.6" class="s-warning"><title>endure: 10 cards</title></rect>
+<rect x="852.1" y="1307.8" width="13.7" height="16.5" class="s-warning"><title>haunt: 10 cards</title></rect>
+<rect x="866.8" y="1307.8" width="13.7" height="16.5" class="s-warning"><title>prowl: 10 cards</title></rect>
+<rect x="881.6" y="1307.8" width="13.7" height="16.5" class="s-warning"><title>read ahead: 10 cards</title></rect>
+<rect x="896.3" y="1307.8" width="13.7" height="16.5" class="s-warning"><title>recruit: 10 cards</title></rect>
+<rect x="911.0" y="1307.8" width="13.7" height="16.5" class="s-warning"><title>web slinging: 10 cards</title></rect>
+<rect x="852.1" y="1325.3" width="13.9" height="14.6" class="s-warning"><title>amplify: 9 cards</title></rect>
+<rect x="852.1" y="1340.8" width="13.9" height="14.6" class="s-warning"><title>dethrone: 9 cards</title></rect>
+<rect x="852.1" y="1356.4" width="13.9" height="14.6" class="s-warning"><title>escalate: 9 cards</title></rect>
+<rect x="852.1" y="1371.9" width="13.9" height="14.6" class="s-warning"><title>increment: 9 cards</title></rect>
+<rect x="867.0" y="1325.3" width="14.1" height="14.3" class="s-warning"><title>ingest: 9 cards</title></rect>
+<rect x="882.1" y="1325.3" width="14.1" height="14.3" class="s-warning"><title>storied: 9 cards</title></rect>
+<rect x="897.2" y="1325.3" width="14.1" height="14.3" class="s-warning"><title>time travel: 9 cards</title></rect>
+<rect x="912.3" y="1325.3" width="12.4" height="14.3" class="s-warning"><title>assimilate: 8 cards</title></rect>
+<rect x="867.0" y="1340.6" width="14.9" height="11.9" class="s-warning"><title>provoke: 8 cards</title></rect>
+<rect x="867.0" y="1353.5" width="14.9" height="10.3" class="s-warning"><title>compleated: 7 cards</title></rect>
+<rect x="867.0" y="1364.9" width="14.9" height="10.3" class="s-warning"><title>forage: 7 cards</title></rect>
+<rect x="867.0" y="1376.2" width="14.9" height="10.3" class="s-warning"><title>recover: 7 cards</title></rect>
+<rect x="882.9" y="1340.6" width="14.8" height="10.4" class="s-warning"><title>tiered: 7 cards</title></rect>
+<rect x="898.7" y="1340.6" width="12.5" height="10.4" class="s-warning"><title>demonstrate: 6 cards</title></rect>
+<rect x="912.2" y="1340.6" width="12.5" height="10.4" class="s-warning"><title>offering: 6 cards</title></rect>
+<rect x="882.9" y="1352.0" width="10.6" height="12.3" class="s-warning"><title>triple: 6 cards</title></rect>
+<rect x="882.9" y="1365.3" width="10.6" height="10.1" class="s-warning"><title>epic: 5 cards</title></rect>
+<rect x="882.9" y="1376.4" width="10.6" height="10.1" class="s-warning"><title>impending: 5 cards</title></rect>
+<rect x="894.5" y="1352.0" width="9.4" height="11.4" class="s-warning"><title>paradigm: 5 cards</title></rect>
+<rect x="905.0" y="1352.0" width="9.4" height="11.4" class="s-warning"><title>ripple: 5 cards</title></rect>
+<rect x="915.4" y="1352.0" width="9.4" height="11.4" class="s-warning"><title>undaunted: 5 cards</title></rect>
+<rect x="894.5" y="1364.4" width="6.8" height="8.9" class="s-warning"><title>gravestorm: 3 cards</title></rect>
+<rect x="894.5" y="1374.3" width="6.8" height="5.6" class="s-warning"><title>fateseal: 2 cards</title></rect>
+<rect x="894.5" y="1380.9" width="6.8" height="5.6" class="s-warning"><title>fortify: 2 cards</title></rect>
+<rect x="902.3" y="1364.4" width="4.6" height="3.6" class="s-good"><title>affinity: 1 cards</title></rect>
+<rect x="902.3" y="1369.0" width="4.6" height="3.6" class="s-good"><title>cascade: 1 cards</title></rect>
+<rect x="902.3" y="1373.6" width="4.6" height="3.6" class="s-good"><title>cloak: 1 cards</title></rect>
+<rect x="902.3" y="1378.3" width="4.6" height="3.6" class="s-good"><title>convoke: 1 cards</title></rect>
+<rect x="902.3" y="1382.9" width="4.6" height="3.6" class="s-good"><title>crew: 1 cards</title></rect>
+<rect x="907.9" y="1364.4" width="3.5" height="4.8" class="s-good"><title>cycling: 1 cards</title></rect>
+<rect x="912.4" y="1364.4" width="3.5" height="4.8" class="s-good"><title>devoid: 1 cards</title></rect>
+<rect x="916.8" y="1364.4" width="3.5" height="4.8" class="s-good"><title>disguise: 1 cards</title></rect>
+<rect x="921.3" y="1364.4" width="3.5" height="4.8" class="s-good"><title>exalted: 1 cards</title></rect>
+<rect x="907.9" y="1370.2" width="3.5" height="4.8" class="s-good"><title>kicker: 1 cards</title></rect>
+<rect x="907.9" y="1376.0" width="3.5" height="4.8" class="s-good"><title>manifest: 1 cards</title></rect>
+<rect x="907.9" y="1381.7" width="3.5" height="4.8" class="s-good"><title>morph: 1 cards</title></rect>
+<rect x="912.4" y="1370.2" width="3.5" height="4.8" class="s-good"><title>partner: 1 cards</title></rect>
+<rect x="916.8" y="1370.2" width="3.5" height="4.8" class="s-good"><title>partner with: 1 cards</title></rect>
+<rect x="921.3" y="1370.2" width="3.5" height="4.8" class="s-good"><title>prowess: 1 cards</title></rect>
+<rect x="912.4" y="1376.0" width="3.5" height="4.8" class="s-good"><title>shadow: 1 cards</title></rect>
+<rect x="912.4" y="1381.7" width="3.5" height="4.8" class="s-good"><title>ward: 1 cards</title></rect>
+<rect x="916.8" y="1376.0" width="3.5" height="4.8" class="s-warning"><title>assemble: 1 cards</title></rect>
+<rect x="921.3" y="1376.0" width="3.5" height="4.8" class="s-warning"><title>aura swap: 1 cards</title></rect>
+<rect x="916.8" y="1381.7" width="3.5" height="4.8" class="s-warning"><title>decayed: 1 cards</title></rect>
+<rect x="921.3" y="1381.7" width="3.5" height="4.8" class="s-warning"><title>transfigure: 1 cards</title></rect>
+<rect x="573.2" y="1088.0" width="353.1" height="300.0" class="frame"/>
+<text x="576.2" y="1101.0" class="bl" font-size="12" text-anchor="start">Keywords</text>
+<rect x="927.8" y="1089.5" width="54.7" height="30.6" class="s-warning"><title>prepare: 67 cards</title></rect>
+<text x="930.3" y="1100.0" class="bl" font-size="10" text-anchor="start">prepare</text>
+<rect x="927.8" y="1121.1" width="26.9" height="31.1" class="s-warning"><title>class: 34 cards</title></rect>
+<rect x="955.6" y="1121.1" width="26.9" height="31.1" class="s-warning"><title>mutate: 34 cards</title></rect>
+<rect x="927.8" y="1153.2" width="28.4" height="24.0" class="s-warning"><title>room: 28 cards</title></rect>
+<rect x="957.2" y="1153.2" width="25.3" height="24.0" class="s-warning"><title>leveler: 25 cards</title></rect>
+<rect x="927.8" y="1178.2" width="28.7" height="17.6" class="s-warning"><title>meld: 21 cards</title></rect>
+<rect x="927.8" y="1196.8" width="28.7" height="16.7" class="s-warning"><title>flip: 20 cards</title></rect>
+<rect x="957.4" y="1178.2" width="25.1" height="18.2" class="s-warning"><title>prototype: 19 cards</title></rect>
+<rect x="957.4" y="1197.3" width="18.9" height="16.2" class="s-warning"><title>case: 13 cards</title></rect>
 <rect x="977.4" y="1197.3" width="5.1" height="3.3" class="s-good"><title>adventure: 1 cards</title></rect>
 <rect x="977.4" y="1201.6" width="5.1" height="3.3" class="s-good"><title>modal_dfc: 1 cards</title></rect>
 <rect x="977.4" y="1205.9" width="5.1" height="3.3" class="s-good"><title>saga: 1 cards</title></rect>
 <rect x="977.4" y="1210.2" width="5.1" height="3.3" class="s-good"><title>split: 1 cards</title></rect>
-<rect x="926.5" y="1088.0" width="57.5" height="127.0" class="frame"/>
-<rect x="928.0" y="1216.5" width="26.8" height="49.5" class="s-warning"><title>colorless: 54 cards</title></rect>
-<rect x="955.7" y="1216.5" width="26.8" height="49.5" class="s-warning"><title>energy: 54 cards</title></rect>
-<rect x="928.0" y="1267.0" width="33.2" height="27.0" class="s-warning"><title>snow: 37 cards</title></rect>
-<text x="930.5" y="1277.5" class="bl" font-size="10" text-anchor="start">snow</text>
-<rect x="962.2" y="1267.0" width="20.3" height="20.9" class="s-warning"><title>untap: 18 cards</title></rect>
-<rect x="962.2" y="1288.9" width="20.3" height="5.1" class="s-warning"><title>hybrid: 5 cards</title></rect>
-<rect x="926.5" y="1215.0" width="57.5" height="80.5" class="frame"/>
-<rect x="928.0" y="1297.0" width="36.2" height="49.2" class="s-warning"><title>kindred: 73 cards</title></rect>
-<text x="930.5" y="1307.5" class="bl" font-size="10" text-anchor="start">kind…</text>
-<rect x="965.2" y="1297.0" width="17.3" height="49.2" class="s-warning"><title>battle: 36 cards</title></rect>
-<rect x="926.5" y="1295.5" width="57.5" height="52.2" class="frame"/>
-<rect x="928.0" y="1349.2" width="44.0" height="37.3" class="s-critical"><title>dungeons: 68 cards</title></rect>
-<text x="930.5" y="1359.7" class="bl" font-size="10" text-anchor="start">dunge…</text>
+<rect x="926.3" y="1088.0" width="57.7" height="127.0" class="frame"/>
+<rect x="927.8" y="1216.5" width="26.9" height="49.5" class="s-warning"><title>colorless: 54 cards</title></rect>
+<rect x="955.6" y="1216.5" width="26.9" height="49.5" class="s-warning"><title>energy: 54 cards</title></rect>
+<rect x="927.8" y="1267.0" width="33.4" height="27.0" class="s-warning"><title>snow: 37 cards</title></rect>
+<text x="930.3" y="1277.5" class="bl" font-size="10" text-anchor="start">snow</text>
+<rect x="962.1" y="1267.0" width="20.4" height="20.9" class="s-warning"><title>untap: 18 cards</title></rect>
+<rect x="962.1" y="1288.9" width="20.4" height="5.1" class="s-warning"><title>hybrid: 5 cards</title></rect>
+<rect x="926.3" y="1215.0" width="57.7" height="80.5" class="frame"/>
+<rect x="927.8" y="1297.0" width="36.3" height="49.2" class="s-warning"><title>kindred: 73 cards</title></rect>
+<text x="930.3" y="1307.5" class="bl" font-size="10" text-anchor="start">kind…</text>
+<rect x="965.1" y="1297.0" width="17.4" height="49.2" class="s-warning"><title>battle: 36 cards</title></rect>
+<rect x="926.3" y="1295.5" width="57.7" height="52.2" class="frame"/>
+<rect x="927.8" y="1349.2" width="44.1" height="37.3" class="s-critical"><title>dungeons: 68 cards</title></rect>
+<text x="930.3" y="1359.7" class="bl" font-size="10" text-anchor="start">dunge…</text>
 <rect x="972.9" y="1349.2" width="9.6" height="32.5" class="s-critical"><title>stickers: 14 cards</title></rect>
 <rect x="972.9" y="1382.7" width="4.3" height="3.8" class="s-critical"><title>granted equip: 1 cards</title></rect>
 <rect x="978.2" y="1382.7" width="4.3" height="3.8" class="s-critical"><title>restart the game: 1 cards</title></rect>
-<rect x="926.5" y="1347.7" width="57.5" height="40.3" class="frame"/>
+<rect x="926.3" y="1347.7" width="57.7" height="40.3" class="frame"/>
 <rect x="16.0" y="1392.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="1402.0" class="t" font-size="12" text-anchor="start">built</text>
 <rect x="84.0" y="1392.0" width="12.0" height="12.0" class="s-warning"/>
 <text x="101.0" y="1402.0" class="t" font-size="12" text-anchor="start">open</text>
 <rect x="145.4" y="1392.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="162.4" y="1402.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="1446.0" class="h" font-size="15" text-anchor="start">Keywords: 52 of 235 supported, 80% of keyword uses</text>
+<text x="16.0" y="1446.0" class="h" font-size="15" text-anchor="start">Keywords: 53 of 235 supported, 80% of keyword uses</text>
 <text x="16.0" y="1465.0" class="m" font-size="12" text-anchor="start">The keyword abilities and actions (CR 702, 701) the cards use, sized by how many cards have each.</text>
 <rect x="17.5" y="1494.5" width="154.2" height="200.0" class="s-good"><title>flying: 3,176 cards</title></rect>
 <text x="20.0" y="1505.0" class="bl" font-size="10" text-anchor="start">flying 3,176</text>
@@ -2616,9 +2618,9 @@
 <rect x="639.8" y="1676.8" width="20.0" height="17.7" class="s-warning"><title>fear: 40 cards</title></rect>
 <rect x="660.8" y="1523.3" width="18.9" height="18.2" class="s-warning"><title>buyback: 39 cards</title></rect>
 <rect x="680.7" y="1523.3" width="18.9" height="18.2" class="s-warning"><title>plot: 39 cards</title></rect>
-<rect x="700.7" y="1523.3" width="17.9" height="18.2" class="s-warning"><title>power-up: 37 cards</title></rect>
-<rect x="719.6" y="1523.3" width="17.9" height="18.2" class="s-warning"><title>toxic: 37 cards</title></rect>
-<rect x="738.5" y="1523.3" width="17.9" height="18.2" class="s-warning"><title>cascade: 37 cards</title></rect>
+<rect x="700.7" y="1523.3" width="17.9" height="18.2" class="s-good"><title>cascade: 37 cards</title></rect>
+<rect x="719.6" y="1523.3" width="17.9" height="18.2" class="s-warning"><title>power-up: 37 cards</title></rect>
+<rect x="738.5" y="1523.3" width="17.9" height="18.2" class="s-warning"><title>toxic: 37 cards</title></rect>
 <rect x="757.4" y="1523.3" width="17.4" height="18.2" class="s-good"><title>shadow: 36 cards</title></rect>
 <rect x="775.8" y="1523.3" width="17.4" height="18.2" class="s-warning"><title>exhaust: 36 cards</title></rect>
 <rect x="794.3" y="1523.3" width="17.4" height="18.2" class="s-warning"><title>bushido: 36 cards</title></rect>
@@ -2866,7 +2868,7 @@
 <rect x="298.2" y="955.3" width="8.1" height="10.7" class="hatch"/>
 <rect x="360.3" y="908.6" width="7.3" height="9.9" class="hatch"/>
 <rect x="412.9" y="940.3" width="7.8" height="11.0" class="hatch"/>
-<rect x="482.8" y="679.5" width="77.5" height="10.3" class="hatch"/>
+<rect x="492.5" y="679.5" width="77.5" height="10.3" class="hatch"/>
 <rect x="755.3" y="669.3" width="9.6" height="10.3" class="hatch"/>
 <rect x="676.8" y="814.9" width="17.6" height="10.2" class="hatch"/>
 <rect x="659.2" y="946.2" width="8.8" height="10.4" class="hatch"/>

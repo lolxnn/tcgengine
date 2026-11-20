@@ -210,6 +210,21 @@
   (triggered (attacks x (and creature (controlled-by you)) :alone)
     (effect :end-of-turn (affect x (modify-pt 1 1)))))
 
+; 702.85a Cascade: "When you cast this spell, exile cards from the top of your library until you
+; exile a nonland card whose mana value is less than this spell's mana value. You may cast that
+; card without paying its mana cost if the resulting spell's mana value is less than this spell's
+; mana value. Then put all cards exiled this way that weren't cast on the bottom of your library
+; in a random order." Each instance triggers separately (702.85c).
+(defkeyword cascade ()
+  (triggered (casts s (is this)) :zone stack
+    (let mv (mana-value this))
+    (as ex (exile (library-until you (and (not land) (mana-value < mv)))))
+    (choose c (objects exile (and (is ex) (not land) (mana-value < mv))) :by you :up-to 1)
+    (for-each o c (play-free o))
+    (let rest (objects exile (is ex)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))
+
 (defkeyword prowess ()
   (triggered (casts s (not creature) :by you)
     (effect :end-of-turn (affect this (modify-pt 1 1)))))

@@ -336,6 +336,18 @@
       "text_hash": "c69e240c93d73d2f"
     },
     {
+      "rule": "113.6k",
+      "status": "implemented",
+      "reasoning": "A spell's triggered abilities with :zone stack listen while it's on the stack (an ability on the stack has none); 'when you cast this spell' is (casts s (is this)) :zone stack.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "c94cfbc45c4a7f0e"
+    },
+    {
       "rule": "113.10",
       "reasoning": "Granted abilities are instances (definition, arguments, provenance); inline quoted abilities are hoisted by the compiler into definitions of the granting card, closed over granter and the bindings in scope (docs/opinions/granting-abilities.md).",
       "code": [
@@ -3506,6 +3518,18 @@
         "k9"
       ],
       "text_hash": "24ae0b0cca755f04"
+    },
+    {
+      "rule": "702.85a",
+      "status": "implemented",
+      "reasoning": "defkeyword cascade: a :zone stack cast trigger; library-until a nonland card of lesser mana value, cast free if chosen, the rest to the bottom in a random order.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "48af50b7c134bc9b"
     },
     {
       "rule": "702.90",

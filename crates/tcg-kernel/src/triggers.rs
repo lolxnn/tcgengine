@@ -165,10 +165,24 @@ impl Game {
                 let g = &self.state.player(PlayerId(pl)).graveyard;
                 objects.extend(g.iter().map(|&o| (o, Some(tcg_ir::ZoneName::Graveyard))));
             }
+            // 113.6k: a spell's abilities that say they function on the stack ("when you cast
+            // this spell"); abilities on the stack aren't cards and have none.
+            objects.extend(
+                self.state
+                    .stack()
+                    .iter()
+                    .filter(|&&o| self.state.stack_data(o).is_none_or(|d| d.ability.is_none()))
+                    .map(|&o| (o, Some(tcg_ir::ZoneName::Stack))),
+            );
             for (id, zone) in objects {
                 let Some(c) = p.chars.get(&id) else { continue };
-                let controller =
-                    if zone.is_some() { self.state.object(id).map_or(c.controller, |o| o.owner) } else { c.controller };
+                // A spell is controlled by its caster; in a graveyard or the command zone, the
+                // owner controls the ability.
+                let controller = if zone.is_some_and(|z| z != tcg_ir::ZoneName::Stack) {
+                    self.state.object(id).map_or(c.controller, |o| o.owner)
+                } else {
+                    c.controller
+                };
                 let here = |opts: &TriggerOpts| opts.zone.filter(|z| *z != tcg_ir::ZoneName::Battlefield) == zone;
                 for a in &c.abilities {
                     match &a.def {

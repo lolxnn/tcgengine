@@ -25,7 +25,6 @@ keyword/fear	open	702.36		40	32	6f477e2e-220e-48d9-9236-9564478e796a		the fear k
 keyword/start your engines!	open	702.179		40	6			the start your engines! keyword
 keyword/buyback	open	702.27		39	38	a58adf82-d9e2-4b47-933e-68180f280ba2		the buyback keyword
 keyword/plot	open	702.170		39	39			the plot keyword
-keyword/cascade	open	702.85		37	34	1b3d7411-7a25-4353-83c0-d09525a4fa08,2cbccc46-bdef-4dfb-90a4-0278c5c8488a,9167a585-b742-427d-b840-e024f6878a5c,9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f		the cascade keyword
 keyword/power-up	open	702.193		37	36			the power-up keyword
 keyword/toxic	open	702.164		37	37	9945c7eb-97a9-42df-a051-1ea514973280		the toxic keyword
 keyword/bushido	open	702.45		36	35	bfaf20a7-a11c-4f57-8eb6-b03b5223704d		the bushido keyword
@@ -38,12 +37,12 @@ keyword/daybound and nightbound	open	702.145		35	35	1ed2d8e0-462b-468e-8fd3-1f3c
 keyword/empower jace	open	701.71		35	33			the empower jace keyword
 keyword/evoke	open	702.74		35	33			the evoke keyword
 keyword/max speed	open	702.178		34	0			the max speed keyword
-keyword/rebound	open	702.88		34	33			the rebound keyword
+keyword/rebound	open	702.88		34	34			the rebound keyword
 keyword/incubate	open	701.53		33	33			the incubate keyword
 keyword/storm	open	702.40		33	31			the storm keyword
 keyword/discover	open	701.57		32	30			the discover keyword
 keyword/entwine	open	702.42		32	32	c77c3618-bc12-46a8-a4ef-073e359ff3f9		the entwine keyword
-keyword/escape	open	702.138		32	31			the escape keyword
+keyword/escape	open	702.138		32	32			the escape keyword
 keyword/warp	open	702.185		32	32			the warp keyword
 keyword/manifest dread	open	701.62		30	26	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest dread keyword
 keyword/saddle	open	702.171		30	30			the saddle keyword
@@ -99,7 +98,7 @@ keyword/fading	open	702.32		17	17			the fading keyword
 keyword/fuse	open	702.102		17	17			the fuse keyword
 keyword/miracle	open	702.94		17	16	a2ae1a1b-5c4f-46ed-90da-bd50ca914e7c		the miracle keyword
 keyword/reconfigure	open	702.151		17	15			the reconfigure keyword
-keyword/retrace	open	702.81		17	15			the retrace keyword
+keyword/retrace	open	702.81		17	16			the retrace keyword
 keyword/teamwork	open	702.194		17	17	74a478c8-7498-43a6-ae0b-3964c5815b3d		the teamwork keyword
 keyword/assist	open	702.132		16	15			the assist keyword
 keyword/fabricate	open	702.123		16	15			the fabricate keyword
@@ -187,7 +186,6 @@ keyword/decayed	open	702.147		1	1			the decayed keyword
 keyword/transfigure	open	702.71		1	1			the transfigure keyword
 prose/copy-with-exceptions	open	707.9		212		42b10f0f-19cd-45d2-a2db-d5463ddc5e5b,83b43aba-bf9c-4da2-967d-9daa632e97d2,9f2d2fda-f098-4375-8fe9-63f929e3928c,c7ca6371-73bb-4717-a148-0804b8f4c1e6,ebe1448e-21c5-4b73-8296-03d3e5097c50	copy of [^.]*, except	copy with exceptions (copiable modifications to a copy effect: isn't legendary, is also a type, has an ability)
 prose/turned-face-up-trigger	open	708.8, 702.37e		119		170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,7d0d7480-fddf-4841-bc2a-239e03f97f60,92d17a26-bf73-4b62-b826-4cbe913d5c5e	(^|\n)(when|whenever) [^.(]* (is|are) turned face up	a trigger event pattern for a permanent being turned face up (the turn-face-up verb exists, no event pattern matches it)
-prose/cast-trigger-of-the-spell-itself	open	113.6k		89		0af5f9f4-04d6-4701-be1f-65d4a0940737,16a44586-ea1d-45f1-b9de-da1c11f729df,1b3d7411-7a25-4353-83c0-d09525a4fa08,371fa9e3-5432-4f2f-89d4-55061b0b4e57,5168be9b-ffca-41c5-a944-92a1a2e30779,6f34d70e-7a3a-43f7-b2c9-f89519804d3c,80e72437-0c17-44c0-b0a7-eab075a64569,92442ca0-e49d-4fab-8d3a-83405c1b1437,92ac307e-6531-4465-8870-07988458f5d4,a45bb088-16fd-4d91-8fd6-3c52f1c24748,c0cb1f37-1679-42c7-a794-81e088157eeb,e05efd01-0202-4bd6-bac6-c6210819d463	(^|\n)When you cast this spell	a triggered ability of a spell that functions on the stack: "When you cast this spell" (triggers are only listened for on the battlefield, command zone and graveyard)
 prose/copy-spell-that-left-stack	open	707.10		79		0af5f9f4-04d6-4701-be1f-65d4a0940737,18e421c0-2879-4ad8-b027-397f168dfbc2,20dbfc9a-172e-4065-bfde-d40de3131787,88d0a394-79e2-42ac-9a37-1a7b78231941,92442ca0-e49d-4fab-8d3a-83405c1b1437,a6657fcf-f08c-4b03-8ec8-cb0b194eb553	copy (that|the) spell	copying a spell that has left the stack, from its last known information (Krark's ruling: a won flip still makes the copy if the spell was countered; also Chandra, the Firebrand's emblem-like -2 in the pool). copy-spell copies only a spell still on the stack; stack data (targets, X, modes) isn't kept after it leaves. Blocked in review (census c3); the rest composes (target/census-dup/c3-03 and the first conversion).
 prose/enters-transformed	open	712.11a, 701.27j		67		c6655e05-9e31-4a74-a97d-1eeb473fe900	battlefield transformed	putting a double-faced card onto the battlefield transformed (back face up): move has no :transformed option, and transform only turns a permanent already on the battlefield
 prose/choose-damage-source	open	609.7a		65		b027302f-80c2-441d-a9fd-bbe64bf5cf8a,dc5dffc8-fac5-4956-bac4-1ad2cc16f6be	(a|the) [a-z ]*source of your choice	choosing a source of damage: a permanent, a spell, any object referred to by an object on the stack (a creature that died with its damage trigger waiting is a card in a graveyard), by a waiting replacement, prevention or delayed trigger, or a face-up object in the command zone (609.7a); (union (permanents …) (spells …)) misses the referred objects. Also the pool's Circle of Protection: Red. Found in census r1 review.
@@ -377,6 +375,7 @@ layout/modal_dfc	built	712	card-model	0	0	0b299983-9f0f-404a-acd1-8f142572b1f1,3
 layout/saga	built	715	card-model	0	0	09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb,0daefecb-7189-44bb-9ca0-96a9572cd240,c6655e05-9e31-4a74-a97d-1eeb473fe900,fd9cd2b0-3f43-41a6-b963-c781d0f285e8		the saga layout (card model)
 layout/split	built	709	card-model	0	0	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4,4744b086-fea2-4992-bfef-68c58cdf9cf0		the split layout (card model)
 keyword/affinity	built	702.41		0	0	06df923f-916e-49f4-960a-7b3fb108c704,1ab0a315-0d0d-4247-9bb9-107b35b353d6,799f31fc-3b6f-419a-8e70-b41c8e97f000		the affinity keyword
+keyword/cascade	built	702.85		0	0	1b3d7411-7a25-4353-83c0-d09525a4fa08,2cbccc46-bdef-4dfb-90a4-0278c5c8488a,9167a585-b742-427d-b840-e024f6878a5c,9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f		the cascade keyword
 keyword/cloak	built	701.58		0	0			the cloak keyword
 keyword/convoke	built	702.51		0	0	18e856b5-aab7-4802-8cec-1d44dd95d9f7,724c29a2-1783-401e-887c-2189afd5a944,a054b6ed-f6ca-4436-a433-89771ffdd2d6		the convoke keyword
 keyword/crew	built	702.122		0	0	60957bfd-2460-429a-a7a7-d99424946f83		the crew keyword
@@ -398,6 +397,7 @@ prose/nth-event-each-turn-trigger	built	603.2, 603.4		172		1b355139-4891-436c-90
 prose/keyword-counters	built	122.1b, 613.1f		113		0daefecb-7189-44bb-9ca0-96a9572cd240,4eda40a2-39e5-4b0e-ba6d-8a6f89d6f55f	(flying|first strike|double strike|deathtouch|decayed|exalted|haste|hexproof|indestructible|lifelink|menace|reach|shadow|trample|vigilance) counters?	keyword counters (flying, vigilance, deathtouch, … counters) granting their keyword to the object they are on; put-counters accepts any counter name but the kernel gives no keyword (only +1/+1 and -1/-1 counters change characteristics, chars.rs apply_counters)
 prose/stun-counter	built	122.1d		99		4c0a8eed-f2e2-4821-8011-6e6ad2081936	stun counters?	the stun counter rule: a permanent with stun counters that would untap has one removed instead (a game rule in the kernel; put-counters accepts `stun` as a free counter name, but nothing enforces it)
 prose/until-end-of-your-next-turn	built	611.2a		97		4254c048-7207-4ca0-bd20-ebb418d9ed1a,66914a34-59b3-48a0-9305-ebd956d34f02	until the end of your next turn	effect duration: until the end of your next turn
+prose/cast-trigger-of-the-spell-itself	built	113.6k		89		0af5f9f4-04d6-4701-be1f-65d4a0940737,16a44586-ea1d-45f1-b9de-da1c11f729df,1b3d7411-7a25-4353-83c0-d09525a4fa08,371fa9e3-5432-4f2f-89d4-55061b0b4e57,5168be9b-ffca-41c5-a944-92a1a2e30779,6f34d70e-7a3a-43f7-b2c9-f89519804d3c,80e72437-0c17-44c0-b0a7-eab075a64569,92442ca0-e49d-4fab-8d3a-83405c1b1437,92ac307e-6531-4465-8870-07988458f5d4,a45bb088-16fd-4d91-8fd6-3c52f1c24748,c0cb1f37-1679-42c7-a794-81e088157eeb,e05efd01-0202-4bd6-bac6-c6210819d463	(^|\n)When you cast this spell	a triggered ability of a spell that functions on the stack: "When you cast this spell" (triggers are only listened for on the battlefield, command zone and graveyard)
 prose/mana-of-any-one-color	built	106.1a		89		23216e59-f147-4bb7-a698-12777c2f8584,7132b0ad-7bab-4379-ad82-a9af289f835e,da307ea2-4df7-4d6b-be0f-9dc6ac93db61	add (x|two|three|four|five|six|seven|eight|ten|that much|an amount of) mana of any one color	adding N mana (N > 1, or an expression) all of one color chosen by the player: (add-mana P (one-of …)) adds exactly one mana and ignores :times, and a chosen color (choose-color) can't be fed into add-mana since there is no color-valued mana spec
 prose/cycle-trigger	built	702.29c		87		61d2f269-8674-4429-a07c-59972afd9ede,620a2037-8bf5-48e0-af94-f4f7d3650c60,65ea3638-1766-4096-88a8-662a0d6faf0c	when(ever)? (you|a player) cycles?\b	an event pattern for a player cycling a card (discarding it to pay a cycling cost), triggering from the zone the card ends up in
 prose/roll-a-die	built	706.1, 706.2		87		d360ce89-d80d-4be6-be8c-7e7758cd5840	\broll(s|ed)? (a|one|two|three|four|five|six|x|\d+|that many) (d\d+|(\d+|six|four|twenty)-sided di(c)?e)|\broll(s)? (a|one|two) d\d+	a verb rolling an N-sided die (or several) and binding the result, for result tables and comparisons
