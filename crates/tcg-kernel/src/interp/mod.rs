@@ -350,6 +350,7 @@ pub(crate) fn constant(e: &Expr) -> Value {
         Expr::Int(n) => Value::Int(*n),
         Expr::Mana(m) => Value::Mana(*m),
         Expr::PredLit(p) => Value::Pred(alloc::sync::Arc::new((**p).clone())),
+        Expr::CostLit(c) => Value::Cost(alloc::sync::Arc::new((**c).clone())),
         _ => Value::None,
     }
 }

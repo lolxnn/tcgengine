@@ -172,8 +172,16 @@ impl Game {
                 f.work.push(Work::Block { path: at, next: 0 });
                 None
             }
-            Stmt::Pay { by, optional, .. } => {
+            Stmt::Pay { by, optional, cost, .. } => {
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
+                // 118.3: a player can't pay a cost without the resources; an optional payment
+                // they can't afford isn't offered (as if declined).
+                if *optional && self.afford_env(by, ctx, &env, cost, None) == crate::cast::Afford::Unpayable {
+                    if let Some(b) = capture {
+                        f.env[b as usize] = Value::Bool(false);
+                    }
+                    return None;
+                }
                 if *optional {
                     f.wait = Some(Wait::PayAsk { at, capture });
                     return Some(Next::Ask(Frame::Program(f.clone()), by, DecisionKind::YesNo { reason: Reason::May }));
@@ -440,10 +448,20 @@ impl Game {
         if any {
             cost.mana.get_or_insert_with(Default::default).add(&given);
         }
+        // A whole cost given by an expression (a keyword's cost parameter, 702.21a ward—[cost]):
+        // its parts, written from the payer's point of view (`you` is the player paying).
+        let mut ctx = f.ctx;
+        if let [tcg_ir::CostPart::Given(e)] = cost.parts.as_slice() {
+            cost = match self.eval(f.ctx, &env, e) {
+                Value::Cost(c) => (*c).clone(),
+                _ => tcg_ir::Cost::default(),
+            };
+            ctx.you = by;
+        }
         let bind = capture.unwrap_or(u16::MAX);
         f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });
         self.state.open_scope();
-        let pay = crate::cast::PayFrame::new(by, None, f.ctx, &cost, true, true);
+        let pay = crate::cast::PayFrame::new(by, None, ctx, &cost, true, true);
         Next::Call(Frame::Program(f.clone()), Frame::Pay(Box::new(pay)))
     }
 

@@ -531,11 +531,12 @@
     {
       "rule": "118.3",
       "status": "implemented",
-      "reasoning": "A cost component that can't be paid isn't offered; a payment that can't complete can only be cancelled.",
+      "reasoning": "A cost component that can't be paid isn't offered; a payment that can't complete can only be cancelled. An optional payment during resolution the player can't afford isn't offered either: it is declined without a question (exec.rs, Stmt::Pay).",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
-        "crates/tcg-kernel/src/cast/pay.rs"
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "tags": [
         "k2"
@@ -3002,11 +3003,12 @@
     },
     {
       "rule": "702.21a",
-      "status": "partial",
-      "reasoning": "Prelude defkeyword ward ((c mana)): becomes-target by an opponent's spell or ability, unless-pays (its controller) the cost, counter it (abilities too, 701.6b). Granted ward works (add-ability (keyword ward {1})). The pay statement now folds expression mana parts (a keyword's cost parameter) from the program's bindings. Recorded bounds: non-mana ward costs are written on the card as the trigger; ward X (702.21b) not offered.",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword ward ((c cost)): becomes-target by an opponent's spell or ability triggers; countered unless its controller pays the cost. The cost is a keyword cost parameter (a mana literal, or (cost …) written from the payer's point of view: Expr::CostLit -> Value::Cost, paid by (given c) during resolution with you = the payer).",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/interp/exec.rs"
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
       ],
       "tags": [
         "keywords"

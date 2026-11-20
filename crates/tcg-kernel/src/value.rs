@@ -25,6 +25,8 @@ pub enum Value {
     Mana(tcg_ir::ManaCost),
     /// A predicate: a keyword's predicate argument ("affinity for [text]").
     Pred(alloc::sync::Arc<tcg_ir::Pred>),
+    /// A cost: a keyword's cost argument ("ward—pay 3 life").
+    Cost(alloc::sync::Arc<tcg_ir::Cost>),
 }
 
 impl Value {
@@ -137,6 +139,10 @@ impl Canon for Value {
             Value::Pred(p) => {
                 s.u8(10);
                 alloc::format!("{p:?}").canon(s);
+            }
+            Value::Cost(c) => {
+                s.u8(11);
+                alloc::format!("{c:?}").canon(s);
             }
         }
     }

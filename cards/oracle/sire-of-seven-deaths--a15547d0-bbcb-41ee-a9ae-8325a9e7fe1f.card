@@ -1,0 +1,17 @@
+(card "Sire of Seven Deaths"
+  (oracle-id "a15547d0-bbcb-41ee-a9ae-8325a9e7fe1f")
+  (cost {7})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 7 7)
+  ; Reach, first strike
+  (keyword reach)
+  (keyword first-strike)
+  ; Vigilance, menace
+  (keyword vigilance)
+  (keyword menace)
+  ; Trample, lifelink
+  (keyword trample)
+  (keyword lifelink)
+  ; Ward—Pay 7 life.
+  (keyword ward (cost (pay-life 7))))

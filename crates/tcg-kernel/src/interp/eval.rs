@@ -16,6 +16,7 @@ impl Game {
             Expr::Int(n) => Value::Int(*n),
             Expr::Bool(b) => Value::Bool(*b),
             Expr::PredLit(p) => Value::Pred(alloc::sync::Arc::new((**p).clone())),
+            Expr::CostLit(c) => Value::Cost(alloc::sync::Arc::new((**c).clone())),
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).

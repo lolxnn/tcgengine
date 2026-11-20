@@ -95,6 +95,8 @@ enum Ty {
     Mana,
     /// A predicate: a keyword's parameter only (`(p pred)`).
     Pred,
+    /// A cost: a keyword's parameter only (`(c cost)`); a mana literal is one too.
+    Cost,
 }
 
 /// A keyword's argument of the type its parameter wants: a predicate is compiled as one
@@ -102,6 +104,13 @@ enum Ty {
 fn keyword_arg(a: &Sx, want: Ty, cx: &mut Cx) -> Result<Expr, Error> {
     if want == Ty::Pred {
         return Ok(Expr::PredLit(Box::new(pred(a, cx)?)));
+    }
+    // A cost: (cost …), or a mana literal alone (`ward {2}`).
+    if want == Ty::Cost {
+        if a.atom().is_some_and(|s| s.starts_with('{')) {
+            return Ok(Expr::CostLit(Box::new(Cost { mana: Some(mana(a)?), parts: Vec::new() })));
+        }
+        return Ok(Expr::CostLit(Box::new(cost(a, cx)?)));
     }
     let (e, got) = expr(a, cx)?;
     expect(a, got, &[want], "the keyword's parameter type")?;

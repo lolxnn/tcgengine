@@ -1,0 +1,14 @@
+(card "Sunset Saboteur"
+  (oracle-id "c3731735-2b78-4a15-bff4-4d8559401f68")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 4 1)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Ward—Discard a card.
+  (keyword ward (cost (discard d (cards-in you hand))))
+  ; Whenever this creature attacks, put a +1/+1 counter on target creature an opponent controls.
+  (triggered (attacks a (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (put-counters t +1/+1 1)))

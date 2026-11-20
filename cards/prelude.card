@@ -109,11 +109,12 @@
 (defkeyword convoke ())
 
 ; 702.21a Ward [cost]: "Whenever this permanent becomes the target of a spell or ability an
-; opponent controls, counter that spell or ability unless that player pays [cost]." A mana cost
-; here; a ward with another cost (Ward—Sacrifice a Food) is written on the card as this trigger.
-(defkeyword ward ((c mana))
+; opponent controls, counter that spell or ability unless that player pays [cost]." The cost is
+; written as its payer pays it: (keyword ward {2}), (keyword ward (cost (pay-life 3))),
+; (keyword ward (cost (discard d (cards-in you hand)))): `you` is the player paying.
+(defkeyword ward ((c cost))
   (triggered (becomes-target t (is this) :by (s (controlled-by (opponents))))
-    (unless-pays (controller-of s) (cost (mana c))
+    (unless-pays (controller-of s) (cost (given c))
       (counter s))))
 
 ; 702.41a Affinity for [text]: "this spell costs {1} less to cast for each [text] you control",

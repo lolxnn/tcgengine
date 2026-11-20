@@ -154,6 +154,16 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
         };
         match part.head().unwrap_or("") {
             "tap" => c.parts.push(CostPart::Tap),
+            // (given EXPR): a whole cost given by a keyword's cost parameter, alone in its cost.
+            "given" => {
+                let a = pos.first().ok_or_else(|| Error { message: "(given COST)".into(), span: part.span() })?;
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Cost], "a cost parameter")?;
+                if list(x, "cost")?.len() != 2 {
+                    return err(part, "(given COST) is the whole cost: it is paid as its payer would write it");
+                }
+                c.parts.push(CostPart::Given(e));
+            }
             // (mana EXPR): a mana cost given by an expression (a keyword's cost parameter).
             "mana" => {
                 let a = pos.first().ok_or_else(|| Error { message: "(mana EXPR)".into(), span: part.span() })?;

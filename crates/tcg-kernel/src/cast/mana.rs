@@ -207,6 +207,14 @@ impl Game {
         cost: &Cost,
         source: Option<ObjectId>,
     ) -> Afford {
+        // A whole cost given by a keyword's cost parameter: that cost, from the payer's point of
+        // view (CostPart::Given).
+        if let [CostPart::Given(e)] = cost.parts.as_slice() {
+            return match self.eval(ctx, env, e) {
+                Value::Cost(c) => self.afford_env(p, Ctx { you: p, ..ctx }, &[], &c, source),
+                _ => Afford::Unpayable,
+            };
+        }
         // Mana replacement effects and triggered mana abilities (Mana Reflection, Overgrowth)
         // can make more mana than the sources show: their total isn't known in advance.
         let mut unknown = self.mana_can_grow();
@@ -273,6 +281,8 @@ impl Game {
                     }
                 }
                 CostPart::GenericMana(_) => unknown = true,
+                // Alone in its cost (handled above); with other parts it isn't compiled.
+                CostPart::Given(_) => unknown = true,
                 // X may be 0 (announced later, 601.2b).
                 CostPart::ExileX { .. } => {}
                 // A mana cost given by an expression: part of the mana to pay (none: unpayable).

@@ -125,6 +125,8 @@ pub enum Pred {
 pub enum Expr {
     /// A predicate as a value: only as a keyword's argument (`Pred::Param` reads it).
     PredLit(Box<Pred>),
+    /// A cost as a value: only as a keyword's argument (`CostPart::Given` reads it).
+    CostLit(Box<Cost>),
     Int(i64),
     Bool(bool),
     /// The object the ability belongs to (ir-v2 §7.1).
@@ -606,6 +608,11 @@ pub enum CostPart {
     /// A mana cost given by an expression ("its mana cost", a keyword's cost parameter),
     /// fixed when the total cost is (601.2f).
     Mana(Expr),
+    /// A whole cost given by an expression (`Expr::CostLit`, a keyword's cost parameter: "ward—pay
+    /// 3 life", 702.21a). The only part of its cost; written from its payer's point of view
+    /// (`you` is the player paying). Paid during resolution only (the capability gate refuses it
+    /// elsewhere).
+    Given(Expr),
 }
 
 #[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]

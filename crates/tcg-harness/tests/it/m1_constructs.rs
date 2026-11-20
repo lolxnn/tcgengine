@@ -901,3 +901,78 @@ fn typecycling() {
     assert_eq!(swamps(&d), 1, "the Swamp was found");
     assert_eq!(view(&d).graveyard.len(), 1);
 }
+
+/// Ward with a cost other than mana, as a cost parameter: the cost is written as its payer
+/// pays it. Sunset Saboteur's "Ward—Discard a card": the player whose spell targets it discards
+/// from their own hand, not the ward's controller; with nothing to discard, it can't be paid.
+/// Sire of Seven Deaths' "Ward—Pay 7 life": the payer's life.
+/// CR: 702.21a, 118.12, 119.4
+#[test]
+fn ward_with_a_cost() {
+    // Discard: P1 pays from P1's hand.
+    let mut d = scenario(
+        Spec { battlefield: vec!["Sunset Saboteur"], hand: vec!["Runeclaw Bear"], ..Spec::default() },
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Shock", "Runeclaw Bear"], ..Spec::default() },
+    );
+    let saboteur = d.find(P0, "Sunset Saboteur", true);
+    let theirs = d.find(P1, "Runeclaw Bear", false);
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+    let hands = |d: &Driver| {
+        let v = d.game.view(Audience::Omniscient);
+        (v.players[0].hand.len(), v.players[1].hand.len())
+    };
+    let before = hands(&d);
+    d.cast(P1, "Shock", &[TargetChoice::Object(saboteur)], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    assert_eq!(d.game.pending().unwrap().decider, P1);
+    d.answer(Response::Bool(true));
+    d.pay(vec![Response::Object(theirs)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(hands(&d), (before.0, before.1 - 2), "P1 cast Shock and discarded; P0 discarded nothing");
+    assert!(
+        d.game.view(Audience::Omniscient).players[1].graveyard.iter().any(|o| o.id == theirs)
+            || d.game.log().iter().any(|e| e.env.cause == Cause::Discard
+                && matches!(e.env.event, Event::Move { object, .. } if object == theirs)),
+        "the Bear was discarded"
+    );
+    assert!(d.game.chars(saboteur).is_none(), "paid: Shock resolved");
+
+    // Vein Ripper's "Ward—Sacrifice a creature" against a player with no creature: it can't be
+    // paid, so it isn't offered, and Shock is countered; the ward's controller's creatures
+    // aren't the payer's.
+    let mut d = scenario(
+        Spec { battlefield: vec!["Vein Ripper", "Runeclaw Bear"], ..Spec::default() },
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Shock"], ..Spec::default() },
+    );
+    let ripper = d.find(P0, "Vein Ripper", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+    d.cast(P1, "Shock", &[TargetChoice::Object(ripper)], vec![]);
+    for _ in 0..20 {
+        d.pass_until(|g| g.stack_len() == 0 || pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+        if d.game.stack_len() == 0 {
+            break;
+        }
+        assert!(!legal(&d).contains(&Response::Bool(true)), "an unpayable cost isn't offered");
+        d.answer(Response::Bool(false));
+    }
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.battlefield.iter().find(|o| o.id == ripper).map(|o| o.damage), Some(0), "countered");
+    assert!(d.game.battlefield().contains(&bear), "nothing sacrificed for P1");
+
+    // Pay life: the payer's.
+    let mut d = scenario(
+        Spec { battlefield: vec!["Sire of Seven Deaths"], ..Spec::default() },
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Shock"], ..Spec::default() },
+    );
+    let sire = d.find(P0, "Sire of Seven Deaths", true);
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+    d.cast(P1, "Shock", &[TargetChoice::Object(sire)], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(true));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!((v.players[0].life, v.players[1].life), (20, 13), "the payer paid 7 life");
+    assert_eq!(v.battlefield.iter().find(|o| o.id == sire).map(|o| o.damage), Some(2), "Shock resolved");
+}
