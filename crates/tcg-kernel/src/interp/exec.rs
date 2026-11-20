@@ -422,6 +422,36 @@ impl Game {
             m.generic += extra;
             cost.mana = Some(m);
         }
+        // A mana cost given by an expression (a keyword's cost parameter, 702.21a ward {N}):
+        // fixed now, from this program's bindings (the payment has none of its own).
+        let mut given = tcg_ir::ManaCost::default();
+        let mut any = false;
+        cost.parts.retain(|p| match p {
+            tcg_ir::CostPart::Mana(e) => match self.eval(f.ctx, &env, e) {
+                Value::Mana(c) => {
+                    given.generic += c.generic;
+                    given.x += c.x;
+                    for k in 0..5 {
+                        given.colored[k] += c.colored[k];
+                        given.phyrexian[k] += c.phyrexian[k];
+                    }
+                    any = true;
+                    false
+                }
+                _ => true,
+            },
+            _ => true,
+        });
+        if any {
+            let mut m = cost.mana.unwrap_or_default();
+            m.generic += given.generic;
+            m.x += given.x;
+            for k in 0..5 {
+                m.colored[k] += given.colored[k];
+                m.phyrexian[k] += given.phyrexian[k];
+            }
+            cost.mana = Some(m);
+        }
         let bind = capture.unwrap_or(u16::MAX);
         f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });
         self.state.open_scope();

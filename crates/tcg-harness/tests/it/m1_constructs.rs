@@ -328,3 +328,60 @@ fn reflexive_trigger_after_dying() {
     idle(&mut d);
     assert!(d.find(P0, "Llanowar Elves", true) != sb);
 }
+
+/// Ward: an opponent's spell targeting the permanent is countered unless its controller pays;
+/// paying lets it resolve; your own spell doesn't trigger it. A granted ward (an Aura) works the
+/// same.
+/// CR: 702.21a, 118.12
+#[test]
+fn ward() {
+    for pay in [false, true] {
+        let mut d = scenario(
+            Spec { battlefield: vec!["Malfunctioning Holodeck"], ..Spec::default() },
+            Spec { battlefield: vec!["Mountain"; 4], hand: vec!["Shatter"], ..Spec::default() },
+        );
+        let holodeck = d.find(P0, "Malfunctioning Holodeck", true);
+        d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+        d.cast(P1, "Shatter", &[TargetChoice::Object(holodeck)], vec![]);
+        d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+        assert_eq!(d.game.pending().unwrap().decider, P1, "the spell's controller decides whether to pay");
+        d.answer(Response::Bool(pay));
+        if pay {
+            d.pay(vec![]);
+        }
+        d.pass_until(|g| g.stack_len() == 0);
+        assert_eq!(d.game.chars(holodeck).is_none(), pay, "destroyed only if ward was paid");
+    }
+}
+
+/// Ward granted by an Aura (Hardlight Containment's "enchanted permanent has ward {1}"); the
+/// controller's own spell doesn't trigger it.
+/// CR: 702.21a, 613.1f
+#[test]
+fn ward_granted() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Scale of Chiss-Goria", "Plains", "Mountain", "Mountain"],
+            hand: vec!["Hardlight Containment", "Shatter"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Mountain"; 3], hand: vec!["Shatter"], ..Spec::default() },
+    );
+    let scale = d.find(P0, "Scale of Chiss-Goria", true);
+    d.cast(P0, "Hardlight Containment", &[TargetChoice::Object(scale)], vec![]);
+    idle(&mut d);
+    assert!(d.game.chars(scale).unwrap().has("ward"), "granted by the Aura");
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+    d.cast(P1, "Shatter", &[TargetChoice::Object(scale)], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    assert_eq!(d.game.pending().unwrap().decider, P1);
+    d.answer(Response::Bool(false));
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(d.game.chars(scale).is_some(), "countered: ward {{1}} unpaid");
+    // The controller's own spell: no ward trigger, Shatter resolves.
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P0 && matches!(p.kind, DecisionKind::Priority)));
+    d.cast(P0, "Shatter", &[TargetChoice::Object(scale)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0 || pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    assert!(!pending(&d.game, |k| matches!(k, DecisionKind::YesNo { .. })), "no ward for your own spell");
+    assert!(d.game.chars(scale).is_none());
+}

@@ -2972,6 +2972,19 @@
       "text_hash": "93b5b5f37919aa8a"
     },
     {
+      "rule": "702.21a",
+      "status": "partial",
+      "reasoning": "Prelude defkeyword ward ((c mana)): becomes-target by an opponent's spell or ability, unless-pays (its controller) the cost, counter it (abilities too, 701.6b). Granted ward works (add-ability (keyword ward {1})). The pay statement now folds expression mana parts (a keyword's cost parameter) from the program's bindings. Recorded bounds: non-mana ward costs are written on the card as the trigger; ward X (702.21b) not offered.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/interp/exec.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "0c4b88df469804c0"
+    },
+    {
       "rule": "702.26b",
       "status": "partial",
       "reasoning": "Phased-out permanents leave the battlefield list (treated as nonexistent) without a zone change; indirect phasing of attachments later.",

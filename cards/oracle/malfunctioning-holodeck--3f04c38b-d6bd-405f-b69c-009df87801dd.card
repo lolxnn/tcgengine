@@ -1,0 +1,10 @@
+(card "Malfunctioning Holodeck"
+  (oracle-id "3f04c38b-d6bd-405f-b69c-009df87801dd")
+  (cost {2}{W})
+  (types artifact)
+  ; Ward {2} (Whenever this artifact becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword ward {2})
+  ; When this artifact enters, exile target nonland permanent an opponent controls until this artifact leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t)))
