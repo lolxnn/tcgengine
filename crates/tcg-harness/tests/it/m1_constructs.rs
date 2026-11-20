@@ -609,34 +609,228 @@ fn cycling_with_a_hybrid_cost() {
     }
 }
 
-/// Saga spike (M1; not implemented, ignored until it is): the form a Saga would be written in.
-/// A chapter is a triggered ability with an identity ("{rN}—": lore counters crossing N, 715.2b),
-/// which the state-based action (704.5s) and the turn-based action (715.3c) need to see. It fails
-/// today on the unknown form `chapter`; then on the vigilance counter (122.1b, the card's second
-/// probe gap). Estimate: docs/reports/m1-overnight.md, "Saga spike".
-/// CR: 715.2b, 715.3a, 715.3c, 704.5s
+fn lore(d: &Driver, id: ObjectId) -> u32 {
+    let v = d.game.view(Audience::Omniscient);
+    v.battlefield
+        .iter()
+        .find(|o| o.id == id)
+        .map_or(0, |o| o.counters.iter().find(|(k, _)| k == "lore").map_or(0, |c| c.1))
+}
+
+fn knights(d: &Driver) -> Vec<ObjectId> {
+    let v = d.game.view(Audience::Omniscient);
+    v.battlefield
+        .iter()
+        .filter(|o| o.token && d.game.chars(o.id).is_some_and(|c| c.subtypes.iter().any(|s| s == "knight")))
+        .map(|o| o.id)
+        .collect()
+}
+
+/// A Saga enters with a lore counter (chapter I triggers); its controller adds one as each of
+/// their precombat main phases begins (chapters II and III); after the final chapter ability has
+/// left the stack, it is sacrificed, not before.
+/// CR: 715.2b, 715.2c, 715.2d, 715.3a, 715.3c, 704.5s, 715.4
 #[test]
-#[ignore = "saga spike: the chapter construct isn't built"]
-fn saga_spike() {
+fn saga() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Plains"; 3], hand: vec!["History of Benalia"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "History of Benalia", &[], vec![]);
+    idle(&mut d);
+    let saga = d.find(P0, "History of Benalia", true);
+    assert_eq!(lore(&d, saga), 1, "715.3a: enters with a lore counter");
+    assert_eq!(knights(&d).len(), 1, "chapter I");
+    // P1's precombat main phase: not P0's Saga.
+    d.pass_until(|g| g.turn_number() == 2 && g.step() == Some(Step::PostcombatMain));
+    assert_eq!(lore(&d, saga), 1, "only its controller's precombat main phase");
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(Step::PrecombatMain));
+    idle(&mut d);
+    assert_eq!(lore(&d, saga), 2, "715.3c");
+    assert_eq!(knights(&d).len(), 2, "chapter II, and chapter I didn't trigger again");
+    d.pass_until(|g| g.turn_number() == 5 && g.step() == Some(Step::PrecombatMain) && g.stack_len() == 1);
+    assert_eq!(lore(&d, saga), 3);
+    assert!(d.game.battlefield().contains(&saga), "704.5s: not while its chapter ability is on the stack");
+    idle(&mut d);
+    assert!(!d.game.battlefield().contains(&saga), "704.5s: sacrificed after the final chapter");
+    for k in knights(&d) {
+        assert_eq!(pt(&d, k), (Some(4), Some(3)), "chapter III");
+    }
+    let v = d.game.view(Audience::Omniscient);
+    let names: Vec<String> = v.players[0].graveyard.iter().map(|o| d.game.chars(o.id).unwrap().name.clone()).collect();
+    assert!(names.iter().any(|n| n == "History of Benalia"), "{names:?}");
+}
+
+/// 715.2b: a chapter ability triggers when the lore counters put on in one event take the number
+/// from below N to at least N; two counters at once trigger both chapters they cross, and a
+/// chapter already passed doesn't trigger again. The condition is about the event: it isn't an
+/// intervening "if" rechecked as the ability resolves.
+/// CR: 715.2b, 603.4
+#[test]
+fn chapter_crossing() {
     let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
-    let src = r#"(card "Ajani Fells the Godsire"
-  (oracle-id "0daefecb-7189-44bb-9ca0-96a9572cd240")
-  (cost {3}{W}{W})
+    let src = r#"(card "Test Saga"
+  (cost {W})
   (types enchantment)
   (subtypes saga)
-  ; I — Exile target creature an opponent controls with power 3 or greater.
-  (chapter 1
-    (target t (permanents (and creature (controlled-by (opponents)) (power >= 3))))
-    (exile t))
-  ; II — Create a 2/1 white Cat Warrior creature token, then put a vigilance counter on a creature you control.
-  (chapter 2
-    (create-tokens 1 (token "Cat Warrior" (colors white) (types creature) (subtypes cat warrior) (pt 2 1)))
-    (choose c (permanents (and creature (controlled-by you))) :by you)
-    (put-counters c vigilance 1))
-  ; III — Target creature you control gains double strike until end of turn.
-  (chapter 3
-    (target t (permanents (and creature (controlled-by you))))
-    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))"#;
-    let cards = tcg_lang::compile_source(src, &prelude);
-    assert!(cards.is_ok(), "{:?}", cards.err());
+  (chapter 1 (gain-life you 1))
+  (chapter 2 (gain-life you 10))
+  (chapter 3 (gain-life you 100))
+  (chapter 4 (gain-life you 1000)))
+(card "Two Lore"
+  (cost {W})
+  (types instant)
+  (spell (target t (permanents (subtype saga))) (put-counters t lore 2)))"#;
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let mut d = tcg_harness::scenario_with(
+        cards,
+        Spec { battlefield: vec!["Plains"; 2], hand: vec!["Test Saga", "Two Lore"], ..Spec::default() },
+        Spec::default(),
+    );
+    let life = |d: &Driver| d.game.view(Audience::Omniscient).players[0].life;
+    d.cast(P0, "Test Saga", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(life(&d), 21, "chapter I");
+    let saga = d.find(P0, "Test Saga", true);
+    d.cast(P0, "Two Lore", &[TargetChoice::Object(saga)], vec![]);
+    idle(&mut d);
+    assert_eq!(lore(&d, saga), 3);
+    assert_eq!(life(&d), 131, "1 -> 3 crosses II and III, not I");
+    assert!(d.game.battlefield().contains(&saga), "the final chapter is IV");
+}
+
+/// 715.2c: "{rN1}, {rN2}" is two chapter abilities; a card without chapters is no Saga to the
+/// compiler.
+/// CR: 715.2c
+#[test]
+fn chapter_form() {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let ok = tcg_lang::compile_source(
+        r#"(card "S" (cost {W}) (types enchantment) (subtypes saga) (chapter 1 2 (gain-life you 1)) (chapter 3 (gain-life you 2)))"#,
+        &prelude,
+    )
+    .unwrap();
+    // Three chapter abilities and the intrinsic lore-counter replacement (715.3a).
+    assert_eq!(ok[0].abilities.len(), 4);
+    for bad in [
+        r#"(card "S" (types enchantment) (chapter (gain-life you 1)))"#,
+        r#"(card "S" (types enchantment) (chapter 1))"#,
+    ] {
+        assert!(tcg_lang::compile_source(bad, &prelude).is_err(), "{bad}");
+    }
+}
+
+/// A "counters are put on" trigger (found by the saga construct: no trigger pattern matched
+/// `PutCounters` events, so these abilities compiled and never triggered). Generous Pup: once
+/// each turn, one or more +1/+1 counters put on it put one on each other creature you control.
+/// CR: 122.6, 603.2
+#[test]
+fn counters_put_trigger() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Generous Pup", "Runeclaw Bear", "Forest", "Forest"],
+            hand: vec!["Travel Preparations"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let pup = d.find(P0, "Generous Pup", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.cast(P0, "Travel Preparations", &[TargetChoice::Object(pup), TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    assert_eq!(pt(&d, pup), (Some(3), Some(3)));
+    assert_eq!(pt(&d, bear), (Some(4), Some(4)), "the spell's counter and the Pup's trigger's");
+}
+
+/// The Sea Devils: a Saga whose final chapter creates a delayed triggered ability with a target
+/// (chosen as it is put on the stack). Two Salamanders deal combat damage to a player; each
+/// trigger deals that much damage to a creature that player controls.
+/// CR: 715.2b, 603.7, 603.3d
+#[test]
+fn delayed_trigger_with_a_target() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Forest"; 3], hand: vec!["The Sea Devils"], ..Spec::default() },
+        Spec { battlefield: vec!["Siege Mastodon"], ..Spec::default() },
+    );
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    d.cast(P0, "The Sea Devils", &[], vec![]);
+    idle(&mut d);
+    d.pass_until(|g| {
+        g.turn_number() == 5
+            && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers)))
+    });
+    let salamanders: Vec<ObjectId> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.subtypes.iter().any(|s| s == "salamander")))
+        .collect();
+    assert_eq!(salamanders.len(), 2, "chapters I and II");
+    for &s in &salamanders {
+        d.answer(Response::Attack { attacker: s, defender: P1 });
+    }
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    let mut chosen = 0;
+    for _ in 0..50 {
+        d.pass_until(|g| {
+            g.step() == Some(Step::EndOfCombat)
+                || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. }))
+        });
+        if d.game.step() == Some(Step::EndOfCombat) {
+            break;
+        }
+        assert!(legal(&d).contains(&Response::Target(TargetChoice::Object(mastodon))));
+        d.answer(Response::Target(TargetChoice::Object(mastodon)));
+        chosen += 1;
+    }
+    // The only legal target may be chosen without asking.
+    assert!(chosen == 0 || chosen == 2, "{chosen}");
+    d.pass_until(|g| g.stack_len() == 0 && g.step() == Some(Step::EndOfCombat));
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[1].life, 16, "two Salamanders connected");
+    assert_eq!(v.battlefield.iter().find(|o| o.id == mastodon).map(|o| o.damage), Some(4));
+}
+
+/// A triggered ability's target set may name what its pattern bound: Blind Zealot's "target
+/// creature that player controls". The candidates were computed without the bindings, so the
+/// ability never had a target and was removed (found by The Sea Devils, M1).
+/// CR: 603.3d, 601.2c
+#[test]
+fn target_set_reads_the_trigger_bindings() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Blind Zealot"], ..Spec::default() },
+        Spec { battlefield: vec!["Siege Mastodon"], ..Spec::default() },
+    );
+    let zealot = d.find(P0, "Blind Zealot", true);
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: zealot, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    for _ in 0..20 {
+        d.pass_until(|g| {
+            g.step() == Some(Step::EndOfCombat)
+                || g.pending().is_some_and(|p| !matches!(p.kind, DecisionKind::Priority | DecisionKind::Declare(_)))
+        });
+        if d.game.step() == Some(Step::EndOfCombat) {
+            break;
+        }
+        let r = legal(&d);
+        let pick = [
+            Response::Target(TargetChoice::Object(mastodon)),
+            Response::Bool(true),
+            Response::Object(zealot),
+            Response::PayPart(0),
+        ]
+        .into_iter()
+        .find(|x| r.contains(x))
+        .unwrap_or_else(|| panic!("{:?} {r:?}", d.pending()));
+        d.answer(pick);
+    }
+    assert!(!d.game.battlefield().contains(&mastodon), "destroyed");
+    assert!(!d.game.battlefield().contains(&zealot), "sacrificed");
 }

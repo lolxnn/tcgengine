@@ -755,9 +755,10 @@
     {
       "rule": "122.6",
       "status": "implemented",
-      "reasoning": "Enters-with counters are a companion PutCounters in the entering batch, through the replacement step (S5); applied to the object it became.",
+      "reasoning": "Trigger matching too (M1 saga): a PutCounters event naming the entering object's previous id is matched against the permanent it became.",
       "code": [
-        "crates/tcg-kernel/src/replace.rs"
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.3.1",
@@ -1747,7 +1748,7 @@
     {
       "rule": "603.3d",
       "status": "implemented",
-      "reasoning": "Targets are chosen as it's put on the stack and can't be declined; with no legal target it's removed.",
+      "reasoning": "Targets are offered from the set evaluated with the trigger's pattern bindings and earlier slots (casting.rs, M1 saga: they were evaluated with none, so binding-dependent targets had no candidates).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
@@ -3398,6 +3399,18 @@
       "text_hash": "edf78450144bb342"
     },
     {
+      "rule": "704.5s",
+      "status": "implemented",
+      "reasoning": "Saga with chapters and lore >= final chapter number, unless a chapter ability of it is pending or on the stack: sacrificed (Cause::Sacrifice).",
+      "code": [
+        "crates/tcg-kernel/src/frames/sba.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "32d056618a25e7fc"
+    },
+    {
       "rule": "705.1",
       "status": "implemented",
       "reasoning": "Random choices (coin flips, random players) consume the game RNG through events.",
@@ -3486,6 +3499,99 @@
         "k7"
       ],
       "text_hash": "9000b1bbe7d07563"
+    },
+    {
+      "rule": "715.2",
+      "status": "implemented",
+      "reasoning": "(chapter N… BODY…) desugars to a triggered ability on lore counters put on this (per batch), marked TriggerOpts.chapter = N.",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "565801b631858011"
+    },
+    {
+      "rule": "715.2b",
+      "status": "implemented",
+      "reasoning": "Matched at trigger time only (triggers.rs chapter_crossed: the batch's lore counters on the source took the count from below N to at least N); not an intervening if, so not rechecked on resolution.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "2cac35a70f69d75d"
+    },
+    {
+      "rule": "715.2c",
+      "status": "implemented",
+      "reasoning": "(chapter 1 2 BODY…) compiles to one chapter ability per numeral.",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "b87e8d59fda3dff9"
+    },
+    {
+      "rule": "715.2d",
+      "status": "implemented",
+      "reasoning": "Game::chapters lists a permanent's chapter numbers from its projected abilities; the final one is their maximum (none: no chapter abilities).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "eaa4b4e79a18f657"
+    },
+    {
+      "rule": "715.3a",
+      "status": "implemented",
+      "reasoning": "The compiler adds the intrinsic replacement (enters with a lore counter) to a card with chapters and without read ahead; losing all abilities loses it.",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "667bbb7da40194bc"
+    },
+    {
+      "rule": "715.3b",
+      "status": "needed",
+      "reasoning": "Read ahead (702.155) isn't built; a card with it gets no intrinsic lore counter and read-ahead is an unknown keyword.",
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "a3fa8336da7e1b8c"
+    },
+    {
+      "rule": "715.3c",
+      "status": "implemented",
+      "reasoning": "Turn-based action in the precombat main step's first stage: one lore counter on each Saga the active player controls with chapter abilities, no stack.",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "cc499b952c0fd126"
+    },
+    {
+      "rule": "715.4",
+      "status": "implemented",
+      "reasoning": "The state-based action 704.5s.",
+      "code": [
+        "crates/tcg-kernel/src/frames/sba.rs"
+      ],
+      "tags": [
+        "saga"
+      ],
+      "text_hash": "a1b50f4ae0d6ef47"
     },
     {
       "rule": "724.1",

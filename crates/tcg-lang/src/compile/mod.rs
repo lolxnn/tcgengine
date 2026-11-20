@@ -284,7 +284,71 @@ thread_local! {
     static HOIST: std::cell::RefCell<Vec<(u16, Vec<Ability>)>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
+/// 715.2: `(chapter N… BODY…)` is a chapter ability for each numeral N (715.2c): "When one or
+/// more lore counters are put onto this Saga, if their number was less than N and became at
+/// least N, BODY" (715.2b), a triggered ability marked with its chapter number. 715.3a: a card
+/// with chapter abilities and without read ahead (702.155) also has the intrinsic ability "This
+/// Saga enters with a lore counter on it", a replacement effect (614.1c).
+fn desugar_chapters(form: &Sx) -> Result<Option<Sx>, Error> {
+    let Some(items) = form.list() else { return Ok(None) };
+    if !items.iter().any(|f| f.head() == Some("chapter")) {
+        return Ok(None);
+    }
+    let at = |s: &str, sp| Sx::Atom(s.to_string(), sp);
+    let mut out = Vec::new();
+    for f in items {
+        if f.head() != Some("chapter") {
+            out.push(f.clone());
+            continue;
+        }
+        let fl = list(f, "(chapter N… BODY…)")?;
+        let sp = f.span();
+        let nums: Vec<&Sx> =
+            fl[1..].iter().take_while(|x| x.atom().is_some_and(|a| a.parse::<u32>().is_ok())).collect();
+        if nums.is_empty() || fl.len() == nums.len() + 1 {
+            return err(f, "(chapter N… BODY…)");
+        }
+        for n in &nums {
+            let mut t = vec![
+                at("triggered", sp),
+                Sx::List(
+                    vec![
+                        at("one-or-more", sp),
+                        Sx::List(
+                            vec![
+                                at("counters-put", sp),
+                                at("chapter-saga", sp),
+                                Sx::List(vec![at("is", sp), at("this", sp)], sp),
+                                at(":kind", sp),
+                                at("lore", sp),
+                            ],
+                            sp,
+                        ),
+                    ],
+                    sp,
+                ),
+                at(":chapter", sp),
+                (*n).clone(),
+            ];
+            t.extend(fl[1 + nums.len()..].iter().cloned());
+            out.push(Sx::List(t, sp));
+        }
+    }
+    let read_ahead = items.iter().any(|f| {
+        f.head() == Some("keyword") && f.list().and_then(|l| l.get(1)).and_then(Sx::atom) == Some("read-ahead")
+    });
+    if !read_ahead {
+        let sp = form.span();
+        let src = "(static (replace (enters chapter-saga (is this)) (modify (with-counters lore 1))))";
+        let mut x = crate::reader::read(src).map_err(|e| Error { message: e.message, span: sp })?;
+        out.push(x.remove(0));
+    }
+    Ok(Some(Sx::List(out, form.span())))
+}
+
 pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
+    let sugared = desugar_chapters(form)?;
+    let form = sugared.as_ref().unwrap_or(form);
     let items = list(form, "(card …)")?;
     // The card's own ability forms come first; hoisted definitions follow them.
     let own = items

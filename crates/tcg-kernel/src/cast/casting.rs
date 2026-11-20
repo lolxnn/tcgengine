@@ -185,7 +185,11 @@ impl Game {
                     // An ability's `this` is its source (ir-v2 §7.1).
                     let this = if c.ability.is_some() { c.from } else { object };
                     let ctx = Ctx { this, you: c.player, it: None };
-                    let mut among = target_candidates(self, ctx, &[], &t.from);
+                    // The set may name what the trigger's pattern bound ("target creature that
+                    // player controls") or an earlier slot's target: read the bindings so far, as
+                    // the legality checks on resolution do (608.2b).
+                    let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                    let mut among = target_candidates(self, ctx, &env, &t.from);
                     among.retain(|x| !c.picked.contains(x));
                     // "another target" (115.3): not what the named earlier slots chose.
                     if !t.other_than.is_empty() {

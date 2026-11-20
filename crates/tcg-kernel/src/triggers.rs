@@ -278,6 +278,13 @@ impl Game {
                 if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
                     continue;
                 }
+                // 715.2b: a chapter ability triggers when this batch's lore counters took the
+                // count on its source from below N to at least N.
+                if let Some(n) = opts.chapter
+                    && !self.chapter_crossed(l.source, n, &applied)
+                {
+                    continue;
+                }
                 // 603.4: an intervening "if" must hold for it to trigger.
                 if let Some(c) = &opts.cond
                     && !self.eval(ctx, &env, c).truthy()
@@ -416,6 +423,41 @@ impl Game {
         if !out.is_empty() {
             self.apply_events(out.into_iter().map(|e| (Cause::Procedure, e, None)).collect());
         }
+    }
+
+    /// 715.2b: whether the lore counters put on `saga` by this batch took their number from
+    /// less than `n` to at least `n` (counters on an entering object go on what it became, 122.6).
+    fn chapter_crossed(&self, saga: ObjectId, n: u32, applied: &[(Cause, Event)]) -> bool {
+        let added: u32 = applied
+            .iter()
+            .filter_map(|(_, e)| match e {
+                Event::PutCounters { object, kind, amount }
+                    if kind == "lore" && (*object == saga || self.state.successor(*object) == Some(saga)) =>
+                {
+                    Some(*amount)
+                }
+                _ => None,
+            })
+            .sum();
+        let now = self.counters_on(saga, "lore");
+        added > 0 && now.saturating_sub(added) < n && now >= n
+    }
+
+    /// 715.2d: a permanent's chapter numbers (empty: it has no chapter abilities).
+    pub(crate) fn chapters(&self, id: ObjectId) -> Vec<u32> {
+        let Some(c) = self.chars(id) else { return Vec::new() };
+        c.abilities
+            .iter()
+            .filter_map(|a| match &a.def {
+                crate::chars::AbilityRef::Card { card, index } => {
+                    match self.db.def(*card).abilities[*index as usize].unhidden() {
+                        Ability::Triggered { opts, .. } => opts.chapter,
+                        _ => None,
+                    }
+                }
+                crate::chars::AbilityRef::Keyword(_) => None,
+            })
+            .collect()
     }
 
     /// "This ability triggers only once each turn" (turn history, S13).
@@ -604,6 +646,20 @@ impl Game {
                             && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *o, q))
                     }
                 }
+            }
+            // 122.6: counters given to an object as it enters are "put" on it: the event names the
+            // object it was, the trigger sees the permanent it became.
+            (EventKind::PutCounters, Event::PutCounters { object, kind, amount }) => {
+                if p.counter.as_ref().is_some_and(|k| k != kind) {
+                    return false;
+                }
+                let o = match self.state.object(*object) {
+                    Some(x) if x.zone == Zone::Battlefield => *object,
+                    _ => self.state.successor(*object).unwrap_or(*object),
+                };
+                set(env, p.object, Value::Object(o));
+                set(env, p.amount, Value::Int(i64::from(*amount)));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, o, q))
             }
             _ => false,
         }

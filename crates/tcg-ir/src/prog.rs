@@ -975,7 +975,7 @@ pub enum StepName {
 }
 
 /// Options of a triggered ability (ir-v2 §9; v0.5 §5.6).
-#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Hash, Default)]
 pub struct TriggerOpts {
     /// "Whenever one or more …": once per batch with a match (`PerBatch`).
     pub per_batch: bool,
@@ -985,6 +985,27 @@ pub struct TriggerOpts {
     pub cond: Option<Expr>,
     /// 113.6: the zone it functions from (`None`: the battlefield).
     pub zone: Option<ZoneName>,
+    /// 715.2: a chapter ability with this chapter number. It triggers when lore counters put
+    /// on its source in one batch take their number from below N to at least N (715.2b),
+    /// judged at trigger time only: the condition is about the event, not rechecked as it
+    /// resolves. 715.4 and 715.3c read it.
+    pub chapter: Option<u32>,
+}
+
+// The derived text without `chapter` when it is unset: abilities are hashed through their
+// `Debug` text (`CardDef::canon`), so cards without chapters keep their hashes.
+impl core::fmt::Debug for TriggerOpts {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let mut d = f.debug_struct("TriggerOpts");
+        d.field("per_batch", &self.per_batch)
+            .field("once_each_turn", &self.once_each_turn)
+            .field("cond", &self.cond)
+            .field("zone", &self.zone);
+        if let Some(n) = &self.chapter {
+            d.field("chapter", n);
+        }
+        d.finish()
+    }
 }
 
 /// What a trigger modifier does (603.2d, S1).

@@ -162,3 +162,33 @@ The test `saga_spike` (ignored) fails today on the unknown form `chapter`. Findi
 4. **Next M1 batch from the hard tier** (§3), the saga first (§6).
 5. **Monarch's no-source abilities use a sentinel object id.** Nothing reads it today; the play UI
    shows them under card 0's name. A proper "no source" in the view is a small follow-up.
+
+## 8. Follow-up (2026-11-20, day): the saga, and two more latent defects
+
+After the report, with the owner's go-ahead: the three gaps of §5 are registered in
+`cards/gaps.tsv` (M1's built gaps marked `built`), and the saga construct is built.
+
+- **The saga (715) took 13 minutes and about 200 lines**, as §6 estimated:
+  - `(chapter N… BODY…)` compiles to a lore-counter trigger marked with its chapter number;
+  - the crossing is judged at trigger time only;
+  - the compiler adds the 715.3a replacement unless the card has read ahead;
+  - the kernel has the 715.3c turn-based action and the 704.5s state-based action.
+
+  The `saga` layout is now modelled in the certain-gap detector: the cards with a certain gap
+  fell from 5,448 to 5,274. Read ahead (702.155) remains a gap.
+- **Two latent kernel defects, both older than M1, found by the saga's tests.** Each has a
+  regression test that fails on the old code.
+  1. **No `counters-put` trigger ever triggered.** Trigger matching had no case for counters
+     being put, so Generous Pup's ability compiled and never fired. Counters given to a permanent
+     as it enters (122.6) are now matched against the permanent it became.
+  2. **Target sets that name a trigger's bindings had no candidates.** The choice of targets
+     evaluated the set without the bindings, which only the resolution check had. Blind Zealot
+     ("target creature that player controls") and Arm with Aether have been removed from the
+     stack every time they triggered.
+- **The gap-list check, once more.** Of the four saga probe cards, only The Sea Devils had the
+  saga as its sole named gap. It also needed a gap its agent didn't name: a delayed trigger with
+  a target, now built. It is playable.
+- **What this adds to §4.** Two of the three defect classes found by M1 are inert vocabulary:
+  forms that compile and silently do nothing. A per-construct check that each compiled pattern
+  kind and target form can fire at least once would have caught both. It is a cheap gate to add
+  before the census.

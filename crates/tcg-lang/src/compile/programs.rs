@@ -455,7 +455,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 otherwise.pop().expect("a mode")
             }
         }
-        // 603.7: (delayed PATTERN [:once] [:this-turn] BODY…)
+        // 603.7: (delayed PATTERN [:once] [:this-turn] (target …)… BODY…); targets are chosen
+        // as it is put on the stack, like any triggered ability's (603.3d).
         "delayed" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(delayed PATTERN …)".into(), span: x.span() })?;
             cx.scoped(|cx| {
@@ -470,8 +471,14 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                     }
                     i += 1;
                 }
+                let mut header = Header::default();
+                while let Some(f) = l.get(i).filter(|f| f.head() == Some("target")) {
+                    let earlier: Vec<Bind> = header.targets.iter().map(|t| t.bind).collect();
+                    header.targets.push(target_form(f, cx, &earlier)?);
+                    i += 1;
+                }
                 let body = block(&l[i..], cx)?;
-                let program = std::sync::Arc::new(Program { header: Header::default(), body, binds: cx.kinds.clone() });
+                let program = std::sync::Arc::new(Program { header, body, binds: cx.kinds.clone() });
                 Ok(Stmt::Delayed { pattern, once, this_turn, program })
             })?
         }

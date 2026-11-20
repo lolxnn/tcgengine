@@ -376,7 +376,24 @@ pub fn scenario_start(p0: Spec, p1: Spec) -> Driver {
 /// Start a scenario for any number of players (seated in turn order, P0 first), with these
 /// multiplayer options.
 pub fn scenario_start_n(sides: Vec<Spec>, options: Options) -> Driver {
-    let db = db();
+    scenario_start_db(db(), sides, options)
+}
+
+/// `scenario` with the real card pool plus these cards (rules tests that need a card shape no
+/// printed card has).
+pub fn scenario_with(extra: Vec<tcg_ir::CardDef>, p0: Spec, p1: Spec) -> Driver {
+    let root = repo_root();
+    let mut cards = pool(&root);
+    cards.extend(extra);
+    let db = Arc::new(CardDb::with_keywords(cards, keywords(&root)).expect("card pool fits"));
+    let mut d = scenario_start_db(db, vec![p0, p1], Options::default());
+    d.pass_until(|g| {
+        g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
+    });
+    d
+}
+
+fn scenario_start_db(db: Arc<CardDb>, sides: Vec<Spec>, options: Options) -> Driver {
     let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n} not in the pool"));
     for s in &sides {
         for n in s.battlefield.iter().chain(&s.hand).chain(&s.graveyard) {

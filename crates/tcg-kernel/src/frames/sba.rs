@@ -60,6 +60,32 @@ impl Game {
                 out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));
             }
         }
+        // 704.5s, 715.4: a Saga with chapter abilities whose lore counters reach its final
+        // chapter number (715.2d), unless it is the source of a chapter ability that has
+        // triggered but not yet left the stack, is sacrificed by its controller.
+        for &id in self.state.battlefield() {
+            let Some(last) = self.chapters(id).into_iter().max() else { continue };
+            if !self.chars(id).is_some_and(|c| c.subtypes.iter().any(|s| s == "saga"))
+                || self.counters_on(id, "lore") < last
+            {
+                continue;
+            }
+            let chapter = |card: crate::db::CardId, ability: u16| {
+                ability != u16::MAX
+                    && matches!(self.db.def(card).abilities.get(ability as usize).map(|a| a.unhidden()),
+                        Some(tcg_ir::Ability::Triggered { opts, .. }) if opts.chapter.is_some())
+            };
+            let waiting = self.state.triggers().iter().any(|t| t.source == id && chapter(t.card, t.ability));
+            let on_stack = self.state.stack().iter().any(|&s| {
+                self.state
+                    .stack_data(s)
+                    .and_then(|d| d.ability)
+                    .is_some_and(|(src, ab)| src == id && self.state.object(src).is_some_and(|o| chapter(o.card, ab)))
+            });
+            if !waiting && !on_stack {
+                out.push((Cause::Sacrifice, move_to(id, Zone::Graveyard, Position::Top)));
+            }
+        }
         // 704.5m: an Aura attached to nothing, or to an illegal object or player.
         for &id in self.state.battlefield() {
             let Some(o) = self.state.object(id) else { continue };

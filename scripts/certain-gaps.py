@@ -5,7 +5,7 @@
     scripts/certain-gaps.py [--top N]
 
 A card has a certain gap when
-  - its layout is one we don't model (we model `normal` and `transform`), or
+  - its layout is one we don't model (we model `normal`, `transform` and `saga`), or
   - a mana symbol in its mana cost, or in an activation cost in its text, is one the parser
     rejects (`ManaCost::parse` takes {W}{U}{B}{R}{G}, numbers, {X} and Phyrexian {W/P}…{G/P}):
     `cost/hybrid` (107.4e), `cost/colorless` ({C}, 107.4c), `cost/snow` ({S}, 107.4h), or
@@ -25,7 +25,8 @@ import collections, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus  # noqa: E402
 
-MODELLED_LAYOUTS = {'normal', 'transform'}
+# 'saga': single-faced; its chapters are a construct (715, M1 2026-11-20), read ahead stays a keyword gap.
+MODELLED_LAYOUTS = {'normal', 'transform', 'saga'}
 # A layout's own keyword is part of the layout's construct, not a gap of its own.
 LAYOUT_KEYWORDS = {'mutate': {'mutate'}, 'leveler': {'level up'}, 'prototype': {'prototype'},
                    'case': {'solved'}, 'meld': {'meld'}}

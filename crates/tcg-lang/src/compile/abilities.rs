@@ -138,6 +138,17 @@ pub(super) fn ability_params(
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
                 match a {
                     ":once-each-turn" => opts.once_each_turn = true,
+                    // 715.2: written by `(chapter N …)`, which supplies the lore-counter pattern.
+                    ":chapter" => {
+                        let n = rest
+                            .get(i + 1)
+                            .and_then(Sx::atom)
+                            .and_then(|a| a.parse::<u32>().ok())
+                            .filter(|n| *n > 0)
+                            .ok_or_else(|| Error { message: ":chapter N".into(), span: f.span() })?;
+                        opts.chapter = Some(n);
+                        i += 1;
+                    }
                     // 603.4: an intervening "if".
                     ":if" => {
                         let c = rest.get(i + 1).ok_or_else(|| Error { message: ":if COND".into(), span: f.span() })?;

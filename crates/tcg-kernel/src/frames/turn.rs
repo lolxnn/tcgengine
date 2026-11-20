@@ -108,6 +108,32 @@ impl Game {
                             Next::Call(after, propose(Cause::Procedure, untaps))
                         }
                     }
+                    // 715.3c: as the precombat main phase begins, the active player puts a lore
+                    // counter on each Saga they control with one or more chapter abilities (a
+                    // turn-based action: no stack).
+                    Step::PrecombatMain => {
+                        let lore: Vec<Event> = self
+                            .state
+                            .battlefield()
+                            .iter()
+                            .copied()
+                            .filter(|&o| {
+                                self.controller(o) == active
+                                    && self.chars(o).is_some_and(|c| c.subtypes.iter().any(|s| s == "saga"))
+                                    && !self.chapters(o).is_empty()
+                            })
+                            .map(|object| Event::PutCounters {
+                                object,
+                                kind: alloc::string::String::from("lore"),
+                                amount: 1,
+                            })
+                            .collect();
+                        if lore.is_empty() {
+                            Next::Keep(after)
+                        } else {
+                            Next::Call(after, propose(Cause::Procedure, lore))
+                        }
+                    }
                     // 504.1; 800.4j: no active player left to draw.
                     Step::Draw if self.state.player(active).lost.is_some() => Next::Keep(after),
                     Step::Draw => {
