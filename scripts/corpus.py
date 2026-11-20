@@ -8,7 +8,8 @@ Input: Scryfall's `oracle_cards` (one record per Oracle card) and `default_cards
 bulk files, downloaded once and cached by scripts/scryfall_bulk.py; docs/cr/cr.txt for keyword
 classes; cards/ for what we play. Output, in target/corpus/ (git-ignored):
 
-  cards.jsonl     one JSON object per in-scope card (`legal:commander OR restricted:vintage`):
+  cards.jsonl     one JSON object per in-scope card (SCOPE: `game:paper (legal:vintage OR
+                  restricted:vintage)`):
                     id, name, layout, type_line, mana_cost, faces [{name, type_line, mana_cost,
                     oracle_text}],
                     keywords [{name, rule, class}]: rule is the CR keyword it belongs to (a
@@ -39,10 +40,22 @@ NOT_FIRST = {'token', 'memorabilia', 'funny', 'minigame', 'alchemy'}
 ERAS = [(2003, '1993-2002'), (2010, '2003-2009'), (2015, '2010-2014'), (2020, '2015-2019'), (9999, '2020-2026')]
 
 
-def in_scope(c):
-    """Scryfall's `legal:commander OR restricted:vintage`: the usual definition of real Magic."""
+# The corpus scope (2026-11-20, the owner's rule): Scryfall's `game:paper (legal:vintage OR
+# restricted:vintage)`. Until then it was `legal:commander OR restricted:vintage` (32,659 cards;
+# the K8 analysis and its documents use that scope). `game:paper` holds when any printing is a
+# paper one: an Oracle record's own `games` describe one printing only.
+SCOPE = 'game:paper (legal:vintage OR restricted:vintage)'
+
+
+def paper_ids():
+    """Oracle ids with at least one paper printing (Scryfall's `game:paper`)."""
+    return {oracle_id(p) for p in scryfall_bulk.records('default_cards') if 'paper' in (p.get('games') or [])}
+
+
+def in_scope(c, paper):
+    """`game:paper (legal:vintage OR restricted:vintage)`; `paper` is `paper_ids()`."""
     leg = c.get('legalities') or {}
-    return leg.get('commander') == 'legal' or leg.get('vintage') == 'restricted'
+    return oracle_id(c) in paper and leg.get('vintage') in ('legal', 'restricted')
 
 
 def oracle_id(c):
@@ -117,9 +130,10 @@ def faces(c):
 def build():
     kw_class = keyword_classes()
     mine = ours()
+    paper = paper_ids()
     cards = {}
     for c in scryfall_bulk.records('oracle_cards'):
-        if not in_scope(c):
+        if not in_scope(c, paper):
             continue
         oid = oracle_id(c)
         cards[oid] = {

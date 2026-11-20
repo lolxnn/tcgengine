@@ -8,7 +8,7 @@ is a case-insensitive regular expression over Oracle text (all faces) naming the
 template. This script counts the distinct Oracle cards in Scryfall's `oracle_cards` bulk file
 (downloaded once, cached in target/scryfall/, git-ignored) whose text matches, and writes:
 
-  count  the number of matching cards in scope: `legal:commander OR restricted:vintage`, the
+  count  the number of matching cards in scope: `game:paper (legal:vintage OR restricted:vintage)`, the
          usual definition of real Magic (no Acorn/Un cards, no Shahrazad, no tokens)
   class  general (>= 10 cards): build a construct now;
          recurring (2-9): build it when a second set needs it;
@@ -22,14 +22,19 @@ import glob, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scryfall_bulk  # noqa: E402
+import corpus  # noqa: E402
+
+_PAPER = None
 
 ROOT = scryfall_bulk.ROOT
 
 
 def in_scope(c):
-    """Scryfall's `legal:commander OR restricted:vintage`."""
-    leg = c.get('legalities') or {}
-    return leg.get('commander') == 'legal' or leg.get('vintage') == 'restricted'
+    """The corpus scope (corpus.SCOPE)."""
+    global _PAPER
+    if _PAPER is None:
+        _PAPER = corpus.paper_ids()
+    return corpus.in_scope(c, _PAPER)
 
 
 def oracle_texts():

@@ -5,7 +5,7 @@ and which do we already cover? (standard library only)
     scripts/oracle-analysis.py [--out DIR] [--top N]
 
 Input: Scryfall's oracle_cards bulk file (scripts/scryfall_bulk.py: cached, git-ignored),
-filtered to `legal:commander OR restricted:vintage`. Every card's Oracle text is split into
+filtered to `game:paper (legal:vintage OR restricted:vintage)`. Every card's Oracle text is split into
 ability lines and sentences (reminder text removed, quoted granted abilities analysed as abilities
 of their own), normalized (the card's own name and "this creature" -> ~, numbers -> N, mana ->
 {M}, colors -> COLOR, card types -> TYPE, subtypes -> SUBTYPE), and decomposed along slots that
@@ -32,6 +32,9 @@ import collections, glob, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scryfall_bulk  # noqa: E402
+import corpus  # noqa: E402
+
+_PAPER = None
 
 ROOT = scryfall_bulk.ROOT
 
@@ -100,8 +103,11 @@ EFFECT_RXS = [(n, re.compile(r, re.I)) for n, r in EFFECTS]
 
 
 def in_scope(c):
-    leg = c.get('legalities') or {}
-    return leg.get('commander') == 'legal' or leg.get('vintage') == 'restricted'
+    """The corpus scope (corpus.SCOPE)."""
+    global _PAPER
+    if _PAPER is None:
+        _PAPER = corpus.paper_ids()
+    return corpus.in_scope(c, _PAPER)
 
 
 def faces(c):
@@ -318,7 +324,7 @@ def main():
 
     # Write the tables and the summary.
     md = [f'# Oracle corpus analysis\n',
-          f'Scope `legal:commander OR restricted:vintage`: **{len(cards)} cards**, {lines_total} ability lines. '
+          f'Scope `game:paper (legal:vintage OR restricted:vintage)`: **{len(cards)} cards**, {lines_total} ability lines. '
           f'We play {sum(1 for c in cards if c.get("oracle_id") in ours)} of them.\n',
           'Counts are cards using the value at least once. "covered": a card we play uses it.\n']
     for slot in ['kind', 'keyword', 'ability-word', 'trigger', 'condition', 'cost', 'target', 'verb', 'duration',

@@ -14,7 +14,7 @@ traceability; nothing here requires opening them. Where something is not known, 
 | **CR** | The *Magic: The Gathering Comprehensive Rules*, the official rulebook (edition effective Nov 6, 2026). Rules are cited by number: 613.1 is a rule, 613.1a a sub-rule. |
 | **Oracle text** | The official, current wording of a card, maintained by the game's publisher; the engine implements Oracle text, not the printed text. |
 | **Oracle card** | One card identity (by its Oracle ID), regardless of how many times it was printed. Reprints share one Oracle card. |
-| **Corpus** | The cards in scope: Scryfall's query `legal:commander OR restricted:vintage`, **32,659 Oracle cards**. It excludes joke sets and cards like Shahrazad. |
+| **Corpus** | The cards in scope: Scryfall's query `game:paper (legal:vintage OR restricted:vintage)`, **32,495 Oracle cards** (since 2026-11-20; it was `legal:commander OR restricted:vintage`, 32,659, when the figures in this briefing were measured). It excludes joke sets, digital-only cards and cards like Shahrazad. |
 | **Scryfall** | A public card database; its bulk data files are the source of card text, rulings and printings. |
 | **Kernel** | The engine's core in Rust: game state, rules procedures, events. |
 | **Card language** | The project's own language in which each card is written (S-expressions, one file per card). |

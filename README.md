@@ -15,12 +15,12 @@ which makes games replayable, rewindable and testable bit for bit.
 
 | Indicator (2026-11-20) | Value |
 |---|---|
-| Cards playable | 1,312 of 32,659 (4.0%) |
-| Cards blocked by a known missing piece | 4,602 |
-| Cards not attempted yet | 26,743 |
+| Cards playable | 1,313 of 32,495 (4.0%) |
+| Cards blocked by a known missing piece | 4,545 |
+| Cards not attempted yet | 26,635 |
 | Comprehensive Rules implemented | 367 of 3,182 numbered rules (325 of them with a test); 47 partial |
-| Keywords supported | 50 of 237, 79% of keyword uses on cards |
-| Missing pieces | 312 open, 19 built |
+| Keywords supported | 50 of 235, 79% of keyword uses on cards |
+| Missing pieces | 309 open, 19 built |
 | Tests | 308, plus 150 random games on every commit |
 
 <!-- coverage:end -->
@@ -48,8 +48,10 @@ The numbers to read are the percentages in each heading. Grey means "not looked 
   [Magic 2012](cards/sets/m12.md) (234), [Scars of Mirrodin](cards/sets/som.md) (234),
   [Innistrad](cards/sets/isd.md) (254), plus a small stress set. Each set's page is generated
   by `tcg set NAME`, along with the gaps of cards not yet expressible.
-- **Corpus scope**: real Magic means the cards that are `legal:commander OR restricted:vintage`
-  on Scryfall; un-cards and the few cards outside that line are out of scope.
+- **Corpus scope**: real Magic means the cards Scryfall's `game:paper (legal:vintage OR
+  restricted:vintage)` finds (32,495 Oracle cards): cards with a paper printing that are legal or
+  restricted in Vintage. Un-cards, digital-only cards and the few cards banned in Vintage are out
+  of scope.
 - **Players**: the kernel takes 2 to 64 players; the sets are tested in two-player games, and
   the simulator is two-player.
 - **Not a game client.** The engine answers "what can be done now" and applies answers; hosts

@@ -44,7 +44,7 @@ that share low; if it grows, the language is turning into escape hatches.
 
 **Is a gap really one-off? Count it, don't guess.** Every line of `cards/sets/<set>-gaps.tsv`
 carries a regex over Oracle text for the gap's template; `scripts/gap-frequency.py` counts the
-matching cards across all of Magic in scope (`legal:commander OR restricted:vintage`) and
+matching cards across all of Magic in scope (`game:paper (legal:vintage OR restricted:vintage)`) and
 writes the count and a class: **general** (10+ cards: build the construct), **recurring** (2-9:
 build it when another set needs it), **one-off** (1: compose it or leave it blocked). Work a
 set's gaps from the highest count down. When a card is blocked, add its pattern.

@@ -36,7 +36,10 @@ things change from revision 2:
 
 ### 2.1 The corpus and where we stand
 
-- Corpus `legal:commander OR restricted:vintage`: **32,659** Oracle cards. Playable: 1,231 card
+- Corpus `legal:commander OR restricted:vintage`: **32,659** Oracle cards. *(2026-11-20: the
+  scope is now `game:paper (legal:vintage OR restricted:vintage)`, 32,495 cards: 187 un-cards and
+  digital-only cards out, 23 cards banned in Commander but legal in Vintage in. The figures below
+  were measured on the earlier scope.)* Playable: 1,231 card
   files (the five K7 sets, the probe's playable cards) and vanilla and basic cards. Remaining, by
   the corpus store: **31,497** (the store predates the probe's second half; about 100 of these
   are already converted).
