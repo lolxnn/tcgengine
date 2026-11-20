@@ -12,10 +12,6 @@
   ; 111.10v: a colorless Mutagen artifact token with "{1}, {T}, Sacrifice this token: Put a +1/+1
   ; counter on target creature. Activate only as a sorcery."
   (triggered (enters x (is this))
-    (create-tokens 1
-      (token "Mutagen" (types artifact) (subtypes mutagen)
-        (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
-          (target t (permanents creature))
-          (put-counters t +1/+1 1)))))
+    (create-mutagens 1))
   ; Partner—Character select (You can have two commanders if both have this ability.)
   (keyword partner-character-select))

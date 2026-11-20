@@ -6,6 +6,4 @@
   (spell
     (target t creature-permanent)
     (destroy t)
-    (create-tokens 1
-      (token "Food" (types artifact) (subtypes food)
-        (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3))))))
+    (create-food 1)))

@@ -10,6 +10,4 @@
     (add-ability
       (triggered (attacks x (is this) :defender (p (players)))
         :if (not (some-player q (opponents) (> (life q) (life p))))
-        (create-tokens 2
-          (token "Treasure" (types artifact) (subtypes treasure)
-            (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))))))))
+        (create-treasures 2))))))

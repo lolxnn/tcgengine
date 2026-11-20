@@ -674,3 +674,93 @@ fn toothy_counts_counters_it_had() {
     idle(&mut d);
     assert_eq!(d.game.view(Audience::Omniscient).players[0].hand.len(), hand - 1 + n);
 }
+
+/// Slurrk: "whenever a creature you control dies, if it had a +1/+1 counter on it": read as it
+/// last existed; a creature without one doesn't trigger it.
+/// CR: 608.2h, 603.4
+#[test]
+fn slurrk_reads_counters_it_had() {
+    let src = r#"(card "Grow One" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (put-counters t +1/+1 1)))
+(card "Kill It" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (destroy t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec![
+                "Runeclaw Bear",
+                "Runeclaw Bear",
+                "Forest",
+                "Forest",
+                "Forest",
+                "Forest",
+                "Forest",
+                "Forest",
+                "Forest",
+                "Swamp",
+                "Swamp",
+                "Swamp",
+                "Swamp",
+                "Swamp",
+                "Swamp",
+            ],
+            hand: vec!["Slurrk, All-Ingesting", "Grow One", "Kill It", "Kill It"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Slurrk, All-Ingesting", &[], vec![]);
+    idle(&mut d);
+    let slurrk = d.find(P0, "Slurrk, All-Ingesting", true);
+    let bears: Vec<ObjectId> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .collect();
+    let plus = |d: &Driver, id| {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .find(|o| o.id == id)
+            .map_or(0, |o| o.counters.iter().filter(|(k, _)| k == "+1/+1").map(|(_, n)| *n).sum::<u32>())
+    };
+    let s0 = plus(&d, slurrk);
+    d.cast(P0, "Kill It", &[TargetChoice::Object(bears[1])], vec![]);
+    idle(&mut d);
+    assert_eq!(plus(&d, slurrk), s0, "a creature without counters died");
+    d.cast(P0, "Grow One", &[TargetChoice::Object(bears[0])], vec![]);
+    idle(&mut d);
+    d.cast(P0, "Kill It", &[TargetChoice::Object(bears[0])], vec![]);
+    idle(&mut d);
+    assert_eq!(s0, 5);
+    assert_eq!(plus(&d, slurrk), 6, "one with a counter died");
+}
+
+/// Colorless, monocolored, multicolored: the number of colors.
+/// CR: 105.2a, 105.2b, 105.2c
+#[test]
+fn color_count_predicates() {
+    let src = r#"(card "Three Tokens" (cost {0}) (types sorcery)
+  (spell
+    (create-tokens 1 (token "Golem" (types artifact creature) (subtypes golem) (pt 1 1)))
+    (create-tokens 1 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 1 1)))
+    (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors white blue) (pt 1 1)))))
+(card "Tally Colors" (cost {0}) (types sorcery)
+  (spell
+    (gain-life you (* 100 (count (permanents (and creature colorless)))))
+    (gain-life you (* 10 (count (permanents (and creature monocolored)))))
+    (gain-life you (count (permanents (and creature multicolored))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Three Tokens", "Tally Colors"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Three Tokens", &[], vec![]);
+    idle(&mut d);
+    d.cast(P0, "Tally Colors", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 20 + 111);
+}

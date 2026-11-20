@@ -555,6 +555,7 @@ impl Game {
             Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), ev(x).int()),
             Pred::Has(k) => c.has(k),
             Pred::Color(i) => c.colors & (1 << i) != 0,
+            Pred::ColorCount(lo, hi) => (*lo..=*hi).contains(&((c.colors & 0x1f).count_ones() as u8)),
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
             Pred::NameIs(n) => c.name == *n,
             Pred::TypeValue(v) => {

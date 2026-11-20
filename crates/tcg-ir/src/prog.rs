@@ -78,6 +78,9 @@ pub enum Pred {
     Has(alloc::string::String),
     /// A color (105).
     Color(ColorIndex),
+    /// 105.2: its number of colors is within [lo, hi]: colorless (0, 0, 105.2c), monocolored
+    /// (1, 1, 105.2a), multicolored (2, 5, 105.2b).
+    ColorCount(u8, u8),
     /// A card drawn this turn (turn history, ir-v2 §7.7; Sylvan Library, S8).
     DrawnThisTurn,
     /// Has the color given by a value (W U B R G = 0..5), e.g. a chosen color.

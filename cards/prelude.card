@@ -265,6 +265,30 @@
 
 ; 701.16a Investigate: create a Clue token (111.10f: a colorless Clue artifact token with
 ; "{2}, Sacrifice this token: Draw a card.").
+;; Predefined tokens (111.10), created N at a time.
+; 111.10a Treasure: a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one
+; mana of any color."
+(defverb create-treasures (n)
+  (create-tokens n
+    (token "Treasure" (types artifact) (subtypes treasure)
+      (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))))
+
+; 111.10b Food: a colorless Food artifact token with "{2}, {T}, Sacrifice this token: You gain 3
+; life."
+(defverb create-food (n)
+  (create-tokens n
+    (token "Food" (types artifact) (subtypes food)
+      (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3)))))
+
+; 111.10v Mutagen: a colorless Mutagen artifact token with "{1}, {T}, Sacrifice this token: Put a
+; +1/+1 counter on target creature. Activate only as a sorcery."
+(defverb create-mutagens (n)
+  (create-tokens n
+    (token "Mutagen" (types artifact) (subtypes mutagen)
+      (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
+        (target t (permanents creature))
+        (put-counters t +1/+1 1)))))
+
 (defverb investigate ()
   (create-tokens 1
     (token "Clue" (types artifact) (subtypes clue)

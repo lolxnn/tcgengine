@@ -322,6 +322,9 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         return Ok(match a {
             "any" => Pred::Any,
             "tapped" => Pred::Tapped,
+            "colorless" => Pred::ColorCount(0, 0),
+            "monocolored" => Pred::ColorCount(1, 1),
+            "multicolored" => Pred::ColorCount(2, 5),
             "phyrexian-mana" => Pred::PhyrexianMana,
             "token" => Pred::Token,
             "transformed" => Pred::Transformed,

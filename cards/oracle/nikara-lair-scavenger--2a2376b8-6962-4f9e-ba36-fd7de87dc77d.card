@@ -1,0 +1,17 @@
+(card "Nikara, Lair Scavenger"
+  (oracle-id "2a2376b8-6962-4f9e-ba36-fd7de87dc77d")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Partner with Yannik, Scavenging Sentinel (When this creature enters, target player may put Yannik into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Yannik, Scavenging Sentinel"))
+  ; Menace
+  (keyword menace)
+  ; Whenever another creature you control leaves the battlefield, if it had one or more counters on it, you draw a card and you lose 1 life.
+  ; (The counters it had as it last existed, 608.2h.)
+  (triggered (moves x (and creature other (controlled-by you)) :from battlefield)
+    :if (> (counters x any) 0)
+    (draw you 1)
+    (lose-life you 1)))
