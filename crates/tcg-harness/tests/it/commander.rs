@@ -382,3 +382,115 @@ fn random_commander_games() {
     // covered by commander_returns; here, that commanders are cast from the command zone.
     assert!(cast > 0, "commanders were cast from the command zone");
 }
+
+fn castable(d: &Driver, p: PlayerId, name: &str) -> bool {
+    let id = d.game.view(Audience::Omniscient).players[p.0 as usize]
+        .hand
+        .iter()
+        .find(|o| d.game.chars(o.id).is_some_and(|c| c.name == name))
+        .map(|o| o.id);
+    id.is_some_and(|o| legal(d).contains(&Response::Cast(o)))
+}
+
+/// C3: mana of a color in your commander's identity (Command Tower, Arcane Signet): green for
+/// Melira, so a red spell can't be paid; a player without a commander gets none (903.4f).
+/// CR: 903.4, 903.4f
+#[test]
+fn commander_identity_mana() {
+    let mut d = tcg_harness::scenario_with_n(
+        Vec::new(),
+        vec![
+            Spec {
+                battlefield: vec!["Command Tower", "Arcane Signet"],
+                hand: vec!["Runeclaw Bear", "Shock"],
+                commanders: vec!["Melira, Sylvok Outcast"],
+                ..Spec::default()
+            },
+            Spec {
+                battlefield: vec!["Command Tower", "Arcane Signet"],
+                hand: vec!["Runeclaw Bear"],
+                ..Spec::default()
+            },
+        ],
+        commander_game(),
+    );
+    assert!(castable(&d, P0, "Runeclaw Bear"), "green from the identity");
+    assert!(!castable(&d, P0, "Shock"), "red isn't in Melira's identity");
+    d.pass_until(|g| {
+        g.active_player() == P1
+            && g.step() == Some(Step::PrecombatMain)
+            && g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority))
+    });
+    assert!(!castable(&d, P1, "Runeclaw Bear"), "903.4f: no commander, no mana");
+}
+
+/// C3: "commander" in predicates and counts: Bastion Protector's commander creatures, Angelic
+/// Field Marshal's lieutenant (you control your commander), Commander's Insignia's count of casts
+/// from the command zone.
+/// CR: 903.3d, 903.8
+#[test]
+fn commander_vocabulary() {
+    let mut d = tcg_harness::scenario_with_n(
+        Vec::new(),
+        vec![
+            Spec {
+                battlefield: [
+                    vec!["Forest"; 2],
+                    vec!["Bastion Protector", "Angelic Field Marshal", "Commander's Insignia"],
+                ]
+                .concat(),
+                commanders: vec!["Melira, Sylvok Outcast"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let marshal = d.find(P0, "Angelic Field Marshal", true);
+    let protector = d.find(P0, "Bastion Protector", true);
+    assert_eq!(pt(&d, marshal), (Some(3), Some(3)), "no commander controlled, no casts yet");
+    let melira = d.game.view(Audience::Omniscient).command[0].id;
+    d.answer(Response::Cast(melira));
+    d.pay(vec![]);
+    idle(&mut d);
+    let melira = d.find(P0, "Melira, Sylvok Outcast", true);
+    assert_eq!(pt(&d, melira), (Some(2 + 2 + 1), Some(2 + 2 + 1)), "Protector's +2/+2 and Insignia's one cast");
+    assert_eq!(pt(&d, protector), (Some(4), Some(4)), "not a commander: only the Insignia");
+    assert_eq!(pt(&d, marshal), (Some(3 + 2 + 1), Some(3 + 2 + 1)), "lieutenant on");
+    assert!(d.game.chars(marshal).unwrap().has("vigilance"));
+}
+
+/// C3: eminence, an ability that functions from the command zone (and the battlefield): Arahbo in
+/// the command zone gives another Cat +3/+3 at the beginning of combat, once.
+/// CR: 113.6, 114.4
+#[test]
+fn eminence() {
+    let mut d = tcg_harness::scenario_with_n(
+        Vec::new(),
+        vec![
+            Spec {
+                battlefield: vec!["Charmed Stray"],
+                commanders: vec!["Arahbo, Roar of the World"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let stray = d.find(P0, "Charmed Stray", true);
+    assert_eq!(pt(&d, stray), (Some(1), Some(1)));
+    let mut targets = 0;
+    for _ in 0..10 {
+        d.pass_until(|g| {
+            g.step() == Some(Step::DeclareAttackers)
+                || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. }))
+        });
+        if !matches!(d.game.pending().map(|p| &p.kind), Some(DecisionKind::ChooseTarget { .. })) {
+            break;
+        }
+        targets += 1;
+        d.answer(Response::Target(TargetChoice::Object(stray)));
+    }
+    assert_eq!(targets, 1, "it triggers once: the battlefield copy doesn't function in the command zone");
+    assert_eq!(pt(&d, stray), (Some(4), Some(4)), "+3/+3 from the command zone");
+}

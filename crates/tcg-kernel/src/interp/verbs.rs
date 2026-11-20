@@ -632,6 +632,17 @@ impl Game {
                         f.wait = Some(Wait::Color { who: p, colors: colors.clone() });
                         return Some(self.ask_wait(f));
                     }
+                    // 903.4, 903.4f: a color of the commanders' identity; none without one.
+                    ManaSpec::Identity(who) => {
+                        let bits = self.commander_identity(&ev(self, who).players());
+                        let colors: Vec<u8> = (0..5u8).filter(|c| bits & (1 << c) != 0).collect();
+                        if colors.is_empty() {
+                            (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
+                        } else {
+                            f.wait = Some(Wait::Color { who: p, colors });
+                            return Some(self.ask_wait(f));
+                        }
+                    }
                 }
             }
         };

@@ -239,6 +239,15 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             let who = typed(0, &[Ty::Player], cx)?;
             let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
             let mana = match m.head() {
+                // (one-of-identity P): 903.4, a color of P's commanders' identity.
+                Some("one-of-identity") => {
+                    let a = list(m, "(one-of-identity P)")?
+                        .get(1)
+                        .ok_or_else(|| Error { message: "(one-of-identity P)".into(), span: m.span() })?;
+                    let (e, t) = expr(a, cx)?;
+                    expect(a, t, &[Ty::Player, Ty::Players], "players")?;
+                    ManaSpec::Identity(e)
+                }
                 Some("one-of") => {
                     let mut colors = Vec::new();
                     for c in &list(m, "one-of")?[1..] {

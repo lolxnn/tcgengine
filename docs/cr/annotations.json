@@ -316,7 +316,7 @@
     {
       "rule": "113.6",
       "status": "partial",
-      "reasoning": "Statics function on the battlefield, on the stack for spells, or in the zone they name; activated abilities can function from graveyards.",
+      "reasoning": "Eminence and other abilities that function from the command zone: :zone command (C0); one functioning 'in the command zone or on the battlefield' is written as two abilities, one per zone.",
       "code": [
         "crates/tcg-kernel/src/chars.rs"
       ],
@@ -4545,6 +4545,31 @@
       "text_hash": "a89487d933e6a845"
     },
     {
+      "rule": "903.3d",
+      "status": "implemented",
+      "reasoning": "Pred::Commander, (commander) in the language: an object whose physical card is a commander, in any zone.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-lang/src/compile/exprs.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "b56315002ae213d7"
+    },
+    {
+      "rule": "903.3e",
+      "status": "implemented",
+      "reasoning": "(commanders-of P), Expr::CommandersOf: P's commanders in every zone (State::commanders_of).",
+      "code": [
+        "crates/tcg-kernel/src/state/access.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "81e48264a298c331"
+    },
+    {
       "rule": "903.4",
       "status": "implemented",
       "reasoning": "db.color_identity, computed per card at build: the colors of every mana cost in its definition (costs, keyword costs, mana it adds; hybrid and Phyrexian symbols), color indicators, and other faces; not the tokens it creates (reminder text, 903.4c) nor a choice among all five colors (no symbol). Recorded bound: a choice among fewer colors counts its colors.",
@@ -4579,6 +4604,19 @@
         "commander"
       ],
       "text_hash": "af2da4601d059d8b"
+    },
+    {
+      "rule": "903.4f",
+      "status": "implemented",
+      "reasoning": "(one-of-identity P), ManaSpec::Identity: a color of P's commanders' combined identity; none without a commander (the affordability check knows such a source makes nothing).",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "adcf509d1dd62033"
     },
     {
       "rule": "903.5",

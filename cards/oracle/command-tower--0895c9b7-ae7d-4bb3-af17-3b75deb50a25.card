@@ -1,0 +1,5 @@
+(card "Command Tower"
+  (oracle-id "0895c9b7-ae7d-4bb3-af17-3b75deb50a25")
+  (types land)
+  ; {T}: Add one mana of any color in your commander's color identity.
+  (activated (cost (tap)) (add-mana you (one-of-identity you))))

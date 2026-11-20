@@ -171,6 +171,9 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             expect(a, t, &[Ty::Objects], "objects")?;
             (Expr::PlayersOrObjects { players: true, objects: b(e) }, Ty::Targets)
         }
+        // (commanders-of P): 903.3e, P's commanders in any zone; (commander-casts P): 903.8.
+        "commanders-of" => (Expr::CommandersOf(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Objects),
+        "commander-casts" => (Expr::CommanderCasts(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Int),
         "top-of-library" => {
             let (p, pt) = expr(&l[1], cx)?;
             expect(&l[1], pt, &[Ty::Player], "a player")?;
@@ -307,6 +310,7 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "other" => Pred::Other,
             "enchanted" => Pred::Enchanted,
             "spell" => Pred::Spell,
+            "commander" => Pred::Commander,
             "attacking" => Pred::Attacking,
             "blocking" => Pred::Blocking,
             "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {

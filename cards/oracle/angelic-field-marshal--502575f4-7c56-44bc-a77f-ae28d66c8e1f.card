@@ -1,0 +1,13 @@
+(card "Angelic Field Marshal"
+  (oracle-id "502575f4-7c56-44bc-a77f-ae28d66c8e1f")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Lieutenant — As long as you control your commander, this creature gets +2/+2 and creatures you control have vigilance.
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (affect this (modify-pt 2 2)))
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance)))))

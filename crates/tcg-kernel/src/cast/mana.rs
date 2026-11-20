@@ -150,6 +150,25 @@ impl Game {
         }
     }
 
+    /// Whether a mana ability's only mana is of its commanders' identity (ManaSpec::Identity).
+    fn identity_only(&self, _source: ObjectId, a: ManaAbility) -> bool {
+        let ManaAbility::Printed { card, ability } = a else { return false };
+        let Some(Ability::Activated { program, .. }) =
+            self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden)
+        else {
+            return false;
+        };
+        let specs: Vec<&ManaSpec> = program
+            .body
+            .iter()
+            .filter_map(|s| match s {
+                Stmt::Verb(Verb::AddMana { mana, .. }) => Some(mana),
+                _ => None,
+            })
+            .collect();
+        !specs.is_empty() && specs.iter().all(|m| matches!(m, ManaSpec::Identity(_)))
+    }
+
     /// The colors one activation of a mana ability can produce, and how many units.
     pub(super) fn produces(&self, source: ObjectId, a: ManaAbility) -> (u8, u32) {
         match a {
@@ -171,6 +190,16 @@ impl Game {
                             ManaSpec::OneOf(cs) => {
                                 cs.iter().for_each(|&c| mask |= 1 << c);
                                 units += k;
+                            }
+                            // 903.4f: none without a commander.
+                            ManaSpec::Identity(who) => {
+                                let you = self.chars(source).map_or(PlayerId(0), |c| c.controller);
+                                let players = self.eval(Ctx { this: source, you, it: None }, &[], who).players();
+                                let bits = self.commander_identity(&players);
+                                if bits != 0 {
+                                    mask |= bits;
+                                    units += k;
+                                }
                             }
                             ManaSpec::Exactly(m) => {
                                 for (c, n) in m.colored.iter().enumerate() {
@@ -376,6 +405,10 @@ impl Game {
         let mut over = false;
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
+            // 903.4f: an identity mana ability without a commander makes nothing (known exactly).
+            if n == 0 && self.identity_only(o, a) {
+                continue;
+            }
             if let Some(only) = self.restricted_producer(o, a)
                 && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &only)
             {

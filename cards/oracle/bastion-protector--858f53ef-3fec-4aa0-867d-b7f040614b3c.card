@@ -1,0 +1,8 @@
+(card "Bastion Protector"
+  (oracle-id "858f53ef-3fec-4aa0-867d-b7f040614b3c")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Commander creatures you control get +2/+2 and have indestructible.
+  (static (affect (permanents (and creature commander (controlled-by you))) (modify-pt 2 2) (indestructible))))

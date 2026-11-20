@@ -204,6 +204,30 @@ impl State {
         self.core.commanders.iter().find(|(x, _)| *x == i).map(|(_, p)| *p)
     }
 
+    /// 903.3e: the objects that are these players' commanders, in every zone.
+    pub fn commanders_of(&self, players: &[PlayerId]) -> Vec<ObjectId> {
+        let mut all: Vec<ObjectId> = self.battlefield().to_vec();
+        all.extend(self.stack());
+        all.extend(self.exile());
+        all.extend(self.command());
+        for p in 0..self.players() {
+            let pl = self.player(PlayerId(p));
+            all.extend(pl.hand.iter().chain(&pl.graveyard).chain(&pl.library));
+        }
+        all.retain(|&o| self.commander_of(o).is_some_and(|p| players.contains(&p)));
+        all
+    }
+
+    /// 903.8: the casts from the command zone of these players' commanders, in all.
+    pub fn commander_casts_by(&self, players: &[PlayerId]) -> u32 {
+        self.core
+            .commander_casts
+            .iter()
+            .filter(|(i, _)| self.core.commanders.iter().any(|(x, p)| x == i && players.contains(p)))
+            .map(|(_, n)| n)
+            .sum()
+    }
+
     /// 903.8: how many times this commander has been cast from the command zone.
     pub fn commander_casts(&self, o: ObjectId) -> u32 {
         let Some(i) = self.object(o).map(|x| x.instance) else { return 0 };

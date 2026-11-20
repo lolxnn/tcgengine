@@ -1,0 +1,7 @@
+(card "Commander's Insignia"
+  (oracle-id "979a5d92-1c67-4fa4-b932-638b0cc1adcd")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; Creatures you control get +1/+1 for each time you've cast your commander from the command zone this game.
+  (static (affect (permanents (and creature (controlled-by you)))
+    (modify-pt (commander-casts you) (commander-casts you)))))

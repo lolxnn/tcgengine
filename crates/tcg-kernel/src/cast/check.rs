@@ -192,6 +192,15 @@ impl Game {
     /// The ways `p` may cast `o` now (601.2b, 601.3, 118.9): the normal permission (from the
     /// hand, or the top of the library under a rule) and permissions from effects, each with
     /// the mana cost or an alternative cost.
+    /// 903.4, 702.124c: the combined color identity of these players' commanders (0: none).
+    pub(crate) fn commander_identity(&self, players: &[PlayerId]) -> u8 {
+        self.state
+            .commanders_of(players)
+            .iter()
+            .filter_map(|&o| self.state.object(o).map(|x| self.db.color_identity(x.card)))
+            .fold(0, |m, b| m | b)
+    }
+
     /// 903.8: the commander tax on casting this object: {2} for each earlier cast from the command
     /// zone (for a commander there), or what it was cast with (a spell on the stack).
     pub(crate) fn commander_tax(&self, o: ObjectId) -> u32 {

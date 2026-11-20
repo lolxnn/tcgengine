@@ -116,6 +116,8 @@ pub enum Pred {
     And(Vec<Pred>),
     Or(Vec<Pred>),
     Not(Box<Pred>),
+    /// 903.3d: a commander (in any zone; the designation follows the card).
+    Commander,
     /// A keyword's predicate parameter (`Expr::PredLit` bound as its argument): matches what
     /// that predicate matches, evaluated in the keyword instance's context ("affinity for
     /// [text]", "[type]cycling", 702.41a, 702.29e).
@@ -127,6 +129,10 @@ pub enum Pred {
 pub enum Expr {
     /// A predicate as a value: only as a keyword's argument (`Pred::Param` reads it).
     PredLit(Box<Pred>),
+    /// 903.3e: these players' commanders, wherever they are.
+    CommandersOf(Box<Expr>),
+    /// 903.8: how many times these players have cast their commanders from the command zone.
+    CommanderCasts(Box<Expr>),
     /// A cost as a value: only as a keyword's argument (`CostPart::Given` reads it).
     CostLit(Box<Cost>),
     Int(i64),
@@ -286,6 +292,9 @@ pub enum ManaSpec {
     Exactly(ManaCost),
     /// One mana of any one of these colors (W U B R G as indices 0..5); chosen on resolution.
     OneOf(Vec<u8>),
+    /// 903.4: one mana of any color in these players' commanders' color identity (none if they
+    /// have no commander, 903.4f).
+    Identity(Expr),
 }
 
 /// ir-v2 §6.3: core verbs, one event kind each.

@@ -17,6 +17,8 @@ impl Game {
             Expr::Bool(b) => Value::Bool(*b),
             Expr::PredLit(p) => Value::Pred(alloc::sync::Arc::new((**p).clone())),
             Expr::CostLit(c) => Value::Cost(alloc::sync::Arc::new((**c).clone())),
+            Expr::CommandersOf(p) => Value::Objects(self.state.commanders_of(&ev(p).players())),
+            Expr::CommanderCasts(p) => Value::Int(i64::from(self.state.commander_casts_by(&ev(p).players()))),
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).
@@ -444,6 +446,7 @@ impl Game {
         let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
         match p {
             Pred::Any => true,
+            Pred::Commander => self.state.commander_of(id).is_some(),
             Pred::Param(x) => match ev(x) {
                 Value::Pred(q) => self.matches_in(cv, ctx, env, id, &q),
                 _ => false,
