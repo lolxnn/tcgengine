@@ -17,7 +17,8 @@ usage:
   tcg bundle                       write web/public/pool.bundle (the card pool for the simulator)
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
   tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
-  tcg bench [--games N]            random games per second and decisions per second";
+  tcg bench [--games N] [--pool F] random games per second and decisions per second (--pool:
+                                   decks from the card names in F only)";
 
 /// Printed fields of a card's front face that differ from its raw file: starting loyalty,
 /// power and toughness (when printed as numbers), mana cost.
@@ -241,10 +242,30 @@ fn main() -> ExitCode {
         Some("bench") => {
             let games = flag(&args, "--games").unwrap_or(200);
             let db = db();
+            // --pool FILE: decks from these card names only (one per line, # comments).
+            let pool = match args.iter().position(|a| a == "--pool").and_then(|i| args.get(i + 1)) {
+                Some(f) => {
+                    let text = std::fs::read_to_string(f).unwrap_or_else(|e| panic!("{f}: {e}"));
+                    let names: Vec<&str> =
+                        text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+                    match tcg_harness::pool_of(&db, &names) {
+                        Ok(p) => Some(p),
+                        Err(e) => {
+                            eprintln!("{f}: {e}");
+                            return ExitCode::FAILURE;
+                        }
+                    }
+                }
+                None => None,
+            };
             let start = Instant::now();
             let (mut decisions, mut turns) = (0u64, 0u64);
             for seed in 0..games {
-                let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).expect("setup");
+                let setup = match &pool {
+                    Some(p) => tcg_harness::random_setup_among(&db, p, seed, Limits::default(), 2, Default::default()),
+                    None => random_setup(&db, seed, Limits::default()),
+                };
+                let mut g = Game::new(db.clone(), setup).expect("setup");
                 decisions += play_out(&mut g, &mut Pcg64::new(u128::from(seed), 1));
                 turns += u64::from(g.turn_number());
             }

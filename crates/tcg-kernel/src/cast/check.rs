@@ -224,7 +224,9 @@ impl Game {
         // bindings: a keyword's are its arguments ("affinity for [text]").
         let stack_change = |a: &Ability, env: &[Value]| -> i32 {
             let Ability::Static { opts, rules } = a else { return 0 };
-            if opts.zone != Some(tcg_ir::ZoneName::Stack) || opts.cond.as_ref().is_some_and(|c| !self.eval(ctx, env, c).truthy()) {
+            if opts.zone != Some(tcg_ir::ZoneName::Stack)
+                || opts.cond.as_ref().is_some_and(|c| !self.eval(ctx, env, c).truthy())
+            {
                 return 0;
             }
             rules

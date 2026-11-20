@@ -154,10 +154,40 @@ pub fn random_setup(db: &CardDb, seed: u64, limits: Limits) -> Setup {
 
 /// A random game setup for `players` players (800.1) with these multiplayer options.
 pub fn random_setup_n(db: &CardDb, seed: u64, limits: Limits, players: usize, options: Options) -> Setup {
-    let (lands, spells): (Vec<CardId>, Vec<CardId>) = (0..db.len())
+    let all: Vec<CardId> = (0..db.len())
         .map(CardId)
         .filter(|&c| db.support(c).is_some_and(|s| s.is_ok()) && !db.is_generated(c))
-        .partition(|&c| db.get(c).is_some_and(|d| d.has_type(CardType::Land)));
+        .collect();
+    random_setup_among(db, &all, seed, limits, players, options)
+}
+
+/// The playable cards with these names, in database order: a frozen pool (the bench's, so that
+/// adding cards doesn't change the games it measures). Names not found or not playable are errors.
+pub fn pool_of(db: &CardDb, names: &[&str]) -> Result<Vec<CardId>, String> {
+    let mut out = Vec::new();
+    for n in names {
+        let id = db.find(n).ok_or_else(|| format!("{n}: not in the card pool"))?;
+        if !db.support(id).is_some_and(|s| s.is_ok()) {
+            return Err(format!("{n}: no longer playable"));
+        }
+        out.push(id);
+    }
+    out.sort_by_key(|c| c.0);
+    out.dedup();
+    Ok(out)
+}
+
+/// `random_setup_n` drawing from these cards only.
+pub fn random_setup_among(
+    db: &CardDb,
+    cards: &[CardId],
+    seed: u64,
+    limits: Limits,
+    players: usize,
+    options: Options,
+) -> Setup {
+    let (lands, spells): (Vec<CardId>, Vec<CardId>) =
+        cards.iter().copied().partition(|&c| db.get(c).is_some_and(|d| d.has_type(CardType::Land)));
     assert!(!lands.is_empty() && !spells.is_empty(), "the pool needs lands and spells");
     let mut rng = Pcg64::new(u128::from(seed), 0x5e7);
     let mut pick = |from: &[CardId]| from[rng.below(from.len() as u64) as usize];
