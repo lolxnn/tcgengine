@@ -1,0 +1,5 @@
+name: Commander Raffi Musiker
+oracle_id: 4f8a70cb-2487-4e6d-9a3f-c6c5313b8e82
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): You don't have to choose a target for the first mode. However, if you do and the target card is an illegal target as the ability tries to resolve, it won't resolve and none of its effects will happen. You won't gain life.

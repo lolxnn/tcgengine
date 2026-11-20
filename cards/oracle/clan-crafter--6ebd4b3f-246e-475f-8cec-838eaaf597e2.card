@@ -1,0 +1,11 @@
+(card "Clan Crafter"
+  (oracle-id "6ebd4b3f-246e-475f-8cec-838eaaf597e2")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card."
+  (static (affect (permanents (and creature commander (owned-by you)))
+    (add-ability (activated (cost {2} (sacrifice a (permanents (and artifact (controlled-by you)))))
+      (put-counters this +1/+1 1)
+      (draw you 1))))))

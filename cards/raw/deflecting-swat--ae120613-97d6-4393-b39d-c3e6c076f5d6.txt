@@ -1,0 +1,8 @@
+name: Deflecting Swat
+oracle_id: ae120613-97d6-4393-b39d-c3e6c076f5d6
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  If you control a commander, you may cast this spell without paying its mana cost.
+  You may choose new targets for target spell or ability.

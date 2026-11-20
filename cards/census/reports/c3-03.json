@@ -1,0 +1,228 @@
+{
+ "batch": "c3-03",
+ "cards": [
+  {
+   "oracle_id": "1675476c-25b1-46c2-81ce-fef9a2360bcc",
+   "name": "Blaring Captain",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7f268b15-ac92-4e98-821b-78d15d9285d9",
+   "name": "Loyal Apprentice",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a03059dd-f499-407a-9346-6710b0468202",
+   "name": "Impetuous Protege",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8fdb3350-a6ff-4d02-a649-10663436c40f",
+   "name": "Skyfire Phoenix",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ae120613-97d6-4393-b39d-c3e6c076f5d6",
+   "name": "Deflecting Swat",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/change-targets-of-ability",
+     "construct": "choosing new targets for (or changing a target of) an activated or triggered ability on the stack: choose-new-targets and retarget read the target slots from the source card's spell ability (exec.rs spell_targets), so an ability gets none. The free-cast alternative cost and targeting (objects stack any) compose (scratch target/census-scratch/c3-03/deflecting-swat--ae120613-97d6-4393-b39d-c3e6c076f5d6.card, playable but inexact for abilities)",
+     "rule": "115.7",
+     "pattern": "(new targets? for|change (the|a) targets? of) (target|that|the copy|it)[^.]*abilit",
+     "corpus_matches": 12,
+     "sentence": "You may choose new targets for target spell or ability."
+    }
+   ]
+  },
+  {
+   "oracle_id": "c7d9ff27-f1fc-42e4-a47b-d2e6d68e4035",
+   "name": "Sanctum of Eternity",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d2766fd7-5cf9-4037-9f34-9ae3982c613a",
+   "name": "Wilson, Refined Grizzly",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d9c87cc2-943e-49b6-becc-748857549617",
+   "name": "Kediss, Emberclaw Familiar",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/each-other-opponent",
+     "construct": "a player set excluding a given player ('each other opponent', 'each opponent other than that player'): (opponents P) takes one player and there is no player equality or set difference on players. The trigger (dealt-damage :source (s (and commander (controlled-by you))) :to-player (p (opponents)) :combat :amount n) and the damage compose (scratch target/census-scratch/c3-03/kediss-emberclaw-familiar--d9c87cc2-943e-49b6-becc-748857549617.card with (opponents) standing in, playable)",
+     "rule": "102.3",
+     "pattern": "each other opponent|each opponent other than",
+     "corpus_matches": 42,
+     "sentence": "Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other opponent."
+    }
+   ]
+  },
+  {
+   "oracle_id": "18e421c0-2879-4ad8-b027-397f168dfbc2",
+   "name": "Krark, the Thumbless",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/copy-spell-that-left-stack",
+     "construct": "copying a spell that has left the stack, from its last known information (Krark's ruling: a won flip still makes the copy if the spell was countered; also Chandra, the Firebrand's emblem-like -2 in the pool). copy-spell copies only a spell still on the stack; stack data (targets, X, modes) isn't kept after it leaves. Blocked in review (census c3); the rest composes (target/census-dup/c3-03 and the first conversion).",
+     "rule": "707.10",
+     "pattern": "copy (that|the) spell",
+     "corpus_matches": 0,
+     "sentence": "If you win the flip, copy that spell, and you may choose new targets for the copy."
+    }
+   ]
+  },
+  {
+   "oracle_id": "2fadf4aa-1b7e-4e72-ad20-809a59ddccf8",
+   "name": "Peri Brown",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/spells-you-cast-have-cost-keyword",
+     "sentence": "The first historic spell you cast each turn has convoke."
+    }
+   ]
+  },
+  {
+   "oracle_id": "af566158-23b2-4f91-8d59-a58342a9f576",
+   "name": "Adric, Mathematical Genius",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/copy-ability",
+     "construct": "copying an activated or triggered ability on the stack (707.10): copy-spell gives the copy a fresh card instance (apply.rs CopySpell), so a copied ability would become a spell-like object; there is no ability-copy verb. Targeting '(objects stack (and (not spell) (controlled-by you)))' and the Ultimate Sacrifice ability (counter of an ability) compose (scratch target/census-scratch/c3-03/adric-mathematical-genius--af566158-23b2-4f91-8d59-a58342a9f576.card, playable with copy-spell standing in)",
+     "rule": "707.10",
+     "pattern": "copy (target|that|it|each|the next|another)[^.]*(activated|triggered) abilit",
+     "corpus_matches": 15,
+     "sentence": "{2}{U}, {T}: Copy target activated or triggered ability you control."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/change-targets-of-ability",
+     "construct": "choosing new targets for an ability (here the ability copy): choose-new-targets reads only a spell's target slots",
+     "rule": "115.7",
+     "pattern": "(new targets? for|change (the|a) targets? of) (target|that|the copy|it)[^.]*abilit",
+     "corpus_matches": 12,
+     "sentence": "You may choose new targets for the copy."
+    }
+   ]
+  },
+  {
+   "oracle_id": "d15642e4-e61c-4d29-af48-de837991245e",
+   "name": "Tymna the Weaver",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/pay-computed-amount-of-life",
+     "construct": "paying an amount of life given by an expression ('pay X life', 'pay life equal to \u2026'): the cost part (pay-life N) takes only a literal; lose-life is not a payment (119.4 needs life >= X, 119.8 forbids payment under 'can't lose life'). X composes as (sum-over p (opponents) (- 1 (/ 1 (+ 1 (this-turn (dealt-damage :to-player (q p) :combat)))))) and the postcombat-main trigger and optional pay/draw compose (scratch target/census-scratch/c3-03/tymna-the-weaver--d15642e4-e61c-4d29-af48-de837991245e.card with (pay-life 2) standing in, playable)",
+     "rule": "119.4",
+     "pattern": "pay (x|that much|an amount of|any amount of) life|pay life equal to",
+     "corpus_matches": 38,
+     "sentence": "At the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards."
+    }
+   ]
+  },
+  {
+   "oracle_id": "a726c27d-2955-4d41-b8a6-fca654c020a2",
+   "name": "Cecily, Haunted Mage",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/maximum-hand-size",
+     "sentence": "Your maximum hand size is eleven."
+    }
+   ]
+  },
+  {
+   "oracle_id": "41d6cce0-b852-4d0e-aee2-081df13dd9b8",
+   "name": "Toothy, Imaginary Friend",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "22008c3b-6e15-41cc-a15c-7871495191aa",
+   "name": "Raphael, the Muscle",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b2aeee90-7b8d-47a6-9167-cc21f7fbfd43",
+   "name": "The Prismatic Piper",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/pregame-choice-for-cda",
+     "sentence": "If The Prismatic Piper is your commander, choose a color before the game begins. The Prismatic Piper is the chosen color."
+    }
+   ]
+  },
+  {
+   "oracle_id": "6ebd4b3f-246e-475f-8cec-838eaaf597e2",
+   "name": "Clan Crafter",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c5126d6e-969c-4034-98e3-f8653163346f",
+   "name": "Folk Hero",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/shares-a-creature-type",
+     "construct": "a predicate 'shares a creature type with OBJECT' (a common subtype among creature types, 205.3m; changeling-aware): shares-type-with compares card types only. The granted trigger with :once-each-turn composes (scratch target/census-scratch/c3-03/folk-hero--c5126d6e-969c-4034-98e3-f8653163346f.card with (shares-type-with this) standing in, playable)",
+     "rule": "205.3m",
+     "pattern": "shares? (a|at least one) creature type",
+     "corpus_matches": 54,
+     "sentence": "Commander creatures you own have \"Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn.\""
+    }
+   ]
+  },
+  {
+   "oracle_id": "d326de4d-6157-4586-91b8-5668e1381ac3",
+   "name": "Dihada, Binder of Wills",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3570001c-844f-4319-9850-ab997d62a83b",
+   "name": "Visions of Ruin",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cost-reduction-for-casting-method",
+     "construct": "a cost reduction that applies only when the spell is cast a given way ('costs {X} less to cast this way', i.e. with its flashback cost): (cost-reduction PRED N) has no way to tell how the spell is being cast. Related to prose/named-cost-kind-reduction. The first paragraph, the flashback keyword and X = (max-over c (union (permanents (and commander (owned-by you))) (cards-in you command commander)) (mana-value c)) compose (scratch target/census-scratch/c3-03/visions-of-ruin--3570001c-844f-4319-9850-ab997d62a83b.card, playable with an unrestricted reduction standing in)",
+     "rule": "601.2f, 702.34a",
+     "pattern": "costs? \\{[^}]+\\} less to cast this way",
+     "corpus_matches": 6,
+     "sentence": "Flashback {8}{R}{R}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [
+  "(defselector treasure-token () (token \"Treasure\" (types artifact) (subtypes treasure) (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))) \u2014 111.10a; written inline again in Dihada, Binder of Wills and Visions of Ruin (and Collector's Vault); a (defverb create-treasures (n int)) would do too",
+  "(defverb create-mutagen ()) \u2014 111.10v Mutagen token, inline in Raphael, the Muscle; other TMNT cards (April O'Neil, Human Element) would use it"
+ ],
+ "doubts": [
+  "Krark, the Thumbless: the ruling says that if you win the flip the copy is created even when the original spell has already left the stack (countered); copy-spell (verbs.rs CopySpell) copies only a spell still on the stack, so in that case no copy is made. The 'lose' branch moves the spell to hand only if it is still on the stack (holds s (in-zone stack)); check that moving a spell from the stack to hand works (no card did it before) and that a copy returned to hand ceases to exist (704.5e).",
+  "Skyfire Phoenix: 'your commander' is (and commander (owned-by you)) on the cast spell, with :zone graveyard on the trigger; commander_of matches by card instance, so it holds on the stack.",
+  "Impetuous Protege: X = max-over (0 for no tapped creature); a negative greatest power gives no effect at all (the (if (> n 0)) guard), as the ruling says X is 0.",
+  "Loyal Apprentice: the lieutenant condition is an intervening if (:if), rechecked on resolution (ruling: nothing if you don't control your commander then).",
+  "Sanctum of Eternity: 'target commander you own' is any commander permanent you own, of any type; ':your-turn' is the 'Activate only during your turn' restriction.",
+  "Raphael, the Muscle: (counters any >= 1) is 'with counters on them'; the doubling applies to damage dealt to any recipient by such a creature, and the source stays the creature (ruling).",
+  "Toothy, Imaginary Friend: (counters x +1/+1) on the moved object must read its last known information on the battlefield.",
+  "Dihada, Binder of Wills: \u22123 moves the chosen legendary cards to hand and then the rest to the graveyard as two moves (not simultaneous), and counts the Treasures from (as g (move \u2026)) so a replaced graveyard move (e.g. to exile) makes none; \u221211 locks the set of nonland permanents at resolution (611.2c) for control, untap and haste. 'Up to one' +2 with zero targets still resolves (no effect).",
+  "Spellskite (already converted, not in this batch): retarget also reads spell_targets, so its 'spell or ability' ability can't change an ability's target; same gap as prose/change-targets-of-ability.",
+  "Tymna the Weaver (blocked): besides the pay-X-life gap, (opponents) drops players who have left the game, but the ruling says an opponent dealt combat damage who then lost still counts for X.",
+  "Cecily, Haunted Mage (blocked): the existing prose/maximum-hand-size pattern only matches 'is reduced|increased'; 'Your maximum hand size is eleven' sets it (402.2). The attack trigger composes (scratch target/census-scratch/c3-03/cecily-haunted-mage--a726c27d-2955-4d41-b8a6-fca654c020a2.card, playable).",
+  "Peri Brown (blocked): 'the first historic spell you cast each turn' composes as an :if of (= (this-turn (casts s HISTORIC :by you)) 0) on a static granting to (spells \u2026) (scratch with flying standing in for convoke, playable); whether that count is still 0 while the spell's costs are paid (601.2h before 601.2i) should be checked when the gap is built.",
+  "Visions of Ruin (blocked): the sacrifice paragraph in the scratch creates one Treasure per artifact each opponent actually sacrificed, inside together/for-each."
+ ]
+}

@@ -1,0 +1,11 @@
+name: Adric, Mathematical Genius
+oracle_id: af566158-23b2-4f91-8d59-a58342a9f576
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 1/1
+oracle_text:
+  {2}{U}, {T}: Copy target activated or triggered ability you control. You may choose new targets for the copy.
+  Ultimate Sacrifice — {1}{U}, Sacrifice Adric: Counter target activated or triggered ability.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Ultimate Sacrifice, Doctor's companion

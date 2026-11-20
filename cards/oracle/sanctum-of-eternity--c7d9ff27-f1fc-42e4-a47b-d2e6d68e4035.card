@@ -1,0 +1,9 @@
+(card "Sanctum of Eternity"
+  (oracle-id "c7d9ff27-f1fc-42e4-a47b-d2e6d68e4035")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Return target commander you own from the battlefield to your hand. Activate only during your turn.
+  (activated (cost {2} (tap)) :your-turn
+    (target t (permanents (and commander (owned-by you))))
+    (move t :to hand)))

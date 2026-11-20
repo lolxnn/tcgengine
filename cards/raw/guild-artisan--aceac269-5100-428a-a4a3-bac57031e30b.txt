@@ -1,0 +1,8 @@
+name: Guild Artisan
+oracle_id: aceac269-5100-428a-a4a3-bac57031e30b
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens." (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

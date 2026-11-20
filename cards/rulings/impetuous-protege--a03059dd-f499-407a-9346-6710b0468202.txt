@@ -1,0 +1,9 @@
+name: Impetuous Protege
+oracle_id: a03059dd-f499-407a-9346-6710b0468202
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): A nonlegendary creature can’t be your commander, even if it has a “partner with” ability.
+- 2018-06-08 (wotc): If the greatest power among tapped creatures your opponents control is negative, X is considered to be 0. The same is true if your opponents control no tapped creatures.
+- 2018-06-08 (wotc): Note that the target player searches their library (which may be affected by effects such as that of Stranglehold) and that the card they find is revealed, even though these words aren’t included in the ability’s reminder text.
+- 2018-06-08 (wotc): The value of X is determined only as Impetuous Protege’s last ability resolves. Once that happens, the value of X won’t change later in the turn even if the greatest power among your opponents’ tapped creatures changes.
+- 2018-06-08 (wotc): “Partner with [name]” represents two abilities. The first is a triggered ability: “When this permanent enters the battlefield, target player may search their library for a card named [name], reveal it, put it into their hand, then shuffle their library.”

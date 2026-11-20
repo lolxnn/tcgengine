@@ -1,0 +1,21 @@
+(card "Raphael, the Muscle"
+  (oracle-id "22008c3b-6e15-41cc-a15c-7871495191aa")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 4 4)
+  ; Double all damage that creatures you control with counters on them would deal.
+  (static (replace (dealt-damage :source (s (and creature (controlled-by you) (counters any >= 1))) :amount n)
+    (modify (amount (* 2 n)))))
+  ; When Raphael enters, create a Mutagen token.
+  ; 111.10v: a colorless Mutagen artifact token with "{1}, {T}, Sacrifice this token: Put a +1/+1
+  ; counter on target creature. Activate only as a sorcery."
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Mutagen" (types artifact) (subtypes mutagen)
+        (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
+          (target t (permanents creature))
+          (put-counters t +1/+1 1)))))
+  ; Partner—Character select (You can have two commanders if both have this ability.)
+  (keyword partner-character-select))

@@ -1,0 +1,11 @@
+name: Akroma, Vision of Ixidor
+oracle_id: b9be5ce9-08bb-4361-940c-9031e429ba86
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 6/6
+oracle_text:
+  Flying, first strike, vigilance, trample
+  At the beginning of each combat, until end of turn, each other creature you control gets +1/+1 if it has flying, +1/+1 if it has first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, vigilance, and partner.
+  Partner
+keywords: Flying, Vigilance, First strike, Partner, Trample

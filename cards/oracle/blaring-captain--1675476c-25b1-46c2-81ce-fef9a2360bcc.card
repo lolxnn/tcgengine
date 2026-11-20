@@ -1,0 +1,11 @@
+(card "Blaring Captain"
+  (oracle-id "1675476c-25b1-46c2-81ce-fef9a2360bcc")
+  (cost {3}{B})
+  (types creature)
+  (subtypes azra warrior)
+  (pt 2 2)
+  ; Partner with Blaring Recruiter (When this creature enters, target player may put Blaring Recruiter into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Blaring Recruiter"))
+  ; Whenever this creature attacks, attacking Warriors get +1/+1 until end of turn.
+  (triggered (attacks x (is this))
+    (effect :end-of-turn (affect (permanents (and creature (subtype warrior) attacking)) (modify-pt 1 1)))))

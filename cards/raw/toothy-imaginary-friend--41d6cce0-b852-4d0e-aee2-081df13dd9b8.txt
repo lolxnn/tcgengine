@@ -1,0 +1,11 @@
+name: Toothy, Imaginary Friend
+oracle_id: 41d6cce0-b852-4d0e-aee2-081df13dd9b8
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Illusion
+power/toughness: 1/1
+oracle_text:
+  Partner with Pir, Imaginative Rascal (When this creature enters, target player may put Pir into their hand from their library, then shuffle.)
+  Whenever you draw a card, put a +1/+1 counter on Toothy.
+  When Toothy leaves the battlefield, draw a card for each +1/+1 counter on it.
+keywords: Partner with, Partner

@@ -1,0 +1,14 @@
+(card "Judgment of Alexander"
+  (oracle-id "eb226c0d-a71b-4f9c-9fce-47d61dcfa8f8")
+  (cost {2}{W})
+  (types instant)
+  ; Prevent all damage that would be dealt to you this turn by sources your opponents control. Whenever damage from a creature is prevented this way, each commander creature you control deals damage equal to its power to that creature.
+  ; (The trigger is reflexive on each prevention, 603.12; powers are read as it resolves.)
+  (spell
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (s (controlled-by (opponents))) :to-player (p you))
+        :then
+        (if (holds s creature)
+          (reflexive
+            (for-each c (permanents (and creature commander (controlled-by you)))
+              (damage c (power c) s))))))))

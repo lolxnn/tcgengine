@@ -1,0 +1,10 @@
+name: Tyrant's Familiar
+oracle_id: 63394e24-a456-4cc6-9885-8c62447b050a
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying, haste
+  Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature attacks, it deals 7 damage to target creature defending player controls."
+keywords: Flying, Haste, Lieutenant

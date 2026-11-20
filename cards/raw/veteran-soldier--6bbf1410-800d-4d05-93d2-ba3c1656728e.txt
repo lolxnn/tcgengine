@@ -1,0 +1,7 @@
+name: Veteran Soldier
+oracle_id: 6bbf1410-800d-4d05-93d2-ba3c1656728e
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, for each opponent, create a 1/1 white Soldier creature token that's tapped and attacking that opponent."

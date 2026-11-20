@@ -47,6 +47,7 @@ impl Game {
                     toughness: c.toughness,
                     mana_value: c.mana_value,
                     attached_to: o.attached,
+                    counters: o.counters.clone(),
                     attachments: self
                         .state
                         .battlefield()

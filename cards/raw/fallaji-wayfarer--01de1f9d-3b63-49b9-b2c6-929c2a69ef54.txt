@@ -1,0 +1,9 @@
+name: Fallaji Wayfarer
+oracle_id: 01de1f9d-3b63-49b9-b2c6-929c2a69ef54
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Scout
+power/toughness: 2/4
+oracle_text:
+  Fallaji Wayfarer is all colors. This ability doesn't affect its color identity. (It can be in any deck whose commander's color identity includes green.)
+  Multicolored spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a multicolored spell pays for {1} or one mana of a color that creature is.)

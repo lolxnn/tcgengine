@@ -1,0 +1,10 @@
+name: Krav, the Unredeemed
+oracle_id: 316d49a0-620b-4942-a5e8-04cff15e6c01
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Creature — Demon
+power/toughness: 3/3
+oracle_text:
+  Partner with Regna, the Redeemer (When this creature enters, target player may put Regna into their hand from their library, then shuffle.)
+  {B}, Sacrifice X creatures: Target player draws X cards and gains X life. Put X +1/+1 counters on Krav.
+keywords: Partner with, Partner

@@ -1,0 +1,10 @@
+name: The Prismatic Piper
+oracle_id: b2aeee90-7b8d-47a6-9167-cc21f7fbfd43
+layout: normal
+mana_cost: {5}
+type_line: Legendary Creature — Shapeshifter
+power/toughness: 3/3
+oracle_text:
+  If The Prismatic Piper is your commander, choose a color before the game begins. The Prismatic Piper is the chosen color.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

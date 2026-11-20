@@ -249,7 +249,9 @@ impl Game {
                     // the legality checks on resolution do (608.2b).
                     let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                     let mut among = target_candidates(self, ctx, &env, &t.from);
-                    among.retain(|x| !c.picked.contains(x));
+                    // 115.5: a spell or ability on the stack can't target itself (census c3:
+                    // Spellskite could choose its own ability).
+                    among.retain(|x| !c.picked.contains(x) && *x != TargetChoice::Object(object));
                     // "For each player, up to one target that player controls (owns)": not one whose
                     // player already has a target in this slot.
                     if t.one_each != 0 {

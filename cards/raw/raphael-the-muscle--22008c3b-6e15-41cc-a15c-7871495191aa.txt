@@ -1,0 +1,11 @@
+name: Raphael, the Muscle
+oracle_id: 22008c3b-6e15-41cc-a15c-7871495191aa
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Mutant Ninja Turtle
+power/toughness: 4/4
+oracle_text:
+  Double all damage that creatures you control with counters on them would deal.
+  When Raphael enters, create a Mutagen token.
+  Partner—Character select (You can have two commanders if both have this ability.)
+keywords: Partner, Double

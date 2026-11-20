@@ -277,6 +277,9 @@ pub(crate) struct Lki {
     /// turn" counts a token that has since ceased to exist; "you controlled" reads its controller
     /// then, not its owner).
     pub chars: crate::chars::Chars,
+    /// 608.2h: its counters as it last existed ("draw a card for each +1/+1 counter on it";
+    /// census c3: Toothy, Slurrk, Nikara).
+    pub counters: Vec<(alloc::string::String, u32)>,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]

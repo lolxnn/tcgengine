@@ -1,0 +1,7 @@
+name: Flaming Fist
+oracle_id: cdaefc96-4560-43bb-9514-bf87657bd481
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever this creature attacks, it gains double strike until end of turn."

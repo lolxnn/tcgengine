@@ -1,0 +1,11 @@
+name: Freyalise, Llanowar's Fury
+oracle_id: 659dfdbf-5e9d-4828-a967-348cb3bcf05a
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Planeswalker — Freyalise
+loyalty: 3
+oracle_text:
+  +2: Create a 1/1 green Elf Druid creature token with "{T}: Add {G}."
+  −2: Destroy target artifact or enchantment.
+  −6: Draw a card for each green creature you control.
+  Freyalise, Llanowar's Fury can be your commander.

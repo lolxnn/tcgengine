@@ -1,0 +1,12 @@
+name: Genesis Storm
+oracle_id: 80e72437-0c17-44c0-b0a7-eab075a64569
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Each Storm’s triggered ability can copy the Storm spell even if that spell is countered before that ability resolves.
+- 2018-07-13 (wotc): Each Storm’s triggered ability counts only how many times you’ve cast your commander from the command zone before that triggered ability resolves. If you cast your commander again later, you won’t get another copy.
+- 2018-07-13 (wotc): Each copy resolves one at a time. Any abilities that trigger on the permanent entering the battlefield resolve before the next copy resolves. The original spell is the last to resolve.
+- 2018-07-13 (wotc): If you choose not to put the nonland permanent card you reveal onto the battlefield, you’ll put it on the bottom of your library with the other cards.
+- 2018-07-13 (wotc): If your commander was countered, that time you cast it still counts.
+- 2018-07-13 (wotc): If your library no longer has any nonland permanent cards, you’ll reveal your library and then put it back in a random order.
+- 2018-07-13 (wotc): The copies are created on the stack, so they’re not “cast.” Abilities that trigger when a player casts a spell (such as the Storm’s ability itself) won’t trigger.
+- 2018-10-05 (wotc): If you have multiple commanders, you’ll copy this spell for each time you’ve cast either of them. For example, if you’ve cast one commander once and one twice, you’ll copy this spell three times.

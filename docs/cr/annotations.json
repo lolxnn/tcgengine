@@ -406,9 +406,10 @@
     {
       "rule": "115.5",
       "status": "implemented",
-      "reasoning": "A spell or ability on the stack isn't a legal target for itself.",
+      "reasoning": "A spell or ability on the stack isn't offered as its own target (cast/casting.rs; found in census c3, Spellskite).",
       "code": [
-        "crates/tcg-kernel/src/interp/mod.rs"
+        "crates/tcg-kernel/src/interp/mod.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
         "targets",
@@ -419,7 +420,7 @@
     {
       "rule": "115.7",
       "status": "partial",
-      "reasoning": "Changing targets: any legal new target per slot (Redirect). 'Change the target to X' forms later.",
+      "reasoning": "retarget changes an object target only to a legal one (the slot's candidates); retarget and choose-new-targets read the slots of the program the object resolves with: an ability's, a delayed trigger's, or the face cast (census c3). (abilities [activated|triggered]) names abilities on the stack.",
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs",
         "crates/tcg-kernel/src/interp/mod.rs",
@@ -2049,10 +2050,11 @@
     {
       "rule": "608.2h",
       "status": "partial",
-      "reasoning": "Last known information: kept per turn for objects that leave the battlefield or stack (Lki), with the full projected characteristics; turn history reads it. Turn history never computes the projection again (it is read inside the projection by a static's condition): an object without LKI is read by its printed characteristics, and a nested projection request gets an empty projection (fixed 2026-11-20: Foggy Swamp Hunters recursed forever once a permanent had left the battlefield that turn). Recorded bound: 'last turn' history uses printed characteristics (LKI isn't kept past the turn).",
+      "reasoning": "Last known information keeps characteristics, attachments and counters (Lki.counters, census c3: Toothy).",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
         "history"

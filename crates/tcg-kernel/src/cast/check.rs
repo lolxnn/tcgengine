@@ -5,7 +5,7 @@ use super::*;
 
 impl Game {
     /// The card's spell program and its index, if it has one.
-    pub(super) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
+    pub(crate) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
         let o = self.state.object(id)?;
         // 708.2a: a face-down spell has no text: it resolves as the permanent its
         // characteristics say (a 2/2 creature).

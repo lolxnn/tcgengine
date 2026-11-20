@@ -1,0 +1,11 @@
+name: Kodama of the East Tree
+oracle_id: cb1afab6-b9c8-4b9c-840b-24106523a783
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Spirit
+power/toughness: 6/6
+oracle_text:
+  Reach
+  Whenever another permanent you control enters, if it wasn't put onto the battlefield with this ability, you may put a permanent card with equal or lesser mana value from your hand onto the battlefield.
+  Partner (You can have two commanders if both have partner.)
+keywords: Reach, Partner

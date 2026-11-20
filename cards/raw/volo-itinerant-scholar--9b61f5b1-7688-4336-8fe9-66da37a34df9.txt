@@ -1,0 +1,11 @@
+name: Volo, Itinerant Scholar
+oracle_id: 9b61f5b1-7688-4336-8fe9-66da37a34df9
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/3
+oracle_text:
+  When Volo enters, create Volo's Journal, a legendary colorless Book artifact token with hexproof and "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal."
+  {2}, {T}: Draw a card for each creature type noted for target permanent you control named Volo's Journal.
+  Choose a Background
+keywords: Choose a background

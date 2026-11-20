@@ -1,0 +1,207 @@
+{
+ "batch": "c3-01",
+ "cards": [
+  {
+   "oracle_id": "655aece2-f33a-46e0-8f80-112ae8a457fe",
+   "name": "Convergence of Dominion",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/activated-ability-cost-reduction",
+     "sentence": "Dynastic Command Node — As long as you control your commander, activated abilities of cards in your graveyard cost {2} less to activate. This effect can't reduce the mana in that ability's activation cost to less than one mana."
+    }
+   ]
+  },
+  {
+   "oracle_id": "63394e24-a456-4cc6-9885-8c62447b050a",
+   "name": "Tyrant's Familiar",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "24f1f0e9-8c9b-4f32-95ec-7af883bbeef4",
+   "name": "Ley Weaver",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "72bdc7ba-2906-436d-8405-6a8a3335fdae",
+   "name": "Stormsurge Kraken",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8e589dca-d31e-4d2f-81b1-18e5f9198795",
+   "name": "Timely Ward",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/flash-conditioned-on-proposal-choices",
+     "construct": "a spell's own permission to be cast as though it had flash only if a choice made while proposing it (here: its target) satisfies a condition; the player may begin casting at instant speed and the cast is legal only if the chosen targets meet the condition. flash-for is an unconditional player modifier with no access to the spell's chosen targets. (The regex of prose/flash-if-additional-cost also matches this card, but that gap is about an optional additional cost, 601.3c.) Scratch target/census-scratch/c3-01/timely-ward--8e589dca-d31e-4d2f-81b1-18e5f9198795.card: Enchant creature and the granted indestructible compose (playable).",
+     "rule": "601.3b, 601.3d",
+     "pattern": "as though it had flash if it targets",
+     "corpus_matches": 2,
+     "sentence": "You may cast this spell as though it had flash if it targets a commander."
+    }
+   ]
+  },
+  {
+   "oracle_id": "eb226c0d-a71b-4f9c-9fce-47d61dcfa8f8",
+   "name": "Judgment of Alexander",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b9be5ce9-08bb-4361-940c-9031e429ba86",
+   "name": "Akroma, Vision of Ixidor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/has-protection-predicate",
+     "construct": "an object predicate 'has protection' (any variant of the protection keyword): protection is written as the (protection PRED) modification, not a keyword ability, so (has KEYWORD) can't test it. Everything else composes: scratch target/census-scratch/c3-01/akroma-vision-of-ixidor--b9be5ce9-08bb-4361-940c-9031e429ba86.card (playable) sums (count (permanents (and (is c) (has K)))) over the other twelve keywords plus (or (has partner) (has partner-with)), per creature at resolution, as +N/+N until end of turn.",
+     "rule": "702.16a",
+     "pattern": "(if it has|and so on for)[^.]*\\bprotection\\b(?! from)",
+     "corpus_matches": 1,
+     "sentence": "At the beginning of each combat, until end of turn, each other creature you control gets +1/+1 if it has flying, +1/+1 if it has first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, vigilance, and partner."
+    }
+   ]
+  },
+  {
+   "oracle_id": "4aae7102-301a-429d-b169-4f462384d55d",
+   "name": "Ishai, Ojutai Dragonspeaker",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d99197b9-143a-462f-ace4-f35228ba082e",
+   "name": "Lulu, Loyal Hollyphant",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c000d5c3-5b0c-4c5c-9919-76640da0a1e4",
+   "name": "Kratos, Stoic Father",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0e61a062-f13a-4958-91de-909650c662a8",
+   "name": "Barbara Wright",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/read ahead",
+     "sentence": "History Teacher — Sagas you control have read ahead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "248cafe8-cc37-4cf3-8239-ac10e55ced13",
+   "name": "Evie Frye",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3848ad74-8ee7-4546-9394-30db88e1d1e6",
+   "name": "Rasaad yn Bashir",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/combat-damage-by-toughness",
+     "construct": "a modification making a creature assign combat damage equal to its toughness rather than its power (no such modification; the combat damage step always uses power)",
+     "rule": "510.1a",
+     "pattern": "assigns? combat damage equal to (its|their) toughness rather than",
+     "corpus_matches": 22,
+     "sentence": "Each creature you control assigns combat damage equal to its toughness rather than its power."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/the-initiative",
+     "construct": "the initiative designation (727): taking it, 'you have the initiative' as a condition, and its three inherent triggers (venture into the Undercity). Nothing in the language or kernel reads or sets it. The rest of the sentence composes: scratch target/census-scratch/c3-01/rasaad-yn-bashir--3848ad74-8ee7-4546-9394-30db88e1d1e6.card (playable) doubles toughness with for-each/let n (toughness c)/(modify-pt 0 n) until end of turn.",
+     "rule": "727.1, 727.2",
+     "pattern": "\\bthe initiative\\b",
+     "corpus_matches": 26,
+     "sentence": "Whenever Rasaad yn Bashir attacks, if you have the initiative, double the toughness of each creature you control until end of turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "cca15007-2faf-4696-a4c5-2d7b6c1ec5b5",
+   "name": "Gale, Waterdeep Prodigy",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/cast-from-zone",
+     "sentence": "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cast-during-resolution",
+     "construct": "a verb letting a player cast a card during the resolution of an ability while paying its costs (608.2g: 601.2a-i during resolution, no priority after); only play-free (without paying the mana cost) exists. The rest composes: scratch target/census-scratch/c3-01/gale-waterdeep-prodigy--cca15007-2faf-4696-a4c5-2d7b6c1ec5b5.card (playable, with play-free standing in for the cast) uses two triggers (casts instant -> target sorcery card, casts sorcery -> target instant card), :up-to 1, and (effect :forever (replace (moves h (is c) :to graveyard) (instead (exile h)))) for the exile clause.",
+     "rule": "608.2g, 601.2",
+     "pattern": "you may cast (up to one )?target [^.]*card[^.]*(from|in) (your|a|an opponent's) graveyard(?![^.]*(without paying|this turn|until))[^.]*\\.",
+     "corpus_matches": 9,
+     "sentence": "Whenever you cast an instant or sorcery spell from your hand, you may cast up to one target card of the other type from your graveyard. If a spell cast from your graveyard this way would be put into your graveyard, exile it instead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "3d867016-2601-4a37-a73d-308898d3bd37",
+   "name": "Thrasios, Triton Hero",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a0892be5-3272-431e-bbed-fc6520b259a7",
+   "name": "Slurrk, All-Ingesting",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/last-known-counters",
+     "construct": "last known information about counters on an object that left the battlefield: the kernel's Lki keeps characteristics, controller, P/T and attachments but not counters, and (counters x KIND) / the counters predicate read the live object, which relocate() removes, so 'if it had a +1/+1 counter on it' on a dies trigger always reads 0. The rest composes: scratch target/census-scratch/c3-01/slurrk-all-ingesting--a0892be5-3272-431e-bbed-fc6520b259a7.card (playable): enters-with-five-counters replacement, the dies trigger and (permanents (and creature (controlled-by you) (counters +1/+1 >= 1))).",
+     "rule": "608.2h, 603.10a",
+     "pattern": "\\bif (it|that creature|that permanent) had (a|an|one or more|any) [^.]*counters? on it",
+     "corpus_matches": 15,
+     "sentence": "Whenever Slurrk or another creature you control dies, if it had a +1/+1 counter on it, put a +1/+1 counter on each creature you control that has a +1/+1 counter on it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "cb1afab6-b9c8-4b9c-840b-24106523a783",
+   "name": "Kodama of the East Tree",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/zone-change-caused-by-this-ability",
+     "construct": "a cause filter on an enters event pattern: whether the permanent was put onto the battlefield by this same ability (event cause = a resolution of this ability); patterns have :cause only for sacrifice/discard/or-planeswalkers. The rest composes: scratch target/census-scratch/c3-01/kodama-of-the-east-tree--cb1afab6-b9c8-4b9c-840b-24106523a783.card (playable): (enters x (and other (controlled-by you))), (let n (mana-value x)), choose :up-to 1 a permanent card with (mana-value <= n) from hand and move it onto the battlefield.",
+     "rule": "603.2, 603.6a",
+     "pattern": "(if|unless) (it|that \\w+) (wasn't|was|weren't) (put onto the battlefield|created|cast) (with|by|due to) (this|that) (ability|effect|way)",
+     "corpus_matches": 1,
+     "sentence": "Whenever another permanent you control enters, if it wasn't put onto the battlefield with this ability, you may put a permanent card with equal or lesser mana value from your hand onto the battlefield."
+    }
+   ]
+  },
+  {
+   "oracle_id": "f898bf43-6a9c-46eb-b805-63cb12bab273",
+   "name": "Cloakwood Hermit",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "aceac269-5100-428a-a4a3-bac57031e30b",
+   "name": "Guild Artisan",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "659dfdbf-5e9d-4828-a967-348cb3bcf05a",
+   "name": "Freyalise, Llanowar's Fury",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Cloakwood Hermit: 'a creature card was put into your graveyard from anywhere this turn' is (this-turn (moves x (and creature (not token) (owned-by you)) :to graveyard)); for a card from the battlefield, turn history reads its last known characteristics, so an animated noncreature card that dies (a manland) would count and a creature card that wasn't a creature on the battlefield (a bestowed Aura) would not. Strictly, the card's characteristics in the graveyard decide. Check whether that is accepted, or whether this card should be blocked on a 'card as it is in its new zone' predicate for history.",
+  "Judgment of Alexander: 'Whenever damage from a creature is prevented this way' is written as a reflexive trigger in the prevention's :then program (603.12), not as a delayed triggered ability (603.7). It triggers once for each prevented damage event from a creature. The damage is dealt by each commander creature you control, using its power as the trigger resolves. Check that a reflexive trigger created inside a replacement's :then reaches the stack, with the spell's controller as its controller after the instant has left the stack.",
+  "Thrasios, Triton Hero: with an empty library after scrying, nothing is revealed, so the 'Otherwise' branch draws from an empty library (the player loses at the next SBA check). I read 'Otherwise' as covering 'no land card revealed'.",
+  "Kratos, Stoic Father: experience counters are put on the player with (put-counters you experience 1) and read with (counters you experience). The 'whenever a God dies' trigger has no controller restriction.",
+  "Akroma (blocked): beyond protection, (has indestructible) / (has hexproof) see only the keyword abilities. Bastion Protector and Darksteel Plate grant the bare (indestructible) modification instead of (add-ability (keyword indestructible)), so Akroma wouldn't count those grants if written. Those two conversions should probably grant the keyword.",
+  "Convergence of Dominion (blocked): its floor clause ('can't reduce the mana ... to less than one mana') appears in 8 corpus cards, all of them activated-ability reductions. I filed it under prose/activated-ability-cost-reduction rather than as a separate gap, so that construct needs a floor of one generic mana.",
+  "Gale (blocked): in the scratch file, (as c (play-free u)) compiles, but I didn't verify that play-free binds the spell it casts. The replacement depends on it once a paid cast-during-resolution verb exists.",
+  "Gale, Waterdeep Prodigy: filed under prose/cast-from-zone: the casts event pattern has no :from ZONE option (the zone the spell was cast from); the registry regex covers 'this spell was cast from', not the trigger wording, which matches 38 corpus cards with: whenever you cast [^.]*spells? from (your|a|anywhere other than your) (hand|graveyard|exile|library)."
+ ]
+}

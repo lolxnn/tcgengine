@@ -400,6 +400,30 @@ impl Game {
             Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
             Expr::Not(x) => Value::Bool(!ev(x).truthy()),
             Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+            Expr::StackAbilities(k) => Value::Objects(
+                self.state
+                    .stack()
+                    .iter()
+                    .rev()
+                    .copied()
+                    .filter(|&o| {
+                        let Some(d) = self.state.stack_data(o) else { return false };
+                        let Some((_, i)) = d.ability else { return false };
+                        let triggered = d.program.is_some()
+                            || self.state.object(o).is_some_and(|x| {
+                                matches!(
+                                    self.db.def(x.card).abilities.get(i as usize).map(|a| a.unhidden()),
+                                    Some(tcg_ir::Ability::Triggered { .. })
+                                )
+                            });
+                        match k {
+                            1 => !triggered,
+                            2 => triggered,
+                            _ => true,
+                        }
+                    })
+                    .collect(),
+            ),
         }
     }
 
@@ -435,7 +459,11 @@ impl Game {
 
     /// The counters of `kind` on an object; `any` counts every kind (122.1).
     pub(crate) fn counters_on(&self, id: ObjectId, kind: &str) -> u32 {
-        self.state.object(id).map_or(0, |o| count_kind(&o.counters, kind))
+        match self.state.object(id) {
+            Some(o) => count_kind(&o.counters, kind),
+            // 608.2h: a departed object's counters as it last existed.
+            None => self.state.lki(id).map_or(0, |l| count_kind(&l.counters, kind)),
+        }
     }
 
     pub(crate) fn player_counters(&self, p: PlayerId, kind: &str) -> u32 {

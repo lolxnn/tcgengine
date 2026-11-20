@@ -1,0 +1,7 @@
+name: Folk Hero
+oracle_id: c5126d6e-969c-4034-98e3-f8653163346f
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn."

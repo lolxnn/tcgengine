@@ -1,0 +1,11 @@
+name: Nikara, Lair Scavenger
+oracle_id: 2a2376b8-6962-4f9e-ba36-fd7de87dc77d
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Partner with Yannik, Scavenging Sentinel (When this creature enters, target player may put Yannik into their hand from their library, then shuffle.)
+  Menace
+  Whenever another creature you control leaves the battlefield, if it had one or more counters on it, you draw a card and you lose 1 life.
+keywords: Partner with, Partner, Menace

@@ -1,0 +1,10 @@
+name: Stormsurge Kraken
+oracle_id: 72bdc7ba-2906-436d-8405-6a8a3335fdae
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Kraken
+power/toughness: 5/5
+oracle_text:
+  Hexproof
+  Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature becomes blocked, you may draw two cards."
+keywords: Hexproof, Lieutenant

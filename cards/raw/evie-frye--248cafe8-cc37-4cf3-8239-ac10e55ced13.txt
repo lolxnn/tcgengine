@@ -1,0 +1,10 @@
+name: Evie Frye
+oracle_id: 248cafe8-cc37-4cf3-8239-ac10e55ced13
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 2/1
+oracle_text:
+  Partner with Jacob Frye (When this creature enters, target player may put Jacob into their hand from their library, then shuffle.)
+  {1}, {T}: Draw a card, then discard a card. When you discard a creature card this way, target creature you control can't be blocked this turn.
+keywords: Partner with, Partner

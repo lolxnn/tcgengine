@@ -1,0 +1,10 @@
+name: Impetuous Protege
+oracle_id: a03059dd-f499-407a-9346-6710b0468202
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 0/4
+oracle_text:
+  Partner with Proud Mentor (When this creature enters, target player may put Proud Mentor into their hand from their library, then shuffle.)
+  Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among tapped creatures your opponents control.
+keywords: Partner with, Partner

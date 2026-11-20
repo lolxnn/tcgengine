@@ -1,0 +1,10 @@
+name: Toggo, Goblin Weaponsmith
+oracle_id: d334717a-f3a8-4ffa-bdc9-44ae7bdcc772
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Goblin Artificer
+power/toughness: 2/2
+oracle_text:
+  Landfall — Whenever a land you control enters, create a colorless Equipment artifact token named Rock with "Equipped creature has '{1}, {T}, Sacrifice Rock: This creature deals 2 damage to any target'" and equip {1}.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner, Landfall

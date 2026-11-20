@@ -1,0 +1,14 @@
+(card "Impetuous Protege"
+  (oracle-id "a03059dd-f499-407a-9346-6710b0468202")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 0 4)
+  ; Partner with Proud Mentor (When this creature enters, target player may put Proud Mentor into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Proud Mentor"))
+  ; Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among tapped creatures your opponents control.
+  ; (Ruling: X is fixed on resolution; with no such creature or a negative greatest power, X is 0.)
+  (triggered (attacks x (is this))
+    (let n (max-over c (permanents (and creature tapped (controlled-by (opponents)))) (power c)))
+    (if (> n 0)
+      (effect :end-of-turn (affect this (modify-pt n 0))))))

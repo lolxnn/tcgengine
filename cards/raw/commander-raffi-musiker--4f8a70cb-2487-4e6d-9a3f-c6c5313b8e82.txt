@@ -1,0 +1,11 @@
+name: Commander Raffi Musiker
+oracle_id: 4f8a70cb-2487-4e6d-9a3f-c6c5313b8e82
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Officer
+power/toughness: 3/2
+oracle_text:
+  When Commander Musiker enters, choose one —
+  • Exile up to one target card from a graveyard. You gain 2 life.
+  • Investigate. You lose 2 life. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate

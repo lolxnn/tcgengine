@@ -244,6 +244,9 @@ pub enum Expr {
     /// Turn history: the total life these players gained (`true`) or lost (`false`) this turn,
     /// the sum of the events' amounts (119.3; damage to a player is life loss, 120.3a).
     LifeThisTurn(Box<Expr>, bool),
+    /// 113.1b-c: the abilities on the stack, topmost first: any (0), activated (1) or triggered (2).
+    /// `(objects stack …)` holds spells only (they are cards or copies; 112.1).
+    StackAbilities(u8),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).

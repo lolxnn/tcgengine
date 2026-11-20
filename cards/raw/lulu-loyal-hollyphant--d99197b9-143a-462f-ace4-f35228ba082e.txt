@@ -1,0 +1,11 @@
+name: Lulu, Loyal Hollyphant
+oracle_id: d99197b9-143a-462f-ace4-f35228ba082e
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Elephant Angel
+power/toughness: 3/2
+oracle_text:
+  Flying
+  At the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on each tapped creature you control, then untap them.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Flying, Choose a background

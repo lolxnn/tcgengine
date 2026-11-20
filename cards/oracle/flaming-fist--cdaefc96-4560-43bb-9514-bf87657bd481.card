@@ -1,0 +1,10 @@
+(card "Flaming Fist"
+  (oracle-id "cdaefc96-4560-43bb-9514-bf87657bd481")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever this creature attacks, it gains double strike until end of turn."
+  (static (affect (permanents (and creature commander (owned-by you)))
+    (add-ability (triggered (attacks x (is this))
+      (effect :end-of-turn (affect this (add-ability (keyword double-strike)))))))))

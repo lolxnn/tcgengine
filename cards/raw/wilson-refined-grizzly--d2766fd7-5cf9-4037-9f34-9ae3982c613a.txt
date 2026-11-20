@@ -1,0 +1,12 @@
+name: Wilson, Refined Grizzly
+oracle_id: d2766fd7-5cf9-4037-9f34-9ae3982c613a
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Bear Warrior
+power/toughness: 2/2
+oracle_text:
+  This spell can't be countered.
+  Reach, vigilance, trample
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Reach, Vigilance, Choose a background, Trample, Ward

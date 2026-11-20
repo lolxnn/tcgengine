@@ -1,0 +1,14 @@
+(card "Astarion's Thirst"
+  (oracle-id "0236ad13-d8e4-49b4-b397-fe2f6136665d")
+  (cost {3}{B})
+  (types instant)
+  ; Exile target creature. Put X +1/+1 counters on a commander creature you control, where X is the power of the creature exiled this way.
+  ; (X is its power as it last existed on the battlefield, 608.2h; no counters if it wasn't
+  ; exiled. The commander creature is chosen on resolution, after the exile.)
+  (spell
+    (target t creature-permanent)
+    (let n (power t))
+    (as e (exile t))
+    (if (exists e)
+      (choose c (permanents (and creature commander (controlled-by you))) :by you)
+      (put-counters c +1/+1 n))))

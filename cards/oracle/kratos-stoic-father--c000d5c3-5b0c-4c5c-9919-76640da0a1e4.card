@@ -1,0 +1,18 @@
+(card "Kratos, Stoic Father"
+  (oracle-id "c000d5c3-5b0c-4c5c-9919-76640da0a1e4")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god warrior)
+  (pt 4 4)
+  ; Whenever you attack with one or more Gods and whenever a God dies, you get an experience counter.
+  (triggered (one-or-more (attacks x (and (subtype god) (controlled-by you))))
+    (put-counters you experience 1))
+  (triggered (dies x (subtype god))
+    (put-counters you experience 1))
+  ; At the beginning of your end step, put a number of +1/+1 counters on target creature equal to the number of experience counters you have.
+  (triggered (step-begins end :of you)
+    (target t (permanents creature))
+    (put-counters t +1/+1 (counters you experience)))
+  ; Partner—Father & son (You can have two commanders if both have this ability.)
+  (keyword partner-father-and-son))

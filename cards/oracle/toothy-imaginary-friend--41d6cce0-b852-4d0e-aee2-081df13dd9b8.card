@@ -1,0 +1,14 @@
+(card "Toothy, Imaginary Friend"
+  (oracle-id "41d6cce0-b852-4d0e-aee2-081df13dd9b8")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes illusion)
+  (pt 1 1)
+  ; Partner with Pir, Imaginative Rascal (When this creature enters, target player may put Pir into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Pir, Imaginative Rascal"))
+  ; Whenever you draw a card, put a +1/+1 counter on Toothy.
+  (triggered (draws you) (put-counters this +1/+1 1))
+  ; When Toothy leaves the battlefield, draw a card for each +1/+1 counter on it.
+  ; (The counters it had as it last existed on the battlefield.)
+  (triggered (moves x (is this) :from battlefield) (draw you (counters x +1/+1))))

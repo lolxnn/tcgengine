@@ -1,0 +1,12 @@
+name: Sengir, the Dark Baron
+oracle_id: f49f84f9-616e-495b-8d87-4de7941f230e
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Creature — Vampire Noble
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever another creature dies, put two +1/+1 counters on Sengir.
+  Whenever another player loses the game, you gain life equal to that player's life total as the turn began.
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Partner

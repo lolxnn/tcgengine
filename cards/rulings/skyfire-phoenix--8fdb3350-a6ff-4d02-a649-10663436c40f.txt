@@ -1,0 +1,5 @@
+name: Skyfire Phoenix
+oracle_id: 8fdb3350-a6ff-4d02-a649-10663436c40f
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): Skyfire Phoenix's triggered ability resolves before the commander spell that caused the ability to trigger. The ability resolves even if that commander spell is countered.

@@ -1,0 +1,11 @@
+name: Zndrsplt, Eye of Wisdom
+oracle_id: 502849a6-8e65-40f3-b348-a41c4f939768
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Creature — Homunculus
+power/toughness: 1/4
+oracle_text:
+  Partner with Okaun, Eye of Chaos (When this creature enters, target player may put Okaun into their hand from their library, then shuffle.)
+  At the beginning of combat on your turn, flip a coin until you lose a flip.
+  Whenever a player wins a coin flip, draw a card.
+keywords: Partner with, Partner

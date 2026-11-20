@@ -1,0 +1,105 @@
+{
+ "batch": "c3-02",
+ "cards": [
+  {"oracle_id": "23216e59-f147-4bb7-a698-12777c2f8584", "name": "Jeweled Lotus", "outcome": "blocked",
+   "gaps": [
+    {"id": "prose/mana-of-any-one-color", "sentence": "{T}, Sacrifice this artifact: Add three mana of any one color. Spend this mana only to cast your commander."}
+   ]},
+  {"oracle_id": "a086f7a5-1319-4c5d-b23f-41bec2f81027", "name": "Archivist of Gondor", "outcome": "blocked",
+   "gaps": [
+    {"id": "prose/trigger-event-condition", "sentence": "At the beginning of the monarch's end step, that player draws a card."}
+   ]},
+  {"oracle_id": "01de1f9d-3b63-49b9-b2c6-929c2a69ef54", "name": "Fallaji Wayfarer", "outcome": "blocked",
+   "gaps": [
+    {"id": "prose/spells-you-cast-have-cost-keyword", "sentence": "Multicolored spells you cast have convoke."}
+   ]},
+  {"oracle_id": "f0f79389-95f1-4110-9d3d-91779bc71604", "name": "Gray Harbor Merfolk", "outcome": "playable"},
+  {"oracle_id": "0236ad13-d8e4-49b4-b397-fe2f6136665d", "name": "Astarion's Thirst", "outcome": "playable"},
+  {"oracle_id": "115bc79e-a109-42d7-ac58-2ee8dc0a959f", "name": "Stinging Study", "outcome": "playable"},
+  {"oracle_id": "4a8227ff-0ae4-4405-8e44-1f5187a7f9f5", "name": "Radiant, Serra Archangel", "outcome": "playable"},
+  {"oracle_id": "316d49a0-620b-4942-a5e8-04cff15e6c01", "name": "Krav, the Unredeemed", "outcome": "blocked",
+   "gaps": [
+    {"id": "NEW", "proposed_id": "prose/sacrifice-x-cost",
+     "construct": "an activated-ability cost component sacrificing X permanents from a set, X announced on activation (like (exile-from NAME SET :count x) for spells), with the sacrificed set readable in the effect; (sacrifice NAME SET :count N) takes only a literal (scratch target/census-scratch/c3-02/krav.card: with :count 2 the rest composes, target player draws and gains (count s) life and Krav gets (count s) counters; krav-x.card shows :count x refused)",
+     "rule": "601.2b, 602.2b",
+     "pattern": "sacrifice X [^.:]*:",
+     "corpus_matches": 9,
+     "sentence": "{B}, Sacrifice X creatures: Target player draws X cards and gains X life. Put X +1/+1 counters on Krav."}
+   ]},
+  {"oracle_id": "d334717a-f3a8-4ffa-bdc9-44ae7bdcc772", "name": "Toggo, Goblin Weaponsmith", "outcome": "playable"},
+  {"oracle_id": "502849a6-8e65-40f3-b348-a41c4f939768", "name": "Zndrsplt, Eye of Wisdom", "outcome": "blocked",
+   "gaps": [
+    {"id": "prose/repeat-until-condition", "sentence": "At the beginning of combat on your turn, flip a coin until you lose a flip."},
+    {"id": "prose/coin-flip-trigger", "sentence": "Whenever a player wins a coin flip, draw a card."}
+   ]},
+  {"oracle_id": "f5aa7385-12ea-4ecb-86eb-e8622ebb6908", "name": "Halana, Kessig Ranger", "outcome": "playable"},
+  {"oracle_id": "2a2376b8-6962-4f9e-ba36-fd7de87dc77d", "name": "Nikara, Lair Scavenger", "outcome": "blocked",
+   "gaps": [
+    {"id": "NEW", "proposed_id": "prose/counters-as-last-existed",
+     "construct": "the counters on an object as it last existed on the battlefield (a leaves-the-battlefield trigger condition or effect reading them, 603.10a/608.2h): last known information (state Lki) records no counters and Pred::Counters / Expr::Counters read the live object, so (counters any >= 1) on a left object is always 0 and the trigger would silently never fire (scratch target/census-scratch/c3-02/nikara.card: partner-with, menace and the leaves trigger with its draw and life loss compose without the condition)",
+     "rule": "603.10a, 608.2h",
+     "pattern": "(if|whether) (it|that creature|that permanent) had (one or more|a|an|any|two or more|three or more)[^.()]*counters? on it",
+     "corpus_matches": 16,
+     "sentence": "Whenever another creature you control leaves the battlefield, if it had one or more counters on it, you draw a card and you lose 1 life."}
+   ]},
+  {"oracle_id": "4f8a70cb-2487-4e6d-9a3f-c6c5313b8e82", "name": "Commander Raffi Musiker", "outcome": "playable"},
+  {"oracle_id": "9b61f5b1-7688-4336-8fe9-66da37a34df9", "name": "Volo, Itinerant Scholar", "outcome": "blocked",
+   "gaps": [
+    {"id": "NEW", "proposed_id": "prose/noted-information",
+     "construct": "information noted for an object (607.2e): a growing set of values (here creature types) recorded on a permanent by its ability, checked for 'hasn't been noted' and counted by another object's ability ('noted for target permanent'); (remember V) keeps one chosen value per object (scratch target/census-scratch/c3-02/volo.card: the legendary hexproof Book token, its cast trigger, the target named Volo's Journal and Choose a Background compose)",
+     "rule": "607.2e",
+     "pattern": "hasn't been noted for|number noted for it|noted for target",
+     "corpus_matches": 3,
+     "sentence": "When Volo enters, create Volo's Journal, a legendary colorless Book artifact token with hexproof and \"Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal.\""},
+    {"id": "NEW", "proposed_id": "prose/choose-subtype-of-object",
+     "construct": "choosing a creature type from among an object's own creature types (and not already noted): choose-creature-type ranges over all creature types and its :of is only for choose-card-name",
+     "rule": "205.3e",
+     "pattern": "(one of (its|that creature's|that card's|that spell's|their) creature types|choose a creature type (it|that creature|that card) (has|is))",
+     "corpus_matches": 1,
+     "sentence": "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal."},
+    {"id": "NEW", "proposed_id": "prose/noted-information",
+     "construct": "the count of values noted for an object (607.2e), read by another object's ability",
+     "rule": "607.2e",
+     "pattern": "hasn't been noted for|number noted for it|noted for target",
+     "corpus_matches": 3,
+     "sentence": "{2}, {T}: Draw a card for each creature type noted for target permanent you control named Volo's Journal."}
+   ]},
+  {"oracle_id": "46ea8d02-b087-44f7-8403-93ffc1d3a8ad", "name": "Leonardo, the Balance", "outcome": "blocked",
+   "gaps": [
+    {"id": "prose/do-this-only-once-each-turn", "sentence": "Whenever a token you control enters, you may put a +1/+1 counter on each creature you control. Do this only once each turn."}
+   ]},
+  {"oracle_id": "e73d72f6-5572-47e0-90c9-dc1c146029d7", "name": "Captain Vargus Wrath", "outcome": "playable"},
+  {"oracle_id": "f49f84f9-616e-495b-8d87-4de7941f230e", "name": "Sengir, the Dark Baron", "outcome": "blocked",
+   "gaps": [
+    {"id": "NEW", "proposed_id": "prose/life-total-as-turn-began",
+     "construct": "a player's life total as the current turn began, as an expression (a per-player snapshot taken at the start of each turn, readable after the player has left the game); (life P) is only the current total (scratch target/census-scratch/c3-02/sengir.card: flying, the dies trigger with two counters, (loses-game p (opponents)) and partner compose)",
+     "rule": "119.1, 800.4a",
+     "pattern": "as (the|this) turn began",
+     "corpus_matches": 2,
+     "sentence": "Whenever another player loses the game, you gain life equal to that player's life total as the turn began."}
+   ]},
+  {"oracle_id": "cdaefc96-4560-43bb-9514-bf87657bd481", "name": "Flaming Fist", "outcome": "playable"},
+  {"oracle_id": "6bbf1410-800d-4d05-93d2-ba3c1656728e", "name": "Veteran Soldier", "outcome": "blocked",
+   "gaps": [
+    {"id": "prose/put-onto-battlefield-attacking-specified", "sentence": "Commander creatures you own have \"Whenever this creature attacks a player, if no opponent has more life than that player, for each opponent, create a 1/1 white Soldier creature token that's tapped and attacking that opponent.\""}
+   ]},
+  {"oracle_id": "80e72437-0c17-44c0-b0a7-eab075a64569", "name": "Genesis Storm", "outcome": "blocked",
+   "gaps": [
+    {"id": "prose/cast-trigger-of-the-spell-itself", "sentence": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game."},
+    {"id": "prose/repeat-action-n-times", "sentence": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game."}
+   ]}
+ ],
+ "prelude_proposals": [
+  "A multicolored predicate (205.2b, 'two or more colors'): today it is the 10-pair (or (and (color white) (color blue)) …) composition (checked in target/census-scratch/c3-02/fallaji-convoke.card); the prelude has no predicate definitions (defselector/defverb/defkeyword only), so either a defpred form or an IR predicate (Pred on the color count) — Fallaji Wayfarer, and every 'multicolored spell/permanent' card"
+ ],
+ "doubts": [
+  "Astarion's Thirst: X is (power t) read before the exile (608.2h last known power); if the exile didn't happen (replaced), no counters are put; the commander creature is chosen on resolution among commander creatures you control (none: nothing).",
+  "Stinging Study: 'a commander you own on the battlefield or in the command zone' is a choice on resolution from (union (permanents (and commander (owned-by you))) (cards-in you command commander)); with none, X is the mana value of nothing (0). Check that (mana-value c) of an unbound choice is 0.",
+  "Gray Harbor Merfolk: 'a commander' is any player's commander you control (not only yours), creature or planeswalker.",
+  "Captain Vargus Wrath: 'a commander' counted as (commander-casts you) (all your commanders' casts from the command zone); the count is fixed as the trigger resolves and the affected Pirates are those you control then (611.2c).",
+  "Halana, Kessig Ranger: the damage uses (power x) on resolution of the reflexive trigger; the ruling wants last known power if the creature left; relies on power_or_lki for a departed Live binding and on a departed source dealing damage.",
+  "Toggo, Goblin Weaponsmith: the Rock token's granted ability uses `this` (the equipped creature) as the damage source and `granter` (the Rock) for the sacrifice, as Blazing Torch does; equip is written as the usual sorcery-speed activated attach.",
+  "Archivist of Gondor (blocked): the first ability composes ((dealt-damage :source (s (and commander (owned-by you))) :to-player (p (players)) :combat) :if (not (some-player q (players) (is-monarch q)))); only the second is blocked, because an intervening :if is rechecked on resolution while the ruling says the player who was monarch as the end step began still draws.",
+  "Sengir, the Dark Baron (blocked): 'another player' written as (opponents), equal today since the engine has no team variants (prose/your-team)."
+ ]
+}

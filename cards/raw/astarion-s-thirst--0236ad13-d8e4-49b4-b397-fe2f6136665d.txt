@@ -1,0 +1,7 @@
+name: Astarion's Thirst
+oracle_id: 0236ad13-d8e4-49b4-b397-fe2f6136665d
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Exile target creature. Put X +1/+1 counters on a commander creature you control, where X is the power of the creature exiled this way.

@@ -1,0 +1,11 @@
+(card "Gray Harbor Merfolk"
+  (oracle-id "f0f79389-95f1-4110-9d3d-91779bc71604")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 0 3)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; This creature gets +2/+0 as long as you control a commander that's a creature or planeswalker.
+  (static :if (> (count (permanents (and commander (or creature planeswalker) (controlled-by you)))) 0)
+    (affect this (modify-pt 2 0))))

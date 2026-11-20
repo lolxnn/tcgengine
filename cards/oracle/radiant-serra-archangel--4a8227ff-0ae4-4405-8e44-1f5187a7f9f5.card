@@ -1,0 +1,15 @@
+(card "Radiant, Serra Archangel"
+  (oracle-id "4a8227ff-0ae4-4405-8e44-1f5187a7f9f5")
+  (cost {6}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 6 4)
+  ; Flying
+  (keyword flying)
+  ; Tap another untapped creature you control with flying: Radiant gains protection from the color of your choice until end of turn.
+  (activated (cost (tap-untapped s (permanents (and creature (has flying) other (controlled-by you)))))
+    (choose-color c :by you)
+    (effect :end-of-turn (affect this (protection (color-is c)))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

@@ -507,10 +507,20 @@ impl Game {
                 let to = ev(self, to).objects().first().copied();
                 let mut e = Vec::new();
                 if let (Some(s), Some(to)) = (spell, to) {
-                    let targets = self.state.stack_data(s).map(|d| d.targets.clone()).unwrap_or_default();
+                    let data = self.state.stack_data(s).cloned().unwrap_or_default();
+                    let targets = data.targets.clone();
                     let slots = self.spell_targets(s);
+                    let you = self.state.object(s).map_or(ctx.you, |o| o.controller);
+                    let sctx = Ctx { this: data.ability.map_or(s, |(src, _)| src), you, it: None };
+                    // 115.7: only to a legal target; a slot it can't be stays as it is.
+                    let legal = |i: usize| {
+                        slots.get(i).is_none_or(|t| {
+                            crate::interp::target_candidates(self, sctx, &data.env, &t.from)
+                                .contains(&crate::protocol::TargetChoice::Object(to))
+                        })
+                    };
                     for (i, t) in targets.iter().enumerate() {
-                        if matches!(t, Some(crate::protocol::TargetChoice::Object(_))) {
+                        if matches!(t, Some(crate::protocol::TargetChoice::Object(_))) && legal(i) {
                             // The target and the binding the spell reads it from (as 707.10c).
                             let bind = slots.get(i).map_or(i as u16, |x| x.bind.0);
                             let target = crate::protocol::TargetChoice::Object(to);

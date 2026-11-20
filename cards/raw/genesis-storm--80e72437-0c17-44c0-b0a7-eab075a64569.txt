@@ -1,0 +1,8 @@
+name: Genesis Storm
+oracle_id: 80e72437-0c17-44c0-b0a7-eab075a64569
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Sorcery
+oracle_text:
+  When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+  Reveal cards from the top of your library until you reveal a nonland permanent card. You may put that card onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield on the bottom of your library in a random order.

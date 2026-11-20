@@ -1,0 +1,9 @@
+name: Convergence of Dominion
+oracle_id: 655aece2-f33a-46e0-8f80-112ae8a457fe
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Dynastic Command Node — As long as you control your commander, activated abilities of cards in your graveyard cost {2} less to activate. This effect can't reduce the mana in that ability's activation cost to less than one mana.
+  Translocation Protocols — {3}, {T}: Mill three cards.
+keywords: Dynastic Command Node, Translocation Protocols, Mill

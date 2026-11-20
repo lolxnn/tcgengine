@@ -1,0 +1,10 @@
+name: Blaring Captain
+oracle_id: 1675476c-25b1-46c2-81ce-fef9a2360bcc
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Azra Warrior
+power/toughness: 2/2
+oracle_text:
+  Partner with Blaring Recruiter (When this creature enters, target player may put Blaring Recruiter into their hand from their library, then shuffle.)
+  Whenever this creature attacks, attacking Warriors get +1/+1 until end of turn.
+keywords: Partner with, Partner

@@ -1,0 +1,5 @@
+name: Convergence of Dominion
+oracle_id: 655aece2-f33a-46e0-8f80-112ae8a457fe
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Convergence of Dominion doesn't allow you to activate abilities of cards in graveyards unless you could already activate those abilities.

@@ -1,0 +1,10 @@
+name: Kediss, Emberclaw Familiar
+oracle_id: d9c87cc2-943e-49b6-becc-748857549617
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Elemental Lizard
+power/toughness: 1/1
+oracle_text:
+  Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other opponent.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

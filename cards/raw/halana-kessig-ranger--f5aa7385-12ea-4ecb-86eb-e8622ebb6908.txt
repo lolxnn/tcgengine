@@ -1,0 +1,11 @@
+name: Halana, Kessig Ranger
+oracle_id: f5aa7385-12ea-4ecb-86eb-e8622ebb6908
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Archer Ranger
+power/toughness: 3/4
+oracle_text:
+  Reach
+  Whenever another creature you control enters, you may pay {2}. When you do, that creature deals damage equal to its power to target creature.
+  Partner (You can have two commanders if both have partner.)
+keywords: Reach, Partner

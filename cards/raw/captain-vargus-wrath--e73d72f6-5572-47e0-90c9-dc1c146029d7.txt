@@ -1,0 +1,8 @@
+name: Captain Vargus Wrath
+oracle_id: e73d72f6-5572-47e0-90c9-dc1c146029d7
+layout: normal
+mana_cost: {U}{R}
+type_line: Legendary Creature — Orc Pirate
+power/toughness: 1/1
+oracle_text:
+  Whenever Captain Vargus Wrath attacks, Pirates you control get +1/+1 until end of turn for each time you've cast a commander from the command zone this game.

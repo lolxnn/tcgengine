@@ -1,0 +1,6 @@
+name: Stinging Study
+oracle_id: 115bc79e-a109-42d7-ac58-2ee8dc0a959f
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If you own multiple commanders on the battlefield and/or in the command zone, you choose one of them as Stinging Study resolves to determine the value of X.
+- 2021-04-16 (wotc): If your commander is under the control of another player as Stinging Study resolves, it is still on the battlefield and will still be used to determine the value of X.

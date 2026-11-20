@@ -1,0 +1,11 @@
+name: Radiant, Serra Archangel
+oracle_id: 4a8227ff-0ae4-4405-8e44-1f5187a7f9f5
+layout: normal
+mana_cost: {6}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 6/4
+oracle_text:
+  Flying
+  Tap another untapped creature you control with flying: Radiant gains protection from the color of your choice until end of turn.
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Partner

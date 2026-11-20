@@ -252,6 +252,17 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 op => (Expr::Compare(cmp(op), b(ea), b(ec)), Ty::Bool),
             }
         }
+        // (abilities [activated|triggered]): abilities on the stack ("target spell or ability":
+        // (union (spells) (abilities))).
+        "abilities" => {
+            let k = match l.get(1).map(|a| atom(a, "activated or triggered")).transpose()? {
+                None => 0,
+                Some("activated") => 1,
+                Some("triggered") => 2,
+                Some(_) => return err(x, "(abilities [activated|triggered])"),
+            };
+            (Expr::StackAbilities(k), Ty::Objects)
+        }
         "union" => {
             let mut parts = Vec::new();
             for a in &l[1..] {

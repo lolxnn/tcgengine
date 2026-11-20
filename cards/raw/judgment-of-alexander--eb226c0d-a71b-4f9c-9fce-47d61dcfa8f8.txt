@@ -1,0 +1,7 @@
+name: Judgment of Alexander
+oracle_id: eb226c0d-a71b-4f9c-9fce-47d61dcfa8f8
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Prevent all damage that would be dealt to you this turn by sources your opponents control. Whenever damage from a creature is prevented this way, each commander creature you control deals damage equal to its power to that creature.

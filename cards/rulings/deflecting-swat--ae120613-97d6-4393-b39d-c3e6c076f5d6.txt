@@ -1,0 +1,9 @@
+name: Deflecting Swat
+oracle_id: ae120613-97d6-4393-b39d-c3e6c076f5d6
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If the target spell has a variable number of targets, you can't change how many targets it has.
+- 2020-04-17 (wotc): If the target spell has damage divided as it was cast (like Mythos of Vadrok), the division can't be changed although the targets receiving that damage still can. The same is true of spells that distribute counters.
+- 2020-04-17 (wotc): If you choose new targets for the target spell, the new targets must be legal.
+- 2020-04-17 (wotc): It doesn't matter whose commander you control. Any one will do. If you have two commanders, you just need to control one of them.
+- 2020-04-17 (wotc): Once you begin casting this spell, players can't take any other actions until you're done casting it. Notably, they can't try to remove the commander you control to make you pay its cost.

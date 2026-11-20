@@ -1,0 +1,8 @@
+name: Sanctum of Eternity
+oracle_id: c7d9ff27-f1fc-42e4-a47b-d2e6d68e4035
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Return target commander you own from the battlefield to your hand. Activate only during your turn.

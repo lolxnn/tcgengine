@@ -586,3 +586,91 @@ fn life_gained_and_lost_this_turn() {
     assert_eq!(v.players[0].hand.len(), hand - 1 + 5, "drew 3 + 2");
     assert_eq!(v.players[1].life, 24, "4 damage to P0 was life lost");
 }
+
+/// Spellskite redirects an activated ability: the ability's own target slot and binding change,
+/// not those of a spell ability (there is none). Found in census c3.
+/// CR: 115.7, 115.7d
+#[test]
+fn spellskite_redirects_an_ability() {
+    let src = r#"(card "Pinger" (cost {R}) (types artifact)
+  (activated (cost (tap)) (target t (permanents creature)) (damage this 1 t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Pinger", "Runeclaw Bear", "Spellskite", "Island"], ..Spec::default() },
+        Spec::default(),
+    );
+    let (pinger, bear, skite) =
+        (d.find(P0, "Pinger", true), d.find(P0, "Runeclaw Bear", true), d.find(P0, "Spellskite", true));
+    d.activate(pinger);
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    d.pay(vec![]);
+    let ability = d.game.view(Audience::Omniscient).stack.last().unwrap().id;
+    d.activate(skite);
+    let own = d.game.view(Audience::Omniscient).stack.last().unwrap().id;
+    assert!(!legal(&d).contains(&Response::Target(TargetChoice::Object(own))), "115.5: not itself");
+    d.answer(Response::Target(TargetChoice::Object(ability)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    let dmg = |id| v.battlefield.iter().find(|o| o.id == id).map(|o| o.damage);
+    assert_eq!((dmg(bear), dmg(skite)), (Some(0), Some(1)));
+}
+
+/// Spellskite doesn't become an illegal target: a "target creature you control" spell of the
+/// opponent keeps its target.
+/// CR: 115.7
+#[test]
+fn spellskite_only_to_a_legal_target() {
+    let src = r#"(card "Pump Own" (cost {G}) (types instant)
+  (spell (target t (permanents (and creature (controlled-by you)))) (effect :end-of-turn (affect t (modify-pt 2 2)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Runeclaw Bear", "Forest"], hand: vec!["Pump Own"], ..Spec::default() },
+        Spec { battlefield: vec!["Spellskite", "Island"], ..Spec::default() },
+    );
+    let (bear, skite) = (d.find(P0, "Runeclaw Bear", true), d.find(P1, "Spellskite", true));
+    d.cast(P0, "Pump Own", &[TargetChoice::Object(bear)], vec![]);
+    d.answer(Response::Pass);
+    d.activate(skite);
+    let spell = d.game.view(Audience::Omniscient).stack.first().unwrap().id;
+    d.answer(Response::Target(TargetChoice::Object(spell)));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.chars(bear).and_then(|c| c.power), Some(4), "the spell still targets the Bear");
+}
+
+/// A departed permanent's counters are read as it last existed: Toothy draws a card for each
+/// +1/+1 counter it had.
+/// CR: 608.2h, 603.10a
+#[test]
+fn toothy_counts_counters_it_had() {
+    let src = r#"(card "Grow Two" (cost {G}) (types sorcery)
+  (spell (target t (permanents creature)) (put-counters t +1/+1 2)))
+(card "Kill It" (cost {B}) (types sorcery)
+  (spell (target t (permanents creature)) (destroy t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Toothy, Imaginary Friend", "Forest", "Swamp"],
+            hand: vec!["Grow Two", "Kill It"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let toothy = d.find(P0, "Toothy, Imaginary Friend", true);
+    d.cast(P0, "Grow Two", &[TargetChoice::Object(toothy)], vec![]);
+    idle(&mut d);
+    let hand = d.game.view(Audience::Omniscient).players[0].hand.len();
+    // (The scenario's opening draws already put counters on it.)
+    let n = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .find(|o| o.id == toothy)
+        .map_or(0, |o| o.counters.iter().filter(|(k, _)| k == "+1/+1").map(|(_, n)| *n as usize).sum());
+    assert!(n >= 2);
+    d.cast(P0, "Kill It", &[TargetChoice::Object(toothy)], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].hand.len(), hand - 1 + n);
+}

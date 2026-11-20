@@ -1,0 +1,7 @@
+name: Jeweled Lotus
+oracle_id: 23216e59-f147-4bb7-a698-12777c2f8584
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice this artifact: Add three mana of any one color. Spend this mana only to cast your commander.

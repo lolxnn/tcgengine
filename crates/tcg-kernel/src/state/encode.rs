@@ -162,6 +162,14 @@ impl State {
             }
             l.attached_to.canon(s);
             alloc::format!("{:?}", l.chars).canon(s);
+            // Encoded only when there are some, so earlier states keep their hashes.
+            if !l.counters.is_empty() {
+                s.len(l.counters.len());
+                for (k, n) in &l.counters {
+                    k.canon(s);
+                    s.u32(*n);
+                }
+            }
         }
         s.len(c.effects.len());
         for e in &c.effects {

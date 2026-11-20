@@ -1,0 +1,6 @@
+name: Sanctum of Eternity
+oracle_id: c7d9ff27-f1fc-42e4-a47b-d2e6d68e4035
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): If your commander isn’t on the battlefield (or if you’re not playing the Commander variant), Sanctum of Eternity’s second ability does nothing.
+- 2019-08-23 (wotc): The “commander tax” increases based on how many times a commander was cast from the command zone. Casting a commander from your hand doesn’t require that additional cost, and it doesn’t increase what the cost will be the next time you cast that commander from the command zone.

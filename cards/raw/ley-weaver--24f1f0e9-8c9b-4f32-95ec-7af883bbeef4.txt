@@ -1,0 +1,10 @@
+name: Ley Weaver
+oracle_id: 24f1f0e9-8c9b-4f32-95ec-7af883bbeef4
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  Partner with Lore Weaver (When this creature enters, target player may put Lore Weaver into their hand from their library, then shuffle.)
+  {T}: Untap two target lands.
+keywords: Partner with, Partner

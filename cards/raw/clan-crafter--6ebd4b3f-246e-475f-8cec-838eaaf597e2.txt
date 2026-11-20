@@ -1,0 +1,7 @@
+name: Clan Crafter
+oracle_id: 6ebd4b3f-246e-475f-8cec-838eaaf597e2
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card."

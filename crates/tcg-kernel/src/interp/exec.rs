@@ -644,10 +644,18 @@ impl Game {
     /// The target slots of a spell on the stack (its program's header).
     pub(crate) fn spell_targets(&self, spell: ObjectId) -> Vec<tcg_ir::Target> {
         let Some(o) = self.state.object(spell) else { return Vec::new() };
-        let Some(header) = self.db.def(o.card).abilities.iter().find_map(|a| match a {
-            Ability::Spell(p) => Some(&p.header),
-            _ => None,
-        }) else {
+        // The program it resolves with, as resolution finds it: a delayed trigger's own, an
+        // ability's (found in census c3: Spellskite redirecting an ability read the spell ability
+        // of its source's card), or the face the spell was cast as (716.3b, 709.3b).
+        let data = self.state.stack_data(spell);
+        let delayed = data.and_then(|d| d.program.clone());
+        let header = if let Some(p) = &delayed {
+            &p.header
+        } else if let Some((_, i)) = data.and_then(|d| d.ability) {
+            &crate::interp::program_of(self, ProgKey { card: o.card, ability: i }).header
+        } else if let Some((_, p)) = self.spell_program(spell) {
+            &p.header
+        } else {
             return Vec::new();
         };
         // 700.2: the chosen mode's targets only, indexed as when it was cast.
@@ -671,7 +679,8 @@ impl Game {
             return None;
         };
         let data = self.state.stack_data(spell).cloned().unwrap_or_default();
-        let sctx = Ctx { this: spell, you: o.controller, it: None };
+        // An ability's `this` is its source (as when it resolves).
+        let sctx = Ctx { this: data.ability.map_or(spell, |(s, _)| s), you: o.controller, it: None };
         let mut among = target_candidates(self, sctx, &data.env, &t.from);
         if let Some(cur) = data.targets.get(slot as usize).copied().flatten()
             && !among.contains(&cur)

@@ -1,0 +1,11 @@
+name: Ishai, Ojutai Dragonspeaker
+oracle_id: 4aae7102-301a-429d-b169-4f462384d55d
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Creature — Bird Monk
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever an opponent casts a spell, put a +1/+1 counter on Ishai.
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Partner
