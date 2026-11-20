@@ -69,13 +69,13 @@ set's gaps from the highest count down. When a card is blocked, add its pattern.
   definition the language has, by family (`target/corpus/constructs.tsv`), and
   `scripts/constructs.py --find NAME` for the cards that use one.
 - **Converted cards are the reference.** Every `.card` file carries its Oracle text as comments,
-  so search by phrasing:
-  `grep -l "deals .* damage to any target" cards/oracle/*.card`,
-  `grep -B1 -A3 "When this creature dies" cards/oracle/*.card`.
+  so search by phrasing (ripgrep, `rg`, is installed and faster than grep):
+  `rg -l "deals .* damage to any target" cards/oracle/`,
+  `rg -B1 -A3 "When this creature dies" cards/oracle/`.
 - **The prelude** (`cards/prelude.card`) holds the definitions (selectors, verbs, keywords).
 - **The compiler** (`crates/tcg-lang/src/compile/`, one file per form family: `verbs.rs`,
   `exprs.rs`, `mods.rs`, `patterns.rs`, `programs.rs`, `abilities.rs`) is the authoritative list
-  of forms: `grep -rn '"form-name" =>' crates/tcg-lang/src/compile/`.
+  of forms: `rg -n '"form-name" =>' crates/tcg-lang/src/compile/`.
   `docs/architectures/ir-v2.md` describes the IR and its semantics; `docs/code-map.md` says
   where everything else is (the kernel procedure behind a verb, castability, the mana math).
   (`docs/card-authoring.md` describes the old v0.3 language: don't use it.)
