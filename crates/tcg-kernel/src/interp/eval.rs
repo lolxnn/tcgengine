@@ -199,6 +199,24 @@ impl Game {
                 });
                 Value::Int(if matches!(e, Expr::SumOver { .. }) { vals.sum() } else { vals.max().unwrap_or(0) })
             }
+            Expr::LifeThisTurn(ps, gained) => {
+                let ps = ev(ps).players();
+                let log = self.state.log();
+                let start =
+                    log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+                let n: u64 = log[start..]
+                    .iter()
+                    .map(|e| match (&e.env.event, gained) {
+                        (Event::LifeGain { player, amount }, true) | (Event::LifeLoss { player, amount }, false)
+                            if ps.contains(player) =>
+                        {
+                            u64::from(*amount)
+                        }
+                        _ => 0,
+                    })
+                    .sum();
+                Value::Int(n as i64)
+            }
             Expr::DealtDamageThisTurn(ps) => {
                 Value::Bool(ev(ps).players().iter().any(|p| self.state.damaged_this_turn(*p)))
             }

@@ -605,6 +605,14 @@
       "text_hash": "0e31f1cb55883482"
     },
     {
+      "rule": "119.3",
+      "reasoning": "(life-gained-this-turn P) / (life-lost-this-turn P): the sums of this turn's life-gain and life-loss events' amounts (damage to a player is a life-loss event in the same batch, 120.3a).",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "0fc4150cde4c4105"
+    },
+    {
       "rule": "119.4",
       "status": "implemented",
       "reasoning": "Paying life is a life loss; not offered with less life than the cost.",

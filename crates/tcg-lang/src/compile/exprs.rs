@@ -164,6 +164,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let st = l.get(1).ok_or_else(|| Error { message: "(during STEP)".into(), span: x.span() })?;
             (Expr::During(step_named(st)?), Ty::Bool)
         }
+        "life-gained-this-turn" => (Expr::LifeThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?), true), Ty::Int),
+        "life-lost-this-turn" => (Expr::LifeThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?), false), Ty::Int),
         "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;

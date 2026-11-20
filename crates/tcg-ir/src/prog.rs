@@ -241,6 +241,9 @@ pub enum Expr {
     ManaPotential(Box<Expr>),
     /// Turn history: whether any of these players was dealt damage this turn (bloodthirst, 702.54a).
     DealtDamageThisTurn(Box<Expr>),
+    /// Turn history: the total life these players gained (`true`) or lost (`false`) this turn,
+    /// the sum of the events' amounts (119.3; damage to a player is life loss, 120.3a).
+    LifeThisTurn(Box<Expr>, bool),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).

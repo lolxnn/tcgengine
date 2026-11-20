@@ -556,3 +556,33 @@ fn one_target_per_player() {
         .count();
     assert_eq!(tapped, 2);
 }
+
+/// "The amount of life you gained this turn" sums the gains (not the number of events); life
+/// lost this turn counts damage to the player.
+/// CR: 119.3, 120.3a
+#[test]
+fn life_gained_and_lost_this_turn() {
+    let src = r#"(card "Gain Three" (cost {W}) (types instant) (spell (gain-life you 3)))
+(card "Gain Two Hit Self" (cost {W}) (types instant) (spell (gain-life you 2) (damage this 4 you)))
+(card "Tally" (cost {W}) (types sorcery)
+  (spell (draw you (life-gained-this-turn you)) (for-each o (opponents) (gain-life o (life-lost-this-turn you)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Plains", "Plains", "Plains"],
+            hand: vec!["Gain Three", "Gain Two Hit Self", "Tally"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Gain Three", &[], vec![]);
+    idle(&mut d);
+    d.cast(P0, "Gain Two Hit Self", &[], vec![]);
+    idle(&mut d);
+    let hand = d.game.view(Audience::Omniscient).players[0].hand.len();
+    d.cast(P0, "Tally", &[], vec![]);
+    idle(&mut d);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[0].hand.len(), hand - 1 + 5, "drew 3 + 2");
+    assert_eq!(v.players[1].life, 24, "4 damage to P0 was life lost");
+}
