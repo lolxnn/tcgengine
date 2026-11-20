@@ -1824,6 +1824,19 @@
       "text_hash": "ded2b9cd88aaa57d"
     },
     {
+      "rule": "603.12",
+      "status": "implemented",
+      "reasoning": "(reflexive (target …)… BODY…), a statement written inside the (if …) that tests the action ('when you do'): executing it proposes AbilityTriggered with its own program and the resolving program's bindings; it goes on the stack the next time a player would receive priority, targets chosen then (603.7 rules). Recorded bound: 'when you do' over a cost paid several times (603.12a) is the card's choice of where to put it.",
+      "code": [
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-lang/src/compile/programs.rs"
+      ],
+      "tags": [
+        "triggers"
+      ],
+      "text_hash": "3667be3964f9977b"
+    },
+    {
       "rule": "604.3",
       "status": "partial",
       "reasoning": "A static whose rules are all cda-pt functions in every zone (instantiate).",

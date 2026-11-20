@@ -281,6 +281,30 @@ impl Game {
                 };
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
+            // 603.12: it triggers now (603.7 rules otherwise: its controller is the resolving
+            // ability's, and it goes on the stack the next time a player would receive priority).
+            Stmt::Reflexive { program } => {
+                let card = self
+                    .state
+                    .object(ctx.this)
+                    .map(|o| o.card)
+                    .or_else(|| self.state.lki(ctx.this).map(|l| l.card))
+                    .unwrap_or(crate::db::CardId(0));
+                let e = Event::AbilityTriggered {
+                    source: ctx.this,
+                    card,
+                    ability: u16::MAX,
+                    controller: ctx.you,
+                    env: env.clone(),
+                    program: Some(program.clone()),
+                    origin: match &f.prog {
+                        Prog::Ability(k) => Some(crate::protocol::TriggerOrigin::Ability(k.ability)),
+                        Prog::Rule(_) => None,
+                    },
+                    instance: u32::MAX,
+                };
+                Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
+            }
             Stmt::ChooseRandom { bind, from, count } => {
                 let among = self.eval(ctx, &env, from).objects();
                 let count = self.eval(ctx, &env, count).int().max(0) as u32;

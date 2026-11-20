@@ -507,6 +507,11 @@ pub enum Stmt {
         this_turn: bool,
         program: alloc::sync::Arc<Program>,
     },
+    /// 603.12: a reflexive triggered ability ("when you do"): it triggers as it is created, with
+    /// this program's bindings; its targets are chosen as it is put on the stack.
+    Reflexive {
+        program: alloc::sync::Arc<Program>,
+    },
     /// A player chooses a number from 0 to `max`.
     ChooseNumber {
         bind: Bind,

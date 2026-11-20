@@ -257,3 +257,74 @@ fn affinity_for_artifacts() {
     assert!(d.game.chars(theirs).is_none(), "the artifact was returned");
     let _ = spell;
 }
+
+fn pending(g: &Game, f: impl Fn(&DecisionKind) -> bool) -> bool {
+    g.pending().is_some_and(|p| f(&p.kind))
+}
+
+/// A reflexive trigger ("when you do"): it triggers only if the action was taken, as it's created,
+/// and its target is chosen as it is put on the stack (after the optional cost was paid).
+/// CR: 603.12, 603.7, 603.3d
+#[test]
+fn reflexive_trigger() {
+    for pay in [true, false] {
+        let mut d = scenario(
+            Spec {
+                battlefield: vec!["Sylvia Tilly, Joy of Discovery", "Forest"],
+                graveyard: vec!["Runeclaw Bear"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        let sylvia = d.find(P0, "Sylvia Tilly, Joy of Discovery", true);
+        let bear = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+        d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+        d.answer(Response::Bool(pay));
+        if pay {
+            d.pay(vec![Response::Object(bear)]);
+            d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseTarget { .. })));
+            d.answer(Response::Target(TargetChoice::Object(sylvia)));
+        }
+        idle(&mut d);
+        let exiled = d.game.view(Audience::Omniscient).players[0].graveyard.is_empty();
+        assert_eq!(exiled, pay, "the graveyard card is exiled only when paid");
+        let expected = if pay { (Some(3), Some(3)) } else { (Some(2), Some(2)) };
+        assert_eq!(pt(&d, sylvia), expected, "a counter only when you do");
+        assert!(
+            !pending(&d.game, |k| matches!(k, DecisionKind::ChooseTarget { .. })),
+            "no reflexive trigger when declined"
+        );
+    }
+}
+
+/// A reflexive trigger created by a dies trigger: "this creature's power" is its last known power,
+/// and the target restriction uses it as the reflexive trigger is put on the stack.
+/// CR: 603.12, 608.2h, 603.10a
+#[test]
+fn reflexive_trigger_after_dying() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Sandbender Scavengers", "Mountain"],
+            graveyard: vec!["Llanowar Elves", "Runeclaw Bear"],
+            hand: vec!["Shock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let sb = d.find(P0, "Sandbender Scavengers", true);
+    let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();
+    let name = |d: &Driver, o: ObjectId| d.game.chars(o).unwrap().name;
+    let elves = gy.iter().find(|o| name(&d, o.id) == "Llanowar Elves").unwrap().id;
+    let bear = gy.iter().find(|o| name(&d, o.id) == "Runeclaw Bear").unwrap().id;
+    d.cast(P0, "Shock", &[TargetChoice::Object(sb)], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(true));
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseTarget { .. })));
+    let mut targets = Vec::new();
+    d.game.legal(&mut targets);
+    assert!(targets.contains(&Response::Target(TargetChoice::Object(elves))), "mana value 1 <= power 1");
+    assert!(!targets.contains(&Response::Target(TargetChoice::Object(bear))), "mana value 2 > power 1");
+    d.answer(Response::Target(TargetChoice::Object(elves)));
+    idle(&mut d);
+    assert!(d.find(P0, "Llanowar Elves", true) != sb);
+}

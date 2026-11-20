@@ -343,7 +343,7 @@ fn walk(stmts: &[tcg_ir::Stmt], f: &mut dyn FnMut(&tcg_ir::Stmt)) {
                 walk(then, f);
                 walk(otherwise, f);
             }
-            Stmt::Delayed { program, .. } => walk(&program.body, f),
+            Stmt::Delayed { program, .. } | Stmt::Reflexive { program } => walk(&program.body, f),
             _ => {}
         }
     }

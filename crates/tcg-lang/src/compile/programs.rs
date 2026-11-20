@@ -475,6 +475,20 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 Ok(Stmt::Delayed { pattern, once, this_turn, program })
             })?
         }
+        // 603.12: (reflexive (target …)… BODY…), "when you do": written where the action's
+        // result is known (inside the (if …) that tests it).
+        "reflexive" => cx.scoped(|cx| {
+            let mut header = Header::default();
+            let mut i = 1;
+            while let Some(f) = l.get(i).filter(|f| f.head() == Some("target")) {
+                let earlier: Vec<Bind> = header.targets.iter().map(|t| t.bind).collect();
+                header.targets.push(target_form(f, cx, &earlier)?);
+                i += 1;
+            }
+            let body = block(&l[i..], cx)?;
+            let program = std::sync::Arc::new(Program { header, body, binds: cx.kinds.clone() });
+            Ok(Stmt::Reflexive { program })
+        })?,
         // (choose-number NAME :by P :max Q)
         "choose-number" => {
             let [name] = pos[..] else { return err(x, "(choose-number NAME :by P :max Q)") };
