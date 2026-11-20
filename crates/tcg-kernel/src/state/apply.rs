@@ -57,7 +57,20 @@ impl State {
                 self.core.links.retain(|(_, x, _)| *x != gone);
                 *card = Some(o.card);
                 *from = o.zone;
+                // 716.3d: an Adventure that resolves is exiled, and its controller may cast it.
+                let adventure = (*from == Zone::Stack
+                    && *to == Zone::Exile
+                    && env.cause == Cause::Resolve
+                    && self.stack_data(*object).is_some_and(|d| d.adventure))
+                .then_some(o.controller);
+                let gone_from_exile = *from == Zone::Exile;
                 let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
+                if let Some(p) = adventure {
+                    self.core.adventures.push((moved, p));
+                }
+                if gone_from_exile {
+                    self.core.adventures.retain(|(x, _)| x != object);
+                }
                 *new = Some(moved);
                 self.core.successors.push((*object, moved));
                 // 614.12a: what was chosen or set up as it entered belongs to the permanent.
@@ -510,6 +523,7 @@ impl State {
                 }
             }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
+            Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),

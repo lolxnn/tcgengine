@@ -12,7 +12,7 @@ impl Game {
         if o.face_down {
             return None;
         }
-        let card = o.card;
+        let card = self.face_card(id);
         self.db.def(card).abilities.iter().enumerate().find_map(|(i, a)| match a {
             Ability::Spell(p) => Some((i as u16, p)),
             _ => None,
@@ -26,7 +26,8 @@ impl Game {
         // cast this card from your graveyard"); cards a rule lets them cast from the top of
         // their library (Garruk's Horde).
         let from_graveyard = st.player(p).graveyard.iter().chain(st.exile()).copied().filter(|&o| {
-            st.object(o).is_some_and(|x| x.owner == p || self.may_play(p, o)) && !self.permissions(p, o).is_empty()
+            st.object(o).is_some_and(|x| x.owner == p || self.may_play(p, o))
+                && (!self.permissions(p, o).is_empty() || st.on_adventure(o, p))
         });
         let top: Vec<ObjectId> = st
             .player(p)
@@ -55,13 +56,32 @@ impl Game {
         if self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err()) {
             return Err(Unplayable::Unsupported);
         }
+        // 716.3a: each way is judged by its own characteristics: the card's, or its Adventure's.
+        self.way_check(p, o, false).or_else(|e| match self.db.adventure_of(st.object(o).expect("card").card) {
+            Some(_) if self.cast_modes(p, o).iter().any(|m| m.adventure) => self.way_check(p, o, true),
+            _ => Err(e),
+        })
+    }
+
+    /// `cast_check` for one way of casting `o`: normally, or (716.3a) as its Adventure.
+    pub(crate) fn way_check(&self, p: PlayerId, o: ObjectId, adventure: bool) -> Result<(), Unplayable> {
+        let st = &self.state;
+        let card = st.object(o).expect("card").card;
+        let face = if adventure { self.db.adventure_of(card).expect("an Adventure") } else { card };
+        let d = self.db.def(face);
+        let c = if adventure { None } else { self.chars(o) };
+        let is = |t: CardType| c.as_ref().map_or(d.has_type(t), |c| c.is(t));
+        let has_flash = c.as_ref().map_or_else(
+            || d.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "flash")),
+            |c| c.has("flash"),
+        );
         // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
         // effect letting the player cast it as though it had flash.
         let flash_for = self
             .legal_mods(Subject::Player(p))
             .iter()
             .any(|(m, ctx)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, &[], o, pred)));
-        if !(c.is(CardType::Instant) || c.has("flash") || flash_for) {
+        if !(is(CardType::Instant) || has_flash || flash_for) {
             if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
                 return Err(Unplayable::SorceryTiming);
             }
@@ -78,20 +98,23 @@ impl Game {
             return Err(Unplayable::CantCast);
         }
         let ctx = Ctx { this: o, you: p, it: None };
-        let (header_ok, extra) = match self.spell_program(o) {
-            Some((_, prog)) => {
-                (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone())
-            }
+        let spell = if adventure {
+            d.abilities.iter().find_map(|a| match a {
+                Ability::Spell(p) => Some(p),
+                _ => None,
+            })
+        } else {
+            self.spell_program(o).map(|(_, p)| p)
+        };
+        let (header_ok, extra) = match spell {
+            Some(prog) => (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone()),
             // A permanent spell: an Aura targets what it will enchant (303.4a).
-            None => {
-                let card = self.state.object(o).expect("card").card;
-                (self.targets_possible(ctx, &[], &self.aura_targets(card)), self.card_additional_cost(card))
-            }
+            None => (self.targets_possible(ctx, &[], &self.aura_targets(card)), self.card_additional_cost(card)),
         };
         if !header_ok {
             return Err(Unplayable::NoTargets);
         }
-        if self.payable_modes(p, o, extra.as_ref()).is_empty() {
+        if !self.payable_modes(p, o, extra.as_ref()).iter().any(|m| m.adventure == adventure) {
             return Err(Unplayable::CantPay);
         }
         Ok(())
@@ -128,6 +151,7 @@ impl Game {
                         coupled: true,
                         face_down: false,
                         down_as: crate::state::FaceDown::Plain,
+                        adventure: false,
                     })
                 }
                 Mod::MayPlay if ctx.you == p => Some(CastMode {
@@ -136,6 +160,7 @@ impl Game {
                     coupled: false,
                     face_down: false,
                     down_as: crate::state::FaceDown::Plain,
+                    adventure: false,
                 }),
                 _ => None,
             })
@@ -226,6 +251,7 @@ impl Game {
                 coupled: false,
                 face_down: false,
                 down_as: crate::state::FaceDown::Plain,
+                adventure: false,
             })
             .chain(alts.iter().map(move |c| CastMode {
                 alt: Some(c.clone()),
@@ -233,6 +259,7 @@ impl Game {
                 coupled: false,
                 face_down: false,
                 down_as: crate::state::FaceDown::Plain,
+                adventure: false,
             }))
             .chain(morph.then(|| CastMode {
                 alt: Some(three.clone()),
@@ -240,11 +267,26 @@ impl Game {
                 coupled: false,
                 face_down: true,
                 down_as,
+                adventure: false,
             }))
         };
+        // 716.3: an adventurer card may be cast as its Adventure, for the Adventure's mana cost.
+        let adventure = self.db.adventure_of(obj.card).map(|a| CastMode {
+            alt: Some(Cost { mana: Some(self.db.def(a).mana_cost.unwrap_or_default()), parts: Vec::new() }),
+            exile: false,
+            coupled: false,
+            face_down: false,
+            down_as: crate::state::FaceDown::Plain,
+            adventure: true,
+        });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
         if obj.zone == Zone::Hand || top {
+            out.extend(normal(false));
+            out.extend(adventure.clone());
+        }
+        // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
+        if obj.zone == Zone::Exile && self.state.on_adventure(o, p) {
             out.extend(normal(false));
         }
         for perm in self.permissions(p, o) {

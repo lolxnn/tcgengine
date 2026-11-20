@@ -134,6 +134,8 @@ pub(crate) struct CastMode {
     pub face_down: bool,
     /// 702.168b: what it is face down as (disguise: with ward {2}).
     pub down_as: crate::state::FaceDown,
+    /// 716.3: cast as an Adventure; `alt` is the Adventure's mana cost.
+    pub adventure: bool,
 }
 
 impl CastFrame {

@@ -40,6 +40,7 @@ impl State {
                 next_effect: 0,
                 left_game: 0,
                 monarch: None,
+                adventures: Vec::new(),
                 triggers: Vec::new(),
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
@@ -191,6 +192,11 @@ impl State {
 
     pub fn turn_number(&self) -> u32 {
         self.core.turn_number
+    }
+
+    /// 716.3d: whether `p` may cast `o` from exile, having sent it on an Adventure.
+    pub fn on_adventure(&self, o: ObjectId, p: PlayerId) -> bool {
+        self.core.adventures.contains(&(o, p))
     }
 
     /// 726: the monarch, if there is one.

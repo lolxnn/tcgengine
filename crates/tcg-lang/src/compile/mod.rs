@@ -435,6 +435,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         loyalty: None,
         abilities: Vec::new(),
         back: None,
+        adventure: None,
     };
     // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
     let mut hidden: HashMap<String, u16> = HashMap::new();
@@ -497,6 +498,12 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 let mut items = fl.to_vec();
                 items[0] = Sx::Atom("card".into(), f.span());
                 card.back = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
+            }
+            // 716.2: (adventure "Name" FIELD… ABILITY…), the Adventure's characteristics.
+            "adventure" => {
+                let mut items = fl.to_vec();
+                items[0] = Sx::Atom("card".into(), f.span());
+                card.adventure = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
             }
             "pt" => {
                 let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());

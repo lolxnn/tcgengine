@@ -22,6 +22,7 @@ fn card(name: &str, types: Vec<CardType>, supertypes: Vec<Supertype>, sub: &str,
         loyalty: None,
         abilities: vec![],
         back: None,
+        adventure: None,
     }
 }
 

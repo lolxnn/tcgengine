@@ -1,5 +1,4 @@
 # id	status	rule	cost	cards	sole	blocked	pattern	description  (scripts/gaps.py; docs/plans/k8-corpus-analysis.md)
-layout/adventure	open	716	card-model	150	148	93e4308e-e701-440e-861a-a30324654095		the adventure layout (card model)
 layout/split	open	709	card-model	123	74	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4,4744b086-fea2-4992-bfef-68c58cdf9cf0		the split layout (card model)
 layout/modal_dfc	open	712	card-model	98	96	0b299983-9f0f-404a-acd1-8f142572b1f1,37783ce6-af58-4ef6-8ab4-587079970307,562d71b9-1646-474e-9293-55da6947a758		the modal_dfc layout (card model)
 layout/prepare	open	723	card-model	67	67	08a0e845-9ef9-4de1-b9fe-4530357346ca	becomes? (prepared|unprepared)|enters prepared	the prepare layout (card model)
@@ -13,7 +12,7 @@ layout/case	open	720	card-model	13	12			the case layout (card model)
 keyword/partner	open	702.124		187	176	7683c2b2-a06f-4691-9cc5-1968dc032885,e05efd01-0202-4bd6-bac6-c6210819d463		the partner keyword
 keyword/goad	open	701.15		85	73			the goad keyword
 keyword/cumulative upkeep	open	702.24		80	76	b3122a15-c7ab-40f1-9632-f5fbc4484c59		the cumulative upkeep keyword
-keyword/amass	open	701.47		71	70			the amass keyword
+keyword/amass	open	701.47		71	71			the amass keyword
 keyword/suspend	open	702.62		70	66			the suspend keyword
 keyword/station	open	702.184		66	64			the station keyword
 keyword/changeling	open	702.73		62	51			the changeling keyword
@@ -65,7 +64,7 @@ keyword/sneak	open	702.190		27	27			the sneak keyword
 keyword/blight	open	701.68		26	24			the blight keyword
 keyword/encore	open	702.141		26	26			the encore keyword
 keyword/firebending	open	702.189		26	24	98f9b97b-4c15-4d24-895a-a9bebb68e79b		the firebending keyword
-keyword/populate	open	701.36		26	24	cb3328b5-a759-4c30-8b1f-202980bb6f6d		the populate keyword
+keyword/populate	open	701.36		26	25	cb3328b5-a759-4c30-8b1f-202980bb6f6d		the populate keyword
 keyword/soulshift	open	702.46		26	25			the soulshift keyword
 keyword/adapt	open	701.46		25	23	3e254cae-6e14-4a40-bc02-7ca23750bb26		the adapt keyword
 keyword/backup	open	702.165		25	24			the backup keyword
@@ -315,6 +314,7 @@ cost/untap	open	107.4		18	17			the {untap} symbol in costs (mana cost parser)
 cost/hybrid	open	107.4e		5	1	0068a341-92a5-470e-a565-9ace69eb04a8,3992369a-2158-4cf8-b7e5-be517b91c1f5,bc899d5c-0a91-4f19-a3e4-3078ae966110,f667b4b6-c97f-47fa-9146-c5c1f3f47e92,fbf4ce62-26f1-4886-952a-efdc1f4946b6,fedcc722-ac5f-464a-bac9-c5f1d4de28d0	\{[WUBRG2C]/[WUBRG]\}	the {hybrid} symbol in costs (mana cost parser)
 quarantine/granted-equip	quarantine	301.5		1		a9aa3bc7-db5a-4792-a53a-40acb6ca4b20	is an Equipment with equip	very problematic (docs/corpus/problematic-cards.md)
 quarantine/restart-the-game	quarantine	728		1		0ca233f4-1b7f-4807-ab6e-2b1f5439b3db	restart the game	very problematic: restarts the game (docs/corpus/problematic-cards.md)
+layout/adventure	built	716	card-model	0	0	93e4308e-e701-440e-861a-a30324654095		the adventure layout (card model)
 layout/saga	built	715	card-model	0	0	09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb,0daefecb-7189-44bb-9ca0-96a9572cd240,c6655e05-9e31-4a74-a97d-1eeb473fe900,fd9cd2b0-3f43-41a6-b963-c781d0f285e8		the saga layout (card model)
 keyword/affinity	built	702.41		0	0	06df923f-916e-49f4-960a-7b3fb108c704,1ab0a315-0d0d-4247-9bb9-107b35b353d6,799f31fc-3b6f-419a-8e70-b41c8e97f000		the affinity keyword
 keyword/cloak	built	701.58		0	0			the cloak keyword

@@ -224,6 +224,9 @@ pub struct CardDef {
     pub abilities: Vec<Ability>,
     /// 712.1: the back face of a (nonmodal) double-faced card.
     pub back: Option<alloc::boxed::Box<CardDef>>,
+    /// 716.2: an adventurer card's Adventure: the alternative characteristics it has as a spell
+    /// cast as an Adventure (an instant or sorcery with the Adventure subtype).
+    pub adventure: Option<alloc::boxed::Box<CardDef>>,
 }
 
 impl CardDef {
@@ -300,6 +303,10 @@ impl Canon for CardDef {
         if let Some(b) = &self.back {
             s.u8(0x42);
             b.canon(s);
+        }
+        if let Some(a) = &self.adventure {
+            s.u8(0x41);
+            a.canon(s);
         }
     }
 }

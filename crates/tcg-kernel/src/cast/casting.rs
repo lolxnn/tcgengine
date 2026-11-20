@@ -36,11 +36,12 @@ impl Game {
             0 => {
                 // 702.37c, 708.4: casting face down is decided before the card moves: it is turned
                 // face down first, so its identity never reaches the stack.
+                // 716.3b: so is casting as an Adventure (what the spell is depends on it).
                 if c.ability.is_none()
                     && c.trigger.is_none()
                     && c.mode.is_none()
                     && c.modes.len() > 1
-                    && c.modes.iter().any(|m| m.face_down)
+                    && c.modes.iter().any(|m| m.face_down || m.adventure)
                 {
                     let player = c.player;
                     let max = c.modes.len() as u32 - 1;
@@ -53,6 +54,14 @@ impl Game {
                 self.state.open_scope();
                 c.stage = 1;
                 let face_down = c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face_down);
+                // 716.3b: an Adventure's spell is the Adventure's own.
+                if c.ability.is_none()
+                    && c.mode.as_ref().is_some_and(|m| m.adventure)
+                    && let Some(a) = self.db.adventure_of(c.key.card)
+                {
+                    let i = self.db.def(a).abilities.iter().position(|x| matches!(x, Ability::Spell(_)));
+                    c.key = ProgKey { card: a, ability: i.map_or(u16::MAX, |i| i as u16) };
+                }
                 let e = match c.ability {
                     None => Event::Move {
                         object: c.from,
@@ -109,6 +118,13 @@ impl Game {
                             player,
                             DecisionKind::ChooseNumber { reason: Reason::Kicker, min: 0, max: 1 },
                         );
+                    }
+                }
+                // 716.3b: cast as an Adventure, recorded on the spell.
+                if c.mode.as_ref().is_some_and(|m| m.adventure) {
+                    let object = c.object.expect("on the stack");
+                    if !self.state.stack_data(object).is_some_and(|d| d.adventure) {
+                        return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Adventure { object }]));
                     }
                 }
                 // 702.34a: the exile rider is recorded on the spell.

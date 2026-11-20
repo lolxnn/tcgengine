@@ -31,10 +31,12 @@ impl Game {
         let is_ability = data.ability.is_some();
         let key = match data.ability {
             Some((_, i)) => Some(ProgKey { card, ability: i }),
-            None => self.spell_program(object).map(|(i, _)| ProgKey { card, ability: i }),
+            // The face it is cast as (716.3b: an Adventure's own spell).
+            None => self.spell_program(object).map(|(i, _)| ProgKey { card: self.face_card(object), ability: i }),
         };
         if stage == 1 {
             // 608.2n: an instant or sorcery goes to its owner's graveyard; an ability ceases to exist.
+            // 716.3d: a spell cast as an Adventure is exiled instead (as it resolves only).
             let e = if is_ability {
                 Event::AbilityRemoved { object }
             } else {
@@ -42,7 +44,7 @@ impl Game {
                     object,
                     card: None,
                     from: Zone::Stack,
-                    to: Zone::Graveyard,
+                    to: if data.adventure { Zone::Exile } else { Zone::Graveyard },
                     position: Position::Top,
                     tapped: false,
                     controller: None,

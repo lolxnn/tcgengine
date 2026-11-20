@@ -21,6 +21,7 @@ fn land(name: &str, subtype: &str) -> CardDef {
         loyalty: None,
         abilities: vec![],
         back: None,
+        adventure: None,
     }
 }
 
@@ -38,6 +39,7 @@ fn creature(name: &str, p: i32, t: i32) -> CardDef {
         loyalty: None,
         abilities: vec![],
         back: None,
+        adventure: None,
     }
 }
 

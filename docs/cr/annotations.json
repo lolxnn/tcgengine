@@ -3874,6 +3874,83 @@
       "text_hash": "a1b50f4ae0d6ef47"
     },
     {
+      "rule": "716.2",
+      "status": "implemented",
+      "reasoning": "(adventure \"Name\" …) in a card file: CardDef.adventure, a generated definition of its own (db.adventure_of).",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "851d03057e1a78d3"
+    },
+    {
+      "rule": "716.3",
+      "status": "implemented",
+      "reasoning": "cast_modes adds the Adventure way (its mana cost); the way is chosen before the card moves.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "4c68263566bad769"
+    },
+    {
+      "rule": "716.3a",
+      "status": "partial",
+      "reasoning": "way_check judges timing, targets and payment by the Adventure's characteristics. Recorded bound: 'can't cast' rules and cost changes still see the card's normal characteristics.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "af15ce9dcd551bb5"
+    },
+    {
+      "rule": "716.3b",
+      "status": "implemented",
+      "reasoning": "Event::Adventure sets StackData.adventure; face_card gives the Adventure's definition on the stack (characteristics and spell).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "425a42b1000e80b5"
+    },
+    {
+      "rule": "716.3d",
+      "status": "implemented",
+      "reasoning": "Resolving, it moves to exile instead of the graveyard; the move records (card, controller) in Core.adventures; cast_modes offers the normal ways from exile only, castable lists it.",
+      "code": [
+        "crates/tcg-kernel/src/cast/resolve.rs",
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "4ff0712ddae13bfe"
+    },
+    {
+      "rule": "716.4",
+      "status": "implemented",
+      "reasoning": "face_card: the normal characteristics everywhere except the stack as an Adventure.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "3659496755ecdba3"
+    },
+    {
       "rule": "724.1",
       "status": "partial",
       "reasoning": "control-next-turn: the effect starts with that player's next turn and ends with it; later ones overwrite pending ones (724.1a); decisions are routed to the controller (Pending.decider vs for_player). 724.4 view routing later.",

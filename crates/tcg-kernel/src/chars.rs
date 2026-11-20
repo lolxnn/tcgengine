@@ -240,6 +240,25 @@ type Partial = BTreeMap<ObjectId, Chars>;
 type Hyp = Option<(ObjectId, PlayerId)>;
 
 impl Game {
+    /// The definition whose characteristics an object has: 712.6c-d the face that's up (the
+    /// front everywhere but a transformed permanent); 716.3b, 716.4 an adventurer card's
+    /// Adventure while it is a spell cast as one, its normal characteristics anywhere else.
+    pub(crate) fn face_card(&self, id: ObjectId) -> CardId {
+        let Some(o) = self.state.object(id) else { return CardId(0) };
+        if o.transformed
+            && let Some(b) = self.db.back_of(o.card)
+        {
+            return b;
+        }
+        if o.zone == Zone::Stack
+            && self.state.stack_data(id).is_some_and(|d| d.adventure)
+            && let Some(a) = self.db.adventure_of(o.card)
+        {
+            return a;
+        }
+        o.card
+    }
+
     /// The copiable values of an object (613.1): its card's printed characteristics.
     pub(crate) fn base_chars(&self, id: ObjectId) -> Option<Chars> {
         let o = self.state.object(id)?;
@@ -275,11 +294,7 @@ impl Game {
                 },
             });
         }
-        // 712.6c–d: the face that's up (the front everywhere but a transformed permanent).
-        let card = match self.db.back_of(o.card) {
-            Some(b) if o.transformed => b,
-            _ => o.card,
-        };
+        let card = self.face_card(id);
         let d = self.db.def(card);
         let abilities = if o.instance == NO_INSTANCE {
             Vec::new() // an ability on the stack has no abilities of its own

@@ -342,6 +342,10 @@ pub enum Event {
     Flashback {
         object: ObjectId,
     },
+    /// 716.3b: the spell is being cast as an Adventure.
+    Adventure {
+        object: ObjectId,
+    },
     /// 726.3: `player` becomes the monarch.
     BecameMonarch {
         player: PlayerId,

@@ -32,6 +32,8 @@ pub struct CardDb {
     generated: usize,
     /// 712: each card's back face, if it's double-faced.
     back: Vec<Option<CardId>>,
+    /// 716.2: each adventurer card's Adventure, a definition of its own.
+    adventure: Vec<Option<CardId>>,
     /// 106.3: cards with a rule about where mana came from ("spend only mana produced by …").
     spend_rules: Vec<bool>,
     /// Keywords defined with activated abilities (702.29a cycling): each keyword's abilities
@@ -49,6 +51,11 @@ impl CardDb {
     /// 712: the back face of a double-faced card.
     pub fn back_of(&self, c: CardId) -> Option<CardId> {
         self.back.get(c.0 as usize).copied().flatten()
+    }
+
+    /// 716.2: the Adventure of an adventurer card.
+    pub fn adventure_of(&self, c: CardId) -> Option<CardId> {
+        self.adventure.get(c.0 as usize).copied().flatten()
     }
 
     /// A token or emblem definition registered from a program, not a card for decks.
@@ -73,6 +80,9 @@ impl CardDb {
             if let Some(b) = &mut c.back {
                 b.normalize();
             }
+            if let Some(a) = &mut c.adventure {
+                a.normalize();
+            }
         }
         // 712: back faces become definitions of their own (their abilities refer to them).
         let printed = cards.len();
@@ -81,6 +91,14 @@ impl CardDb {
             if let Some(b) = cards[i].back.clone() {
                 back[i] = Some(CardId(cards.len() as u32));
                 cards.push(*b);
+            }
+        }
+        // 716.2: an Adventure is a definition of its own too (its spell refers to it).
+        let mut adventure = alloc::vec![None; printed];
+        for i in 0..printed {
+            if let Some(a) = cards[i].adventure.clone() {
+                adventure[i] = Some(CardId(cards.len() as u32));
+                cards.push(*a);
             }
         }
         // 111.1: token definitions in programs become cards of their own: the cards' abilities
@@ -119,6 +137,7 @@ impl CardDb {
                     loyalty: None,
                     abilities: abilities.clone(),
                     back: None,
+                    adventure: None,
                 });
             }
         }
@@ -135,7 +154,17 @@ impl CardDb {
                 supported[i] = Err(alloc::format!("back face: {e}"));
             }
         }
+        // An adventurer card is supported when its Adventure is.
+        for (i, a) in adventure.iter().enumerate() {
+            if let Some(a) = a
+                && let Err(e) = supported[a.0 as usize].clone()
+                && supported[i].is_ok()
+            {
+                supported[i] = Err(alloc::format!("adventure: {e}"));
+            }
+        }
         back.resize(cards.len(), None);
+        adventure.resize(cards.len(), None);
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
         alloc::format!("{keywords:?}").canon(&mut h);
@@ -151,7 +180,17 @@ impl CardDb {
                 })
             })
             .collect();
-        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated, back, spend_rules, keyword_holders })
+        Ok(CardDb {
+            hash: h.finish(),
+            cards,
+            supported,
+            keywords,
+            generated,
+            back,
+            adventure,
+            spend_rules,
+            keyword_holders,
+        })
     }
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of

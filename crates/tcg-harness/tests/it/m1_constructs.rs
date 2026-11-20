@@ -1251,3 +1251,58 @@ fn cloak() {
     assert_eq!(pt(&d, down), (Some(3), Some(2)), "equipped: +1/+0");
     assert!(!legal(&d).contains(&Response::TurnFaceUp(down)), "{{1}}{{G}} can't be paid with Islands");
 }
+
+/// Adventure: cast as its Adventure (a sorcery named Alter Fate, the Adventure's cost and spell);
+/// as it resolves it is exiled, not put into the graveyard, and its owner may then cast the
+/// creature from exile (not as an Adventure again).
+/// CR: 716.3, 716.3a, 716.3b, 716.3d, 716.4
+#[test]
+fn adventure() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Swamp"; 4],
+            hand: vec!["Order of Midnight"],
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let held = d.find(P0, "Order of Midnight", false);
+    let bear = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.answer(Response::Cast(held));
+    let DecisionKind::ChooseNumber { reason: Reason::CastingCost, max, .. } = d.pending() else {
+        panic!("normally or as an Adventure: {:?}", d.pending())
+    };
+    d.answer(Response::Number(max));
+    for _ in 0..5 {
+        if let DecisionKind::ChooseTarget { .. } = d.pending() {
+            d.answer(Response::Target(TargetChoice::Object(bear)));
+        } else {
+            break;
+        }
+    }
+    let spell = *d.game.view(Audience::Omniscient).stack.iter().map(|o| &o.id).next().expect("on the stack");
+    let c = d.game.chars(spell).unwrap();
+    assert_eq!(c.name, "Alter Fate", "716.3b: only the Adventure's characteristics");
+    assert!(c.is(tcg_ir::CardType::Sorcery) && !c.is(tcg_ir::CardType::Creature));
+    d.pay(vec![]);
+    idle(&mut d);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(
+        v.players[0].hand.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear")),
+        "returned"
+    );
+    assert!(v.players[0].graveyard.is_empty(), "716.3d: not into the graveyard");
+    let exiled =
+        v.exile.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Order of Midnight")).expect("exiled").id;
+    assert!(legal(&d).contains(&Response::Cast(exiled)), "it may be cast from exile");
+    d.answer(Response::Cast(exiled));
+    assert!(
+        !matches!(d.pending(), DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. }),
+        "not as an Adventure"
+    );
+    d.pay(vec![]);
+    idle(&mut d);
+    let order = d.find(P0, "Order of Midnight", true);
+    assert!(d.game.chars(order).unwrap().has("flying"));
+}

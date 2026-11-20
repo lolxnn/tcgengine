@@ -139,9 +139,11 @@ pub(crate) struct StackData {
     pub program: Option<alloc::sync::Arc<tcg_ir::Program>>,
     /// 702.34a: cast with flashback (exiled instead of going anywhere else).
     pub flashback: bool,
+    /// 716.3b: cast as an Adventure: it has only the Adventure's characteristics (716.3c: and
+    /// so does a copy).
+    pub adventure: bool,
 }
 
-/// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it
 /// may be turned face up.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
@@ -168,6 +170,7 @@ impl FaceDown {
     }
 }
 
+/// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct PendingTrigger {
     pub source: ObjectId,
@@ -355,6 +358,8 @@ pub(crate) struct Core {
     left_game: u32,
     /// 726: the monarch, once a player has become it.
     monarch: Option<PlayerId>,
+    /// 716.3d: cards exiled by resolving as an Adventure, and who may cast them from exile.
+    adventures: Vec<(ObjectId, PlayerId)>,
     /// 603.3: triggered abilities waiting to be put on the stack, in trigger order.
     triggers: Vec<PendingTrigger>,
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.

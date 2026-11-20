@@ -117,6 +117,10 @@ impl State {
             s.u32(d.x);
             alloc::format!("{:?}", d.program).canon(s);
             s.bool(d.flashback);
+            // 716.3b: written only when set (earlier encodings unchanged).
+            if d.adventure {
+                s.u8(0x41);
+            }
             s.len(d.targets.len());
             for t in &d.targets {
                 match t {
@@ -176,6 +180,15 @@ impl State {
         }
         s.u32(c.next_effect);
         s.u32(c.left_game);
+        // 716.3d: written only when there are some (earlier encodings unchanged).
+        if !c.adventures.is_empty() {
+            s.u8(0x41);
+            s.len(c.adventures.len());
+            for (o, p) in &c.adventures {
+                o.canon(s);
+                p.canon(s);
+            }
+        }
         // 726: written only once there is a monarch (earlier encodings unchanged).
         if let Some(m) = c.monarch {
             s.u8(0x4d);
