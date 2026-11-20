@@ -1333,7 +1333,7 @@
     {
       "rule": "509.1c",
       "status": "implemented",
-      "reasoning": "Requirements maximized over the whole declaration: Lure (must be blocked by all able) and (must-block A) on a blocker.",
+      "reasoning": "Requirements counted over the whole declaration (combat.rs): Lure (all able creatures block it), 'blocks A if able', and 'must be blocked if able' (Mod::MustBeBlocked, (must-be-blocked): obeyed when one or more creatures block it).",
       "code": [
         "crates/tcg-kernel/src/combat.rs"
       ],

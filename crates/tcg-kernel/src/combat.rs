@@ -58,6 +58,11 @@ impl Game {
             }
         }
         // Constrained attackers: (attacker, minimum number of blockers, Lure).
+        let must_be_blocked: Vec<ObjectId> = attackers
+            .iter()
+            .copied()
+            .filter(|&a| self.legal_mods(Subject::Object(a)).iter().any(|(m, _)| *m == Mod::MustBeBlocked))
+            .collect();
         let constrained: Vec<(ObjectId, u32, bool)> = attackers
             .iter()
             .filter_map(|&a| {
@@ -71,7 +76,7 @@ impl Game {
                     .max()
                     .unwrap_or(1);
                 let lure = mods.iter().any(|(m, _)| *m == Mod::MustBeBlockedByAll);
-                let required = must_block.iter().any(|x| x.1 == a);
+                let required = must_block.iter().any(|x| x.1 == a) || must_be_blocked.contains(&a);
                 (min > 1 || lure || required).then_some((a, min, lure))
             })
             .collect();
@@ -120,7 +125,9 @@ impl Game {
                     .zip(&blockers)
                     .filter(|(c, b)| must_block.iter().any(|x| x.0 == **b && **c == Some(x.1)))
                     .count() as u32;
-                let obeyed = lure_obeyed + must_obeyed;
+                // 509.1c: "must be blocked if able": obeyed when one or more creatures block it.
+                let blocked_obeyed = must_be_blocked.iter().filter(|&&a| v.contains(&Some(a))).count() as u32;
+                let obeyed = lure_obeyed + must_obeyed + blocked_obeyed;
                 legal.push((v.to_vec(), obeyed));
             }
         });

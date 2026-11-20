@@ -345,3 +345,33 @@ fn discarded_or_milled_this_turn() {
     assert_eq!(offered.len(), 2, "the discarded and the milled card: {offered:?}");
     assert!(!offered.contains(&old) && !offered.contains(&sorcery), "not one already there, not one that resolved");
 }
+
+/// "Must be blocked if able" (Irresistible Prey): the defending player can't finish declaring
+/// blockers without blocking it while a creature could, and any one blocker satisfies it.
+/// CR: 509.1c
+#[test]
+fn must_be_blocked() {
+    let mut d = tcg_harness::scenario(
+        Spec { battlefield: vec!["Runeclaw Bear", "Forest"], hand: vec!["Irresistible Prey"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear", "Runeclaw Bear"], ..Spec::default() },
+    );
+    let mine = d.find(P0, "Runeclaw Bear", true);
+    let theirs: Vec<ObjectId> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| o != mine && d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .collect();
+    d.cast(P0, "Irresistible Prey", &[TargetChoice::Object(mine)], vec![]);
+    idle(&mut d);
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: mine, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Blockers))));
+    assert!(!legal(&d).contains(&Response::Done), "it must be blocked");
+    d.answer(Response::Block { blocker: theirs[0], attacker: mine });
+    assert!(legal(&d).contains(&Response::Done), "one blocker is enough");
+}

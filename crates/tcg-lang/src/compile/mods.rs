@@ -219,6 +219,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 .ok_or_else(|| Error { message: "(extra-land-drops N)".into(), span: x.span() })?,
         ),
         "lure" => Mod::MustBeBlockedByAll,
+        // 509.1c: "must be blocked if able".
+        "must-be-blocked" => Mod::MustBeBlocked,
         "cda-pt" => Mod::CdaPt(num(1, cx)?, num(2, cx)?),
         "add-subtype-value" => Mod::AddSubtypeValue(num(1, cx)?),
         // (must-attack [OBJECT|PLAYER]): without an argument, any player or planeswalker.

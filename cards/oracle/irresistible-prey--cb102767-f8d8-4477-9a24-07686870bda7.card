@@ -1,0 +1,10 @@
+(card "Irresistible Prey"
+  (oracle-id "cb102767-f8d8-4477-9a24-07686870bda7")
+  (cost {G})
+  (types sorcery)
+  ; Target creature must be blocked this turn if able.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-be-blocked)))
+    (draw you 1)))

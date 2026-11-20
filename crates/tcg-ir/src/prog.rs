@@ -925,6 +925,8 @@ pub enum Mod {
     MinBlockers(u32),
     /// 509.1c: all creatures able to block it do so (Lure).
     MustBeBlockedByAll,
+    /// 509.1c: it must be blocked if able (by at least one creature).
+    MustBeBlocked,
     /// 508.1d: attacks this object (a planeswalker) or player if able.
     /// 508.1d: attacks if able; `None`: any player or planeswalker ("attacks each combat").
     MustAttack(Option<Expr>),
