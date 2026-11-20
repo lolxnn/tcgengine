@@ -44,6 +44,8 @@ pub struct CardDb {
     /// as a generated definition of their own, so an activation addresses them like any card's
     /// (`ProgKey { card, ability }`).
     keyword_holders: Vec<(String, CardId)>,
+    /// 205.3m: the creature types of its creature and kindred cards, sorted.
+    creature_types: Vec<String>,
 }
 
 impl CardDb {
@@ -223,7 +225,15 @@ impl CardDb {
                 })
             })
             .collect();
+        let mut creature_types: Vec<String> = cards
+            .iter()
+            .filter(|c| c.has_type(CardType::Creature) || c.has_type(CardType::Kindred))
+            .flat_map(|c| c.subtypes.iter().cloned())
+            .collect();
+        creature_types.sort();
+        creature_types.dedup();
         Ok(CardDb {
+            creature_types,
             hash: h.finish(),
             cards,
             supported,
@@ -241,15 +251,12 @@ impl CardDb {
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
     /// "choose a creature type").
     pub fn creature_types(&self) -> Vec<String> {
-        let mut v: Vec<String> = self
-            .cards
-            .iter()
-            .filter(|c| c.has_type(CardType::Creature) || c.has_type(CardType::Kindred))
-            .flat_map(|c| c.subtypes.iter().cloned())
-            .collect();
-        v.sort();
-        v.dedup();
-        v
+        self.creature_types.clone()
+    }
+
+    /// 205.3m: whether a subtype is a creature type (of this database's cards).
+    pub fn is_creature_type(&self, s: &str) -> bool {
+        self.creature_types.binary_search_by(|t| t.as_str().cmp(s)).is_ok()
     }
 
     /// The card a token definition was registered as.

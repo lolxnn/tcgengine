@@ -45,6 +45,17 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
     Ok(match head {
         "players" => (Expr::Players, Ty::Players),
         "defending-players" => (Expr::DefendingPlayers, Ty::Players),
+        // (except PLAYERS PLAYERS): "each other opponent".
+        "except" => {
+            let mut part = |i: usize| -> Result<Expr, Error> {
+                let a = l.get(i).ok_or_else(|| Error { message: "(except PLAYERS PLAYERS)".into(), span: x.span() })?;
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Player, Ty::Players], "players")?;
+                Ok(e)
+            };
+            let (a, c) = (part(1)?, part(2)?);
+            (Expr::PlayersExcept(b(a), b(c)), Ty::Players)
+        }
         "opponents" => {
             let of = if l.len() > 1 { one(cx, &[Ty::Player])? } else { Expr::You };
             (Expr::Opponents(b(of)), Ty::Players)
@@ -431,6 +442,11 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
             Pred::SharesTypeWith(b(e))
+        }
+        "shares-creature-type-with" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
+            Pred::SharesCreatureTypeWith(b(e))
         }
         "shares-color-with" => {
             let (e, t) = expr(arg(1)?, cx)?;

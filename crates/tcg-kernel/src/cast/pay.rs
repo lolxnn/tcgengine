@@ -392,6 +392,13 @@ impl Game {
                         // 119.4: paying life is losing it.
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::LifeLoss { player, amount: n }]))
                     }
+                    CostPart::PayLifeExpr(e) => {
+                        let amount = self.eval(f.ctx, &f.env, &e).int().clamp(0, i64::from(u32::MAX)) as u32;
+                        f.parts.retain(|(j, _)| *j != i);
+                        let player = f.player;
+                        let events = if amount > 0 { vec![Event::LifeLoss { player, amount }] } else { Vec::new() };
+                        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+                    }
                     // 606.4: loyalty counters as the cost (and 606.3's once per turn).
                     CostPart::Loyalty(n) => {
                         f.parts.retain(|(j, _)| *j != i);

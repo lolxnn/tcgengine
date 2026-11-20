@@ -280,6 +280,13 @@ impl Game {
                         return Afford::Unpayable;
                     }
                 }
+                // 119.4: any amount (0 always; negative is 0, 107.1b).
+                CostPart::PayLifeExpr(e) => {
+                    let n = self.eval(ctx, env, e).int().max(0);
+                    if n > 0 && self.state.player(p).life < n {
+                        return Afford::Unpayable;
+                    }
+                }
                 // 107.4f: 2 life, or else one mana of its color.
                 CostPart::Phyrexian(c) => {
                     if self.state.player(p).life < 2 {

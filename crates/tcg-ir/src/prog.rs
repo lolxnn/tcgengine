@@ -103,6 +103,8 @@ pub enum Pred {
     SharesColorWith(Box<Expr>),
     /// Shares a card type with the object (205.2a).
     SharesTypeWith(Box<Expr>),
+    /// "Shares a creature type with": a creature type both have (205.3m).
+    SharesCreatureTypeWith(Box<Expr>),
     /// 115.10: a spell or ability with a chosen target matching the predicate.
     Targets(Box<Pred>),
     /// A spell or ability with exactly one target, an object matching (Precursor Golem).
@@ -250,6 +252,9 @@ pub enum Expr {
     /// 113.1b-c: the abilities on the stack, topmost first: any (0), activated (1) or triggered (2).
     /// `(objects stack …)` holds spells only (they are cards or copies; 112.1).
     StackAbilities(u8),
+    /// The first players without the second ("each other opponent", "each opponent other than
+    /// that player"), in the first set's order.
+    PlayersExcept(Box<Expr>, Box<Expr>),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).
@@ -619,6 +624,9 @@ pub enum CostPart {
         from: Expr,
     },
     PayLife(u32),
+    /// 119.4: pay an amount of life given by an expression ("pay X life", "life equal to its
+    /// mana value"), read as the cost is paid. A literal amount is `PayLife`.
+    PayLifeExpr(Expr),
     /// 107.4f: one Phyrexian mana symbol of a color (0..5) still owed: one mana of that color
     /// or 2 life. Not written by cards: a payment makes one per symbol of its mana cost.
     Phyrexian(u8),

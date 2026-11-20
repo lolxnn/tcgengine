@@ -400,6 +400,10 @@ impl Game {
             Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
             Expr::Not(x) => Value::Bool(!ev(x).truthy()),
             Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+            Expr::PlayersExcept(a, without) => {
+                let without = ev(without).players();
+                Value::Players(ev(a).players().into_iter().filter(|p| !without.contains(p)).collect())
+            }
             Expr::StackAbilities(k) => Value::Objects(
                 self.state
                     .stack()
@@ -598,6 +602,11 @@ impl Game {
                 .iter()
                 .filter_map(|&x| cv(x))
                 .any(|other| other.types.iter().any(|t| c.types.contains(t))),
+            Pred::SharesCreatureTypeWith(o) => ev(o)
+                .objects()
+                .iter()
+                .filter_map(|&x| cv(x))
+                .any(|other| c.subtypes.iter().any(|t| other.subtypes.contains(t) && self.db.is_creature_type(t))),
             Pred::SharesColorWith(o) => {
                 ev(o).objects().first().and_then(|&x| cv(x)).is_some_and(|other| other.colors & c.colors != 0)
             }

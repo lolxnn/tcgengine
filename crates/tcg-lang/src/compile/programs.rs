@@ -212,10 +212,15 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 c.parts.push(CostPart::Mana(e));
             }
             "pay-life" => {
-                let n = pos.first().and_then(|a| a.atom()).and_then(|a| a.parse().ok());
-                c.parts.push(CostPart::PayLife(
-                    n.ok_or_else(|| Error { message: "(pay-life N)".into(), span: part.span() })?,
-                ));
+                let a = pos.first().ok_or_else(|| Error { message: "(pay-life N)".into(), span: part.span() })?;
+                match a.atom().and_then(|a| a.parse().ok()) {
+                    Some(n) => c.parts.push(CostPart::PayLife(n)),
+                    None => {
+                        let (e, t) = expr(a, cx)?;
+                        expect(a, t, &[Ty::Int], "an amount of life")?;
+                        c.parts.push(CostPart::PayLifeExpr(e));
+                    }
+                }
             }
             // (mill N) (701.17a)
             "mill" => c.parts.push(CostPart::Mill(

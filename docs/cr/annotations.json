@@ -624,7 +624,7 @@
     {
       "rule": "119.4",
       "status": "implemented",
-      "reasoning": "Paying life is a life loss; not offered with less life than the cost.",
+      "reasoning": "(pay-life N) with a literal is PayLife; with an expression (pay-life EXPR) is PayLifeExpr, read as the cost is paid and when affordability is checked (a negative amount is 0).",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
@@ -895,6 +895,14 @@
         "layers"
       ],
       "text_hash": "c7413568d5624f3e"
+    },
+    {
+      "rule": "205.3m",
+      "reasoning": "(shares-creature-type-with OBJS): a subtype both have that is a creature type of the database's creature or kindred cards (CardDb::is_creature_type). Changeling isn't implemented.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "265cfbdf362b5c34"
     },
     {
       "rule": "301.5",

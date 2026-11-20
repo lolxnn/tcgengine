@@ -764,3 +764,68 @@ fn color_count_predicates() {
     idle(&mut d);
     assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 20 + 111);
 }
+
+/// "Shares a creature type with": a common creature type; card types don't count.
+/// CR: 205.3m
+#[test]
+fn shares_a_creature_type() {
+    let src = r#"(card "Elf Lord" (cost {0}) (types creature) (subtypes elf warrior) (pt 1 1)
+  (triggered (casts s (shares-creature-type-with this) :by you) (gain-life you 1)))
+(card "Elf Scout" (cost {0}) (types creature) (subtypes elf scout) (pt 1 1))
+(card "Bear Scout" (cost {0}) (types creature) (subtypes bear) (pt 1 1))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Elf Lord"], hand: vec!["Elf Scout", "Bear Scout"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Bear Scout", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 20, "both creatures, no common creature type");
+    d.cast(P0, "Elf Scout", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 21, "Elf");
+}
+
+/// "Each other opponent": the opponents without the one named.
+/// CR: 102.3
+#[test]
+fn each_other_opponent() {
+    let src = r#"(card "Drain Others" (cost {0}) (types sorcery)
+  (spell (target p (opponents)) (for-each q (except (opponents) p) (lose-life q 2))))"#;
+    let sides =
+        vec![Spec { hand: vec!["Drain Others"], ..Spec::default() }, Spec::default(), Spec::default(), Spec::default()];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    d.cast(P0, "Drain Others", &[TargetChoice::Player(P1)], vec![]);
+    idle(&mut d);
+    let life: Vec<i64> = d.game.view(Audience::Omniscient).players.iter().map(|p| p.life).collect();
+    assert_eq!(life, vec![20, 20, 18, 18]);
+}
+
+/// "Pay life equal to …": an amount read as the cost is paid; unpayable with less life.
+/// CR: 119.4, 118.3
+#[test]
+fn pay_a_computed_amount_of_life() {
+    let src = r#"(card "Blood Tap" (cost {0}) (types artifact)
+  (activated (cost (pay-life (* 3 (count (permanents creature))))) (draw you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Blood Tap", "Runeclaw Bear", "Runeclaw Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let tap = d.find(P0, "Blood Tap", true);
+    d.activate(tap);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.life(P0), 14);
+    d.activate(tap);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    d.activate(tap);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.life(P0), 2);
+    assert!(
+        !legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == tap)),
+        "6 life owed, 2 left"
+    );
+}
