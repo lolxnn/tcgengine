@@ -443,3 +443,74 @@ fn casting_keywords_granted_to_spells_are_refused() {
     assert!(format!("{e:?}").contains("granting convoke to spells"), "{e:?}");
     assert!(tcg_lang::compile_source(&grant("lifelink"), &prelude).is_ok());
 }
+
+/// 508.3b: "whenever a player attacks [a player]": once per attacked player in a declaration,
+/// binding that player; "whenever a player attacks you" triggers for its controller only.
+/// CR: 508.3b, 508.3d
+#[test]
+fn player_attacked_triggers() {
+    let src = r#"(card "Per Player Watcher" (cost {W}) (types enchantment)
+  (triggered (one-or-more (attacks x creature :defender (p (players)))) (gain-life you 1)))
+(card "Attacked Watcher" (cost {W}) (types enchantment)
+  (triggered (one-or-more (attacks x creature :defender (p you))) (gain-life you 5)))"#;
+    let sides = vec![
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Runeclaw Bear", "Runeclaw Bear", "Per Player Watcher"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Attacked Watcher"], ..Spec::default() },
+        Spec { battlefield: vec!["Attacked Watcher"], ..Spec::default() },
+    ];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    let bears: Vec<ObjectId> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .collect();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: bears[0], defender: P1 });
+    d.answer(Response::Attack { attacker: bears[1], defender: P1 });
+    d.answer(Response::Attack { attacker: bears[2], defender: tcg_harness::P2 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| {
+        g.step() == Some(Step::DeclareBlockers) && g.stack_len() == 0
+            || g.step() == Some(Step::CombatDamage)
+            || g.step() == Some(Step::EndOfCombat)
+    });
+    let life: Vec<i64> = d.game.view(Audience::Omniscient).players.iter().map(|p| p.life).collect();
+    assert_eq!(life[0], 22, "two players attacked: twice, not once per creature");
+    assert_eq!(life[1], 25, "P1 was attacked: once, for two creatures");
+    assert_eq!(life[2], 25, "P2 was attacked");
+}
+
+/// Archnemesis: "whenever you attack enchanted player, that player loses 2 life; you draw a card
+/// and gain 2 life".
+/// CR: 508.3b, 303.4
+#[test]
+fn archnemesis() {
+    let mut d = tcg_harness::scenario(
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Island", "Swamp", "Swamp"],
+            hand: vec!["Archnemesis"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.cast(P0, "Archnemesis", &[TargetChoice::Player(P1)], vec![]);
+    idle(&mut d);
+    let hand = d.game.view(Audience::Omniscient).players[0].hand.len();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: bear, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.step() == Some(Step::DeclareBlockers) && g.stack_len() == 0);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!((v.players[0].life, v.players[1].life), (22, 18));
+    assert_eq!(v.players[0].hand.len(), hand + 1);
+}

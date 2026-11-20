@@ -133,7 +133,21 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         }
         // (becomes-tapped NAME [PRED] [:for-mana])
         // (attacks NAME [PRED]) (508.1, 508.3a)
-        "attacks" => object_kind(EventPattern::new(EventKind::AttackerDeclared), cx)?,
+        // (attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers]): 508.3b, the attacked
+        // player, bound as P; with one-or-more, once per player attacked.
+        "attacks" => {
+            let mut p = object_kind(EventPattern::new(EventKind::AttackerDeclared), cx)?;
+            if let Some((n, f)) = named_pair("defender", cx)? {
+                let (e, t) = expr(f, cx)?;
+                expect(f, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
+                if l.iter().any(|a| a.atom() == Some(":or-planeswalkers")) {
+                    p.cause = Some(PatCause::OrPlaneswalkers);
+                }
+            }
+            p
+        }
         // (gains-control NAME [PRED]): a permanent's controller changed (to the ability's controller
         // when it's this permanent's own ability).
         "gains-control" => object_kind(EventPattern::new(EventKind::ControlChanged), cx)?,

@@ -1092,6 +1092,9 @@ pub enum TriggerAction {
 /// The cause a `Move` pattern requires (keyword actions lowered to moves, v0.5 §5.3.1).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PatCause {
+    /// 508.3b: an attack on a player's planeswalkers counts as attacking that player too ("attacks
+    /// you or a planeswalker you control"); on `attacks` patterns with a defender.
+    OrPlaneswalkers,
     /// 701.9a, discarded by an effect (not as a cost).
     Discard,
     /// 701.8, a destruction that can be regenerated (701.19c).

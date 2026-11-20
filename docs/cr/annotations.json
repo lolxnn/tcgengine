@@ -1279,6 +1279,16 @@
       "text_hash": "008ea8349f62c8fc"
     },
     {
+      "rule": "508.3b",
+      "status": "implemented",
+      "reasoning": "(attacks NAME [PRED] :defender (P PLAYERS) [:or-planeswalkers]): the attacked player bound as P (an attack on their planeswalker counts only with :or-planeswalkers); with one-or-more, once per attacked player in the declaration.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-lang/src/compile/patterns.rs"
+      ],
+      "text_hash": "f99ff5f3c606d2cf"
+    },
+    {
       "rule": "508.4",
       "status": "implemented",
       "reasoning": "(create-tokens N TOKEN :tapped :attacking): attacking, not declared as attackers (no attack triggers). When more than one thing can be attacked (attackable(): defending players, then planeswalkers they control), the controller chooses for each creature (DecisionKind::Attacking, the statement runs again with the answers). The language has no form for an effect that specifies what it attacks; none in the pool does.",

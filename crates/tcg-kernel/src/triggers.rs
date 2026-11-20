@@ -288,7 +288,7 @@ impl Game {
         let mods: Vec<_> =
             self.event_rules().into_iter().filter(|r| matches!(r.rule, Rule::TriggerMod { .. })).collect();
         let mut out: Vec<Event> = Vec::new();
-        let mut batch_done: Vec<Listener> = Vec::new();
+        let mut batch_done: Vec<(Listener, Option<Value>)> = Vec::new();
         let mut ended: Vec<u32> = Vec::new();
         let once: Vec<(ObjectId, u32)> = Vec::new();
         let mut fired = once;
@@ -310,7 +310,10 @@ impl Game {
                 let Ability::Triggered { pattern, opts, program } = ability.unhidden() else {
                     continue;
                 };
-                if opts.per_batch && batch_done.contains(l) {
+                // "One or more": once per batch, and once per attacked player for an attack
+                // pattern that binds one (508.3b): the key is checked after matching.
+                let per_player = pattern.kind == EventKind::AttackerDeclared && pattern.player.is_some();
+                if opts.per_batch && !per_player && batch_done.iter().any(|(x, _)| x == l) {
                     continue;
                 }
                 let ctx = Ctx { this: l.source, you: l.controller, it: None };
@@ -356,7 +359,11 @@ impl Game {
                     continue;
                 }
                 if opts.per_batch {
-                    batch_done.push(l.clone());
+                    let key = pattern.player.filter(|_| per_player).and_then(|b| env.get(b.0 as usize).cloned());
+                    if per_player && batch_done.iter().any(|(x, k)| x == l && *k == key) {
+                        continue;
+                    }
+                    batch_done.push((l.clone(), key));
                 }
                 // 605.1b, 605.4a: a triggered mana ability resolves immediately, without the stack.
                 if l.keyword.is_none()
@@ -614,7 +621,18 @@ impl Game {
                     && caster.is_some_and(|c| player_ok(env, c))
                     && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *spell, q))
             }
-            (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, .. }) => {
+            (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, defender, planeswalker }) => {
+                // 508.3b: the attacked player, when the pattern names one: attacking their
+                // planeswalker counts only with `:or-planeswalkers`.
+                if p.player.is_some() || p.players.is_some() {
+                    if planeswalker.is_some() && p.cause != Some(PatCause::OrPlaneswalkers) {
+                        return false;
+                    }
+                    set(env, p.player, Value::Player(*defender));
+                    if !player_ok(env, *defender) {
+                        return false;
+                    }
+                }
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
             }

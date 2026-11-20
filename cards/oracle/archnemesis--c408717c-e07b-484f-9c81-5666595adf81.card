@@ -1,0 +1,15 @@
+(card "Archnemesis"
+  (oracle-id "c408717c-e07b-484f-9c81-5666595adf81")
+  (cost {1}{U}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant opponent
+  (enchant player (opponents))
+  ; Whenever you attack enchanted player, that player loses 2 life. You draw a card and gain 2 life.
+  (triggered (one-or-more (attacks x (controlled-by you) :defender (p (enchanted-player))))
+    (lose-life p 2)
+    (draw you 1)
+    (gain-life you 2))
+  ; Whenever a player attacks you, you may attach this Aura to that player.
+  (triggered (one-or-more (attacks x creature :defender (q you)))
+    (may :by you (attach this (controller-of x)))))
