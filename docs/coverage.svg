@@ -195,7 +195,7 @@
 <text x="16.0" y="36.0" class="h" font-size="20" text-anchor="start">tcg-engine: what the engine plays and follows</text>
 <text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-20 by scripts/coverage-map.py</text>
 <text x="16.0" y="60.0" class="m" font-size="12" text-anchor="start">Each small cell is one item. Green: done; yellow: blocked by a known missing piece; grey: not attempted or not reviewed yet.</text>
-<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 4.8% (1,546 of 32,495)</text>
+<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 4.8% (1,547 of 32,495)</text>
 <text x="16.0" y="111.0" class="m" font-size="12" text-anchor="start">Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been attempted; a sampled estimate says about half of them need nothing new.</text>
 <rect x="18.0" y="141.0" width="269.6" height="3.4" class="s-good"/>
 <rect x="18.0" y="144.4" width="16.9" height="3.4" class="s-good"/>
@@ -945,8 +945,8 @@
 <rect x="751.0" y="546.5" width="26.8" height="3.5" class="grid" fill="url(#g15)"/>
 <rect x="866.8" y="372.3" width="115.2" height="3.4" class="s-good"/>
 <rect x="866.8" y="375.8" width="115.2" height="3.4" class="s-good"/>
-<rect x="866.8" y="379.2" width="74.5" height="3.4" class="s-good"/>
-<rect x="941.4" y="379.2" width="40.6" height="3.4" class="s-warning"/>
+<rect x="866.8" y="379.2" width="77.9" height="3.4" class="s-good"/>
+<rect x="944.7" y="379.2" width="37.3" height="3.4" class="s-warning"/>
 <rect x="866.8" y="382.7" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="386.1" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="389.5" width="115.2" height="3.4" class="s-warning"/>
@@ -1009,7 +1009,7 @@
 <text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 6%</text>
 <text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 1%</text>
 <rect x="588.7" y="122.0" width="395.3" height="430.0" class="frame"/>
-<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 2% (259/13,269)</text>
+<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 2% (260/13,269)</text>
 <rect x="16.0" y="556.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="566.0" class="t" font-size="12" text-anchor="start">playable</text>
 <rect x="103.8" y="556.0" width="12.0" height="12.0" class="s-warning"/>
@@ -1018,7 +1018,7 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 12.9% (410 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 12.9% (411 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
 <rect x="18.0" y="659.0" width="17.9" height="9.8" class="s-good"/>
 <rect x="35.9" y="659.0" width="9.0" height="9.8" class="s-warning"/>
@@ -1694,8 +1694,8 @@
 <rect x="659.2" y="855.8" width="26.4" height="10.2" class="s-none"/>
 <rect x="659.2" y="794.4" width="52.8" height="61.3" class="grid" fill="url(#g114)"/>
 <rect x="659.2" y="855.8" width="26.4" height="10.2" class="grid" fill="url(#g114)"/>
-<rect x="659.2" y="868.0" width="35.2" height="11.0" class="s-good"/>
-<rect x="694.4" y="868.0" width="17.6" height="11.0" class="s-none"/>
+<rect x="659.2" y="868.0" width="44.0" height="11.0" class="s-good"/>
+<rect x="703.2" y="868.0" width="8.8" height="11.0" class="s-none"/>
 <rect x="659.2" y="879.0" width="52.8" height="11.0" class="s-none"/>
 <rect x="659.2" y="889.9" width="52.8" height="11.0" class="s-none"/>
 <rect x="659.2" y="900.9" width="52.8" height="11.0" class="s-none"/>
@@ -1890,7 +1890,7 @@
 <text x="829.3" y="929.1" class="bl" font-size="10" text-anchor="start">714…</text>
 <text x="862.1" y="929.1" class="bl" font-size="10" text-anchor="start">717…</text>
 <rect x="422.7" y="640.0" width="469.1" height="360.0" class="frame"/>
-<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 10% (161/1,542)</text>
+<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 11% (162/1,542)</text>
 <rect x="893.8" y="659.0" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="668.5" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="678.1" width="43.9" height="9.5" class="s-none"/>
@@ -2019,7 +2019,7 @@
 <text x="501.0" y="1014.0" class="t" font-size="12" text-anchor="start">known missing</text>
 <rect x="604.8" y="1004.0" width="12.0" height="12.0" class="s-none"/>
 <text x="621.8" y="1014.0" class="t" font-size="12" text-anchor="start">not reviewed yet</text>
-<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 364 open, 41 built, 6 quarantined</text>
+<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 363 open, 42 built, 6 quarantined</text>
 <text x="16.0" y="1077.0" class="m" font-size="12" text-anchor="start">Each piece the engine lacks, sized by how many cards use it (a card can need several).</text>
 <rect x="17.5" y="1106.5" width="85.6" height="169.0" class="s-good"><title>cost increases on free cast: 556 cards</title></rect>
 <text x="20.0" y="1117.0" class="bl" font-size="10" text-anchor="start">cost increase…</text>
@@ -2103,10 +2103,10 @@
 <text x="298.3" y="1366.5" class="bl" font-size="10" text-anchor="start">put …</text>
 <rect x="331.9" y="1144.1" width="33.0" height="32.4" class="s-warning"><title>return to hand cost: 43 cards</title></rect>
 <text x="334.4" y="1154.6" class="bl" font-size="10" text-anchor="start">retu…</text>
-<rect x="366.0" y="1144.1" width="32.3" height="32.4" class="s-good"><title>each other opponent: 42 cards</title></rect>
-<text x="368.5" y="1154.6" class="bl" font-size="10" text-anchor="start">eac…</text>
-<rect x="399.2" y="1144.1" width="32.3" height="32.4" class="s-warning"><title>party size: 42 cards</title></rect>
-<text x="401.7" y="1154.6" class="bl" font-size="10" text-anchor="start">par…</text>
+<rect x="366.0" y="1144.1" width="32.3" height="32.4" class="s-good"><title>party size: 42 cards</title></rect>
+<text x="368.5" y="1154.6" class="bl" font-size="10" text-anchor="start">par…</text>
+<rect x="399.2" y="1144.1" width="32.3" height="32.4" class="s-good"><title>each other opponent: 42 cards</title></rect>
+<text x="401.7" y="1154.6" class="bl" font-size="10" text-anchor="start">eac…</text>
 <rect x="432.5" y="1144.1" width="32.3" height="32.4" class="s-warning"><title>target opponent or permanent: 42 cards</title></rect>
 <text x="435.0" y="1154.6" class="bl" font-size="10" text-anchor="start">tar…</text>
 <rect x="465.8" y="1144.1" width="30.7" height="32.4" class="s-warning"><title>noncombat damage: 40 cards</title></rect>

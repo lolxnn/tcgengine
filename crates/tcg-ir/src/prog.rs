@@ -255,6 +255,10 @@ pub enum Expr {
     /// The first players without the second ("each other opponent", "each opponent other than
     /// that player"), in the first set's order.
     PlayersExcept(Box<Expr>, Box<Expr>),
+    /// 700.8: the number of creatures in these players' party (each player's counted on its
+    /// own, summed): up to one each of Cleric, Rogue, Warrior and Wizard, a creature of several
+    /// of those types filling one place, the largest such party.
+    PartySize(Box<Expr>),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).

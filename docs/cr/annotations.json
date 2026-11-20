@@ -2614,6 +2614,18 @@
       "text_hash": "d7b50d4efe81ca32"
     },
     {
+      "rule": "700.8",
+      "status": "implemented",
+      "reasoning": "(party-size P): the largest assignment of P's creatures to Cleric, Rogue, Warrior and Wizard, one each (reachable role sets, creature by creature).",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "f4bc0c2d4087ba47"
+    },
+    {
       "rule": "701.3b",
       "status": "implemented",
       "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen.",

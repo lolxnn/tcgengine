@@ -1,0 +1,16 @@
+(card "Burakos, Party Leader"
+  (oracle-id "883ad210-917b-40e6-8682-31d6eb3ed12a")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  ; Burakos is also a Cleric, Rogue, Warrior, and Wizard.
+  ; (A characteristic-defining ability, 604.3: the types in every zone, as printed subtypes.)
+  (subtypes orc cleric rogue warrior wizard)
+  (pt 2 4)
+  ; Whenever Burakos attacks, defending player loses X life and you create X Treasure tokens, where X is the number of creatures in your party.
+  (triggered (attacks x (is this))
+    (let n (party-size you))
+    (lose-life (defending-player) n)
+    (create-treasures n))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

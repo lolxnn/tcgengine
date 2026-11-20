@@ -1049,3 +1049,26 @@ fn conditional_mode_count() {
     idle(&mut d);
     assert_eq!(d.game.life(P0), 25);
 }
+
+/// 700.8: the party is the largest assignment of creatures to Cleric, Rogue, Warrior and Wizard,
+/// one each; a creature of two of those types fills one place.
+/// CR: 700.8
+#[test]
+fn party_size() {
+    let src = r#"(card "Cleric Wizard" (cost {0}) (types creature) (subtypes human cleric wizard) (pt 1 1))
+(card "Plain Wizard" (cost {0}) (types creature) (subtypes human wizard) (pt 1 1))
+(card "Plain Rogue" (cost {0}) (types creature) (subtypes human rogue) (pt 1 1))
+(card "Count Party" (cost {0}) (types sorcery) (spell (gain-life you (party-size you))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Cleric Wizard", "Plain Wizard", "Plain Wizard", "Plain Rogue", "Runeclaw Bear"],
+            hand: vec!["Count Party"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Plain Rogue"], ..Spec::default() },
+    );
+    d.cast(P0, "Count Party", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 23, "Cleric (the Cleric Wizard), Wizard, Rogue; no Warrior");
+}

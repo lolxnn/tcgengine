@@ -45,6 +45,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
     Ok(match head {
         "players" => (Expr::Players, Ty::Players),
         "defending-players" => (Expr::DefendingPlayers, Ty::Players),
+        // (party-size P) (700.8).
+        "party-size" => (Expr::PartySize(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Int),
         // (except PLAYERS PLAYERS): "each other opponent".
         "except" => {
             let mut part = |i: usize| -> Result<Expr, Error> {

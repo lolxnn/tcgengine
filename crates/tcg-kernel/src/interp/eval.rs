@@ -400,6 +400,41 @@ impl Game {
             Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
             Expr::Not(x) => Value::Bool(!ev(x).truthy()),
             Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+            Expr::PartySize(ps) => {
+                const ROLES: [&str; 4] = ["cleric", "rogue", "warrior", "wizard"];
+                let mut total = 0i64;
+                for p in ev(ps).players() {
+                    // The role sets reachable by assigning creatures one at a time (a creature
+                    // fills at most one free role): the party is the largest of them.
+                    let mut reach: u16 = 1; // bit s: role set s (4 bits) is reachable
+                    for &o in self.state.battlefield() {
+                        let Some(c) = cv(o) else { continue };
+                        if !c.is(tcg_ir::CardType::Creature) || c.controller != p {
+                            continue;
+                        }
+                        let roles: u8 = ROLES
+                            .iter()
+                            .enumerate()
+                            .filter(|(_, r)| c.subtypes.iter().any(|t| t == *r))
+                            .fold(0, |m, (i, _)| m | (1 << i));
+                        let mut next = reach;
+                        for s in 0..16u8 {
+                            if reach & (1 << s) == 0 {
+                                continue;
+                            }
+                            for i in 0..4 {
+                                if roles & (1 << i) != 0 && s & (1 << i) == 0 {
+                                    next |= 1 << (s | (1 << i));
+                                }
+                            }
+                        }
+                        reach = next;
+                    }
+                    total +=
+                        (0..16u16).filter(|s| reach & (1 << s) != 0).map(|s| s.count_ones()).max().unwrap_or(0) as i64;
+                }
+                Value::Int(total)
+            }
             Expr::PlayersExcept(a, without) => {
                 let without = ev(without).players();
                 Value::Players(ev(a).players().into_iter().filter(|p| !without.contains(p)).collect())
