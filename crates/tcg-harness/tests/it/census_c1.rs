@@ -1072,3 +1072,72 @@ fn party_size() {
     idle(&mut d);
     assert_eq!(d.game.life(P0), 23, "Cleric (the Cleric Wizard), Wizard, Rogue; no Warrior");
 }
+
+/// "This ability costs {1} less to activate for each creature you control": the generic part
+/// computed as the cost is determined, never below {0} (601.2f, 602.2b).
+/// CR: 601.2f, 602.2b
+#[test]
+fn self_reducing_activation_cost() {
+    let src = r#"(card "Cheapening Lever" (cost {0}) (types artifact)
+  (activated (cost {G} (mana-x (- 3 (count (permanents (and creature (controlled-by you)))))) (tap))
+    (draw you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Cheapening Lever", "Runeclaw Bear", "Runeclaw Bear", "Forest", "Forest"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let lever = d.find(P0, "Cheapening Lever", true);
+    d.activate(lever);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let untapped = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| !o.tapped && d.game.chars(o.id).is_some_and(|c| c.is(tcg_ir::CardType::Land)))
+        .count();
+    assert_eq!(untapped, 0, "{{G}} plus {{3}} less two creatures: two lands");
+}
+
+/// "Activated abilities of creatures you control cost {2} less to activate. This effect can't
+/// reduce the mana in that cost to less than one mana."
+/// CR: 602.2b, 601.2f
+#[test]
+fn activated_abilities_cost_less() {
+    let src = r#"(card "Cheap Tricks" (cost {0}) (types enchantment)
+  (static (ability-cost-reduction (and creature (controlled-by you)) 2 :min-one)))
+(card "Green Drawer" (cost {0}) (types creature) (subtypes elf) (pt 1 1)
+  (activated (cost {2}{G}) (draw you 1)))
+(card "Gray Drawer" (cost {0}) (types creature) (subtypes elf) (pt 1 1)
+  (activated (cost {2}) (draw you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Cheap Tricks", "Green Drawer", "Gray Drawer", "Forest", "Forest"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let untapped = |d: &Driver| {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .filter(|o| !o.tapped && d.game.chars(o.id).is_some_and(|c| c.is(tcg_ir::CardType::Land)))
+            .count()
+    };
+    let (green, gray) = (d.find(P0, "Green Drawer", true), d.find(P0, "Gray Drawer", true));
+    d.activate(green);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(untapped(&d), 1, "{{2}}{{G}} less {{2}}: {{G}}");
+    d.activate(gray);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(untapped(&d), 0, "{{2}} less {{2}}, at least one mana: {{1}}");
+    assert!(!legal(&d).iter().any(|r| matches!(r, Response::Activate { .. })), "no mana left for either");
+}

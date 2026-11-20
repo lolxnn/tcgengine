@@ -382,7 +382,8 @@ impl Game {
                         cost
                     }
                     Some(i) => match self.db.def(c.key.card).abilities[i as usize].unhidden() {
-                        Ability::Activated { cost, .. } => cost.clone(),
+                        // 602.2b: with the changes to its source's activated abilities.
+                        Ability::Activated { cost, .. } => self.ability_cost(c.from, cost),
                         _ => Cost::default(),
                     },
                 };

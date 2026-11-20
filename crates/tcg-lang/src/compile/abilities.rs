@@ -256,6 +256,20 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let generic = if head == "cost-reduction" { Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)) } else { n };
             Ok(Rule::CostChange { spells: p, generic })
         }
+        // (ability-cost-reduction PRED N [:min-one]): "activated abilities of [PRED] cost {N} less
+        // to activate" (602.2b); `:min-one`, "this can't reduce the mana to less than one mana".
+        "ability-cost-reduction" => {
+            let p = pred(
+                l.get(1).ok_or_else(|| Error { message: "(ability-cost-reduction PRED N)".into(), span: x.span() })?,
+                cx,
+            )?;
+            let a =
+                l.get(2).ok_or_else(|| Error { message: "(ability-cost-reduction PRED N)".into(), span: x.span() })?;
+            let (n, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Int], "a number")?;
+            let min_one = l.iter().skip(3).any(|a| a.atom() == Some(":min-one"));
+            Ok(Rule::AbilityCostChange { sources: p, generic: Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)), min_one })
+        }
         "forbid" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
             cx.scoped(|cx| Ok(Rule::Forbid(pattern(pat, cx)?)))

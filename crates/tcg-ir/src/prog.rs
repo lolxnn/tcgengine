@@ -1254,6 +1254,10 @@ pub enum Rule {
     /// 601.2f: spells matching cost {N} more (positive) or less (negative); the generic part
     /// can't go below {0}.
     CostChange { spells: Pred, generic: Expr },
+    /// 602.2b, 601.2f: activated abilities (not mana abilities) of sources matching cost {N}
+    /// more or less; the generic part can't go below {0}, and with `min_one` the mana in the
+    /// cost can't go below one mana ("can't reduce … to less than one mana").
+    AbilityCostChange { sources: Pred, generic: Expr, min_one: bool },
     /// 101.2: matching events can't happen.
     Forbid(EventPattern),
     /// 614, 615 (ir-v2 §8.3). `cond` must hold when the event would happen; with `optional`, that

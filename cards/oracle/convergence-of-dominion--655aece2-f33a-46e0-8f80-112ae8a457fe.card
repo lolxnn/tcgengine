@@ -1,0 +1,10 @@
+(card "Convergence of Dominion"
+  (oracle-id "655aece2-f33a-46e0-8f80-112ae8a457fe")
+  (cost {3})
+  (types artifact)
+  ; Dynastic Command Node — As long as you control your commander, activated abilities of cards in your graveyard cost {2} less to activate. This effect can't reduce the mana in that ability's activation cost to less than one mana.
+  ; ("Control your commander": a commander you own and control, as the Lieutenant cards read it.)
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (ability-cost-reduction (and (in-zone graveyard) (owned-by you)) 2 :min-one))
+  ; Translocation Protocols — {3}, {T}: Mill three cards.
+  (activated (cost {3} (tap)) (mill you 3)))

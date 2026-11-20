@@ -571,7 +571,7 @@ impl Game {
                 if !x_cost && !self.targets_possible(ctx, &env, &program.header.targets) {
                     continue;
                 }
-                if self.afford_env(p, ctx, &env, cost, Some(o)) != Afford::Unpayable {
+                if self.afford_env(p, ctx, &env, &self.ability_cost(o, cost), Some(o)) != Afford::Unpayable {
                     out.push((o, card, i, nth));
                 }
             }

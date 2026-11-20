@@ -1726,11 +1726,12 @@
     {
       "rule": "602.2b",
       "status": "implemented",
-      "reasoning": "X in an activation cost is announced like a spell's (ChooseX on the ability object); targets that depend on X are checked when chosen, not before; (x) in an ability reads its stack object's X.",
+      "reasoning": "Activation cost: (static (ability-cost-reduction PRED N [:min-one])) changes the generic part of the activated abilities of sources matching PRED (not below {0}; :min-one keeps one mana), applied where the total cost is fixed and where activations are offered; a self reduction is a computed generic part (mana-x EXPR). Mana abilities aren't changed.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/interp"
+        "crates/tcg-kernel/src/interp",
+        "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
         "k7"

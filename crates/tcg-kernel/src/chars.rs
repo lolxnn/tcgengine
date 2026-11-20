@@ -124,6 +124,8 @@ pub(crate) struct Projection {
     pub legal: Vec<Legal>,
     /// 601.2f: (spells matching, extra generic mana, context).
     pub cost_increases: Vec<(Pred, tcg_ir::Expr, Ctx, Vec<crate::value::Value>)>,
+    /// 602.2b: activated abilities' cost changes: (sources, generic, min one mana, ctx, env).
+    pub ability_cost_changes: Vec<(Pred, tcg_ir::Expr, bool, Ctx, Vec<crate::value::Value>)>,
     /// 101.2: players who can't lose / can't win.
     pub cant_lose: Vec<PlayerId>,
     pub cant_win: Vec<PlayerId>,
@@ -703,6 +705,9 @@ impl Game {
                 Rule::CostChange { spells, generic } => {
                     proj.cost_increases.push((spells, generic, inst.ctx, inst.env.clone()))
                 }
+                Rule::AbilityCostChange { sources, generic, min_one } => {
+                    proj.ability_cost_changes.push((sources, generic, min_one, inst.ctx, inst.env.clone()))
+                }
                 Rule::Forbid(ref pat) => {
                     let who = || match &pat.players {
                         Some(e) => self.eval_in(&|id| partial.get(&id).cloned(), inst.ctx, &inst.env, e).players(),
@@ -1039,6 +1044,32 @@ impl Game {
             .filter(|(pred, _, ctx, env)| self.matches(*ctx, env, card, pred))
             .map(|(_, n, ctx, env)| self.eval(*ctx, env, n).int() as i32)
             .sum()
+    }
+
+    /// 602.2b, 601.2f: an activated ability's cost with the changes to its source's abilities
+    /// applied to the generic part (not below {0}; with a min-one change, the mana not below one).
+    pub(crate) fn ability_cost(&self, source: ObjectId, cost: &tcg_ir::Cost) -> tcg_ir::Cost {
+        let changes = self.with_projection(|p| p.ability_cost_changes.clone());
+        let mut n = 0i32;
+        let mut min_one = false;
+        for (pred, e, one, ctx, env) in &changes {
+            if self.matches(*ctx, env, source, pred) {
+                n += self.eval(*ctx, env, e).int() as i32;
+                min_one |= *one;
+            }
+        }
+        let mut c = cost.clone();
+        if n != 0
+            && let Some(m) = c.mana.as_mut()
+        {
+            let before = m.generic + m.colored.iter().sum::<u32>();
+            m.generic = m.generic.saturating_add_signed(n);
+            let after = m.generic + m.colored.iter().sum::<u32>();
+            if min_one && before >= 1 && after == 0 {
+                m.generic = 1;
+            }
+        }
+        c
     }
 
     /// `Forbid` and replacement rules from the projection.
