@@ -98,7 +98,7 @@ def card_cells(cards, playable, registry, cg):
         else:
             s = 'none'
         kind = (c.get('first') or {}).get('set_type', '')
-        groups[c['era'] or 'undated'][PRODUCT.get(kind, 'Other products')].append(s)
+        groups[c['era'] or 'undated'][PRODUCT.get(kind, 'Other products')].append((s, c['name']))
     return groups
 
 
@@ -136,8 +136,13 @@ def rule_cells():
         if notes.get(r) == 'out-of-scope':
             continue
         sec = r.split('.')[0]
-        groups[f'{sec[0]}. {chapters.get(sec[0], "")}'][f'{sec} {sections.get(sec, "")}'].append(state(r))
+        groups[f'{sec[0]}. {chapters.get(sec[0], "")}'][f'{sec} {sections.get(sec, "")}'].append((state(r), r))
     return groups
+
+
+def states_only(groups):
+    """Groups of (state, name) as groups of states (the SVG and the README read only states)."""
+    return {g: {s: [x[0] for x in v] for s, v in sub.items()} for g, sub in groups.items()}
 
 
 def keyword_items(cards, cg):
@@ -352,7 +357,8 @@ def main():
              'grey: not attempted or not reviewed yet.', 'm', 12)
     y += 26
 
-    cg_groups = card_cells(cards, playable, registry, cg)
+    named_cards = card_cells(cards, playable, registry, cg)
+    cg_groups = states_only(named_cards)
     y = panel_grid(svg, 'Cards playable', cg_groups, y, 430,
                    order=[e for _, e in corpus.ERAS] + ['undated'],
                    note='Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been '
@@ -360,7 +366,8 @@ def main():
     y = legend(svg, y, [('good', 'playable'), ('warning', 'blocked by a known gap'),
                         ('none', 'not attempted yet'), ('critical', 'quarantined')]) + 10
 
-    rules = rule_cells()
+    named_rules = rule_cells()
+    rules = states_only(named_rules)
     y = panel_grid(svg, 'Comprehensive Rules reviewed and implemented', rules, y, 360,
                    order=sorted(rules),
                    note='Every numbered rule, by chapter and section. A rule counts once its implementation is written '
@@ -427,6 +434,68 @@ def main():
     open(OUT, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
     print(f'-> {os.path.relpath(OUT, ROOT)} ({os.path.getsize(OUT) // 1024} KB)', file=sys.stderr)
     readme_indicators(cg_groups, rules, gaps, kws)
+    web_data(named_cards, named_rules, registry, kws, top)
+
+
+WEB = os.path.join(ROOT, 'web/public/coverage.json')
+
+
+def web_data(cards, rules, registry, kws, top):
+    """The same panels as a browsable tree for the simulator's coverage page (web/src/components/
+    Coverage.svelte): each node is {n: name, c: [children]} or a leaf {n, s: state[, w: weight,
+    d: detail]}. Not committed (web/.gitignore); regenerated with the picture."""
+    def grid(groups, order=None):
+        names = [g for g in (order or sorted(groups)) if g in groups]
+        return [{'n': g, 'c': [{'n': sub, 'c': [{'n': name, 's': s} for s, name in sorted(groups[g][sub], key=lambda x: (ORDER.index(x[0]), x[1]))]}
+                              for sub in sorted(groups[g], key=lambda k: -len(groups[g][k]))]} for g in names]
+    notes = {n['rule']: n for n in json.load(open(os.path.join(ROOT, 'docs/cr/annotations.json')))['notes']}
+    rule_tree = grid(rules, sorted(rules))
+    for ch in rule_tree:
+        for sec in ch['c']:
+            for leaf in sec['c']:
+                note = notes.get(leaf['n'])
+                if note and note.get('reasoning'):
+                    leaf['d'] = note['reasoning'][:300]
+    groups = collections.defaultdict(list)
+    for r in registry:
+        n = int(r['cards'] or 0)
+        if n == 0 and r['status'] != 'built':
+            continue
+        kind = r['id'].split('/')[0]
+        group = {'prose': 'Rules templates (found by conversion attempts)', 'keyword': 'Keywords',
+                 'layout': 'Card layouts', 'cost': 'Cost symbols', 'type': 'Card types',
+                 'quarantine': 'Quarantined'}.get(kind, kind)
+        state = {'built': 'good', 'quarantine': 'critical'}.get(r['status'], 'warning')
+        groups[group].append({'n': r['id'], 's': state, 'w': max(n, 1),
+                              'd': f'{n:,} cards; CR {r["rule"]}. {r["description"][:280]}'})
+    gap_tree = [{'n': g, 'c': sorted(v, key=lambda x: -x['w'])} for g, v in sorted(groups.items(), key=lambda kv: -sum(x['w'] for x in kv[1]))]
+    kw_tree = [{'n': g, 'c': [{'n': k, 's': s, 'w': n, 'd': f'{n:,} cards'} for k, n, s in sorted(v, key=lambda x: -x[1])]}
+               for g, v in sorted(kws.items())]
+    readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+    m = re.search(r'<!-- coverage:start.*?<!-- coverage:end -->', readme, re.S)
+    indicators = re.findall(r'^\| ([^|]+?) \| ([^|]+?) \|$', m.group(0), re.M)[1:] if m else []
+    data = {
+        'generated': date.today().isoformat(),
+        'indicators': [[a, b] for a, b in indicators if not set(a) <= set('-')],
+        'next': [{'n': r['id'], 'w': int(r['sole']), 'd': f'CR {r["rule"]}. {r["description"][:280]}'} for r in top],
+        'panels': [
+            {'title': 'Cards playable', 'kind': 'grid', 'note': 'Every card legal in Commander or Vintage, by era of first printing and kind of product.',
+             'legend': [['good', 'playable'], ['warning', 'blocked by a known gap'], ['none', 'not attempted yet'], ['critical', 'quarantined']],
+             'c': grid(cards, [e for _, e in corpus.ERAS] + ['undated'])},
+            {'title': 'Comprehensive Rules', 'kind': 'grid', 'note': 'Every numbered rule, by chapter and section.',
+             'legend': [['good', 'implemented, with a test'], ['good-untested', 'implemented, no test yet'], ['warning', 'partial'],
+                        ['critical', 'known missing'], ['none', 'not reviewed yet']],
+             'c': rule_tree},
+            {'title': 'Missing pieces', 'kind': 'weighted', 'note': 'Each piece the engine lacks, sized by how many cards use it.',
+             'legend': [['good', 'built'], ['warning', 'open'], ['critical', 'quarantined']], 'c': gap_tree},
+            {'title': 'Keywords', 'kind': 'weighted', 'note': 'The keyword abilities and actions the cards use, sized by cards.',
+             'legend': [['good', 'supported'], ['warning', 'not yet']], 'c': kw_tree},
+        ],
+    }
+    os.makedirs(os.path.dirname(WEB), exist_ok=True)
+    with open(WEB, 'w', encoding='utf-8') as f:
+        json.dump(data, f, separators=(',', ':'), ensure_ascii=False)
+    print(f'-> {os.path.relpath(WEB, ROOT)} ({os.path.getsize(WEB) // 1024} KB)', file=sys.stderr)
 
 
 def readme_indicators(cards, rules, gaps, kws):

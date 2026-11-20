@@ -27,6 +27,10 @@ which makes games replayable, rewindable and testable bit for bit.
 
 ![Coverage map: cards playable, rules implemented, missing pieces, keywords](docs/coverage.svg)
 
+To browse it, with every card, rule and missing piece zoomable and named on hover: run the
+simulator (`scripts/web.sh`) and open `http://localhost:8000/#coverage`. Its data,
+`web/public/coverage.json`, is written by `scripts/coverage-map.py` with the picture.
+
 Each small cell is one item, coloured by its state:
 - **Cards:** every card in scope, grouped by when it was first printed.
 - **Rules:** every numbered rule of the Comprehensive Rules, grouped by chapter and section.
