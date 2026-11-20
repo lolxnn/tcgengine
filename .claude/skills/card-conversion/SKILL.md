@@ -32,7 +32,9 @@ first rung that works:
    Keyword actions (scry, surveil, mill, fight, investigate, proliferate, …) are prelude
    definitions unless they need a missing primitive: `docs/corpus/effects.md` lists the kernel
    primitives, what is composed, what is composable but unwritten, and which primitives are
-   missing. Check it before proposing any verb. Predefined tokens (111.10) are prelude verbs too:
+   missing. Check it before proposing any verb. Dungeon cards are quarantined (venture into the dungeon, the initiative,
+   completing a dungeon): block such a card with the gap id `quarantine/dungeons`, and don't
+   write the rest of it. Predefined tokens (111.10) are prelude verbs too:
    `(create-treasures N)`, `(create-food N)`, `(create-mutagens N)`, `(create-blood N)`, `(create-junk N)`, `(create-clues N)` (not investigating); `(exchange-control A B)` (701.12); write one inline only if
    the prelude lacks it. Color counts are predicates: `colorless`, `monocolored`, `multicolored`.
    Pitfall: a binding in a prelude definition is renamed by hygiene everywhere it appears, also

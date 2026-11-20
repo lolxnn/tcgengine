@@ -73,5 +73,7 @@ Six slices covered all 354 corpus cards that use the Commander variant and had n
 - **The second run caught the first conversion once (Anara) in 198 comparisons.** Its main
   value was the isolation of each difference; the doubts the agents recorded found most of the
   defects.
-- **The largest open gaps from the census:** conditional mode count, the initiative, party size,
-  activated-ability cost reduction, copying abilities, and "aura enters attached".
+- **The largest open gaps from the census:** party size, activated-ability cost reduction,
+  copying abilities, and "aura enters attached". Conditional mode count was built after the
+  census (321d8b5). The initiative, with venture and dungeons, is quarantined by the owner
+  (`quarantine/dungeons`).
