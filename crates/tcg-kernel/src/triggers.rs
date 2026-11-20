@@ -276,6 +276,13 @@ impl Game {
             .filter(|e| e.env.batch == batch)
             .map(|e| (e.env.cause, e.env.event.clone()))
             .collect();
+        // Their places in the log (for `:nth`, which counts this turn's matching events).
+        let places: Vec<usize> = self.state.log()[from..]
+            .iter()
+            .enumerate()
+            .filter(|(_, e)| e.env.batch == batch)
+            .map(|(i, _)| from + i)
+            .collect();
         let after = self.listeners();
         if after.is_empty()
             && before.listeners.is_empty()
@@ -292,7 +299,7 @@ impl Game {
         let mut ended: Vec<u32> = Vec::new();
         let once: Vec<(ObjectId, u32)> = Vec::new();
         let mut fired = once;
-        for (cause, e) in &applied {
+        for (k, (cause, e)) in applied.iter().enumerate() {
             if kernel_only(e) {
                 continue;
             }
@@ -325,6 +332,12 @@ impl Game {
                 let mut env = alloc::vec![Value::None; program.binds.len().max(l.args.len())];
                 env[..l.args.len()].clone_from_slice(&l.args);
                 if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
+                    continue;
+                }
+                // "Your second spell each turn": this is the Nth matching event of the turn.
+                if let Some(n) = opts.nth
+                    && self.nth_of_turn(pattern, ctx, l, program.binds.len(), places[k], &before.chars) != n
+                {
                     continue;
                 }
                 // 506.5: "attacks alone": the only attacker of the declaration (one batch).
@@ -670,7 +683,8 @@ impl Game {
                     return false;
                 }
                 match p.cause {
-                    Some(PatCause::Discard) if cause != Cause::Discard => return false,
+                    Some(PatCause::Discard) if !matches!(cause, Cause::Discard | Cause::Cycle) => return false,
+                    Some(PatCause::Cycle) if cause != Cause::Cycle => return false,
                     Some(PatCause::Destroy) if cause != Cause::Destroy => return false,
                     Some(PatCause::Sacrifice) if cause != Cause::Sacrifice => return false,
                     _ => {}
@@ -791,6 +805,29 @@ impl Game {
 
     fn drop_trigger(&self, index: u32) -> Frame {
         crate::replace::propose(Cause::Procedure, alloc::vec![Event::TriggerStacked { index }])
+    }
+}
+
+impl Game {
+    /// How many events of this turn, up to and including the one at `upto` in the log, match a
+    /// trigger pattern for this listener (`:nth`: "your second spell each turn"); objects that
+    /// have since changed zones are read as they last existed.
+    fn nth_of_turn(
+        &self,
+        pattern: &tcg_ir::EventPattern,
+        ctx: Ctx,
+        l: &Listener,
+        binds: usize,
+        upto: usize,
+        chars: &BTreeMap<ObjectId, crate::chars::Chars>,
+    ) -> u32 {
+        let _ = chars;
+        let log = self.state.log();
+        let start =
+            log[..upto].iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+        let mut env = alloc::vec![Value::None; binds.max(l.args.len())];
+        env[..l.args.len()].clone_from_slice(&l.args);
+        self.count_turn_matches(pattern, ctx, &env, start, upto + 1) as u32
     }
 }
 

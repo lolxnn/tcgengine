@@ -140,9 +140,9 @@ fn cycling() {
     assert_eq!(view(&d).hand.len(), hand, "one card discarded, one drawn");
     assert_eq!(view(&d).graveyard.len(), 1);
     assert!(
-        d.game.log().iter().any(|e| e.env.cause == Cause::Discard
+        d.game.log().iter().any(|e| e.env.cause == Cause::Cycle
             && matches!(e.env.event, Event::Move { from: Zone::Hand, to: Zone::Graveyard, .. })),
-        "a discard (701.9a)"
+        "a discard (701.9a) that is cycling (702.29a): discard patterns accept it"
     );
 }
 

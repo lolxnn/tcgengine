@@ -1,0 +1,16 @@
+(card "Vial Smasher the Fierce"
+  (oracle-id "1b355139-4891-436c-9079-0ce17ecc2d65")
+  (cost {1}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin berserker)
+  (pt 2 3)
+  ; Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls.
+  (triggered (casts s any :by you) :nth 1
+    (choose-random-player q (opponents))
+    (let n (mana-value s))
+    (choose w (permanents (and planeswalker (controlled-by q))) :by you :up-to 1)
+    (for-each ww w (damage this n ww))
+    (if (not (exists w)) (damage this n q)))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

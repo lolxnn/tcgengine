@@ -195,7 +195,7 @@
 <text x="16.0" y="36.0" class="h" font-size="20" text-anchor="start">tcg-engine: what the engine plays and follows</text>
 <text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-20 by scripts/coverage-map.py</text>
 <text x="16.0" y="60.0" class="m" font-size="12" text-anchor="start">Each small cell is one item. Green: done; yellow: blocked by a known missing piece; grey: not attempted or not reviewed yet.</text>
-<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 4.9% (1,602 of 32,495)</text>
+<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 4.9% (1,607 of 32,495)</text>
 <text x="16.0" y="111.0" class="m" font-size="12" text-anchor="start">Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been attempted; a sampled estimate says about half of them need nothing new.</text>
 <rect x="18.0" y="141.0" width="269.6" height="3.4" class="s-good"/>
 <rect x="18.0" y="144.4" width="47.2" height="3.4" class="s-good"/>
@@ -730,13 +730,13 @@
 <rect x="495.5" y="546.5" width="36.9" height="3.5" class="grid" fill="url(#g11)"/>
 <rect x="546.7" y="472.2" width="40.1" height="3.5" class="s-good"/>
 <rect x="546.7" y="475.7" width="40.1" height="3.5" class="s-good"/>
-<rect x="546.7" y="479.3" width="24.7" height="3.5" class="s-good"/>
-<rect x="571.3" y="479.3" width="15.4" height="3.5" class="s-warning"/>
+<rect x="546.7" y="479.3" width="27.7" height="3.5" class="s-good"/>
+<rect x="574.4" y="479.3" width="12.3" height="3.5" class="s-warning"/>
 <rect x="546.7" y="482.8" width="40.1" height="3.5" class="s-warning"/>
 <rect x="546.7" y="486.3" width="40.1" height="3.5" class="s-warning"/>
 <rect x="546.7" y="489.9" width="40.1" height="3.5" class="s-warning"/>
-<rect x="546.7" y="493.4" width="12.3" height="3.5" class="s-warning"/>
-<rect x="559.0" y="493.4" width="27.7" height="3.5" class="s-none"/>
+<rect x="546.7" y="493.4" width="9.2" height="3.5" class="s-warning"/>
+<rect x="555.9" y="493.4" width="30.8" height="3.5" class="s-none"/>
 <rect x="546.7" y="497.0" width="40.1" height="3.5" class="s-none"/>
 <rect x="546.7" y="500.5" width="40.1" height="3.5" class="s-none"/>
 <rect x="546.7" y="504.0" width="40.1" height="3.5" class="s-none"/>
@@ -759,7 +759,7 @@
 <text x="498.5" y="483.2" class="bl" font-size="10" text-anchor="start">Draft …</text>
 <text x="549.7" y="483.2" class="bl" font-size="10" text-anchor="start">Comma…</text>
 <rect x="330.3" y="304.0" width="258.5" height="248.0" class="frame"/>
-<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 2% (105/5,003)</text>
+<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 2% (106/5,003)</text>
 <rect x="590.7" y="141.0" width="226.5" height="3.5" class="s-good"/>
 <rect x="817.3" y="141.0" width="164.7" height="3.5" class="s-warning"/>
 <rect x="590.7" y="144.5" width="391.3" height="3.5" class="s-warning"/>
@@ -832,8 +832,8 @@
 <rect x="590.7" y="141.0" width="391.3" height="225.9" class="grid" fill="url(#g13)"/>
 <rect x="590.7" y="366.9" width="202.5" height="3.5" class="grid" fill="url(#g13)"/>
 <rect x="590.7" y="372.3" width="158.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="375.8" width="131.3" height="3.5" class="s-good"/>
-<rect x="722.1" y="375.8" width="26.9" height="3.5" class="s-warning"/>
+<rect x="590.7" y="375.8" width="138.1" height="3.5" class="s-good"/>
+<rect x="728.8" y="375.8" width="20.2" height="3.5" class="s-warning"/>
 <rect x="590.7" y="379.3" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="382.8" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="386.3" width="158.3" height="3.5" class="s-warning"/>
@@ -844,9 +844,9 @@
 <rect x="590.7" y="403.7" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="407.2" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="410.7" width="158.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="414.1" width="97.7" height="3.5" class="s-warning"/>
-<rect x="688.4" y="414.1" width="16.8" height="3.5" class="s-critical"/>
-<rect x="705.2" y="414.1" width="43.8" height="3.5" class="s-none"/>
+<rect x="590.7" y="414.1" width="94.3" height="3.5" class="s-warning"/>
+<rect x="685.0" y="414.1" width="16.8" height="3.5" class="s-critical"/>
+<rect x="701.9" y="414.1" width="47.2" height="3.5" class="s-none"/>
 <rect x="590.7" y="417.6" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="421.1" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="424.6" width="158.3" height="3.5" class="s-none"/>
@@ -887,8 +887,8 @@
 <rect x="590.7" y="546.5" width="47.2" height="3.5" class="s-none"/>
 <rect x="590.7" y="372.3" width="158.3" height="174.2" class="grid" fill="url(#g14)"/>
 <rect x="590.7" y="546.5" width="47.2" height="3.5" class="grid" fill="url(#g14)"/>
-<rect x="751.0" y="372.3" width="100.4" height="3.5" class="s-good"/>
-<rect x="851.4" y="372.3" width="13.4" height="3.5" class="s-warning"/>
+<rect x="751.0" y="372.3" width="107.1" height="3.5" class="s-good"/>
+<rect x="858.1" y="372.3" width="6.7" height="3.5" class="s-warning"/>
 <rect x="751.0" y="375.8" width="113.8" height="3.5" class="s-warning"/>
 <rect x="751.0" y="379.3" width="113.8" height="3.5" class="s-warning"/>
 <rect x="751.0" y="382.8" width="113.8" height="3.5" class="s-warning"/>
@@ -1009,7 +1009,7 @@
 <text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 7%</text>
 <text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 1%</text>
 <rect x="588.7" y="122.0" width="395.3" height="430.0" class="frame"/>
-<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 2% (281/13,269)</text>
+<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 2% (285/13,269)</text>
 <rect x="16.0" y="556.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="566.0" class="t" font-size="12" text-anchor="start">playable</text>
 <rect x="103.8" y="556.0" width="12.0" height="12.0" class="s-warning"/>
@@ -1018,7 +1018,7 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 12.9% (412 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 13.0% (415 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
 <rect x="18.0" y="659.0" width="17.9" height="9.8" class="s-good"/>
 <rect x="35.9" y="659.0" width="9.0" height="9.8" class="s-warning"/>
@@ -1630,10 +1630,10 @@
 <text x="283.1" y="768.1" class="bl" font-size="12" text-anchor="start">6. Spells, Abilitie…</text>
 <rect x="424.7" y="659.0" width="232.5" height="10.3" class="s-good"/>
 <rect x="424.7" y="669.3" width="232.5" height="10.3" class="s-good"/>
-<rect x="424.7" y="679.5" width="38.7" height="10.3" class="s-good"/>
-<rect x="463.5" y="679.5" width="77.5" height="10.3" class="s-good-untested"/>
-<rect x="541.0" y="679.5" width="48.4" height="10.3" class="s-warning"/>
-<rect x="589.4" y="679.5" width="67.8" height="10.3" class="s-none"/>
+<rect x="424.7" y="679.5" width="58.1" height="10.3" class="s-good"/>
+<rect x="482.8" y="679.5" width="77.5" height="10.3" class="s-good-untested"/>
+<rect x="560.3" y="679.5" width="48.4" height="10.3" class="s-warning"/>
+<rect x="608.8" y="679.5" width="48.4" height="10.3" class="s-none"/>
 <rect x="424.7" y="689.8" width="232.5" height="10.3" class="s-none"/>
 <rect x="424.7" y="700.1" width="232.5" height="10.3" class="s-none"/>
 <rect x="424.7" y="710.4" width="232.5" height="10.3" class="s-none"/>
@@ -1695,8 +1695,7 @@
 <rect x="659.2" y="855.8" width="26.4" height="10.2" class="s-none"/>
 <rect x="659.2" y="794.4" width="52.8" height="61.3" class="grid" fill="url(#g114)"/>
 <rect x="659.2" y="855.8" width="26.4" height="10.2" class="grid" fill="url(#g114)"/>
-<rect x="659.2" y="868.0" width="44.0" height="11.0" class="s-good"/>
-<rect x="703.2" y="868.0" width="8.8" height="11.0" class="s-none"/>
+<rect x="659.2" y="868.0" width="52.8" height="11.0" class="s-good"/>
 <rect x="659.2" y="879.0" width="52.8" height="11.0" class="s-none"/>
 <rect x="659.2" y="889.9" width="52.8" height="11.0" class="s-none"/>
 <rect x="659.2" y="900.9" width="52.8" height="11.0" class="s-none"/>
@@ -1891,7 +1890,7 @@
 <text x="829.3" y="929.1" class="bl" font-size="10" text-anchor="start">714…</text>
 <text x="862.1" y="929.1" class="bl" font-size="10" text-anchor="start">717…</text>
 <rect x="422.7" y="640.0" width="469.1" height="360.0" class="frame"/>
-<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 11% (162/1,542)</text>
+<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 11% (165/1,542)</text>
 <rect x="893.8" y="659.0" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="668.5" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="678.1" width="43.9" height="9.5" class="s-none"/>
@@ -2020,7 +2019,7 @@
 <text x="501.0" y="1014.0" class="t" font-size="12" text-anchor="start">known missing</text>
 <rect x="604.8" y="1004.0" width="12.0" height="12.0" class="s-none"/>
 <text x="621.8" y="1014.0" class="t" font-size="12" text-anchor="start">not reviewed yet</text>
-<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 364 open, 46 built, 6 quarantined</text>
+<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 361 open, 49 built, 6 quarantined</text>
 <text x="16.0" y="1077.0" class="m" font-size="12" text-anchor="start">Each piece the engine lacks, sized by how many cards use it (a card can need several).</text>
 <rect x="17.5" y="1106.5" width="103.2" height="137.1" class="s-good"><title>cost increases on free cast: 556 cards</title></rect>
 <text x="20.0" y="1117.0" class="bl" font-size="10" text-anchor="start">cost increases o…</text>
@@ -2028,11 +2027,11 @@
 <text x="20.0" y="1255.1" class="bl" font-size="10" text-anchor="start">reflexive trigger</text>
 <rect x="17.5" y="1334.8" width="103.2" height="51.7" class="s-warning"><title>copy with exceptions: 212 cards</title></rect>
 <text x="20.0" y="1345.3" class="bl" font-size="10" text-anchor="start">copy with except…</text>
-<rect x="121.7" y="1106.5" width="54.3" height="79.6" class="s-warning"><title>nth event each turn trigger: 172 cards</title></rect>
+<rect x="121.7" y="1106.5" width="54.3" height="79.6" class="s-good"><title>nth event each turn trigger: 172 cards</title></rect>
 <text x="124.2" y="1117.0" class="bl" font-size="10" text-anchor="start">nth eve…</text>
 <rect x="121.7" y="1187.1" width="54.3" height="54.7" class="s-warning"><title>turned face up trigger: 119 cards</title></rect>
 <text x="124.2" y="1197.6" class="bl" font-size="10" text-anchor="start">turned …</text>
-<rect x="121.7" y="1242.8" width="54.3" height="51.9" class="s-warning"><title>keyword counters: 113 cards</title></rect>
+<rect x="121.7" y="1242.8" width="54.3" height="51.9" class="s-good"><title>keyword counters: 113 cards</title></rect>
 <text x="124.2" y="1253.3" class="bl" font-size="10" text-anchor="start">keyword…</text>
 <rect x="121.7" y="1295.7" width="54.3" height="45.4" class="s-good"><title>stun counter: 99 cards</title></rect>
 <text x="124.2" y="1306.2" class="bl" font-size="10" text-anchor="start">stun co…</text>
@@ -2042,7 +2041,7 @@
 <text x="179.4" y="1117.0" class="bl" font-size="10" text-anchor="start">mana o…</text>
 <rect x="176.9" y="1154.4" width="47.1" height="46.9" class="s-warning"><title>cast trigger of the spell itself: 89 cards</title></rect>
 <text x="179.4" y="1164.9" class="bl" font-size="10" text-anchor="start">cast t…</text>
-<rect x="176.9" y="1202.3" width="47.1" height="45.8" class="s-warning"><title>cycle trigger: 87 cards</title></rect>
+<rect x="176.9" y="1202.3" width="47.1" height="45.8" class="s-good"><title>cycle trigger: 87 cards</title></rect>
 <text x="179.4" y="1212.8" class="bl" font-size="10" text-anchor="start">cycle …</text>
 <rect x="176.9" y="1249.2" width="47.1" height="45.8" class="s-warning"><title>roll a die: 87 cards</title></rect>
 <text x="179.4" y="1259.7" class="bl" font-size="10" text-anchor="start">roll a…</text>
@@ -2856,7 +2855,7 @@
 <rect x="298.2" y="955.3" width="8.1" height="10.7" class="hatch"/>
 <rect x="360.3" y="908.6" width="7.3" height="9.9" class="hatch"/>
 <rect x="412.9" y="940.3" width="7.8" height="11.0" class="hatch"/>
-<rect x="463.5" y="679.5" width="77.5" height="10.3" class="hatch"/>
+<rect x="482.8" y="679.5" width="77.5" height="10.3" class="hatch"/>
 <rect x="755.3" y="669.3" width="9.6" height="10.3" class="hatch"/>
 <rect x="676.8" y="814.9" width="17.6" height="10.2" class="hatch"/>
 <rect x="659.2" y="946.2" width="8.8" height="10.4" class="hatch"/>

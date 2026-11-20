@@ -483,6 +483,10 @@ impl Game {
                 // discarding as a cost is discarding ("if you've discarded a card this turn",
                 // madness). Exiling as a cost keeps the Cost cause.
                 let cause = if matches!(cause, Cause::Sacrifice | Cause::Discard) { cause } else { Cause::Cost };
+                // 702.29a: a discard paying a cycling ability's cost is cycling the card.
+                let cycling = cause == Cause::Discard
+                    && f.object.and_then(|o| self.state.object(o)).is_some_and(|o| self.db.is_cycling_holder(o.card));
+                let cause = if cycling { Cause::Cycle } else { cause };
                 Next::Call(Frame::Pay(f), propose(cause, events))
             }
             other => unreachable!("pay response {other:?}"),

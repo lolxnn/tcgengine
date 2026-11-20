@@ -143,6 +143,17 @@ pub(super) fn ability_params(
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
                 match a {
                     ":once-each-turn" => opts.once_each_turn = true,
+                    // "Whenever you cast your second spell each turn": the Nth matching event.
+                    ":nth" => {
+                        let n = rest
+                            .get(i + 1)
+                            .and_then(Sx::atom)
+                            .and_then(|a| a.parse::<u32>().ok())
+                            .filter(|n| *n > 0)
+                            .ok_or_else(|| Error { message: ":nth N".into(), span: f.span() })?;
+                        opts.nth = Some(n);
+                        i += 1;
+                    }
                     // 715.2: written by `(chapter N …)`, which supplies the lore-counter pattern.
                     ":chapter" => {
                         let n = rest

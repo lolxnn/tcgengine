@@ -1,0 +1,16 @@
+(card "Elmar, Ulvenwald Informant"
+  (oracle-id "5a35201d-e9b1-433a-bb70-3280ceedbcd6")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; Whenever you cast your second spell each turn, untap target creature, then investigate.
+  (triggered (casts s any :by you) :nth 2
+    (target t creature-permanent)
+    (untap t)
+    (investigate))
+  ; Partner—Friends forever (You can have two commanders if both have this ability.)
+  (keyword partner-friends-forever))

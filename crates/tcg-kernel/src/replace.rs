@@ -533,7 +533,8 @@ impl Game {
                     return None;
                 }
                 match p.cause {
-                    Some(PatCause::Discard) if cause != Cause::Discard => return None,
+                    Some(PatCause::Discard) if !matches!(cause, Cause::Discard | Cause::Cycle) => return None,
+                    Some(PatCause::Cycle) if cause != Cause::Cycle => return None,
                     // 701.19c: a destruction that can't be regenerated, or of something that can't be.
                     Some(PatCause::Destroy)
                         if cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>

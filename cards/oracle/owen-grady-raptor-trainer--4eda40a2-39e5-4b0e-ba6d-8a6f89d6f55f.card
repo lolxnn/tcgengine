@@ -1,0 +1,18 @@
+(card "Owen Grady, Raptor Trainer"
+  (oracle-id "4eda40a2-39e5-4b0e-ba6d-8a6f89d6f55f")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier scientist)
+  (pt 3 2)
+  ; Partner with Blue, Loyal Raptor
+  (keyword partner-with (name "Blue, Loyal Raptor"))
+  ; {T}: Put your choice of a reach, menace, trample, or haste counter on target Dinosaur. Activate only as a sorcery.
+  ; (Your choice as it resolves: 0 reach, 1 menace, 2 trample, 3 haste.)
+  (activated (cost (tap)) :sorcery
+    (target t (permanents (subtype dinosaur)))
+    (choose-number k :by you :max 3)
+    (if (= k 0) (put-counters t reach 1))
+    (if (= k 1) (put-counters t menace 1))
+    (if (= k 2) (put-counters t trample 1))
+    (if (= k 3) (put-counters t haste 1))))

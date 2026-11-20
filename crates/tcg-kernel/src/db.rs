@@ -266,6 +266,12 @@ impl CardDb {
         self.cards.iter().position(|c| *c == d).map(|i| CardId(i as u32))
     }
 
+    /// 702.29: whether a card definition holds a cycling keyword's ability (cycling,
+    /// typecycling: the keywords whose names end in "cycling").
+    pub(crate) fn is_cycling_holder(&self, card: CardId) -> bool {
+        self.keyword_holders.iter().any(|(n, c)| *c == card && n.ends_with("cycling"))
+    }
+
     /// The generated definition holding a keyword's abilities, if it has activated ones.
     pub(crate) fn keyword_holder(&self, name: &str) -> Option<CardId> {
         self.keyword_holders.iter().find(|(n, _)| n == name).map(|x| x.1)

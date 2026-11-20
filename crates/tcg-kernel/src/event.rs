@@ -54,6 +54,9 @@ pub enum Cause {
     Sacrifice,
     /// 701.9
     Discard,
+    /// 702.29a, 702.29c: discarding a card to pay a cycling cost ("cycling" it); it is a discard
+    /// too (701.9a), so discard patterns see it.
+    Cycle,
     /// 701.13
     Exile,
     /// 608.2n, 608.3

@@ -1,0 +1,13 @@
+(card "Rom and Leeta, Unlikely Pair"
+  (oracle-id "b98ab107-3908-4425-89d3-634043bb4d4b")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ferengi bajoran)
+  (pt 4 3)
+  ; Seek out — Whenever you draw your second card each turn, create two tapped Treasure tokens.
+  (triggered (draws you) :nth 2
+    (create-tokens 2
+      (token "Treasure" (types artifact) (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      :tapped)))

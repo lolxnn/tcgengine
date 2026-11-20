@@ -795,6 +795,18 @@
       "text_hash": "6e689d7cfdc0f4bf"
     },
     {
+      "rule": "122.1b",
+      "status": "implemented",
+      "reasoning": "A keyword counter gives its keyword in layer 6 (613.1f), applied as layer 6 begins (counters' timestamps aren't kept: an earlier 'loses all abilities' removes it too, a recorded bound). The compiler refuses only decayed counters (decayed isn't implemented).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "52e7385ee48d4293"
+    },
+    {
       "rule": "122.1d",
       "status": "implemented",
       "reasoning": "A permanent with a stun counter that would become untapped has one stun counter removed instead: a game-rule replacement in the propose step, after prohibitions (one that can't untap anyway keeps its counter). The compiler's counter guard no longer refuses stun.",
@@ -1780,7 +1792,7 @@
     {
       "rule": "603.2",
       "status": "implemented",
-      "reasoning": "triggers.rs triggerable(): the pattern kinds trigger matching handles, exhaustive; the capability gate refuses triggers, delayed triggers and trigger modifiers of any other kind; a unit test matches a sample event of every triggerable kind (M1: catches a kind that compiles and never triggers).",
+      "reasoning": "Trigger option :nth N ('your second spell each turn'): only the Nth matching event of the turn, counted over this turn's log up to the event, departed objects read as they last existed (count_turn_matches, shared with this-turn).",
       "code": [
         "crates/tcg-kernel/src/triggers.rs",
         "crates/tcg-kernel/src/db.rs"
@@ -3274,6 +3286,18 @@
         "keywords"
       ],
       "text_hash": "caa00abf7bf5be4d"
+    },
+    {
+      "rule": "702.29c",
+      "status": "implemented",
+      "reasoning": "A discard paying a cycling keyword ability's cost has Cause::Cycle; (cycles x PRED) matches it (from the zone the card ends in); discard patterns accept it too, so 'cycle or discard' is (discarded …) and triggers once (702.29d).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "af2234f15e9975ce"
     },
     {
       "rule": "702.29e",

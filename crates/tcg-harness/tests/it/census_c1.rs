@@ -1247,3 +1247,112 @@ fn mana_of_any_one_color() {
     d.answer(Response::Number(3));
     assert_eq!(d.game.pool(P0)[3], 3);
 }
+
+/// Cycling a card is discarding it to pay a cycling cost: "whenever you cycle a card" triggers,
+/// and so does "whenever you discard a card" (702.29d: "cycle or discard" triggers once).
+/// CR: 702.29a, 702.29c, 702.29d
+#[test]
+fn cycling_triggers() {
+    let src = r#"(card "Cycler" (cost {5}) (types creature) (pt 5 5) (keyword cycling {0}))
+(card "Cycle Watcher" (cost {0}) (types enchantment)
+  (triggered (cycles x (owned-by you)) (gain-life you 2)))
+(card "Discard Watcher" (cost {0}) (types enchantment)
+  (triggered (discarded x (owned-by you)) (gain-life you 10)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Cycle Watcher", "Discard Watcher"], hand: vec!["Cycler"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Cycler", false);
+    d.activate(card);
+    d.pay(vec![Response::Object(card)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.life(P0), 32, "both: a cycle is a discard");
+}
+
+/// Jo Grant: cycling granted to historic cards in hand, and "whenever you cycle a card".
+/// CR: 702.29a, 700.6
+#[test]
+fn jo_grant_grants_cycling() {
+    let src = r#"(card "Old Relic" (cost {3}) (types artifact))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Jo Grant", "Plains", "Plains", "Plains"],
+            hand: vec!["Old Relic"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let jo = d.find(P0, "Jo Grant", true);
+    let relic = d.find(P0, "Old Relic", false);
+    d.activate(relic);
+    d.pay(vec![Response::Object(relic)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let plus = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .find(|o| o.id == jo)
+        .map_or(0, |o| o.counters.iter().filter(|(k, _)| k == "+1/+1").map(|(_, n)| *n).sum::<u32>());
+    assert_eq!(plus, 1);
+}
+
+/// "Whenever you cast your second spell each turn" and "whenever you draw your second card each
+/// turn": only the second matching event of the turn triggers.
+/// CR: 603.2
+#[test]
+fn nth_event_each_turn() {
+    let src = r#"(card "Second Spell Watcher" (cost {0}) (types enchantment)
+  (triggered (casts s any :by you) :nth 2 (gain-life you 5)))
+(card "Second Card Watcher" (cost {0}) (types enchantment)
+  (triggered (draws you) :nth 2 (gain-life you 100)))
+(card "Free Spell" (cost {0}) (types sorcery) (spell (gain-life you 0)))
+(card "Draw Three" (cost {0}) (types instant) (spell (draw you 3)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Second Spell Watcher"],
+            hand: vec!["Free Spell", "Free Spell", "Free Spell"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Second Card Watcher"], hand: vec!["Draw Three"], ..Spec::default() },
+    );
+    let base = d.game.life(P0);
+    let start = d.game.turn_number();
+    d.cast(P0, "Free Spell", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), base, "the first spell");
+    d.cast(P0, "Free Spell", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), base + 5, "the second spell");
+    d.cast(P0, "Free Spell", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), base + 5, "not the third");
+    // The opponent's turn: its draw step draws the first card; Draw Three the second (once).
+    let theirs = d.game.life(P1);
+    d.pass_until(|g| g.turn_number() == start + 1 && g.step() == Some(Step::PrecombatMain));
+    d.cast(P1, "Draw Three", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P1), theirs + 100, "the second card drawn this turn, once");
+}
+
+/// 122.1b: a keyword counter gives its keyword: a creature with a flying counter has flying
+/// (and can't be blocked by a creature without flying or reach).
+/// CR: 122.1b, 613.1f, 702.9b
+#[test]
+fn keyword_counters() {
+    let src = r#"(card "Give Wings" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (put-counters t flying 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Runeclaw Bear"], hand: vec!["Give Wings"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    assert!(!d.game.chars(bear).unwrap().has("flying"));
+    d.cast(P0, "Give Wings", &[TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    assert!(d.game.chars(bear).unwrap().has("flying"), "the flying counter gives flying");
+}

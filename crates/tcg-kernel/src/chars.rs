@@ -625,11 +625,15 @@ impl Game {
         // Fast path: no static ability functions anywhere and no recorded effect.
         if recorded.is_empty() && self.instantiate(&partial, Pass::Exists, hyp).is_empty() {
             let mut partial = partial;
+            self.apply_keyword_counters(&mut partial);
             self.apply_counters(&mut partial);
             return Projection { chars: partial, ..Projection::default() };
         }
         let mut latched: Vec<Inst> = Vec::new();
         for layer in LAYERS {
+            if layer == Layer::Ability {
+                self.apply_keyword_counters(&mut partial);
+            }
             // The effects whose existence, set and values can't change while the layers apply
             // (613.6: already applying; 611.2c-d: from a resolved spell or ability) are taken once
             // per layer; only the static abilities' effects are re-instantiated at each pick. (Taking
@@ -780,6 +784,45 @@ impl Game {
     }
 
     /// 122.1a, 613.4c: +1/+1 and -1/-1 counters.
+    /// 122.1b, 613.1f: keyword counters give their keywords (layer 6). Applied as layer 6 begins:
+    /// counters' timestamps aren't kept, so an earlier "loses all abilities" effect removes them
+    /// too (a recorded bound).
+    fn apply_keyword_counters(&self, partial: &mut Partial) {
+        const KEYWORDS: [&str; 15] = [
+            "flying",
+            "first-strike",
+            "double-strike",
+            "deathtouch",
+            "decayed",
+            "exalted",
+            "haste",
+            "hexproof",
+            "indestructible",
+            "lifelink",
+            "menace",
+            "reach",
+            "shadow",
+            "trample",
+            "vigilance",
+        ];
+        for (id, c) in partial.iter_mut() {
+            let Some(o) = self.state.object(*id) else { continue };
+            for (k, n) in &o.counters {
+                if *n == 0 || !KEYWORDS.contains(&k.as_str()) {
+                    continue;
+                }
+                if !c.abilities.iter().any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args.is_empty())
+                {
+                    c.abilities.push(AbilityInst {
+                        def: AbilityRef::Keyword(k.clone()),
+                        args: Vec::new(),
+                        provenance: Provenance::Granted { source: *id, key: (3, 0, 0, 0) },
+                    });
+                }
+            }
+        }
+    }
+
     fn apply_counters(&self, partial: &mut Partial) {
         for (id, c) in partial.iter_mut() {
             let Some(o) = self.state.object(*id) else { continue };

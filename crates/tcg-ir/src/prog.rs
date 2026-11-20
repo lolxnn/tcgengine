@@ -1115,6 +1115,9 @@ pub struct TriggerOpts {
     /// ("one or more creatures deal combat damage to a player": once for each player dealt
     /// damage, 603.2c), not once per batch ("your opponents are dealt combat damage").
     pub each_player: bool,
+    /// `:nth N` ("whenever you cast your second spell each turn", "draw your second card each
+    /// turn"): only for the Nth matching event of the turn.
+    pub nth: Option<u32>,
 }
 
 // The derived text without `chapter` when it is unset: abilities are hashed through their
@@ -1131,6 +1134,9 @@ impl core::fmt::Debug for TriggerOpts {
         }
         if self.each_player {
             d.field("each_player", &true);
+        }
+        if let Some(n) = &self.nth {
+            d.field("nth", n);
         }
         d.finish()
     }
@@ -1156,6 +1162,8 @@ pub enum PatCause {
     Alone,
     /// 701.9a, discarded by an effect (not as a cost).
     Discard,
+    /// 702.29c: discarded to pay a cycling cost (`cycles`).
+    Cycle,
     /// 701.8, a destruction that can be regenerated (701.19c).
     Destroy,
     /// 502.3: untapping during the untap step.

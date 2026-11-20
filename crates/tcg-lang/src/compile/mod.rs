@@ -165,8 +165,10 @@ pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
         "trample",
         "vigilance",
     ];
+    // 122.1b: keyword counters give their keyword (the kernel, layer 6); decayed isn't
+    // implemented, so its counter is still refused.
     let rule = if KEYWORD.iter().any(|w| n == *w || n.replace('-', "") == w.replace('-', "")) {
-        Some("122.1b, keyword counters")
+        (n == "decayed").then_some("122.1b, keyword counters (decayed)")
     } else {
         match n.as_str() {
             "shield" => Some("122.1c"),

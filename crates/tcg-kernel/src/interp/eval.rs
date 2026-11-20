@@ -67,59 +67,7 @@ impl Game {
                         None => (0, 0),
                     },
                 };
-                let full = log;
-                let log = &log[..end];
-                // An object that has since changed zones is read as the card it became (a stand-in
-                // for its last known characteristics, 608.2h, which aren't kept for history): a
-                // permanent that left the battlefield, a spell that was cast and resolved.
-                let stand_in = |mut o: ObjectId| {
-                    // 608.2h: its last known information, kept for the turn.
-                    if let Some(l) = self.state.lki(o) {
-                        return Some(l.chars.clone());
-                    }
-                    for _ in 0..8 {
-                        if self.state.object(o).is_some() {
-                            // Printed characteristics, never the projection: turn history is read
-                            // while the projection is computed (a static's condition, Foggy Swamp
-                            // Hunters); re-entering it would recurse forever.
-                            return self.base_chars(o);
-                        }
-                        o = full.iter().find_map(|e| match e.env.event {
-                            Event::Move { object, new: Some(n), .. } if object == o => Some(n),
-                            _ => None,
-                        })?;
-                    }
-                    None
-                };
-                let n = log[start..]
-                    .iter()
-                    .filter(|e| {
-                        let mut before = alloc::collections::BTreeMap::new();
-                        // 608.2h: a permanent that left is read as it last existed (its LKI, kept
-                        // for the turn), else as the card it became.
-                        match e.env.event {
-                            Event::Move { object, new: Some(_), from: Zone::Battlefield, .. } => {
-                                if let Some(c) = stand_in(object) {
-                                    before.insert(object, c);
-                                }
-                            }
-                            Event::LeftGame { object, from: Zone::Battlefield, .. } => {
-                                if let Some(l) = self.state.lki(object) {
-                                    before.insert(object, l.chars.clone());
-                                }
-                            }
-                            _ => {}
-                        }
-                        if let Event::Cast { spell } = e.env.event
-                            && self.state.object(spell).is_none()
-                            && let Some(c) = stand_in(spell)
-                        {
-                            before.insert(spell, c);
-                        }
-                        let mut env2 = env.to_vec();
-                        self.trigger_matches(p, ctx, &mut env2, e.env.cause, &e.env.event, &before)
-                    })
-                    .count();
+                let n = self.count_turn_matches(p, ctx, env, start, end);
                 Value::Int(n as i64)
             }
             // 802.2a: the player that creature attacks, or was attacking before it was removed.
@@ -558,7 +506,7 @@ impl Game {
                 log[start..].iter().any(|e| match &e.env.event {
                     Event::Move { new: Some(n), from: z, .. } if *n == id => {
                         from.is_none_or(|f| crate::interp::zone_of(f) == *z)
-                            && (!discarded || e.env.cause == Cause::Discard)
+                            && (!discarded || matches!(e.env.cause, Cause::Discard | Cause::Cycle))
                     }
                     // 111.1: a token created this turn entered the battlefield from no zone.
                     Event::CreateTokens { created, .. } => from.is_none() && !discarded && created.contains(&id),
@@ -677,5 +625,72 @@ impl Game {
             Pred::Or(ps) => ps.iter().any(|q| self.matches_in(cv, ctx, env, id, q)),
             Pred::Not(q) => !self.matches_in(cv, ctx, env, id, q),
         }
+    }
+}
+
+impl Game {
+    /// How many log events in `start..end` match a trigger pattern, reading an object that has
+    /// since changed zones as it last existed (608.2h): `this-turn`, `last-turn`, and `:nth`.
+    pub(crate) fn count_turn_matches(
+        &self,
+        p: &tcg_ir::EventPattern,
+        ctx: Ctx,
+        env: &[Value],
+        start: usize,
+        end: usize,
+    ) -> usize {
+        let full = self.state.log();
+        let log = &full[..end];
+        // An object that has since changed zones is read as the card it became (a stand-in
+        // for its last known characteristics, 608.2h, which aren't kept for history): a
+        // permanent that left the battlefield, a spell that was cast and resolved.
+        let stand_in = |mut o: ObjectId| {
+            // 608.2h: its last known information, kept for the turn.
+            if let Some(l) = self.state.lki(o) {
+                return Some(l.chars.clone());
+            }
+            for _ in 0..8 {
+                if self.state.object(o).is_some() {
+                    // Printed characteristics, never the projection: turn history is read
+                    // while the projection is computed (a static's condition, Foggy Swamp
+                    // Hunters); re-entering it would recurse forever.
+                    return self.base_chars(o);
+                }
+                o = full.iter().find_map(|e| match e.env.event {
+                    Event::Move { object, new: Some(n), .. } if object == o => Some(n),
+                    _ => None,
+                })?;
+            }
+            None
+        };
+        log[start..]
+            .iter()
+            .filter(|e| {
+                let mut before = alloc::collections::BTreeMap::new();
+                // 608.2h: a permanent that left is read as it last existed (its LKI, kept
+                // for the turn), else as the card it became.
+                match e.env.event {
+                    Event::Move { object, new: Some(_), from: Zone::Battlefield, .. } => {
+                        if let Some(c) = stand_in(object) {
+                            before.insert(object, c);
+                        }
+                    }
+                    Event::LeftGame { object, from: Zone::Battlefield, .. } => {
+                        if let Some(l) = self.state.lki(object) {
+                            before.insert(object, l.chars.clone());
+                        }
+                    }
+                    _ => {}
+                }
+                if let Event::Cast { spell } = e.env.event
+                    && self.state.object(spell).is_none()
+                    && let Some(c) = stand_in(spell)
+                {
+                    before.insert(spell, c);
+                }
+                let mut env2 = env.to_vec();
+                self.trigger_matches(p, ctx, &mut env2, e.env.cause, &e.env.event, &before)
+            })
+            .count()
     }
 }

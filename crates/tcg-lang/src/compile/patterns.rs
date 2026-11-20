@@ -94,6 +94,13 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p
         }
         // 701.9a: discarded by an effect (a cost's discard has cause Cost).
+        // (cycles NAME [PRED]): 702.29c, a card cycled (discarded to pay a cycling cost); the
+        // trigger works from the zone it ends up in. "Cycles or discards" is `discarded` (702.29d).
+        "cycles" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
+            (p.from, p.to, p.cause) = (Some(ZoneName::Hand), Some(ZoneName::Graveyard), Some(PatCause::Cycle));
+            p
+        }
         "discarded" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             (p.from, p.to, p.cause) = (Some(ZoneName::Hand), Some(ZoneName::Graveyard), Some(PatCause::Discard));
