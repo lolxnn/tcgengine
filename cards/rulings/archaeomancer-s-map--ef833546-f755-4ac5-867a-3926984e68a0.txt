@@ -1,0 +1,5 @@
+name: Archaeomancer's Map
+oracle_id: ef833546-f755-4ac5-867a-3926984e68a0
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): The last ability triggers only if that opponent controls more lands than you after the land enters the battlefield. The ability will check again as it tries to resolve. If that opponent doesn't still control more lands than you at that time, the ability won't resolve.

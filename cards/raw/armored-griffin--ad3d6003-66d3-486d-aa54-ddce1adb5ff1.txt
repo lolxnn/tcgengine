@@ -1,0 +1,9 @@
+name: Armored Griffin
+oracle_id: ad3d6003-66d3-486d-aa54-ddce1adb5ff1
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Griffin
+power/toughness: 2/3
+oracle_text:
+  Flying, vigilance
+keywords: Flying, Vigilance

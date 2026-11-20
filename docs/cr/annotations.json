@@ -4,10 +4,11 @@
     {
       "rule": "101.2",
       "status": "partial",
-      "reasoning": "Forbid rules drop matching proposed events before the first replacement and after each one; concession is exempt (104.3a).",
+      "reasoning": "'Can't cast' rules apply to every cast: from hand (cast_check) and during resolution (play-free; census r3).",
       "code": [
         "crates/tcg-kernel/src/frames/sba.rs",
-        "crates/tcg-kernel/src/replace.rs"
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2"
@@ -2721,10 +2722,11 @@
     {
       "rule": "701.9a",
       "status": "implemented",
-      "reasoning": "A discard is a move from hand to graveyard with the Discard cause, also when it pays a cost (fixed 2026-11-19: cost discards had the Cost cause, so 'if you've discarded a card this turn' and discard triggers missed them; madness will need the same).",
+      "reasoning": "A discard wherever the card goes: discard patterns don't require the graveyard, and a replacement's move of the replaced card keeps the discard (or cycling, sacrifice) cause (Inherit::cause; census r3).",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
-        "crates/tcg-kernel/src/cast/pay.rs"
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/interp/mod.rs"
       ],
       "tags": [
         "k2",

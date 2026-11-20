@@ -1,0 +1,8 @@
+(card "Hullcarver"
+  (oracle-id "931c2153-e5e5-4642-bff0-f9dadcc24c9a")
+  (cost {B})
+  (types artifact creature)
+  (subtypes robot assassin)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch))

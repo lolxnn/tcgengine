@@ -144,15 +144,15 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`
 - **`src/interp/exec.rs`** (738 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `ask_wait`, `start_pay`, `capture`, `handle_program`, `spell_targets`, `ask_new_target`, `grant_args_now`
-- **`src/interp/mod.rs`** (364 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
+- **`src/interp/mod.rs`** (376 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Prog`, `ProgFrame`
   - fns: `new`, `rule`, `with_inherit`, `propose`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
-- **`src/interp/verbs.rs`** (700 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
+- **`src/interp/verbs.rs`** (707 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
   - fns: `verb`
 - **`src/lib.rs`** (51 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (256 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/replace.rs`** (659 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
+- **`src/replace.rs`** (663 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
   - types: `Inherit`, `Pend`, `Wait`, `ProposeFrame`
   - fns: `new`, `mixed`, `propose`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `protected`, `forbidden`, `replacements`, `pattern_env`, `affected`, `damage_results`
 - **`src/setup.rs`** (153 lines): Game setup and limits (v0.5 §5.12).
@@ -192,9 +192,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/mod.rs`** (612 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
   - fns: `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `compile_card`, `compile_card_inner`
-- **`src/compile/mods.rs`** (297 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/mods.rs`** (305 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
-- **`src/compile/patterns.rs`** (296 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
+- **`src/compile/patterns.rs`** (298 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (194 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`

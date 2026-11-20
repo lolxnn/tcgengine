@@ -1,0 +1,8 @@
+name: Audacious Thief
+oracle_id: 5905c55a-f1d1-4021-a9af-f85b02ae21f3
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature attacks, you draw a card and you lose 1 life.

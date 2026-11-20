@@ -1,0 +1,11 @@
+name: Thopter Fabricator
+oracle_id: 8aab9181-c306-471a-8061-9a7a7654dab5
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever you draw your second card each turn, create a 1/1 colorless Thopter artifact creature token with flying.
+  Crew 2
+keywords: Flying, Crew

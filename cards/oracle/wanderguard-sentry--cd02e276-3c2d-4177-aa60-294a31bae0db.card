@@ -1,0 +1,10 @@
+(card "Wanderguard Sentry"
+  (oracle-id "cd02e276-3c2d-4177-aa60-294a31bae0db")
+  (cost {4}{U})
+  (types creature)
+  (subtypes drone)
+  (pt 3 3)
+  ; When this creature enters, look at target opponent's hand.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (look-at you (cards-in p hand))))

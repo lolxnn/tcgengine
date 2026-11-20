@@ -1,0 +1,9 @@
+name: Whetwheel
+oracle_id: c5b0cd1c-6f9b-4b48-9430-af78731e1a45
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {X}{X}, {T}: Target player mills X cards.
+  Morph {3} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, Mill

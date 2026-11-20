@@ -1,0 +1,8 @@
+name: Frozen Shade
+oracle_id: f75f9006-217d-4ec8-9c35-ceefe1c5ae4e
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Shade
+power/toughness: 0/1
+oracle_text:
+  {B}: This creature gets +1/+1 until end of turn.

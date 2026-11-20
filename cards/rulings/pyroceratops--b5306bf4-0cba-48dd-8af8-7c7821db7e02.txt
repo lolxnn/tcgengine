@@ -1,0 +1,5 @@
+name: Pyroceratops
+oracle_id: b5306bf4-0cba-48dd-8af8-7c7821db7e02
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

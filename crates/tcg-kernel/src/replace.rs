@@ -40,6 +40,10 @@ use crate::value::Value;
 pub(crate) struct Inherit {
     pub lineage: EventId,
     pub applied: Vec<RuleKey>,
+    /// The replaced event's cause: a discard, cycling or sacrifice moved elsewhere instead is
+    /// still that action (701.9a, 701.21a; census r3: a discard exiled instead triggered no
+    /// "whenever you discard"). A destruction replaced isn't a destruction (701.8a).
+    pub cause: Cause,
 }
 
 /// A proposed event on its way through the replacement step.
@@ -418,7 +422,7 @@ impl Game {
             }
             ReplaceAction::Instead(program) => {
                 let p = f.queue.remove(0);
-                let inherit = Inherit { lineage, applied: p.applied };
+                let inherit = Inherit { lineage, applied: p.applied, cause: p.cause };
                 let mut prog_env = env;
                 prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
                 let pf = ProgFrame::with_inherit(Prog::Rule(program.clone()), rule.ctx, prog_env, inherit);

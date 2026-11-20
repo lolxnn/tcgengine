@@ -1,0 +1,13 @@
+(card "Hook Swords"
+  (oracle-id "610e5fda-ff6c-408d-9d58-ba2b02c5101f")
+  (cost {2}{R/W})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.
+  (triggered (enters x (is this))
+    (as a (create-tokens 1 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1))))
+    (for-each t a (attach this t)))
+  ; During your turn, equipped creature gets +1/+1 and has first strike.
+  (static :if (your-turn) (affect (enchanted) (modify-pt 1 1) (add-ability (keyword first-strike))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

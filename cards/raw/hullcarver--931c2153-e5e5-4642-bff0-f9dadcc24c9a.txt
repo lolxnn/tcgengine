@@ -1,0 +1,9 @@
+name: Hullcarver
+oracle_id: 931c2153-e5e5-4642-bff0-f9dadcc24c9a
+layout: normal
+mana_cost: {B}
+type_line: Artifact Creature — Robot Assassin
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+keywords: Deathtouch

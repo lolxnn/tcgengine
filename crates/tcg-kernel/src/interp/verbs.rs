@@ -590,6 +590,13 @@ impl Game {
                     };
                     (Cause::PlayLand, e, Capture::Moved)
                 } else {
+                    // 101.2: a "can't cast" rule applies to a cast during resolution too (found in
+                    // census r3: free casts skipped it).
+                    if self.legal_mods(crate::chars::Subject::Player(ctx.you)).iter().any(
+                        |(m, mctx)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, &[], card, pred)),
+                    ) {
+                        return None;
+                    }
                     let cast = self.begin_cast_free(ctx.you, card);
                     return Some(Next::Call(Frame::Program(f.clone()), cast));
                 }

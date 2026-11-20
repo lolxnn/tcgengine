@@ -1,0 +1,7 @@
+name: Spinning Wheel Kick
+oracle_id: ed37ce4e-d84e-442a-ac4e-0512f358c138
+layout: normal
+mana_cost: {X}{X}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Target creature you control deals damage equal to its power to each of X target creatures and/or planeswalkers.

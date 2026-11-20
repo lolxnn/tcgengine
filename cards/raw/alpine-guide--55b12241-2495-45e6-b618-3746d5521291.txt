@@ -1,0 +1,10 @@
+name: Alpine Guide
+oracle_id: 55b12241-2495-45e6-b618-3746d5521291
+layout: normal
+mana_cost: {2}{R}
+type_line: Snow Creature — Human Scout
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you may search your library for a Mountain card, put that card onto the battlefield tapped, then shuffle.
+  This creature attacks each combat if able.
+  When this creature leaves the battlefield, sacrifice a Mountain.

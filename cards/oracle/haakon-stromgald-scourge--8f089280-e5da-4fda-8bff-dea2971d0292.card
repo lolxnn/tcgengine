@@ -1,0 +1,16 @@
+(card "Haakon, Stromgald Scourge"
+  (oracle-id "8f089280-e5da-4fda-8bff-dea2971d0292")
+  (cost {1}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie knight)
+  (pt 3 3)
+  ; You may cast this card from your graveyard, but not from anywhere else.
+  ; (113.6b: the restriction functions wherever the card is; no other permission lets it be cast
+  ; from another zone, rulings 2006-07-15.)
+  (static :zone graveyard (affect this (may-cast :from graveyard)))
+  (static :zone any (affect (players) (cant-cast (and (is this) (not (in-zone graveyard))))))
+  ; As long as Haakon is on the battlefield, you may cast Knight spells from your graveyard.
+  (static (affect (cards-in you graveyard (subtype knight)) (may-cast :from graveyard)))
+  ; When Haakon dies, you lose 2 life.
+  (triggered (dies x (is this)) (lose-life you 2)))

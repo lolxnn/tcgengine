@@ -1,0 +1,8 @@
+(card "Wanderbrine Preacher"
+  (oracle-id "4b4dcdb1-0017-494f-8d83-6706b188e575")
+  (cost {1}{W})
+  (types creature)
+  (subtypes merfolk cleric)
+  (pt 2 2)
+  ; Whenever this creature becomes tapped, you gain 2 life.
+  (triggered (becomes-tapped x (is this)) (gain-life you 2)))

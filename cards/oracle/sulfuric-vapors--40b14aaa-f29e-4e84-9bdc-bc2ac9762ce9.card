@@ -1,0 +1,7 @@
+(card "Sulfuric Vapors"
+  (oracle-id "40b14aaa-f29e-4e84-9bdc-bc2ac9762ce9")
+  (cost {3}{R})
+  (types enchantment)
+  ; If a red spell would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.
+  (static (replace (dealt-damage :source (s (and spell (color red))) :amount n)
+    (modify (amount (+ n 1))))))

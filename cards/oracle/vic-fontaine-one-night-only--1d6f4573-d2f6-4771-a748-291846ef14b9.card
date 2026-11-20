@@ -1,0 +1,11 @@
+(card "Vic Fontaine, One Night Only"
+  (oracle-id "1d6f4573-d2f6-4771-a748-291846ef14b9")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes illusion performer)
+  (pt 3 3)
+  ; Seek out — Whenever you draw your second card each turn, one or two target creatures each get +2/+0 and gain lifelink until end of turn.
+  (triggered (draws you) :nth 2
+    (target ts creature-permanent :up-to 2 :min 1)
+    (effect :end-of-turn (affect ts (modify-pt 2 0) (add-ability (keyword lifelink))))))

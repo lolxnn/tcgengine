@@ -202,6 +202,18 @@ impl ProgFrame {
 
     /// A `Propose` frame for events this program proposes.
     fn propose(&self, cause: Cause, events: Vec<Event>) -> Frame {
+        // A replacement's move of the replaced card keeps a discard's, cycling's or sacrifice's
+        // cause (Inherit::cause).
+        let cause = match &self.inherit {
+            Some(i)
+                if matches!(i.cause, Cause::Discard | Cause::Cycle | Cause::Sacrifice)
+                    && !events.is_empty()
+                    && events.iter().all(|e| matches!(e, Event::Move { .. })) =>
+            {
+                i.cause
+            }
+            _ => cause,
+        };
         Frame::Propose(Box::new(ProposeFrame::new(cause, events, self.inherit.as_ref())))
     }
 }

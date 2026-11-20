@@ -1,0 +1,61 @@
+{
+  "batch": "r3-02",
+  "cards": [
+    {"oracle_id": "1386d111-a2a7-4df1-91d7-947664126989", "name": "Charcoal Diamond", "outcome": "playable"},
+    {"oracle_id": "6b8c6104-c537-4025-83e2-e89c8668f3ba", "name": "Servo Schematic", "outcome": "playable"},
+    {"oracle_id": "ff3fae6e-d8a1-46b3-a6cc-fb4e8800ee68", "name": "Sanctum Plowbeast", "outcome": "playable"},
+    {"oracle_id": "610e5fda-ff6c-408d-9d58-ba2b02c5101f", "name": "Hook Swords", "outcome": "playable"},
+    {"oracle_id": "ac675899-25bb-4f06-9c8c-bf188024495f", "name": "Firemane Commando", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/batch-trigger-count", "sentence": "Whenever you attack with two or more creatures, draw a card."},
+       {"id": "prose/batch-trigger-count", "sentence": "Whenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you."},
+       {"id": "NEW", "proposed_id": "prose/attack-batch-attacked-players", "construct": "the players attacked by the creatures of an attack batch, fixed when the trigger fires ('if none of those creatures attacked you'), readable in the effect; one-or-more binds only the first attacker, :defender triggers once per attacked player, and a resolution-time check of (defending-player a) would see creatures removed from combat (ruling: it doesn't matter what happens to the attackers in response)", "rule": "508.1, 603.2c", "pattern": "none of those creatures attacked you|if (none|any) of those creatures (attacked|are attacking) you", "corpus_matches": 1, "sentence": "Whenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you."}
+     ]},
+    {"oracle_id": "cd02e276-3c2d-4177-aa60-294a31bae0db", "name": "Wanderguard Sentry", "outcome": "playable"},
+    {"oracle_id": "5effb651-f9e0-4c14-8192-bd0e132b8d5d", "name": "Bitterbloom Bearer", "outcome": "playable"},
+    {"oracle_id": "e4b036ef-5319-4ccc-8777-7b1298119f90", "name": "Knight of Infamy", "outcome": "playable"},
+    {"oracle_id": "91081181-aec6-47de-b8ef-241a2f4fe880", "name": "Mad Prophet", "outcome": "playable"},
+    {"oracle_id": "83f1408e-8270-49b4-9d3f-eacfd3645543", "name": "Hero of Bretagard", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/batch-trigger-count", "sentence": "Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, put that many +1/+1 counters on this creature."},
+       {"id": "NEW", "proposed_id": "prose/event-cause-controller", "construct": "a filter on an event pattern (zone change, destruction, discard) by the controller of the spell or ability whose effect caused the event ('a spell or ability you control exiles', 'a spell or ability an opponent controls causes you to discard', 'destroys'); patterns have :cause kinds (sacrifice, discard, cycle) but no cause controller, and the kernel doesn't record who caused a move (see prose/exiled-by-player)", "rule": "603.2", "pattern": "(a|another) spell or ability (you|an opponent) controls? (exiles|destroys|returns|causes|puts)", "corpus_matches": 20, "sentence": "Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, put that many +1/+1 counters on this creature."}
+     ]},
+    {"oracle_id": "9f5277e8-1cbe-478c-a8bc-ac028f13305e", "name": "Harbinger of the Tides", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/flash-if-additional-cost", "sentence": "You may cast this spell as though it had flash if you pay {2} more to cast it."}
+     ]},
+    {"oracle_id": "2e80d632-cf84-4562-8c93-5850cceb5bec", "name": "Tackle Artist", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/amount-of-mana-spent-to-cast", "sentence": "If five or more mana was spent to cast that spell, put two +1/+1 counters on this creature instead."}
+     ]},
+    {"oracle_id": "da6a9a2e-7bed-46d7-b7dc-18d4a220b81e", "name": "Pitchstone Wall", "outcome": "playable"},
+    {"oracle_id": "72eaaa73-3263-46e9-aa86-5862d3aed20a", "name": "Call to Arms", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/chosen-player", "sentence": "As this enchantment enters, choose a color and an opponent."},
+       {"id": "NEW", "proposed_id": "prose/most-common-color", "construct": "the most common color(s) among a set of permanents, with ties (an expression or predicate: 'the chosen color is the most common color among … but isn't tied', 'shares a color with the most common color … or a color tied for most common'); with a literal color it composes as per-color count comparisons (the Djinns), but a chosen color can't be compared against the other four colors: (chosen) is an opaque int and there is no if-expression or color-equality test", "rule": "105.2", "pattern": "most common color", "corpus_matches": 9, "sentence": "White creatures get +1/+1 as long as the chosen color is the most common color among nontoken permanents the chosen player controls but isn't tied for most common."},
+       {"id": "NEW", "proposed_id": "prose/most-common-color", "construct": "as above (state trigger on the same condition)", "rule": "105.2", "pattern": "most common color", "corpus_matches": 9, "sentence": "When the chosen color isn't the most common color among nontoken permanents the chosen player controls or is tied for most common, sacrifice this enchantment."}
+     ]},
+    {"oracle_id": "40b14aaa-f29e-4e84-9bdc-bc2ac9762ce9", "name": "Sulfuric Vapors", "outcome": "playable"},
+    {"oracle_id": "da8dd2ee-0ce3-4ce6-abb9-7444cefcbe83", "name": "Flames of the Raze-Boar", "outcome": "playable"},
+    {"oracle_id": "4f4358cb-59df-46d9-be27-69929f5a615c", "name": "Ishgard, the Holy See // Faith & Grief", "outcome": "blocked",
+     "gaps": [
+       {"id": "NEW", "proposed_id": "prose/play-land-adventurer-from-exile", "construct": "playing a land adventurer card from exile after its Adventure resolved (716.3d 'that player may play it'); the card compiles and tcg check reports playable, but the kernel only lets an on-Adventure card be cast: playable_lands (crates/tcg-kernel/src/frames/mod.rs) offers exiled lands only with a MayPlay modification and never consults State::on_adventure, so the land half could never be played from exile", "rule": "716.3d", "pattern": "you may play the land later from exile", "corpus_matches": 4, "sentence": "Return up to two target artifact and/or enchantment cards from your graveyard to your hand. (Then exile this card. You may play the land later from exile.)"}
+     ]},
+    {"oracle_id": "49f2cbc3-bd03-48e6-b1c4-d7f315b8579d", "name": "Taigam, Master Opportunist", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/suspend", "sentence": "If it doesn't have suspend, it gains suspend."}
+     ]},
+    {"oracle_id": "fee680c6-afe2-4321-9d8a-8f81a612a53b", "name": "Sorin, Imperious Bloodlord", "outcome": "playable"},
+    {"oracle_id": "ed37ce4e-d84e-442a-ac4e-0512f358c138", "name": "Spinning Wheel Kick", "outcome": "playable"}
+  ],
+  "prelude_proposals": [],
+  "doubts": [
+    "Pitchstone Wall: written as (discarded d (owned-by you)) like Brallin; (discarded …) fixes :to graveyard, so a madness discard (exiled instead) wouldn't trigger, though 'whenever you discard' should; the return uses (new-object d), assumed a no-op if the card left the graveyard before resolution.",
+    "Sulfuric Vapors: 'red spell' as (and spell (color red)) on the damage source (spell = on the stack, copies included); no :to so it covers permanents and players as Furnace of Rath does.",
+    "Hook Swords: 'equipped creature' read as (enchanted), as Cryptic Coat/Batterskull do; the static is (static :if (your-turn) …).",
+    "Spinning Wheel Kick: two target groups (the source creature may also be one of the X targets, as the wording allows); power read once at resolution and the damage dealt in one (together …) batch. Flames of the Raze-Boar likewise deals the 2 damage in (together …).",
+    "Wanderguard Sentry: 'look at target opponent's hand' as (look-at you (cards-in p hand)).",
+    "Call to Arms (blocked): scratch shows choose-color/remember, a literal-color comparison static and the (state …) sacrifice trigger compose; only the chosen player and the chosen-vs-other-colors comparison are missing.",
+    "Ishgard (blocked): reported as a kernel gap though tcg check says playable; a reviewer should confirm that land adventurers can't be played from exile (frames/mod.rs playable_lands ignores on_adventure)."
+  ]
+}

@@ -1,0 +1,7 @@
+name: Mirror of Life Trapping
+oracle_id: 3ec7ae18-b203-49bd-95f9-ad5482459a23
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Whenever a creature enters, if it was cast, exile it, then return all other permanent cards exiled with this artifact to the battlefield under their owners' control.

@@ -1,0 +1,10 @@
+name: Sorin, Imperious Bloodlord
+oracle_id: fee680c6-afe2-4321-9d8a-8f81a612a53b
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Planeswalker — Sorin
+loyalty: 4
+oracle_text:
+  +1: Target creature you control gains deathtouch and lifelink until end of turn. If it's a Vampire, put a +1/+1 counter on it.
+  +1: You may sacrifice a Vampire. When you do, Sorin deals 3 damage to any target and you gain 3 life.
+  −3: You may put a Vampire creature card from your hand onto the battlefield.

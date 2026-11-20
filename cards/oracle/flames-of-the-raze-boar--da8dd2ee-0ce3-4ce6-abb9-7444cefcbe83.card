@@ -1,0 +1,11 @@
+(card "Flames of the Raze-Boar"
+  (oracle-id "da8dd2ee-0ce3-4ce6-abb9-7444cefcbe83")
+  (cost {5}{R})
+  (types instant)
+  ; Flames of the Raze-Boar deals 4 damage to target creature an opponent controls. Then Flames of the Raze-Boar deals 2 damage to each other creature that player controls if you control a creature with power 4 or greater.
+  (spell
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (damage this 4 t)
+    (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+      (together (for-each c (permanents (and creature (controlled-by (controller-of t)) (not (is t))))
+        (damage this 2 c))))))

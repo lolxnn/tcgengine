@@ -1,0 +1,10 @@
+name: Poison-Blade Mentor
+oracle_id: 60a3345c-3234-4f4b-baab-df12dad6b44b
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Assassin
+power/toughness: 2/1
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Whenever this creature attacks, another target Assassin you control gains deathtouch until end of turn.
+keywords: Deathtouch

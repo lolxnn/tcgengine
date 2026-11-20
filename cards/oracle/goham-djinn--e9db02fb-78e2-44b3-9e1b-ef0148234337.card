@@ -1,0 +1,16 @@
+(card "Goham Djinn"
+  (oracle-id "e9db02fb-78e2-44b3-9e1b-ef0148234337")
+  (cost {5}{B})
+  (types creature)
+  (subtypes djinn)
+  (pt 5 5)
+  ; {1}{B}: Regenerate this creature.
+  (activated (cost {1}{B}) (regenerate this))
+  ; This creature gets -2/-2 as long as black is the most common color among all permanents or is tied for most common.
+  ; (Black is most common or tied exactly when no other color is on more permanents than black.)
+  (static
+    :if (and (>= (count (permanents (color black))) (count (permanents (color white))))
+             (>= (count (permanents (color black))) (count (permanents (color blue))))
+             (>= (count (permanents (color black))) (count (permanents (color red))))
+             (>= (count (permanents (color black))) (count (permanents (color green)))))
+    (affect this (modify-pt -2 -2))))

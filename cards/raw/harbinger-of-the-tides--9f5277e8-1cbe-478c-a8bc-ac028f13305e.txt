@@ -1,0 +1,9 @@
+name: Harbinger of the Tides
+oracle_id: 9f5277e8-1cbe-478c-a8bc-ac028f13305e
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 2/2
+oracle_text:
+  You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)
+  When this creature enters, you may return target tapped creature an opponent controls to its owner's hand.

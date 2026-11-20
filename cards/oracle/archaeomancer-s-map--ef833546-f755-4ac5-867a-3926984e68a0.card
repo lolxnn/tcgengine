@@ -1,0 +1,17 @@
+(card "Archaeomancer's Map"
+  (oracle-id "ef833546-f755-4ac5-867a-3926984e68a0")
+  (cost {2}{W})
+  (types artifact)
+  ; When this artifact enters, search your library for up to two basic Plains cards, reveal them, put them into your hand, then shuffle.
+  (triggered (enters x (is this))
+    (search c you library (and land (supertype basic) (subtype plains)) 2)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; Whenever a land an opponent controls enters, if that player controls more lands than you, you may put a land card from your hand onto the battlefield.
+  ; (Intervening if: checked again on resolution, ruling 2021-04-16.)
+  (triggered (enters x (and land (controlled-by (opponents))))
+    :if (> (count (permanents (and land (controlled-by (controller-of x)))))
+           (count (permanents (and land (controlled-by you)))))
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield)))

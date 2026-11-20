@@ -1,0 +1,13 @@
+(card "Thopter Fabricator"
+  (oracle-id "8aab9181-c306-471a-8061-9a7a7654dab5")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw your second card each turn, create a 1/1 colorless Thopter artifact creature token with flying.
+  (triggered (draws you) :nth 2
+    (create-tokens 1 (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
+  ; Crew 2
+  (keyword crew 2))

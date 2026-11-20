@@ -1,0 +1,12 @@
+(card "Poison-Blade Mentor"
+  (oracle-id "60a3345c-3234-4f4b-baab-df12dad6b44b")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 2 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature attacks, another target Assassin you control gains deathtouch until end of turn.
+  (triggered (attacks x (is this))
+    (target t (permanents (and (subtype assassin) other (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword deathtouch))))))

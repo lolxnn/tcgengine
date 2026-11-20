@@ -1,0 +1,5 @@
+name: Voyager Staff
+oracle_id: 4573f044-7011-412e-81bd-ae8d0c21283b
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): If a creature token is exiled by Voyager Staff's ability, it will cease to exist. It won't return to the battlefield.

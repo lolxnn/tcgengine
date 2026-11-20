@@ -1,0 +1,5 @@
+name: Servo Schematic
+oracle_id: 6b8c6104-c537-4025-83e2-e89c8668f3ba
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Servo Schematic's ability doesn't allow you to sacrifice it whenever you'd like. You must find another way to get Servo Schematic into the graveyard.

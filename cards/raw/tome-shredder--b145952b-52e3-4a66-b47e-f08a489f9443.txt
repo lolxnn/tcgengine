@@ -1,0 +1,10 @@
+name: Tome Shredder
+oracle_id: b145952b-52e3-4a66-b47e-f08a489f9443
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Wolf
+power/toughness: 2/2
+oracle_text:
+  Haste
+  {T}, Exile an instant or sorcery card from your graveyard: Put a +1/+1 counter on this creature.
+keywords: Haste

@@ -1,0 +1,6 @@
+name: Sulfuric Vapors
+oracle_id: 40b14aaa-f29e-4e84-9bdc-bc2ac9762ce9
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the red spell damages more than one target, add 1 to each target.
+- 2004-10-04 (wotc): The ability is a replacement effect which is applied when damage would become dealt.

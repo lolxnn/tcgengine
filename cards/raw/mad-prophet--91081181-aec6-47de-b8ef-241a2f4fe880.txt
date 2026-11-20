@@ -1,0 +1,10 @@
+name: Mad Prophet
+oracle_id: 91081181-aec6-47de-b8ef-241a2f4fe880
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  Haste
+  {T}, Discard a card: Draw a card.
+keywords: Haste

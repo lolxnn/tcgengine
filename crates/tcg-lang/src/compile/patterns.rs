@@ -98,12 +98,14 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         // trigger works from the zone it ends up in. "Cycles or discards" is `discarded` (702.29d).
         "cycles" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
-            (p.from, p.to, p.cause) = (Some(ZoneName::Hand), Some(ZoneName::Graveyard), Some(PatCause::Cycle));
+            (p.from, p.to, p.cause) = (Some(ZoneName::Hand), None, Some(PatCause::Cycle));
             p
         }
         "discarded" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
-            (p.from, p.to, p.cause) = (Some(ZoneName::Hand), Some(ZoneName::Graveyard), Some(PatCause::Discard));
+            // 701.9a: a discard wherever the card goes (a madness card is exiled instead, 702.35a,
+            // and is still discarded: census r3).
+            (p.from, p.to, p.cause) = (Some(ZoneName::Hand), None, Some(PatCause::Discard));
             p
         }
         // 700.4: "dies" is put into a graveyard from the battlefield, as a creature.

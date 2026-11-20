@@ -1,0 +1,7 @@
+name: Combustion Technique
+oracle_id: 522a04ff-cbfe-47b0-bd29-ef6fc27a6905
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant — Lesson
+oracle_text:
+  Combustion Technique deals damage equal to 2 plus the number of Lesson cards in your graveyard to target creature. If that creature would die this turn, exile it instead.

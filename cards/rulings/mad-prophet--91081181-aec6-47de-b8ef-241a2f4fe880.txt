@@ -1,0 +1,5 @@
+name: Mad Prophet
+oracle_id: 91081181-aec6-47de-b8ef-241a2f4fe880
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Discarding a card is part of the ability’s activation cost. You can’t activate the ability if you have no cards in hand.

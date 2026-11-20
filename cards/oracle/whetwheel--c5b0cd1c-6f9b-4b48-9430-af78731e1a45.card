@@ -1,0 +1,10 @@
+(card "Whetwheel"
+  (oracle-id "c5b0cd1c-6f9b-4b48-9430-af78731e1a45")
+  (cost {4})
+  (types artifact)
+  ; {X}{X}, {T}: Target player mills X cards.
+  (activated (cost {X}{X} (tap))
+    (target p (players))
+    (mill p x))
+  ; Morph {3}
+  (keyword morph {3}))

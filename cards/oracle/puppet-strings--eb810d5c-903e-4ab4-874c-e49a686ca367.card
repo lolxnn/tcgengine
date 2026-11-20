@@ -1,0 +1,10 @@
+(card "Puppet Strings"
+  (oracle-id "eb810d5c-903e-4ab4-874c-e49a686ca367")
+  (cost {3})
+  (types artifact)
+  ; {2}, {T}: You may tap or untap target creature.
+  ; (Tapping a tapped permanent, or untapping an untapped one, does nothing, so the choice is
+  ; whether to change it.)
+  (activated (cost {2} (tap))
+    (target t creature-permanent)
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t)))))

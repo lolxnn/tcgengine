@@ -1,0 +1,7 @@
+name: Voyager Staff
+oracle_id: 4573f044-7011-412e-81bd-ae8d0c21283b
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {2}, Sacrifice this artifact: Exile target creature. Return the exiled card to the battlefield under its owner's control at the beginning of the next end step.

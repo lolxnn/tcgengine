@@ -1,0 +1,11 @@
+(card "Tome Shredder"
+  (oracle-id "b145952b-52e3-4a66-b47e-f08a489f9443")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wolf)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; {T}, Exile an instant or sorcery card from your graveyard: Put a +1/+1 counter on this creature.
+  (activated (cost (tap) (exile-from c (cards-in you graveyard (or instant sorcery))))
+    (put-counters this +1/+1 1)))

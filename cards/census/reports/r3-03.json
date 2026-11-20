@@ -1,0 +1,40 @@
+{
+  "batch": "r3-03",
+  "cards": [
+    {"oracle_id": "3ec7ae18-b203-49bd-95f9-ad5482459a23", "name": "Mirror of Life Trapping", "outcome": "playable"},
+    {"oracle_id": "4573f044-7011-412e-81bd-ae8d0c21283b", "name": "Voyager Staff", "outcome": "playable"},
+    {"oracle_id": "eaa1634e-6ba1-41c2-91c0-967b36d13e14", "name": "Prophet of the Peak", "outcome": "playable"},
+    {"oracle_id": "2283e409-c6c7-4de9-899b-2b3caea5f35e", "name": "Instant Ramen", "outcome": "playable"},
+    {"oracle_id": "7d71a78d-fda8-424d-b343-b901a0df3acf", "name": "Seht's Tiger", "outcome": "blocked",
+     "gaps": [{"id": "prose/player-protection-from-quality", "sentence": "When this creature enters, you gain protection from the color of your choice until end of turn."}]},
+    {"oracle_id": "b5306bf4-0cba-48dd-8af8-7c7821db7e02", "name": "Pyroceratops", "outcome": "playable"},
+    {"oracle_id": "ad3d6003-66d3-486d-aa54-ddce1adb5ff1", "name": "Armored Griffin", "outcome": "playable"},
+    {"oracle_id": "efb11270-4b5a-4c52-862f-1d24c6b95d73", "name": "Lotus-Eye Mystics", "outcome": "playable"},
+    {"oracle_id": "27e6de72-68c4-4154-807f-5944fe97c92b", "name": "Meng Huo's Horde", "outcome": "playable"},
+    {"oracle_id": "0abcf934-2552-4885-bbe7-38d93ce0e642", "name": "Penumbra Kavu", "outcome": "playable"},
+    {"oracle_id": "cbb6c481-bcf1-459d-a6fb-bb46cc521368", "name": "Minotaur Sureshot", "outcome": "playable"},
+    {"oracle_id": "f75f9006-217d-4ec8-9c35-ceefe1c5ae4e", "name": "Frozen Shade", "outcome": "playable"},
+    {"oracle_id": "39940633-ef64-408e-ae8f-ade201fe7f06", "name": "Pestilent Wolf", "outcome": "playable"},
+    {"oracle_id": "c815d510-73c9-4a8b-9947-f478a2f5297d", "name": "Gravestorm", "outcome": "playable"},
+    {"oracle_id": "cf14d4e5-5965-45ad-97f7-26facf2884b5", "name": "Fertile Ground", "outcome": "playable"},
+    {"oracle_id": "7578a192-82e5-43ff-8dee-225f313c484a", "name": "Run Behind", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "proposed_id": "prose/cost-reduction-conditioned-on-targets",
+               "construct": "a spell's own cost reduction whose condition reads its chosen targets ('costs {N} less to cast if it targets X'). (static :zone stack (cost-reduction (and (is this) (targets PRED)) N)) compiles and applies at 601.2f once targets are on the stack data, but the castability probe (payable_modes / prospective_mana_cost in cast/check.rs) prices the card in hand with no targets, so (targets …) is false there: with only the reduced amount of mana the spell is never offered, though 601.2c targets precede 601.2f cost determination. Castability needs to consider the reduction available for some legal target choice.",
+               "rule": "601.2c, 601.2f",
+               "pattern": "costs? \\{[0-9x]+\\} less to cast if it targets",
+               "corpus_matches": 43,
+               "sentence": "This spell costs {1} less to cast if it targets an attacking creature."}]},
+    {"oracle_id": "1d6f4573-d2f6-4771-a748-291846ef14b9", "name": "Vic Fontaine, One Night Only", "outcome": "playable"},
+    {"oracle_id": "7932ab35-39dc-4500-aa44-2ad7228f0d2a", "name": "Malcolm, the Eyes", "outcome": "playable"},
+    {"oracle_id": "55b12241-2495-45e6-b618-3746d5521291", "name": "Alpine Guide", "outcome": "playable"},
+    {"oracle_id": "9093e6f1-12bc-4dfb-bc78-6ead0752ad61", "name": "Walk the Plank", "outcome": "playable"}
+  ],
+  "prelude_proposals": [],
+  "doubts": [
+    "Mirror of Life Trapping: 'if it was cast' is written as the enters pattern (enters x (and creature (not token)) :from stack): a nontoken permanent entering from the stack is a resolving permanent spell that is a card, so it was cast (601.2a, 608.3); a token from the stack is a copy of a spell, never cast (707.10). The fact can't change, so the intervening if needs no recheck. A reviewer should confirm no card is put on the stack without being cast in our model.",
+    "Gravestorm: 'target opponent may exile a card from their graveyard. If that player doesn't' is (as exiled (pay (cost (exile-from c (cards-in p graveyard))) :by p :optional)) then (if (not exiled) (may :by you (draw you 1))); with an empty graveyard the pay fails, so 'doesn't' holds and you may draw.",
+    "Meng Huo's Horde: vanilla (no Oracle text), so no .card file is written; it is read from cards/raw (reported playable on that basis, not via tcg check of a .card).",
+    "Run Behind (blocked): the rest of the card composes (checked in target/census-scratch/r3-03/run-part.card): the owner's top-or-bottom choice as (as b (may :by (owner-of t) (move t :to library :position bottom))) (if (not b) (move t :to library)). Seht's Tiger (blocked): flash, choose-color and the end-of-turn effect compose (seht-part.card); (affect you (protection (color-is c))) compiles playable but the kernel enforces only protection from everything for players, per the gap's description.",
+    "Alpine Guide: 'sacrifice a Mountain' on leaving is (choose m (permanents (and (subtype mountain) (controlled-by you))) :by you) (sacrifice m), the Smallpox pattern; with no Mountain nothing happens."
+  ]
+}

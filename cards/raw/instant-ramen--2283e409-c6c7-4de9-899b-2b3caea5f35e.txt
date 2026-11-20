@@ -1,0 +1,10 @@
+name: Instant Ramen
+oracle_id: 2283e409-c6c7-4de9-899b-2b3caea5f35e
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Food
+oracle_text:
+  Flash
+  When this artifact enters, draw a card.
+  {2}, {T}, Sacrifice this artifact: You gain 3 life.
+keywords: Flash

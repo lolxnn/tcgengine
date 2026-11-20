@@ -1,0 +1,10 @@
+name: Sanctum Plowbeast
+oracle_id: ff3fae6e-d8a1-46b3-a6cc-fb4e8800ee68
+layout: normal
+mana_cost: {4}{W}{U}
+type_line: Artifact Creature — Beast
+power/toughness: 3/6
+oracle_text:
+  Defender
+  Plainscycling {2}, islandcycling {2} ({2}, Discard this card: Search your library for a Plains or Island card, reveal it, put it into your hand, then shuffle.)
+keywords: Islandcycling, Plainscycling, Landcycling, Typecycling, Defender, Cycling

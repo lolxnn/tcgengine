@@ -1,0 +1,10 @@
+name: Goham Djinn
+oracle_id: e9db02fb-78e2-44b3-9e1b-ef0148234337
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Djinn
+power/toughness: 5/5
+oracle_text:
+  {1}{B}: Regenerate this creature.
+  This creature gets -2/-2 as long as black is the most common color among all permanents or is tied for most common.
+keywords: Regenerate

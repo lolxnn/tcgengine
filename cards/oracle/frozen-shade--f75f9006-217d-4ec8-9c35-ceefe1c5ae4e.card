@@ -1,0 +1,8 @@
+(card "Frozen Shade"
+  (oracle-id "f75f9006-217d-4ec8-9c35-ceefe1c5ae4e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes shade)
+  (pt 0 1)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

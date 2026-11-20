@@ -1,0 +1,8 @@
+name: Penumbra Kavu
+oracle_id: 0abcf934-2552-4885-bbe7-38d93ce0e642
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Kavu
+power/toughness: 3/3
+oracle_text:
+  When this creature dies, create a 3/3 black Kavu creature token.

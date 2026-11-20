@@ -1,0 +1,10 @@
+name: Tackle Artist
+oracle_id: 2e80d632-cf84-4562-8c93-5850cceb5bec
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Orc Sorcerer
+power/toughness: 4/3
+oracle_text:
+  Trample
+  Opus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, put two +1/+1 counters on this creature instead.
+keywords: Trample, Opus

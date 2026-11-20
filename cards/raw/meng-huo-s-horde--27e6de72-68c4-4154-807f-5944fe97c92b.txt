@@ -1,0 +1,7 @@
+name: Meng Huo's Horde
+oracle_id: 27e6de72-68c4-4154-807f-5944fe97c92b
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Soldier
+power/toughness: 4/5
+oracle_text: (none)

@@ -1,0 +1,9 @@
+(card "Gravestorm"
+  (oracle-id "c815d510-73c9-4a8b-9947-f478a2f5297d")
+  (cost {B}{B}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, target opponent may exile a card from their graveyard. If that player doesn't, you may draw a card.
+  (triggered (step-begins upkeep :of you)
+    (target p (opponents))
+    (as exiled (pay (cost (exile-from c (cards-in p graveyard))) :by p :optional))
+    (if (not exiled) (may :by you (draw you 1)))))

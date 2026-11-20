@@ -1,0 +1,8 @@
+name: Wanderbrine Preacher
+oracle_id: 4b4dcdb1-0017-494f-8d83-6706b188e575
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Merfolk Cleric
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature becomes tapped, you gain 2 life.

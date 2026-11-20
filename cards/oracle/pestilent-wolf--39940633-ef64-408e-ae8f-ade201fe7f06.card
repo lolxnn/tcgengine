@@ -1,0 +1,8 @@
+(card "Pestilent Wolf"
+  (oracle-id "39940633-ef64-408e-ae8f-ade201fe7f06")
+  (cost {1}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 2 2)
+  ; {2}{G}: This creature gains deathtouch until end of turn.
+  (activated (cost {2}{G}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

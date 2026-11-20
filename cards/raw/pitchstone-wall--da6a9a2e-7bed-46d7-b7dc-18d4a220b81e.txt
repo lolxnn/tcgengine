@@ -1,0 +1,10 @@
+name: Pitchstone Wall
+oracle_id: da6a9a2e-7bed-46d7-b7dc-18d4a220b81e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Wall
+power/toughness: 2/5
+oracle_text:
+  Defender (This creature can't attack.)
+  Whenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand.
+keywords: Defender

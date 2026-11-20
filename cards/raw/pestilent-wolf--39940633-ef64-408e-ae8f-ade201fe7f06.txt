@@ -1,0 +1,8 @@
+name: Pestilent Wolf
+oracle_id: 39940633-ef64-408e-ae8f-ade201fe7f06
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Wolf
+power/toughness: 2/2
+oracle_text:
+  {2}{G}: This creature gains deathtouch until end of turn.

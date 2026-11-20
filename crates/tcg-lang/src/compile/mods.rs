@@ -208,10 +208,18 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             l.get(1).ok_or_else(|| Error { message: "(can-block-only PRED)".into(), span: x.span() })?,
             cx,
         )?),
-        "protection" => Mod::Protection(pred(
-            l.get(1).ok_or_else(|| Error { message: "(protection PRED)".into(), span: x.span() })?,
-            cx,
-        )?),
+        "protection" => {
+            let q = pred(l.get(1).ok_or_else(|| Error { message: "(protection PRED)".into(), span: x.span() })?, cx)?;
+            // 702.16: a player's protection is enforced only from everything (702.16j); from a
+            // quality it would compile and do nothing (Seht's Tiger, census r3).
+            if cx.it == Some(Ty::Player) && q != Pred::Any {
+                return err(
+                    x,
+                    "a player's protection from a quality isn't implemented yet (CR 702.16): only (protection any)",
+                );
+            }
+            Mod::Protection(q)
+        }
         "extra-land-drops" => Mod::ExtraLandDrops(
             l.get(1)
                 .and_then(Sx::atom)

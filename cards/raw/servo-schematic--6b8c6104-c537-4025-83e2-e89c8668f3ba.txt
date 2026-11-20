@@ -1,0 +1,7 @@
+name: Servo Schematic
+oracle_id: 6b8c6104-c537-4025-83e2-e89c8668f3ba
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters or is put into a graveyard from the battlefield, create a 1/1 colorless Servo artifact creature token.

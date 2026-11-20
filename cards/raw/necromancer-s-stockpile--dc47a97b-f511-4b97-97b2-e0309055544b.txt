@@ -1,0 +1,7 @@
+name: Necromancer's Stockpile
+oracle_id: dc47a97b-f511-4b97-97b2-e0309055544b
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment
+oracle_text:
+  {1}{B}, Discard a creature card: Draw a card. If the discarded card was a Zombie card, create a tapped 2/2 black Zombie creature token.

@@ -1,0 +1,7 @@
+name: Puppet Strings
+oracle_id: eb810d5c-903e-4ab4-874c-e49a686ca367
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: You may tap or untap target creature.

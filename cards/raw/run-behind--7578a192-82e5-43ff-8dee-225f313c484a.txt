@@ -1,0 +1,8 @@
+name: Run Behind
+oracle_id: 7578a192-82e5-43ff-8dee-225f313c484a
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {1} less to cast if it targets an attacking creature.
+  Target creature's owner puts it on their choice of the top or bottom of their library.

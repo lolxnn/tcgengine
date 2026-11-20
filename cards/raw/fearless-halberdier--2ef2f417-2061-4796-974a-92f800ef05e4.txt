@@ -1,0 +1,7 @@
+name: Fearless Halberdier
+oracle_id: 2ef2f417-2061-4796-974a-92f800ef05e4
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text: (none)

@@ -1,0 +1,10 @@
+name: Minotaur Sureshot
+oracle_id: cbb6c481-bcf1-459d-a6fb-bb46cc521368
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Minotaur Archer
+power/toughness: 2/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  {1}{R}: This creature gets +1/+0 until end of turn.
+keywords: Reach

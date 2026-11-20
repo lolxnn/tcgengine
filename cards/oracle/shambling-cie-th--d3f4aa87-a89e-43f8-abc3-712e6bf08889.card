@@ -1,0 +1,13 @@
+(card "Shambling Cie'th"
+  (oracle-id "d3f4aa87-a89e-43f8-abc3-712e6bf08889")
+  (cost {2}{B})
+  (types creature)
+  (subtypes mutant horror)
+  (pt 3 3)
+  ; This creature enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; Whenever you cast a noncreature spell, you may pay {B}. If you do, return this card from your graveyard to your hand.
+  ; (Works only from the graveyard; resolves even if the spell leaves the stack, ruling 2025-06-06.)
+  (triggered (casts s (not creature) :by you) :zone graveyard
+    (as paid (pay (cost {B}) :by you :optional))
+    (if paid (move this :to hand))))

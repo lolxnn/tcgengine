@@ -1,0 +1,8 @@
+name: Wanderguard Sentry
+oracle_id: cd02e276-3c2d-4177-aa60-294a31bae0db
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Drone
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, look at target opponent's hand.

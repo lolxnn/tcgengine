@@ -1,0 +1,11 @@
+(card "Instant Ramen"
+  (oracle-id "2283e409-c6c7-4de9-899b-2b3caea5f35e")
+  (cost {2})
+  (types artifact)
+  (subtypes food)
+  ; Flash
+  (keyword flash)
+  ; When this artifact enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; {2}, {T}, Sacrifice this artifact: You gain 3 life.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3)))

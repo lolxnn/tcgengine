@@ -1,0 +1,8 @@
+name: Maw of the Obzedat
+oracle_id: ed8ec935-3359-42a1-8ac6-cac6f0e7f905
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Creature — Thrull
+power/toughness: 3/3
+oracle_text:
+  Sacrifice a creature: Creatures you control get +1/+1 until end of turn.

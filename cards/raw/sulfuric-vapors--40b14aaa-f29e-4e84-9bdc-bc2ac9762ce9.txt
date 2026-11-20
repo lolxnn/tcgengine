@@ -1,0 +1,7 @@
+name: Sulfuric Vapors
+oracle_id: 40b14aaa-f29e-4e84-9bdc-bc2ac9762ce9
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  If a red spell would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.

@@ -1,0 +1,38 @@
+{
+  "batch": "r3-01",
+  "cards": [
+    {"oracle_id": "ef833546-f755-4ac5-867a-3926984e68a0", "name": "Archaeomancer's Map", "outcome": "playable"},
+    {"oracle_id": "eb810d5c-903e-4ab4-874c-e49a686ca367", "name": "Puppet Strings", "outcome": "playable"},
+    {"oracle_id": "c5b0cd1c-6f9b-4b48-9430-af78731e1a45", "name": "Whetwheel", "outcome": "playable"},
+    {"oracle_id": "931c2153-e5e5-4642-bff0-f9dadcc24c9a", "name": "Hullcarver", "outcome": "playable"},
+    {"oracle_id": "8aab9181-c306-471a-8061-9a7a7654dab5", "name": "Thopter Fabricator", "outcome": "playable"},
+    {"oracle_id": "e9db02fb-78e2-44b3-9e1b-ef0148234337", "name": "Goham Djinn", "outcome": "playable"},
+    {"oracle_id": "a9b35457-0f1c-495c-a508-6f6693835051", "name": "Thornbow Archer", "outcome": "playable"},
+    {"oracle_id": "60a3345c-3234-4f4b-baab-df12dad6b44b", "name": "Poison-Blade Mentor", "outcome": "playable"},
+    {"oracle_id": "5905c55a-f1d1-4021-a9af-f85b02ae21f3", "name": "Audacious Thief", "outcome": "playable"},
+    {"oracle_id": "2ef2f417-2061-4796-974a-92f800ef05e4", "name": "Fearless Halberdier", "outcome": "playable"},
+    {"oracle_id": "4b4dcdb1-0017-494f-8d83-6706b188e575", "name": "Wanderbrine Preacher", "outcome": "playable"},
+    {"oracle_id": "d3f4aa87-a89e-43f8-abc3-712e6bf08889", "name": "Shambling Cie'th", "outcome": "playable"},
+    {"oracle_id": "ed8ec935-3359-42a1-8ac6-cac6f0e7f905", "name": "Maw of the Obzedat", "outcome": "playable"},
+    {"oracle_id": "b145952b-52e3-4a66-b47e-f08a489f9443", "name": "Tome Shredder", "outcome": "playable"},
+    {"oracle_id": "dc47a97b-f511-4b97-97b2-e0309055544b", "name": "Necromancer's Stockpile", "outcome": "playable"},
+    {"oracle_id": "f398a742-22c1-4da9-9d49-fdce2eb93d01", "name": "Doom Reigns Supreme", "outcome": "blocked",
+     "gaps": [{"id": "prose/counter-threshold-trigger", "sentence": "When the fifth plan counter is put on this enchantment, sacrifice it. When you do, target opponent exiles the top five cards of their library. You may cast up to two spells from among the exiled cards without paying their mana costs."}]},
+    {"oracle_id": "522a04ff-cbfe-47b0-bd29-ef6fc27a6905", "name": "Combustion Technique", "outcome": "playable"},
+    {"oracle_id": "9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd", "name": "Pearl-Ear, Imperial Advisor", "outcome": "blocked",
+     "gaps": [{"id": "prose/spells-you-cast-have-cost-keyword", "sentence": "Enchantment spells you cast have affinity for Auras."},
+              {"id": "NEW", "proposed_id": "prose/modified-permanent", "construct": "a predicate 'modified' on one object (700.9): it has a counter, OR an Equipment is attached to it, OR an Aura controlled by its controller is attached to it. Counters compose as (counters any >= 1), but there is no predicate for 'has an attached object matching P' (Pred::Enchanted is true for any attachment, Equipment and others' Auras included), so it can't be said of a targeted or iterated object; '(you control) a modified creature' composes with exists over attached-to (Heir of the Ancient Fang), but 'targets a modified permanent' / 'modified creatures you control' don't", "rule": "700.9", "pattern": "\\bmodified (creature|permanent)s?\\b|\\bunmodified\\b|\\bis modified\\b", "corpus_matches": 44, "sentence": "Whenever you cast an Aura spell that targets a modified permanent you control, draw a card."}]},
+    {"oracle_id": "8f089280-e5da-4fda-8bff-dea2971d0292", "name": "Haakon, Stromgald Scourge", "outcome": "playable"},
+    {"oracle_id": "f3073e4f-ca7e-4fde-88a4-bd7b6ebfbc8c", "name": "Grizzly Fate", "outcome": "playable"}
+  ],
+  "prelude_proposals": [],
+  "doubts": [
+    "Fearless Halberdier: vanilla (no Oracle text), so no .card file is written; it is read from cards/raw (reported playable on that basis, not via tcg check of a .card).",
+    "Haakon, Stromgald Scourge: 'but not from anywhere else' is (static :zone any (affect (players) (cant-cast (and (is this) (not (in-zone graveyard)))))); cast/check.rs evaluates the predicate on the card in its zone before it moves to the stack, so a cast from hand, exile, library top or the command zone is refused. A reviewer should confirm every casting path (play-free, cascade, may-cast from other zones) goes through that check. Knight spells from your graveyard: (affect (cards-in you graveyard (subtype knight)) (may-cast :from graveyard)) on the battlefield only.",
+    "Goham Djinn: 'black is the most common color among all permanents or is tied' is written as black's permanent count >= each other color's count (a multicolored permanent counts for each of its colors). With no colored permanent at all every count is 0 and black would be 'tied'; Goham Djinn is itself black on the battlefield, so this never arises.",
+    "Archaeomancer's Map: the land trigger's 'if that player controls more lands than you' is an intervening if (checked again on resolution, ruling 2021-04-16); 'you may put a land card' is a choose :up-to 1 from hand.",
+    "Combustion Technique: 'if that creature would die this turn, exile it instead' is an :end-of-turn replacement on the target moving from battlefield to graveyard, for any reason (ruling 2025-10-02), as in Red Sun's Zenith minus its 'dealt damage this way' condition.",
+    "Doom Reigns Supreme (blocked): everything but the 'fifth plan counter' trigger event composes, checked in target/census-scratch/r3-01/doom-reigns-supreme--f398a742-22c1-4da9-9d49-fdce2eb93d01.card (playable with a stand-in trigger event): (as s (sacrifice this)) (if (exists s) (reflexive (target o (opponents)) (as e (exile (top-of-library o 5))) then two rounds of choose :up-to 1 nonland among e + play-free, as Hazoret's Undying Fury.",
+    "Pearl-Ear, Imperial Advisor (blocked): lifelink and the cast trigger with only the counters part of 'modified' compile (target/census-scratch/r3-01/pearl-ear-imperial-advisor--9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd.card, playable): (casts s (and (subtype aura) (targets (and (in-zone battlefield) (controlled-by you) (counters any >= 1)))) :by you). Affinity for Auras as a plain cost reduction would differ from granting the keyword ('has affinity' queries), so it stays the cost-keyword gap. The 44 corpus matches of the modified pattern include a few 'you control a modified creature' cards that compose already with exists (Heir of the Ancient Fang)."
+  ]
+}

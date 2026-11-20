@@ -1,0 +1,5 @@
+name: Alpine Guide
+oracle_id: 55b12241-2495-45e6-b618-3746d5521291
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If Alpine Guide can't attack for any reason (such as being tapped or having come under a player's control that turn), then it doesn't attack. If there's a cost associated with having it attack, its controller isn't forced to pay that cost, so it doesn't have to attack in that case either.

@@ -1,0 +1,10 @@
+(card "Mad Prophet"
+  (oracle-id "91081181-aec6-47de-b8ef-241a2f4fe880")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; {T}, Discard a card: Draw a card.
+  (activated (cost (tap) (discard d (cards-in you hand))) (draw you 1)))

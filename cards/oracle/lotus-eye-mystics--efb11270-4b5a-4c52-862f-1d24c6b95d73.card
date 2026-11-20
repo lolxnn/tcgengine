@@ -1,0 +1,12 @@
+(card "Lotus-Eye Mystics"
+  (oracle-id "efb11270-4b5a-4c52-862f-1d24c6b95d73")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human monk)
+  (pt 3 2)
+  ; Prowess
+  (keyword prowess)
+  ; When this creature enters, return target enchantment card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard enchantment))
+    (move t :to hand)))

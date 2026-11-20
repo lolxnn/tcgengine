@@ -1,0 +1,14 @@
+(card "Grizzly Fate"
+  (oracle-id "f3073e4f-ca7e-4fde-88a4-bd7b6ebfbc8c")
+  (cost {3}{G}{G})
+  (types sorcery)
+  ; Create two 2/2 green Bear creature tokens.
+  ; Threshold — Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard.
+  ; (This spell is on the stack as it resolves, so it isn't counted, ruling 2013-04-15.)
+  (spell
+    (if (>= (count (cards-in you graveyard any)) 7)
+      (create-tokens 4 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)))
+      :else
+      (create-tokens 2 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)))))
+  ; Flashback {5}{G}{G}
+  (flashback (cost {5}{G}{G})))

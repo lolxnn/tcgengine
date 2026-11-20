@@ -1,0 +1,5 @@
+name: Malcolm, the Eyes
+oracle_id: 7932ab35-39dc-4500-aa44-2ad7228f0d2a
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Spells that were cast before Malcolm entered the battlefield count. If Malcolm was the first spell you cast this turn, the next spell you cast this turn is your second spell.

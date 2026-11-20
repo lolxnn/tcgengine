@@ -1,0 +1,15 @@
+name: Ishgard, the Holy See // Faith & Grief
+oracle_id: 4f4358cb-59df-46d9-be27-69929f5a615c
+layout: adventure
+faces: 2
+face 1: Ishgard, the Holy See
+  mana_cost: 
+  type_line: Land — Town
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {W}.
+face 2: Faith & Grief
+  mana_cost: {3}{W}{W}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Return up to two target artifact and/or enchantment cards from your graveyard to your hand. (Then exile this card. You may play the land later from exile.)

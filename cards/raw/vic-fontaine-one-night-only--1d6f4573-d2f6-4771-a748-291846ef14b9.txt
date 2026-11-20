@@ -1,0 +1,9 @@
+name: Vic Fontaine, One Night Only
+oracle_id: 1d6f4573-d2f6-4771-a748-291846ef14b9
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Artifact Creature — Illusion Performer
+power/toughness: 3/3
+oracle_text:
+  Seek out — Whenever you draw your second card each turn, one or two target creatures each get +2/+0 and gain lifelink until end of turn.
+keywords: Seek, Seek out

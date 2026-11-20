@@ -1,0 +1,9 @@
+name: Shambling Cie'th
+oracle_id: d3f4aa87-a89e-43f8-abc3-712e6bf08889
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Mutant Horror
+power/toughness: 3/3
+oracle_text:
+  This creature enters tapped.
+  Whenever you cast a noncreature spell, you may pay {B}. If you do, return this card from your graveyard to your hand.

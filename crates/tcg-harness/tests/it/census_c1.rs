@@ -1601,3 +1601,76 @@ fn tokens_trigger_enters_abilities() {
     idle(&mut d);
     assert_eq!(d.game.life(P0), 130, "the token's own enters trigger");
 }
+
+/// 101.2: "can't cast" applies to casting during resolution ("cast it without paying its mana
+/// cost") too. Found in census r3 (Haakon).
+/// CR: 101.2, 608.2g
+#[test]
+fn cant_cast_applies_to_free_casts() {
+    let src = r#"(card "No Creatures" (cost {0}) (types enchantment)
+  (static (affect (players) (cant-cast creature))))
+(card "Free Bear" (cost {0}) (types sorcery)
+  (spell (choose c (cards-in you hand creature) :by you) (play-free c)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["No Creatures"], hand: vec!["Free Bear", "Runeclaw Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Free Bear", &[], vec![]);
+    loop {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseObject { .. }) => {
+                let r = legal(&d).into_iter().find(|r| matches!(r, Response::Object(_))).unwrap();
+                d.answer(r);
+            }
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            _ => break,
+        }
+    }
+    assert!(!d.game.battlefield().iter().any(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear")));
+    assert!(
+        d.game.view(Audience::Omniscient).players[0]
+            .hand
+            .iter()
+            .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear"))
+    );
+}
+
+/// 701.9a: a discarded card is discarded wherever it goes: with a replacement exiling it
+/// instead of putting it into the graveyard (as madness does), "whenever you discard" triggers.
+/// CR: 701.9a, 702.35a
+#[test]
+fn discard_to_exile_is_a_discard() {
+    let src = r#"(card "Exile Discards" (cost {0}) (types enchantment)
+  (static (replace (moves x (owned-by you) :from hand :to graveyard) (instead (move x :to exile)))))
+(card "Discard Watcher" (cost {0}) (types enchantment)
+  (triggered (discarded x (owned-by you)) (gain-life you 10)))
+(card "Toss One" (cost {0}) (types sorcery)
+  (spell (choose c (cards-in you hand) :by you) (discard c)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Exile Discards", "Discard Watcher"],
+            hand: vec!["Toss One", "Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Toss One", &[], vec![]);
+    loop {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseObject { .. }) => {
+                let r = legal(&d).into_iter().find(|r| matches!(r, Response::Object(_))).unwrap();
+                d.answer(r);
+            }
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            _ => break,
+        }
+    }
+    assert_eq!(
+        d.game.view(Audience::Omniscient).players[0].graveyard.len(),
+        1,
+        "only the sorcery: the card was exiled"
+    );
+    assert_eq!(d.game.life(P0), 30, "still a discard");
+}

@@ -1,0 +1,7 @@
+name: Walk the Plank
+oracle_id: 9093e6f1-12bc-4dfb-bc78-6ead0752ad61
+layout: normal
+mana_cost: {B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target non-Merfolk creature.

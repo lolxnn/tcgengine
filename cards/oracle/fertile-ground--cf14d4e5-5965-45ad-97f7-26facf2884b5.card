@@ -1,0 +1,10 @@
+(card "Fertile Ground"
+  (oracle-id "cf14d4e5-5965-45ad-97f7-26facf2884b5")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana)
+    (add-mana (controller-of l) (one-of W U B R G))))

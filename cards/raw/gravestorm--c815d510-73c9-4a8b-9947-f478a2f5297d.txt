@@ -1,0 +1,7 @@
+name: Gravestorm
+oracle_id: c815d510-73c9-4a8b-9947-f478a2f5297d
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, target opponent may exile a card from their graveyard. If that player doesn't, you may draw a card.

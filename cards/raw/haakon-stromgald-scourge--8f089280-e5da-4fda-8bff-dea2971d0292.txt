@@ -1,0 +1,10 @@
+name: Haakon, Stromgald Scourge
+oracle_id: 8f089280-e5da-4fda-8bff-dea2971d0292
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Legendary Creature — Zombie Knight
+power/toughness: 3/3
+oracle_text:
+  You may cast this card from your graveyard, but not from anywhere else.
+  As long as Haakon is on the battlefield, you may cast Knight spells from your graveyard.
+  When Haakon dies, you lose 2 life.

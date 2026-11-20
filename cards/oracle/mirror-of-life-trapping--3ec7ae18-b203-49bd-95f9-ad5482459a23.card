@@ -1,0 +1,13 @@
+(card "Mirror of Life Trapping"
+  (oracle-id "3ec7ae18-b203-49bd-95f9-ad5482459a23")
+  (cost {4})
+  (types artifact)
+  ; Whenever a creature enters, if it was cast, exile it, then return all other permanent cards exiled with this artifact to the battlefield under their owners' control.
+  ; (A creature that was cast enters from the stack as a resolving permanent spell, 608.3; a
+  ; nontoken one is a card, so it was cast, 601.2a. A token entering from the stack is a copy
+  ; of a spell, which wasn't cast, 707.10.)
+  (triggered (enters x (and creature (not token)) :from stack)
+    (as e (exile-linked x))
+    (move (objects exile (and (is (linked)) (not (is e))
+                              (or artifact creature enchantment land planeswalker battle)))
+      :to battlefield)))

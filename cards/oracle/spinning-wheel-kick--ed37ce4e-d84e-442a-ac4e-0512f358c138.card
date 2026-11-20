@@ -1,0 +1,10 @@
+(card "Spinning Wheel Kick"
+  (oracle-id "ed37ce4e-d84e-442a-ac4e-0512f358c138")
+  (cost {X}{X}{G}{G})
+  (types sorcery)
+  ; Target creature you control deals damage equal to its power to each of X target creatures and/or planeswalkers.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target ts (permanents (or creature planeswalker)) :count x)
+    (let n (power a))
+    (together (for-each t ts (damage a n t)))))

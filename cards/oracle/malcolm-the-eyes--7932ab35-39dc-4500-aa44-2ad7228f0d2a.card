@@ -1,0 +1,12 @@
+(card "Malcolm, the Eyes"
+  (oracle-id "7932ab35-39dc-4500-aa44-2ad7228f0d2a")
+  (cost {U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes siren pirate)
+  (pt 2 2)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever you cast your second spell each turn, investigate.
+  (triggered (casts s any :by you) :nth 2 (investigate)))

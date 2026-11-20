@@ -1,0 +1,10 @@
+name: Pyroceratops
+oracle_id: b5306bf4-0cba-48dd-8af8-7c7821db7e02
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental Dinosaur
+power/toughness: 2/3
+oracle_text:
+  Trample
+  Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
+keywords: Trample

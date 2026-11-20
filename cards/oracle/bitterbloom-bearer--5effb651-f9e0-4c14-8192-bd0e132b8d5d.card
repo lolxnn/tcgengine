@@ -1,0 +1,14 @@
+(card "Bitterbloom Bearer"
+  (oracle-id "5effb651-f9e0-4c14-8192-bd0e132b8d5d")
+  (cost {B}{B})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, you lose 1 life and create a 1/1 blue and black Faerie creature token with flying.
+  (triggered (step-begins upkeep :of you)
+    (lose-life you 1)
+    (create-tokens 1 (token "Faerie" (types creature) (subtypes faerie) (colors blue black) (pt 1 1) (keyword flying)))))

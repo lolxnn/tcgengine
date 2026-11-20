@@ -1,0 +1,5 @@
+name: Combustion Technique
+oracle_id: 522a04ff-cbfe-47b0-bd29-ef6fc27a6905
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Combustion Technique's replacement effect will exile the target creature if it would die this turn for any reason, not just due to lethal damage.
