@@ -675,6 +675,9 @@ pub struct Target {
     /// `exact`: "X target creatures"). The slot is then a multi-target one (`max` 255, `min` 0:
     /// with X = 0 it has no targets, 115.1).
     pub count: Option<(Expr, bool)>,
+    /// 601.2c: "for each player, up to one target … that player controls (or owns)": no two
+    /// targets with the same controller (1) or owner (2); 0: no such rule.
+    pub one_each: u8,
 }
 
 // The derived text without `count` when it is unset: abilities are hashed through their `Debug`
@@ -693,6 +696,9 @@ impl core::fmt::Debug for Target {
             .field("mode", &self.mode);
         if let Some(c) = &self.count {
             d.field("count", c);
+        }
+        if self.one_each != 0 {
+            d.field("one_each", &self.one_each);
         }
         d.finish()
     }

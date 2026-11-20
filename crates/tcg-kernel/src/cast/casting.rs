@@ -250,6 +250,19 @@ impl Game {
                     let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                     let mut among = target_candidates(self, ctx, &env, &t.from);
                     among.retain(|x| !c.picked.contains(x));
+                    // "For each player, up to one target that player controls (owns)": not one whose
+                    // player already has a target in this slot.
+                    if t.one_each != 0 {
+                        let whose = |x: &TargetChoice| match x {
+                            TargetChoice::Object(o) => self
+                                .state
+                                .object(*o)
+                                .map(|ob| if t.one_each == 2 { ob.owner } else { self.controller(*o) }),
+                            TargetChoice::Player(p) => Some(*p),
+                        };
+                        let taken: Vec<PlayerId> = c.picked.iter().filter_map(whose).collect();
+                        among.retain(|x| whose(x).is_none_or(|p| !taken.contains(&p)));
+                    }
                     // "another target" (115.3): not what the named earlier slots chose.
                     if !t.other_than.is_empty() {
                         let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();

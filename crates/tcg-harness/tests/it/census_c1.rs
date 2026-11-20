@@ -514,3 +514,45 @@ fn archnemesis() {
     assert_eq!((v.players[0].life, v.players[1].life), (22, 18));
     assert_eq!(v.players[0].hand.len(), hand + 1);
 }
+
+/// "For each opponent, up to one target creature that player controls": a computed number of
+/// targets with at most one per player.
+/// CR: 601.2c, 115.1
+#[test]
+fn one_target_per_player() {
+    let src = r#"(card "Tap Each" (cost {U}) (types sorcery)
+  (spell (target ts (permanents (and creature (controlled-by (opponents)))) :up-to (count (opponents)) :one-each controller)
+    (tap ts)))"#;
+    let sides = vec![
+        Spec { battlefield: vec!["Island"], hand: vec!["Tap Each"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear", "Runeclaw Bear"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    ];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    let of = |d: &Driver, p: PlayerId| -> Vec<ObjectId> {
+        d.game
+            .battlefield()
+            .iter()
+            .copied()
+            .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear" && c.controller == p))
+            .collect()
+    };
+    let (p1, p2) = (of(&d, P1), of(&d, tcg_harness::P2));
+    let card = d.find(P0, "Tap Each", false);
+    d.answer(Response::Cast(card));
+    d.answer(Response::Target(TargetChoice::Object(p1[0])));
+    let l = legal(&d);
+    assert!(!l.contains(&Response::Target(TargetChoice::Object(p1[1]))), "P1 already has a target");
+    assert!(l.contains(&Response::Target(TargetChoice::Object(p2[0]))), "P2 doesn't");
+    d.answer(Response::Target(TargetChoice::Object(p2[0])));
+    d.pay(vec![]);
+    idle(&mut d);
+    let tapped = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| o.tapped && (p1.contains(&o.id) || p2.contains(&o.id)))
+        .count();
+    assert_eq!(tapped, 2);
+}

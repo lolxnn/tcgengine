@@ -1560,7 +1560,7 @@
     {
       "rule": "601.2c",
       "status": "implemented",
-      "reasoning": "A computed number of targets (:up-to EXPR, :count EXPR; Target.count): evaluated from the bindings so far as the targets are chosen; the slot is a multi-target one with static bounds 0..255 (X = 0: no targets).",
+      "reasoning": "(target … :one-each controller|owner): 'for each player, up to one target … that player controls (owns)': a candidate whose controller (owner) already has a target in the slot isn't offered; with :up-to (count PLAYERS) for the number.",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",

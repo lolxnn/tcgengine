@@ -106,7 +106,14 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
         cx.shares.push((bind, s));
         s
     });
-    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count })
+    // (… :one-each controller|owner): "for each player, up to one target … that player controls".
+    let one_each = match named.get("one-each").copied().flatten().map(|v| atom(v, "controller or owner")).transpose()? {
+        None => 0,
+        Some("controller") => 1,
+        Some("owner") => 2,
+        Some(_) => return err(f, ":one-each controller | owner"),
+    };
+    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count, one_each })
 }
 
 /// Header forms first (targets, additional costs), then the body.

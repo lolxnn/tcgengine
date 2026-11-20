@@ -193,6 +193,7 @@ impl Game {
                 other_than: Vec::new(),
                 mode: None,
                 count: None,
+                one_each: 0,
             }],
             _ => self
                 .enchant_pred(card)
@@ -212,6 +213,7 @@ impl Game {
                         other_than: Vec::new(),
                         mode: None,
                         count: None,
+                        one_each: 0,
                     }]
                 })
                 .unwrap_or_default(),
