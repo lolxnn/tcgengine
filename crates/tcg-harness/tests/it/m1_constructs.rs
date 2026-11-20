@@ -608,3 +608,35 @@ fn cycling_with_a_hybrid_cost() {
         }
     }
 }
+
+/// Saga spike (M1; not implemented, ignored until it is): the form a Saga would be written in.
+/// A chapter is a triggered ability with an identity ("{rN}—": lore counters crossing N, 715.2b),
+/// which the state-based action (704.5s) and the turn-based action (715.3c) need to see. It fails
+/// today on the unknown form `chapter`; then on the vigilance counter (122.1b, the card's second
+/// probe gap). Estimate: docs/reports/m1-overnight.md, "Saga spike".
+/// CR: 715.2b, 715.3a, 715.3c, 704.5s
+#[test]
+#[ignore = "saga spike: the chapter construct isn't built"]
+fn saga_spike() {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let src = r#"(card "Ajani Fells the Godsire"
+  (oracle-id "0daefecb-7189-44bb-9ca0-96a9572cd240")
+  (cost {3}{W}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Exile target creature an opponent controls with power 3 or greater.
+  (chapter 1
+    (target t (permanents (and creature (controlled-by (opponents)) (power >= 3))))
+    (exile t))
+  ; II — Create a 2/1 white Cat Warrior creature token, then put a vigilance counter on a creature you control.
+  (chapter 2
+    (create-tokens 1 (token "Cat Warrior" (colors white) (types creature) (subtypes cat warrior) (pt 2 1)))
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (put-counters c vigilance 1))
+  ; III — Target creature you control gains double strike until end of turn.
+  (chapter 3
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))"#;
+    let cards = tcg_lang::compile_source(src, &prelude);
+    assert!(cards.is_ok(), "{:?}", cards.err());
+}
