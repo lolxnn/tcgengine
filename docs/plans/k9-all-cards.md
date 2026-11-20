@@ -1,330 +1,355 @@
-# Plan: K9, all of Magic — draft, revision 2
+# Plan: K9, all of Magic — revision 3
 
-Status: **draft for decision** (2026-11-19). This is the strategy for the rest of the project: how
-about 31,400 more Oracle cards become playable or are rejected with a named gap. It rests on
-K8's measurements (`docs/plans/k8-corpus-analysis.md`, `cards/probe/`,
-`scripts/corpus-estimate.py`) and on the outside review (`docs/opinions/corpus-strategy.md`, the
-question; `docs/opinions/corpus-strategy-fable.md`, the answer). Revision 2 adds the
-reasoning, the alternatives, the wave plan and the quality system in detail.
+Status: **draft for decision** (2026-11-20). The strategy for the rest of the project: how about
+31,500 more Oracle cards become playable or are rejected with a named gap, and when the work is
+done. Revision 3 takes in the second outside review (`docs/opinions/k9-fable.md`, of
+`docs/k9-briefing.md`) and the coordinator's assessment of it, and corrects the numbers of
+revision 2, which mixed two versions of the certain-gap detector.
 
-**How to read it.** §1 is the decision in a paragraph. §2 is what we know, with the evidence. §3
-compares the ways K9 could be run. §4–§9 are the plan. §10–§12 are what could go wrong and when to
-stop. §13 lists the decisions that are yours.
+Sources: K8's measurements (`docs/plans/k8-corpus-analysis.md`, `cards/probe/`,
+`scripts/corpus-estimate.py`); the reviews (`docs/opinions/corpus-strategy-fable.md`,
+`docs/opinions/k9-fable.md`).
 
-## 1. The decision in a paragraph
+**How to read it.** §1 is the decision. §2 is what we know. §3 is what changed since revision 2
+and why. §4 compares the options. §5–§11 are the plan, in the order it runs. §12–§15 are
+stopping, risks, scope and the decisions that are the owner's.
 
-Run K9 as **waves over the corpus**, not set by set. Before the first wave, build the checks
-that scale (a renderer that compares each card's meaning with its Oracle text, mechanism tests
-for every construct) and run **spikes** on the kernel's assumptions, because the probe showed
-that the expensive failures are wrong constructs, not misread cards. Then **census** the 25,320
-cards that have no certain gap, era by era, highest yield first: about 70% of them convert with
-today's language (about 17,500 cards, the bulk of K9), and the blocked attempts produce the gap
-labels the build order needs. In between, build constructs in order of **cards unlocked per unit
-of kernel work**: the certain gaps from exact corpus counts (hybrid mana, cycling, kicker, morph,
-sagas, Commander), the prose gaps by recurrence. After each wave, re-estimate everything and
-revise the order; stop and redesign on the criteria of §12.
+## 1. The decision
+
+K9 converts the corpus by **census, in slices**, building constructs between slices. Three
+things change from revision 2:
+
+1. **Measure before committing (phase M, §5).** Build about ten constructs and retry the cards
+   they unblock; measure the renderer's recall by mutation; backtest Forge's card data. These
+   settle the largest unknowns (construct effort, whether gap lists are complete, whether the
+   renderer works, whether prose gaps can be counted corpus-wide) before the plan's numbers are
+   trusted.
+2. **Attempting is separated from accepting (§6).** Conversion attempts start right away and
+   produce gap data; their files are held as *candidates*. A candidate becomes *accepted* (in the
+   pool, the simulator, the counts) only when the acceptance checks exist and pass.
+3. **The quality system aims at construct behaviour (§9)**, where the probe found most defects,
+   while keeping card-level checks, which the newest defects show are still needed. And K9 gets
+   a **finish line**: a coverage figure plus a published quarantine list, under an explicit rule
+   (§11).
 
 ## 2. What we know
 
 ### 2.1 The corpus and where we stand
 
-- Corpus: `legal:commander OR restricted:vintage`, **32,659** Oracle cards. Playable now: **1,231**
-  card files (Magic 2012, Scars of Mirrodin, Mirrodin Besieged, New Phyrexia, Innistrad, and the
-  probe's 222 playable cards), plus vanilla and basic cards. Left: about **31,400**.
-- By first printing, 43% of the corpus is from the 2020s; our five sets are 2010–2011, 9% of it.
-- **Certain gaps** — known from structured fields, exactly, card by card: an unmodelled layout, a
-  keyword ability or action (CR 702, 701) the language lacks, a mana symbol the cost parser
-  rejects (hybrid, `{C}`, snow, energy, untap), a card type the gate rejects (kindred, battle).
-  **7,045 cards**, 215 gaps; the top 25 cover 49% of their occurrences, the top 100 81%.
-- **Prose gaps** — everything else, visible only by attempting the card. 99 seen in the probe;
-  the corpus holds **at least 352** (Chao2 lower bound: 78 seen once, 12 seen twice).
+- Corpus `legal:commander OR restricted:vintage`: **32,659** Oracle cards. Playable: 1,231 card
+  files (the five K7 sets, the probe's playable cards) and vanilla and basic cards. Remaining, by
+  the corpus store: **31,497** (the store predates the probe's second half; about 100 of these
+  are already converted).
+- **Certain gaps** (current detector: layouts, keywords, mana symbols, card types): **7,045
+  cards**, 215 gaps; the top 25 cover 49% of their occurrences, the top 100 81%.
+- **No certain gap: 24,452 cards.** By era: 1993–2002 5,373; 2003–09 3,297; 2010–14 2,337;
+  2015–19 3,913; 2020s 9,532.
+- **About 2,000 new Oracle cards a year** (1,927 first printed in 2025, 2,530 in 2026), almost all
+  in the hardest stratum.
 
-### 2.2 The probe (405 cards, stratified by era, drawn with a fixed seed)
+### 2.2 The probe, with the current detector
 
-| Measure | Value | Evidence |
+The 405 sample cards, classified by today's detector (311 with no certain gap, 94 with one; 9 of
+the original probe A cards now have a certain gap: hybrid, energy, battle, untap):
+
+| Measure | Value |
+|---|---|
+| No certain gap, playable today | **71.3% ± 4.9%**, about 17,400 cards |
+| … by era | 1993–2002 72% (60–81), 2003–09 87% (74–94), 2010–14 79% (62–90), 2015–19 83% (70–91), **2020s 59% (50–67)** |
+| Certain-gap cards with no other gap | **69%** (59–78%) |
+| Remaining corpus playable with today's language, once converted | **about 55%** |
+| **Popular cards** (EDHREC top 5,000) | **24 of 59 playable (41%)**: harder than average |
+| Prose gaps | 99 seen, at least 352 in the corpus (Chao2, a lower bound, unstable at 78 seen once and 12 twice) |
+| A prose gap in a new card is unseen | about 68% (Good–Turing from half 1, observed 68% in half 2) |
+| Cost of an attempt | about 5,843 tokens |
+
+### 2.3 Defects, by where they live
+
+Everything found from the probe until now, with the check that would catch each kind:
+
+| Level | Defects | Would catch it |
 |---|---|---|
-| Cards with no certain gap, playable today | **69.7% ± 4.9%** (about 17,600 of 25,320) | probe A, 320 cards |
-| … by era | 1993–2002 72%, 2003–09 85%, 2010–14 77%, 2015–19 78%, **2020s 57%** | |
-| Certain-gap cards with no other gap | **68%** (58–77%) | probe B, 85 cards |
-| Half 1 predicts half 2 | 70.9% vs 68.6% overall; 4 of 5 era intervals contain half 2 | M1 |
-| A prose gap in a new card is unseen | **about two thirds**: Good–Turing from half 1 predicted 68%, half 2 measured 68% | |
-| New prose gaps per 100 cards | 2020s **37–39** in both halves; older eras 6–24 | discovery curve |
-| Two independent conversions agree | outcomes 81/81 (kappa 1.00); gap ids 94% once names are merged | instrument check |
-| Cost of an attempt | 5,843 tokens on average (97k–152k per batch of about 20) | `cards/probe/costs.tsv` |
+| **Construct behaviour** (the kernel does the wrong thing behind a correct card) | subtypes wiped by a creature type (205.1a); morbid ignoring dead tokens, revolt reading the owner (608.2h); "same name" reading printed names (201.2); cost discards not discards (701.9a); "once each turn" ignoring the granting object (603.2h) | conformance tests across axes (§9.2); not the renderer |
+| **Composition** (the agent picked a form that means something slightly different) | six cards targeting only players; Lightning Blow's "next upkeep"; five cards putting counters one at a time instead of at once (found by comparing two runs' compiled IR) | the renderer; comparing two independent runs' IR; lints (§9.4) |
+| **Card data** | Tezzeret without starting loyalty | `tcg check`'s printed-field comparison (done) |
+| **Silent acceptance** (the compiler accepted a form the kernel ignores) | counters with unimplemented rules; triggers in zones never listened to | an allowlist gate (§9.3) |
 
-### 2.3 Where defects come from
+A random review of 20 cards found 2 defects (10%, interval 3–30%); comparing the compiled IR of
+the 45 cards both runs of four doubled batches called playable found 4 that compile differently,
+2 of them wrong in the pool, and the same pattern in 3 more cards. **Agreement on verdicts
+(kappa 1.00) was blind to all of this.**
 
-On the day of the probe, the following were found in code and cards that had passed every
-test: setting a creature type wiped other subtypes (205.1a); Tezzeret had no starting loyalty;
-morbid ignored creature tokens that died (turn history read the card a permanent became, not
-its last known information); "same name as" read printed names (Evil Twin couldn't target what
-it copied); cost discards weren't discards (701.9a); "only once each turn" ignored which object
-granted the ability (Dionus); six cards couldn't target planeswalkers; Lightning Blow
-approximated "the next turn's upkeep". Two compiler holes were closed: counters with
-unimplemented rules, and triggers in zones the kernel never listens to.
+### 2.4 What we don't know
 
-A random review of 20 playable probe cards found **2 defects (10%, interval about 3–30%), both
-in constructs**, none in the agents' reading of the cards. **None of the day's defects was
-caught by the existing tests; all were found by reading the rules closely.** This is the
-central fact for K9's design: the risk is construct behaviour, and it must be checked by
-something that scales (§8).
+The effort of a construct; whether a batch's "every gap named" lists are complete (the unlock
+order rests on it, and it has never been tested by building the gaps and retrying); whether the
+discovery curve falls once constructs exist; the renderer's recall; the defect rate at scale;
+how the 2020s behave under construction.
 
-### 2.4 What we don't know yet
+## 3. What changed since revision 2, and why
 
-- **The effort of a construct.** Not measured; it, not conversion, decides K9's length. The
-  effort ledger (K8 T7) must exist before the forecast of §9 means anything.
-- **Whether the discovery curve falls** once a wave's constructs are built (it hasn't had the
-  chance: no constructs were built between the probe's halves).
-- **The defect rate at scale.** Twenty cards is a small sample.
-- **How the 2020s behave under construction.** They are 43% of the corpus with the highest gap
-  rate; their constructs (Commander, sagas, adventures, modal double-faced cards, prepare) are
-  the most structural.
-
-## 3. The options
-
-| Option | What it is | For | Against |
-|---|---|---|---|
-| **A. Set by set** (as in K7) | import a set, convert, build its gaps, next set | coherent sets for the simulator; proven in K7 | orders work by release, not by value; every set re-meets the same gaps; the 2020s' structural gaps arrive in random order |
-| **B. Constructs first** | build the top constructs, then convert what they unlock | fewer failed attempts | unlock estimates from a sample are noise below the top few (§7); delays the 17,500 cards that need no construct |
-| **C. Census first, by era (recommended)** | attempt every card without a certain gap once, era by era; build constructs between waves; retry blocked cards when their gaps close | converts the bulk early; every blocked attempt produces a gap label, so the build order sharpens with real data; highest-yield eras first keep failures cheap | ~44M tokens of blocked attempts (§9); sets are complete only at the end |
-| **D. Model first** | train or prompt a triage model to predict coverage, convert only predicted-playable cards | cheaper attempts | the backtest showed text features can't tell what the engine supports (slot predictor recall 68–87%, precision 21–32%); the review agreed: invest nothing in predicting coverage |
-
-C wins because the probe measured what decides between B and C (K8 §5): about 70% of the cards
-without a certain gap need no construct, and a blocked attempt costs the same as a successful
-one (about 5,800 tokens) while yielding the data B would have to guess. A's coherence is still
-available: `tcg set SET` reports any set's status at any time, and a set can be finished on
-purpose when the simulator needs it.
-
-## 4. Before the first wave: entry conditions
-
-### 4.1 The renderer (K8 T8)
-
-- **What:** each IR construct gets an English template in Oracle style; a card's IR renders to
-  text, normalized like `oracle-analysis.py` (names → ~, numbers, mana) and diffed against the
-  card's Oracle text, ability by ability. A mismatch is a review item, not an error: some
-  templates are paraphrases.
-- **Why:** the defects of §2.3 were well-typed cards and constructs that meant something
-  different from the text. The compiler can't see that; a renderer can, for every card, every
-  time.
-- **Acceptance:** renders all 1,231 converted cards; the mismatches are reviewed; the
-  false-playable rate is measured. **Stop threshold (review): more than 2–3%.**
-- **Order:** start with the constructs that the most cards use (`scripts/constructs.py` gives the
-  usage counts: 386 constructs, 78 used by one card only).
-
-### 4.2 Invariant spikes (K8 T9)
-
-Each spike is time-capped and ends in a **failing test and a diff estimate** (files, constructs,
-existing cards affected). Ranked by blast radius: a change confined to the kernel costs the same
-at any card count; a change to the language surface or a construct's meaning grows with every
-card converted on it.
-
-| Invariant the kernel assumes | Breaks it (CR) | Corpus | Example cards (most played first) |
-|---|---|---:|---|
-| One object is one card with one face | split cards (709), adventures (716), modal double-faced cards (712), flip (710), meld (713), mutate (702.140), prototype (719), prepare (723) | 123 / 150 / 98 / 19 / 21 / 34 / 19 / 72 | Dusk // Dawn; Midgar, City of Mako; Sink into Stupor; Gemrazer; Steel Seraph |
-| A permanent's rules come from its card | sagas (715, lore counters, chapters), classes (717), levelers (711) | 194 / 34 / 25 | Urza's Saga; Wizard Class; Joraga Treespeaker |
-| A player sees only their own hidden information | controlling another player (724): decisions already go to the controller (724.1); what the controller may see (724.4) doesn't | few | Mindslaver-like cards |
-| The turn structure is fixed | extra turns (500.7), extra combats and phases (500.8); ending the turn (725) is already implemented | 59 / 46 | Final Fortune; Aggravated Assault |
-| Characteristics come from layers 1–7 as implemented | text-changing effects (layer 3, 612) | 13 | Exchange of Words |
-| One game | restarting the game (728), subgames (730) | 1 | Karn Liberated (quarantined) |
-| Two players | removed (800–803; commits `46519c4`, `533ef0d`, `5c4b5d7`) | — | open: team variants, range of influence (801) |
-| The game has no command-zone permanents from outside | Commander (903): the command zone, commander tax, designation | 239 mention "commander" | Command Tower; Arcane Signet |
-
-Two assumptions the review asked about are already handled and need no spike: ending the turn
-(725, implemented) and backing out of a cast whose payment fails (rollback scopes, v0.5 Q2). The
-two-player assumption was the first one found and is removed; its open parts are in the CR notes
-of 800.4.
-
-### 4.3 Provenance in card files (K8 T11)
-
-Each `.card` records the hash of the Oracle text it was converted from and the version of each
-construct it uses. When a construct's meaning changes, every card using it is flagged for
-re-review; when Scryfall's Oracle text changes (errata), the card is flagged for re-conversion.
-
-### 4.4 Derived state encoding
-
-Today each recorded fact needs a hand-written encoding line and, often, a golden re-pin (three
-times on the day of the probe). The encoding should be derived from the state's types, so
-adding a fact is one field.
-
-### 4.5 Card layout for scale (K8 T2)
-
-`cards/{oracle,raw,rulings}/<first letter>/…` and sets in folders, before the bulk write; every
-reader walks subdirectories.
-
-### 4.6 Effort ledger (K8 T7)
-
-Per construct: the kernel and language lines changed, tests added, time, and the cards it
-unlocked. Without it the forecast of §9 is a guess.
-
-## 5. The wave cycle
-
-**Roles.** The *coordinator* (a Claude Code session) runs the tools, launches agents, builds
-constructs, merges gaps and reports. *Conversion agents* convert batches and may not change the
-language. A *reviewer agent* reviews samples it didn't produce. The *owner* decides the order,
-the thresholds, and anything §13 lists.
-
-**One wave, step by step.**
-
-1. **Plan.** Pick the cards (a census slice, or the cards a new construct unblocks) and the
-   constructs to build. Record the plan in the wave's report.
-2. **Build constructs.** For each: the general construct named after the rules concept, with CR
-   notes (`cargo cr annotate`), a mechanism test that fails before and passes after, a renderer
-   template, and the effort ledger row. Kernel changes keep two-player and n-player behaviour
-   tested (the property tests run 2–6 players).
-3. **Convert.** Batches of about 20 similar cards (`scripts/probe.py`'s batching, generalized),
-   with the probe's prompt rules: every gap of a blocked card named by registry id (masking),
-   claims that a part composes compile-tested in scratch, `tcg check` including printed fields
-   on every file, the batch's own cards excluded from a second run's searches.
-4. **Check.** The renderer on every new card; 10% of batches converted twice; a random review
-   sample (§8); the full gate (tests with 150 random games, clippy, `cargo cr check`, golden
-   native == wasm, bench).
-5. **Merge.** New gaps into `cards/gaps.tsv` with patterns and corpus counts; every merge
-   decision into `cards/gap-aliases.tsv`; the agents' doubts into the review list.
-6. **Re-estimate.** `scripts/corpus-estimate.py`: playable share, discovery curve per era,
-   defect rate, cost per card; revise the order.
-7. **Report.** One page per wave: cards converted, blocked, gaps new and closed, defects, cost,
-   the next wave's plan.
-
-## 6. The wave plan
-
-**Wave 0 — entry (§4).** Renderer, spikes, provenance, derived encoding, layout, ledger. No bulk
-conversion.
-
-**Census waves** (cards with no certain gap; tokens at 5,843 per attempt):
-
-| Wave | Era | Cards | Expected playable | Expected blocked | Tokens | Of which blocked attempts |
-|---|---|---:|---:|---:|---:|---:|
-| C1 | 2003–2009 | 3,631 | ~3,080 (85%) | ~550 | 21M | 3M |
-| C2 | 2015–2019 | 4,022 | ~3,150 (78%) | ~870 | 24M | 5M |
-| C3 | 2010–2014 | 2,380 | ~1,830 (77%) | ~550 | 14M | 3M |
-| C4 | 1993–2002 | 5,400 | ~3,890 (72%) | ~1,510 | 32M | 9M |
-| C5 | 2020–2026 | 9,887 | ~5,620 (57%) | ~4,270 | 58M | 25M |
-| | **total** | **25,320** | **~17,570** | **~7,750** | **148M** | **44M** |
-
-Each census wave is cut into slices of about 1,000 cards (50 batches), so the cycle of §5
-(check, merge, re-estimate) turns often and a bad slice stops the wave early.
-
-**Construct waves** run between census slices, in the order of §7. After each, the blocked cards
-whose gaps have all closed are retried (a retry wave).
-
-## 7. Build order
-
-The order is by **cards unlocked per unit of kernel work**. Cards unlocked are measured;
-kernel work isn't yet (§4.6), so the first waves use the counts and the coordinator's judgement
-of size, and the ledger replaces the judgement as it fills. The order is redone after every
-wave; beyond the first 20–30 constructs it is noise (review).
-
-### 7.1 Certain gaps, by exact corpus counts
-
-Cards for which the gap is the only certain gap, times the probe's 68% (58–77%):
-
-| # | Construct | CR | Expected unlocked | Notes |
-|---:|---|---|---:|---|
-| 1 | Hybrid mana symbols | 107.4e, 202.2d | ~360 (300–400) | the cost model, paying, colors, mana value, auto-pay; devotion (61 cards) depends on it; Phyrexian mana (107.4f) was the first step |
-| 2 | Cycling and its variants | 702.29 | ~250 | an ability activated from the hand; the cycle trigger (87 cards) with it |
-| 3 | Kicker, multikicker | 702.33 | ~170 | an optional additional cost and "if kicked"; times kicked |
-| 4 | Morph, megamorph, disguise | 702.37, 702.168 | ~130 | face down exists; the turned-face-up trigger (119 cards) with it |
-| 5 | Sagas | 715 | ~120 | spike first (§4.2): lore counters, chapter abilities, sacrifice |
-| 6 | Partner and Commander | 702.124, 903 | ~120 + | the command zone, commander designation (39 cards), "can be your commander" (32) |
-| 7 | Crew and Vehicles | 702.122 | ~105 | |
-| 8 | Ward | 702.21 | ~95 | a triggered keyword: counter unless its cost is paid |
-| 9 | Adventures | 716 | ~95 | spike first: one card, two characteristics sets |
-| 10 | Devoid, convoke, affinity, prowess, cumulative upkeep, goad, suspend, madness, unearth, foretell, explore, echo | various | 30–65 each | mostly small keywords; several compose in the prelude (the agents proposed prowess, adapt and affinity as compositions) |
-| 11 | Modal double-faced cards, split cards | 712, 709 | ~57, ~33 | the same spike as adventures |
-
-### 7.2 Prose gaps, by recurrence
-
-Seen on 3 or more probe cards, with their patterns' corpus counts: the Nth event each turn (8
-cards; 93 by pattern), cast from a zone (5), turned face up (4; 119), reflexive triggers (4;
-365), the monarch (3; 63), copies with exceptions (3; 213), Commander designation (3; 39),
-a spell's own cast trigger (3; 88), card types among cards (3; 85). The census will sharpen
-this list more than anything else; it is the main reason the census comes first.
-
-### 7.3 Dependencies
-
-Devotion after hybrid; ward and other "unless pays" keywords share the payment machinery;
-adventures, split and modal double-faced cards share the object-model spike; the cycle trigger
-after cycling; the turned-face-up trigger with morph; the monarch and initiative with
-designations.
-
-## 8. The quality system
-
-| Layer | Catches | Runs |
+| Revision 2 said | Revision 3 says | Because |
 |---|---|---|
-| Compiler and capability gate | malformed cards, unknown forms, rejected forms (with the rule named) | every card |
-| `tcg check` printed fields | loyalty, power/toughness, mana cost against the raw file | every card |
-| Renderer (§4.1) | a well-typed card that says something else | every card |
-| Mechanism tests | a construct that behaves wrongly | every construct |
-| Random games, 2–6 players | crashes, card conservation, termination, replays | every commit |
-| Double conversion | instrument error (agents disagreeing) | 10% of batches |
-| Review sample | what the rest misses; the defect rate | every wave |
-| Simulator play | interaction and labels | sets finished on purpose |
+| 25,320 cards with no certain gap, 69.7% playable | 24,452, 71.3% | two detector versions were mixed (review §6); the probe drew only unconverted cards |
+| The renderer is the check that scales | the renderer covers composition; construct behaviour needs conformance tests | the review (§1): most defects were behind correct card files; confirmed by §2.3 |
+| Agreement measured by kappa | agreement measured by compiled IR; second runs by a different model or prompt | kappa 1.00 coexisted with a 10% defect rate; IR comparison found 5 defects at once; same-model runs share their blind spots |
+| All entry conditions before the first wave | attempts start now, acceptance waits for the checks | attempts need no checks to produce gap data (review §3) |
+| Census by yield, 2020s last | one 2020s slice first, for information, then yield order | the 2020s carry the stop criteria and most of the risk (review §3); yield order still pays because constructs built between slices lower later failure rates |
+| Stop at 2–3% false-playables | thresholds per check, with an action for every count | the old threshold fired in slice 1 against today's 10% and had no action for 1–8 defects (review §2) |
+| No finish line | coverage plus a published quarantine list, by rule | under exact-or-nothing the tail never ends by itself; about 2,000 cards arrive a year (review §2) |
+| Spikes on eight invariants | a revised list (§7.2) | review §5; several of its additions are already partly handled |
 
-**Review sample size.** The first sample's rate (10%, 2 of 20) is above the 2–3% threshold.
-Until the renderer runs, review 20 random new playable cards per wave and fix every defect at its
-construct. Once it runs, size the sample to bound the residual rate: with zero defects found, 150
-cards bound it under 2% at 95% confidence.
+**Where the review was not taken as written.** (1) Card-level checks stay: the composition
+defects of §2.3 are card-level, and at 30,000 agent-written cards they will grow. (2) The
+allowlist gate is taken in a lighter form (§9.3): an exact (node × context) coverage gate would
+be heavy infrastructure and could block thousands of correct cards. (3) "Total failed attempts
+are the same in any order" holds only if nothing is built between slices; the conclusion (one
+2020s slice early) is kept, the reasoning isn't. (4) The Forge backtest is run, but as a
+hypothesis: Forge's scripts describe Forge's mechanisms, and mapping them to this engine's gaps
+needs a crosswalk trained on our labelled cards.
 
-## 9. Forecast
+## 4. The options
 
-| | Low | Expected | High |
-|---|---:|---:|---:|
-| Census tokens | 140M | 148M | 160M |
-| Retries after constructs | 30M | 45M | 70M |
-| Certain-gap cards (converted after their constructs) | 35M | 41M | 50M |
-| Reviews, double runs | 10M | 20M | 30M |
-| **Conversion total** | **~215M** | **~255M** | **~310M** |
-| Constructs | 215 certain + at least 352 prose; effort unmeasured (§4.6) | | |
+| Option | Verdict |
+|---|---|
+| A. Set by set | rejected: orders by release date; sets re-meet the same gaps |
+| B. Constructs first | rejected as the main mode: unlock estimates from the sample are noise below the top few; used in phase M for ten constructs |
+| **C. Census in slices, attempting separated from accepting** | **recommended** |
+| D. Predict coverage from text | rejected: the backtest showed text can't (recall 68–87%, precision 21–32%); Forge's data is tested as a structured predictor, not text |
 
-At about 15 agent-seconds per card, conversion is about 130 agent-hours, in parallel. The
-constructs decide the calendar; the forecast will be redone once the ledger has data from the
-first construct wave.
+## 5. Phase M: measure before committing
 
-**The tail.** About two thirds of the gaps in a new card are unseen ones. The last few percent
-of the corpus will cost one construct for a handful of cards each. A construct that would serve
-one card leaves that card gapped or quarantined (`docs/corpus/problematic-cards.md`), by
-decision, with the reason recorded.
+Three experiments and one tool, each with what it decides.
 
-## 10. Risks
-
-| Risk | Signal | Response |
+| Experiment | What | Decides |
 |---|---|---|
-| A wrong construct spreads to thousands of cards | renderer mismatches, review defects concentrated on a construct | provenance flags its users; fix once, re-review the flagged cards |
-| The object model can't take multi-face cards without rewriting cards | the §4.2 spike | redesign before the 2020s census (C5) |
-| The 2020s' gap rate doesn't fall | discovery curve flat over two C5 slices | re-plan C5 around its structural constructs; consider quarantining sub-families |
-| Agents drift (prompt or model changes) | double-run agreement falls | stop the wave; recalibrate on a known batch |
-| Oracle errata | provenance hash mismatch | re-convert the flagged cards |
-| Costs exceed the forecast | ledger, `costs.tsv` | re-plan after each wave |
-| Performance degrades as the pool grows | the bench | profile; derived caches |
+| **M1. Ten constructs, then retry** | build about ten constructs that together close **every** named gap of some probe-blocked cards, mixing kinds: a cost-parser change (hybrid mana), prelude compositions (cycling, prowess), kernel features (reflexive triggers, the turned-face-up trigger), a layout (sagas or adventures, after its spike). Record each in the effort ledger; retry their blocked cards | the effort per construct (the calendar); whether gap lists were complete (cards that stay blocked after all their named gaps close mean they weren't); whether churn stays low (§11) |
+| **M2. Renderer recall by mutation** | build the renderer for the constructs the most cards use; seed mutations into the 1,231 cards (you/owner/controller, target/each, may/must, durations, creature/permanent, one event vs a loop); count the mutations it flags and its false alarms on unmutated files | whether the renderer can be an acceptance check, and at what measured recall |
+| **M3. Forge backtest** | read Forge's card scripts as structured fields; train a crosswalk on our ~1,600 labelled cards; score it with the existing backtest | whether prose gaps can be counted corpus-wide (what option B lacked); if not, it is dropped |
+| **M4. IR comparison of double runs** | done (§2.3) | adopted as the agreement measure |
 
-## 11. Out of scope
+Phase M also runs **one census slice of about 1,000 2020s cards**, as attempts (§6): the era's
+gap rate and structure measured early.
 
-- Cards outside `legal:commander OR restricted:vintage` (un-sets, Shahrazad, …).
-- Cards quarantined by decision (`docs/corpus/problematic-cards.md`: Karn Liberated, Bludgeon
-  Brawl, …), revisited only on purpose.
-- The team variants (807–811) and limited range of influence (801), until decided.
-- Digital-only mechanics (seek, perpetual, …) as they appear: by decision when met.
+## 6. Attempting and accepting
+
+- An **attempt** converts a card under the probe's rules; its output is a **candidate** file
+  (`cards/candidate/…`) or a blocked record with every gap named. Attempts need only the
+  compiler and `tcg check`; they start in phase M.
+- A candidate is **accepted** (moved to `cards/oracle/`, entering the pool, the simulator and the
+  counts) when it passes the acceptance checks of §9 that exist at that time, and is re-checked
+  when a new check comes online.
+- A construct that changes meaning flags the accepted cards using it back to candidate (§8.3).
+
+## 7. Entry conditions for acceptance at scale
+
+### 7.1 Infrastructure
+
+1. **Conformance tests across axes (§9.2)**, for the constructs most cards use.
+2. **The renderer**, with recall measured by M2.
+3. **Provenance in card files**: the Oracle text hash, and **two version numbers per construct**:
+   a *meaning* version (a change flags the cards for review) and an *implementation* version (a
+   fix doesn't: otherwise one fix to a common construct flags thousands of files, review §1).
+4. **Derived state encoding**: a new recorded fact is one field, not a hand-written encoding line
+   and a golden re-pin.
+5. **Card folders split for scale**, before the bulk write.
+6. **The effort ledger**, filled by M1.
+
+### 7.2 Invariant spikes
+
+Each time-capped, ending in a failing test and a diff estimate; ranked by blast radius (a change
+to the card file format or to a construct's meaning is the most expensive). The multi-face spike
+is the one that can change the file format, so it comes first.
+
+| Invariant | Breaks it | State today |
+|---|---|---|
+| One object is one card with one face | split (709), adventure (716), modal double-faced (712), flip, meld, mutate, prototype, prepare | transform cards work; the others are gated |
+| A permanent's rules come from its card | sagas (715), classes (717), levelers (711) | gated |
+| Visibility | face-down permanents and spells, face-down exile you may look at, secret simultaneous choices | per-object, per-player knowledge exists (`known_to`); face-down exile exists; secret choices don't |
+| Mana carries provenance and riders | snow mana, "spend only…", "if mana from a Treasure was spent", colours spent, mana that doesn't empty | units remember their source and spending restrictions exist; colours spent, source-type conditions and non-emptying mana don't |
+| Objects from outside the game, non-card objects | wishes, companion, lessons, dungeons, the Ring | gated (the outside-the-game gap: 53 cards) |
+| Continuous effects off the battlefield and on rules | abilities granted to cards in hand or graveyard, effects on players and game rules | partial; the "triggers in zones never listened to" hole shows this area is soft |
+| The card-name universe | "choose a card name" over cards the engine doesn't implement | names come from the pool |
+| Termination and number bounds | mandatory loops, doubling past fixed-width integers, across platforms | declared limits end a game in a draw (v0.5 §5.12); overflow in doubling not audited |
+| The turn structure is fixed | extra turns (500.7), extra combats and phases (500.8) | ending the turn (725) works |
+| Characteristics from the implemented layers | text-changing effects (612) | not implemented |
+| Damage assigned by its controller | banding (702.22) | a quarantine candidate |
+| Commander as a format | the command zone, commander tax, designation, partner, colour identity (903) | spike now (the review): it exercises a zone-change replacement, a cost increase and cast-from-a-zone, already a top prose gap |
+
+Dropped from revision 2: "one game" (restarting is only Karn Liberated, quarantined; subgames
+only Shahrazad, outside the corpus). Already handled: ending the turn, backing out of a failed
+cast, two players.
+
+## 8. The wave cycle
+
+### 8.1 Roles
+
+The **coordinator** runs the tools, launches agents, builds constructs, merges gaps and reports.
+**Conversion agents** attempt batches and may not change the language. **Second-run agents**
+use a different model or a different prompt from the first run, so their errors aren't shared.
+A **reviewer agent** reviews samples it didn't produce. The **owner** decides order,
+thresholds, quarantine and anything in §15.
+
+### 8.2 One slice (about 1,000 cards)
+
+1. **Plan:** the cards, and the constructs to build first.
+2. **Build constructs**, each with: CR notes; a conformance test across the axes of §9.2 that
+   fails before and passes after; a renderer template; a ledger row; lints for the trap it
+   invites, if any (§9.4).
+3. **Attempt** in batches of about 20 similar cards, with the probe's rules. Required outputs per
+   batch: every gap of a blocked card by registry id; scratch proofs of composable parts; the
+   agent's **doubts**, which feed the review list and the conformance tests.
+4. **Check and accept:** the checks of §9; candidates that pass are accepted.
+5. **Merge** new gaps (decisions recorded in `cards/gap-aliases.tsv`).
+6. **Re-estimate:** shares, the discovery curve, defect rates by level, churn, cost, throughput
+   against inflow.
+7. **Report** one page.
+
+### 8.3 Retries and flags
+
+After each construct, the blocked cards whose gaps have all closed are retried. A card that stays
+blocked after all its named gaps close is counted: it measures the completeness of gap lists.
+
+## 9. Quality system
+
+### 9.1 By defect level (§2.3)
+
+| Level | Checks |
+|---|---|
+| Construct behaviour | conformance tests (§9.2); Scryfall rulings as test sources; the agents' engine doubts as tests |
+| Composition | the renderer; IR comparison of double runs; lints |
+| Card data | `tcg check` printed fields |
+| Silent acceptance | the allowlist gate (§9.3) |
+| Everything | random games, 2–6 players with concessions; the review sample |
+
+### 9.2 Conformance tests across axes
+
+The construct-behaviour defects fall on a few axes: **token vs card; owner vs controller;
+printed vs current characteristics; cost vs effect; which object granted an ability; on the
+battlefield vs last known information.** A generic harness runs each selector, condition and
+trigger pattern across these axes, so one harness covers many constructs. Built first for the
+constructs most cards use (`scripts/constructs.py` has the counts); a construct used at scale
+must have one.
+
+### 9.3 The allowlist gate (light form)
+
+Coverage is tracked per construct: which contexts (zone, object kind, event kind) its tests
+exercise. A construct with no test in a context an accepted card uses is flagged, and the card
+stays a candidate until a test covers it. This is the review's allowlist idea at the granularity
+of constructs rather than every (node × context) pair.
+
+### 9.4 Lints
+
+Some defects are better prevented than detected. The counter-loop defect exists because the
+language offers two ways to write "on each creature" that differ subtly. Lints flag known traps
+(a `for-each` around one verb that takes a set; a delayed trigger on "the next step" where the
+text says "next turn"), and where possible the right form becomes the only easy one.
+
+### 9.5 Review and double runs, with actions
+
+- **Double runs:** 10% of batches, second run by a different model or prompt; compared by
+  compiled IR. Every IR difference is resolved (equivalent, or one side wrong) before the batch's
+  cards are accepted.
+- **Review sample:** 20 random accepted cards per slice, by a reviewer agent. Actions by count:
+  0 defects: continue; 1–2: fix each at its root (construct, lint or card) and continue; 3 or
+  more: stop the slice, find the shared cause, re-check the slice's accepted cards. The rate is
+  tracked across slices with its interval; acceptance at scale needs the cumulative rate under
+  the threshold of §12 with its upper bound.
+
+## 10. The wave plan
+
+**Phase M** (§5), with the 2020s slice of about 1,000 cards as attempts.
+
+**Census** of the cards with no certain gap, in slices of about 1,000, by expected yield; each
+era's figures are by the current detector:
+
+| Era | Cards | Expected playable now | Tokens | Of which failed attempts |
+|---|---:|---:|---:|---:|
+| 2003–2009 | 3,297 | ~2,860 (87%) | 19M | 3M |
+| 2015–2019 | 3,913 | ~3,260 (83%) | 23M | 4M |
+| 2010–2014 | 2,337 | ~1,850 (79%) | 14M | 3M |
+| 1993–2002 | 5,373 | ~3,870 (72%) | 31M | 9M |
+| 2020–2026 | 9,532 | ~5,590 (59%) | 56M | 23M |
+| **total** | **24,452** | **~17,440** | **143M** | **42M** |
+
+Expected playable rises as constructs are built between slices; the table is today's language.
+Certain-gap cards (7,045) are attempted when their constructs exist.
+
+**Popularity.** Popular cards are harder (41% of the sample's EDHREC top 5,000 are playable).
+Within each slice, cards are not reordered by popularity; but the build order (§11) may weigh a
+construct's popular cards if the owner decides so (§15).
+
+## 11. Build order and the finish line
+
+### 11.1 Order
+
+By cards unlocked per unit of kernel work, costs put on the **mechanism** (one mechanism often
+closes several gaps), revised after every slice; beyond the top 20–30 it is noise. Today's top,
+by exact corpus counts times 69%: hybrid mana (~360 cards), cycling (~255), kicker (~170), morph
+(~125), sagas (~120), partner and Commander (~120 and more), crew (~105), ward (~95),
+adventures (~95). Recurring prose gaps: the Nth event each turn, cast from a zone, turned face
+up, reflexive triggers, the monarch, copies with exceptions, the Commander designation, a
+spell's own cast trigger, card types among cards. Dependencies: devotion after hybrid; the
+multi-face layouts after their spike; the cycle trigger with cycling; the turned-face-up trigger
+with morph.
+
+### 11.2 The finish line
+
+K9 is **done** when every corpus card is accepted or listed, with its reason, in a **published
+quarantine list**, and the coverage figure is reported. The quarantine rule (thresholds for the
+owner, §15): a gap is quarantined when its construct would unlock fewer than *k* cards and isn't
+a composition of existing constructs, or would cost more than *x* (kernel lines or days, from
+the ledger); each quarantined card names its gap. The list is reviewed when a construct built
+for other reasons would close a quarantined gap. Without this rule, "done" and "stalled" look the
+same.
+
+### 11.3 Inflow and churn
+
+- **Inflow:** about 2,000 new cards a year. Construct and conversion throughput, per slice, is
+  reported against it; K9 is sustainable only if accepted cards per month exceed new cards per
+  month.
+- **Churn:** per construct added, how many existing constructs and accepted card files changed.
+  It is the direct measure of whether composition holds as the vocabulary grows from 386 to
+  1,000 and more.
 
 ## 12. Stop and redesign if
 
-- the renderer or a review finds more than 2–3% false-playables among converted cards;
-- double-run agreement falls under kappa 0.6, or gap ids under 70%;
-- a spike shows the object model can't express one card with several faces, or one permanent
-  made of several cards, without changing existing card files;
-- the discovery curve doesn't fall over two waves of the same era once their constructs are
-  built;
-- kernel lines per 100 cards, on a 2020s wave, return to SOM levels (about 680).
+| Criterion | Measured on | Action |
+|---|---|---|
+| Review sample: cumulative defect rate's upper bound stays above 3% after phase M's fixes | the slices' review samples | stop acceptance; root-cause by level (§9.1) |
+| IR differences between double runs that are real defects exceed 5% of double-run cards | each slice's double runs | stop the slice; find the shared cause |
+| Cards still blocked after all their named gaps close exceed 10% of retries | retries (§8.3) | the gap lists aren't complete; fix the agents' rules before trusting the order |
+| The discovery curve (new kernel-touching gaps per 100 cards) doesn't fall over three consecutive slices of the same era, once their constructs are built | slices | re-plan that era; consider quarantining sub-families |
+| Churn per construct rises over three slices | the ledger | composition is breaking down: redesign the constructs concerned |
+| Accepted cards per month below inflow for three months | throughput | re-plan scope or capacity |
+| The multi-face spike shows existing card files must change | the spike | redesign before the 2020s census |
 
-## 13. Decisions for you
+## 13. Risks
 
-1. **Entry conditions (§4):** all of them before the first census wave (recommended: the
-   defects of §2.3 say checks first), or start C1 with the renderer in progress.
-2. **Census order (§6):** highest yield first (recommended), or the 2020s first (most cards and
-   Commander's era, but the highest failure rate before any construct exists).
-3. **Commander as a format** (command zone, designation, partner, color identity, 903): in the
-   first construct waves (recommended: the corpus is Commander-legal) or later.
-4. **Review threshold:** the review's 2–3% false-playables, or another figure.
-5. **Forge and XMage data** (K8 T12), as analysis input only and scored by the backtest: build it
-   in wave 0 (it may sharpen the prose order before the census does), or skip it.
-6. **Sets in the simulator:** finish a set on purpose when the simulator needs one (recommended),
-   or keep set completeness as a secondary goal of every wave.
+| Risk | Signal | Response |
+|---|---|---|
+| A wrong construct spreads | conformance failures, review defects on one construct | meaning-version flags its users; fix once, re-check |
+| Agents share a blind spot | double runs agree but the review finds defects | different model or prompt for second runs |
+| The gap lists are incomplete | retries stay blocked (§12) | fix the masking rule; re-attempt |
+| The 2020s don't converge | discovery curve, phase M's slice | re-plan C5; quarantine sub-families |
+| Inflow outruns throughput | §11.3 | scope or capacity |
+| Oracle errata | the provenance hash | re-attempt the card |
+| Performance as the pool grows | the bench | profile; derived caches |
+
+## 14. Out of scope
+
+Cards outside the corpus; quarantined cards (Karn Liberated, Bludgeon Brawl, and those the rule of
+§11.2 adds); team variants and limited range of influence until decided; digital-only mechanics,
+by decision when met.
+
+## 15. Decisions for the owner
+
+1. **Phase M as described** (ten constructs and retries, renderer recall, Forge backtest, a 2020s
+   slice) before committing to the census (recommended).
+2. **The quarantine rule's thresholds** *k* (cards a construct must unlock) and *x* (cost) (§11.2).
+3. **Second runs by a different model or prompt** (recommended) or the same.
+4. **Popularity** in the build order: none (as now), or weighting constructs by their popular
+   cards (EDHREC rank).
+5. **Commander**: spike in phase M (recommended), build by unlock rank.
+6. **Forge data** for analysis only, never code (M3; Forge is GPL-licensed).
+7. **Sets in the simulator:** finished on purpose when needed (recommended).
