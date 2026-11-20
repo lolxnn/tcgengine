@@ -122,6 +122,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         "active-player" => (Expr::ActivePlayer, Ty::Player),
         "your-turn" => (Expr::YourTurn, Ty::Bool),
+        // 702.33d: (kicked)
+        "kicked" => (Expr::Kicked, Ty::Bool),
         // 202.1: (mana-cost-of OBJECT)
         "mana-cost-of" => (Expr::ManaCostOf(b(one(cx, &[Ty::Object])?)), Ty::Mana),
         // (can-search P): the players among P who can search libraries (701.23).

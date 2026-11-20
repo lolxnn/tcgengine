@@ -332,6 +332,9 @@ impl Session {
                 Reason::CastingCost => {
                     casting.as_ref().map_or_else(|| "How to cast it".into(), |n| format!("How to cast {n}"))
                 }
+                Reason::Kicker => {
+                    casting.as_ref().map_or_else(|| "Pay the kicker cost?".into(), |n| format!("Kick {n}?"))
+                }
                 Reason::LegendRule => "Legend rule: keep which one?".into(),
                 Reason::Divide(t) => format!("Divide: how much to {}", self.target(t)),
             }

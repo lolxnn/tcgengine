@@ -20,6 +20,7 @@ impl Game {
             // 107.3: X of the spell (or of the spell an entering permanent was).
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
+            Expr::Kicked => Value::Bool(self.kicked(ctx.this)),
             Expr::Mana(m) => Value::Mana(*m),
             // 202.1: no mana cost is no value (a spell with none can't be cast for "its mana
             // cost", e.g. with a granted flashback).

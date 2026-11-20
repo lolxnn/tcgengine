@@ -179,6 +179,9 @@ pub enum Expr {
     ActivePlayer,
     /// It is `you`'s turn ("during your turn").
     YourTurn,
+    /// 702.33d: `this` spell was kicked, or `this` permanent was a kicked spell (702.33e: the
+    /// abilities linked to its kicker read the spell it was).
+    Kicked,
     /// A mana cost literal as a value.
     Mana(crate::ManaCost),
     /// 202.1: an object's mana cost (None if it has none).

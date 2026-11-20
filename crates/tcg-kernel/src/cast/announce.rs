@@ -30,6 +30,8 @@ impl Game {
             rule: None,
             free: false,
             mode_bound: false,
+            kick_asked: false,
+            kick_pending: false,
             args: Vec::new(),
         }))
     }
@@ -66,6 +68,8 @@ impl Game {
             rule: None,
             free: false,
             mode_bound: false,
+            kick_asked: false,
+            kick_pending: false,
             args,
         }))
     }
@@ -88,6 +92,8 @@ impl Game {
             rule: t.program,
             free: false,
             mode_bound: false,
+            kick_asked: false,
+            kick_pending: false,
             args: Vec::new(),
         }))
     }

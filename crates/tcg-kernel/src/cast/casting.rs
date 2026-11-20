@@ -74,6 +74,20 @@ impl Game {
                         DecisionKind::ChooseNumber { reason: Reason::CastingCost, min: 0, max },
                     );
                 }
+                // 702.33a, 601.2b: whether to pay the kicker cost is announced with the way it's
+                // cast.
+                if c.ability.is_none() && c.trigger.is_none() && !c.kick_asked {
+                    c.kick_asked = true;
+                    if self.kicker_cost(c.object.expect("on the stack")).is_some() {
+                        c.kick_pending = true;
+                        let player = c.player;
+                        return Next::Ask(
+                            Frame::Cast(c),
+                            player,
+                            DecisionKind::ChooseNumber { reason: Reason::Kicker, min: 0, max: 1 },
+                        );
+                    }
+                }
                 // 702.34a: the exile rider is recorded on the spell.
                 if c.mode.as_ref().is_some_and(|m| m.exile) {
                     let object = c.object.expect("on the stack");
@@ -253,6 +267,17 @@ impl Game {
                             }
                             (None, false) => self.total_mana_cost(object),
                         };
+                        // 601.2f: the kicker cost, an additional cost (702.33a).
+                        if self.kicked(object)
+                            && let Some(k) = self.kicker_cost(object)
+                        {
+                            m.generic += k.generic;
+                            m.x += k.x;
+                            for i in 0..5 {
+                                m.colored[i] += k.colored[i];
+                                m.phyrexian[i] += k.phyrexian[i];
+                            }
+                        }
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
@@ -419,6 +444,15 @@ impl Game {
                 let b = Event::Bound { object, slot: bind, value: v };
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e, b]))
             }
+            // 702.33a: kicked or not.
+            Response::Number(n) if c.kick_pending => {
+                c.kick_pending = false;
+                if n == 0 {
+                    return Next::Keep(Frame::Cast(c));
+                }
+                let object = c.object.expect("on the stack");
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Kicked { object }]))
+            }
             // 601.2b: the way it's cast.
             Response::Number(n) if c.ability.is_none() && c.mode.is_none() && c.modes.len() > 1 => {
                 c.mode = c.modes.get(n as usize).cloned();
@@ -440,5 +474,31 @@ impl Game {
             Response::Cancel => self.abandon_cast(),
             other => unreachable!("cast response {other:?}"),
         }
+    }
+}
+
+impl Game {
+    /// 702.33a: the kicker cost of a spell (its first kicker ability's). Recorded bound: a second
+    /// kicker cost (702.33b, f) and multikicker (702.33c) aren't offered.
+    pub(crate) fn kicker_cost(&self, spell: ObjectId) -> Option<ManaCost> {
+        self.chars(spell)?.abilities.iter().find_map(|a| match (&a.def, a.args.first()) {
+            (crate::chars::AbilityRef::Keyword(k), Some(Value::Mana(m))) if k == "kicker" => Some(*m),
+            _ => None,
+        })
+    }
+
+    /// 702.33d: `o` is a kicked spell, or a permanent that was one (702.33e: abilities linked to
+    /// its kicker read the spell it was; 400.7: not after it changes zones again).
+    pub(crate) fn kicked(&self, o: ObjectId) -> bool {
+        let log = self.state.log();
+        let spell = log
+            .iter()
+            .rev()
+            .find_map(|e| match e.env.event {
+                Event::Move { object, new: Some(n), from: Zone::Stack, .. } if n == o => Some(object),
+                _ => None,
+            })
+            .unwrap_or(o);
+        log.iter().any(|e| matches!(e.env.event, Event::Kicked { object } if object == spell))
     }
 }

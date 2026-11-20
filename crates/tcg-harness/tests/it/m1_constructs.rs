@@ -145,3 +145,86 @@ fn cycling() {
         "a discard (701.9a)"
     );
 }
+
+fn kick(d: &mut Driver, yes: bool) {
+    assert!(
+        matches!(d.game.pending().map(|p| &p.kind), Some(DecisionKind::ChooseNumber { reason: Reason::Kicker, .. })),
+        "the kicker question"
+    );
+    d.answer(Response::Number(u32::from(yes)));
+}
+
+/// Kicker: an optional additional cost asked as the spell is cast; a kicked permanent spell's
+/// linked abilities see it (enters with a counter; an "if it was kicked" trigger), an unkicked
+/// one doesn't, and the cost is added only when kicked.
+/// CR: 702.33a, 702.33d, 702.33e, 601.2b, 601.2f
+#[test]
+fn kicker() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Forest"; 6], vec!["Mountain", "Island", "Island", "Island"]].concat(),
+            hand: vec!["Pincer Spider", "Pincer Spider", "Ghitu Amplifier"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Siege Mastodon"], ..Spec::default() },
+    );
+    let lands_untapped = |d: &Driver| {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .filter(|o| !o.tapped && d.game.chars(o.id).unwrap().is(tcg_ir::CardType::Land))
+            .count()
+    };
+    let spiders: Vec<ObjectId> = {
+        let v = d.game.view(Audience::Omniscient);
+        v.players[0].hand.iter().filter(|o| d.game.chars(o.id).unwrap().name == "Pincer Spider").map(|o| o.id).collect()
+    };
+    // Kicked: {2}{G} + {3}, a +1/+1 counter.
+    d.answer(Response::Cast(spiders[0]));
+    kick(&mut d, true);
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(lands_untapped(&d), 4, "six lands paid");
+    let kicked = d.find(P0, "Pincer Spider", true);
+    assert_eq!(pt(&d, kicked), (Some(3), Some(4)), "entered with a +1/+1 counter");
+    // Not kicked: only its mana cost, and its linked trigger doesn't fire.
+    let ghitu = d.game.view(Audience::Omniscient).players[0]
+        .hand
+        .iter()
+        .find(|o| d.game.chars(o.id).unwrap().name == "Ghitu Amplifier")
+        .unwrap()
+        .id;
+    d.answer(Response::Cast(ghitu));
+    kick(&mut d, false);
+    d.pay(vec![]);
+    idle(&mut d);
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    assert!(d.game.chars(mastodon).is_some(), "unkicked: no bounce");
+    assert_eq!(lands_untapped(&d), 2, "only {{1}}{{R}} paid");
+}
+
+/// A kicked creature's "if it was kicked" trigger, and a kicked sorcery's kicked-only part.
+/// CR: 702.33d, 702.33e, 603.4
+#[test]
+fn kicker_linked_abilities() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Mountain", "Mountain"], vec!["Island"; 3]].concat(),
+            hand: vec!["Ghitu Amplifier"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Siege Mastodon"], ..Spec::default() },
+    );
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    let ghitu = d.find(P0, "Ghitu Amplifier", false);
+    let hand = d.game.view(Audience::Omniscient).players[1].hand.len();
+    d.answer(Response::Cast(ghitu));
+    kick(&mut d, true);
+    d.pay(vec![]);
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::ChooseTarget { .. })));
+    d.answer(Response::Target(TargetChoice::Object(mastodon)));
+    idle(&mut d);
+    assert!(d.game.chars(mastodon).is_none(), "kicked: the Mastodon was returned");
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].hand.len(), hand + 1);
+}

@@ -2998,6 +2998,32 @@
       "text_hash": "caa00abf7bf5be4d"
     },
     {
+      "rule": "702.33a",
+      "status": "partial",
+      "reasoning": "Prelude defkeyword kicker ((c mana)) carries the cost; the kernel asks (Reason::Kicker) as the spell is cast, after the way it's cast (601.2b), logs Event::Kicked and adds the cost to the total (601.2f). Recorded bounds: only the first kicker cost (702.33b, f) and no multikicker (702.33c); a copy of a kicked spell isn't kicked (707.10).",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "11ac69e8ddec9c52"
+    },
+    {
+      "rule": "702.33d",
+      "status": "implemented",
+      "reasoning": "(kicked): Game::kicked reads the log: the spell was kicked, or the permanent entered from a stack object that was (702.33e linked abilities; a later zone change is a new object, 400.7).",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "4148302d1fc62c66"
+    },
+    {
       "rule": "702.34a",
       "status": "implemented",
       "reasoning": "Flashback is a prelude keyword with a mana parameter: a static ability functioning in the graveyard that gives a casting permission coupled with an alternative cost and an exile rider (may-cast :from graveyard :cost … :exile). The rider is recorded on the spell when it's cast this way (StackData.flashback), so it survives the loss of the ability. Granted flashback with a computed cost: (add-ability (keyword flashback (mana-cost-of it))).",

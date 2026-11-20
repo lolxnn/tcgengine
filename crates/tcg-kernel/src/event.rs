@@ -342,6 +342,10 @@ pub enum Event {
     Flashback {
         object: ObjectId,
     },
+    /// 702.33d: the spell's controller declared paying its kicker cost (it is kicked).
+    Kicked {
+        object: ObjectId,
+    },
     /// 601.2b: the value of X of a spell being cast.
     ChooseX {
         object: ObjectId,

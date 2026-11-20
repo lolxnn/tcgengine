@@ -1,0 +1,12 @@
+(card "Pincer Spider"
+  (oracle-id "fbe25c32-db20-464c-a0ed-d90e75b111a9")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 2 3)
+  ; Kicker {3} (You may pay an additional {3} as you cast this spell.)
+  (keyword kicker {3})
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; If this creature was kicked, it enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 1)))))

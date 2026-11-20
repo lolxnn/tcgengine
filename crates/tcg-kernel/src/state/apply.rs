@@ -501,6 +501,8 @@ impl State {
                 }
             }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
+            // Read from the log (`Game::kicked`).
+            Event::Kicked { .. } => {}
             Event::Remember { object, value } => {
                 self.core.memory.retain(|(o, _)| o != object);
                 self.core.memory.push((*object, value.clone()));

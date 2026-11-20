@@ -1,0 +1,13 @@
+(card "In Thrall to the Pit"
+  (oracle-id "5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa")
+  (cost {3}{R})
+  (types sorcery)
+  ; Kicker {2}{B} (You may pay an additional {2}{B} as you cast this spell.)
+  (keyword kicker {2}{B})
+  ; Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If this spell was kicked, sacrifice that creature at the beginning of the next end step.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t)
+    (if (kicked)
+      (delayed (step-begins end) :once (sacrifice t)))))
