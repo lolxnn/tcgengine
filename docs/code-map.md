@@ -84,17 +84,17 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (357 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
-- **`src/prog.rs`** (1205 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1230 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
-  - fns: `unhidden`, `fmt`, `new`
+  - fns: `fmt`, `unhidden`, `new`
 
 ### tcg-kernel
 
 - **`src/cast/abilities.rs`** (110 lines): Mana abilities (605.3b: they resolve immediately, no stack) and ignoring a static effect where allowed (116.2d).
   - fns: `step_mana_ability`, `ignorable`, `step_ignore`
-- **`src/cast/announce.rs`** (219 lines): Starting to cast or activate (601.2a, 602.2): the frames, and the target slots of what is being cast, an Aura's from its enchant ability included (303.4a, 702.5d).
+- **`src/cast/announce.rs`** (221 lines): Starting to cast or activate (601.2a, 602.2): the frames, and the target slots of what is being cast, an Aura's from its enchant ability included (303.4a, 702.5d).
   - fns: `begin_cast`, `begin_activate`, `begin_trigger`, `begin_cast_free`, `frame_targets`, `frame_header`, `header`, `enchant_pred`, `card_additional_cost`, `enchant_players`, `targets_of`, `aura_targets`
-- **`src/cast/casting.rs`** (561 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
+- **`src/cast/casting.rs`** (570 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
   - fns: `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `kicker_cost`, `kicked`
 - **`src/cast/check.rs`** (576 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `castable`, `cast_check`, `way_check`, `targets_possible`, `may_play`, `permissions`, `commander_identity`, `commander_tax`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `cast_modes`, `payable_modes`, `fix_cost`, `prospective_mana_cost`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
@@ -198,7 +198,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (194 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (659 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (670 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `cost`, `block`, `nested`, `expect`, `stmt`, `named_expr`, `zone`
 - **`src/compile/verbs.rs`** (298 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `verb`

@@ -1548,12 +1548,13 @@
     {
       "rule": "601.2c",
       "status": "implemented",
-      "reasoning": "Multi-target slots (:up-to, :count, :any-number) choose targets one at a time, Done when enough.",
+      "reasoning": "A computed number of targets (:up-to EXPR, :count EXPR; Target.count): evaluated from the bindings so far as the targets are chosen; the slot is a multi-target one with static bounds 0..255 (X = 0: no targets).",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-lang/src/compile/programs.rs"
       ],
       "tags": [
         "k2",

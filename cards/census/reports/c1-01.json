@@ -150,19 +150,8 @@
   {
    "oracle_id": "07802bd6-29ca-40c5-beba-c2baf7a92555",
    "name": "Nyssa of Traken",
-   "outcome": "blocked",
-   "gaps": [
-    {
-     "id": "NEW",
-     "proposed_id": "prose/computed-target-count",
-     "construct": "a target slot whose number of targets is computed (\"up to X target creatures, where X is …\"); the IR's Target has a fixed min/max",
-     "rule": "601.2c",
-     "pattern": "up to (x|that many) target",
-     "corpus_matches": 59,
-     "sentence": "tap up to X target creatures"
-    }
-   ],
-   "note": "Written playable by the agent, but its :up-to n was silently compiled as one target; refused by the compiler since (census review, c1)."
+   "outcome": "playable",
+   "note": "Its :up-to n was once silently compiled as one target; the review found it, the compiler refused it, and prose/computed-target-count was then built (601.2c): playable again, with a test."
   },
   {
    "oracle_id": "e05efd01-0202-4bd6-bac6-c6210819d463",

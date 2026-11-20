@@ -647,7 +647,7 @@ pub struct Cost {
 }
 
 /// A target (115): one object or player from `from`.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct Target {
     pub bind: Bind,
     pub from: Expr,
@@ -664,6 +664,31 @@ pub struct Target {
     pub other_than: Vec<Bind>,
     /// 700.2, 601.2c: a target of one mode only (1-based); chosen only if that mode is.
     pub mode: Option<u32>,
+    /// 601.2c: a number of targets computed as they are chosen ("up to X target creatures";
+    /// `exact`: "X target creatures"). The slot is then a multi-target one (`max` 255, `min` 0:
+    /// with X = 0 it has no targets, 115.1).
+    pub count: Option<(Expr, bool)>,
+}
+
+// The derived text without `count` when it is unset: abilities are hashed through their `Debug`
+// text (`CardDef::canon`), so cards without a computed count keep their hashes.
+impl core::fmt::Debug for Target {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let mut d = f.debug_struct("Target");
+        d.field("bind", &self.bind)
+            .field("from", &self.from)
+            .field("min", &self.min)
+            .field("max", &self.max)
+            .field("divide", &self.divide)
+            .field("evenly", &self.evenly)
+            .field("shares", &self.shares)
+            .field("other_than", &self.other_than)
+            .field("mode", &self.mode);
+        if let Some(c) = &self.count {
+            d.field("count", c);
+        }
+        d.finish()
+    }
 }
 
 impl Ability {

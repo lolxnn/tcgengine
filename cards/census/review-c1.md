@@ -43,4 +43,4 @@ Each of the 13 differences was read; **in every one the first conversion is righ
 
 ## 3. Result
 
-32 cards accepted. Nyssa of Traken was removed.
+32 cards accepted. Nyssa of Traken was removed, then restored once computed target counts were built (§2), with a test: 33.

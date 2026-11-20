@@ -139,12 +139,106 @@ fn jyoti_power_after_it_left() {
     assert_eq!(pt(&d, arbor), (Some(3), Some(3)), "X is Jyoti's last known power, 2");
 }
 
-/// A computed number of targets ("up to X target creatures") isn't supported: the compiler
-/// refuses it instead of reading it as one target (found by Nyssa of Traken's doubt).
+/// A computed number of targets: Nyssa of Traken sacrifices artifacts, then taps up to that many
+/// target creatures and draws that many cards. With two sacrificed it may target two but not
+/// three; with no target chosen it still draws (found by the c1 review: the count was once
+/// silently compiled as exactly one target).
+/// CR: 601.2c, 115.1, 603.12
 #[test]
-fn computed_target_count_is_refused() {
-    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
-    let src = r#"(card "T" (cost {U}) (types sorcery) (spell (target ts creature-permanent :up-to n) (tap ts)))"#;
-    let e = tcg_lang::compile_source(src, &prelude).unwrap_err();
-    assert!(format!("{e:?}").contains("computed number of targets"), "{e:?}");
+fn computed_target_count() {
+    for choose in [0usize, 2] {
+        let mut d = tcg_harness::scenario(
+            Spec { battlefield: vec!["Nyssa of Traken", "Contagion Engine", "Contagion Engine"], ..Spec::default() },
+            Spec { battlefield: vec!["Runeclaw Bear", "Runeclaw Bear", "Runeclaw Bear"], ..Spec::default() },
+        );
+        let nyssa = d.find(P0, "Nyssa of Traken", true);
+        let bears: Vec<ObjectId> = d
+            .game
+            .battlefield()
+            .iter()
+            .copied()
+            .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+            .collect();
+        d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+        d.answer(Response::Attack { attacker: nyssa, defender: P1 });
+        if legal(&d).contains(&Response::Done) {
+            d.answer(Response::Done);
+        }
+        let hand = d.game.view(Audience::Omniscient).players[0].hand.len();
+        let mut picked = 0;
+        let mut offered_more = false;
+        for _ in 0..30 {
+            d.pass_until(|g| {
+                g.pending().is_some_and(|p| !matches!(p.kind, DecisionKind::Priority | DecisionKind::Declare(_)))
+                    || g.step() == Some(Step::DeclareBlockers)
+                    || g.step() == Some(Step::EndOfCombat)
+            });
+            let kind = d.game.pending().map(|p| p.kind.clone());
+            let r = match kind {
+                // The sacrifice choice: both Engines (then the choice ends by itself or by Done).
+                Some(DecisionKind::ChooseObject { from, .. }) => {
+                    let l = legal(&d);
+                    match from.iter().find(|o| l.contains(&Response::Object(**o))) {
+                        Some(o) if d.game.chars(*o).is_some_and(|c| c.name == "Contagion Engine") => {
+                            Response::Object(*o)
+                        }
+                        _ => Response::Done,
+                    }
+                }
+                Some(DecisionKind::ChooseTarget { .. }) => {
+                    let l = legal(&d);
+                    if picked < choose {
+                        picked += 1;
+                        Response::Target(TargetChoice::Object(bears[picked - 1]))
+                    } else {
+                        offered_more |= l.iter().any(|r| matches!(r, Response::Target(_)));
+                        Response::Done
+                    }
+                }
+                _ => break,
+            };
+            d.answer(r);
+        }
+        idle(&mut d);
+        let v = d.game.view(Audience::Omniscient);
+        assert_eq!(v.players[0].hand.len(), hand + 2, "{choose} targets: two artifacts sacrificed, two cards drawn");
+        let tapped = v.battlefield.iter().filter(|o| bears.contains(&o.id) && o.tapped).count();
+        assert_eq!(tapped, choose);
+        if choose == 2 {
+            assert!(!offered_more, "at most two targets: no third offered");
+        }
+    }
+}
+
+/// "X target creatures" (exactly X, announced as the spell is cast): with X = 2 the second
+/// target can't be skipped.
+/// CR: 601.2b, 601.2c
+#[test]
+fn exactly_x_targets() {
+    let src = r#"(card "X Taps" (cost {X}{U}) (types sorcery)
+  (spell (target ts creature-permanent :count x) (tap ts)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Island"; 3], hand: vec!["X Taps"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear", "Runeclaw Bear", "Runeclaw Bear"], ..Spec::default() },
+    );
+    let bears: Vec<ObjectId> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .collect();
+    let card = d.find(P0, "X Taps", false);
+    d.answer(Response::Cast(card));
+    d.answer(Response::Number(2));
+    assert!(matches!(d.pending(), DecisionKind::ChooseTarget { .. }), "{:?}", d.pending());
+    d.answer(Response::Target(TargetChoice::Object(bears[0])));
+    assert!(!legal(&d).contains(&Response::Done), "exactly two: the second can't be skipped");
+    d.answer(Response::Target(TargetChoice::Object(bears[1])));
+    d.pay(vec![]);
+    idle(&mut d);
+    let tapped =
+        d.game.view(Audience::Omniscient).battlefield.iter().filter(|o| bears.contains(&o.id) && o.tapped).count();
+    assert_eq!(tapped, 2);
 }

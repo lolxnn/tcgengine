@@ -265,9 +265,18 @@ impl Game {
                         }
                     }
                     let (player, slot) = (c.player, c.slot);
+                    // 601.2c: a computed number of targets, from the bindings so far (X announced).
+                    let mut t = t.clone();
+                    if let Some((n, exact)) = &t.count {
+                        let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                        let n = self.eval(ctx, &env, n).int().clamp(0, 255) as u32;
+                        t.max = n;
+                        if *exact {
+                            t.min = n;
+                        }
+                    }
                     // 601.2d: each target of an uneven division receives at least one, so there
                     // are at most as many targets as there is to divide.
-                    let mut t = t.clone();
                     if let Some(q) = &t.divide
                         && !t.evenly
                     {
