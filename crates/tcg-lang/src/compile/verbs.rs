@@ -158,7 +158,15 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 }
                 None => Expr::Int(1),
             };
-            Verb::CreateTokenCopy { of: objs(0, cx)?, count, under }
+            // :except (MOD …): 707.9, the copy's exceptions ("except it's a 4/4 black Zombie").
+            let except = match named.get("except").copied().flatten() {
+                Some(m) => list(m, "(MOD …)")?
+                    .iter()
+                    .map(|x| super::mods::modification(x, cx))
+                    .collect::<Result<Vec<_>, _>>()?,
+                None => Vec::new(),
+            };
+            Verb::CreateTokenCopy { of: objs(0, cx)?, count, under, except }
         }
         // 122.1: on permanents and/or players (poison counters, 122.1f).
         "put-counters" => Verb::PutCounters {

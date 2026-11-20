@@ -304,9 +304,10 @@
     {
       "rule": "111.1",
       "status": "implemented",
-      "reasoning": "create-tokens with an inline token definition, registered as a card in the db; CreateTokens events (replaceable).",
+      "reasoning": "Tokens are created on the battlefield: each token created is its own entering event for 'enters' patterns without a :from zone (found in census r2: tokens triggered no enters ability).",
       "code": [
-        "crates/tcg-kernel/src/db.rs"
+        "crates/tcg-kernel/src/db.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
         "k4"
@@ -3928,6 +3929,18 @@
       "text_hash": "304a1346ec682406"
     },
     {
+      "rule": "707.9",
+      "status": "implemented",
+      "reasoning": "(create-token-copy X :except (MOD …)): the exceptions become a permanent effect on the tokens recorded as they're created (enters triggers see them); applied in their layers, so a copy of such a token copies the card (a recorded bound).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "aaaef40b896ee95d"
+    },
+    {
       "rule": "707.9b",
       "status": "implemented",
       "reasoning": "copy-of :except mods are part of the copiable values (subtypes, an own hidden ability via grant-own); a copy of the copy gets them too.",
@@ -4029,9 +4042,10 @@
     {
       "rule": "708.8",
       "status": "implemented",
-      "reasoning": "Turning face up is a TurnFace event on the same object: effects and counters stay.",
+      "reasoning": "(turned-face-up x PRED): the TurnFace event with down = false (EventKind::TurnedFaceUp); enters abilities don't trigger.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
         "face-down"

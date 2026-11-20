@@ -366,6 +366,7 @@ impl Game {
                         attacking: attacks,
                         pt,
                         created: Vec::new(),
+                        except: None,
                     }],
                     _ => Vec::new(),
                 };
@@ -385,7 +386,7 @@ impl Game {
             // 707.2, 111.10: tokens that are copies of an object: created from its card, the
             // copiable values (copy effects on it aren't followed yet: a copy of a copy is a copy
             // of the original card).
-            Verb::CreateTokenCopy { of, count, under } => {
+            Verb::CreateTokenCopy { of, count, under, except } => {
                 let n = ev(self, count).int().max(0) as u32;
                 let source = ev(self, of).objects().first().copied();
                 let card = source
@@ -404,6 +405,8 @@ impl Game {
                             attacking: Vec::new(),
                             pt,
                             created: Vec::new(),
+                            except: (!except.is_empty())
+                                .then(|| alloc::boxed::Box::new((except.clone(), ctx.this, ctx.you, env.to_vec()))),
                         }]
                     }
                     _ => Vec::new(),

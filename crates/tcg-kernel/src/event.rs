@@ -88,6 +88,10 @@ pub enum DamageTarget {
     Object(ObjectId),
 }
 
+/// 707.9: a token copy's exceptions: the modifications, the creating ability's `this` and `you`,
+/// and its bindings.
+pub type CopyExcept = (Vec<tcg_ir::Mod>, ObjectId, PlayerId, Vec<crate::value::Value>);
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Event {
     /// 103.1: the player who will choose who plays first was determined (randomly).
@@ -410,6 +414,9 @@ pub enum Event {
         /// 111.3: power and toughness set by the creating effect ("an X/X token").
         pt: Option<(i32, i32)>,
         created: Vec<ObjectId>,
+        /// 707.9: a token copy's exceptions, applied as it's created (so enters triggers see
+        /// them): the modifications, the creating ability's `this` and `you`, and its bindings.
+        except: Option<alloc::boxed::Box<CopyExcept>>,
     },
     /// 114.1: a player gets an emblem (`created`: filled in when applied).
     CreateEmblem {

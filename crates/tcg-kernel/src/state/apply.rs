@@ -595,7 +595,7 @@ impl State {
                 }
             }
             // 111.1: tokens enter the battlefield under that player's control.
-            Event::CreateTokens { card, controller, count, tapped, attacking, pt, created } => {
+            Event::CreateTokens { card, controller, count, tapped, attacking, pt, created, except } => {
                 for i in 0..*count {
                     let attacks = attacking.get(i as usize).copied();
                     if self.core.objects.len() >= self.limits.max_objects {
@@ -640,6 +640,29 @@ impl State {
                             c.at_planeswalker.push((id, w));
                         }
                     }
+                }
+                // 707.9: the copy's exceptions, an effect on the tokens from the moment they exist
+                // (applied in their layers; a copy of such a token copies the card, a recorded bound).
+                if let Some(x) = except {
+                    let (mods, this, you, env) = x.as_ref();
+                    let ts = self.timestamp();
+                    self.core.next_effect += 1;
+                    let eid = self.core.next_effect;
+                    self.core.effects.push(RecordedEffect {
+                        id: eid,
+                        timestamp: ts,
+                        ctx: Ctx { this: *this, you: *you, it: None },
+                        duration: tcg_ir::Duration::Forever,
+                        rules: alloc::vec![tcg_ir::Rule::Affect { set: tcg_ir::Expr::This, mods: mods.clone() }],
+                        sets: alloc::vec![created.clone()],
+                        players: alloc::vec![Vec::new()],
+                        started: false,
+                        used: 0,
+                        env: env.clone(),
+                        x: 0,
+                        grant_args: Vec::new(),
+                        follows: None,
+                    });
                 }
             }
             // 114.1: an emblem in its owner's command zone.

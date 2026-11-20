@@ -201,6 +201,9 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p
         }
         // (untaps NAME [PRED] [:untap-step])
+        // (turned-face-up NAME [PRED]): 708.8, a face-down permanent turned face up ("when this
+        // is turned face up": (turned-face-up x (is this))).
+        "turned-face-up" => object_kind(EventPattern::new(EventKind::TurnedFaceUp), cx)?,
         "untaps" => {
             let mut p = object_kind(EventPattern::new(EventKind::Untap), cx)?;
             if l.iter().any(|a| a.atom() == Some(":untap-step")) {

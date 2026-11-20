@@ -370,6 +370,8 @@ pub enum Verb {
         of: Expr,
         count: Expr,
         under: Expr,
+        /// 707.9: "except it's a 4/4 black Zombie" (no exceptions: empty).
+        except: Vec<Mod>,
     },
     /// 122.1: put counters on objects.
     PutCounters {
@@ -1077,6 +1079,8 @@ pub enum EventKind {
     Untap,
     Tap,
     AddMana,
+    /// 708.8, 702.37e: a face-down permanent was turned face up (triggers only).
+    TurnedFaceUp,
     /// 613.1b, v0.5 §5.3.5: a projected control change (triggers only).
     ControlChanged,
     PutCounters,

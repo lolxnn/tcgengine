@@ -1510,3 +1510,94 @@ fn cascade() {
     assert_eq!(d.game.life(P0), 26, "Cheap Gift (5) cast free and the cascade spell (1)");
     assert_eq!(d.game.view(Audience::Omniscient).players[0].library, lib - 1, "the exiled Forests went back");
 }
+
+/// "When this is turned face up": the turn-face-up special action triggers it (708.8: enters
+/// abilities don't).
+/// CR: 708.8, 702.37e
+#[test]
+fn turned_face_up_trigger() {
+    let src = r#"(card "Hidden Healer" (cost {1}{W}) (types creature) (subtypes human) (pt 1 1)
+  (keyword morph {W})
+  (triggered (turned-face-up x (is this)) (gain-life you 5))
+  (triggered (enters x (is this)) (gain-life you 100)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Plains"; 4], hand: vec!["Hidden Healer"], ..Spec::default() },
+        Spec::default(),
+    );
+    let held = d.find(P0, "Hidden Healer", false);
+    d.answer(Response::Cast(held));
+    let DecisionKind::ChooseNumber { reason: Reason::CastingCost, max, .. } = d.pending() else {
+        panic!("{:?}", d.pending())
+    };
+    d.answer(Response::Number(max));
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 20, "entering face down: the face-down 2/2 has no abilities");
+    let down = *d.game.battlefield().iter().find(|&&o| d.game.chars(o).is_some_and(|c| c.name.is_empty())).unwrap();
+    d.answer(Response::TurnFaceUp(down));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.life(P0), 25, "turned face up: that trigger, not the enters one");
+}
+
+/// 707.9: "create a token that's a copy of it, except it's a 4/4 black Zombie": the exceptions
+/// apply as the token is created, so "whenever a Zombie enters" sees a Zombie.
+/// CR: 707.9, 707.9b, 111.1
+#[test]
+fn token_copy_with_exceptions() {
+    let src = r#"(card "Zombify Copy" (cost {0}) (types sorcery)
+  (spell (target t (cards-in you graveyard creature))
+    (create-token-copy t :except ((set-base-pt 4 4) (set-colors black) (add-subtypes zombie)))))
+(card "Zombie Watcher" (cost {0}) (types enchantment)
+  (triggered (enters x (and creature (subtype zombie))) (gain-life you 5)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Zombie Watcher"],
+            hand: vec!["Zombify Copy"],
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let bear = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.cast(P0, "Zombify Copy", &[TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    let token = *d
+        .game
+        .battlefield()
+        .iter()
+        .find(|&&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .expect("the copy");
+    let c = d.game.chars(token).unwrap();
+    assert_eq!((c.power, c.toughness), (Some(4), Some(4)));
+    assert!(c.subtypes.iter().any(|s| s == "zombie") && c.subtypes.iter().any(|s| s == "bear"));
+    assert_eq!(d.game.life(P0), 25, "a Zombie entered");
+}
+
+/// Tokens enter the battlefield (111.1): "whenever a creature enters" triggers for each token
+/// created, and a token's own "when this enters" triggers (603.6a). Found in census r2: no token
+/// triggered an enters ability.
+/// CR: 111.1, 603.6a
+#[test]
+fn tokens_trigger_enters_abilities() {
+    let src = r#"(card "Make Two Zombies" (cost {0}) (types sorcery)
+  (spell (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))
+(card "Make Herald" (cost {0}) (types sorcery)
+  (spell (create-tokens 1 (token "Herald" (types creature) (subtypes spirit) (pt 1 1)
+    (triggered (enters x (is this)) (gain-life you 100))))))
+(card "Zombie Watcher" (cost {0}) (types enchantment)
+  (triggered (enters x (and creature (subtype zombie))) (gain-life you 5)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Zombie Watcher"], hand: vec!["Make Two Zombies", "Make Herald"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Make Two Zombies", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 30, "once per Zombie token");
+    d.cast(P0, "Make Herald", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 130, "the token's own enters trigger");
+}
