@@ -496,6 +496,9 @@ impl State {
             // 702.26b: treated as though it doesn't exist; no zone change.
             Event::EndTurn => self.core.ending = true,
             Event::CoinFlip { won, .. } => *won = Some(self.core.rng.below(2) == 0),
+            Event::DieRoll { sides, result, .. } => {
+                *result = (*sides > 0).then(|| 1 + self.core.rng.below(u64::from(*sides)) as u32);
+            }
             // 724.1a: a later effect overwrites an earlier one that hasn't started.
             Event::ControlPlayer { player, controller } => {
                 self.core.player_control.retain(|(p, _, t)| !(*p == *player && t.is_none()));

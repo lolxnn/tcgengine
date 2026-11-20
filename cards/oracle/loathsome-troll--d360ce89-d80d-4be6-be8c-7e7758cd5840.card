@@ -1,0 +1,20 @@
+(card "Loathsome Troll"
+  (oracle-id "d360ce89-d80d-4be6-be8c-7e7758cd5840")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes troll)
+  (pt 6 2)
+  ; {3}{G}: Roll a d20. Activate only if this card is in your graveyard.
+  ; 1—9 | Put this card on top of your library.
+  ; 10—19 | Return this card to your hand.
+  ; 20 | Return this card to the battlefield tapped.
+  (activated (cost {3}{G}) :zone graveyard
+    (as r (roll-die you 20))
+    (if (holds this (in-zone graveyard))
+      (if (<= r 9)
+        (move this :to library :position top)
+        :else
+        (if (<= r 19)
+          (move this :to hand)
+          :else
+          (move this :to battlefield :tapped))))))

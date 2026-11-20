@@ -75,6 +75,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "end-turn" => Verb::EndTurn,
         "control-next-turn" => Verb::ControlNextTurn(typed(0, &[Ty::Player], cx)?),
         "flip-coin" => Verb::FlipCoin(typed(0, &[Ty::Player], cx)?),
+        // (roll-die P N): 706.1, a roll of an N-sided die ("roll a d20"); `as` binds the result.
+        "roll-die" => Verb::RollDie(typed(0, &[Ty::Player], cx)?, typed(1, &[Ty::Int], cx)?),
         // (create-tokens N (token "Name" FIELD…) [:under P])
         "create-tokens" => {
             let def =

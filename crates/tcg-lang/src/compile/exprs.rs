@@ -45,6 +45,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
     Ok(match head {
         "players" => (Expr::Players, Ty::Players),
         "defending-players" => (Expr::DefendingPlayers, Ty::Players),
+        // (card-types-among OBJS): the number of different card types among them (205.2a).
+        "card-types-among" => (Expr::CardTypesAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
         // (party-size P) (700.8).
         "party-size" => (Expr::PartySize(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Int),
         // (except PLAYERS PLAYERS): "each other opponent".

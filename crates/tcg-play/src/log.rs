@@ -375,6 +375,15 @@ impl Session {
                     "708",
                     vec![oid(*object)],
                 )),
+                Event::DieRoll { player: p, sides, result } => Some((
+                    "detail",
+                    match result {
+                        Some(r) => format!("{} rolls {r} on a d{sides}", player(p)),
+                        None => format!("{} rolls a d{sides}", player(p)),
+                    },
+                    "706.1",
+                    Vec::new(),
+                )),
                 Event::CoinFlip { player: p, won } => Some((
                     "detail",
                     match won {

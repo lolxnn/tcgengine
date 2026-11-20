@@ -135,6 +135,8 @@ enum Capture {
     LinkedOnly(ObjectId),
     /// Whether the coin flip was won.
     Flip,
+    /// The number a die roll came up (0 if there was none).
+    Roll,
     /// The player chosen at random.
     RandomPlayer,
     RandomObjects,

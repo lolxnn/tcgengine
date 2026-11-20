@@ -259,6 +259,8 @@ pub enum Expr {
     /// own, summed): up to one each of Cleric, Rogue, Warrior and Wizard, a creature of several
     /// of those types filling one place, the largest such party.
     PartySize(Box<Expr>),
+    /// 205.2a: the number of different card types among these objects (delirium, 702…).
+    CardTypesAmong(Box<Expr>),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).
@@ -386,6 +388,8 @@ pub enum Verb {
     ControlNextTurn(Expr),
     /// 705: flip a coin; the result is whether the player won the flip.
     FlipCoin(Expr),
+    /// 706.1: the player rolls an N-sided die; the result is the number rolled.
+    RollDie(Expr, Expr),
     /// 500.11: the player skips their next combat phase.
     SkipNextCombat(Expr),
     /// 701.20a: reveal objects to every player.

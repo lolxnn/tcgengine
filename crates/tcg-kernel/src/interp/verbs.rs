@@ -484,6 +484,18 @@ impl Game {
                 Capture::Moved,
             ),
             // 705
+            Verb::RollDie(who, sides) => {
+                let n = ev(self, sides).int().clamp(0, 1000) as u32;
+                (
+                    Cause::Effect,
+                    player(self, who)
+                        .filter(|_| n > 0)
+                        .map(|p| Event::DieRoll { player: p, sides: n, result: None })
+                        .into_iter()
+                        .collect(),
+                    Capture::Roll,
+                )
+            }
             Verb::FlipCoin(who) => (
                 Cause::Effect,
                 player(self, who).map(|p| Event::CoinFlip { player: p, won: None }).into_iter().collect(),

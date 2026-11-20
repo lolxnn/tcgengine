@@ -933,6 +933,14 @@
       "text_hash": "c7413568d5624f3e"
     },
     {
+      "rule": "205.2a",
+      "reasoning": "(card-types-among OBJS): the number of different card types among the objects' characteristics (delirium).",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "ef9b78510576b38b"
+    },
+    {
       "rule": "205.3m",
       "reasoning": "(shares-creature-type-with OBJS): a subtype both have that is a creature type of the database's creature or kindred cards (CardDb::is_creature_type). Changeling isn't implemented.",
       "code": [
@@ -3868,6 +3876,18 @@
         "k6"
       ],
       "text_hash": "d446a26e4b30c3dd"
+    },
+    {
+      "rule": "706.1",
+      "status": "implemented",
+      "reasoning": "(roll-die P N): Event::DieRoll, its result filled from the game's seeded RNG when applied (1..=N); (as r (roll-die …)) binds the number; logged.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "985da8ee1022af3f"
     },
     {
       "rule": "707.2",

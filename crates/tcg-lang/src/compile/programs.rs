@@ -340,6 +340,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 }
                 Stmt::Verb(Verb::CopySpell { .. }) => (Ty::Object, BindKind::Moved),
                 Stmt::Verb(Verb::FlipCoin(_)) => (Ty::Bool, BindKind::Result),
+                Stmt::Verb(Verb::RollDie(..)) => (Ty::Int, BindKind::Result),
                 Stmt::Verb(_) | Stmt::Together(_) => (Ty::Objects, BindKind::Moved),
                 Stmt::ForEach { .. } => (Ty::Objects, BindKind::Live),
                 Stmt::May { .. } | Stmt::Pay { .. } => (Ty::Bool, BindKind::Result),

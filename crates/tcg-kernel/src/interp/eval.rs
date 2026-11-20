@@ -348,6 +348,19 @@ impl Game {
             Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
             Expr::Not(x) => Value::Bool(!ev(x).truthy()),
             Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+            Expr::CardTypesAmong(set) => {
+                let mut seen: Vec<tcg_ir::CardType> = Vec::new();
+                for o in ev(set).objects() {
+                    if let Some(c) = cv(o) {
+                        for t in &c.types {
+                            if !seen.contains(t) {
+                                seen.push(*t);
+                            }
+                        }
+                    }
+                }
+                Value::Int(seen.len() as i64)
+            }
             Expr::PartySize(ps) => {
                 const ROLES: [&str; 4] = ["cleric", "rogue", "warrior", "wizard"];
                 let mut total = 0i64;

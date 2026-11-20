@@ -1356,3 +1356,50 @@ fn keyword_counters() {
     idle(&mut d);
     assert!(d.game.chars(bear).unwrap().has("flying"), "the flying counter gives flying");
 }
+
+/// 706.1: rolling a die gives a number from 1 to N, bound for the effect ("roll a d6, gain that
+/// much life"); the roll is logged.
+/// CR: 706.1, 706.2
+#[test]
+fn roll_a_die() {
+    let src = r#"(card "Dice Gift" (cost {0}) (types sorcery)
+  (spell (as r (roll-die you 6)) (gain-life you r)))"#;
+    for _ in 0..3 {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Dice Gift"], ..Spec::default() },
+            Spec::default(),
+        );
+        d.cast(P0, "Dice Gift", &[], vec![]);
+        idle(&mut d);
+        let life = d.game.life(P0);
+        assert!((21..=26).contains(&life), "{life}");
+        let rolled = d.game.log().iter().find_map(|e| match e.env.event {
+            Event::DieRoll { result: Some(r), sides: 6, .. } => Some(r),
+            _ => None,
+        });
+        assert_eq!(rolled.map(|r| 20 + i64::from(r)), Some(life));
+    }
+}
+
+/// "The number of card types among cards in your graveyard": an artifact creature counts two
+/// types; two creatures count one.
+/// CR: 205.2a
+#[test]
+fn card_types_among() {
+    let src = r#"(card "Clockwork Beast Card" (cost {0}) (types artifact creature) (subtypes beast) (pt 1 1))
+(card "Count Types" (cost {0}) (types sorcery)
+  (spell (gain-life you (card-types-among (cards-in you graveyard)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            hand: vec!["Count Types"],
+            graveyard: vec!["Clockwork Beast Card", "Runeclaw Bear", "Forest"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Count Types", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 23, "artifact, creature, land (the Bear adds none)");
+}

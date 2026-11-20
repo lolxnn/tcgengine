@@ -510,6 +510,15 @@ impl Game {
                     _ => None,
                 })
                 .unwrap_or_default(),
+            Capture::Roll => Value::Int(i64::from(
+                self.state.log()[log_from..]
+                    .iter()
+                    .find_map(|e| match e.env.event {
+                        Event::DieRoll { result: Some(r), .. } => Some(r),
+                        _ => None,
+                    })
+                    .unwrap_or(0),
+            )),
             Capture::Flip => Value::Bool(
                 self.state.log()[log_from..]
                     .iter()

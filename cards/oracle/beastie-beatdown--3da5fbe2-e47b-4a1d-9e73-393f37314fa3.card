@@ -1,0 +1,15 @@
+(card "Beastie Beatdown"
+  (oracle-id "3da5fbe2-e47b-4a1d-9e73-393f37314fa3")
+  (cost {R}{G})
+  (types sorcery)
+  ; Choose target creature you control and target creature an opponent controls.
+  ; Delirium — If there are four or more card types among cards in your graveyard, put two +1/+1 counters on the creature you control.
+  ; The creature you control deals damage equal to its power to the creature an opponent controls.
+  ; (608.2b: with one target illegal, the rest still happen as far as they can.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by (opponents)))))
+    (if (>= (card-types-among (cards-in you graveyard)) 4)
+      (put-counters a +1/+1 2))
+    (if (and (exists a) (exists b))
+      (damage a (power a) b))))

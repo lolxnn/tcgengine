@@ -466,6 +466,12 @@ pub enum Event {
         player: PlayerId,
         won: Option<bool>,
     },
+    /// 706.1: a roll of an N-sided die; `result` is filled in when applied (random, 1..=N).
+    DieRoll {
+        player: PlayerId,
+        sides: u32,
+        result: Option<u32>,
+    },
     /// 724.1: `controller` will control `player` during `player`'s next turn.
     ControlPlayer {
         player: PlayerId,
