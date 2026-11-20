@@ -1,0 +1,9 @@
+name: Leechridden Swamp
+oracle_id: d83c86c1-126d-49e9-9b13-9e55784c49c5
+layout: normal
+mana_cost: 
+type_line: Land — Swamp
+oracle_text:
+  ({T}: Add {B}.)
+  This land enters tapped.
+  {B}, {T}: Each opponent loses 1 life. Activate only if you control two or more black permanents.

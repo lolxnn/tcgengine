@@ -1,0 +1,9 @@
+(card "Reduce in Stature"
+  (oracle-id "7ebaeef0-4e4c-4bf0-85dd-07c6b6be0741")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has base power and toughness 0/2.
+  (static (affect (enchanted) (set-base-pt 0 2))))

@@ -491,9 +491,21 @@ impl Game {
 
     pub(crate) fn legal_pay(&self, f: &PayFrame, out: &mut Vec<Response>) {
         if f.abilities_phase {
+            // Not the mana ability of a source whose own {T} is still to be paid, here or in a
+            // payment this one is part of: tapping it now would leave that cost unpayable (a
+            // "{1}, {T}: Add {R}{G}" land paying its own {1}; census r1, Mossfire Valley).
+            let tapping: Vec<ObjectId> = core::iter::once(f)
+                .chain(self.frames.iter().filter_map(|x| match x {
+                    Frame::Pay(p) => Some(p.as_ref()),
+                    _ => None,
+                }))
+                .filter(|p| p.parts.iter().any(|(_, c)| matches!(c, CostPart::Tap)))
+                .map(|p| p.ctx.this)
+                .collect();
             out.extend(
                 self.mana_abilities(f.player)
                     .into_iter()
+                    .filter(|(source, _)| !tapping.contains(source))
                     .map(|(source, ability)| Response::ActivateMana { source, ability }),
             );
             out.push(Response::Done);

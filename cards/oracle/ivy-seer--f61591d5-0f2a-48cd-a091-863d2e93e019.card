@@ -1,0 +1,13 @@
+(card "Ivy Seer"
+  (oracle-id "f61591d5-0f2a-48cd-a091-863d2e93e019")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf wizard)
+  (pt 1 1)
+  ; {2}{G}, {T}: Reveal any number of green cards in your hand. Target creature gets +X/+X until end of turn, where X is the number of cards revealed this way.
+  (activated (cost {2}{G} (tap))
+    (target t creature-permanent)
+    (choose cs (cards-in you hand (color green)) :by you :up-to (count (cards-in you hand (color green))))
+    (reveal cs)
+    (let n (count cs))
+    (effect :end-of-turn (affect t (modify-pt n n)))))

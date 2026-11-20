@@ -1,0 +1,9 @@
+name: Followed Footsteps
+oracle_id: 732b1314-68bb-4d3d-9f3f-7e66e763caf5
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  At the beginning of your upkeep, create a token that's a copy of enchanted creature.
+keywords: Enchant

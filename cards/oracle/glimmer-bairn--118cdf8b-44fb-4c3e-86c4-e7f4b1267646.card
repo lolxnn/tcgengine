@@ -1,0 +1,9 @@
+(card "Glimmer Bairn"
+  (oracle-id "118cdf8b-44fb-4c3e-86c4-e7f4b1267646")
+  (cost {G})
+  (types creature)
+  (subtypes ouphe)
+  (pt 1 2)
+  ; Sacrifice a token: This creature gets +2/+2 until end of turn.
+  (activated (cost (sacrifice s (permanents (and token (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

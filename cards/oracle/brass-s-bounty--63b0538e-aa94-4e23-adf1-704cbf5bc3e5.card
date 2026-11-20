@@ -1,0 +1,6 @@
+(card "Brass's Bounty"
+  (oracle-id "63b0538e-aa94-4e23-adf1-704cbf5bc3e5")
+  (cost {6}{R})
+  (types sorcery)
+  ; For each land you control, create a Treasure token.
+  (spell (create-treasures (count (permanents (and land (controlled-by you)))))))

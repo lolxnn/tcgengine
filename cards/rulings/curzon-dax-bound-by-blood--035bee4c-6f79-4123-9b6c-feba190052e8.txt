@@ -1,0 +1,5 @@
+name: Curzon Dax, Bound by Blood
+oracle_id: 035bee4c-6f79-4123-9b6c-feba190052e8
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If a card in your hand has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

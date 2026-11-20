@@ -1,0 +1,10 @@
+(card "Extended Absence"
+  (oracle-id "973fb1e3-83d5-4763-bea8-799b426a8848")
+  (cost {3}{B})
+  (types instant)
+  ; Exile target creature or planeswalker. Extended Absence deals 1 damage to each opponent and you gain 1 life.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (exile t)
+    (together (for-each p (opponents) (damage this 1 p)))
+    (gain-life you 1)))

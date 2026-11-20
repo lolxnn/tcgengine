@@ -1,0 +1,5 @@
+name: Academy Instructor
+oracle_id: 8802b7f0-1ed1-4872-9939-182afb8441ca
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Academy Instructor's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.

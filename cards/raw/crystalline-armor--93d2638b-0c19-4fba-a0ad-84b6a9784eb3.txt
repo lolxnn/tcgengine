@@ -1,0 +1,9 @@
+name: Crystalline Armor
+oracle_id: 93d2638b-0c19-4fba-a0ad-84b6a9784eb3
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 for each land you control and has trample.
+keywords: Enchant

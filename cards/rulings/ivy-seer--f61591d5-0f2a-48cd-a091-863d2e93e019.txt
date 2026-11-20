@@ -1,0 +1,5 @@
+name: Ivy Seer
+oracle_id: f61591d5-0f2a-48cd-a091-863d2e93e019
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can reveal zero cards and give +0/+0.

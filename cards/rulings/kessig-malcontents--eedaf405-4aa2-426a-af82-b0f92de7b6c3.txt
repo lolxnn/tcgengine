@@ -1,0 +1,5 @@
+name: Kessig Malcontents
+oracle_id: eedaf405-4aa2-426a-af82-b0f92de7b6c3
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The number of Humans you control is counted when the "enters" ability resolves.

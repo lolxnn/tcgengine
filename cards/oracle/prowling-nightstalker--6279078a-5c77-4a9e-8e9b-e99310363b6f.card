@@ -1,0 +1,8 @@
+(card "Prowling Nightstalker"
+  (oracle-id "6279078a-5c77-4a9e-8e9b-e99310363b6f")
+  (cost {3}{B})
+  (types creature)
+  (subtypes nightstalker)
+  (pt 2 2)
+  ; This creature can't be blocked except by black creatures.
+  (static (affect this (block-restriction (color black)))))

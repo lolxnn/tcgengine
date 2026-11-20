@@ -1,0 +1,11 @@
+name: Avalanche of Sector 7
+oracle_id: 4eb1414c-ba12-4bae-b410-79d51925d6fa
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Rebel
+power/toughness: */3
+oracle_text:
+  Menace
+  Avalanche of Sector 7's power is equal to the number of artifacts your opponents control.
+  Whenever an opponent activates an ability of an artifact they control, Avalanche of Sector 7 deals 1 damage to that player.
+keywords: Menace

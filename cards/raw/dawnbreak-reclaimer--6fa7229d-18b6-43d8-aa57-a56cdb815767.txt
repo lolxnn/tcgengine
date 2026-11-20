@@ -1,0 +1,10 @@
+name: Dawnbreak Reclaimer
+oracle_id: 6fa7229d-18b6-43d8-aa57-a56cdb815767
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying
+  At the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under their owners' control.
+keywords: Flying

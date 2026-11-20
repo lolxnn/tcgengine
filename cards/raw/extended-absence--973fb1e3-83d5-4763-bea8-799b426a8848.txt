@@ -1,0 +1,7 @@
+name: Extended Absence
+oracle_id: 973fb1e3-83d5-4763-bea8-799b426a8848
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Exile target creature or planeswalker. Extended Absence deals 1 damage to each opponent and you gain 1 life.

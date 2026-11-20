@@ -1,0 +1,5 @@
+name: Brilliance Unleashed
+oracle_id: b047cd3f-9129-41cc-8b91-b0dc970f5068
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): The last mode of Brilliance Unleashed doesn't remove any abilities the artifact has.

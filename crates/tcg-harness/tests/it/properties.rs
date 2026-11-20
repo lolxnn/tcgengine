@@ -45,7 +45,12 @@ fn random_games_terminate_and_conserve_cards() {
         let objects = g.card_count();
         let mut rng = Pcg64::new(u128::from(seed), 3);
         let mut buf = Vec::new();
+        let mut n = 0u64;
         while let Some(r) = random_response(&g, &mut rng, &mut buf) {
+            // A game that stops making progress fails here at once, naming its seed, instead of
+            // running until the gate's timeout (a real game takes a few hundred decisions).
+            n += 1;
+            assert!(n < tcg_harness::MAX_DECISIONS, "seed {seed}: no end after {n} decisions (a loop?)");
             let id = g.pending().unwrap().id;
             g.respond(id, r).unwrap();
             assert_eq!(g.card_count(), objects, "seed {seed}: cards appeared or vanished");

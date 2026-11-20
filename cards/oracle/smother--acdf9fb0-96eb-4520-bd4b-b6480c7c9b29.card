@@ -1,0 +1,8 @@
+(card "Smother"
+  (oracle-id "acdf9fb0-96eb-4520-bd4b-b6480c7c9b29")
+  (cost {1}{B})
+  (types instant)
+  ; Destroy target creature with mana value 3 or less. It can't be regenerated.
+  (spell
+    (target t (permanents (and creature (mana-value <= 3))))
+    (destroy t :no-regenerate)))

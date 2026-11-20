@@ -1,0 +1,11 @@
+(card "Credit Voucher"
+  (oracle-id "8496a8f1-f505-403a-8007-c35aedb90e2d")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Shuffle any number of cards from your hand into your library, then draw that many cards.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (choose cs (cards-in you hand) :by you :up-to (count (cards-in you hand)))
+    (let n (count cs))
+    (move cs :to library)
+    (shuffle you)
+    (draw you n)))

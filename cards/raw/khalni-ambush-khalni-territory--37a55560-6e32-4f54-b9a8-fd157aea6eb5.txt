@@ -1,0 +1,16 @@
+name: Khalni Ambush // Khalni Territory
+oracle_id: 37a55560-6e32-4f54-b9a8-fd157aea6eb5
+layout: modal_dfc
+faces: 2
+face 1: Khalni Ambush
+  mana_cost: {2}{G}
+  type_line: Instant
+  oracle_text:
+    Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+face 2: Khalni Territory
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {G}.
+keywords: Fight

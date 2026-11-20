@@ -1,0 +1,6 @@
+name: PuPu UFO
+oracle_id: b1412eda-e3a4-41b2-932e-795a0ba0f7f8
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Putting a land card onto the battlefield with PuPu UFO's first activated ability doesn't count as playing a land. You can put a land card onto the battlefield this way even if you've already played a land for the turn.
+- 2025-06-06 (wotc): Use the number of Towns you control when PuPu UFO's last ability resolves to determine PuPu UFO's new base power.

@@ -1,0 +1,5 @@
+name: Lightning Serpent
+oracle_id: d07b4bb6-0c8d-44ea-a5b3-eeb6e36f3631
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): If Lightning Serpent enters without X being paid because an effect puts it onto the battlefield or an effect lets you cast it without paying its mana cost, then X is 0.

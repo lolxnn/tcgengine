@@ -1,0 +1,7 @@
+(card "Opulent Palace"
+  (oracle-id "f9e7e855-1e3b-42d3-91b0-64ba8b5b8982")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add {B}, {G}, or {U}.
+  (activated (cost (tap)) (add-mana you (one-of B G U))))

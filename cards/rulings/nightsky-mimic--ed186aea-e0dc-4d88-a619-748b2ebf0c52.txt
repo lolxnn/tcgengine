@@ -1,0 +1,8 @@
+name: Nightsky Mimic
+oracle_id: ed186aea-e0dc-4d88-a619-748b2ebf0c52
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): Any other abilities the Mimic may have gained are not affected.
+- 2008-08-01 (wotc): If you cast a spell that’s the two appropriate colors for the second time in a turn, the ability triggers again. The Mimic will once again become the power and toughness stated in its ability, which could overwrite power- and toughness-setting effects that have been applied to it in the meantime.
+- 2008-08-01 (wotc): The ability triggers whenever you cast a spell that’s both of its listed colors. It doesn’t matter whether that spell also happens to be any other colors.
+- 2009-10-01 (wotc): The effect from the ability overwrites other effects that set power and/or toughness if and only if those effects existed before the ability resolved. It will not overwrite effects that modify power or toughness (whether from a static ability, counters, or a resolved spell or ability), nor will it overwrite effects that set power and toughness which come into existence after the ability resolves. Effects that switch the creature’s power and toughness are always applied after any other power or toughness changing effects, including this one, regardless of the order in which they are created.

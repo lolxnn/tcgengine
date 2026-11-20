@@ -1,0 +1,6 @@
+name: Avalanche of Sector 7
+oracle_id: 4eb1414c-ba12-4bae-b410-79d51925d6fa
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities (such as equip) are activated abilities and will have a colon in their reminder text.
+- 2025-06-06 (wotc): The ability that defines Avalanche of Sector 7's power applies in all zones, not just the battlefield.

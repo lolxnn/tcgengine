@@ -1,0 +1,8 @@
+name: Kessig Malcontents
+oracle_id: eedaf405-4aa2-426a-af82-b0f92de7b6c3
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, it deals damage to target player or planeswalker equal to the number of Humans you control.

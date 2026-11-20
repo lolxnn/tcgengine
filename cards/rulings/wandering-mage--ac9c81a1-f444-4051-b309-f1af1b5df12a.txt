@@ -1,0 +1,6 @@
+name: Wandering Mage
+oracle_id: ac9c81a1-f444-4051-b309-f1af1b5df12a
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If you activate Wandering Mage’s third ability, you put the -1/-1 counter on a creature you control as a cost. That means it happens when you activate the ability, not when it resolves. If paying the cost causes the only creature you control to have 0 toughness, it’s put into the graveyard before you can pay the cost again.
+- 2009-10-01 (wotc): The second ability checks that the targeted creature is a Cleric or Wizard only at the time the ability is activated and at the time it resolves. It doesn’t check at the time the damage is actually prevented.

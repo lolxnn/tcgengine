@@ -1,0 +1,8 @@
+name: Brass's Bounty
+oracle_id: 63b0538e-aa94-4e23-adf1-704cbf5bc3e5
+layout: normal
+mana_cost: {6}{R}
+type_line: Sorcery
+oracle_text:
+  For each land you control, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

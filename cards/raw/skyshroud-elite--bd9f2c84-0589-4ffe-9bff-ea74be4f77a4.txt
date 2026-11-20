@@ -1,0 +1,8 @@
+name: Skyshroud Elite
+oracle_id: bd9f2c84-0589-4ffe-9bff-ea74be4f77a4
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf
+power/toughness: 1/1
+oracle_text:
+  This creature gets +1/+2 as long as an opponent controls a nonbasic land.

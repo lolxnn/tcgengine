@@ -1,0 +1,8 @@
+name: Ruthless Disposal
+oracle_id: dcd12cb6-6920-4bff-af73-104ad32f7d59
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, discard a card and sacrifice a creature.
+  Two target creatures each get -13/-13 until end of turn.

@@ -1,0 +1,9 @@
+name: Spined Basher
+oracle_id: 4891923b-9c8c-4816-9623-d9362e4eb503
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Beast
+power/toughness: 3/1
+oracle_text:
+  Morph {2}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

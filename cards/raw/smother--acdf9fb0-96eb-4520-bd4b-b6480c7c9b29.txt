@@ -1,0 +1,7 @@
+name: Smother
+oracle_id: acdf9fb0-96eb-4520-bd4b-b6480c7c9b29
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature with mana value 3 or less. It can't be regenerated.

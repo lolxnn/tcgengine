@@ -1,0 +1,9 @@
+name: Brilliance Unleashed
+oracle_id: b047cd3f-9129-41cc-8b91-b0dc970f5068
+layout: normal
+mana_cost: {4}{U}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one or both —
+  • Brilliance Unleashed deals 5 damage to target creature.
+  • Choose target artifact card in your graveyard. Return it to the battlefield if it's an artifact creature card. Otherwise, return it to the battlefield and it's a 3/3 Robot artifact creature with flying.

@@ -1,0 +1,11 @@
+name: PuPu UFO
+oracle_id: b1412eda-e3a4-41b2-932e-795a0ba0f7f8
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Construct Alien
+power/toughness: 0/4
+oracle_text:
+  Flying
+  {T}: You may put a land card from your hand onto the battlefield.
+  {3}: Until end of turn, this creature's base power becomes equal to the number of Towns you control.
+keywords: Flying

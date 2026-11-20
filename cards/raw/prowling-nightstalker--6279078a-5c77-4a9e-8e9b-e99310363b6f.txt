@@ -1,0 +1,8 @@
+name: Prowling Nightstalker
+oracle_id: 6279078a-5c77-4a9e-8e9b-e99310363b6f
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Nightstalker
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked except by black creatures.

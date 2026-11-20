@@ -1,0 +1,8 @@
+(card "Belligerent Sliver"
+  (oracle-id "7d54a535-e924-47c7-81db-e04df1c3f44e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Sliver creatures you control have menace.
+  (static (affect (permanents (and creature (subtype sliver) (controlled-by you))) (add-ability (keyword menace)))))

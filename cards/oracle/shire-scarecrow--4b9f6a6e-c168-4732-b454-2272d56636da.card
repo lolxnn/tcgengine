@@ -1,0 +1,10 @@
+(card "Shire Scarecrow"
+  (oracle-id "4b9f6a6e-c168-4732-b454-2272d56636da")
+  (cost {2})
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; {1}: Add one mana of any color. Activate only once each turn.
+  (activated (cost {1}) :once-each-turn (add-mana you (one-of W U B R G))))

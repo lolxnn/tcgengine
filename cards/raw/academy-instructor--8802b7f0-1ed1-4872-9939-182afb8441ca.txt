@@ -1,0 +1,9 @@
+name: Academy Instructor
+oracle_id: 8802b7f0-1ed1-4872-9939-182afb8441ca
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Bolian Officer
+power/toughness: 0/3
+oracle_text:
+  This creature gets +1/+0 for each Officer token you control.
+  Whenever you cast a noncreature spell, create a 1/1 red Officer creature token.

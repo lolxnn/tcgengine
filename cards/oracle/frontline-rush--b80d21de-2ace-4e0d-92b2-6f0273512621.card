@@ -1,0 +1,15 @@
+(card "Frontline Rush"
+  (oracle-id "b80d21de-2ace-4e0d-92b2-6f0273512621")
+  (cost {R}{W})
+  (types instant)
+  ; Choose one —
+  ; • Create two 1/1 red Goblin creature tokens.
+  ; • Target creature gets +X/+X until end of turn, where X is the number of creatures you control.
+  ; (X is fixed as the spell resolves, ruling.)
+  (spell
+    (choose-one
+      (mode (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
+      (mode
+        (target t creature-permanent)
+        (let n (count (permanents (and creature (controlled-by you)))))
+        (effect :end-of-turn (affect t (modify-pt n n)))))))

@@ -1,0 +1,9 @@
+(card "Skyshroud Elite"
+  (oracle-id "bd9f2c84-0589-4ffe-9bff-ea74be4f77a4")
+  (cost {G})
+  (types creature)
+  (subtypes elf)
+  (pt 1 1)
+  ; This creature gets +1/+2 as long as an opponent controls a nonbasic land.
+  (static :if (exists (permanents (and land (not (supertype basic)) (controlled-by (opponents)))))
+    (affect this (modify-pt 1 2))))

@@ -630,42 +630,56 @@ impl Game {
         }
         let mut latched: Vec<Inst> = Vec::new();
         for layer in LAYERS {
-            let mut applied: Vec<(u8, u64, u32, u32)> = Vec::new();
+            // The effects whose existence, set and values can't change while the layers apply
+            // (613.6: already applying; 611.2c-d: from a resolved spell or ability) are taken once
+            // per layer; only the static abilities' effects are re-instantiated at each pick. (Taking
+            // them all at each pick made a turn with hundreds of "until end of turn" effects crawl:
+            // census r1, a random game activating Hyalopterous Lemure 373 times.)
+            let mut fixed: Vec<Inst> = Vec::new();
+            for l in &latched {
+                if l.mods.iter().any(|m| layer_of(m) == Some(layer)) {
+                    fixed.push(l.clone());
+                }
+            }
+            for (inst, _) in &recorded {
+                if inst.mods.iter().any(|m| layer_of(m) == Some(layer)) && !fixed.iter().any(|c| c.key == inst.key) {
+                    fixed.push(inst.clone());
+                }
+            }
+            let fixed_keys: alloc::collections::BTreeSet<_> = fixed.iter().map(|c| c.key).collect();
+            let mut applied: alloc::collections::BTreeSet<(u8, u64, u32, u32)> = alloc::collections::BTreeSet::new();
             loop {
-                let mut cands: Vec<Inst> = Vec::new();
-                for l in &latched {
-                    if !applied.contains(&l.key) && l.mods.iter().any(|m| layer_of(m) == Some(layer)) {
-                        cands.push(l.clone());
-                    }
-                }
-                for (inst, _) in
-                    self.instantiate(&partial, Pass::Layer(layer), hyp).into_iter().chain(recorded.iter().cloned())
-                {
-                    if !applied.contains(&inst.key)
-                        && !cands.iter().any(|c| c.key == inst.key)
-                        && inst.mods.iter().any(|m| layer_of(m) == Some(layer))
-                    {
-                        cands.push(inst);
-                    }
-                }
+                let started: alloc::collections::BTreeSet<_> = latched.iter().map(|l| l.key).collect();
+                let statics: Vec<Inst> = self
+                    .instantiate(&partial, Pass::Layer(layer), hyp)
+                    .into_iter()
+                    .map(|(i, _)| i)
+                    .filter(|i| {
+                        !applied.contains(&i.key)
+                            && !fixed_keys.contains(&i.key)
+                            && i.mods.iter().any(|m| layer_of(m) == Some(layer))
+                    })
+                    .collect();
+                let mut cands: Vec<&Inst> =
+                    fixed.iter().filter(|c| !applied.contains(&c.key)).chain(statics.iter()).collect();
                 if cands.is_empty() {
                     break;
                 }
                 cands.sort_by_key(|c| (c.timestamp, c.key));
                 // 613.8: an effect waits for the effects it depends on; in a loop, timestamps.
-                let started: Vec<_> = latched.iter().map(|l| l.key).collect();
                 let pick = cands
                     .iter()
                     .position(|c| {
                         // 613.6: an effect that already started applying keeps applying to the same
                         // set; its existence and set can't depend on anything.
                         started.contains(&c.key)
+                            || c.key.0 == 1
                             || !cands.iter().any(|d| d.key != c.key && self.depends(&partial, layer, c, d, hyp))
                     })
                     .unwrap_or(0);
-                let inst = cands.swap_remove(pick);
+                let inst = cands[pick].clone();
                 self.apply_layer(&mut partial, layer, &inst);
-                applied.push(inst.key);
+                applied.insert(inst.key);
                 if let Some(l) = latched.iter_mut().find(|l| l.key == inst.key) {
                     *l = inst;
                 } else {

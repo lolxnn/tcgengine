@@ -1141,3 +1141,36 @@ fn activated_abilities_cost_less() {
     assert_eq!(untapped(&d), 0, "{{2}} less {{2}}, at least one mana: {{1}}");
     assert!(!legal(&d).iter().any(|r| matches!(r, Response::Activate { .. })), "no mana left for either");
 }
+
+/// A mana ability that also deals damage (Talisman of Progress: "{T}: Add {W} or {U}. This
+/// artifact deals 1 damage to you."): the damage happens as the ability resolves, at once (605.3a).
+/// CR: 605.1a, 605.3a
+#[test]
+fn painful_mana_ability() {
+    let src = r#"(card "White Drop" (cost {W}) (types sorcery) (spell (draw you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Talisman of Progress"], hand: vec!["White Drop"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "White Drop", false);
+    d.answer(Response::Cast(card));
+    // The second printed ability: {W} or {U}, and 1 damage.
+    let colored = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::ActivateMana { ability: ManaAbility::Printed { ability: 1, .. }, .. }))
+        .expect("the colored ability");
+    d.answer(colored);
+    while !matches!(d.game.pending().map(|p| &p.kind), Some(DecisionKind::Priority)) {
+        let l = legal(&d);
+        let r = l
+            .iter()
+            .find(|r| matches!(r, Response::Number(0) | Response::Spend(_) | Response::Done))
+            .cloned()
+            .unwrap_or(l[0].clone());
+        d.answer(r);
+    }
+    assert_eq!(d.game.life(P0), 19, "paid with the colored ability: 1 damage, at once");
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 19);
+}

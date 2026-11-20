@@ -1,0 +1,6 @@
+(card "Hive Stirrings"
+  (oracle-id "c7dd0614-e11e-4b6b-a2cb-9904e457148f")
+  (cost {2}{W})
+  (types sorcery)
+  ; Create two 1/1 colorless Sliver creature tokens.
+  (spell (create-tokens 2 (token "Sliver" (types creature) (subtypes sliver) (pt 1 1)))))

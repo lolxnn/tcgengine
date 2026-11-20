@@ -1,0 +1,144 @@
+{
+ "batch": "r1-02",
+ "cards": [
+  {
+   "oracle_id": "9f2d2fda-f098-4375-8fe9-63f929e3928c",
+   "name": "God-Pharaoh's Gift",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/copy-with-exceptions",
+     "sentence": "If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie."
+    }
+   ]
+  },
+  {
+   "oracle_id": "4b9f6a6e-c168-4732-b454-2272d56636da",
+   "name": "Shire Scarecrow",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2f074636-6a36-46a3-b872-add79e19aa8b",
+   "name": "Thieving Magpie",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d07b4bb6-0c8d-44ea-a5b3-eeb6e36f3631",
+   "name": "Lightning Serpent",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/pt-counters-other-than-plus-minus-one",
+     "sentence": "This creature enters with X +1/+0 counters on it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "0b331f27-0d78-4d22-b546-36c5dec37606",
+   "name": "Vastwood Animist",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7950a7ff-7c2e-40fe-b64a-324f4fbcf528",
+   "name": "Innocent Traveler // Malicious Invader",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7d0efc64-151f-45b4-8c0b-c32609f9d862",
+   "name": "Knight of the White Orchid",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7063eb2b-81a4-4599-b1db-edf861e39bfb",
+   "name": "Mek'leth Berserker",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "33e87ab4-f680-4463-a48d-289fed7e196e",
+   "name": "Rubbleback Rhino",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3a68915d-3e8b-4ede-bdd9-6c138ca63220",
+   "name": "Regal Sliver",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b027302f-80c2-441d-a9fd-bbe64bf5cf8a",
+   "name": "Rune of Protection: Black",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/choose-damage-source",
+     "rule": "609.7a",
+     "construct": "choosing a source of damage: a permanent, a spell, any object referred to by an object on the stack (a creature that died with its damage trigger waiting is a card in a graveyard), by a waiting replacement, prevention or delayed trigger, or a face-up object in the command zone (609.7a); (union (permanents \u2026) (spells \u2026)) misses the referred objects. Also the pool's Circle of Protection: Red. Found in census r1 review.",
+     "pattern": "(a|the) [a-z ]*source of your choice",
+     "corpus_matches": 0,
+     "sentence": "The next time a black source of your choice would deal damage to you this turn, prevent that damage."
+    }
+   ]
+  },
+  {
+   "oracle_id": "1b01dcff-0639-4ed0-bd9e-f28429cb803d",
+   "name": "Nurgle's Rot",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a3fc6888-0a4b-4e1d-b709-042b8b6b1a04",
+   "name": "Akroma's Blessing",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b80d21de-2ace-4e0d-92b2-6f0273512621",
+   "name": "Frontline Rush",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "37a55560-6e32-4f54-b9a8-fd157aea6eb5",
+   "name": "Khalni Ambush // Khalni Territory",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d83c86c1-126d-49e9-9b13-9e55784c49c5",
+   "name": "Leechridden Swamp",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4eb1414c-ba12-4bae-b410-79d51925d6fa",
+   "name": "Avalanche of Sector 7",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/activate-ability-trigger",
+     "sentence": "Whenever an opponent activates an ability of an artifact they control, Avalanche of Sector 7 deals 1 damage to that player."
+    }
+   ]
+  },
+  {
+   "oracle_id": "63b0538e-aa94-4e23-adf1-704cbf5bc3e5",
+   "name": "Brass's Bounty",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c7dd0614-e11e-4b6b-a2cb-9904e457148f",
+   "name": "Hive Stirrings",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "dcd12cb6-6920-4bff-af73-104ad32f7d59",
+   "name": "Ruthless Disposal",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Innocent Traveler: 'any opponent may sacrifice \u2026 If no one does' is (as sacrificed (together (for-each o (opponents) (choose c \u2026 :by o :up-to 1) (sacrifice c)))) then transform if (count sacrificed) is 0; check that the together/for-each binding collects every opponent's sacrificed creature and that choices are made in turn order (ruling).",
+  "Regal Sliver: granted only to Sliver creatures you control; the pump affects all Sliver permanents you control ('Slivers'), locked as the trigger resolves; 'you' in the granted trigger is the Sliver's controller.",
+  "Rune of Protection: Black: copies Circle of Protection: Red's reading, choosing among black permanents and spells; the ruling also allows 'any object referred to by an object on the stack' as a source, which that set omits (same limitation as the converted CoP: Red).",
+  "Knight of the White Orchid: 'Plains card' is (subtype plains), so nonbasic Plains qualify (ruling); intervening if on the trigger, the may wraps search, put and shuffle.",
+  "Avalanche of Sector 7 (blocked): the rest composes (scratch target/census-scratch/r1-02/avalanche-of-sector-7--*.card playable with a cast-trigger stand-in); the */3 power is cda-pt, which the kernel applies in all zones (604.3, ruling).",
+  "God-Pharaoh's Gift (blocked): everything but the 'except it's a 4/4 black Zombie' composes (scratch target/census-scratch/r1-02/god-pharaoh-s-gift--*.card playable: may/choose/exile/if exists/create-token-copy/haste until end of turn).",
+  "Lightning Serpent (blocked): the compiler refuses +1/+0 counters (122.1a); with +1/+1 standing in, the rest is playable (scratch target/census-scratch/r1-02/lightning-serpent-standin--*.card)."
+ ]
+}

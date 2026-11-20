@@ -1,0 +1,9 @@
+(card "Cho-Manno, Revolutionary"
+  (oracle-id "91af5e35-b3b8-43ce-b1ea-997ed74e4ad2")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rebel)
+  (pt 2 2)
+  ; Prevent all damage that would be dealt to Cho-Manno.
+  (static (prevent (dealt-damage :to-object (o (is this))))))

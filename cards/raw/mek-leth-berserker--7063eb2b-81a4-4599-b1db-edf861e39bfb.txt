@@ -1,0 +1,9 @@
+name: Mek'leth Berserker
+oracle_id: 7063eb2b-81a4-4599-b1db-edf861e39bfb
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Klingon Berserker
+power/toughness: 4/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+keywords: Menace

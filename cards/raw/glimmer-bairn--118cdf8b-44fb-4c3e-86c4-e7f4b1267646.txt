@@ -1,0 +1,8 @@
+name: Glimmer Bairn
+oracle_id: 118cdf8b-44fb-4c3e-86c4-e7f4b1267646
+layout: normal
+mana_cost: {G}
+type_line: Creature — Ouphe
+power/toughness: 1/2
+oracle_text:
+  Sacrifice a token: This creature gets +2/+2 until end of turn.

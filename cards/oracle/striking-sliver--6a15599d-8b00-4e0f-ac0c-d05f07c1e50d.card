@@ -1,0 +1,8 @@
+(card "Striking Sliver"
+  (oracle-id "6a15599d-8b00-4e0f-ac0c-d05f07c1e50d")
+  (cost {R})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; Sliver creatures you control have first strike.
+  (static (affect (permanents (and creature (subtype sliver) (controlled-by you))) (add-ability (keyword first-strike)))))

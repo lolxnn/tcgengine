@@ -1,0 +1,12 @@
+(card "Squire's Devotion"
+  (oracle-id "4770ad4a-a346-4108-8f61-a077155d4bd1")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1 and has lifelink.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword lifelink))))
+  ; When this Aura enters, create a 1/1 white Vampire creature token with lifelink.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink)))))

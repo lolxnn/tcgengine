@@ -1,0 +1,8 @@
+name: Opulent Palace
+oracle_id: f9e7e855-1e3b-42d3-91b0-64ba8b5b8982
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}, {G}, or {U}.

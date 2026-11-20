@@ -1,0 +1,10 @@
+(card "Augury Owl"
+  (oracle-id "44c5f8e1-d9b8-4067-a60a-1ecc8bd11145")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry 3.
+  (triggered (enters x (is this)) (scry you 3)))

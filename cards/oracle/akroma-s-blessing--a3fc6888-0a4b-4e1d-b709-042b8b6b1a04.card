@@ -1,0 +1,12 @@
+(card "Akroma's Blessing"
+  (oracle-id "a3fc6888-0a4b-4e1d-b709-042b8b6b1a04")
+  (cost {2}{W})
+  (types instant)
+  ; Choose a color. Creatures you control gain protection from the chosen color until end of turn.
+  (spell
+    (choose-color c :by you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (protection (color-is c)))))
+  ; Cycling {W}
+  (keyword cycling {W}))

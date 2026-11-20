@@ -1,0 +1,6 @@
+name: Squire's Devotion
+oracle_id: 4770ad4a-a346-4108-8f61-a077155d4bd1
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If the creature this Aura would enchant is an illegal target by the time Squire's Devotion tries to resolve, the Aura spell doesn't resolve. It won't enter the battlefield, so its ability won't trigger.
+- 2018-01-19 (wotc): You need a creature for Squire's Devotion to target as you cast it. There's no way to have it enter the battlefield attached to the Vampire token it'll create.

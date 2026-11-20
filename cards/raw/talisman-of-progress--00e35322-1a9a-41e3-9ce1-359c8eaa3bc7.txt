@@ -1,0 +1,8 @@
+name: Talisman of Progress
+oracle_id: 00e35322-1a9a-41e3-9ce1-359c8eaa3bc7
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {W} or {U}. This artifact deals 1 damage to you.

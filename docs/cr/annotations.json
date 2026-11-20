@@ -2002,7 +2002,7 @@
     {
       "rule": "605.3a",
       "status": "implemented",
-      "reasoning": "Mana abilities with costs other than {T} (tap an untapped creature, {1}) are listed when their non-mana costs are payable and paid through a Pay frame in their own scope.",
+      "reasoning": "A mana ability's other effects happen as it resolves, at once (Talisman of Progress's 1 damage, tested in census r1).",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs"
       ],
@@ -2324,7 +2324,7 @@
     {
       "rule": "613.8a",
       "status": "partial",
-      "reasoning": "Dependencies are decided by trial application: existence, the affected set, and, in layer 6, what the effect does (the abilities it adds): a grant by query depends on the effects that grant the abilities it reads.",
+      "reasoning": "613.8: an effect waits for those it depends on (decided by applying the other to a copy), else timestamps. Effects already applying (613.6) and effects from a resolved spell or ability (fixed set and values, 611.2c-d) can't depend on anything: taken once per layer, only static abilities' effects re-instantiated at each pick (census r1: hundreds of until-end-of-turn effects made projection cubic).",
       "code": [
         "crates/tcg-kernel/src/chars.rs"
       ],

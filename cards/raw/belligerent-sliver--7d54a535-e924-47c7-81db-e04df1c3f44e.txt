@@ -1,0 +1,8 @@
+name: Belligerent Sliver
+oracle_id: 7d54a535-e924-47c7-81db-e04df1c3f44e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  Sliver creatures you control have menace. (They can't be blocked except by two or more creatures.)

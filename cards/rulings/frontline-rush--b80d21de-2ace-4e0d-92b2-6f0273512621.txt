@@ -1,0 +1,5 @@
+name: Frontline Rush
+oracle_id: b80d21de-2ace-4e0d-92b2-6f0273512621
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): The value of X is calculated only once, as Frontline Rush resolves.

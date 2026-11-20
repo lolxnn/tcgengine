@@ -1,0 +1,9 @@
+name: Rom and Leeta, Unlikely Pair
+oracle_id: b98ab107-3908-4425-89d3-634043bb4d4b
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Ferengi Bajoran
+power/toughness: 4/3
+oracle_text:
+  Seek out — Whenever you draw your second card each turn, create two tapped Treasure tokens.
+keywords: Seek, Seek out, Treasure

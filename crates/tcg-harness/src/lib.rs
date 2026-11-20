@@ -239,19 +239,38 @@ pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Op
     g.legal(buf);
     assert!(!buf.is_empty(), "a pending decision has at least one legal response");
     if buf.len() > 1 && buf.contains(&Response::Pass) {
-        if rng.below(2) == 0 {
+        // With something on the stack, pass 3 times in 4: at 1 in 2, a free repeatable ability
+        // ("{0}: …") grows the stack faster than both players' passes resolve it, and the turn
+        // never ends (census r1: Hyalopterous Lemure). Both passing (9/16) now outpaces adding.
+        let pass = if g.stack_len() > 0 { rng.below(4) != 0 } else { rng.below(2) == 0 };
+        if pass {
             return Some(Response::Pass);
         }
         buf.retain(|r| *r != Response::Pass);
     }
+    // Cancel (rewinding a cast, an activation or a payment) only now and then when something else
+    // can be done: picked uniformly, it makes a random walk of nested payments ("{1}, {T}: Add
+    // {R}{G}" lands paying for each other) that almost never finishes (census r1: Mossfire Valley).
+    if buf.len() > 1 && buf.contains(&Response::Cancel) {
+        if rng.below(16) == 0 {
+            return Some(Response::Cancel);
+        }
+        buf.retain(|r| *r != Response::Cancel);
+    }
     Some(buf[rng.below(buf.len() as u64) as usize].clone())
 }
 
-/// Play to the end with the random agent; returns the number of decisions answered.
+/// More decisions than any real random game takes (a few hundred to a few thousand): past this, a
+/// random game is taken to be looping, and the tests fail at once instead of hanging.
+pub const MAX_DECISIONS: u64 = 100_000;
+
+/// Play to the end with the random agent; returns the number of decisions answered. Panics past
+/// `MAX_DECISIONS` (a loop).
 pub fn play_out(g: &mut Game, rng: &mut Pcg64) -> u64 {
     let mut buf = Vec::new();
     let mut n = 0;
     while let Some(r) = random_response(g, rng, &mut buf) {
+        assert!(n < MAX_DECISIONS, "no end after {n} decisions (a loop?)");
         let id = g.pending().expect("pending").id;
         g.respond(id, r).expect("every legal response is accepted");
         n += 1;

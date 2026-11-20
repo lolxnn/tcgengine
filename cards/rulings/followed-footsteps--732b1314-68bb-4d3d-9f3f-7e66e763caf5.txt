@@ -1,0 +1,7 @@
+name: Followed Footsteps
+oracle_id: 732b1314-68bb-4d3d-9f3f-7e66e763caf5
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): Any "enters" abilities of the copied creature trigger when the creature tokens enter the battlefield. The creature tokens also have any "this enters with" or "as this enters" abilities that the copied creature has.
+- 2007-02-01 (wotc): If Followed Footsteps and the enchanted creature leave the battlefield simultaneously (say via Upheaval or Akroma's Vengence somehow cast in response to the triggered ability), then a token copy of the creature that was enchanted when it was last on the battlefield is created. If Followed Foosteps did not enchant a creature when last on the battlefield as it went to the graveyard as a state-based action when the enchanted creature left the battlefield in response to the trigger, then no copy will get created.
+- 2007-02-01 (wotc): If Followed Footsteps moves after it has triggered, you get a copy of the newly-enchanted creature.

@@ -1,0 +1,129 @@
+{
+ "batch": "r1-03",
+ "cards": [
+  {
+   "oracle_id": "00e35322-1a9a-41e3-9ce1-359c8eaa3bc7",
+   "name": "Talisman of Progress",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6fa7229d-18b6-43d8-aa57-a56cdb815767",
+   "name": "Dawnbreak Reclaimer",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8802b7f0-1ed1-4872-9939-182afb8441ca",
+   "name": "Academy Instructor",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bd9f2c84-0589-4ffe-9bff-ea74be4f77a4",
+   "name": "Skyshroud Elite",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "76168d1b-266d-4d27-9e97-248b0c2c7e8f",
+   "name": "Safehold Duo",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "16c587db-d07b-47ab-8b03-c3b2cc7144f5",
+   "name": "Nearheath Chaplain",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0b6625cb-4177-45bd-ba99-2af43dfd6f46",
+   "name": "Shu Defender",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6279078a-5c77-4a9e-8e9b-e99310363b6f",
+   "name": "Prowling Nightstalker",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ed186aea-e0dc-4d88-a619-748b2ebf0c52",
+   "name": "Nightsky Mimic",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6a15599d-8b00-4e0f-ac0c-d05f07c1e50d",
+   "name": "Striking Sliver",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "93d2638b-0c19-4fba-a0ad-84b6a9784eb3",
+   "name": "Crystalline Armor",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7ebaeef0-4e4c-4bf0-85dd-07c6b6be0741",
+   "name": "Reduce in Stature",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6d7be242-a072-40ce-b540-95880506cccd",
+   "name": "Dispel",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bae5dc68-1fd1-428d-bee7-c238e07b21ea",
+   "name": "Mouser Attack!",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "23bbd091-f6ff-4514-97aa-42c08164b4eb",
+   "name": "Mossfire Valley",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b98ab107-3908-4425-89d3-634043bb4d4b",
+   "name": "Rom and Leeta, Unlikely Pair",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/nth-event-each-turn-trigger",
+     "sentence": "Seek out \u2014 Whenever you draw your second card each turn, create two tapped Treasure tokens."
+    }
+   ]
+  },
+  {
+   "oracle_id": "91af5e35-b3b8-43ce-b1ea-997ed74e4ad2",
+   "name": "Cho-Manno, Revolutionary",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b047cd3f-9129-41cc-8b91-b0dc970f5068",
+   "name": "Brilliance Unleashed",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/enters-with-characteristics",
+     "rule": "611.2e",
+     "construct": "a resolving effect that puts a permanent onto the battlefield and says it 'is' or 'has' a characteristic applies simultaneously with it entering (611.2e): '(as r (move \u2026)) (effect \u2026 (affect r \u2026))' applies it after, so enters triggers see the card without it. Also the pool's Grimoire of the Dead ('They're black Zombies'). Found in census r1 review.",
+     "pattern": "(onto|to) the battlefield[^.]*\\. (it|they)('s|'re| is| are) (a|an|black|white|blue|red|green|\\d)",
+     "corpus_matches": 0,
+     "sentence": "Otherwise, return it to the battlefield and it's a 3/3 Robot artifact creature with flying."
+    }
+   ]
+  },
+  {
+   "oracle_id": "d119ca9a-ee82-42c2-81e6-684205ca5183",
+   "name": "Nature's Ruin",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b30e80ef-a4d7-48e2-918e-a347c2d9da59",
+   "name": "Three Tragedies",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Rom and Leeta, Unlikely Pair: blocked by prose/nth-event-each-turn-trigger, whose registered pattern covers only 'cast your Nth spell'; the same gap for draws ('draw your second card each turn', 79 corpus matches) isn't matched by it, so the pattern should be widened (e.g. add `|draws? (your|their|a) (second|third) card each turn`). The rest composes: target/census-scratch/r1-03/rom-and-leeta-unlikely-pair--*.card (two tapped inline Treasures) checks playable with the inexact intervening :if.",
+  "Brilliance Unleashed: the noncreature-artifact branch moves the card, then applies a :forever effect (set-types artifact creature, set-subtypes robot, set-base-pt 3 3, flying), as Grimoire of the Dead does. If 'return it to the battlefield and it's a 3/3 \u2026 creature' must apply as it enters (611.3c/603.6b reading: 'whenever a creature enters' triggers would see it), this is inexact and the card should be blocked. Also check that 'it's a \u2026 artifact creature' replaces its card types and subtypes (it loses e.g. Equipment) and keeps its abilities (ruling).",
+  "Dawnbreak Reclaimer: written per the rulings as an if/else: if any opponent has a creature card in their graveyard you choose one (its owner then chooses in your graveyard); otherwise you choose an opponent who chooses. Both cards return together under one `may`; check that a `choose` from an empty set binds nothing and the move of an unbound card is a no-op.",
+  "Talisman of Progress: the 1 damage is part of the mana ability (Pristine Talisman pattern); no painland was converted before, so check that a damage effect inside a mana ability resolves immediately (605.3)."
+ ]
+}

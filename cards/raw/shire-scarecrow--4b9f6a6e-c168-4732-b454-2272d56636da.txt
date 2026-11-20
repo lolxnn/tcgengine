@@ -1,0 +1,10 @@
+name: Shire Scarecrow
+oracle_id: 4b9f6a6e-c168-4732-b454-2272d56636da
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 0/3
+oracle_text:
+  Defender
+  {1}: Add one mana of any color. Activate only once each turn.
+keywords: Defender

@@ -1,0 +1,5 @@
+name: Rom and Leeta, Unlikely Pair
+oracle_id: b98ab107-3908-4425-89d3-634043bb4d4b
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): A permanent with a seek out ability doesn't need to have been under your control when the first card is drawn for its ability to trigger. As long as you control it when you draw your second card in a turn, that ability will trigger.

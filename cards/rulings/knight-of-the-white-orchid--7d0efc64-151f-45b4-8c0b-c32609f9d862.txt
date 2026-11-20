@@ -1,0 +1,6 @@
+name: Knight of the White Orchid
+oracle_id: 7d0efc64-151f-45b4-8c0b-c32609f9d862
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Knight of the White Orchid's triggered ability has an “intervening ‘if' clause.” That means (1) the ability won't trigger at all unless any one of your opponents controls more lands than you, and (2) the ability will do nothing if you control at least as many lands as each of your opponents by the time it resolves.
+- 2015-06-22 (wotc): The Plains you search for doesn't have to be basic. For example, you could put a Sacred Foundry onto the battlefield.

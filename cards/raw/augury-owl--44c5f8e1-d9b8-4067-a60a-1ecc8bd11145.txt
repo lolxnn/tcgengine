@@ -1,0 +1,10 @@
+name: Augury Owl
+oracle_id: 44c5f8e1-d9b8-4067-a60a-1ecc8bd11145
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, scry 3. (Look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+keywords: Scry, Flying

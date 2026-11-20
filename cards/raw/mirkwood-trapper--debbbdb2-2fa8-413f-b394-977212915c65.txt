@@ -1,0 +1,9 @@
+name: Mirkwood Trapper
+oracle_id: debbbdb2-2fa8-413f-b394-977212915c65
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Elf Scout
+power/toughness: 1/4
+oracle_text:
+  Whenever a player attacks you, target attacking creature gets -2/-0 until end of turn.
+  Whenever a player attacks, if they aren't attacking you, that player chooses an attacking creature. It gets +2/+0 until end of turn.

@@ -1,0 +1,17 @@
+(card "Knight of the White Orchid"
+  (oracle-id "7d0efc64-151f-45b4-8c0b-c32609f9d862")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield, then shuffle.
+  (triggered (enters x (is this))
+    :if (some-player q (opponents)
+          (> (count (permanents (and land (controlled-by q))))
+             (count (permanents (and land (controlled-by you))))))
+    (may :by you
+      (search c you library (subtype plains) 1)
+      (move c :to battlefield)
+      (shuffle you))))

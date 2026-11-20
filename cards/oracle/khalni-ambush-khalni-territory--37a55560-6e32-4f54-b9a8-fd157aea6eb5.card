@@ -1,0 +1,16 @@
+(card "Khalni Ambush"
+  (oracle-id "37a55560-6e32-4f54-b9a8-fd157aea6eb5")
+  (layout modal-dfc)
+  (cost {2}{G})
+  (types instant)
+  ; Target creature you control fights target creature you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (fight a b))
+  (back-face "Khalni Territory"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

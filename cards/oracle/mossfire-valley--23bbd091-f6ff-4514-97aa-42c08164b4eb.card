@@ -1,0 +1,5 @@
+(card "Mossfire Valley"
+  (oracle-id "23bbd091-f6ff-4514-97aa-42c08164b4eb")
+  (types land)
+  ; {1}, {T}: Add {R}{G}.
+  (activated (cost {1} (tap)) (add-mana you {R}{G})))

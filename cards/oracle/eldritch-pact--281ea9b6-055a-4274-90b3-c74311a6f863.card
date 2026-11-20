@@ -1,0 +1,11 @@
+(card "Eldritch Pact"
+  (oracle-id "281ea9b6-055a-4274-90b3-c74311a6f863")
+  (cost {6}{B})
+  (types sorcery)
+  ; Target player draws X cards and loses X life, where X is the number of cards in their graveyard.
+  ; (X is read once, as the spell starts resolving.)
+  (spell
+    (target p (players))
+    (let n (count (cards-in p graveyard)))
+    (draw p n)
+    (lose-life p n)))

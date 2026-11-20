@@ -1,0 +1,8 @@
+(card "Spined Basher"
+  (oracle-id "4891923b-9c8c-4816-9623-d9362e4eb503")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie beast)
+  (pt 3 1)
+  ; Morph {2}{B}
+  (keyword morph {2}{B}))

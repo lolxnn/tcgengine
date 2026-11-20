@@ -1,0 +1,5 @@
+name: Safehold Duo
+oracle_id: 76168d1b-266d-4d27-9e97-248b0c2c7e8f
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): An object that’s both of the listed colors will cause both abilities to trigger. You can put them on the stack in either order.

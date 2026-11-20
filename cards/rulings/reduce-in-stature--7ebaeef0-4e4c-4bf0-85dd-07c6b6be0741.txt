@@ -1,0 +1,6 @@
+name: Reduce in Stature
+oracle_id: 7ebaeef0-4e4c-4bf0-85dd-07c6b6be0741
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Effects that modify the power or toughness of the creature, such as the effects of Giant Growth or Honor of the Pure, will apply to it no matter when they started to take effect. The same is true for counters that change the creature’s power or toughness (such as +1/+1 counters) and effects that switch its power and toughness.
+- 2015-02-25 (wotc): Reduce in Stature overrides all previous effects that set the creature’s power or toughness to specific values. However, effects that set its power or toughness to specific values that start to apply after Reduce in Stature becomes attached to the creature will override this effect.

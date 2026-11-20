@@ -1,0 +1,5 @@
+name: Mirkwood Trapper
+oracle_id: debbbdb2-2fa8-413f-b394-977212915c65
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If a player is attacking a planeswalker you control or a battle you're protecting but not attacking you, Mirkwood Trapper's last ability will still trigger.

@@ -1,0 +1,5 @@
+name: Innocent Traveler // Malicious Invader
+oracle_id: 7950a7ff-7c2e-40fe-b64a-324f4fbcf528
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): When Innocent Traveler's ability resolves, the next opponent in turn order chooses whether they want to sacrifice a creature at all and which creature to sacrifice if so, then each other opponent in turn order does the same, knowing the choices made before them. Then all the chosen creatures are sacrificed at the same time. If no creatures are sacrificed this way, Innocent Traveler is transformed.

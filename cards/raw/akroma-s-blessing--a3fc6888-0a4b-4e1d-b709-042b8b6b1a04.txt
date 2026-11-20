@@ -1,0 +1,9 @@
+name: Akroma's Blessing
+oracle_id: a3fc6888-0a4b-4e1d-b709-042b8b6b1a04
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Choose a color. Creatures you control gain protection from the chosen color until end of turn.
+  Cycling {W} ({W}, Discard this card: Draw a card.)
+keywords: Cycling

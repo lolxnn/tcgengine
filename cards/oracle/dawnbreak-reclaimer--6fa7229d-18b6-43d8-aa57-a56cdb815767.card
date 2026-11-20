@@ -1,0 +1,20 @@
+(card "Dawnbreak Reclaimer"
+  (oracle-id "6fa7229d-18b6-43d8-aa57-a56cdb815767")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under their owners' control.
+  ; (Rulings: if any opponent has a creature card in their graveyard, you must choose one of
+  ; them; otherwise you choose the opponent who chooses a card in your graveyard.)
+  (triggered (step-begins end :of you)
+    (if (exists (cards-in (opponents) graveyard creature))
+      (choose c (cards-in (opponents) graveyard creature) :by you)
+      (choose d (cards-in you graveyard creature) :by (owner-of c))
+      (may :by you (together (move c :to battlefield) (move d :to battlefield)))
+      :else
+      (choose-player p (opponents) :by you)
+      (choose d (cards-in you graveyard creature) :by p)
+      (may :by you (move d :to battlefield)))))

@@ -1,0 +1,6 @@
+(card "Nature's Ruin"
+  (oracle-id "d119ca9a-ee82-42c2-81e6-684205ca5183")
+  (cost {2}{B})
+  (types sorcery)
+  ; Destroy all green creatures.
+  (spell (destroy (permanents (and creature (color green))))))

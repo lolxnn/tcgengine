@@ -1,0 +1,8 @@
+name: Nightsky Mimic
+oracle_id: ed186aea-e0dc-4d88-a619-748b2ebf0c52
+layout: normal
+mana_cost: {1}{W/B}
+type_line: Creature — Shapeshifter
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast a spell that's both white and black, this creature has base power and toughness 4/4 until end of turn and gains flying until end of turn.

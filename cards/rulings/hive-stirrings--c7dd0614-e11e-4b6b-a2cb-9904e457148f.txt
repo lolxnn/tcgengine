@@ -1,0 +1,6 @@
+name: Hive Stirrings
+oracle_id: c7dd0614-e11e-4b6b-a2cb-9904e457148f
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): Abilities that Slivers grant, as well as power/toughness boosts, are cumulative. However, for some abilities, like flying, having more than one instance of the ability doesn’t provide any additional benefit.
+- 2013-07-01 (wotc): If you change the creature type of a Sliver you control so it’s no longer a Sliver, it will no longer be affected by its own ability. Its ability will continue to affect other Sliver creatures you control.

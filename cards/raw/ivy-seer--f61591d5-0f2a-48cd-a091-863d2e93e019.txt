@@ -1,0 +1,8 @@
+name: Ivy Seer
+oracle_id: f61591d5-0f2a-48cd-a091-863d2e93e019
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Wizard
+power/toughness: 1/1
+oracle_text:
+  {2}{G}, {T}: Reveal any number of green cards in your hand. Target creature gets +X/+X until end of turn, where X is the number of cards revealed this way.

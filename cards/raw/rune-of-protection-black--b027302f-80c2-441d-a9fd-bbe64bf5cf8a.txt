@@ -1,0 +1,9 @@
+name: Rune of Protection: Black
+oracle_id: b027302f-80c2-441d-a9fd-bbe64bf5cf8a
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  {W}: The next time a black source of your choice would deal damage to you this turn, prevent that damage.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

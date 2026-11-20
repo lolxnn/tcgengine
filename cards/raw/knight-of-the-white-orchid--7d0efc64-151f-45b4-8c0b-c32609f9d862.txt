@@ -1,0 +1,10 @@
+name: Knight of the White Orchid
+oracle_id: 7d0efc64-151f-45b4-8c0b-c32609f9d862
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike
+  When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield, then shuffle.
+keywords: First strike

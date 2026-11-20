@@ -1,0 +1,8 @@
+name: Striking Sliver
+oracle_id: 6a15599d-8b00-4e0f-ac0c-d05f07c1e50d
+layout: normal
+mana_cost: {R}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  Sliver creatures you control have first strike. (They deal combat damage before creatures without first strike.)

@@ -1,0 +1,10 @@
+(card "Safehold Duo"
+  (oracle-id "76168d1b-266d-4d27-9e97-248b0c2c7e8f")
+  (cost {3}{G/W})
+  (types creature)
+  (subtypes elf warrior shaman)
+  (pt 2 4)
+  ; Whenever you cast a green spell, this creature gets +1/+1 until end of turn.
+  (triggered (casts s (color green) :by you) (effect :end-of-turn (affect this (modify-pt 1 1))))
+  ; Whenever you cast a white spell, this creature gains vigilance until end of turn.
+  (triggered (casts s (color white) :by you) (effect :end-of-turn (affect this (add-ability (keyword vigilance))))))

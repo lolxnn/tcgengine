@@ -1,0 +1,5 @@
+name: Akroma's Blessing
+oracle_id: a3fc6888-0a4b-4e1d-b709-042b8b6b1a04
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Cycling is an activated ability. Effects that interact with activated abilities (such as Stifle or Rings of Brighthearth) will interact with cycling. Effects that interact with spells (such as Remove Soul or Faerie Tauntings) will not.

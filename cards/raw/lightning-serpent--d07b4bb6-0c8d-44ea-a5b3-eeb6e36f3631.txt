@@ -1,0 +1,11 @@
+name: Lightning Serpent
+oracle_id: d07b4bb6-0c8d-44ea-a5b3-eeb6e36f3631
+layout: normal
+mana_cost: {X}{R}
+type_line: Creature — Elemental Serpent
+power/toughness: 2/1
+oracle_text:
+  Trample, haste
+  This creature enters with X +1/+0 counters on it.
+  At the beginning of the end step, sacrifice this creature.
+keywords: Haste, Trample

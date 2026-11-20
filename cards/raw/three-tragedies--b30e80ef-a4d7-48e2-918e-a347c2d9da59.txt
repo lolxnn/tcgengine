@@ -1,0 +1,7 @@
+name: Three Tragedies
+oracle_id: b30e80ef-a4d7-48e2-918e-a347c2d9da59
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery — Arcane
+oracle_text:
+  Target player discards three cards.
