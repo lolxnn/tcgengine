@@ -58,12 +58,13 @@ bench() {
   done
   local file=scripts/bench-baseline.txt
   if [ "${1:-}" = "--save" ] || [ ! -f "$file" ]; then
-    echo "$best" >"$file"
+    # Comment lines (#) are kept: the history of baselines and the machines they were taken on.
+    { grep '^#' "$file" 2>/dev/null; echo "$best"; } >"$file.new" && mv "$file.new" "$file"
     echo "  bench: $best decisions/s (saved as the baseline)"
     return 0
   fi
   local base
-  base=$(cat "$file")
+  base=$(grep -v '^#' "$file" | head -1)
   local pct=$((best * 100 / base))
   echo "  bench: $best decisions/s, ${pct}% of the baseline ($base)"
   if [ "$pct" -lt 85 ]; then
