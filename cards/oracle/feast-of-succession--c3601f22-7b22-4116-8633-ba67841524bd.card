@@ -1,0 +1,8 @@
+(card "Feast of Succession"
+  (oracle-id "c3601f22-7b22-4116-8633-ba67841524bd")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; All creatures get -4/-4 until end of turn. You become the monarch.
+  (spell
+    (effect :end-of-turn (affect (permanents creature) (modify-pt -4 -4)))
+    (become-monarch you)))

@@ -179,6 +179,8 @@ pub enum Expr {
     ActivePlayer,
     /// It is `you`'s turn ("during your turn").
     YourTurn,
+    /// 726: the player is the monarch.
+    IsMonarch(Box<Expr>),
     /// 702.33d: `this` spell was kicked, or `this` permanent was a kicked spell (702.33e: the
     /// abilities linked to its kicker read the spell it was).
     Kicked,
@@ -372,6 +374,8 @@ pub enum Verb {
     Counter(Expr, Option<ZoneName>),
     /// 104.2b: a player wins the game (each other player loses).
     WinGame(Expr),
+    /// 726.1, 726.3: the player becomes the monarch (the current one ceases to be).
+    BecomeMonarch(Expr),
     /// 122.8: remove N counters of a kind from objects (as an effect).
     RemoveCounters {
         objs: Expr,

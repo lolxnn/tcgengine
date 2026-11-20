@@ -201,6 +201,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         ),
         // (win-game P) (104.2b)
         "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
+        // 726.1: (become-monarch P)
+        "become-monarch" => Verb::BecomeMonarch(typed(0, &[Ty::Player], cx)?),
         // (remove-counters OBJECTS KIND N) (122.8)
         "remove-counters" => Verb::RemoveCounters {
             objs: objs(0, cx)?,

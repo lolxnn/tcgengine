@@ -21,6 +21,9 @@ impl Game {
             Expr::ActivePlayer => Value::Player(self.state.active()),
             Expr::YourTurn => Value::Bool(self.state.active() == ctx.you),
             Expr::Kicked => Value::Bool(self.kicked(ctx.this)),
+            Expr::IsMonarch(p) => {
+                Value::Bool(ev(p).players().first().is_some_and(|p| self.state.monarch() == Some(*p)))
+            }
             Expr::Mana(m) => Value::Mana(*m),
             // 202.1: no mana cost is no value (a spell with none can't be cast for "its mana
             // cost", e.g. with a granted flashback).

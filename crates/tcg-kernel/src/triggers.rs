@@ -71,6 +71,33 @@ pub(crate) fn step_name(s: Step) -> StepName {
 }
 
 /// Kernel-only events never cause triggers (v0.5 §5.3.1).
+/// 726.2: the source of an ability that has none (the monarch's inherent abilities): no object
+/// has this id.
+pub(crate) const NO_SOURCE: ObjectId = ObjectId(tcg_base::Id { slot: u32::MAX, generation: u32::MAX });
+
+/// 726.2: "that player draws a card" (the controller is the monarch it triggered for).
+fn monarch_draw() -> tcg_ir::Program {
+    use tcg_ir::{Expr, Stmt, Verb};
+    tcg_ir::Program {
+        header: tcg_ir::Header::default(),
+        body: alloc::vec![Stmt::Verb(Verb::Draw { who: Expr::You, n: Expr::Int(1) })],
+        binds: Vec::new(),
+    }
+}
+
+/// 726.2: "its controller becomes the monarch" (binding 0: the creature, read through last known
+/// information if it has left).
+fn monarch_steal() -> tcg_ir::Program {
+    use tcg_ir::{Bind, BindKind, Expr, Stmt, Verb};
+    tcg_ir::Program {
+        header: tcg_ir::Header::default(),
+        body: alloc::vec![Stmt::Verb(Verb::BecomeMonarch(Expr::ControllerOf(alloc::boxed::Box::new(Expr::Var(
+            Bind(0)
+        )))))],
+        binds: alloc::vec![BindKind::Live],
+    }
+}
+
 fn kernel_only(e: &Event) -> bool {
     matches!(
         e,
@@ -209,7 +236,11 @@ impl Game {
             .map(|e| (e.env.cause, e.env.event.clone()))
             .collect();
         let after = self.listeners();
-        if after.is_empty() && before.listeners.is_empty() && self.state.delayed().is_empty() {
+        if after.is_empty()
+            && before.listeners.is_empty()
+            && self.state.delayed().is_empty()
+            && self.state.monarch().is_none()
+        {
             return;
         }
         let db = self.db.clone();
@@ -343,6 +374,42 @@ impl Game {
                 if d.once {
                     ended.push(d.id);
                     out.push(Event::EndDelayed { id: d.id });
+                }
+            }
+        }
+        // 726.2: the monarch's two inherent triggered abilities: no source, controlled by the
+        // player who was the monarch when they triggered.
+        if let Some(m) = self.state.monarch() {
+            for (_, e) in &applied {
+                let program = match e {
+                    // "At the beginning of the monarch's end step, that player draws a card."
+                    Event::StepBegan { step: crate::state::Step::End } if self.state.active() == m => {
+                        Some((monarch_draw(), Vec::new()))
+                    }
+                    // "Whenever a creature deals combat damage to the monarch, its controller
+                    // becomes the monarch."
+                    Event::Damage { source, to: crate::event::DamageTarget::Player(p), combat: true, .. }
+                        if *p == m
+                            && self
+                                .chars(*source)
+                                .or_else(|| before.chars.get(source).cloned())
+                                .is_some_and(|c| c.is(tcg_ir::CardType::Creature)) =>
+                    {
+                        Some((monarch_steal(), alloc::vec![Value::Object(*source)]))
+                    }
+                    _ => None,
+                };
+                if let Some((program, env)) = program {
+                    out.push(Event::AbilityTriggered {
+                        source: NO_SOURCE,
+                        card: crate::db::CardId(0),
+                        ability: u16::MAX,
+                        controller: m,
+                        env,
+                        program: Some(alloc::sync::Arc::new(program)),
+                        origin: None,
+                        instance: u32::MAX,
+                    });
                 }
             }
         }

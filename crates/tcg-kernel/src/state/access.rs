@@ -39,6 +39,7 @@ impl State {
                 effects: Vec::new(),
                 next_effect: 0,
                 left_game: 0,
+                monarch: None,
                 triggers: Vec::new(),
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
@@ -190,6 +191,11 @@ impl State {
 
     pub fn turn_number(&self) -> u32 {
         self.core.turn_number
+    }
+
+    /// 726: the monarch, if there is one.
+    pub fn monarch(&self) -> Option<PlayerId> {
+        self.core.monarch
     }
 
     pub fn active(&self) -> PlayerId {

@@ -325,6 +325,8 @@ pub(crate) struct Core {
     next_effect: u32,
     /// 800.4a: physical cards that left the game with their owner (card conservation counts them).
     left_game: u32,
+    /// 726: the monarch, once a player has become it.
+    monarch: Option<PlayerId>,
     /// 603.3: triggered abilities waiting to be put on the stack, in trigger order.
     triggers: Vec<PendingTrigger>,
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.

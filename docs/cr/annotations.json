@@ -3518,6 +3518,42 @@
       "text_hash": "0b22bb5f4e7d41a8"
     },
     {
+      "rule": "726.2",
+      "status": "implemented",
+      "reasoning": "The two inherent triggers are kernel-made (triggers.rs: monarch_draw, monarch_steal), with no source (NO_SOURCE), controlled by the monarch when they trigger.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "designations"
+      ],
+      "text_hash": "4e1423562c4148f0"
+    },
+    {
+      "rule": "726.3",
+      "status": "implemented",
+      "reasoning": "Core.monarch: Option<PlayerId>; Event::BecameMonarch replaces it; (become-monarch P), (is-monarch P).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "designations"
+      ],
+      "text_hash": "dd2f863540883a55"
+    },
+    {
+      "rule": "726.4",
+      "status": "implemented",
+      "reasoning": "leave_game: the active player, else the next player in turn order still in the game, becomes the monarch in the same batch; PlayerLeft clears it when none can.",
+      "code": [
+        "crates/tcg-kernel/src/frames/leave.rs"
+      ],
+      "tags": [
+        "designations"
+      ],
+      "text_hash": "a02a0786517af1bc"
+    },
+    {
       "rule": "733.4",
       "status": "needed",
       "reasoning": "Same as 104.4b: limits end loops in a draw; no cycle detection. The 733.2 shortcut protocol is a possible later protocol extension. (Shortcuts are 733; 732 is day/night.)",

@@ -171,6 +171,11 @@ impl State {
         }
         s.u32(c.next_effect);
         s.u32(c.left_game);
+        // 726: written only once there is a monarch (earlier encodings unchanged).
+        if let Some(m) = c.monarch {
+            s.u8(0x4d);
+            m.canon(s);
+        }
         s.len(c.triggers.len());
         for t in &c.triggers {
             t.source.canon(s);

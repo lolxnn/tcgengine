@@ -1,7 +1,7 @@
 //! Phase M1 of the K9 plan: constructs built to measure what a construct costs; each test is the
 //! construct's conformance check.
 
-use tcg_harness::{Driver, P0, P1, Spec, scenario};
+use tcg_harness::{Driver, P0, P1, P2, Spec, scenario, scenario_n};
 use tcg_kernel::*;
 
 #[allow(dead_code)]
@@ -501,4 +501,88 @@ fn hybrid_payment_is_a_matching() {
     assert!(d.game.paying().is_none(), "paid");
     idle(&mut d);
     assert_eq!(pt(&d, warden), (Some(3), Some(3)));
+}
+
+/// The monarch: becoming it; the inherent end-step draw (the monarch's own end step only); combat
+/// damage to the monarch makes the creature's controller the monarch; one monarch at a time.
+/// CR: 726.1, 726.2, 726.3
+#[test]
+fn monarch() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Swamp"; 6], hand: vec!["Feast of Succession"], ..Spec::default() },
+        Spec { battlefield: vec!["Siege Mastodon"], ..Spec::default() },
+    );
+    d.cast(P0, "Feast of Succession", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.monarch(), Some(P0));
+    let hand = |d: &Driver, p: usize| d.game.view(Audience::Omniscient).players[p].hand.len();
+    let before = hand(&d, 0);
+    d.pass_until(|g| g.step() == Some(Step::Cleanup) || g.turn_number() == 2);
+    assert_eq!(hand(&d, 0), before + 1, "the monarch draws at their end step");
+    // P1's turn: no draw for P0 at P1's end step; the Mastodon attacks the monarch.
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    d.pass_until(|g| {
+        g.turn_number() == 2
+            && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers)))
+    });
+    d.answer(Response::Attack { attacker: mastodon, defender: P0 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat) || g.turn_number() == 3);
+    assert_eq!(d.game.monarch(), Some(P1), "combat damage to the monarch took it");
+    let from = d.game.log().len();
+    d.pass_until(|g| g.turn_number() == 3);
+    let draws = |p: PlayerId| {
+        d.game.log()[from..].iter().filter(|e| matches!(e.env.event, Event::Draw { player, .. } if player == p)).count()
+    };
+    assert_eq!(draws(P1), 1, "the new monarch draws at their end step");
+    assert_eq!(draws(P0), 0, "no draw for the former monarch at another player's end step");
+}
+
+/// When the monarch leaves the game, the active player becomes the monarch; if the active player
+/// is the one leaving, the next player in turn order does.
+/// CR: 726.4, 800.4a
+#[test]
+fn monarch_leaves_the_game() {
+    // The active player (P0) is the monarch and concedes: the next player in turn order.
+    let side = || Spec { battlefield: vec!["Swamp"; 6], hand: vec!["Feast of Succession"], ..Spec::default() };
+    let mut d = scenario_n(vec![side(), Spec::default(), Spec::default()], Options::default());
+    d.cast(P0, "Feast of Succession", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.monarch(), Some(P0));
+    d.game.concede(P0).unwrap();
+    assert_eq!(d.game.monarch(), Some(P1), "the active player left: the next in turn order");
+    // Another player (P2) is the monarch and concedes during P0's turn: the active player.
+    let mut d = scenario_n(vec![Spec::default(), Spec::default(), side()], Options::default());
+    d.pass_until(|g| {
+        g.active_player() == P2
+            && g.step() == Some(Step::PrecombatMain)
+            && g.pending().is_some_and(|p| p.decider == P2 && matches!(p.kind, DecisionKind::Priority))
+    });
+    d.cast(P2, "Feast of Succession", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0 && g.monarch().is_some());
+    assert_eq!(d.game.monarch(), Some(P2));
+    d.pass_until(|g| g.active_player() == P0);
+    d.game.concede(P2).unwrap();
+    assert_eq!(d.game.monarch(), Some(P0), "the active player becomes the monarch");
+}
+
+/// Court of Ambition: it makes you the monarch; at your upkeep, as the monarch, each opponent
+/// loses 6 life unless they discard two cards.
+/// CR: 726.1, 118.12
+#[test]
+fn court_of_ambition() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Swamp"; 4], hand: vec!["Court of Ambition"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Court of Ambition", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.monarch(), Some(P0));
+    d.pass_until(|g| g.turn_number() == 3 && pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    assert_eq!(d.game.pending().unwrap().decider, P1, "the opponent chooses whether to discard");
+    d.answer(Response::Bool(false));
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 14, "six, as the monarch");
 }

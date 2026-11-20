@@ -52,6 +52,18 @@ impl Game {
                 .filter(|&o| gone(self, o))
                 .map(|object| (Cause::Procedure, Event::LeftGame { object, card: None, from: Zone::Library }, None)),
         );
+        // 726.4: as the monarch leaves, the active player becomes the monarch, else the next
+        // player in turn order still in the game (none: no monarch, PlayerLeft clears it).
+        if let Some(m) = self.state.monarch()
+            && players.contains(&m)
+            && let Some(next) = self
+                .state
+                .turn_order_from(self.state.active())
+                .into_iter()
+                .find(|q| !players.contains(q) && !self.state.player(*q).left)
+        {
+            events.push((Cause::Procedure, Event::BecameMonarch { player: next }, None));
+        }
         self.apply_events(events);
         if self.state.outcome().is_some() {
             return;

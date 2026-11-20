@@ -503,6 +503,7 @@ impl State {
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
+            Event::BecameMonarch { player } => self.core.monarch = Some(*player),
             Event::Remember { object, value } => {
                 self.core.memory.retain(|(o, _)| o != object);
                 self.core.memory.push((*object, value.clone()));
@@ -662,7 +663,13 @@ impl State {
                 p.drew_from_empty = false; // K4 (Forbid on losing) needs a per-check reset here.
             }
             Event::GameOver { outcome } => self.core.outcome = Some(*outcome),
-            Event::PlayerLeft { player } => self.core.players[player.0 as usize].left = true,
+            Event::PlayerLeft { player } => {
+                self.core.players[player.0 as usize].left = true;
+                // 726.4: a successor, if any, becomes the monarch in the same batch, after this.
+                if self.core.monarch == Some(*player) {
+                    self.core.monarch = None;
+                }
+            }
             // 800.4a: out of the game, with no successor (outside the game is not a zone, 400.11).
             Event::LeftGame { object, card, from } => {
                 let o = self.core.objects.get(object.0).expect("an object that leaves the game");

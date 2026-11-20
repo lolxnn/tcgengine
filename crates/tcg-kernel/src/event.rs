@@ -342,6 +342,10 @@ pub enum Event {
     Flashback {
         object: ObjectId,
     },
+    /// 726.3: `player` becomes the monarch.
+    BecameMonarch {
+        player: PlayerId,
+    },
     /// 702.33d: the spell's controller declared paying its kicker cost (it is kicked).
     Kicked {
         object: ObjectId,

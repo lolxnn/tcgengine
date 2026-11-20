@@ -92,6 +92,12 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
+            // 726.3: one monarch at a time (the event replaces the current one).
+            Verb::BecomeMonarch(p) => (
+                Cause::Effect,
+                player(self, p).map(|player| Event::BecameMonarch { player }).into_iter().collect(),
+                Capture::Moved,
+            ),
             // 104.2b: each other player loses.
             Verb::WinGame(p) => {
                 let winner = player(self, p);

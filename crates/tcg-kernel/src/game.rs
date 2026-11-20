@@ -296,6 +296,11 @@ impl Game {
     pub fn players(&self) -> u8 {
         self.state.players()
     }
+    /// 726: the monarch, if there is one.
+    pub fn monarch(&self) -> Option<PlayerId> {
+        self.state.monarch()
+    }
+
     pub fn turn_number(&self) -> u32 {
         self.state.turn_number()
     }
