@@ -432,3 +432,73 @@ fn convoke() {
     assert_eq!(v.players[0].life, 28);
     assert!([mastodon, angel, bears[0], bears[1]].iter().all(|c| v.battlefield.iter().any(|o| o.id == *c && o.tapped)));
 }
+
+/// Hybrid mana: {U/R} is paid by blue or red (not green); a hybrid card has both colors; its
+/// mana value counts each symbol once; an ability's hybrid cost is paid the same way.
+/// CR: 107.4e, 202.2, 202.3f, 601.2h
+#[test]
+fn hybrid_mana() {
+    for (lands, castable) in
+        [(["Island", "Mountain"], true), (["Island", "Island"], true), (["Forest", "Island"], false)]
+    {
+        let mut d = scenario(
+            Spec { battlefield: lands.to_vec(), hand: vec!["Frostburn Weird"], ..Spec::default() },
+            Spec::default(),
+        );
+        let weird = d.find(P0, "Frostburn Weird", false);
+        let c = d.game.chars(weird).unwrap();
+        assert_eq!(c.colors, 0b01010, "blue and red");
+        assert_eq!(c.mana_cost.unwrap().mana_value(), 2);
+        assert_eq!(legal(&d).contains(&Response::Cast(weird)), castable, "{lands:?}");
+        if castable {
+            d.cast(P0, "Frostburn Weird", &[], vec![]);
+            idle(&mut d);
+            assert_eq!(d.game.view(Audience::Omniscient).battlefield.len(), 3, "it resolved");
+        }
+    }
+    // The ability: {U/R} from a Mountain.
+    let mut d = scenario(Spec { battlefield: vec!["Frostburn Weird", "Mountain"], ..Spec::default() }, Spec::default());
+    let weird = d.find(P0, "Frostburn Weird", true);
+    d.activate(weird);
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(pt(&d, weird), (Some(2), Some(3)));
+}
+
+/// Which hybrid symbol a mana pays is a matching, never a greedy guess: for {1}{W/B}, white
+/// spent first and green second still pays it (a greedy payer putting white toward {1} would
+/// strand the green, which can't pay {W/B}); two Forests can't pay it at all.
+/// CR: 107.4e, 601.2h
+#[test]
+fn hybrid_payment_is_a_matching() {
+    let d = scenario(
+        Spec { battlefield: vec!["Warden of the First Tree", "Forest", "Forest"], ..Spec::default() },
+        Spec::default(),
+    );
+    let warden = d.find(P0, "Warden of the First Tree", true);
+    assert!(!legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == warden)));
+    let mut d = scenario(
+        Spec { battlefield: vec!["Warden of the First Tree", "Plains", "Forest"], ..Spec::default() },
+        Spec::default(),
+    );
+    let warden = d.find(P0, "Warden of the First Tree", true);
+    let plains = d.find(P0, "Plains", true);
+    let forest = d.find(P0, "Forest", true);
+    let first = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == warden))
+        .expect("{1}{W/B} is payable");
+    d.answer(first);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ManaAbilities)));
+    d.tap_for_mana(plains, 0);
+    d.tap_for_mana(forest, 4);
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.answer(Response::Spend(0));
+    assert!(legal(&d).contains(&Response::Spend(4)), "green still fits: white can take {{W/B}}");
+    d.answer(Response::Spend(4));
+    assert!(d.game.paying().is_none(), "paid");
+    idle(&mut d);
+    assert_eq!(pt(&d, warden), (Some(3), Some(3)));
+}

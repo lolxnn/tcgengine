@@ -81,9 +81,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-ir
 
-- **`src/lib.rs`** (264 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
+- **`src/lib.rs`** (335 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
-  - fns: `parse`, `name`, `is_permanent`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
+  - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
 - **`src/prog.rs`** (1142 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unhidden`, `new`
@@ -94,17 +94,17 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `step_mana_ability`, `ignorable`, `step_ignore`
 - **`src/cast/announce.rs`** (207 lines): Starting to cast or activate (601.2a, 602.2): the frames, and the target slots of what is being cast, an Aura's from its enchant ability included (303.4a, 702.5d).
   - fns: `begin_cast`, `begin_activate`, `begin_trigger`, `begin_cast_free`, `frame_targets`, `frame_header`, `header`, `enchant_pred`, `card_additional_cost`, `enchant_players`, `targets_of`, `aura_targets`
-- **`src/cast/casting.rs`** (507 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
+- **`src/cast/casting.rs`** (498 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
   - fns: `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `kicker_cost`, `kicked`
-- **`src/cast/check.rs`** (349 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
+- **`src/cast/check.rs`** (344 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `castable`, `cast_check`, `targets_possible`, `may_play`, `permissions`, `cast_modes`, `payable_modes`, `fix_cost`, `prospective_mana_cost`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
-- **`src/cast/mana.rs`** (492 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
+- **`src/cast/mana.rs`** (497 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `produces`, `afford`, `afford_env`, `hall`
-- **`src/cast/mod.rs`** (287 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
+- **`src/cast/mod.rs`** (376 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
   - types: `Unplayable`, `Afford`, `Dividing`, `CastFrame`, `CastMode`, `PayFrame`
-  - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `owed`, `parts`, `source`, `new`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `adds`
-- **`src/cast/pay.rs`** (440 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
-  - fns: `finish_pay`, `convokable`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
+  - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `owed`, `parts`, `source`, `new`, `hybrid_masks`, `flexible_fit`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `adds`, `matching_not_greedy`, `twobrid`
+- **`src/cast/pay.rs`** (464 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
+  - fns: `finish_pay`, `convokable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (180 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
 - **`src/chars.rs`** (1082 lines): Characteristics and the projection (P5; v0.5 §5.4).
@@ -113,13 +113,13 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/combat.rs`** (165 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `enumerate`
-- **`src/db.rs`** (371 lines): The card database and the capability gate (v0.5 B.12).
+- **`src/db.rs`** (379 lines): The card database and the capability gate (v0.5 B.12).
   - types: `CardId`, `DbError`, `CardDb`
   - fns: `canon`, `has_spend_rule`, `back_of`, `is_generated`, `new`, `with_keywords`, `creature_types`, `token_id`, `keyword_holder`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `walk`, `programs`, `token_defs`
 - **`src/event.rs`** (568 lines): Events: the only way the game changes (v0.5 §5.3).
   - types: `Position`, `Cause`, `LossReason`, `DamageTarget`, `Event`, `EventEnv`, `Visibility`, `LogEntry`
   - fns: `canon`, `visible_to`
-- **`src/frames/attack.rs`** (397 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
+- **`src/frames/attack.rs`** (392 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
   - fns: `attack_candidates`, `cant_attack`, `may_attack`, `attack_cost`, `pay_to_attack`, `finish_attackers`, `defending_players`, `attackable`, `defender_of`, `own_blocks`, `attacked_players`, `block_options`, `finish_blockers`, `step_damage`, `power`, `controller`, `attack_target`
 - **`src/frames/events.rs`** (240 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
   - fns: `apply_events`, `controllers`, `after_batch`
@@ -142,7 +142,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `only`, `all`, `with`, `contains`, `canon`
 - **`src/interp/eval.rs`** (538 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`
-- **`src/interp/exec.rs`** (714 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
+- **`src/interp/exec.rs`** (702 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `ask_wait`, `start_pay`, `capture`, `handle_program`, `spell_targets`, `ask_new_target`, `grant_args_now`
 - **`src/interp/mod.rs`** (355 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Prog`, `ProgFrame`
@@ -176,7 +176,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/triggers.rs`** (596 lines): Triggered abilities (v0.5 §5.6; 603).
   - types: `Listener`, `Before`
   - fns: `step_name`, `kernel_only`, `listeners`, `state_triggers`, `before_batch`, `match_triggers`, `once_ok`, `trigger_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `drop_trigger`
-- **`src/value.rs`** (143 lines): Runtime values of program bindings (ir-v2 §6.2).
+- **`src/value.rs`** (150 lines): Runtime values of program bindings (ir-v2 §6.2).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`
 - **`src/view.rs`** (134 lines): Per-audience views (P8, v0.5 §6): what an audience may know, and nothing more.
@@ -212,7 +212,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 - **`src/auto.rs`** (248 lines): Playing for the player: auto-pass (stopping where a player would want to act), auto-pay (lands before creatures, colors first; it stops when it doesn't know), and the random agent.
   - fns: `auto`, `pass_until`, `auto_pay`, `agent_moves`, `pay_pick`
-- **`src/labels.rs`** (447 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
+- **`src/labels.rs`** (454 lines): Wording: every option, decision, cost and amount of mana as the page shows it.
   - fns: `option_meta`, `obj_name`, `name_now`, `name`, `target`, `mode_info`, `trigger_text`, `modes_of`, `ability_text`, `oracle_line`, `label`, `kind_text`, `unplayable_text`, `mana_text`, `part_text`, `cost_text`
 - **`src/lib.rs`** (448 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.
   - types: `Pool`, `Node`, `Session`

@@ -96,7 +96,11 @@ impl Supertype {
     }
 }
 
-/// A mana cost (107.4, 202.1). K1: generic and the five colored pips only.
+/// 107.4e: the ten two-color pairs of hybrid symbols, by index (W U B R G = 0..5).
+pub const HYBRID_PAIRS: [(u8, u8); 10] =
+    [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)];
+
+/// A mana cost (107.4, 202.1).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
 pub struct ManaCost {
     pub generic: u32,
@@ -107,10 +111,17 @@ pub struct ManaCost {
     /// 107.4f: Phyrexian mana symbols {W/P} … {G/P}, W U B R G: each paid with one mana of its
     /// color or 2 life.
     pub phyrexian: [u32; 5],
+    /// 107.4e: hybrid symbols {W/U} …, by color pair (`HYBRID_PAIRS`): each paid with one mana
+    /// of either color.
+    pub hybrid: [u8; 10],
+    /// 107.4e: monocolored hybrid symbols {2/W} …, W U B R G: each paid with one mana of its
+    /// color or two generic mana.
+    pub twobrid: [u8; 5],
 }
 
 impl ManaCost {
-    /// Parses `{2}{G}{G}`, `{X}` and Phyrexian `{G/P}`; anything else (hybrid, {C}) is rejected.
+    /// Parses `{2}{G}{G}`, `{X}`, Phyrexian `{G/P}`, hybrid `{G/W}` (either order) and `{2/W}`;
+    /// anything else ({C}, {S}, Phyrexian hybrid) is rejected.
     pub fn parse(s: &str) -> Option<ManaCost> {
         let mut cost = ManaCost::default();
         let mut rest = s.trim();
@@ -130,6 +141,18 @@ impl ManaCost {
                 "B/P" => cost.phyrexian[2] += 1,
                 "R/P" => cost.phyrexian[3] += 1,
                 "G/P" => cost.phyrexian[4] += 1,
+                h if h.len() == 3 && h.as_bytes()[1] == b'/' => {
+                    let color = |b: u8| b"WUBRG".iter().position(|&x| x == b).map(|i| i as u8);
+                    let (a, b) = (h.as_bytes()[0], h.as_bytes()[2]);
+                    match (a, color(a), color(b)) {
+                        (b'2', None, Some(c)) => cost.twobrid[c as usize] += 1,
+                        (_, Some(x), Some(y)) if x != y => {
+                            let pair = (x.min(y), x.max(y));
+                            cost.hybrid[HYBRID_PAIRS.iter().position(|&p| p == pair)?] += 1;
+                        }
+                        _ => return None,
+                    }
+                }
                 n => cost.generic += n.parse::<u32>().ok()?,
             }
             rest = &inner[end + 1..];
@@ -137,10 +160,45 @@ impl ManaCost {
         Some(cost)
     }
 
+    /// The sum of two costs, symbol by symbol (an additional cost added to a total, 601.2f).
+    pub fn add(&mut self, o: &ManaCost) {
+        self.generic += o.generic;
+        self.x += o.x;
+        for k in 0..5 {
+            self.colored[k] += o.colored[k];
+            self.phyrexian[k] += o.phyrexian[k];
+            self.twobrid[k] += o.twobrid[k];
+        }
+        for k in 0..10 {
+            self.hybrid[k] += o.hybrid[k];
+        }
+    }
+
+    /// 105.2, 202.2: the colors its symbols give (hybrid: both of its colors), W U B R G as bits.
+    pub fn color_bits(&self) -> u8 {
+        let mut bits = 0u8;
+        for k in 0..5 {
+            if self.colored[k] > 0 || self.phyrexian[k] > 0 || self.twobrid[k] > 0 {
+                bits |= 1 << k;
+            }
+        }
+        for (k, &(a, b)) in HYBRID_PAIRS.iter().enumerate() {
+            if self.hybrid[k] > 0 {
+                bits |= (1 << a) | (1 << b);
+            }
+        }
+        bits
+    }
+
     /// 202.3
     pub fn mana_value(&self) -> u32 {
         // 202.3: a Phyrexian symbol counts 1, like its colored symbol.
-        self.generic + self.colored.iter().sum::<u32>() + self.phyrexian.iter().sum::<u32>()
+        // 202.3f: a hybrid symbol counts 1, a {2/W} symbol 2.
+        self.generic
+            + self.colored.iter().sum::<u32>()
+            + self.phyrexian.iter().sum::<u32>()
+            + self.hybrid.iter().map(|&n| u32::from(n)).sum::<u32>()
+            + 2 * self.twobrid.iter().map(|&n| u32::from(n)).sum::<u32>()
     }
 }
 
@@ -202,6 +260,13 @@ impl Canon for CardDef {
                 if c.x > 0 {
                     s.u32(c.x);
                 }
+                // 107.4e: written only when present (other cards hash as before).
+                if c.hybrid != [0; 10] || c.twobrid != [0; 5] {
+                    s.u8(0x48);
+                    for n in c.hybrid.iter().chain(c.twobrid.iter()) {
+                        s.u8(*n);
+                    }
+                }
             }
         }
         s.len(self.supertypes.len());
@@ -251,7 +316,13 @@ mod tests {
         // 107.3, 202.3e: X counts as 0 for mana value.
         let x = ManaCost::parse("{X}{R}").unwrap();
         assert_eq!((x.x, x.mana_value()), (1, 1));
-        assert_eq!(ManaCost::parse("{W/U}"), None);
+        // 107.4e, 202.3f: hybrid symbols in either order; {2/W} counts 2.
+        let h = ManaCost::parse("{1}{W/U}{U/W}{2/R}").unwrap();
+        assert_eq!((h.hybrid[0], h.twobrid[3], h.mana_value()), (2, 1, 5));
+        assert_eq!(h.color_bits(), 0b01011);
+        assert_eq!(ManaCost::parse("{W/W}"), None);
+        assert_eq!(ManaCost::parse("{B/G/P}"), None);
+        assert_eq!(ManaCost::parse("{C}"), None);
     }
 
     #[test]

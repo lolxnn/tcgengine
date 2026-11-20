@@ -241,6 +241,14 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             return Err(alloc::format!("card type {} (K5+)", t.name()));
         }
     }
+    // 107.4e, 107.4f: Phyrexian symbols with hybrid ones would need life payment inside the
+    // hybrid matching (no greedy order is exact); not offered.
+    if let Some(m) = c.mana_cost
+        && m.phyrexian != [0; 5]
+        && (m.hybrid != [0; 10] || m.twobrid != [0; 5])
+    {
+        return Err("Phyrexian and hybrid symbols in one cost".into());
+    }
     // 604.3: a characteristic-defining ability gives a */* creature its power and toughness.
     let cda = c.abilities.iter().any(|a| match a {
         tcg_ir::Ability::Static { rules, .. } => rules.iter().any(|r| match r {

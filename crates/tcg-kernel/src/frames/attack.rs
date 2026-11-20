@@ -61,12 +61,7 @@ impl Game {
                 }
                 any = true;
                 if let Some(c) = cost.mana {
-                    let t = total.mana.get_or_insert_with(Default::default);
-                    t.generic += c.generic;
-                    for k in 0..5 {
-                        t.colored[k] += c.colored[k];
-                        t.phyrexian[k] += c.phyrexian[k];
-                    }
+                    total.mana.get_or_insert_with(Default::default).add(&c);
                 }
                 total.parts.extend(cost.parts);
             }

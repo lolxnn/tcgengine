@@ -177,12 +177,24 @@ pub(crate) struct PayFrame {
     rebind: Option<(u16, Vec<ObjectId>, bool)>,
     /// 702.51a: the spell being paid for has convoke.
     pub(crate) convoke: bool,
+    /// 107.4e: the hybrid symbols still owed, as color masks; bit 7 marks a {2/c} symbol (one
+    /// mana of its color or two generic). While there are any, mana not paying a colored or
+    /// Phyrexian symbol is committed to `spent` (W U B R G C = 0..5) instead of paying a
+    /// particular symbol: which symbol each pays is a matching, kept possible at each spend
+    /// (`flexible_fit`), never a greedy guess.
+    pub(crate) hybrid: Vec<u8>,
+    pub(crate) spent: Vec<u8>,
 }
 
 impl PayFrame {
     /// Mana still owed: generic, and W U B R G.
     pub fn owed(&self) -> (u32, [u32; 5]) {
-        (self.generic, self.colored)
+        if self.hybrid.is_empty() {
+            return (self.generic, self.colored);
+        }
+        // Generic and hybrid together ({2/c}: up to two), less what was committed to them.
+        let flexible: u32 = self.generic + self.hybrid.iter().map(|&h| if h & 0x80 != 0 { 2 } else { 1 }).sum::<u32>();
+        (flexible.saturating_sub(self.spent.len() as u32), self.colored)
     }
 
     /// The cost's non-mana components still to pay, by index (`Response::PayPart`).
@@ -223,8 +235,54 @@ impl PayFrame {
             env: Vec::new(),
             rebind: None,
             convoke: false,
+            hybrid: hybrid_masks(&m),
+            spent: Vec::new(),
         }
     }
+}
+
+/// 107.4e: a cost's hybrid symbols as masks (bit 7: a {2/c} symbol).
+pub(crate) fn hybrid_masks(m: &tcg_ir::ManaCost) -> Vec<u8> {
+    let mut out = Vec::new();
+    for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
+        out.extend(core::iter::repeat_n((1u8 << a) | (1 << b), m.hybrid[k] as usize));
+    }
+    for c in 0..5u8 {
+        out.extend(core::iter::repeat_n(0x80 | (1u8 << c), m.twobrid[c as usize] as usize));
+    }
+    out
+}
+
+/// 107.4e: whether the mana `units` (W U B R G C = 0..5) can each pay a different symbol among
+/// `generic` generic mana and the `hybrid` symbols (each {2/c} paid either by one mana of its
+/// color or by two of any: every way is tried), and whether they pay all of them.
+/// Hall's condition: a set of units fits when, for each set S of their colors, the units of a
+/// color in S are no more than the generic mana plus the symbols some color of S pays.
+pub(crate) fn flexible_fit(units: &[u8], generic: u32, hybrid: &[u8]) -> (bool, bool) {
+    let twobrids: Vec<usize> = (0..hybrid.len()).filter(|&i| hybrid[i] & 0x80 != 0).collect();
+    let ways = 1u32 << twobrids.len().min(8);
+    let (mut fits, mut complete) = (false, false);
+    for way in 0..ways {
+        let mut g = generic;
+        let mut masks: Vec<u8> = Vec::new();
+        for (i, &h) in hybrid.iter().enumerate() {
+            match twobrids.iter().position(|&t| t == i) {
+                Some(k) if way & (1 << k) != 0 => g += 2,
+                _ => masks.push(h & 0x1f),
+            }
+        }
+        let ok = (1u8..64).all(|set| {
+            let n = units.iter().filter(|&&u| set & (1 << u) != 0).count() as u32;
+            n <= g + masks.iter().filter(|&&m| m & set != 0).count() as u32
+        });
+        if ok {
+            fits = true;
+            if units.len() as u32 == g + masks.len() as u32 {
+                complete = true;
+            }
+        }
+    }
+    (fits, complete)
 }
 
 mod abilities;
@@ -283,4 +341,35 @@ pub(crate) fn is_mana_ability(p: &Program) -> bool {
         })
     }
     p.header.targets.is_empty() && adds(&p.body)
+}
+
+#[cfg(test)]
+mod hybrid_tests {
+    use super::flexible_fit;
+    const W: u8 = 1;
+    const U: u8 = 2;
+    const B: u8 = 4;
+
+    /// 107.4e: the units committed to hybrid symbols are matched, in any order.
+    #[test]
+    fn matching_not_greedy() {
+        // {W/U}{W/B}: white first fits (it may pay either), then blue completes it.
+        assert_eq!(flexible_fit(&[0], 0, &[W | U, W | B]), (true, false));
+        assert_eq!(flexible_fit(&[0, 1], 0, &[W | U, W | B]), (true, true));
+        // Two blues can't: {W/B} takes no blue.
+        assert!(!flexible_fit(&[1, 1], 0, &[W | U, W | B]).0);
+        // Generic takes anything, colorless included.
+        assert_eq!(flexible_fit(&[5, 1], 1, &[W | U]), (true, true));
+        assert!(!flexible_fit(&[5, 5], 1, &[W | U]).0);
+    }
+
+    /// 107.4e: {2/W} is one white or two of anything.
+    #[test]
+    fn twobrid() {
+        let two_w = 0x80 | W;
+        assert_eq!(flexible_fit(&[0], 0, &[two_w]), (true, true));
+        assert_eq!(flexible_fit(&[2], 0, &[two_w]), (true, false));
+        assert_eq!(flexible_fit(&[2, 5], 0, &[two_w]), (true, true));
+        assert!(!flexible_fit(&[2, 5, 0], 0, &[two_w]).0);
+    }
 }

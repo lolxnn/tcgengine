@@ -405,6 +405,13 @@ pub(super) fn mana_text(m: &tcg_ir::ManaCost) -> String {
     for (k, n) in m.phyrexian.iter().enumerate() {
         s.push_str(&format!("{{{}/P}}", "WUBRG".chars().nth(k).unwrap_or('C')).repeat(*n as usize));
     }
+    let w = |c: u8| "WUBRG".chars().nth(c as usize).unwrap_or('C');
+    for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
+        s.push_str(&format!("{{{}/{}}}", w(a), w(b)).repeat(m.hybrid[k] as usize));
+    }
+    for (k, n) in m.twobrid.iter().enumerate() {
+        s.push_str(&format!("{{2/{}}}", w(k as u8)).repeat(*n as usize));
+    }
     s
 }
 

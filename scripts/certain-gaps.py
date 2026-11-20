@@ -46,6 +46,8 @@ def defined_keywords(cards):
 # What the mana cost parser takes, and {T} (the tap symbol, a cost part). The untap symbol {Q}
 # is not a cost part the language has (107.6; found by probe batch h2-04).
 PARSED = {'W', 'U', 'B', 'R', 'G', 'X', 'W/P', 'U/P', 'B/P', 'R/P', 'G/P', 'T'}
+# 107.4e hybrid (M1, 2026-11-20): two-color pairs in either order, and {2/c}.
+PARSED |= {f'{a}/{b}' for a in 'WUBRG' for b in 'WUBRG' if a != b} | {f'2/{c}' for c in 'WUBRG'}
 
 
 def symbol_gap(sym):

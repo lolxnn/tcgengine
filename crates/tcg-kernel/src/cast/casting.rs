@@ -271,12 +271,7 @@ impl Game {
                         if self.kicked(object)
                             && let Some(k) = self.kicker_cost(object)
                         {
-                            m.generic += k.generic;
-                            m.x += k.x;
-                            for i in 0..5 {
-                                m.colored[i] += k.colored[i];
-                                m.phyrexian[i] += k.phyrexian[i];
-                            }
+                            m.add(&k);
                         }
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
@@ -343,11 +338,7 @@ impl Game {
                 for v in added {
                     if let Value::Mana(c) = v {
                         let mut m = cost.mana.unwrap_or_default();
-                        m.generic += c.generic;
-                        for k in 0..5 {
-                            m.colored[k] += c.colored[k];
-                            m.phyrexian[k] += c.phyrexian[k];
-                        }
+                        m.add(&c);
                         cost.mana = Some(m);
                     }
                 }

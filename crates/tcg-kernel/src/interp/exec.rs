@@ -429,12 +429,7 @@ impl Game {
         cost.parts.retain(|p| match p {
             tcg_ir::CostPart::Mana(e) => match self.eval(f.ctx, &env, e) {
                 Value::Mana(c) => {
-                    given.generic += c.generic;
-                    given.x += c.x;
-                    for k in 0..5 {
-                        given.colored[k] += c.colored[k];
-                        given.phyrexian[k] += c.phyrexian[k];
-                    }
+                    given.add(&c);
                     any = true;
                     false
                 }
@@ -443,14 +438,7 @@ impl Game {
             _ => true,
         });
         if any {
-            let mut m = cost.mana.unwrap_or_default();
-            m.generic += given.generic;
-            m.x += given.x;
-            for k in 0..5 {
-                m.colored[k] += given.colored[k];
-                m.phyrexian[k] += given.phyrexian[k];
-            }
-            cost.mana = Some(m);
+            cost.mana.get_or_insert_with(Default::default).add(&given);
         }
         let bind = capture.unwrap_or(u16::MAX);
         f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });

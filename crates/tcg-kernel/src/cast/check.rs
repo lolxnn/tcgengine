@@ -193,12 +193,7 @@ impl Game {
         c.parts.retain(|part| match part {
             CostPart::Mana(e) => {
                 if let Value::Mana(v) = self.eval(ctx, env, e) {
-                    m.generic += v.generic;
-                    m.x += v.x;
-                    for k in 0..5 {
-                        m.colored[k] += v.colored[k];
-                        m.phyrexian[k] += v.phyrexian[k];
-                    }
+                    m.add(&v);
                     any = true;
                 } else {
                     // No mana cost: this way of casting isn't available (an impossible cost).

@@ -278,13 +278,7 @@ impl Game {
                 // A mana cost given by an expression: part of the mana to pay (none: unpayable).
                 // (X in a mana cost paid this way is 0.)
                 CostPart::Mana(e) => match self.eval(ctx, env, e) {
-                    Value::Mana(c) => {
-                        extra_mana.generic += c.generic;
-                        for k in 0..5 {
-                            extra_mana.colored[k] += c.colored[k];
-                            extra_mana.phyrexian[k] += c.phyrexian[k];
-                        }
-                    }
+                    Value::Mana(c) => extra_mana.add(&c),
                     // It depends on a choice made while paying ("pay its mana cost"): unknown.
                     _ => unknown = true,
                 },
@@ -300,11 +294,7 @@ impl Game {
             }
         }
         let mut m = cost.mana.unwrap_or_default();
-        m.generic += extra_mana.generic;
-        for k in 0..5 {
-            m.colored[k] += extra_mana.colored[k];
-            m.phyrexian[k] += extra_mana.phyrexian[k];
-        }
+        m.add(&extra_mana);
         // 107.4f, 119.4: Phyrexian symbols are paid with 2 life each while the life lasts, else
         // with mana of their color. Life for some but not all: which ones is a choice (Unknown).
         let phyrexian: u32 = m.phyrexian.iter().sum();
@@ -454,11 +444,7 @@ impl Game {
                 match (&t.3, used) {
                     (Some((mask, n, c)), true) => {
                         units.extend(core::iter::repeat_n(*mask, *n as usize));
-                        m.generic += c.generic;
-                        for k in 0..5 {
-                            m.colored[k] += c.colored[k];
-                            m.phyrexian[k] += c.phyrexian[k];
-                        }
+                        m.add(c);
                     }
                     _ => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
                 }
@@ -479,13 +465,32 @@ impl Game {
 
     /// Whether these mana units (each a set of colors) can pay `m`: enough units, and Hall's
     /// condition over subsets of the five colors.
+    /// 107.4e: a hybrid symbol is a demand for either of its colors (in a subset when both
+    /// are); each {2/c} is tried both ways (one mana of its color, or two generic).
     pub(super) fn hall(units: &[u8], m: &tcg_ir::ManaCost) -> bool {
-        if (units.len() as u32) < m.mana_value() {
-            return false;
-        }
-        (1u8..32).all(|subset| {
-            let demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| m.colored[c]).sum();
-            demand <= units.iter().filter(|&&u| u & subset != 0).count() as u32
+        let twobrid: Vec<usize> = (0..5).flat_map(|c| core::iter::repeat_n(c, usize::from(m.twobrid[c]))).collect();
+        let ways = 1u32 << twobrid.len().min(8);
+        (0..ways).any(|way| {
+            let mut colored = m.colored;
+            let mut total = m.mana_value() - 2 * twobrid.len() as u32;
+            for (k, &c) in twobrid.iter().enumerate() {
+                if way & (1 << k) != 0 {
+                    total += 2;
+                } else {
+                    colored[c] += 1;
+                    total += 1;
+                }
+            }
+            (units.len() as u32) >= total
+                && (1u8..32).all(|subset| {
+                    let mut demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| colored[c]).sum();
+                    for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
+                        if subset & (1 << a) != 0 && subset & (1 << b) != 0 {
+                            demand += u32::from(m.hybrid[k]);
+                        }
+                    }
+                    demand <= units.iter().filter(|&&u| u & subset != 0).count() as u32
+                })
         })
     }
 }

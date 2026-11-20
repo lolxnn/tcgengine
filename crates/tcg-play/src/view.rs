@@ -15,7 +15,7 @@ impl Session {
             let cost = d.mana_cost.as_ref().map_or(String::new(), mana_text);
             let colors: String = (0..5)
                 .filter(|&k| {
-                    d.colors.contains(&(k as u8)) || d.mana_cost.is_some_and(|m| m.colored[k] > 0 || m.phyrexian[k] > 0)
+                    d.colors.contains(&(k as u8)) || d.mana_cost.is_some_and(|m| m.color_bits() & (1 << k) != 0)
                 })
                 .map(|k| "WUBRG".chars().nth(k).unwrap_or('C'))
                 .collect();

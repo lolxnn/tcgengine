@@ -123,6 +123,13 @@ impl Canon for Value {
                         s.u32(n);
                     }
                 }
+                // 107.4e: written only when present (earlier encodings unchanged).
+                if m.hybrid != [0; 10] || m.twobrid != [0; 5] {
+                    s.u8(0x48);
+                    for n in m.hybrid.iter().chain(m.twobrid.iter()) {
+                        s.u8(*n);
+                    }
+                }
             }
         }
     }

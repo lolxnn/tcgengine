@@ -1,0 +1,11 @@
+(card "Iron Lad, Young Avenger"
+  (oracle-id "fedcc722-ac5f-464a-bac9-c5f1d4de28d0")
+  (cost {2}{U/R})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes human hero)
+  (pt 2 2)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; Noncreature spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (not creature) (controlled-by you)) 1)))

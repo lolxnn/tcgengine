@@ -30,21 +30,42 @@ impl Game {
                 continue;
             }
             for k in 0..5u8 {
-                if c.colors & (1 << k) != 0 && f.colored[k as usize] > 0 {
+                if c.colors & (1 << k) != 0 && (f.colored[k as usize] > 0 || self.flexible_takes(f, k)) {
                     out.push(Response::Convoke { creature: o, color: Some(k) });
                 }
             }
-            if f.generic > 0 {
+            // Generic: as colorless mana would.
+            if if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, 5) } {
                 out.push(Response::Convoke { creature: o, color: None });
             }
         }
         out
     }
 
+    /// 107.4e: whether one more unit of `color` (5: colorless) can go to the generic and hybrid
+    /// symbols, which units already went there allowing.
+    pub(super) fn flexible_takes(&self, f: &PayFrame, color: u8) -> bool {
+        if f.hybrid.is_empty() {
+            return false;
+        }
+        let mut units = f.spent.clone();
+        units.push(color);
+        flexible_fit(&units, f.generic, &f.hybrid).0
+    }
+
+    /// Whether the mana is paid: colored, generic and hybrid symbols.
+    pub(super) fn mana_paid(f: &PayFrame) -> bool {
+        f.colored == [0; 5]
+            && if f.hybrid.is_empty() { f.generic == 0 } else { flexible_fit(&f.spent, f.generic, &f.hybrid).1 }
+    }
+
     pub(super) fn spendable(&self, f: &PayFrame) -> Vec<u8> {
         let p = self.state.player(f.player);
         let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
-        let fits = |c: u8| (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c))) || f.generic > 0;
+        let fits = |c: u8| {
+            (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c)))
+                || if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, c) }
+        };
         let pool = p.pool();
         let only_from = f.subject.and_then(|s| self.spend_only_from(s));
         let ok = |u: &crate::state::ManaUnit| only_from.as_ref().is_none_or(|from| unit_from(u, from));
@@ -155,11 +176,7 @@ impl Game {
             f.parts.retain(|(_, p)| match p {
                 CostPart::Mana(e) => match self.eval(ctx, &env, e) {
                     Value::Mana(c) => {
-                        added.generic += c.generic;
-                        for k in 0..5 {
-                            added.colored[k] += c.colored[k];
-                            added.phyrexian[k] += c.phyrexian[k];
-                        }
+                        added.add(&c);
                         any = true;
                         false
                     }
@@ -172,6 +189,7 @@ impl Game {
                 for k in 0..5 {
                     f.colored[k] += added.colored[k];
                 }
+                f.hybrid.extend(hybrid_masks(&added));
                 // 107.4f: its Phyrexian symbols become parts of their own.
                 let mut next = f.parts.iter().map(|(j, _)| j + 1).max().unwrap_or(0).max(1000);
                 for c in 0..5u8 {
@@ -215,7 +233,7 @@ impl Game {
                 DecisionKind::ChooseObject { reason: Reason::Cost, from: left, remaining, can_stop: false },
             );
         }
-        if f.generic == 0 && f.colored == [0; 5] && f.parts.is_empty() {
+        if Self::mana_paid(&f) && f.parts.is_empty() {
             return self.finish_pay(&f, true);
         }
         let can_spend = !self.spendable(&f).is_empty() || !self.convokable(&f).is_empty();
@@ -225,10 +243,10 @@ impl Game {
         }
         if !can_spend && !can_part {
             // Only Cancel remains: the payment can't be completed (118.3).
-            let (generic, colored, parts) = (f.generic, f.colored, f.parts.len() as u32);
+            let ((generic, colored), parts) = (f.owed(), f.parts.len() as u32);
             return Next::Ask(Frame::Pay(f), player, DecisionKind::Pay { generic, colored, parts });
         }
-        let (generic, colored, parts) = (f.generic, f.colored, f.parts.len() as u32);
+        let ((generic, colored), parts) = (f.owed(), f.parts.len() as u32);
         Next::Ask(Frame::Pay(f), player, DecisionKind::Pay { generic, colored, parts })
     }
 
@@ -246,8 +264,11 @@ impl Game {
             // 702.51a: tap a creature instead of paying one mana.
             Response::Convoke { creature, color } => {
                 match color {
-                    Some(k) => f.colored[k as usize] -= 1,
-                    None => f.generic -= 1,
+                    Some(k) if f.colored[k as usize] > 0 => f.colored[k as usize] -= 1,
+                    // 107.4e: toward the generic and hybrid symbols.
+                    Some(k) if !f.hybrid.is_empty() => f.spent.push(k),
+                    None if !f.hybrid.is_empty() => f.spent.push(5),
+                    _ => f.generic -= 1,
                 }
                 Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Tap { object: creature }]))
             }
@@ -273,6 +294,9 @@ impl Game {
                     f.colored[c as usize] -= 1;
                 } else if let Some(k) = phyrexian {
                     f.parts.remove(k);
+                } else if !f.hybrid.is_empty() {
+                    // 107.4e: toward the generic and hybrid symbols.
+                    f.spent.push(c);
                 } else {
                     f.generic -= 1;
                 }
