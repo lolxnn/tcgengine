@@ -25,6 +25,7 @@ pub(super) fn ability_params(
         depth: 0,
         nest: 0,
         modes_any: false,
+        modes_any_if: None,
         it: None,
         hidden: hidden.clone(),
         shares: Vec::new(),

@@ -755,7 +755,7 @@ pub const PERMANENT_TYPES: [CardType; 6] = [
 ];
 
 /// What is chosen as the ability is put on the stack (ir-v2 §5.1).
-#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, Hash, Default)]
 pub struct Header {
     pub targets: Vec<Target>,
     pub additional_cost: Option<Cost>,
@@ -770,6 +770,28 @@ pub struct Header {
     pub modes_any: bool,
     /// "Spend only [color] mana on X": X is paid as pips of this color.
     pub x_color: Option<u8>,
+    /// 700.2: "choose one; if COND, you may choose both / any number instead": with `modes_any`,
+    /// the set may have more than one mode only if this holds as the modes are chosen.
+    pub modes_any_if: Option<Expr>,
+}
+
+// The derived text without `modes_any_if` when it is unset: abilities are hashed through their
+// `Debug` text, so existing cards keep their hashes.
+impl core::fmt::Debug for Header {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let mut d = f.debug_struct("Header");
+        d.field("targets", &self.targets)
+            .field("additional_cost", &self.additional_cost)
+            .field("extra_generic", &self.extra_generic)
+            .field("modes", &self.modes)
+            .field("mode", &self.mode)
+            .field("modes_any", &self.modes_any)
+            .field("x_color", &self.x_color);
+        if let Some(e) = &self.modes_any_if {
+            d.field("modes_any_if", e);
+        }
+        d.finish()
+    }
 }
 
 /// A compiled program: the header, the body, and the kind of each binding slot.

@@ -1,0 +1,15 @@
+(card "Will of the Sultai"
+  (oracle-id "951a0e34-e610-477f-b441-6680df55a29b")
+  (cost {4}{G})
+  (types sorcery)
+  ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  ; • Target player mills three cards. Return all land cards from your graveyard to the battlefield tapped.
+  ; • Put X +1/+1 counters on target creature, where X is the number of lands you control. It gains trample until end of turn.
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      (mode (target p (players))
+        (mill p 3)
+        (move (cards-in you graveyard land) :to battlefield :tapped))
+      (mode (target t creature-permanent)
+        (put-counters t +1/+1 (count (permanents (and land (controlled-by you)))))
+        (effect :end-of-turn (affect t (add-ability (keyword trample))))))))

@@ -4,6 +4,15 @@
 use super::*;
 
 impl Game {
+    /// 700.2: "you may choose both instead" only if its condition holds as the modes are
+    /// chosen; otherwise a single mode.
+    fn modes_single(&self, c: &CastFrame, h: &tcg_ir::Header) -> bool {
+        h.modes_any_if.as_ref().is_some_and(|e| {
+            let this = c.object.unwrap_or(c.from);
+            !self.eval(Ctx { this, you: c.player, it: None }, &[], e).truthy()
+        })
+    }
+
     pub(crate) fn step_cast(&mut self, mut c: Box<CastFrame>) -> Next {
         match c.stage {
             // 603.3: it leaves the pending list first (outside the scope: an ability that can't
@@ -172,8 +181,9 @@ impl Game {
                     && h.modes > 0
                 {
                     let player = c.player;
-                    // 700.2d: one or more modes: any nonempty set of them, as a bitmask.
-                    let max = if h.modes_any { (1u32 << h.modes) - 1 } else { h.modes };
+                    // 700.2d: one or more modes: any nonempty set of them, as a bitmask; with a
+                    // condition that doesn't hold, one mode (its number, made a mask when bound).
+                    let max = if h.modes_any && !self.modes_single(&c, &h) { (1u32 << h.modes) - 1 } else { h.modes };
                     return Next::Ask(
                         Frame::Cast(c),
                         player,
@@ -543,7 +553,9 @@ impl Game {
             Response::Number(n) if !c.mode_bound && self.frame_header(&c).is_some_and(|h| h.modes > 0) => {
                 let object = c.object.expect("on the stack");
                 c.mode_bound = true;
-                let bind = self.frame_header(&c).and_then(|h| h.mode).expect("mode binding").0;
+                let h = self.frame_header(&c).expect("a header");
+                let n = if h.modes_any && self.modes_single(&c, &h) { 1u32 << (n.max(1) - 1) } else { n };
+                let bind = h.mode.expect("mode binding").0;
                 Next::Call(
                     Frame::Cast(c),
                     propose(Cause::Cast, vec![Event::Bound { object, slot: bind, value: Value::Int(i64::from(n)) }]),

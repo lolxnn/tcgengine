@@ -1,0 +1,22 @@
+(card "Will of the Abzan"
+  (oracle-id "1ae29791-aa7c-4050-bf72-dd0f739b11b8")
+  (cost {3}{B})
+  (types sorcery)
+  ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      ; • Any number of target opponents each sacrifice a creature with the greatest power among creatures that player controls and lose 3 life.
+      (mode
+        (target ps (opponents) :any-number)
+        (together
+          (for-each p ps
+            (choose c
+              (permanents (and creature (controlled-by p)
+                (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+              :by p)
+            (sacrifice c)))
+        (together (for-each p ps (lose-life p 3))))
+      ; • Return target creature card from your graveyard to the battlefield.
+      (mode
+        (target t (cards-in you graveyard creature))
+        (move t :to battlefield)))))

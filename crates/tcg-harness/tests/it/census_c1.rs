@@ -1015,3 +1015,37 @@ fn one_or_more_damage_per_player() {
     let life: Vec<i64> = d.game.view(Audience::Omniscient).players.iter().map(|p| p.life).collect();
     assert_eq!(life, vec![41, 16, 18], "two players dealt damage: two :each-player triggers, one plain");
 }
+
+/// "Choose one. If you control an artifact, you may choose both instead": the set of modes may
+/// have both only if the condition holds as the modes are chosen.
+/// CR: 700.2, 700.2d, 601.2b
+#[test]
+fn conditional_mode_count() {
+    let src = r#"(card "Both If Artifact" (cost {0}) (types sorcery)
+  (spell (choose-one :one-or-more-if (> (count (permanents (and artifact (controlled-by you)))) 0)
+    (mode (gain-life you 1))
+    (mode (gain-life you 2)))))
+(card "Trinket" (cost {0}) (types artifact))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Both If Artifact", "Both If Artifact", "Trinket"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Both If Artifact", false);
+    d.answer(Response::Cast(card));
+    let l = legal(&d);
+    assert!(l.contains(&Response::Number(2)) && !l.contains(&Response::Number(3)), "one mode: {l:?}");
+    d.answer(Response::Number(2));
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 22, "the second mode only (its number made a set)");
+    d.cast(P0, "Trinket", &[], vec![]);
+    idle(&mut d);
+    let card = d.find(P0, "Both If Artifact", false);
+    d.answer(Response::Cast(card));
+    assert!(legal(&d).contains(&Response::Number(3)), "both, with an artifact");
+    d.answer(Response::Number(3));
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 25);
+}

@@ -17,6 +17,7 @@ pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Re
         depth: 0,
         nest: 0,
         modes_any: false,
+        modes_any_if: None,
         it: None,
         hidden: HashMap::new(),
         shares: Vec::new(),
@@ -153,6 +154,7 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         header.modes = n;
         header.mode = Some(b);
         header.modes_any = std::mem::take(&mut cx.modes_any);
+        header.modes_any_if = cx.modes_any_if.take();
     }
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
 }
@@ -454,8 +456,26 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             }
             // `:one-or-more` (700.2d): any number of the modes, at least one; each chosen mode runs,
             // in order.
-            let any = l.get(1).and_then(Sx::atom) == Some(":one-or-more");
-            let modes = &l[if any { 2 } else { 1 }..];
+            // `:one-or-more-if COND`: one or more if COND holds as the modes are chosen, else one
+            // ("choose one; if you control a commander, you may choose both instead").
+            let cond_any = l.get(1).and_then(Sx::atom) == Some(":one-or-more-if");
+            let any = cond_any || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
+            if cond_any {
+                let c = l.get(2).ok_or_else(|| Error {
+                    message: "(choose-one :one-or-more-if COND (mode …) …)".into(),
+                    span: x.span(),
+                })?;
+                let (e, t) = expr(c, cx)?;
+                expect(c, t, &[Ty::Bool], "a condition")?;
+                cx.modes_any_if = Some(e);
+            }
+            let modes = &l[if cond_any {
+                3
+            } else if any {
+                2
+            } else {
+                1
+            }..];
             let n = modes.len() as u32;
             let bind = cx.bind("%mode", Ty::Int, BindKind::Result);
             cx.modes = Some((n, bind));

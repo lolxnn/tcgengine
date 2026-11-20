@@ -2568,6 +2568,14 @@
       "text_hash": "509e3dddf73d212e"
     },
     {
+      "rule": "700.2",
+      "reasoning": "(choose-one [:one-or-more | :one-or-more-if COND] (mode …) …): one mode, any nonempty set (700.2d), or a set only if COND holds as the modes are chosen ('choose one; if you control a commander, you may choose both instead'); otherwise one mode, bound as a one-mode set.",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "text_hash": "fb8376749e11f16c"
+    },
+    {
       "rule": "700.2a",
       "status": "implemented",
       "reasoning": "Targets at the start of a (mode …) are that mode's (Target.mode); casting asks the mode first, then only its targets; resolution and spell_targets filter by the chosen mode so slot numbers agree.",

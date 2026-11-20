@@ -1,0 +1,8 @@
+(card "Drown in Dreams"
+  (oracle-id "d3cec4b5-bc93-44a2-a29d-3478f0a5dac6")
+  (cost {X}{2}{U})
+  (types instant)
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      (mode (target p (players)) (draw p x))
+      (mode (target p (players)) (mill p (* 2 x))))))

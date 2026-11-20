@@ -195,7 +195,7 @@
 <text x="16.0" y="36.0" class="h" font-size="20" text-anchor="start">tcg-engine: what the engine plays and follows</text>
 <text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-20 by scripts/coverage-map.py</text>
 <text x="16.0" y="60.0" class="m" font-size="12" text-anchor="start">Each small cell is one item. Green: done; yellow: blocked by a known missing piece; grey: not attempted or not reviewed yet.</text>
-<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 4.7% (1,540 of 32,495)</text>
+<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 4.8% (1,546 of 32,495)</text>
 <text x="16.0" y="111.0" class="m" font-size="12" text-anchor="start">Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been attempted; a sampled estimate says about half of them need nothing new.</text>
 <rect x="18.0" y="141.0" width="269.6" height="3.4" class="s-good"/>
 <rect x="18.0" y="144.4" width="16.9" height="3.4" class="s-good"/>
@@ -831,8 +831,8 @@
 <rect x="590.7" y="141.0" width="391.3" height="225.9" class="grid" fill="url(#g13)"/>
 <rect x="590.7" y="366.9" width="202.5" height="3.5" class="grid" fill="url(#g13)"/>
 <rect x="590.7" y="372.3" width="158.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="375.8" width="90.9" height="3.5" class="s-good"/>
-<rect x="681.7" y="375.8" width="67.4" height="3.5" class="s-warning"/>
+<rect x="590.7" y="375.8" width="107.8" height="3.5" class="s-good"/>
+<rect x="698.5" y="375.8" width="50.5" height="3.5" class="s-warning"/>
 <rect x="590.7" y="379.3" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="382.8" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="386.3" width="158.3" height="3.5" class="s-warning"/>
@@ -843,8 +843,8 @@
 <rect x="590.7" y="403.7" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="407.2" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="410.7" width="158.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="414.1" width="101.0" height="3.5" class="s-warning"/>
-<rect x="691.8" y="414.1" width="57.3" height="3.5" class="s-none"/>
+<rect x="590.7" y="414.1" width="94.3" height="3.5" class="s-warning"/>
+<rect x="685.0" y="414.1" width="64.0" height="3.5" class="s-none"/>
 <rect x="590.7" y="417.6" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="421.1" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="424.6" width="158.3" height="3.5" class="s-none"/>
@@ -942,8 +942,8 @@
 <rect x="751.0" y="546.5" width="26.8" height="3.5" class="grid" fill="url(#g15)"/>
 <rect x="866.8" y="372.3" width="115.2" height="3.4" class="s-good"/>
 <rect x="866.8" y="375.8" width="115.2" height="3.4" class="s-good"/>
-<rect x="866.8" y="379.2" width="71.1" height="3.4" class="s-good"/>
-<rect x="938.0" y="379.2" width="44.0" height="3.4" class="s-warning"/>
+<rect x="866.8" y="379.2" width="74.5" height="3.4" class="s-good"/>
+<rect x="941.4" y="379.2" width="40.6" height="3.4" class="s-warning"/>
 <rect x="866.8" y="382.7" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="386.1" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="389.5" width="115.2" height="3.4" class="s-warning"/>
@@ -951,8 +951,8 @@
 <rect x="866.8" y="396.4" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="399.8" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="403.3" width="115.2" height="3.4" class="s-warning"/>
-<rect x="866.8" y="406.7" width="98.2" height="3.4" class="s-warning"/>
-<rect x="965.1" y="406.7" width="16.9" height="3.4" class="s-none"/>
+<rect x="866.8" y="406.7" width="84.7" height="3.4" class="s-warning"/>
+<rect x="951.5" y="406.7" width="30.5" height="3.4" class="s-none"/>
 <rect x="866.8" y="410.2" width="115.2" height="3.4" class="s-none"/>
 <rect x="866.8" y="413.6" width="115.2" height="3.4" class="s-none"/>
 <rect x="866.8" y="417.0" width="115.2" height="3.4" class="s-none"/>
@@ -1005,7 +1005,7 @@
 <text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 6%</text>
 <text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 1%</text>
 <rect x="588.7" y="122.0" width="395.3" height="430.0" class="frame"/>
-<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 2% (253/13,269)</text>
+<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 2% (259/13,269)</text>
 <rect x="16.0" y="556.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="566.0" class="t" font-size="12" text-anchor="start">playable</text>
 <rect x="103.8" y="556.0" width="12.0" height="12.0" class="s-warning"/>
@@ -2015,7 +2015,7 @@
 <text x="501.0" y="1014.0" class="t" font-size="12" text-anchor="start">known missing</text>
 <rect x="604.8" y="1004.0" width="12.0" height="12.0" class="s-none"/>
 <text x="621.8" y="1014.0" class="t" font-size="12" text-anchor="start">not reviewed yet</text>
-<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 368 open, 40 built, 2 quarantined</text>
+<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 367 open, 41 built, 2 quarantined</text>
 <text x="16.0" y="1077.0" class="m" font-size="12" text-anchor="start">Each piece the engine lacks, sized by how many cards use it (a card can need several).</text>
 <rect x="17.5" y="1106.5" width="86.2" height="169.0" class="s-good"><title>cost increases on free cast: 556 cards</title></rect>
 <text x="20.0" y="1117.0" class="bl" font-size="10" text-anchor="start">cost increase…</text>
@@ -2126,9 +2126,9 @@
 <rect x="334.1" y="1358.6" width="31.3" height="27.9" class="s-warning"><title>specific mana spent to cast: 35 cards</title></rect>
 <text x="336.6" y="1369.1" class="bl" font-size="10" text-anchor="start">spe…</text>
 <rect x="366.3" y="1177.5" width="28.0" height="31.2" class="s-warning"><title>vote: 35 cards</title></rect>
-<rect x="395.3" y="1177.5" width="27.2" height="31.2" class="s-good"><title>must be blocked if able: 34 cards</title></rect>
-<rect x="423.5" y="1177.5" width="27.2" height="31.2" class="s-good"><title>put into graveyard this turn predicate: 34 cards</title></rect>
-<rect x="451.7" y="1177.5" width="27.2" height="31.2" class="s-warning"><title>conditional mode count: 34 cards</title></rect>
+<rect x="395.3" y="1177.5" width="27.2" height="31.2" class="s-good"><title>conditional mode count: 34 cards</title></rect>
+<rect x="423.5" y="1177.5" width="27.2" height="31.2" class="s-good"><title>must be blocked if able: 34 cards</title></rect>
+<rect x="451.7" y="1177.5" width="27.2" height="31.2" class="s-good"><title>put into graveyard this turn predicate: 34 cards</title></rect>
 <rect x="479.9" y="1177.5" width="27.2" height="31.2" class="s-warning"><title>one shot cast permission: 34 cards</title></rect>
 <rect x="508.1" y="1177.5" width="27.2" height="31.2" class="s-warning"><title>spell copied trigger: 34 cards</title></rect>
 <rect x="536.3" y="1177.5" width="26.4" height="31.2" class="s-warning"><title>do this only once each turn: 33 cards</title></rect>
