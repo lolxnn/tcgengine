@@ -868,6 +868,15 @@
       "text_hash": "ea99e1513b2f7ec5"
     },
     {
+      "rule": "301.7b",
+      "status": "implemented",
+      "reasoning": "Printed power and toughness are in the card's characteristics; a crewed Vehicle is a creature with them (crew test).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "30492e0e1703ac3d"
+    },
+    {
       "rule": "302.6",
       "status": "implemented",
       "reasoning": "A projected control change (projection diff) restarts 'controlled since the turn began'; haste exempts.",
@@ -3262,6 +3271,20 @@
         "keywords"
       ],
       "text_hash": "f54a7f418fa2b518"
+    },
+    {
+      "rule": "702.122a",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword crew ((n int)): an activated ability costing (tap-power c (other creatures you control) n), CostPart::TapPower: chosen one at a time, Done once their total power is enough (any number); then (add-types creature) until end of turn.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "2cdce6b8d9a66924"
     },
     {
       "rule": "704.3",

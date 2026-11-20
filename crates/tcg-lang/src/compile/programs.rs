@@ -154,6 +154,19 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
         };
         match part.head().unwrap_or("") {
             "tap" => c.parts.push(CostPart::Tap),
+            // (tap-power NAME SET N): 702.122a, untapped permanents from SET with total power N or
+            // more (crew).
+            "tap-power" => {
+                let [name, set, n] = pos[..] else { return err(part, "(tap-power NAME SET N)") };
+                let (from, ty) = expr(set, cx)?;
+                if ty != Ty::Objects {
+                    return err(set, "expected a set of objects");
+                }
+                let (power, t) = expr(n, cx)?;
+                expect(n, t, &[Ty::Int], "a number")?;
+                let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Live);
+                c.parts.push(CostPart::TapPower { bind, from, power });
+            }
             // (given EXPR): a whole cost given by a keyword's cost parameter, alone in its cost.
             "given" => {
                 let a = pos.first().ok_or_else(|| Error { message: "(given COST)".into(), span: part.span() })?;

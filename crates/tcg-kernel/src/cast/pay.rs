@@ -128,6 +128,36 @@ impl Game {
         others as u32 >= *count
     }
 
+    /// 702.122a: the untapped candidates of a tap-power part, and whether the chosen ones' total
+    /// power is enough.
+    fn tap_power(
+        &self,
+        f: &PayFrame,
+        from: &tcg_ir::Expr,
+        power: &tcg_ir::Expr,
+        chosen: &[ObjectId],
+    ) -> (Vec<ObjectId>, bool) {
+        let left = self
+            .eval(f.ctx, &f.env, from)
+            .objects()
+            .into_iter()
+            .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped) && !chosen.contains(&o))
+            .collect();
+        let total: i64 = chosen.iter().map(|&o| i64::from(self.chars(o).and_then(|c| c.power).unwrap_or(0))).sum();
+        (left, total >= self.eval(f.ctx, &f.env, power).int())
+    }
+
+    /// Tap what a tap-power part chose: the part is paid.
+    fn finish_tap_power(&mut self, mut f: Box<PayFrame>, i: u32, bind: tcg_ir::Bind, chosen: Vec<ObjectId>) -> Next {
+        f.parts.retain(|(j, _)| *j != i);
+        let mut events: Vec<Event> = Vec::new();
+        if let Some(object) = f.object {
+            events.push(Event::Bound { object, slot: bind.0, value: Value::Objects(chosen.clone()) });
+        }
+        events.extend(chosen.iter().map(|&object| Event::Tap { object }));
+        Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
+    }
+
     pub(super) fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
         // A pending mana part is added to the mana owed, not paid as a part.
         if matches!(part, CostPart::Mana(_)) {
@@ -211,6 +241,25 @@ impl Game {
         }
         if let Some((i, chosen)) = &f.choosing {
             let (i, chosen) = (*i, chosen.clone());
+            // 702.122a: one creature at a time; once their power is enough, the player may stop.
+            if let CostPart::TapPower { from, power, bind } = &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
+                let (left, enough) = self.tap_power(&f, from, power, &chosen);
+                if enough && left.is_empty() {
+                    let bind = *bind;
+                    f.choosing = None;
+                    return self.finish_tap_power(f, i, bind, chosen);
+                }
+                return Next::Ask(
+                    Frame::Pay(f),
+                    player,
+                    DecisionKind::ChooseObject {
+                        reason: Reason::Cost,
+                        from: left,
+                        remaining: u32::from(!enough),
+                        can_stop: enough,
+                    },
+                );
+            }
             let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
@@ -255,6 +304,15 @@ impl Game {
             Response::ActivateMana { source, ability } => {
                 let player = f.player;
                 Next::Call(Frame::Pay(f), Frame::ManaAbility { player, source, ability, stage: 0 })
+            }
+            // Ending a tap-power choice whose power is enough (702.122a "any number").
+            Response::Done if f.choosing.is_some() => {
+                let (i, chosen) = f.choosing.take().expect("choosing");
+                let Some(CostPart::TapPower { bind, .. }) = f.parts.iter().find(|(j, _)| *j == i).map(|p| p.1.clone())
+                else {
+                    unreachable!("Done while choosing")
+                };
+                self.finish_tap_power(f, i, bind, chosen)
             }
             Response::Done => {
                 f.abilities_phase = false;
@@ -365,6 +423,11 @@ impl Game {
                 let (i, mut chosen) = f.choosing.take().expect("choosing");
                 chosen.push(o);
                 let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();
+                // 702.122a: keep choosing (step_pay asks again, or ends it when none is left).
+                if let CostPart::TapPower { .. } = part {
+                    f.choosing = Some((i, chosen));
+                    return Next::Keep(Frame::Pay(f));
+                }
                 if let CostPart::TapUntapped { bind, count, .. } = part {
                     if (chosen.len() as u32) < count {
                         f.choosing = Some((i, chosen));
@@ -427,6 +490,14 @@ impl Game {
                     .map(|(source, ability)| Response::ActivateMana { source, ability }),
             );
             out.push(Response::Done);
+        } else if let Some((i, chosen)) = &f.choosing
+            && let CostPart::TapPower { from, power, .. } = &f.parts.iter().find(|(j, _)| j == i).expect("part").1
+        {
+            let (left, enough) = self.tap_power(f, from, power, chosen);
+            out.extend(left.into_iter().map(Response::Object));
+            if enough {
+                out.push(Response::Done);
+            }
         } else if let Some((i, chosen)) = &f.choosing {
             let waiting = self.source_still_needed(f);
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {

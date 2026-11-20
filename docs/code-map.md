@@ -84,7 +84,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (335 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
-- **`src/prog.rs`** (1180 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1187 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unhidden`, `fmt`, `new`
 
@@ -98,13 +98,13 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `kicker_cost`, `kicked`
 - **`src/cast/check.rs`** (354 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `castable`, `cast_check`, `targets_possible`, `may_play`, `permissions`, `cast_modes`, `payable_modes`, `fix_cost`, `prospective_mana_cost`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
-- **`src/cast/mana.rs`** (507 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
+- **`src/cast/mana.rs`** (522 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `produces`, `afford`, `afford_env`, `hall`
 - **`src/cast/mod.rs`** (376 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
   - types: `Unplayable`, `Afford`, `Dividing`, `CastFrame`, `CastMode`, `PayFrame`
   - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `owed`, `parts`, `source`, `new`, `hybrid_masks`, `flexible_fit`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `adds`, `matching_not_greedy`, `twobrid`
-- **`src/cast/pay.rs`** (464 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
-  - fns: `finish_pay`, `convokable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
+- **`src/cast/pay.rs`** (524 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
+  - fns: `finish_pay`, `convokable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (180 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
 - **`src/chars.rs`** (1082 lines): Characteristics and the projection (P5; v0.5 §5.4).
@@ -125,7 +125,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `apply_events`, `controllers`, `after_batch`
 - **`src/frames/leave.rs`** (108 lines): Leaving the game (800.4): unlike a two-player game, a multiplayer game goes on after a player leaves it (104.5: a player who loses leaves the game).
   - fns: `departing`, `leave_game`, `turn_would_have_begun`
-- **`src/frames/mod.rs`** (632 lines): Procedures as frames on the one continuation stack (v0.5 §5.2).
+- **`src/frames/mod.rs`** (634 lines): Procedures as frames on the one continuation stack (v0.5 §5.2).
   - types: `Frame`, `Mulligan`, `Damage`, `Next`
   - fns: `step_frame`, `handle`, `legal_into`, `playable_lands`, `land_check`, `move_to`, `whiles`
 - **`src/frames/sba.rs`** (178 lines): State-based actions (704) and the end of the game (104).
@@ -198,7 +198,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (194 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (636 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (649 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `cost`, `block`, `nested`, `expect`, `stmt`, `named_expr`, `zone`
 - **`src/compile/verbs.rs`** (286 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `verb`

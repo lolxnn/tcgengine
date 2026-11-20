@@ -603,6 +603,13 @@ pub enum CostPart {
         from: Expr,
         count: u32,
     },
+    /// 702.122a: tap any number of untapped permanents from the set with total power at least
+    /// `power` (crew). Not {T}: summoning sickness doesn't matter (302.6).
+    TapPower {
+        bind: Bind,
+        from: Expr,
+        power: Expr,
+    },
     /// Generic mana chosen during resolution ({X} paid by a resolving ability).
     GenericMana(Expr),
     /// A mana cost given by an expression ("its mana cost", a keyword's cost parameter),

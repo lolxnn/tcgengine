@@ -976,3 +976,82 @@ fn ward_with_a_cost() {
     assert_eq!((v.players[0].life, v.players[1].life), (20, 13), "the payer paid 7 life");
     assert_eq!(v.battlefield.iter().find(|o| o.id == sire).map(|o| o.damage), Some(2), "Shock resolved");
 }
+
+/// Crew N: tap any number of other untapped creatures you control with total power N or more;
+/// the Vehicle becomes an artifact creature until end of turn. Creatures that entered this turn
+/// can crew (it isn't {T}). Not enough power: the ability isn't offered. The Vehicle isn't a
+/// creature before (no power for combat, 301.7a) and stops being one at end of turn.
+/// CR: 702.122a, 301.7a, 301.7b, 302.6
+#[test]
+fn crew() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Cultivator's Caravan", "Runeclaw Bear"], hand: vec!["Memnite"], ..Spec::default() },
+        Spec::default(),
+    );
+    let caravan = d.find(P0, "Cultivator's Caravan", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let is_creature = |d: &Driver| d.game.chars(caravan).unwrap().is(tcg_ir::CardType::Creature);
+    let crew_offered =
+        |d: &Driver| legal(d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == caravan));
+    assert!(!is_creature(&d));
+    assert!(!crew_offered(&d), "the Bear's 2 power isn't 3");
+    // Memnite (summoning sick) adds 1: 3 in all.
+    d.cast(P0, "Memnite", &[], vec![]);
+    idle(&mut d);
+    let elves = d.find(P0, "Memnite", true);
+    assert!(crew_offered(&d), "2 + 1 power, and a summoning-sick creature can crew");
+    d.activate(caravan);
+    d.pay(vec![Response::Object(bear), Response::Object(elves)]);
+    idle(&mut d);
+    assert!(is_creature(&d), "an artifact creature");
+    assert_eq!(pt(&d, caravan), (Some(5), Some(5)), "its printed power and toughness (301.7b)");
+    let tapped = |d: &Driver, o| d.game.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == o && x.tapped);
+    assert!(tapped(&d, bear) && tapped(&d, elves));
+    d.pass_until(|g| g.turn_number() == 2);
+    assert!(!is_creature(&d), "until end of turn");
+}
+
+/// Crew is "any number" of creatures: once the chosen ones' power is enough the player may stop
+/// (Done) or tap more. Uncrewed, a Vehicle can't attack; crewed, it attacks with its abilities.
+/// CR: 702.122a, 508.1a
+#[test]
+fn crew_any_number_and_attack() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Sky Skiff", "Runeclaw Bear", "Memnite"], ..Spec::default() },
+        Spec::default(),
+    );
+    let skiff = d.find(P0, "Sky Skiff", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let memnite = d.find(P0, "Memnite", true);
+    d.activate(skiff);
+    for _ in 0..5 {
+        match d.pending() {
+            DecisionKind::ChooseObject { .. } => break,
+            _ => {
+                let r = legal(&d);
+                d.answer(r.iter().find(|x| matches!(x, Response::PayPart(_))).cloned().expect("the crew part"));
+            }
+        }
+    }
+    assert!(!legal(&d).contains(&Response::Object(skiff)), "a Vehicle doesn't crew itself");
+    assert!(!legal(&d).contains(&Response::Done), "no power chosen yet");
+    d.answer(Response::Object(bear));
+    let r = legal(&d);
+    assert!(
+        r.contains(&Response::Done) && r.contains(&Response::Object(memnite)),
+        "enough: stop, or tap more: {r:?} {:?}",
+        d.pending()
+    );
+    d.answer(Response::Done);
+    idle(&mut d);
+    let tapped = |d: &Driver, o| d.game.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == o && x.tapped);
+    assert!(tapped(&d, bear) && !tapped(&d, memnite));
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    assert!(legal(&d).contains(&Response::Attack { attacker: skiff, defender: P1 }), "crewed: it can attack");
+    d.answer(Response::Attack { attacker: skiff, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat) || g.turn_number() == 2);
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 18);
+}

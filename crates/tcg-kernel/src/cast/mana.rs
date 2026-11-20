@@ -280,6 +280,21 @@ impl Game {
                         return Afford::Unpayable;
                     }
                 }
+                // 702.122a: enough total power among the untapped ones (negative power adds nothing:
+                // that creature needn't be tapped).
+                CostPart::TapPower { from, power, .. } => {
+                    let need = self.eval(ctx, env, power).int();
+                    let have: i64 = self
+                        .eval(ctx, env, from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped && x.zone == Zone::Battlefield))
+                        .map(|o| i64::from(self.chars(o).and_then(|c| c.power).unwrap_or(0).max(0)))
+                        .sum();
+                    if have < need {
+                        return Afford::Unpayable;
+                    }
+                }
                 CostPart::GenericMana(_) => unknown = true,
                 // Alone in its cost (handled above); with other parts it isn't compiled.
                 CostPart::Given(_) => unknown = true,

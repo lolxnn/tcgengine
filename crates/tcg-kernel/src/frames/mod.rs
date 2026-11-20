@@ -417,12 +417,15 @@ impl Game {
             DecisionKind::YesNo { .. } => out.extend([Response::Bool(false), Response::Bool(true)]),
             // A cost's choice (sacrifice, discard, exile): what paying allows (601.2h: not the
             // source while another part needs it), each once, and Cancel.
-            DecisionKind::ChooseObject { .. } if matches!(frame, Frame::Pay(_)) => {
+            // With can_stop (702.122a crew: the power is enough), Done ends the choice.
+            DecisionKind::ChooseObject { can_stop, .. } if matches!(frame, Frame::Pay(_)) => {
                 let Frame::Pay(f) = frame else { unreachable!() };
                 let mut pay = Vec::new();
                 self.legal_pay(f, &mut pay);
                 for r in pay {
-                    if matches!(r, Response::Object(_) | Response::Cancel) && !out.contains(&r) {
+                    let keep =
+                        matches!(r, Response::Object(_) | Response::Cancel) || (*can_stop && r == Response::Done);
+                    if keep && !out.contains(&r) {
                         out.push(r);
                     }
                 }

@@ -144,6 +144,14 @@
     (move f :to hand)
     (shuffle you)))
 
+; 702.122a Crew N: "Tap any number of other untapped creatures you control with total power N or
+; greater: This permanent becomes an artifact creature until end of turn." 301.7b: it then has
+; its printed power and toughness. Recorded bound: "becomes crewed" triggers and "crews a
+; Vehicle" (702.122b-e) are a gap.
+(defkeyword crew ((n int))
+  (activated (cost (tap-power c (permanents (and creature other (controlled-by you))) n))
+    (effect :end-of-turn (affect this (add-types creature)))))
+
 ; 702.114a Devoid: "this object is colorless", a characteristic-defining ability; the compiler
 ; makes colorless the card's own color (it applies before other color effects, 613.3).
 (defkeyword devoid ())

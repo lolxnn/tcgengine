@@ -1,0 +1,10 @@
+(card "Sky Skiff"
+  (oracle-id "f2c43b85-8c42-4b23-84c2-bec8d6230039")
+  (cost {2})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 1))
