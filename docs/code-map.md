@@ -113,7 +113,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/combat.rs`** (165 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `enumerate`
-- **`src/db.rs`** (426 lines): The card database and the capability gate (v0.5 B.12).
+- **`src/db.rs`** (430 lines): The card database and the capability gate (v0.5 B.12).
   - types: `CardId`, `DbError`, `CardDb`
   - fns: `canon`, `has_spend_rule`, `back_of`, `is_generated`, `new`, `with_keywords`, `creature_types`, `token_id`, `keyword_holder`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `walk`, `programs`, `token_defs`
 - **`src/event.rs`** (572 lines): Events: the only way the game changes (v0.5 §5.3).
