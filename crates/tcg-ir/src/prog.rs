@@ -913,6 +913,8 @@ pub enum Mod {
     /// Layer 4 (205.1a): replaces card types (instant/sorcery kept).
     SetTypes(Vec<CardType>),
     AddTypes(Vec<CardType>),
+    /// Layer 4 (205.4): it loses these supertypes ("except it isn't legendary", 707.9b).
+    RemoveSupertypes(Vec<Supertype>),
     /// Layer 4 (205.1a, 305.7): replaces the subtypes of the kinds given.
     SetSubtypes(Vec<alloc::string::String>),
     AddSubtypes(Vec<alloc::string::String>),

@@ -3953,7 +3953,7 @@
     {
       "rule": "707.9b",
       "status": "implemented",
-      "reasoning": "copy-of :except mods are part of the copiable values (subtypes, an own hidden ability via grant-own); a copy of the copy gets them too.",
+      "reasoning": "Copy exceptions include removing a supertype: Mod::RemoveSupertypes (layer 4, 205.4), on token copies' recorded effect and on copy effects' exceptions. Test: census_c1::copy_except_not_legendary.",
       "code": [
         "crates/tcg-kernel/src/chars.rs"
       ],

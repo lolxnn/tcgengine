@@ -1,6 +1,8 @@
 (card "Rograkh, Son of Rohgahh"
   (oracle-id "584cee10-f18c-4633-95cc-f2e7a11841ac")
   (cost {0})
+  ; Color indicator: red (204).
+  (colors red)
   (supertypes legendary)
   (types creature)
   (subtypes kobold warrior)

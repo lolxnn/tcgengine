@@ -1,0 +1,22 @@
+name: Grub, Storied Matriarch // Grub, Notorious Auntie
+oracle_id: 180286e4-67fa-44d5-9e90-4a4e99c016a7
+layout: transform
+faces: 2
+face 1: Grub, Storied Matriarch
+  mana_cost: {2}{B}
+  type_line: Legendary Creature — Goblin Warlock
+  power/toughness: 2/1
+  oracle_text:
+    Menace
+    Whenever this creature enters or transforms into Grub, Storied Matriarch, return up to one target Goblin card from your graveyard to your hand.
+    At the beginning of your first main phase, you may pay {R}. If you do, transform Grub.
+face 2: Grub, Notorious Auntie
+  mana_cost: 
+  type_line: Legendary Creature — Goblin Warrior
+  power/toughness: 2/1
+  color_indicator: R
+  oracle_text:
+    Menace
+    Whenever Grub attacks, you may blight 1. If you do, create a tapped and attacking token that's a copy of the blighted creature, except it has "At the beginning of the end step, sacrifice this token."
+    At the beginning of your first main phase, you may pay {B}. If you do, transform Grub.
+keywords: Blight, Transform, Menace

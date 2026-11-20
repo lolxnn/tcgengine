@@ -1,0 +1,9 @@
+name: Shredder, Shadow Master
+oracle_id: ee82947d-1cf0-4c53-84d4-81f81c6201ee
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Although the token copies created by Shredder's first ability enter attacking, they were never declared as attacking creatures. Abilities that trigger whenever a creature attacks won't trigger when those tokens enter attacking.
+- 2026-01-27 (wotc): If Shredder leaves the battlefield before his last ability resolves, the tokens will still enter as a copy of Shredder, using Shredder's copiable values from when he was last on the battlefield.
+- 2026-01-27 (wotc): In the unusual case where Shredder becomes a copy of something else while his last ability is on the stack but before it resolves, the tokens will enter as a copy of whatever Shredder is copying.
+- 2026-01-27 (wotc): The token copies will have Shredder's abilities.
+- 2026-01-27 (wotc): The tokens don't copy whether Shredder is tapped or untapped, whether he has any counters on him or Auras attached to him, or any non-copy effects that have changed his types, color, and so on.

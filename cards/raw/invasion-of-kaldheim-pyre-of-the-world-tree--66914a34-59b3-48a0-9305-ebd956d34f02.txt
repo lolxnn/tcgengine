@@ -11,6 +11,7 @@ face 1: Invasion of Kaldheim
 face 2: Pyre of the World Tree
   mana_cost: 
   type_line: Enchantment
+  color_indicator: R
   oracle_text:
     Discard a land card: This enchantment deals 2 damage to any target.
     Whenever you discard a land card, exile the top card of your library. You may play that card this turn.

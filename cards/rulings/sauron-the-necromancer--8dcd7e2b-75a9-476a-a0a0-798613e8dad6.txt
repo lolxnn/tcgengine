@@ -1,0 +1,9 @@
+name: Sauron, the Necromancer
+oracle_id: 8dcd7e2b-75a9-476a-a0a0-798613e8dad6
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If the card copied by the token had any "when [this permanent] enters the battlefield" abilities, then the token also has those abilities and will trigger them when it's created. Similarly, any "as [this permanent] enters the battlefield" or "[this permanent] enters the battlefield with" abilities that the token has copied will also work.
+- 2023-06-16 (wotc): If the exiled card has {X} in its mana cost, X is 0.
+- 2023-06-16 (wotc): The delayed triggered ability will exile the token at the beginning of your next end step unless Sauron, the Necromancer is your Ring-bearer at the time that the ability resolves. If Sauron, the Necromancer leaves the battlefield before the delayed triggered ability resolves, that ability will exile the token, even if Sauron, the Necromancer later returns to the battlefield or you control another copy of Sauron, the Necromancer as your Ring-bearer.
+- 2023-06-16 (wotc): The token copies exactly what was printed on the original card and nothing else, except the characteristics it specifically modifies. It doesn't copy any information about the object the card was before it was put into your graveyard.
+- 2023-06-16 (wotc): The token is a Wraith instead of its other creature types (and other subtypes if it has any) and is black instead of its other colors. Its base power and toughness are 3/3. These are copiable values of the token that other effects may copy.

@@ -14,6 +14,7 @@ face 2: Remnant of the Rising Star
   mana_cost: 
   type_line: Enchantment Creature — Dragon Spirit
   power/toughness: 2/2
+  color_indicator: G
   oracle_text:
     Flying
     Whenever another creature you control enters, you may pay {X}. When you do, put X +1/+1 counters on that creature.

@@ -1,0 +1,108 @@
+{
+ "batch": "t1-01",
+ "cards": [
+  {
+   "oracle_id": "a91b8eb4-d4f7-4e24-ae49-1f51e610c7ca",
+   "name": "Replicator",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "f5bd96dd-0d1f-4923-a014-6c8dcb3b2266",
+   "name": "Compy Swarm",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "f797a325-ec2a-4142-b0ff-90cac1356da9",
+   "name": "Flamerush Rider",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/dash",
+     "sentence": "Dash {2}{R}{R}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "aa64f830-b9b6-4d5e-9a5d-f9e120089335",
+   "name": "Scouring Swarm",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3beed054-a099-4887-b1bd-39cf9e514e94",
+   "name": "Scurry of Squirrels",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/myriad",
+     "sentence": "Myriad, myriad"
+    }
+   ]
+  },
+  {
+   "oracle_id": "180286e4-67fa-44d5-9e90-4a4e99c016a7",
+   "name": "Grub, Storied Matriarch // Grub, Notorious Auntie",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/blight",
+     "sentence": "Whenever Grub attacks, you may blight 1. If you do, create a tapped and attacking token that's a copy of the blighted creature, except it has \"At the beginning of the end step, sacrifice this token.\""
+    },
+    {
+     "id": "prose/transforms-into-trigger",
+     "sentence": "Whenever this creature enters or transforms into Grub, Storied Matriarch, return up to one target Goblin card from your graveyard to your hand."
+    }
+   ]
+  },
+  {
+   "oracle_id": "619e0686-e88c-4238-8364-75395e733533",
+   "name": "Kambal, Profiteering Mayor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/batch-trigger-players",
+     "sentence": "Whenever one or more tokens your opponents control enter, for each of them, create a tapped token that's a copy of it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "ee82947d-1cf0-4c53-84d4-81f81c6201ee",
+   "name": "Shredder, Shadow Master",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/put-onto-battlefield-attacking-specified",
+     "sentence": "for each other opponent, create a token that's a copy of Shredder tapped and attacking that player"
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/copy-except-not-legendary",
+     "construct": "a copy exception removing a supertype (except it isn't legendary): no modification removes or sets supertypes (set-types/add-types touch card types only)",
+     "rule": "707.9b, 205.4",
+     "pattern": "except[^.]*\\b(isn't|aren't|is not|are not|not) legendary",
+     "corpus_matches": 41,
+     "sentence": "except it isn't legendary"
+    }
+   ]
+  },
+  {
+   "oracle_id": "3bcc378c-4470-4757-a0d5-025a32c918ea",
+   "name": "Sin, Spira's Punishment",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/repeat-until-condition",
+     "sentence": "If the exiled card is a land card, repeat this process."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Scouring Swarm: the Insect token is written with create-tokens :tapped; the 'seven or more land cards' check is done on resolution as an if-else, though it is not an intervening if, so that matches the Oracle text",
+  "Compy Swarm: written as step-begins end :of you with an intervening :if on creatures died this turn (603.4); the copy is of this creature as it last existed if it left (not covered)",
+  "Kambal: gap id reuses prose/batch-trigger-players, whose note says 'players (or objects)', but its pattern is about combat damage; a for-each over the batch's entering tokens needs the batch as an object set (one-or-more binds a single object, for-each over it is a compile error). Also 'triggers only once each turn' would be :once-each-turn",
+  "Sin: a single iteration (random permanent card exiled, then create-token-copy of it :tapped) checks as playable in scratch; copying the just-exiled card is unverified at runtime; the enters-or-attacks trigger would need two abilities",
+  "Grub: front face composes in scratch (menace, enters return, pay R transform at precombat-main); back-face 'first main phase' = precombat-main assumed",
+  "Flamerush Rider and Scurry of Squirrels bodies (other than dash/myriad) check as playable in scratch"
+ ]
+}

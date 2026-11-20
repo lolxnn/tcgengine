@@ -13,6 +13,7 @@ face 2: Thraben Militia
   mana_cost: 
   type_line: Creature — Human Soldier
   power/toughness: 5/4
+  color_indicator: W
   oracle_text:
     Trample
 keywords: Vigilance, Transform, Trample

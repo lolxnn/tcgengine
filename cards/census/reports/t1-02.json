@@ -1,0 +1,105 @@
+{
+ "batch": "t1-02",
+ "cards": [
+  {
+   "oracle_id": "eb44b65d-6b56-4f20-a4fb-c5dd147a54c4",
+   "name": "Skyclave Relic",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "22c643b1-62dd-477c-8944-97b3becdfdbe",
+   "name": "Phantom Steed",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "1f82e4b9-e67f-4f34-ac4c-57b0b300ee42",
+   "name": "Mardu Siegebreaker",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/put-onto-battlefield-attacking-specified",
+     "sentence": "for each opponent, create a tapped token that's a copy of the exiled card attacking that opponent."
+    }
+   ]
+  },
+  {
+   "oracle_id": "d1597137-5609-4012-93bb-19c49c9cf2c3",
+   "name": "Sandstorm Crasher",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/exert",
+     "sentence": "You may exert this creature as it attacks. When you do, create a tapped and attacking token that's a copy of target creature you control."
+    }
+   ]
+  },
+  {
+   "oracle_id": "8dcd7e2b-75a9-476a-a0a0-798613e8dad6",
+   "name": "Sauron, the Necromancer",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/the-ring-tempts-you",
+     "sentence": "At the beginning of the next end step, exile that token unless Sauron is your Ring-bearer."
+    }
+   ]
+  },
+  {
+   "oracle_id": "17e45fd8-c924-4b42-87ad-189469a8dd18",
+   "name": "Loki, the Deceiver",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/remove-supertype-modification",
+     "construct": "a modification that removes a supertype (a copy that 'isn't legendary'): the language has set-types/add-types/set-subtypes but no way to take legendary away; gaps.tsv marks prose/copy-with-exceptions built, but (remove-supertypes legendary) is an unknown modification",
+     "rule": "205.4, 707.9b",
+     "pattern": "except[^.]*\\b(isn't|aren't|it's not|they're not|not|no longer) legendary",
+     "corpus_matches": 41,
+     "sentence": "create a tapped and attacking token that's a copy of another target Villain you control, except it isn't legendary and it's an Illusion in addition to its other types."
+    }
+   ]
+  },
+  {
+   "oracle_id": "ce8af7dd-49df-4419-9776-4157efc60b0f",
+   "name": "Satya, Aetherflux Genius",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "cost/energy",
+     "sentence": "sacrifice that token unless you pay an amount of {E} equal to its mana value. (Getting {E}{E} composes as (put-counters you energy 2), but paying a computed amount of energy doesn't: (remove-counters you energy N) refuses a player, and a cost's remove-counters takes a fixed count from this permanent only.)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "0bd11d6c-b707-4b37-b49c-a3274b2a5a81",
+   "name": "Shaun, Father of Synths",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/remove-supertype-modification",
+     "construct": "a modification that removes a supertype (a copy that 'isn't legendary'); see Loki",
+     "rule": "205.4, 707.9b",
+     "pattern": "except[^.]*\\b(isn't|aren't|it's not|they're not|not|no longer) legendary",
+     "corpus_matches": 41,
+     "sentence": "create a tapped and attacking token that's a copy of target attacking legendary creature you control other than Shaun, except it's not legendary and it's a Synth artifact creature in addition to its other types."
+    }
+   ]
+  },
+  {
+   "oracle_id": "70d7d1a7-9d39-44ec-a4ea-a70ffa453d23",
+   "name": "Runo Stromkirk // Krothuss, Lord of the Deep",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Skyclave Relic: the copies are made from this (on the battlefield) by an enters trigger with :if (kicked); the tokens aren't kicked (707.2 copies don't copy kicked status), so they trigger nothing further.",
+  "Phantom Steed: (linked) after exile-until names the exiled card; if it was a token it ceased to exist, so no copy; non-creature exiled card: copy enters tapped, not attacking, per rulings (not tested end to end).",
+  "Runo // Krothuss: 'put up to one target creature card on top of your library' is (move t :to library) with :up-to 1; Krothuss's 'two of those tokens instead' is an if/else on the target's creature type with :count 2, so the attack choice for both copies goes through token_attacks (two copies may attack different targets, as 508.4 allows).",
+  "Mardu Siegebreaker: scratch with the attacking part written (target/census-scratch/t1-02/mardu-siegebreaker--*.card) is playable only because the copies let their controller choose what they attack; the card says each attacks the opponent in question, so it's blocked, not approximated.",
+  "Satya: a pay-or-sacrifice with a computed energy amount could be hand-composed only if player counters could be removed by a verb; not written.",
+  "Language bug found: in (create-token-copy \u2026), `:attacking` is not in the flag list of the argument parser (compile/mod.rs args / programs.rs:325 list tapped etc. only), so `:tapped :attacking :except (MOD\u2026)` silently swallows `:except` as the value of :attacking and drops the exceptions with no error. Writing `:except (\u2026)` before `:tapped :attacking` works (proven with a bogus modification, which then errors). Cards here put :except first."
+ ]
+}

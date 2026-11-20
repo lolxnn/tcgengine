@@ -1,0 +1,35 @@
+(card "Runo Stromkirk"
+  (oracle-id "70d7d1a7-9d39-44ec-a4ea-a70ffa453d23")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 1 4)
+  ; Flying
+  (keyword flying)
+  ; When Runo enters, put up to one target creature card from your graveyard on top of your library.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard creature) :up-to 1)
+    (move t :to library))
+  ; At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If a creature card with mana value 6 or greater is revealed this way, transform Runo.
+  (triggered (step-begins upkeep :of you)
+    (let top (top-of-library you 1))
+    (look-at you top)
+    (may :by you
+      (reveal top)
+      (if (exists (objects library (and (is top) creature (mana-value >= 6))))
+        (transform this))))
+  (back-face "Krothuss, Lord of the Deep"
+    (supertypes legendary)
+    (types creature)
+    (subtypes kraken horror)
+    (colors blue black)
+    (pt 3 5)
+    ; Flying
+    (keyword flying)
+    ; Whenever Krothuss attacks, create a tapped and attacking token that's a copy of another target attacking creature. If that creature is a Kraken, Leviathan, Octopus, or Serpent, create two of those tokens instead.
+    (triggered (attacks x (is this))
+      (target t (permanents (and creature attacking other)))
+      (if (exists (permanents (and (is t) (or (subtype kraken) (subtype leviathan) (subtype octopus) (subtype serpent)))))
+        (create-token-copy t :count 2 :tapped :attacking)
+        :else (create-token-copy t :tapped :attacking)))))

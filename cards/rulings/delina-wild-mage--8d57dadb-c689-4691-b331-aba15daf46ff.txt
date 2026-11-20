@@ -1,0 +1,7 @@
+name: Delina, Wild Mage
+oracle_id: 8d57dadb-c689-4691-b331-aba15daf46ff
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Although the token is attacking, it was never declared as an attacking creature (for purposes of abilities that trigger whenever a creature attacks, for example).
+- 2021-07-23 (wotc): Delina, Wild Mage has received an update to its Oracle text. Specifically, rolling again on a result of 15–20 is optional.
+- 2021-07-23 (wotc): You declare which player or planeswalker the token is attacking as you put it onto the battlefield. It doesn't have to be the same player or planeswalker Delina, Wild Mage is attacking.

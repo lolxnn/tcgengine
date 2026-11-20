@@ -1858,3 +1858,40 @@ fn token_copy_tapped_and_attacking() {
     assert!(copies[0].tapped);
     assert_eq!(d.game.life(P1), 16, "both attacked");
 }
+
+/// 707.9b, 205.4: "a token that's a copy of it, except it isn't legendary": the copies aren't
+/// legendary, so the legend rule (704.5j) leaves all of them.
+/// CR: 707.9b, 205.4, 704.5j
+#[test]
+fn copy_except_not_legendary() {
+    let src = r#"(card "Legend Maker" (cost {0}) (supertypes legendary) (types creature) (pt 2 2)
+  (activated (cost {0}) (create-token-copy this :except ((remove-supertypes legendary)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Legend Maker"], ..Spec::default() },
+        Spec::default(),
+    );
+    let maker = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Legend Maker"))
+        .unwrap();
+    for _ in 0..2 {
+        d.activate(maker);
+        d.pay(vec![]);
+        while d.game.stack_len() > 0 {
+            d.answer(Response::Pass);
+        }
+    }
+    let makers: Vec<_> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Legend Maker"))
+        .collect();
+    assert_eq!(makers.len(), 3, "the original and two non-legendary copies");
+    assert_eq!(makers.iter().filter(|&&o| d.game.chars(o).unwrap().supertypes.is_empty()).count(), 2);
+}

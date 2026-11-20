@@ -108,3 +108,16 @@ fn silent_forms_are_rejected() {
     let graveyard = "(card \"T\" (cost {1}) (types creature) (pt 1 1) (triggered (step-begins upkeep) :zone graveyard (draw you 1)))";
     assert!(one(graveyard).is_ok(), "graveyard triggers are listened for");
 }
+
+/// `:attacking` is a flag: an option after it isn't swallowed as its value (census t1 found
+/// `:tapped :attacking :except (…)` silently dropping the exceptions).
+#[test]
+fn attacking_is_a_flag() {
+    let c = one("(card \"T\" (cost {1}) (types creature) (pt 1 1)
+           (triggered (attacks x (is this)) (create-token-copy this :tapped :attacking :except ((set-base-pt 4 4)))))")
+    .unwrap();
+    let Ability::Triggered { program, .. } = &c.abilities[0] else { panic!() };
+    let Stmt::Verb(Verb::CreateTokenCopy { except, tapped, attacking, .. }) = &program.body[0] else { panic!() };
+    assert!(*tapped && *attacking);
+    assert_eq!(except.len(), 1, "the exception isn't swallowed");
+}

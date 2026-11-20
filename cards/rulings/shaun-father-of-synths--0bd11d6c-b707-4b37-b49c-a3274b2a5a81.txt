@@ -1,0 +1,12 @@
+name: Shaun, Father of Synths
+oracle_id: 0bd11d6c-b707-4b37-b49c-a3274b2a5a81
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): Although the token is attacking, it was never declared as an attacking creature. This means that abilities that trigger whenever a creature attacks won’t trigger when it enters the battlefield attacking.
+- 2024-03-08 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any “as [this creature] enters the battlefield” or “[this creature] enters the battlefield with” abilities of the copied creature will also work.
+- 2024-03-08 (wotc): Except for the noted exceptions, the token copies exactly what was printed on the original creature and nothing else (unless that creature is copying something else or is a token; see below). It doesn’t copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2024-03-08 (wotc): If the copied creature has {X} in its mana cost, X is 0.
+- 2024-03-08 (wotc): If the copied creature is a token, the token that’s created copies the original characteristics of that token as stated by the effect that created that token, with the noted exceptions.
+- 2024-03-08 (wotc): If the copied creature is copying something else, then the token enters the battlefield as whatever that creature copied, with the noted exceptions.
+- 2024-03-08 (wotc): Shaun’s last ability will exile all Synth tokens you control, not just Synth tokens created by its first ability.
+- 2024-03-08 (wotc): You declare which player, planeswalker, or battle the token is attacking as you put it onto the battlefield. It doesn’t have to be attacking the same player, planeswalker, or battle that Shaun is attacking.

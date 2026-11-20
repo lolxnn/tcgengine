@@ -1,0 +1,9 @@
+name: Nacatl War-Pride
+oracle_id: 692fdca7-0eff-4d2d-b744-213b6f6e18fb
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Creature — Cat Warrior
+power/toughness: 3/3
+oracle_text:
+  This creature must be blocked by exactly one creature if able.
+  Whenever this creature attacks, create X tokens that are copies of it and that are tapped and attacking, where X is the number of creatures defending player controls. Exile the tokens at the beginning of the next end step.

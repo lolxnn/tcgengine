@@ -1,0 +1,11 @@
+name: Mardu Siegebreaker
+oracle_id: 1f82e4b9-e67f-4f34-ac4c-57b0b300ee42
+layout: normal
+mana_cost: {1}{R}{W}{B}
+type_line: Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  Deathtouch, haste
+  When this creature enters, exile up to one other target creature you control until this creature leaves the battlefield.
+  Whenever this creature attacks, for each opponent, create a tapped token that's a copy of the exiled card attacking that opponent. At the beginning of your next end step, sacrifice those tokens.
+keywords: Haste, Deathtouch

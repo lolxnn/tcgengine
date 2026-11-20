@@ -12,6 +12,7 @@ face 1: Lantern Bearer
 face 2: Lanterns' Lift
   mana_cost: 
   type_line: Enchantment — Aura
+  color_indicator: U
   oracle_text:
     Enchant creature
     Enchanted creature gets +1/+1 and has flying.

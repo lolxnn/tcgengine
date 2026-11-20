@@ -14,6 +14,7 @@ face 2: Howlpack Avenger
   mana_cost: 
   type_line: Creature — Werewolf
   power/toughness: 4/4
+  color_indicator: R
   oracle_text:
     Whenever a permanent you control is dealt damage, this creature deals that much damage to any target.
     {1}{R}: This creature gets +2/+0 until end of turn.

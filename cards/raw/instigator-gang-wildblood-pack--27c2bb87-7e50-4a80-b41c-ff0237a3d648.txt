@@ -13,6 +13,7 @@ face 2: Wildblood Pack
   mana_cost: 
   type_line: Creature — Werewolf
   power/toughness: 5/5
+  color_indicator: R
   oracle_text:
     Trample
     Attacking creatures you control get +3/+0.

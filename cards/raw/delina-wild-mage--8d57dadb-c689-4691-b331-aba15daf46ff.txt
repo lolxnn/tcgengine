@@ -1,0 +1,10 @@
+name: Delina, Wild Mage
+oracle_id: 8d57dadb-c689-4691-b331-aba15daf46ff
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Elf Shaman
+power/toughness: 3/2
+oracle_text:
+  Whenever Delina attacks, choose target creature you control, then roll a d20.
+  1—14 | Create a tapped and attacking token that's a copy of that creature, except it's not legendary and it has "At end of combat, exile this token."
+  15—20 | Create one of those tokens. You may roll again.

@@ -1,0 +1,7 @@
+name: Sun-Blessed Guardian // Furnace-Blessed Conqueror
+oracle_id: 0b34581e-66df-4e2f-91fb-dddba632d203
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Although the token enters the battlefield attacking, it was never declared as an attacking creature (for the purposes of abilities that trigger whenever a creature attacks, such as its own ability, for example).
+- 2023-04-14 (wotc): The token doesn’t copy whether Furnace-Blessed Conqueror is tapped or untapped (although the effect itself causes it to enter tapped), whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2023-04-14 (wotc): The token will enter the battlefield and then have counters put on it. In most cases, the game will see a 3/3 creature entering the battlefield for the purposes of any abilities that may trigger.

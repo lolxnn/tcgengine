@@ -1,0 +1,13 @@
+(card "Hashaton, Scarab's Fist"
+  (oracle-id "db266661-f783-4907-9e52-6963eec05431")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 1 3)
+  ; Whenever you discard a creature card, you may pay {2}{U}. If you do, create a tapped token that's a copy of that card, except it's a 4/4 black Zombie.
+  (triggered (discarded d (and creature (owned-by you)))
+    (as paid (pay (cost {2}{U}) :by you :optional))
+    (if paid
+      (create-token-copy d :tapped
+        :except ((set-base-pt 4 4) (set-colors black) (set-subtypes zombie))))))

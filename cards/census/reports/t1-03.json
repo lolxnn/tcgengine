@@ -1,0 +1,108 @@
+{
+ "batch": "t1-03",
+ "cards": [
+  {
+   "oracle_id": "692fdca7-0eff-4d2d-b744-213b6f6e18fb",
+   "name": "Nacatl War-Pride",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/must-be-blocked-by-exactly-one",
+     "construct": "a blocking requirement that the creature be blocked by exactly one creature if able (at least one blocker required, at most one allowed)",
+     "rule": "509.1c",
+     "pattern": "must be blocked by exactly one creature",
+     "corpus_matches": 1,
+     "sentence": "This creature must be blocked by exactly one creature if able."
+    }
+   ]
+  },
+  {
+   "oracle_id": "0b34581e-66df-4e2f-91fb-dddba632d203",
+   "name": "Sun-Blessed Guardian // Furnace-Blessed Conqueror",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6a871d70-a46d-4357-8c7d-876f7a004eb7",
+   "name": "Mirror-Style Master",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/backup",
+     "sentence": "Backup 1"
+    }
+   ]
+  },
+  {
+   "oracle_id": "792c4d38-41e6-49eb-bd4e-de0a5ac8330f",
+   "name": "Redoubled Stormsinger",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8d57dadb-c689-4691-b331-aba15daf46ff",
+   "name": "Delina, Wild Mage",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/roll-again",
+     "construct": "an optional repeat of the die roll with the same results chart, unbounded (each further roll applies the table again)",
+     "rule": "706.3c",
+     "pattern": "you may roll (it )?again",
+     "corpus_matches": 1,
+     "sentence": "15—20 | Create one of those tokens. You may roll again."
+    }
+   ]
+  },
+  {
+   "oracle_id": "eb37496e-374f-41b9-bd52-f52f37bdac31",
+   "name": "Calamity, Galloping Inferno",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/saddle",
+     "sentence": "Saddle 1"
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/creatures-that-saddled-this-turn",
+     "construct": "a trigger condition 'attacks while saddled' and a query for the creatures that saddled it this turn (saddled status and the saddlers recorded for the turn)",
+     "rule": "702.171",
+     "pattern": "saddled it this turn|creatures? that saddled",
+     "corpus_matches": 5,
+     "sentence": "Whenever Calamity attacks while saddled, choose a nonlegendary creature that saddled it this turn and create a tapped and attacking token that's a copy of it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "43dc4b0c-e437-4abc-a3fb-48bd3098de88",
+   "name": "Altaïr Ibn-La'Ahad",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2deae472-3cfe-4d7b-b9cf-a045f07a002e",
+   "name": "Gyrus, Waker of Corpses",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/amount-of-mana-spent-to-cast",
+     "sentence": "Gyrus enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "db266661-f783-4907-9e52-6963eec05431",
+   "name": "Hashaton, Scarab's Fist",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Sun-Blessed Guardian // Furnace-Blessed Conqueror: the data has no color indicator for the back face; I used (colors red) from memory of the printed card (Phyrexian Cleric with a red indicator). Reviewer should verify.",
+  "Redoubled Stormsinger: for-each over (permanents creature token you-control arrived-this-turn) evaluated at resolution; the copies themselves are not iterated because the set is fixed before creation.",
+  "Altaïr: with no target (up to one), the move/put-counters on the absent target must be a no-op while the for-each over memory-counter cards still runs; also relies on exiled cards keeping memory counters across turns.",
+  "Hashaton: copy of a discarded card in the graveyard via create-token-copy; set-subtypes zombie replaces Phyrexian/other creature types per 'it's a 4/4 black Zombie'.",
+  "Nacatl partial (scratch only): :count N with 'as a' is assumed to bind all created tokens for the exile; unverified at runtime.",
+  "Calamity: 'Repeat this process once' composes by unrolling twice (scratch checked, minus saddle parts)."
+ ]
+}

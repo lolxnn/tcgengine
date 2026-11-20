@@ -13,6 +13,7 @@ face 2: Ludevic's Abomination
   mana_cost: 
   type_line: Creature — Lizard Horror
   power/toughness: 13/13
+  color_indicator: U
   oracle_text:
     Trample
 keywords: Transform, Trample, Defender

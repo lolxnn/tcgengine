@@ -13,6 +13,7 @@ face 1: Garruk Relentless
 face 2: Garruk, the Veil-Cursed
   mana_cost: 
   type_line: Legendary Planeswalker — Garruk
+  color_indicator: BG
   oracle_text:
     +1: Create a 1/1 black Wolf creature token with deathtouch.
     −1: Sacrifice a creature. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.

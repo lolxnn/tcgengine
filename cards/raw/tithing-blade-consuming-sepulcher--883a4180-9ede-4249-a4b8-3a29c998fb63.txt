@@ -11,6 +11,7 @@ face 1: Tithing Blade
 face 2: Consuming Sepulcher
   mana_cost: 
   type_line: Artifact
+  color_indicator: B
   oracle_text:
     At the beginning of your upkeep, each opponent loses 1 life and you gain 1 life.
 keywords: Craft, Transform

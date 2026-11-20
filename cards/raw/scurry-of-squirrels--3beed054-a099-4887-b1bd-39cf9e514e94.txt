@@ -1,0 +1,10 @@
+name: Scurry of Squirrels
+oracle_id: 3beed054-a099-4887-b1bd-39cf9e514e94
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Squirrel Scout
+power/toughness: 2/2
+oracle_text:
+  Myriad, myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token that's a copy of this creature that's tapped and attacking that player or a planeswalker they control. Then do it again. Exile the tokens at end of combat.)
+  Whenever this creature deals combat damage to a player, put a +1/+1 counter on target creature you control.
+keywords: Myriad

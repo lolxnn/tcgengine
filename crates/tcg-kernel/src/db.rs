@@ -440,6 +440,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
                                 x,
                                 Mod::AddSubtypes(_)
                                     | Mod::AddTypes(_)
+                                    | Mod::RemoveSupertypes(_)
                                     | Mod::GrantOwn(..)
                                     | Mod::SetBasePt(tcg_ir::Expr::Int(_), tcg_ir::Expr::Int(_))
                             )

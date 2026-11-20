@@ -1,0 +1,9 @@
+name: Shaun, Father of Synths
+oracle_id: 0bd11d6c-b707-4b37-b49c-a3274b2a5a81
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Human Scientist
+power/toughness: 3/4
+oracle_text:
+  Whenever you attack, you may create a tapped and attacking token that's a copy of target attacking legendary creature you control other than Shaun, except it's not legendary and it's a Synth artifact creature in addition to its other types.
+  When Shaun leaves the battlefield, exile all Synth tokens you control.

@@ -12,6 +12,7 @@ face 2: Unholy Fiend
   mana_cost: 
   type_line: Creature — Horror
   power/toughness: 3/3
+  color_indicator: B
   oracle_text:
     At the beginning of your end step, you lose 1 life.
 keywords: Transform

@@ -1,0 +1,8 @@
+name: Compy Swarm
+oracle_id: f5bd96dd-0d1f-4923-a014-6c8dcb3b2266
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Dinosaur
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your end step, if a creature died this turn, create a tapped token that's a copy of this creature.

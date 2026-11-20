@@ -185,9 +185,12 @@ fn layer_of(m: &Mod) -> Option<Layer> {
     Some(match m {
         Mod::CopyOf(..) => Layer::Copy,
         Mod::Control(_) => Layer::Control,
-        Mod::SetTypes(_) | Mod::AddTypes(_) | Mod::SetSubtypes(_) | Mod::AddSubtypes(_) | Mod::AddSubtypeValue(_) => {
-            Layer::Type
-        }
+        Mod::SetTypes(_)
+        | Mod::AddTypes(_)
+        | Mod::RemoveSupertypes(_)
+        | Mod::SetSubtypes(_)
+        | Mod::AddSubtypes(_)
+        | Mod::AddSubtypeValue(_) => Layer::Type,
         Mod::CdaPt(..) => Layer::PtCda,
         Mod::SetColors(_) | Mod::AddColors(_) => Layer::Color,
         Mod::AddAbility(_)
@@ -931,6 +934,7 @@ impl Game {
                                         c.types.sort();
                                         c.types.dedup();
                                     }
+                                    Mod::RemoveSupertypes(v) => c.supertypes.retain(|s| !v.contains(s)),
                                     Mod::GrantOwn(i) => {
                                         if let Some(card) = own_card {
                                             c.abilities.push(AbilityInst {
@@ -1008,6 +1012,7 @@ impl Game {
                         c.types.sort();
                         c.types.dedup();
                     }
+                    Mod::RemoveSupertypes(v) => c.supertypes.retain(|s| !v.contains(s)),
                     // 205.1a: the new subtypes replace the existing ones of the same set only
                     // (creature types, land types, artifact types, …): a Spirit Equipment creature
                     // made a Zombie stays an Equipment.

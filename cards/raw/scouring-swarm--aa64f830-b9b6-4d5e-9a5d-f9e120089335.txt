@@ -1,0 +1,10 @@
+name: Scouring Swarm
+oracle_id: aa64f830-b9b6-4d5e-9a5d-f9e120089335
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever you sacrifice a land, create a tapped token that's a copy of this creature if seven or more land cards are in your graveyard. Otherwise, create a tapped 1/1 black Insect creature token with flying.
+keywords: Flying

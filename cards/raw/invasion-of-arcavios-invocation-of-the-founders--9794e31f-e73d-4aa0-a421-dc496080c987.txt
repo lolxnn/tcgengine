@@ -11,6 +11,7 @@ face 1: Invasion of Arcavios
 face 2: Invocation of the Founders
   mana_cost: 
   type_line: Enchantment
+  color_indicator: U
   oracle_text:
     Whenever you cast an instant or sorcery spell from your hand, you may copy that spell. You may choose new targets for the copy.
 keywords: Transform

@@ -12,6 +12,7 @@ face 2: Ulvenwald Primordials
   mana_cost: 
   type_line: Creature — Werewolf
   power/toughness: 5/5
+  color_indicator: G
   oracle_text:
     {G}: Regenerate this creature.
     At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.

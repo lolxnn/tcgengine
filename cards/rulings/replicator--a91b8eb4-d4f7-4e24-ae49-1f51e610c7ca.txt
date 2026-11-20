@@ -1,0 +1,7 @@
+name: Replicator
+oracle_id: a91b8eb4-d4f7-4e24-ae49-1f51e610c7ca
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If the original token is copying something else, then the new token enters as whatever that token copied. If it's copying something with {X} in its mana cost, X is 0.
+- 2026-10-07 (wotc): If the target token had any "When [this token] enters" abilities, the new token also has those abilities, and they'll trigger when it's created. Similarly, any "As [this token] enters" or "[This token] enters with" abilities that the token has copied will also work.
+- 2026-10-07 (wotc): The token copies the original characteristics of the target token as stated by the effect that created it (unless that token is copying something else; see below). It doesn't copy whether that token is tapped or untapped, whether it has any counters on it, or any Auras or Equipment attached to it, or any non-copy effects that have changed its types, color, power and toughness, and so on. Notably, the token you create won't be attacking, even if the original token is.

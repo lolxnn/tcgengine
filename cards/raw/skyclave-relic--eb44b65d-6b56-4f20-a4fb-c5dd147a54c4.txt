@@ -1,0 +1,11 @@
+name: Skyclave Relic
+oracle_id: eb44b65d-6b56-4f20-a4fb-c5dd147a54c4
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Kicker {3}
+  Indestructible
+  When this artifact enters, if it was kicked, create two tapped tokens that are copies of this artifact.
+  {T}: Add one mana of any color.
+keywords: Indestructible, Kicker

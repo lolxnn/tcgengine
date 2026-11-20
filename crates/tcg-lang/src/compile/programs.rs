@@ -322,7 +322,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         cx.depth -= 1;
         return Ok(());
     }
-    let (pos, named) = args(&l[1..], &["hidden", "optional", "tapped", "no-regenerate", "unpreventable", "face-down"]);
+    let (pos, named) =
+        args(&l[1..], &["hidden", "optional", "tapped", "attacking", "no-regenerate", "unpreventable", "face-down"]);
     // These parse their options by position and reject unknown ones themselves.
     if matches!(head, "effect" | "delayed" | "if" | "choose-one") {
         named.all_read();

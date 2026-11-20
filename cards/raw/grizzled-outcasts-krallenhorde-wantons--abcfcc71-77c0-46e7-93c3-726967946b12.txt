@@ -12,6 +12,7 @@ face 2: Krallenhorde Wantons
   mana_cost: 
   type_line: Creature — Werewolf
   power/toughness: 7/7
+  color_indicator: G
   oracle_text:
     At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
 keywords: Transform

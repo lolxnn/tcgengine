@@ -1,0 +1,11 @@
+name: Mardu Siegebreaker
+oracle_id: 1f82e4b9-e67f-4f34-ac4c-57b0b300ee42
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Although the tokens enter attacking, they were never declared as attacking creatures. Abilities that trigger whenever a creature attacks won’t trigger when those tokens enter attacking.
+- 2025-04-04 (wotc): Any “enters” abilities of the copied card will trigger when the tokens enter. Any “as this creature enters” or “this creature enters with” abilities of the copied card will also work.
+- 2025-04-04 (wotc): Auras attached to the exiled creature will be put into their owners’ graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist. When the card returns to the battlefield, it will be a new object with no connection to the card that was exiled.
+- 2025-04-04 (wotc): If Mardu Siegebreaker leaves the battlefield before its “enters” ability resolves, the target creature won’t be exiled.
+- 2025-04-04 (wotc): If a token is exiled with Mardu Siegebreaker’s third ability, it will cease to exist and won’t return to the battlefield. Mardu Siegebreaker’s last ability won’t create copies of that token.
+- 2025-04-04 (wotc): If the exiled card isn’t a creature card, the token copies will still be created and they’ll still enter tapped. They just won’t be attacking.
+- 2025-04-04 (wotc): The token copies what’s printed on the exiled card and nothing else. It doesn’t copy any effects that changed its characteristics before it was exiled.

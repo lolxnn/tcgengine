@@ -73,6 +73,15 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         }
         "set-types" => Mod::SetTypes(types(&l[1..])?),
         "add-types" => Mod::AddTypes(types(&l[1..])?),
+        "remove-supertypes" => Mod::RemoveSupertypes(
+            l[1..]
+                .iter()
+                .map(|t| {
+                    Supertype::parse(atom(t, "supertype")?)
+                        .ok_or_else(|| Error { message: "unknown supertype".into(), span: t.span() })
+                })
+                .collect::<Result<Vec<_>, _>>()?,
+        ),
         "set-subtypes" => Mod::SetSubtypes(words(&l[1..])?),
         "add-subtypes" => Mod::AddSubtypes(words(&l[1..])?),
         "set-colors" => Mod::SetColors(colors(&l[1..])?),

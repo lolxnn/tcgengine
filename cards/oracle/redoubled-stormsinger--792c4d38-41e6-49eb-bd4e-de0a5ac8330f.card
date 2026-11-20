@@ -1,0 +1,13 @@
+(card "Redoubled Stormsinger"
+  (oracle-id "792c4d38-41e6-49eb-bd4e-de0a5ac8330f")
+  (cost {2}{R})
+  (types creature)
+  (subtypes orc wizard)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever this creature attacks, for each creature token you control that entered this turn, create a tapped and attacking token that's a copy of that token. At the beginning of the next end step, sacrifice those tokens.
+  (triggered (attacks x (is this))
+    (for-each k (permanents (and creature token (controlled-by you) (arrived-this-turn)))
+      (as a (create-token-copy k :tapped :attacking))
+      (delayed (step-begins end) :once (sacrifice a)))))

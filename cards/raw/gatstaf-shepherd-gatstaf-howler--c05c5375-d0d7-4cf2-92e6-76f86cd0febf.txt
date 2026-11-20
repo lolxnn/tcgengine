@@ -12,6 +12,7 @@ face 2: Gatstaf Howler
   mana_cost: 
   type_line: Creature — Werewolf
   power/toughness: 3/3
+  color_indicator: G
   oracle_text:
     Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
     At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.

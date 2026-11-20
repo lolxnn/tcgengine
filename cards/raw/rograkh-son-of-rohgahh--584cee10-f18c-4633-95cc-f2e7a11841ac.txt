@@ -4,6 +4,7 @@ layout: normal
 mana_cost: {0}
 type_line: Legendary Creature — Kobold Warrior
 power/toughness: 0/1
+color_indicator: R
 oracle_text:
   First strike, menace, trample
   Partner (You can have two commanders if both have partner.)

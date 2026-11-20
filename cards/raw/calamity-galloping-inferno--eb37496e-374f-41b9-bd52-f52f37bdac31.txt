@@ -1,0 +1,11 @@
+name: Calamity, Galloping Inferno
+oracle_id: eb37496e-374f-41b9-bd52-f52f37bdac31
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Legendary Creature — Horse Mount
+power/toughness: 4/6
+oracle_text:
+  Haste
+  Whenever Calamity attacks while saddled, choose a nonlegendary creature that saddled it this turn and create a tapped and attacking token that's a copy of it. Sacrifice that token at the beginning of the next end step. Repeat this process once.
+  Saddle 1
+keywords: Saddle, Haste

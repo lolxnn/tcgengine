@@ -1,0 +1,10 @@
+name: Satya, Aetherflux Genius
+oracle_id: ce8af7dd-49df-4419-9776-4157efc60b0f
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 3/5
+oracle_text:
+  Menace, haste
+  Whenever Satya attacks, create a tapped and attacking token that's a copy of up to one other target nontoken creature you control. You get {E}{E} (two energy counters). At the beginning of the next end step, sacrifice that token unless you pay an amount of {E} equal to its mana value.
+keywords: Haste, Menace

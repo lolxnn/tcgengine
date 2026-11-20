@@ -1,0 +1,9 @@
+name: Replicator
+oracle_id: a91b8eb4-d4f7-4e24-ae49-1f51e610c7ca
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  {2}, {T}: Create a tapped token that's a copy of target token you control.
+keywords: Food

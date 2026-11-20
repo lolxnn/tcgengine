@@ -69,6 +69,9 @@ def face_fields(f, indent=''):
         out.append(f'{indent}power/toughness: {f["power"]}/{f["toughness"]}')
     if 'loyalty' in f:
         out.append(f'{indent}loyalty: {f["loyalty"]}')
+    # 204: a color indicator gives a face without a mana cost its colors (a transformed face).
+    if f.get('color_indicator'):
+        out.append(f'{indent}color_indicator: {"".join(f["color_indicator"])}')
     text = f.get('oracle_text', '')
     if text:
         out.append(f'{indent}oracle_text:')

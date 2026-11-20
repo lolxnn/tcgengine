@@ -12,6 +12,7 @@ face 2: Archdemon of Greed
   mana_cost: 
   type_line: Creature — Demon
   power/toughness: 9/9
+  color_indicator: B
   oracle_text:
     Flying, trample
     At the beginning of your upkeep, sacrifice a Human. If you can't, tap this creature and it deals 9 damage to you.

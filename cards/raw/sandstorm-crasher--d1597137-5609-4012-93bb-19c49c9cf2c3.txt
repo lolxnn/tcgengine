@@ -1,0 +1,10 @@
+name: Sandstorm Crasher
+oracle_id: d1597137-5609-4012-93bb-19c49c9cf2c3
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Minotaur Berserker Wizard
+power/toughness: 3/4
+oracle_text:
+  Trample
+  You may exert this creature as it attacks. When you do, create a tapped and attacking token that's a copy of target creature you control. Sacrifice the token at the beginning of the next end step. (An exerted creature won't untap during your next untap step.)
+keywords: Trample, Exert

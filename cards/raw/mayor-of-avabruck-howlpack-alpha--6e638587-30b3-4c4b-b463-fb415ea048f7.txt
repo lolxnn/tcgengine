@@ -13,6 +13,7 @@ face 2: Howlpack Alpha
   mana_cost: 
   type_line: Creature — Werewolf
   power/toughness: 3/3
+  color_indicator: G
   oracle_text:
     Each other creature you control that's a Werewolf or a Wolf gets +1/+1.
     At the beginning of your end step, create a 2/2 green Wolf creature token.

@@ -13,6 +13,7 @@ face 2: Nightfall Predator
   mana_cost: 
   type_line: Creature — Werewolf
   power/toughness: 4/4
+  color_indicator: G
   oracle_text:
     {R}, {T}: This creature fights target creature. (Each deals damage equal to its power to the other.)
     At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.

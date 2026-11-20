@@ -1,0 +1,10 @@
+name: Flamerush Rider
+oracle_id: f797a325-ec2a-4142-b0ff-90cac1356da9
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks, create a token that's a copy of another target attacking creature and that's tapped and attacking. Exile the token at end of combat.
+  Dash {2}{R}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash
