@@ -107,7 +107,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `finish_pay`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (180 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
-- **`src/chars.rs`** (1065 lines): Characteristics and the projection (P5; v0.5 §5.4).
+- **`src/chars.rs`** (1066 lines): Characteristics and the projection (P5; v0.5 §5.4).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `RuleKey`, `EventRule`, `Layer`, `Pass`, `Inst`, `Partial`, `Hyp`
   - fns: `printed`, `ident`, `is`, `has`, `effect`, `layer_of`, `colors_of`, `base_chars`, `mana_source`, `chars`, `creatures`, `with_projection`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `depends`, `apply_counters`, `apply_layer`, `legal_mods`, `legal_mods_env`, `cost_change`, `event_rules`, `cant_lose`, `grant_values`, `ability_instances`, `card_abilities`, `zones_in`
 - **`src/combat.rs`** (165 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
@@ -189,10 +189,10 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `ability_with`, `ability_params`, `rule`
 - **`src/compile/exprs.rs`** (438 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`
-- **`src/compile/mod.rs`** (473 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (480 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
   - fns: `err`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `compile_card`, `compile_card_inner`
-- **`src/compile/mods.rs`** (292 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/mods.rs`** (297 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (266 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`

@@ -293,7 +293,8 @@ impl Game {
             colors: if d.colors.is_empty() {
                 colors_of(d.mana_cost)
             } else {
-                d.colors.iter().fold(0, |m, c| m | 1 << c)
+                // A stated color "colorless" (index 5) has no bit: the object is colorless.
+                d.colors.iter().filter(|&&c| c < 5).fold(0, |m, c| m | 1 << c)
             },
             supertypes: d.supertypes.clone(),
             types: d.types.clone(),

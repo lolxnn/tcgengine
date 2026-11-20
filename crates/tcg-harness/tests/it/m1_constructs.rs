@@ -95,3 +95,18 @@ fn turn_history_inside_a_static_condition() {
     idle(&mut d);
     assert!(d.game.chars(foggy).unwrap().has("lifelink"), "two cards drawn this turn");
 }
+
+/// Devoid: colorless though its mana cost has colors, everywhere (a characteristic-defining
+/// ability, applied before other color effects).
+/// CR: 702.114a, 105.2c, 613.3
+#[test]
+fn devoid() {
+    let d = scenario(
+        Spec { battlefield: vec!["Dust Stalker"], hand: vec!["Dust Stalker"], ..Spec::default() },
+        Spec::default(),
+    );
+    let on = d.find(P0, "Dust Stalker", true);
+    assert_eq!(d.game.chars(on).unwrap().colors, 0, "colorless on the battlefield");
+    let held = d.find(P0, "Dust Stalker", false);
+    assert_eq!(d.game.chars(held).unwrap().colors, 0, "and in the hand (it functions everywhere)");
+}

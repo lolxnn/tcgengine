@@ -103,6 +103,10 @@
   (triggered (attacks x (is this))
     (effect :end-of-turn (affect (permanents (and creature attacking other)) (modify-pt 1 0)))))
 
+; 702.114a Devoid: "this object is colorless", a characteristic-defining ability; the compiler
+; makes colorless the card's own color (it applies before other color effects, 613.3).
+(defkeyword devoid ())
+
 ; 702.28b Shadow: a creature with shadow can't be blocked by creatures without shadow, and can
 ; block only creatures with shadow (a creature without shadow can't be blocked by one with it).
 (defkeyword shadow ()

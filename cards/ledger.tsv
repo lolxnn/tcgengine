@@ -1,3 +1,5 @@
 # construct	kind	status	kernel_lines	lang_lines	prelude_lines	other_files_touched	tests_added	minutes	agent_tokens	probe_cards_unlocked	retries_still_blocked	notes  (K9 plan §5 M1; effort ledger, K8 T7)
 keyword/prowess	prelude	done	0	0	5	0	1	2	0	1 (Stormchaser Mage; Bedlam Reveler to retry)		first construct: includes setting up the M1 test file and ledger
 keyword/shadow	prelude	done	0	0	5	0	1	1	0	1 (Dauthi Marauder; Looter il-Kor to retry)		
+fix/turn-history-recursion	kernel	done	21	0	0	2	1	(in the devoid minutes)	0	0		found by the gate after shadow: a static condition reading turn history recursed through the projection
+keyword/devoid	language	done	2	12	3	0	1	11	0	1 (Dust Stalker)		the minutes include the recursion fix

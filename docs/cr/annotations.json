@@ -3080,6 +3080,19 @@
       "text_hash": "272050042ce01124"
     },
     {
+      "rule": "702.114a",
+      "status": "implemented",
+      "reasoning": "The compiler makes colorless (stated color index 5, no bit) the card's own color when it has devoid: a CDA applies before other color effects (613.3). Recorded bound: an effect granting devoid later doesn't recolor.",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "f54a7f418fa2b518"
+    },
+    {
       "rule": "704.3",
       "status": "implemented",
       "reasoning": "All applicable SBAs as one batch, repeated until none apply.",

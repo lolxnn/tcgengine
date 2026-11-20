@@ -317,6 +317,13 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         return err(form, "internal: ability count mismatch while hoisting");
     }
     card.abilities.extend(hoisted.into_iter().map(|a| Ability::Hidden(Box::new(a))));
+    // 702.114a Devoid: a characteristic-defining ability, "this object is colorless", that
+    // functions everywhere. A CDA applies first in its layer (613.3), so it is the card's own
+    // color: colorless instead of its mana cost's colors, other effects applying on top.
+    // Recorded bound: an effect granting devoid later doesn't recolor the object.
+    if card.colors.is_empty() && card.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "devoid")) {
+        card.colors = vec![mods::COLORLESS];
+    }
     Ok(card)
 }
 

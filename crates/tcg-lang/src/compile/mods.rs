@@ -2,6 +2,9 @@
 
 use super::*;
 
+/// The stated color "colorless": no color bit (it overrides the mana cost's colors).
+pub(super) const COLORLESS: ColorIndex = 5;
+
 pub(super) fn colors(items: &[Sx]) -> Result<Vec<ColorIndex>, Error> {
     items
         .iter()
@@ -11,6 +14,8 @@ pub(super) fn colors(items: &[Sx]) -> Result<Vec<ColorIndex>, Error> {
             "black" | "B" => Ok(2),
             "red" | "R" => Ok(3),
             "green" | "G" => Ok(4),
+            // 105.2c: colorless, a stated color that is no color (devoid, 702.114a).
+            "colorless" => Ok(COLORLESS),
             _ => err(c, "a color: white blue black red green"),
         })
         .collect()

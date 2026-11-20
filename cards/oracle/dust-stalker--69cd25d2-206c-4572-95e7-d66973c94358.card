@@ -1,0 +1,15 @@
+(card "Dust Stalker"
+  (oracle-id "69cd25d2-206c-4572-95e7-d66973c94358")
+  (cost {2}{B}{R})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 5 3)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Haste
+  (keyword haste)
+  ; At the beginning of each end step, if you control no other colorless creatures, return this creature to its owner's hand.
+  (triggered (step-begins end)
+    :if (not (exists (permanents (and creature (controlled-by you) other
+                                      (not (or (color white) (color blue) (color black) (color red) (color green)))))))
+    (move this :to hand)))
