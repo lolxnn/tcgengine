@@ -1,0 +1,8 @@
+name: Campfire
+oracle_id: 011ff7a5-6bce-4784-a19b-e74f7b49b8f1
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: You gain 2 life.
+  {2}, {T}, Exile this artifact: Put all commanders you own from the command zone and from your graveyard into your hand. Then shuffle your graveyard into your library.

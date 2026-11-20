@@ -1,0 +1,11 @@
+name: Ganax, Astral Hunter
+oracle_id: a3112971-3af4-46e8-b2d6-a8759b39d0d1
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever Ganax or another Dragon you control enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Flying, Choose a background, Treasure

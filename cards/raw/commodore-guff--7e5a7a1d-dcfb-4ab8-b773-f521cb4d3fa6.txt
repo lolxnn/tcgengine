@@ -1,0 +1,11 @@
+name: Commodore Guff
+oracle_id: 7e5a7a1d-dcfb-4ab8-b773-f521cb4d3fa6
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Legendary Planeswalker — Guff
+loyalty: 5
+oracle_text:
+  At the beginning of your end step, put a loyalty counter on another target planeswalker you control.
+  +1: Create a 1/1 red Wizard creature token with "{T}: Add {R}. Spend this mana only to cast a planeswalker spell."
+  −3: You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control.
+  Commodore Guff can be your commander.

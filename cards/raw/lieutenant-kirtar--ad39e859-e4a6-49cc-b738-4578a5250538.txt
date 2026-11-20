@@ -1,0 +1,10 @@
+name: Lieutenant Kirtar
+oracle_id: ad39e859-e4a6-49cc-b738-4578a5250538
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Creature — Bird Soldier
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {1}{W}, Sacrifice Lieutenant Kirtar: Exile target attacking creature.
+keywords: Flying

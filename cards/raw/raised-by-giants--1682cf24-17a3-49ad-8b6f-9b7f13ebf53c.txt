@@ -1,0 +1,7 @@
+name: Raised by Giants
+oracle_id: 1682cf24-17a3-49ad-8b6f-9b7f13ebf53c
+layout: normal
+mana_cost: {5}{G}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have base power and toughness 10/10 and are Giants in addition to their other types.

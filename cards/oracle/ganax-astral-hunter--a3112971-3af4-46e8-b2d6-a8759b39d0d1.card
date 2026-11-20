@@ -1,0 +1,14 @@
+(card "Ganax, Astral Hunter"
+  (oracle-id "a3112971-3af4-46e8-b2d6-a8759b39d0d1")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever Ganax or another Dragon you control enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters x (or (is this) (and (subtype dragon) other (controlled-by you))))
+    (create-treasures 1))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

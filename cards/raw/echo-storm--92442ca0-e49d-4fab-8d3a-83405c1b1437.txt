@@ -1,0 +1,8 @@
+name: Echo Storm
+oracle_id: 92442ca0-e49d-4fab-8d3a-83405c1b1437
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  When you cast this spell, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.
+  Create a token that's a copy of target artifact.

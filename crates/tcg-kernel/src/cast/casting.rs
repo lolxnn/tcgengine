@@ -346,7 +346,9 @@ impl Game {
                             .unwrap_or_default();
                         let alt = c.mode.as_ref().and_then(|m| m.alt.clone());
                         let mut m = match (&alt, c.free) {
-                            (_, true) => ManaCost::default(),
+                            // 118.9d, 903.8: "without paying its mana cost" is an alternative cost of {0};
+                            // cost increases and the commander tax still apply (census c5: Geode Golem).
+                            (_, true) => self.total_from(object, ManaCost::default()),
                             // 118.9: an alternative cost instead of the mana cost.
                             (Some(a), false) => {
                                 cost.parts.extend(a.parts.iter().cloned());

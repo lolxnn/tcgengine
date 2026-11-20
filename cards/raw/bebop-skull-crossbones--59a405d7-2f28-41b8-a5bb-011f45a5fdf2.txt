@@ -1,0 +1,11 @@
+name: Bebop, Skull & Crossbones
+oracle_id: 59a405d7-2f28-41b8-a5bb-011f45a5fdf2
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Boar Mutant
+power/toughness: 2/1
+oracle_text:
+  Partner with Rocksteady, Mutant Marauder (When this creature enters, target player may put Rocksteady into their hand from their library, then shuffle.)
+  Deathtouch
+  Whenever Bebop deals combat damage to a player, you may draw X cards, where X is the number of counters on Bebop. If you do, you lose X life.
+keywords: Partner with, Partner, Deathtouch

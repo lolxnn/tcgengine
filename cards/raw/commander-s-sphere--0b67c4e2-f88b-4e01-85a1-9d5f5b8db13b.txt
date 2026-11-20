@@ -1,0 +1,8 @@
+name: Commander's Sphere
+oracle_id: 0b67c4e2-f88b-4e01-85a1-9d5f5b8db13b
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color in your commander's color identity.
+  Sacrifice this artifact: Draw a card.

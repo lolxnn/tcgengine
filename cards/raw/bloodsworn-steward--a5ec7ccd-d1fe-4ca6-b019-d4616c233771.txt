@@ -1,0 +1,10 @@
+name: Bloodsworn Steward
+oracle_id: a5ec7ccd-d1fe-4ca6-b019-d4616c233771
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Vampire Knight
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Commander creatures you control get +2/+2 and have haste.
+keywords: Flying

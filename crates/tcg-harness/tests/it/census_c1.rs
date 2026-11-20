@@ -914,3 +914,65 @@ fn attacks_alone_and_exalted() {
     assert_eq!(run(false), (23, Some(4)), "alone: the watcher, and two exalted instances");
     assert_eq!(run(true), (20, Some(2)), "two attackers: nothing");
 }
+
+/// Protection from everything on a permanent, `(protection any)`: not even its controller's spells
+/// can target it, and damage to it is prevented.
+/// CR: 702.16j, 702.16b, 702.16e
+#[test]
+fn protection_from_everything_on_a_permanent() {
+    let src = r#"(card "Untouchable" (cost {0}) (types creature) (subtypes spirit) (pt 2 2)
+  (static (affect this (protection any))))
+(card "Pinprick" (cost {0}) (types instant)
+  (spell (target t (permanents creature)) (damage this 1 t)))
+(card "Sweep One" (cost {0}) (types sorcery)
+  (spell (for-each c (permanents creature) (damage this 3 c))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Untouchable", "Runeclaw Bear"],
+            hand: vec!["Pinprick", "Sweep One"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let (u, bear) = (d.find(P0, "Untouchable", true), d.find(P0, "Runeclaw Bear", true));
+    let card = d.find(P0, "Pinprick", false);
+    d.answer(Response::Cast(card));
+    let l = legal(&d);
+    assert!(!l.contains(&Response::Target(TargetChoice::Object(u))), "702.16b");
+    assert!(l.contains(&Response::Target(TargetChoice::Object(bear))));
+    d.answer(Response::Target(TargetChoice::Object(bear)));
+    d.pay(vec![]);
+    idle(&mut d);
+    d.cast(P0, "Sweep One", &[], vec![]);
+    idle(&mut d);
+    assert!(d.game.battlefield().contains(&u), "702.16e: the damage was prevented");
+}
+
+/// 701.12b: exchanging control of two permanents with different controllers swaps them; with the
+/// same controller it does nothing.
+/// CR: 701.12a, 701.12b
+#[test]
+fn exchange_control() {
+    let src = r#"(card "Swap Two" (cost {0}) (types sorcery)
+  (spell (target a (permanents creature)) (target b (permanents (and creature (not (is a)))))
+    (exchange-control a b)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Runeclaw Bear"],
+            hand: vec!["Swap Two", "Swap Two"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    let mine: Vec<ObjectId> =
+        d.game.battlefield().iter().copied().filter(|&o| d.game.chars(o).unwrap().controller == P0).collect();
+    let theirs = d.find(P1, "Runeclaw Bear", true);
+    d.cast(P0, "Swap Two", &[TargetChoice::Object(mine[0]), TargetChoice::Object(mine[1])], vec![]);
+    idle(&mut d);
+    assert!(mine.iter().all(|&o| d.game.chars(o).unwrap().controller == P0), "same controller: nothing");
+    d.cast(P0, "Swap Two", &[TargetChoice::Object(mine[0]), TargetChoice::Object(theirs)], vec![]);
+    idle(&mut d);
+    assert_eq!((d.game.chars(mine[0]).unwrap().controller, d.game.chars(theirs).unwrap().controller), (P1, P0));
+}

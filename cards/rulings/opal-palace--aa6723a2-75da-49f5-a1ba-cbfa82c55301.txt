@@ -1,0 +1,9 @@
+name: Opal Palace
+oracle_id: aa6723a2-75da-49f5-a1ba-cbfa82c55301
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If Opal Palace's last ability produces two mana (most likely due to Mana Reflection) and you spend them to cast a commander, that commander enters with two counters for each time it's been cast from the command zone this game.
+- 2020-11-10 (wotc): If you don't have a commander, Opal Palace's last ability produces no mana.
+- 2020-11-10 (wotc): If you have two commanders, the last ability adds one mana of any color in their combined color identities.
+- 2020-11-10 (wotc): If your commander is a card that has no colors in its color identity, Opal Palace's last ability produces no mana. It doesn't produce {C}.
+- 2020-11-10 (wotc): The "number of times it's been cast from the command zone" includes the most recent time. For example, the first time you cast your commander from the command zone in a game, if you spent mana from Opal Palace's last ability to do so, it will enter the battlefield with a +1/+1 counter.

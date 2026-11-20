@@ -1,0 +1,5 @@
+name: Commodore Guff
+oracle_id: 7e5a7a1d-dcfb-4ab8-b773-f521cb4d3fa6
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): The value of X is determined as Commodore Guff's third ability resolves.

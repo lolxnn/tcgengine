@@ -1,0 +1,11 @@
+name: Esior, Wardwing Familiar
+oracle_id: ddf38a32-302a-4658-9eaf-b813ebe275c9
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Bird
+power/toughness: 1/3
+oracle_text:
+  Flying
+  Spells your opponents cast that target one or more commanders you control cost {3} more to cast.
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Partner

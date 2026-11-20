@@ -1,0 +1,11 @@
+name: Sophina, Spearsage Deserter
+oracle_id: 095dabda-4570-4764-8d62-4a29eb19d3e6
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 4/4
+oracle_text:
+  Menace
+  Whenever Sophina, Spearsage Deserter attacks, investigate once for each nontoken attacking creature. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this artifact: Draw a card.")
+  Partner—Friends forever (You can have two commanders if both have this ability.)
+keywords: Investigate, Partner, Menace

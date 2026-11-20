@@ -1,0 +1,19 @@
+(card "Shabraz, the Skyshark"
+  (oracle-id "7599fe9a-b6a5-491b-a308-aef3bf1e9daf")
+  (cost {3}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes shark bird)
+  (pt 3 3)
+  ; Partner with Brallin, Skyshark Rider
+  (keyword partner-with (name "Brallin, Skyshark Rider"))
+  ; Flying
+  (keyword flying)
+  ; Whenever you draw a card, put a +1/+1 counter on Shabraz and you gain 1 life.
+  (triggered (draws you)
+    (put-counters this +1/+1 1)
+    (gain-life you 1))
+  ; {W/U}: Target Human gains flying until end of turn.
+  (activated (cost {W/U})
+    (target t (permanents (subtype human)))
+    (effect :end-of-turn (affect t (add-ability (keyword flying))))))

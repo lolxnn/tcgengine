@@ -1,0 +1,11 @@
+name: Tana, the Bloodsower
+oracle_id: a7dff624-1f6b-4e00-b13b-0b0d69a48ec2
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Elf Druid
+power/toughness: 2/2
+oracle_text:
+  Trample
+  Whenever Tana deals combat damage to a player, create that many 1/1 green Saproling creature tokens.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner, Trample

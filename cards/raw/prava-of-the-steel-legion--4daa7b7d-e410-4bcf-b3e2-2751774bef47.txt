@@ -1,0 +1,11 @@
+name: Prava of the Steel Legion
+oracle_id: 4daa7b7d-e410-4bcf-b3e2-2751774bef47
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Cat Soldier
+power/toughness: 1/4
+oracle_text:
+  During your turn, creature tokens you control get +1/+4.
+  {3}{W}: Create a 1/1 white Soldier creature token.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

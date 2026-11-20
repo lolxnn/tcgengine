@@ -1,0 +1,6 @@
+name: Shabraz, the Skyshark
+oracle_id: 7599fe9a-b6a5-491b-a308-aef3bf1e9daf
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If a spell or ability causes you to put cards into your hand without specifically using the word "draw," it's not a card drawn.
+- 2020-04-17 (wotc): Shabraz's middle ability has you gain 1 life even if you can't put a +1/+1 counter on Shabraz, most likely because Shabraz has left the battlefield.

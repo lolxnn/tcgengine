@@ -1,0 +1,7 @@
+name: Agent of the Shadow Thieves
+oracle_id: b2142d8b-ea53-443e-bd60-9e70d9da9bd7
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn."

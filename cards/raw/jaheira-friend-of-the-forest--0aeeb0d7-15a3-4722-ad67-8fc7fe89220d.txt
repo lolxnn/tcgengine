@@ -1,0 +1,10 @@
+name: Jaheira, Friend of the Forest
+oracle_id: 0aeeb0d7-15a3-4722-ad67-8fc7fe89220d
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Elf Druid
+power/toughness: 2/3
+oracle_text:
+  Tokens you control have "{T}: Add {G}."
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

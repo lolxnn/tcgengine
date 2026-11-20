@@ -1,0 +1,7 @@
+name: Commander's Insight
+oracle_id: 54d7d7f8-22cd-4859-b203-924d248b422b
+layout: normal
+mana_cost: {X}{U}{U}{U}
+type_line: Instant
+oracle_text:
+  Target player draws X cards plus an additional card for each time they've cast a commander from the command zone this game.

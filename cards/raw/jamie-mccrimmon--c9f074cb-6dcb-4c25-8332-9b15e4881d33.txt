@@ -1,0 +1,11 @@
+name: Jamie McCrimmon
+oracle_id: c9f074cb-6dcb-4c25-8332-9b15e4881d33
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Trample
+  Whenever you cast a historic spell, Jamie McCrimmon gets +X/+X until end of turn, where X is that spell's mana value. (Artifacts, legendaries, and Sagas are historic.)
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Trample, Doctor's companion

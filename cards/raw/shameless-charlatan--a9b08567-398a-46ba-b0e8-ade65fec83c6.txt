@@ -1,0 +1,7 @@
+name: Shameless Charlatan
+oracle_id: a9b08567-398a-46ba-b0e8-ade65fec83c6
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "{2}{U}: This creature becomes a copy of another target creature."

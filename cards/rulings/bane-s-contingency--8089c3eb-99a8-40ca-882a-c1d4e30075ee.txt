@@ -1,0 +1,5 @@
+name: Bane's Contingency
+oracle_id: 8089c3eb-99a8-40ca-882a-c1d4e30075ee
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): A "commander you control" means a permanent on the battlefield that is a commander and is under your control. It can be your commander or one owned by another player. It doesn't refer to your commander in any other zone. Notably, if a player uses Bane's Contingency to counter a spell that would counter their commander, they do not scry or draw a card.

@@ -1,0 +1,10 @@
+name: Geode Golem
+oracle_id: aaed2f39-6d5d-4880-a7c4-5a045399dab3
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 5/3
+oracle_text:
+  Trample
+  Whenever this creature deals combat damage to a player, you may cast your commander from the command zone without paying its mana cost. (You still pay any additional costs.)
+keywords: Trample

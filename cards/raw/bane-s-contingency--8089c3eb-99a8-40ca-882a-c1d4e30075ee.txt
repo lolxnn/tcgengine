@@ -1,0 +1,8 @@
+name: Bane's Contingency
+oracle_id: 8089c3eb-99a8-40ca-882a-c1d4e30075ee
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. If that spell targets a commander you control, instead counter that spell, scry 2, then draw a card.
+keywords: Scry

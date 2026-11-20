@@ -1,0 +1,9 @@
+name: Visions of Duplicity
+oracle_id: ba85f0b0-b08c-4e62-a56e-b3ab7d699175
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Exchange control of two target creatures you don't control.
+  Flashback {8}{U}{U}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

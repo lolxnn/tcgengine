@@ -608,3 +608,52 @@ fn commander_casts_per_commander() {
     idle(&mut d);
     assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 51, "both commanders: one cast in all");
 }
+
+/// 118.9d, 903.8: casting a commander "without paying its mana cost" still pays the commander tax
+/// (an additional cost applied to the alternative cost {0}). Found in census c5 (Geode Golem).
+/// CR: 118.9d, 903.8
+#[test]
+fn free_cast_pays_commander_tax() {
+    let src = r#"(card "To Command" (cost {G}) (types sorcery)
+  (spell (target t (permanents creature)) (move t :to command)))
+(card "Free Commander" (cost {0}) (types sorcery)
+  (spell (choose c (objects command (and commander (owned-by you))) :by you) (play-free c)))"#;
+    let mut d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![
+            Spec {
+                battlefield: vec!["Forest"; 7],
+                hand: vec!["To Command", "Free Commander"],
+                commanders: vec!["Melira, Sylvok Outcast"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let untapped = |d: &Driver| {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .filter(|o| !o.tapped && d.game.chars(o.id).is_some_and(|c| c.is(tcg_ir::CardType::Land)))
+            .count()
+    };
+    let melira = d.game.view(Audience::Omniscient).command.iter().map(|o| o.id).next().unwrap();
+    d.answer(Response::Cast(melira));
+    d.pay(vec![]);
+    idle(&mut d);
+    let on = d.find(P0, "Melira, Sylvok Outcast", true);
+    d.cast(P0, "To Command", &[TargetChoice::Object(on)], vec![]);
+    idle(&mut d);
+    assert_eq!(untapped(&d), 4);
+    d.cast(P0, "Free Commander", &[], vec![]);
+    d.pass_until(|g| {
+        matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::ManaAbilities | DecisionKind::Pay { .. }))
+            || g.stack_len() == 0
+    });
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(untapped(&d), 2, "{{2}} of tax, no mana cost");
+    assert!(d.game.battlefield().iter().any(|&o| d.game.chars(o).is_some_and(|c| c.name.starts_with("Melira"))));
+}

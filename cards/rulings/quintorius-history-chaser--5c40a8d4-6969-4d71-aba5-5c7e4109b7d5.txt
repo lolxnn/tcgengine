@@ -1,0 +1,5 @@
+name: Quintorius, History Chaser
+oracle_id: 5c40a8d4-6969-4d71-aba5-5c7e4109b7d5
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If multiple cards leave your graveyard at the same time, Quintorius's first ability will trigger only once.

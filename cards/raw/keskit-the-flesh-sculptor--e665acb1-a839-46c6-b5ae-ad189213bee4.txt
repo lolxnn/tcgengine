@@ -1,0 +1,10 @@
+name: Keskit, the Flesh Sculptor
+oracle_id: e665acb1-a839-46c6-b5ae-ad189213bee4
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Phyrexian Human Artificer
+power/toughness: 1/3
+oracle_text:
+  {T}, Sacrifice three other artifacts and/or creatures: Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

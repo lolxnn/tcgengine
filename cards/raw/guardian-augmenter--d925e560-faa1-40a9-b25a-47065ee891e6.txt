@@ -1,0 +1,11 @@
+name: Guardian Augmenter
+oracle_id: d925e560-faa1-40a9-b25a-47065ee891e6
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Troll Wizard
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Commander creatures you control get +2/+2.
+  Commanders you control have hexproof.
+keywords: Flash

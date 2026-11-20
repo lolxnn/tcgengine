@@ -1,0 +1,10 @@
+name: Loyal Drake
+oracle_id: daebf011-ec85-4cbd-9445-02ac59675c58
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Drake
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Lieutenant — At the beginning of combat on your turn, if you control your commander, draw a card.
+keywords: Flying, Lieutenant

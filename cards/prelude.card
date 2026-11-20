@@ -312,6 +312,17 @@
         (as e (exile (top-of-library you 1)))
         (effect :end-of-turn (affect e (may-play)))))))
 
+; 701.12a-b Exchange control of two permanents: each controller gains control of the other's
+; permanent, at once; nothing if either is gone or both have the same controller.
+(defverb exchange-control (a b)
+  (if (and (exists a) (exists b))
+    (let pa (controller-of a))
+    (let pb (controller-of b))
+    (if (not (holds b (controlled-by pa)))
+      (together
+        (effect :forever (affect a (control pb)))
+        (effect :forever (affect b (control pa)))))))
+
 (defverb investigate ()
   (create-tokens 1
     (token "Clue" (types artifact) (subtypes clue)

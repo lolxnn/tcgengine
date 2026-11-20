@@ -1,0 +1,7 @@
+name: Commander's Sphere
+oracle_id: 0b67c4e2-f88b-4e01-85a1-9d5f5b8db13b
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If you don't have a commander, Commander's Sphere's first ability produces no mana.
+- 2020-11-10 (wotc): If you have two commanders, the ability adds one mana of any color in their combined color identities.
+- 2020-11-10 (wotc): If your commander is a card that has no colors in its color identity, Commander's Sphere's first ability produces no mana. It doesn't produce {C}.

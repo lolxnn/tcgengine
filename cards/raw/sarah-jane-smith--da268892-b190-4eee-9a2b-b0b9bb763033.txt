@@ -1,0 +1,10 @@
+name: Sarah Jane Smith
+oracle_id: da268892-b190-4eee-9a2b-b0b9bb763033
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human Detective
+power/toughness: 2/1
+oracle_text:
+  Whenever you cast a historic spell, investigate. This ability triggers only once each turn. (Artifacts, legendaries, and Sagas are historic. To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Investigate, Doctor's companion

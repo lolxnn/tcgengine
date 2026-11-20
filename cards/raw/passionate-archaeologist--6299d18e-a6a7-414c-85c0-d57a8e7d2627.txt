@@ -1,0 +1,7 @@
+name: Passionate Archaeologist
+oracle_id: 6299d18e-a6a7-414c-85c0-d57a8e7d2627
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever you cast a spell from exile, this creature deals damage equal to that spell's mana value to target opponent."

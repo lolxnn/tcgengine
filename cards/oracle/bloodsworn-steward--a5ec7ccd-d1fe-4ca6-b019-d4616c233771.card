@@ -1,0 +1,11 @@
+(card "Bloodsworn Steward"
+  (oracle-id "a5ec7ccd-d1fe-4ca6-b019-d4616c233771")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Commander creatures you control get +2/+2 and have haste.
+  (static (affect (permanents (and creature commander (controlled-by you)))
+    (modify-pt 2 2) (add-ability (keyword haste)))))

@@ -1,0 +1,11 @@
+name: Sylvia Brightspear
+oracle_id: 22a93a6d-fe58-4135-8ac2-6b92e9bb75a3
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Partner with Khorvath Brightflame (When this creature enters, target player may put Khorvath into their hand from their library, then shuffle.)
+  Double strike
+  Dragons your team controls have double strike.
+keywords: Partner with, Partner, Double strike

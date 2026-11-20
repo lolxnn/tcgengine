@@ -1,0 +1,13 @@
+name: Rowan Kenrith
+oracle_id: e191976c-6ab1-4a23-aeb8-8a88bd4bd203
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Legendary Planeswalker — Rowan
+loyalty: 4
+oracle_text:
+  +2: During target player's next turn, each creature that player controls attacks if able.
+  −2: Rowan Kenrith deals 3 damage to each tapped creature target player controls.
+  −8: Target player gets an emblem with "Whenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy."
+  Partner with Will Kenrith
+  Rowan Kenrith can be your commander.
+keywords: Partner with, Partner

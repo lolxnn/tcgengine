@@ -1,0 +1,174 @@
+{
+ "batch": "c5-03",
+ "cards": [
+  {
+   "oracle_id": "aaed2f39-6d5d-4880-a7c4-5a045399dab3",
+   "name": "Geode Golem",
+   "outcome": "playable",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cost-increases-on-free-cast",
+     "construct": "casting a spell without paying its mana cost (an alternative cost of {0}) still applies additional costs and cost increases to it: the commander tax ({2} per earlier cast from the command zone), Thalia-style increases. The kernel's free cast (play-free -> begin_cast_free; casting.rs step 3, `(_, true) => ManaCost::default()`) skips total_from, so a commander cast free from the command zone pays no tax",
+     "rule": "118.9d, 903.8",
+     "pattern": "without paying (its|their|that card.s|the) mana costs?",
+     "corpus_matches": 556,
+     "sentence": "Whenever this creature deals combat damage to a player, you may cast your commander from the command zone without paying its mana cost. (You still pay any additional costs.)"
+    }
+   ],
+   "note": "unblocked in review: the free-cast tax defect (prose/cost-increases-on-free-cast) is fixed"
+  },
+  {
+   "oracle_id": "1b3d7411-7a25-4353-83c0-d09525a4fa08",
+   "name": "Flamekin Herald",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/cascade",
+     "sentence": "Commander spells you cast have cascade."
+    },
+    {
+     "id": "prose/cast-trigger-of-the-spell-itself",
+     "sentence": "Commander spells you cast have cascade. (cascade is a 'when you cast this spell' trigger of the spell on the stack, 702.85a; triggers aren't listened for on the stack)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "d925e560-faa1-40a9-b25a-47065ee891e6",
+   "name": "Guardian Augmenter",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "fd949f82-fc10-4e37-8aa9-6c7569fe3c55",
+   "name": "Akroma's Will",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "54d7d7f8-22cd-4859-b203-924d248b422b",
+   "name": "Commander's Insight",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "aa6723a2-75da-49f5-a1ba-cbfa82c55301",
+   "name": "Opal Palace",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/mana-spent-rider",
+     "construct": "mana produced with an additional effect on the spell it is spent on (106.6: 'if you spend this mana to cast X, it enters with N +1/+1 counters / gains haste / can't be countered'), applied once per such mana spent; the sibling of prose/mana-spent-trigger (the delayed-trigger kind) and of :only (the restriction kind)",
+     "rule": "106.6",
+     "pattern": "if (you spend this mana|(that|this) mana is spent) (to cast|on)",
+     "corpus_matches": 8,
+     "sentence": "{1}, {T}: Add one mana of any color in your commander's color identity. If you spend this mana to cast your commander, it enters with a number of additional +1/+1 counters on it equal to the number of times it's been cast from the command zone this game."
+    }
+   ]
+  },
+  {
+   "oracle_id": "ad39e859-e4a6-49cc-b738-4578a5250538",
+   "name": "Lieutenant Kirtar",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a3112971-3af4-46e8-b2d6-a8759b39d0d1",
+   "name": "Ganax, Astral Hunter",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a7dff624-1f6b-4e00-b13b-0b0d69a48ec2",
+   "name": "Tana, the Bloodsower",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6df7f4b4-a3a8-44d0-845f-84304bf6a3f8",
+   "name": "Keleth, Sunmane Familiar",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "da268892-b190-4eee-9a2b-b0b9bb763033",
+   "name": "Sarah Jane Smith",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "afc1c443-93e3-4ef4-a404-1d9fc13e0b02",
+   "name": "Safana, Calimport Cutthroat",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/the-initiative",
+     "sentence": "At the beginning of your end step, if you have the initiative, create a Treasure token."
+    },
+    {
+     "id": "prose/completed-dungeon",
+     "sentence": "Create three of those tokens instead if you've completed a dungeon."
+    }
+   ]
+  },
+  {
+   "oracle_id": "095dabda-4570-4764-8d62-4a29eb19d3e6",
+   "name": "Sophina, Spearsage Deserter",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3e0a0276-b640-41c7-95bd-ba3067f5c911",
+   "name": "Akiri, Line-Slinger",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7599fe9a-b6a5-491b-a308-aef3bf1e9daf",
+   "name": "Shabraz, the Skyshark",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6299d18e-a6a7-414c-85c0-d57a8e7d2627",
+   "name": "Passionate Archaeologist",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "71248bf6-a6a2-440e-9313-a7abce05a84b",
+   "name": "Sword Coast Sailor",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "5c40a8d4-6969-4d71-aba5-5c7e4109b7d5",
+   "name": "Quintorius, History Chaser",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2fb76cdf-438b-48f5-aceb-db637381d052",
+   "name": "Endless Ranks of HYDRA",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ebe1448e-21c5-4b73-8296-03d3e5097c50",
+   "name": "Will of the Temur",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."
+    },
+    {
+     "id": "prose/copy-with-exceptions",
+     "sentence": "Create a token that's a copy of target permanent, except it's a 4/4 Dragon creature with flying in addition to its other types."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Geode Golem: blocked only on the kernel's free cast skipping the commander tax (118.9d); the rest checks playable in target/census-scratch/c5-03/geode-golem--*.card as (may :by you (choose c (objects command (and commander (owned-by you))) :by you) (play-free c)). Once free casts apply additional costs and increases, that file is the card. The same defect affects every free cast under a cost increase (Thalia), not only commanders.",
+  "Opal Palace: its two mana abilities and the counter amount ((commander-casts h) in a with-counters enters replacement) compose (scratch file); only the per-mana spend rider is missing. Per the ruling, two such mana give two sets of counters.",
+  "Quintorius, History Chaser: mill uses the prelude (mill you 1), which moves without :cause mill, while several converted cards write :cause mill explicitly; a mill-cause trigger would miss the prelude's mill.",
+  "Commander's Insight: 'each time they've cast a commander from the command zone' read as (commander-casts p), the casts of p's own commanders (903.8: a player may cast only commanders they own from the command zone).",
+  "Endless Ranks of HYDRA: 'your commander' read as a commander you own (in any controller's hands), as two graveyard triggers (:zone graveyard), enters and attacks.",
+  "Passionate Archaeologist / Sword Coast Sailor: in the granted ability, 'you' and 'opponents' are the ability's controller (the commander creature's controller), as Guild Artisan does.",
+  "Shabraz: 'target Human' is (permanents (subtype human)), not restricted to creatures."
+ ]
+}

@@ -1,0 +1,10 @@
+name: Inalla, Archmage Ritualist
+oracle_id: 21bdba6e-3f9d-4ead-8212-0cbb0ce7f8cc
+layout: normal
+mana_cost: {2}{U}{B}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 4/5
+oracle_text:
+  Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in the command zone or on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The token gains haste. Exile it at the beginning of the next end step.
+  Tap five untapped Wizards you control: Target player loses 7 life.
+keywords: Eminence

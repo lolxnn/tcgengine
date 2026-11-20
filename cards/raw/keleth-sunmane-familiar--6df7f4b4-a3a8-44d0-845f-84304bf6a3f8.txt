@@ -1,0 +1,10 @@
+name: Keleth, Sunmane Familiar
+oracle_id: 6df7f4b4-a3a8-44d0-845f-84304bf6a3f8
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Horse
+power/toughness: 1/1
+oracle_text:
+  Whenever a commander you control attacks, put a +1/+1 counter on it.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

@@ -1,0 +1,15 @@
+(card "Prava of the Steel Legion"
+  (oracle-id "4daa7b7d-e410-4bcf-b3e2-2751774bef47")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat soldier)
+  (pt 1 4)
+  ; During your turn, creature tokens you control get +1/+4.
+  (static :if (your-turn)
+    (affect (permanents (and creature token (controlled-by you))) (modify-pt 1 4)))
+  ; {3}{W}: Create a 1/1 white Soldier creature token.
+  (activated (cost {3}{W})
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+  ; Partner
+  (keyword partner))

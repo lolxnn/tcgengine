@@ -1,0 +1,6 @@
+name: Vanguard of the Restless
+oracle_id: 5564c782-be40-49fc-abc0-6cdcbaaa575a
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If you have more than one commander (probably because of a partner ability), Vanguard of the Restless's second ability counts the total number of times you've cast each of your commanders from the command zone.
+- 2026-03-20 (wotc): Vanguard of the Restless's second ability counts each time you've cast your commander from the command zone, even the times it was countered or when your commander spell is still on the stack.

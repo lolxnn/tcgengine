@@ -1,0 +1,12 @@
+(card "Jaheira, Friend of the Forest"
+  (oracle-id "0aeeb0d7-15a3-4722-ad67-8fc7fe89220d")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human elf druid)
+  (pt 2 3)
+  ; Tokens you control have "{T}: Add {G}."
+  (static (affect (permanents (and token (controlled-by you)))
+    (add-ability (activated (cost (tap)) (add-mana you {G})))))
+  ; Choose a Background
+  (keyword choose-a-background))

@@ -1,0 +1,10 @@
+name: Brinelin, the Moon Kraken
+oracle_id: 1f00edd6-4321-48a1-9053-77c77b922aeb
+layout: normal
+mana_cost: {6}{U}{U}
+type_line: Legendary Creature — Kraken
+power/toughness: 6/8
+oracle_text:
+  When Brinelin enters and whenever you cast a spell with mana value 6 or greater, you may return target nonland permanent to its owner's hand.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

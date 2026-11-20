@@ -603,6 +603,15 @@
       "text_hash": "a572b91ce0013ccd"
     },
     {
+      "rule": "118.9d",
+      "status": "implemented",
+      "reasoning": "A free cast ('without paying its mana cost') is an alternative cost of {0}: its total cost goes through total_from, so the commander tax and cost increases apply (census c5: Geode Golem).",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "text_hash": "01b167017278759b"
+    },
+    {
       "rule": "118.12",
       "status": "partial",
       "reasoning": "Unless-pays: the player chooses to pay; the payment runs in its own journal scope.",
@@ -2672,6 +2681,18 @@
       "text_hash": "ca2fc9f16897b5fc"
     },
     {
+      "rule": "701.12b",
+      "status": "implemented",
+      "reasoning": "defverb exchange-control: both controllers gain control of the other's permanent at once; nothing if either is gone or both have the same controller.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "e38988b75b0aeb9d"
+    },
+    {
       "rule": "701.12g",
       "status": "implemented",
       "reasoning": "Composed: an exchange of a life total and a toughness is set-life plus a toughness-setting effect (set-base-toughness, layer 7b), guarded so nothing happens unless the whole exchange can (701.12a: life-can-change, the object still there).",
@@ -3099,8 +3120,8 @@
     },
     {
       "rule": "702.16j",
-      "status": "partial",
-      "reasoning": "A player with protection from everything can't be targeted; damage to them is prevented (702.16e). Object protection later.",
+      "status": "implemented",
+      "reasoning": "A player with protection from everything can't be targeted and damage to them is prevented (702.16e); a permanent's is (protection any), the general object protection with the predicate any (tested in census c5: Vexilus Praetor).",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],

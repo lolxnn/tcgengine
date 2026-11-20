@@ -1,0 +1,12 @@
+(card "Sword Coast Sailor"
+  (oracle-id "71248bf6-a6a2-440e-9313-a7abce05a84b")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn."
+  (static (affect (permanents (and creature commander (owned-by you)))
+    (add-ability
+      (triggered (attacks x (is this) :defender (p (players)))
+        :if (not (some-player q (opponents) (> (life q) (life p))))
+        (effect :end-of-turn (affect this (unblockable))))))))

@@ -1,0 +1,10 @@
+name: Dan Lewis
+oracle_id: b84ab039-901e-4635-b57e-3f2dac239f38
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human
+power/toughness: 2/2
+oracle_text:
+  Noncreature, non-Equipment artifacts you control are Equipment in addition to their other types and have "Equipped creature gets +1/+0" and equip {1}.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Doctor's companion

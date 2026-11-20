@@ -1,0 +1,11 @@
+name: Rory Williams
+oracle_id: 16a44586-ea1d-45f1-b9de-da1c11f729df
+layout: normal
+mana_cost: {W}{U}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  Partner with Amy Pond
+  First strike, lifelink
+  The Last Centurion — When you cast this spell from anywhere other than exile, exile it with three time counters on it. It gains suspend. Then investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Lifelink, Investigate, The Last Centurion, Partner with, First strike, Partner

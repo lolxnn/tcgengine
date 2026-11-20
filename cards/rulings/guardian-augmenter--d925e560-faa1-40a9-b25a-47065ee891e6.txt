@@ -1,0 +1,6 @@
+name: Guardian Augmenter
+oracle_id: d925e560-faa1-40a9-b25a-47065ee891e6
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Being a commander is not a copiable characteristic; these effects do not apply to copies of a player's commander.
+- 2021-04-16 (wotc): These effects apply to any commanders you control, not just your own commander.

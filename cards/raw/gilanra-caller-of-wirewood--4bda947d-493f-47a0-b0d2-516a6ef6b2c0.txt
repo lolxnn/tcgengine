@@ -1,0 +1,10 @@
+name: Gilanra, Caller of Wirewood
+oracle_id: 4bda947d-493f-47a0-b0d2-516a6ef6b2c0
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Elf Druid
+power/toughness: 1/2
+oracle_text:
+  {T}: Add {G}. When you spend this mana to cast a spell with mana value 6 or greater, draw a card.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

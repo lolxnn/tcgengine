@@ -1,0 +1,11 @@
+name: Ezio Auditore da Firenze
+oracle_id: 3017ac79-37f1-4cc1-8efd-4add027618a2
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 3/2
+oracle_text:
+  Menace
+  Assassin spells you cast have freerunning {B}{B}. (You may cast a spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)
+  Whenever Ezio deals combat damage to a player, you may pay {W}{U}{B}{R}{G} if that player has 10 or less life. When you do, that player loses the game.
+keywords: Menace

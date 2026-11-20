@@ -1,0 +1,8 @@
+name: Endless Ranks of HYDRA
+oracle_id: 2fb76cdf-438b-48f5-aceb-db637381d052
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  For each opponent, you create a 2/1 black Villain creature token with menace.
+  Whenever your commander enters or attacks, you may pay {1}{B}. If you do, return this card from your graveyard to your hand.

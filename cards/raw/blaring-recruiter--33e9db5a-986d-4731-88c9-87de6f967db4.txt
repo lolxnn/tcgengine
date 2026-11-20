@@ -1,0 +1,10 @@
+name: Blaring Recruiter
+oracle_id: 33e9db5a-986d-4731-88c9-87de6f967db4
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Elf Warrior
+power/toughness: 2/2
+oracle_text:
+  Partner with Blaring Captain (When this creature enters, target player may put Blaring Captain into their hand from their library, then shuffle.)
+  {2}{W}: Create a 1/1 white Warrior creature token.
+keywords: Partner with, Partner

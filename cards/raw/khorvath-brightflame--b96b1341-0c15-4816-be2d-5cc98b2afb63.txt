@@ -1,0 +1,11 @@
+name: Khorvath Brightflame
+oracle_id: b96b1341-0c15-4816-be2d-5cc98b2afb63
+layout: normal
+mana_cost: {5}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 3/4
+oracle_text:
+  Partner with Sylvia Brightspear (When this creature enters, target player may put Sylvia into their hand from their library, then shuffle.)
+  Flying, haste
+  Knights your team controls have flying and haste.
+keywords: Flying, Partner with, Haste, Partner

@@ -1,0 +1,8 @@
+name: Obscuring Haze
+oracle_id: d0a31db0-69db-405c-99a3-945617900c54
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  If you control a commander, you may cast this spell without paying its mana cost.
+  Prevent all damage that would be dealt this turn by creatures your opponents control.

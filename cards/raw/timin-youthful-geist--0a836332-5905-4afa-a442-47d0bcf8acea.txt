@@ -1,0 +1,11 @@
+name: Timin, Youthful Geist
+oracle_id: 0a836332-5905-4afa-a442-47d0bcf8acea
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Creature — Spirit
+power/toughness: 3/4
+oracle_text:
+  Partner with Rhoda, Geist Avenger (When this creature enters, target player may put Rhoda into their hand from their library, then shuffle.)
+  Flying
+  At the beginning of each combat, tap up to one target creature.
+keywords: Flying, Partner with, Partner

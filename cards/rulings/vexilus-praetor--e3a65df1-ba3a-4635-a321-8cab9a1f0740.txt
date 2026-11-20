@@ -1,0 +1,5 @@
+name: Vexilus Praetor
+oracle_id: e3a65df1-ba3a-4635-a321-8cab9a1f0740
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Protection from everything means that commanders you control can't be the target of any spells or abilities, they can't be blocked, nothing can be attached to them, and all damage that would be dealt to them is prevented. They can still be affected in other ways (such as by Their Name is Death, for example).

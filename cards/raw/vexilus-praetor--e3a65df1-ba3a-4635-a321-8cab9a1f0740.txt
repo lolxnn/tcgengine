@@ -1,0 +1,11 @@
+name: Vexilus Praetor
+oracle_id: e3a65df1-ba3a-4635-a321-8cab9a1f0740
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Custodes Warrior
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Vigilance
+  Aegis of the Emperor — Commanders you control have protection from everything.
+keywords: Aegis of the Emperor, Vigilance, Flash

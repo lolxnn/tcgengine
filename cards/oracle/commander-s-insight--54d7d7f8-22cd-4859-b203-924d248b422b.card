@@ -1,0 +1,8 @@
+(card "Commander's Insight"
+  (oracle-id "54d7d7f8-22cd-4859-b203-924d248b422b")
+  (cost {X}{U}{U}{U})
+  (types instant)
+  ; Target player draws X cards plus an additional card for each time they've cast a commander from the command zone this game.
+  (spell
+    (target p (players))
+    (draw p (+ x (commander-casts p)))))

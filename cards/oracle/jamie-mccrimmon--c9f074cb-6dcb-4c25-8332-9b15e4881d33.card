@@ -1,0 +1,15 @@
+(card "Jamie McCrimmon"
+  (oracle-id "c9f074cb-6dcb-4c25-8332-9b15e4881d33")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Trample
+  (keyword trample)
+  ; Whenever you cast a historic spell, Jamie McCrimmon gets +X/+X until end of turn, where X is that spell's mana value.
+  (triggered (casts s (or artifact (supertype legendary) (subtype saga)) :by you)
+    (let n (mana-value s))
+    (effect :end-of-turn (affect this (modify-pt n n))))
+  ; Doctor's companion
+  (keyword doctors-companion))

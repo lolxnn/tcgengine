@@ -1,0 +1,7 @@
+name: Sword Coast Sailor
+oracle_id: 71248bf6-a6a2-440e-9313-a7abce05a84b
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn."

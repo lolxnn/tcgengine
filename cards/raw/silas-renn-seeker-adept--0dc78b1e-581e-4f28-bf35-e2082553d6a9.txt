@@ -1,0 +1,11 @@
+name: Silas Renn, Seeker Adept
+oracle_id: 0dc78b1e-581e-4f28-bf35-e2082553d6a9
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Legendary Artifact Creature — Human
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Whenever Silas Renn deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner, Deathtouch

@@ -1,0 +1,12 @@
+(card "Obscuring Haze"
+  (oracle-id "d0a31db0-69db-405c-99a3-945617900c54")
+  (cost {2}{G})
+  (types instant)
+  ; If you control a commander, you may cast this spell without paying its mana cost.
+  ; (113.6d: it functions wherever the card could be cast from; any player's commander will do.)
+  (static :zone any :if (> (count (permanents (and commander (controlled-by you)))) 0)
+    (affect you (alternative-cost (is this) (cost {0}))))
+  ; Prevent all damage that would be dealt this turn by creatures your opponents control.
+  (spell
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (s (and creature (controlled-by (opponents)))))))))

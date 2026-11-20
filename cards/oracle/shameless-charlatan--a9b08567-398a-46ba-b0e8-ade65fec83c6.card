@@ -1,0 +1,13 @@
+(card "Shameless Charlatan"
+  (oracle-id "a9b08567-398a-46ba-b0e8-ade65fec83c6")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "{2}{U}: This creature becomes a copy of another target creature."
+  ; (The copy effect has no duration: it lasts until the creature leaves the battlefield.)
+  (static (affect (permanents (and creature commander (owned-by you)))
+    (add-ability
+      (activated (cost {2}{U})
+        (target c (permanents (and creature other)))
+        (effect :forever (affect this (copy-of c))))))))

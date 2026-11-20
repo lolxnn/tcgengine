@@ -1,0 +1,14 @@
+(card "Sophina, Spearsage Deserter"
+  (oracle-id "095dabda-4570-4764-8d62-4a29eb19d3e6")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 4)
+  ; Menace
+  (keyword menace)
+  ; Whenever Sophina, Spearsage Deserter attacks, investigate once for each nontoken attacking creature. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this artifact: Draw a card.")
+  (triggered (attacks x (is this))
+    (for-each c (permanents (and creature attacking (not token))) (investigate)))
+  ; Partner—Friends forever (You can have two commanders if both have this ability.)
+  (keyword partner-friends-forever))

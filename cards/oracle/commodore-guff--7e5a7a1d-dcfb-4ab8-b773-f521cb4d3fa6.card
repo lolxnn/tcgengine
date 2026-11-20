@@ -1,0 +1,24 @@
+(card "Commodore Guff"
+  (oracle-id "7e5a7a1d-dcfb-4ab8-b773-f521cb4d3fa6")
+  (cost {1}{U}{R}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes guff)
+  (loyalty 5)
+  ; At the beginning of your end step, put a loyalty counter on another target planeswalker you control.
+  (triggered (step-begins end :of you)
+    (target t (permanents (and planeswalker other (controlled-by you))))
+    (put-counters t loyalty 1))
+  ; +1: Create a 1/1 red Wizard creature token with "{T}: Add {R}. Spend this mana only to cast a planeswalker spell."
+  (loyalty-ability +1
+    (create-tokens 1
+      (token "Wizard" (types creature) (subtypes wizard) (colors red) (pt 1 1)
+        (activated (cost (tap)) (add-mana you {R} :only (and spell planeswalker))))))
+  ; −3: You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control.
+  ; (X is read once as the ability resolves; ruling.)
+  (loyalty-ability -3
+    (let n (count (permanents (and planeswalker (controlled-by you)))))
+    (draw you n)
+    (together (for-each p (opponents) (damage this n p))))
+  ; Commodore Guff can be your commander.
+  (keyword can-be-your-commander))
