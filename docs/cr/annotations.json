@@ -2972,6 +2972,18 @@
       "text_hash": "dd47292ccdeae8f0"
     },
     {
+      "rule": "702.28b",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword shadow: block-restriction (has shadow) and can-block-only (has shadow).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "37ae65c14fdbb540"
+    },
+    {
       "rule": "702.34a",
       "status": "implemented",
       "reasoning": "Flashback is a prelude keyword with a mana parameter: a static ability functioning in the graveyard that gives a casting permission coupled with an alternative cost and an exile rider (may-cast :from graveyard :cost … :exile). The rider is recorded on the spell when it's cast this way (StackData.flashback), so it survives the loss of the ability. Granted flashback with a computed cost: (add-ability (keyword flashback (mana-cost-of it))).",

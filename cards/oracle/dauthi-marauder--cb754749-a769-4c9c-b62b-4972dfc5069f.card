@@ -1,0 +1,8 @@
+(card "Dauthi Marauder"
+  (oracle-id "cb754749-a769-4c9c-b62b-4972dfc5069f")
+  (cost {2}{B})
+  (types creature)
+  (subtypes dauthi minion)
+  (pt 3 1)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow))

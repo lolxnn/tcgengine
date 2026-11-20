@@ -44,3 +44,29 @@ fn prowess() {
     d.pass_until(|g| g.turn_number() == 2);
     assert_eq!(pt(&d, mage), (Some(1), Some(3)), "until end of turn");
 }
+
+/// Shadow: blocked only by creatures with shadow, and blocks only creatures with shadow.
+/// CR: 702.28b
+#[test]
+fn shadow() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Dauthi Marauder", "Runeclaw Bear"], ..Spec::default() },
+        Spec { battlefield: vec!["Siege Mastodon", "Dauthi Marauder"], ..Spec::default() },
+    );
+    let mine = d.find(P0, "Dauthi Marauder", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let mastodon = d.find(P1, "Siege Mastodon", true);
+    let theirs = d.find(P1, "Dauthi Marauder", true);
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: mine, defender: P1 });
+    d.answer(Response::Attack { attacker: bear, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Blockers))));
+    let blocks: Vec<Response> = legal(&d).into_iter().filter(|r| matches!(r, Response::Block { .. })).collect();
+    assert!(blocks.contains(&Response::Block { blocker: theirs, attacker: mine }), "shadow blocks shadow");
+    assert!(!blocks.contains(&Response::Block { blocker: mastodon, attacker: mine }), "no shadow can't block shadow");
+    assert!(!blocks.contains(&Response::Block { blocker: theirs, attacker: bear }), "shadow can't block no shadow");
+    assert!(blocks.contains(&Response::Block { blocker: mastodon, attacker: bear }));
+}
