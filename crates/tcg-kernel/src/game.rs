@@ -513,7 +513,22 @@ fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), allo
                     && d.subtypes.iter().any(|s| s == "time")
                     && d.subtypes.iter().any(|s| s == "doctor")
             };
+            // 702.124j: each names the other in its partner-with ability.
+            let names_other = |c: CardId, other: CardId| {
+                db.def(c).abilities.iter().any(|x| match x {
+                    Ability::Keyword(k, args) if k == "partner-with" => {
+                        matches!(args.first(), Some(tcg_ir::Expr::PredLit(p)) if **p == tcg_ir::Pred::NameIs(name(other)))
+                    }
+                    _ => false,
+                })
+            };
+            let same_text =
+                ["partner-character-select", "partner-father-and-son", "partner-friends-forever", "partner-survivors"]
+                    .iter()
+                    .any(|k| has(a, k) && has(b, k));
             let ok = (has(a, "partner") && has(b, "partner"))
+                || same_text
+                || (names_other(a, b) && names_other(b, a))
                 || (has(a, "choose-a-background") && background(b))
                 || (has(b, "choose-a-background") && background(a))
                 || (has(a, "doctors-companion") && doctor(b))

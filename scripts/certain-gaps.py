@@ -90,9 +90,13 @@ def gaps_of(card, have):
             if ('keyword', 'partner with') not in out:
                 out.append(('keyword', 'partner with'))
             continue
-        if k['name'] == 'partner' and re.search(r'\bPartner—', text) and 'partner—text' not in have:
-            if ('keyword', 'partner—text') not in out:
-                out.append(('keyword', 'partner—text'))
+        # 702.124i: the four "partner—[text]" variants are prelude keywords; any other is a gap.
+        m = re.search(r'\bPartner—([A-Za-z& ]+)', text)
+        if k['name'] == 'partner' and m:
+            variant = 'partner ' + m.group(1).strip().lower().replace(' & ', ' and ')
+            if variant.replace(' ', '-') not in {v.replace(' ', '-') for v in have} and variant not in have:
+                if ('keyword', 'partner—' + m.group(1).strip().lower()) not in out:
+                    out.append(('keyword', 'partner—' + m.group(1).strip().lower()))
             continue
         if k['class'] in ('702', '701') and k['rule'] not in have and k['name'] not in have:
             g = ('keyword', k['rule'])

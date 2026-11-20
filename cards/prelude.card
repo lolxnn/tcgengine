@@ -171,6 +171,22 @@
 (defkeyword partner ())
 (defkeyword choose-a-background ())
 (defkeyword doctors-companion ())
+; 702.124i Partner—[text]: the four variants; two commanders need the same one.
+(defkeyword partner-character-select ())
+(defkeyword partner-father-and-son ())
+(defkeyword partner-friends-forever ())
+(defkeyword partner-survivors ())
+; 702.124j Partner with [name]: (keyword partner-with (name "Other Card")). Deck construction
+; (each names the other), and "When this permanent enters, target player may search their library
+; for a card named [name], reveal it, put it into their hand, then shuffle."
+(defkeyword partner-with ((mate pred))
+  (triggered (enters x (is this))
+    (target p (players))
+    (may :by p
+      (search c p library mate 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle p))))
 ; 903.3a "[This card] can be your commander."
 (defkeyword can-be-your-commander ())
 ; 903.5b, 100.2a: "A deck can have any number of cards named [this card]." / "… up to N …".

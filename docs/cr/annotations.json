@@ -3434,8 +3434,8 @@
     },
     {
       "rule": "702.124",
-      "status": "partial",
-      "reasoning": "Deck construction: partner, choose a Background, Doctor's companion (prelude keywords read by the deck checks). Not built: partner with [name] (and its trigger) and partner—[text]; the certain-gap detector lists both.",
+      "status": "implemented",
+      "reasoning": "Deck construction (Game::new, commander_deck): partner, partner—[text] (the four variants as keywords: two commanders need the same), partner with [name] (each names the other; its enters trigger searches for the named card: prelude), choose a Background, Doctor's companion.",
       "code": [
         "crates/tcg-kernel/src/game.rs",
         "cards/prelude.card"
@@ -3456,6 +3456,32 @@
         "commander"
       ],
       "text_hash": "389bffe944573fec"
+    },
+    {
+      "rule": "702.124i",
+      "status": "implemented",
+      "reasoning": "Four keywords (partner-character-select, partner-father-and-son, partner-friends-forever, partner-survivors); two commanders need the same.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "2e3dab00083bd010"
+    },
+    {
+      "rule": "702.124j",
+      "status": "implemented",
+      "reasoning": "defkeyword partner-with ((mate pred)): (keyword partner-with (name \"X\")); the deck check reads the name; the enters trigger lets the target player search for it.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "9e22853fbbaed0ff"
     },
     {
       "rule": "702.168a",

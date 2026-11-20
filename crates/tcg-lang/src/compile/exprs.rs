@@ -299,6 +299,11 @@ pub(super) fn pred_opt(x: Option<&Sx>, cx: &mut Cx) -> Result<Pred, Error> {
 /// ir-v2 §7.4
 pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
     if let Some(a) = x.atom() {
+        // A keyword's predicate parameter shadows a built-in predicate of the same name (a
+        // parameter named `other` once silently meant "other than this").
+        if let Some((b, Ty::Pred)) = cx.lookup(a) {
+            return Ok(Pred::Param(Box::new(Expr::Var(b))));
+        }
         return Ok(match a {
             "any" => Pred::Any,
             "tapped" => Pred::Tapped,
@@ -316,11 +321,7 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
                 Pred::Type(CardType::parse(a).expect("known type"))
             }
-            // A keyword's predicate parameter.
-            _ => match cx.lookup(a) {
-                Some((b, Ty::Pred)) => Pred::Param(Box::new(Expr::Var(b))),
-                _ => return err(x, format!("unknown predicate `{a}`")),
-            },
+            _ => return err(x, format!("unknown predicate `{a}`")),
         });
     }
     let l = list(x, "a predicate")?;

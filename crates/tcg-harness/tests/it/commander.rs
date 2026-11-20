@@ -494,3 +494,76 @@ fn eminence() {
     assert_eq!(targets, 1, "it triggers once: the battlefield copy doesn't function in the command zone");
     assert_eq!(pt(&d, stray), (Some(4), Some(4)), "+3/+3 from the command zone");
 }
+
+/// 702.124j: "partner with [name]": two commanders that name each other; and when one enters, a
+/// target player may search their library for the other.
+/// CR: 702.124j, 702.124i
+#[test]
+fn partner_with() {
+    let src = r#"(card "Pal A" (cost {G}) (supertypes legendary) (types creature) (pt 1 1) (keyword partner-with (name "Pal B")))
+(card "Pal B" (cost {G}) (supertypes legendary) (types creature) (pt 1 1) (keyword partner-with (name "Pal A")))
+(card "Pal C" (cost {G}) (supertypes legendary) (types creature) (pt 1 1) (keyword partner-with (name "Pal B")))
+(card "Friend D" (cost {G}) (supertypes legendary) (types creature) (pt 1 1) (keyword partner-friends-forever))
+(card "Friend E" (cost {G}) (supertypes legendary) (types creature) (pt 1 1) (keyword partner-friends-forever))"#;
+    let root = tcg_harness::repo_root();
+    let mut pool = tcg_harness::pool(&root);
+    pool.extend(cards(src));
+    let db = std::sync::Arc::new(CardDb::with_keywords(pool, tcg_harness::keywords(&root)).unwrap());
+    let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n}"));
+    let setup = |a: &str, b: &str| Setup {
+        players: vec![
+            PlayerSetup { commanders: vec![id(a), id(b)], ..PlayerSetup::deck(vec![id("Forest"); 98]) },
+            PlayerSetup { commanders: vec![id("Melira, Sylvok Outcast")], ..PlayerSetup::deck(vec![id("Forest"); 99]) },
+        ],
+        seed: 1,
+        limits: Limits::default(),
+        options: Options { commander: Some(CommanderOptions::default()), ..Options::default() },
+    };
+    assert!(Game::new(db.clone(), setup("Pal A", "Pal B")).is_ok(), "each names the other");
+    assert!(Game::new(db.clone(), setup("Friend D", "Friend E")).is_ok(), "the same partner—[text]");
+    assert!(
+        matches!(Game::new(db.clone(), setup("Pal C", "Pal B")), Err(SetupError::Commander(_))),
+        "Pal B names Pal A"
+    );
+    // The search: Pal A enters; its controller targets themself and finds Pal B.
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Forest"],
+            hand: vec!["Pal A"],
+            library: Some([vec!["Forest"; 20], vec!["Pal B"]].concat()),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Pal A", &[], vec![]);
+    for _ in 0..10 {
+        d.pass_until(|g| {
+            g.stack_len() == 0 && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
+                || g.pending().is_some_and(|p| !matches!(p.kind, DecisionKind::Priority))
+        });
+        let r = match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseTarget { .. }) => Response::Target(TargetChoice::Player(P0)),
+            Some(DecisionKind::YesNo { .. }) => Response::Bool(true),
+            Some(DecisionKind::ChooseObject { from, .. }) => Response::Object(from[0]),
+            _ => break,
+        };
+        d.answer(r);
+    }
+    let hand = d.game.view(Audience::Omniscient).players[0].hand.clone();
+    assert!(hand.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Pal B")), "found its partner");
+}
+
+/// A keyword's predicate parameter shadows a built-in predicate of the same name.
+#[test]
+fn keyword_parameter_shadows_builtin() {
+    let prelude = tcg_lang::load_prelude(
+        &(std::fs::read_to_string("../../cards/prelude.card").unwrap()
+            + "\n(defkeyword shadow-test ((other pred)) (static (affect (permanents (and creature other)) (modify-pt 1 0))))"),
+    )
+    .unwrap();
+    let kws = prelude.keywords().unwrap();
+    let (_, abilities) = kws.iter().find(|(k, _)| k == "shadow-test").unwrap();
+    let text = format!("{abilities:?}");
+    assert!(text.contains("Param(") && !text.contains("Other"), "{text}");
+}
