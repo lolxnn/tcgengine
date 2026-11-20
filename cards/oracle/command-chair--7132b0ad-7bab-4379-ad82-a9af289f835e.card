@@ -1,0 +1,12 @@
+(card "Command Chair"
+  (oracle-id "7132b0ad-7bab-4379-ad82-a9af289f835e")
+  (cost {6})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; {T}: Add three mana of any one color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 3))
+  ; {T}: Add X mana of any one color, where X is the greatest mana value among commanders you control.
+  ; (Ruling: any commanders you control, on the battlefield.)
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :times (max-over c (permanents (and commander (controlled-by you))) (mana-value c)))))

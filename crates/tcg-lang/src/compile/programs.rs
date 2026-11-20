@@ -628,6 +628,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 (Some(":end-of-turn"), _) => Duration::EndOfTurn,
                 (Some(":forever"), _) => Duration::Forever,
                 (Some(":until-your-next-turn"), _) => Duration::UntilYourNextTurn,
+                (Some(":until-end-of-your-next-turn"), _) => Duration::ThroughYourNextTurn,
                 (_, Some(":during-next-turn-of")) => {
                     let p = list(d, "(:during-next-turn-of P)")?
                         .get(1)

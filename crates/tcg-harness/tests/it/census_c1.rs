@@ -1174,3 +1174,76 @@ fn painful_mana_ability() {
     idle(&mut d);
     assert_eq!(d.game.life(P0), 19);
 }
+
+/// "Until the end of your next turn": applies now, through the opponent's turn and the
+/// controller's next turn, and ends in that turn's cleanup.
+/// CR: 611.2a, 514.2
+#[test]
+fn until_end_of_your_next_turn() {
+    let src = r#"(card "Long Growth" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (effect :until-end-of-your-next-turn (affect t (modify-pt 2 2)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Runeclaw Bear"], hand: vec!["Long Growth"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let start = d.game.turn_number();
+    d.cast(P0, "Long Growth", &[TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    let power = |d: &Driver| d.game.chars(bear).and_then(|c| c.power);
+    assert_eq!(power(&d), Some(4), "now");
+    d.pass_until(|g| g.turn_number() == start + 1 && g.step() == Some(Step::PrecombatMain));
+    assert_eq!(power(&d), Some(4), "through the opponent's turn");
+    d.pass_until(|g| g.turn_number() == start + 2 && g.step() == Some(Step::End));
+    assert_eq!(power(&d), Some(4), "through the end step of your next turn");
+    d.pass_until(|g| g.turn_number() == start + 3);
+    assert_eq!(power(&d), Some(2), "ended in that turn's cleanup");
+}
+
+/// 122.1d: a tapped permanent with a stun counter doesn't untap in its untap step; one stun
+/// counter is removed instead, and it untaps the next time.
+/// CR: 122.1d, 502.3
+#[test]
+fn stun_counters() {
+    let src = r#"(card "Stunner" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (tap t) (put-counters t stun 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Stunner"], ..Spec::default() },
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+    );
+    let bear = d.find(P1, "Runeclaw Bear", true);
+    let start = d.game.turn_number();
+    d.cast(P0, "Stunner", &[TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    let tapped =
+        |d: &Driver| d.game.view(Audience::Omniscient).battlefield.iter().find(|o| o.id == bear).map(|o| o.tapped);
+    d.pass_until(|g| g.turn_number() == start + 1 && g.step() == Some(Step::PrecombatMain));
+    assert_eq!(tapped(&d), Some(true), "the stun counter was removed instead");
+    d.pass_until(|g| g.turn_number() == start + 3 && g.step() == Some(Step::PrecombatMain));
+    assert_eq!(tapped(&d), Some(false), "no counter left: it untaps");
+}
+
+/// "Add three mana of any one color": one color chosen, three mana of it; and a spending
+/// restriction is kept on mana of a chosen color (106.6).
+/// CR: 106.1a, 106.6
+#[test]
+fn mana_of_any_one_color() {
+    let src = r#"(card "Triple Prism" (cost {0}) (types artifact)
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 3)))
+(card "Triple Red" (cost {R}{R}{R}) (types sorcery) (spell (draw you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Triple Prism"], hand: vec!["Triple Red"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Triple Red", false);
+    assert!(legal(&d).contains(&Response::Cast(card)), "three red from one activation");
+    d.answer(Response::Cast(card));
+    let prism = legal(&d).into_iter().find(|r| matches!(r, Response::ActivateMana { .. })).expect("the prism");
+    d.answer(prism);
+    // Red is the fourth color (W U B R G).
+    d.answer(Response::Number(3));
+    assert_eq!(d.game.pool(P0)[3], 3);
+}

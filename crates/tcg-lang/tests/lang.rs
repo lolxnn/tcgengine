@@ -83,16 +83,17 @@ fn scopes_end_with_their_block() {
 /// Forms that would compile and silently do nothing are rejected: counters with rules the
 /// engine doesn't implement, and triggers in zones the kernel doesn't listen to (found by the
 /// K8 probe's agents).
-/// CR: 122.1a, 122.1b, 122.1d, 113.6
+/// CR: 122.1a, 122.1b, 113.6
 #[test]
 fn silent_forms_are_rejected() {
     let card =
         |body: &str| format!("(card \"T\" (cost {{1}}) (types creature) (pt 1 1) (activated (cost (tap)) {body}))");
-    for (kind, rule) in [("stun", "122.1d"), ("flying", "122.1b"), ("shield", "122.1c"), ("+1/+0", "122.1a")] {
+    for (kind, rule) in [("flying", "122.1b"), ("shield", "122.1c"), ("+1/+0", "122.1a")] {
         let e = one(&card(&format!("(put-counters this {kind} 1)"))).unwrap_err();
         assert!(e.contains(rule), "{kind}: {e}");
     }
-    for kind in ["+1/+1", "-1/-1", "charge", "lore"] {
+    // Stun counters are implemented now (122.1d, census r1 gap round).
+    for kind in ["+1/+1", "-1/-1", "charge", "lore", "stun"] {
         assert!(
             one(&card(&format!("(put-counters this {kind} 1)"))).is_ok(),
             "{kind} has no rule of its own, or is implemented"

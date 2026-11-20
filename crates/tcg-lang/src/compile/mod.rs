@@ -170,7 +170,6 @@ pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
     } else {
         match n.as_str() {
             "shield" => Some("122.1c"),
-            "stun" => Some("122.1d"),
             "defense" => Some("122.1g"),
             "finality" => Some("122.1h"),
             "rad" => Some("122.1i"),

@@ -94,7 +94,7 @@ impl Game {
             .to_vec()
             .into_iter()
             .filter(|e| match &e.duration {
-                Duration::UntilYourNextTurn => e.ctx.you == player,
+                Duration::UntilYourNextTurn | Duration::ThroughYourNextTurn => e.ctx.you == player,
                 Duration::DuringNextTurnOf(p) | Duration::ThroughNextUntapOf(p) => {
                     self.eval(e.ctx, &e.env, p).players().contains(&player)
                 }

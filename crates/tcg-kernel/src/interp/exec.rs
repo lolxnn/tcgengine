@@ -394,7 +394,7 @@ impl Game {
                 };
                 Next::Ask(Frame::Program(f.clone()), by, DecisionKind::ChooseNumber { reason, min: 0, max })
             }
-            Some(Wait::Color { who, colors }) => {
+            Some(Wait::Color { who, colors, .. }) => {
                 let max = colors.len() as u32 - 1;
                 Next::Ask(
                     Frame::Program(f.clone()),
@@ -626,10 +626,10 @@ impl Game {
                 f.env[bind as usize] = Value::Int(i64::from(v));
                 Next::Keep(Frame::Program(f))
             }
-            (Some(Wait::Color { who, colors }), Response::Number(i)) => {
+            (Some(Wait::Color { who, colors, amount, only }), Response::Number(i)) => {
                 let color = colors[i as usize];
                 let source = self.mana_source(f.ctx.this);
-                let e = Event::AddMana { player: who, color, amount: 1, source, only: None };
+                let e = Event::AddMana { player: who, color, amount, source, only };
                 if let Some(buf) = f.together.last_mut() {
                     buf.push(e);
                     return Next::Keep(Frame::Program(f));

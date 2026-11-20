@@ -610,6 +610,8 @@ impl Game {
             Verb::AddMana { who, mana, times, only } => {
                 let p = player(self, who)?;
                 let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
+                let restriction =
+                    only.as_ref().map(|o| crate::state::Restriction { only: o.clone(), this: ctx.this, you: ctx.you });
                 match mana {
                     ManaSpec::Exactly(c) => {
                         // 106.3: tagged with what produced it; 106.6: restricted when the ability says.
@@ -638,18 +640,23 @@ impl Game {
                         }
                         (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
                     }
+                    // "Add N mana of any one color": one color chosen, all N of it (none for 0).
+                    ManaSpec::OneOf(_) if k == 0 => (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved),
                     ManaSpec::OneOf(colors) => {
-                        f.wait = Some(Wait::Color { who: p, colors: colors.clone() });
+                        f.wait = Some(Wait::Color { who: p, colors: colors.clone(), amount: k, only: restriction });
                         return Some(self.ask_wait(f));
                     }
                     // 903.4, 903.4f: a color of the commanders' identity; none without one.
+                    ManaSpec::Identity(_) if k == 0 => {
+                        (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
+                    }
                     ManaSpec::Identity(who) => {
                         let bits = self.commander_identity(&ev(self, who).players());
                         let colors: Vec<u8> = (0..5u8).filter(|c| bits & (1 << c) != 0).collect();
                         if colors.is_empty() {
                             (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
                         } else {
-                            f.wait = Some(Wait::Color { who: p, colors });
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
                             return Some(self.ask_wait(f));
                         }
                     }

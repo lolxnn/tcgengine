@@ -285,7 +285,9 @@ impl Game {
                                 matches!(
                                     e.duration,
                                     tcg_ir::Duration::EndOfTurn | tcg_ir::Duration::NextTime { this_turn: true }
-                                )
+                                ) || (e.duration == tcg_ir::Duration::ThroughYourNextTurn
+                                    && e.started
+                                    && e.ctx.you == self.state.active())
                             })
                             .map(|e| Event::EndEffect { id: e.id }),
                     )

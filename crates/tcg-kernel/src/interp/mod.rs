@@ -90,9 +90,13 @@ enum Wait {
         at: Path,
         capture: Option<u16>,
     },
+    /// One color for all `amount` mana ("add three mana of any one color"), with the ability's
+    /// spending restriction (106.6).
     Color {
         who: PlayerId,
         colors: Vec<u8>,
+        amount: u32,
+        only: Option<crate::state::Restriction>,
     },
     /// `choose-player`
     Player {

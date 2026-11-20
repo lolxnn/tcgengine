@@ -175,6 +175,15 @@ impl Game {
                 f.queue.remove(0);
                 continue;
             }
+            // 122.1d: a permanent with a stun counter that would become untapped has one stun
+            // counter removed instead (after prohibitions: one that couldn't untap anyway keeps it).
+            if let Event::Untap { object } = f.queue[0].event
+                && self.state.object(object).is_some_and(|o| o.counters.iter().any(|(k, n)| k == "stun" && *n > 0))
+            {
+                f.queue[0].event =
+                    Event::RemoveCounters { object, kind: alloc::string::String::from("stun"), amount: 1 };
+            }
+            let pend = &f.queue[0];
             let mut cands = self.replacements(pend, pend.cause);
             match cands.len() {
                 0 => {

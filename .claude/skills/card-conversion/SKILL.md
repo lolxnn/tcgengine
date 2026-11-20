@@ -36,7 +36,7 @@ first rung that works:
    completing a dungeon): block such a card with the gap id `quarantine/dungeons`, and don't
    write the rest of it. Predefined tokens (111.10) are prelude verbs too:
    `(create-treasures N)`, `(create-food N)`, `(create-mutagens N)`, `(create-blood N)`, `(create-junk N)`, `(create-clues N)` (not investigating); `(exchange-control A B)` (701.12); write one inline only if
-   the prelude lacks it. Color counts are predicates: `colorless`, `monocolored`, `multicolored`. A party (700.8) is `(party-size P)`. "This ability costs {N} less to activate …" is a computed generic part, `(cost {G} (mana-x (- N REDUCTION)))`; "activated abilities of PRED cost {N} less" is `(static (ability-cost-reduction PRED N [:min-one]))`.
+   the prelude lacks it. Color counts are predicates: `colorless`, `monocolored`, `multicolored`. A party (700.8) is `(party-size P)`. Durations: `:end-of-turn`, `:until-your-next-turn`, `:until-end-of-your-next-turn`, `:forever`. "This ability costs {N} less to activate …" is a computed generic part, `(cost {G} (mana-x (- N REDUCTION)))`; "activated abilities of PRED cost {N} less" is `(static (ability-cost-reduction PRED N [:min-one]))`.
    Pitfall: a binding in a prelude definition is renamed by hygiene everywhere it appears, also
    as the value of an option (`:position bottom` with a binding named `bottom`); the compiler
    now rejects unknown option values, but name bindings unlike option values.

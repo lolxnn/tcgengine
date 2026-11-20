@@ -179,6 +179,10 @@ impl Game {
             if e.duration == tcg_ir::Duration::UntilYourNextTurn && began.contains(&e.ctx.you) {
                 out.push((Cause::Procedure, Event::EndEffect { id: e.id }, None));
             }
+            // "Until the end of your next turn": that turn has begun; it ends in its cleanup.
+            if e.duration == tcg_ir::Duration::ThroughYourNextTurn && !e.started && began.contains(&e.ctx.you) {
+                out.push((Cause::Procedure, Event::EffectStarted { id: e.id }, None));
+            }
         }
         // One-way durations (611.2b, S4): end the first time the condition fails.
         for e in self.state.effects().to_vec() {

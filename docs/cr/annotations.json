@@ -222,12 +222,14 @@
     {
       "rule": "106.6",
       "status": "implemented",
-      "reasoning": "(add-mana P MANA :only PRED): restricted mana is kept per unit with its predicate, the mana ability's source and controller; spendable only when paying for a spell or ability whose spell/source matches. Afford treats restricted supply as unknown.",
+      "reasoning": "A spending restriction (:only PRED) is kept on mana of a chosen color too (Wait::Color carries it, with the amount: 'add three mana of any one color'); castability reads the card as the spell it would become (the casting probe), so 'only to cast your commander' pays for the commander.",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/state/mod.rs"
+        "crates/tcg-kernel/src/state/mod.rs",
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k7"
@@ -791,6 +793,18 @@
         "k4"
       ],
       "text_hash": "6e689d7cfdc0f4bf"
+    },
+    {
+      "rule": "122.1d",
+      "status": "implemented",
+      "reasoning": "A permanent with a stun counter that would become untapped has one stun counter removed instead: a game-rule replacement in the propose step, after prohibitions (one that can't untap anyway keeps its counter). The compiler's counter guard no longer refuses stun.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "b71c0cd00e3bcd96"
     },
     {
       "rule": "122.1f",
@@ -2171,6 +2185,14 @@
         "k4"
       ],
       "text_hash": "4993902052936e3c"
+    },
+    {
+      "rule": "611.2a",
+      "reasoning": "Durations: :end-of-turn, :until-your-next-turn, :until-end-of-your-next-turn (ThroughYourNextTurn: started as the controller's next turn begins, ended in its cleanup), :forever, :while, :next-time.",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "text_hash": "eb6a2fffef3016d6"
     },
     {
       "rule": "611.2b",

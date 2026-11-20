@@ -1293,6 +1293,9 @@ pub enum Duration {
     },
     /// "Until your next turn": ends as the controller's next turn begins.
     UntilYourNextTurn,
+    /// 611.2a "until the end of your next turn": applies now; marked started as the
+    /// controller's next turn begins, and ends in that turn's cleanup step (514.2).
+    ThroughYourNextTurn,
     /// 724.1-like delayed start: inactive until the player's next turn begins; ends with it.
     DuringNextTurnOf(Expr),
     /// "… doesn't untap during its controller's next untap step": ends when that player's next

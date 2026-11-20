@@ -698,3 +698,28 @@ fn commander_dies_trigger() {
     }
     assert_eq!(d.game.life(P0), 45, "a commander died");
 }
+
+/// Jeweled Lotus: three mana of one color, spendable only on your commander (the restriction
+/// kept on chosen-color mana, 106.6).
+/// CR: 106.6, 903.3
+#[test]
+fn jeweled_lotus_only_for_your_commander() {
+    let src = r#"(card "Green Drop" (cost {G}) (types sorcery) (spell (draw you 1)))"#;
+    let d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![
+            Spec {
+                battlefield: vec!["Jeweled Lotus"],
+                hand: vec!["Green Drop"],
+                commanders: vec!["Melira, Sylvok Outcast"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let drop = d.find(P0, "Green Drop", false);
+    assert!(!legal(&d).contains(&Response::Cast(drop)), "the Lotus's mana can't pay for another spell");
+    let melira = d.game.view(Audience::Omniscient).command.iter().map(|o| o.id).next().unwrap();
+    assert!(legal(&d).contains(&Response::Cast(melira)), "but can pay for your commander");
+}
