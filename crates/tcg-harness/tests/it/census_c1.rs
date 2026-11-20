@@ -1895,3 +1895,137 @@ fn copy_except_not_legendary() {
     assert_eq!(makers.len(), 3, "the original and two non-legendary copies");
     assert_eq!(makers.iter().filter(|&&o| d.game.chars(o).unwrap().supertypes.is_empty()).count(), 2);
 }
+
+/// 508.4: a card put onto the battlefield tapped and attacking attacks (never declared: its own
+/// "whenever this attacks" doesn't trigger) and deals combat damage.
+/// CR: 508.4
+#[test]
+fn put_onto_battlefield_attacking() {
+    let src = r#"(card "Ambusher" (cost {0}) (types creature) (pt 1 1)
+  (triggered (attacks x (is this))
+    (choose c (cards-in you hand creature) :by you :up-to 1)
+    (move c :to battlefield :tapped :attacking)))
+(card "Sneaky Bear" (cost {5}) (types creature) (pt 3 3)
+  (triggered (attacks x (is this)) (gain-life you 100)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Ambusher"], hand: vec!["Sneaky Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let amb =
+        d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Ambusher")).unwrap();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: amb, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    for _ in 0..40 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseObject { .. }) => {
+                let r = legal(&d).into_iter().find(|r| matches!(r, Response::Object(_))).unwrap();
+                d.answer(r);
+            }
+            _ if d.game.step() == Some(Step::EndOfCombat) => break,
+            Some(DecisionKind::Priority) => d.answer(Response::Pass),
+            _ => {
+                let r = legal(&d)[0].clone();
+                d.answer(r);
+            }
+        }
+    }
+    let bear = d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Sneaky Bear"));
+    assert!(bear.is_some_and(|b| d.game.view(Audience::Omniscient).battlefield.iter().any(|o| o.id == b && o.tapped)));
+    assert_eq!(d.game.life(P1), 16, "1 + 3: the bear attacked");
+    assert_eq!(d.game.life(P0), 20, "never declared: no attack trigger");
+}
+
+/// 700.5, 700.5a: devotion counts colored, hybrid (once) symbols among the mana costs of your
+/// permanents, the God's own cost included, before its own type change.
+/// CR: 700.5, 700.5a
+#[test]
+fn devotion() {
+    let src = r#"(card "Test God" (cost {3}{R}) (supertypes legendary) (types enchantment creature) (pt 6 5)
+  (static :if (< (devotion you red) 5) (affect this (set-types enchantment)))
+  (activated (cost {0}) (gain-life you (devotion you red green))))
+(card "Red Rock" (cost {R}{R}) (types artifact))
+(card "Hybrid Rock" (cost {R/G}) (types artifact))"#;
+    let god_is_creature = |extra: usize| {
+        let mut bf = vec!["Test God", "Red Rock", "Hybrid Rock"];
+        bf.extend(std::iter::repeat_n("Red Rock", extra));
+        let d = tcg_harness::scenario_with(cards(src), Spec { battlefield: bf, ..Spec::default() }, Spec::default());
+        let god = d
+            .game
+            .battlefield()
+            .iter()
+            .copied()
+            .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Test God"))
+            .unwrap();
+        (d.game.chars(god).unwrap().is(tcg_ir::CardType::Creature), d, god)
+    };
+    assert!(!god_is_creature(0).0, "1 + 2 + 1 = 4");
+    let (creature, mut d, god) = god_is_creature(1);
+    assert!(creature, "4 + 2 = 6");
+    d.activate(god);
+    d.pay(vec![]);
+    while d.game.stack_len() > 0 {
+        d.answer(Response::Pass);
+    }
+    assert_eq!(d.game.life(P0), 26, "red and green: 1 + 2 + 2 + 1 (the hybrid once)");
+}
+
+/// 201.2b: "differently named": the number of different names among a set.
+/// CR: 201.2b
+#[test]
+fn names_among() {
+    let src = r#"(card "Name Counter" (cost {0}) (types artifact)
+  (activated (cost {0}) (gain-life you (names-among (permanents (controlled-by you))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Name Counter", "Runeclaw Bear", "Runeclaw Bear", "Island", "Island", "Forest"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let nc = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Name Counter"))
+        .unwrap();
+    d.activate(nc);
+    d.pay(vec![]);
+    while d.game.stack_len() > 0 {
+        d.answer(Response::Pass);
+    }
+    assert_eq!(d.game.life(P0), 24, "Name Counter, Runeclaw Bear, Island, Forest");
+}
+
+/// 702.73a: a changeling is every creature type (205.3m's list, not only the pool's).
+/// CR: 702.73a, 205.3m
+#[test]
+fn changeling() {
+    let src = r#"(card "Shapeshifter" (cost {0}) (types creature) (subtypes shapeshifter) (pt 1 1) (keyword changeling))
+(card "Type Counter" (cost {0}) (types artifact)
+  (activated (cost {0})
+    (gain-life you (+ (count (permanents (subtype elf))) (+ (count (permanents (subtype goblin))) (count (permanents (subtype kraken))))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Type Counter", "Shapeshifter", "Runeclaw Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let tc = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Type Counter"))
+        .unwrap();
+    d.activate(tc);
+    d.pay(vec![]);
+    while d.game.stack_len() > 0 {
+        d.answer(Response::Pass);
+    }
+    assert_eq!(d.game.life(P0), 23, "an Elf, a Goblin and a Kraken; the Bear is none");
+}

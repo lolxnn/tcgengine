@@ -340,7 +340,18 @@ impl Game {
             },
             supertypes: d.supertypes.clone(),
             types: d.types.clone(),
-            subtypes: d.subtypes.clone(),
+            // 702.73a: changeling is a characteristic-defining ability (every creature type),
+            // applied first in layer 4 (613.3): part of the base here, so a later "loses all
+            // abilities" doesn't take the types away, and a copy has it through the keyword.
+            subtypes: if d.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "changeling")) {
+                let mut s = d.subtypes.clone();
+                s.extend(tcg_ir::CREATURE_TYPES.iter().map(|t| String::from(*t)));
+                s.sort();
+                s.dedup();
+                s
+            } else {
+                d.subtypes.clone()
+            },
             // 111.3: a token's P/T set by the effect that created it.
             power: o.base_pt.map(|p| p.0).or(d.power),
             toughness: o.base_pt.map(|p| p.1).or(d.toughness),

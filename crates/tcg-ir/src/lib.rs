@@ -8,6 +8,8 @@
 
 extern crate alloc;
 
+mod creature_types;
+pub use creature_types::CREATURE_TYPES;
 pub mod prog;
 pub use prog::*;
 

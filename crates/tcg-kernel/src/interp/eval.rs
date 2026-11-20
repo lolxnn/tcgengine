@@ -352,6 +352,18 @@ impl Game {
                 let bits = ev(set).objects().into_iter().filter_map(cv).fold(0u8, |m, c| m | (c.colors & 0x1f));
                 Value::Int(i64::from(bits.count_ones()))
             }
+            Expr::NamesAmong(set) => {
+                let mut seen: Vec<alloc::string::String> = Vec::new();
+                for o in ev(set).objects() {
+                    if let Some(c) = cv(o)
+                        && !c.name.is_empty()
+                        && !seen.contains(&c.name)
+                    {
+                        seen.push(c.name.clone());
+                    }
+                }
+                Value::Int(seen.len() as i64)
+            }
             Expr::CardTypesAmong(set) => {
                 let mut seen: Vec<tcg_ir::CardType> = Vec::new();
                 for o in ev(set).objects() {
@@ -364,6 +376,30 @@ impl Game {
                     }
                 }
                 Value::Int(seen.len() as i64)
+            }
+            // 700.5, 700.5a: read through `cv` (control and copy effects applied, not type
+            // changes: a God's "isn't a creature" doesn't change its own mana cost).
+            Expr::Devotion(ps, mask) => {
+                let players = ev(ps).players();
+                let mut n = 0i64;
+                for &o in self.state.battlefield() {
+                    let Some(c) = cv(o) else { continue };
+                    if !players.contains(&c.controller) {
+                        continue;
+                    }
+                    let Some(m) = &c.mana_cost else { continue };
+                    for i in 0..5 {
+                        if mask & (1 << i) != 0 {
+                            n += i64::from(m.colored[i] + m.phyrexian[i] + u32::from(m.twobrid[i]));
+                        }
+                    }
+                    for (k, &(a, bb)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
+                        if mask & ((1 << a) | (1 << bb)) != 0 {
+                            n += i64::from(m.hybrid[k]);
+                        }
+                    }
+                }
+                Value::Int(n)
             }
             Expr::PartySize(ps) => {
                 const ROLES: [&str; 4] = ["cleric", "rogue", "warrior", "wizard"];

@@ -105,6 +105,7 @@ fn kernel_only(e: &Event) -> bool {
             | Event::TriggerStacked { .. }
             | Event::EndEffect { .. }
             | Event::Link { .. }
+            | Event::JoinCombat { .. }
             | Event::WatchFailed { .. }
             | Event::EndTurn
     )

@@ -872,6 +872,14 @@
       "text_hash": "3763fcc87104c7dc"
     },
     {
+      "rule": "201.2b",
+      "reasoning": "Expr::NamesAmong: distinct non-empty names (face-down objects have none). Test: census_c1::names_among.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "9d37a5857783b096"
+    },
+    {
       "rule": "201.3",
       "status": "implemented",
       "reasoning": "Card-name choices offer the names of real cards (not token definitions), optionally filtered by type (:of PRED, \"a nonland card name\"); the answer is an index into the list offered.",
@@ -956,9 +964,10 @@
     },
     {
       "rule": "205.3m",
-      "reasoning": "(shares-creature-type-with OBJS): a subtype both have that is a creature type of the database's creature or kindred cards (CardDb::is_creature_type). Changeling isn't implemented.",
+      "reasoning": "tcg_ir::CREATURE_TYPES, extracted from the CR; is_creature_type knows them all, not only the pool's.",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-ir/src/creature_types.rs"
       ],
       "text_hash": "265cfbdf362b5c34"
     },
@@ -1386,11 +1395,12 @@
     {
       "rule": "508.4",
       "status": "implemented",
-      "reasoning": "Tokens and token copies created attacking: token_attacks asks the controller what each attacks (a defending player or a planeswalker) when there's a choice. Test: census_c1::token_copy_tapped_and_attacking.",
+      "reasoning": "Cards put onto the battlefield attacking ((move … :attacking)) join combat after the move through Event::JoinCombat (by their old id's successor); never declared, so no attack triggers. Test: census_c1::put_onto_battlefield_attacking.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
-        "crates/tcg-kernel/src/frames/attack.rs"
+        "crates/tcg-kernel/src/frames/attack.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
       ],
       "tags": [
         "multiplayer"
@@ -2671,6 +2681,14 @@
       "text_hash": "d7b50d4efe81ca32"
     },
     {
+      "rule": "700.5",
+      "reasoning": "Expr::Devotion: colored, Phyrexian and {2/C} symbols of the colors, hybrid once, among mana costs of the player's permanents read through the layer pass (700.5a). Test: census_c1::devotion.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "f57f782d39587e29"
+    },
+    {
       "rule": "700.8",
       "status": "implemented",
       "reasoning": "(party-size P): the largest assignment of P's creatures to Cleric, Rogue, Warrior and Wizard, one each (reachable role sets, creature by creature).",
@@ -3517,6 +3535,14 @@
         "k3"
       ],
       "text_hash": "534454e348dea5a2"
+    },
+    {
+      "rule": "702.73a",
+      "reasoning": "Changeling: every creature type of 205.3m (tcg_ir::CREATURE_TYPES), part of the base characteristics (a CDA applied first in layer 4). Test: census_c1::changeling.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "7222d244fb14563f"
     },
     {
       "rule": "702.83a",

@@ -49,7 +49,19 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 Some("mill") => MoveCause::Mill,
                 _ => MoveCause::Effect,
             };
-            Verb::Move { objs: objs(0, cx)?, to, place, tapped: named.contains_key("tapped"), under, cause }
+            let attacking = named.contains_key("attacking");
+            if attacking && to != ZoneName::Battlefield {
+                return err(x, ":attacking is for a move onto the battlefield (508.4)");
+            }
+            Verb::Move {
+                objs: objs(0, cx)?,
+                to,
+                place,
+                tapped: named.contains_key("tapped") || attacking,
+                under,
+                cause,
+                attacking,
+            }
         }
         "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },
         "remove-damage" => Verb::RemoveDamage(objs(0, cx)?),

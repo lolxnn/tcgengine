@@ -261,8 +261,15 @@ pub enum Expr {
     /// own, summed): up to one each of Cleric, Rogue, Warrior and Wizard, a creature of several
     /// of those types filling one place, the largest such party.
     PartySize(Box<Expr>),
+    /// 700.5: a player's devotion to a color or pair of colors (bit i: color i, W U B R G): the
+    /// mana symbols of those colors among the mana costs of permanents they control, a hybrid
+    /// symbol counted once.
+    Devotion(Box<Expr>, u8),
     /// 205.2a: the number of different card types among these objects (delirium, 702…).
     CardTypesAmong(Box<Expr>),
+    /// 201.2b: the number of different names among these objects (a face-down or token object
+    /// without a name doesn't count).
+    NamesAmong(Box<Expr>),
     /// 105.1: the number of different colors among these objects ("for each color among
     /// permanents you control").
     ColorsAmong(Box<Expr>),
@@ -340,6 +347,8 @@ pub enum Verb {
         tapped: bool,
         under: Option<Expr>,
         cause: MoveCause,
+        /// 508.4: onto the battlefield attacking (`:attacking`, with `:tapped`).
+        attacking: bool,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {

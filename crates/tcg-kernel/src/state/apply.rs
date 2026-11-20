@@ -562,6 +562,18 @@ impl State {
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),
+            // 508.4: the moved card (by its new id) attacks, if it's on the battlefield and a
+            // combat is going on; never declared, so no "attacks" trigger.
+            Event::JoinCombat { object, player, walker } => {
+                if let Some(id) = self.successor(*object).filter(|n| self.core.battlefield.contains(n))
+                    && let Some(c) = self.core.combat.as_mut()
+                {
+                    c.attackers.push((id, *player));
+                    if let Some(w) = walker {
+                        c.at_planeswalker.push((id, *w));
+                    }
+                }
+            }
             Event::Remember { object, value } => {
                 self.core.memory.retain(|(o, _)| o != object);
                 self.core.memory.push((*object, value.clone()));

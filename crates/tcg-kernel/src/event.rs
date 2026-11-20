@@ -364,6 +364,13 @@ pub enum Event {
         object: ObjectId,
         half: u8,
     },
+    /// 508.4: a card just put onto the battlefield (`object`, the id it had before the move) is
+    /// attacking `player` (and the planeswalker `walker`); it was never declared as an attacker.
+    JoinCombat {
+        object: ObjectId,
+        player: PlayerId,
+        walker: Option<ObjectId>,
+    },
     /// 726.3: `player` becomes the monarch.
     BecameMonarch {
         player: PlayerId,

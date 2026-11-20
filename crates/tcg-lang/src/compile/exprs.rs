@@ -48,8 +48,22 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         // (card-types-among OBJS): the number of different card types among them (205.2a).
         "colors-among" => (Expr::ColorsAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
         "card-types-among" => (Expr::CardTypesAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
+        // (names-among SET): "differently named", "with different names" (201.2b).
+        "names-among" => (Expr::NamesAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
         // (party-size P) (700.8).
         "party-size" => (Expr::PartySize(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Int),
+        // (devotion PLAYER COLOR [COLOR]) (700.5).
+        "devotion" => {
+            let p =
+                l.get(1).ok_or_else(|| Error { message: "(devotion PLAYER COLOR [COLOR])".into(), span: x.span() })?;
+            let (pe, pt) = expr(p, cx)?;
+            expect(p, pt, &[Ty::Player, Ty::Players], "a player")?;
+            let cs = super::mods::colors(&l[2..])?;
+            if cs.is_empty() || cs.len() > 2 || cs.iter().any(|&c| c > 4) {
+                return err(x, "(devotion PLAYER COLOR [COLOR]): one or two colors");
+            }
+            (Expr::Devotion(b(pe), cs.iter().fold(0u8, |m, &c| m | (1 << c))), Ty::Int)
+        }
         // (except PLAYERS PLAYERS): "each other opponent".
         "except" => {
             let mut part = |i: usize| -> Result<Expr, Error> {

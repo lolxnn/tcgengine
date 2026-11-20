@@ -171,6 +171,10 @@
 (defkeyword partner ())
 (defkeyword choose-a-background ())
 (defkeyword doctors-companion ())
+
+; 702.73a Changeling: this object is every creature type (a characteristic-defining ability,
+; applied by the kernel as part of the card's base characteristics, 613.3).
+(defkeyword changeling ())
 ; 702.124i Partner—[text]: the four variants; two commanders need the same one.
 (defkeyword partner-character-select ())
 (defkeyword partner-father-and-son ())

@@ -24,7 +24,7 @@ impl Game {
         };
         let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
-            Verb::Move { objs, to, place, tapped, under, cause } => {
+            Verb::Move { objs, to, place, tapped, under, cause, attacking } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
                 let c = match cause {
@@ -38,7 +38,24 @@ impl Game {
                 } else {
                     live(self, objs)
                 };
-                (c, objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect(), Capture::Moved)
+                // 508.4: "onto the battlefield attacking": each attacks what its controller
+                // chooses, joining combat after it moves (JoinCombat finds it by its old id).
+                let mut joins = Vec::new();
+                if *attacking && to == Zone::Battlefield {
+                    let by = under.or_else(|| objs.first().and_then(|&o| self.state.object(o)).map(|o| o.owner));
+                    let attacks = match self.token_attacks(f, by, true, objs.len() as u32) {
+                        Ok(a) => a,
+                        Err(next) => return Some(*next),
+                    };
+                    joins = objs
+                        .iter()
+                        .zip(attacks)
+                        .map(|(&object, (player, walker))| Event::JoinCombat { object, player, walker })
+                        .collect();
+                }
+                let mut e: Vec<Event> = objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect();
+                e.extend(joins);
+                (c, e, Capture::Moved)
             }
             // 701.8: only permanents can be destroyed.
             // 701.19c: "can't be regenerated" is part of the destruction's cause.
