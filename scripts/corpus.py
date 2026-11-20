@@ -167,11 +167,16 @@ def build():
 
 
 def load():
-    """The store's cards, building it first if it's missing."""
+    """The store's cards, building it first if it's missing. `ours` is recomputed from cards/ at
+    load time: the cards we play change between rebuilds of the store (which fetch Scryfall)."""
     if not os.path.exists(STORE):
         build()
+    mine = ours()
     with open(STORE, encoding='utf-8') as f:
-        return [json.loads(line) for line in f if line.strip()]
+        cards = [json.loads(line) for line in f if line.strip()]
+    for c in cards:
+        c['ours'] = c['id'] in mine
+    return cards
 
 
 if __name__ == '__main__':

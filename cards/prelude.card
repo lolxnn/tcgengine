@@ -161,6 +161,9 @@
 ; 702.37b Megamorph [cost]: morph, and "as this permanent is turned face up, put a +1/+1 counter
 ; on it if its megamorph cost was paid to turn it face up".
 (defkeyword megamorph ((c cost)))
+; 702.168a Disguise [cost]: like morph, face down a 2/2 with ward {2} (708.2), turned face up for
+; [cost] (702.168d).
+(defkeyword disguise ((c cost)))
 
 ; 702.114a Devoid: "this object is colorless", a characteristic-defining ability; the compiler
 ; makes colorless the card's own color (it applies before other color effects, 613.3).

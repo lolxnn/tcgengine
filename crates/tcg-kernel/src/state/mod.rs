@@ -110,6 +110,8 @@ pub(crate) struct Object {
     pub known_to: PlayerSet,
     /// 406.3, 708: face down (no characteristics; only `known_to` may look at it).
     pub face_down: bool,
+    /// What made it face down, while it is (708.2: the characteristics it lists).
+    pub down_as: FaceDown,
     /// 712.6d, 701.27h: a double-faced permanent with its back face up.
     pub transformed: bool,
     /// 701.27g: the timestamp it last transformed at (0: never).
@@ -140,6 +142,32 @@ pub(crate) struct StackData {
 }
 
 /// A triggered ability waiting to be put on the stack (603.3), with the bindings its pattern made.
+/// What made a face-down object face down (708.2): the characteristics that rule lists and how it
+/// may be turned face up.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum FaceDown {
+    /// A 2/2 creature with no text (708.2a): morph, megamorph, or no listed characteristics.
+    #[default]
+    Plain,
+    /// 702.168a disguise: also ward {2}.
+    Ward,
+    /// 701.40a manifested: a 2/2; may be turned face up for its mana cost if it's a creature card.
+    Manifested,
+    /// 701.58a cloaked: a 2/2 with ward {2}; turned face up as a manifested permanent is.
+    Cloaked,
+}
+
+impl FaceDown {
+    /// 702.168a, 701.58a: it has ward {2}.
+    pub fn ward(self) -> bool {
+        matches!(self, FaceDown::Ward | FaceDown::Cloaked)
+    }
+    /// 701.40b, 701.58b: it may be turned face up for its mana cost (a creature card).
+    pub fn by_mana_cost(self) -> bool {
+        matches!(self, FaceDown::Manifested | FaceDown::Cloaked)
+    }
+}
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct PendingTrigger {
     pub source: ObjectId,

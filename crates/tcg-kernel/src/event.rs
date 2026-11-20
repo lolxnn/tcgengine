@@ -435,6 +435,8 @@ pub enum Event {
         object: ObjectId,
         down: bool,
         known: PlayerSet,
+        /// Face down: what lists its characteristics (708.2).
+        how: crate::state::FaceDown,
     },
     /// 701.3d: no longer attached to anything; it stays on the battlefield.
     Unattach {

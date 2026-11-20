@@ -1155,3 +1155,99 @@ fn megamorph() {
     let c = d.game.chars(down).unwrap();
     assert_eq!((c.name.as_str(), c.power, c.toughness), ("Gudul Lurker", Some(2), Some(2)), "1/1 and a counter");
 }
+
+fn face_down_mine(d: &Driver) -> ObjectId {
+    *d.game
+        .battlefield()
+        .iter()
+        .find(|&&o| d.game.chars(o).is_some_and(|c| c.name.is_empty()))
+        .expect("a face-down permanent")
+}
+
+/// Disguise: cast face down for {3}, a 2/2 with ward {2} (an opponent's spell targeting it is
+/// countered unless they pay {2}); turned face up for its disguise cost, it loses that ward.
+/// CR: 702.168a, 702.168d, 708.2
+#[test]
+fn disguise() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Plains"; 8], hand: vec!["Defenestrated Phantom"], ..Spec::default() },
+        Spec { battlefield: vec!["Mountain"; 3], hand: vec!["Shock"], ..Spec::default() },
+    );
+    let held = d.find(P0, "Defenestrated Phantom", false);
+    d.answer(Response::Cast(held));
+    let DecisionKind::ChooseNumber { max, .. } = d.pending() else { panic!() };
+    d.answer(Response::Number(max));
+    d.pay(vec![]);
+    idle(&mut d);
+    let down = face_down_mine(&d);
+    let c = d.game.chars(down).unwrap();
+    assert!(c.has("ward") && !c.has("flying") && c.power == Some(2));
+    // Ward {2}: P1 declines, Shock is countered.
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+    d.cast(P1, "Shock", &[TargetChoice::Object(down)], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(false));
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(d.game.chars(down).is_some(), "countered by ward");
+    d.pass_until(|g| {
+        g.turn_number() == 3 && g.pending().is_some_and(|p| p.decider == P0 && matches!(p.kind, DecisionKind::Priority))
+    });
+    d.answer(Response::TurnFaceUp(down));
+    d.pay(vec![]);
+    let c = d.game.chars(down).unwrap();
+    assert_eq!((c.name.as_str(), c.power), ("Defenestrated Phantom", Some(4)));
+    assert!(c.has("flying") && !c.has("ward"));
+}
+
+/// Manifest: the top card of the library onto the battlefield face down, a 2/2 the opponent
+/// can't identify; a creature card may be turned face up for its mana cost, an instant can't.
+/// CR: 701.40a, 701.40b, 701.40g, 708.5
+#[test]
+fn manifest() {
+    for (top, creature) in [("Runeclaw Bear", true), ("Shock", false)] {
+        let mut d = scenario(
+            Spec {
+                battlefield: vec!["Forest"; 6],
+                hand: vec!["Formless Nurturing"],
+                library: Some(vec![top; 30]),
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        d.cast(P0, "Formless Nurturing", &[], vec![]);
+        idle(&mut d);
+        let down = face_down_mine(&d);
+        assert_eq!(pt(&d, down), (Some(3), Some(3)), "a 2/2 and the counter");
+        assert_eq!(d.game.view(Audience::Player(P1)).battlefield.iter().find(|o| o.id == down).unwrap().card, None);
+        let up = Response::TurnFaceUp(down);
+        assert_eq!(legal(&d).contains(&up), creature, "{top}: only a creature card turns face up");
+        if creature {
+            d.answer(up);
+            d.pay(vec![]);
+            let c = d.game.chars(down).unwrap();
+            assert_eq!((c.name.as_str(), c.power), ("Runeclaw Bear", Some(3)), "its own 2/2 and the counter");
+        }
+    }
+}
+
+/// Cloak: a face-down 2/2 with ward {2}; Cryptic Coat attaches to it.
+/// CR: 701.58a, 701.58b
+#[test]
+fn cloak() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Island"; 5],
+            hand: vec!["Cryptic Coat"],
+            library: Some(vec!["Runeclaw Bear"; 30]),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Cryptic Coat", &[], vec![]);
+    idle(&mut d);
+    let down = face_down_mine(&d);
+    let c = d.game.chars(down).unwrap();
+    assert!(c.has("ward"), "cloaked: ward {{2}}");
+    assert_eq!(pt(&d, down), (Some(3), Some(2)), "equipped: +1/+0");
+    assert!(!legal(&d).contains(&Response::TurnFaceUp(down)), "{{1}}{{G}} can't be paid with Islands");
+}

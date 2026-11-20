@@ -11,21 +11,19 @@ layout/flip	open	710	card-model	19	18			the flip layout (card model)
 layout/prototype	open	719	card-model	19	19			the prototype layout (card model)
 layout/case	open	720	card-model	13	12			the case layout (card model)
 keyword/partner	open	702.124		187	176	7683c2b2-a06f-4691-9cc5-1968dc032885,e05efd01-0202-4bd6-bac6-c6210819d463		the partner keyword
-keyword/goad	open	701.15		85	72			the goad keyword
+keyword/goad	open	701.15		85	73			the goad keyword
 keyword/cumulative upkeep	open	702.24		80	76	b3122a15-c7ab-40f1-9632-f5fbc4484c59		the cumulative upkeep keyword
 keyword/amass	open	701.47		71	70			the amass keyword
 keyword/suspend	open	702.62		70	66			the suspend keyword
 keyword/station	open	702.184		66	64			the station keyword
 keyword/changeling	open	702.73		62	51			the changeling keyword
 keyword/madness	open	702.35		61	61			the madness keyword
-keyword/manifest	open	701.40		59	28	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest keyword
 keyword/unearth	open	702.84		56	54			the unearth keyword
 keyword/explore	open	701.44		55	53	24b5dbe3-578a-4897-8215-e723f00a8f1a,db65f874-6bf3-4fdb-a977-10b01b7ee2e9		the explore keyword
 keyword/foretell	open	702.143		51	51	294c1fed-9473-4fbe-b10e-71a7a432b98d		the foretell keyword
 keyword/connive	open	701.50		50	47			the connive keyword
 keyword/echo	open	702.30		50	50	ad75efdb-3e36-4253-be47-1df5a3cf8204		the echo keyword
 keyword/bestow	open	702.103		43	40	13c1ca1e-cd17-49ef-bc31-97bff99ec1e3,ebf2974a-963e-425a-8f8c-55f0a36984c3		the bestow keyword
-keyword/disguise	open	702.168		43	43			the disguise keyword
 keyword/start your engines!	open	702.179		41	6			the start your engines! keyword
 keyword/fear	open	702.36		40	32	6f477e2e-220e-48d9-9236-9564478e796a		the fear keyword
 keyword/buyback	open	702.27		39	38	a58adf82-d9e2-4b47-933e-68180f280ba2		the buyback keyword
@@ -39,7 +37,7 @@ keyword/toxic	open	702.164		37	37	9945c7eb-97a9-42df-a051-1ea514973280		the toxi
 keyword/earthbend	open	701.66		36	34			the earthbend keyword
 keyword/exert	open	701.43		36	35			the exert keyword
 keyword/exhaust	open	702.177		36	29			the exhaust keyword
-keyword/ninjutsu	open	702.49		36	35			the ninjutsu keyword
+keyword/ninjutsu	open	702.49		36	36			the ninjutsu keyword
 keyword/daybound and nightbound	open	702.145		35	35	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,58bd02ae-2676-4c9c-b24e-2bd51be8bde7,6e0b3317-394d-42cc-a350-cb5ce051787a		the daybound and nightbound keyword
 keyword/empower jace	open	701.71		35	33			the empower jace keyword
 keyword/evoke	open	702.74		35	33			the evoke keyword
@@ -52,7 +50,7 @@ keyword/storm	open	702.40		33	31			the storm keyword
 keyword/entwine	open	702.42		32	32	c77c3618-bc12-46a8-a4ef-073e359ff3f9		the entwine keyword
 keyword/escape	open	702.138		32	31			the escape keyword
 keyword/warp	open	702.185		32	32			the warp keyword
-keyword/manifest dread	open	701.62		30	0	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest dread keyword
+keyword/manifest dread	open	701.62		30	26	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest dread keyword
 keyword/saddle	open	702.171		30	30			the saddle keyword
 keyword/splice	open	702.47		30	29	b377f717-d0c2-4db5-aba2-fa4bfa35de0f		the splice keyword
 keyword/clash	open	701.30		29	28			the clash keyword
@@ -166,7 +164,6 @@ keyword/read ahead	open	702.155		10	10			the read ahead keyword
 keyword/recruit	open	701.70		10	10			the recruit keyword
 keyword/web-slinging	open	702.188		10	10			the web-slinging keyword
 keyword/amplify	open	702.38		9	8			the amplify keyword
-keyword/cloak	open	701.58		9	8			the cloak keyword
 keyword/dethrone	open	702.105		9	9			the dethrone keyword
 keyword/escalate	open	702.120		9	9			the escalate keyword
 keyword/increment	open	702.191		9	9			the increment keyword
@@ -320,11 +317,14 @@ quarantine/granted-equip	quarantine	301.5		1		a9aa3bc7-db5a-4792-a53a-40acb6ca4b
 quarantine/restart-the-game	quarantine	728		1		0ca233f4-1b7f-4807-ab6e-2b1f5439b3db	restart the game	very problematic: restarts the game (docs/corpus/problematic-cards.md)
 layout/saga	built	715	card-model	0	0	09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb,0daefecb-7189-44bb-9ca0-96a9572cd240,c6655e05-9e31-4a74-a97d-1eeb473fe900,fd9cd2b0-3f43-41a6-b963-c781d0f285e8		the saga layout (card model)
 keyword/affinity	built	702.41		0	0	06df923f-916e-49f4-960a-7b3fb108c704,1ab0a315-0d0d-4247-9bb9-107b35b353d6,799f31fc-3b6f-419a-8e70-b41c8e97f000		the affinity keyword
+keyword/cloak	built	701.58		0	0			the cloak keyword
 keyword/convoke	built	702.51		0	0	18e856b5-aab7-4802-8cec-1d44dd95d9f7,724c29a2-1783-401e-887c-2189afd5a944,a054b6ed-f6ca-4436-a433-89771ffdd2d6		the convoke keyword
 keyword/crew	built	702.122		0	0	60957bfd-2460-429a-a7a7-d99424946f83		the crew keyword
 keyword/cycling	built	702.29		0	0	3992369a-2158-4cf8-b7e5-be517b91c1f5,5d957045-acb2-4546-8c19-71511fd497ef,61d2f269-8674-4429-a07c-59972afd9ede		the cycling keyword
 keyword/devoid	built	702.114		0	0	5168be9b-ffca-41c5-a944-92a1a2e30779,69cd25d2-206c-4572-95e7-d66973c94358,9485db26-7e03-4a66-beeb-627a3bc6f367		the devoid keyword
+keyword/disguise	built	702.168		0	0			the disguise keyword
 keyword/kicker	built	702.33		0	0	4af2e62f-150e-4fd0-98b0-c6e72f5f9a51,5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa,8959a147-75b1-4f4a-a699-cb354ff55e59,a5e28749-18ea-4a2b-b7d9-905cf2913d4e,a965898b-9c68-46cb-82a5-a1e11397f68f,fbe25c32-db20-464c-a0ed-d90e75b111a9		the kicker keyword
+keyword/manifest	built	701.40		0	0	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest keyword
 keyword/morph	built	702.37		0	0	170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,67457ecb-5ff2-4f5d-9039-b9e80f54bba8,92d17a26-bf73-4b62-b826-4cbe913d5c5e,979a581b-22a0-4461-8638-d219587323d7,c7a60f81-f7cb-4fd7-b422-963290964069,c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f		the morph keyword
 keyword/prowess	built	702.108		0	0	01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7,32902854-2c64-431e-9d9c-9a23e52afb1b		the prowess keyword
 keyword/shadow	built	702.28		0	0	c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2,cb754749-a769-4c9c-b62b-4972dfc5069f		the shadow keyword

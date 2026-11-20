@@ -348,8 +348,7 @@ impl Game {
             // 116.2b, 702.37e: pay the morph cost, then turn it face up; no stack, and the player
             // receives priority again (117.3c).
             (Frame::Priority { player, .. }, Response::TurnFaceUp(object)) => {
-                let card = self.state.object(object).expect("face-down permanent").card;
-                let (cost, mega) = self.morph(card).expect("a morph cost");
+                let (cost, mega) = self.face_up_cost(object).expect("a cost to turn it face up");
                 Next::Call(
                     Frame::Priority { player, passes: 0, sba: true },
                     Frame::Program(Box::new(turn_face_up(object, player, cost, mega))),

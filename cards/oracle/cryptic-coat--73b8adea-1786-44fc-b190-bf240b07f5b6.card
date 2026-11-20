@@ -1,0 +1,13 @@
+(card "Cryptic Coat"
+  (oracle-id "73b8adea-1786-44fc-b190-bf240b07f5b6")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, cloak the top card of your library, then attach this Equipment to it. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)
+  (triggered (enters x (is this))
+    (as c (cloak (top-of-library you 1)))
+    (for-each t c (attach this t)))
+  ; Equipped creature gets +1/+0 and can't be blocked.
+  (static (affect (enchanted) (modify-pt 1 0) (unblockable)))
+  ; {1}{U}: Return this Equipment to its owner's hand.
+  (activated (cost {1}{U}) (move this :to hand)))

@@ -223,6 +223,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "unattach" => Verb::Unattach(objs(0, cx)?),
         "transform" => Verb::Transform(objs(0, cx)?),
         "turn-face-down" => Verb::TurnFace { objs: objs(0, cx)?, down: true },
+        // (manifest OBJS), (cloak OBJS): 701.40a, 701.58a.
+        "manifest" => Verb::PutFaceDown { objs: objs(0, cx)?, cloak: false },
+        "cloak" => Verb::PutFaceDown { objs: objs(0, cx)?, cloak: true },
         "turn-face-up" => Verb::TurnFace { objs: objs(0, cx)?, down: false },
         // (attach AURA OBJECT-OR-PLAYER)
         "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object, Ty::Player], cx)? },

@@ -260,7 +260,19 @@ impl Game {
                 toughness: two.then_some(2),
                 mana_value: 0,
                 controller: o.controller,
-                abilities: Vec::new(),
+                // 702.168a, 701.58a: disguised or cloaked, it has ward {2}.
+                abilities: if two && o.down_as.ward() {
+                    alloc::vec![AbilityInst {
+                        def: AbilityRef::Keyword("ward".into()),
+                        args: alloc::vec![crate::value::Value::Cost(alloc::sync::Arc::new(tcg_ir::Cost {
+                            mana: Some(ManaCost { generic: 2, ..Default::default() }),
+                            parts: Vec::new(),
+                        }))],
+                        provenance: Provenance::Printed,
+                    }]
+                } else {
+                    Vec::new()
+                },
             });
         }
         // 712.6c–d: the face that's up (the front everywhere but a transformed permanent).

@@ -132,6 +132,8 @@ pub(crate) struct CastMode {
     pub coupled: bool,
     /// 702.37c: cast face down (a morph ability), as a 2/2 creature; `alt` is {3}.
     pub face_down: bool,
+    /// 702.168b: what it is face down as (disguise: with ward {2}).
+    pub down_as: crate::state::FaceDown,
 }
 
 impl CastFrame {

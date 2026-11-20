@@ -76,7 +76,8 @@ impl Game {
                 let mut events = vec![e];
                 if face_down {
                     let known = crate::ids::PlayerSet::only(c.player);
-                    events.insert(0, Event::TurnFace { object: c.from, down: true, known });
+                    let how = c.mode.as_ref().map_or(crate::state::FaceDown::Plain, |m| m.down_as);
+                    events.insert(0, Event::TurnFace { object: c.from, down: true, known, how });
                 }
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, events))
             }

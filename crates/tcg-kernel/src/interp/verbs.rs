@@ -157,13 +157,43 @@ impl Game {
                     .collect();
                 (Cause::Effect, e, Capture::Moved)
             }
+            // 701.40a, 701.58a: turned face down (known to you, 708.5), then put onto the
+            // battlefield under your control. Recorded bound (701.40e): several are put in one
+            // event, not one at a time.
+            Verb::PutFaceDown { objs, cloak } => {
+                let how = if *cloak { crate::state::FaceDown::Cloaked } else { crate::state::FaceDown::Manifested };
+                let known = crate::ids::PlayerSet::only(ctx.you);
+                let mut e = Vec::new();
+                for object in ev(self, objs).objects() {
+                    if self.state.object(object).is_none_or(|x| x.zone == Zone::Battlefield) {
+                        continue;
+                    }
+                    e.push(Event::TurnFace { object, down: true, known, how });
+                    e.push(Event::Move {
+                        object,
+                        card: None,
+                        from: Zone::Library,
+                        to: Zone::Battlefield,
+                        position: crate::event::Position::Top,
+                        tapped: false,
+                        controller: Some(ctx.you),
+                        new: None,
+                    });
+                }
+                (Cause::Effect, e, Capture::Moved)
+            }
             Verb::TurnFace { objs, down } => (
                 Cause::Effect,
                 ev(self, objs)
                     .objects()
                     .into_iter()
                     .filter_map(|o| self.state.object(o).map(|x| (o, x.known_to)))
-                    .map(|(object, known)| Event::TurnFace { object, down: *down, known })
+                    .map(|(object, known)| Event::TurnFace {
+                        object,
+                        down: *down,
+                        known,
+                        how: crate::state::FaceDown::Plain,
+                    })
                     .collect(),
                 Capture::Moved,
             ),
@@ -218,7 +248,7 @@ impl Game {
                     // 406.3: face down in the same batch, known to those who knew it.
                     if *face_down {
                         let known = self.state.object(o).map_or(crate::ids::PlayerSet::EMPTY, |x| x.known_to);
-                        e.push(Event::TurnFace { object: o, down: true, known });
+                        e.push(Event::TurnFace { object: o, down: true, known, how: crate::state::FaceDown::Plain });
                     }
                 }
                 (Cause::Exile, e, Capture::LinkedOnly(ctx.this))

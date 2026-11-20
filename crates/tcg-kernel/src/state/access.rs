@@ -294,6 +294,7 @@ impl State {
             emblem: false,
             deathtouched: false,
             face_down: false,
+            down_as: crate::state::FaceDown::Plain,
             transformed: false,
             transformed_at: 0,
             base_pt: None,

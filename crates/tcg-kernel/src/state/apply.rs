@@ -282,6 +282,7 @@ impl State {
                             emblem: false,
                             deathtouched: false,
                             face_down: false,
+                            down_as: crate::state::FaceDown::Plain,
                             transformed: false,
                             transformed_at: 0,
                             base_pt: None,
@@ -324,6 +325,7 @@ impl State {
                             emblem: false,
                             deathtouched: false,
                             face_down: false,
+                            down_as: crate::state::FaceDown::Plain,
                             transformed: false,
                             transformed_at: 0,
                             base_pt: None,
@@ -465,13 +467,17 @@ impl State {
                 self.core.battlefield.push(*object);
             }
             // 406.3: face down, known only to `known`; 708.8-style: face up, known to everyone.
-            Event::TurnFace { object, down, known } => {
+            Event::TurnFace { object, down, known, how } => {
                 // The card itself, or what it became if it moved earlier in this batch (122.6-style).
                 let id =
                     if self.core.objects.get(object.0).is_some() { Some(*object) } else { self.successor(*object) };
                 let all = PlayerSet::all(self.players());
                 if let Some(id) = id {
                     let o = self.object_mut(id);
+                    // 708.2b: a face-down permanent can't be turned face down again.
+                    if !(*down && o.face_down && o.zone == Zone::Battlefield) {
+                        o.down_as = if *down { *how } else { crate::state::FaceDown::Plain };
+                    }
                     o.face_down = *down;
                     o.known_to = if *down { *known } else { all };
                 }
@@ -568,6 +574,7 @@ impl State {
                                 emblem: false,
                                 deathtouched: false,
                                 face_down: false,
+                                down_as: crate::state::FaceDown::Plain,
                                 transformed: false,
                                 transformed_at: 0,
                                 base_pt: *pt,
@@ -614,6 +621,7 @@ impl State {
                                 emblem: true,
                                 deathtouched: false,
                                 face_down: false,
+                                down_as: crate::state::FaceDown::Plain,
                                 transformed: false,
                                 transformed_at: 0,
                                 base_pt: None,
@@ -797,6 +805,7 @@ impl State {
             emblem: false,
             deathtouched: false,
             face_down: stays_down,
+            down_as: if stays_down { old.down_as } else { crate::state::FaceDown::Plain },
             transformed: false,
             transformed_at: 0,
             base_pt: None,

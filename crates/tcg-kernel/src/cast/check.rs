@@ -127,11 +127,16 @@ impl Game {
                         exile,
                         coupled: true,
                         face_down: false,
+                        down_as: crate::state::FaceDown::Plain,
                     })
                 }
-                Mod::MayPlay if ctx.you == p => {
-                    Some(CastMode { alt: None, exile: false, coupled: false, face_down: false })
-                }
+                Mod::MayPlay if ctx.you == p => Some(CastMode {
+                    alt: None,
+                    exile: false,
+                    coupled: false,
+                    face_down: false,
+                    down_as: crate::state::FaceDown::Plain,
+                }),
                 _ => None,
             })
             .collect()
@@ -151,7 +156,7 @@ impl Game {
                 let Some(x) = self.state.object(o) else { return false };
                 x.face_down
                     && self.controller(o) == p
-                    && self.morph_cost(x.card).is_some_and(|c| {
+                    && self.face_up_cost(o).is_some_and(|(c, _)| {
                         self.afford(p, Ctx { this: o, you: p, it: None }, &c, Some(o)) != Afford::Unpayable
                     })
             })
@@ -164,17 +169,37 @@ impl Game {
         self.morph(card).map(|m| m.0)
     }
 
-    /// The morph cost and whether it is a megamorph cost (702.37b).
-    pub(crate) fn morph(&self, card: crate::db::CardId) -> Option<(Cost, bool)> {
+    /// The morph cost, whether it is a megamorph cost (702.37b), and what the card is face down
+    /// as (702.168a disguise: with ward {2}). Morph, megamorph and disguise are cast and turned
+    /// face up the same way.
+    pub(crate) fn morph(&self, card: crate::db::CardId) -> Option<(Cost, bool, crate::state::FaceDown)> {
         self.db.def(card).abilities.iter().find_map(|a| match a {
-            Ability::Keyword(k, args) if k == "morph" || k == "megamorph" => {
+            Ability::Keyword(k, args) if matches!(k.as_str(), "morph" | "megamorph" | "disguise") => {
                 match args.first().map(crate::interp::constant) {
-                    Some(Value::Cost(c)) => Some(((*c).clone(), k == "megamorph")),
+                    Some(Value::Cost(c)) => Some((
+                        (*c).clone(),
+                        k == "megamorph",
+                        if k == "disguise" { crate::state::FaceDown::Ward } else { crate::state::FaceDown::Plain },
+                    )),
                     _ => None,
                 }
             }
             _ => None,
         })
+    }
+
+    /// What turning this face-down permanent face up costs (and whether it is a megamorph cost):
+    /// its morph, megamorph or disguise cost (702.37e, 702.168d), else, manifested or cloaked, a
+    /// creature card's mana cost (701.40b, 701.58b; an instant or sorcery can't, 701.40g).
+    /// Recorded bound (701.40c): a manifested card with morph is turned up its morph way only.
+    pub(crate) fn face_up_cost(&self, o: ObjectId) -> Option<(Cost, bool)> {
+        let x = self.state.object(o).filter(|x| x.face_down && x.zone == Zone::Battlefield)?;
+        if let Some((c, mega, _)) = self.morph(x.card) {
+            return Some((c, mega));
+        }
+        let d = self.db.def(x.card);
+        (x.down_as.by_mana_cost() && d.has_type(tcg_ir::CardType::Creature))
+            .then(|| (Cost { mana: Some(d.mana_cost.unwrap_or_default()), parts: Vec::new() }, false))
     }
 
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
@@ -191,17 +216,31 @@ impl Game {
             .collect();
         // 702.37a, 702.37c: a card with morph may also be cast face down for {3}, from any zone
         // it could be cast from (the keyword is the card's own: read from its definition).
+        let down_as = self.morph(obj.card).map_or(crate::state::FaceDown::Plain, |m| m.2);
         let morph = self.morph_cost(obj.card).is_some() && !obj.face_down;
         let three = Cost { mana: Some(tcg_ir::ManaCost { generic: 3, ..Default::default() }), parts: Vec::new() };
         let normal = |exile: bool| {
-            core::iter::once(CastMode { alt: None, exile, coupled: false, face_down: false })
-                .chain(alts.iter().map(move |c| CastMode {
-                    alt: Some(c.clone()),
-                    exile,
-                    coupled: false,
-                    face_down: false,
-                }))
-                .chain(morph.then(|| CastMode { alt: Some(three.clone()), exile, coupled: false, face_down: true }))
+            core::iter::once(CastMode {
+                alt: None,
+                exile,
+                coupled: false,
+                face_down: false,
+                down_as: crate::state::FaceDown::Plain,
+            })
+            .chain(alts.iter().map(move |c| CastMode {
+                alt: Some(c.clone()),
+                exile,
+                coupled: false,
+                face_down: false,
+                down_as: crate::state::FaceDown::Plain,
+            }))
+            .chain(morph.then(|| CastMode {
+                alt: Some(three.clone()),
+                exile,
+                coupled: false,
+                face_down: true,
+                down_as,
+            }))
         };
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);

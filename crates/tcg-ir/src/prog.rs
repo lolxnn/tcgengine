@@ -406,6 +406,12 @@ pub enum Verb {
     /// 406.3, 708: turn cards face down (those who know them still do) or face up.
     /// 701.27: turn a double-faced permanent's other face up.
     Transform(Expr),
+    /// 701.40a manifest, 701.58a cloak (`cloak`: with ward {2}): turn each card face down and put
+    /// it onto the battlefield under your control, a 2/2 face-down creature.
+    PutFaceDown {
+        objs: Expr,
+        cloak: bool,
+    },
     TurnFace {
         objs: Expr,
         down: bool,

@@ -2794,6 +2794,78 @@
       "text_hash": "e8036656c94fbe32"
     },
     {
+      "rule": "701.40a",
+      "status": "implemented",
+      "reasoning": "(manifest OBJS): Verb::PutFaceDown: TurnFace (known to you, FaceDown::Manifested) then a move onto the battlefield under your control, one batch. Recorded bound (701.40e): several at once, not one at a time.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "597ee88f1bd0ec7a"
+    },
+    {
+      "rule": "701.40b",
+      "status": "implemented",
+      "reasoning": "face_up_cost: manifested and a creature card: its mana cost; the TurnFaceUp special action.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "dd1b52ec81297862"
+    },
+    {
+      "rule": "701.40c",
+      "status": "partial",
+      "reasoning": "A manifested card with morph is turned face up its morph way only (face_up_cost prefers the morph cost).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "ff121105a56891e4"
+    },
+    {
+      "rule": "701.40g",
+      "status": "implemented",
+      "reasoning": "An instant or sorcery manifested isn't offered to turn face up (face_up_cost: creature cards only).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "801abb2363ab8d43"
+    },
+    {
+      "rule": "701.58a",
+      "status": "implemented",
+      "reasoning": "(cloak OBJS): as manifest, FaceDown::Cloaked: a 2/2 with ward {2}.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "4d0f1c89e17fd254"
+    },
+    {
+      "rule": "701.58b",
+      "status": "implemented",
+      "reasoning": "As 701.40b.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "5f17935ae78152ad"
+    },
+    {
       "rule": "702.2b",
       "status": "implemented",
       "reasoning": "Damage from a deathtouch source marks the creature; SBA 704.5h destroys it.",
@@ -3349,6 +3421,31 @@
       "text_hash": "2cdce6b8d9a66924"
     },
     {
+      "rule": "702.168a",
+      "status": "implemented",
+      "reasoning": "defkeyword disguise ((c cost)): cast face down like morph (CastMode.down_as = FaceDown::Ward); face down it has ward {2} (base_chars).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "8c3e49784444aa63"
+    },
+    {
+      "rule": "702.168d",
+      "status": "implemented",
+      "reasoning": "Turned face up as morph (face_up_cost: its disguise cost).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "8c0ba6051122e745"
+    },
+    {
       "rule": "704.3",
       "status": "implemented",
       "reasoning": "All applicable SBAs as one batch, repeated until none apply.",
@@ -3608,6 +3705,18 @@
         "face-down"
       ],
       "text_hash": "e37ce8980bac30f5"
+    },
+    {
+      "rule": "708.2b",
+      "status": "implemented",
+      "reasoning": "TurnFace down on a face-down permanent leaves what lists its characteristics unchanged.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "06632dd693534624"
     },
     {
       "rule": "708.4",
