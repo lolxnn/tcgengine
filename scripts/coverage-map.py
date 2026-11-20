@@ -98,7 +98,7 @@ def card_cells(cards, playable, registry, cg):
         else:
             s = 'none'
         kind = (c.get('first') or {}).get('set_type', '')
-        groups[c['era'] or 'undated'][PRODUCT.get(kind, 'Other products')].append((s, c['name']))
+        groups[c['era'] or 'undated'][PRODUCT.get(kind, 'Other products')].append((s, c['name'], c['id']))
     return groups
 
 
@@ -143,6 +143,30 @@ def rule_cells():
 def states_only(groups):
     """Groups of (state, name) as groups of states (the SVG and the README read only states)."""
     return {g: {s: [x[0] for x in v] for s, v in sub.items()} for g, sub in groups.items()}
+
+
+def card_images():
+    """oracle id -> the path of its Scryfall image after https://cards.scryfall.io/normal/front/
+    (the front face's), from the cached bulk oracle file (no network). Card images (c) Wizards of
+    the Coast, served by Scryfall."""
+    import gzip
+    cache = os.path.join(ROOT, 'target/scryfall')
+    files = sorted(f for f in os.listdir(cache) if f.startswith('oracle_cards-')) if os.path.isdir(cache) else []
+    out = {}
+    if not files:
+        return out
+    for line in gzip.open(os.path.join(cache, files[-1]), 'rt', encoding='utf-8'):
+        line = line.strip().rstrip(',')
+        if not line.startswith('{'):
+            continue
+        c = json.loads(line)
+        uris = c.get('image_uris') or ((c.get('card_faces') or [{}])[0].get('image_uris')) or {}
+        url = uris.get('normal', '')
+        m = re.match(r'https://cards\.scryfall\.io/normal/front/(.+?\.jpg)', url)
+        oid = c.get('oracle_id') or ((c.get('card_faces') or [{}])[0].get('oracle_id'))
+        if m and oid:
+            out[oid] = m.group(1)
+    return out
 
 
 def keyword_items(cards, cg):
@@ -444,9 +468,17 @@ def web_data(cards, rules, registry, kws, top):
     """The same panels as a browsable tree for the simulator's coverage page (web/src/components/
     Coverage.svelte): each node is {n: name, c: [children]} or a leaf {n, s: state[, w: weight,
     d: detail]}. Not committed (web/.gitignore); regenerated with the picture."""
+    images = card_images()
+
+    def item(x):
+        d = {'n': x[1], 's': x[0]}
+        if len(x) > 2 and images.get(x[2]):
+            d['i'] = images[x[2]]
+        return d
+
     def grid(groups, order=None):
         names = [g for g in (order or sorted(groups)) if g in groups]
-        return [{'n': g, 'c': [{'n': sub, 'c': [{'n': name, 's': s} for s, name in sorted(groups[g][sub], key=lambda x: (ORDER.index(x[0]), x[1]))]}
+        return [{'n': g, 'c': [{'n': sub, 'c': [item(x) for x in sorted(groups[g][sub], key=lambda x: (ORDER.index(x[0]), x[1]))]}
                               for sub in sorted(groups[g], key=lambda k: -len(groups[g][k]))]} for g in names]
     notes = {n['rule']: n for n in json.load(open(os.path.join(ROOT, 'docs/cr/annotations.json')))['notes']}
     rule_tree = grid(rules, sorted(rules))

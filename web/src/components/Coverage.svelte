@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ruleMap } from '../lib/rules';
   // The coverage map as a page (#coverage): docs/coverage.svg's four panels, browsable.
   // Data: public/coverage.json, written by scripts/coverage-map.py.
   //
@@ -7,7 +8,7 @@
   // items themselves: cards and rules as a grid of cells (grouped by state), gaps and keywords
   // as ranked bars; each with its details on hover, and a searchable table.
 
-  type Leaf = { n: string; s: string; w?: number; d?: string };
+  type Leaf = { n: string; s: string; w?: number; d?: string; i?: string };
   type Node = { n: string; c: (Node | Leaf)[] };
   type Panel = { title: string; kind: 'grid' | 'weighted'; note: string; legend: [string, string][]; c: Node[] };
   type Data = {
@@ -24,7 +25,15 @@
   let error = $state('');
   let panel = $state(0);
   let path = $state<number[]>([]);
-  let tip = $state<{ title: string; state: string; detail?: string; x: number; y: number } | null>(null);
+  let tip = $state<{ title: string; state: string; detail?: string; img?: string; rule?: string; x: number; y: number } | null>(null);
+  // The Comprehensive Rules text by number (public/cr.txt), loaded with the rules panel.
+  let rulesText = $state<Map<string, string> | null>(null);
+  $effect(() => {
+    if (data?.panels[panel]?.title.startsWith('Comprehensive') && !rulesText) void ruleMap().then((m) => (rulesText = m));
+  });
+  // Scryfall's image of a card (the path after its "normal" size; images (c) Wizards of the Coast).
+  const image = (i?: string) => (i ? `https://cards.scryfall.io/normal/front/${i}` : undefined);
+  const isRules = $derived(!!data?.panels[panel]?.title.startsWith('Comprehensive'));
   let query = $state('');
   let only = $state<string | null>(null);
 
@@ -74,11 +83,15 @@
     if (!view || !view.leaves) return [];
     const q = query.trim().toLowerCase();
     const all = view.node.c as Leaf[];
-    const out = all.filter((l) => (!only || l.s === only) && (!q || l.n.toLowerCase().includes(q)));
+    const text = (l: Leaf) => (isRules ? `${l.n} ${rulesText?.get(l.n) ?? ''}` : l.n).toLowerCase();
+    const out = all.filter((l) => (!only || l.s === only) && (!q || text(l).includes(q)));
+    // Rules in rule-number order (107.2 before 107.10), cards by name; gaps by size.
     return view.p.kind === 'weighted'
       ? out.sort((a, b) => (b.w ?? 1) - (a.w ?? 1))
-      : out.sort((a, b) => ORDER.indexOf(a.s) - ORDER.indexOf(b.s));
+      : out.sort((a, b) => a.n.localeCompare(b.n, 'en', { numeric: true }));
   });
+  // The cell grid groups the same items by state.
+  let byState = $derived([...items].sort((a, b) => ORDER.indexOf(a.s) - ORDER.indexOf(b.s)));
   let notes = $derived(items.some((l) => l.d));
   let maxItem = $derived(Math.max(1, ...items.map((l) => l.w ?? 1)));
 
@@ -98,8 +111,9 @@
     panel = i;
     up(0);
   }
-  function hover(e: MouseEvent, title: string, state: string, detail?: string) {
-    tip = { title, state, detail, x: e.clientX, y: e.clientY };
+  function hover(e: MouseEvent, title: string, state: string, detail?: string, img?: string) {
+    const rule = isRules ? rulesText?.get(title) : undefined;
+    tip = { title, state, detail, img, rule, x: e.clientX, y: e.clientY };
   }
   // A gap id without its kind ("prose/attacks-alone": "attacks alone"); the section names the kind.
   const pretty = (n: string) => n.replace(/^(prose|keyword|layout|cost|type|quarantine)\//, '').replaceAll('-', ' ');
@@ -211,18 +225,29 @@
         {#if view.p.kind === 'grid'}
           <!-- Every item a cell, grouped by state. -->
           <div class="waffle" role="img" aria-label="{fmt(items.length)} items by state; the table below lists them">
-            {#each items as l}
+            {#each byState as l}
               <!-- svelte-ignore a11y_no_static_element_interactions -->
-              <i class="cell s-{l.s}" onmousemove={(e) => hover(e, l.n, l.s, l.d)} onmouseleave={() => (tip = null)}></i>
+              <i class="cell s-{l.s}" onmousemove={(e) => hover(e, l.n, l.s, l.d, image(l.i))} onmouseleave={() => (tip = null)}></i>
             {/each}
           </div>
           <table class="table">
-            <thead><tr><th>Name</th><th>State</th>{#if notes}<th>Note</th>{/if}</tr></thead>
+            <colgroup>
+              <col style:width={isRules ? '88px' : '38%'} />
+              {#if isRules}<col />{/if}
+              <col style:width="190px" />
+              {#if notes}<col style:width={isRules ? '30%' : 'auto'} />{/if}
+            </colgroup>
+            <thead><tr><th>{isRules ? 'Rule' : 'Name'}</th>{#if isRules}<th>Text</th>{/if}<th>State</th>{#if notes}<th>Note</th>{/if}</tr></thead>
             <tbody>
               {#each items.slice(0, 500) as l}
-                <tr>
-                  <td class="strong">{l.n}</td><td><i class="sw s-{l.s}"></i>{label(l.s)}</td>
-                  {#if notes}<td class="sub">{l.d ?? ''}</td>{/if}
+                <tr
+                  onmousemove={(e) => (l.i || isRules) && hover(e, l.n, l.s, l.d, image(l.i))}
+                  onmouseleave={() => (tip = null)}
+                >
+                  <td class="strong nowrap">{l.n}</td>
+                  {#if isRules}<td><span class="clamp">{(rulesText?.get(l.n) ?? '').replace(/^\S+\s/, '')}</span></td>{/if}
+                  <td class="nowrap"><i class="sw s-{l.s}"></i>{label(l.s)}</td>
+                  {#if notes}<td class="sub"><span class="clamp">{l.d ?? ''}</span></td>{/if}
                 </tr>
               {/each}
             </tbody>
@@ -267,8 +292,15 @@
   {/if}
 
   {#if tip}
-    <div class="tip" style:left="{Math.min(tip.x + 16, innerWidth - 340)}px" style:top="{Math.min(tip.y + 16, innerHeight - 140)}px">
+    <div
+      class="tip"
+      class:withimg={tip.img}
+      style:left="{tip.x + 16 + (tip.img ? 260 : 340) > innerWidth ? tip.x - 16 - (tip.img ? 260 : 340) : tip.x + 16}px"
+      style:top="{Math.max(8, Math.min(tip.y + 16, innerHeight - (tip.img ? 420 : 200)))}px"
+    >
+      {#if tip.img}<img src={tip.img} alt={tip.title} width="244" height="340" />{/if}
       <span class="tip-title">{tip.title}</span>
+      {#if tip.rule}<span class="tip-rule">{tip.rule.replace(/^\S+\s/, '')}</span>{/if}
       <span class="tip-state"><i class="sw s-{tip.state}"></i>{label(tip.state)}</span>
       {#if tip.detail}<span class="tip-detail">{tip.detail}</span>{/if}
     </div>
@@ -633,6 +665,7 @@
   }
   .table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 13px;
   }
@@ -647,9 +680,6 @@
     border-top: 1px solid var(--hair);
     padding: 7px 8px;
     vertical-align: top;
-  }
-  .table td:nth-child(2) {
-    white-space: nowrap;
   }
   .ranked {
     display: flex;
@@ -701,6 +731,37 @@
     flex-direction: column;
     gap: 4px;
     pointer-events: none;
+  }
+  .tip.withimg {
+    width: 260px;
+  }
+  .tip img {
+    display: block;
+    width: 244px;
+    height: auto;
+    aspect-ratio: 488 / 680;
+    border-radius: 10px;
+    background: var(--plane);
+  }
+  .tip-rule {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .table tbody tr:hover td {
+    background: var(--raise);
   }
   .tip-title {
     font-weight: 600;

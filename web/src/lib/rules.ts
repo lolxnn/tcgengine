@@ -17,6 +17,9 @@ function load(): Promise<Map<string, string>> {
   return rules;
 }
 
+/** Every rule's text by number (the coverage page lists them). */
+export const ruleMap = load;
+
 /** A rule's text; a heading ("701.27. Transform") also gets its first sub-rule. */
 export async function ruleText(id: string): Promise<string> {
   const m = await load();
