@@ -1,0 +1,101 @@
+# Unattended run, 2026-11-20 to 21: gap rounds and random census slices
+
+The owner left the machine running with a plan: build the largest open gaps, measure with random
+census slices, fix what the reviews find; commit only on a green gate, push once at the end, stay
+under about 8M tokens. This is what happened. Seven commits, `821f2d0` to `3e35717`, all with
+`scripts/check.sh commit` exiting 0.
+
+## The numbers
+
+| | Before | After |
+|---|---:|---:|
+| Cards playable | 1,600 (4.9%) | 1,702 (5.2%) |
+| Missing pieces built | 43 | 55 |
+| Tests | 358 | 377 |
+| Bench (decisions/s vs baseline) | 105% | 105% |
+
+**How much of the untried corpus converts today:** three random slices of 60 cards each, drawn
+from the 26,000 cards nobody had tried: 51, 44 and 49 accepted, **144 of 180 (80%)**. Most of the
+remaining corpus needs nothing new; the rest falls on registered gaps, few of which block more
+than a handful of the sampled cards each.
+
+## Gaps built (14), each with a test
+
+| Gap | Corpus cards | Construct |
+|---|---:|---|
+| Until the end of your next turn | 97 | `(effect :until-end-of-your-next-turn …)` |
+| Stun counters | 99 | a game-rule replacement (122.1d) |
+| N mana of any one color | 89 | `(add-mana you (one-of …) :times N)` |
+| Cycling triggers | 87 | `(cycles x PRED)`; "cycle or discard" is a discard trigger |
+| The Nth event each turn | 172 | trigger option `:nth N` |
+| Keyword counters | 113 | layer 6 (122.1b); decayed still refused |
+| Rolling a die | 87 | `(as r (roll-die you 20))` |
+| Card types among a set | 85 | `(card-types-among SET)` (delirium) |
+| Colors among a set | 16 | `(colors-among SET)` |
+| When you cast this spell | 89 | `(triggered (casts s (is this)) :zone stack …)` |
+| Cascade | 37 | a prelude keyword on it |
+| Turned face up | 119 | `(turned-face-up x PRED)` |
+| Token copies with exceptions | 212 | `(create-token-copy X :except (MOD …))` |
+| (party size, cost reductions, mode counts: built before the run) | | |
+
+Cards blocked on these in earlier censuses were converted: Jeweled Lotus, Command Chair, Jo
+Grant, Vial Smasher the Fierce, Elmar, Rom and Leeta, Owen Grady, Loathsome Troll, Beastie
+Beatdown, and others.
+
+## Kernel defects found and fixed (each with a regression test)
+
+1. **Tokens never triggered "enters" abilities.** Token creation isn't a Move event, and "enters"
+   patterns matched only moves: "whenever a creature enters" ignored tokens, and a token's own
+   "when this enters" never triggered. About 290 pooled cards have an enters trigger. The most
+   serious defect of the run; found while testing token copies.
+2. **Mana of a chosen color dropped its spending restriction**, and castability read a restriction
+   against the card in hand rather than the spell it would become (Jeweled Lotus).
+3. **A mana ability that costs mana was offered with nothing to pay it** (Mossfire Valley),
+   leaving a payment whose only way out was Cancel; also, earlier in the run, one offered while
+   its own {T} was still owed.
+4. **"Can't cast" didn't apply to casts during resolution** (free casts, cascade).
+5. **A discard moved elsewhere by a replacement wasn't a discard** (madness-style exile).
+
+Plus, before the run but in the same session: the hung random games (three causes, now failing
+fast past `MAX_DECISIONS` instead of hanging), and the layer engine's cubic slowdown with many
+"until end of turn" effects.
+
+## Compiler guards against silent traps
+
+- Stun and keyword counters are no longer refused (implemented); decayed counters still are.
+- A player's protection from a quality is refused (it compiled and did nothing).
+- `:zone stack` on triggered abilities is now accepted (listened for).
+
+## Scope decisions
+
+- **Dungeons quarantined** (the owner's call before the run): `quarantine/dungeons`, 68 cards.
+- **Sticker-referring cards quarantined:** `quarantine/stickers`, 14 cards, following the
+  documented decision on sticker and attraction cards themselves (`docs/corpus/problematic-cards.md`).
+  Worth a glance: it extends an existing decision rather than making a new one.
+
+## The review, and what it cost
+
+Each slice: every file checked, every agent doubt read or tested, a blind second conversion on a
+15-card sample in isolated copies. Across the three slices the second run matched 37 of 45; in
+the differences the first conversion was right or equivalent in all but one (Combustion
+Technique, adopted). The doubts found every kernel defect above.
+
+Tokens, roughly: three slices of about 360k each for conversion plus 70–80k for the sampled
+second runs (about 1.3M), and the gap building, testing and reviews (about 4.5M); about 6M of the
+8M budget.
+
+## Mistakes on my side, recorded
+
+- Twice a background gate's notification showed exit 0 while the gate had failed (the wrapper
+  ended with `echo`). The first time I committed a failing state locally and amended it before
+  anything was pushed; the background runs now propagate the gate's exit code, and the
+  gate-exit-code memory says so.
+- Before the run, I waited out several 10-minute timeouts on a hung test. Random games now fail
+  at once naming the seed, and diagnostics run under 20–90 second limits.
+
+## What's next
+
+The largest open gaps after this run, by corpus cards: modified permanents (44), cost reductions
+that depend on targets (43), attacked-or-blocked this combat (24), "that many" in batch triggers
+(came up three times in r3), copying abilities, aura enters attached, vote. A further random slice
+would tell whether the 80% holds.
