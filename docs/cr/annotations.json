@@ -354,6 +354,18 @@
       "text_hash": "2d3ed01624442051"
     },
     {
+      "rule": "114.4",
+      "reasoning": "Only an emblem's abilities function in the command zone by default (chars.rs statics, triggers.rs listeners); another object's there (a commander) only with :zone command (113.6, eminence).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "82a4038e2768e74c"
+    },
+    {
       "rule": "115.1",
       "status": "partial",
       "reasoning": "(could-target SPELL): an object that is a legal candidate for one of the spell's targets; (targets-only PRED): exactly one target, an object matching.",

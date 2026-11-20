@@ -643,6 +643,7 @@ pub(super) fn zone(x: &Sx) -> Result<ZoneName, Error> {
         "graveyard" => ZoneName::Graveyard,
         "stack" => ZoneName::Stack,
         "exile" => ZoneName::Exile,
+        "command" => ZoneName::Command,
         z => return err(x, format!("unknown zone {z}")),
     })
 }

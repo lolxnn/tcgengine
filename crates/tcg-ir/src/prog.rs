@@ -34,6 +34,8 @@ pub enum ZoneName {
     Graveyard,
     Stack,
     Exile,
+    /// 408: the command zone (emblems, commanders).
+    Command,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]

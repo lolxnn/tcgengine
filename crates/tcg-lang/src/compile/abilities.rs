@@ -164,7 +164,7 @@ pub(super) fn ability_params(
                         // 113.6: the kernel listens for triggered abilities on the battlefield, in
                         // the command zone (emblems) and in graveyards; a trigger written for
                         // another zone would compile and never trigger.
-                        if !matches!(name, ZoneName::Battlefield | ZoneName::Graveyard) {
+                        if !matches!(name, ZoneName::Battlefield | ZoneName::Graveyard | ZoneName::Command) {
                             return err(z, "triggered abilities in this zone aren't listened for yet (CR 113.6)");
                         }
                         opts.zone = Some(name);

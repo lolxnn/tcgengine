@@ -454,8 +454,9 @@ impl Game {
                         // 113.6b: an ability that functions everywhere.
                         None if opts.anywhere => o_zone,
                         None if cda => o_zone,
-                        // 114.4: an emblem's abilities function in the command zone.
-                        None if o_zone == Zone::Command => Zone::Command,
+                        // 114.4: an emblem's abilities function in the command zone; another
+                        // object's there only if they say so (113.6: eminence, `:zone command`).
+                        None if o_zone == Zone::Command && o.emblem => Zone::Command,
                         None if spell => Zone::Stack,
                         None => Zone::Battlefield,
                     };

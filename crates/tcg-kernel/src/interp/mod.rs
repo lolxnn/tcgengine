@@ -271,6 +271,7 @@ pub(crate) fn zone_of(z: ZoneName) -> Zone {
         ZoneName::Graveyard => Zone::Graveyard,
         ZoneName::Stack => Zone::Stack,
         ZoneName::Exile => Zone::Exile,
+        ZoneName::Command => Zone::Command,
     }
 }
 

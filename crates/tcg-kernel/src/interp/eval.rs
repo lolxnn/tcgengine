@@ -288,6 +288,14 @@ impl Game {
                             .filter(|&o| self.state.object(o).is_some_and(|x| x.instance != NO_INSTANCE))
                             .collect(),
                         ZoneName::Exile => self.state.exile().to_vec(),
+                        // 408: cards in the command zone (not emblems: they aren't cards, 114.5).
+                        ZoneName::Command => self
+                            .state
+                            .command()
+                            .iter()
+                            .copied()
+                            .filter(|&o| self.state.object(o).is_some_and(|x| !x.emblem))
+                            .collect(),
                         ZoneName::Hand => owners.iter().flat_map(|&p| self.state.player(p).hand.clone()).collect(),
                         ZoneName::Library => owners
                             .iter()
