@@ -1,0 +1,7 @@
+name: Liesa, Shroud of Dusk
+oracle_id: 2270daaf-252d-40c4-bed5-bd46ae15f041
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Liesa's first ability applies only to the "commander tax." If there are any other additional costs to cast Liesa, those costs must be paid as normal.
+- 2020-11-10 (wotc): Liesa's first ability isn't optional. You can't choose to pay mana to cover the "commander tax," even if you have that mana available.
+- 2020-11-10 (wotc): Liesa's last ability will resolve before the spell that caused it to trigger.

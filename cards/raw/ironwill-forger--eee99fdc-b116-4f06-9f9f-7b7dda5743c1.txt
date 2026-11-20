@@ -1,0 +1,9 @@
+name: Ironwill Forger
+oracle_id: eee99fdc-b116-4f06-9f9f-7b7dda5743c1
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Orc Artificer
+power/toughness: 3/3
+oracle_text:
+  Lieutenant — At the beginning of combat on your turn, if you control your commander, target nonlegendary creature you control gains myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+keywords: Lieutenant

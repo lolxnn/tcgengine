@@ -1,0 +1,9 @@
+name: Sakashima's Will
+oracle_id: 2c3c3bec-00f0-4de2-b929-73f1c9276ec4
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  • Target opponent chooses a creature they control. You gain control of it.
+  • Choose a creature you control. Each other creature you control becomes a copy of that creature until end of turn.

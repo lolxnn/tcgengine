@@ -1,0 +1,11 @@
+name: Nyssa of Traken
+oracle_id: 07802bd6-29ca-40c5-beba-c2baf7a92555
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Human Scientist
+power/toughness: 3/4
+oracle_text:
+  You have no maximum hand size.
+  Sonic Booster — Whenever Nyssa of Traken attacks, sacrifice any number of artifacts. When you sacrifice one or more artifacts this way, tap up to that many target creatures and draw that many cards.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Sonic Booster, Doctor's companion

@@ -6,7 +6,8 @@
                                       corpus counts for every pattern; hand columns are kept
     scripts/gaps.py list [KIND]       the registry, open gaps first, by corpus count
     scripts/gaps.py show ID           one gap: its row and up to 20 matching cards
-    scripts/gaps.py merge             add the new gaps of the probe reports (cards/probe/reports)
+    scripts/gaps.py merge             add the new gaps of the probe and census reports
+                                      (cards/probe/reports, cards/census/reports)
                                       under their canonical ids (cards/gap-aliases.tsv), then sync
 
 cards/gaps.tsv, one row per gap:
@@ -95,10 +96,13 @@ def canonical(g, al=None):
 
 
 def merge():
-    """New gaps from the probe reports, under their canonical ids; then `sync` (counts)."""
+    """New gaps from the probe's and the census's reports, under their canonical ids; then `sync`
+    (counts)."""
     import json, glob
     rows, al = read(), aliases()
-    for path in sorted(glob.glob(os.path.join(ROOT, 'cards/probe/reports/*.json'))):
+    reports = glob.glob(os.path.join(ROOT, 'cards/probe/reports/*.json'))
+    reports += glob.glob(os.path.join(ROOT, 'cards/census/reports/*.json'))
+    for path in sorted(reports):
         dup = path.endswith('-dup.json')
         for c in json.load(open(path, encoding='utf-8')).get('cards', []):
             for g in c.get('gaps', []):

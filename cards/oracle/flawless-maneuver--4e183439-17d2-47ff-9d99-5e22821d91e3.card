@@ -1,0 +1,12 @@
+(card "Flawless Maneuver"
+  (oracle-id "4e183439-17d2-47ff-9d99-5e22821d91e3")
+  (cost {2}{W})
+  (types instant)
+  ; If you control a commander, you may cast this spell without paying its mana cost.
+  ; (113.6d: it functions wherever the card could be cast from; any player's commander will do.)
+  (static :zone any :if (> (count (permanents (and commander (controlled-by you)))) 0)
+    (affect you (alternative-cost (is this) (cost {0}))))
+  ; Creatures you control gain indestructible until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible))))))

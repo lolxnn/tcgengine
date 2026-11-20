@@ -1,0 +1,9 @@
+name: Study Hall
+oracle_id: eb735501-19e7-4910-aa6a-6667fff6f4e5
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color. When you spend this mana to cast your commander, scry X, where X is the number of times it's been cast from the command zone this game.
+keywords: Scry

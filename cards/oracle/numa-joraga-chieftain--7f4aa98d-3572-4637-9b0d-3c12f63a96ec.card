@@ -1,0 +1,16 @@
+(card "Numa, Joraga Chieftain"
+  (oracle-id "7f4aa98d-3572-4637-9b0d-3c12f63a96ec")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 2)
+  ; At the beginning of combat on your turn, you may pay {X}{X}. When you do, distribute X +1/+1 counters among any number of target Elves.
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose-number n :by you :max (mana-potential you))
+    (as paid (pay (cost (mana-x n) (mana-x n)) :by you :optional))
+    (if paid
+      (reflexive (target ts (permanents (subtype elf)) :any-number :divide n)
+        (together (for-each t ts (put-counters t +1/+1 (share ts t)))))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

@@ -1,0 +1,10 @@
+name: Unstable Molecule Suit
+oracle_id: 2bc0821a-5a8f-465d-8532-3fb5c5d11d8f
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has indestructible.
+  Equip commander {2}
+  Equip {4}
+keywords: Equip

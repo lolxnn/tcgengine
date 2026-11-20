@@ -1,0 +1,5 @@
+name: Pako, Arcane Retriever
+oracle_id: 680a3e17-5144-4e97-bc59-9f5fc3ad6514
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): You exile cards and put +1/+1 counters on Pako all while Pako's last ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

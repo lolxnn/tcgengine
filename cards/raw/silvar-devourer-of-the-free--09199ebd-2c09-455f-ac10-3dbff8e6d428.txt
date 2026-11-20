@@ -1,0 +1,11 @@
+name: Silvar, Devourer of the Free
+oracle_id: 09199ebd-2c09-455f-ac10-3dbff8e6d428
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Legendary Creature — Cat Nightmare
+power/toughness: 4/2
+oracle_text:
+  Partner with Trynn, Champion of Freedom (When this creature enters, target player may put Trynn into their hand from their library, then shuffle.)
+  Menace
+  Sacrifice a Human: Put a +1/+1 counter on Silvar. It gains indestructible until end of turn.
+keywords: Partner with, Partner, Menace

@@ -1,0 +1,12 @@
+(card "April O'Neil, Live on the Scene"
+  (oracle-id "4900c157-8d9f-4f92-aaca-5246b6e2832e")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human detective)
+  (pt 2 1)
+  ; Whenever a Mutant, Ninja, or Turtle you control enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (enters x (and (or (subtype mutant) (subtype ninja) (subtype turtle)) (controlled-by you)))
+    (investigate))
+  ; Partner—Character select
+  (keyword partner-character-select))

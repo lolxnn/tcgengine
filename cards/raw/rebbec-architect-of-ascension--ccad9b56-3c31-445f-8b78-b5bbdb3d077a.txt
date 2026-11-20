@@ -1,0 +1,10 @@
+name: Rebbec, Architect of Ascension
+oracle_id: ccad9b56-3c31-445f-8b78-b5bbdb3d077a
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 3/4
+oracle_text:
+  Artifacts you control have protection from each mana value among artifacts you control.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

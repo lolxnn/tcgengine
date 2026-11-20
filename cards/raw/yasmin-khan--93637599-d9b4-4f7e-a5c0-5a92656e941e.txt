@@ -1,0 +1,10 @@
+name: Yasmin Khan
+oracle_id: 93637599-d9b4-4f7e-a5c0-5a92656e941e
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Detective
+power/toughness: 3/3
+oracle_text:
+  {T}: Exile the top card of your library. Until your next end step, you may play it.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Doctor's companion

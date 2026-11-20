@@ -1,0 +1,7 @@
+name: Cultist of the Absolute
+oracle_id: bdc2a72a-f1c0-4e67-8e86-1121a4000537
+layout: normal
+mana_cost: {B}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own get +3/+3 and have flying, deathtouch, "Ward—Pay 3 life," and "At the beginning of your upkeep, sacrifice a creature."

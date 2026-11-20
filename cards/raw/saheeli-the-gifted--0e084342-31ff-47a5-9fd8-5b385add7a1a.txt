@@ -1,0 +1,11 @@
+name: Saheeli, the Gifted
+oracle_id: 0e084342-31ff-47a5-9fd8-5b385add7a1a
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Planeswalker — Saheeli
+loyalty: 4
+oracle_text:
+  +1: Create a 1/1 colorless Servo artifact creature token.
+  +1: The next spell you cast this turn has affinity for artifacts. (It costs {1} less to cast for each artifact you control as you cast it.)
+  −7: For each artifact you control, create a token that's a copy of it. Those tokens gain haste. Exile those tokens at the beginning of the next end step.
+  Saheeli, the Gifted can be your commander.

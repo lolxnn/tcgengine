@@ -1,0 +1,10 @@
+name: Ellyn Harbreeze, Busybody
+oracle_id: ca5ecc26-5ed8-4466-bb8f-df2b39bddd18
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Peasant
+power/toughness: 2/4
+oracle_text:
+  {T}: Look at the top X cards of your library, where X is the number of tokens you created this turn. Put one of those cards into your hand and the rest on the bottom of your library in a random order.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

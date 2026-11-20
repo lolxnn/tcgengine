@@ -1,0 +1,9 @@
+name: Henzie "Toolbox" Torre
+oracle_id: 5320f5a6-8066-47d4-aa0a-4c879f39d413
+layout: normal
+mana_cost: {B}{R}{G}
+type_line: Legendary Creature — Devil Rogue
+power/toughness: 3/3
+oracle_text:
+  Each creature spell you cast with mana value 4 or greater has blitz. The blitz cost is equal to its mana cost. (You may choose to cast that spell for its blitz cost. If you do, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+  Blitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game.

@@ -1,0 +1,9 @@
+name: Kamahl's Will
+oracle_id: a32860dd-e8df-4a3c-bdc2-948dcd07cf9a
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  • Until end of turn, any number of target lands you control become 1/1 Elemental creatures with vigilance, indestructible, and haste. They're still lands.
+  • Choose target creature you don't control. Each creature you control deals damage equal to its power to that creature.

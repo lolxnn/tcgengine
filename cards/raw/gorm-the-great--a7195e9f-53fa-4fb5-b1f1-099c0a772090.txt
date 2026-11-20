@@ -1,0 +1,11 @@
+name: Gorm the Great
+oracle_id: a7195e9f-53fa-4fb5-b1f1-099c0a772090
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Giant Warrior
+power/toughness: 2/7
+oracle_text:
+  Partner with Virtus the Veiled (When this creature enters, target player may put Virtus into their hand from their library, then shuffle.)
+  Vigilance
+  Gorm must be blocked if able, and Gorm must be blocked by two or more creatures if able.
+keywords: Partner with, Vigilance, Partner

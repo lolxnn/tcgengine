@@ -1,0 +1,7 @@
+name: Loyal Subordinate
+oracle_id: 76f405a1-242a-47e6-9aa6-261e49a85b45
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If you don’t control your commander as the lieutenant ability resolves, you won’t get its effect.
+- 2018-07-13 (wotc): If you have multiple commanders, you need to control only one for the lieutenant effect to happen.
+- 2018-07-13 (wotc): The lieutenant effect happens only once each combat, even if you somehow control multiple commanders (perhaps because you have two commanders with a partner ability from the Battlebond™ set).

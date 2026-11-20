@@ -1,0 +1,10 @@
+name: W'Kabi, Shield of the Nation
+oracle_id: 66950068-adf4-42d7-ad72-fdb4a0e58922
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Warrior Hero
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  Whenever you attack with your commander, if you control an artifact with mana value 4 or greater, create a 4/4 green Rhino creature token with trample.
+keywords: Vigilance

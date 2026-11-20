@@ -1,0 +1,10 @@
+name: Loyal Subordinate
+oracle_id: 76f405a1-242a-47e6-9aa6-261e49a85b45
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 3/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Lieutenant — At the beginning of combat on your turn, if you control your commander, each opponent loses 3 life.
+keywords: Menace, Lieutenant

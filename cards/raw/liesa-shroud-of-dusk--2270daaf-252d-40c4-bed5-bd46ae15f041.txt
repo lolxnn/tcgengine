@@ -1,0 +1,11 @@
+name: Liesa, Shroud of Dusk
+oracle_id: 2270daaf-252d-40c4-bed5-bd46ae15f041
+layout: normal
+mana_cost: {2}{W}{W}{B}
+type_line: Legendary Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Rather than pay {2} for each previous time you've cast this spell from the command zone this game, pay 2 life that many times.
+  Flying, lifelink
+  Whenever a player casts a spell, they lose 2 life.
+keywords: Flying, Lifelink

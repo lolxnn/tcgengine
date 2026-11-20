@@ -1,0 +1,11 @@
+name: Ich-Tekik, Salvage Splicer
+oracle_id: fcbada94-54fe-4330-8303-c46162420228
+layout: normal
+mana_cost: {4}{G}
+type_line: Legendary Creature — Phyrexian Human Artificer
+power/toughness: 1/1
+oracle_text:
+  When Ich-Tekik enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+  Whenever an artifact is put into a graveyard from the battlefield, put a +1/+1 counter on Ich-Tekik and a +1/+1 counter on each Golem you control.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

@@ -1,0 +1,11 @@
+name: Kraum, Ludevic's Opus
+oracle_id: 5f694f2d-9349-4988-b2b4-788136d4293e
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Zombie Horror
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  Whenever an opponent casts their second spell each turn, draw a card.
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Haste, Partner

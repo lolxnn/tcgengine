@@ -1,0 +1,10 @@
+name: Leela, Sevateem Warrior
+oracle_id: 4ae972ea-d5d8-4064-9d91-5b2040d7dcbf
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever an opponent draws a card except the first one they draw in each of their draw steps, put a +1/+1 counter on Leela.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Doctor's companion

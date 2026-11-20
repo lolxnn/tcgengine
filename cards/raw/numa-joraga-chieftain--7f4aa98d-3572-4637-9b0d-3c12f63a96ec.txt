@@ -1,0 +1,10 @@
+name: Numa, Joraga Chieftain
+oracle_id: 7f4aa98d-3572-4637-9b0d-3c12f63a96ec
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 2/2
+oracle_text:
+  At the beginning of combat on your turn, you may pay {X}{X}. When you do, distribute X +1/+1 counters among any number of target Elves.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

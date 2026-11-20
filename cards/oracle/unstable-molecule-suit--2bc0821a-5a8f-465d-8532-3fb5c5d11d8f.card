@@ -1,0 +1,11 @@
+(card "Unstable Molecule Suit"
+  (oracle-id "2bc0821a-5a8f-465d-8532-3fb5c5d11d8f")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has indestructible.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword indestructible))))
+  ; Equip commander {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature commander (controlled-by you)))) (attach this t))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

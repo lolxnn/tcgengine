@@ -1,0 +1,6 @@
+(card "Slash the Ranks"
+  (oracle-id "ba7f1b09-5727-484d-a502-3dcf4d618c56")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Destroy all creatures and planeswalkers except for commanders.
+  (spell (destroy (permanents (and (or creature planeswalker) (not commander))))))

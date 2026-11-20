@@ -1,0 +1,10 @@
+name: Lore Weaver
+oracle_id: 040f6f11-7fbe-4635-b935-442e41f1e704
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Partner with Ley Weaver (When this creature enters, target player may put Ley Weaver into their hand from their library, then shuffle.)
+  {5}{U}{U}: Target player draws two cards.
+keywords: Partner with, Partner

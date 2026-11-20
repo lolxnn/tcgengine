@@ -1,0 +1,14 @@
+(card "Gut, True Soul Zealot"
+  (oracle-id "60e7130a-d321-4e50-93a4-999013c76054")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 2 2)
+  ; Whenever you attack, you may sacrifice another creature or an artifact. If you do, create a 4/1 black Skeleton creature token with menace that's tapped and attacking.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (as paid (pay (cost (sacrifice s (permanents (and (or (and creature other) artifact) (controlled-by you))))) :by you :optional))
+    (if paid
+      (create-tokens 1 (token "Skeleton" (types creature) (subtypes skeleton) (colors black) (pt 4 1) (keyword menace)) :tapped :attacking)))
+  ; Choose a Background
+  (keyword choose-a-background))

@@ -1,0 +1,10 @@
+(card "Criminal Past"
+  (oracle-id "54ad73d1-a17d-468c-a0ba-05c532a02cb2")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have menace and "This creature gets +X/+0, where X is the number of creature cards in your graveyard." (A creature with menace can't be blocked except by two or more creatures.)
+  (static (affect (permanents (and creature commander (owned-by you)))
+    (add-ability (keyword menace))
+    (add-ability (static (affect this (modify-pt (count (cards-in you graveyard creature)) 0)))))))

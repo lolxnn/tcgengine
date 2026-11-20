@@ -1,0 +1,23 @@
+(card "Sidar Jabari of Zhalfir"
+  (oracle-id "b229f314-a5e5-41a3-a8c6-217a3c5a61c3")
+  (cost {1}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 4 3)
+  ; Eminence — Whenever you attack with one or more Knights, if Sidar Jabari is in the command zone or on the battlefield, draw a card, then discard a card.
+  (triggered (one-or-more (attacks x (and (subtype knight) (controlled-by you))))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  (triggered (one-or-more (attacks x (and (subtype knight) (controlled-by you)))) :zone command
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike)
+  ; Whenever Sidar Jabari deals combat damage to a player, return target Knight creature card from your graveyard to the battlefield.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (target t (cards-in you graveyard (and creature (subtype knight))))
+    (move t :to battlefield)))

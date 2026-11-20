@@ -1,0 +1,10 @@
+name: Othelm, Sigardian Outcast
+oracle_id: 4ee401bf-dc86-41a9-84f9-57aa0a314d08
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Human
+power/toughness: 2/2
+oracle_text:
+  {2}, {T}: Choose target creature card in your graveyard that was put there from the battlefield this turn. Return it to the battlefield tapped.
+  Partner—Friends forever (You can have two commanders if both have this ability.)
+keywords: Partner

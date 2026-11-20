@@ -1,0 +1,17 @@
+(card "Ich-Tekik, Salvage Splicer"
+  (oracle-id "fcbada94-54fe-4330-8303-c46162420228")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian human artificer)
+  (pt 1 1)
+  ; When Ich-Tekik enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3))))
+  ; Whenever an artifact is put into a graveyard from the battlefield, put a +1/+1 counter on Ich-Tekik and a +1/+1 counter on each Golem you control.
+  (triggered (moves x artifact :from battlefield :to graveyard)
+    (together
+      (put-counters this +1/+1 1)
+      (put-counters (permanents (and (subtype golem) (controlled-by you))) +1/+1 1)))
+  ; Partner
+  (keyword partner))

@@ -1,0 +1,7 @@
+name: Font of Magic
+oracle_id: 755230c3-0b89-4123-bed4-2f7729daa859
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment
+oracle_text:
+  Instant and sorcery spells you cast cost {1} less to cast for each time you've cast a commander from the command zone this game.

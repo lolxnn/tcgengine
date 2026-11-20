@@ -1,0 +1,11 @@
+(card "Hargilde, Kindly Runechanter"
+  (oracle-id "747009e7-da07-48c7-b838-687f19b884ea")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 2 3)
+  ; {T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.
+  (activated (cost (tap)) (add-mana you {C}{C} :only artifact))
+  ; Partner—Friends forever (You can have two commanders if both have this ability.)
+  (keyword partner-friends-forever))

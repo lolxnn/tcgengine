@@ -1,0 +1,10 @@
+name: Hargilde, Kindly Runechanter
+oracle_id: 747009e7-da07-48c7-b838-687f19b884ea
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Creature — Human
+power/toughness: 2/3
+oracle_text:
+  {T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.
+  Partner—Friends forever (You can have two commanders if both have this ability.)
+keywords: Partner

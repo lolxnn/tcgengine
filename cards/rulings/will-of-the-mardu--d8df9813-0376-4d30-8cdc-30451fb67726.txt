@@ -1,0 +1,7 @@
+name: Will of the Mardu
+oracle_id: d8df9813-0376-4d30-8cdc-30451fb67726
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Once you’ve announced that you’re casting this spell, players can’t take any actions until you’ve finished doing so. Notably, opponents can’t try to remove your commander to change how many modes you may choose.
+- 2025-04-04 (wotc): The commander you control doesn’t have to be your commander.
+- 2025-04-04 (wotc): Whether or not you control a commander is determined only once, as you choose the modes for this spell. If you somehow lose control of that commander before you finish casting the spell (perhaps because you sacrifice it to activate a mana ability), it won’t change the number of modes chosen.

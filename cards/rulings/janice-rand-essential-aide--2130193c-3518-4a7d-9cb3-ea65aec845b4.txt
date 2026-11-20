@@ -1,0 +1,5 @@
+name: Janice Rand, Essential Aide
+oracle_id: 2130193c-3518-4a7d-9cb3-ea65aec845b4
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Janice Rand's ability considers any commander you control, not only your commander.

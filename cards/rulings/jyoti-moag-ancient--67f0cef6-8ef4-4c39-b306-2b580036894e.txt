@@ -1,0 +1,7 @@
+name: Jyoti, Moag Ancient
+oracle_id: 67f0cef6-8ef4-4c39-b306-2b580036894e
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If you have multiple commanders, Jyoti's first ability will create a 1/1 green Forest Dryad land creature token for each time you've cast either of them. For example, if you've cast one commander once and one twice, you'll create three Forest Dryads.
+- 2024-06-07 (wotc): If your commander was countered, that time you cast it still counts.
+- 2024-06-07 (wotc): The value of X in Jyoti's last ability is calculated only once, as Jyoti's ability resolves.

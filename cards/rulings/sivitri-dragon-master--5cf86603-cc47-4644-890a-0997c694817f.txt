@@ -1,0 +1,6 @@
+name: Sivitri, Dragon Master
+oracle_id: 5cf86603-cc47-4644-890a-0997c694817f
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): A player who controls a creature that “attacks if able” can decline to pay additional costs to have that creature attack. If they do and there’s no other player or planeswalker to attack, that creature simply doesn’t attack.
+- 2022-09-09 (wotc): In a Two-Headed Giant game, creatures can attack your teammate and planeswalkers your teammate controls without requiring a life payment.

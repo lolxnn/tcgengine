@@ -1,0 +1,11 @@
+name: Elmar, Ulvenwald Informant
+oracle_id: 5a35201d-e9b1-433a-bb70-3280ceedbcd6
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Human
+power/toughness: 3/2
+oracle_text:
+  Haste
+  Whenever you cast your second spell each turn, untap target creature, then investigate. (Create a colorless Clue artifact token with "{2}, Sacrifice this artifact: Draw a card.")
+  Partner—Friends forever (You can have two commanders if both have this ability.)
+keywords: Investigate, Haste, Partner

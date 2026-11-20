@@ -1,0 +1,7 @@
+name: Slash the Ranks
+oracle_id: ba7f1b09-5727-484d-a502-3dcf4d618c56
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures and planeswalkers except for commanders.

@@ -1,0 +1,10 @@
+name: Ludevic, Necro-Alchemist
+oracle_id: 3b9d587c-39d2-44a2-9802-e4217ed389c0
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/4
+oracle_text:
+  At the beginning of each player's end step, that player may draw a card if a player other than you lost life this turn.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

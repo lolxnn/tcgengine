@@ -1,0 +1,10 @@
+(card "Proud Mentor"
+  (oracle-id "9ad114d8-2123-4267-b30b-6f4e755bb0de")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; Partner with Impetuous Protege
+  (keyword partner-with (name "Impetuous Protege"))
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap)) (target t creature-permanent) (tap t)))

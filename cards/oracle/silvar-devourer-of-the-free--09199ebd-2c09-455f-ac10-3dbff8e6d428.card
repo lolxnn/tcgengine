@@ -1,0 +1,15 @@
+(card "Silvar, Devourer of the Free"
+  (oracle-id "09199ebd-2c09-455f-ac10-3dbff8e6d428")
+  (cost {3}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat nightmare)
+  (pt 4 2)
+  ; Partner with Trynn, Champion of Freedom (When this creature enters, target player may put Trynn into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Trynn, Champion of Freedom"))
+  ; Menace
+  (keyword menace)
+  ; Sacrifice a Human: Put a +1/+1 counter on Silvar. It gains indestructible until end of turn.
+  (activated (cost (sacrifice h (permanents (and (subtype human) (controlled-by you)))))
+    (put-counters this +1/+1 1)
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))))

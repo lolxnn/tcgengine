@@ -1,0 +1,7 @@
+name: Criminal Past
+oracle_id: 54ad73d1-a17d-468c-a0ba-05c532a02cb2
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have menace and "This creature gets +X/+0, where X is the number of creature cards in your graveyard." (A creature with menace can't be blocked except by two or more creatures.)

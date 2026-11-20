@@ -1,0 +1,15 @@
+(card "Ludevic, Necro-Alchemist"
+  (oracle-id "3b9d587c-39d2-44a2-9802-e4217ed389c0")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; At the beginning of each player's end step, that player may draw a card if a player other than you lost life this turn.
+  ; (Checked on resolution; life-loss events are one per player, so some player other than you
+  ; lost life iff there are more of them than of yours. Players who have since left still count.)
+  (triggered (step-begins end)
+    (if (> (- (this-turn (loses-life)) (this-turn (loses-life you))) 0)
+      (may :by (active-player) (draw (active-player) 1))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

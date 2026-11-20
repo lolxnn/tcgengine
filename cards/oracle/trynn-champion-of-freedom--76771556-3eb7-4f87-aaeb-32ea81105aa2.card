@@ -1,0 +1,14 @@
+(card "Trynn, Champion of Freedom"
+  (oracle-id "76771556-3eb7-4f87-aaeb-32ea81105aa2")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Partner with Silvar, Devourer of the Free (When this creature enters, target player may put Silvar into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Silvar, Devourer of the Free"))
+  ; At the beginning of your end step, if you attacked this turn, create a 1/1 white Human Soldier creature token.
+  ; (You attacked: you declared an attacking creature this turn.)
+  (triggered (step-begins end :of you)
+    :if (> (this-turn (attacks a (controlled-by you))) 0)
+    (create-tokens 1 (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1)))))

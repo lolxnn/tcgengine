@@ -1,0 +1,5 @@
+name: Font of Magic
+oracle_id: 755230c3-0b89-4123-bed4-2f7729daa859
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): This includes Backgrounds that are your commander.

@@ -1,0 +1,9 @@
+name: Jyoti, Moag Ancient
+oracle_id: 67f0cef6-8ef4-4c39-b306-2b580036894e
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Elemental
+power/toughness: 2/4
+oracle_text:
+  When Jyoti enters, create a 1/1 green Forest Dryad land creature token for each time you've cast your commander from the command zone this game. (They're affected by summoning sickness.)
+  At the beginning of each combat, land creatures you control get +X/+X until end of turn, where X is Jyoti's power.

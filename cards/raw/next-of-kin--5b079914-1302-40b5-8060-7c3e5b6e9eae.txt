@@ -1,0 +1,9 @@
+name: Next of Kin
+oracle_id: 5b079914-1302-40b5-8060-7c3e5b6e9eae
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When enchanted creature dies, you may put a creature card you own with lesser mana value from your hand or from the command zone onto the battlefield. If you do, return this card to the battlefield attached to that creature at the beginning of the next end step.
+keywords: Enchant

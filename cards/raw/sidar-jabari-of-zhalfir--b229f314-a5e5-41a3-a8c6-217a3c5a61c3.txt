@@ -1,0 +1,11 @@
+name: Sidar Jabari of Zhalfir
+oracle_id: b229f314-a5e5-41a3-a8c6-217a3c5a61c3
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Legendary Creature — Human Knight
+power/toughness: 4/3
+oracle_text:
+  Eminence — Whenever you attack with one or more Knights, if Sidar Jabari is in the command zone or on the battlefield, draw a card, then discard a card.
+  Flying, first strike
+  Whenever Sidar Jabari deals combat damage to a player, return target Knight creature card from your graveyard to the battlefield.
+keywords: Flying, First strike, Eminence

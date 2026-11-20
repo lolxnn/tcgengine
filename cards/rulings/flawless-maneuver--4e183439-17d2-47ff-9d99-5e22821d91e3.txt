@@ -1,0 +1,6 @@
+name: Flawless Maneuver
+oracle_id: 4e183439-17d2-47ff-9d99-5e22821d91e3
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): It doesn't matter whose commander you control. Any one will do. If you have two commanders, you just need to control one of them.
+- 2020-04-17 (wotc): Once you begin casting this spell, players can't take any other actions until you're done casting it. Notably, they can't try to remove the commander you control to make you pay its cost.

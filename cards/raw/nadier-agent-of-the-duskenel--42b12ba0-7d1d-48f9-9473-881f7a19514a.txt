@@ -1,0 +1,11 @@
+name: Nadier, Agent of the Duskenel
+oracle_id: 42b12ba0-7d1d-48f9-9473-881f7a19514a
+layout: normal
+mana_cost: {5}{B}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever a token you control leaves the battlefield, put a +1/+1 counter on Nadier.
+  When Nadier leaves the battlefield, create a number of 1/1 green Elf Warrior creature tokens equal to its power.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

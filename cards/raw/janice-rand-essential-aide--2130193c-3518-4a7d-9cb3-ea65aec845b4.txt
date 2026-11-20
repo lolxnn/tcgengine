@@ -1,0 +1,8 @@
+name: Janice Rand, Essential Aide
+oracle_id: 2130193c-3518-4a7d-9cb3-ea65aec845b4
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 3/3
+oracle_text:
+  Whenever a commander you control enters or attacks, put a +1/+1 counter on it, then reveal cards from the top of your library until you reveal a land card. Put that card onto the battlefield tapped and the rest on the bottom of your library in a random order.

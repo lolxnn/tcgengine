@@ -1,0 +1,5 @@
+name: Faceless One
+oracle_id: ef220170-c01a-4ca5-b887-f248c50227ee
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Faceless One both has choose a Background and is itself a Background. This means that you may have two commanders if one of them is Faceless One and the other is either a Legendary Creature with the choose a background ability OR is a legendary Background enchantment. It does not allow you to have three commanders.

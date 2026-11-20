@@ -1,0 +1,10 @@
+name: April O'Neil, Live on the Scene
+oracle_id: 4900c157-8d9f-4f92-aaca-5246b6e2832e
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Detective
+power/toughness: 2/1
+oracle_text:
+  Whenever a Mutant, Ninja, or Turtle you control enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  Partner—Character select
+keywords: Investigate, Partner

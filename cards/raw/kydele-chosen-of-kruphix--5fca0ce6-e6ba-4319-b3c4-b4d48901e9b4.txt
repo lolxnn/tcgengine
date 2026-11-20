@@ -1,0 +1,10 @@
+name: Kydele, Chosen of Kruphix
+oracle_id: 5fca0ce6-e6ba-4319-b3c4-b4d48901e9b4
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/3
+oracle_text:
+  {T}: Add {C} for each card you've drawn this turn.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

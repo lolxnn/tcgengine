@@ -1,0 +1,7 @@
+name: Cloudkill
+oracle_id: 1941239b-e131-4bde-b493-1c8c805b6a3c
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  All creatures get -X/-X until end of turn, where X is the greatest mana value of a commander you own on the battlefield or in the command zone.

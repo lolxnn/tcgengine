@@ -1,0 +1,14 @@
+(card "Livaan, Cultist of Tiamat"
+  (oracle-id "ee565d5c-7a3a-481c-91aa-b982cf384220")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon shaman)
+  (pt 1 3)
+  ; Whenever you cast a noncreature spell, target creature gets +X/+0 until end of turn, where X is that spell's mana value.
+  (triggered (casts s (not creature) :by you)
+    (target t creature-permanent)
+    (let n (mana-value s))
+    (effect :end-of-turn (affect t (modify-pt n 0))))
+  ; Choose a Background
+  (keyword choose-a-background))

@@ -1,0 +1,5 @@
+name: Cloudkill
+oracle_id: 1941239b-e131-4bde-b493-1c8c805b6a3c
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): If your commander is under the control of another player as Cloudkill resolves, it is still on the battlefield and will still be used to determine the value of X.

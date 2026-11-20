@@ -1,0 +1,11 @@
+name: Yannik, Scavenging Sentinel
+oracle_id: 81ab8947-8046-4944-ae58-006a6eefa08a
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Hyena Beast
+power/toughness: 3/3
+oracle_text:
+  Partner with Nikara, Lair Scavenger
+  Vigilance
+  When Yannik enters, exile another creature you control until Yannik leaves the battlefield. When you do, distribute X +1/+1 counters among any number of target creatures, where X is the exiled creature's power.
+keywords: Partner with, Vigilance, Partner

@@ -1,0 +1,11 @@
+name: Ghost of Ramirez DePietro
+oracle_id: 07fe0fb5-cf34-4ba4-a3f3-ac0cc919bf91
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Spirit Pirate
+power/toughness: 2/3
+oracle_text:
+  Ghost of Ramirez DePietro can't be blocked by creatures with toughness 3 or greater.
+  Whenever Ghost of Ramirez DePietro deals combat damage to a player, choose up to one target card in a graveyard that was discarded or put there from a library this turn. Put that card into its owner's hand.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner
