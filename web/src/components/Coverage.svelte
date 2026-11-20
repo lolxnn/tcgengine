@@ -1,8 +1,11 @@
 <script lang="ts">
-  // The coverage map as a page (#coverage): the four panels of docs/coverage.svg, browsable.
-  // Data: public/coverage.json, written by scripts/coverage-map.py. Click a block to zoom into
-  // it; the breadcrumb goes back; at the bottom level each item is a cell with its details on
-  // hover, and a searchable list.
+  // The coverage map as a page (#coverage): docs/coverage.svg's four panels, browsable.
+  // Data: public/coverage.json, written by scripts/coverage-map.py.
+  //
+  // Each level is a list of sections, one row each: its name, a thin segmented bar of its
+  // states, the share done and the counts; a row opens the section. The bottom level shows the
+  // items themselves: cards and rules as a grid of cells (grouped by state), gaps and keywords
+  // as ranked bars; each with its details on hover, and a searchable table.
 
   type Leaf = { n: string; s: string; w?: number; d?: string };
   type Node = { n: string; c: (Node | Leaf)[] };
@@ -14,16 +17,16 @@
     panels: Panel[];
   };
 
-  const STATES = ['good', 'good-untested', 'warning', 'critical', 'none'];
+  // Block order in every bar: done first, then partial or blocked, then the rest.
+  const ORDER = ['good', 'good-untested', 'warning', 'critical', 'none'];
 
   let data = $state<Data | null>(null);
   let error = $state('');
   let panel = $state(0);
   let path = $state<number[]>([]);
-  let hover = $state<{ leaf: Leaf; x: number; y: number } | null>(null);
+  let tip = $state<{ title: string; state: string; detail?: string; x: number; y: number } | null>(null);
   let query = $state('');
   let only = $state<string | null>(null);
-  let width = $state(900);
 
   fetch('./coverage.json')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`coverage.json: ${r.status}`))))
@@ -31,17 +34,18 @@
     .catch((e) => (error = `${e}. Run scripts/coverage-map.py to write web/public/coverage.json.`));
 
   const isLeaf = (x: Node | Leaf): x is Leaf => !('c' in x);
-  const weight = (x: Node | Leaf): number => (isLeaf(x) ? (x.w ?? 1) : x.c.reduce((a, c) => a + weight(c), 0));
   function counts(x: Node | Leaf, out: Record<string, number> = {}): Record<string, number> {
     if (isLeaf(x)) out[x.s] = (out[x.s] ?? 0) + (x.w ?? 1);
     else for (const c of x.c) counts(c, out);
     return out;
   }
+  const sum = (c: Record<string, number>) => Object.values(c).reduce((a, b) => a + b, 0);
   const done = (c: Record<string, number>) => (c['good'] ?? 0) + (c['good-untested'] ?? 0);
-  const total = (c: Record<string, number>) => Object.values(c).reduce((a, b) => a + b, 0);
-  const pct = (c: Record<string, number>) => (total(c) ? (100 * done(c)) / total(c) : 0);
+  const share = (c: Record<string, number>) => (sum(c) ? done(c) / sum(c) : 0);
+  const fmt = (n: number) => n.toLocaleString('en-US');
+  const pct = (x: number) => (x > 0 && x < 0.001 ? '<0.1%' : `${(100 * x).toFixed(x < 0.1 ? 1 : 0)}%`);
 
-  let current = $derived.by(() => {
+  let view = $derived.by(() => {
     if (!data) return null;
     const p = data.panels[panel];
     let node: Node = { n: p.title, c: p.c };
@@ -52,507 +56,719 @@
       node = next;
       trail.push(node);
     }
-    return { panel: p, node, trail };
+    const cnt = counts(node);
+    return { p, node, trail, cnt, leaves: node.c.every(isLeaf) };
   });
-  let atLeaves = $derived(!!current && current.node.c.every(isLeaf));
-  let leaves = $derived(
-    current && atLeaves
-      ? (current.node.c as Leaf[]).filter(
-          (l) => (!only || l.s === only) && (!query || l.n.toLowerCase().includes(query.toLowerCase())),
-        )
+  // The legend's labels, in block order (the panel's own order otherwise).
+  let legend = $derived(
+    view ? [...view.p.legend].sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])) : [],
+  );
+  const label = (s: string) => view?.p.legend.find(([k]) => k === s)?.[1] ?? s;
+  let rows = $derived(
+    view && !view.leaves
+      ? (view.node.c as Node[]).map((c, i) => ({ c, i, cnt: counts(c) })).filter((r) => sum(r.cnt) > 0)
       : [],
   );
-
-  // Squarified treemap (Bruls, Huizing, van Wijk), as scripts/coverage-map.py draws it.
-  type Rect = { x: number; y: number; w: number; h: number };
-  function squarify(sizes: number[], x: number, y: number, w: number, h: number): Rect[] {
-    const sum = sizes.reduce((a, b) => a + b, 0);
-    if (!sum) return sizes.map(() => ({ x, y, w: 0, h: 0 }));
-    const areas = sizes.map((s) => (s * w * h) / sum);
-    const out: Rect[] = [];
-    const worst = (row: number[], side: number) => {
-      const s = row.reduce((a, b) => a + b, 0);
-      return Math.max(...row.map((a) => Math.max((side * side * a) / (s * s), (s * s) / (side * side * a))));
-    };
-    let i = 0;
-    while (i < areas.length) {
-      const side = Math.min(w, h);
-      const row = [areas[i++]];
-      while (i < areas.length && worst([...row, areas[i]], side) <= worst(row, side)) row.push(areas[i++]);
-      const s = row.reduce((a, b) => a + b, 0);
-      if (w >= h) {
-        const cw = s / h;
-        let cy = y;
-        for (const a of row) {
-          out.push({ x, y: cy, w: cw, h: a / cw });
-          cy += a / cw;
-        }
-        x += cw;
-        w -= cw;
-      } else {
-        const rh = s / w;
-        let cx = x;
-        for (const a of row) {
-          out.push({ x: cx, y, w: a / rh, h: rh });
-          cx += a / rh;
-        }
-        y += rh;
-        h -= rh;
-      }
-    }
-    return out;
-  }
-
-  const HEIGHT = 520;
-  // Blocks for the current node's children (sorted by weight, largest first).
-  let blocks = $derived.by(() => {
-    if (!current) return [];
-    const kids = current.node.c.map((c, i) => ({ c, i, w: weight(c) })).filter((k) => k.w > 0);
-    if (!atLeaves || current.panel.kind === 'weighted') kids.sort((a, b) => b.w - a.w);
-    if (atLeaves && current.panel.kind === 'grid') return [];
-    const rects = squarify(
-      kids.map((k) => k.w),
-      0,
-      0,
-      width,
-      HEIGHT,
-    );
-    return kids.map((k, j) => ({ ...k, r: rects[j], cnt: counts(k.c) }));
+  let maxRow = $derived(Math.max(1, ...rows.map((r) => sum(r.cnt))));
+  let items = $derived.by(() => {
+    if (!view || !view.leaves) return [];
+    const q = query.trim().toLowerCase();
+    const all = view.node.c as Leaf[];
+    const out = all.filter((l) => (!only || l.s === only) && (!q || l.n.toLowerCase().includes(q)));
+    return view.p.kind === 'weighted'
+      ? out.sort((a, b) => (b.w ?? 1) - (a.w ?? 1))
+      : out.sort((a, b) => ORDER.indexOf(a.s) - ORDER.indexOf(b.s));
   });
-  // At the bottom of a grid panel: equal cells, as large as fit.
-  let cell = $derived.by(() => {
-    const n = leaves.length;
-    if (!n) return 0;
-    // Each cell takes its size plus the 2px gap.
-    const fits = (s: number) => Math.floor((width + 2) / (s + 2)) * Math.floor((HEIGHT + 2) / (s + 2)) >= n;
-    let size = Math.min(48, Math.floor(Math.sqrt((width * HEIGHT) / n)));
-    while (size > 3 && !fits(size)) size--;
-    return size;
-  });
+  let notes = $derived(items.some((l) => l.d));
+  let maxItem = $derived(Math.max(1, ...items.map((l) => l.w ?? 1)));
 
-  function zoom(i: number) {
+  function open(i: number) {
     path = [...path, i];
     query = '';
     only = null;
+    tip = null;
   }
-  function back(depth: number) {
+  function up(depth: number) {
     path = path.slice(0, depth);
     query = '';
     only = null;
+    tip = null;
   }
   function pick(i: number) {
     panel = i;
-    back(0);
+    up(0);
   }
-  function show(e: MouseEvent, leaf: Leaf) {
-    hover = { leaf, x: e.clientX, y: e.clientY };
+  function hover(e: MouseEvent, title: string, state: string, detail?: string) {
+    tip = { title, state, detail, x: e.clientX, y: e.clientY };
   }
-  const label = (s: string) => current?.panel.legend.find(([k]) => k === s)?.[1] ?? s;
+  // A gap id without its kind ("prose/attacks-alone": "attacks alone"); the section names the kind.
+  const pretty = (n: string) => n.replace(/^(prose|keyword|layout|cost|type|quarantine)\//, '').replaceAll('-', ' ');
+  const segments = (c: Record<string, number>) => ORDER.filter((s) => c[s]).map((s) => ({ s, n: c[s] }));
 </script>
 
 <div class="page">
-  <header>
+  <header class="top">
     <div>
       <h1>Coverage</h1>
-      <p class="muted">
-        What the engine plays and follows{#if data}, generated {data.generated}{/if}. Click a block to zoom in.
-      </p>
+      <p class="sub">What the engine plays and follows{data ? ` · generated ${data.generated}` : ''}</p>
     </div>
-    <a class="back" href="./">← Simulator</a>
+    <a class="btn" href="./">Back to the simulator</a>
   </header>
 
   {#if error}
     <p class="error">{error}</p>
-  {:else if !data || !current}
-    <p class="muted">Loading…</p>
+  {:else if !data || !view}
+    <p class="sub">Loading…</p>
   {:else}
-    <section class="tiles">
+    <section class="kpis" aria-label="Key indicators">
       {#each data.indicators as [k, v]}
-        <div class="tile"><span class="muted">{k}</span><strong>{v}</strong></div>
+        <div class="kpi">
+          <span class="kpi-label">{k}</span>
+          <span class="kpi-value">{v}</span>
+        </div>
       {/each}
     </section>
 
-    <nav class="tabs">
+    <div class="tabbar"><div class="tabs" role="tablist">
       {#each data.panels as p, i}
-        <button class:on={i === panel} onclick={() => pick(i)}>{p.title}</button>
+        <button role="tab" aria-selected={i === panel} class:on={i === panel} onclick={() => pick(i)}>{p.title}</button>
       {/each}
-    </nav>
+    </div></div>
 
-    <div class="crumbs">
-      {#each current.trail as t, d}
-        {#if d > 0}<span class="muted">›</span>{/if}
-        <button class="crumb" disabled={d === current.trail.length - 1} onclick={() => back(d)}>{t.n}</button>
-      {/each}
-      <span class="muted">
-        — {pct(counts(current.node)).toFixed(1)}% done ({done(counts(current.node)).toLocaleString()} of
-        {total(counts(current.node)).toLocaleString()}{current.panel.kind === 'weighted' ? ' cards' : ''})
-      </span>
-    </div>
-    <p class="muted note">{current.panel.note}</p>
-
-    <div class="legend">
-      {#each current.panel.legend as [s, l]}
-        <button class="key" class:dim={only && only !== s} disabled={!atLeaves} onclick={() => (only = only === s ? null : s)}>
-          <i class="sw s-{s}"></i>{l}
-        </button>
-      {/each}
-    </div>
-
-    <div class="map" bind:clientWidth={width} style:height="{HEIGHT}px">
-      {#if !atLeaves || current.panel.kind === 'weighted'}
-        {#each blocks as b (b.i)}
-          {@const leaf = isLeaf(b.c)}
-          <!-- svelte-ignore a11y_no_static_element_interactions -->
-          <div
-            class="block {leaf ? `s-${(b.c as Leaf).s}` : ''}"
-            class:leaf
-            class:dim={leaf && only && (b.c as Leaf).s !== only}
-            style:left="{b.r.x}px"
-            style:top="{b.r.y}px"
-            style:width="{b.r.w}px"
-            style:height="{b.r.h}px"
-            role="button"
-            tabindex="0"
-            onclick={() => !leaf && zoom(b.i)}
-            onkeydown={(e) => e.key === 'Enter' && !leaf && zoom(b.i)}
-            onmousemove={(e) => leaf && show(e, b.c as Leaf)}
-            onmouseleave={() => (hover = null)}
-          >
-            {#if leaf}
-              {#if b.r.w > 40 && b.r.h > 16}<span class="name">{b.c.n}</span>{/if}
-            {:else}
-              {@const st = STATES.filter((s) => b.cnt[s])}
-              {@const areas = squarify(st.map((s) => b.cnt[s]), 0, 0, Math.max(b.r.w - 4, 0), Math.max(b.r.h - 4, 0))}
-              {#each st as s, j}
-                <i
-                  class="area s-{s}"
-                  style:left="{areas[j].x + 2}px"
-                  style:top="{areas[j].y + 2}px"
-                  style:width="{Math.max(areas[j].w - 1, 0)}px"
-                  style:height="{Math.max(areas[j].h - 1, 0)}px"
-                ></i>
-              {/each}
-              {#if b.r.w > 50 && b.r.h > 30}
-                <span class="label">
-                  <span class="name">{b.c.n}</span>
-                  <span class="pct">{pct(b.cnt).toFixed(0)}% done · {total(b.cnt).toLocaleString()}</span>
-                </span>
-              {/if}
-            {/if}
-          </div>
+    <section class="sheet">
+      <nav class="crumbs" aria-label="Where you are">
+        {#each view.trail as t, d}
+          {#if d > 0}<span class="sep" aria-hidden="true">/</span>{/if}
+          {#if d < view.trail.length - 1}
+            <button class="crumb" onclick={() => up(d)}>{t.n}</button>
+          {:else}
+            <span class="crumb here">{t.n}</span>
+          {/if}
         {/each}
-      {:else}
-        <div class="cells" style:grid-template-columns="repeat(auto-fill, {cell}px)">
-          {#each leaves as l}
-            <!-- svelte-ignore a11y_no_static_element_interactions -->
-            <i
-              class="cell s-{l.s}"
-              style:width="{cell}px"
-              style:height="{cell}px"
-              onmousemove={(e) => show(e, l)}
-              onmouseleave={() => (hover = null)}
-            ></i>
+      </nav>
+
+      <div class="headline">
+        <span class="hero">{pct(share(view.cnt))}</span>
+        <span class="hero-text">
+          done · {fmt(done(view.cnt))} of {fmt(sum(view.cnt))}{view.p.kind === 'weighted' ? ' card uses' : ''}
+        </span>
+      </div>
+      <p class="note">{view.p.note}</p>
+
+      <!-- The whole, split by state: a tall segmented bar, its legend below. -->
+      <div class="tall" role="img" aria-label={segments(view.cnt).map((g) => `${label(g.s)}: ${fmt(g.n)}`).join(', ')}>
+        {#each segments(view.cnt) as g}
+          <!-- svelte-ignore a11y_no_static_element_interactions -->
+          <span
+            class="seg s-{g.s}"
+            style:flex-grow={g.n}
+            onmousemove={(e) => hover(e, label(g.s), g.s, `${fmt(g.n)} · ${pct(g.n / sum(view.cnt))}`)}
+            onmouseleave={() => (tip = null)}
+          >
+            {#if g.n / sum(view.cnt) > 0.07}<b>{pct(g.n / sum(view.cnt))}</b>{/if}
+          </span>
+        {/each}
+      </div>
+      <div class="legend">
+        {#each legend.filter(([s]) => view.cnt[s]) as [s, l]}
+          {#if view.leaves}
+            <button class="pill" class:off={only && only !== s} aria-pressed={only === s} onclick={() => (only = only === s ? null : s)}>
+              <i class="sw s-{s}"></i>{l}<span class="pill-n">{fmt(view.cnt[s] ?? 0)}</span>
+            </button>
+          {:else}
+            <span class="pill static"><i class="sw s-{s}"></i>{l}<span class="pill-n">{fmt(view.cnt[s] ?? 0)}</span></span>
+          {/if}
+        {/each}
+      </div>
+
+      {#if !view.leaves}
+        <!-- Sections: one row each, opened by a click. -->
+        <div class="rows">
+          <div class="row head" aria-hidden="true">
+            <span>Section</span><span>States</span><span class="num">Done</span><span class="num">Items</span><span></span>
+          </div>
+          {#each rows as r (r.i)}
+            <button class="row" onclick={() => open(r.i)}>
+              <span class="row-name">{r.c.n}</span>
+              <span class="row-bar">
+                <span class="thin" style:width="{Math.max(6, (100 * sum(r.cnt)) / maxRow)}%">
+                  {#each segments(r.cnt) as g}<i class="s-{g.s}" style:flex-grow={g.n}></i>{/each}
+                </span>
+              </span>
+              <span class="num strong">{pct(share(r.cnt))}</span>
+              <span class="num">{fmt(sum(r.cnt))}</span>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
           {/each}
         </div>
+        <p class="footnote">Bar length: the section's size; colours: its items' states. Open a section to see its items.</p>
+      {:else}
+        <div class="tools">
+          <input type="search" placeholder="Search {view.node.n}" bind:value={query} aria-label="Search" />
+          <span class="sub">{fmt(items.length)} shown</span>
+        </div>
+
+        {#if view.p.kind === 'grid'}
+          <!-- Every item a cell, grouped by state. -->
+          <div class="waffle" role="img" aria-label="{fmt(items.length)} items by state; the table below lists them">
+            {#each items as l}
+              <!-- svelte-ignore a11y_no_static_element_interactions -->
+              <i class="cell s-{l.s}" onmousemove={(e) => hover(e, l.n, l.s, l.d)} onmouseleave={() => (tip = null)}></i>
+            {/each}
+          </div>
+          <table class="table">
+            <thead><tr><th>Name</th><th>State</th>{#if notes}<th>Note</th>{/if}</tr></thead>
+            <tbody>
+              {#each items.slice(0, 500) as l}
+                <tr>
+                  <td class="strong">{l.n}</td><td><i class="sw s-{l.s}"></i>{label(l.s)}</td>
+                  {#if notes}<td class="sub">{l.d ?? ''}</td>{/if}
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+          {#if items.length > 500}<p class="footnote">Showing 500 of {fmt(items.length)}: search to narrow.</p>{/if}
+        {:else}
+          <!-- Ranked bars: each item sized by the cards that use it. -->
+          <div class="ranked">
+            {#each items.slice(0, 300) as l}
+              <!-- svelte-ignore a11y_no_static_element_interactions -->
+              <div class="rank" onmousemove={(e) => hover(e, pretty(l.n), l.s, l.d)} onmouseleave={() => (tip = null)}>
+                <span class="rank-name" title={l.n}>{pretty(l.n)}</span>
+                <span class="rank-bar"><i class="s-{l.s}" style:width="{Math.max(0.5, (100 * (l.w ?? 1)) / maxItem)}%"></i></span>
+                <span class="num">{fmt(l.w ?? 1)}</span>
+                <span class="rank-state"><i class="sw s-{l.s}"></i>{label(l.s)}</span>
+              </div>
+            {/each}
+          </div>
+          {#if items.length > 300}<p class="footnote">Showing the 300 largest of {fmt(items.length)}: search to narrow.</p>{/if}
+        {/if}
       {/if}
-    </div>
+    </section>
 
-    {#if atLeaves}
-      <div class="listhead">
-        <input placeholder="Search {current.node.n}…" bind:value={query} />
-        <span class="muted">{leaves.length.toLocaleString()} shown</span>
-      </div>
-      <ul class="list">
-        {#each leaves.slice(0, 600) as l}
-          <li><i class="sw s-{l.s}"></i><span>{l.n}</span><span class="muted">{label(l.s)}{l.d ? ` — ${l.d}` : ''}</span></li>
-        {/each}
-        {#if leaves.length > 600}<li class="muted">… and {(leaves.length - 600).toLocaleString()} more (search to narrow)</li>{/if}
-      </ul>
-    {/if}
-
-    {#if panel === 2 && path.length === 0}
-      <h2>Next to build</h2>
-      <p class="muted note">Open gaps that are the only certain gap of the most cards.</p>
-      <ul class="list">
-        {#each data.next as g}
-          <li><i class="sw s-warning"></i><span>{g.n}</span><span class="muted">{g.w.toLocaleString()} cards — {g.d}</span></li>
-        {/each}
-      </ul>
+    {#if panel === 2 && path.length === 0 && data.next.length}
+      <section class="sheet">
+        <h2>Next to build</h2>
+        <p class="note">Open gaps that are the only certain gap of the most cards.</p>
+        <div class="ranked">
+          {#each data.next as g}
+            {@const top = Math.max(...data.next.map((x) => x.w))}
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
+            <div class="rank" onmousemove={(e) => hover(e, g.n, 'warning', g.d)} onmouseleave={() => (tip = null)}>
+              <span class="rank-name">{g.n}</span>
+              <span class="rank-bar"><i class="s-warning" style:width="{(100 * g.w) / top}%"></i></span>
+              <span class="num">{fmt(g.w)}</span>
+              <span class="rank-state sub">cards</span>
+            </div>
+          {/each}
+        </div>
+      </section>
     {/if}
   {/if}
 
-  {#if hover}
-    <div class="tip" style:left="{Math.min(hover.x + 14, innerWidth - 330)}px" style:top="{hover.y + 14}px">
-      <strong>{hover.leaf.n}</strong>
-      <span><i class="sw s-{hover.leaf.s}"></i>{label(hover.leaf.s)}</span>
-      {#if hover.leaf.d}<span class="muted">{hover.leaf.d}</span>{/if}
+  {#if tip}
+    <div class="tip" style:left="{Math.min(tip.x + 16, innerWidth - 340)}px" style:top="{Math.min(tip.y + 16, innerHeight - 140)}px">
+      <span class="tip-title">{tip.title}</span>
+      <span class="tip-state"><i class="sw s-{tip.state}"></i>{label(tip.state)}</span>
+      {#if tip.detail}<span class="tip-detail">{tip.detail}</span>{/if}
     </div>
   {/if}
 </div>
 
 <style>
+  /* Chart chrome and ink: the dark-surface tokens of the dataviz palette; status colours fixed. */
   .page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 16px;
-    min-height: 100vh;
-    box-sizing: border-box;
-    overflow-y: auto;
+    --plane: #0d0d0d;
+    --surface: #1a1a19;
+    --raise: #232321;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --ink-3: #898781;
+    --hair: rgba(255, 255, 255, 0.1);
+    --good: #0ca30c;
+    --warning: #fab219;
+    --critical: #d03b3b;
+    --none: #4b4a46;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--plane);
     height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 32px 16px 64px;
   }
-  header {
+  .page > * {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 16px;
+    margin-bottom: 24px;
   }
   h1 {
-    margin: 0 0 4px;
-    font-size: 22px;
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0;
   }
   h2 {
     font-size: 16px;
-    margin: 24px 0 4px;
+    font-weight: 600;
+    margin: 0 0 4px;
   }
-  .muted {
-    color: var(--muted);
+  .sub {
+    color: var(--ink-2);
+    margin: 4px 0 0;
   }
   .error {
-    color: #ff8a7a;
+    color: #f08a7e;
   }
-  .back {
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 6px 12px;
+  .btn {
+    color: var(--ink);
     text-decoration: none;
+    border: 1px solid var(--hair);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 8px 14px;
     white-space: nowrap;
   }
-  .tiles {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 8px;
-    margin: 16px 0;
+  .btn:hover {
+    background: var(--raise);
   }
-  .tile {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 8px 10px;
+
+  /* Key indicators: a row of stat tiles. */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 10px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    font-size: 12px;
+    gap: 6px;
   }
-  .tile strong {
-    font-size: 14px;
-    color: var(--text);
+  .kpi-label {
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+  .kpi-value {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .tabbar {
+    margin-bottom: 16px;
   }
   .tabs {
     display: flex;
-    gap: 6px;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 10px;
+    width: fit-content;
+    max-width: 100%;
     flex-wrap: wrap;
-    margin-bottom: 8px;
   }
-  .tabs button,
-  .crumb,
-  .key {
-    background: var(--panel);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 5px 10px;
-    cursor: pointer;
+  .tabs button {
     font: inherit;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  .tabs button:hover {
+    color: var(--ink);
   }
   .tabs button.on {
-    border-color: var(--act);
+    color: var(--ink);
+    background: var(--raise);
+    box-shadow: inset 0 0 0 1px var(--hair);
+  }
+
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    padding: 20px 24px 24px;
+    margin-bottom: 16px;
   }
   .crumbs {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
     align-items: center;
-    font-size: 14px;
+    gap: 4px;
+    margin-bottom: 14px;
+    font-size: 13px;
   }
   .crumb {
-    padding: 3px 8px;
+    font: inherit;
+    color: var(--ink-2);
+    background: none;
+    border: 0;
+    padding: 2px 4px;
+    border-radius: 4px;
+    cursor: pointer;
   }
-  .crumb:disabled {
-    cursor: default;
-    border-color: transparent;
+  .crumb:hover {
+    color: var(--ink);
+    background: var(--raise);
+  }
+  .crumb.here {
+    color: var(--ink);
     font-weight: 600;
+    cursor: default;
+  }
+  .sep {
+    color: var(--ink-3);
+  }
+  .headline {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero {
+    font-size: 48px;
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero-text {
+    color: var(--ink-2);
+    font-size: 15px;
   }
   .note {
-    margin: 6px 0;
+    color: var(--ink-2);
+    margin: 8px 0 16px;
+  }
+  .footnote {
+    color: var(--ink-3);
     font-size: 13px;
+    margin: 12px 0 0;
+  }
+
+  /* The tall segmented bar of the whole, and its legend. */
+  .tall {
+    display: flex;
+    gap: 2px;
+    height: 28px;
+  }
+  .seg {
+    min-width: 3px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 13px;
+  }
+  .seg b {
+    font-weight: 600;
+    color: #fff;
+  }
+  .seg.s-warning b {
+    color: #0b0b0b;
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 8px;
-    font-size: 12px;
+    margin: 12px 0 20px;
   }
-  .key {
+  .pill {
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 8px;
+    gap: 8px;
+    background: var(--raise);
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    padding: 4px 12px 4px 10px;
+    cursor: pointer;
   }
-  .key:disabled {
+  .pill.static {
     cursor: default;
   }
-  .key.dim {
-    opacity: 0.4;
+  .pill.off {
+    opacity: 0.45;
+  }
+  .pill-n {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
   }
   .sw {
     display: inline-block;
     width: 10px;
     height: 10px;
-    border-radius: 2px;
+    border-radius: 3px;
     flex: none;
+    vertical-align: -1px;
+    margin-right: 6px;
   }
-  .map {
-    position: relative;
-    width: 100%;
+  .pill .sw,
+  .tip-state .sw,
+  .rank-state .sw {
+    margin-right: 0;
   }
-  .block {
-    position: absolute;
-    box-sizing: border-box;
-    border: 2px solid var(--bg);
-    border-radius: 4px;
-    background: var(--panel);
-    overflow: hidden;
-    cursor: pointer;
+
+  /* Section rows. */
+  .rows {
     display: flex;
     flex-direction: column;
-    padding: 4px 6px 12px;
-    font-size: 12px;
-    color: var(--text);
   }
-  .block:not(.leaf):hover {
-    outline: 2px solid var(--act);
-    outline-offset: -2px;
+  .row {
+    display: grid;
+    grid-template-columns: minmax(160px, 1.4fr) 3fr 64px 80px 16px;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 8px;
+    font: inherit;
+    color: var(--ink);
+    text-align: left;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--hair);
+    cursor: pointer;
   }
-  .block.leaf {
+  .row:hover {
+    background: var(--raise);
+  }
+  .row:hover .chev {
+    color: var(--ink);
+  }
+  .row.head {
     cursor: default;
-    color: #0b0b0b;
+    border-top: 0;
+    color: var(--ink-3);
+    font-size: 12px;
+    padding-top: 0;
+    padding-bottom: 6px;
   }
-  .block.dim {
-    opacity: 0.25;
+  .row.head:hover {
+    background: none;
   }
-  .block .name {
-    font-weight: 600;
-    white-space: nowrap;
+  .row-name {
+    font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .block .pct {
-    color: var(--muted);
-  }
-  .area {
-    position: absolute;
-    display: block;
-    border-radius: 2px;
-    opacity: 0.55;
-  }
-  .block:not(.leaf):hover .area {
-    opacity: 0.75;
-  }
-  .label {
-    position: relative;
-    align-self: flex-start;
+  .thin {
     display: flex;
-    flex-direction: column;
-    max-width: 100%;
-    background: rgba(11, 15, 14, 0.82);
-    border-radius: 4px;
-    padding: 2px 6px;
-  }
-  .label .pct {
-    color: var(--text);
-    opacity: 0.85;
-  }
-  .cells {
-    display: grid;
     gap: 2px;
+    height: 8px;
+  }
+  .thin i {
+    display: block;
+    min-width: 2px;
+    border-radius: 999px;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+  .strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .chev {
+    color: var(--ink-3);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* The bottom level. */
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .tools input {
+    font: inherit;
+    color: var(--ink);
+    background: var(--plane);
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+    padding: 8px 12px;
+    width: min(360px, 100%);
+  }
+  .tools input:focus {
+    outline: 2px solid var(--ink-2);
+    outline-offset: 1px;
+  }
+  .waffle {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 14px);
+    gap: 2px;
+    margin-bottom: 20px;
   }
   .cell {
     display: block;
-    border-radius: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
   }
-  .listhead {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin: 12px 0 6px;
+  .cell:hover {
+    outline: 2px solid var(--ink);
+    outline-offset: 0;
   }
-  .listhead input {
-    background: var(--panel);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font: inherit;
-    width: min(360px, 100%);
-  }
-  .list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  .table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 13px;
   }
-  .list li {
+  .table th {
+    text-align: left;
+    color: var(--ink-3);
+    font-weight: 500;
+    font-size: 12px;
+    padding: 0 8px 6px;
+  }
+  .table td {
+    border-top: 1px solid var(--hair);
+    padding: 7px 8px;
+    vertical-align: top;
+  }
+  .table td:nth-child(2) {
+    white-space: nowrap;
+  }
+  .ranked {
     display: flex;
-    gap: 8px;
-    align-items: baseline;
-    padding: 3px 0;
-    border-bottom: 1px solid var(--line);
+    flex-direction: column;
   }
-  .list li > span:first-of-type {
-    min-width: 220px;
+  .rank {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.3fr) 3fr 64px 130px;
+    gap: 16px;
+    align-items: center;
+    padding: 6px 8px;
+    border-top: 1px solid var(--hair);
   }
+  .rank:hover {
+    background: var(--raise);
+  }
+  .rank-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rank-bar {
+    height: 12px;
+  }
+  .rank-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+  }
+  .rank-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+
   .tip {
     position: fixed;
     z-index: 50;
-    max-width: 310px;
-    background: var(--panel);
-    border: 1px solid var(--line);
+    width: max-content;
+    max-width: 320px;
+    background: var(--raise);
+    border: 1px solid var(--hair);
     border-radius: 8px;
-    padding: 8px 10px;
-    box-shadow: var(--shadow);
+    padding: 10px 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 12px;
     pointer-events: none;
   }
-  .tip span {
-    display: flex;
-    gap: 6px;
-    align-items: center;
+  .tip-title {
+    font-weight: 600;
   }
+  .tip-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+  .tip-detail {
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+
+  /* Status fills; "implemented, no test" is the good green with a hatch (not colour alone). */
   .s-good,
   .s-good-untested {
-    background: #0ca30c;
+    background-color: var(--good);
   }
   .s-good-untested {
-    background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(0, 0, 0, 0.35) 3px 4px);
+    background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(0, 0, 0, 0.4) 3px 5px);
   }
   .s-warning {
-    background: #fab219;
+    background-color: var(--warning);
   }
   .s-critical {
-    background: #d03b3b;
+    background-color: var(--critical);
   }
   .s-none {
-    background: #4a4945;
+    background-color: var(--none);
   }
-  @media (max-width: 640px) {
-    .list li {
-      flex-direction: column;
-      gap: 2px;
+
+  @media (max-width: 720px) {
+    .page {
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      font-size: 40px;
+    }
+    .sheet {
+      padding: 16px;
+    }
+    .row {
+      grid-template-columns: 1fr 56px 16px;
+      row-gap: 8px;
+    }
+    .row-bar {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .row > .num:not(.strong) {
+      display: none;
+    }
+    .row.head {
+      display: none;
+    }
+    .rank {
+      grid-template-columns: 1fr 56px;
+      row-gap: 6px;
+    }
+    .rank-bar {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .rank-state {
+      display: none;
     }
   }
 </style>
