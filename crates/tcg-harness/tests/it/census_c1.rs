@@ -1827,3 +1827,34 @@ fn modified_creature_dies() {
     }
     assert_eq!(d.game.life(P0), 30, "the countered and the equipped creature: twice; the plain one: no");
 }
+
+/// 508.4, 110.5b: a token copy created "tapped and attacking" attacks (it was never declared, so
+/// "whenever this attacks" doesn't trigger for it) and deals combat damage.
+/// CR: 508.4, 707.2, 110.5b
+#[test]
+fn token_copy_tapped_and_attacking() {
+    let src = r#"(card "Mirror Raider" (cost {0}) (types creature) (pt 2 2)
+  (triggered (attacks x (is this)) (create-token-copy this :tapped :attacking)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mirror Raider"], ..Spec::default() },
+        Spec::default(),
+    );
+    let raider = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Mirror Raider"))
+        .unwrap();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: raider, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    let copies: Vec<_> = d.game.view(Audience::Omniscient).battlefield.iter().filter(|o| o.token).cloned().collect();
+    assert_eq!(copies.len(), 1, "one copy: the copy's own attack trigger didn't fire");
+    assert!(copies[0].tapped);
+    assert_eq!(d.game.life(P1), 16, "both attacked");
+}

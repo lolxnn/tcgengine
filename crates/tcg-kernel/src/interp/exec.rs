@@ -369,6 +369,39 @@ impl Game {
         Next::Ask(Frame::Program(f.clone()), by, DecisionKind::Attacking { among, remaining })
     }
 
+    /// 508.4: what each of `n` tokens put onto the battlefield attacking attacks: during combat,
+    /// a defending player or a planeswalker one controls, chosen by their controller (asked
+    /// when there's more than one; `Err` is that question).
+    #[allow(clippy::type_complexity)]
+    pub(super) fn token_attacks(
+        &self,
+        f: &mut Box<ProgFrame>,
+        under: Option<PlayerId>,
+        attacking: bool,
+        n: u32,
+    ) -> Result<Vec<(PlayerId, Option<ObjectId>)>, alloc::boxed::Box<Next>> {
+        let mut attacks = Vec::new();
+        if let Some(by) = under
+            && attacking
+            && self.state.combat().is_some()
+            && n > 0
+        {
+            let among = self.attackable();
+            if among.len() > 1 && f.attacked.len() < n as usize {
+                return Err(alloc::boxed::Box::new(self.ask_attacked(f, by, among, n - f.attacked.len() as u32)));
+            }
+            let chosen = core::mem::take(&mut f.attacked);
+            for i in 0..n as usize {
+                match chosen.get(i).or(among.first()).copied() {
+                    Some(crate::protocol::TargetChoice::Player(p)) => attacks.push((p, None)),
+                    Some(crate::protocol::TargetChoice::Object(w)) => attacks.push((self.controller(w), Some(w))),
+                    None => {}
+                }
+            }
+        }
+        Ok(attacks)
+    }
+
     pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
         match f.wait.clone() {
             Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, .. }) => {

@@ -166,7 +166,14 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     .collect::<Result<Vec<_>, _>>()?,
                 None => Vec::new(),
             };
-            Verb::CreateTokenCopy { of: objs(0, cx)?, count, under, except }
+            Verb::CreateTokenCopy {
+                of: objs(0, cx)?,
+                count,
+                under,
+                except,
+                tapped: named.contains_key("tapped"),
+                attacking: named.contains_key("attacking"),
+            }
         }
         // 122.1: on permanents and/or players (poison counters, 122.1f).
         "put-counters" => Verb::PutCounters {

@@ -374,6 +374,10 @@ pub enum Verb {
         under: Expr,
         /// 707.9: "except it's a 4/4 black Zombie" (no exceptions: empty).
         except: Vec<Mod>,
+        /// 110.5b: they enter tapped.
+        tapped: bool,
+        /// 508.4: they enter attacking.
+        attacking: bool,
     },
     /// 122.1: put counters on objects.
     PutCounters {

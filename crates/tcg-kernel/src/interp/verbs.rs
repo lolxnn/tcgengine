@@ -333,30 +333,10 @@ impl Game {
                 let card = self.db.token_id(def);
                 // 800.4b, 800.4d: no token is created under the control of a player who left.
                 let under = player(self, under).filter(|p| self.state.player(*p).lost.is_none());
-                // 508.4: during combat, each attacks what its controller chooses: a defending
-                // player or a planeswalker one controls.
-                let mut attacks: Vec<(PlayerId, Option<ObjectId>)> = Vec::new();
-                if let Some(by) = under
-                    && *attacking
-                    && self.state.combat().is_some()
-                    && n > 0
-                {
-                    let among = self.attackable();
-                    if among.len() > 1 && f.attacked.len() < n as usize {
-                        return Some(self.ask_attacked(f, by, among, n - f.attacked.len() as u32));
-                    }
-                    let chosen = core::mem::take(&mut f.attacked);
-                    for i in 0..n as usize {
-                        let t = chosen.get(i).or(among.first()).copied();
-                        match t {
-                            Some(crate::protocol::TargetChoice::Player(p)) => attacks.push((p, None)),
-                            Some(crate::protocol::TargetChoice::Object(w)) => {
-                                attacks.push((self.controller(w), Some(w)))
-                            }
-                            None => {}
-                        }
-                    }
-                }
+                let attacks = match self.token_attacks(f, under, *attacking, n) {
+                    Ok(a) => a,
+                    Err(next) => return Some(*next),
+                };
                 let e = match (card, under, n) {
                     (Some(card), Some(controller), 1..) => vec![Event::CreateTokens {
                         card,
@@ -386,7 +366,7 @@ impl Game {
             // 707.2, 111.10: tokens that are copies of an object: created from its card, the
             // copiable values (copy effects on it aren't followed yet: a copy of a copy is a copy
             // of the original card).
-            Verb::CreateTokenCopy { of, count, under, except } => {
+            Verb::CreateTokenCopy { of, count, under, except, tapped, attacking } => {
                 let n = ev(self, count).int().max(0) as u32;
                 let source = ev(self, of).objects().first().copied();
                 let card = source
@@ -395,14 +375,19 @@ impl Game {
                 let pt = source.and_then(|o| self.state.object(o)).and_then(|x| x.base_pt);
                 // 800.4b, 800.4d: not under the control of a player who left.
                 let under = player(self, under).filter(|p| self.state.player(*p).lost.is_none());
+                // 508.4, 110.5b: "tapped and attacking", as for other tokens.
+                let attacks = match self.token_attacks(f, under, *attacking, n) {
+                    Ok(a) => a,
+                    Err(next) => return Some(*next),
+                };
                 let e = match (card, under, n) {
                     (Some(card), Some(controller), 1..) => {
                         vec![Event::CreateTokens {
                             card,
                             controller,
                             count: n,
-                            tapped: false,
-                            attacking: Vec::new(),
+                            tapped: *tapped,
+                            attacking: attacks,
                             pt,
                             created: Vec::new(),
                             except: (!except.is_empty())

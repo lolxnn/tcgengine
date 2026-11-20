@@ -1,0 +1,15 @@
+(card "Romana II"
+  (oracle-id "3346a585-d35a-4f8b-b9ab-7e453ebd15f4")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes time-lord scientist)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; {1}, {T}: Create a tapped token that's a copy of target token that entered this turn.
+  (activated (cost {1} (tap))
+    (target t (permanents (and token (arrived-this-turn))))
+    (create-token-copy t :tapped))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

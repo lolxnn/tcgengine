@@ -1386,7 +1386,7 @@
     {
       "rule": "508.4",
       "status": "implemented",
-      "reasoning": "(create-tokens N TOKEN :tapped :attacking): attacking, not declared as attackers (no attack triggers). When more than one thing can be attacked (attackable(): defending players, then planeswalkers they control), the controller chooses for each creature (DecisionKind::Attacking, the statement runs again with the answers). The language has no form for an effect that specifies what it attacks; none in the pool does.",
+      "reasoning": "Tokens and token copies created attacking: token_attacks asks the controller what each attacks (a defending player or a planeswalker) when there's a choice. Test: census_c1::token_copy_tapped_and_attacking.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs",
         "crates/tcg-kernel/src/interp/exec.rs",
