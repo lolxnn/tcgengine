@@ -2983,6 +2983,21 @@
       "text_hash": "37ae65c14fdbb540"
     },
     {
+      "rule": "702.29a",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword cycling ((c mana)): an activated ability with :zone hand, cost (mana c) plus discarding the card itself, effect draw. The kernel offers activated abilities of cards in the player's own hand (602.1) and activated abilities defined by keywords (each keyword with activated abilities is a generated definition in the database, so an activation addresses it like a card's ability). Recorded bounds: typecycling (702.29e) is written on the card as the activated ability it means (keyword parameters can't carry a card predicate yet), so it isn't 'a cycling ability' for 702.29f; cycle triggers (702.29c-d) are a gap.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/db.rs",
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "caa00abf7bf5be4d"
+    },
+    {
       "rule": "702.34a",
       "status": "implemented",
       "reasoning": "Flashback is a prelude keyword with a mana parameter: a static ability functioning in the graveyard that gives a casting permission coupled with an alternative cost and an exile rider (may-cast :from graveyard :cost … :exile). The rider is recorded on the spell when it's cast this way (StackData.flashback), so it survives the loss of the ability. Granted flashback with a computed cost: (add-ability (keyword flashback (mana-cost-of it))).",

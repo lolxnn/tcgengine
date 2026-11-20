@@ -34,6 +34,10 @@ pub struct CardDb {
     back: Vec<Option<CardId>>,
     /// 106.3: cards with a rule about where mana came from ("spend only mana produced by …").
     spend_rules: Vec<bool>,
+    /// Keywords defined with activated abilities (702.29a cycling): each keyword's abilities
+    /// as a generated definition of their own, so an activation addresses them like any card's
+    /// (`ProgKey { card, ability }`).
+    keyword_holders: Vec<(String, CardId)>,
 }
 
 impl CardDb {
@@ -98,6 +102,26 @@ impl CardDb {
                 cards.push(t);
             }
         }
+        let mut keyword_holders = Vec::new();
+        for (k, abilities) in &keywords {
+            if abilities.iter().any(|a| matches!(a.unhidden(), tcg_ir::Ability::Activated { .. })) {
+                keyword_holders.push((k.clone(), CardId(cards.len() as u32)));
+                cards.push(CardDef {
+                    name: alloc::format!("keyword {k}"),
+                    oracle_id: None,
+                    mana_cost: None,
+                    supertypes: Vec::new(),
+                    types: Vec::new(),
+                    subtypes: Vec::new(),
+                    power: None,
+                    toughness: None,
+                    colors: Vec::new(),
+                    loyalty: None,
+                    abilities: abilities.clone(),
+                    back: None,
+                });
+            }
+        }
         if u32::try_from(cards.len()).is_err() {
             return Err(DbError::TooManyCards);
         }
@@ -127,7 +151,7 @@ impl CardDb {
                 })
             })
             .collect();
-        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated, back, spend_rules })
+        Ok(CardDb { hash: h.finish(), cards, supported, keywords, generated, back, spend_rules, keyword_holders })
     }
 
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
@@ -149,6 +173,11 @@ impl CardDb {
         let mut d = def.clone();
         d.normalize();
         self.cards.iter().position(|c| *c == d).map(|i| CardId(i as u32))
+    }
+
+    /// The generated definition holding a keyword's abilities, if it has activated ones.
+    pub(crate) fn keyword_holder(&self, name: &str) -> Option<CardId> {
+        self.keyword_holders.iter().find(|(n, _)| n == name).map(|x| x.1)
     }
 
     /// A keyword's prelude definition; empty for intrinsic keywords (read by procedures).

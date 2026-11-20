@@ -1035,9 +1035,25 @@ impl Game {
     pub(crate) fn ability_instances(&self, id: ObjectId) -> Vec<(CardId, u16, u16, Vec<crate::value::Value>)> {
         let mut out: Vec<(CardId, u16, u16, Vec<crate::value::Value>)> = Vec::new();
         for a in self.chars(id).map(|c| c.abilities).unwrap_or_default() {
-            if let AbilityRef::Card { card, index } = a.def {
-                let nth = out.iter().filter(|x| x.0 == card && x.1 == index).count() as u16;
-                out.push((card, index, nth, a.args));
+            match &a.def {
+                AbilityRef::Card { card, index } => {
+                    let (card, index) = (*card, *index);
+                    let nth = out.iter().filter(|x| x.0 == card && x.1 == index).count() as u16;
+                    out.push((card, index, nth, a.args));
+                }
+                // A keyword's activated abilities (702.29a cycling), under its generated
+                // definition; each instance of the keyword is its own ability (with its own
+                // arguments: two cycling costs are two abilities).
+                AbilityRef::Keyword(k) => {
+                    let Some(h) = self.db.keyword_holder(k) else { continue };
+                    for (j, ab) in self.db.def(h).abilities.iter().enumerate() {
+                        if matches!(ab.unhidden(), Ability::Activated { .. }) {
+                            let index = j as u16;
+                            let nth = out.iter().filter(|x| x.0 == h && x.1 == index).count() as u16;
+                            out.push((h, index, nth, a.args.clone()));
+                        }
+                    }
+                }
             }
         }
         out

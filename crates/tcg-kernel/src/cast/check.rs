@@ -275,6 +275,9 @@ impl Game {
         let mut out = Vec::new();
         let mut objects: Vec<(ObjectId, Zone)> = st.battlefield().iter().map(|&o| (o, Zone::Battlefield)).collect();
         objects.extend(st.player(p).graveyard.iter().map(|&o| (o, Zone::Graveyard)));
+        // 602.1, 702.29a: abilities that function in a hand (cycling) are activated by the
+        // hand's owner.
+        objects.extend(st.player(p).hand.iter().map(|&o| (o, Zone::Hand)));
         for (o, zone) in objects {
             let Some(c) = self.chars(o) else { continue };
             if zone == Zone::Battlefield && c.controller != p {

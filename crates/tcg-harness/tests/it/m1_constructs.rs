@@ -110,3 +110,38 @@ fn devoid() {
     let held = d.find(P0, "Dust Stalker", false);
     assert_eq!(d.game.chars(held).unwrap().colors, 0, "and in the hand (it functions everywhere)");
 }
+
+/// Cycling: from the hand, pay and discard the card itself to draw; not from the battlefield.
+/// The discard is a discard (it goes to the graveyard as a discarded card).
+/// CR: 702.29a, 602.1
+#[test]
+fn cycling() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Migrating Ketradon", "Forest", "Forest"],
+            hand: vec!["Migrating Ketradon"],
+            library: Some(vec!["Forest"; 30]),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let on = d.find(P0, "Migrating Ketradon", true);
+    let held = d.find(P0, "Migrating Ketradon", false);
+    idle(&mut d);
+    assert!(
+        !legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == on)),
+        "cycling doesn't function on the battlefield"
+    );
+    let view = |d: &Driver| d.game.view(Audience::Omniscient).players[0].clone();
+    let hand = view(&d).hand.len();
+    d.activate(held);
+    d.pay(vec![Response::Object(held)]);
+    idle(&mut d);
+    assert_eq!(view(&d).hand.len(), hand, "one card discarded, one drawn");
+    assert_eq!(view(&d).graveyard.len(), 1);
+    assert!(
+        d.game.log().iter().any(|e| e.env.cause == Cause::Discard
+            && matches!(e.env.event, Event::Move { from: Zone::Hand, to: Zone::Graveyard, .. })),
+        "a discard (701.9a)"
+    );
+}

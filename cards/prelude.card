@@ -103,6 +103,12 @@
   (triggered (attacks x (is this))
     (effect :end-of-turn (affect (permanents (and creature attacking other)) (modify-pt 1 0)))))
 
+; 702.29a Cycling: "[Cost], Discard this card: Draw a card", an activated ability that functions
+; only while the card is in a player's hand (602.1: the hand of whoever may activate it, its owner).
+(defkeyword cycling ((c mana))
+  (activated (cost (mana c) (discard d (cards-in you hand (is this)))) :zone hand
+    (draw you 1)))
+
 ; 702.114a Devoid: "this object is colorless", a characteristic-defining ability; the compiler
 ; makes colorless the card's own color (it applies before other color effects, 613.3).
 (defkeyword devoid ())

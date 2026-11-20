@@ -1,0 +1,13 @@
+(card "Migrating Ketradon"
+  (oracle-id "5d957045-acb2-4546-8c19-71511fd497ef")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 6)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this))
+    (gain-life you 4))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

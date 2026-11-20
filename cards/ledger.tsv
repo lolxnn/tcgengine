@@ -3,3 +3,4 @@ keyword/prowess	prelude	done	0	0	5	0	1	2	0	1 (Stormchaser Mage; Bedlam Reveler t
 keyword/shadow	prelude	done	0	0	5	0	1	1	0	1 (Dauthi Marauder; Looter il-Kor to retry)		
 fix/turn-history-recursion	kernel	done	21	0	0	2	1	(in the devoid minutes)	0	0		found by the gate after shadow: a static condition reading turn history recursed through the projection
 keyword/devoid	language	done	2	12	3	0	1	11	0	1 (Dust Stalker)		the minutes include the recursion fix
+keyword/cycling	prelude+kernel	done	56	0	6	3	1	8	0	1 (Migrating Ketradon)		needed keyword-defined activated abilities (none existed) and activation from the hand; typecycling left as card composition
