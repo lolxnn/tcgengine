@@ -1360,3 +1360,51 @@ fn modal_double_faced() {
     let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();
     assert!(gy.iter().any(|o| name(&d, o.id) == "Front Sprout"), "front face up elsewhere");
 }
+
+/// Split cards: in the hand and graveyard, the halves' combined characteristics (both names, the
+/// combined mana cost and its mana value, both colors); cast as one half only, chosen before it
+/// moves, and on the stack only that half exists; a half that can't be cast isn't offered.
+/// CR: 709.2, 709.3, 709.3a, 709.3b, 709.4, 709.4b
+#[test]
+fn split_card() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Mountain", "Forest", "Forest", "Forest"],
+            hand: vec!["Assault // Battery"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Assault // Battery", false);
+    let c = d.game.chars(card).unwrap();
+    assert_eq!((c.name.as_str(), c.mana_value), ("Assault // Battery", 5), "709.4: combined in the hand");
+    assert_eq!(c.colors.count_ones(), 2, "red and green");
+    d.answer(Response::Cast(card));
+    let DecisionKind::ChooseNumber { reason: Reason::CastingCost, max: 1, .. } = d.pending() else {
+        panic!("which half: {:?}", d.pending())
+    };
+    d.answer(Response::Number(0));
+    if let DecisionKind::ChooseTarget { .. } = d.pending() {
+        d.answer(Response::Target(TargetChoice::Player(P1)));
+    }
+    let spell = d.game.view(Audience::Omniscient).stack[0].id;
+    let c = d.game.chars(spell).unwrap();
+    assert_eq!((c.name.as_str(), c.mana_value), ("Assault", 1), "709.3b: only the half being cast");
+    assert_eq!(c.colors.count_ones(), 1);
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 18);
+    let gy = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    assert_eq!(d.game.chars(gy).unwrap().name, "Assault // Battery", "combined again in the graveyard");
+    // Only Forests: Battery is the one way, chosen without a question.
+    let mut d = scenario(
+        Spec { battlefield: vec!["Forest"; 4], hand: vec!["Assault // Battery"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Assault // Battery", false);
+    d.answer(Response::Cast(card));
+    assert!(!matches!(d.pending(), DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. }));
+    d.pay(vec![]);
+    idle(&mut d);
+    assert!(d.game.battlefield().iter().any(|&o| d.game.chars(o).is_some_and(|c| c.name == "Elephant")));
+}

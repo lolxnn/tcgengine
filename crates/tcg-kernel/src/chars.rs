@@ -256,6 +256,13 @@ impl Game {
         {
             return a;
         }
+        // 709.3b: a split spell has only the characteristics of the half being cast.
+        if o.zone == Zone::Stack
+            && let Some(h) = self.state.stack_data(id).map(|d| d.half).filter(|h| *h != 0)
+            && let Some((l, r)) = self.db.halves_of(o.card)
+        {
+            return if h == 1 { l } else { r };
+        }
         o.card
     }
 
@@ -333,7 +340,11 @@ impl Game {
             power: o.base_pt.map(|p| p.0).or(d.power),
             toughness: o.base_pt.map(|p| p.1).or(d.toughness),
             // 712.6d: a back face's mana value is the front face's.
-            mana_value: self.db.def(o.card).mana_cost.map_or(0, |c| c.mana_value()),
+            // 712.6d: a nonmodal card back face up has its front face's mana value; a modal
+            // back face, an Adventure (716.3b) and a split half (709.3b) have their own.
+            mana_value: if o.transformed && !self.db.def(o.card).modal { self.db.def(o.card) } else { d }
+                .mana_cost
+                .map_or(0, |c| c.mana_value()),
             controller: o.controller,
             abilities,
         })

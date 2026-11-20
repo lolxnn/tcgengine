@@ -346,6 +346,11 @@ pub enum Event {
     Adventure {
         object: ObjectId,
     },
+    /// 709.3: the half of a split card being cast (1: left, 2: right).
+    Half {
+        object: ObjectId,
+        half: u8,
+    },
     /// 726.3: `player` becomes the monarch.
     BecameMonarch {
         player: PlayerId,

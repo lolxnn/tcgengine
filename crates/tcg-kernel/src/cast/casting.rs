@@ -58,6 +58,7 @@ impl Game {
                 let other = match c.mode.as_ref().map(|m| m.face) {
                     Some(CastFace::Adventure) => self.db.adventure_of(c.key.card),
                     Some(CastFace::Back) => self.db.back_of(c.key.card),
+                    Some(CastFace::Half(h)) => self.db.halves_of(c.key.card).map(|(l, r)| if h == 0 { l } else { r }),
                     _ => None,
                 };
                 let back = c.mode.as_ref().is_some_and(|m| m.face == CastFace::Back);
@@ -126,6 +127,16 @@ impl Game {
                             Frame::Cast(c),
                             player,
                             DecisionKind::ChooseNumber { reason: Reason::Kicker, min: 0, max: 1 },
+                        );
+                    }
+                }
+                // 709.3: the half being cast, recorded on the spell.
+                if let Some(CastFace::Half(h)) = c.mode.as_ref().map(|m| m.face) {
+                    let object = c.object.expect("on the stack");
+                    if !self.state.stack_data(object).is_some_and(|d| d.half != 0) {
+                        return Next::Call(
+                            Frame::Cast(c),
+                            propose(Cause::Cast, vec![Event::Half { object, half: h + 1 }]),
                         );
                     }
                 }

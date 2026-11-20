@@ -34,6 +34,8 @@ pub struct CardDb {
     back: Vec<Option<CardId>>,
     /// 716.2: each adventurer card's Adventure, a definition of its own.
     adventure: Vec<Option<CardId>>,
+    /// 709.1: each split card's two halves, definitions of their own.
+    halves: Vec<Option<(CardId, CardId)>>,
     /// 106.3: cards with a rule about where mana came from ("spend only mana produced by …").
     spend_rules: Vec<bool>,
     /// Keywords defined with activated abilities (702.29a cycling): each keyword's abilities
@@ -51,6 +53,11 @@ impl CardDb {
     /// 712: the back face of a double-faced card.
     pub fn back_of(&self, c: CardId) -> Option<CardId> {
         self.back.get(c.0 as usize).copied().flatten()
+    }
+
+    /// 709.1: the two halves of a split card.
+    pub fn halves_of(&self, c: CardId) -> Option<(CardId, CardId)> {
+        self.halves.get(c.0 as usize).copied().flatten()
     }
 
     /// 716.2: the Adventure of an adventurer card.
@@ -83,6 +90,9 @@ impl CardDb {
             if let Some(a) = &mut c.adventure {
                 a.normalize();
             }
+            for h in &mut c.halves {
+                h.normalize();
+            }
         }
         // 712: back faces become definitions of their own (their abilities refer to them).
         let printed = cards.len();
@@ -99,6 +109,16 @@ impl CardDb {
             if let Some(a) = cards[i].adventure.clone() {
                 adventure[i] = Some(CardId(cards.len() as u32));
                 cards.push(*a);
+            }
+        }
+        // 709.1: so are a split card's halves.
+        let mut halves = alloc::vec![None; printed];
+        for i in 0..printed {
+            if let [a, b] = cards[i].halves.as_slice() {
+                let (a, b) = (a.clone(), b.clone());
+                halves[i] = Some((CardId(cards.len() as u32), CardId(cards.len() as u32 + 1)));
+                cards.push(a);
+                cards.push(b);
             }
         }
         // 111.1: token definitions in programs become cards of their own: the cards' abilities
@@ -139,6 +159,7 @@ impl CardDb {
                     back: None,
                     adventure: None,
                     modal: false,
+                    halves: Vec::new(),
                 });
             }
         }
@@ -155,6 +176,18 @@ impl CardDb {
                 supported[i] = Err(alloc::format!("back face: {e}"));
             }
         }
+        // A split card is supported when both halves are.
+        for (i, h) in halves.iter().enumerate() {
+            if let Some((a, b)) = h {
+                for x in [a, b] {
+                    if let Err(e) = supported[x.0 as usize].clone()
+                        && supported[i].is_ok()
+                    {
+                        supported[i] = Err(alloc::format!("split half: {e}"));
+                    }
+                }
+            }
+        }
         // An adventurer card is supported when its Adventure is.
         for (i, a) in adventure.iter().enumerate() {
             if let Some(a) = a
@@ -166,6 +199,7 @@ impl CardDb {
         }
         back.resize(cards.len(), None);
         adventure.resize(cards.len(), None);
+        halves.resize(cards.len(), None);
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
         alloc::format!("{keywords:?}").canon(&mut h);
@@ -189,6 +223,7 @@ impl CardDb {
             generated,
             back,
             adventure,
+            halves,
             spend_rules,
             keyword_holders,
         })
@@ -299,6 +334,13 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     });
     if c.has_type(CardType::Creature) && (c.power.is_none() || c.toughness.is_none()) && !cda {
         return Err("creature without printed power/toughness".into());
+    }
+    // 709.5: Rooms (split permanents with doors to unlock) aren't built.
+    if !c.halves.is_empty() {
+        if c.halves.iter().any(|h| !(h.has_type(CardType::Instant) || h.has_type(CardType::Sorcery))) {
+            return Err("a split permanent (709.5, Rooms)".into());
+        }
+        return Ok(());
     }
     let spell_card = c.has_type(CardType::Instant) || c.has_type(CardType::Sorcery);
     let spells = c.abilities.iter().filter(|a| matches!(a, Ability::Spell(_))).count();

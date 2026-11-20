@@ -142,6 +142,8 @@ pub(crate) struct StackData {
     /// 716.3b: cast as an Adventure: it has only the Adventure's characteristics (716.3c: and
     /// so does a copy).
     pub adventure: bool,
+    /// 709.3b: the half of a split card being cast (1: left, 2: right; 0: not a split spell).
+    pub half: u8,
 }
 
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it

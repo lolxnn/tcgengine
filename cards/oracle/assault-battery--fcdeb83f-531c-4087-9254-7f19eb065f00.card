@@ -1,0 +1,15 @@
+(card "Assault // Battery"
+  (oracle-id "fcdeb83f-531c-4087-9254-7f19eb065f00")
+  (half "Assault"
+    (cost {R})
+    (types sorcery)
+    ; Assault deals 2 damage to any target.
+    (spell
+      (target t any-target)
+      (damage this 2 t)))
+  (half "Battery"
+    (cost {3}{G})
+    (types sorcery)
+    ; Create a 3/3 green Elephant creature token.
+    (spell
+      (create-tokens 1 (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3))))))

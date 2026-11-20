@@ -121,6 +121,11 @@ impl State {
             if d.adventure {
                 s.u8(0x41);
             }
+            // 709.3b: written only when set (earlier encodings unchanged).
+            if d.half != 0 {
+                s.u8(0x53);
+                s.u8(d.half);
+            }
             s.len(d.targets.len());
             for t in &d.targets {
                 match t {

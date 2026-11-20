@@ -524,6 +524,7 @@ impl State {
             }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
+            Event::Half { object, half } => self.stack_data_mut(*object).half = *half,
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),

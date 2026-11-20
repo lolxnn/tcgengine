@@ -403,6 +403,28 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         return err(form, "internal: ability count mismatch while hoisting");
     }
     card.abilities.extend(hoisted.into_iter().map(|a| Ability::Hidden(Box::new(a))));
+    // 709.4: a split card's own characteristics are its halves' combined: both names, the
+    // combined mana cost, each card type and subtype, each non-spell ability (a spell is cast
+    // only as one half, 709.3). Recorded bound (709.4a): the name is "A // B", one name.
+    if !card.halves.is_empty() {
+        if card.halves.len() != 2 {
+            return err(form, "a split card has two halves");
+        }
+        let names: Vec<String> = card.halves.iter().map(|h| h.name.clone()).collect();
+        card.name = names.join(" // ");
+        let mut cost = ManaCost::default();
+        for h in &card.halves {
+            if let Some(m) = &h.mana_cost {
+                cost.add(m);
+            }
+            card.types.extend(h.types.iter().copied());
+            card.subtypes.extend(h.subtypes.iter().cloned());
+            card.supertypes.extend(h.supertypes.iter().copied());
+            card.abilities.extend(h.abilities.iter().filter(|a| !matches!(a, Ability::Spell(_))).cloned());
+        }
+        card.mana_cost = Some(cost);
+        card.normalize();
+    }
     // 702.114a Devoid: a characteristic-defining ability, "this object is colorless", that
     // functions everywhere. A CDA applies first in its layer (613.3), so it is the card's own
     // color: colorless instead of its mana cost's colors, other effects applying on top.
@@ -437,6 +459,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         back: None,
         adventure: None,
         modal: false,
+        halves: Vec::new(),
     };
     // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
     let mut hidden: HashMap<String, u16> = HashMap::new();
@@ -505,6 +528,12 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 Some("modal-dfc") => card.modal = true,
                 _ => return err(f, "(layout modal-dfc)"),
             },
+            // 709.1: (half "Name" FIELD… ABILITY…), one half of a split card.
+            "half" => {
+                let mut items = fl.to_vec();
+                items[0] = Sx::Atom("card".into(), f.span());
+                card.halves.push(compile_card(&Sx::List(items, f.span()), prelude)?);
+            }
             // 716.2: (adventure "Name" FIELD… ABILITY…), the Adventure's characteristics.
             "adventure" => {
                 let mut items = fl.to_vec();

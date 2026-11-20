@@ -3768,6 +3768,77 @@
       "text_hash": "f05ac0f4fd85bfb9"
     },
     {
+      "rule": "709.3",
+      "status": "implemented",
+      "reasoning": "cast_modes turns each way into one per half (CastFace::Half, the half's mana cost); chosen before the card moves; Event::Half records it (StackData.half).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "624af5aee1026da8"
+    },
+    {
+      "rule": "709.3a",
+      "status": "implemented",
+      "reasoning": "way_check judges the half cast.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "e7fdd41cc84d4c68"
+    },
+    {
+      "rule": "709.3b",
+      "status": "implemented",
+      "reasoning": "face_card: on the stack, the half being cast (its own characteristics, mana value and spell).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "506d674faae7d10c"
+    },
+    {
+      "rule": "709.4",
+      "status": "implemented",
+      "reasoning": "The compiler gives a split card its halves' combined characteristics (both names as 'A // B', summed mana cost, each type, non-spell abilities); each half is a generated definition (db.halves_of).",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "917ed8e1eb7ec7e0"
+    },
+    {
+      "rule": "709.4a",
+      "status": "partial",
+      "reasoning": "Recorded bound: the name is one string 'A // B'; choosing a name or comparing names doesn't see the two names separately.",
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "1058e2aa7321db5f"
+    },
+    {
+      "rule": "709.5",
+      "status": "gated",
+      "reasoning": "Split permanents (Rooms) are refused by the capability gate; the certain-gap detector lists them as layout/room.",
+      "code": [
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "dacd457849cdb562"
+    },
+    {
       "rule": "712.3",
       "status": "implemented",
       "reasoning": "(layout modal-dfc) marks CardDef.modal; its (back-face …) is cast or played instead of the front (back face up: transformed, kept onto the stack and battlefield by relocate).",
@@ -3792,6 +3863,18 @@
         "k7"
       ],
       "text_hash": "9000b1bbe7d07563"
+    },
+    {
+      "rule": "712.6d",
+      "status": "implemented",
+      "reasoning": "chars: a nonmodal card back face up takes its front face's mana value; modal back faces, Adventures and split halves their own.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "75e1e3ee68a88027"
     },
     {
       "rule": "712.8b",

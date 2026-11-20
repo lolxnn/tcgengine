@@ -147,6 +147,8 @@ pub(crate) enum CastFace {
     Adventure,
     /// 712.8b: a modal double-faced card's back face.
     Back,
+    /// 709.3: one half of a split card (0: left, 1: right).
+    Half(u8),
 }
 
 impl CastFrame {

@@ -24,6 +24,7 @@ fn card(name: &str, types: Vec<CardType>, supertypes: Vec<Supertype>, sub: &str,
         back: None,
         adventure: None,
         modal: false,
+        halves: Vec::new(),
     }
 }
 

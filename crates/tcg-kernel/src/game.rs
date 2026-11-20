@@ -474,6 +474,7 @@ mod tests {
             back: None,
             adventure: None,
             modal: false,
+            halves: Vec::new(),
         };
         let db = Arc::new(CardDb::new(vec![forest]).unwrap());
         let deck = vec![CardId(0); 30];

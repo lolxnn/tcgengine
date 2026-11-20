@@ -81,6 +81,10 @@ impl Game {
             CastFace::Front => card,
             CastFace::Adventure => self.db.adventure_of(card).expect("an Adventure"),
             CastFace::Back => self.db.back_of(card).expect("a back face"),
+            CastFace::Half(h) => {
+                let (l, r) = self.db.halves_of(card).expect("a split card");
+                if h == 0 { l } else { r }
+            }
         };
         let adventure = way != CastFace::Front;
         let d = self.db.def(face);
@@ -316,6 +320,26 @@ impl Game {
         // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
         if obj.zone == Zone::Exile && self.state.on_adventure(o, p) {
             out.extend(normal(false));
+        }
+        // 709.3: a split card is cast as one of its halves, never whole: each way becomes one way
+        // per half (for the half's mana cost, unless the way has a cost of its own).
+        if let Some((l, r)) = self.db.halves_of(obj.card) {
+            out = out
+                .into_iter()
+                .filter(|m| m.face == CastFace::Front && !m.face_down)
+                .flat_map(|m| {
+                    [(0u8, l), (1u8, r)].map(|(h, half)| CastMode {
+                        alt: m.alt.clone().or_else(|| {
+                            Some(Cost {
+                                mana: Some(self.db.def(half).mana_cost.unwrap_or_default()),
+                                parts: Vec::new(),
+                            })
+                        }),
+                        face: CastFace::Half(h),
+                        ..m.clone()
+                    })
+                })
+                .collect();
         }
         for perm in self.permissions(p, o) {
             match perm.alt {

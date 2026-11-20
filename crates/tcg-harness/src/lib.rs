@@ -93,6 +93,7 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
         back: None,
         adventure: None,
         modal: false,
+        halves: Vec::new(),
     };
     def.normalize();
     Ok(def)

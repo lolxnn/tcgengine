@@ -229,6 +229,9 @@ pub struct CardDef {
     pub adventure: Option<alloc::boxed::Box<CardDef>>,
     /// 712.3: a modal double-faced card (`back` is its other face, cast or played instead).
     pub modal: bool,
+    /// 709.1: a split card's two halves (the card's own characteristics are the combined ones,
+    /// 709.4).
+    pub halves: Vec<CardDef>,
 }
 
 impl CardDef {
@@ -312,6 +315,13 @@ impl Canon for CardDef {
         }
         if self.modal {
             s.u8(0x4d);
+        }
+        if !self.halves.is_empty() {
+            s.u8(0x53);
+            s.len(self.halves.len());
+            for h in &self.halves {
+                h.canon(s);
+            }
         }
     }
 }
