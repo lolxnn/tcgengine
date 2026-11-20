@@ -136,3 +136,27 @@ Draft (903.13, a host concern). Their rules hooks are the same options.
    automatically.
 3. **C4: Commander random games in the gate.** They would be the strongest check of the variant,
    but they add to the gate's time. Recommended: a few (for example 10) four-player games.
+
+## 8. Status (2026-11-20)
+
+Built, each with tests, CR notes and the gate (commits e275feb to 0136aa0):
+- **C0:** the command zone lets only emblems' abilities, and those marked `:zone command`, function.
+- **C1:** the variant's rules (903.6–903.10), with the owner choosing each 903.9 return.
+- **C2:** color identity (903.4) and the deck checks (903.5) in the engine, behind `check_decks`.
+- **C4:** 10 random Commander games, two and four players, in the gate.
+- **C3, vocabulary:**
+  - `(commander)`, `(commanders-of P)`, `(commander-casts P)`, `(one-of-identity P)`;
+  - eminence through `:zone command`;
+  - partner, partner—[text], partner with [name], choose a Background, Doctor's companion;
+  - seven cards: Command Tower, Arcane Signet, Commander's Insignia, Angelic Field Marshal,
+    Bastion Protector, Arahbo, Roar of the World. Also two test-only partner cards.
+
+Left for the census: converting the corpus's commander cards with this vocabulary.
+- **Commander ninjutsu (1 card)** waits for ninjutsu.
+- **Brawl and Commander Draft** are later options.
+
+Recorded bounds:
+- **Random decks:** Commander random games use random 99-card decks without deck checks (the pool
+  can't build singleton decks of every identity yet), and rarely kill a commander.
+- **Identity:** a choice among fewer than five colors counts its colors.
+- **Names:** a split card's name is one string for name comparisons (709.4a).
