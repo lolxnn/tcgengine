@@ -11,6 +11,8 @@ const USAGE: &str = "\
 usage:
   tcg pool                         the card pool, with capability status
   tcg check FILE...                compile card files; report errors or the capability status
+  tcg ir FILE...                   the compiled IR of card files (names of bindings and prelude
+                                   definitions gone: two files with the same IR mean the same)
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
   tcg bundle                       write web/public/pool.bundle (the card pool for the simulator)
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
@@ -55,6 +57,22 @@ fn flag(args: &[String], name: &str) -> Option<u64> {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("ir") => {
+            let root = tcg_harness::repo_root();
+            let prelude_src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("prelude");
+            let prelude = tcg_lang::load_prelude(&prelude_src).expect("prelude compiles");
+            for file in &args[1..] {
+                let src = std::fs::read_to_string(file).unwrap_or_default();
+                match tcg_lang::compile_source(&src, &prelude) {
+                    Ok(defs) => {
+                        for d in defs {
+                            println!("{d:?}");
+                        }
+                    }
+                    Err(e) => println!("{file}: error: {e:?}"),
+                }
+            }
+        }
         Some("check") => {
             // Each file on its own, against the prelude: compile errors, the oracle id against
             // the raw file of the same stem, and the capability gate (v0.5 B.12).

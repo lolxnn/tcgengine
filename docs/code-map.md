@@ -54,7 +54,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-cli
 
-- **`src/main.rs`** (249 lines): `tcg pool | run | bench`
+- **`src/main.rs`** (267 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `flag`, `main`
 
 ### tcg-cr

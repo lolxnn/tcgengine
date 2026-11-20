@@ -12,5 +12,5 @@
     (target a (permanents (or artifact land)))
     (target ts (permanents (and creature other)) :up-to 3 :divide 3)
     (destroy a)
-    (for-each t ts (put-counters t +1/+1 (share ts t)))
+    (together (for-each t ts (put-counters t +1/+1 (share ts t))))
     (effect :end-of-turn (affect ts (add-ability (keyword trample))))))

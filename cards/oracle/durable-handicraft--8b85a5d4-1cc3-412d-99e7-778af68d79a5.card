@@ -8,4 +8,4 @@
     (if paid (put-counters c +1/+1 1)))
   ; {5}{G}, Sacrifice this enchantment: Put a +1/+1 counter on each creature you control.
   (activated (cost {5}{G} (sacrifice s (permanents (is this))))
-    (for-each c (permanents (and creature (controlled-by you))) (put-counters c +1/+1 1))))
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))
