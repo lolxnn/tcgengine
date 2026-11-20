@@ -214,7 +214,31 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let saved = cx.it.replace(it);
             let mods = l[2..].iter().map(|m| modification(m, cx)).collect::<Result<Vec<_>, _>>();
             cx.it = saved;
-            Ok(Rule::Affect { set, mods: mods? })
+            let mods = mods?;
+            // A keyword the casting rules read from the card before it is a spell (whether and how
+            // it can be cast: convoke, flash; kicker, affinity and the face-down family read the
+            // card itself) does nothing when granted to spells on the stack: it compiled and
+            // silently didn't work ("spells you cast have convoke", census c2). Refused until the
+            // casting rules read granted keywords.
+            const CASTING: [&str; 7] = ["convoke", "flash", "kicker", "affinity", "morph", "megamorph", "disguise"];
+            if let Expr::Objects { zones, .. } = &set
+                && zones.contains(&ZoneName::Stack)
+                && let Some(k) = mods.iter().find_map(|m| match m {
+                    Mod::AddAbility(a) => match a.as_ref() {
+                        Ability::Keyword(k, _) if CASTING.contains(&k.as_str()) => Some(k.clone()),
+                        _ => None,
+                    },
+                    _ => None,
+                })
+            {
+                return err(
+                    x,
+                    format!(
+                        "granting {k} to spells doesn't work yet: the casting rules read it from the card before it's cast"
+                    ),
+                );
+            }
+            Ok(Rule::Affect { set, mods })
         }
         // 601.2f: (cost-increase PRED N), (cost-reduction PRED N): the generic part changes by N.
         "cost-increase" | "cost-reduction" => {

@@ -427,3 +427,19 @@ fn tokens_arrive_this_turn() {
     idle(&mut d);
     assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 21, "the token, not the Bear from before");
 }
+
+/// Granting a keyword the casting rules read from the card before it is cast (convoke) to spells
+/// is refused: it would compile and do nothing (We Ride at Dawn, census c2). A keyword that works
+/// on the stack (lifelink) may be granted.
+#[test]
+fn casting_keywords_granted_to_spells_are_refused() {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let grant = |k: &str| {
+        format!(
+            r#"(card "G" (cost {{W}}) (types enchantment) (static (affect (spells (controlled-by you)) (add-ability (keyword {k})))))"#
+        )
+    };
+    let e = tcg_lang::compile_source(&grant("convoke"), &prelude).unwrap_err();
+    assert!(format!("{e:?}").contains("granting convoke to spells"), "{e:?}");
+    assert!(tcg_lang::compile_source(&grant("lifelink"), &prelude).is_ok());
+}
