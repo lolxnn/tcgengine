@@ -177,7 +177,11 @@ impl Game {
                 };
                 m.x = 0;
                 cost.mana = Some(m);
-                self.afford(p, ctx, &cost, None) != Afford::Unpayable
+                // 702.51a: a spell with convoke may be paid by tapping creatures.
+                self.convoking.set(self.chars(o).is_some_and(|c| c.has("convoke")).then_some(o));
+                let ok = self.afford(p, ctx, &cost, None) != Afford::Unpayable;
+                self.convoking.set(None);
+                ok
             })
             .collect()
     }

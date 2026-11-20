@@ -20,7 +20,7 @@ impl Session {
                 ("attack", obj(attacker))
             }
             Response::Block { blocker, .. } => ("block", obj(blocker)),
-            Response::Spend(_) | Response::PayPart(_) => ("pay", "null".into()),
+            Response::Spend(_) | Response::PayPart(_) | Response::Convoke { .. } => ("pay", "null".into()),
             _ => ("other", "null".into()),
         }
     }
@@ -180,6 +180,10 @@ impl Session {
             },
             Response::Target(t) => format!("Target {}", self.target(t)),
             Response::Spend(c) if *c < 6 => format!("Spend {{{}}}", COLORS[*c as usize]),
+            Response::Convoke { creature, color } => match color {
+                Some(k) => format!("Convoke: tap {} for {{{}}}", self.name(*creature), COLORS[*k as usize]),
+                None => format!("Convoke: tap {} for {{1}}", self.name(*creature)),
+            },
             // A particular unit of mana: restricted (106.6), or from a particular kind of source
             // (106.3, when a card in the game looks at sources).
             Response::Spend(c) => {

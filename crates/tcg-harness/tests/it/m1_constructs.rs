@@ -385,3 +385,50 @@ fn ward_granted() {
     assert!(!pending(&d.game, |k| matches!(k, DecisionKind::YesNo { .. })), "no ward for your own spell");
     assert!(d.game.chars(scale).is_none());
 }
+
+/// Convoke: a spell is castable with too few lands when creatures can pay; each creature tapped
+/// pays one generic or one mana of its color; a green creature can't pay {W}.
+/// CR: 702.51a, 702.51b, 601.2h
+#[test]
+fn convoke() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Plains", "Siege Mastodon", "Serra Angel", "Runeclaw Bear", "Runeclaw Bear"],
+            hand: vec!["Meditation Puzzle"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let plains = d.find(P0, "Plains", true);
+    let mastodon = d.find(P0, "Siege Mastodon", true);
+    let angel = d.find(P0, "Serra Angel", true);
+    let bears: Vec<ObjectId> = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| d.game.chars(o.id).unwrap().name == "Runeclaw Bear")
+        .map(|o| o.id)
+        .collect();
+    let puzzle = d.find(P0, "Meditation Puzzle", false);
+    assert!(legal(&d).contains(&Response::Cast(puzzle)), "one land and four creatures pay {{3}}{{W}}{{W}}");
+    d.answer(Response::Cast(puzzle));
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ManaAbilities)));
+    d.tap_for_mana(plains, 0);
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.answer(Response::Spend(0));
+    let options = legal(&d);
+    assert!(options.contains(&Response::Convoke { creature: mastodon, color: Some(0) }), "a white creature pays {{W}}");
+    assert!(!options.contains(&Response::Convoke { creature: bears[0], color: Some(0) }), "a green one can't");
+    assert!(options.contains(&Response::Convoke { creature: bears[0], color: None }), "but pays generic");
+    d.answer(Response::Convoke { creature: mastodon, color: Some(0) });
+    for &c in [angel, bears[0], bears[1]].iter() {
+        d.answer(Response::Convoke { creature: c, color: None });
+    }
+    idle(&mut d);
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!(v.players[0].life, 28);
+    assert!([mastodon, angel, bears[0], bears[1]].iter().all(|c| v.battlefield.iter().any(|o| o.id == *c && o.tapped)));
+}

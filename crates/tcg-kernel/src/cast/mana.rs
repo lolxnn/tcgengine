@@ -416,6 +416,29 @@ impl Game {
                 }
             }
         }
+        // 702.51a Convoke: each untapped creature you control is one more use of its tap: one
+        // mana of one of its colors, or generic (colorless if it has none). Summoning sickness
+        // doesn't matter (it isn't a {T} ability).
+        if self.convoking.get() == Some(ctx.this) {
+            for (o, c) in self.creatures() {
+                if c.controller != p || self.state.object(o).is_none_or(|x| x.tapped) {
+                    continue;
+                }
+                let mask = if c.colors & 0x1f == 0 { 1 << 5 } else { c.colors & 0x1f };
+                match tapped.iter().position(|t| t.0 == o) {
+                    // It also has a mana ability: one tap, either use (the union is an upper bound
+                    // when the amounts differ).
+                    Some(i) => {
+                        if tapped[i].2 != 1 {
+                            over = true;
+                        }
+                        tapped[i].1 |= mask;
+                        tapped[i].2 = tapped[i].2.max(1);
+                    }
+                    None => tapped.push((o, mask, 1, None)),
+                }
+            }
+        }
         // Which filters are used: every combination (few sources have one).
         let filters: Vec<usize> = (0..tapped.len()).filter(|&i| tapped[i].3.is_some()).collect();
         if filters.len() > 6 {

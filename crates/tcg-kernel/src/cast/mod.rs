@@ -175,6 +175,8 @@ pub(crate) struct PayFrame {
     /// objects they became, which the effects can find. (A sacrifice keeps the permanent as it
     /// was: its last known information, 608.2h.)
     rebind: Option<(u16, Vec<ObjectId>, bool)>,
+    /// 702.51a: the spell being paid for has convoke.
+    pub(crate) convoke: bool,
 }
 
 impl PayFrame {
@@ -220,6 +222,7 @@ impl PayFrame {
             subject: None,
             env: Vec::new(),
             rebind: None,
+            convoke: false,
         }
     }
 }

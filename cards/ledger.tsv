@@ -8,3 +8,4 @@ keyword/kicker	kernel+language	done	78	10	4	12	2	5	0	3 (Pincer Spider, Ghitu Amp
 keyword/affinity-for-artifacts	prelude+kernel	done	6	0	7	1	1	2	0	3 (Scale of Chiss-Goria, Into Thin Air, Quicksilver Behemoth)		castability ignored keyword-defined own cost changes (same gap class as cycling: keyword abilities missing from a per-card walk)
 trigger/reflexive	kernel+language	done	26	19	0	1	2	3	0	2 (Sylvia Tilly, Sandbender Scavengers)		no new state: reuses the delayed-trigger path (AbilityTriggered with a program)
 keyword/ward	prelude+kernel	done	30	0	7	1	2	4	0	2 (Malfunctioning Holodeck, Hardlight Containment)	Ygra, Eater of All: also needs type-and-ability grants to other creatures (unnamed by its agent)	the pay statement ignored keyword cost parameters (a keyword-parameter gap, third of the night)
+keyword/convoke	kernel (payment)	done	78	0	5	8	1	3	0	2 (Meditation Puzzle, Astral Wingspan)		new Response variant (protocol + play UI labels); affordability extended

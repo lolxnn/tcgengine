@@ -1,0 +1,8 @@
+(card "Meditation Puzzle"
+  (oracle-id "724c29a2-1783-401e-887c-2189afd5a944")
+  (cost {3}{W}{W})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; You gain 8 life.
+  (spell (gain-life you 8)))

@@ -352,6 +352,8 @@ impl Game {
                     }
                 }
                 let mut pay = PayFrame::new(c.player, Some(object), ctx, &cost, true, false);
+                // 702.51a: convoke applies to a spell's total cost (702.51b), not to an ability's.
+                pay.convoke = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("convoke"));
                 pay.subject = Some(ctx.this);
                 pay.env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                 c.stage = 4;

@@ -77,6 +77,9 @@ pub struct Game {
     /// condition) gets no projection, and characteristics fall back to the printed ones, instead
     /// of computing the projection again forever.
     pub(crate) projecting: core::cell::Cell<bool>,
+    /// The spell whose castability is being checked, when it has convoke (702.51a): its
+    /// payment may tap creatures (read by `afford_env`). Not part of the state.
+    pub(crate) convoking: core::cell::Cell<Option<ObjectId>>,
     /// While a hypothetical projection is computed (614.12): the object treated as being on the
     /// battlefield.
     pub(crate) hypothetical: core::cell::Cell<Option<ObjectId>>,
@@ -142,6 +145,7 @@ impl Game {
             last_pay: None,
             projection: RefCell::new(None),
             projecting: core::cell::Cell::new(false),
+            convoking: core::cell::Cell::new(None),
             hypothetical: core::cell::Cell::new(None),
             casting_probe: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),

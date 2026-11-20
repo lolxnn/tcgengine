@@ -18,6 +18,29 @@ impl Game {
 
     /// What can be spent now: a color of the pool (0..5), or 6 + the index of a restricted
     /// mana whose restriction the payment's subject meets (106.6).
+    /// 702.51a: the creatures `f`'s payer may tap instead of paying one mana, and for which mana:
+    /// one per color of the creature still owed, and generic.
+    pub(super) fn convokable(&self, f: &PayFrame) -> Vec<Response> {
+        let mut out = Vec::new();
+        if !f.convoke {
+            return out;
+        }
+        for (o, c) in self.creatures() {
+            if c.controller != f.player || self.state.object(o).is_none_or(|x| x.tapped) {
+                continue;
+            }
+            for k in 0..5u8 {
+                if c.colors & (1 << k) != 0 && f.colored[k as usize] > 0 {
+                    out.push(Response::Convoke { creature: o, color: Some(k) });
+                }
+            }
+            if f.generic > 0 {
+                out.push(Response::Convoke { creature: o, color: None });
+            }
+        }
+        out
+    }
+
     pub(super) fn spendable(&self, f: &PayFrame) -> Vec<u8> {
         let p = self.state.player(f.player);
         let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
@@ -195,7 +218,7 @@ impl Game {
         if f.generic == 0 && f.colored == [0; 5] && f.parts.is_empty() {
             return self.finish_pay(&f, true);
         }
-        let can_spend = !self.spendable(&f).is_empty();
+        let can_spend = !self.spendable(&f).is_empty() || !self.convokable(&f).is_empty();
         let can_part = f.parts.iter().any(|(_, p)| self.part_payable(&f, p));
         if !can_spend && !can_part && !f.cancellable {
             return self.finish_pay(&f, false);
@@ -220,6 +243,14 @@ impl Game {
                 Next::Keep(Frame::Pay(f))
             }
             Response::Cancel => self.finish_pay(&f, false),
+            // 702.51a: tap a creature instead of paying one mana.
+            Response::Convoke { creature, color } => {
+                match color {
+                    Some(k) => f.colored[k as usize] -= 1,
+                    None => f.generic -= 1,
+                }
+                Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::Tap { object: creature }]))
+            }
             Response::Spend(s) => {
                 let player = f.player;
                 // A color: its first unrestricted unit; 6 + i: unit i.
@@ -393,6 +424,7 @@ impl Game {
             );
         } else {
             out.extend(self.spendable(f).into_iter().map(Response::Spend));
+            out.extend(self.convokable(f));
             out.extend(
                 f.parts
                     .iter()

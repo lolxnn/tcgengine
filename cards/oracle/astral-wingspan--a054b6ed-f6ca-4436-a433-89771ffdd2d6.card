@@ -1,0 +1,14 @@
+(card "Astral Wingspan"
+  (oracle-id "a054b6ed-f6ca-4436-a433-89771ffdd2d6")
+  (cost {4}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this))
+    (draw you 1))
+  ; Enchanted creature gets +2/+2 and has flying.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword flying)))))

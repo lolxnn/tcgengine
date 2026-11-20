@@ -3090,6 +3090,32 @@
       "text_hash": "7816be100f5abc68"
     },
     {
+      "rule": "702.51a",
+      "status": "implemented",
+      "reasoning": "Payment offers Response::Convoke {creature, color} for a spell with convoke (PayFrame.convoke, set for spells only): tapping an untapped creature you control pays one generic or one mana of one of its colors; summoning sickness doesn't matter. Castability counts each such creature as one more use of its tap (afford_env, sharing the tap with a mana ability it has).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "bb47b9b31cf033c3"
+    },
+    {
+      "rule": "702.51b",
+      "status": "implemented",
+      "reasoning": "Convoke reduces what is owed after the total cost is fixed (601.2f), during payment (601.2h).",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "e03052027b826cb2"
+    },
+    {
       "rule": "702.54a",
       "status": "implemented",
       "reasoning": "Bloodthirst N as an enters-with-counters replacement conditioned on (dealt-damage-this-turn (opponents)) from turn history.",

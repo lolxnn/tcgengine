@@ -194,6 +194,12 @@ pub enum Response {
     Target(TargetChoice),
     /// Spend one mana of this color (W U B R G C = 0..5) from the pool.
     Spend(u8),
+    /// 702.51a Convoke: tap this untapped creature instead of paying one mana: of `color` (one of
+    /// the creature's colors), or generic (`None`).
+    Convoke {
+        creature: ObjectId,
+        color: Option<u8>,
+    },
     /// Pay the non-mana cost component with this index.
     PayPart(u32),
     Attack {
