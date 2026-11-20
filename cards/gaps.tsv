@@ -8,8 +8,7 @@ layout/meld	open	713	card-model	21	20			the meld layout (card model)
 layout/flip	open	710	card-model	20	19			the flip layout (card model)
 layout/prototype	open	719	card-model	19	19			the prototype layout (card model)
 layout/case	open	720	card-model	13	12			the case layout (card model)
-keyword/partner	open	702.124		187	176	7683c2b2-a06f-4691-9cc5-1968dc032885,e05efd01-0202-4bd6-bac6-c6210819d463		the partner keyword
-keyword/goad	open	701.15		83	71			the goad keyword
+keyword/goad	open	701.15		83	73			the goad keyword
 keyword/cumulative upkeep	open	702.24		80	76	b3122a15-c7ab-40f1-9632-f5fbc4484c59		the cumulative upkeep keyword
 keyword/amass	open	701.47		71	71			the amass keyword
 keyword/suspend	open	702.62		70	66			the suspend keyword
@@ -17,7 +16,8 @@ keyword/station	open	702.184		66	64			the station keyword
 keyword/changeling	open	702.73		62	51			the changeling keyword
 keyword/madness	open	702.35		61	61			the madness keyword
 keyword/unearth	open	702.84		56	54			the unearth keyword
-keyword/explore	open	701.44		55	53	24b5dbe3-578a-4897-8215-e723f00a8f1a,db65f874-6bf3-4fdb-a977-10b01b7ee2e9		the explore keyword
+keyword/explore	open	701.44		55	54	24b5dbe3-578a-4897-8215-e723f00a8f1a,db65f874-6bf3-4fdb-a977-10b01b7ee2e9		the explore keyword
+keyword/partner with	open			52	49			the partner with keyword
 keyword/foretell	open	702.143		51	51	294c1fed-9473-4fbe-b10e-71a7a432b98d		the foretell keyword
 keyword/connive	open	701.50		50	48			the connive keyword
 keyword/echo	open	702.30		50	50	ad75efdb-3e36-4253-be47-1df5a3cf8204		the echo keyword
@@ -52,7 +52,7 @@ keyword/manifest dread	open	701.62		30	26	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		
 keyword/saddle	open	702.171		30	30			the saddle keyword
 keyword/splice	open	702.47		30	29	b377f717-d0c2-4db5-aba2-fa4bfa35de0f		the splice keyword
 keyword/clash	open	701.30		29	28			the clash keyword
-keyword/flanking	open	702.25		29	26			the flanking keyword
+keyword/flanking	open	702.25		29	27			the flanking keyword
 keyword/delve	open	702.66		28	28			the delve keyword
 keyword/horsemanship	open	702.31		28	28	ae8773a3-05f2-4074-9a53-033b0c127235		the horsemanship keyword
 keyword/waterbend	open	701.67		28	25	3d28886c-46bf-4d2e-a257-cb9016cc3573,8cf88fa8-2f47-4125-a59d-9c2b2d4765a7		the waterbend keyword
@@ -69,7 +69,7 @@ keyword/adapt	open	701.46		25	23	3e254cae-6e14-4a40-bc02-7ca23750bb26		the adapt
 keyword/backup	open	702.165		25	24			the backup keyword
 keyword/disturb	open	702.146		25	25	67a025eb-6e65-435c-becb-b51085175292		the disturb keyword
 keyword/gift	open	702.174		25	25			the gift keyword
-keyword/soulbond	open	702.95		25	24	bf9a6242-b608-46ef-a059-7e757dd52e9b		the soulbond keyword
+keyword/soulbond	open	702.95		25	25	bf9a6242-b608-46ef-a059-7e757dd52e9b		the soulbond keyword
 keyword/banding	open	702.22		24	23	f71f01bc-caae-426b-a25a-bfbfeb9feb67		the banding keyword
 keyword/craft	open	702.167		24	23	883a4180-9ede-4249-a4b8-3a29c998fb63		the craft keyword
 keyword/modular	open	702.43		24	20			the modular keyword
@@ -83,7 +83,7 @@ keyword/myriad	open	702.116		23	23			the myriad keyword
 keyword/collect evidence	open	701.59		22	21			the collect evidence keyword
 keyword/dash	open	702.109		22	21			the dash keyword
 keyword/evolve	open	702.100		22	21	9485db26-7e03-4a66-beeb-627a3bc6f367		the evolve keyword
-keyword/undying	open	702.93		22	21			the undying keyword
+keyword/undying	open	702.93		22	22			the undying keyword
 keyword/learn	open	701.48		21	21			the learn keyword
 keyword/spree	open	702.172		21	21			the spree keyword
 keyword/bargain	open	702.166		20	20	07995092-af6c-43b8-b30b-17e020ead37c		the bargain keyword
@@ -92,6 +92,7 @@ keyword/renown	open	702.112		20	20	59c898d8-14f0-4645-84e7-aeedb2ee6c5e		the ren
 keyword/vanishing	open	702.63		20	20	351988f0-59c6-492d-8a39-efa0329e1447		the vanishing keyword
 keyword/job select	open	702.182		19	19			the job select keyword
 keyword/mentor	open	702.134		19	18	77cff683-013c-4568-8ae0-f86ef0590fe1,98f9b97b-4c15-4d24-895a-a9bebb68e79b		the mentor keyword
+keyword/partner—text	open			19	18			the partner—text keyword
 keyword/replicate	open	702.56		19	19			the replicate keyword
 keyword/support	open	701.41		19	17			the support keyword
 keyword/suspect	open	701.60		19	15			the suspect keyword
@@ -175,7 +176,7 @@ keyword/recover	open	702.59		7	7			the recover keyword
 keyword/tiered	open	702.183		7	6			the tiered keyword
 keyword/demonstrate	open	702.144		6	6			the demonstrate keyword
 keyword/offering	open	702.48		6	6			the offering keyword
-keyword/triple	open	701.11		6	4			the triple keyword
+keyword/triple	open	701.11		6	5			the triple keyword
 keyword/epic	open	702.50		5	5			the epic keyword
 keyword/impending	open	702.176		5	5			the impending keyword
 keyword/paradigm	open	702.192		5	5			the paradigm keyword
@@ -324,6 +325,7 @@ keyword/disguise	built	702.168		0	0			the disguise keyword
 keyword/kicker	built	702.33		0	0	4af2e62f-150e-4fd0-98b0-c6e72f5f9a51,5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa,8959a147-75b1-4f4a-a699-cb354ff55e59,a5e28749-18ea-4a2b-b7d9-905cf2913d4e,a965898b-9c68-46cb-82a5-a1e11397f68f,fbe25c32-db20-464c-a0ed-d90e75b111a9		the kicker keyword
 keyword/manifest	built	701.40		0	0	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest keyword
 keyword/morph	built	702.37		0	0	170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,67457ecb-5ff2-4f5d-9039-b9e80f54bba8,92d17a26-bf73-4b62-b826-4cbe913d5c5e,979a581b-22a0-4461-8638-d219587323d7,c7a60f81-f7cb-4fd7-b422-963290964069,c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f		the morph keyword
+keyword/partner	built	702.124		0	0	7683c2b2-a06f-4691-9cc5-1968dc032885,e05efd01-0202-4bd6-bac6-c6210819d463		the partner keyword
 keyword/prowess	built	702.108		0	0	01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7,32902854-2c64-431e-9d9c-9a23e52afb1b		the prowess keyword
 keyword/shadow	built	702.28		0	0	c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2,cb754749-a769-4c9c-b62b-4972dfc5069f		the shadow keyword
 keyword/ward	built	702.21		0	0	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,3f04c38b-d6bd-405f-b69c-009df87801dd,62511d43-8eaf-405a-9c81-7bd593d3a01e,8054092a-1940-4f4b-991d-81f4d384cdb1		the ward keyword

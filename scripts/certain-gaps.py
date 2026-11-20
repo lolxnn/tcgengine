@@ -80,8 +80,19 @@ def gaps_of(card, have):
         if re.search(rf'\b{t}\b', card.get('type_line', '')) and ('type', name) not in out:
             out.append(('type', name))
     own = LAYOUT_KEYWORDS.get(card['layout'], set())
+    text = ' '.join((f.get('oracle_text') or '') for f in card.get('faces', []))
     for k in card['keywords']:
         if k['rule'] in own:
+            continue
+        # 702.124: Scryfall files every partner variant under "partner"; "partner with [name]"
+        # and "partner—[text]" aren't built (partner, choose a Background, Doctor's companion are).
+        if k['name'] == 'partner with' and 'partner with' not in have:
+            if ('keyword', 'partner with') not in out:
+                out.append(('keyword', 'partner with'))
+            continue
+        if k['name'] == 'partner' and re.search(r'\bPartner—', text) and 'partner—text' not in have:
+            if ('keyword', 'partner—text') not in out:
+                out.append(('keyword', 'partner—text'))
             continue
         if k['class'] in ('702', '701') and k['rule'] not in have and k['name'] not in have:
             g = ('keyword', k['rule'])

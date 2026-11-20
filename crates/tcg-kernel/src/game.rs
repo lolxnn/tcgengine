@@ -143,6 +143,14 @@ impl Game {
                 state.setup_commander(o, owner);
             }
         }
+        // 903.5: Commander deck construction, when the variant asks for it.
+        if let Some(c) = setup.options.commander
+            && c.check_decks
+        {
+            for p in &setup.players {
+                commander_deck(&db, p).map_err(SetupError::Commander)?;
+            }
+        }
         // 903.7: each player's life total begins at the variant's starting life.
         if let Some(c) = setup.options.commander {
             state.setup_life(c.starting_life);
@@ -463,6 +471,107 @@ impl Game {
     pub(crate) fn state_mut(&mut self) -> &mut State {
         &mut self.state
     }
+}
+
+/// 903.3, 903.5, 702.124: whether a player's commanders and deck are a legal Commander deck.
+fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), alloc::string::String> {
+    use crate::db::CardId;
+    use alloc::format;
+    use tcg_ir::{Ability, CardType, Supertype};
+    let has = |c: CardId, k: &str| db.def(c).abilities.iter().any(|a| matches!(a, Ability::Keyword(n, _) if n == k));
+    let name = |c: CardId| db.def(c).name.clone();
+    // 903.3, 903.3a: a legendary creature, Vehicle or Spacecraft with P/T, or a card that says so;
+    // 702.124k: a legendary Background beside a commander that may choose one.
+    let chooses = p.commanders.iter().any(|&c| has(c, "choose-a-background"));
+    for &c in &p.commanders {
+        let d = db.def(c);
+        let legendary = d.supertypes.contains(&Supertype::Legendary);
+        let kind = d.has_type(CardType::Creature)
+            || d.subtypes.iter().any(|s| s == "vehicle")
+            || (d.subtypes.iter().any(|s| s == "spacecraft") && d.power.is_some());
+        let background = chooses && d.has_type(CardType::Enchantment) && d.subtypes.iter().any(|s| s == "background");
+        if !((legendary && (kind || background)) || has(c, "can-be-your-commander")) {
+            return Err(format!("{} can't be a commander (903.3)", name(c)));
+        }
+    }
+    match p.commanders.as_slice() {
+        [] => return Err("no commander (903.3)".into()),
+        [_] => {}
+        // 702.124: two commanders need matching partner abilities.
+        &[a, b] => {
+            let background = |c: CardId| {
+                let d = db.def(c);
+                d.supertypes.contains(&Supertype::Legendary)
+                    && d.has_type(CardType::Enchantment)
+                    && d.subtypes.iter().any(|s| s == "background")
+            };
+            let doctor = |c: CardId| {
+                let d = db.def(c);
+                d.supertypes.contains(&Supertype::Legendary)
+                    && d.has_type(CardType::Creature)
+                    && d.subtypes.len() == 2
+                    && d.subtypes.iter().any(|s| s == "time")
+                    && d.subtypes.iter().any(|s| s == "doctor")
+            };
+            let ok = (has(a, "partner") && has(b, "partner"))
+                || (has(a, "choose-a-background") && background(b))
+                || (has(b, "choose-a-background") && background(a))
+                || (has(a, "doctors-companion") && doctor(b))
+                || (has(b, "doctors-companion") && doctor(a));
+            if !ok {
+                return Err(format!("{} and {} aren't partners (702.124)", name(a), name(b)));
+            }
+        }
+        _ => return Err("more than two commanders (702.124g)".into()),
+    }
+    // 903.5a: exactly 100 cards, the commanders included.
+    let total = p.deck.len() + p.commanders.len();
+    if total != 100 {
+        return Err(format!("{total} cards, not 100 (903.5a)"));
+    }
+    // 903.5c, 702.124c: within the commanders' combined color identity.
+    let identity = p.commanders.iter().fold(0u8, |m, &c| m | db.color_identity(c));
+    for &c in &p.deck {
+        if db.color_identity(c) & !identity != 0 {
+            return Err(format!("{} is outside the commander's color identity (903.5c)", name(c)));
+        }
+        // 903.5d: a basic land type's mana must be within it too.
+        for (k, t) in ["plains", "island", "swamp", "mountain", "forest"].iter().enumerate() {
+            if db.def(c).subtypes.iter().any(|s| s == t) && identity & (1 << k) == 0 {
+                return Err(format!("{} could produce mana outside the color identity (903.5d)", name(c)));
+            }
+        }
+    }
+    // 903.5b: singleton by English name, except basic lands and cards that say otherwise.
+    let mut counts: alloc::vec::Vec<(alloc::string::String, u32, CardId)> = alloc::vec::Vec::new();
+    for &c in p.deck.iter().chain(&p.commanders) {
+        let n = name(c);
+        match counts.iter_mut().find(|(x, _, _)| *x == n) {
+            Some((_, k, _)) => *k += 1,
+            None => counts.push((n, 1, c)),
+        }
+    }
+    for (n, k, c) in counts {
+        let d = db.def(c);
+        let limit = if d.supertypes.contains(&Supertype::Basic) || has(c, "deck-any-number") {
+            u32::MAX
+        } else {
+            d.abilities
+                .iter()
+                .find_map(|a| match a {
+                    Ability::Keyword(k, args) if k == "deck-up-to" => match args.first() {
+                        Some(tcg_ir::Expr::Int(n)) => Some(*n as u32),
+                        _ => None,
+                    },
+                    _ => None,
+                })
+                .unwrap_or(1)
+        };
+        if k > limit {
+            return Err(format!("{k} cards named {n} (903.5b)"));
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]

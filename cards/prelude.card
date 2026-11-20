@@ -165,6 +165,18 @@
 ; [cost] (702.168d).
 (defkeyword disguise ((c cost)))
 
+; Commander deck construction (903.5, 702.124): abilities that function before the game begins
+; (113.6n). They have no abilities in the game; the setup's deck checks read them.
+; 702.124h Partner; 702.124k Choose a Background; 702.124m Doctor's companion.
+(defkeyword partner ())
+(defkeyword choose-a-background ())
+(defkeyword doctors-companion ())
+; 903.3a "[This card] can be your commander."
+(defkeyword can-be-your-commander ())
+; 903.5b, 100.2a: "A deck can have any number of cards named [this card]." / "… up to N …".
+(defkeyword deck-any-number ())
+(defkeyword deck-up-to ((n int)))
+
 ; 702.114a Devoid: "this object is colorless", a characteristic-defining ability; the compiler
 ; makes colorless the card's own color (it applies before other color effects, 613.3).
 (defkeyword devoid ())

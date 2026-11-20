@@ -36,6 +36,8 @@ pub struct CardDb {
     adventure: Vec<Option<CardId>>,
     /// 709.1: each split card's two halves, definitions of their own.
     halves: Vec<Option<(CardId, CardId)>>,
+    /// 903.4: each card's color identity (W U B R G bits), fixed as the database is built.
+    identity: Vec<u8>,
     /// 106.3: cards with a rule about where mana came from ("spend only mana produced by …").
     spend_rules: Vec<bool>,
     /// Keywords defined with activated abilities (702.29a cycling): each keyword's abilities
@@ -53,6 +55,11 @@ impl CardDb {
     /// 712: the back face of a double-faced card.
     pub fn back_of(&self, c: CardId) -> Option<CardId> {
         self.back.get(c.0 as usize).copied().flatten()
+    }
+
+    /// 903.4: a card's color identity (W U B R G = bits 0..5).
+    pub fn color_identity(&self, c: CardId) -> u8 {
+        self.identity.get(c.0 as usize).copied().unwrap_or(0)
     }
 
     /// 709.1: the two halves of a split card.
@@ -197,6 +204,7 @@ impl CardDb {
                 supported[i] = Err(alloc::format!("adventure: {e}"));
             }
         }
+        let identity = cards.iter().map(color_identity).collect();
         back.resize(cards.len(), None);
         adventure.resize(cards.len(), None);
         halves.resize(cards.len(), None);
@@ -224,6 +232,7 @@ impl CardDb {
             back,
             adventure,
             halves,
+            identity,
             spend_rules,
             keyword_holders,
         })
@@ -508,4 +517,94 @@ fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
             out.push((**def).clone());
         }
     });
+}
+
+/// 903.4: a card's color identity: the colors of the mana symbols in its mana cost and rules text
+/// (the mana costs anywhere in its definition: ability costs, keyword costs, mana it adds, 107.4e
+/// hybrid and 107.4f Phyrexian symbols counting their colors), its color indicator, and its other
+/// faces' (back face, Adventure, halves: 903.4d-e). Read from the definition's derived text, the
+/// one place every mana cost appears.
+/// - Not counted: tokens the card creates (their text is reminder text, 903.4c: a Treasure's "add
+///   one mana of any color"), and "one mana of any color" (no mana symbol; a choice among all five
+///   colors is that).
+/// - Recorded bound: a choice among fewer colors counts its colors ("{R} or {G}").
+pub(crate) fn color_identity(c: &CardDef) -> u8 {
+    fn strip_tokens(s: &str) -> alloc::string::String {
+        // Drop each "CreateTokens { def: CardDef { … } …" token definition (brace matched).
+        let mut out = alloc::string::String::new();
+        let mut rest = s;
+        while let Some(i) = rest.find("CreateTokens { def: CardDef {") {
+            out.push_str(&rest[..i]);
+            let start = i + "CreateTokens { def: ".len();
+            let bytes = rest.as_bytes();
+            let mut depth = 0i32;
+            let mut j = start;
+            while j < bytes.len() {
+                match bytes[j] {
+                    b'{' => depth += 1,
+                    b'}' => {
+                        depth -= 1;
+                        if depth == 0 {
+                            j += 1;
+                            break;
+                        }
+                    }
+                    _ => {}
+                }
+                j += 1;
+            }
+            rest = &rest[j.min(rest.len())..];
+        }
+        out.push_str(rest);
+        out
+    }
+    fn list(s: &str, key: &str) -> Vec<u32> {
+        let Some(i) = s.find(key) else { return Vec::new() };
+        let t = &s[i + key.len()..];
+        let Some(end) = t.find(']') else { return Vec::new() };
+        t[..end].split(',').filter_map(|x| x.trim().parse().ok()).collect()
+    }
+    let text = strip_tokens(&alloc::format!("{c:?}"));
+    let mut bits = 0u8;
+    for (i, _) in text.match_indices("ManaCost { generic:") {
+        let m = &text[i..];
+        let end = m.find('}').map_or(m.len(), |e| e + 1);
+        let m = &m[..end];
+        for (k, n) in
+            list(m, "colored: [").into_iter().chain(list(m, "phyrexian: [")).chain(list(m, "twobrid: [")).enumerate()
+        {
+            if n > 0 {
+                bits |= 1 << (k % 5);
+            }
+        }
+        for (k, n) in list(m, "hybrid: [").into_iter().enumerate() {
+            if n > 0 && k < tcg_ir::HYBRID_PAIRS.len() {
+                let (a, b) = tcg_ir::HYBRID_PAIRS[k];
+                bits |= (1 << a) | (1 << b);
+            }
+        }
+    }
+    for (i, _) in text.match_indices("OneOf([") {
+        let colors = list(&text[i..], "OneOf([");
+        if colors.len() < 5 {
+            for k in colors {
+                if k < 5 {
+                    bits |= 1 << k;
+                }
+            }
+        }
+    }
+    // 204: a color indicator (or stated colors) on the card or a face of it.
+    let mut faces: Vec<&CardDef> = alloc::vec![c];
+    faces.extend(c.back.as_deref());
+    faces.extend(c.adventure.as_deref());
+    faces.extend(c.halves.iter());
+    for f in faces {
+        for &k in &f.colors {
+            if k < 5 {
+                bits |= 1 << k;
+            }
+        }
+    }
+    bits
 }

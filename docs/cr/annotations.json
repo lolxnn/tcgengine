@@ -3433,6 +3433,19 @@
       "text_hash": "2cdce6b8d9a66924"
     },
     {
+      "rule": "702.124",
+      "status": "partial",
+      "reasoning": "Deck construction: partner, choose a Background, Doctor's companion (prelude keywords read by the deck checks). Not built: partner with [name] (and its trigger) and partner—[text]; the certain-gap detector lists both.",
+      "code": [
+        "crates/tcg-kernel/src/game.rs",
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "bec97227ea7f6459"
+    },
+    {
       "rule": "702.124d",
       "status": "implemented",
       "reasoning": "Tax and commander damage are kept per commander.",
@@ -4520,16 +4533,64 @@
     },
     {
       "rule": "903.3",
-      "status": "partial",
-      "reasoning": "PlayerSetup.commanders (one or two) with Options.commander; the designation is kept by physical card (Object::instance) in Core.commanders, so it follows the card across zones. Eligibility is checked with the deck checks (C2).",
+      "status": "implemented",
+      "reasoning": "PlayerSetup.commanders (one or two), kept by physical card (Object::instance) in Core.commanders; eligibility (legendary creature, Vehicle, Spacecraft with P/T; can-be-your-commander, 903.3a; a Background with choose-a-background, 702.124k) checked with the deck.",
       "code": [
-        "crates/tcg-kernel/src/setup.rs",
+        "crates/tcg-kernel/src/game.rs",
         "crates/tcg-kernel/src/state/access.rs"
       ],
       "tags": [
         "commander"
       ],
       "text_hash": "a89487d933e6a845"
+    },
+    {
+      "rule": "903.4",
+      "status": "implemented",
+      "reasoning": "db.color_identity, computed per card at build: the colors of every mana cost in its definition (costs, keyword costs, mana it adds; hybrid and Phyrexian symbols), color indicators, and other faces; not the tokens it creates (reminder text, 903.4c) nor a choice among all five colors (no symbol). Recorded bound: a choice among fewer colors counts its colors.",
+      "code": [
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "3fe4cf1133fc567f"
+    },
+    {
+      "rule": "903.4d",
+      "status": "implemented",
+      "reasoning": "The back face's definition is part of the card's (903.4).",
+      "code": [
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "6722a1beba0c79ab"
+    },
+    {
+      "rule": "903.4e",
+      "status": "implemented",
+      "reasoning": "An Adventure's and split halves' definitions are part of the card's (903.4).",
+      "code": [
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "af2da4601d059d8b"
+    },
+    {
+      "rule": "903.5",
+      "status": "implemented",
+      "reasoning": "With CommanderOptions.check_decks, Game::new checks each player (commander_deck): 903.5a 100 cards, 903.5b singleton except basics and deck-any-number / deck-up-to N keywords, 903.5c identity, 903.5d basic land types.",
+      "code": [
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "fd1f1c3e779da5bb"
     },
     {
       "rule": "903.6",

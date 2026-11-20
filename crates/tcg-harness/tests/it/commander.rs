@@ -239,3 +239,108 @@ fn commander_damage() {
             .any(|e| matches!(e.env.event, Event::LoseGame { player: P1, reason: LossReason::CommanderDamage }))
     );
 }
+
+/// 903.4: color identity: mana symbols anywhere in the card (hybrid both colors), its other faces
+/// (a back face, an Adventure: 903.4d-e).
+/// CR: 903.4, 903.4d, 903.4e
+#[test]
+fn color_identity() {
+    let db = tcg_harness::db();
+    let id = |n: &str| db.color_identity(db.find(n).unwrap_or_else(|| panic!("{n}")));
+    let (w, u, b, r, g) = (1u8, 2u8, 4u8, 8u8, 16u8);
+    assert_eq!(id("Melira, Sylvok Outcast"), g);
+    assert_eq!(id("Shock"), r);
+    assert_eq!(id("Frostburn Weird"), u | r, "hybrid: both colors");
+    assert_eq!(id("Civilized Scholar"), u | r, "903.4d: the back face too");
+    assert_eq!(id("Order of Midnight"), b, "903.4e: the Adventure too");
+    assert_eq!(id("Thrun, the Last Troll"), g, "an activation cost's symbols");
+    let _ = w;
+}
+
+fn deck_setup(commanders: &[&str], deck: Vec<&str>) -> Result<Game, SetupError> {
+    let db = tcg_harness::db();
+    let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n}"));
+    let player = PlayerSetup {
+        deck: deck.iter().map(|n| id(n)).collect(),
+        battlefield: Vec::new(),
+        hand: Vec::new(),
+        graveyard: Vec::new(),
+        commanders: commanders.iter().map(|n| id(n)).collect(),
+    };
+    let other =
+        PlayerSetup { commanders: vec![id("Melira, Sylvok Outcast")], ..PlayerSetup::deck(vec![id("Forest"); 99]) };
+    let setup = Setup {
+        players: vec![player, other],
+        seed: 1,
+        limits: Limits::default(),
+        options: Options { commander: Some(CommanderOptions::default()), ..Options::default() },
+    };
+    Game::new(db, setup)
+}
+
+fn deck_error(r: Result<Game, SetupError>) -> String {
+    match r {
+        Err(SetupError::Commander(e)) => e,
+        Err(e) => panic!("{e:?}"),
+        Ok(_) => "legal".into(),
+    }
+}
+
+/// 903.5: Commander deck construction, checked at setup: 100 cards with the commanders, singleton
+/// but for basic lands, within the commanders' color identity (basic land types' mana too), a
+/// legendary creature as commander, two only as partners.
+/// CR: 903.3, 903.5a, 903.5b, 903.5c, 903.5d, 702.124
+#[test]
+fn commander_decks() {
+    let forests = |n: usize| vec!["Forest"; n];
+    assert_eq!(deck_error(deck_setup(&["Melira, Sylvok Outcast"], forests(99))), "legal");
+    let with = |extra: Vec<&'static str>| {
+        let mut d = forests(99 - extra.len());
+        d.extend(extra);
+        d
+    };
+    let e = deck_error(deck_setup(&["Melira, Sylvok Outcast"], with(vec!["Runeclaw Bear", "Runeclaw Bear"])));
+    assert!(e.contains("903.5b"), "{e}");
+    let e = deck_error(deck_setup(&["Melira, Sylvok Outcast"], with(vec!["Shock"])));
+    assert!(e.contains("903.5c"), "{e}");
+    let e = deck_error(deck_setup(&["Melira, Sylvok Outcast"], with(vec!["Mountain"])));
+    assert!(e.contains("903.5c") || e.contains("903.5d"), "{e}");
+    let e = deck_error(deck_setup(&["Melira, Sylvok Outcast"], forests(98)));
+    assert!(e.contains("903.5a"), "{e}");
+    let e = deck_error(deck_setup(&["Runeclaw Bear"], forests(99)));
+    assert!(e.contains("903.3"), "{e}");
+    let e = deck_error(deck_setup(&["Melira, Sylvok Outcast", "Thrun, the Last Troll"], forests(98)));
+    assert!(e.contains("702.124"), "{e}");
+}
+
+/// 702.124h, 702.124k: two commanders that both have partner, or one that may choose a Background
+/// and a legendary Background enchantment.
+/// CR: 702.124h, 702.124k, 702.124c
+#[test]
+fn partner_decks() {
+    let src = r#"(card "Partner A" (cost {G}) (supertypes legendary) (types creature) (pt 1 1) (keyword partner))
+(card "Partner B" (cost {R}) (supertypes legendary) (types creature) (pt 1 1) (keyword partner))
+(card "Chooser" (cost {G}) (supertypes legendary) (types creature) (pt 1 1) (keyword choose-a-background))
+(card "A Background" (cost {R}) (supertypes legendary) (types enchantment) (subtypes background))"#;
+    let root = tcg_harness::repo_root();
+    let mut pool = tcg_harness::pool(&root);
+    pool.extend(cards(src));
+    let db = std::sync::Arc::new(CardDb::with_keywords(pool, tcg_harness::keywords(&root)).unwrap());
+    let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n}"));
+    for (a, b) in [("Partner A", "Partner B"), ("Chooser", "A Background")] {
+        // 702.124c: the combined identity (G and R) allows a Shock.
+        let mut deck = vec![id("Forest"); 97];
+        deck.push(id("Shock"));
+        let player = PlayerSetup { commanders: vec![id(a), id(b)], ..PlayerSetup::deck(deck) };
+        let other =
+            PlayerSetup { commanders: vec![id("Melira, Sylvok Outcast")], ..PlayerSetup::deck(vec![id("Forest"); 99]) };
+        let setup = Setup {
+            players: vec![player, other],
+            seed: 1,
+            limits: Limits::default(),
+            options: Options { commander: Some(CommanderOptions::default()), ..Options::default() },
+        };
+        let g = Game::new(db.clone(), setup);
+        assert!(g.is_ok(), "{a} + {b}: {:?}", g.err());
+    }
+}
