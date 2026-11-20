@@ -1033,9 +1033,10 @@
     {
       "rule": "400.7",
       "status": "implemented",
-      "reasoning": "Every zone change frees the arena slot and creates a new object; ids are never reused.",
+      "reasoning": "Pred::ArrivedThisTurn, (arrived-this-turn [:from ZONE] [:discarded]): the object's move into its zone is in this turn's log (from that zone; with the discard cause).",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
         "k1"

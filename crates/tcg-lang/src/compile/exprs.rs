@@ -387,6 +387,15 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             }
             Pred::Has(k.to_string())
         }
+        // (arrived-this-turn [:from ZONE] [:discarded]): 400.7, put into its zone this turn.
+        "arrived-this-turn" => {
+            let (pos, named) = args(&l[1..], &["discarded"]);
+            if !pos.is_empty() {
+                return err(x, "(arrived-this-turn [:from ZONE] [:discarded])");
+            }
+            let from = named.get("from").copied().flatten().map(zone).transpose()?;
+            Pred::ArrivedThisTurn { from, discarded: named.contains_key("discarded") }
+        }
         "color" => Pred::Color(colors(&l[1..2])?[0]),
         "name" => match l.get(1) {
             Some(Sx::Str(n, _)) => Pred::NameIs(n.clone()),

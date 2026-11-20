@@ -1,0 +1,15 @@
+(card "Ghost of Ramirez DePietro"
+  (oracle-id "07fe0fb5-cf34-4ba4-a3f3-ac0cc919bf91")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit pirate)
+  (pt 2 3)
+  ; Ghost of Ramirez DePietro can't be blocked by creatures with toughness 3 or greater.
+  (static (affect this (block-restriction (not (toughness >= 3)))))
+  ; Whenever Ghost of Ramirez DePietro deals combat damage to a player, choose up to one target card in a graveyard that was discarded or put there from a library this turn. Put that card into its owner's hand.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (target c (cards-in (players) graveyard (or (arrived-this-turn :discarded) (arrived-this-turn :from library))) :up-to 1)
+    (move c :to hand))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

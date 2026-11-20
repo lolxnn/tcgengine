@@ -118,6 +118,13 @@ pub enum Pred {
     Not(Box<Pred>),
     /// 903.3d: a commander (in any zone; the designation follows the card).
     Commander,
+    /// 400.7: the object was put into the zone it is in this turn ("a card in your graveyard that
+    /// was put there from the battlefield this turn"): from that zone, if given; discarded
+    /// (701.9a), if asked.
+    ArrivedThisTurn {
+        from: Option<ZoneName>,
+        discarded: bool,
+    },
     /// A keyword's predicate parameter (`Expr::PredLit` bound as its argument): matches what
     /// that predicate matches, evaluated in the keyword instance's context ("affinity for
     /// [text]", "[type]cycling", 702.41a, 702.29e).

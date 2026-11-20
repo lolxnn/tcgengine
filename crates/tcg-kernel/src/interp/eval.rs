@@ -452,6 +452,18 @@ impl Game {
         match p {
             Pred::Any => true,
             Pred::Commander => self.state.commander_of(id).is_some(),
+            Pred::ArrivedThisTurn { from, discarded } => {
+                let log = self.state.log();
+                let start =
+                    log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+                log[start..].iter().any(|e| match &e.env.event {
+                    Event::Move { new: Some(n), from: z, .. } if *n == id => {
+                        from.is_none_or(|f| crate::interp::zone_of(f) == *z)
+                            && (!discarded || e.env.cause == Cause::Discard)
+                    }
+                    _ => false,
+                })
+            }
             Pred::Param(x) => match ev(x) {
                 Value::Pred(q) => self.matches_in(cv, ctx, env, id, &q),
                 _ => false,

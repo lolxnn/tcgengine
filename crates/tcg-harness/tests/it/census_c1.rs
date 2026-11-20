@@ -242,3 +242,106 @@ fn exactly_x_targets() {
         d.game.view(Audience::Omniscient).battlefield.iter().filter(|o| bears.contains(&o.id) && o.tapped).count();
     assert_eq!(tapped, 2);
 }
+
+/// "A card in your graveyard that was put there from the battlefield this turn" (Othelm,
+/// Sigardian Outcast): a creature that died this turn can be returned; one already in the
+/// graveyard before this turn can't be targeted.
+/// CR: 400.7, 700.4
+#[test]
+fn arrived_this_turn() {
+    let mut d = tcg_harness::scenario(
+        Spec {
+            battlefield: vec!["Othelm, Sigardian Outcast", "Runeclaw Bear", "Mountain", "Forest", "Forest"],
+            hand: vec!["Shock"],
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let old = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    let othelm = d.find(P0, "Othelm, Sigardian Outcast", true);
+    d.cast(P0, "Shock", &[TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    let died = d.game.view(Audience::Omniscient).players[0]
+        .graveyard
+        .iter()
+        .map(|o| o.id)
+        .find(|&o| o != old && d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .expect("died");
+    d.activate(othelm);
+    let DecisionKind::ChooseTarget { among, .. } = d.pending() else { panic!("{:?}", d.pending()) };
+    assert!(among.contains(&TargetChoice::Object(died)), "put there from the battlefield this turn");
+    assert!(!among.contains(&TargetChoice::Object(old)), "already there before this turn");
+    d.answer(Response::Target(TargetChoice::Object(died)));
+    d.pay(vec![]);
+    idle(&mut d);
+    assert!(
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .any(|o| o.tapped && d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear")),
+        "back, tapped"
+    );
+}
+
+/// Ghost of Ramirez DePietro: "a card in a graveyard that was discarded or put there from a
+/// library this turn": a discarded card and a milled card are offered, a card already there
+/// isn't.
+/// CR: 400.7, 701.9a, 701.17a
+#[test]
+fn discarded_or_milled_this_turn() {
+    let src = r#"(card "Toss And Mill" (cost {U}) (types sorcery)
+  (spell (choose c (cards-in you hand) :by you) (discard c) (mill you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Ghost of Ramirez DePietro", "Island"],
+            hand: vec!["Toss And Mill", "Runeclaw Bear"],
+            graveyard: vec!["Shock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let ghost = d.find(P0, "Ghost of Ramirez DePietro", true);
+    let old = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.cast(P0, "Toss And Mill", &[], vec![]);
+    for _ in 0..5 {
+        d.pass_until(|g| {
+            g.stack_len() == 0 && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
+                || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. }))
+        });
+        let Some(DecisionKind::ChooseObject { from, .. }) = d.game.pending().map(|p| p.kind.clone()) else { break };
+        let bear = from
+            .iter()
+            .copied()
+            .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+            .unwrap_or(from[0]);
+        d.answer(Response::Object(bear));
+    }
+    let gy: Vec<ObjectId> = d.game.view(Audience::Omniscient).players[0].graveyard.iter().map(|o| o.id).collect();
+    assert_eq!(gy.len(), 4, "Shock, the sorcery, the discarded Bear, the milled card");
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: ghost, defender: P1 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| {
+        g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseTarget { .. }))
+            || g.step() == Some(Step::EndOfCombat)
+    });
+    let Some(DecisionKind::ChooseTarget { among, .. }) = d.game.pending().map(|p| p.kind.clone()) else {
+        panic!("{:?}", d.game.pending())
+    };
+    let sorcery = gy.iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Toss And Mill")).unwrap();
+    let offered: Vec<ObjectId> = among
+        .iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(o) => Some(*o),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(offered.len(), 2, "the discarded and the milled card: {offered:?}");
+    assert!(!offered.contains(&old) && !offered.contains(&sorcery), "not one already there, not one that resolved");
+}

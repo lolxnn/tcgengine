@@ -102,18 +102,8 @@
   {
    "oracle_id": "4ee401bf-dc86-41a9-84f9-57aa0a314d08",
    "name": "Othelm, Sigardian Outcast",
-   "outcome": "blocked",
-   "gaps": [
-    {
-     "id": "NEW",
-     "proposed_id": "prose/put-into-graveyard-this-turn-predicate",
-     "construct": "an object predicate for a card in a graveyard that was put there (from the battlefield, i.e. died, or from anywhere) this turn",
-     "rule": "700.4, 400.7",
-     "pattern": "graveyard (that|which) (was|were) put there from (the battlefield|anywhere|your library|your hand)[^.]* this turn|(cards?|creatures?) in (your|a|their) graveyards? that died this turn|graveyard[^.]*that (was|were) put there[^.]*this turn",
-     "corpus_matches": 34,
-     "sentence": "{2}, {T}: Choose target creature card in your graveyard that was put there from the battlefield this turn. Return it to the battlefield tapped."
-    }
-   ]
+   "outcome": "playable",
+   "note": "Blocked on prose/put-into-graveyard-this-turn-predicate, built after the review: (arrived-this-turn [:from ZONE] [:discarded]); converted with a test."
   },
   {
    "oracle_id": "ccad9b56-3c31-445f-8b78-b5bbdb3d077a",
