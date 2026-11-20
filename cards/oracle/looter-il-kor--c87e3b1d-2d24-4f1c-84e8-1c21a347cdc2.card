@@ -1,0 +1,13 @@
+(card "Looter il-Kor"
+  (oracle-id "c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2")
+  (cost {1}{U})
+  (types creature)
+  (subtypes kor rogue)
+  (pt 1 1)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow)
+  ; Whenever this creature deals damage to an opponent, draw a card, then discard a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

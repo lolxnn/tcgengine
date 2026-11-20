@@ -1,0 +1,14 @@
+(card "Bedlam Reveler"
+  (oracle-id "01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7")
+  (cost {6}{R}{R})
+  (types creature)
+  (subtypes devil horror)
+  (pt 3 4)
+  ; This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
+  (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard (or instant sorcery)))))
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; When this creature enters, discard your hand, then draw three cards.
+  (triggered (enters x (is this))
+    (discard (cards-in you hand))
+    (draw you 3)))

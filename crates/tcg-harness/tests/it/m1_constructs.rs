@@ -586,3 +586,25 @@ fn court_of_ambition() {
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 14, "six, as the monarch");
 }
+
+/// Cycling with a hybrid cost (a keyword's mana parameter holding {R/G}): a Forest pays it, an
+/// Island can't.
+/// CR: 702.29a, 107.4e
+#[test]
+fn cycling_with_a_hybrid_cost() {
+    for (land, ok) in [("Forest", true), ("Island", false)] {
+        let mut d = scenario(
+            Spec { battlefield: vec![land], hand: vec!["Deadshot Minotaur"], ..Spec::default() },
+            Spec::default(),
+        );
+        let held = d.find(P0, "Deadshot Minotaur", false);
+        let offered = legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == held));
+        assert_eq!(offered, ok, "{land}");
+        if ok {
+            d.activate(held);
+            d.pay(vec![Response::Object(held)]);
+            idle(&mut d);
+            assert_eq!(d.game.view(Audience::Omniscient).players[0].graveyard.len(), 1);
+        }
+    }
+}

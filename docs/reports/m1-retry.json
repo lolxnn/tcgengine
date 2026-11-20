@@ -1,0 +1,31 @@
+{
+  "batch": "m1-retry",
+  "cards": [
+    {"oracle_id": "c87e3b1d-2d24-4f1c-84e8-1c21a347cdc2", "name": "Looter il-Kor", "outcome": "playable"},
+    {"oracle_id": "4af2e62f-150e-4fd0-98b0-c6e72f5f9a51", "name": "Expel the Unworthy", "outcome": "blocked",
+     "gaps": [{"id": "NEW", "proposed_id": "prose/kicker-dependent-target", "construct": "a target requirement that depends on whether an additional cost (kicker) was paid: the spell requires alternative targets when kicked (target set chosen after 601.2b's announcement); (kicked) is a Bool expression and can't appear in a target predicate, and there is no conditional object-set expression", "rule": "601.2c", "sentence": "Choose target creature with mana value 3 or less. If this spell was kicked, instead choose target creature."}]},
+    {"oracle_id": "62511d43-8eaf-405a-9c81-7bd593d3a01e", "name": "Ygra, Eater of All", "outcome": "playable"},
+    {"oracle_id": "3992369a-2158-4cf8-b7e5-be517b91c1f5", "name": "Deadshot Minotaur", "outcome": "playable"},
+    {"oracle_id": "01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7", "name": "Bedlam Reveler", "outcome": "playable"},
+    {"oracle_id": "8959a147-75b1-4f4a-a699-cb354ff55e59", "name": "Joraga Warcaller", "outcome": "blocked",
+     "gaps": [
+       {"id": "NEW", "proposed_id": "prose/multikicker", "construct": "multikicker: an additional kicker cost the caster may pay any number of times as the spell is cast (the kernel offers a single kicker payment only; casting.rs records multikicker as not offered)", "rule": "702.33c", "sentence": "Multikicker {1}{G} (You may pay an additional {1}{G} any number of times as you cast this spell.)"},
+       {"id": "NEW", "proposed_id": "prose/times-kicked", "construct": "an integer expression for the number of times a spell (or the permanent it became) was kicked; (kicked) is only a Bool", "rule": "702.33d", "sentence": "This creature enters with a +1/+1 counter on it for each time it was kicked."}
+     ]},
+    {"oracle_id": "a965898b-9c68-46cb-82a5-a1e11397f68f", "name": "Ghitu Amplifier", "outcome": "playable"},
+    {"oracle_id": "d4c1dbc8-23d8-49e0-bc2d-d005e9215172", "name": "Sylvia Tilly, Joy of Discovery", "outcome": "playable"},
+    {"oracle_id": "0feacc7c-b93e-4322-bc8b-b3c19006128e", "name": "Sandbender Scavengers", "outcome": "playable"},
+    {"oracle_id": "8054092a-1940-4f4b-991d-81f4d384cdb1", "name": "Hardlight Containment", "outcome": "playable"},
+    {"oracle_id": "799f31fc-3b6f-419a-8e70-b41c8e97f000", "name": "Quicksilver Behemoth", "outcome": "playable"},
+    {"oracle_id": "0068a341-92a5-470e-a565-9ace69eb04a8", "name": "Warden of the First Tree", "outcome": "playable"}
+  ],
+  "doubts": [
+    "Ygra, Eater of All: Ward—Sacrifice a Food is written as the ward trigger (as the prelude's ward comment directs), so Ygra doesn't 'have ward' for anything that asks about the keyword; the Food to sacrifice is restricted to the targeting player's permanents ((controlled-by (controller-of s))). In the granted '{2}, {T}, Sacrifice this permanent: You gain 3 life.', 'you' is assumed to be the controller of the creature that has it. The Food dies-trigger relies on the moves pattern reading the creature's types via last known information (ruling: creatures that die are still Food).",
+    "Sandbender Scavengers: 'you may exile it. When you do' is written as an optional pay of an exile-from cost on the dead card in its graveyard (the same idiom as 'you may sacrifice it. If you do'), so the reflexive trigger happens only if the card was really exiled; the target's mana-value bound reads (power this) via last known information, per the ruling.",
+    "Sylvia Tilly, Joy of Discovery: '{1} and exile a card from your graveyard' is one optional pay with both components; the reflexive trigger happens only if both were paid.",
+    "Quicksilver Behemoth: 'attacks or blocks' is written as two triggers (attacks, blocks), each creating a :once delayed end-of-combat trigger that moves this to hand; assumes (move this …) does nothing if the object left the battlefield (400.7), as with existing 'sacrifice it at end of combat' cards.",
+    "Warden of the First Tree: the first two abilities use (effect :forever …) (rulings: no duration); set-subtypes replaces only creature types (205.1b), so card types/other subtypes (e.g. Food from Ygra) are kept.",
+    "Looter il-Kor: 'deals damage to an opponent' is any damage (not :combat), with :to-player (opponents).",
+    "Ghitu Amplifier: the intervening-if :if (kicked) reads Game::kicked of the permanent (702.33e linked to the spell it was)."
+  ]
+}
