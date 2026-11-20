@@ -84,7 +84,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (335 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
-- **`src/prog.rs`** (1167 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1173 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unhidden`, `fmt`, `new`
 
@@ -96,7 +96,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `begin_cast`, `begin_activate`, `begin_trigger`, `begin_cast_free`, `frame_targets`, `frame_header`, `header`, `enchant_pred`, `card_additional_cost`, `enchant_players`, `targets_of`, `aura_targets`
 - **`src/cast/casting.rs`** (502 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
   - fns: `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `kicker_cost`, `kicked`
-- **`src/cast/check.rs`** (344 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
+- **`src/cast/check.rs`** (347 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `castable`, `cast_check`, `targets_possible`, `may_play`, `permissions`, `cast_modes`, `payable_modes`, `fix_cost`, `prospective_mana_cost`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
 - **`src/cast/mana.rs`** (497 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `produces`, `afford`, `afford_env`, `hall`
@@ -140,11 +140,11 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/eval.rs`** (541 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
+- **`src/interp/eval.rs`** (546 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`
 - **`src/interp/exec.rs`** (702 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `ask_wait`, `start_pay`, `capture`, `handle_program`, `spell_targets`, `ask_new_target`, `grant_args_now`
-- **`src/interp/mod.rs`** (355 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
+- **`src/interp/mod.rs`** (356 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Prog`, `ProgFrame`
   - fns: `new`, `rule`, `with_inherit`, `propose`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
 - **`src/interp/verbs.rs`** (627 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
@@ -176,7 +176,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/triggers.rs`** (719 lines): Triggered abilities (v0.5 §5.6; 603).
   - types: `Listener`, `Before`
   - fns: `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `listeners`, `state_triggers`, `before_batch`, `match_triggers`, `chapter_crossed`, `chapters`, `once_ok`, `trigger_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `drop_trigger`
-- **`src/value.rs`** (150 lines): Runtime values of program bindings (ir-v2 §6.2).
+- **`src/value.rs`** (157 lines): Runtime values of program bindings (ir-v2 §6.2).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`
 - **`src/view.rs`** (134 lines): Per-audience views (P8, v0.5 §6): what an audience may know, and nothing more.
@@ -185,18 +185,18 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (394 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (392 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - fns: `ability_with`, `ability_params`, `rule`
-- **`src/compile/exprs.rs`** (442 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
+- **`src/compile/exprs.rs`** (446 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`
-- **`src/compile/mod.rs`** (544 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (557 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
-  - fns: `err`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `compile_card`, `compile_card_inner`
-- **`src/compile/mods.rs`** (297 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+  - fns: `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `compile_card`, `compile_card_inner`
+- **`src/compile/mods.rs`** (295 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (266 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
-- **`src/compile/prelude.rs`** (192 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
+- **`src/compile/prelude.rs`** (193 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (626 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `cost`, `block`, `nested`, `expect`, `stmt`, `named_expr`, `zone`

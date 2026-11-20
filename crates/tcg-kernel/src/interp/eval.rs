@@ -15,6 +15,7 @@ impl Game {
         match e {
             Expr::Int(n) => Value::Int(*n),
             Expr::Bool(b) => Value::Bool(*b),
+            Expr::PredLit(p) => Value::Pred(alloc::sync::Arc::new((**p).clone())),
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).
@@ -434,6 +435,10 @@ impl Game {
         let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
         match p {
             Pred::Any => true,
+            Pred::Param(x) => match ev(x) {
+                Value::Pred(q) => self.matches_in(cv, ctx, env, id, &q),
+                _ => false,
+            },
             Pred::Type(t) => c.is(*t),
             Pred::Supertype(s) => c.supertypes.contains(s),
             Pred::Subtype(s) => c.subtypes.contains(s),

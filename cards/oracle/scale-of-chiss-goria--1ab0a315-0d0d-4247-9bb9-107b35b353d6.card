@@ -5,7 +5,7 @@
   ; Flash
   (keyword flash)
   ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
-  (keyword affinity-for-artifacts)
+  (keyword affinity artifact)
   ; {T}: Target creature gets +0/+1 until end of turn.
   (activated (cost (tap))
     (target t (permanents creature))

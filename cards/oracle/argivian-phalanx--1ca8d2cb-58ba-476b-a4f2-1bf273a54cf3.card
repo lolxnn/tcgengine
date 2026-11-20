@@ -1,0 +1,10 @@
+(card "Argivian Phalanx"
+  (oracle-id "1ca8d2cb-58ba-476b-a4f2-1bf273a54cf3")
+  (cost {5}{W})
+  (types creature)
+  (subtypes human kor soldier)
+  (pt 4 4)
+  ; Affinity for creatures (This spell costs {1} less to cast for each creature you control.)
+  (keyword affinity creature)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance))

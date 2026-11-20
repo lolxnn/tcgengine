@@ -23,6 +23,8 @@ pub enum Value {
     Shares(Vec<(crate::protocol::TargetChoice, u32)>),
     /// A mana cost as a value (202.1: "its mana cost", a flashback cost).
     Mana(tcg_ir::ManaCost),
+    /// A predicate: a keyword's predicate argument ("affinity for [text]").
+    Pred(alloc::sync::Arc<tcg_ir::Pred>),
 }
 
 impl Value {
@@ -130,6 +132,11 @@ impl Canon for Value {
                         s.u8(*n);
                     }
                 }
+            }
+            // Through its derived `Debug` text, like programs in `CardDef::canon`.
+            Value::Pred(p) => {
+                s.u8(10);
+                alloc::format!("{p:?}").canon(s);
             }
         }
     }

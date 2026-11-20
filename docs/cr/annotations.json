@@ -3039,7 +3039,7 @@
     {
       "rule": "702.29a",
       "status": "implemented",
-      "reasoning": "Prelude defkeyword cycling ((c mana)): an activated ability with :zone hand, cost (mana c) plus discarding the card itself, effect draw. The kernel offers activated abilities of cards in the player's own hand (602.1) and activated abilities defined by keywords (each keyword with activated abilities is a generated definition in the database, so an activation addresses it like a card's ability). Recorded bounds: typecycling (702.29e) is written on the card as the activated ability it means (keyword parameters can't carry a card predicate yet), so it isn't 'a cycling ability' for 702.29f; cycle triggers (702.29c-d) are a gap.",
+      "reasoning": "Typecycling (702.29e) is now a keyword with a predicate parameter (702.29f bound in its note).",
       "code": [
         "cards/prelude.card",
         "crates/tcg-kernel/src/db.rs",
@@ -3050,6 +3050,27 @@
         "keywords"
       ],
       "text_hash": "caa00abf7bf5be4d"
+    },
+    {
+      "rule": "702.29e",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword typecycling ((kind pred) (c mana)): [cost], discard this card from hand: search your library for a kind card, reveal it, put it into your hand, shuffle.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "2790b7aad01391e3"
+    },
+    {
+      "rule": "702.29f",
+      "status": "partial",
+      "reasoning": "Typecycling is its own keyword: costs and triggers keyed on 'cycling' would have to name it too. No effect reads cycling abilities yet (cycle triggers are a gap).",
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "d7f076c2d42ab636"
     },
     {
       "rule": "702.33a",
@@ -3094,11 +3115,12 @@
     },
     {
       "rule": "702.41a",
-      "status": "partial",
-      "reasoning": "Prelude defkeyword affinity-for-artifacts: a :zone stack cost-reduction by the artifacts you control. The castability check counts own cost changes defined by keywords. Recorded bound: other 'for [text]' variants are written on the card as the cost reduction they mean (no predicate keyword parameter yet).",
+      "status": "implemented",
+      "reasoning": "Prelude defkeyword affinity ((kind pred)): a stack-zone cost reduction counting permanents matching (and kind (controlled-by you)). The parameter is a predicate (Expr::PredLit, bound as Value::Pred, read by Pred::Param in the keyword instance's context); the castability check evaluates a keyword's statics with its arguments.",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/check.rs"
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
         "keywords"

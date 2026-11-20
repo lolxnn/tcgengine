@@ -3,7 +3,7 @@
   (cost {5}{U})
   (types instant)
   ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
-  (keyword affinity-for-artifacts)
+  (keyword affinity artifact)
   ; Return target artifact to its owner's hand.
   (spell
     (target t (permanents artifact))

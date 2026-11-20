@@ -312,7 +312,11 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
                 Pred::Type(CardType::parse(a).expect("known type"))
             }
-            _ => return err(x, format!("unknown predicate `{a}`")),
+            // A keyword's predicate parameter.
+            _ => match cx.lookup(a) {
+                Some((b, Ty::Pred)) => Pred::Param(Box::new(Expr::Var(b))),
+                _ => return err(x, format!("unknown predicate `{a}`")),
+            },
         });
     }
     let l = list(x, "a predicate")?;

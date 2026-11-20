@@ -92,9 +92,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 }
                 let mut args = Vec::new();
                 for (e, t) in k[2..].iter().zip(want) {
-                    let (v, got) = expr(e, cx)?;
-                    expect(e, got, &[t], "the keyword's parameter type")?;
-                    args.push(v);
+                    args.push(super::keyword_arg(e, t, cx)?);
                 }
                 Mod::AddAbility(Box::new(Ability::Keyword(name.to_string(), args)))
             } else {

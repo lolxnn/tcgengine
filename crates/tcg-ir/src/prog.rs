@@ -114,11 +114,17 @@ pub enum Pred {
     And(Vec<Pred>),
     Or(Vec<Pred>),
     Not(Box<Pred>),
+    /// A keyword's predicate parameter (`Expr::PredLit` bound as its argument): matches what
+    /// that predicate matches, evaluated in the keyword instance's context ("affinity for
+    /// [text]", "[type]cycling", 702.41a, 702.29e).
+    Param(Box<Expr>),
 }
 
 /// An expression (ir-v2 §7). Typing is checked by the compiler.
 #[derive(Clone, PartialEq, Eq, Hash, Debug)]
 pub enum Expr {
+    /// A predicate as a value: only as a keyword's argument (`Pred::Param` reads it).
+    PredLit(Box<Pred>),
     Int(i64),
     Bool(bool),
     /// The object the ability belongs to (ir-v2 §7.1).

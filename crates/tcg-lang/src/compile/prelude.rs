@@ -26,7 +26,8 @@ impl Prelude {
                         Some("object") => Ty::Object,
                         Some("objects") => Ty::Objects,
                         Some("player") => Ty::Player,
-                        _ => return err(pdef, "(PARAM TYPE), TYPE: mana int object objects player"),
+                        Some("pred") => Ty::Pred,
+                        _ => return err(pdef, "(PARAM TYPE), TYPE: mana int object objects player pred"),
                     };
                     params.push((pn.unwrap_or("").to_string(), ty));
                 }

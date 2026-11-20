@@ -834,3 +834,70 @@ fn target_set_reads_the_trigger_bindings() {
     assert!(!d.game.battlefield().contains(&mastodon), "destroyed");
     assert!(!d.game.battlefield().contains(&zealot), "sacrificed");
 }
+
+/// Affinity for [text] with a predicate parameter: Argivian Phalanx ({5}{W}, affinity for
+/// creatures) costs {1} less for each creature its caster controls, and an opponent's creatures
+/// don't count.
+/// CR: 702.41a
+#[test]
+fn affinity_for_a_predicate() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Runeclaw Bear"; 3], vec!["Plains"; 3]].concat(),
+            hand: vec!["Argivian Phalanx"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Runeclaw Bear"; 2], ..Spec::default() },
+    );
+    d.cast(P0, "Argivian Phalanx", &[], vec![]);
+    idle(&mut d);
+    d.find(P0, "Argivian Phalanx", true);
+    let untapped = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| !o.tapped && d.game.chars(o.id).unwrap().is(tcg_ir::CardType::Land))
+        .count();
+    assert_eq!(untapped, 0, "{{5}}{{W}} minus three: three lands");
+}
+
+/// Typecycling with a predicate parameter: Swampcycling {2} searches for a Swamp card (any
+/// card with that subtype), reveals it and puts it into the hand; it is a discard, from the hand.
+/// CR: 702.29e, 702.29a
+#[test]
+fn typecycling() {
+    let mut d = scenario(
+        Spec {
+            battlefield: vec!["Forest", "Forest"],
+            hand: vec!["Twisted Abomination"],
+            library: Some([vec!["Forest"; 20], vec!["Swamp"]].concat()),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let held = d.find(P0, "Twisted Abomination", false);
+    let view = |d: &Driver| d.game.view(Audience::Omniscient).players[0].clone();
+    let swamps = |d: &Driver| {
+        view(d)
+            .hand
+            .iter()
+            .filter(|o| d.game.chars(o.id).is_some_and(|c| c.subtypes.iter().any(|s| s == "swamp")))
+            .count()
+    };
+    assert_eq!(swamps(&d), 0);
+    d.activate(held);
+    d.pay(vec![Response::Object(held)]);
+    // The search (701.23): the only Swamp is offered and chosen.
+    for _ in 0..10 {
+        d.pass_until(|g| {
+            g.stack_len() == 0 && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
+                || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. }))
+        });
+        let DecisionKind::ChooseObject { from, .. } = d.pending() else { break };
+        assert_eq!(from.len(), 1, "only Swamp cards are found");
+        d.answer(Response::Object(from[0]));
+    }
+    assert_eq!(swamps(&d), 1, "the Swamp was found");
+    assert_eq!(view(&d).graveyard.len(), 1);
+}

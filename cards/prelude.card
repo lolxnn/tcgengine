@@ -116,12 +116,10 @@
     (unless-pays (controller-of s) (cost (mana c))
       (counter s))))
 
-; 702.41a Affinity for artifacts: "this spell costs {1} less to cast for each artifact you
-; control", functioning on the stack; 702.41b: each instance applies. Other "for [text]" variants
-; are written on the card as the cost reduction they mean (a keyword parameter can't carry a
-; predicate yet).
-(defkeyword affinity-for-artifacts ()
-  (static :zone stack (cost-reduction (is this) (count (permanents (and artifact (controlled-by you)))))))
+; 702.41a Affinity for [text]: "this spell costs {1} less to cast for each [text] you control",
+; functioning on the stack; 702.41b: each instance applies. (keyword affinity artifact).
+(defkeyword affinity ((kind pred))
+  (static :zone stack (cost-reduction (is this) (count (permanents (and kind (controlled-by you)))))))
 
 ; 702.33a Kicker: "you may pay an additional [cost] as you cast this spell". The kernel asks as
 ; the spell is cast (601.2b) and adds the cost (601.2f); (kicked) reads whether it was (702.33d).
@@ -132,6 +130,18 @@
 (defkeyword cycling ((c mana))
   (activated (cost (mana c) (discard d (cards-in you hand (is this)))) :zone hand
     (draw you 1)))
+
+; 702.29e Typecycling: "[Cost], Discard this card: Search your library for a [type] card, reveal
+; it, and put it into your hand. Then shuffle." The type is any card type, subtype or supertype
+; or a combination ("basic landcycling": (keyword typecycling (and land (supertype basic)) {1})).
+; Recorded bound (702.29f): it is its own keyword, so an effect looking for "cycling" would have
+; to name both; none does yet.
+(defkeyword typecycling ((kind pred) (c mana))
+  (activated (cost (mana c) (discard d (cards-in you hand (is this)))) :zone hand
+    (search f you library kind 1)
+    (reveal f)
+    (move f :to hand)
+    (shuffle you)))
 
 ; 702.114a Devoid: "this object is colorless", a characteristic-defining ability; the compiler
 ; makes colorless the card's own color (it applies before other color effects, 613.3).

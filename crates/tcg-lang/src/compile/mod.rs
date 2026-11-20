@@ -93,6 +93,19 @@ enum Ty {
     Targets,
     /// A mana cost (202.1).
     Mana,
+    /// A predicate: a keyword's parameter only (`(p pred)`).
+    Pred,
+}
+
+/// A keyword's argument of the type its parameter wants: a predicate is compiled as one
+/// (`Expr::PredLit`), anything else as an expression of that type.
+fn keyword_arg(a: &Sx, want: Ty, cx: &mut Cx) -> Result<Expr, Error> {
+    if want == Ty::Pred {
+        return Ok(Expr::PredLit(Box::new(pred(a, cx)?)));
+    }
+    let (e, got) = expr(a, cx)?;
+    expect(a, got, &[want], "the keyword's parameter type")?;
+    Ok(e)
 }
 
 struct Cx<'p> {

@@ -5,7 +5,7 @@
   (subtypes beast)
   (pt 4 5)
   ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
-  (keyword affinity-for-artifacts)
+  (keyword affinity artifact)
   ; When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
   (triggered (attacks x (is this))
     (delayed (step-begins end-of-combat) :once (move this :to hand)))

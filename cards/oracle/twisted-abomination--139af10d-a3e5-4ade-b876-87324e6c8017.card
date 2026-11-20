@@ -1,0 +1,10 @@
+(card "Twisted Abomination"
+  (oracle-id "139af10d-a3e5-4ade-b876-87324e6c8017")
+  (cost {5}{B})
+  (types creature)
+  (subtypes zombie mutant)
+  (pt 5 3)
+  ; {B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+  (activated (cost {B}) (regenerate this))
+  ; Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype swamp) {2}))

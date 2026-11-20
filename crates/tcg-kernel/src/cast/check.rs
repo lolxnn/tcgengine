@@ -220,28 +220,36 @@ impl Game {
         self.casting_probe.set(None);
         let Some(def) = self.state.object(card).map(|o| self.db.def(o.card)) else { return m };
         let ctx = Ctx { this: card, you: p, it: None };
-        // Its printed abilities and those its keywords define (702.41a affinity).
-        let keyword_abilities = def.abilities.iter().flat_map(|a| match a {
-            Ability::Keyword(k, _) => self.db.keyword(k),
-            _ => &[],
-        });
-        let own: i32 = def
-            .abilities
-            .iter()
-            .chain(keyword_abilities)
-            .filter_map(|a| match a {
-                Ability::Static { opts, rules } if opts.zone == Some(tcg_ir::ZoneName::Stack) => Some((opts, rules)),
-                _ => None,
-            })
-            .filter(|(opts, _)| opts.cond.as_ref().is_none_or(|c| self.eval(ctx, &[], c).truthy()))
-            .flat_map(|(_, rules)| rules.iter())
-            .map(|r| match r {
-                tcg_ir::Rule::CostChange { spells, generic } if self.matches(ctx, &[], card, spells) => {
-                    self.eval(ctx, &[], generic).int() as i32
+        // Its printed abilities and those its keywords define (702.41a affinity), each with its
+        // bindings: a keyword's are its arguments ("affinity for [text]").
+        let stack_change = |a: &Ability, env: &[Value]| -> i32 {
+            let Ability::Static { opts, rules } = a else { return 0 };
+            if opts.zone != Some(tcg_ir::ZoneName::Stack) || opts.cond.as_ref().is_some_and(|c| !self.eval(ctx, env, c).truthy()) {
+                return 0;
+            }
+            rules
+                .iter()
+                .map(|r| match r {
+                    tcg_ir::Rule::CostChange { spells, generic } if self.matches(ctx, env, card, spells) => {
+                        self.eval(ctx, env, generic).int() as i32
+                    }
+                    _ => 0,
+                })
+                .sum()
+        };
+        let mut own = 0i32;
+        for a in &def.abilities {
+            match a {
+                Ability::Keyword(k, args) => {
+                    let statics = self.db.keyword(k);
+                    if statics.iter().any(|x| matches!(x, Ability::Static { .. })) {
+                        let env: Vec<Value> = args.iter().map(crate::interp::constant).collect();
+                        own += statics.iter().map(|x| stack_change(x, &env)).sum::<i32>();
+                    }
                 }
-                _ => 0,
-            })
-            .sum();
+                _ => own += stack_change(a, &[]),
+            }
+        }
         m.generic = m.generic.saturating_add_signed(own);
         m
     }

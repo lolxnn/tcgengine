@@ -191,9 +191,7 @@ pub(super) fn ability_params(
             }
             let mut args = Vec::new();
             for (a, t) in rest[1..].iter().zip(want) {
-                let (e, got) = expr(a, &mut cx)?;
-                expect(a, got, &[t], "the keyword's parameter type")?;
-                args.push(e);
+                args.push(keyword_arg(a, t, &mut cx)?);
             }
             Ability::Keyword(k.to_string(), args)
         }
