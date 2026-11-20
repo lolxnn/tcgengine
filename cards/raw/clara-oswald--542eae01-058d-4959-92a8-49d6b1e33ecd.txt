@@ -1,0 +1,11 @@
+name: Clara Oswald
+oracle_id: 542eae01-058d-4959-92a8-49d6b1e33ecd
+layout: normal
+mana_cost: {6}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 2/6
+oracle_text:
+  Impossible Girl — If Clara Oswald is your commander, choose a color before the game begins. Clara Oswald is the chosen color.
+  If a triggered ability of a Doctor you control triggers, that ability triggers an additional time.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Impossible Girl, Doctor's companion

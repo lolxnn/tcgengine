@@ -1,0 +1,7 @@
+name: Leadership Vacuum
+oracle_id: 5f9dd005-1648-451e-b888-69ef81331c95
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): Leadership Vacuum targets the player, not their creatures. A commander with hexproof or protection from blue may be returned this way.
+- 2019-08-23 (wotc): The "commander tax" increases based on how many times a commander was cast from the command zone, not how many times it was put there as a result of Commander rules. The returned commander will cost more to cast again even though it was put directly into the command zone.
+- 2019-08-23 (wotc): You'll draw a card even if the target player controls no commanders as Leadership Vacuum resolves.

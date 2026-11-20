@@ -1,0 +1,14 @@
+(card "Rose Noble"
+  (oracle-id "cf66067b-8f5e-46f6-9d61-cffb8875d858")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 2 3)
+  ; Ward {2}
+  (keyword ward {2})
+  ; Whenever you cast a Doctor spell or creature spell with doctor's companion, draw a card.
+  (triggered (casts s (or (subtype doctor) (and creature (has doctors-companion))) :by you)
+    (draw you 1))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

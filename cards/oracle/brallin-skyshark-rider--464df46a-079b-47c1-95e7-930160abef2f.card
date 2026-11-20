@@ -1,0 +1,18 @@
+(card "Brallin, Skyshark Rider"
+  (oracle-id "464df46a-079b-47c1-95e7-930160abef2f")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 3 3)
+  ; Partner with Shabraz, the Skyshark (When this creature enters, target player may put Shabraz into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Shabraz, the Skyshark"))
+  ; Whenever you discard a card, put a +1/+1 counter on Brallin and it deals 1 damage to each opponent.
+  ; (The damage is dealt even if Brallin has left the battlefield: last known information.)
+  (triggered (discarded d (owned-by you))
+    (put-counters this +1/+1 1)
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; {R}: Target Shark gains trample until end of turn.
+  (activated (cost {R})
+    (target t (permanents (subtype shark)))
+    (effect :end-of-turn (affect t (add-ability (keyword trample))))))

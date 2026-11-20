@@ -1,0 +1,7 @@
+name: Street Urchin
+oracle_id: f52759f9-7aa5-4493-8fe3-7be9ec340dde
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "{1}, Sacrifice another creature or an artifact: This creature deals 1 damage to any target."

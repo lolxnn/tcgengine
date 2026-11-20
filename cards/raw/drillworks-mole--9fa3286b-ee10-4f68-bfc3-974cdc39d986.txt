@@ -1,0 +1,8 @@
+name: Drillworks Mole
+oracle_id: 9fa3286b-ee10-4f68-bfc3-974cdc39d986
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Mole
+power/toughness: 1/1
+oracle_text:
+  {2}, {T}: Put a +1/+1 counter on this creature and a +1/+1 counter on up to one target commander creature you control.

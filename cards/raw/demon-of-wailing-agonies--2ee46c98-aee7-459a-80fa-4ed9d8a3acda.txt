@@ -1,0 +1,10 @@
+name: Demon of Wailing Agonies
+oracle_id: 2ee46c98-aee7-459a-80fa-4ed9d8a3acda
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Demon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice."
+keywords: Flying, Lieutenant

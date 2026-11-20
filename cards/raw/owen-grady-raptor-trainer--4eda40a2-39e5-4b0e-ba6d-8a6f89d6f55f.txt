@@ -1,0 +1,10 @@
+name: Owen Grady, Raptor Trainer
+oracle_id: 4eda40a2-39e5-4b0e-ba6d-8a6f89d6f55f
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Human Soldier Scientist
+power/toughness: 3/2
+oracle_text:
+  Partner with Blue, Loyal Raptor
+  {T}: Put your choice of a reach, menace, trample, or haste counter on target Dinosaur. Activate only as a sorcery.
+keywords: Partner with, Partner

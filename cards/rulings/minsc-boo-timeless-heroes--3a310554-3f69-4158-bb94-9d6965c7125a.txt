@@ -1,0 +1,6 @@
+name: Minsc & Boo, Timeless Heroes
+oracle_id: 3a310554-3f69-4158-bb94-9d6965c7125a
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): If there is no legal target for the reflexive trigger in Minsc & Boo's second loyalty ability, or if the target is illegal as the ability tries to resolve, you will not draw any cards even if the sacrificed creature was a Hamster.
+- 2022-06-10 (wotc): Minsc & Boo's second loyalty ability won't deal extra damage if you shout "Go for the eyes, Boo!" but it definitely can't hurt.

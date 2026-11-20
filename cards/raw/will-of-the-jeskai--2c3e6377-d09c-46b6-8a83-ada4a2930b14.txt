@@ -1,0 +1,9 @@
+name: Will of the Jeskai
+oracle_id: 2c3e6377-d09c-46b6-8a83-ada4a2930b14
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  • Each player may discard their hand and draw five cards.
+  • Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.

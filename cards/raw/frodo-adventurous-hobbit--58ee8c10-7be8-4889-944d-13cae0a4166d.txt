@@ -1,0 +1,11 @@
+name: Frodo, Adventurous Hobbit
+oracle_id: 58ee8c10-7be8-4889-944d-13cae0a4166d
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Halfling Scout
+power/toughness: 1/3
+oracle_text:
+  Partner with Sam, Loyal Attendant
+  Vigilance
+  Whenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you. Then if Frodo is your Ring-bearer and the Ring has tempted you two or more times this game, draw a card.
+keywords: Partner with, Vigilance, Partner

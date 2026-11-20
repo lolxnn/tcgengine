@@ -1,0 +1,11 @@
+name: Tasha, the Witch Queen
+oracle_id: 863a148c-596a-492b-b68e-3e1cbfcb140f
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Planeswalker — Tasha
+loyalty: 4
+oracle_text:
+  Whenever you cast a spell you don't own, create a 3/3 black Demon creature token.
+  +1: Draw a card. For each opponent, exile up to one target instant or sorcery card from that player's graveyard and put a page counter on it.
+  −3: You may cast a spell from among cards in exile with page counters on them without paying its mana cost.
+  Tasha, the Witch Queen can be your commander.

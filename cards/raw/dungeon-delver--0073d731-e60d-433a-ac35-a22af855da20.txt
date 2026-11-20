@@ -1,0 +1,7 @@
+name: Dungeon Delver
+oracle_id: 0073d731-e60d-433a-ac35-a22af855da20
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Room abilities of dungeons you own trigger an additional time."

@@ -1,0 +1,11 @@
+name: Virtus the Veiled
+oracle_id: 6da4f16c-f187-479e-b19b-78a137b1abe5
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Azra Assassin
+power/toughness: 1/1
+oracle_text:
+  Partner with Gorm the Great (When this creature enters, target player may put Gorm into their hand from their library, then shuffle.)
+  Deathtouch
+  Whenever Virtus deals combat damage to a player, that player loses half their life, rounded up.
+keywords: Partner with, Partner, Deathtouch

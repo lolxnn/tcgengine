@@ -1,0 +1,208 @@
+{
+ "batch": "c2-01",
+ "cards": [
+  {
+   "oracle_id": "a127d62a-8709-46bb-9301-96f09e7924a1",
+   "name": "Netherborn Altar",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/put-counter-as-cost",
+     "construct": "a cost component that puts N counters of a kind on the object (or another permanent) as part of an activated ability's cost; the cost language has (remove-counters KIND N) but no counterpart that puts counters (scratch target/census-scratch/c2-01/netherborn.card: the effect composes, choosing a commander you own in the command zone, moving it to hand and losing 3 life per soul counter)",
+     "rule": "118.1, 602.2b",
+     "pattern": "(^|\\n|, )put (an?|one|two|three|\\w+) [^.:\\n\"]*counters? on (this|~|it)\\b[^.:\\n\"]*:",
+     "corpus_matches": 8,
+     "sentence": "{T}, Put a soul counter on this artifact: Put your commander into your hand from the command zone. Then you lose 3 life for each soul counter on this artifact."
+    }
+   ]
+  },
+  {
+   "oracle_id": "b9cec31a-9891-414f-b528-954612168832",
+   "name": "Tangleweave Armor",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bad6a5a9-7010-418d-b042-182926aa999d",
+   "name": "Norn's Choirmaster",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "83e047ac-aaa9-4bd8-9ea0-49761d39139c",
+   "name": "Myth Unbound",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cost-change-amount-of-the-spell",
+     "construct": "a cost change (cost-reduction/cost-increase) whose amount is evaluated for the spell being priced, with that spell bound (here (commander-casts SPELL), so each partner commander gets its own count); the amount is evaluated in the source's context only, so (commander-casts you) sums both partners (scratch target/census-scratch/c2-01/myth.card: the single-commander reading and the draw trigger compose)",
+     "rule": "601.2f, 903.8",
+     "pattern": "costs? \\{\\d\\} (less|more) to cast for each [^.]*(it's been cast|that spell\\b)",
+     "corpus_matches": 2,
+     "sentence": "Your commander costs {1} less to cast for each time it's been cast from the command zone this game."
+    }
+   ]
+  },
+  {
+   "oracle_id": "371fa9e3-5432-4f2f-89d4-55061b0b4e57",
+   "name": "Fury Storm",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/cast-trigger-of-the-spell-itself",
+     "sentence": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies."
+    },
+    {
+     "id": "prose/repeat-action-n-times",
+     "sentence": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies."
+    }
+   ]
+  },
+  {
+   "oracle_id": "77807103-bcd5-479f-bedd-f5d97aa6d3d2",
+   "name": "Forge of Heroes",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a1464164-fbda-43b5-988e-6e1da9bd9eef",
+   "name": "Armix, Filigree Thrasher",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "99204279-2a50-4dd6-84ec-f84ba31554cf",
+   "name": "Renari, Merchant of Marvels",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "620ff5f2-7d3f-467f-943d-3b62c2135023",
+   "name": "Oloro, Ageless Ascetic",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "aa7d3e99-fc14-4f62-bf00-c0428c11e4f2",
+   "name": "Amy Pond",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/suspend",
+     "sentence": "Whenever Amy Pond deals combat damage to a player, choose a suspended card you own and remove that many time counters from it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "6cd03270-54cc-43e1-9b86-70c76960c841",
+   "name": "Wernog, Rider's Chaplain",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/each-opponent-may-for-each-who-does",
+     "sentence": "When Wernog, Rider's Chaplain enters or leaves the battlefield, each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of opponents who investigated this way."
+    },
+    {
+     "id": "prose/repeat-action-n-times",
+     "sentence": "You investigate X times, where X is one plus the number of opponents who investigated this way."
+    }
+   ]
+  },
+  {
+   "oracle_id": "50d0d870-fe3d-44a2-ad6e-93307a1fb468",
+   "name": "Ace, Fearless Rebel",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "65ea3638-1766-4096-88a8-662a0d6faf0c",
+   "name": "Jo Grant",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/cycle-trigger",
+     "sentence": "Whenever you cycle a card, put a +1/+1 counter on Jo Grant."
+    }
+   ]
+  },
+  {
+   "oracle_id": "e619cb66-8c0d-408a-829c-6f02bf25fd0f",
+   "name": "Ellie, Vengeful Hunter",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ccfc74f7-bf32-4201-ad8f-f552ed7f96f8",
+   "name": "Cazur, Ruthless Stalker",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a66f8b44-0163-4456-b152-4acefab896a4",
+   "name": "Malcolm, Keen-Eyed Navigator",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/batch-trigger-players",
+     "construct": "the distinct players (or objects) involved in the events of the batch a one-or-more trigger matched, readable on resolution ('for each opponent dealt damage', 'each of those opponents'); prose/batch-trigger-count counts events, which differs when two Pirates damage the same opponent (scratch target/census-scratch/c2-01/malcolm.card: the batch trigger with one Treasure composes)",
+     "rule": "603.2c, 603.10",
+     "pattern": "one or more [^.]*deal (combat )?damage to (one or more of )?(your opponents|an opponent|opponents|players)[^.]*(for each|that many|those players|each of those)",
+     "corpus_matches": 2,
+     "sentence": "Whenever one or more Pirates you control deal damage to your opponents, you create a Treasure token for each opponent dealt damage."
+    }
+   ]
+  },
+  {
+   "oracle_id": "0073d731-e60d-433a-ac35-a22af855da20",
+   "name": "Dungeon Delver",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/venture into the dungeon",
+     "sentence": "Commander creatures you own have \"Room abilities of dungeons you own trigger an additional time.\""
+    }
+   ]
+  },
+  {
+   "oracle_id": "f52759f9-7aa5-4493-8fe3-7be9ec340dde",
+   "name": "Street Urchin",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3321c134-bf5b-4f63-8035-fca0bbdfa86b",
+   "name": "Jace, Multiverse Architect",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cant-attack-planeswalker",
+     "construct": "an attack restriction naming the planeswalkers a creature can't attack (\"can't attack Jaces you control\"), separate from the player: (cant-attack :unless d COND) only binds the defending player and allows or forbids the player and all their planeswalkers together (may_attack); the trigger, the optional {2} payment, the +1, the -3 and 'can be your commander' compose (scratch target/census-scratch/c2-01/jace.card)",
+     "rule": "508.1c",
+     "pattern": "can't attack (other )?(planeswalkers|jaces|[a-z]+ planeswalkers)\\b",
+     "corpus_matches": 2,
+     "sentence": "At the beginning of combat on each opponent's turn, they may pay {2}. If they don't, creatures they control can't attack Jaces you control this turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "0fd114c4-092b-4e28-b0dc-ef529f3bc73e",
+   "name": "Jeska's Will",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [
+  "(defverb investigate-by ((p player)) (create-tokens 1 (token \"Clue\" (types artifact) (subtypes clue) (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1))) :under p)) — 701.16a, 'each opponent may investigate' / 'target player investigates': the prelude's (investigate) always creates the Clue under the ability's controller (Wernog, Rider's Chaplain; checked in target/census-scratch/c2-01/wernog.card)"
+ ],
+ "doubts": [
+  "Tangleweave Armor: 'the greatest mana value among your commanders' reads (commanders-of you) in every zone (903.3e), not only battlefield and command zone as Cloudkill's text says; with no commanders (a non-Commander game) max-over of the empty set should be 0, so the bonus is +0/+0.",
+  "Norn's Choirmaster: 'enters or attacks' is two triggered abilities (the Janice Rand template); 'a commander you control' is (and commander (controlled-by you)), so a commander owned by an opponent but controlled by you counts.",
+  "Forge of Heroes: 'target commander that entered this turn' is (and commander (arrived-this-turn)) on permanents; check that arrived-this-turn is true for a permanent that entered the battlefield this turn (a Move event creating that object) and false for one that was already there at the start of the turn. A commander that is neither a creature nor a planeswalker is still a legal target and gets nothing.",
+  "Armix, Filigree Thrasher: the discard is an optional cost paid on resolution, then a reflexive trigger targets 'creature defending player controls'; (defending-player) inside the reflexive ability reads Armix's defender through ctx.this (also after Armix left combat). X is computed as the reflexive ability resolves.",
+  "Ace, Fearless Rebel: the reflexive trigger has up to one target; with zero targets it still resolves and puts the counter on Ace; if its one chosen target became illegal the whole ability doesn't resolve (608.2b), so no counter either. Fight with Ace off the battlefield deals no damage.",
+  "Ellie, Vengeful Hunter: indestructible until end of turn is granted to Ellie as it is when the ability resolves (an effect on this).",
+  "Cazur, Ruthless Stalker: one trigger per creature dealing combat damage to a player; the counter goes on that creature (s), even if it left and returned (new object: no counter).",
+  "Renari, Merchant of Marvels: flash-for (or (subtype dragon) artifact) matches Dragon spells and artifact spells.",
+  "Oloro, Ageless Ascetic: the first upkeep ability and the life-gain ability function only on the battlefield; the last one has :zone command and functions only in the command zone (113.6b, C0). 'each opponent loses 1 life' is simultaneous via together/for-each.",
+  "Street Urchin: inside the granted ability `other` excludes the creature that has the ability (the commander), and 'another creature or an artifact' is read literally as (or (and creature other) artifact), so an artifact creature commander may sacrifice itself to pay; the damage source is that creature ('This creature deals'). 'you own' is (owned-by you), so it also grants to your commander controlled by an opponent."
+ ]
+}

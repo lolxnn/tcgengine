@@ -1,0 +1,11 @@
+name: Malcolm, Keen-Eyed Navigator
+oracle_id: a66f8b44-0163-4456-b152-4acefab896a4
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Siren Pirate
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever one or more Pirates you control deal damage to your opponents, you create a Treasure token for each opponent dealt damage. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Treasure, Partner

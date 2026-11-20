@@ -1,0 +1,8 @@
+name: Myth Unbound
+oracle_id: 83e047ac-aaa9-4bd8-9ea0-49761d39139c
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If Myth Unbound leaves the battlefield at the same time as your commander is put into the command zone, its last ability won’t trigger.
+- 2018-07-13 (wotc): Myth Unbound’s cost reduction applies after you apply the commander tax. In effect, this reduces the commander tax to {1}.
+- 2018-07-13 (wotc): Myth Unbound’s cost reduction applies even if you’re casting your commander from a zone other than the command zone.
+- 2018-12-07 (wotc): If another player is somehow able to cast your commander, Myth Unbound’s first ability applies to that player’s spell.

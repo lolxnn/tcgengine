@@ -1,0 +1,20 @@
+(card "Ardenn, Intrepid Archaeologist"
+  (oracle-id "7c521612-21c6-4c4b-b10e-66e70928609b")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kor scout)
+  (pt 2 2)
+  ; At the beginning of combat on your turn, you may attach any number of Auras and Equipment you control to target permanent or player.
+  ; A permanent target is the one permanent (is t); a player target is its own controller-of.
+  ; An attachment that couldn't legally be attached to the target doesn't move (701.3b).
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (players-or (permanents)))
+    (let gear (permanents (and (or (subtype aura) (subtype equipment)) (controlled-by you))))
+    (choose as gear :by you :up-to (count gear))
+    (for-each a as
+      (if (exists (permanents (is t)))
+        (for-each o (permanents (is t)) (attach a o))
+        :else (attach a (controller-of t)))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

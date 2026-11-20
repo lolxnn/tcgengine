@@ -1,0 +1,10 @@
+name: Tegan Jovanka
+oracle_id: ac46f435-5b25-4b46-b89f-175bca81b9ad
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human
+power/toughness: 2/2
+oracle_text:
+  Brave Heart — Whenever you attack, target attacking historic creature gets +1/+1 and gains indestructible until end of turn. (Artifacts, legendaries, and Sagas are historic.)
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Brave Heart, Doctor's companion

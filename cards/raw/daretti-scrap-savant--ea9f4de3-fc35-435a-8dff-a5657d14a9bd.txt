@@ -1,0 +1,11 @@
+name: Daretti, Scrap Savant
+oracle_id: ea9f4de3-fc35-435a-8dff-a5657d14a9bd
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Planeswalker — Daretti
+loyalty: 3
+oracle_text:
+  +2: Discard up to two cards, then draw that many cards.
+  −2: Sacrifice an artifact. If you do, return target artifact card from your graveyard to the battlefield.
+  −10: You get an emblem with "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step."
+  Daretti, Scrap Savant can be your commander.

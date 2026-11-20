@@ -1,0 +1,10 @@
+name: Tormod, the Desecrator
+oracle_id: 6dc0150d-7145-41e2-bd3d-2564d9d32301
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Zombie Wizard
+power/toughness: 4/2
+oracle_text:
+  Whenever one or more cards leave your graveyard, create a tapped 2/2 black Zombie creature token.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

@@ -1,0 +1,10 @@
+(card "Forge of Heroes"
+  (oracle-id "77807103-bcd5-479f-bedd-f5d97aa6d3d2")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Choose target commander that entered this turn. Put a +1/+1 counter on it if it's a creature and a loyalty counter on it if it's a planeswalker.
+  (activated (cost (tap))
+    (target t (permanents (and commander (arrived-this-turn))))
+    (if (holds t creature) (put-counters t +1/+1 1))
+    (if (holds t planeswalker) (put-counters t loyalty 1))))

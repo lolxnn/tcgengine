@@ -1,0 +1,6 @@
+name: Forge of Heroes
+oracle_id: 77807103-bcd5-479f-bedd-f5d97aa6d3d2
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If the target commander is somehow a creature and a planeswalker, most likely because it's Gideon, it receives both kinds of counters.
+- 2018-07-13 (wotc): If the target commander is somehow neither a creature nor a planeswalker (such as Arixmethes, Slumbering Isle may be), it receives no counters.

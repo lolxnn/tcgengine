@@ -1,0 +1,10 @@
+name: Abdel Adrian, Gorion's Ward
+oracle_id: cab092f9-b7ff-43b9-935f-310869a4daf8
+layout: normal
+mana_cost: {4}{W}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  When Abdel Adrian enters, exile any number of other nonland permanents you control until Abdel Adrian leaves the battlefield. Create a 1/1 white Soldier creature token for each permanent exiled this way.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

@@ -1,0 +1,10 @@
+name: Ellie, Brick Master
+oracle_id: 299ff264-c6db-4b48-88fb-ca006cb84f88
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Survivor
+power/toughness: 2/1
+oracle_text:
+  Distract the Horde — Whenever a player attacks one of your opponents, that attacking player creates a tapped 1/1 black Fungus Zombie creature token named Cordyceps Infected that's attacking that opponent.
+  Partner—Survivors (You can have two commanders if both have this ability.)
+keywords: Distract the Horde, Partner

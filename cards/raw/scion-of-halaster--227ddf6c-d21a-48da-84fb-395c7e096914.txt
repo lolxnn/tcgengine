@@ -1,0 +1,7 @@
+name: Scion of Halaster
+oracle_id: 227ddf6c-d21a-48da-84fb-395c7e096914
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "The first time you would draw a card each turn, instead look at the top two cards of your library. Put one of them into your graveyard and the other back on top of your library. Then draw a card."

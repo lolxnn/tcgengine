@@ -1,0 +1,10 @@
+name: Hellkite Courser
+oracle_id: c5abd58f-3e00-447b-a978-64cb88ad501b
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 6/5
+oracle_text:
+  Flying
+  When this creature enters, you may put a commander you own from the command zone onto the battlefield. It gains haste. Return it to the command zone at the beginning of the next end step.
+keywords: Flying

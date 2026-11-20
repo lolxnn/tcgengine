@@ -1,0 +1,5 @@
+name: Tasha, the Witch Queen
+oracle_id: 863a148c-596a-492b-b68e-3e1cbfcb140f
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): You may cast a spell from among the exiled cards only as Tasha's last loyalty ability resolves. You may not wait and cast a spell from among them at a later time.

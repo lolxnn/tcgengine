@@ -1,0 +1,36 @@
+(card "Minsc & Boo, Timeless Heroes"
+  (oracle-id "3a310554-3f69-4158-bb94-9d6965c7125a")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes minsc)
+  (loyalty 3)
+  ; When Minsc & Boo enters and at the beginning of your upkeep, you may create Boo, a legendary 1/1 red Hamster creature token with trample and haste.
+  (triggered (enters x (is this))
+    (may :by you
+      (create-tokens 1
+        (token "Boo" (supertypes legendary) (types creature) (subtypes hamster) (colors red) (pt 1 1)
+          (keyword trample) (keyword haste)))))
+  (triggered (step-begins upkeep :of you)
+    (may :by you
+      (create-tokens 1
+        (token "Boo" (supertypes legendary) (types creature) (subtypes hamster) (colors red) (pt 1 1)
+          (keyword trample) (keyword haste)))))
+  ; +1: Put three +1/+1 counters on up to one target creature with trample or haste.
+  (loyalty-ability +1
+    (target t (permanents (and creature (or (has trample) (has haste)))) :up-to 1)
+    (for-each u t (put-counters u +1/+1 3)))
+  ; −2: Sacrifice a creature. When you do, Minsc & Boo deals X damage to any target, where X is that creature's power. If the sacrificed creature was a Hamster, draw X cards.
+  ; Its power and Hamster type are read just before it is sacrificed: the same as it last
+  ; existed on the battlefield. The draw is part of the reflexive ability (ruling).
+  (loyalty-ability -2
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (let n (power c))
+    (let hamster (holds c (subtype hamster)))
+    (as sac (sacrifice c))
+    (if (> (count sac) 0)
+      (reflexive (target t any-target)
+        (damage this n t)
+        (if hamster (draw you n)))))
+  ; Minsc & Boo, Timeless Heroes can be your commander.
+  (keyword can-be-your-commander))

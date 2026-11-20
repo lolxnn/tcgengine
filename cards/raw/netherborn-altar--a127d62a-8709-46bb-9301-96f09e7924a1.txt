@@ -1,0 +1,7 @@
+name: Netherborn Altar
+oracle_id: a127d62a-8709-46bb-9301-96f09e7924a1
+layout: normal
+mana_cost: {1}{B}
+type_line: Artifact
+oracle_text:
+  {T}, Put a soul counter on this artifact: Put your commander into your hand from the command zone. Then you lose 3 life for each soul counter on this artifact.

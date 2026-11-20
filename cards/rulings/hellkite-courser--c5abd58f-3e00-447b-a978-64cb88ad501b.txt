@@ -1,0 +1,6 @@
+name: Hellkite Courser
+oracle_id: c5abd58f-3e00-447b-a978-64cb88ad501b
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Putting your commander onto the battlefield this way isn't the same as casting that commander. The "commander tax" won't increase.
+- 2020-11-10 (wotc): You'll return the commander to the command zone only if it's still on the battlefield as the delayed triggered ability resolves. If it's in another zone, it will stay where it is.

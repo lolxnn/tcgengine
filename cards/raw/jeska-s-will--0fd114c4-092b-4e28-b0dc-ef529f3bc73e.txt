@@ -1,0 +1,9 @@
+name: Jeska's Will
+oracle_id: 0fd114c4-092b-4e28-b0dc-ef529f3bc73e
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  • Add {R} for each card in target opponent's hand.
+  • Exile the top three cards of your library. You may play them this turn.

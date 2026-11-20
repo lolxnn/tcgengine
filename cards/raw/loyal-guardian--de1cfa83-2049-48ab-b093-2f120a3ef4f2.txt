@@ -1,0 +1,10 @@
+name: Loyal Guardian
+oracle_id: de1cfa83-2049-48ab-b093-2f120a3ef4f2
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Rhino
+power/toughness: 4/4
+oracle_text:
+  Trample
+  Lieutenant — At the beginning of combat on your turn, if you control your commander, put a +1/+1 counter on each creature you control.
+keywords: Trample, Lieutenant

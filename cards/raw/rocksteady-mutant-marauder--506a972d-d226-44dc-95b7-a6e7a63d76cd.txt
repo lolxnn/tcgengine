@@ -1,0 +1,11 @@
+name: Rocksteady, Mutant Marauder
+oracle_id: 506a972d-d226-44dc-95b7-a6e7a63d76cd
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Rhino Mutant
+power/toughness: 3/3
+oracle_text:
+  Partner with Bebop, Skull & Crossbones (When this creature enters, target player may put Bebop into their hand from their library, then shuffle.)
+  Trample
+  Whenever another nontoken creature you control enters, put a +1/+1 counter on target creature.
+keywords: Partner with, Partner, Trample

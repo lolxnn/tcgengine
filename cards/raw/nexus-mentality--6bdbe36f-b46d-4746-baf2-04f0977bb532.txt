@@ -1,0 +1,9 @@
+name: Nexus Mentality
+oracle_id: 6bdbe36f-b46d-4746-baf2-04f0977bb532
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  • Move all counters from target nonland permanent you control onto another target nonland permanent you control.
+  • Remove all counters from target nonland permanent you control. Draw a card for each counter removed this way.

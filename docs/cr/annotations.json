@@ -1481,9 +1481,10 @@
     {
       "rule": "514.1",
       "status": "implemented",
-      "reasoning": "Discard to seven, one card at a time.",
+      "reasoning": "The discard to hand size is a discard (Cause::Discard: 701.9a; 'whenever a player discards' sees it).",
       "code": [
-        "crates/tcg-kernel/src/frames/turn.rs"
+        "crates/tcg-kernel/src/frames/turn.rs",
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "tags": [
         "k1"
@@ -1506,7 +1507,7 @@
     {
       "rule": "514.3a",
       "status": "implemented",
-      "reasoning": "If SBAs would apply after cleanup: priority, then another cleanup step.",
+      "reasoning": "Cleanup stage 2: if state-based actions would be performed or triggered abilities are waiting, players get priority and another cleanup step follows (triggers were ignored until census c2).",
       "code": [
         "crates/tcg-kernel/src/frames/turn.rs"
       ],

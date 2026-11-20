@@ -1,0 +1,11 @@
+name: Dargo, the Shipwrecker
+oracle_id: a2414a2d-0fd8-4084-8762-ace48f70c853
+layout: normal
+mana_cost: {6}{R}
+type_line: Legendary Creature — Giant Pirate
+power/toughness: 7/5
+oracle_text:
+  As an additional cost to cast this spell, you may sacrifice any number of artifacts and/or creatures. This spell costs {2} less to cast for each permanent sacrificed this way and {2} less to cast for each other artifact or creature you've sacrificed this turn.
+  Trample
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner, Trample

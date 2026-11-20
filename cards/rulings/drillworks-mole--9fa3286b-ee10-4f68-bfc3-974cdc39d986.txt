@@ -1,0 +1,5 @@
+name: Drillworks Mole
+oracle_id: 9fa3286b-ee10-4f68-bfc3-974cdc39d986
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): If you target a commander creature with Drillworks Mole's activated ability and that creature is no longer a legal target as the ability resolves, you will not put a +1/+1 counter on Drillworks Mole. Conversely, if the target is still legal, you will put a counter on the commander creature you control, even if Drillworks Mole is no longer on the battlefield as the ability resolves.

@@ -1,0 +1,10 @@
+name: Renari, Merchant of Marvels
+oracle_id: 99204279-2a50-4dd6-84ec-f84ba31554cf
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Dragon Artificer
+power/toughness: 2/4
+oracle_text:
+  You may cast Dragon spells and artifact spells as though they had flash.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

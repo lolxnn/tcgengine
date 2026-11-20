@@ -1,0 +1,12 @@
+(card "Loyal Guardian"
+  (oracle-id "de1cfa83-2049-48ab-b093-2f120a3ef4f2")
+  (cost {4}{G})
+  (types creature)
+  (subtypes rhino)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; Lieutenant — At the beginning of combat on your turn, if you control your commander, put a +1/+1 counter on each creature you control.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

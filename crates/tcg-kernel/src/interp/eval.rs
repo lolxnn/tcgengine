@@ -461,6 +461,8 @@ impl Game {
                         from.is_none_or(|f| crate::interp::zone_of(f) == *z)
                             && (!discarded || e.env.cause == Cause::Discard)
                     }
+                    // 111.1: a token created this turn entered the battlefield from no zone.
+                    Event::CreateTokens { created, .. } => from.is_none() && !discarded && created.contains(&id),
                     _ => false,
                 })
             }

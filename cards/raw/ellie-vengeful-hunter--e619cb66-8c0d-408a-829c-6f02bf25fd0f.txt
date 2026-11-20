@@ -1,0 +1,10 @@
+name: Ellie, Vengeful Hunter
+oracle_id: e619cb66-8c0d-408a-829c-6f02bf25fd0f
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Legendary Creature — Human Survivor
+power/toughness: 3/1
+oracle_text:
+  Pay 2 life, Sacrifice another creature: Ellie deals 2 damage to target player and gains indestructible until end of turn.
+  Partner—Survivors (You can have two commanders if both have this ability.)
+keywords: Partner

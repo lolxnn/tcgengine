@@ -295,10 +295,11 @@ impl Game {
                 let after = Frame::Cleanup { stage: 2 };
                 if events.is_empty() { Next::Keep(after) } else { Next::Call(after, propose(Cause::Procedure, events)) }
             }
-            // 514.3a: if state-based actions would be performed, they are, players get priority,
-            // and another cleanup step follows.
+            // 514.3a: if state-based actions would be performed or triggered abilities are waiting
+            // (a discard to hand size triggered something: found in census c2), players get
+            // priority, and another cleanup step follows.
             2 => {
-                if self.sba_events().is_empty() {
+                if self.sba_events().is_empty() && self.state.triggers().is_empty() {
                     return Next::Pop;
                 }
                 Next::Call(Frame::Cleanup { stage: 3 }, Frame::Priority { player: active, passes: 0, sba: true })

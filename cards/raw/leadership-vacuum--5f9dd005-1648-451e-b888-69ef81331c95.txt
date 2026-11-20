@@ -1,0 +1,8 @@
+name: Leadership Vacuum
+oracle_id: 5f9dd005-1648-451e-b888-69ef81331c95
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Target player returns each commander they control from the battlefield to the command zone.
+  Draw a card.

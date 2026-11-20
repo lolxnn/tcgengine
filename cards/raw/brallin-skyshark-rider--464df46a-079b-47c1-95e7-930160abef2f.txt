@@ -1,0 +1,11 @@
+name: Brallin, Skyshark Rider
+oracle_id: 464df46a-079b-47c1-95e7-930160abef2f
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 3/3
+oracle_text:
+  Partner with Shabraz, the Skyshark (When this creature enters, target player may put Shabraz into their hand from their library, then shuffle.)
+  Whenever you discard a card, put a +1/+1 counter on Brallin and it deals 1 damage to each opponent.
+  {R}: Target Shark gains trample until end of turn.
+keywords: Partner with, Partner

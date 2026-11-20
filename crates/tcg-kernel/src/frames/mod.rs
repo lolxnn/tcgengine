@@ -443,9 +443,11 @@ impl Game {
                 d.dividing = Some((attacker, blockers, left - n));
                 Next::Keep(Frame::Damage(d))
             }
+            // 514.1: the player discards to their maximum hand size: a discard (701.9a), which
+            // "whenever a player discards" sees (found in census c2: it had its own cause).
             (Frame::Cleanup { stage }, Response::Object(card)) => Next::Call(
                 Frame::Cleanup { stage },
-                propose(Cause::Cleanup, vec![move_to(card, Zone::Graveyard, Position::Top)]),
+                propose(Cause::Discard, vec![move_to(card, Zone::Graveyard, Position::Top)]),
             ),
             (frame, r) => unreachable!("validated response {r:?} for frame {frame:?}"),
         }

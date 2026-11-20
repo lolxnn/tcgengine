@@ -1,0 +1,10 @@
+name: Ace, Fearless Rebel
+oracle_id: 50d0d870-fe3d-44a2-ad6e-93307a1fb468
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Rebel
+power/toughness: 2/2
+oracle_text:
+  Nitro-9 — Whenever Ace attacks, you may sacrifice an artifact. When you do, put a +1/+1 counter on Ace, then it fights up to one target creature defending player controls.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Nitro-9, Fight, Doctor's companion

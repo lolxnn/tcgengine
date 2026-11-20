@@ -1,0 +1,10 @@
+name: Norn's Choirmaster
+oracle_id: bad6a5a9-7010-418d-b042-182926aa999d
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Phyrexian Angel
+power/toughness: 5/4
+oracle_text:
+  Flying, first strike
+  Whenever a commander you control enters or attacks, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Flying, First strike, Proliferate

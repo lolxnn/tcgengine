@@ -1,0 +1,12 @@
+name: Aminatou, the Fateshifter
+oracle_id: 3a30089d-cd2d-49be-9b06-7a2454117692
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Aminatou's second ability can target any permanent you own, including those another player controls.
+- 2018-07-13 (wotc): As Aminatou's third ability resolves, you choose a direction, then each player takes control of their new permanents at the same time.
+- 2018-07-13 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2018-07-13 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. The effect of Aminatou's third ability stops applying to all permanents that player controlled and control of them reverts to their previous controller.
+- 2018-07-13 (wotc): In a two-player game, each player gains control of each permanent the other controls (aside from Aminatou) no matter which direction you choose.
+- 2018-07-13 (wotc): Once the exiled permanent returns, it's considered a new object with no relation to the object that it was. Auras attached to the exiled permanent will be put into their owners' graveyards. Equipment attached to the exiled permanent will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.
+- 2018-07-13 (wotc): The effect of Aminatou's third ability lasts indefinitely. It continues to apply after Aminatou (or her controller) leaves the game.
+- 2018-07-13 (wotc): You draw a card and put one back all while Aminatou's first ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

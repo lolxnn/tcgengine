@@ -1,0 +1,11 @@
+name: Alena, Kessig Trapper
+oracle_id: ca349ba9-b5ea-48e6-a617-c9b7f2708853
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Human Scout
+power/toughness: 4/3
+oracle_text:
+  First strike
+  {T}: Add an amount of {R} equal to the greatest power among creatures you control that entered this turn.
+  Partner (You can have two commanders if both have partner.)
+keywords: First strike, Partner

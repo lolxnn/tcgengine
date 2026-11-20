@@ -1,0 +1,9 @@
+name: Cactus Preserve
+oracle_id: 8da29533-f389-4bc2-ab9b-b469f893a362
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  {T}: Add one mana of any type that a land you control could produce.
+  {3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.

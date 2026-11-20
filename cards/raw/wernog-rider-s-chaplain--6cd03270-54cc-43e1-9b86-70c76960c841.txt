@@ -1,0 +1,10 @@
+name: Wernog, Rider's Chaplain
+oracle_id: 6cd03270-54cc-43e1-9b86-70c76960c841
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Human
+power/toughness: 1/2
+oracle_text:
+  When Wernog, Rider's Chaplain enters or leaves the battlefield, each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of opponents who investigated this way.
+  Partner—Friends forever (You can have two commanders if both have this ability.)
+keywords: Investigate, Partner

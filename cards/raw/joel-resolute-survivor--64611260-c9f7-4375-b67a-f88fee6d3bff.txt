@@ -1,0 +1,11 @@
+name: Joel, Resolute Survivor
+oracle_id: 64611260-c9f7-4375-b67a-f88fee6d3bff
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Human Survivor
+power/toughness: 4/4
+oracle_text:
+  Menace
+  Whenever a creature token dies, put a +1/+1 counter on Joel and draw a card. This ability triggers only once each turn.
+  Partner—Survivors (You can have two commanders if both have this ability.)
+keywords: Partner, Menace

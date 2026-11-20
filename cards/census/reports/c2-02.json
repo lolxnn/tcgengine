@@ -1,0 +1,183 @@
+{
+ "batch": "c2-02",
+ "cards": [
+  {
+   "oracle_id": "9fa3286b-ee10-4f68-bfc3-974cdc39d986",
+   "name": "Drillworks Mole",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2ee46c98-aee7-459a-80fa-4ed9d8a3acda",
+   "name": "Demon of Wailing Agonies",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "de1cfa83-2049-48ab-b093-2f120a3ef4f2",
+   "name": "Loyal Guardian",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "5675ac63-b69b-41b9-a7ed-4085a4e431b2",
+   "name": "We Ride at Dawn",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/spells-you-cast-have-cost-keyword",
+     "construct": "a static ability granting a cost-payment keyword (convoke, improvise, delve, affinity) to spells a player casts, seen by castability and payment as the card is being cast. (static (affect (spells …) (add-ability (keyword convoke)))) compiles and reports playable, but `spells` covers only the stack: the kernel's castability check (cast/check.rs payable_modes reads chars(o) of the card in hand or command zone without the casting probe) doesn't see the granted convoke, so a legendary creature castable only by convoking would never be offered. Granting it to the cards in hand or the command zone instead would be inexact (other zones, others' cards you cast, 'has convoke' queries). The Mercenary trigger composes (scratch target/census-scratch/c2-02/we-ride-at-dawn--5675ac63-b69b-41b9-a7ed-4085a4e431b2.card, playable).",
+     "rule": "601.2f, 601.2h, 702.51a",
+     "pattern": "spells you cast (have|has) (convoke|improvise|delve|affinity|emerge|assist)",
+     "corpus_matches": 14,
+     "sentence": "Legendary creature spells you cast have convoke."
+    }
+   ]
+  },
+  {
+   "oracle_id": "5f9dd005-1648-451e-b888-69ef81331c95",
+   "name": "Leadership Vacuum",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "05899372-9784-4bdb-9c28-504c71fed906",
+   "name": "Witch's Clinic",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6da4f16c-f187-479e-b19b-78a137b1abe5",
+   "name": "Virtus the Veiled",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d1435f7b-a694-4c7f-a0f2-34c4c646e04b",
+   "name": "Amber Gristle O'Maul",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/attacking-a-given-player",
+     "sentence": "Whenever Amber Gristle O'Maul attacks, you may discard your hand. If you do, draw a card for each player being attacked.",
+     "note": "'a player being attacked' (802.4: distinct from a player whose planeswalker or battle is attacked) needs a predicate 'attacking player q'; (defending-players) is every player who could be attacked, and (attack-target X) is a Target that can't be compared with a player. With it the rest composes: (may :by you (discard (cards-in you hand)) (each-player q (if (exists (permanents (and creature (attacking-player q)))) (draw you 1)))) — scratch target/census-scratch/c2-02/amber-gristle-o-maul--d1435f7b-a694-4c7f-a0f2-34c4c646e04b.card with a stand-in condition, playable. Haste and Choose a Background compose."
+    }
+   ]
+  },
+  {
+   "oracle_id": "1b600345-2b89-45bc-98c8-609fdd08a5fd",
+   "name": "Merry, Warden of Isengard",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "cf66067b-8f5e-46f6-9d61-cffb8875d858",
+   "name": "Rose Noble",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "542eae01-058d-4959-92a8-49d6b1e33ecd",
+   "name": "Clara Oswald",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/pregame-choice-for-cda",
+     "sentence": "Impossible Girl — If Clara Oswald is your commander, choose a color before the game begins. Clara Oswald is the chosen color."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/trigger-doubling-any-event",
+     "construct": "an event pattern matching any trigger event (every triggered ability, including step-begins and state triggers) for (trigger-mod PATTERN :of OBJECTS (additional N)): trigger-mod requires a specific PATTERN (Panharmonicon: enters), so 'a triggered ability of [objects] triggers an additional time' with no event named can't be said. The :of part composes (scratch target/census-scratch/c2-02/clara-oswald--542eae01-058d-4959-92a8-49d6b1e33ecd.card with (enters x creature) standing in, playable).",
+     "rule": "603.2d",
+     "pattern": "triggered ability of [^.]* triggers, (that ability|it) triggers an additional time",
+     "corpus_matches": 15,
+     "sentence": "If a triggered ability of a Doctor you control triggers, that ability triggers an additional time."
+    }
+   ]
+  },
+  {
+   "oracle_id": "ca349ba9-b5ea-48e6-a617-c9b7f2708853",
+   "name": "Alena, Kessig Trapper",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4eda40a2-39e5-4b0e-ba6d-8a6f89d6f55f",
+   "name": "Owen Grady, Raptor Trainer",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/keyword-counters",
+     "sentence": "{T}: Put your choice of a reach, menace, trample, or haste counter on target Dinosaur. Activate only as a sorcery.",
+     "note": "tcg check rejects (put-counters t menace 1) (CR 122.1b). The rest composes: choose-number k :max 3 with one (if (= k i) (put-counters …)) per kind, sorcery-speed tap ability, partner-with — scratch target/census-scratch/c2-02/owen-grady-raptor-trainer--4eda40a2-39e5-4b0e-ba6d-8a6f89d6f55f.card with other counter kinds standing in, playable."
+    }
+   ]
+  },
+  {
+   "oracle_id": "64611260-c9f7-4375-b67a-f88fee6d3bff",
+   "name": "Joel, Resolute Survivor",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7c521612-21c6-4c4b-b10e-66e70928609b",
+   "name": "Ardenn, Intrepid Archaeologist",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b8c3cb84-0a30-420d-8fc3-bb85ce69b5e8",
+   "name": "Ukkima, Stalking Shadow",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d46dcc75-55ff-4226-a392-a49755d269d2",
+   "name": "Inspiring Leader",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3a30089d-cd2d-49be-9b06-7a2454117692",
+   "name": "Aminatou, the Fateshifter",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/seat-direction",
+     "construct": "seating direction: an expression for the next player to a given player's left or right (803.1a: the next player in turn order is seated to the left), with 'choose left or right' as a choice of direction. Nothing in the language names a player by seat. The +1 and −1 abilities and the rest of the −6 compose: (choose-number k :max 1) then (each-player q (effect :forever (affect (permanents (and (not land) (not (is this)) (controlled-by NEXT))) (control q)))) — scratch target/census-scratch/c2-02/aminatou-the-fateshifter--3a30089d-cd2d-49be-9b06-7a2454117692.card with (active-player) standing in for NEXT, playable. Whether the effects inside each-player (together) all lock their affected sets before any control change applies should be checked when this is built (the exchange must be simultaneous).",
+     "rule": "803.1a, 101.4",
+     "pattern": "(choose left or right|player to (your|their|his or her) (left|right)|next player in the chosen direction)",
+     "corpus_matches": 11,
+     "sentence": "−6: Choose left or right. Each player gains control of all nonland permanents other than Aminatou controlled by the next player in the chosen direction."
+    }
+   ]
+  },
+  {
+   "oracle_id": "3a310554-3f69-4158-bb94-9d6965c7125a",
+   "name": "Minsc & Boo, Timeless Heroes",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6f34d70e-7a3a-43f7-b2c9-f89519804d3c",
+   "name": "Skull Storm",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/cast-trigger-of-the-spell-itself",
+     "sentence": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game.",
+     "note": "The spell's effect composes: (for-each p (opponents) (if (exists (permanents (and creature (controlled-by p)))) (choose c … :by p) (sacrifice c) :else (lose-life p (/ (+ (life p) 1) 2)))) — scratch target/census-scratch/c2-02/skull-storm--6f34d70e-7a3a-43f7-b2c9-f89519804d3c.card, playable."
+    },
+    {
+     "id": "prose/repeat-action-n-times",
+     "sentence": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game.",
+     "note": "'copy it for each time …' is (copy-spell s :by you) repeated (commander-casts you) times; there is no statement repeating a body N times (for-each ranges over players or objects only). The registry pattern doesn't match this template; a second pattern for it: 'copy (it|this spell|that spell) for each' (76 corpus matches, many of them storm reminder text, so the repeat itself recurs widely)."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Drillworks Mole: one ability with (target … :up-to 1); per the ruling, if the chosen commander target is illegal on resolution the whole ability does nothing (no counter on the Mole, 608.2b), while with no target chosen it resolves and the Mole gets its counter. Check the kernel treats a zero-target 'up to one' ability as resolving and a fully illegal one as not.",
+  "Demon of Wailing Agonies / Loyal Guardian: lieutenant written as the documented (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0); the granted trigger's 'that player sacrifices a creature of their choice' is (choose … :by p) (sacrifice c). Loyal Guardian's condition is an intervening if (:if on the trigger), which must be rechecked on resolution (603.4; ruling: no effect if you don't control your commander then).",
+  "Leadership Vacuum: (move (permanents (and commander (controlled-by p))) :to command) must put each commander into its owner's command zone (it may be another player's commander that p controls), and the move must not count as a cast for commander tax.",
+  "Witch's Clinic: 'target commander' is (permanents commander): any player's commander permanent, of any type.",
+  "Virtus the Veiled: half life rounded up is (/ (+ (life p) 1) 2) with truncating division; a zero or negative life total gives 0 or a negative amount, which lose-life clamps to 0 (107.1b).",
+  "Merry, Warden of Isengard: (one-or-more (enters x (and artifact (controlled-by you)))) with :once-each-turn; the token is a 1/1 white Soldier with lifelink.",
+  "Rose Noble: 'a Doctor spell or creature spell with doctor's companion' is (or (subtype doctor) (and creature (has doctors-companion))) on the cast spell.",
+  "Alena, Kessig Trapper: 'creatures you control that entered this turn' uses (arrived-this-turn) on battlefield permanents (as Forge of Heroes does); X is (max-over …) (0 when there are none, a negative power adds nothing). It has no target, so it should be a mana ability (605.1a).",
+  "Ardenn, Intrepid Archaeologist: (attach A T) doesn't accept a Target-typed binding, so the 'permanent or player' target is split: (if (exists (permanents (is t))) (attach a <that permanent>) :else (attach a (controller-of t))), relying on (is t) being false for a player target and (controller-of t) of a player target being that player. Attachments that can't legally be made (Equipment to a noncreature or a player, an Aura whose enchant doesn't allow the target) are skipped by the attach verb (701.3b); Equipment may be attached to another player's creature (ruling). 'You may … any number' is (choose … :up-to (count gear)), zero allowed.",
+  "Ukkima, Stalking Shadow: X is (power x) of the moved object, its last known power (ruling); the damage source is `this` after it left the battlefield (LKI); negative X deals no damage and gains no life (verbs clamp).",
+  "Inspiring Leader: the granted static's `you` must be the controller of the commander creature that has it (an opponent controlling your commander gets the bonus for their tokens); two commander creatures each grant it, so tokens get +4/+4 (ruling).",
+  "Minsc & Boo: the −2's power and Hamster type are bound with let just before the sacrifice (equal to its last known information), and the reflexive ability uses those values; per the ruling, the draw is part of the reflexive ability, so without a legal target nothing is drawn. Boo is a legendary token (the legend rule applies when a second Boo is created)."
+ ]
+}

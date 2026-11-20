@@ -1,0 +1,15 @@
+(card "Joel, Resolute Survivor"
+  (oracle-id "64611260-c9f7-4375-b67a-f88fee6d3bff")
+  (cost {3}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human survivor)
+  (pt 4 4)
+  ; Menace
+  (keyword menace)
+  ; Whenever a creature token dies, put a +1/+1 counter on Joel and draw a card. This ability triggers only once each turn.
+  (triggered (dies x (and creature token)) :once-each-turn
+    (put-counters this +1/+1 1)
+    (draw you 1))
+  ; Partner—Survivors (You can have two commanders if both have this ability.)
+  (keyword partner-survivors))

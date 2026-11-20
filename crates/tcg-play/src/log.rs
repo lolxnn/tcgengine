@@ -178,9 +178,6 @@ impl Session {
                             _ => ("detail", format!("{name} is put into the graveyard"), "", id),
                         }),
                         (Hand, Graveyard) => Some(match cause {
-                            Cause::Cleanup => {
-                                ("detail", format!("{}discards {name} (hand size)", who(&now)), "514.1", id)
-                            }
                             Cause::Cost => ("detail", format!("{}discards {name} as a cost", who(&now)), "701.9", id),
                             _ => ("detail", format!("{}discards {name}", who(&now)), "701.9", id),
                         }),

@@ -1,0 +1,11 @@
+name: Amber Gristle O'Maul
+oracle_id: d1435f7b-a694-4c7f-a0f2-34c4c646e04b
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Dwarf Cleric
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Whenever Amber Gristle O'Maul attacks, you may discard your hand. If you do, draw a card for each player being attacked.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background, Haste

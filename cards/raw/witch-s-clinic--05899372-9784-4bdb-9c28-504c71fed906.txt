@@ -1,0 +1,8 @@
+name: Witch's Clinic
+oracle_id: 05899372-9784-4bdb-9c28-504c71fed906
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Target commander gains lifelink until end of turn.

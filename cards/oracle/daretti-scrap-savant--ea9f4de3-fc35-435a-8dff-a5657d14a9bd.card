@@ -1,0 +1,31 @@
+(card "Daretti, Scrap Savant"
+  (oracle-id "ea9f4de3-fc35-435a-8dff-a5657d14a9bd")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes daretti)
+  (loyalty 3)
+  ; +2: Discard up to two cards, then draw that many cards.
+  (loyalty-ability +2
+    (choose cs (cards-in you hand) :by you :up-to 2)
+    (as d (discard cs))
+    (draw you (count d)))
+  ; −2: Sacrifice an artifact. If you do, return target artifact card from your graveyard to the battlefield.
+  (loyalty-ability -2
+    (target t (cards-in you graveyard artifact))
+    (choose c (permanents (and artifact (controlled-by you))) :by you)
+    (as s (sacrifice c))
+    (if (exists s)
+      (move t :to battlefield)))
+  ; −10: You get an emblem with "Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step."
+  ; (It returns only if it's still in your graveyard then: a card that left and came back is a new object, 400.7.)
+  (loyalty-ability -10
+    (create-emblem
+      (emblem "Daretti Emblem"
+        (triggered (moves x (and artifact (owned-by you)) :from battlefield :to graveyard)
+          (let card (new-object x))
+          (delayed (step-begins end) :once
+            (if (holds card (in-zone graveyard))
+              (move card :to battlefield)))))))
+  ; Daretti, Scrap Savant can be your commander.
+  (keyword can-be-your-commander))

@@ -1,0 +1,11 @@
+(card "Drillworks Mole"
+  (oracle-id "9fa3286b-ee10-4f68-bfc3-974cdc39d986")
+  (cost {1})
+  (types artifact creature)
+  (subtypes mole)
+  (pt 1 1)
+  ; {2}, {T}: Put a +1/+1 counter on this creature and a +1/+1 counter on up to one target commander creature you control.
+  (activated (cost {2} (tap))
+    (target t (permanents (and creature commander (controlled-by you))) :up-to 1)
+    (put-counters this +1/+1 1)
+    (for-each u t (put-counters u +1/+1 1))))

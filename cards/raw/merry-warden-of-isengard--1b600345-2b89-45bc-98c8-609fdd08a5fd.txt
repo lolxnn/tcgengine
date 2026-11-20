@@ -1,0 +1,10 @@
+name: Merry, Warden of Isengard
+oracle_id: 1b600345-2b89-45bc-98c8-609fdd08a5fd
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Halfling Advisor
+power/toughness: 1/4
+oracle_text:
+  Partner with Pippin, Warden of Isengard (When this creature enters, target player may put Pippin into their hand from their library, then shuffle.)
+  Whenever one or more artifacts you control enter, create a 1/1 white Soldier creature token with lifelink. This ability triggers only once each turn.
+keywords: Partner with, Partner

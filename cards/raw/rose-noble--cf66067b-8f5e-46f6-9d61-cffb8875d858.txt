@@ -1,0 +1,11 @@
+name: Rose Noble
+oracle_id: cf66067b-8f5e-46f6-9d61-cffb8875d858
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Human
+power/toughness: 2/3
+oracle_text:
+  Ward {2}
+  Whenever you cast a Doctor spell or creature spell with doctor's companion, draw a card.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Ward, Doctor's companion

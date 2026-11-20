@@ -375,3 +375,55 @@ fn must_be_blocked() {
     d.answer(Response::Block { blocker: theirs[0], attacker: mine });
     assert!(legal(&d).contains(&Response::Done), "one blocker is enough");
 }
+
+/// Discarding to hand size at cleanup is discarding (514.1, 701.9a): Sangromancer's "whenever an
+/// opponent discards a card" triggers on it, and the triggers are put on the stack in that
+/// cleanup step, which gives priority and is followed by another (514.3a). Both found in census
+/// c2: the discard had a cause of its own, and cleanup ignored waiting triggers.
+/// CR: 514.1, 514.3a, 701.9a
+#[test]
+fn cleanup_discard_is_a_discard() {
+    let mut d = tcg_harness::scenario(
+        Spec { battlefield: vec!["Sangromancer"], ..Spec::default() },
+        Spec { hand: vec!["Runeclaw Bear", "Runeclaw Bear"], ..Spec::default() },
+    );
+    // P1 has 7 + 2 cards and draws on turn 2: three discards at P1's cleanup.
+    let mut asked = 0;
+    for _ in 0..40 {
+        d.pass_until(|g| {
+            g.turn_number() == 3 || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::YesNo { .. }))
+        });
+        if d.game.turn_number() == 3 {
+            break;
+        }
+        asked += 1;
+        d.answer(Response::Bool(true));
+    }
+    assert_eq!(asked, 3, "one trigger per discarded card, resolved during turn 2's cleanup");
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 29);
+}
+
+/// "Entered this turn" counts tokens created this turn (they come from no zone), and not
+/// permanents that were there before.
+/// CR: 111.1, 400.7
+#[test]
+fn tokens_arrive_this_turn() {
+    let src = r#"(card "Make Bear" (cost {G}) (types sorcery)
+  (spell (create-tokens 1 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)))))
+(card "Count New" (cost {G}) (types sorcery)
+  (spell (gain-life you (count (permanents (and creature (arrived-this-turn)))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Forest", "Forest"],
+            hand: vec!["Make Bear", "Count New"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Make Bear", &[], vec![]);
+    idle(&mut d);
+    d.cast(P0, "Count New", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 21, "the token, not the Bear from before");
+}

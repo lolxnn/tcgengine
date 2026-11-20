@@ -1,0 +1,11 @@
+name: Amy Pond
+oracle_id: aa7d3e99-fc14-4f62-bf00-c0428c11e4f2
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human
+power/toughness: 2/2
+oracle_text:
+  Partner with Rory Williams (When this creature enters, target player may put Rory into their hand from their library, then shuffle.)
+  Whenever Amy Pond deals combat damage to a player, choose a suspended card you own and remove that many time counters from it.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Partner with, Partner, Doctor's companion

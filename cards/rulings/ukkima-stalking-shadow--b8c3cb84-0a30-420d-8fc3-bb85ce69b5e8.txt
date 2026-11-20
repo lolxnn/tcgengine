@@ -1,0 +1,7 @@
+name: Ukkima, Stalking Shadow
+oracle_id: b8c3cb84-0a30-420d-8fc3-bb85ce69b5e8
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If the target player is an illegal target by the time Ukkima's last ability tries to resolve, the ability won't resolve. You won't gain any life.
+- 2020-04-17 (wotc): If your life total is brought to 0 or less at the same time that Ukkima is dealt lethal damage, you lose the game before the last ability goes on the stack.
+- 2020-04-17 (wotc): Use Ukkima's power as it last existed on the battlefield to determine how much damage it deals and how much life you gain. If that number is negative, it deals no damage and you gain no life.

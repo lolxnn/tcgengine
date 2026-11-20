@@ -1,0 +1,12 @@
+(card "Deadly Rollick"
+  (oracle-id "0456ec64-2c81-4763-a352-8ff64a4c3d6b")
+  (cost {3}{B})
+  (types instant)
+  ; If you control a commander, you may cast this spell without paying its mana cost.
+  ; (113.6d: it functions wherever the card could be cast from; any player's commander will do.)
+  (static :zone any :if (> (count (permanents (and commander (controlled-by you)))) 0)
+    (affect you (alternative-cost (is this) (cost {0}))))
+  ; Exile target creature.
+  (spell
+    (target t (permanents creature))
+    (exile t)))

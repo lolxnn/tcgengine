@@ -1,0 +1,10 @@
+name: Crimson Honor Guard
+oracle_id: 3e638aa1-31ff-4e57-9e4e-444211031eb5
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Vampire Knight
+power/toughness: 4/5
+oracle_text:
+  Trample
+  At the beginning of each player's end step, this creature deals 4 damage to that player unless they control a commander.
+keywords: Trample

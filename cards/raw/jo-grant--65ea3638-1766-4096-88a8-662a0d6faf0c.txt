@@ -1,0 +1,11 @@
+name: Jo Grant
+oracle_id: 65ea3638-1766-4096-88a8-662a0d6faf0c
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Each historic card in your hand has cycling {2}{W}. ({2}{W}, Discard that card: Draw a card.)
+  Whenever you cycle a card, put a +1/+1 counter on Jo Grant.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Doctor's companion

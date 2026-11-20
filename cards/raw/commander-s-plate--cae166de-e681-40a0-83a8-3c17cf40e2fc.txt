@@ -1,0 +1,10 @@
+name: Commander's Plate
+oracle_id: cae166de-e681-40a0-83a8-3c17cf40e2fc
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.
+  Equip commander {3}
+  Equip {5}
+keywords: Equip

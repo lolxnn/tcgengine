@@ -1,0 +1,242 @@
+{
+ "batch": "c2-03",
+ "cards": [
+  {
+   "oracle_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+   "name": "Commander's Plate",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/commander-color-identity",
+     "construct": "the color identity of a player's commanders (903.4) as a value a predicate or expression can read: whether a color is in it (protection from each color not in it) and how many colors it has; only (one-of-identity P) in add-mana reads it today. The +3/+3 and both equip abilities compose (target/census-scratch/c2-03/commander-s-plate--*.card).",
+     "rule": "903.4",
+     "pattern": "(not in|number of colors in) your commander('s|s') color identity",
+     "corpus_matches": 2,
+     "sentence": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity."
+    }
+   ]
+  },
+  {
+   "oracle_id": "c5abd58f-3e00-447b-a978-64cb88ad501b",
+   "name": "Hellkite Courser",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3e638aa1-31ff-4e57-9e4e-444211031eb5",
+   "name": "Crimson Honor Guard",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0456ec64-2c81-4763-a352-8ff64a4c3d6b",
+   "name": "Deadly Rollick",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6bdbe36f-b46d-4746-baf2-04f0977bb532",
+   "name": "Nexus Mentality",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."
+    },
+    {
+     "id": "prose/move-counter-of-any-kind",
+     "sentence": "Move all counters from target nonland permanent you control onto another target nonland permanent you control."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/remove-all-counters",
+     "construct": "removing every counter of every kind from an object and counting them ('draw a card for each counter removed this way'); remove-counters takes one named kind (the kernel's `any` kind is only read by the (counters OBJ any) expression)",
+     "rule": "122.1",
+     "pattern": "\\bremove all counters from",
+     "corpus_matches": 13,
+     "sentence": "Remove all counters from target nonland permanent you control. Draw a card for each counter removed this way."
+    }
+   ]
+  },
+  {
+   "oracle_id": "8da29533-f389-4bc2-ab9b-b469f893a362",
+   "name": "Cactus Preserve",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/mana-another-permanent-could-produce",
+     "construct": "adding one mana of any type (or color) that a set of permanents could produce (106.7: the types their mana abilities would produce if they resolved now), as a mana spec beside (one-of-identity P). The enters-tapped and the X/X animation with X = (max-over c (commanders-of you) (mana-value c)) compose (target/census-scratch/c2-03/cactus-preserve--*.card).",
+     "rule": "106.7",
+     "pattern": "(type|color) that [^.]*could produce",
+     "corpus_matches": 14,
+     "sentence": "{T}: Add one mana of any type that a land you control could produce."
+    }
+   ]
+  },
+  {
+   "oracle_id": "7dec219b-96d1-4d4c-b3ac-15eda9d2ccc6",
+   "name": "Okaun, Eye of Chaos",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/repeat-until-condition",
+     "construct": "repeating an action within one resolution until a condition holds (flip a coin until you lose a flip); programs have no loop, and reflexive triggers would use the stack",
+     "rule": "608.2c, 705.1",
+     "pattern": "flip a coin until you (lose|win) a flip",
+     "corpus_matches": 5,
+     "sentence": "At the beginning of combat on your turn, flip a coin until you lose a flip."
+    },
+    {
+     "id": "prose/coin-flip-trigger",
+     "sentence": "Whenever a player wins a coin flip, double Okaun's power and toughness until end of turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "a2414a2d-0fd8-4084-8762-ace48f70c853",
+   "name": "Dargo, the Shipwrecker",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/sacrifice-any-number-as-additional-cost",
+     "sentence": "As an additional cost to cast this spell, you may sacrifice any number of artifacts and/or creatures. This spell costs {2} less to cast for each permanent sacrificed this way and {2} less to cast for each other artifact or creature you've sacrificed this turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "58ee8c10-7be8-4889-944d-13cae0a4166d",
+   "name": "Frodo, Adventurous Hobbit",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/life-gained-this-turn",
+     "construct": "an expression for the total amount of life a player gained this turn (the sum of life-gain event amounts; (this-turn (gains-life P)) only counts events); the twin of prose/life-lost-this-turn",
+     "rule": "119.3, 119.9",
+     "pattern": "gained \\w+ or more life this turn|(amount of )?life you('ve)? gained this turn",
+     "corpus_matches": 49,
+     "sentence": "Whenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you."
+    },
+    {
+     "id": "prose/the-ring-tempts-you",
+     "sentence": "Whenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you. Then if Frodo is your Ring-bearer and the Ring has tempted you two or more times this game, draw a card."
+    }
+   ]
+  },
+  {
+   "oracle_id": "ac46f435-5b25-4b46-b89f-175bca81b9ad",
+   "name": "Tegan Jovanka",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7880576b-8ad9-4382-97c5-7a631106a35e",
+   "name": "Ravos, Soultender",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "464df46a-079b-47c1-95e7-930160abef2f",
+   "name": "Brallin, Skyshark Rider",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "299ff264-c6db-4b48-88fb-ca006cb84f88",
+   "name": "Ellie, Brick Master",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/player-attacked-trigger",
+     "construct": "an event pattern for a player being attacked (508.3b), triggering once per attacked player and binding that player and the attacking player ('whenever a player attacks one of your opponents', 'whenever enchanted player is attacked', 'whenever you attack a player'); attacks patterns are per creature and can't name what it attacks. The token creation (named, under the attacking player, tapped and attacking) composes apart from its defender (target/census-scratch/c2-03/ellie-brick-master--*.card).",
+     "rule": "508.3b, 508.3d",
+     "pattern": "whenever [^.,]*\\b(attacks (you|one of your opponents|one or more of your opponents|a player|an opponent|that player|your opponents|another player)\\b|(is|are|becomes?) attacked)",
+     "corpus_matches": 65,
+     "sentence": "Distract the Horde — Whenever a player attacks one of your opponents, that attacking player creates a tapped 1/1 black Fungus Zombie creature token named Cordyceps Infected that's attacking that opponent."
+    },
+    {
+     "id": "prose/put-onto-battlefield-attacking-specified",
+     "sentence": "Distract the Horde — Whenever a player attacks one of your opponents, that attacking player creates a tapped 1/1 black Fungus Zombie creature token named Cordyceps Infected that's attacking that opponent."
+    }
+   ]
+  },
+  {
+   "oracle_id": "cab092f9-b7ff-43b9-935f-310869a4daf8",
+   "name": "Abdel Adrian, Gorion's Ward",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "506a972d-d226-44dc-95b7-a6e7a63d76cd",
+   "name": "Rocksteady, Mutant Marauder",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6dc0150d-7145-41e2-bd3d-2564d9d32301",
+   "name": "Tormod, the Desecrator",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "227ddf6c-d21a-48da-84fb-395c7e096914",
+   "name": "Scion of Halaster",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/first-time-each-turn-replacement",
+     "construct": "a replacement effect that applies only to the first event of its kind each turn ('the first time you would draw a card each turn'), counting the first would-be event even if another effect replaced it, so a second copy (two commander creatures) doesn't apply to the replacement's own draw; :if (= (this-turn (draws you)) 0) differs in both cases. The granted replacement's body (look at the top two, one to the graveyard, then draw) composes (target/census-scratch/c2-03/scion-of-halaster--*.card).",
+     "rule": "614.1, 614.5",
+     "pattern": "the first time [^.]* would [^.]* each turn",
+     "corpus_matches": 4,
+     "sentence": "Commander creatures you own have \"The first time you would draw a card each turn, instead look at the top two cards of your library. Put one of them into your graveyard and the other back on top of your library. Then draw a card.\""
+    }
+   ]
+  },
+  {
+   "oracle_id": "ea9f4de3-fc35-435a-8dff-a5657d14a9bd",
+   "name": "Daretti, Scrap Savant",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "863a148c-596a-492b-b68e-3e1cbfcb140f",
+   "name": "Tasha, the Witch Queen",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/target-for-each-player",
+     "construct": "a target group with one target slot per player of a set ('for each opponent, up to one target … from that player's graveyard'): N targets, each constrained to a different player's zone or control; (target … :up-to N) can't make them distinct per player. The cast trigger, page counters on exiled cards and the -3 (choose among (counters page > 0) in exile, play-free) compose (target/census-scratch/c2-03/tasha-the-witch-queen--*.card).",
+     "rule": "601.2c, 115.1",
+     "pattern": "for each (opponent|player|other player)[^.]*up to one target",
+     "corpus_matches": 53,
+     "sentence": "+1: Draw a card. For each opponent, exile up to one target instant or sorcery card from that player's graveyard and put a page counter on it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "2c3e6377-d09c-46b6-8a83-ada4a2930b14",
+   "name": "Will of the Jeskai",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."
+    },
+    {
+     "id": "prose/each-player-may-then-act-simultaneously",
+     "sentence": "Each player may discard their hand and draw five cards."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Brallin, Skyshark Rider: (discarded d (owned-by you)) matches only Cause::Discard; discards to hand size in cleanup are proposed with Cause::Cleanup (frames/mod.rs:448), so 'whenever you discard a card' would not trigger on them, but 514.1 is a discard (701.9). It also affects Sangromancer and Nath of the Gilt-Leaf.",
+  "Brallin, Skyshark Rider: the 1 damage to each opponent must be dealt even if Brallin left the battlefield (ruling), with Brallin's last known information as the source; the +1/+1 counter is put only once.",
+  "Tormod, the Desecrator: (one-or-more (moves x (owned-by you) :from graveyard)) should trigger once per simultaneous batch, and also when a card is cast from the graveyard (601.2a moves it to the stack) or shuffled into the library.",
+  "Hellkite Courser: choosing from (cards-in you command commander) with no commander there must be a no-op; the delayed trigger returns the commander only if it's still on the battlefield (ruling), and putting it onto the battlefield doesn't increase the commander tax.",
+  "Abdel Adrian, Gorion's Ward: (as e (exile-until cs)) must bind every permanent exiled, tokens included, so (count e) counts them; if Abdel has already left the battlefield nothing is exiled and no tokens are made (610.3c); the cards return when Abdel leaves.",
+  "Daretti, Scrap Savant: the emblem's trigger binds the artifact as it last existed on the battlefield, so the delayed trigger uses (new-object x) and returns it only if that graveyard card is still there (a card that left and came back is a new object, as the ruling says). On the -2, the target is chosen on activation and nothing returns if no artifact was sacrificed.",
+  "Daretti, Scrap Savant: +2 draws (count d), the cards discarded; a discard replaced by madness (exiled instead) must still count as discarded.",
+  "Crimson Honor Guard: whether the active player controls a commander (anyone's commander) is checked on resolution, and it triggers on every player's end step, including yours.",
+  "Deadly Rollick: the {0} alternative cost is checked as the spell is cast (static :zone any), and any player's commander you control satisfies it.",
+  "Tegan Jovanka: 'Whenever you attack' is read as (one-or-more (attacks x (controlled-by you))), one trigger per declaration of attackers (508.3d)."
+ ]
+}

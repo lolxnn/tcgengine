@@ -1,0 +1,7 @@
+name: Inspiring Leader
+oracle_id: d46dcc75-55ff-4226-a392-a49755d269d2
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Creature tokens you control get +2/+2."

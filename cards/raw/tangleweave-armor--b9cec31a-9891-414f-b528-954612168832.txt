@@ -1,0 +1,10 @@
+name: Tangleweave Armor
+oracle_id: b9cec31a-9891-414f-b528-954612168832
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  Equipped creature gets +X/+X, where X is the greatest mana value among your commanders.
+  Equip {4}
+keywords: Equip, Living weapon

@@ -1,0 +1,10 @@
+name: Cazur, Ruthless Stalker
+oracle_id: ccfc74f7-bf32-4201-ad8f-f552ed7f96f8
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Partner with Ukkima, Stalking Shadow (When this creature enters, target player may put Ukkima into their hand from their library, then shuffle.)
+  Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature.
+keywords: Partner with, Partner

@@ -1,0 +1,12 @@
+(card "Norn's Choirmaster"
+  (oracle-id "bad6a5a9-7010-418d-b042-182926aa999d")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes phyrexian angel)
+  (pt 5 4)
+  ; Flying, first strike
+  (keyword flying)
+  (keyword first-strike)
+  ; Whenever a commander you control enters or attacks, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (enters x (and commander (controlled-by you))) (proliferate you))
+  (triggered (attacks x (and commander (controlled-by you))) (proliferate you)))

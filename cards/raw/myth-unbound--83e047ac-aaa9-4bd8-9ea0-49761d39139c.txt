@@ -1,0 +1,8 @@
+name: Myth Unbound
+oracle_id: 83e047ac-aaa9-4bd8-9ea0-49761d39139c
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Your commander costs {1} less to cast for each time it's been cast from the command zone this game.
+  Whenever your commander is put into the command zone from anywhere, draw a card.

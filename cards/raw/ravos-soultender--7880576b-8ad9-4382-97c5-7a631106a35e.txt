@@ -1,0 +1,12 @@
+name: Ravos, Soultender
+oracle_id: 7880576b-8ad9-4382-97c5-7a631106a35e
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Other creatures you control get +1/+1.
+  At the beginning of your upkeep, you may return target creature card from your graveyard to your hand.
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Partner
