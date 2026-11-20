@@ -976,3 +976,42 @@ fn exchange_control() {
     idle(&mut d);
     assert_eq!((d.game.chars(mine[0]).unwrap().controller, d.game.chars(theirs).unwrap().controller), (P1, P0));
 }
+
+/// "Whenever one or more creatures you control deal combat damage to a player": once for each
+/// player dealt damage at the same time, not once per creature or per damage step.
+/// CR: 603.2c, 510.2
+#[test]
+fn one_or_more_damage_per_player() {
+    let src = r#"(card "Raid Watcher" (cost {0}) (types enchantment)
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (opponents)) :combat) :each-player)
+    (gain-life you 10)))
+(card "Once Watcher" (cost {0}) (types enchantment)
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (opponents)) :combat))
+    (gain-life you 1)))"#;
+    let sides = vec![
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Runeclaw Bear", "Runeclaw Bear", "Raid Watcher", "Once Watcher"],
+            ..Spec::default()
+        },
+        Spec::default(),
+        Spec::default(),
+    ];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    let bears: Vec<ObjectId> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .collect();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: bears[0], defender: P1 });
+    d.answer(Response::Attack { attacker: bears[1], defender: P1 });
+    d.answer(Response::Attack { attacker: bears[2], defender: tcg_harness::P2 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat) || g.step() == Some(Step::PostcombatMain));
+    let life: Vec<i64> = d.game.view(Audience::Omniscient).players.iter().map(|p| p.life).collect();
+    assert_eq!(life, vec![41, 16, 18], "two players dealt damage: two :each-player triggers, one plain");
+}

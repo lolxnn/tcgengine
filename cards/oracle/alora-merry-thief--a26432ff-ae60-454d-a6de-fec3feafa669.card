@@ -1,0 +1,14 @@
+(card "Alora, Merry Thief"
+  (oracle-id "a26432ff-ae60-454d-a6de-fec3feafa669")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling rogue)
+  (pt 3 2)
+  ; Whenever you attack, up to one target attacking creature can't be blocked this turn. Return that creature to its owner's hand at the beginning of the next end step.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (target t (permanents (and creature attacking)) :up-to 1)
+    (effect :end-of-turn (affect t (unblockable)))
+    (delayed (step-begins end) :once (move t :to hand)))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

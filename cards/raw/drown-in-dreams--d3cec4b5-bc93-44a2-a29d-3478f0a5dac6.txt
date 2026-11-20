@@ -1,0 +1,10 @@
+name: Drown in Dreams
+oracle_id: d3cec4b5-bc93-44a2-a29d-3478f0a5dac6
+layout: normal
+mana_cost: {X}{2}{U}
+type_line: Instant
+oracle_text:
+  Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  • Target player draws X cards.
+  • Target player mills twice X cards.
+keywords: Mill

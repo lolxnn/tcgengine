@@ -1,0 +1,13 @@
+name: Tevesh Szat, Doom of Fools
+oracle_id: 79a1783f-ea7e-4cdf-95f5-53b383d38c66
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Planeswalker — Szat
+loyalty: 4
+oracle_text:
+  +2: Create two 0/1 black Thrull creature tokens.
+  +1: You may sacrifice another creature or planeswalker. If you do, draw two cards, then draw another card if the sacrificed permanent was a commander.
+  −10: Gain control of all commanders. Put all commanders from the command zone onto the battlefield under your control.
+  Tevesh Szat, Doom of Fools can be your commander.
+  Partner
+keywords: Partner

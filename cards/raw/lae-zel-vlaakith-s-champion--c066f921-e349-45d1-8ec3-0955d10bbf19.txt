@@ -1,0 +1,10 @@
+name: Lae'zel, Vlaakith's Champion
+oracle_id: c066f921-e349-45d1-8ec3-0955d10bbf19
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Gith Warrior
+power/toughness: 3/3
+oracle_text:
+  If you would put one or more counters on a creature or planeswalker you control or on yourself, put that many plus one of each of those kinds of counters on that permanent or player instead.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

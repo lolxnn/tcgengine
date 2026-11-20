@@ -1,0 +1,11 @@
+name: Jocasta, Automaton Avenger
+oracle_id: 787e6a7b-64f9-48ba-bccd-68dda3489b0f
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact Creature — Robot Hero
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever your commander deals combat damage to a player, put a +1/+1 counter on Jocasta.
+  Whenever you attack with your commander, if this card is in your graveyard, you may return it to the battlefield tapped and attacking.
+keywords: Flying

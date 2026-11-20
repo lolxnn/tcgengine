@@ -1,0 +1,10 @@
+name: Glacian, Powerstone Engineer
+oracle_id: e96ce18e-b002-4b5b-9560-c1634320e164
+layout: normal
+mana_cost: {5}{U}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 3/6
+oracle_text:
+  {T}, Tap X untapped artifacts you control: Look at the top X cards of your library. Put one of those cards into your hand and the rest into your graveyard.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

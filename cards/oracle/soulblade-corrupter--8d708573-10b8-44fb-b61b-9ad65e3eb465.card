@@ -1,0 +1,14 @@
+(card "Soulblade Corrupter"
+  (oracle-id "8d708573-10b8-44fb-b61b-9ad65e3eb465")
+  (cost {4}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Partner with Soulblade Renewer (When this creature enters, target player may put Soulblade Renewer into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Soulblade Renewer"))
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains deathtouch until end of turn.
+  ; (Rulings: any creature, attacking any opponent; not when it attacks a planeswalker.)
+  (triggered (attacks x (and creature (counters +1/+1 >= 1)) :defender (p (opponents)))
+    (effect :end-of-turn (affect x (add-ability (keyword deathtouch))))))

@@ -1,0 +1,9 @@
+name: Will of the Abzan
+oracle_id: 1ae29791-aa7c-4050-bf72-dd0f739b11b8
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  • Any number of target opponents each sacrifice a creature with the greatest power among creatures that player controls and lose 3 life.
+  • Return target creature card from your graveyard to the battlefield.

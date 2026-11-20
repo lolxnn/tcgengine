@@ -1,0 +1,16 @@
+(card "Martha Jones"
+  (oracle-id "5b7ccdd2-40aa-4619-a147-0792dc02b2e5")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 2)
+  ; Woman Who Walked the Earth — When Martha Jones enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (enters x (is this)) (investigate))
+  ; Whenever you sacrifice a Clue, Martha Jones and up to one other target creature can't be blocked this turn.
+  (triggered (sacrificed s (and (subtype clue) (controlled-by you)))
+    (target t (permanents (and creature other)) :up-to 1)
+    (effect :end-of-turn (affect this (unblockable)))
+    (effect :end-of-turn (affect t (unblockable))))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

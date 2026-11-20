@@ -269,8 +269,6 @@
   (if (and (holds a (and creature (in-zone battlefield))) (holds b (and creature (in-zone battlefield))))
     (together (damage a (power a) b) (damage b (power b) a))))
 
-; 701.16a Investigate: create a Clue token (111.10f: a colorless Clue artifact token with
-; "{2}, Sacrifice this token: Draw a card.").
 ;; Predefined tokens (111.10), created N at a time.
 ; 111.10a Treasure: a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one
 ; mana of any color."
@@ -323,7 +321,11 @@
         (effect :forever (affect a (control pb)))
         (effect :forever (affect b (control pa)))))))
 
-(defverb investigate ()
-  (create-tokens 1
+; 111.10f Clue: a colorless Clue artifact token with "{2}, Sacrifice this token: Draw a card."
+(defverb create-clues (n)
+  (create-tokens n
     (token "Clue" (types artifact) (subtypes clue)
       (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1)))))
+
+; 701.16a Investigate: create a Clue token.
+(defverb investigate () (create-clues 1))

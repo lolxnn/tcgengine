@@ -1,0 +1,9 @@
+name: Thunderfoot Baloth
+oracle_id: f55334d9-1ec2-4667-bf28-5a0384d6f053
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): If a triggered ability granted by a lieutenant ability triggers, and in response to that trigger you lose control of your commander (causing the lieutenant to lose that ability), that triggered ability will still resolve.
+- 2014-11-07 (wotc): If you gain control of a creature with a lieutenant ability owned by another player, that ability will check to see if you control your commander and will apply if you do. It won't check whether its owner controls their commander.
+- 2014-11-07 (wotc): If you lose control of your commander, lieutenant abilities of creatures you control will immediately stop applying. If this causes a creature's toughness to become less than or equal to the amount of damage marked on it, the creature will be destroyed.
+- 2014-11-07 (wotc): Lieutenant abilities apply only if your commander is on the battlefield and under your control.
+- 2014-11-07 (wotc): Lieutenant abilities refer only to whether you control your commander, not any other player's commander.

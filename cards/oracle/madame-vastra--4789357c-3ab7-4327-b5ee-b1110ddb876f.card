@@ -1,0 +1,16 @@
+(card "Madame Vastra"
+  (oracle-id "4789357c-3ab7-4327-b5ee-b1110ddb876f")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes lizard detective)
+  (pt 3 3)
+  ; Partner with Jenny Flint (When this creature enters, target player may put Jenny Flint into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Jenny Flint"))
+  ; Madame Vastra must be blocked if able.
+  (static (affect this (must-be-blocked)))
+  ; Whenever a creature dealt damage by Madame Vastra this turn dies, create a Clue token and a Food token.
+  ; (Creating a Clue token isn't investigating, 701.16a: create-clues, not investigate.)
+  (triggered (dies x (and creature (dealt-damage-by this)))
+    (create-clues 1)
+    (create-food 1)))

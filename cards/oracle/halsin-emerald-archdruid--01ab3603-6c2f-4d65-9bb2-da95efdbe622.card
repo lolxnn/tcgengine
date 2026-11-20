@@ -1,0 +1,14 @@
+(card "Halsin, Emerald Archdruid"
+  (oracle-id "01ab3603-6c2f-4d65-9bb2-da95efdbe622")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 4)
+  ; {1}: Until end of turn, target token you control becomes a green Bear creature with base power and toughness 4/4 in addition to its other colors and types.
+  (activated (cost {1})
+    (target t (permanents (and token (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-types creature) (add-subtypes bear) (add-colors green) (set-base-pt 4 4))))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

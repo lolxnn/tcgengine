@@ -657,3 +657,44 @@ fn free_cast_pays_commander_tax() {
     assert_eq!(untapped(&d), 2, "{{2}} of tax, no mana cost");
     assert!(d.game.battlefield().iter().any(|&o| d.game.chars(o).is_some_and(|c| c.name.starts_with("Melira"))));
 }
+
+/// "Whenever a commander dies": the designation is the card's (903.3), so the permanent that
+/// died is read as a commander though it has left the battlefield.
+/// CR: 903.3, 603.10a
+#[test]
+fn commander_dies_trigger() {
+    let src = r#"(card "Sac Outlet" (cost {0}) (types sorcery)
+  (spell (choose c (permanents (and creature (controlled-by you))) :by you) (sacrifice c)))
+(card "Grief Watcher" (cost {0}) (types enchantment)
+  (triggered (dies x commander) (gain-life you 5)))"#;
+    let mut d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![
+            Spec {
+                battlefield: vec!["Forest", "Forest", "Grief Watcher"],
+                hand: vec!["Sac Outlet"],
+                commanders: vec!["Melira, Sylvok Outcast"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let melira = d.game.view(Audience::Omniscient).command.iter().map(|o| o.id).next().unwrap();
+    d.answer(Response::Cast(melira));
+    d.pay(vec![]);
+    idle(&mut d);
+    let on = d.find(P0, "Melira, Sylvok Outcast", true);
+    let card = d.find(P0, "Sac Outlet", false);
+    d.answer(Response::Cast(card));
+    d.pay(vec![]);
+    loop {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::YesNo { reason: Reason::CommandZone(_) }) => d.answer(Response::Bool(false)),
+            Some(DecisionKind::ChooseObject { .. }) => d.answer(Response::Object(on)),
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            _ => break,
+        }
+    }
+    assert_eq!(d.game.life(P0), 45, "a commander died");
+}

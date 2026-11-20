@@ -1,0 +1,10 @@
+name: Graham O'Brien
+oracle_id: 7986908d-8af2-465a-8597-26e92ca2f1c9
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Pilot
+power/toughness: 2/2
+oracle_text:
+  Paradox — Whenever you cast a spell from anywhere other than your hand, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Food, Paradox, Doctor's companion

@@ -1,0 +1,11 @@
+name: Wyll, Blade of Frontiers
+oracle_id: 4fb254cf-b60c-4a3e-b753-4213cb572837
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 1/1
+oracle_text:
+  If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.
+  Whenever you roll one or more dice, put a +1/+1 counter on Wyll.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

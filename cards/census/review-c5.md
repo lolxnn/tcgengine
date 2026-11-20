@@ -2,8 +2,8 @@
 
 The fifth 60 of the seeded shuffle (seed 20261120, offset 240). The first conversion wrote 41
 cards with 427k tokens (about 10,400 per card). One more, Geode Golem, was blocked on a kernel
-defect, fixed in review, so 42 are accepted. Two were corrected in review (Inalla; Esior was
-checked and kept).
+defect, fixed in review, so 42 are accepted. Inalla was corrected in review; Esior was checked
+against a ruling and kept.
 
 ## 1. Blind second conversion, compared by compiled IR
 

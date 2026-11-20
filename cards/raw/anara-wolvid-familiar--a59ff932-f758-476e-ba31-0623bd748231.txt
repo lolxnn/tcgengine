@@ -1,0 +1,10 @@
+name: Anara, Wolvid Familiar
+oracle_id: a59ff932-f758-476e-ba31-0623bd748231
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Wolf Beast
+power/toughness: 4/4
+oracle_text:
+  During your turn, commanders you control have indestructible. (Effects that say "destroy" don't destroy them. A creature with indestructible can't be destroyed by damage.)
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

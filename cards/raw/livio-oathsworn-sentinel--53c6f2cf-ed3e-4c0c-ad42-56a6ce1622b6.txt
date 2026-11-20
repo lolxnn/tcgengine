@@ -1,0 +1,11 @@
+name: Livio, Oathsworn Sentinel
+oracle_id: 53c6f2cf-ed3e-4c0c-ad42-56a6ce1622b6
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  {1}{W}: Choose another target creature. Its controller may exile it with an aegis counter on it.
+  {2}{W}, {T}: Return all exiled cards with aegis counters on them to the battlefield under their owners' control.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

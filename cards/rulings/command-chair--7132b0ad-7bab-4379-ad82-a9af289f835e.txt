@@ -1,0 +1,6 @@
+name: Command Chair
+oracle_id: 7132b0ad-7bab-4379-ad82-a9af289f835e
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Command Chair's last ability considers any commanders you control, not only your commander.
+- 2026-10-07 (wotc): Command Chair's last ability is a mana ability. It doesn't use the stack and can't be responded to. Notably, opponents can't try to remove commanders you control to reduce the value of X.

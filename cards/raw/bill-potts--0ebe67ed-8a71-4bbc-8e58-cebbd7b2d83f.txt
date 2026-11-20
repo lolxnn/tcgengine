@@ -1,0 +1,10 @@
+name: Bill Potts
+oracle_id: 0ebe67ed-8a71-4bbc-8e58-cebbd7b2d83f
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human
+power/toughness: 2/4
+oracle_text:
+  Whenever you cast an instant or sorcery spell that targets only Bill Potts or activate an ability that targets only Bill Potts, copy that spell or ability. You may choose new targets for the copy. This ability triggers only once each turn.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Doctor's companion

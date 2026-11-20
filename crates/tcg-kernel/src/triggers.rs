@@ -312,7 +312,12 @@ impl Game {
                 };
                 // "One or more": once per batch, and once per attacked player for an attack
                 // pattern that binds one (508.3b): the key is checked after matching.
-                let per_player = pattern.kind == EventKind::AttackerDeclared && pattern.player.is_some();
+                // With :each-player, once per bound player ("one or more … deal combat damage to
+                // a player": rulings, each opponent dealt damage at once; census c6, Feywild
+                // Visitor). Without, once ("your opponents are dealt combat damage": Mindblade
+                // Render's ruling).
+                let per_player =
+                    (pattern.kind == EventKind::AttackerDeclared || opts.each_player) && pattern.player.is_some();
                 if opts.per_batch && !per_player && batch_done.iter().any(|(x, _)| x == l) {
                     continue;
                 }

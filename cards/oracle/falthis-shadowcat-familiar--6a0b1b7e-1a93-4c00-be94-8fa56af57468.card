@@ -1,0 +1,13 @@
+(card "Falthis, Shadowcat Familiar"
+  (oracle-id "6a0b1b7e-1a93-4c00-be94-8fa56af57468")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes nightmare cat)
+  (pt 2 2)
+  ; Commanders you control have menace and deathtouch.
+  (static (affect (permanents (and commander (controlled-by you)))
+    (add-ability (keyword menace))
+    (add-ability (keyword deathtouch))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

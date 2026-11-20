@@ -1,0 +1,10 @@
+name: Blue, Loyal Raptor
+oracle_id: 4f13ed2e-7790-499f-87bf-07480b567811
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Dinosaur
+power/toughness: 5/4
+oracle_text:
+  Partner with Owen Grady, Raptor Trainer (When this creature enters, target player may put Owen into their hand from their library, then shuffle.)
+  For each kind of counter on Blue, Loyal Raptor, each other Dinosaur you control enters with a counter of that kind on it.
+keywords: Partner with, Partner

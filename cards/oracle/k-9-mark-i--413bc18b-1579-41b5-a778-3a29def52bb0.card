@@ -1,0 +1,17 @@
+(card "K-9, Mark I"
+  (oracle-id "413bc18b-1579-41b5-a778-3a29def52bb0")
+  (cost {U})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes robot dog)
+  (pt 1 1)
+  ; Negative — As long as K-9 is untapped, other legendary creatures you control have ward {1}.
+  (static :if (holds this untapped)
+    (affect (permanents (and (supertype legendary) creature other (controlled-by you)))
+      (add-ability (keyword ward {1}))))
+  ; Affirmative — {1}{U}, {T}: Target legendary creature can't be blocked this turn.
+  (activated (cost {1}{U} (tap))
+    (target t (permanents (and (supertype legendary) creature)))
+    (effect :end-of-turn (affect t (unblockable))))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

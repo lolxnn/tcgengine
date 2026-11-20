@@ -1,0 +1,11 @@
+name: Derevi, Empyrial Tactician
+oracle_id: afa49a09-146f-4439-850e-dd1938c93cef
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Legendary Creature — Bird Wizard
+power/toughness: 2/3
+oracle_text:
+  Flying
+  When Derevi enters and whenever a creature you control deals combat damage to a player, you may tap or untap target permanent.
+  {1}{G}{W}{U}: Put Derevi onto the battlefield from the command zone.
+keywords: Flying

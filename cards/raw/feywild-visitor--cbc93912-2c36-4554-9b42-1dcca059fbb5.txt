@@ -1,0 +1,7 @@
+name: Feywild Visitor
+oracle_id: cbc93912-2c36-4554-9b42-1dcca059fbb5
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever one or more nontoken creatures you control deal combat damage to a player, you create a 1/1 blue Faerie Dragon creature token with flying."

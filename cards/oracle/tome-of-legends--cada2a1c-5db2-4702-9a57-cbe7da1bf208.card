@@ -1,0 +1,16 @@
+(card "Tome of Legends"
+  (oracle-id "cada2a1c-5db2-4702-9a57-cbe7da1bf208")
+  (cost {2})
+  (types artifact)
+  (subtypes book)
+  ; This artifact enters with a page counter on it.
+  (static (replace (enters h (is this)) (modify (with-counters page 1))))
+  ; Whenever your commander enters or attacks, put a page counter on this artifact.
+  ; ("Your commander" is a commander you own, whoever controls it: ruling 2019-10-04.)
+  (triggered (enters x (and commander (owned-by you)))
+    (put-counters this page 1))
+  (triggered (attacks x (and commander (owned-by you)))
+    (put-counters this page 1))
+  ; {1}, {T}, Remove a page counter from this artifact: Draw a card.
+  (activated (cost {1} (tap) (remove-counters page 1))
+    (draw you 1)))

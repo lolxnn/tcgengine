@@ -1,0 +1,7 @@
+name: Imposing Grandeur
+oracle_id: c9ef02d6-717d-4f2a-aa10-0af717d6360f
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Each player may discard their hand and draw cards equal to the greatest mana value of a commander they own on the battlefield or in the command zone.

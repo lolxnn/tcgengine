@@ -5,4 +5,4 @@
   (subtypes human soldier)
   (pt 3 3)
   ; Commander creatures you control get +2/+2 and have indestructible.
-  (static (affect (permanents (and creature commander (controlled-by you))) (modify-pt 2 2) (indestructible))))
+  (static (affect (permanents (and creature commander (controlled-by you))) (modify-pt 2 2) (add-ability (keyword indestructible)))))

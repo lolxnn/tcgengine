@@ -1,0 +1,6 @@
+name: Fierce Guardianship
+oracle_id: d09c9cba-fdd2-479b-ad5d-d05181c3e3f9
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): It doesn't matter whose commander you control. Any one will do. If you have two commanders, you just need to control one of them.
+- 2020-04-17 (wotc): Once you begin casting this spell, players can't take any other actions until you're done casting it. Notably, they can't try to remove the commander you control to make you pay its cost.

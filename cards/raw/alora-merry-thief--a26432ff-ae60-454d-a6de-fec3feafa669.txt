@@ -1,0 +1,10 @@
+name: Alora, Merry Thief
+oracle_id: a26432ff-ae60-454d-a6de-fec3feafa669
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Halfling Rogue
+power/toughness: 3/2
+oracle_text:
+  Whenever you attack, up to one target attacking creature can't be blocked this turn. Return that creature to its owner's hand at the beginning of the next end step.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

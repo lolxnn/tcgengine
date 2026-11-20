@@ -1,0 +1,9 @@
+name: Loyal Unicorn
+oracle_id: 6cf8191c-acca-4145-86c2-53a138b3fe4a
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If you don’t control your commander as the lieutenant ability resolves, you won’t get its effect.
+- 2018-07-13 (wotc): If you have multiple commanders, you need to control only one for the lieutenant effect to happen.
+- 2018-07-13 (wotc): Loyal Unicorn’s effect will prevent all combat damage that would be dealt to creatures you control, even if those creatures weren’t on the battlefield or weren’t creatures when the effect resolved.
+- 2018-07-13 (wotc): Once Loyal Unicorn’s lieutenant ability has resolved while you control your commander, its effects persist this turn even if you lose control of your commander or Loyal Unicorn.
+- 2018-07-13 (wotc): The lieutenant effect happens only once each combat, even if you somehow control multiple commanders (perhaps because you have two commanders with a partner ability from the Battlebond™ set).

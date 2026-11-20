@@ -1,0 +1,6 @@
+name: SOLDIER Military Program
+oracle_id: 3e2034ee-adc5-4a24-9605-c9722bf813c1
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The commander you control doesn't have to be your commander.
+- 2025-06-06 (wotc): There's no extra bonus if you control more than one commander.

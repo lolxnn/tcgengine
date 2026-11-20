@@ -1,0 +1,7 @@
+name: Hidden Hideout
+oracle_id: b639e1fe-d099-4cab-a0d0-a1b33c7f31dd
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): If you don't have a commander, Hidden Hideout's first ability produces no mana.
+- 2026-01-27 (wotc): If you have two commanders, Hidden Hideout's first ability adds one mana of any color in their combined color identities.
+- 2026-01-27 (wotc): If your commander is a card that has no colors in its color identity, Hidden Hideout's first ability produces no mana. It doesn't produce {C}.

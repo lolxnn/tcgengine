@@ -1,0 +1,10 @@
+name: Shadowheart, Dark Justiciar
+oracle_id: 180919a5-67b2-473a-9b90-a828bdc2477c
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Human Elf Cleric
+power/toughness: 3/4
+oracle_text:
+  {1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

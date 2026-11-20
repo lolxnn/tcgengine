@@ -1,0 +1,211 @@
+{
+ "batch": "c6-02",
+ "cards": [
+  {
+   "oracle_id": "cada2a1c-5db2-4702-9a57-cbe7da1bf208",
+   "name": "Tome of Legends",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8ad2ecd5-2d50-4a54-a672-335d7e636a5a",
+   "name": "Chakram Retriever",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6cf8191c-acca-4145-86c2-53a138b3fe4a",
+   "name": "Loyal Unicorn",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d3cec4b5-bc93-44a2-a29d-3478f0a5dac6",
+   "name": "Drown in Dreams",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "b473e293-59e3-4e04-acf2-622604aeb25f",
+   "name": "Path of Ancestry",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/mana-spent-trigger",
+     "sentence": "When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1."
+    }
+   ]
+  },
+  {
+   "oracle_id": "afa49a09-146f-4439-850e-dd1938c93cef",
+   "name": "Derevi, Empyrial Tactician",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "250052a7-1ba5-45d2-aa32-b787fd637fa5",
+   "name": "Skanos Dragonheart",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "eb77f7dc-e9e4-44ef-8616-9f4e737e8ca5",
+   "name": "Breeches, Brazen Plunderer",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/batch-trigger-players",
+     "sentence": "Whenever one or more Pirates you control deal damage to your opponents, exile the top card of each of those opponents' libraries."
+    },
+    {
+     "id": "prose/spend-mana-as-though",
+     "sentence": "You may play those cards this turn, and you may spend mana as though it were mana of any color to cast those spells."
+    }
+   ]
+  },
+  {
+   "oracle_id": "0ebe67ed-8a71-4bbc-8e58-cebbd7b2d83f",
+   "name": "Bill Potts",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/activate-ability-trigger",
+     "sentence": "Whenever you cast an instant or sorcery spell that targets only Bill Potts or activate an ability that targets only Bill Potts, copy that spell or ability."
+    },
+    {
+     "id": "prose/copy-ability",
+     "sentence": "Whenever you cast an instant or sorcery spell that targets only Bill Potts or activate an ability that targets only Bill Potts, copy that spell or ability. You may choose new targets for the copy."
+    }
+   ]
+  },
+  {
+   "oracle_id": "e96ce18e-b002-4b5b-9560-c1634320e164",
+   "name": "Glacian, Powerstone Engineer",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/tap-x-cost",
+     "construct": "an activated-ability cost component tapping X untapped permanents from a set, X announced on activation and the tapped set readable in the effect; (tap-untapped NAME SET :count N) takes only a literal (scratch target/census-scratch/c6-02/glacian-powerstone-engineer--e96ce18e-b002-4b5b-9560-c1634320e164.card: with :count 2 the look-at/one-to-hand/rest-to-graveyard effect composes; glacian-x.card shows :count x refused). Sibling of prose/sacrifice-x-cost; one construct could cover both",
+     "rule": "601.2b, 602.2b",
+     "pattern": "tap x untapped [^.:]*:",
+     "corpus_matches": 9,
+     "sentence": "{T}, Tap X untapped artifacts you control: Look at the top X cards of your library. Put one of those cards into your hand and the rest into your graveyard."
+    }
+   ]
+  },
+  {
+   "oracle_id": "180919a5-67b2-473a-9b90-a828bdc2477c",
+   "name": "Shadowheart, Dark Justiciar",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7986908d-8af2-465a-8597-26e92ca2f1c9",
+   "name": "Graham O'Brien",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cast-from-zone-other-than",
+     "construct": "a cast event pattern excluding a zone (\"cast a spell from anywhere other than your hand\", paradox): (casts \u2026 :from ZONE) names one zone; one trigger per other zone would miss casts from another player's hand and from outside the game (ruling 2023-10-13). The Food and a single-zone trigger compose (scratch target/census-scratch/c6-02/graham-o-brien--7986908d-8af2-465a-8597-26e92ca2f1c9.card). Related to prose/cast-from-zone (the spell-side condition)",
+     "rule": "601.2a",
+     "pattern": "whenever (you|a player|an opponent|another player) casts? [^.]*spells? from anywhere other than (your|their) hand",
+     "corpus_matches": 17,
+     "sentence": "Paradox \u2014 Whenever you cast a spell from anywhere other than your hand, create a Food token."
+    }
+   ]
+  },
+  {
+   "oracle_id": "4789357c-3ab7-4327-b5ee-b1110ddb876f",
+   "name": "Madame Vastra",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6a0b1b7e-1a93-4c00-be94-8fa56af57468",
+   "name": "Falthis, Shadowcat Familiar",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0f21f3b1-aee9-4272-ad02-067aa5f6a7c8",
+   "name": "Susan Foreman",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/planeswalk-and-chaos",
+     "sentence": "If you would planeswalk, instead look at the top two cards of your planar deck, put one on the bottom of your planar deck and the other on top, then planeswalk."
+    }
+   ]
+  },
+  {
+   "oracle_id": "cbc93912-2c36-4554-9b42-1dcca059fbb5",
+   "name": "Feywild Visitor",
+   "outcome": "playable",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/one-or-more-damage-per-player",
+     "construct": "a \"one or more \u2026 deal combat damage to a player\" trigger that triggers once per player dealt damage in the batch, binding that player (as (one-or-more (attacks \u2026 :defender (p \u2026))) does for attacks, 508.3b); (one-or-more (dealt-damage \u2026)) triggers once per batch however many players were dealt damage (triggers.rs per_player is attack-only). The grant to commander creatures you own and the token compose (scratch target/census-scratch/c6-02/feywild-visitor--cbc93912-2c36-4554-9b42-1dcca059fbb5.card)",
+     "rule": "603.2c, 510.2",
+     "pattern": "whenever one or more [^.]*deals? combat damage to a player",
+     "corpus_matches": 72,
+     "sentence": "Commander creatures you own have \"Whenever one or more nontoken creatures you control deal combat damage to a player, you create a 1/1 blue Faerie Dragon creature token with flying.\""
+    }
+   ],
+   "note": "unblocked in review: (one-or-more \u2026 :each-player)"
+  },
+  {
+   "oracle_id": "7cf1fa2e-1572-4d9d-8e93-e49016b34458",
+   "name": "Estrid, the Masked",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/umbra armor",
+     "sentence": "\u22121: Create a white Aura enchantment token named Mask attached to another target permanent. The token has enchant permanent and umbra armor."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/aura-enters-attached",
+     "construct": "an Aura put onto the battlefield or created as a token other than by resolving as an Aura spell enters already attached: to the object/player the effect specifies, else to one its controller chooses as it enters (not targeted); if there's no legal one it stays in its zone / the token isn't created. Today (move \u2026) then (attach \u2026) lets it enter unattached and die to 704.5m, and create-tokens has no attached option (scratch target/census-scratch/c6-02/estrid-the-masked--7cf1fa2e-1572-4d9d-8e93-e49016b34458.card: +2, the Mask token's body, and the non-Aura half of the -7 compose)",
+     "rule": "303.4f, 303.4g, 303.4i",
+     "pattern": "(return|put)s? [^.]*\\baura\\b[^.]*(onto|to) the battlefield|\\baura\\b[^.]*token[^.]*attached to|token[^.]*\\baura\\b[^.]*attached to",
+     "corpus_matches": 35,
+     "sentence": "\u22121: Create a white Aura enchantment token named Mask attached to another target permanent."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/aura-enters-attached",
+     "construct": "an Aura put onto the battlefield or created as a token other than by resolving as an Aura spell enters already attached: to the object/player the effect specifies, else to one its controller chooses as it enters (not targeted); if there's no legal one it stays in its zone / the token isn't created. Today (move \u2026) then (attach \u2026) lets it enter unattached and die to 704.5m, and create-tokens has no attached option (scratch target/census-scratch/c6-02/estrid-the-masked--7cf1fa2e-1572-4d9d-8e93-e49016b34458.card: +2, the Mask token's body, and the non-Aura half of the -7 compose)",
+     "rule": "303.4f, 303.4g, 303.4i",
+     "pattern": "(return|put)s? [^.]*\\baura\\b[^.]*(onto|to) the battlefield|\\baura\\b[^.]*token[^.]*attached to|token[^.]*\\baura\\b[^.]*attached to",
+     "corpus_matches": 35,
+     "sentence": "\u22127: Mill seven cards. Return all non-Aura enchantment cards from your graveyard to the battlefield, then do the same for Aura cards."
+    }
+   ]
+  },
+  {
+   "oracle_id": "0b12fee3-1ad1-4dc3-bd19-e9ccce5cb829",
+   "name": "Visions of Dread",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/cost-reduction-for-casting-method",
+     "sentence": "Flashback {8}{B}{B}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [
+  "(defverb create-clues (n) (create-tokens n (token \"Clue\" (types artifact) (subtypes clue) (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1))))) \u2014 111.10f, creating Clues without investigating (701.16a); Madame Vastra writes the token inline today; any \"create a Clue token\" card that doesn't say investigate"
+ ],
+ "doubts": [
+  "Chakram Retriever: \"whenever you cast a spell during your turn\" written as :if (your-turn) (an intervening if, also checked on resolution); the turn can't change while the trigger waits, so it reads the same as a trigger condition (Dionus does the same).",
+  "Loyal Unicorn: the prevention is a turn-long pattern over creatures you control as damage would be dealt (ruling 2018-07-13), while the vigilance grant is fixed on resolution (611.2c); lieutenant as an intervening if on the trigger (ruling: no effect if you don't control your commander on resolution).",
+  "Tome of Legends: \"your commander\" is (and commander (owned-by you)), whoever controls it (ruling 2019-10-04); the page counter as an enters replacement (with-counters page 1).",
+  "Derevi, Empyrial Tactician: {1}{G}{W}{U} is (activated \u2026 :zone command) moving this to the battlefield: not a cast, no commander tax (rulings 2020-11-10). Tap-or-untap written as Vedalken Anatomist's (if tapped, may untap, else may tap).",
+  "Skanos Dragonheart: \"Dragons you control\" read as any Dragon permanent (not only creatures), plus Dragon cards in your graveyard; X fixed on resolution and 0 when negative or none (107.1b).",
+  "Shadowheart, Dark Justiciar: X is the sacrificed creature's power as it last existed (608.2h).",
+  "Madame Vastra: the Clue is written inline, not (investigate), since creating a Clue token isn't investigating (701.16a); Clue then Food created in sequence, not simultaneously.",
+  "Feywild Visitor (blocked): the reading that \"one or more \u2026 deal combat damage to a player\" triggers once per player dealt damage (603.2c, one event with several occurrences) should be confirmed; if it triggers once per combat damage step instead, the scratch version is exact and the card converts.",
+  "Estrid, the Masked (blocked): \"untap each enchanted permanent\" composes as (together (for-each p \u2026 (if (exists Auras attached-to p) (untap p)))); a reviewer may prefer a predicate for \"enchanted\"."
+ ]
+}

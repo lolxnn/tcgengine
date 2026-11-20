@@ -127,9 +127,13 @@ pub(super) fn ability_params(
             let mut opts = TriggerOpts::default();
             let inner = if pat.head() == Some("one-or-more") {
                 opts.per_batch = true;
-                list(pat, "(one-or-more PATTERN)")?
-                    .get(1)
-                    .ok_or_else(|| Error { message: "(one-or-more PATTERN)".into(), span: pat.span() })?
+                let l = list(pat, "(one-or-more PATTERN [:each-player])")?;
+                match l.get(2).and_then(Sx::atom) {
+                    None => {}
+                    Some(":each-player") => opts.each_player = true,
+                    Some(_) => return err(pat, "(one-or-more PATTERN [:each-player])"),
+                }
+                l.get(1).ok_or_else(|| Error { message: "(one-or-more PATTERN)".into(), span: pat.span() })?
             } else {
                 pat
             };

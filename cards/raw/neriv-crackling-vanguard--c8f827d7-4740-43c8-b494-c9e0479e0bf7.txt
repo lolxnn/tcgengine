@@ -1,0 +1,11 @@
+name: Neriv, Crackling Vanguard
+oracle_id: c8f827d7-4740-43c8-b494-c9e0479e0bf7
+layout: normal
+mana_cost: {2}{R}{W}{B}
+type_line: Legendary Creature — Spirit Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, deathtouch
+  When Neriv enters, create two 1/1 red Goblin creature tokens.
+  Whenever Neriv attacks, exile a number of cards from the top of your library equal to the number of differently named tokens you control. During any turn you attacked with a commander, you may play those cards.
+keywords: Deathtouch, Flying

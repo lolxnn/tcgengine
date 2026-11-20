@@ -1,0 +1,10 @@
+name: Thunderfoot Baloth
+oracle_id: f55334d9-1ec2-4667-bf28-5a0384d6f053
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Lieutenant — As long as you control your commander, this creature gets +2/+2 and other creatures you control get +2/+2 and have trample.
+keywords: Trample, Lieutenant

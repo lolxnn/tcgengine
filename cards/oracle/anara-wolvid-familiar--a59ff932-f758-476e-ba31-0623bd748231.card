@@ -1,0 +1,12 @@
+(card "Anara, Wolvid Familiar"
+  (oracle-id "a59ff932-f758-476e-ba31-0623bd748231")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wolf beast)
+  (pt 4 4)
+  ; During your turn, commanders you control have indestructible.
+  (static :if (your-turn)
+    (affect (permanents (and commander (controlled-by you))) (add-ability (keyword indestructible))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

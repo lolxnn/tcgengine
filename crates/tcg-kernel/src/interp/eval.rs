@@ -501,7 +501,21 @@ impl Game {
         let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
         match p {
             Pred::Any => true,
-            Pred::Commander => self.state.commander_of(id).is_some(),
+            // 903.3: the designation is the card's, so a permanent that has left (sacrificed, "if
+            // the sacrificed permanent was a commander") is read through the card it became
+            // (census c6: Tevesh Szat).
+            Pred::Commander => {
+                let mut o = Some(id);
+                let mut hops = 0;
+                while let Some(x) = o {
+                    if self.state.commander_of(x).is_some() {
+                        break;
+                    }
+                    o = if self.state.object(x).is_none() && hops < 4 { self.state.successor(x) } else { None };
+                    hops += 1;
+                }
+                o.is_some()
+            }
             Pred::ArrivedThisTurn { from, discarded } => {
                 let log = self.state.log();
                 let start =

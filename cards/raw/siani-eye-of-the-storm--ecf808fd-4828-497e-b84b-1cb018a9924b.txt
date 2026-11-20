@@ -1,0 +1,11 @@
+name: Siani, Eye of the Storm
+oracle_id: ecf808fd-4828-497e-b84b-1cb018a9924b
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Djinn Monk
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Whenever Siani attacks, scry X, where X is the number of attacking creatures with flying.
+  Partner (You can have two commanders if both have partner.)
+keywords: Scry, Flying, Partner

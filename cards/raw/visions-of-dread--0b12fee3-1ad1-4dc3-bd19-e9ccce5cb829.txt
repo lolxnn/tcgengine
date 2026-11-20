@@ -1,0 +1,9 @@
+name: Visions of Dread
+oracle_id: 0b12fee3-1ad1-4dc3-bd19-e9ccce5cb829
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Target opponent puts a creature card of their choice from their graveyard onto the battlefield under your control.
+  Flashback {8}{B}{B}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

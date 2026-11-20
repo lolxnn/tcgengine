@@ -1,0 +1,194 @@
+{
+ "batch": "c6-03",
+ "cards": [
+  {
+   "oracle_id": "f55334d9-1ec2-4667-bf28-5a0384d6f053",
+   "name": "Thunderfoot Baloth",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b1e4cf31-9efe-4aca-a3ba-cc2681109a2f",
+   "name": "Wintermoor Commander",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3e2034ee-adc5-4a24-9605-c9722bf813c1",
+   "name": "SOLDIER Military Program",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "At the beginning of combat on your turn, choose one. If you control a commander, you may choose both instead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "d09c9cba-fdd2-479b-ad5d-d05181c3e3f9",
+   "name": "Fierce Guardianship",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "413bc18b-1579-41b5-a778-3a29def52bb0",
+   "name": "K-9, Mark I",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4f13ed2e-7790-499f-87bf-07480b567811",
+   "name": "Blue, Loyal Raptor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/for-each-kind-of-counter",
+     "construct": "iterating over the kinds of counters on an object (or a set of objects), binding each kind so a counter of that kind can be put on another object or given as it enters (with-counters / put-counters take only a fixed kind atom; add-counter-of-each-kind adds only to the same object)",
+     "rule": "122.1",
+     "pattern": "for each kind of counter on (?![^.]*give that permanent or player another)[^.]*counters? of that kind",
+     "corpus_matches": 4,
+     "sentence": "For each kind of counter on Blue, Loyal Raptor, each other Dinosaur you control enters with a counter of that kind on it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "01ab3603-6c2f-4d65-9bb2-da95efdbe622",
+   "name": "Halsin, Emerald Archdruid",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2837be10-23ad-49d2-943e-b1e00edbbbd9",
+   "name": "Sam, Loyal Attendant",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/activated-ability-cost-reduction",
+     "sentence": "Activated abilities of Foods you control cost {1} less to activate."
+    }
+   ]
+  },
+  {
+   "oracle_id": "2f56de72-80d7-48c6-9b57-84fbd252c699",
+   "name": "Rose Tyler",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/suspend",
+     "sentence": "Bad Wolf \u2014 Whenever Rose Tyler attacks, put a time counter on it for each suspended card you own and each other permanent you control with a time counter on it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "5b7ccdd2-40aa-4619-a147-0792dc02b2e5",
+   "name": "Martha Jones",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "53c6f2cf-ed3e-4c0c-ad42-56a6ce1622b6",
+   "name": "Livio, Oathsworn Sentinel",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4fb254cf-b60c-4a3e-b753-4213cb572837",
+   "name": "Wyll, Blade of Frontiers",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/die-roll-replacement",
+     "construct": "a replacement effect on a player rolling one or more dice (roll more dice and ignore some results); needs the die-roll event of prose/roll-a-die",
+     "rule": "706.1, 706.6, 614.1a",
+     "pattern": "if (you|a player) would roll (one or more|a) d",
+     "corpus_matches": 3,
+     "sentence": "If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/die-roll-trigger",
+     "construct": "an event pattern for a player rolling one or more dice (one trigger per roll instruction); needs the die-roll event of prose/roll-a-die",
+     "rule": "706.1, 603.2",
+     "pattern": "whenever (you|a player|an opponent|one or more players?) rolls? (one or more dice|a die|a d\\d+|the planar die)",
+     "corpus_matches": 10,
+     "sentence": "Whenever you roll one or more dice, put a +1/+1 counter on Wyll."
+    }
+   ]
+  },
+  {
+   "oracle_id": "1ba2f763-5895-4663-b38f-95591ebb2ef4",
+   "name": "Donatello, the Brains",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/token-creation-replacement-additional-tokens",
+     "construct": "a replacement on token creation that creates the original tokens plus other (differently defined) tokens; (replace (tokens-created \u2026) (modify (amount \u2026))) only changes the count of the same tokens and (instead \u2026) can't re-create the original ones",
+     "rule": "614.1a, 111.1",
+     "pattern": "those tokens plus|tokens? would be created[^.]*plus",
+     "corpus_matches": 11,
+     "sentence": "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "4a3fdb8e-4699-4bd9-84e6-3cc7fea0e1ef",
+   "name": "The Ur-Sphinx",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/batch-trigger-count",
+     "sentence": "Whenever one or more Sphinxes you control attack, each player mills that many cards. For each player, you may cast a card that player milled this way without paying its mana cost."
+    }
+   ]
+  },
+  {
+   "oracle_id": "ead75ea4-025f-443a-824f-26fef9e424db",
+   "name": "The Swarmlord",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "689cd6a8-8be0-49a6-9758-a81cc9f55cc8",
+   "name": "Haunted One",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/undying",
+     "sentence": "Commander creatures you own have \"Whenever this creature becomes tapped, it and other creatures you control that share a creature type with it each get +2/+0 and gain undying until end of turn.\""
+    }
+   ]
+  },
+  {
+   "oracle_id": "79a1783f-ea7e-4cdf-95f5-53b383d38c66",
+   "name": "Tevesh Szat, Doom of Fools",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/departed-object-was",
+     "construct": "a condition on a permanent that has left, as it last existed ('if the sacrificed permanent was a commander'): (holds X PRED) requires X to still exist, and a sacrificed cost object is the departed permanent. can-be-your-commander, the rest of the card, compose (target/census-scratch/c6-03/tevesh-reviewed.card). Found in census c6 review.",
+     "rule": "608.2h",
+     "pattern": "if the sacrificed (permanent|creature) was",
+     "corpus_matches": 0,
+     "sentence": "If you do, draw two cards, then draw another card if the sacrificed permanent was a commander."
+    }
+   ]
+  },
+  {
+   "oracle_id": "1ae29791-aa7c-4050-bf72-dd0f739b11b8",
+   "name": "Will of the Abzan",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/conditional-mode-count",
+     "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Wintermoor Commander: printed 2/* written as (pt 2 0) plus (cda-pt 2 (count Knights you control)); the CDA re-sets power to its printed 2 in layer 7a, which should be indistinguishable from printed power 2. The checker rejects a missing pt (power None vs printed 2).",
+  "Livio, Oathsworn Sentinel: 'exile it with an aegis counter on it' is written as a move to exile followed by (put-counters exiled aegis 1) in the same resolution; no precedent for counters given as a card enters exile (122.6 covers only the battlefield). The second ability moves every exiled card with an aegis counter, including ones exiled by other sources, per the ruling.",
+  "The Swarmlord: 'each time you've cast your commander from the command zone' uses (commander-casts you), the sum over both partners; with two commanders the ruling says 'your commander' is one of your choice, so the count might be meant per commander.",
+  "Martha Jones: 'Martha Jones and up to one other target creature can't be blocked this turn' is two end-of-turn effects (this, then the target); Martha herself isn't targeted. 'Whenever you sacrifice a Clue' is (sacrificed s (and (subtype clue) (controlled-by you))), which includes the Clue's own cost sacrifice (pay.rs records Cause::Sacrifice).",
+  "Thunderfoot Baloth: lieutenant written as in Angelic Field Marshal (your own commander, on the battlefield under your control, per the rulings).",
+  "Tevesh Szat (blocked, scratch only): in the +1 ability the scratch reads (holds s commander) on the sacrificed cost binding after the sacrifice; whether that reads last known information wasn't verified in play.",
+  "The Ur-Sphinx (blocked, scratch only): the rest composes as a together-mill of each player bound with `as`, then for each player a may-choose of a nonland milled card that player owns, then play-free."
+ ]
+}

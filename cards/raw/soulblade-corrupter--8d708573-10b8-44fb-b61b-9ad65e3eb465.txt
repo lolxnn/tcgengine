@@ -1,0 +1,11 @@
+name: Soulblade Corrupter
+oracle_id: 8d708573-10b8-44fb-b61b-9ad65e3eb465
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Partner with Soulblade Renewer (When this creature enters, target player may put Soulblade Renewer into their hand from their library, then shuffle.)
+  Deathtouch
+  Whenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains deathtouch until end of turn.
+keywords: Partner with, Partner, Deathtouch

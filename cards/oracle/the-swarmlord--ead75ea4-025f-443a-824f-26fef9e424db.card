@@ -1,0 +1,12 @@
+(card "The Swarmlord"
+  (oracle-id "ead75ea4-025f-443a-824f-26fef9e424db")
+  (cost {3}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes tyranid)
+  (pt 5 5)
+  ; Rapid Regeneration — The Swarmlord enters with two +1/+1 counters on it for each time you've cast your commander from the command zone this game.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 (* 2 (commander-casts you))))))
+  ; Xenos Cunning — Whenever a creature you control with a counter on it dies, draw a card.
+  (triggered (dies x (and creature (controlled-by you) (counters any >= 1)))
+    (draw you 1)))

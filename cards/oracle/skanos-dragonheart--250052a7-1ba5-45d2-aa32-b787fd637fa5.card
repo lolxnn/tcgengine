@@ -1,0 +1,17 @@
+(card "Skanos Dragonheart"
+  (oracle-id "250052a7-1ba5-45d2-aa32-b787fd637fa5")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon ranger)
+  (pt 4 4)
+  ; Whenever Skanos Dragonheart attacks, it gets +X/+X until end of turn, where X is the greatest power among other Dragons you control and Dragon cards in your graveyard.
+  ; (X is fixed on resolution; with no such Dragon or a negative greatest power, X is 0: 107.1b.)
+  (triggered (attacks x (is this))
+    (let n (max-over c (union (permanents (and (subtype dragon) other (controlled-by you)))
+                              (cards-in you graveyard (subtype dragon)))
+             (power c)))
+    (if (> n 0)
+      (effect :end-of-turn (affect this (modify-pt n n)))))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

@@ -1778,7 +1778,7 @@
     {
       "rule": "603.2c",
       "status": "implemented",
-      "reasoning": "Per-occurrence granularity by default; 'one or more' (one-or-more) triggers once per batch.",
+      "reasoning": "(one-or-more PATTERN :each-player): once per batch for each player the pattern binds (combat damage to several players at once); without it once per batch (Mindblade Render's ruling). Attack patterns with :defender are per attacked player (508.3b).",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],

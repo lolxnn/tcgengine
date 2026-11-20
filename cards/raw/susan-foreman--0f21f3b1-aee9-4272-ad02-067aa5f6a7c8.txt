@@ -1,0 +1,11 @@
+name: Susan Foreman
+oracle_id: 0f21f3b1-aee9-4272-ad02-067aa5f6a7c8
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Time Lord
+power/toughness: 1/1
+oracle_text:
+  If you would planeswalk, instead look at the top two cards of your planar deck, put one on the bottom of your planar deck and the other on top, then planeswalk.
+  {T}: Add {G}.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Doctor's companion

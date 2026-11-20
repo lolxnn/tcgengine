@@ -1,0 +1,10 @@
+name: Halsin, Emerald Archdruid
+oracle_id: 01ab3603-6c2f-4d65-9bb2-da95efdbe622
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Elf Druid
+power/toughness: 2/4
+oracle_text:
+  {1}: Until end of turn, target token you control becomes a green Bear creature with base power and toughness 4/4 in addition to its other colors and types.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

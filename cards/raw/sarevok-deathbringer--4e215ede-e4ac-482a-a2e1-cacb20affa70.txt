@@ -1,0 +1,10 @@
+name: Sarevok, Deathbringer
+oracle_id: 4e215ede-e4ac-482a-a2e1-cacb20affa70
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Human Knight
+power/toughness: 3/4
+oracle_text:
+  At the beginning of each player's end step, if no permanents left the battlefield this turn, that player loses X life, where X is Sarevok's power.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

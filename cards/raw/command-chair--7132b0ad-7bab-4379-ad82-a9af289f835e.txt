@@ -1,0 +1,9 @@
+name: Command Chair
+oracle_id: 7132b0ad-7bab-4379-ad82-a9af289f835e
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Add three mana of any one color.
+  {T}: Add X mana of any one color, where X is the greatest mana value among commanders you control.

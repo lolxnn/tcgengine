@@ -1,0 +1,8 @@
+name: Fierce Guardianship
+oracle_id: d09c9cba-fdd2-479b-ad5d-d05181c3e3f9
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  If you control a commander, you may cast this spell without paying its mana cost.
+  Counter target noncreature spell.

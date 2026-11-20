@@ -1,0 +1,10 @@
+name: The Swarmlord
+oracle_id: ead75ea4-025f-443a-824f-26fef9e424db
+layout: normal
+mana_cost: {3}{G}{U}{R}
+type_line: Legendary Creature — Tyranid
+power/toughness: 5/5
+oracle_text:
+  Rapid Regeneration — The Swarmlord enters with two +1/+1 counters on it for each time you've cast your commander from the command zone this game.
+  Xenos Cunning — Whenever a creature you control with a counter on it dies, draw a card.
+keywords: Rapid Regeneration, Xenos Cunning

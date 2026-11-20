@@ -1,0 +1,10 @@
+name: Falthis, Shadowcat Familiar
+oracle_id: 6a0b1b7e-1a93-4c00-be94-8fa56af57468
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Nightmare Cat
+power/toughness: 2/2
+oracle_text:
+  Commanders you control have menace and deathtouch.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

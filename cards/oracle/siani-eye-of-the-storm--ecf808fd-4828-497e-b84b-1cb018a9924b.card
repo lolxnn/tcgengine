@@ -1,0 +1,14 @@
+(card "Siani, Eye of the Storm"
+  (oracle-id "ecf808fd-4828-497e-b84b-1cb018a9924b")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes djinn monk)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever Siani attacks, scry X, where X is the number of attacking creatures with flying.
+  (triggered (attacks x (is this))
+    (scry you (count (permanents (and creature attacking (has flying))))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

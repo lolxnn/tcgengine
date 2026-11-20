@@ -1,0 +1,6 @@
+name: Drown in Dreams
+oracle_id: d3cec4b5-bc93-44a2-a29d-3478f0a5dac6
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Controlling a commander means that you control a permanent on the battlefield that is someone's commander. It can be yours or another player's. Controlling a commander spell on the stack will not allow you to choose both modes.
+- 2021-09-24 (wotc): You may target the same player with both modes or target different players. The effects happen in the order they're listed on the card.

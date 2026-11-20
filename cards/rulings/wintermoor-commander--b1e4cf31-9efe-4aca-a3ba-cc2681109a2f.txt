@@ -1,0 +1,7 @@
+name: Wintermoor Commander
+oracle_id: b1e4cf31-9efe-4aca-a3ba-cc2681109a2f
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): As long as Wintermoor Commander is on the battlefield, its ability will count itself, so it'll be at least 2/1.
+- 2019-10-04 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to Wintermoor Commander may become lethal if Knights you control leave the battlefield during that turn.
+- 2019-10-04 (wotc): The ability that defines Wintermoor Commander's toughness works in all zones, not just the battlefield.

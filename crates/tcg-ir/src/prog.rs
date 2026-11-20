@@ -1085,6 +1085,10 @@ pub struct TriggerOpts {
     /// judged at trigger time only: the condition is about the event, not rechecked as it
     /// resolves. 715.4 and 715.3c read it.
     pub chapter: Option<u32>,
+    /// `(one-or-more PATTERN :each-player)`: once per batch for each player the pattern binds
+    /// ("one or more creatures deal combat damage to a player": once for each player dealt
+    /// damage, 603.2c), not once per batch ("your opponents are dealt combat damage").
+    pub each_player: bool,
 }
 
 // The derived text without `chapter` when it is unset: abilities are hashed through their
@@ -1098,6 +1102,9 @@ impl core::fmt::Debug for TriggerOpts {
             .field("zone", &self.zone);
         if let Some(n) = &self.chapter {
             d.field("chapter", n);
+        }
+        if self.each_player {
+            d.field("each_player", &true);
         }
         d.finish()
     }

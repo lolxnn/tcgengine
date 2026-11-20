@@ -1,0 +1,15 @@
+(card "Thunderfoot Baloth"
+  (oracle-id "f55334d9-1ec2-4667-bf28-5a0384d6f053")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Lieutenant — As long as you control your commander, this creature gets +2/+2 and other creatures you control get +2/+2 and have trample.
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (affect this (modify-pt 2 2)))
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (affect (permanents (and creature other (controlled-by you)))
+      (modify-pt 2 2)
+      (add-ability (keyword trample)))))

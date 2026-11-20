@@ -1,0 +1,10 @@
+(card "Fierce Guardianship"
+  (oracle-id "d09c9cba-fdd2-479b-ad5d-d05181c3e3f9")
+  (cost {2}{U})
+  (types instant)
+  ; If you control a commander, you may cast this spell without paying its mana cost.
+  ; (113.6d: it functions wherever the card could be cast from; any player's commander will do.)
+  (static :zone any :if (> (count (permanents (and commander (controlled-by you)))) 0)
+    (affect you (alternative-cost (is this) (cost {0}))))
+  ; Counter target noncreature spell.
+  (spell (target t (spells (not creature))) (counter t)))

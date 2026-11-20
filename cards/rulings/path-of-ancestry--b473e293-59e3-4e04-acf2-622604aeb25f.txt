@@ -1,0 +1,11 @@
+name: Path of Ancestry
+oracle_id: b473e293-59e3-4e04-acf2-622604aeb25f
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If Path of Ancestry's last ability produces two mana (most likely due to Mana Reflection), spending those two mana to cast creature spells that share a creature type with your commander will cause two abilities to trigger. Each of those abilities will cause you to scry 1. You won't scry 2. This is true whether you spend the mana on one creature spell or two.
+- 2020-11-10 (wotc): If you cast your commander with mana from Path of Ancestry, and your commander hasn't somehow lost all of its creature types while on the stack, you'll scry 1.
+- 2020-11-10 (wotc): If you don't have a commander, Path of Ancestry's ability produces no mana.
+- 2020-11-10 (wotc): If your commander has no creature types, it can't share a creature type with any spell that you cast.
+- 2020-11-10 (wotc): If your commander is a card that has no colors in its color identity, Path of Ancestry's ability produces no mana. It doesn't produce {C}.
+- 2023-07-28 (wotc): If you have two commanders, the last ability adds one mana of any color in their combined color identities. When you spend that mana on a creature spell that shares a creature type with either of your commanders, you'll scry 1.
+- 2023-07-28 (wotc): Your commander's creature types are checked immediately after you cast a creature spell spending mana from Path of Ancestry's last ability. They aren't set before the game begins, and they may not be the same types your commander had when you activated that ability.

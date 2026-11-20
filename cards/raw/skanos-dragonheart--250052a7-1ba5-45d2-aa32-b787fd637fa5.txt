@@ -1,0 +1,10 @@
+name: Skanos Dragonheart
+oracle_id: 250052a7-1ba5-45d2-aa32-b787fd637fa5
+layout: normal
+mana_cost: {4}{G}
+type_line: Legendary Creature — Dragon Ranger
+power/toughness: 4/4
+oracle_text:
+  Whenever Skanos Dragonheart attacks, it gets +X/+X until end of turn, where X is the greatest power among other Dragons you control and Dragon cards in your graveyard.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

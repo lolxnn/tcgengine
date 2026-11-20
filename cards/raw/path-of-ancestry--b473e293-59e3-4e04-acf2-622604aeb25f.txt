@@ -1,0 +1,9 @@
+name: Path of Ancestry
+oracle_id: b473e293-59e3-4e04-acf2-622604aeb25f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add one mana of any color in your commander's color identity. When that mana is spent to cast a creature spell that shares a creature type with your commander, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry

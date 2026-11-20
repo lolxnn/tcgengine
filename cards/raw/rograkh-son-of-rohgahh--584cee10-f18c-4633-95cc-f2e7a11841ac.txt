@@ -1,0 +1,10 @@
+name: Rograkh, Son of Rohgahh
+oracle_id: 584cee10-f18c-4633-95cc-f2e7a11841ac
+layout: normal
+mana_cost: {0}
+type_line: Legendary Creature — Kobold Warrior
+power/toughness: 0/1
+oracle_text:
+  First strike, menace, trample
+  Partner (You can have two commanders if both have partner.)
+keywords: First strike, Partner, Trample, Menace

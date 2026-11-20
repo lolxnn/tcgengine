@@ -1,0 +1,11 @@
+name: Rose Tyler
+oracle_id: 2f56de72-80d7-48c6-9b57-84fbd252c699
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human
+power/toughness: 2/2
+oracle_text:
+  Rose Tyler gets +1/+1 for each time counter on it.
+  Bad Wolf — Whenever Rose Tyler attacks, put a time counter on it for each suspended card you own and each other permanent you control with a time counter on it.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Bad Wolf, Doctor's companion

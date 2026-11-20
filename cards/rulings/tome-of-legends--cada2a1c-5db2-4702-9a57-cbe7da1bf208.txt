@@ -1,0 +1,5 @@
+name: Tome of Legends
+oracle_id: cada2a1c-5db2-4702-9a57-cbe7da1bf208
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If you control another player's commander, you won't put a page counter on Tome of Legends when you attack with that creature. Similarly, if another player controls your commander, you'll still put a page counter on Tome of Legends if it attacks. (Perhaps the page is about your commander's shocking betrayal.)

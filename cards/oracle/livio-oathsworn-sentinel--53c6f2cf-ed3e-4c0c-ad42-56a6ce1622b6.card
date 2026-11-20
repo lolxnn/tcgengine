@@ -1,0 +1,18 @@
+(card "Livio, Oathsworn Sentinel"
+  (oracle-id "53c6f2cf-ed3e-4c0c-ad42-56a6ce1622b6")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; {1}{W}: Choose another target creature. Its controller may exile it with an aegis counter on it.
+  (activated (cost {1}{W})
+    (target t (permanents (and creature other)))
+    (may :by (controller-of t)
+      (as exiled (move t :to exile :cause exile))
+      (put-counters exiled aegis 1)))
+  ; {2}{W}, {T}: Return all exiled cards with aegis counters on them to the battlefield under their owners' control.
+  (activated (cost {2}{W} (tap))
+    (move (objects exile (counters aegis >= 1)) :to battlefield))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))
