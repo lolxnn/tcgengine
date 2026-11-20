@@ -103,6 +103,12 @@
   (triggered (attacks x (is this))
     (effect :end-of-turn (affect (permanents (and creature attacking other)) (modify-pt 1 0)))))
 
+; 702.108a Prowess: "Whenever you cast a noncreature spell, this creature gets +1/+1 until end of
+; turn." 702.108b: each instance triggers separately (each is its own ability).
+(defkeyword prowess ()
+  (triggered (casts s (not creature) :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 1)))))
+
 ; 702.92a Living weapon: "When this Equipment enters, create a 0/0 black Phyrexian Germ creature
 ; token, then attach this Equipment to it."
 (defkeyword living-weapon ()

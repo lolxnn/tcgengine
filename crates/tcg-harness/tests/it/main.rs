@@ -28,4 +28,5 @@ mod k8_doubts;
 mod k8_fixes;
 mod k8_multiplayer;
 mod m12;
+mod m1_constructs;
 mod properties;
