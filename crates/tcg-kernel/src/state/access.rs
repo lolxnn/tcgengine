@@ -41,6 +41,10 @@ impl State {
                 left_game: 0,
                 monarch: None,
                 adventures: Vec::new(),
+                commanders: Vec::new(),
+                commander_casts: Vec::new(),
+                commander_damage: Vec::new(),
+                commander_stays: Vec::new(),
                 triggers: Vec::new(),
                 drawn_this_turn: Vec::new(),
                 triggered_this_turn: Vec::new(),
@@ -194,6 +198,47 @@ impl State {
         self.core.turn_number
     }
 
+    /// 903.3: the owner of the commander this object is (its physical card), if it is one.
+    pub fn commander_of(&self, o: ObjectId) -> Option<PlayerId> {
+        let i = self.object(o)?.instance;
+        self.core.commanders.iter().find(|(x, _)| *x == i).map(|(_, p)| *p)
+    }
+
+    /// 903.8: how many times this commander has been cast from the command zone.
+    pub fn commander_casts(&self, o: ObjectId) -> u32 {
+        let Some(i) = self.object(o).map(|x| x.instance) else { return 0 };
+        self.core.commander_casts.iter().find(|(x, _)| *x == i).map_or(0, |(_, n)| *n)
+    }
+
+    /// 903.10a: the combat damage commanders have dealt to players: (commander's physical card,
+    /// player, total).
+    pub fn commander_damage(&self) -> &[(u32, PlayerId, u32)] {
+        &self.core.commander_damage
+    }
+
+    /// 903.9a: commanders in a graveyard or exile their owner hasn't been asked about yet.
+    pub(crate) fn commander_returns(&self) -> Vec<ObjectId> {
+        let mut out = Vec::new();
+        for p in 0..self.players() {
+            out.extend(self.player(PlayerId(p)).graveyard.iter().copied());
+        }
+        out.extend(self.exile().iter().copied());
+        out.retain(|o| self.commander_of(*o).is_some() && !self.core.commander_stays.contains(o));
+        out
+    }
+
+    /// Setup (903.6, 903.7): designate a commander; set a starting life total.
+    pub(crate) fn setup_commander(&mut self, o: ObjectId, owner: PlayerId) {
+        let i = self.object(o).expect("commander").instance;
+        self.core.commanders.push((i, owner));
+    }
+
+    pub(crate) fn setup_life(&mut self, life: i64) {
+        for p in &mut self.core.players {
+            p.life = life;
+        }
+    }
+
     /// 716.3d: whether `p` may cast `o` from exile, having sent it on an Adventure.
     pub fn on_adventure(&self, o: ObjectId, p: PlayerId) -> bool {
         self.core.adventures.contains(&(o, p))
@@ -312,7 +357,11 @@ impl State {
             Zone::Battlefield => self.core.battlefield.push(id),
             Zone::Hand => self.core.players[owner.0 as usize].hand.push(id),
             Zone::Graveyard => self.core.players[owner.0 as usize].graveyard.push(id),
-            _ => unreachable!("setup places cards in libraries, hands, graveyards and on the battlefield"),
+            // 903.6: commanders begin the game in the command zone.
+            Zone::Command => self.core.command.push(id),
+            _ => {
+                unreachable!("setup places cards in libraries, hands, graveyards, the battlefield and the command zone")
+            }
         }
         Some(id)
     }

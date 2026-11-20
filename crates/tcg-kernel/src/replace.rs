@@ -50,6 +50,8 @@ struct Pend {
     /// `None`: the event is its own lineage.
     lineage: Option<EventId>,
     applied: Vec<RuleKey>,
+    /// 903.9b: its owner has been asked about the command zone for this event.
+    commander_asked: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -58,6 +60,8 @@ enum Wait {
     Choose(Vec<(EventRule, Vec<Value>)>),
     /// 614.1: whether to apply this optional replacement.
     May(Box<(EventRule, Vec<Value>)>),
+    /// 903.9b: whether to put this commander into the command zone instead.
+    Commander,
 }
 
 #[derive(Clone, Debug)]
@@ -76,6 +80,7 @@ impl ProposeFrame {
                 cause,
                 lineage: inherit.map(|i| i.lineage),
                 applied: inherit.map(|i| i.applied.clone()).unwrap_or_default(),
+                commander_asked: false,
             })
             .collect();
         ProposeFrame { queue, done: Vec::new(), wait: None }
@@ -85,7 +90,7 @@ impl ProposeFrame {
     pub fn mixed(events: Vec<(Cause, Event)>) -> ProposeFrame {
         let queue = events
             .into_iter()
-            .map(|(cause, event)| Pend { event, cause, lineage: None, applied: Vec::new() })
+            .map(|(cause, event)| Pend { event, cause, lineage: None, applied: Vec::new(), commander_asked: false })
             .collect();
         ProposeFrame { queue, done: Vec::new(), wait: None }
     }
@@ -117,6 +122,22 @@ impl Game {
                     return Next::Then(propose(Cause::Procedure, follow));
                 }
                 return Next::Pop;
+            }
+            // 903.9b: a commander that would be put into its owner's hand or library may be put
+            // into the command zone instead: its owner chooses (this may apply again to the same
+            // event after other replacements, an exception to 614.5).
+            if let Event::Move { object, to: Zone::Hand | Zone::Library, .. } = f.queue[0].event
+                && !f.queue[0].commander_asked
+                && let Some(owner) = self.state.commander_of(object)
+                && self.state.object(object).is_some_and(|o| o.zone != Zone::Command)
+            {
+                f.queue[0].commander_asked = true;
+                f.wait = Some(Wait::Commander);
+                return Next::Ask(
+                    Frame::Propose(f),
+                    owner,
+                    DecisionKind::YesNo { reason: Reason::CommandZone(object) },
+                );
             }
             // 702.34a: a spell cast with flashback is exiled instead of going anywhere else.
             if let Event::Move { object, to, .. } = &mut f.queue[0].event
@@ -174,7 +195,10 @@ impl Game {
                     let cause = p.cause;
                     f.done.push(p);
                     for (i, r) in results.into_iter().enumerate() {
-                        f.queue.insert(i, Pend { event: r, cause, lineage: None, applied: Vec::new() });
+                        f.queue.insert(
+                            i,
+                            Pend { event: r, cause, lineage: None, applied: Vec::new(), commander_asked: false },
+                        );
                     }
                 }
                 1 => {
@@ -210,6 +234,13 @@ impl Game {
                     f.queue[0].applied.push(rule.key);
                     Next::Keep(Frame::Propose(f))
                 }
+            }
+            (Some(Wait::Commander), Response::Bool(yes)) => {
+                if yes && let Event::Move { to, position, .. } = &mut f.queue[0].event {
+                    *to = Zone::Command;
+                    *position = Position::Top;
+                }
+                Next::Keep(Frame::Propose(f))
             }
             (w, r) => unreachable!("propose response {r:?} while waiting for {w:?}"),
         }
@@ -292,7 +323,16 @@ impl Game {
                         if amount > 0 {
                             let companion = Event::PutCounters { object: *object, kind: kind.clone(), amount };
                             let cause = f.queue[0].cause;
-                            f.queue.insert(1, Pend { event: companion, cause, lineage: None, applied: Vec::new() });
+                            f.queue.insert(
+                                1,
+                                Pend {
+                                    event: companion,
+                                    cause,
+                                    lineage: None,
+                                    applied: Vec::new(),
+                                    commander_asked: false,
+                                },
+                            );
                         }
                         continue;
                     }

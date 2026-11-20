@@ -71,7 +71,7 @@ fn random_games_with_any_number_of_players() {
     let limits = Limits { max_turns: 24, ..Limits::default() };
     for players in 2..=6usize {
         for seed in 0..seeds(3).min(20) {
-            let options = Options { attack: attack[(seed % 3) as usize] };
+            let options = Options { attack: attack[(seed % 3) as usize], ..Options::default() };
             let mut g = Game::new(db.clone(), random_setup_n(&db, seed, limits, players, options)).unwrap();
             let objects = g.card_count();
             let mut rng = Pcg64::new(u128::from(seed), 3);

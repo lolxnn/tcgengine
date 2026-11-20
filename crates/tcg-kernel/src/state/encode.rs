@@ -126,6 +126,11 @@ impl State {
                 s.u8(0x53);
                 s.u8(d.half);
             }
+            // 903.8: written only when set (earlier encodings unchanged).
+            if d.tax != 0 {
+                s.u8(0x54);
+                s.u32(d.tax);
+            }
             s.len(d.targets.len());
             for t in &d.targets {
                 match t {
@@ -193,6 +198,27 @@ impl State {
                 o.canon(s);
                 p.canon(s);
             }
+        }
+        // 903: written only in a Commander game (earlier encodings unchanged).
+        if !c.commanders.is_empty() {
+            s.u8(0x43);
+            s.len(c.commanders.len());
+            for (i, p) in &c.commanders {
+                s.u32(*i);
+                p.canon(s);
+            }
+            s.len(c.commander_casts.len());
+            for (i, n) in &c.commander_casts {
+                s.u32(*i);
+                s.u32(*n);
+            }
+            s.len(c.commander_damage.len());
+            for (i, p, n) in &c.commander_damage {
+                s.u32(*i);
+                p.canon(s);
+                s.u32(*n);
+            }
+            c.commander_stays.canon(s);
         }
         // 726: written only once there is a monarch (earlier encodings unchanged).
         if let Some(m) = c.monarch {

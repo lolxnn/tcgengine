@@ -64,13 +64,31 @@ impl State {
                     && self.stack_data(*object).is_some_and(|d| d.adventure))
                 .then_some(o.controller);
                 let gone_from_exile = *from == Zone::Exile;
+                // 903.8: a commander cast from the command zone: its tax, and one more cast.
+                let commander_cast = (*from == Zone::Command && *to == Zone::Stack && env.cause == Cause::Cast)
+                    .then_some(o.instance)
+                    .filter(|i| self.core.commanders.iter().any(|(x, _)| x == i));
                 let moved = self.relocate(db, *object, *to, *position, *tapped, *controller)?;
                 if let Some(p) = adventure {
                     self.core.adventures.push((moved, p));
                 }
+                if let Some(i) = commander_cast {
+                    let n = match self.core.commander_casts.iter_mut().find(|(x, _)| *x == i) {
+                        Some((_, n)) => {
+                            *n += 1;
+                            *n - 1
+                        }
+                        None => {
+                            self.core.commander_casts.push((i, 1));
+                            0
+                        }
+                    };
+                    self.stack_data_mut(moved).tax = 2 * n;
+                }
                 if gone_from_exile {
                     self.core.adventures.retain(|(x, _)| x != object);
                 }
+                self.core.commander_stays.retain(|x| x != object);
                 *new = Some(moved);
                 self.core.successors.push((*object, moved));
                 // 614.12a: what was chosen or set up as it entered belongs to the permanent.
@@ -135,7 +153,19 @@ impl State {
             Event::Mulligan { player, count } => self.core.players[player.0 as usize].mulligans = *count,
             Event::Tap { object } => self.object_mut(*object).tapped = true,
             Event::Untap { object } => self.object_mut(*object).tapped = false,
-            Event::Damage { source, to, amount, deathtouch, wither, infect, .. } => {
+            Event::Damage { source, to, amount, combat, deathtouch, wither, infect, .. } => {
+                // 903.10a: combat damage a commander deals to a player, kept per physical card.
+                if let DamageTarget::Player(p) = to
+                    && *combat
+                    && *amount > 0
+                    && let Some(i) = self.core.objects.get(source.0).map(|o| o.instance)
+                    && self.core.commanders.iter().any(|(x, _)| *x == i)
+                {
+                    match self.core.commander_damage.iter_mut().find(|(x, q, _)| *x == i && q == p) {
+                        Some((_, _, n)) => *n = n.saturating_add(*amount),
+                        None => self.core.commander_damage.push((i, *p, *amount)),
+                    }
+                }
                 if let DamageTarget::Object(o) = to
                     && *amount > 0
                 {
@@ -525,6 +555,7 @@ impl State {
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
             Event::Half { object, half } => self.stack_data_mut(*object).half = *half,
+            Event::CommanderStays { object } => self.core.commander_stays.push(*object),
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),

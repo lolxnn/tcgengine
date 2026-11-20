@@ -29,6 +29,9 @@ impl Game {
             st.object(o).is_some_and(|x| x.owner == p || self.may_play(p, o))
                 && (!self.permissions(p, o).is_empty() || st.on_adventure(o, p))
         });
+        // 903.8: a commander its owner may cast from the command zone.
+        let from_graveyard =
+            from_graveyard.chain(st.command().iter().copied().filter(|&o| st.commander_of(o) == Some(p)));
         let top: Vec<ObjectId> = st
             .player(p)
             .library
@@ -189,6 +192,16 @@ impl Game {
     /// The ways `p` may cast `o` now (601.2b, 601.3, 118.9): the normal permission (from the
     /// hand, or the top of the library under a rule) and permissions from effects, each with
     /// the mana cost or an alternative cost.
+    /// 903.8: the commander tax on casting this object: {2} for each earlier cast from the command
+    /// zone (for a commander there), or what it was cast with (a spell on the stack).
+    pub(crate) fn commander_tax(&self, o: ObjectId) -> u32 {
+        match self.state.object(o).map(|x| x.zone) {
+            Some(Zone::Command) if self.state.commander_of(o).is_some() => 2 * self.state.commander_casts(o),
+            Some(Zone::Stack) => self.state.stack_data(o).map_or(0, |d| d.tax),
+            _ => 0,
+        }
+    }
+
     /// 702.37e: the face-down permanents `p` controls that have morph and whose morph cost they
     /// can pay now.
     pub(crate) fn turnable_face_up(&self, p: PlayerId) -> Vec<ObjectId> {
@@ -313,6 +326,12 @@ impl Game {
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
         if obj.zone == Zone::Hand || top {
+            out.extend(normal(false));
+            out.extend(adventure.clone());
+            out.extend(back.clone());
+        }
+        // 903.8: a commander may be cast from the command zone by its owner.
+        if obj.zone == Zone::Command && self.state.commander_of(o) == Some(p) {
             out.extend(normal(false));
             out.extend(adventure.clone());
             out.extend(back.clone());
@@ -455,7 +474,9 @@ impl Game {
 
     /// 601.2f: the total mana cost from a base (the mana cost or an alternative cost).
     pub(super) fn total_from(&self, card: ObjectId, mut m: ManaCost) -> ManaCost {
-        // 601.2f: increases, then reductions; the generic part can't go below {0}.
+        // 903.8: the commander tax is an additional cost; 601.2f: increases, then reductions; the
+        // generic part can't go below {0}.
+        m.generic += self.commander_tax(card);
         m.generic = m.generic.saturating_add_signed(self.cost_change(card));
         // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
         let x = m.x * self.state.stack_data(card).map_or(0, |d| d.x);

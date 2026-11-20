@@ -75,6 +75,8 @@ pub enum LossReason {
     Poison,
     /// 104.2b: another player won the game by an effect.
     OpponentWon,
+    /// 903.10a, 704.6c: 21 or more combat damage from one commander.
+    CommanderDamage,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -344,6 +346,10 @@ pub enum Event {
     },
     /// 716.3b: the spell is being cast as an Adventure.
     Adventure {
+        object: ObjectId,
+    },
+    /// 903.9a: its owner left this commander where it is (asked once for this object).
+    CommanderStays {
         object: ObjectId,
     },
     /// 709.3: the half of a split card being cast (1: left, 2: right).

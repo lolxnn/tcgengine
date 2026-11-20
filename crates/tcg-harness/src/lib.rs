@@ -394,6 +394,8 @@ pub struct Spec<'a> {
     pub graveyard: Vec<&'a str>,
     /// The library's cards (shuffled at 103.3); `None`: 30 Plains.
     pub library: Option<Vec<&'a str>>,
+    /// 903.3: commanders (a Commander game: `Options.commander`).
+    pub commanders: Vec<&'a str>,
 }
 
 pub const P0: PlayerId = PlayerId(0);
@@ -415,11 +417,16 @@ pub fn scenario_start_n(sides: Vec<Spec>, options: Options) -> Driver {
 /// `scenario` with the real card pool plus these cards (rules tests that need a card shape no
 /// printed card has).
 pub fn scenario_with(extra: Vec<tcg_ir::CardDef>, p0: Spec, p1: Spec) -> Driver {
+    scenario_with_n(extra, vec![p0, p1], Options::default())
+}
+
+/// `scenario_with` for any number of players, with these options.
+pub fn scenario_with_n(extra: Vec<tcg_ir::CardDef>, sides: Vec<Spec>, options: Options) -> Driver {
     let root = repo_root();
     let mut cards = pool(&root);
     cards.extend(extra);
     let db = Arc::new(CardDb::with_keywords(cards, keywords(&root)).expect("card pool fits"));
-    let mut d = scenario_start_db(db, vec![p0, p1], Options::default());
+    let mut d = scenario_start_db(db, sides, options);
     d.pass_until(|g| {
         g.step() == Some(Step::PrecombatMain) && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Priority))
     });
@@ -429,7 +436,7 @@ pub fn scenario_with(extra: Vec<tcg_ir::CardDef>, p0: Spec, p1: Spec) -> Driver 
 fn scenario_start_db(db: Arc<CardDb>, sides: Vec<Spec>, options: Options) -> Driver {
     let id = |n: &str| db.find(n).unwrap_or_else(|| panic!("{n} not in the pool"));
     for s in &sides {
-        for n in s.battlefield.iter().chain(&s.hand).chain(&s.graveyard) {
+        for n in s.battlefield.iter().chain(&s.hand).chain(&s.graveyard).chain(&s.commanders) {
             assert!(db.support(id(n)).unwrap().is_ok(), "{n} is gated: {:?}", db.support(id(n)));
         }
     }
@@ -441,6 +448,7 @@ fn scenario_start_db(db: Arc<CardDb>, sides: Vec<Spec>, options: Options) -> Dri
         battlefield: s.battlefield.iter().map(|n| id(n)).collect(),
         hand: s.hand.iter().map(|n| id(n)).collect(),
         graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
+        commanders: s.commanders.iter().map(|n| id(n)).collect(),
     };
     let setup = Setup { players: sides.iter().map(side).collect(), seed: 1, limits: Limits::default(), options };
     Driver::start(db, setup)

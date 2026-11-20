@@ -42,12 +42,15 @@ pub struct PlayerSetup {
     pub hand: Vec<CardId>,
     /// Scenario setup: cards in the graveyard. Empty in a normal game.
     pub graveyard: Vec<CardId>,
+    /// 903.3, 702.124: with the Commander variant, this player's commander (or two, partners),
+    /// besides the deck; they begin the game in the command zone (903.6).
+    pub commanders: Vec<CardId>,
 }
 
 impl PlayerSetup {
     /// A normal game: just a deck.
     pub fn deck(deck: Vec<CardId>) -> PlayerSetup {
-        PlayerSetup { deck, battlefield: Vec::new(), hand: Vec::new(), graveyard: Vec::new() }
+        PlayerSetup { deck, battlefield: Vec::new(), hand: Vec::new(), graveyard: Vec::new(), commanders: Vec::new() }
     }
 }
 
@@ -73,6 +76,27 @@ pub enum AttackOption {
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Options {
     pub attack: AttackOption,
+    /// 903: the Commander variant (`None`: a normal game).
+    pub commander: Option<CommanderOptions>,
+}
+
+/// 903: the Commander variant's settings (docs/plans/commander.md).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct CommanderOptions {
+    /// 903.7: each player's starting life total.
+    pub starting_life: i64,
+    /// 903.10a, 704.6c: the combat damage from one commander that makes a player lose (`None`:
+    /// no such loss, Brawl 903.12h).
+    pub commander_damage: Option<u32>,
+    /// 903.5: check deck construction (100 cards, singleton, color identity) at setup. Off for
+    /// scenarios with small decks.
+    pub check_decks: bool,
+}
+
+impl Default for CommanderOptions {
+    fn default() -> Self {
+        CommanderOptions { starting_life: 40, commander_damage: Some(21), check_decks: true }
+    }
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -94,6 +118,8 @@ pub enum SetupError {
     /// A scenario permanent that isn't a permanent card.
     NotAPermanent(CardId),
     TooManyObjects,
+    /// 903.3, 903.5: an illegal commander or Commander deck, or commanders without the variant.
+    Commander(alloc::string::String),
 }
 
 impl Canon for Setup {
@@ -104,6 +130,11 @@ impl Canon for Setup {
             p.battlefield.canon(s);
             p.hand.canon(s);
             p.graveyard.canon(s);
+            // Written only when there are some (earlier encodings unchanged).
+            if !p.commanders.is_empty() {
+                s.u8(0x43);
+                p.commanders.canon(s);
+            }
         }
         s.u64(self.seed);
         s.u32(self.limits.max_objects);
@@ -111,5 +142,11 @@ impl Canon for Setup {
         s.u32(self.limits.max_batches_per_turn);
         s.u32(self.limits.max_turns);
         s.u8(self.options.attack as u8);
+        if let Some(c) = &self.options.commander {
+            s.u8(0x43);
+            s.i64(c.starting_life);
+            s.u32(c.commander_damage.unwrap_or(0));
+            s.bool(c.check_decks);
+        }
     }
 }

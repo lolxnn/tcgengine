@@ -803,6 +803,7 @@ mod tests {
             battlefield: Vec::new(),
             hand: Vec::new(),
             graveyard: Vec::new(),
+            commanders: Vec::new(),
         };
         let setup = crate::setup::Setup {
             players: alloc::vec![side(), side()],

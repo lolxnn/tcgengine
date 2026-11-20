@@ -144,6 +144,8 @@ pub(crate) struct StackData {
     pub adventure: bool,
     /// 709.3b: the half of a split card being cast (1: left, 2: right; 0: not a split spell).
     pub half: u8,
+    /// 903.8: the commander tax it was cast with (generic mana added to its total cost).
+    pub tax: u32,
 }
 
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it
@@ -362,6 +364,15 @@ pub(crate) struct Core {
     monarch: Option<PlayerId>,
     /// 716.3d: cards exiled by resolving as an Adventure, and who may cast them from exile.
     adventures: Vec<(ObjectId, PlayerId)>,
+    /// 903.3: the commanders, by physical card (`Object::instance`, constant across zones), and
+    /// their owners.
+    commanders: Vec<(u32, PlayerId)>,
+    /// 903.8: how many times each commander has been cast from the command zone.
+    commander_casts: Vec<(u32, u32)>,
+    /// 903.10a: combat damage dealt by each commander to each player over the game.
+    commander_damage: Vec<(u32, PlayerId, u32)>,
+    /// 903.9a: commander objects in a graveyard or exile their owner chose to leave there.
+    commander_stays: Vec<ObjectId>,
     /// 603.3: triggered abilities waiting to be put on the stack, in trigger order.
     triggers: Vec<PendingTrigger>,
     /// Turn history (S8, S13): cards drawn and abilities triggered this turn.

@@ -20,6 +20,11 @@ impl Game {
             } else if poison >= 10 {
                 // 704.5c
                 out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::Poison }));
+            } else if let Some(n) = self.setup().options.commander.and_then(|c| c.commander_damage)
+                && self.state.commander_damage().iter().any(|(_, q, d)| *q == p && *d >= n)
+            {
+                // 704.6c, 903.10a: 21 or more combat damage from the same commander.
+                out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::CommanderDamage }));
             }
         }
         // 704.5d: a token in a zone other than the battlefield ceases to exist.

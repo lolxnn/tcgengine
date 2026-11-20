@@ -65,6 +65,8 @@ pub enum Reason {
     Kicker,
     /// 704.5j: the legendary permanent to keep.
     LegendRule,
+    /// 903.9: whether to put this commander into the command zone.
+    CommandZone(ObjectId),
     /// Choose a color: W U B R G = 0..5 (105.1).
     ChooseColor,
     /// Choose a card name (201.3): the answer is an index into `cards`.

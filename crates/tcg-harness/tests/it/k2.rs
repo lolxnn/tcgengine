@@ -25,6 +25,7 @@ fn scenario(p0: Spec, p1: Spec) -> Driver {
             battlefield: s.battlefield.iter().map(|n| id(n)).collect(),
             hand: s.hand.iter().map(|n| id(n)).collect(),
             graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
+            commanders: Vec::new(),
         }
     };
     let setup =

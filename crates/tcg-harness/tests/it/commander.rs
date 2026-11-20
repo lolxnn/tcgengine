@@ -55,3 +55,187 @@ fn command_zone_abilities() {
     assert_eq!(d.game.view(Audience::Omniscient).command.len(), 2);
     let _ = P1;
 }
+
+fn commander_game() -> Options {
+    Options {
+        commander: Some(CommanderOptions { check_decks: false, ..CommanderOptions::default() }),
+        ..Options::default()
+    }
+}
+
+/// C1: a Commander game begins with each commander in the command zone and 40 life; its owner
+/// may cast it from there, for {2} more for each earlier cast from the command zone.
+/// CR: 903.6, 903.7, 903.8
+#[test]
+fn commander_cast_and_tax() {
+    let src = r#"(card "To Command" (cost {G}) (types sorcery)
+  (spell (target t (permanents creature)) (move t :to command)))"#;
+    let mut d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![
+            Spec {
+                battlefield: vec!["Forest"; 7],
+                hand: vec!["To Command"],
+                commanders: vec!["Melira, Sylvok Outcast"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let v = d.game.view(Audience::Omniscient);
+    assert_eq!((v.players[0].life, v.players[1].life), (40, 40), "903.7");
+    let melira = v.command.iter().map(|o| o.id).next().expect("903.6: in the command zone");
+    assert!(legal(&d).contains(&Response::Cast(melira)), "903.8: castable from the command zone");
+    let untapped = |d: &Driver| {
+        d.game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .filter(|o| !o.tapped && d.game.chars(o.id).is_some_and(|c| c.is(tcg_ir::CardType::Land)))
+            .count()
+    };
+    d.answer(Response::Cast(melira));
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(untapped(&d), 5, "the first cast: {{1}}{{G}}");
+    let on = d.find(P0, "Melira, Sylvok Outcast", true);
+    d.cast(P0, "To Command", &[TargetChoice::Object(on)], vec![]);
+    idle(&mut d);
+    let back = d.game.view(Audience::Omniscient).command.iter().map(|o| o.id).next().expect("back in the command zone");
+    assert!(legal(&d).contains(&Response::Cast(back)));
+    d.answer(Response::Cast(back));
+    d.pay(vec![]);
+    idle(&mut d);
+    assert_eq!(untapped(&d), 0, "the second cast: {{1}}{{G}} and {{2}} of tax");
+    assert!(d.game.battlefield().iter().any(|&o| d.game.chars(o).is_some_and(|c| c.name.starts_with("Melira"))));
+}
+
+fn legal(d: &Driver) -> Vec<Response> {
+    let mut out = Vec::new();
+    d.game.legal(&mut out);
+    out
+}
+
+fn yes_no_command_zone(d: &Driver) -> Option<ObjectId> {
+    match d.game.pending().map(|p| &p.kind) {
+        Some(DecisionKind::YesNo { reason: Reason::CommandZone(o) }) => Some(*o),
+        _ => None,
+    }
+}
+
+/// 903.9b: a commander that would go to its owner's hand may go to the command zone instead (the
+/// owner chooses); 903.9a: one put into a graveyard may be put into the command zone as a
+/// state-based action, or left there (and not asked again for that object).
+/// CR: 903.9a, 903.9b, 704.6d
+#[test]
+fn commander_returns() {
+    let src = r#"(card "To Hand" (cost {G}) (types instant)
+  (spell (target t (permanents creature)) (move t :to hand)))"#;
+    for (bounce, yes) in [(true, true), (true, false), (false, true), (false, false)] {
+        let mut d = tcg_harness::scenario_with_n(
+            cards(src),
+            vec![
+                Spec {
+                    battlefield: vec!["Forest"; 3],
+                    hand: vec!["To Hand"],
+                    commanders: vec!["Melira, Sylvok Outcast"],
+                    ..Spec::default()
+                },
+                Spec { battlefield: vec!["Mountain"], hand: vec!["Shock"], ..Spec::default() },
+            ],
+            commander_game(),
+        );
+        let melira = d.game.view(Audience::Omniscient).command[0].id;
+        d.answer(Response::Cast(melira));
+        d.pay(vec![]);
+        idle(&mut d);
+        let on = d.find(P0, "Melira, Sylvok Outcast", true);
+        if bounce {
+            d.cast(P0, "To Hand", &[TargetChoice::Object(on)], vec![]);
+        } else {
+            d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+            d.cast(P1, "Shock", &[TargetChoice::Object(on)], vec![]);
+        }
+        d.pass_until(|g| {
+            matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::YesNo { reason: Reason::CommandZone(_) }))
+        });
+        assert_eq!(d.game.pending().unwrap().decider, P0, "its owner chooses");
+        d.answer(Response::Bool(yes));
+        idle(&mut d);
+        let v = d.game.view(Audience::Omniscient);
+        let in_command = v.command.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name.starts_with("Melira")));
+        assert_eq!(in_command, yes, "bounce {bounce}: {yes}");
+        if !yes {
+            let elsewhere = if bounce { &v.players[0].hand } else { &v.players[0].graveyard };
+            assert!(elsewhere.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name.starts_with("Melira"))));
+            assert!(yes_no_command_zone(&d).is_none(), "not asked again");
+        }
+    }
+}
+
+/// 903.10a: a player dealt enough combat damage by the same commander loses (21; 5 here, set by
+/// the option); two commanders (partners) count separately (702.124d).
+/// CR: 903.10a, 704.6c, 702.124d
+#[test]
+fn commander_damage() {
+    let options = Options {
+        commander: Some(CommanderOptions {
+            check_decks: false,
+            commander_damage: Some(5),
+            ..CommanderOptions::default()
+        }),
+        ..Options::default()
+    };
+    let mut d = tcg_harness::scenario_with_n(
+        Vec::new(),
+        vec![
+            Spec {
+                battlefield: vec!["Forest"; 6],
+                commanders: vec!["Melira, Sylvok Outcast", "Thrun, the Last Troll"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        options,
+    );
+    for _ in 0..2 {
+        let c = d.game.view(Audience::Omniscient).command[0].id;
+        d.answer(Response::Cast(c));
+        d.pay(vec![]);
+        idle(&mut d);
+    }
+    let attack_all = |d: &mut Driver, turn: u32| {
+        d.pass_until(|g| {
+            g.turn_number() == turn
+                && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers)))
+        });
+        let mine: Vec<ObjectId> = d
+            .game
+            .battlefield()
+            .iter()
+            .copied()
+            .filter(|&o| d.game.chars(o).is_some_and(|c| c.is(tcg_ir::CardType::Creature)))
+            .collect();
+        for a in mine {
+            d.answer(Response::Attack { attacker: a, defender: P1 });
+        }
+        let mut l = Vec::new();
+        d.game.legal(&mut l);
+        if l.contains(&Response::Done) {
+            d.answer(Response::Done);
+        }
+        d.pass_until(|g| g.step() == Some(Step::EndOfCombat) || g.outcome().is_some());
+    };
+    attack_all(&mut d, 3);
+    assert_eq!(d.game.view(Audience::Omniscient).players[1].life, 34, "2 + 4");
+    assert!(d.game.outcome().is_none(), "6 in all, but under 5 from each commander");
+    attack_all(&mut d, 5);
+    assert!(d.game.outcome().is_some(), "Thrun has now dealt 8: P1 loses");
+    assert!(
+        d.game
+            .log()
+            .iter()
+            .any(|e| matches!(e.env.event, Event::LoseGame { player: P1, reason: LossReason::CommanderDamage }))
+    );
+}

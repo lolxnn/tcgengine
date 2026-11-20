@@ -55,7 +55,7 @@ fn three(p0: Vec<&'static str>, p1: Vec<&'static str>, p2: Vec<&'static str>, at
             Spec { battlefield: p1, ..Spec::default() },
             Spec { battlefield: p2, ..Spec::default() },
         ],
-        Options { attack },
+        Options { attack, ..Options::default() },
     )
 }
 

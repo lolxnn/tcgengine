@@ -70,6 +70,10 @@ pub(crate) enum Frame {
     Legend {
         from: Vec<ObjectId>,
     },
+    /// 903.9a, 704.6d: whether the owner puts this commander into the command zone.
+    CommandReturn {
+        object: ObjectId,
+    },
     /// v0.5 §5.3.2: one batch of simultaneous events through the replacement step.
     Propose(Box<ProposeFrame>),
     /// 508.1
@@ -209,6 +213,19 @@ impl Game {
                 } else {
                     Next::Ask(Frame::Priority { player, passes, sba }, player, DecisionKind::Priority)
                 }
+            }
+            // 903.9a, 704.6d: a commander put into a graveyard or exile since the last check: its
+            // owner may put it into the command zone (a state-based action with a choice).
+            Frame::Sba if let Some(object) = self.state.commander_returns().first().copied() => {
+                Next::Call(Frame::Sba, Frame::CommandReturn { object })
+            }
+            Frame::CommandReturn { object } => {
+                let owner = self.state.commander_of(object).expect("a commander");
+                Next::Ask(
+                    Frame::CommandReturn { object },
+                    owner,
+                    DecisionKind::YesNo { reason: Reason::CommandZone(object) },
+                )
             }
             // 704.5j: the legend rule needs the controller's choice.
             Frame::Sba if self.legend_violation().is_some() => {
@@ -394,6 +411,11 @@ impl Game {
             }
             (Frame::Attackers { declared, at }, Response::Done) => self.pay_to_attack(declared, at),
             // 704.5j: the rest are put into their owners' graveyards.
+            (Frame::CommandReturn { object }, Response::Bool(yes)) => {
+                let e =
+                    if yes { move_to(object, Zone::Command, Position::Top) } else { Event::CommanderStays { object } };
+                Next::Then(propose(Cause::Sba, alloc::vec![e]))
+            }
             (Frame::Legend { from }, Response::Object(keep)) => {
                 let events = from
                     .into_iter()

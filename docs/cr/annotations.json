@@ -3433,6 +3433,18 @@
       "text_hash": "2cdce6b8d9a66924"
     },
     {
+      "rule": "702.124d",
+      "status": "implemented",
+      "reasoning": "Tax and commander damage are kept per commander.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "389bffe944573fec"
+    },
+    {
       "rule": "702.168a",
       "status": "implemented",
       "reasoning": "defkeyword disguise ((c cost)): cast face down like morph (CastMode.down_as = FaceDown::Ward); face down it has ward {2} (base_chars).",
@@ -3628,6 +3640,30 @@
         "saga"
       ],
       "text_hash": "32d056618a25e7fc"
+    },
+    {
+      "rule": "704.6c",
+      "status": "implemented",
+      "reasoning": "903.10a.",
+      "code": [
+        "crates/tcg-kernel/src/frames/sba.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "7c83cf6cca1e3060"
+    },
+    {
+      "rule": "704.6d",
+      "status": "implemented",
+      "reasoning": "903.9a.",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "97a501902620c335"
     },
     {
       "rule": "705.1",
@@ -4481,6 +4517,94 @@
         "multiplayer"
       ],
       "text_hash": "1d70437d2a618780"
+    },
+    {
+      "rule": "903.3",
+      "status": "partial",
+      "reasoning": "PlayerSetup.commanders (one or two) with Options.commander; the designation is kept by physical card (Object::instance) in Core.commanders, so it follows the card across zones. Eligibility is checked with the deck checks (C2).",
+      "code": [
+        "crates/tcg-kernel/src/setup.rs",
+        "crates/tcg-kernel/src/state/access.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "a89487d933e6a845"
+    },
+    {
+      "rule": "903.6",
+      "status": "implemented",
+      "reasoning": "Game::new puts each commander into the command zone at setup (setup_card Command), before the library is shuffled.",
+      "code": [
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "cde52d1bfa2b90af"
+    },
+    {
+      "rule": "903.7",
+      "status": "implemented",
+      "reasoning": "CommanderOptions.starting_life (40) sets each life total at setup.",
+      "code": [
+        "crates/tcg-kernel/src/game.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "8d2df2f91a2feb3c"
+    },
+    {
+      "rule": "903.8",
+      "status": "implemented",
+      "reasoning": "castable and cast_modes offer a commander in the command zone to its owner; commander_tax adds {2} per earlier cast from there to the total cost (before reductions, 601.2f); the cast move counts it and records the tax on the spell (StackData.tax). Counted per commander (702.124d).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "34b18c8ceba26cae"
+    },
+    {
+      "rule": "903.9a",
+      "status": "implemented",
+      "reasoning": "Frame::CommandReturn in the state-based action step: a commander in a graveyard or exile not yet asked about; its owner chooses; declining records CommanderStays for that object (asked again only once it moves).",
+      "code": [
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/state/access.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "9a4eb0605c166ff9"
+    },
+    {
+      "rule": "903.9b",
+      "status": "implemented",
+      "reasoning": "step_propose: a commander's move to its owner's hand or library asks the owner (Reason::CommandZone); yes: to the command zone instead. Asked once per proposed event.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "b8821cb121950b49"
+    },
+    {
+      "rule": "903.10a",
+      "status": "implemented",
+      "reasoning": "Combat damage by a commander to a player is accumulated per (physical card, player) in apply; the state-based action loses the game at CommanderOptions.commander_damage (21).",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/frames/sba.rs"
+      ],
+      "tags": [
+        "commander"
+      ],
+      "text_hash": "67cea4dcfbe9185b"
     }
   ]
 }

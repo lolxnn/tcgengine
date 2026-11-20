@@ -310,6 +310,7 @@ impl Session {
                     format!("Have {} assign its combat damage as though it weren't blocked?", self.name_now(g, *o))
                 }
                 Reason::DiscardToHandSize => "Discard down to seven cards".into(),
+                Reason::CommandZone(o) => format!("Put {} into the command zone?", self.name_now(g, *o)),
                 Reason::CombatDamageTo(o) => format!("Combat damage to {}", self.name(*o)),
                 Reason::Effect => resolving.as_ref().map_or_else(|| "Choose".into(), |n| format!("{n}: choose")),
                 Reason::Cost => resolving

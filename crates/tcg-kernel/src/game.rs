@@ -108,7 +108,14 @@ impl Game {
         let mut state = State::new(setup.players.len() as u8, setup.seed, setup.limits);
         for (seat, p) in setup.players.iter().enumerate() {
             let owner = PlayerId(seat as u8);
-            for &card in p.deck.iter().chain(&p.battlefield).chain(&p.hand).chain(&p.graveyard) {
+            // 903.3: commanders only in a Commander game, one or two.
+            if !p.commanders.is_empty() && setup.options.commander.is_none() {
+                return Err(SetupError::Commander("commanders without the Commander variant".into()));
+            }
+            if p.commanders.len() > 2 {
+                return Err(SetupError::Commander("more than two commanders (702.124g)".into()));
+            }
+            for &card in p.deck.iter().chain(&p.battlefield).chain(&p.hand).chain(&p.graveyard).chain(&p.commanders) {
                 match db.support(card) {
                     None => return Err(SetupError::UnknownCard(card)),
                     Some(Err(_)) => return Err(SetupError::Unsupported(card)),
@@ -130,6 +137,15 @@ impl Game {
             for &card in &p.graveyard {
                 state.setup_card(card, owner, Zone::Graveyard).ok_or(SetupError::TooManyObjects)?;
             }
+            // 903.6: each commander begins the game face up in the command zone.
+            for &card in &p.commanders {
+                let o = state.setup_card(card, owner, Zone::Command).ok_or(SetupError::TooManyObjects)?;
+                state.setup_commander(o, owner);
+            }
+        }
+        // 903.7: each player's life total begins at the variant's starting life.
+        if let Some(c) = setup.options.commander {
+            state.setup_life(c.starting_life);
         }
         if state.object_count() > setup.limits.max_objects {
             return Err(SetupError::TooManyObjects);
@@ -480,8 +496,14 @@ mod tests {
         let deck = vec![CardId(0); 30];
         let setup = Setup {
             players: vec![
-                PlayerSetup { deck: deck.clone(), battlefield: vec![], hand: vec![], graveyard: vec![] },
-                PlayerSetup { deck, battlefield: vec![], hand: vec![], graveyard: vec![] },
+                PlayerSetup {
+                    deck: deck.clone(),
+                    battlefield: vec![],
+                    hand: vec![],
+                    graveyard: vec![],
+                    commanders: Vec::new(),
+                },
+                PlayerSetup { deck, battlefield: vec![], hand: vec![], graveyard: vec![], commanders: Vec::new() },
             ],
             seed: 11,
             limits: Limits::default(),
