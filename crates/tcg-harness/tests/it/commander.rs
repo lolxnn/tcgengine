@@ -344,3 +344,41 @@ fn partner_decks() {
         assert!(g.is_ok(), "{a} + {b}: {:?}", g.err());
     }
 }
+
+/// C4: random two- and four-player Commander games (20 life, so that some end before the turn
+/// limit) end with an outcome, conserve cards (commanders included) and replay to the same game.
+/// CR: 903.6, 903.8, 903.9, 903.10a
+#[test]
+fn random_commander_games() {
+    let db = tcg_harness::db();
+    let limits = Limits { max_turns: 100, ..Limits::default() };
+    let mut cast = 0;
+    for seed in 0..10u64 {
+        // 20 life, so random games also reach their ends (at 40 they rarely leave turn limits).
+        // Two- and four-player games (903.2).
+        let mut setup = tcg_harness::random_commander_setup(&db, seed, limits, if seed % 2 == 0 { 2 } else { 4 });
+        if let Some(c) = &mut setup.options.commander {
+            c.starting_life = 20;
+        }
+        let mut g = Game::new(db.clone(), setup).unwrap();
+        let cards = g.card_count();
+        let mut rng = tcg_base::Pcg64::new(u128::from(seed), 5);
+        let mut buf = Vec::new();
+        while let Some(r) = tcg_harness::random_response(&g, &mut rng, &mut buf) {
+            if let Response::Cast(o) = r
+                && g.view(Audience::Omniscient).command.iter().any(|x| x.id == o)
+            {
+                cast += 1;
+            }
+            let id = g.pending().unwrap().id;
+            g.respond(id, r).unwrap();
+            assert_eq!(g.card_count(), cards, "seed {seed}: cards appeared or vanished");
+        }
+        assert!(g.outcome().is_some(), "seed {seed}: no outcome");
+        let again = Game::from_replay(db.clone(), &g.replay()).unwrap();
+        assert_eq!(again.full_hash(), g.full_hash(), "seed {seed}: replay diverged");
+    }
+    // Random games rarely kill a commander (few attacks in random decks), so the 903.9 choices are
+    // covered by commander_returns; here, that commanders are cast from the command zone.
+    assert!(cast > 0, "commanders were cast from the command zone");
+}

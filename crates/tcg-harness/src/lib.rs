@@ -164,6 +164,36 @@ pub fn random_setup_n(db: &CardDb, seed: u64, limits: Limits, players: usize, op
     random_setup_among(db, &all, seed, limits, players, options)
 }
 
+/// A random Commander game (903) for `players` players: each with a random legendary creature as
+/// commander and 99 random cards (37 lands, 62 others) from the pool. Deck construction isn't
+/// checked: the pool can't build singleton decks of every identity yet.
+pub fn random_commander_setup(db: &CardDb, seed: u64, limits: Limits, players: usize) -> Setup {
+    let mut setup = random_setup_n(db, seed, limits, players, Options::default());
+    let legends: Vec<CardId> = (0..db.len())
+        .map(CardId)
+        .filter(|&c| db.support(c).is_some_and(|s| s.is_ok()) && !db.is_generated(c))
+        .filter(|&c| {
+            db.get(c)
+                .is_some_and(|d| d.has_type(CardType::Creature) && d.supertypes.contains(&tcg_ir::Supertype::Legendary))
+        })
+        .collect();
+    assert!(!legends.is_empty(), "the pool needs legendary creatures");
+    let mut rng = Pcg64::new(u128::from(seed), 0xc0);
+    let base = setup.players.clone();
+    for (p, b) in setup.players.iter_mut().zip(base) {
+        let mut deck = Vec::new();
+        for i in 0..99 {
+            deck.push(b.deck[i % b.deck.len()]);
+        }
+        // Lands and spells in the 40-card deck's proportion, reshuffled at 103.3.
+        p.deck = deck;
+        p.commanders = vec![legends[rng.below(legends.len() as u64) as usize]];
+    }
+    setup.options.commander =
+        Some(tcg_kernel::CommanderOptions { check_decks: false, ..tcg_kernel::CommanderOptions::default() });
+    setup
+}
+
 /// The playable cards with these names, in database order: a frozen pool (the bench's, so that
 /// adding cards doesn't change the games it measures). Names not found or not playable are errors.
 pub fn pool_of(db: &CardDb, names: &[&str]) -> Result<Vec<CardId>, String> {
