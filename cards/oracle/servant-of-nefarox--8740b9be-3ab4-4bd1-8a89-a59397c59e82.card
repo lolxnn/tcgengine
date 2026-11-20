@@ -1,0 +1,8 @@
+(card "Servant of Nefarox"
+  (oracle-id "8740b9be-3ab4-4bd1-8a89-a59397c59e82")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 1)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

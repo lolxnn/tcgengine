@@ -1,0 +1,10 @@
+name: Rhox Charger
+oracle_id: e1b7db10-58a1-46fc-ac6c-287393ed96c2
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Rhino Soldier
+power/toughness: 3/3
+oracle_text:
+  Trample
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Exalted, Trample

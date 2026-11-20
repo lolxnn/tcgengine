@@ -1,0 +1,10 @@
+(card "Sigiled Paladin"
+  (oracle-id "b68e99df-7899-493e-9453-59da14ff7de4")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

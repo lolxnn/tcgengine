@@ -204,6 +204,12 @@
 
 ; 702.108a Prowess: "Whenever you cast a noncreature spell, this creature gets +1/+1 until end of
 ; turn." 702.108b: each instance triggers separately (each is its own ability).
+; 702.83a Exalted: "Whenever a creature you control attacks alone, that creature gets +1/+1 until
+; end of turn." Each instance triggers separately (702.83a).
+(defkeyword exalted ()
+  (triggered (attacks x (and creature (controlled-by you)) :alone)
+    (effect :end-of-turn (affect x (modify-pt 1 1)))))
+
 (defkeyword prowess ()
   (triggered (casts s (not creature) :by you)
     (effect :end-of-turn (affect this (modify-pt 1 1)))))

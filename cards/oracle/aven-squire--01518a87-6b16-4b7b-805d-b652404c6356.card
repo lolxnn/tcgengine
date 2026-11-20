@@ -1,0 +1,10 @@
+(card "Aven Squire"
+  (oracle-id "01518a87-6b16-4b7b-805d-b652404c6356")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

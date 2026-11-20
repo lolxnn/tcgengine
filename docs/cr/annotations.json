@@ -1215,6 +1215,18 @@
       "text_hash": "33e8e7d6bfcfb2fa"
     },
     {
+      "rule": "506.5",
+      "status": "implemented",
+      "reasoning": "(attacks NAME PRED :alone): the only AttackerDeclared event of its declaration batch (PatCause::Alone).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "2552bf4664364bf4"
+    },
+    {
       "rule": "508.1a",
       "status": "partial",
       "reasoning": "Untapped creatures controlled since the turn began; haste doesn't exist yet (K2+ keywords).",
@@ -3386,6 +3398,18 @@
         "k3"
       ],
       "text_hash": "534454e348dea5a2"
+    },
+    {
+      "rule": "702.83a",
+      "status": "implemented",
+      "reasoning": "defkeyword exalted: (attacks x (and creature (controlled-by you)) :alone) gives x +1/+1 until end of turn; each instance triggers.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "k9"
+      ],
+      "text_hash": "24ae0b0cca755f04"
     },
     {
       "rule": "702.90",

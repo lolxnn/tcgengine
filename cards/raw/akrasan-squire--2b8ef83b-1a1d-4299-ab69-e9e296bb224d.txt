@@ -1,0 +1,9 @@
+name: Akrasan Squire
+oracle_id: 2b8ef83b-1a1d-4299-ab69-e9e296bb224d
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Exalted

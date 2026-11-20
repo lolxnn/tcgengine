@@ -875,3 +875,42 @@ fn emblem_activated_ability() {
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(d.game.view(Audience::Omniscient).players[0].hand.len(), hand + 1);
 }
+
+/// "Attacks alone" (506.5) and exalted (702.83a): a lone attacker triggers each exalted instance;
+/// two attackers trigger none.
+/// CR: 506.5, 702.83a, 702.83b
+#[test]
+fn attacks_alone_and_exalted() {
+    let src = r#"(card "Exalter" (cost {0}) (types enchantment) (keyword exalted))
+(card "Lone Watcher" (cost {0}) (types enchantment)
+  (triggered (attacks x (controlled-by you) :alone) (gain-life you 3)))"#;
+    let run = |two: bool| {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec {
+                battlefield: vec!["Runeclaw Bear", "Runeclaw Bear", "Exalter", "Exalter", "Lone Watcher"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        let bears: Vec<ObjectId> = d
+            .game
+            .battlefield()
+            .iter()
+            .copied()
+            .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+            .collect();
+        d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+        d.answer(Response::Attack { attacker: bears[0], defender: P1 });
+        if two {
+            d.answer(Response::Attack { attacker: bears[1], defender: P1 });
+        }
+        if legal(&d).contains(&Response::Done) {
+            d.answer(Response::Done);
+        }
+        d.pass_until(|g| g.step() == Some(Step::DeclareBlockers) && g.stack_len() == 0);
+        (d.game.life(P0), d.game.chars(bears[0]).and_then(|c| c.power))
+    };
+    assert_eq!(run(false), (23, Some(4)), "alone: the watcher, and two exalted instances");
+    assert_eq!(run(true), (20, Some(2)), "two attackers: nothing");
+}

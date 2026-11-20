@@ -1,0 +1,9 @@
+name: Servant of Nefarox
+oracle_id: 8740b9be-3ab4-4bd1-8a89-a59397c59e82
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Cleric
+power/toughness: 3/1
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Exalted

@@ -1,0 +1,9 @@
+name: Outrider of Jhess
+oracle_id: ccfe72b2-8a9a-4ad6-ab1d-676bb376b0ac
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Exalted

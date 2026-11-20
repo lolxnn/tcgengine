@@ -1,0 +1,10 @@
+name: Court Archers
+oracle_id: cc1cb63e-5811-44ab-af50-37a96f79fc78
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Archer
+power/toughness: 1/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Reach, Exalted

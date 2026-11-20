@@ -1,0 +1,10 @@
+name: Waveskimmer Aven
+oracle_id: 113d6c3c-3492-47aa-81d1-359d852d8d0a
+layout: normal
+mana_cost: {2}{G}{W}{U}
+type_line: Creature — Bird Soldier
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Flying, Exalted

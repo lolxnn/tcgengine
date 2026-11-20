@@ -1,0 +1,8 @@
+(card "Sigiled Behemoth"
+  (oracle-id "277ff122-2d6e-441e-9ec1-980cdb393982")
+  (cost {4}{G}{W})
+  (types creature)
+  (subtypes beast)
+  (pt 5 4)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))

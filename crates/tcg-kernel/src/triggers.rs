@@ -322,6 +322,13 @@ impl Game {
                 if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
                     continue;
                 }
+                // 506.5: "attacks alone": the only attacker of the declaration (one batch).
+                if pattern.kind == EventKind::AttackerDeclared
+                    && pattern.cause == Some(PatCause::Alone)
+                    && applied.iter().filter(|(_, x)| matches!(x, Event::AttackerDeclared { .. })).count() != 1
+                {
+                    continue;
+                }
                 // 715.2b: a chapter ability triggers when this batch's lore counters took the
                 // count on its source from below N to at least N.
                 if let Some(n) = opts.chapter

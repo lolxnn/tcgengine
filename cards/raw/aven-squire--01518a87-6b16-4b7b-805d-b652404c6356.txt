@@ -1,0 +1,10 @@
+name: Aven Squire
+oracle_id: 01518a87-6b16-4b7b-805d-b652404c6356
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+keywords: Flying, Exalted

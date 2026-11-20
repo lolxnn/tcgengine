@@ -146,6 +146,12 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                     p.cause = Some(PatCause::OrPlaneswalkers);
                 }
             }
+            if l.iter().any(|a| a.atom() == Some(":alone")) {
+                if p.cause.is_some() {
+                    return err(x, ":alone with :or-planeswalkers isn't supported");
+                }
+                p.cause = Some(PatCause::Alone);
+            }
             p
         }
         // (gains-control NAME [PRED]): a permanent's controller changed (to the ability's controller

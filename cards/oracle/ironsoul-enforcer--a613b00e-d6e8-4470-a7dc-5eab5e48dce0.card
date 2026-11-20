@@ -1,0 +1,10 @@
+(card "Ironsoul Enforcer"
+  (oracle-id "a613b00e-d6e8-4470-a7dc-5eab5e48dce0")
+  (cost {4}{W})
+  (types artifact creature)
+  (subtypes human samurai)
+  (pt 4 4)
+  ; Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.
+  (triggered (attacks x (or (is this) (and commander (controlled-by you))) :alone)
+    (target t (cards-in you graveyard artifact))
+    (move t :to battlefield)))

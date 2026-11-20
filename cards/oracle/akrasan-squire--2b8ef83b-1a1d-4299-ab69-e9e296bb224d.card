@@ -1,0 +1,8 @@
+(card "Akrasan Squire"
+  (oracle-id "2b8ef83b-1a1d-4299-ab69-e9e296bb224d")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  (keyword exalted))
