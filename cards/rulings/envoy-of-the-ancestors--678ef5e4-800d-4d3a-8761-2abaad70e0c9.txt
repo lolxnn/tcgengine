@@ -1,0 +1,8 @@
+name: Envoy of the Ancestors
+oracle_id: 678ef5e4-800d-4d3a-8761-2abaad70e0c9
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2024-06-07 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2024-06-07 (wotc): An Aura controlled by another player does not cause a creature you control to be modified.
+- 2024-06-07 (wotc): The cost to activate a creature's outlast ability includes the tap symbol ({T}). Envoy of the Ancestors's outlast ability can't be activated unless it has been under your control continuously since the beginning of your turn.

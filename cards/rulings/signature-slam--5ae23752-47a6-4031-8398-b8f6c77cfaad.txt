@@ -1,0 +1,9 @@
+name: Signature Slam
+oracle_id: 5ae23752-47a6-4031-8398-b8f6c77cfaad
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2024-06-07 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2024-06-07 (wotc): An Aura controlled by another player does not cause a creature you control to be modified.
+- 2024-06-07 (wotc): If the creature you control is an illegal target as Signature Slam tries to resolve but the creature you don't control is still a legal target, each modified creature you control (which may include the target creature you control if it's still on the battlefield) will still deal damage equal to its power to the creature you don't control.
+- 2024-06-07 (wotc): If the creature you don't control is an illegal target as Signature Slam tries to resolve but the creature you control is a legal target, you'll still put a +1/+1 counter on the target creature you control.

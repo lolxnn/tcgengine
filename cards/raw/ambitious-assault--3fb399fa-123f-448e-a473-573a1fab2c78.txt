@@ -1,0 +1,7 @@
+name: Ambitious Assault
+oracle_id: 3fb399fa-123f-448e-a473-573a1fab2c78
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Creatures you control get +2/+0 until end of turn. If you control a modified creature, draw a card. (Equipment, Auras you control, and counters are modifications.)

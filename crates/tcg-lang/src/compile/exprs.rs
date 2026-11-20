@@ -348,6 +348,7 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "drawn-this-turn" => Pred::DrawnThisTurn,
             "other" => Pred::Other,
             "enchanted" => Pred::Enchanted,
+            "modified" => Pred::Modified,
             "spell" => Pred::Spell,
             "commander" => Pred::Commander,
             "attacking" => Pred::Attacking,

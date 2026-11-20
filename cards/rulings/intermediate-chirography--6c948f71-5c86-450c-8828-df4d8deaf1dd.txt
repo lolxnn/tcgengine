@@ -1,0 +1,10 @@
+name: Intermediate Chirography
+oracle_id: 6c948f71-5c86-450c-8828-df4d8deaf1dd
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2026-03-20 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2026-03-20 (wotc): An Aura controlled by another player does not cause a creature you control to be modified.
+- 2026-03-20 (wotc): If you lose life during a turn before Intermediate Chirography has its level 2 ability, that ability won't trigger that turn even if you lose life again later in the turn.
+- 2026-03-20 (wotc): Intermediate Chirography's level 2 ability triggers just once for your first life-losing event on each turn, no matter how much life you lose.
+- 2026-03-20 (wotc): Intermediate Chirography's level 3 ability will check as your end step starts to see if any modified creatures died under your control this turn. If none did, the ability won't trigger at all. It's not possible to cause creatures to die during your end step in time to have the ability trigger.

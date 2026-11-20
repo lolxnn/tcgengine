@@ -1,0 +1,10 @@
+name: Guardians of Oboro
+oracle_id: 42b28dfb-de4d-4005-b0d7-1db3917cf159
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Moonfolk Samurai
+power/toughness: 3/4
+oracle_text:
+  Defender
+  Modified creatures you control can attack as though they didn't have defender. (Equipment, Auras you control, and counters are modifications.)
+keywords: Defender

@@ -1,0 +1,9 @@
+(card "Ambitious Assault"
+  (oracle-id "3fb399fa-123f-448e-a473-573a1fab2c78")
+  (cost {2}{R})
+  (types instant)
+  ; Creatures you control get +2/+0 until end of turn. If you control a modified creature, draw a card.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 0)))
+    (if (exists (permanents (and creature modified (controlled-by you))))
+      (draw you 1))))

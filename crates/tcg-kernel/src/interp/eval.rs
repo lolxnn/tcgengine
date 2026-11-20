@@ -627,6 +627,21 @@ impl Game {
             Pred::Enchanted => {
                 self.state.battlefield().iter().any(|&a| self.state.object(a).is_some_and(|x| x.attached == Some(id)))
             }
+            Pred::Modified => {
+                // Characteristics through `cv`, as the layer pass sees them (a control change
+                // on the Aura counts, 613.1b).
+                // A permanent that left: what was attached to it then (608.2h).
+                let gone = self.state.object(id).is_none_or(|x| x.zone != Zone::Battlefield);
+                let lki_attached = |a: ObjectId| gone && self.state.lki(id).is_some_and(|l| l.attachments.contains(&a));
+                self.counters_on(id, "any") > 0
+                    || self.state.battlefield().iter().any(|&a| {
+                        (self.state.object(a).is_some_and(|x| x.attached == Some(id)) || lki_attached(a))
+                            && cv(a).is_some_and(|ac| {
+                                ac.subtypes.iter().any(|s| s == "equipment")
+                                    || (ac.subtypes.iter().any(|s| s == "aura") && ac.controller == c.controller)
+                            })
+                    })
+            }
             Pred::Attacking => self.state.combat().is_some_and(|k| k.attackers.iter().any(|a| a.0 == id)),
             Pred::Blocking => self.state.combat().is_some_and(|k| k.blocks.iter().any(|b| b.0 == id)),
             Pred::ColorIs(v) => match ev(v) {

@@ -1674,3 +1674,156 @@ fn discard_to_exile_is_a_discard() {
     );
     assert_eq!(d.game.life(P0), 30, "still a discard");
 }
+
+/// 700.9: a permanent is modified if it has a counter, is equipped, or is enchanted by an Aura
+/// its controller controls; an Aura an opponent controls doesn't make it modified.
+/// CR: 700.9
+#[test]
+fn modified_permanents() {
+    let src = r#"(card "Gauge" (cost {0}) (types artifact)
+  (activated (cost {0}) (gain-life you (count (permanents (and creature modified))))))
+(card "Bear A" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
+(card "Elf B" (cost {0}) (types creature) (subtypes elf) (pt 2 2))
+(card "Goblin C" (cost {0}) (types creature) (subtypes goblin) (pt 2 2))
+(card "Human D" (cost {0}) (types creature) (subtypes human) (pt 2 2))
+(card "Marker" (cost {0}) (types artifact))
+(card "Test Sword" (cost {0}) (types artifact) (subtypes equipment))
+(card "My Aura" (cost {0}) (types enchantment) (subtypes aura) (enchant creature))
+(card "Their Aura" (cost {0}) (types enchantment) (subtypes aura curse) (enchant creature))
+(card "Rig" (cost {0}) (types sorcery)
+  (spell
+    (for-each c (permanents (subtype bear)) (put-counters c +1/+1 1))
+    (for-each c (permanents (subtype elf)) (for-each e (permanents (subtype equipment)) (attach e c)))
+    (for-each m (permanents (not (controlled-by you)))
+      (for-each a (permanents (subtype curse)) (effect :end-of-turn (affect a (control (controller-of m))))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Gauge", "Bear A", "Elf B", "Goblin C", "Human D", "Test Sword"],
+            hand: vec!["Rig", "My Aura", "Their Aura"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Marker"], ..Spec::default() },
+    );
+    let find = |d: &tcg_harness::Driver, name: &str| {
+        d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == name)).unwrap()
+    };
+    let settle = |d: &mut tcg_harness::Driver| {
+        while d.game.stack_len() > 0 {
+            d.answer(Response::Pass);
+        }
+    };
+    let goblin = find(&d, "Goblin C");
+    let human = find(&d, "Human D");
+    d.cast(P0, "My Aura", &[TargetChoice::Object(goblin)], vec![]);
+    settle(&mut d);
+    d.cast(P0, "Their Aura", &[TargetChoice::Object(human)], vec![]);
+    settle(&mut d);
+    d.cast(P0, "Rig", &[], vec![]);
+    settle(&mut d);
+    let gauge = find(&d, "Gauge");
+    d.activate(gauge);
+    d.pay(vec![]);
+    settle(&mut d);
+    assert_eq!(d.game.life(P0), 23, "counter, Equipment, own Aura: three; the opponent's Aura doesn't count");
+}
+
+/// 603.2c, 508.3c: a "one or more" trigger reads how many of the batch's events it matched:
+/// "whenever you attack with two or more creatures" (an intervening if on the count) and "that
+/// many" in the effect; with :each-player, the count of the bound player's events.
+/// CR: 603.2c, 508.3c
+#[test]
+fn batch_trigger_count() {
+    let src = r#"(card "Two Or More" (cost {W}) (types enchantment)
+  (triggered (one-or-more (attacks x (and creature (controlled-by you))) :count n) :if (>= n 2) (gain-life you n)))
+(card "Four Or More" (cost {W}) (types enchantment)
+  (triggered (one-or-more (attacks x (and creature (controlled-by you))) :count n) :if (>= n 4) (gain-life you 100)))
+(card "Per Defender" (cost {W}) (types enchantment)
+  (triggered (one-or-more (attacks x creature :defender (p (opponents))) :each-player :count n) (lose-life p n)))"#;
+    let sides = vec![
+        Spec {
+            battlefield: vec![
+                "Runeclaw Bear",
+                "Runeclaw Bear",
+                "Runeclaw Bear",
+                "Two Or More",
+                "Four Or More",
+                "Per Defender",
+            ],
+            ..Spec::default()
+        },
+        Spec::default(),
+        Spec::default(),
+    ];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    let bears: Vec<ObjectId> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .collect();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: bears[0], defender: P1 });
+    d.answer(Response::Attack { attacker: bears[1], defender: P1 });
+    d.answer(Response::Attack { attacker: bears[2], defender: tcg_harness::P2 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| {
+        g.step() == Some(Step::DeclareBlockers) && g.stack_len() == 0
+            || g.step() == Some(Step::CombatDamage)
+            || g.step() == Some(Step::EndOfCombat)
+    });
+    let life: Vec<i64> = d.game.view(Audience::Omniscient).players.iter().map(|p| p.life).collect();
+    assert_eq!(life[0], 23, "three attackers: gain 3; not four or more");
+    assert_eq!(life[1], 18, "P1 attacked by two");
+    assert_eq!(life[2], 19, "P2 attacked by one");
+}
+
+/// 700.9, 603.10a: "whenever a modified creature dies" looks back: a creature that died equipped
+/// or with a counter was modified; one with neither wasn't.
+/// CR: 700.9, 603.10a
+#[test]
+fn modified_creature_dies() {
+    let src = r#"(card "Modified Mourner" (cost {0}) (types enchantment)
+  (triggered (dies x (and creature modified (controlled-by you))) (gain-life you 5)))
+(card "Bear A" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
+(card "Elf B" (cost {0}) (types creature) (subtypes elf) (pt 2 2))
+(card "Goblin C" (cost {0}) (types creature) (subtypes goblin) (pt 2 2))
+(card "Test Sword" (cost {0}) (types artifact) (subtypes equipment))
+(card "Rig" (cost {0}) (types sorcery)
+  (spell
+    (for-each c (permanents (subtype bear)) (put-counters c +1/+1 1))
+    (for-each c (permanents (subtype elf)) (for-each e (permanents (subtype equipment)) (attach e c)))))
+(card "Wipe" (cost {0}) (types sorcery)
+  (spell (for-each c (permanents creature) (destroy c))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Modified Mourner", "Bear A", "Elf B", "Goblin C", "Test Sword"],
+            hand: vec!["Rig", "Wipe"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let settle = |d: &mut tcg_harness::Driver| {
+        while d.game.stack_len() > 0 {
+            d.answer(Response::Pass);
+        }
+    };
+    d.cast(P0, "Rig", &[], vec![]);
+    settle(&mut d);
+    d.cast(P0, "Wipe", &[], vec![]);
+    for _ in 0..20 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            Some(DecisionKind::Priority) | None => break,
+            _ => {
+                let r = legal(&d)[0].clone();
+                d.answer(r);
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 30, "the countered and the equipped creature: twice; the plain one: no");
+}

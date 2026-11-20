@@ -1,0 +1,10 @@
+name: Expanding Ooze
+oracle_id: 4feeb493-8db5-41d3-bd27-486052e61f28
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Ooze
+power/toughness: 3/3
+oracle_text:
+  {B}{G}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
+  Whenever this creature attacks, put a +1/+1 counter on target modified creature you control. (Equipment, Auras you control, and counters are modifications.)
+keywords: Adapt

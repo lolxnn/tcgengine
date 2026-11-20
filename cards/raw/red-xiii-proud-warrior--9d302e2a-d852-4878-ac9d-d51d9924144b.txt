@@ -1,0 +1,11 @@
+name: Red XIII, Proud Warrior
+oracle_id: 9d302e2a-d852-4878-ac9d-d51d9924144b
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Beast Warrior
+power/toughness: 3/3
+oracle_text:
+  Vigilance, trample
+  Other modified creatures you control have vigilance and trample. (Equipment, Auras you control, and counters are modifications.)
+  Cosmo Memory — When Red XIII enters, return target Aura or Equipment card from your graveyard to your hand.
+keywords: Vigilance, Trample, Cosmo Memory

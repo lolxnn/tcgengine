@@ -1,0 +1,8 @@
+name: Lethal Throwdown
+oracle_id: 4ab565bb-3188-4d23-93d8-5de67fc0d056
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature or sacrifice a modified creature. (Equipment, Auras you control, and counters are modifications.)
+  Destroy target creature or planeswalker. If the modified creature was sacrificed, draw a card.

@@ -1,0 +1,11 @@
+(card "Lethal Throwdown"
+  (oracle-id "4ab565bb-3188-4d23-93d8-5de67fc0d056")
+  (cost {B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature or sacrifice a modified creature.
+  ; Destroy target creature or planeswalker. If the modified creature was sacrificed, draw a card.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (target t (permanents (or creature planeswalker)))
+    (destroy t)
+    (if (holds c modified) (draw you 1))))

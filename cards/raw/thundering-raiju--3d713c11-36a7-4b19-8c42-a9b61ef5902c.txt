@@ -1,0 +1,10 @@
+name: Thundering Raiju
+oracle_id: 3d713c11-36a7-4b19-8c42-a9b61ef5902c
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Spirit
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature. (Equipment, Auras you control, and counters are modifications.)
+keywords: Haste

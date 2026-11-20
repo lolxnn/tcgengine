@@ -1,0 +1,11 @@
+name: SP//dr, Piloted by Peni
+oracle_id: 722ab6e4-a2e0-4aaa-a050-7b6436e22b40
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Legendary Artifact Creature — Spider Hero
+power/toughness: 4/4
+oracle_text:
+  Vigilance
+  When SP//dr enters, put a +1/+1 counter on target creature.
+  Whenever a modified creature you control deals combat damage to a player, draw a card. (Equipment, Auras you control, and counters are modifications.)
+keywords: Vigilance

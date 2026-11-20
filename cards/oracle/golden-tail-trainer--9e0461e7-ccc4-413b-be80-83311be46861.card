@@ -1,0 +1,12 @@
+(card "Golden-Tail Trainer"
+  (oracle-id "9e0461e7-ccc4-413b-be80-83311be46861")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes fox samurai)
+  (pt 1 3)
+  ; Aura and Equipment spells you cast cost {X} less to cast, where X is this creature's power.
+  (static (cost-reduction (and spell (or (subtype aura) (subtype equipment)) (controlled-by you)) (power this)))
+  ; Whenever this creature attacks, other modified creatures you control get +X/+X until end of turn, where X is this creature's power.
+  (triggered (attacks x (is this))
+    (let n (power this))
+    (effect :end-of-turn (affect (permanents (and creature modified other (controlled-by you))) (modify-pt n n)))))

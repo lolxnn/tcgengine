@@ -1,0 +1,17 @@
+name: Ondu Knotmaster // Throw a Line
+oracle_id: dc69a130-967a-4d9f-992f-db7fad2fcd6d
+layout: adventure
+faces: 2
+face 1: Ondu Knotmaster
+  mana_cost: {2}{W}{B}
+  type_line: Creature — Kor Rogue
+  power/toughness: 2/2
+  oracle_text:
+    Lifelink
+    Whenever another modified creature you control dies, put two +1/+1 counters on this creature.
+face 2: Throw a Line
+  mana_cost: {W}{B}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Distribute two +1/+1 counters among one or two target creatures. (Then exile this card. You may cast the creature later from exile.)
+keywords: Lifelink

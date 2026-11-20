@@ -1,0 +1,7 @@
+name: Kami's Flare
+oracle_id: d76fc3aa-3962-4d64-a082-765e09bcdf25
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2022-02-18 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2022-02-18 (wotc): An Aura controlled by an opponent does not cause a creature you control to be modified.

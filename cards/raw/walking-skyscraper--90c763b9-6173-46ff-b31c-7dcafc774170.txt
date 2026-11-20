@@ -1,0 +1,11 @@
+name: Walking Skyscraper
+oracle_id: 90c763b9-6173-46ff-b31c-7dcafc774170
+layout: normal
+mana_cost: {8}
+type_line: Artifact Creature — Construct
+power/toughness: 8/8
+oracle_text:
+  This spell costs {1} less to cast for each modified creature you control. (Equipment, Auras you control, and counters are modifications.)
+  Trample
+  This creature has hexproof as long as it's untapped. (It can't be the target of spells or abilities your opponents control.)
+keywords: Trample

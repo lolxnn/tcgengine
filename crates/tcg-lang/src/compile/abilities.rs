@@ -126,19 +126,34 @@ pub(super) fn ability_params(
             let pat =
                 rest.first().ok_or_else(|| Error { message: "(triggered PATTERN …)".into(), span: f.span() })?;
             let mut opts = TriggerOpts::default();
+            let mut count_name = None;
             let inner = if pat.head() == Some("one-or-more") {
                 opts.per_batch = true;
-                let l = list(pat, "(one-or-more PATTERN [:each-player])")?;
-                match l.get(2).and_then(Sx::atom) {
-                    None => {}
-                    Some(":each-player") => opts.each_player = true,
-                    Some(_) => return err(pat, "(one-or-more PATTERN [:each-player])"),
+                const USAGE: &str = "(one-or-more PATTERN [:each-player] [:count NAME])";
+                let l = list(pat, USAGE)?;
+                let mut j = 2;
+                while let Some(a) = l.get(j) {
+                    match a.atom() {
+                        Some(":each-player") => opts.each_player = true,
+                        Some(":count") => {
+                            count_name = Some(atom(
+                                l.get(j + 1).ok_or_else(|| Error { message: USAGE.into(), span: pat.span() })?,
+                                "name",
+                            )?);
+                            j += 1;
+                        }
+                        _ => return err(pat, USAGE),
+                    }
+                    j += 1;
                 }
                 l.get(1).ok_or_else(|| Error { message: "(one-or-more PATTERN)".into(), span: pat.span() })?
             } else {
                 pat
             };
             let pattern = pattern(inner, &mut cx)?;
+            if let Some(n) = count_name {
+                opts.count = Some(cx.bind(n, Ty::Int, BindKind::Result));
+            }
             let mut i = 1;
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
                 match a {

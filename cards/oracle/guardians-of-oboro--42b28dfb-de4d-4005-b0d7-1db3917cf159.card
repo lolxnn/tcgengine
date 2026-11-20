@@ -1,0 +1,10 @@
+(card "Guardians of Oboro"
+  (oracle-id "42b28dfb-de4d-4005-b0d7-1db3917cf159")
+  (cost {2}{U})
+  (types creature)
+  (subtypes moonfolk samurai)
+  (pt 3 4)
+  ; Defender
+  (keyword defender)
+  ; Modified creatures you control can attack as though they didn't have defender.
+  (static (affect (permanents (and creature modified (controlled-by you))) (attacks-despite-defender))))

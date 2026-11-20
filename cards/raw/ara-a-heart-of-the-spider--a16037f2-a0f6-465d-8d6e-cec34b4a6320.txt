@@ -1,0 +1,9 @@
+name: Araña, Heart of the Spider
+oracle_id: a16037f2-a0f6-465d-8d6e-cec34b4a6320
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 3/3
+oracle_text:
+  Whenever you attack, put a +1/+1 counter on target attacking creature.
+  Whenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn. (Equipment, Auras you control, and counters are modifications.)

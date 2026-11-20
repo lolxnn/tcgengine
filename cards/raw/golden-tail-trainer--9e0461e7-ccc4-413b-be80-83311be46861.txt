@@ -1,0 +1,9 @@
+name: Golden-Tail Trainer
+oracle_id: 9e0461e7-ccc4-413b-be80-83311be46861
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Fox Samurai
+power/toughness: 1/3
+oracle_text:
+  Aura and Equipment spells you cast cost {X} less to cast, where X is this creature's power.
+  Whenever this creature attacks, other modified creatures you control get +X/+X until end of turn, where X is this creature's power. (Equipment, Auras you control, and counters are modifications.)

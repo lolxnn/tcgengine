@@ -1,0 +1,97 @@
+{
+ "batch": "m1-03",
+ "cards": [
+  {
+   "oracle_id": "90c763b9-6173-46ff-b31c-7dcafc774170",
+   "name": "Walking Skyscraper",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9e0461e7-ccc4-413b-be80-83311be46861",
+   "name": "Golden-Tail Trainer",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9f9b3ef8-e0ce-4906-96b3-a7727d7cc662",
+   "name": "Upriser Renegade",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "42b28dfb-de4d-4005-b0d7-1db3917cf159",
+   "name": "Guardians of Oboro",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "53e39011-3d77-4883-9c8e-4707f6fc5c47",
+   "name": "Orochi Merge-Keeper",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9ec2114c-023b-45c3-a44c-6a9f6462bc85",
+   "name": "Unforgiving One",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "95e8e6bb-d83b-46fd-bfdf-fc042d8edd4a",
+   "name": "Lion Umbra",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/umbra armor",
+     "sentence": "Umbra armor"
+    }
+   ]
+  },
+  {
+   "oracle_id": "e70ac420-8540-4a69-820f-ae3e0274ca1a",
+   "name": "Jugan Defends the Temple // Remnant of the Rising Star",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/enters-transformed",
+     "sentence": "III \u2014 Exile this Saga, then return it to the battlefield transformed under your control."
+    }
+   ]
+  },
+  {
+   "oracle_id": "d76fc3aa-3962-4d64-a082-765e09bcdf25",
+   "name": "Kami's Flare",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6dbeeb49-55c6-4ceb-94dd-3e4110dff8c0",
+   "name": "Silkguard",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "722ab6e4-a2e0-4aaa-a050-7b6436e22b40",
+   "name": "SP//dr, Piloted by Peni",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b80df711-af51-4f9a-9a3f-f7a4cddc9c2c",
+   "name": "Goro-Goro, Disciple of Ryusei",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "40b82dee-98c7-4b86-88b8-28388cd0331f",
+   "name": "Silver Sable, Mercenary Leader",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d69b1e68-8d8e-460b-9eb4-6a68be886197",
+   "name": "Kodama of the West Tree",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Lion Umbra: the rest (enchant modified creature, +3/+3, reach, vigilance) checks playable in a scratch file; only umbra armor is missing.",
+  "Jugan Defends the Temple: all else (chapters I-II, Remnant's flying, X-payment reflexive counters, five-modified static) checks playable in target/census-scratch/m1-03/jugan.card with chapter III reduced to exile; only the transformed return is missing.",
+  "Walking Skyscraper: hexproof as long as untapped written as (static :if (holds this untapped) ...); cost reduction counts modified creatures at cast time.",
+  "Silkguard: the hexproof set (Auras, Equipment, modified creatures) is computed once at resolution (611.2c) and after the counters are placed, so freshly countered creatures count as modified.",
+  "Kami's Flare: 'that permanent's controller' bound before damage, so it still applies if the permanent dies; modified check at resolution after the 3 damage (a creature of yours that died no longer counts).",
+  "Golden-Tail Trainer: X read once when the attack trigger resolves (let n (power this)), so it is fixed for the whole effect.",
+  "Goro-Goro: 'attacking modified creature' as (and creature attacking modified (controlled-by you)); the restriction is checked on activation via :if."
+ ]
+}

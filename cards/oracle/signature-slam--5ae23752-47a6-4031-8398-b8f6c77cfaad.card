@@ -1,0 +1,10 @@
+(card "Signature Slam"
+  (oracle-id "5ae23752-47a6-4031-8398-b8f6c77cfaad")
+  (cost {2}{G})
+  (types instant)
+  ; Put a +1/+1 counter on target creature you control, then each modified creature you control deals damage equal to its power to target creature you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (put-counters a +1/+1 1)
+    (together (for-each c (permanents (and creature modified (controlled-by you))) (damage c (power c) b)))))

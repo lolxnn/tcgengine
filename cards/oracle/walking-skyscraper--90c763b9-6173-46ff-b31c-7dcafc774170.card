@@ -1,0 +1,12 @@
+(card "Walking Skyscraper"
+  (oracle-id "90c763b9-6173-46ff-b31c-7dcafc774170")
+  (cost {8})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 8 8)
+  ; This spell costs {1} less to cast for each modified creature you control.
+  (static :zone stack (cost-reduction (is this) (count (permanents (and creature modified (controlled-by you))))))
+  ; Trample
+  (keyword trample)
+  ; This creature has hexproof as long as it's untapped.
+  (static :if (holds this untapped) (affect this (add-ability (keyword hexproof)))))

@@ -1,0 +1,11 @@
+(card "Kami's Flare"
+  (oracle-id "d76fc3aa-3962-4d64-a082-765e09bcdf25")
+  (cost {1}{R})
+  (types instant)
+  ; Kami's Flare deals 3 damage to target creature or planeswalker. Kami's Flare also deals 2 damage to that permanent's controller if you control a modified creature.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (let c (controller-of t))
+    (damage this 3 t)
+    (if (exists (permanents (and creature modified (controlled-by you))))
+      (damage this 2 c))))

@@ -1,0 +1,8 @@
+name: Upriser Renegade
+oracle_id: 9f9b3ef8-e0ce-4906-96b3-a7727d7cc662
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Samurai
+power/toughness: 1/3
+oracle_text:
+  This creature gets +2/+0 for each other modified creature you control. (Equipment, Auras you control, and counters are modifications.)

@@ -1,0 +1,10 @@
+name: One with the Kami
+oracle_id: 006f4a62-8590-4ca0-9f51-3aea26cd1a54
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature you control
+  Whenever enchanted creature or another modified creature you control dies, create X 1/1 colorless Spirit creature tokens, where X is that creature's power. (Equipment, Auras you control, and counters are modifications.)
+keywords: Enchant, Flash

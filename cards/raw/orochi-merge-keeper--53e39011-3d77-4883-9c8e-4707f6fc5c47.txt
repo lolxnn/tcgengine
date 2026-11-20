@@ -1,0 +1,9 @@
+name: Orochi Merge-Keeper
+oracle_id: 53e39011-3d77-4883-9c8e-4707f6fc5c47
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Snake Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G}.
+  As long as this creature is modified, it has "{T}: Add {G}{G}." (Equipment, Auras you control, and counters are modifications.)

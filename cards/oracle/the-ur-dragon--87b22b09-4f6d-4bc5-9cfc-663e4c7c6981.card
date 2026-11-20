@@ -1,0 +1,17 @@
+(card "The Ur-Dragon"
+  (oracle-id "87b22b09-4f6d-4bc5-9cfc-663e4c7c6981")
+  (cost {4}{W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon avatar)
+  (pt 10 10)
+  ; Eminence — As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype dragon) other (controlled-by you)) 1))
+  (static :zone command (cost-reduction (and spell (subtype dragon) other (controlled-by you)) 1))
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more Dragons you control attack, draw that many cards, then you may put a permanent card from your hand onto the battlefield.
+  (triggered (one-or-more (attacks x (and (subtype dragon) (controlled-by you))) :count n)
+    (draw you n)
+    (choose c (cards-in you hand (or artifact creature enchantment land planeswalker battle)) :by you :up-to 1)
+    (move c :to battlefield)))

@@ -1,0 +1,9 @@
+name: Costume Closet
+oracle_id: 072d05c4-e0d7-47af-b2a9-16b90810fd30
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact
+oracle_text:
+  This artifact enters with two +1/+1 counters on it.
+  {T}: Move a +1/+1 counter from this artifact onto target creature you control. Activate only as a sorcery.
+  Whenever a modified creature you control leaves the battlefield, put a +1/+1 counter on this artifact. (Equipment, Auras you control, and counters are modifications.)

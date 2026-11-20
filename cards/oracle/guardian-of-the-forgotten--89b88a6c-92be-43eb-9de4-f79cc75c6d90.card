@@ -1,0 +1,11 @@
+(card "Guardian of the Forgotten"
+  (oracle-id "89b88a6c-92be-43eb-9de4-f79cc75c6d90")
+  (cost {3}{W})
+  (types creature)
+  (subtypes elephant warrior)
+  (pt 4 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever a modified creature you control dies, manifest the top card of your library.
+  (triggered (dies x (and creature modified (controlled-by you)))
+    (manifest (top-of-library you 1))))

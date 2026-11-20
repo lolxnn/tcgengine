@@ -1,0 +1,8 @@
+name: Unforgiving One
+oracle_id: 9ec2114c-023b-45c3-a44c-6a9f6462bc85
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2022-02-18 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2022-02-18 (wotc): An Aura controlled by an opponent does not cause a creature you control to be modified.
+- 2022-02-18 (wotc): The value of X needs to be determined both when the ability triggers (so you can choose a target) and again when the ability resolves (to check if that target is still legal). If the number of modified creatures you control has decreased enough in that time to make the target illegal, Unforgiving One's ability won't resolve.

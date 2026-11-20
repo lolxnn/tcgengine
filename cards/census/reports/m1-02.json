@@ -1,0 +1,127 @@
+{
+ "batch": "m1-02",
+ "cards": [
+  {
+   "oracle_id": "28bb9a58-f45a-4452-a1f4-c7609373085f",
+   "name": "Towashi Guide-Bot",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "89b88a6c-92be-43eb-9de4-f79cc75c6d90",
+   "name": "Guardian of the Forgotten",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "678ef5e4-800d-4d3a-8761-2abaad70e0c9",
+   "name": "Envoy of the Ancestors",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/outlast",
+     "sentence": "Outlast {W}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "dc69a130-967a-4d9f-992f-db7fad2fcd6d",
+   "name": "Ondu Knotmaster // Throw a Line",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "07b0b2ad-4364-4a8d-94d5-8bf984b23d05",
+   "name": "Temperamental Oozewagg",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/adapt",
+     "sentence": "{2}{G}: Adapt 2."
+    }
+   ]
+  },
+  {
+   "oracle_id": "3d713c11-36a7-4b19-8c42-a9b61ef5902c",
+   "name": "Thundering Raiju",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8df42f4a-022c-4fcb-a953-fb165fdbfc13",
+   "name": "Akki Ember-Keeper",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6c948f71-5c86-450c-8828-df4d8deaf1dd",
+   "name": "Intermediate Chirography",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "layout/class",
+     "sentence": "Class levels: {1}{B}: Level 2 / {2}{B}: Level 3"
+    }
+   ]
+  },
+  {
+   "oracle_id": "fa4755c2-e573-45c3-bd6a-61b2b35fbd24",
+   "name": "Flame Discharge",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cast-time-condition-on-resolution",
+     "construct": "a condition on the game state as the spell was cast (601.2), remembered and read by the spell's resolution effect ('if you controlled a modified creature as you cast this spell, X plus 2 damage instead'); a resolution-time (if ...) would read the state at resolution, which differs when the creature leaves in response. choose-one :one-or-more-if reads the cast-time state but only for modes",
+     "rule": "601.2",
+     "pattern": "(?s)^(?!.*choose both).*if you (controlled|had|control) [^.]*as you cast (this|it)",
+     "corpus_matches": 4,
+     "sentence": "If you controlled a modified creature as you cast this spell, it deals X plus 2 damage instead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "5ae23752-47a6-4031-8398-b8f6c77cfaad",
+   "name": "Signature Slam",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b4f35cdd-3857-4a7d-8ef6-df5424dd40e7",
+   "name": "War Machine, Avenging Arsenal",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd",
+   "name": "Pearl-Ear, Imperial Advisor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/spells-you-cast-have-cost-keyword",
+     "sentence": "Enchantment spells you cast have affinity for Auras."
+    }
+   ]
+  },
+  {
+   "oracle_id": "436e7548-f8d5-43af-947d-b382da0d19b3",
+   "name": "Arna Kennerüd, Skycaptain",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/double-each-kind-of-counter",
+     "sentence": "double the number of each kind of counter on it."
+    }
+   ]
+  },
+  {
+   "oracle_id": "a16037f2-a0f6-465d-8d6e-cec34b4a6320",
+   "name": "Araña, Heart of the Spider",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Guardian of the Forgotten / Akki Ember-Keeper / Ondu Knotmaster: 'modified' in a dies pattern is evaluated on the object as it last existed (counters and attachments at death); I assumed the kernel reads attachments by last-known information too, not only counters.",
+  "Towashi Guide-Bot: the whole cost is (mana-x (- 4 N)) (clamped at 0 by the kernel) rather than {4} plus a reduction; reduction is computed at activation, as 602.2b/601.2f require.",
+  "Ondu Knotmaster (Throw a Line): 'one or two target creatures' as :up-to 2 :min 1 :divide 2, with (share ts t); same shape as Rhino, Terrible Trampler.",
+  "Thundering Raiju: X counts modified creatures after the counter is put (the 'Then' ordering), and is computed once for all opponents.",
+  "Araña: 'Whenever you attack' uses (one-or-more (attacks x (controlled-by you))) like Gut; 'target attacking creature' has no controller restriction (any attacking creature, as printed).",
+  "Intermediate Chirography: besides layout/class, scratch shows the three abilities compose (ETB token, loses-life with :nth 1, end-step this-turn dies count); 'first time each turn' as :nth 1 on loses-life is unverified for multiple loss events in one damage step.",
+  "Arna Kennerud: apart from the doubling gap, scratch (target/census-scratch/m1-02/arna2.card) composes the attached-permanent token copies via create-token-copy + attach; whether a token Aura copy may be attached after entering (303.4) is unverified.",
+  "Pearl-Ear: the Aura-spell-targeting-modified-permanent trigger composes (scratch pearl.card, playable); only the affinity grant blocks."
+ ]
+}

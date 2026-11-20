@@ -1,0 +1,14 @@
+(card "Chishiro, the Shattered Blade"
+  (oracle-id "c98a4af3-3e58-4927-9a60-d2664cf0b139")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes snake samurai)
+  (pt 4 4)
+  ; Whenever an Aura or Equipment you control enters, create a 2/2 red Spirit creature token with menace.
+  (triggered (enters x (and (or (subtype aura) (subtype equipment)) (controlled-by you)))
+    (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors red) (pt 2 2) (keyword menace))))
+  ; At the beginning of your end step, put a +1/+1 counter on each modified creature you control.
+  (triggered (step-begins end :of you)
+    (for-each c (permanents (and creature modified (controlled-by you)))
+      (put-counters c +1/+1 1))))

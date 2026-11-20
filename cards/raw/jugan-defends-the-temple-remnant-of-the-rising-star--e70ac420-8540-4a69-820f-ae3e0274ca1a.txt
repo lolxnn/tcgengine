@@ -1,0 +1,21 @@
+name: Jugan Defends the Temple // Remnant of the Rising Star
+oracle_id: e70ac420-8540-4a69-820f-ae3e0274ca1a
+layout: transform
+faces: 2
+face 1: Jugan Defends the Temple
+  mana_cost: {2}{G}
+  type_line: Enchantment — Saga
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — Create a 1/1 green Human Monk creature token with "{T}: Add {G}."
+    II — Put a +1/+1 counter on each of up to two target creatures.
+    III — Exile this Saga, then return it to the battlefield transformed under your control.
+face 2: Remnant of the Rising Star
+  mana_cost: 
+  type_line: Enchantment Creature — Dragon Spirit
+  power/toughness: 2/2
+  oracle_text:
+    Flying
+    Whenever another creature you control enters, you may pay {X}. When you do, put X +1/+1 counters on that creature.
+    As long as you control five or more modified creatures, this creature gets +5/+5 and has trample. (Equipment, Auras you control, and counters are modifications.)
+keywords: Flying, Transform

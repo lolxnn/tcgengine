@@ -1,0 +1,15 @@
+(card "Araña, Heart of the Spider"
+  (oracle-id "a16037f2-a0f6-465d-8d6e-cec34b4a6320")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 3 3)
+  ; Whenever you attack, put a +1/+1 counter on target attacking creature.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (target t (permanents (and creature attacking)))
+    (put-counters t +1/+1 1))
+  ; Whenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn.
+  (triggered (dealt-damage :source (s (and creature modified (controlled-by you))) :to-player (p (players)) :combat)
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))))

@@ -1,0 +1,9 @@
+name: Expanding Ooze
+oracle_id: 4feeb493-8db5-41d3-bd27-486052e61f28
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2024-06-07 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2024-06-07 (wotc): An Aura controlled by another player does not cause a creature you control to be modified.
+- 2024-06-07 (wotc): If a creature somehow loses all of its +1/+1 counters, it can adapt again and get more +1/+1 counters.
+- 2024-06-07 (wotc): You can always activate an ability that will cause a creature to adapt. As that ability resolves, if the creature has a +1/+1 counter on it for any reason, you simply won't put any +1/+1 counters on it.

@@ -1,0 +1,16 @@
+(card "Kodama of the West Tree"
+  (oracle-id "d69b1e68-8d8e-460b-9eb4-6a68be886197")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; Reach
+  (keyword reach)
+  ; Modified creatures you control have trample.
+  (static (affect (permanents (and creature modified (controlled-by you))) (add-ability (keyword trample))))
+  ; Whenever a modified creature you control deals combat damage to a player, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (dealt-damage :source (s (and creature modified (controlled-by you))) :to-player (p (players)) :combat)
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

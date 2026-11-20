@@ -1,0 +1,8 @@
+name: Silkguard
+oracle_id: 6dbeeb49-55c6-4ceb-94dd-3e4110dff8c0
+layout: normal
+mana_cost: {X}{G}
+type_line: Instant
+oracle_text:
+  Put a +1/+1 counter on each of up to X target creatures you control.
+  Auras, Equipment, and modified creatures you control gain hexproof until end of turn. (Equipment, Auras you control, and counters are modifications.)

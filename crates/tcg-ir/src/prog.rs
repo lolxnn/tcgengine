@@ -113,6 +113,8 @@ pub enum Pred {
     CouldTarget(Box<Expr>),
     /// An Aura or Equipment is attached to it.
     Enchanted,
+    /// 700.9: it has a counter, is equipped, or is enchanted by an Aura its controller controls.
+    Modified,
     /// 506.4: attacking / blocking.
     Attacking,
     Blocking,
@@ -1129,6 +1131,10 @@ pub struct TriggerOpts {
     /// `:nth N` ("whenever you cast your second spell each turn", "draw your second card each
     /// turn"): only for the Nth matching event of the turn.
     pub nth: Option<u32>,
+    /// `(one-or-more PATTERN :count N)`: N is bound to the number of the batch's events the
+    /// pattern matches (for `:each-player`, those of the bound player): "whenever you attack
+    /// with three or more creatures", "… attack, draw that many cards" (603.2c, 508.3c).
+    pub count: Option<Bind>,
 }
 
 // The derived text without `chapter` when it is unset: abilities are hashed through their
@@ -1148,6 +1154,9 @@ impl core::fmt::Debug for TriggerOpts {
         }
         if let Some(n) = &self.nth {
             d.field("nth", n);
+        }
+        if let Some(b) = &self.count {
+            d.field("count", b);
         }
         d.finish()
     }

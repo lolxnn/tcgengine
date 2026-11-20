@@ -1,0 +1,15 @@
+(card "Sephiroth, Fallen Hero"
+  (oracle-id "ca9ab230-51e2-4ef2-a7b9-4e325d9f9657")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human avatar soldier)
+  (pt 7 5)
+  ; Jenova Cells — Whenever Sephiroth attacks, you may put a cell counter on target creature. Until end of turn, each modified creature you control has base power and toughness 7/5.
+  (triggered (attacks x (is this))
+    (target t (permanents creature))
+    (may :by you (put-counters t cell 1))
+    (effect :end-of-turn (affect (permanents (and creature modified (controlled-by you))) (set-base-pt 7 5))))
+  ; The Reunion — {3}, Sacrifice a modified creature: Return this card from your graveyard to the battlefield tapped.
+  (activated (cost {3} (sacrifice s (permanents (and creature modified (controlled-by you))))) :zone graveyard
+    (move this :to battlefield :tapped)))

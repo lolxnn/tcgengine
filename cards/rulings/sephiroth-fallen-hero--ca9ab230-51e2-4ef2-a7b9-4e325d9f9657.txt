@@ -1,0 +1,8 @@
+name: Sephiroth, Fallen Hero
+oracle_id: ca9ab230-51e2-4ef2-a7b9-4e325d9f9657
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2025-06-06 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2025-06-06 (wotc): An Aura controlled by another player does not cause a creature you control to be modified.
+- 2025-06-06 (wotc): Sephiroth's first ability will overwrite any previous effects that set the creature's power and toughness to specific numbers. Effects that otherwise modify its power and toughness will still apply no matter when they took effect. The same is true for +1/+1 counters.

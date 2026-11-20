@@ -374,6 +374,25 @@ impl Game {
                 {
                     continue;
                 }
+                // `:count N`: how many of the batch's events the pattern matches (those of the
+                // same bound player with :each-player), read by an intervening "if" and the effect.
+                if let Some(b) = opts.count {
+                    let key = pattern.player.filter(|_| per_player).and_then(|p| env.get(p.0 as usize).cloned());
+                    let n = applied
+                        .iter()
+                        .filter(|(c2, e2)| {
+                            let mut env2 = alloc::vec![Value::None; env.len()];
+                            env2[..l.args.len()].clone_from_slice(&l.args);
+                            self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, &before.chars)
+                                && key
+                                    .as_ref()
+                                    .is_none_or(|k| pattern.player.and_then(|p| env2.get(p.0 as usize)) == Some(k))
+                        })
+                        .count();
+                    if let Some(slot) = env.get_mut(b.0 as usize) {
+                        *slot = Value::Int(n as i64);
+                    }
+                }
                 // 506.5: "attacks alone": the only attacker of the declaration (one batch).
                 if pattern.kind == EventKind::AttackerDeclared
                     && pattern.cause == Some(PatCause::Alone)

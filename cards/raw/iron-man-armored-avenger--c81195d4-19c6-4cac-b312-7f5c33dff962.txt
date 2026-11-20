@@ -1,0 +1,11 @@
+name: Iron Man, Armored Avenger
+oracle_id: c81195d4-19c6-4cac-b312-7f5c33dff962
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Artifact Creature — Human Hero
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever you draw a card, put a +1/+1 counter on target creature.
+  Whenever Iron Man attacks, other attacking modified creatures gain flying until end of turn. (Equipment, Auras you control, and counters are modifications.)
+keywords: Flying

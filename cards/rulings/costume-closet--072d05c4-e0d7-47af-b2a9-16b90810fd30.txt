@@ -1,0 +1,10 @@
+name: Costume Closet
+oracle_id: 072d05c4-e0d7-47af-b2a9-16b90810fd30
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2025-09-19 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2025-09-19 (wotc): An Aura controlled by an opponent does not cause a creature you control to be modified.
+- 2025-09-19 (wotc): If Costume Closet has left the battlefield or has no +1/+1 counters on it by the time its activated ability resolves, you won't put a +1/+1 counter on the target creature. If the creature becomes an illegal target or can't have a +1/+1 counter put onto it for some other reason, you won't remove a +1/+1 counter from Costume Closet.
+- 2025-09-19 (wotc): Once Costume Closet runs out of +1/+1 counters, it remains on the battlefield. However, activating its second ability won't do anything.
+- 2025-09-19 (wotc): The +1/+1 counters on Costume Closet won't affect it unless it somehow becomes a creature.

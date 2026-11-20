@@ -1,0 +1,7 @@
+name: Silver Sable, Mercenary Leader
+oracle_id: 40b82dee-98c7-4b86-88b8-28388cd0331f
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2025-09-19 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2025-09-19 (wotc): An Aura controlled by an opponent does not cause a creature you control to be modified.

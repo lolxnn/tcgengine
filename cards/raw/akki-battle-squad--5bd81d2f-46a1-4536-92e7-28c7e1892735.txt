@@ -1,0 +1,8 @@
+name: Akki Battle Squad
+oracle_id: 5bd81d2f-46a1-4536-92e7-28c7e1892735
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Goblin Samurai
+power/toughness: 6/6
+oracle_text:
+  Whenever one or more modified creatures you control attack, untap all modified creatures you control. After this phase, there is an additional combat phase. This ability triggers only once each turn. (Equipment, Auras you control, and counters are modifications.)

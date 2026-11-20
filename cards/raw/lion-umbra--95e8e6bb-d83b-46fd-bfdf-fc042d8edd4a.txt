@@ -1,0 +1,10 @@
+name: Lion Umbra
+oracle_id: 95e8e6bb-d83b-46fd-bfdf-fc042d8edd4a
+layout: normal
+mana_cost: {G}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant modified creature (Equipment, Auras its controller controls, and counters are modifications.)
+  Enchanted creature gets +3/+3 and has reach and vigilance.
+  Umbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)
+keywords: Umbra armor, Enchant

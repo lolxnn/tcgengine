@@ -1,0 +1,20 @@
+(card "Ondu Knotmaster"
+  (oracle-id "dc69a130-967a-4d9f-992f-db7fad2fcd6d")
+  (cost {2}{W}{B})
+  (types creature)
+  (subtypes kor rogue)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever another modified creature you control dies, put two +1/+1 counters on this creature.
+  (triggered (dies x (and creature modified other (controlled-by you)))
+    (put-counters this +1/+1 2))
+  ; Throw a Line {W}{B} — Sorcery — Adventure
+  (adventure "Throw a Line"
+    (cost {W}{B})
+    (types sorcery)
+    (subtypes adventure)
+    ; Distribute two +1/+1 counters among one or two target creatures.
+    (spell
+      (target ts creature-permanent :up-to 2 :min 1 :divide 2)
+      (together (for-each t ts (put-counters t +1/+1 (share ts t)))))))

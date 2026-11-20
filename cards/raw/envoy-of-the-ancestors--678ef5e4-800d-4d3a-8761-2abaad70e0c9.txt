@@ -1,0 +1,10 @@
+name: Envoy of the Ancestors
+oracle_id: 678ef5e4-800d-4d3a-8761-2abaad70e0c9
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/3
+oracle_text:
+  Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  Modified creatures you control have lifelink. (Equipment, Auras you control, and counters are modifications.)
+keywords: Outlast

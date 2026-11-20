@@ -1,0 +1,10 @@
+name: Temperamental Oozewagg
+oracle_id: 07b0b2ad-4364-4a8d-94d5-8bf984b23d05
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Ooze Brushwagg
+power/toughness: 4/4
+oracle_text:
+  {2}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
+  Modified creatures you control have trample. (Equipment, Auras you control, and counters are modifications.)
+keywords: Adapt

@@ -1,0 +1,129 @@
+{
+ "batch": "m1-01",
+ "cards": [
+  {
+   "oracle_id": "072d05c4-e0d7-47af-b2a9-16b90810fd30",
+   "name": "Costume Closet",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7d27c583-469c-42d7-a547-8c65654e9d95",
+   "name": "Biorganic Carapace",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ecfabd06-c059-4f3d-9e5f-587364033cac",
+   "name": "Kami of Celebration",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a972630e-651e-439d-9412-5be50da9b934",
+   "name": "Invigorating Hot Spring",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "006f4a62-8590-4ca0-9f51-3aea26cd1a54",
+   "name": "One with the Kami",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3fb399fa-123f-448e-a473-573a1fab2c78",
+   "name": "Ambitious Assault",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c81195d4-19c6-4cac-b312-7f5c33dff962",
+   "name": "Iron Man, Armored Avenger",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9d302e2a-d852-4878-ac9d-d51d9924144b",
+   "name": "Red XIII, Proud Warrior",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ca9ab230-51e2-4ef2-a7b9-4e325d9f9657",
+   "name": "Sephiroth, Fallen Hero",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c98a4af3-3e58-4927-9a60-d2664cf0b139",
+   "name": "Chishiro, the Shattered Blade",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4ab565bb-3188-4d23-93d8-5de67fc0d056",
+   "name": "Lethal Throwdown",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "5bd81d2f-46a1-4536-92e7-28c7e1892735",
+   "name": "Akki Battle Squad",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/additional-combat-phase",
+     "sentence": "After this phase, there is an additional combat phase."
+    }
+   ]
+  },
+  {
+   "oracle_id": "6a871d70-a46d-4357-8c7d-876f7a004eb7",
+   "name": "Mirror-Style Master",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/backup",
+     "sentence": "Backup 1"
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/token-copy-enters-attacking",
+     "construct": "create-token-copy has no :tapped/:attacking options: a token copy of an existing creature that enters tapped and attacking (508.4); only create-tokens takes :tapped :attacking (the Mirror-Style Master scratch with (create-token-copy c :tapped :attacking) fails: unknown option :attacking)",
+     "rule": "508.4, 707.2",
+     "pattern": "tapped and attacking[^.]*cop(y|ies) of|cop(y|ies) of[^.]*tapped and attacking|(that'?s|that are|is) a copy of[^.]*(that'?s|and is|and are) (tapped and )?attacking",
+     "corpus_matches": 19,
+     "sentence": "for each attacking modified creature you control, create a tapped and attacking token that's a copy of that creature."
+    }
+   ]
+  },
+  {
+   "oracle_id": "4feeb493-8db5-41d3-bd27-486052e61f28",
+   "name": "Expanding Ooze",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/adapt",
+     "sentence": "{B}{G}: Adapt 1."
+    }
+   ]
+  },
+  {
+   "oracle_id": "61dfb656-1cdd-4ab3-b533-93718cc66b15",
+   "name": "Lethal Exploit",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/value-as-spell-is-cast",
+     "construct": "an amount fixed as the spell is cast (a count of permanents 'you controlled as you cast this spell'), used when it resolves; (let n (count ...)) in the spell body evaluates at resolution, which differs if modified creatures change while the spell is on the stack. Only modes and X are fixed at cast.",
+     "rule": "601.2, 608.2h",
+     "pattern": "(for each|where x is)[^.]*(you control|you controlled) as you cast (this spell|it)",
+     "corpus_matches": 4,
+     "sentence": "It gets an additional -1/-1 until end of turn for each modified creature you controlled as you cast this spell."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Lethal Throwdown: 'sacrifice a creature or sacrifice a modified creature' is written as one cost (sacrifice any creature you control) with the draw if the sacrificed creature was modified. A player can't gain from choosing the first option when sacrificing a modified creature, so outcomes match, but a reviewer should check the literal choice-of-cost reading, and that (holds c modified) reads the sacrificed creature as it last existed.",
+  "Costume Closet: 'move a counter' is remove-counters then put-counters inside (if (>= counters 1)), so the ability still activates (tap paid, target chosen) when there is no counter.",
+  "One with the Kami: (dies x (or (is (enchanted)) (and creature modified (controlled-by you)))) relies on modified and (enchanted) being read as the creature last existed on the battlefield, and 'another' is dropped because the enchanted creature is already covered by the first disjunct.",
+  "Sephiroth: only the counter is optional (may wraps put-counters); the base-P/T effect is unconditional and its set (modified creatures you control) is fixed at resolution, after the counter.",
+  "Iron Man: the set of other attacking modified creatures is fixed at resolution (611.2c), as the text implies.",
+  "Lethal Exploit: composed only as a scratch with count at resolution; not written, as not exact.",
+  "Biorganic Carapace: the number of modified creatures is counted on resolution of the granted trigger.",
+  "Lethal Throwdown and Costume Closet were checked only for compiling (tcg check), not simulated."
+ ]
+}

@@ -1,0 +1,8 @@
+name: Biorganic Carapace
+oracle_id: 7d27c583-469c-42d7-a547-8c65654e9d95
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): A creature that is equipped is considered modified no matter who controls the Equipment that's attached to it.
+- 2025-09-19 (wotc): A creature with a counter on it is considered modified no matter what kind of counter it is or which player put it on that creature.
+- 2025-09-19 (wotc): An Aura controlled by an opponent does not cause a creature you control to be modified.
+- 2025-09-19 (wotc): The number of modified creatures you control is counted at the time the ability resolves, not the time that damage was dealt.

@@ -1,0 +1,14 @@
+(card "Biorganic Carapace"
+  (oracle-id "7d27c583-469c-42d7-a547-8c65654e9d95")
+  (cost {2}{W}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  ; Equipped creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, draw a card for each modified creature you control."
+  (static (affect (enchanted) (modify-pt 2 2) (grant-own bio)))
+  (hidden bio
+    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+      (draw you (count (permanents (and creature modified (controlled-by you)))))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

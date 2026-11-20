@@ -1,0 +1,10 @@
+name: Biorganic Carapace
+oracle_id: 7d27c583-469c-42d7-a547-8c65654e9d95
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, attach it to target creature you control.
+  Equipped creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, draw a card for each modified creature you control." (Equipment, Auras you control, and counters are modifications.)
+  Equip {2}
+keywords: Equip

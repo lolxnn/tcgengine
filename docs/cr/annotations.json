@@ -1827,7 +1827,7 @@
     {
       "rule": "603.2c",
       "status": "implemented",
-      "reasoning": "(one-or-more PATTERN :each-player): once per batch for each player the pattern binds (combat damage to several players at once); without it once per batch (Mindblade Render's ruling). Attack patterns with :defender are per attacked player (508.3b).",
+      "reasoning": "(one-or-more PATTERN :count N): N is the number of the batch's events the pattern matched (per bound player with :each-player), usable in :if and the effect. Test: census_c1::batch_trigger_count.",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
@@ -2681,6 +2681,14 @@
         "k9"
       ],
       "text_hash": "f4bc0c2d4087ba47"
+    },
+    {
+      "rule": "700.9",
+      "reasoning": "Pred::Modified: any counter, an attached Equipment, or an attached Aura with the same (layered) controller; read through the layer pass's characteristics. Test: census_c1::modified_permanents.",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "156e017875752c86"
     },
     {
       "rule": "701.3b",
