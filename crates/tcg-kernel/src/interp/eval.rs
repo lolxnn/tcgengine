@@ -60,9 +60,16 @@ impl Game {
                 // for its last known characteristics, 608.2h, which aren't kept for history): a
                 // permanent that left the battlefield, a spell that was cast and resolved.
                 let stand_in = |mut o: ObjectId| {
+                    // 608.2h: its last known information, kept for the turn.
+                    if let Some(l) = self.state.lki(o) {
+                        return Some(l.chars.clone());
+                    }
                     for _ in 0..8 {
                         if self.state.object(o).is_some() {
-                            return self.chars(o);
+                            // Printed characteristics, never the projection: turn history is read
+                            // while the projection is computed (a static's condition, Foggy Swamp
+                            // Hunters); re-entering it would recurse forever.
+                            return self.base_chars(o);
                         }
                         o = full.iter().find_map(|e| match e.env.event {
                             Event::Move { object, new: Some(n), .. } if object == o => Some(n),
@@ -78,10 +85,8 @@ impl Game {
                         // 608.2h: a permanent that left is read as it last existed (its LKI, kept
                         // for the turn), else as the card it became.
                         match e.env.event {
-                            Event::Move { object, new: Some(n), from: Zone::Battlefield, .. } => {
-                                if let Some(c) =
-                                    self.state.lki(object).map(|l| l.chars.clone()).or_else(|| self.chars(n))
-                                {
+                            Event::Move { object, new: Some(_), from: Zone::Battlefield, .. } => {
+                                if let Some(c) = stand_in(object) {
                                     before.insert(object, c);
                                 }
                             }

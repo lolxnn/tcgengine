@@ -73,6 +73,10 @@ pub struct Game {
     pub(crate) last_pay: Option<bool>,
     /// The projection, cached for one epoch (log length; v0.5 §5.11). Not part of the state.
     pub(crate) projection: RefCell<Option<(usize, Projection)>>,
+    /// While the projection is being computed: a nested request (turn history read by a static's
+    /// condition) gets no projection, and characteristics fall back to the printed ones, instead
+    /// of computing the projection again forever.
+    pub(crate) projecting: core::cell::Cell<bool>,
     /// While a hypothetical projection is computed (614.12): the object treated as being on the
     /// battlefield.
     pub(crate) hypothetical: core::cell::Cell<Option<ObjectId>>,
@@ -137,6 +141,7 @@ impl Game {
             commands: Vec::new(),
             last_pay: None,
             projection: RefCell::new(None),
+            projecting: core::cell::Cell::new(false),
             hypothetical: core::cell::Cell::new(None),
             casting_probe: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),

@@ -241,7 +241,7 @@ type Hyp = Option<(ObjectId, PlayerId)>;
 
 impl Game {
     /// The copiable values of an object (613.1): its card's printed characteristics.
-    fn base_chars(&self, id: ObjectId) -> Option<Chars> {
+    pub(crate) fn base_chars(&self, id: ObjectId) -> Option<Chars> {
         let o = self.state.object(id)?;
         // 406.3a, 708.2: a face-down card has no characteristics.
         if o.face_down {
@@ -363,7 +363,12 @@ impl Game {
                 return f(p);
             }
         }
+        if self.projecting.get() {
+            return f(&Projection::default());
+        }
+        self.projecting.set(true);
         let p = self.project();
+        self.projecting.set(false);
         let r = f(&p);
         *self.projection.borrow_mut() = Some((epoch, p));
         r

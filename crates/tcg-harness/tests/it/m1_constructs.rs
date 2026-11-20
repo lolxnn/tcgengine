@@ -70,3 +70,28 @@ fn shadow() {
     assert!(!blocks.contains(&Response::Block { blocker: theirs, attacker: bear }), "shadow can't block no shadow");
     assert!(blocks.contains(&Response::Block { blocker: mastodon, attacker: bear }));
 }
+
+/// A static ability whose condition reads turn history (Foggy Swamp Hunters: "as long as you've
+/// drawn two or more cards this turn") is evaluated while the projection is computed; turn history
+/// must not compute the projection again (it recursed forever once a permanent had left the
+/// battlefield that turn, found by the gate during M1).
+/// CR: 608.2h, 611.3a
+#[test]
+fn turn_history_inside_a_static_condition() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Foggy Swamp Hunters", "Runeclaw Bear", "Mountain"], vec!["Island"; 3]].concat(),
+            hand: vec!["Shock", "Divination"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let foggy = d.find(P0, "Foggy Swamp Hunters", true);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.cast(P0, "Shock", &[TargetChoice::Object(bear)], vec![]);
+    idle(&mut d);
+    assert!(!d.game.chars(foggy).unwrap().has("lifelink"));
+    d.cast(P0, "Divination", &[], vec![]);
+    idle(&mut d);
+    assert!(d.game.chars(foggy).unwrap().has("lifelink"), "two cards drawn this turn");
+}

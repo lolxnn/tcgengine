@@ -1952,13 +1952,12 @@
     {
       "rule": "608.2h",
       "status": "partial",
-      "reasoning": "Last known information: kept per turn for objects that leave the battlefield or stack (Lki), with the full projected characteristics; turn history ('a creature died this turn', 'you controlled') reads it (fixed 2026-11-19: a token that died and ceased to exist wasn't counted, a stolen permanent counted for its owner). Recorded bound: 'last turn' history falls back to the card the object became (LKI isn't kept past the turn).",
+      "reasoning": "Last known information: kept per turn for objects that leave the battlefield or stack (Lki), with the full projected characteristics; turn history reads it. Turn history never computes the projection again (it is read inside the projection by a static's condition): an object without LKI is read by its printed characteristics, and a nested projection request gets an empty projection (fixed 2026-11-20: Foggy Swamp Hunters recursed forever once a permanent had left the battlefield that turn). Recorded bound: 'last turn' history uses printed characteristics (LKI isn't kept past the turn).",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
-        "crates/tcg-kernel/src/frames/events.rs"
+        "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
-        "k2",
         "history"
       ],
       "text_hash": "46af0f92323caa0e"
