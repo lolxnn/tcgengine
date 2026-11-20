@@ -1,0 +1,9 @@
+name: Runaway Steam-Kin
+oracle_id: eb414a8f-566f-4635-80a1-77b2e18ac8dc
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Elemental
+power/toughness: 1/1
+oracle_text:
+  Whenever you cast a red spell, if this creature has fewer than three +1/+1 counters on it, put a +1/+1 counter on this creature.
+  Remove three +1/+1 counters from this creature: Add {R}{R}{R}.

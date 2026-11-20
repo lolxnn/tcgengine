@@ -1,0 +1,9 @@
+name: Pollywog Symbiote
+oracle_id: 0a766368-c982-4cba-9638-c7a56978c240
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2020-04-17 (wotc): Effects that reduce the generic mana cost of a spell (such as that of Pollywog Symbiote) can’t reduce that spell’s colored mana requirements.
+- 2020-04-17 (wotc): Players can cast spells and activate abilities after the triggered ability resolves but before the spell that caused it to trigger does.
+- 2020-04-17 (wotc): Pollywog Symbiote’s first ability applies to creature spells you cast that have mutate even if you don’t cast them for their mutate cost. Similarly, its second ability triggers even if the creature spell with mutate was cast for a cost other than its mutate cost.
+- 2020-04-17 (wotc): You draw a card and discard a card all while Pollywog Symbiote’s ability is resolving. Nothing can happen between the two, and no player may choose to take actions.

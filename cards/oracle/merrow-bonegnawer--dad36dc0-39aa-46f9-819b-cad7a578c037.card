@@ -1,0 +1,14 @@
+(card "Merrow Bonegnawer"
+  (oracle-id "dad36dc0-39aa-46f9-819b-cad7a578c037")
+  (cost {B})
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 1 1)
+  ; {T}: Target player exiles a card from their graveyard.
+  (activated (cost (tap))
+    (target p (players))
+    (choose c (cards-in p graveyard) :by p)
+    (exile c))
+  ; Whenever you cast a black spell, you may untap this creature.
+  (triggered (casts s (color black) :by you)
+    (may :by you (untap this))))

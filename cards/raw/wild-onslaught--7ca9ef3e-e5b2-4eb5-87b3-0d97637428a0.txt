@@ -1,0 +1,9 @@
+name: Wild Onslaught
+oracle_id: 7ca9ef3e-e5b2-4eb5-87b3-0d97637428a0
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  Put a +1/+1 counter on each creature you control. If this spell was kicked, put two +1/+1 counters on each creature you control instead.
+keywords: Kicker

@@ -1,0 +1,9 @@
+name: Crypt of the Eternals
+oracle_id: cc78776b-822b-4f11-8982-0805a25a9d36
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  When this land enters, you gain 1 life.
+  {T}: Add {C}.
+  {1}, {T}: Add {U}, {B}, or {R}.

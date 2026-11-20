@@ -1,0 +1,5 @@
+name: Croakid Amphibonaut
+oracle_id: 8b1796d2-5b19-48ab-8699-01f45d427498
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): The stickered permanent could be Croakid Amphibonaut itself or another permanent you control.

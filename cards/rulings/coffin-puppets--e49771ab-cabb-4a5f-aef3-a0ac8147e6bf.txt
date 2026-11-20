@@ -1,0 +1,5 @@
+name: Coffin Puppets
+oracle_id: e49771ab-cabb-4a5f-aef3-a0ac8147e6bf
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability works even if you sacrifice your last swamp to activate it. It only checks for a swamp on activation.

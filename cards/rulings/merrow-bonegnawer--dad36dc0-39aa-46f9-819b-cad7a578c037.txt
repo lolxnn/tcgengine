@@ -1,0 +1,5 @@
+name: Merrow Bonegnawer
+oracle_id: dad36dc0-39aa-46f9-819b-cad7a578c037
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): The targeted player chooses which card to exile.

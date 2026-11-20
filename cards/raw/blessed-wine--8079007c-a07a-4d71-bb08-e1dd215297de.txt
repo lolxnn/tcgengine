@@ -1,0 +1,8 @@
+name: Blessed Wine
+oracle_id: 8079007c-a07a-4d71-bb08-e1dd215297de
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  You gain 1 life.
+  Draw a card at the beginning of the next turn's upkeep.

@@ -1,0 +1,9 @@
+name: Glister Bairn
+oracle_id: 6a7229a8-1634-4278-ab50-0ec2b51edac1
+layout: normal
+mana_cost: {2}{G/U}{G/U}{G/U}
+type_line: Creature — Ouphe
+power/toughness: 1/4
+oracle_text:
+  Vivid — At the beginning of combat on your turn, another target creature you control gets +X/+X until end of turn, where X is the number of colors among permanents you control.
+keywords: Vivid

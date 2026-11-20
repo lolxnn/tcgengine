@@ -1,0 +1,8 @@
+name: Coffin Puppets
+oracle_id: e49771ab-cabb-4a5f-aef3-a0ac8147e6bf
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 3/3
+oracle_text:
+  Sacrifice two lands: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control a Swamp.

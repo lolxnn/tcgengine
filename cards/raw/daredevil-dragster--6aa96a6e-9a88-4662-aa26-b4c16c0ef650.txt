@@ -1,0 +1,10 @@
+name: Daredevil Dragster
+oracle_id: 6aa96a6e-9a88-4662-aa26-b4c16c0ef650
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  At end of combat, if this Vehicle attacked or blocked this combat, put a velocity counter on it. Then if it has two or more velocity counters on it, sacrifice it and draw two cards.
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew

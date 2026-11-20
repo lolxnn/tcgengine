@@ -1,0 +1,6 @@
+name: Go-Shintai of Boundless Vigor
+oracle_id: 183cfd35-c18a-4838-94e5-1ad66e6bd325
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Count the number of Shrines you control as the reflexive triggered ability resolves to determine how many +1/+1 counters to put on the target Shrine.
+- 2022-02-18 (wotc): Go-Shintai of Boundless Vigor's reflexive triggered ability may target a Shrine which isn't currently a creature.

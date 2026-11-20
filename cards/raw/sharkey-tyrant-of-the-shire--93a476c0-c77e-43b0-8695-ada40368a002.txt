@@ -1,0 +1,10 @@
+name: Sharkey, Tyrant of the Shire
+oracle_id: 93a476c0-c77e-43b0-8695-ada40368a002
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Avatar Rogue
+power/toughness: 2/4
+oracle_text:
+  Activated abilities of lands your opponents control can't be activated unless they're mana abilities.
+  Sharkey has all activated abilities of lands your opponents control except mana abilities.
+  Mana of any type can be spent to activate Sharkey's abilities.

@@ -1,0 +1,10 @@
+name: Unseen Walker
+oracle_id: f1768dd5-c5c8-4059-9695-55b8a11eeffd
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Dryad
+power/toughness: 1/1
+oracle_text:
+  Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  {1}{G}{G}: Target creature gains forestwalk until end of turn.
+keywords: Landwalk, Forestwalk

@@ -1,0 +1,10 @@
+name: Masako the Humorless
+oracle_id: bb9e77c0-eb94-4bba-9b71-1935be280b75
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Tapped creatures you control can block as though they were untapped.
+keywords: Flash

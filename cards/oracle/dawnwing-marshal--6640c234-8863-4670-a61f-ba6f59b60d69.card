@@ -1,0 +1,11 @@
+(card "Dawnwing Marshal"
+  (oracle-id "6640c234-8863-4670-a61f-ba6f59b60d69")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {4}{W}: Creatures you control get +1/+1 until end of turn.
+  (activated (cost {4}{W})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

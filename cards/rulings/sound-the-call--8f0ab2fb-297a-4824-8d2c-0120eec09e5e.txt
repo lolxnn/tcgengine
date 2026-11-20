@@ -1,0 +1,5 @@
+name: Sound the Call
+oracle_id: 8f0ab2fb-297a-4824-8d2c-0120eec09e5e
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): If Sound the Call resolves while all graveyards are empty, first a 1/1 token is created, then the Sound the Call card is put into your graveyard, which makes the token 2/2. Although the token is momentarily 1/1, state-based actions aren't checked until after the Sound the Call card used to create the token is in a graveyard. For example, if Night of Souls' Betrayal is on the battlefield, the Wolf will momentarily be 0/0. By the time state-based actions are checked, it will be 1/1, so it will remain on the battlefield.

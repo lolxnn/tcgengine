@@ -1,0 +1,9 @@
+name: Harvest Gwyllion
+oracle_id: bcdd64d7-8414-488b-9b13-d5678d06625f
+layout: normal
+mana_cost: {2}{W/B}{W/B}
+type_line: Creature — Hag
+power/toughness: 2/4
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+keywords: Wither

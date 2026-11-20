@@ -1,0 +1,10 @@
+name: Ravenous Vampire
+oracle_id: 2c029419-3601-4158-b10f-45a19de7faa3
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 3/3
+oracle_text:
+  Flying
+  At the beginning of your upkeep, you may sacrifice a nonartifact creature. If you do, put a +1/+1 counter on this creature. If you don't, tap this creature.
+keywords: Flying

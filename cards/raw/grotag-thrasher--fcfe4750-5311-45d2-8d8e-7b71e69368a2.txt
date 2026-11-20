@@ -1,0 +1,8 @@
+name: Grotag Thrasher
+oracle_id: fcfe4750-5311-45d2-8d8e-7b71e69368a2
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Lizard
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks, target creature can't block this turn.

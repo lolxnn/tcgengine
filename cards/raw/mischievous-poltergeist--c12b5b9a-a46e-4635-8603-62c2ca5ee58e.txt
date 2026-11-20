@@ -1,0 +1,10 @@
+name: Mischievous Poltergeist
+oracle_id: c12b5b9a-a46e-4635-8603-62c2ca5ee58e
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Pay 1 life: Regenerate this creature.
+keywords: Flying, Regenerate

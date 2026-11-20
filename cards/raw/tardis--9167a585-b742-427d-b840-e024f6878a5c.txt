@@ -1,0 +1,11 @@
+name: TARDIS
+oracle_id: 9167a585-b742-427d-b840-e024f6878a5c
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Vehicle
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Whenever this Vehicle attacks, if you control a Time Lord, the next spell you cast this turn has cascade and you may planeswalk.
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Crew

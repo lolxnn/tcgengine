@@ -1,0 +1,7 @@
+name: Raise the Palisade
+oracle_id: f55a3781-fe33-4301-9bb5-6a54b9c13c4f
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands.

@@ -1,0 +1,7 @@
+name: Glister Bairn
+oracle_id: 6a7229a8-1634-4278-ab50-0ec2b51edac1
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Lands are normally colorless permanents, even if they tap for mana of a certain color.
+- 2025-11-17 (wotc): The colors are white, blue, black, red, and green. Colorless is not a color.
+- 2025-11-17 (wotc): The value of X is calculated only once, as Glister Bairn's ability resolves.

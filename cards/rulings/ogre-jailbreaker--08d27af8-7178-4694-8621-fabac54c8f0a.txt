@@ -1,0 +1,5 @@
+name: Ogre Jailbreaker
+oracle_id: 08d27af8-7178-4694-8621-fabac54c8f0a
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): Defender only matters when Ogre Jailbreaker could be declared as an attacking creature. If Ogre Jailbreaker is already attacking, losing control of your only Gate won't cause Ogre Jailbreaker to leave combat.

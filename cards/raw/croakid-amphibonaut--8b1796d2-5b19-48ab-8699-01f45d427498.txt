@@ -1,0 +1,8 @@
+name: Croakid Amphibonaut
+oracle_id: 8b1796d2-5b19-48ab-8699-01f45d427498
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Frog Guest
+power/toughness: 4/3
+oracle_text:
+  This creature has flying as long as you control a stickered permanent.

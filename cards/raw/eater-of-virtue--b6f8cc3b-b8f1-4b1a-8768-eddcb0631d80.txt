@@ -1,0 +1,11 @@
+name: Eater of Virtue
+oracle_id: b6f8cc3b-b8f1-4b1a-8768-eddcb0631d80
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Whenever equipped creature dies, exile it.
+  Equipped creature gets +2/+0.
+  As long as a card exiled with Eater of Virtue has flying, equipped creature has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance.
+  Equip {1}
+keywords: Equip

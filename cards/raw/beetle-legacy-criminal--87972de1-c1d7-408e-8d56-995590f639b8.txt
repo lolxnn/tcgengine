@@ -1,0 +1,10 @@
+name: Beetle, Legacy Criminal
+oracle_id: 87972de1-c1d7-408e-8d56-995590f639b8
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Human Rogue Villain
+power/toughness: 3/3
+oracle_text:
+  Flying
+  {1}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target creature. It gains flying until end of turn. Activate only as a sorcery.
+keywords: Flying

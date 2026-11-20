@@ -1,0 +1,9 @@
+name: Saheeli, Jewel of Avishkar
+oracle_id: 83705258-1f42-41db-a32e-de99ffd759eb
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 2/4
+oracle_text:
+  Thopters you control have haste.
+  Whenever you cast a noncreature spell, create a 1/1 colorless Thopter artifact creature token with flying.

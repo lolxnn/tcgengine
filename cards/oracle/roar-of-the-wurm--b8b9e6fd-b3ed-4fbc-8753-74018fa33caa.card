@@ -1,0 +1,9 @@
+(card "Roar of the Wurm"
+  (oracle-id "b8b9e6fd-b3ed-4fbc-8753-74018fa33caa")
+  (cost {6}{G})
+  (types sorcery)
+  ; Create a 6/6 green Wurm creature token.
+  (spell
+    (create-tokens 1 (token "Wurm" (types creature) (subtypes wurm) (colors green) (pt 6 6))))
+  ; Flashback {3}{G}
+  (keyword flashback {3}{G}))

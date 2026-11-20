@@ -1,0 +1,12 @@
+(card "Unseen Walker"
+  (oracle-id "f1768dd5-c5c8-4059-9695-55b8a11eeffd")
+  (cost {1}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 1 1)
+  ; Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)
+  (keyword forestwalk)
+  ; {1}{G}{G}: Target creature gains forestwalk until end of turn.
+  (activated (cost {1}{G}{G})
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (add-ability (keyword forestwalk))))))

@@ -1,0 +1,7 @@
+name: Deflecting Palm
+oracle_id: dc5dffc8-fac5-4956-bac4-1ad2cc16f6be
+layout: normal
+mana_cost: {R}{W}
+type_line: Instant
+oracle_text:
+  The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, Deflecting Palm deals that much damage to that source's controller.

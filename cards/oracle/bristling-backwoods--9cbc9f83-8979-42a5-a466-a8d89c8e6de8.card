@@ -1,0 +1,12 @@
+(card "Bristling Backwoods"
+  (oracle-id "9cbc9f83-8979-42a5-a466-a8d89c8e6de8")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, it deals 1 damage to target opponent.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (damage this 1 p))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G))))

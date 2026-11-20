@@ -1,0 +1,12 @@
+(card "Wild Onslaught"
+  (oracle-id "7ca9ef3e-e5b2-4eb5-87b3-0d97637428a0")
+  (cost {3}{G})
+  (types instant)
+  ; Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  (keyword kicker {4})
+  ; Put a +1/+1 counter on each creature you control. If this spell was kicked, put two +1/+1 counters on each creature you control instead.
+  (spell
+    (if (kicked)
+      (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)
+      :else
+      (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))))

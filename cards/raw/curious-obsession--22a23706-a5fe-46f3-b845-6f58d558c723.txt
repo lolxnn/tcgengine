@@ -1,0 +1,10 @@
+name: Curious Obsession
+oracle_id: 22a23706-a5fe-46f3-b845-6f58d558c723
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, you may draw a card."
+  At the beginning of your end step, if you didn't attack with a creature this turn, sacrifice this Aura.
+keywords: Enchant

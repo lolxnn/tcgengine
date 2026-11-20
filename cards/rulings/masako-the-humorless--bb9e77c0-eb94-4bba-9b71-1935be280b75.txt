@@ -1,0 +1,5 @@
+name: Masako the Humorless
+oracle_id: bb9e77c0-eb94-4bba-9b71-1935be280b75
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Masako allows tapped creatures to block only if they could otherwise block. It doesn’t allow creatures that “can’t block” to block, nonflying creatures to block fliers, etc.

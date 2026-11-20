@@ -1,0 +1,5 @@
+name: Seasoned Pyromancer
+oracle_id: 02238355-9c84-4ae0-b850-269f460144a8
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If you have fewer than two cards in hand as Seasoned Pyromancer's first ability resolves, you'll discard your hand, then draw two cards regardless of how many you discarded.

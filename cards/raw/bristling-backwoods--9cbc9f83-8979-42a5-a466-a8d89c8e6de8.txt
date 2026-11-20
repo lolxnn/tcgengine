@@ -1,0 +1,9 @@
+name: Bristling Backwoods
+oracle_id: 9cbc9f83-8979-42a5-a466-a8d89c8e6de8
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped.
+  When this land enters, it deals 1 damage to target opponent.
+  {T}: Add {R} or {G}.

@@ -1,0 +1,10 @@
+(card "Silver Bolt"
+  (oracle-id "b29a0686-2246-47a9-974d-4425e8a5546c")
+  (cost {1})
+  (types artifact)
+  ; {3}, {T}, Sacrifice this artifact: It deals 3 damage to target creature. If a Werewolf is dealt damage this way, destroy it.
+  ; (The sacrificed artifact deals no other damage, so "dealt damage by it" is "dealt damage this way".)
+  (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
+    (target t creature-permanent)
+    (damage s 3 t)
+    (destroy (permanents (and (is t) (subtype werewolf) (dealt-damage-by s))))))

@@ -1,0 +1,160 @@
+{
+ "batch": "r2-02",
+ "cards": [
+  {
+   "oracle_id": "d0f06250-25a5-4003-8f3a-6d85ef32ea10",
+   "name": "Keening Stone",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "67c16435-54ef-4786-85cd-cacca4f06670",
+   "name": "Runaway Carriage",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0429d146-332f-4fb0-8273-c73679ca6d47",
+   "name": "Magister of Worth",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/vote",
+     "sentence": "Will of the council \u2014 When this creature enters, starting with you, each player votes for grace or condemnation. If grace gets more votes, each player returns each creature card from their graveyard to the battlefield. If condemnation gets more votes or the vote is tied, destroy all creatures other than this creature."
+    }
+   ]
+  },
+  {
+   "oracle_id": "fab5f694-4a9c-4e72-b164-f236e8212ff7",
+   "name": "Ironpaw Aspirant",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "eb414a8f-566f-4635-80a1-77b2e18ac8dc",
+   "name": "Runaway Steam-Kin",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8b1796d2-5b19-48ab-8699-01f45d427498",
+   "name": "Croakid Amphibonaut",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "quarantine/stickers",
+     "sentence": "stickered (123.4)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "fcfe4750-5311-45d2-8d8e-7b71e69368a2",
+   "name": "Grotag Thrasher",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4696decb-7bff-4c6b-8a7b-9ec324faefde",
+   "name": "Ravenous Slime",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bca4d45d-cae4-46f3-b5ac-22fbac59fe56",
+   "name": "Tal Shiar Analyst",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8a4d505e-b884-4b8b-93d5-495992f3858e",
+   "name": "Sengir Connoisseur",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2e4030eb-c74f-4f81-8d35-8f1d080b15cf",
+   "name": "Crumbling Ashes",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "22a23706-a5fe-46f3-b845-6f58d558c723",
+   "name": "Curious Obsession",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8079007c-a07a-4d71-bb08-e1dd215297de",
+   "name": "Blessed Wine",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/next-turns-upkeep",
+     "sentence": "Draw a card at the beginning of the next turn's upkeep."
+    }
+   ]
+  },
+  {
+   "oracle_id": "e2928d3c-b64a-443e-a1c1-fd204bb098ba",
+   "name": "Unbury",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/targets-constrained-by-each-other",
+     "construct": "a constraint among several targets of one instance ('two target creature cards that share a creature type'), rechecked on resolution with last known information of a target that left its zone: written as two slots whose second set reads the first, (target b (\u2026 (shares-creature-type-with a))), it compiles and is playable, but on resolution an illegal first slot is unbound (and graveyard cards keep no LKI) before the second is checked, so when the first card leaves the graveyard the second is wrongly not returned (ruling 2025-11-17: it is still returned if it has a creature type the other card had as it left)",
+     "rule": "608.2b",
+     "pattern": "(two|three|four|five|x|any number of) target [^.]* that (all )?share (a|at least one) (creature type|color|card type)",
+     "corpus_matches": 7,
+     "sentence": "Return two target creature cards that share a creature type from your graveyard to your hand."
+    }
+   ]
+  },
+  {
+   "oracle_id": "9cbc9f83-8979-42a5-a466-a8d89c8e6de8",
+   "name": "Bristling Backwoods",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bb9e77c0-eb94-4bba-9b71-1935be280b75",
+   "name": "Masako the Humorless",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/block-as-though-untapped",
+     "construct": "a modification letting tapped creatures be declared as blockers as though they were untapped (509.1a requires untapped blockers; all other blocking restrictions still apply, ruling)",
+     "rule": "509.1a",
+     "pattern": "block as though (it|they) (were|was) untapped",
+     "corpus_matches": 1,
+     "sentence": "Tapped creatures you control can block as though they were untapped."
+    }
+   ]
+  },
+  {
+   "oracle_id": "585eb5bc-5a3d-44d8-b593-1ff0d67f96a7",
+   "name": "Lightning, Army of One",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c983338d-ae6b-4a15-9931-daa20fca8269",
+   "name": "Queza, Augur of Agonies",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "fab29bc7-1f0a-4df4-b8f1-c008ce5583d2",
+   "name": "Search for Glory",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/mana-spent-from-source-type",
+     "sentence": "You gain 1 life for each {S} spent to cast this spell."
+    }
+   ]
+  },
+  {
+   "oracle_id": "b8b9e6fd-b3ed-4fbc-8753-74018fa33caa",
+   "name": "Roar of the Wurm",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Search for Glory: '{S} spent' (107.4h: mana from a snow source spent to pay a cost) filed under prose/mana-spent-from-source-type (mana spent produced by sources of a given kind); its registry pattern doesn't match '{S} spent' (5 corpus cards: Blessing of Frost, Blood on the Snow, Graven Lore, Search for Glory, Tundra Fumarole), so the pattern may want '|\\{S\\} spent'. The search part is playable (scratch target/census-scratch/r2-02/search-for-glory--*.card).",
+  "Magister of Worth: apart from the vote, both outcomes compose (a choose-one standing in for the vote is playable: target/census-scratch/r2-02/magister-of-worth--*.card); (move (objects graveyard creature) :to battlefield) puts each card under its owner's control (event.rs: controller None means owner).",
+  "Ravenous Slime: the dies replacement reads the creature's power with (let n (power h)) before exiling it (power_or_lki); check that the replacement still applies when the Slime leaves the battlefield simultaneously with the opponent's creatures (ruling 2018-07-13) and that a negative power puts no counters.",
+  "Lightning, Army of One: written as two :until-your-next-turn replacements (damage to that player; damage to an object controlled by that player), with no :source so any source matches; a second trigger (e.g. two combat damage steps) creates a second pair, so damage is quadrupled, which I believe is correct (each doubling applies).",
+  "Curious Obsession: 'if you didn't attack with a creature this turn' read as (= (this-turn (attacks a (controlled-by you))) 0), any creature you attacked with (ruling).",
+  "Crumbling Ashes: 'creature with a -1/-1 counter on it' as the predicate (counters -1/-1 >= 1) in the target set; the mandatory trigger targets your own creature if it is the only legal one (ruling)."
+ ]
+}

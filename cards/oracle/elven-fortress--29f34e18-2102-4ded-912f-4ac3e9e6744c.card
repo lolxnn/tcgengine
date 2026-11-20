@@ -1,0 +1,8 @@
+(card "Elven Fortress"
+  (oracle-id "29f34e18-2102-4ded-912f-4ac3e9e6744c")
+  (cost {G})
+  (types enchantment)
+  ; {1}{G}: Target blocking creature gets +0/+1 until end of turn.
+  (activated (cost {1}{G})
+    (target t (permanents (and creature blocking)))
+    (effect :end-of-turn (affect t (modify-pt 0 1)))))

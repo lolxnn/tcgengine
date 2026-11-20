@@ -1,0 +1,10 @@
+name: Markov Crusader
+oracle_id: 0a8511b9-ed7d-4e33-9c2f-96b9a4c535e2
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Vampire Knight
+power/toughness: 4/3
+oracle_text:
+  Lifelink
+  This creature has haste as long as you control another Vampire.
+keywords: Lifelink

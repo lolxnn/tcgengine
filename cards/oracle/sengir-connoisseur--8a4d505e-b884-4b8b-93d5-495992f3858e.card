@@ -1,0 +1,11 @@
+(card "Sengir Connoisseur"
+  (oracle-id "8a4d505e-b884-4b8b-93d5-495992f3858e")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more other creatures die, put a +1/+1 counter on this creature. This ability triggers only once each turn.
+  (triggered (one-or-more (dies x (and creature other))) :once-each-turn
+    (put-counters this +1/+1 1)))

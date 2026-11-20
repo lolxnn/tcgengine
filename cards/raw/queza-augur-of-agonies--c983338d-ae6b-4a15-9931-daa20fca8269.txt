@@ -1,0 +1,8 @@
+name: Queza, Augur of Agonies
+oracle_id: c983338d-ae6b-4a15-9931-daa20fca8269
+layout: normal
+mana_cost: {1}{W}{U}{B}
+type_line: Legendary Creature — Octopus Advisor
+power/toughness: 3/4
+oracle_text:
+  Whenever you draw a card, target opponent loses 1 life and you gain 1 life.

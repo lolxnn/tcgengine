@@ -1,0 +1,11 @@
+name: Yurlok of Scorch Thrash
+oracle_id: 7baaf462-b0e6-4e21-86a7-73a883c4c9f7
+layout: normal
+mana_cost: {1}{B}{R}{G}
+type_line: Legendary Creature — Lizard Shaman
+power/toughness: 4/4
+oracle_text:
+  Vigilance
+  A player losing unspent mana causes that player to lose that much life.
+  {1}, {T}: Each player adds {B}{R}{G}.
+keywords: Vigilance

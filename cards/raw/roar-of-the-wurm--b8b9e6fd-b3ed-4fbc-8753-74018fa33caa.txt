@@ -1,0 +1,9 @@
+name: Roar of the Wurm
+oracle_id: b8b9e6fd-b3ed-4fbc-8753-74018fa33caa
+layout: normal
+mana_cost: {6}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 6/6 green Wurm creature token.
+  Flashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

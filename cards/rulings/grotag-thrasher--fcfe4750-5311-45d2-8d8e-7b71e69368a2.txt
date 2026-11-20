@@ -1,0 +1,6 @@
+name: Grotag Thrasher
+oracle_id: fcfe4750-5311-45d2-8d8e-7b71e69368a2
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): Grotag Thrasher’s ability can target any creature, not just one the defending player controls. For example, if you want that player’s creatures to be able to block this turn, you can target Grotag Thrasher with its own ability.
+- 2010-03-01 (wotc): The targeted creature is prohibited from blocking any creature this turn, not just Grotag Thrasher.

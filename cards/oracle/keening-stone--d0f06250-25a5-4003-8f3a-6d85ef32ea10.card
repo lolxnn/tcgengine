@@ -1,0 +1,9 @@
+(card "Keening Stone"
+  (oracle-id "d0f06250-25a5-4003-8f3a-6d85ef32ea10")
+  (cost {6})
+  (types artifact)
+  ; {5}, {T}: Target player mills X cards, where X is the number of cards in that player's graveyard.
+  ; X is counted as the ability resolves (ruling).
+  (activated (cost {5} (tap))
+    (target p (players))
+    (mill p (count (cards-in p graveyard)))))

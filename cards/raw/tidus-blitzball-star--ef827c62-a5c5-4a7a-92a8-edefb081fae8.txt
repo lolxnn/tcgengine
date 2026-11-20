@@ -1,0 +1,9 @@
+name: Tidus, Blitzball Star
+oracle_id: ef827c62-a5c5-4a7a-92a8-edefb081fae8
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 2/1
+oracle_text:
+  Whenever an artifact you control enters, put a +1/+1 counter on Tidus.
+  Whenever Tidus attacks, tap target creature an opponent controls.

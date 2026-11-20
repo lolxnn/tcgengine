@@ -1,0 +1,10 @@
+name: Dreadfeast Demon
+oracle_id: aa364a33-7c72-4096-b8ed-ca9d5515c3fe
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  At the beginning of your end step, sacrifice a non-Demon creature. If you do, create a token that's a copy of this creature.
+keywords: Flying

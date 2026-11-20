@@ -1,0 +1,11 @@
+(card "Ogre Jailbreaker"
+  (oracle-id "08d27af8-7178-4694-8621-fabac54c8f0a")
+  (cost {3}{B})
+  (types creature)
+  (subtypes ogre rogue)
+  (pt 4 4)
+  ; Defender
+  (keyword defender)
+  ; This creature can attack as though it didn't have defender as long as you control a Gate.
+  (static :if (exists (permanents (and (subtype gate) (controlled-by you))))
+    (affect this (attacks-despite-defender))))

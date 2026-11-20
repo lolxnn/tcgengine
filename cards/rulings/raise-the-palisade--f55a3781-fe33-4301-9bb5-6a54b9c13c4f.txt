@@ -1,0 +1,5 @@
+name: Raise the Palisade
+oracle_id: f55a3781-fe33-4301-9bb5-6a54b9c13c4f
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): To choose a creature type, you must choose an existing creature type, such as Halfling or Scout. You can't choose multiple creature types, such as "Halfling Scout." Card types such as artifacts can't be chosen, nor can subtypes that aren't creature types, such as Forest, Equipment, or Food.

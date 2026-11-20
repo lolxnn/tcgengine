@@ -1,0 +1,8 @@
+name: Adaptive Training Post
+oracle_id: a6657fcf-f08c-4b03-8ec8-cb0b194eb553
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact
+oracle_text:
+  Whenever you cast an instant or sorcery spell, if this artifact has fewer than three charge counters on it, put a charge counter on it.
+  Remove three charge counters from this artifact: When you next cast an instant or sorcery spell this turn, copy it and you may choose new targets for the copy.

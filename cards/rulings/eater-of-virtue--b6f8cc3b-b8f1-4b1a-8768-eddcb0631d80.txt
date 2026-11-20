@@ -1,0 +1,6 @@
+name: Eater of Virtue
+oracle_id: b6f8cc3b-b8f1-4b1a-8768-eddcb0631d80
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If Eater of Virtue leaves the battlefield and returns to the battlefield, it will be a new object with no association to any cards it exiled from any previous times it was on the battlefield. It will have to exile new cards to grant abilities to creatures it equips from that point forward.
+- 2022-02-18 (wotc): The Equipped creature gains any hexproof and protection abilities of cards exiled with Eater of Virtue.

@@ -1,0 +1,6 @@
+name: Deflecting Palm
+oracle_id: dc5dffc8-fac5-4956-bac4-1ad2cc16f6be
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Deflecting Palm doesn't target any permanent or player. You choose a source of damage as Deflecting Palm resolves.
+- 2014-09-20 (wotc): If multiple prevention and/or replacement effects are trying to apply to the same damage, the player who would be dealt damage chooses the order in which to apply them.

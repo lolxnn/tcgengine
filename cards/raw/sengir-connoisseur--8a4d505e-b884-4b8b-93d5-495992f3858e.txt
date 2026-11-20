@@ -1,0 +1,10 @@
+name: Sengir Connoisseur
+oracle_id: 8a4d505e-b884-4b8b-93d5-495992f3858e
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever one or more other creatures die, put a +1/+1 counter on this creature. This ability triggers only once each turn.
+keywords: Flying

@@ -1,0 +1,16 @@
+(card "Glister Bairn"
+  (oracle-id "6a7229a8-1634-4278-ab50-0ec2b51edac1")
+  (cost {2}{G/U}{G/U}{G/U})
+  (types creature)
+  (subtypes ouphe)
+  (pt 1 4)
+  ; Vivid — At the beginning of combat on your turn, another target creature you control gets +X/+X until end of turn, where X is the number of colors among permanents you control.
+  ; (The number of colors: for each of the five colors, 1 if a permanent you control has it.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature other (controlled-by you))))
+    (let n (+ (+ (max-over q (permanents (controlled-by you)) (count (permanents (and (is q) (color white)))))
+                 (max-over q (permanents (controlled-by you)) (count (permanents (and (is q) (color blue))))))
+              (+ (+ (max-over q (permanents (controlled-by you)) (count (permanents (and (is q) (color black)))))
+                    (max-over q (permanents (controlled-by you)) (count (permanents (and (is q) (color red))))))
+                 (max-over q (permanents (controlled-by you)) (count (permanents (and (is q) (color green))))))))
+    (effect :end-of-turn (affect t (modify-pt n n)))))

@@ -1,0 +1,10 @@
+name: Lightning, Army of One
+oracle_id: 585eb5bc-5a3d-44d8-b593-1ff0d67f96a7
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  First strike, trample, lifelink
+  Stagger — Whenever Lightning deals combat damage to a player, until your next turn, if a source would deal damage to that player or a permanent that player controls, it deals double that damage instead.
+keywords: Lifelink, Stagger, First strike, Trample, Double

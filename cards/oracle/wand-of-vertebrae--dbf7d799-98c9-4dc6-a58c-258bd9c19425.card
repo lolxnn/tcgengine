@@ -1,0 +1,11 @@
+(card "Wand of Vertebrae"
+  (oracle-id "dbf7d799-98c9-4dc6-a58c-258bd9c19425")
+  (cost {1})
+  (types artifact)
+  ; {T}: Mill a card.
+  (activated (cost (tap)) (mill you 1))
+  ; {2}, {T}, Exile this artifact: Shuffle up to five target cards from your graveyard into your library.
+  (activated (cost {2} (tap) (exile-from e (permanents (is this))))
+    (target ts (cards-in you graveyard) :up-to 5)
+    (move ts :to library)
+    (shuffle you)))

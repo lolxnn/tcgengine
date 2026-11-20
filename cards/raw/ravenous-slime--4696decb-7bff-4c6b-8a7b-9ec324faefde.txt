@@ -1,0 +1,9 @@
+name: Ravenous Slime
+oracle_id: 4696decb-7bff-4c6b-8a7b-9ec324faefde
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Ooze
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked by creatures with power 2 or less.
+  If a creature an opponent controls would die, instead exile it and put a number of +1/+1 counters equal to that creature's power on this creature.

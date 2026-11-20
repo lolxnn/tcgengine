@@ -1,0 +1,10 @@
+name: Magister of Worth
+oracle_id: 0429d146-332f-4fb0-8273-c73679ca6d47
+layout: normal
+mana_cost: {4}{W}{B}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Will of the council — When this creature enters, starting with you, each player votes for grace or condemnation. If grace gets more votes, each player returns each creature card from their graveyard to the battlefield. If condemnation gets more votes or the vote is tied, destroy all creatures other than this creature.
+keywords: Flying, Will of the council

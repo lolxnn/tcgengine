@@ -1,0 +1,5 @@
+name: Curious Obsession
+oracle_id: 22a23706-a5fe-46f3-b845-6f58d558c723
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Curious Obsession's last ability is satisfied if any creature has attacked, similar to raid abilities. The creature it enchants doesn't have to have attacked.

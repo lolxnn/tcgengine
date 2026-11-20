@@ -1,0 +1,14 @@
+(card "Dreadfeast Demon"
+  (oracle-id "aa364a33-7c72-4096-b8ed-ca9d5515c3fe")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, sacrifice a non-Demon creature. If you do, create a token that's a copy of this creature.
+  (triggered (step-begins end :of you)
+    (choose c (permanents (and creature (not (subtype demon)) (controlled-by you))) :by you)
+    (as s (sacrifice c))
+    (if (exists s)
+      (create-token-copy this))))

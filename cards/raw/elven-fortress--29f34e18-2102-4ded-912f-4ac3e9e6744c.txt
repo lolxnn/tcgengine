@@ -1,0 +1,7 @@
+name: Elven Fortress
+oracle_id: 29f34e18-2102-4ded-912f-4ac3e9e6744c
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  {1}{G}: Target blocking creature gets +0/+1 until end of turn.

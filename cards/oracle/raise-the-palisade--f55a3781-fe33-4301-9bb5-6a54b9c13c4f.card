@@ -1,0 +1,8 @@
+(card "Raise the Palisade"
+  (oracle-id "f55a3781-fe33-4301-9bb5-6a54b9c13c4f")
+  (cost {4}{U})
+  (types sorcery)
+  ; Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands.
+  (spell
+    (choose-creature-type ct :by you)
+    (move (permanents (and creature (not (subtype-value ct)))) :to hand)))

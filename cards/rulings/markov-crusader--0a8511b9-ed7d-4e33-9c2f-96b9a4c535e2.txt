@@ -1,0 +1,5 @@
+name: Markov Crusader
+oracle_id: 0a8511b9-ed7d-4e33-9c2f-96b9a4c535e2
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): If Markov Crusader loses haste before the declare attackers step on the turn it enters the battlefield, it won't be able to attack. Once you've attacked with Markov Crusader, causing it to lose haste won't remove it from combat.

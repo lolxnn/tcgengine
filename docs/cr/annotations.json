@@ -188,7 +188,7 @@
     },
     {
       "rule": "105.2",
-      "reasoning": "Predicates colorless (no color), monocolored (one), multicolored (two or more): Pred::ColorCount.",
+      "reasoning": "Predicates colorless (no color), monocolored, multicolored (Pred::ColorCount); (colors-among OBJS) counts the different colors among objects.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs"
       ],

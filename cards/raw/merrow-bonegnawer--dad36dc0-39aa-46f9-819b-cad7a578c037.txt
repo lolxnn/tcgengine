@@ -1,0 +1,9 @@
+name: Merrow Bonegnawer
+oracle_id: dad36dc0-39aa-46f9-819b-cad7a578c037
+layout: normal
+mana_cost: {B}
+type_line: Creature — Merfolk Rogue
+power/toughness: 1/1
+oracle_text:
+  {T}: Target player exiles a card from their graveyard.
+  Whenever you cast a black spell, you may untap this creature.

@@ -1,0 +1,5 @@
+name: Bogardan Phoenix
+oracle_id: 72586a7a-3c73-4012-8664-1db0f268eb60
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): Errata streamlined the trigger and got rid of the replacement effect. In both cases, it will go to the graveyard. In one it will then come back onto the battlefield; in the other it will then be exiled.

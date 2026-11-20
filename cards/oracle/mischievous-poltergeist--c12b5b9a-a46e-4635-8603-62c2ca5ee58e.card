@@ -1,0 +1,10 @@
+(card "Mischievous Poltergeist"
+  (oracle-id "c12b5b9a-a46e-4635-8603-62c2ca5ee58e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Pay 1 life: Regenerate this creature.
+  (activated (cost (pay-life 1)) (regenerate this)))

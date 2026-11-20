@@ -1,0 +1,9 @@
+name: Pollywog Symbiote
+oracle_id: 0a766368-c982-4cba-9638-c7a56978c240
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Frog
+power/toughness: 1/3
+oracle_text:
+  Each creature spell you cast costs {1} less to cast if it has mutate.
+  Whenever you cast a creature spell, if it has mutate, draw a card, then discard a card.

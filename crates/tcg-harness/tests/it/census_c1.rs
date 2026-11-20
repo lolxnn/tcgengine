@@ -1403,3 +1403,43 @@ fn card_types_among() {
     idle(&mut d);
     assert_eq!(d.game.life(P0), 23, "artifact, creature, land (the Bear adds none)");
 }
+
+/// Silver Bolt: the sacrificed artifact deals the damage (as it last existed), and "if a Werewolf
+/// is dealt damage this way, destroy it" reads that damage.
+/// CR: 608.2h, 120.1
+#[test]
+fn silver_bolt_destroys_a_damaged_werewolf() {
+    let src = r#"(card "Big Werewolf" (cost {0}) (types creature) (subtypes human werewolf) (pt 5 5))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Silver Bolt", "Plains", "Plains", "Plains"], ..Spec::default() },
+        Spec { battlefield: vec!["Big Werewolf"], ..Spec::default() },
+    );
+    let (bolt, wolf) = (d.find(P0, "Silver Bolt", true), d.find(P1, "Big Werewolf", true));
+    d.activate(bolt);
+    d.answer(Response::Target(TargetChoice::Object(wolf)));
+    d.pay(vec![Response::Object(bolt)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(!d.game.battlefield().contains(&wolf), "3 damage to a 5/5 Werewolf, then destroyed");
+}
+
+/// "The number of colors among permanents you control": each color once.
+/// CR: 105.1, 105.2
+#[test]
+fn colors_among() {
+    let src = r#"(card "Gold Bear" (cost {0}) (types creature) (subtypes bear) (colors white blue) (pt 1 1))
+(card "Count Colors" (cost {0}) (types sorcery)
+  (spell (gain-life you (colors-among (permanents (controlled-by you))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Gold Bear", "Runeclaw Bear", "Runeclaw Bear", "Forest"],
+            hand: vec!["Count Colors"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Count Colors", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 23, "white, blue, green; the land is colorless");
+}

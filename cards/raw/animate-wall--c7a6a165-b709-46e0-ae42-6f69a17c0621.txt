@@ -1,0 +1,9 @@
+name: Animate Wall
+oracle_id: c7a6a165-b709-46e0-ae42-6f69a17c0621
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant Wall
+  Enchanted Wall can attack as though it didn't have defender.
+keywords: Enchant

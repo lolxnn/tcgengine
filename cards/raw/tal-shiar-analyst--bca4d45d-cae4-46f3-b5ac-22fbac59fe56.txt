@@ -1,0 +1,9 @@
+name: Tal Shiar Analyst
+oracle_id: bca4d45d-cae4-46f3-b5ac-22fbac59fe56
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Romulan Scientist
+power/toughness: 3/2
+oracle_text:
+  {T}: This creature deals 1 damage to each opponent.
+  Whenever you cast a noncreature spell, untap this creature.

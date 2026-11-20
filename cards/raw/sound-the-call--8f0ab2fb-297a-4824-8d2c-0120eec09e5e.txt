@@ -1,0 +1,7 @@
+name: Sound the Call
+oracle_id: 8f0ab2fb-297a-4824-8d2c-0120eec09e5e
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 1/1 green Wolf creature token. It has "This token gets +1/+1 for each card named Sound the Call in each graveyard."

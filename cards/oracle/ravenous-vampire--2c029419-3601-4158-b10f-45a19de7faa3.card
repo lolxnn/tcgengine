@@ -1,0 +1,15 @@
+(card "Ravenous Vampire"
+  (oracle-id "2c029419-3601-4158-b10f-45a19de7faa3")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, you may sacrifice a nonartifact creature. If you do, put a +1/+1 counter on this creature. If you don't, tap this creature.
+  (triggered (step-begins upkeep :of you)
+    (as paid (pay (cost (sacrifice s (permanents (and creature (not artifact) (controlled-by you))))) :by you :optional))
+    (if paid
+      (put-counters this +1/+1 1)
+      :else
+      (tap this))))

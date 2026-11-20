@@ -1,0 +1,9 @@
+name: Wand of Vertebrae
+oracle_id: dbf7d799-98c9-4dc6-a58c-258bd9c19425
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}: Mill a card.
+  {2}, {T}, Exile this artifact: Shuffle up to five target cards from your graveyard into your library.
+keywords: Mill

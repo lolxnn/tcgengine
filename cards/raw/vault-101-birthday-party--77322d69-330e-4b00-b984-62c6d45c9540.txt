@@ -1,0 +1,10 @@
+name: Vault 101: Birthday Party
+oracle_id: 77322d69-330e-4b00-b984-62c6d45c9540
+layout: saga
+mana_cost: {3}{W}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Create a 1/1 white Human Soldier creature token and a Food token. (A Food token is an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  II, III — You may put an Aura or Equipment card from your hand or graveyard onto the battlefield. If an Equipment is put onto the battlefield this way, you may attach it to a creature you control.
+keywords: Food

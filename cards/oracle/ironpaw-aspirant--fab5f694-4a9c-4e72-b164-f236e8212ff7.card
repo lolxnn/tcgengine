@@ -1,0 +1,10 @@
+(card "Ironpaw Aspirant"
+  (oracle-id "fab5f694-4a9c-4e72-b164-f236e8212ff7")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat warrior)
+  (pt 1 2)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

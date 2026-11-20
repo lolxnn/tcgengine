@@ -1,0 +1,15 @@
+(card "Go-Shintai of Boundless Vigor"
+  (oracle-id "183cfd35-c18a-4838-94e5-1ad66e6bd325")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes shrine)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; At the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control.
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (subtype shrine)))
+        (put-counters t +1/+1 (count (permanents (and (subtype shrine) (controlled-by you)))))))))

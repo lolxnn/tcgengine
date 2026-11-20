@@ -1,0 +1,19 @@
+(card "Lightning, Army of One"
+  (oracle-id "585eb5bc-5a3d-44d8-b593-1ff0d67f96a7")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; First strike, trample, lifelink
+  (keyword first-strike)
+  (keyword trample)
+  (keyword lifelink)
+  ; Stagger — Whenever Lightning deals combat damage to a player, until your next turn, if a source would deal damage to that player or a permanent that player controls, it deals double that damage instead.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (effect :until-your-next-turn
+      (replace (dealt-damage :to-player (q p) :amount n)
+        (modify (amount (* 2 n)))))
+    (effect :until-your-next-turn
+      (replace (dealt-damage :to-object (o (controlled-by p)) :amount n)
+        (modify (amount (* 2 n)))))))

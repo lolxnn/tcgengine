@@ -1,0 +1,7 @@
+name: Crumbling Ashes
+oracle_id: 2e4030eb-c74f-4f81-8d35-8f1d080b15cf
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): If the targeted creature loses all its -1/-1 counters by the time the ability resolves, the ability won’t resolve because its only target is illegal. The creature won’t be destroyed.
+- 2008-08-01 (wotc): This ability is mandatory. If you’re the only player who controls a creature with a -1/-1 counter on it as your upkeep begins, you must target one of your own creatures.
+- 2008-08-01 (wotc): You can’t target a creature unless it already has a -1/-1 counter on it as your upkeep begins. Putting a -1/-1 counter on a creature during your upkeep won’t let Crumbling Ashes destroy it that turn.

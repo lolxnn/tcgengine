@@ -1,0 +1,7 @@
+name: Silver Bolt
+oracle_id: b29a0686-2246-47a9-974d-4425e8a5546c
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {3}, {T}, Sacrifice this artifact: It deals 3 damage to target creature. If a Werewolf is dealt damage this way, destroy it.

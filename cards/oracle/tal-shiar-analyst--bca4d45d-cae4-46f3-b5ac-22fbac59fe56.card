@@ -1,0 +1,11 @@
+(card "Tal Shiar Analyst"
+  (oracle-id "bca4d45d-cae4-46f3-b5ac-22fbac59fe56")
+  (cost {2}{R})
+  (types creature)
+  (subtypes romulan scientist)
+  (pt 3 2)
+  ; {T}: This creature deals 1 damage to each opponent.
+  (activated (cost (tap))
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; Whenever you cast a noncreature spell, untap this creature.
+  (triggered (casts s (not creature) :by you) (untap this)))

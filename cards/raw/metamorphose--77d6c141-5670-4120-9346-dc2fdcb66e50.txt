@@ -1,0 +1,7 @@
+name: Metamorphose
+oracle_id: 77d6c141-5670-4120-9346-dc2fdcb66e50
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Put target permanent an opponent controls on top of its owner's library. That opponent may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.

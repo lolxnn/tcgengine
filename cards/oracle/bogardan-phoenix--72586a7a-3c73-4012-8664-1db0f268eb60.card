@@ -1,0 +1,15 @@
+(card "Bogardan Phoenix"
+  (oracle-id "72586a7a-3c73-4012-8664-1db0f268eb60")
+  (cost {2}{R}{R}{R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature dies, exile it if it had a death counter on it. Otherwise, return it to the battlefield under your control and put a death counter on it.
+  (triggered (dies x (is this))
+    (if (> (counters x death) 0)
+      (exile (new-object x))
+      :else
+      (as r (move (new-object x) :to battlefield :under you))
+      (put-counters r death 1))))

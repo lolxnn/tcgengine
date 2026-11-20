@@ -261,6 +261,9 @@ pub enum Expr {
     PartySize(Box<Expr>),
     /// 205.2a: the number of different card types among these objects (delirium, 702…).
     CardTypesAmong(Box<Expr>),
+    /// 105.1: the number of different colors among these objects ("for each color among
+    /// permanents you control").
+    ColorsAmong(Box<Expr>),
     /// The value `this` remembers from an as-enters choice (614.12a).
     Chosen,
     /// The number of counters of a kind on an object (122).

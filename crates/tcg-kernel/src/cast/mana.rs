@@ -78,6 +78,38 @@ impl Game {
 
     /// 605: mana abilities `p` can activate now (sources untapped; creatures not summoning sick,
     /// 302.6).
+    /// A bound on the mana `p` can produce without paying mana: the pool, and one for each other
+    /// untapped permanent with a basic land type or a free {T} mana ability (not `except`).
+    fn mana_on_hand(&self, p: PlayerId, except: ObjectId) -> u32 {
+        let pool: u32 = self.state.player(p).mana.len() as u32;
+        let sources = self
+            .state
+            .battlefield()
+            .iter()
+            .copied()
+            .filter(|&q| q != except)
+            .filter(|&q| self.state.object(q).is_some_and(|x| !x.tapped))
+            .filter(|&q| {
+                let Some(c) = self.chars(q) else { return false };
+                if c.controller != p {
+                    return false;
+                }
+                let basic = c.is(CardType::Land)
+                    && c.subtypes
+                        .iter()
+                        .any(|s| ["plains", "island", "swamp", "mountain", "forest"].contains(&s.as_str()));
+                basic
+                    || self.card_abilities(q).into_iter().any(|(card, i)| {
+                        matches!(&self.db.def(card).abilities[i as usize],
+                            Ability::Activated { cost, program, .. } if is_mana_ability(program)
+                                && cost.mana.is_none()
+                                && cost.parts.iter().all(|x| matches!(x, CostPart::Tap)))
+                    })
+            })
+            .count() as u32;
+        pool + sources
+    }
+
     pub(crate) fn mana_abilities(&self, p: PlayerId) -> Vec<(ObjectId, ManaAbility)> {
         let st = &self.state;
         let mut out = Vec::new();
@@ -108,7 +140,14 @@ impl Game {
                     && is_mana_ability(program)
                     && !opts.loyalty
                     && (can_tap || !cost.parts.contains(&CostPart::Tap))
-                    // 605.3a: its other costs must be payable (no mana: no recursion).
+                    // 605.3a: its other costs must be payable (no mana: no recursion). A mana cost is
+                    // bounded without recursion: the pool and the other untapped sources that cost no
+                    // mana must cover its amount (Mossfire Valley's {1} with nothing to pay it:
+                    // census r2, the simulator's session test).
+                    && cost.mana.as_ref().is_none_or(|m| {
+                        let need = m.generic + m.colored.iter().sum::<u32>();
+                        need == 0 || self.mana_on_hand(p, o) >= need
+                    })
                     && (cost.mana.is_some()
                         || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
                         || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.iter().filter(|x| !matches!(x, CostPart::Tap)).cloned().collect() }, Some(o)) != Afford::Unpayable)

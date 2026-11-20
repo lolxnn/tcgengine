@@ -1,0 +1,9 @@
+(card "Animate Wall"
+  (oracle-id "c7a6a165-b709-46e0-ae42-6f69a17c0621")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant Wall
+  (enchant (subtype wall))
+  ; Enchanted Wall can attack as though it didn't have defender.
+  (static (affect (enchanted) (attacks-despite-defender))))

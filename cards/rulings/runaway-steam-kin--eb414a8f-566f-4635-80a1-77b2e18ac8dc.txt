@@ -1,0 +1,7 @@
+name: Runaway Steam-Kin
+oracle_id: eb414a8f-566f-4635-80a1-77b2e18ac8dc
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If Runaway Steam-Kin has three or more +1/+1 counters on it after you’re done paying for a red spell, its ability doesn’t trigger at all. If it has three or more +1/+1 counters on it as its triggered ability resolves, it doesn’t get a +1/+1 counter.
+- 2018-10-05 (wotc): Runaway Steam-Kin has to be on the battlefield for its ability to trigger. Casting it won’t trigger its own ability.
+- 2018-10-05 (wotc): Runaway Steam-Kin’s triggered ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

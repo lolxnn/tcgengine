@@ -348,6 +348,10 @@ impl Game {
             Expr::Or(xs) => Value::Bool(xs.iter().any(|x| ev(x).truthy())),
             Expr::Not(x) => Value::Bool(!ev(x).truthy()),
             Expr::Union(xs) => Value::Objects(xs.iter().flat_map(|x| ev(x).objects()).collect()),
+            Expr::ColorsAmong(set) => {
+                let bits = ev(set).objects().into_iter().filter_map(cv).fold(0u8, |m, c| m | (c.colors & 0x1f));
+                Value::Int(i64::from(bits.count_ones()))
+            }
             Expr::CardTypesAmong(set) => {
                 let mut seen: Vec<tcg_ir::CardType> = Vec::new();
                 for o in ev(set).objects() {

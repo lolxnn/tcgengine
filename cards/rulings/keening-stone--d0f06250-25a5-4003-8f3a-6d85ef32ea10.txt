@@ -1,0 +1,5 @@
+name: Keening Stone
+oracle_id: d0f06250-25a5-4003-8f3a-6d85ef32ea10
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): The value of X is determined as the ability starts to resolve. If the targeted player has five cards in their graveyard at that time, for example, this ability will put five more cards into that graveyard from the top of that player's library.

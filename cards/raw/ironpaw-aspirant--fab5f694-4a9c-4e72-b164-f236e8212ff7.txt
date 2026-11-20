@@ -1,0 +1,8 @@
+name: Ironpaw Aspirant
+oracle_id: fab5f694-4a9c-4e72-b164-f236e8212ff7
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Warrior
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, put a +1/+1 counter on target creature.
