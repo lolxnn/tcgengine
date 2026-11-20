@@ -173,7 +173,9 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         }
         // (commanders-of P): 903.3e, P's commanders in any zone; (commander-casts P): 903.8.
         "commanders-of" => (Expr::CommandersOf(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Objects),
-        "commander-casts" => (Expr::CommanderCasts(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Int),
+        "commander-casts" => {
+            (Expr::CommanderCasts(b(one(cx, &[Ty::Player, Ty::Players, Ty::Object, Ty::Objects])?)), Ty::Int)
+        }
         "top-of-library" => {
             let (p, pt) = expr(&l[1], cx)?;
             expect(&l[1], pt, &[Ty::Player], "a player")?;

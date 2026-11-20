@@ -4683,7 +4683,7 @@
     {
       "rule": "903.8",
       "status": "implemented",
-      "reasoning": "castable and cast_modes offer a commander in the command zone to its owner; commander_tax adds {2} per earlier cast from there to the total cost (before reductions, 601.2f); the cast move counts it and records the tax on the spell (StackData.tax). Counted per commander (702.124d).",
+      "reasoning": "(commander-casts X): X players (all their commanders) or X commander objects (each on its own, 702.124d).",
       "code": [
         "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/state/apply.rs"

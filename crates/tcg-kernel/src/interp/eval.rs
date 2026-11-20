@@ -18,7 +18,12 @@ impl Game {
             Expr::PredLit(p) => Value::Pred(alloc::sync::Arc::new((**p).clone())),
             Expr::CostLit(c) => Value::Cost(alloc::sync::Arc::new((**c).clone())),
             Expr::CommandersOf(p) => Value::Objects(self.state.commanders_of(&ev(p).players())),
-            Expr::CommanderCasts(p) => Value::Int(i64::from(self.state.commander_casts_by(&ev(p).players()))),
+            Expr::CommanderCasts(x) => match ev(x) {
+                v @ (Value::Object(_) | Value::Objects(_)) => {
+                    Value::Int(v.objects().iter().map(|&o| i64::from(self.state.commander_casts(o))).sum())
+                }
+                v => Value::Int(i64::from(self.state.commander_casts_by(&v.players()))),
+            },
             Expr::This => Value::Object(ctx.this),
             Expr::It => ctx.it.map_or(Value::None, Value::Object),
             // 107.3: X of the spell (or of the spell an entering permanent was).

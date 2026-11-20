@@ -131,7 +131,8 @@ pub enum Expr {
     PredLit(Box<Pred>),
     /// 903.3e: these players' commanders, wherever they are.
     CommandersOf(Box<Expr>),
-    /// 903.8: how many times these players have cast their commanders from the command zone.
+    /// 903.8: how many times these players have cast their commanders from the command zone,
+    /// or (objects) these commanders have been (702.124d: each counted on its own).
     CommanderCasts(Box<Expr>),
     /// A cost as a value: only as a keyword's argument (`CostPart::Given` reads it).
     CostLit(Box<Cost>),

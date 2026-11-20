@@ -567,3 +567,44 @@ fn keyword_parameter_shadows_builtin() {
     let text = format!("{abilities:?}");
     assert!(text.contains("Param(") && !text.contains("Other"), "{text}");
 }
+
+/// 903.8, 702.124d: the casts of one commander, apart from its partner's.
+/// CR: 903.8, 702.124d
+#[test]
+fn commander_casts_per_commander() {
+    let src = r#"(card "Cast Counter" (cost {G}) (types sorcery)
+  (spell (target t (permanents creature)) (gain-life you (commander-casts t))))
+(card "All Casts" (cost {G}) (types sorcery)
+  (spell (gain-life you (* 10 (commander-casts you)))))"#;
+    let mut d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![
+            Spec {
+                battlefield: vec!["Forest"; 8],
+                hand: vec!["Cast Counter", "All Casts"],
+                commanders: vec!["Melira, Sylvok Outcast", "Thrun, the Last Troll"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        ],
+        commander_game(),
+    );
+    let melira = d
+        .game
+        .view(Audience::Omniscient)
+        .command
+        .iter()
+        .find(|o| d.game.chars(o.id).is_some_and(|c| c.name.starts_with("Melira")))
+        .unwrap()
+        .id;
+    d.answer(Response::Cast(melira));
+    d.pay(vec![]);
+    idle(&mut d);
+    let on = d.find(P0, "Melira, Sylvok Outcast", true);
+    d.cast(P0, "Cast Counter", &[TargetChoice::Object(on)], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 41, "Melira: cast once");
+    d.cast(P0, "All Casts", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 51, "both commanders: one cast in all");
+}
