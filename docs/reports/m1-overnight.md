@@ -192,3 +192,56 @@ After the report, with the owner's go-ahead: the three gaps of §5 are registere
   forms that compile and silently do nothing. A per-construct check that each compiled pattern
   kind and target form can fire at least once would have caught both. It is a cheap gate to add
   before the census.
+
+## 9. The hard tier (2026-11-20, day)
+
+The next measurement §3 asked for: the constructs expected to be hard. All built, each with a
+failing test first, CR notes, the full gate and one commit.
+
+| Construct | Kind | Engine lines | Minutes | Corpus cards it was the only certain gap of |
+|---|---|---:|---:|---:|
+| Trigger-kind gate | kernel (check) | 60 | 8 | (a guard, no cards) |
+| Ward with any cost (cost parameters) | language + kernel | 82 | 10 | part of ward's 139 |
+| Crew | prelude + kernel (cost) | 111 | 8 | 162 |
+| Morph, megamorph | kernel (face-down objects) | 179 | 14 | 184 |
+| Disguise, manifest, cloak | kernel + language | 137 | 6 | 43, 28, 8 |
+| Adventurer cards | card format + kernel | 205 | 12 | 148 |
+| Modal double-faced cards | card format + kernel | 131 | 5 | 95 |
+| Split cards (not Rooms) | card format + kernel | 147 | 5 | 74 |
+
+**What it says.**
+- **The hard tier was hard in design, not in size.** Each construct took 100–200 lines and under
+  a quarter of an hour once its design was clear. The time went into reading the rules for the
+  design: which choices happen before a card moves, what is hidden from whom, which face an object
+  has where.
+- **Cost is still bracketed from below.** These are my minutes with the whole project in context.
+  The constructs ahead are the long tail of single-card templates, not more of these.
+- **The card format grew additively.** Adventure, modal and split cards are new forms beside
+  `(back-face …)`; no existing card file changed. Card files changed only to adopt a parameterised
+  keyword: three affinity cards.
+
+**Defects found, all older than today, each now with a regression test.**
+1. **Silent vocabulary, again.**
+   - No `counters-put` trigger ever fired.
+   - Target sets naming a trigger's bindings had no candidates (Blind Zealot, Arm with Aether).
+   - `tokens-created` triggers had no case.
+
+   The trigger-kind gate now makes that class impossible for trigger patterns: an unmatched kind
+   marks the card unplayable.
+2. **The keyword-arguments class, a fourth instance.** The castability check evaluated a keyword's
+   cost reductions without its arguments.
+3. **An unaffordable optional payment was still offered** (118.3), for mana ward too.
+4. **Mana value always read the front face.** That is right only for a nonmodal card back face up
+   (712.6d).
+5. **The corpus store's "we play this card" flag was stale between rebuilds,** so the certain-gap
+   detector kept counting built keyword actions as gaps. It is now recomputed at load.
+
+**Process notes.**
+- **The bench was re-recorded on this machine** (the old baseline was another computer's), on a
+  frozen card pool, so new cards no longer change what it measures.
+- **I committed twice with something out of date** (a gate failure pushed once; a script changed
+  after its gate run once). Commits now follow the gate's exit code only.
+
+**Remaining from §3: partner and commander.** These aren't card constructs but the Commander
+format (903): the command zone as a starting zone, commander tax, color identity, commander damage,
+and the partner pairing rules. It is a decision about what the engine's setup supports.
