@@ -228,3 +228,32 @@ fn kicker_linked_abilities() {
     assert!(d.game.chars(mastodon).is_none(), "kicked: the Mastodon was returned");
     assert_eq!(d.game.view(Audience::Omniscient).players[1].hand.len(), hand + 1);
 }
+
+/// Affinity for artifacts: {1} less for each artifact you control (not an opponent's), never
+/// below the colored part; a spell with two artifacts out costs two less.
+/// CR: 702.41a, 601.2f
+#[test]
+fn affinity_for_artifacts() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Scale of Chiss-Goria"; 2], vec!["Island"; 4]].concat(),
+            hand: vec!["Into Thin Air"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Scale of Chiss-Goria"], ..Spec::default() },
+    );
+    let theirs = d.find(P1, "Scale of Chiss-Goria", true);
+    let spell = d.find(P0, "Into Thin Air", false);
+    d.cast(P0, "Into Thin Air", &[TargetChoice::Object(theirs)], vec![]);
+    idle(&mut d);
+    let untapped = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .filter(|o| !o.tapped && d.game.chars(o.id).unwrap().is(tcg_ir::CardType::Land))
+        .count();
+    assert_eq!(untapped, 0, "{{5}}{{U}} minus two: four lands");
+    assert!(d.game.chars(theirs).is_none(), "the artifact was returned");
+    let _ = spell;
+}

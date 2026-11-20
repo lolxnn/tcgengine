@@ -1,0 +1,10 @@
+(card "Into Thin Air"
+  (oracle-id "06df923f-916e-49f4-960a-7b3fb108c704")
+  (cost {5}{U})
+  (types instant)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity-for-artifacts)
+  ; Return target artifact to its owner's hand.
+  (spell
+    (target t (permanents artifact))
+    (move t :to hand)))

@@ -1,0 +1,12 @@
+(card "Scale of Chiss-Goria"
+  (oracle-id "1ab0a315-0d0d-4247-9bb9-107b35b353d6")
+  (cost {3})
+  (types artifact)
+  ; Flash
+  (keyword flash)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity-for-artifacts)
+  ; {T}: Target creature gets +0/+1 until end of turn.
+  (activated (cost (tap))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 0 1)))))

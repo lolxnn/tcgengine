@@ -221,9 +221,15 @@ impl Game {
         self.casting_probe.set(None);
         let Some(def) = self.state.object(card).map(|o| self.db.def(o.card)) else { return m };
         let ctx = Ctx { this: card, you: p, it: None };
+        // Its printed abilities and those its keywords define (702.41a affinity).
+        let keyword_abilities = def.abilities.iter().flat_map(|a| match a {
+            Ability::Keyword(k, _) => self.db.keyword(k),
+            _ => &[],
+        });
         let own: i32 = def
             .abilities
             .iter()
+            .chain(keyword_abilities)
             .filter_map(|a| match a {
                 Ability::Static { opts, rules } if opts.zone == Some(tcg_ir::ZoneName::Stack) => Some((opts, rules)),
                 _ => None,

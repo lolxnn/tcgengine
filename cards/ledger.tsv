@@ -5,3 +5,4 @@ fix/turn-history-recursion	kernel	done	21	0	0	2	1	(in the devoid minutes)	0	0		f
 keyword/devoid	language	done	2	12	3	0	1	11	0	1 (Dust Stalker)		the minutes include the recursion fix
 keyword/cycling	prelude+kernel	done	56	0	6	3	1	8	0	1 (Migrating Ketradon)		needed keyword-defined activated abilities (none existed) and activation from the hand; typecycling left as card composition
 keyword/kicker	kernel+language	done	78	10	4	12	2	5	0	3 (Pincer Spider, Ghitu Amplifier, In Thrall to the Pit)	Expel the Unworthy: needs a conditional expression (prose/conditional-target-set), unnamed by its agent	first kicker cost only; log-based kicked, no state field (golden unchanged)
+keyword/affinity-for-artifacts	prelude+kernel	done	6	0	7	1	1	2	0	3 (Scale of Chiss-Goria, Into Thin Air, Quicksilver Behemoth)		castability ignored keyword-defined own cost changes (same gap class as cycling: keyword abilities missing from a per-card walk)

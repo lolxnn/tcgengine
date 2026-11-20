@@ -3039,6 +3039,31 @@
       "text_hash": "db9c929fe2f884a5"
     },
     {
+      "rule": "702.41a",
+      "status": "partial",
+      "reasoning": "Prelude defkeyword affinity-for-artifacts: a :zone stack cost-reduction by the artifacts you control. The castability check counts own cost changes defined by keywords. Recorded bound: other 'for [text]' variants are written on the card as the cost reduction they mean (no predicate keyword parameter yet).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "45e9d5a32003d785"
+    },
+    {
+      "rule": "702.41b",
+      "status": "implemented",
+      "reasoning": "Each keyword instance is its own static ability.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "7816be100f5abc68"
+    },
+    {
       "rule": "702.54a",
       "status": "implemented",
       "reasoning": "Bloodthirst N as an enters-with-counters replacement conditioned on (dealt-damage-this-turn (opponents)) from turn history.",
