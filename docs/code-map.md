@@ -198,7 +198,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (194 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (704 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (705 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `cost`, `block`, `nested`, `expect`, `stmt`, `named_expr`, `zone`
 - **`src/compile/verbs.rs`** (315 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `verb`

@@ -99,3 +99,36 @@ The largest open gaps after this run, by corpus cards: modified permanents (44),
 that depend on targets (43), attacked-or-blocked this combat (24), "that many" in batch triggers
 (came up three times in r3), copying abilities, aura enters attached, vote. A further random slice
 would tell whether the 80% holds.
+
+## Continuation (same day, after the first push)
+
+Four more gap rounds, each with a test, and two targeted census slices: playable cards 1,702 → 1,749 (5.4%), tests 377 → 383. Commits `c3693eb`,
+`6df5aee`, `202a424`.
+
+| Gap built | Corpus cards | Construct |
+|---|---:|---|
+| Modified permanents (700.9) | 44 | the predicate `modified` |
+| "Three or more", "that many" in batch triggers | 23 | `(one-or-more PATTERN :count n)` |
+| Token copies tapped and attacking | 28 | `(create-token-copy X :tapped :attacking)` |
+| "Except it isn't legendary" | 41 | `(remove-supertypes legendary)` |
+
+**Targeted slices** (cards matching a just-built gap): m1, 31 of 43 cards mentioning modified;
+t1, 12 of 27 token-copy cards (most of the rest wait on keywords: dash, myriad, backup, exert,
+saddle). Plus The Ur-Dragon, The Ur-Sphinx, Everett K. Ross and Romana II, blocked only on the
+gaps built. Second runs: m1 10 of 15 identical, 4 equivalent, 1 adopted; t1 10 of 10 identical.
+
+**Defects found and fixed:**
+
+6. **`:attacking` wasn't a flag** in the compiler: an option after it was swallowed as its value,
+   so `:tapped :attacking :except (…)` dropped the exceptions silently. No pooled card was hit;
+   a compiler test now guards it.
+7. **The Scryfall importer dropped color indicators.** Back-face colors were guessed by the
+   converters; the raw format now carries them (35 files backfilled). The audit found
+   **Rograkh, Son of Rohgahh** colorless instead of red.
+
+**Process note:** a conversion agent that had finished its batch kept waiting on background
+work of its own; it was stopped once noticed (nothing lost: its batch was already reviewed).
+Briefs now tell agents to leave nothing running.
+
+**Bench:** 98–102% of the baseline in the last gates (105% earlier); within the gate's
+tolerance, but worth watching.
