@@ -1,0 +1,10 @@
+(card "Barkchannel Pathway"
+  (oracle-id "59d22de5-e310-44d7-89cf-ef3529e40cef")
+  (layout modal-dfc)
+  (types land)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  (back-face "Tidechannel Pathway"
+    (types land)
+    ; {T}: Add {U}.
+    (activated (cost (tap)) (add-mana you {U}))))

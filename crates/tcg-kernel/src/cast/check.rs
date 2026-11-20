@@ -57,17 +57,32 @@ impl Game {
             return Err(Unplayable::Unsupported);
         }
         // 716.3a: each way is judged by its own characteristics: the card's, or its Adventure's.
-        self.way_check(p, o, false).or_else(|e| match self.db.adventure_of(st.object(o).expect("card").card) {
-            Some(_) if self.cast_modes(p, o).iter().any(|m| m.adventure) => self.way_check(p, o, true),
-            _ => Err(e),
-        })
+        // 712.8c: and a modal double-faced card's by the face it is cast as.
+        let mut faces: Vec<CastFace> = self.cast_modes(p, o).iter().map(|m| m.face).collect();
+        faces.retain(|f| *f != CastFace::Front);
+        faces.dedup();
+        let mut r = self.way_check(p, o, CastFace::Front);
+        for f in faces {
+            if r.is_ok() {
+                break;
+            }
+            if self.way_check(p, o, f).is_ok() {
+                r = Ok(());
+            }
+        }
+        r
     }
 
     /// `cast_check` for one way of casting `o`: normally, or (716.3a) as its Adventure.
-    pub(crate) fn way_check(&self, p: PlayerId, o: ObjectId, adventure: bool) -> Result<(), Unplayable> {
+    pub(crate) fn way_check(&self, p: PlayerId, o: ObjectId, way: CastFace) -> Result<(), Unplayable> {
         let st = &self.state;
         let card = st.object(o).expect("card").card;
-        let face = if adventure { self.db.adventure_of(card).expect("an Adventure") } else { card };
+        let face = match way {
+            CastFace::Front => card,
+            CastFace::Adventure => self.db.adventure_of(card).expect("an Adventure"),
+            CastFace::Back => self.db.back_of(card).expect("a back face"),
+        };
+        let adventure = way != CastFace::Front;
         let d = self.db.def(face);
         let c = if adventure { None } else { self.chars(o) };
         let is = |t: CardType| c.as_ref().map_or(d.has_type(t), |c| c.is(t));
@@ -114,7 +129,7 @@ impl Game {
         if !header_ok {
             return Err(Unplayable::NoTargets);
         }
-        if !self.payable_modes(p, o, extra.as_ref()).iter().any(|m| m.adventure == adventure) {
+        if !self.payable_modes(p, o, extra.as_ref()).iter().any(|m| m.face == way) {
             return Err(Unplayable::CantPay);
         }
         Ok(())
@@ -151,7 +166,7 @@ impl Game {
                         coupled: true,
                         face_down: false,
                         down_as: crate::state::FaceDown::Plain,
-                        adventure: false,
+                        face: CastFace::Front,
                     })
                 }
                 Mod::MayPlay if ctx.you == p => Some(CastMode {
@@ -160,7 +175,7 @@ impl Game {
                     coupled: false,
                     face_down: false,
                     down_as: crate::state::FaceDown::Plain,
-                    adventure: false,
+                    face: CastFace::Front,
                 }),
                 _ => None,
             })
@@ -251,7 +266,7 @@ impl Game {
                 coupled: false,
                 face_down: false,
                 down_as: crate::state::FaceDown::Plain,
-                adventure: false,
+                face: CastFace::Front,
             })
             .chain(alts.iter().map(move |c| CastMode {
                 alt: Some(c.clone()),
@@ -259,7 +274,7 @@ impl Game {
                 coupled: false,
                 face_down: false,
                 down_as: crate::state::FaceDown::Plain,
-                adventure: false,
+                face: CastFace::Front,
             }))
             .chain(morph.then(|| CastMode {
                 alt: Some(three.clone()),
@@ -267,7 +282,7 @@ impl Game {
                 coupled: false,
                 face_down: true,
                 down_as,
-                adventure: false,
+                face: CastFace::Front,
             }))
         };
         // 716.3: an adventurer card may be cast as its Adventure, for the Adventure's mana cost.
@@ -277,13 +292,26 @@ impl Game {
             coupled: false,
             face_down: false,
             down_as: crate::state::FaceDown::Plain,
-            adventure: true,
+            face: CastFace::Adventure,
+        });
+        // 712.8b: a modal double-faced card may be cast as its back face (not a land: played).
+        let back = self.db.back_of(obj.card).filter(|_| self.db.def(obj.card).modal).and_then(|b| {
+            let d = self.db.def(b);
+            (!d.has_type(CardType::Land)).then(|| CastMode {
+                alt: Some(Cost { mana: Some(d.mana_cost.unwrap_or_default()), parts: Vec::new() }),
+                exile: false,
+                coupled: false,
+                face_down: false,
+                down_as: crate::state::FaceDown::Plain,
+                face: CastFace::Back,
+            })
         });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
         if obj.zone == Zone::Hand || top {
             out.extend(normal(false));
             out.extend(adventure.clone());
+            out.extend(back.clone());
         }
         // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
         if obj.zone == Zone::Exile && self.state.on_adventure(o, p) {

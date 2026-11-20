@@ -41,7 +41,7 @@ impl Game {
                     && c.trigger.is_none()
                     && c.mode.is_none()
                     && c.modes.len() > 1
-                    && c.modes.iter().any(|m| m.face_down || m.adventure)
+                    && c.modes.iter().any(|m| m.face_down || m.face != CastFace::Front)
                 {
                     let player = c.player;
                     let max = c.modes.len() as u32 - 1;
@@ -54,10 +54,15 @@ impl Game {
                 self.state.open_scope();
                 c.stage = 1;
                 let face_down = c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face_down);
-                // 716.3b: an Adventure's spell is the Adventure's own.
+                // 716.3b: an Adventure's spell is the Adventure's own; 712.8a: a back face's, its own.
+                let other = match c.mode.as_ref().map(|m| m.face) {
+                    Some(CastFace::Adventure) => self.db.adventure_of(c.key.card),
+                    Some(CastFace::Back) => self.db.back_of(c.key.card),
+                    _ => None,
+                };
+                let back = c.mode.as_ref().is_some_and(|m| m.face == CastFace::Back);
                 if c.ability.is_none()
-                    && c.mode.as_ref().is_some_and(|m| m.adventure)
-                    && let Some(a) = self.db.adventure_of(c.key.card)
+                    && let Some(a) = other
                 {
                     let i = self.db.def(a).abilities.iter().position(|x| matches!(x, Ability::Spell(_)));
                     c.key = ProgKey { card: a, ability: i.map_or(u16::MAX, |i| i as u16) };
@@ -83,6 +88,10 @@ impl Game {
                     },
                 };
                 let mut events = vec![e];
+                // 712.8a-b: cast as its back face: back face up before it moves to the stack.
+                if back {
+                    events.insert(0, Event::Transform { object: c.from });
+                }
                 if face_down {
                     let known = crate::ids::PlayerSet::only(c.player);
                     let how = c.mode.as_ref().map_or(crate::state::FaceDown::Plain, |m| m.down_as);
@@ -121,7 +130,7 @@ impl Game {
                     }
                 }
                 // 716.3b: cast as an Adventure, recorded on the spell.
-                if c.mode.as_ref().is_some_and(|m| m.adventure) {
+                if c.mode.as_ref().is_some_and(|m| m.face == CastFace::Adventure) {
                     let object = c.object.expect("on the stack");
                     if !self.state.stack_data(object).is_some_and(|d| d.adventure) {
                         return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Adventure { object }]));

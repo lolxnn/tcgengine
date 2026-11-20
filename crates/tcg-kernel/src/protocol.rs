@@ -168,6 +168,8 @@ pub enum Response {
     Pass,
     /// 116.2a, 305.1
     PlayLand(ObjectId),
+    /// 712.3, 305.1: play a modal double-faced card's land back face.
+    PlayLandBack(ObjectId),
     /// 116.2b, 702.37e: turn this face-down permanent face up (a special action), paying its
     /// morph cost.
     TurnFaceUp(ObjectId),

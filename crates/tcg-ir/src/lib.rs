@@ -227,6 +227,8 @@ pub struct CardDef {
     /// 716.2: an adventurer card's Adventure: the alternative characteristics it has as a spell
     /// cast as an Adventure (an instant or sorcery with the Adventure subtype).
     pub adventure: Option<alloc::boxed::Box<CardDef>>,
+    /// 712.3: a modal double-faced card (`back` is its other face, cast or played instead).
+    pub modal: bool,
 }
 
 impl CardDef {
@@ -307,6 +309,9 @@ impl Canon for CardDef {
         if let Some(a) = &self.adventure {
             s.u8(0x41);
             a.canon(s);
+        }
+        if self.modal {
+            s.u8(0x4d);
         }
     }
 }

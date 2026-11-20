@@ -1,0 +1,15 @@
+(card "Akoum Warrior"
+  (oracle-id "afedce7b-0e18-40ad-a26a-1933fddb560d")
+  (layout modal-dfc)
+  (cost {5}{R})
+  (types creature)
+  (subtypes minotaur warrior)
+  (pt 4 5)
+  ; Trample
+  (keyword trample)
+  (back-face "Akoum Teeth"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

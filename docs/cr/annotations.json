@@ -940,7 +940,7 @@
     {
       "rule": "305.1",
       "status": "implemented",
-      "reasoning": "A land is played from the hand, or from another zone when an effect lets the player play it (may-play); it enters under the control of the player who plays it, and the land play is theirs (305.2).",
+      "reasoning": "A modal double-faced card with a land back face: Response::PlayLandBack, turned back face up as it is played, before its move is proposed (614.12 sees the back face).",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
         "crates/tcg-kernel/src/state/apply.rs"
@@ -3768,6 +3768,19 @@
       "text_hash": "f05ac0f4fd85bfb9"
     },
     {
+      "rule": "712.3",
+      "status": "implemented",
+      "reasoning": "(layout modal-dfc) marks CardDef.modal; its (back-face …) is cast or played instead of the front (back face up: transformed, kept onto the stack and battlefield by relocate).",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "1c1cf817582d0247"
+    },
+    {
       "rule": "712.6",
       "status": "implemented",
       "reasoning": "A double-faced card's back face is (back-face NAME …) in its file, registered as its own definition; a transformed permanent has the back face's characteristics, with the front face's mana value (712.6d); anywhere else, the front face (a move makes a new, front-up object).",
@@ -3779,6 +3792,43 @@
         "k7"
       ],
       "text_hash": "9000b1bbe7d07563"
+    },
+    {
+      "rule": "712.8b",
+      "status": "implemented",
+      "reasoning": "cast_modes adds a back-face way (CastFace::Back, its mana cost), chosen before the card moves; it is turned back face up (Transform) before it goes on the stack, and its spell is the back face's.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "4a39d9eeca00da0e"
+    },
+    {
+      "rule": "712.8c",
+      "status": "implemented",
+      "reasoning": "way_check judges the face cast (timing, targets, payment).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "610d396a2a639ca4"
+    },
+    {
+      "rule": "712.11",
+      "status": "implemented",
+      "reasoning": "relocate: front face up anywhere but onto the stack or battlefield from a back-face cast or play.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "layouts"
+      ],
+      "text_hash": "ad05eacb72741e39"
     },
     {
       "rule": "715.2",

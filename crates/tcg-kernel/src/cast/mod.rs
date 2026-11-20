@@ -134,8 +134,19 @@ pub(crate) struct CastMode {
     pub face_down: bool,
     /// 702.168b: what it is face down as (disguise: with ward {2}).
     pub down_as: crate::state::FaceDown,
-    /// 716.3: cast as an Adventure; `alt` is the Adventure's mana cost.
-    pub adventure: bool,
+    /// Which face it is cast as (716.3 an Adventure, 712.8b a modal double-faced card's back);
+    /// `alt` is that face's mana cost.
+    pub face: CastFace,
+}
+
+/// The face a card is cast as (716.3, 712.8b).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum CastFace {
+    Front,
+    /// 716.3: as its Adventure.
+    Adventure,
+    /// 712.8b: a modal double-faced card's back face.
+    Back,
 }
 
 impl CastFrame {

@@ -92,6 +92,7 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
         abilities: Vec::new(),
         back: None,
         adventure: None,
+        modal: false,
     };
     def.normalize();
     Ok(def)

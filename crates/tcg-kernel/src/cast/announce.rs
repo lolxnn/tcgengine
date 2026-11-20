@@ -17,7 +17,7 @@ impl Game {
         let modes: Vec<CastMode> = self
             .payable_modes(player, card, extra.as_ref())
             .into_iter()
-            .filter(|m| self.way_check(player, card, m.adventure).is_ok())
+            .filter(|m| self.way_check(player, card, m.face).is_ok())
             .collect();
         Frame::Cast(Box::new(CastFrame {
             player,
@@ -114,7 +114,7 @@ impl Game {
             coupled: false,
             face_down: false,
             down_as: crate::state::FaceDown::Plain,
-            adventure: false,
+            face: CastFace::Front,
         });
         Frame::Cast(c)
     }

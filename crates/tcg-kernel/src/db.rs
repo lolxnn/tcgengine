@@ -138,6 +138,7 @@ impl CardDb {
                     abilities: abilities.clone(),
                     back: None,
                     adventure: None,
+                    modal: false,
                 });
             }
         }

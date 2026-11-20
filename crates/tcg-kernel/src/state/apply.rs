@@ -767,7 +767,7 @@ impl State {
     /// 400.7: the object leaves its zone and a new object enters `to`.
     pub(super) fn relocate(
         &mut self,
-        _db: &CardDb,
+        db: &CardDb,
         id: ObjectId,
         to: Zone,
         position: Position,
@@ -820,7 +820,12 @@ impl State {
             deathtouched: false,
             face_down: stays_down,
             down_as: if stays_down { old.down_as } else { crate::state::FaceDown::Plain },
-            transformed: false,
+            // 712.8a, 712.3: a modal double-faced card cast or played back face up stays so onto the
+            // stack and the battlefield; anywhere else (and any other card) it is front face up.
+            transformed: old.transformed
+                && db.def(old.card).modal
+                && matches!(old.zone, Zone::Hand | Zone::Stack | Zone::Library)
+                && matches!(to, Zone::Stack | Zone::Battlefield),
             transformed_at: 0,
             base_pt: None,
             attached_player: None,

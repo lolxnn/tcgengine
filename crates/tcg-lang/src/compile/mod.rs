@@ -436,6 +436,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         abilities: Vec::new(),
         back: None,
         adventure: None,
+        modal: false,
     };
     // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
     let mut hidden: HashMap<String, u16> = HashMap::new();
@@ -499,6 +500,11 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 items[0] = Sx::Atom("card".into(), f.span());
                 card.back = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
             }
+            // 712.3: (layout modal-dfc): the back face is cast or played instead of the front.
+            "layout" => match rest.first().and_then(Sx::atom) {
+                Some("modal-dfc") => card.modal = true,
+                _ => return err(f, "(layout modal-dfc)"),
+            },
             // 716.2: (adventure "Name" FIELD… ABILITY…), the Adventure's characteristics.
             "adventure" => {
                 let mut items = fl.to_vec();

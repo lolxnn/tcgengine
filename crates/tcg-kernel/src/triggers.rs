@@ -787,6 +787,7 @@ mod tests {
             abilities: Vec::new(),
             back: None,
             adventure: None,
+            modal: false,
         };
         let db = Arc::new(crate::db::CardDb::new(alloc::vec![forest]).unwrap());
         let deck = alloc::vec![crate::db::CardId(0); 30];

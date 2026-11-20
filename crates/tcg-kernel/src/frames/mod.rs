@@ -354,7 +354,16 @@ impl Game {
                     Frame::Program(Box::new(turn_face_up(object, player, cost, mega))),
                 )
             }
-            (Frame::Priority { player, .. }, Response::PlayLand(card)) => {
+            (Frame::Priority { player, .. }, r @ (Response::PlayLand(_) | Response::PlayLandBack(_))) => {
+                let (Response::PlayLand(card) | Response::PlayLandBack(card)) = r else { unreachable!() };
+                // 712.3: a modal double-faced card's land back face is turned up as the land is
+                // played, before its move is proposed: replacement effects see the face that will
+                // enter (614.12: the back face's "enters tapped").
+                if matches!(r, Response::PlayLandBack(_)) {
+                    let batch = self.state.new_batch();
+                    let env = self.state.envelope(batch, Cause::PlayLand, Event::Transform { object: card });
+                    let _ = self.state.apply(&self.db, env);
+                }
                 // 116.2a; 117.3c: the player receives priority again.
                 Next::Call(
                     Frame::Priority { player, passes: 0, sba: true },
@@ -466,6 +475,7 @@ impl Game {
                 out.push(Response::Pass);
                 if let Frame::Priority { player, .. } = frame {
                     out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
+                    out.extend(self.playable_land_backs(*player).into_iter().map(Response::PlayLandBack));
                     out.extend(self.turnable_face_up(*player).into_iter().map(Response::TurnFaceUp));
                     out.extend(self.castable(*player).into_iter().map(Response::Cast));
                     out.extend(
@@ -589,6 +599,28 @@ impl Game {
             .chain(exiled)
             .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
             .filter(|_| self.land_check(p).is_ok())
+            .collect()
+    }
+
+    /// 712.3, 305.1: a modal double-faced card whose back face is a land may be played back face
+    /// up (and front face up too if the front is a land: the Pathways).
+    pub(crate) fn land_back(&self, card: crate::db::CardId) -> bool {
+        self.db.def(card).modal && self.db.back_of(card).is_some_and(|b| self.db.def(b).has_type(CardType::Land))
+    }
+
+    /// The cards `p` may play now as their land back face.
+    fn playable_land_backs(&self, p: PlayerId) -> Vec<ObjectId> {
+        if self.land_check(p).is_err() {
+            return Vec::new();
+        }
+        let st = &self.state;
+        let exiled = st.exile().iter().copied().filter(|&o| self.may_play(p, o));
+        st.player(p)
+            .hand
+            .iter()
+            .copied()
+            .chain(exiled)
+            .filter(|&o| st.object(o).is_some_and(|x| self.land_back(x.card)))
             .collect()
     }
 

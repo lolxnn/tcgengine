@@ -1306,3 +1306,57 @@ fn adventure() {
     let order = d.find(P0, "Order of Midnight", true);
     assert!(d.game.chars(order).unwrap().has("flying"));
 }
+
+/// Modal double-faced cards: a land back face is played back face up (enters tapped here); a
+/// Pathway may be played as either face; a back face that's a spell is cast for its own cost and
+/// stays back face up onto the battlefield; elsewhere the card is front face up.
+/// CR: 712.3, 712.8b, 712.8c, 712.11, 305.1
+#[test]
+fn modal_double_faced() {
+    let name = |d: &Driver, o| d.game.chars(o).unwrap().name;
+    // Akoum Warrior // Akoum Teeth: only the back face is a land.
+    let mut d = scenario(Spec { hand: vec!["Akoum Warrior"], ..Spec::default() }, Spec::default());
+    let card = d.find(P0, "Akoum Warrior", false);
+    assert!(!legal(&d).contains(&Response::PlayLand(card)), "the front isn't a land");
+    d.answer(Response::PlayLandBack(card));
+    let teeth = *d.game.battlefield().iter().find(|&&o| name(&d, o) == "Akoum Teeth").expect("back face up");
+    assert!(d.game.view(Audience::Omniscient).battlefield.iter().any(|o| o.id == teeth && o.tapped), "enters tapped");
+    // A Pathway: either face.
+    for (back, face) in [(false, "Barkchannel Pathway"), (true, "Tidechannel Pathway")] {
+        let mut d = scenario(Spec { hand: vec!["Barkchannel Pathway"], ..Spec::default() }, Spec::default());
+        let card = d.find(P0, "Barkchannel Pathway", false);
+        d.answer(if back { Response::PlayLandBack(card) } else { Response::PlayLand(card) });
+        assert!(d.game.battlefield().iter().any(|&o| name(&d, o) == face), "{face}");
+    }
+    // A creature back face, cast for its own cost.
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let src = r#"(card "Front Sprout" (layout modal-dfc) (cost {G}) (types creature) (pt 1 1)
+  (back-face "Back Tree" (cost {2}{G}) (types creature) (pt 3 2)))"#;
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let mut d = tcg_harness::scenario_with(
+        cards,
+        Spec { battlefield: vec!["Forest"; 3], hand: vec!["Front Sprout"], ..Spec::default() },
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Shock"], ..Spec::default() },
+    );
+    let card = d.find(P0, "Front Sprout", false);
+    d.answer(Response::Cast(card));
+    let DecisionKind::ChooseNumber { reason: Reason::CastingCost, max, .. } = d.pending() else {
+        panic!("which face: {:?}", d.pending())
+    };
+    d.answer(Response::Number(max));
+    let spell = d.game.view(Audience::Omniscient).stack[0].id;
+    assert_eq!(name(&d, spell), "Back Tree", "712.8c: only the back face is on the stack");
+    d.pay(vec![]);
+    idle(&mut d);
+    let tree = *d.game.battlefield().iter().find(|&&o| name(&d, o) == "Back Tree").expect("back face up");
+    assert_eq!(pt(&d, tree), (Some(3), Some(2)));
+    let untapped =
+        d.game.view(Audience::Omniscient).battlefield.iter().filter(|o| !o.tapped && o.controller == P0).count();
+    assert_eq!(untapped, 1, "{{2}}{{G}} paid: only the Tree is untapped");
+    // In the graveyard it is front face up.
+    d.pass_until(|g| g.pending().is_some_and(|p| p.decider == P1 && matches!(p.kind, DecisionKind::Priority)));
+    d.cast(P1, "Shock", &[TargetChoice::Object(tree)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();
+    assert!(gy.iter().any(|o| name(&d, o.id) == "Front Sprout"), "front face up elsewhere");
+}
