@@ -50,7 +50,7 @@ def load():
             continue
         f = line.rstrip('\n').split('\t')
         rows.append({'id': f[0], 'name': f[1], 'probe': f[2], 'era': f[3], 'half': int(f[4]), 'outcome': f[6],
-                     'gaps': f[7].split() if f[7] else []})
+                     'gaps': [g for g in f[7].split(';') if g] if f[7] else []})
     return rows
 
 

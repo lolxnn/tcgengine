@@ -128,6 +128,21 @@ Three experiments and one tool, each with what it decides.
 | **M3. Forge backtest** | read Forge's card scripts as structured fields; train a crosswalk on our ~1,600 labelled cards; score it with the existing backtest | whether prose gaps can be counted corpus-wide (what option B lacked); if not, it is dropped |
 | **M4. IR comparison of double runs** | done (§2.3) | adopted as the agreement measure |
 
+**M3, done (2026-11-20, `scripts/forge-survey.py`, report in `target/corpus/forge-survey.md`).**
+Forge scripts 32,620 of the 32,659 corpus cards, with a different decomposition: 661 coarse
+features (182 effect types, 126 trigger modes, 79 static modes, 34 replacement events, 240
+keywords), and about 5,700 once the parameter names are counted, where much of the meaning
+lives; ours is 386 finer constructs. As a predictor of our blocked cards it is **no better than
+our own text analysis**: on the probe's half 2 cards with no certain gap, recall 64% and
+precision 46%, against 87% and 47% for the text-slot predictor on the same split. (The text
+predictor's earlier 21–32% precision came from a backtest with far fewer known cards.) Its use is
+narrower: where Forge has a dedicated mechanism, it counts our gaps independently, and the counts
+agree closely (turned face up 121 against our 119, the monarch 61/63, rolling dice 89/89,
+skipping steps 18/18, extra turns 56/53, voting 33/35), which validates the agents' patterns;
+reflexive triggers differ (292 against 365), so that pattern over-counts. **Decision: Forge stays
+a cross-check of gap counts, not a predictor.** Its files stay in `target/` (GPL), never in the
+repository, never read by conversion agents.
+
 Phase M also runs **one census slice of about 1,000 2020s cards**, as attempts (§6): the era's
 gap rate and structure measured early.
 

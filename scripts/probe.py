@@ -23,7 +23,8 @@ of about 20 similar cards (by card type, then mana cost), one agent each.
 Files (cards/probe/, committed: they are the truth the estimates are measured on):
   sample.tsv      oracle_id, name, probe, era, half, batch (the seed is in the header)
   reports/BATCH.json   an agent's report (the format is in `prompt`)
-  results.tsv     per card: outcome (playable | blocked | missing), gap ids, checked status
+  results.tsv     per card: outcome (playable | blocked | missing), gap ids (separated by `;`: an id
+                  may contain spaces, keyword/cumulative upkeep), checked status
   costs.tsv       per batch: tokens, seconds, cards
 """
 import collections, importlib.util, json, os, random, re, subprocess, sys
@@ -307,7 +308,7 @@ def collect():
         f.write('# oracle_id\tname\tprobe\tera\thalf\tbatch\toutcome\tgaps\tchecked  (scripts/probe.py collect)\n')
         for r, outcome, ids, chk in rows:
             f.write(f'{r["id"]}\t{r["name"]}\t{r["probe"]}\t{r["era"]}\t{r["half"]}\t{r["batch"]}\t{outcome}\t'
-                    f'{" ".join(ids)}\t{chk}\n')
+                    f'{";".join(ids)}\t{chk}\n')
     os.makedirs(corpus.OUT, exist_ok=True)
     with open(os.path.join(corpus.OUT, 'probe.tsv'), 'w', encoding='utf-8') as f:
         f.write(open(RESULTS, encoding='utf-8').read())
