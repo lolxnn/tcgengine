@@ -1,0 +1,11 @@
+name: Nahiri, the Lithomancer
+oracle_id: a554aa2c-d947-4fc6-929d-d5891f467615
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Planeswalker — Nahiri
+loyalty: 3
+oracle_text:
+  +2: Create a 1/1 white Kor Soldier creature token. You may attach an Equipment you control to it.
+  −2: You may put an Equipment card from your hand or graveyard onto the battlefield.
+  −10: Create a colorless Equipment artifact token named Stoneforged Blade. It has indestructible, "Equipped creature gets +5/+5 and has double strike," and equip {0}.
+  Nahiri, the Lithomancer can be your commander.

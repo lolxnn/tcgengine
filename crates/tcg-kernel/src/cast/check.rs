@@ -515,11 +515,16 @@ impl Game {
         // 602.1, 702.29a: abilities that function in a hand (cycling) are activated by the
         // hand's owner.
         objects.extend(st.player(p).hand.iter().map(|&o| (o, Zone::Hand)));
+        // 114.4, 113.6: an emblem's abilities and those that say they function in the command
+        // zone, activated by its controller (found in census c4: an emblem's activated ability
+        // was never offered).
+        objects.extend(st.command().iter().map(|&o| (o, Zone::Command)));
         for (o, zone) in objects {
             let Some(c) = self.chars(o) else { continue };
-            if zone == Zone::Battlefield && c.controller != p {
+            if matches!(zone, Zone::Battlefield | Zone::Command) && c.controller != p {
                 continue;
             }
+            let emblem = zone == Zone::Command && st.object(o).is_some_and(|x| x.emblem);
             for (card, i, nth, args) in self.ability_instances(o) {
                 let Ability::Activated { cost, opts, program } = self.db.def(card).abilities[i as usize].unhidden()
                 else {
@@ -534,7 +539,8 @@ impl Game {
                 {
                     continue;
                 }
-                let functions_in = opts.zone.map_or(Zone::Battlefield, crate::interp::zone_of);
+                let functions_in =
+                    opts.zone.map_or(if emblem { Zone::Command } else { Zone::Battlefield }, crate::interp::zone_of);
                 // 605.1a: a loyalty ability is never a mana ability, even when it adds mana.
                 if (is_mana_ability(program) && !opts.loyalty)
                     || functions_in != zone

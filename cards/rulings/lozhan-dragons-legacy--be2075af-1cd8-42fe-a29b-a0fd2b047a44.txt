@@ -1,0 +1,7 @@
+name: Lozhan, Dragons' Legacy
+oracle_id: be2075af-1cd8-42fe-a29b-a0fd2b047a44
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): "Any target that isn't a commander" includes any player, as well as any creature or planeswalker that isn't a commander.
+- 2022-06-10 (wotc): If you cast a non-Dragon permanent spell that has an Adventure (rather than the Adventure itself) Lozhan's triggered ability will not trigger.
+- 2022-06-10 (wotc): The mana value of an Adventure spell is the based on the mana cost of the Adventure, not the mana cost of the permanent card that has the Adventure.

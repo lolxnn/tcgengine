@@ -1,0 +1,9 @@
+name: Commander Spock
+oracle_id: 60644afe-9645-45a1-9eac-70f327daa6a7
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2026-10-07 (wotc): If the revealed card has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2026-10-07 (wotc): If you cast a spell "without paying its mana cost," you can't choose to cast it for any alternative costs. You can, however, pay additional costs, such as kicker. If the spell has any mandatory additional costs, those must be paid to cast the spell.
+- 2026-10-07 (wotc): To determine the number of differently named lands you control, count each land you control once, but only if its English name isn't exactly the same as another land you've already counted this way.
+- 2026-10-07 (wotc): You cast the card while Commander Spock's ability is resolving and still on the stack. You can't wait to play it later in the turn. Timing restrictions based on its types are ignored.

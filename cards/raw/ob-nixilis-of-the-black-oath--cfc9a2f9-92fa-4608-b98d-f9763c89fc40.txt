@@ -1,0 +1,11 @@
+name: Ob Nixilis of the Black Oath
+oracle_id: cfc9a2f9-92fa-4608-b98d-f9763c89fc40
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Planeswalker — Nixilis
+loyalty: 3
+oracle_text:
+  +2: Each opponent loses 1 life. You gain life equal to the life lost this way.
+  −2: Create a 5/5 black Demon creature token with flying. You lose 2 life.
+  −8: You get an emblem with "{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power."
+  Ob Nixilis of the Black Oath can be your commander.

@@ -1,0 +1,7 @@
+name: Commander Sofia Daguerre
+oracle_id: a3fdb633-7fe9-4e72-a3a3-aa17b6f17864
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): Some spells and abilities that create Junk tokens may require targets. If each target chosen is illegal as that spell or ability tries to resolve, it won't resolve and none of its effects happen. You won't create any Junk tokens.
+- 2024-03-08 (wotc): You can't sacrifice a Junk token to pay multiple costs. For example, you can't sacrifice a Junk token to activate its own ability and also to activate the second ability of Junk Jet.
+- 2024-03-08 (wotc): You pay all costs and follow all normal timing rules for the card played from exile with a Junk token's ability. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

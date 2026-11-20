@@ -289,6 +289,23 @@
         (target t (permanents creature))
         (put-counters t +1/+1 1)))))
 
+; 111.10g Blood: a colorless Blood artifact token with "{1}, {T}, Discard a card, Sacrifice this
+; token: Draw a card."
+(defverb create-blood (n)
+  (create-tokens n
+    (token "Blood" (types artifact) (subtypes blood)
+      (activated (cost {1} (tap) (discard d (cards-in you hand)) (sacrifice s (permanents (is this))))
+        (draw you 1)))))
+
+; 111.10t Junk: a colorless Junk artifact token with "{T}, Sacrifice this token: Exile the top
+; card of your library. You may play that card this turn. Activate only as a sorcery."
+(defverb create-junk (n)
+  (create-tokens n
+    (token "Junk" (types artifact) (subtypes junk)
+      (activated (cost (tap) (sacrifice s (permanents (is this)))) :sorcery
+        (as e (exile (top-of-library you 1)))
+        (effect :end-of-turn (affect e (may-play)))))))
+
 (defverb investigate ()
   (create-tokens 1
     (token "Clue" (types artifact) (subtypes clue)

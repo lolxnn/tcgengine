@@ -1,0 +1,16 @@
+(card "Alisaie Leveilleur"
+  (oracle-id "4bd1d079-314e-4fb5-9b43-c9c83e5528bc")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf wizard)
+  (pt 3 2)
+  ; Partner with Alphinaud Leveilleur (When this creature enters, target player may put Alphinaud Leveilleur into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Alphinaud Leveilleur"))
+  ; First strike
+  (keyword first-strike)
+  ; Dualcast — The second spell you cast each turn costs {2} less to cast.
+  ; (Its total cost is determined before it becomes cast, 601.2f-i: while it's being cast, you
+  ; have cast exactly one other spell this turn.)
+  (static :if (= (this-turn (casts s any :by you)) 1)
+    (cost-reduction (and spell (controlled-by you)) 2)))

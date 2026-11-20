@@ -1,0 +1,11 @@
+name: Burakos, Party Leader
+oracle_id: 883ad210-917b-40e6-8682-31d6eb3ed12a
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Orc
+power/toughness: 2/4
+oracle_text:
+  Burakos is also a Cleric, Rogue, Warrior, and Wizard.
+  Whenever Burakos attacks, defending player loses X life and you create X Treasure tokens, where X is the number of creatures in your party.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background, Treasure

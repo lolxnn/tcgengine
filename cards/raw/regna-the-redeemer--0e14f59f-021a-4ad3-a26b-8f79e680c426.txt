@@ -1,0 +1,11 @@
+name: Regna, the Redeemer
+oracle_id: 0e14f59f-021a-4ad3-a26b-8f79e680c426
+layout: normal
+mana_cost: {5}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Partner with Krav, the Unredeemed (When this creature enters, target player may put Krav into their hand from their library, then shuffle.)
+  Flying
+  At the beginning of each end step, if your team gained life this turn, create two 1/1 white Warrior creature tokens.
+keywords: Flying, Partner with, Partner

@@ -1,0 +1,10 @@
+name: Durnan of the Yawning Portal
+oracle_id: 21d3858f-441d-4bb2-888e-8b147ecad7e9
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever Durnan attacks, look at the top four cards of your library. You may exile a creature card from among them. Put the rest on the bottom of your library in any order. For as long as that card remains exiled, you may cast it. That spell has undaunted. (It costs {1} less to cast for each opponent.)
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

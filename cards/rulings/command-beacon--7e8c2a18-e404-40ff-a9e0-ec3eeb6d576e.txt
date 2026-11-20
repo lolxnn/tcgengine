@@ -1,0 +1,10 @@
+name: Command Beacon
+oracle_id: 7e8c2a18-e404-40ff-a9e0-ec3eeb6d576e
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): If you cast a commander from your hand, the additional cost based on the number of times you've cast it from your command zone (sometimes referred to as the "commander tax") doesn't apply. Additionally, that casting won't add to the tax if you later cast the commander from the command zone.
+- 2015-11-04 (wotc): If your commander isn't in the command zone (or you're not playing Commander) as the last ability resolves, nothing happens.
+- 2016-11-08 (wotc): If you have two commanders with the partner ability in the command zone, Command Beacon's effect puts one of your choice into your hand, not both.
+- 2020-11-10 (wotc): If you cast a commander from your hand, the commander tax doesn't apply. Additionally, that casting won't add to commander tax if you later cast the commander from the command zone.
+- 2020-11-10 (wotc): If you have two commanders with the partner ability in the command zone, Command Beacon's effect puts one of your choice into your hand, not both.
+- 2020-11-10 (wotc): If your commander isn't in the command zone (or you don't have a commander) as the last ability resolves, nothing happens.

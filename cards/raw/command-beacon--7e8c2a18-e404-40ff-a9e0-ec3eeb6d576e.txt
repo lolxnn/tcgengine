@@ -1,0 +1,8 @@
+name: Command Beacon
+oracle_id: 7e8c2a18-e404-40ff-a9e0-ec3eeb6d576e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}, Sacrifice this land: Put your commander into your hand from the command zone.

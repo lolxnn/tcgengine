@@ -1,0 +1,11 @@
+name: Atreus, Impulsive Son
+oracle_id: f6a4298c-3d9d-43e1-b32c-b168c02ad503
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — God Archer
+power/toughness: 2/4
+oracle_text:
+  Reach
+  {3}, {T}: Draw a card for each experience counter you have, then discard a card. Atreus deals 2 damage to each opponent.
+  Partner—Father & son (You can have two commanders if both have this ability.)
+keywords: Reach, Partner

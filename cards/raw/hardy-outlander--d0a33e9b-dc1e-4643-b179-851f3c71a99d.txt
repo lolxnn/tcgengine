@@ -1,0 +1,7 @@
+name: Hardy Outlander
+oracle_id: d0a33e9b-dc1e-4643-b179-851f3c71a99d
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, another target creature you control gets +X/+X until end of turn, where X is this creature's power."

@@ -1,0 +1,12 @@
+(card "Yoshimaru, Ever Faithful"
+  (oracle-id "963834c8-42df-4ee6-9b45-b9de88ce2eac")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dog)
+  (pt 1 1)
+  ; Whenever another legendary permanent you control enters, put a +1/+1 counter on Yoshimaru.
+  (triggered (enters x (and (supertype legendary) other (controlled-by you)))
+    (put-counters this +1/+1 1))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

@@ -1,0 +1,14 @@
+(card "Viconia, Drow Apostate"
+  (oracle-id "22e36922-a81a-4a0c-b698-51b48bd91ce6")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf cleric)
+  (pt 2 3)
+  ; At the beginning of your upkeep, if there are four or more creature cards in your graveyard, return a creature card at random from your graveyard to your hand.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (cards-in you graveyard creature)) 4)
+    (choose-random c (cards-in you graveyard creature))
+    (move c :to hand))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

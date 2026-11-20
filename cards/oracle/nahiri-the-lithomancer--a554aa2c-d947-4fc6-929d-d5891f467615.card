@@ -1,0 +1,25 @@
+(card "Nahiri, the Lithomancer"
+  (oracle-id "a554aa2c-d947-4fc6-929d-d5891f467615")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes nahiri)
+  (loyalty 3)
+  ; +2: Create a 1/1 white Kor Soldier creature token. You may attach an Equipment you control to it.
+  (loyalty-ability +2
+    (as k (create-tokens 1 (token "Kor Soldier" (types creature) (subtypes kor soldier) (colors white) (pt 1 1))))
+    (choose e (permanents (and (subtype equipment) (controlled-by you))) :by you :up-to 1)
+    (for-each q e (for-each tok k (attach q tok))))
+  ; −2: You may put an Equipment card from your hand or graveyard onto the battlefield.
+  (loyalty-ability -2
+    (choose c (union (cards-in you hand (subtype equipment)) (cards-in you graveyard (subtype equipment))) :by you :up-to 1)
+    (move c :to battlefield))
+  ; −10: Create a colorless Equipment artifact token named Stoneforged Blade. It has indestructible, "Equipped creature gets +5/+5 and has double strike," and equip {0}.
+  (loyalty-ability -10
+    (create-tokens 1
+      (token "Stoneforged Blade" (types artifact) (subtypes equipment)
+        (keyword indestructible)
+        (static (affect (enchanted) (modify-pt 5 5) (add-ability (keyword double-strike))))
+        (activated (cost {0}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))))
+  ; Nahiri, the Lithomancer can be your commander.
+  (keyword can-be-your-commander))

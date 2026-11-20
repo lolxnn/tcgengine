@@ -1,0 +1,7 @@
+name: Agent of the Iron Throne
+oracle_id: 325032d5-c452-4454-8976-82f86fee5ab8
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "Whenever an artifact or creature you control is put into a graveyard from the battlefield, each opponent loses 1 life."

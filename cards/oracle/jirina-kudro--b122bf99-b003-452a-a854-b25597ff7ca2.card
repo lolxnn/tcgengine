@@ -1,0 +1,13 @@
+(card "Jirina Kudro"
+  (oracle-id "b122bf99-b003-452a-a854-b25597ff7ca2")
+  (cost {1}{R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; When Jirina Kudro enters, create a 1/1 white Human Soldier creature token for each time you've cast a commander from the command zone this game.
+  (triggered (enters x (is this))
+    (create-tokens (commander-casts you)
+      (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
+  ; Other Humans you control get +2/+0.
+  (static (affect (permanents (and (subtype human) other (controlled-by you))) (modify-pt 2 0))))

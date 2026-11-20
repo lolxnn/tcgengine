@@ -1,0 +1,13 @@
+(card "Biowaste Blob"
+  (oracle-id "7fa8647a-7668-4db9-a77d-87e004b160e1")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes ooze)
+  (pt 0 0)
+  ; Oozes you control get +1/+1.
+  (static (affect (permanents (and creature (subtype ooze) (controlled-by you))) (modify-pt 1 1)))
+  ; At the beginning of your upkeep, if you control a commander, create a token that's a copy of this creature.
+  ; (Any commander, not only yours; checked as the upkeep begins and again on resolution.)
+  (triggered (step-begins upkeep :of you)
+    :if (> (count (permanents (and commander (controlled-by you)))) 0)
+    (create-token-copy this)))

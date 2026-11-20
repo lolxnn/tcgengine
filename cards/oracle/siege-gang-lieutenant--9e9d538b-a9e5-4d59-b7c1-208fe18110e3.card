@@ -1,0 +1,15 @@
+(card "Siege-Gang Lieutenant"
+  (oracle-id "9e9d538b-a9e5-4d59-b7c1-208fe18110e3")
+  (cost {3}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; Lieutenant — At the beginning of combat on your turn, if you control your commander, create two 1/1 red Goblin creature tokens. Those tokens gain haste until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (as toks (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
+    (effect :end-of-turn (affect toks (add-ability (keyword haste)))))
+  ; {2}, Sacrifice a Goblin: This creature deals 1 damage to any target.
+  (activated (cost {2} (sacrifice g (permanents (and (subtype goblin) (controlled-by you)))))
+    (target t any-target)
+    (damage this 1 t)))

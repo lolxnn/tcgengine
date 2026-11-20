@@ -1,0 +1,11 @@
+name: Zellix, Sanity Flayer
+oracle_id: 4dde484a-8d5b-4eb6-ab4a-e30cc370431c
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Horror
+power/toughness: 2/3
+oracle_text:
+  Hive Mind — Whenever a player mills one or more creature cards, you create a 1/1 black Horror creature token.
+  {1}, {T}: Target player mills three cards.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background, Hive Mind, Mill

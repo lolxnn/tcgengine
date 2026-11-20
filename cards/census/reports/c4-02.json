@@ -1,0 +1,72 @@
+{
+  "batch": "c4-02",
+  "cards": [
+    {"oracle_id": "88d0a394-79e2-42ac-9a37-1a7b78231941", "name": "Thunderclap Drake", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/repeat-action-n-times", "sentence": "{2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies."},
+       {"id": "prose/copy-spell-that-left-stack", "sentence": "{2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies."}
+     ]},
+    {"oracle_id": "5a2568fd-4c22-413e-87e2-a384002ded38", "name": "Chakram Slinger", "outcome": "playable"},
+    {"oracle_id": "639926c1-c4b4-4a49-b125-0e1b584c5bb8", "name": "Klauth's Will", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/conditional-mode-count", "sentence": "Choose one. If you control a commander as you cast this spell, you may choose both instead."}
+     ]},
+    {"oracle_id": "ebe988c1-96e0-4a99-86b5-d948837545de", "name": "Lieutenant Commander Data", "outcome": "blocked",
+     "gaps": [
+       {"id": "NEW", "proposed_id": "prose/remove-counters-from-among-cost",
+        "construct": "a cost component removing N counters of any kinds, distributed as the payer chooses among a set of permanents ('remove three counters from among creatures you control'); (remove-counters KIND N) removes one named kind from the object itself",
+        "rule": "118.1, 602.2b, 122.1",
+        "pattern": "remove (an?|one|two|three|four|five|six|x|\\w+) counters? from among",
+        "corpus_matches": 3,
+        "sentence": "{1}, Remove three counters from among creatures you control: Draw a card."}
+     ]},
+    {"oracle_id": "0e14f59f-021a-4ad3-a26b-8f79e680c426", "name": "Regna, the Redeemer", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/your-team", "sentence": "At the beginning of each end step, if your team gained life this turn, create two 1/1 white Warrior creature tokens."}
+     ]},
+    {"oracle_id": "be2075af-1cd8-42fe-a29b-a0fd2b047a44", "name": "Lozhan, Dragons' Legacy", "outcome": "playable"},
+    {"oracle_id": "f6a4298c-3d9d-43e1-b32c-b168c02ad503", "name": "Atreus, Impulsive Son", "outcome": "playable"},
+    {"oracle_id": "6c06e2d5-1473-4ce6-bcf6-10dfbbe5f801", "name": "Ryan Sinclair", "outcome": "playable"},
+    {"oracle_id": "2a9f2d69-328c-46f4-be37-60b85b197b72", "name": "T'Chaka, Venerable King", "outcome": "playable"},
+    {"oracle_id": "32c9ce8c-a19d-49e4-bc6d-c7182fa00b51", "name": "Ian Chesterton", "outcome": "blocked",
+     "gaps": [
+       {"id": "keyword/replicate", "sentence": "Science Teacher — Each Saga spell you cast has replicate. The replicate cost is equal to its mana cost."},
+       {"id": "prose/spells-you-cast-have-cost-keyword", "sentence": "Science Teacher — Each Saga spell you cast has replicate. The replicate cost is equal to its mana cost."}
+     ]},
+    {"oracle_id": "3e7df01c-75af-440d-97fd-1b1b794281b9", "name": "Reyhan, Last of the Abzan", "outcome": "playable"},
+    {"oracle_id": "fdcb016e-36e7-46b3-9dff-20b9b9cc421d", "name": "Splinter, the Mentor", "outcome": "playable"},
+    {"oracle_id": "a1a1761c-88e5-40b4-ba4c-60735c054b09", "name": "Ikra Shidiqi, the Usurper", "outcome": "playable"},
+    {"oracle_id": "3346a585-d35a-4f8b-b9ab-7e453ebd15f4", "name": "Romana II", "outcome": "blocked",
+     "gaps": [
+       {"id": "NEW", "proposed_id": "prose/token-copy-enters-tapped",
+        "construct": "a token copy that enters the battlefield tapped: create-token-copy has :count and :under but no :tapped (create-tokens has :tapped); creating it then tapping it is not the same event (enters untapped, then becomes tapped)",
+        "rule": "110.5b, 707.2",
+        "pattern": "tapped tokens? (that'?s|that are) (a )?cop(y|ies) of",
+        "corpus_matches": 9,
+        "sentence": "{1}, {T}: Create a tapped token that's a copy of target token that entered this turn."}
+     ]},
+    {"oracle_id": "60644afe-9645-45a1-9eac-70f327daa6a7", "name": "Commander Spock", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/count-different-names", "sentence": "Strange new worlds — Whenever Commander Spock enters or attacks, reveal the top card of your library. You may cast that card without paying its mana cost if that spell's mana value is equal to or less than the number of differently named lands you control. If it's a land card, you may put it onto the battlefield tapped. If that card is still on top of your library, draw a card."}
+     ]},
+    {"oracle_id": "f9516b60-36dd-4f8a-bebb-ac1bc0961f07", "name": "Candlekeep Sage", "outcome": "playable"},
+    {"oracle_id": "d0a33e9b-dc1e-4643-b179-851f3c71a99d", "name": "Hardy Outlander", "outcome": "playable"},
+    {"oracle_id": "cfc9a2f9-92fa-4608-b98d-f9763c89fc40", "name": "Ob Nixilis of the Black Oath", "outcome": "playable"},
+    {"oracle_id": "38a55562-1e2d-4240-9454-219a4a25d38d", "name": "Lord Windgrace", "outcome": "playable"},
+    {"oracle_id": "14290772-ca17-4a55-86b2-7a638929b12d", "name": "Visions of Dominance", "outcome": "blocked",
+     "gaps": [
+       {"id": "prose/cost-reduction-for-casting-method", "sentence": "Flashback {8}{G}{G}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone."}
+     ]}
+  ],
+  "prelude_proposals": [],
+  "doubts": [
+    "Thunderclap Drake: blocked on prose/copy-spell-that-left-stack on the reading that the delayed trigger still copies the spell from last known information if it was countered before the trigger resolved (the same reading the gap records for Chandra, the Firebrand's -2). Everything else composes in target/census-scratch/c4-02/thunderclap-drake--*.card: the cost reduction, the sacrifice cost, the delayed cast trigger, (commander-casts you) and copy-spell + choose-new-targets. The repeat-action-n-times pattern doesn't match 'copy it for each time you've cast your commander' (12 corpus cards use that template, some of them, like Commander's Insignia, without a copy), so the pattern may need widening.",
+    "Ian Chesterton: prose/spells-you-cast-have-cost-keyword is listed for granting replicate to Saga spells as they're cast (castability and payment have to see the granted cost keyword). Its pattern names convoke/improvise/delve/affinity/emerge/assist only; 'spells? you cast (has|have) replicate' matches 4 corpus cards (Djinn Illuminatus, Hatchery Sliver, Hugh, First of Many, Ian Chesterton). The replicate cost (mana-cost-of it) and Saga copies becoming tokens (707.10f) are otherwise there.",
+    "Reyhan, Last of the Abzan: 'dies or is put into the command zone' is two triggered abilities, (dies …) and (moves … :from battlefield :to command), as for Arahbo's eminence pair: one event never matches both. 'Put into the command zone' is read from the battlefield only, because of 'a creature you control'.",
+    "Candlekeep Sage: 'When this creature enters or leaves the battlefield' is granted as two triggered abilities. The leaves trigger relies on the granted ability being seen on the commander as it last existed on the battlefield (603.10a look-back).",
+    "Hardy Outlander: X is the commander's power as the ability resolves (last known if it left). For a negative power the pump is skipped, matching the ruling that X is 0 (107.1b).",
+    "Lozhan, Dragons' Legacy: 'Adventure spell' is (subtype adventure), which a spell cast as an Adventure has on the stack (716.3b). 'Any target that isn't a commander' is any-target with (not commander) on the permanents (a player is never a commander).",
+    "Ob Nixilis of the Black Oath: 'the life lost this way' is the drop in the opponents' combined life total, as in Exsanguinate. The emblem's activated ability is written directly inside the emblem, so it works from the command zone.",
+    "Ryan Sinclair: the mana-value limit is Ryan's power as the trigger resolves, last known if he left. The cast is optional through choose :up-to 1. A card that can't be cast stays exiled and goes to the bottom with the rest, in random order."
+  ]
+}

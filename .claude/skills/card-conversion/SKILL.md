@@ -33,7 +33,7 @@ first rung that works:
    definitions unless they need a missing primitive: `docs/corpus/effects.md` lists the kernel
    primitives, what is composed, what is composable but unwritten, and which primitives are
    missing. Check it before proposing any verb. Predefined tokens (111.10) are prelude verbs too:
-   `(create-treasures N)`, `(create-food N)`, `(create-mutagens N)`; write one inline only if
+   `(create-treasures N)`, `(create-food N)`, `(create-mutagens N)`, `(create-blood N)`, `(create-junk N)`; write one inline only if
    the prelude lacks it. Color counts are predicates: `colorless`, `monocolored`, `multicolored`.
    Pitfall: a binding in a prelude definition is renamed by hygiene everywhere it appears, also
    as the value of an option (`:position bottom` with a binding named `bottom`); the compiler

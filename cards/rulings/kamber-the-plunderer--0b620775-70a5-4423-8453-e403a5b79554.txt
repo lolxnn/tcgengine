@@ -1,0 +1,7 @@
+name: Kamber, the Plunderer
+oracle_id: 0b620775-70a5-4423-8453-e403a5b79554
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): If an effect refers to a Blood token, it means any artifact token with the subtype Blood, even if it has gained other subtypes.
+- 2025-01-24 (wotc): Some triggered abilities trigger "whenever you sacrifice a Blood token." These abilities trigger regardless of why you sacrificed that Blood token.
+- 2025-01-24 (wotc): You can't sacrifice a Blood token to pay multiple costs.

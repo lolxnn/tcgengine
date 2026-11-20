@@ -1,0 +1,11 @@
+name: Reyhan, Last of the Abzan
+oracle_id: 3e7df01c-75af-440d-97fd-1b1b794281b9
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 0/0
+oracle_text:
+  Reyhan enters with three +1/+1 counters on it.
+  Whenever a creature you control dies or is put into the command zone, if it had one or more +1/+1 counters on it, you may put that many +1/+1 counters on target creature.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

@@ -1,0 +1,7 @@
+name: Majestic Genesis
+oracle_id: 15039c85-31e2-4a2b-82f8-2f8270ff9a00
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Reveal the top X cards of your library, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. You may put any number of permanent cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order.

@@ -1,0 +1,7 @@
+name: Candlekeep Sage
+oracle_id: f9516b60-36dd-4f8a-bebb-ac1bc0961f07
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "When this creature enters or leaves the battlefield, draw a card."

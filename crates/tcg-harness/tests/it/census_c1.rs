@@ -829,3 +829,49 @@ fn pay_a_computed_amount_of_life() {
         "6 life owed, 2 left"
     );
 }
+
+/// Alisaie's Dualcast: "the second spell you cast each turn costs {2} less": while a spell is being
+/// cast it isn't yet among this turn's casts, and its cost isn't recomputed after it's cast.
+/// CR: 601.2f, 601.2i
+#[test]
+fn second_spell_each_turn_costs_less() {
+    let src = r#"(card "Two Drop" (cost {2}) (types sorcery) (spell (gain-life you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Alisaie Leveilleur", "Plains", "Plains", "Plains"],
+            hand: vec!["Two Drop", "Two Drop", "Two Drop"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Two Drop", &[], vec![]);
+    idle(&mut d);
+    d.cast(P0, "Two Drop", &[], vec![]);
+    idle(&mut d);
+    assert_eq!(d.game.life(P0), 22, "the second cost {{0}}");
+    let card = d.find(P0, "Two Drop", false);
+    assert!(!legal(&d).contains(&Response::Cast(card)), "the third costs {{2}}, one land left");
+}
+
+/// An emblem's activated ability can be activated from the command zone (114.4: its abilities
+/// function there), without `:zone command`.
+/// CR: 114.4
+#[test]
+fn emblem_activated_ability() {
+    let src = r#"(card "Emblem Maker" (cost {0}) (types sorcery)
+  (spell (create-emblem (emblem "Drawing Emblem" (activated (cost {0}) (draw you 1))))))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Emblem Maker"], ..Spec::default() }, Spec::default());
+    d.cast(P0, "Emblem Maker", &[], vec![]);
+    idle(&mut d);
+    let hand = d.game.view(Audience::Omniscient).players[0].hand.len();
+    let emblem = legal(&d).iter().find_map(|r| match r {
+        Response::Activate { source, .. } => Some(*source),
+        _ => None,
+    });
+    d.activate(emblem.expect("the emblem's ability is offered"));
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].hand.len(), hand + 1);
+}

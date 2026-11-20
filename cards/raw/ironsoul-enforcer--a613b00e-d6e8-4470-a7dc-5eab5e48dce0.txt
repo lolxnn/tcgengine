@@ -1,0 +1,8 @@
+name: Ironsoul Enforcer
+oracle_id: a613b00e-d6e8-4470-a7dc-5eab5e48dce0
+layout: normal
+mana_cost: {4}{W}
+type_line: Artifact Creature — Human Samurai
+power/toughness: 4/4
+oracle_text:
+  Whenever this creature or a commander you control attacks alone, return target artifact card from your graveyard to the battlefield.

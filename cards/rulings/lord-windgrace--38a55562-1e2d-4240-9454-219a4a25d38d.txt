@@ -1,0 +1,6 @@
+name: Lord Windgrace
+oracle_id: 38a55562-1e2d-4240-9454-219a4a25d38d
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If you have no cards in hand as Lord Windgrace's first ability resolves, you'll discard nothing then you'll draw one card.
+- 2018-07-13 (wotc): While resolving Lord Windgrace's last ability, you create six Cat Warrior tokens even if fewer than six nonland permanents are destroyed. However, if you choose any targets for the ability and each of them becomes an illegal target, the ability doesn't resolve and you don't create any tokens.

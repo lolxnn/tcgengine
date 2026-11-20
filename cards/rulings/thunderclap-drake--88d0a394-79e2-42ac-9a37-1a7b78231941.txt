@@ -1,0 +1,13 @@
+name: Thunderclap Drake
+oracle_id: 88d0a394-79e2-42ac-9a37-1a7b78231941
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If a spell that's copied has an X whose value was determined as it was cast, the copies will have the same value of X.
+- 2024-04-12 (wotc): If the spell that's copied divides damage or distributes counters among a number of targets, the division and number of targets can't be changed.
+- 2024-04-12 (wotc): If the spell that's copied is modal (that is, it says "Choose one —" or the like), the copies will have the same mode or modes. You can't choose different ones.
+- 2024-04-12 (wotc): If you have multiple commanders, you'll copy the next instant or sorcery spell you cast this turn for each time you've cast either of them. For example, if you've cast one commander once and one twice, you'll copy that spell three times.
+- 2024-04-12 (wotc): The copies made by Thunderclap Drake's delayed triggered ability are created on the stack, so they're not "cast."
+- 2024-04-12 (wotc): The last sentence of Thunderclap Drake's rules text was inadvertently omitted from the card. Its Oracle text has been updated to include that sentence.
+- 2024-04-12 (wotc): Thunderclap Drake's second ability can't reduce the amount of colored mana you pay for a spell. It reduces only the generic mana component of that spell's cost.
+- 2024-04-12 (wotc): Thunderclap Drake's second ability doesn't change the mana cost or mana value of any spell. It changes only the total cost you pay to cast instant and sorcery spells.
+- 2024-04-12 (wotc): You can't choose to pay any additional costs for the copies. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copies too.

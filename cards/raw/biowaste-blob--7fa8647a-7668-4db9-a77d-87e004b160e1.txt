@@ -1,0 +1,9 @@
+name: Biowaste Blob
+oracle_id: 7fa8647a-7668-4db9-a77d-87e004b160e1
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Ooze
+power/toughness: 0/0
+oracle_text:
+  Oozes you control get +1/+1.
+  At the beginning of your upkeep, if you control a commander, create a token that's a copy of this creature.

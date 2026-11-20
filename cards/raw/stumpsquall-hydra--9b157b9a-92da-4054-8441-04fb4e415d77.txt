@@ -1,0 +1,8 @@
+name: Stumpsquall Hydra
+oracle_id: 9b157b9a-92da-4054-8441-04fb4e415d77
+layout: normal
+mana_cost: {X}{G}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, distribute X +1/+1 counters among it and any number of commanders.

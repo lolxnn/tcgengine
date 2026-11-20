@@ -1,0 +1,11 @@
+name: Lord Windgrace
+oracle_id: 38a55562-1e2d-4240-9454-219a4a25d38d
+layout: normal
+mana_cost: {2}{B}{R}{G}
+type_line: Legendary Planeswalker — Windgrace
+loyalty: 5
+oracle_text:
+  +2: Discard a card, then draw a card. If a land card is discarded this way, draw an additional card.
+  −3: Return up to two target land cards from your graveyard to the battlefield.
+  −11: Destroy up to six target nonland permanents, then create six 2/2 green Cat Warrior creature tokens with forestwalk.
+  Lord Windgrace can be your commander.

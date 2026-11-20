@@ -1,0 +1,16 @@
+(card "Codsworth, Handy Helper"
+  (oracle-id "f496ff42-3644-494a-9f21-27f781ee880b")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes robot)
+  (pt 2 3)
+  ; Commanders you control have ward {2}.
+  (static (affect (permanents (and commander (controlled-by you))) (add-ability (keyword ward {2}))))
+  ; {T}: Add {W}{W}. Spend this mana only to cast Aura and/or Equipment spells.
+  (activated (cost (tap)) (add-mana you {W}{W} :only (and spell (or (subtype aura) (subtype equipment)))))
+  ; {T}: Attach target Aura or Equipment you control to target creature you control. Activate only as a sorcery.
+  (activated (cost (tap)) :sorcery
+    (target a (permanents (and (or (subtype aura) (subtype equipment)) (controlled-by you))))
+    (target t (permanents (and creature (controlled-by you))))
+    (attach a t)))

@@ -1,0 +1,10 @@
+name: Ryan Sinclair
+oracle_id: 6c06e2d5-1473-4ce6-bcf6-10dfbbe5f801
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human
+power/toughness: 2/2
+oracle_text:
+  Whenever Ryan attacks, exile cards from the top of your library until you exile a nonland card. You may cast the exiled card without paying its mana cost if it's a spell with mana value less than or equal to Ryan's power. Put the exiled cards not cast this way on the bottom of your library in a random order.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Doctor's companion

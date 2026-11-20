@@ -1,0 +1,7 @@
+name: Acolyte of Bahamut
+oracle_id: 38477748-bc57-449c-afe1-c5f34caf8eff
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Enchantment — Background
+oracle_text:
+  Commander creatures you own have "The first Dragon spell you cast each turn costs {2} less to cast."

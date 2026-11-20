@@ -1,0 +1,8 @@
+name: Empyrial Storm
+oracle_id: 0af5f9f4-04d6-4701-be1f-65d4a0940737
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Sorcery
+oracle_text:
+  When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+  Create a 4/4 white Angel creature token with flying.

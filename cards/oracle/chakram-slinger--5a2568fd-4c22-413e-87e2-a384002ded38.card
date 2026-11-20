@@ -1,0 +1,12 @@
+(card "Chakram Slinger"
+  (oracle-id "5a2568fd-4c22-413e-87e2-a384002ded38")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 4)
+  ; Partner with Chakram Retriever (When this creature enters, target player may put Chakram Retriever into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Chakram Retriever"))
+  ; {R}, {T}: This creature deals 2 damage to target player or planeswalker.
+  (activated (cost {R} (tap))
+    (target t (players-or (permanents planeswalker)))
+    (damage this 2 t)))

@@ -1,0 +1,10 @@
+name: Lozhan, Dragons' Legacy
+oracle_id: be2075af-1cd8-42fe-a29b-a0fd2b047a44
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Dragon Shaman
+power/toughness: 4/2
+oracle_text:
+  Flying
+  Whenever you cast an Adventure or Dragon spell, Lozhan deals damage equal to that spell's mana value to any target that isn't a commander.
+keywords: Flying

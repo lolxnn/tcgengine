@@ -1,0 +1,11 @@
+name: Romana II
+oracle_id: 3346a585-d35a-4f8b-b9ab-7e453ebd15f4
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Time Lord Scientist
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  {1}, {T}: Create a tapped token that's a copy of target token that entered this turn.
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Vigilance, Doctor's companion

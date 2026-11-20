@@ -1,0 +1,11 @@
+name: Splinter, the Mentor
+oracle_id: fdcb016e-36e7-46b3-9dff-20b9b9cc421d
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Mutant Ninja Rat
+power/toughness: 2/2
+oracle_text:
+  Menace
+  Whenever Splinter or another nontoken creature you control leaves the battlefield, create a Mutagen token.
+  Partner—Character select (You can have two commanders if both have this ability.)
+keywords: Partner, Menace

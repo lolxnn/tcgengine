@@ -1,0 +1,18 @@
+(card "Vhal, Candlekeep Researcher"
+  (oracle-id "7253e7d1-b1df-4637-bf64-850be7fa5188")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Add an amount of {C} equal to Vhal's toughness. This mana can't be spent to cast spells from your hand.
+  ; (106.6: tested on the spell being paid for, or on the source of an ability, which isn't a
+  ; spell. A spell cast from your hand was put onto the stack from your hand this turn, 601.2a;
+  ; a card still in your hand is one you'd cast from there.)
+  (activated (cost (tap))
+    (add-mana you {C} :times (toughness this)
+      :only (not (and spell (or (in-zone hand) (arrived-this-turn :from hand))))))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

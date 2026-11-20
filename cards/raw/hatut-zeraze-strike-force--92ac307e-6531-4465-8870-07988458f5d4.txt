@@ -1,0 +1,9 @@
+name: Hatut Zeraze Strike Force
+oracle_id: 92ac307e-6531-4465-8870-07988458f5d4
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Spy Warrior
+power/toughness: 2/2
+oracle_text:
+  When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+  When this creature enters, destroy up to one target artifact or enchantment.

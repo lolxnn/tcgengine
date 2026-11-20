@@ -1,0 +1,11 @@
+name: Eligeth, Crossroads Augur
+oracle_id: 65e15354-4258-411f-a8f1-f64f4ccb873b
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Legendary Creature — Sphinx
+power/toughness: 5/6
+oracle_text:
+  Flying
+  If you would scry a number of cards, draw that many cards instead.
+  Partner (You can have two commanders if both have partner.)
+keywords: Flying, Partner

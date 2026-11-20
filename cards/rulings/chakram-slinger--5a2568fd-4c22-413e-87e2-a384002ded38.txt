@@ -1,0 +1,7 @@
+name: Chakram Slinger
+oracle_id: 5a2568fd-4c22-413e-87e2-a384002ded38
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): "Partner with [name]" represents two abilities. The first is a triggered ability: "When this permanent enters the battlefield, target player may search their library for a card named [name], reveal it, put it into their hand, then shuffle their library."
+- 2018-06-08 (wotc): A nonlegendary creature can't be your commander, even if it has a "partner with" ability.
+- 2018-06-08 (wotc): Note that the target player searches their library (which may be affected by effects such as that of Stranglehold) and that the card they find is revealed, even though these words aren't included in the ability's reminder text.

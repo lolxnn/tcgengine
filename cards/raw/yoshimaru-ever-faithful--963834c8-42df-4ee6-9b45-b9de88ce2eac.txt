@@ -1,0 +1,10 @@
+name: Yoshimaru, Ever Faithful
+oracle_id: 963834c8-42df-4ee6-9b45-b9de88ce2eac
+layout: normal
+mana_cost: {W}
+type_line: Legendary Creature — Dog
+power/toughness: 1/1
+oracle_text:
+  Whenever another legendary permanent you control enters, put a +1/+1 counter on Yoshimaru.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

@@ -1,0 +1,20 @@
+(card "Ryan Sinclair"
+  (oracle-id "6c06e2d5-1473-4ce6-bcf6-10dfbbe5f801")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 2 2)
+  ; Whenever Ryan attacks, exile cards from the top of your library until you exile a nonland card. You may cast the exiled card without paying its mana cost if it's a spell with mana value less than or equal to Ryan's power. Put the exiled cards not cast this way on the bottom of your library in a random order.
+  ; (Ryan's power as the ability resolves, as it last existed if it left. The spell is cast during
+  ; the resolution, rulings.)
+  (triggered (attacks x (is this))
+    (as ex (exile (library-until you (not land))))
+    (let n (power this))
+    (choose c (objects exile (and (is ex) (not land) (mana-value <= n))) :by you :up-to 1)
+    (for-each o c (play-free o))
+    (let rest (objects exile (is ex)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

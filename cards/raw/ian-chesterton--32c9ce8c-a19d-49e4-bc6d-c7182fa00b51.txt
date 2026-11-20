@@ -1,0 +1,10 @@
+name: Ian Chesterton
+oracle_id: 32c9ce8c-a19d-49e4-bc6d-c7182fa00b51
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Scientist
+power/toughness: 2/3
+oracle_text:
+  Science Teacher — Each Saga spell you cast has replicate. The replicate cost is equal to its mana cost. (When you cast that Saga, copy it for each time you paid its replicate cost. Copies of Saga spells become tokens.)
+  Doctor's companion (You can have two commanders if the other is the Doctor.)
+keywords: Science Teacher, Doctor's companion

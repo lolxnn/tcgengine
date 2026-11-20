@@ -1,0 +1,10 @@
+name: Bruse Tarl, Boorish Herder
+oracle_id: e39a1f6b-6b13-4a8b-ac0c-63ede4636812
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Human Ally
+power/toughness: 3/3
+oracle_text:
+  Whenever Bruse Tarl enters or attacks, target creature you control gains double strike and lifelink until end of turn.
+  Partner (You can have two commanders if both have partner.)
+keywords: Partner

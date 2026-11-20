@@ -1,0 +1,10 @@
+name: Codsworth, Handy Helper
+oracle_id: f496ff42-3644-494a-9f21-27f781ee880b
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Artifact Creature — Robot
+power/toughness: 2/3
+oracle_text:
+  Commanders you control have ward {2}.
+  {T}: Add {W}{W}. Spend this mana only to cast Aura and/or Equipment spells.
+  {T}: Attach target Aura or Equipment you control to target creature you control. Activate only as a sorcery.

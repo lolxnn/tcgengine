@@ -363,10 +363,11 @@
     },
     {
       "rule": "114.4",
-      "reasoning": "Only an emblem's abilities function in the command zone by default (chars.rs statics, triggers.rs listeners); another object's there (a commander) only with :zone command (113.6, eminence).",
+      "reasoning": "An emblem's abilities function in the command zone: triggered and static ones (C0), and activated ones, listed from the command zone by its controller (census c4: Ob Nixilis's emblem).",
       "code": [
         "crates/tcg-kernel/src/chars.rs",
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "commander"

@@ -1,0 +1,11 @@
+name: Pippin, Warden of Isengard
+oracle_id: 421ec8a8-2b20-4296-b8f7-010acc3f8097
+layout: normal
+mana_cost: {B}{G}
+type_line: Legendary Creature — Halfling Advisor
+power/toughness: 2/2
+oracle_text:
+  Partner with Merry, Warden of Isengard (When this creature enters, target player may put Merry into their hand from their library, then shuffle.)
+  {1}, {T}: Create a Food token.
+  {T}, Sacrifice four Foods: Other creatures you control get +3/+3 and gain haste until end of turn. Activate only as a sorcery.
+keywords: Partner with, Food, Partner

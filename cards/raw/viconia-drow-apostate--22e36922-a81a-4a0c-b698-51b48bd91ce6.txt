@@ -1,0 +1,10 @@
+name: Viconia, Drow Apostate
+oracle_id: 22e36922-a81a-4a0c-b698-51b48bd91ce6
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Elf Cleric
+power/toughness: 2/3
+oracle_text:
+  At the beginning of your upkeep, if there are four or more creature cards in your graveyard, return a creature card at random from your graveyard to your hand.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background

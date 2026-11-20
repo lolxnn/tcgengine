@@ -1,0 +1,6 @@
+name: Jirina Kudro
+oracle_id: b122bf99-b003-452a-a854-b25597ff7ca2
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If Jirina is your commander, the number of times you cast it includes the time you cast Jirina just before it entered the battlefield.
+- 2020-04-17 (wotc): Jirina’s last ability gives +2/+0 to all Humans you control other than Jirina, including the Human tokens created by its triggered ability.

@@ -1,0 +1,10 @@
+name: T'Chaka, Venerable King
+oracle_id: 2a9f2d69-328c-46f4-be37-60b85b197b72
+layout: normal
+mana_cost: {G}{W}
+type_line: Legendary Creature — Human Noble Hero
+power/toughness: 2/2
+oracle_text:
+  When T'Chaka enters, mill three cards, then you may put an artifact or land card from among the milled cards into your hand.
+  {3}, Exile this card from your graveyard: You become the monarch. Activate only if you control your commander.
+keywords: Mill

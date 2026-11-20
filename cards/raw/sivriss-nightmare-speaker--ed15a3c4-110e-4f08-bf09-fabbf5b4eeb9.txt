@@ -1,0 +1,10 @@
+name: Sivriss, Nightmare Speaker
+oracle_id: ed15a3c4-110e-4f08-bf09-fabbf5b4eeb9
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Snake Cleric Warlock
+power/toughness: 3/3
+oracle_text:
+  {T}, Sacrifice another creature or an artifact: For each opponent, you mill a card, then return that card from your graveyard to your hand unless that player pays 3 life. (To mill a card, put the top card of your library into your graveyard.)
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Choose a background, Mill

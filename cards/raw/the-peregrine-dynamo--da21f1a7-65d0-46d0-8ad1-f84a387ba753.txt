@@ -1,0 +1,10 @@
+name: The Peregrine Dynamo
+oracle_id: da21f1a7-65d0-46d0-8ad1-f84a387ba753
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact Creature — Construct
+power/toughness: 1/5
+oracle_text:
+  Haste
+  {1}, {T}: Copy target activated or triggered ability you control from another legendary source that's not a commander. You may choose new targets for the copy. (Mana abilities can't be targeted.)
+keywords: Haste

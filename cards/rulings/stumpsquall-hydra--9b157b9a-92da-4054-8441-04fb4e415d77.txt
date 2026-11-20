@@ -1,0 +1,8 @@
+name: Stumpsquall Hydra
+oracle_id: 9b157b9a-92da-4054-8441-04fb4e415d77
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Because Stumpsquall Hydra's ability doesn't target, you choose how to distribute X +1/+1 counters as its ability resolves. Players can't take actions between the time you decide this distribution and the time counters are put on the appropriate permanents.
+- 2020-11-10 (wotc): If Stumpsquall Hydra leaves the battlefield before its triggered ability resolves, you can still distribute the counters among any number of commanders, including none of them.
+- 2020-11-10 (wotc): You can't put +1/+1 counters on commanders that aren't on the battlefield.
+- 2020-11-10 (wotc): You may put +1/+1 counters on commanders that aren't currently creatures (such as Tevesh Szat, Doom of Fools).
