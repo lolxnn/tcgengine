@@ -1,0 +1,7 @@
+name: Centaur Courser
+oracle_id: 2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Centaur Warrior
+power/toughness: 3/3
+oracle_text: (none)

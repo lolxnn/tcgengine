@@ -1,0 +1,7 @@
+name: Silent Artisan
+oracle_id: 2298eb28-425d-4e87-990b-6bc0ef9bcfda
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Giant
+power/toughness: 3/5
+oracle_text: (none)

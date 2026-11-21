@@ -1,0 +1,7 @@
+name: Dwarven Trader
+oracle_id: b40c5f3e-7080-4828-9215-79727c7a911f
+layout: normal
+mana_cost: {R}
+type_line: Creature — Dwarf
+power/toughness: 1/1
+oracle_text: (none)

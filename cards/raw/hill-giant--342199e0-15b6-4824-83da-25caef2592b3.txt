@@ -1,0 +1,7 @@
+name: Hill Giant
+oracle_id: 342199e0-15b6-4824-83da-25caef2592b3
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Giant
+power/toughness: 3/3
+oracle_text: (none)

@@ -335,7 +335,11 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         }
         let Some(p) = g.pending().cloned() else { break };
         let (turn, st) = (g.turn_number(), g.step().unwrap_or(Step::Untap));
-        if turn > stop.0 || (turn == stop.0 && order(st) >= order(stop.1)) {
+        // XMage stops at a step once what triggered at its beginning has resolved (an end-step
+        // draw has happened at END_TURN): at the stop step itself, only with an empty stack.
+        let at = (turn, order(st));
+        let goal = (stop.0, order(stop.1));
+        if at > goal || (at == goal && g.stack_len() == 0) {
             break;
         }
         g.legal(&mut buf);
@@ -532,6 +536,20 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     }
                 }
                 hit.unwrap_or_else(first)
+            }
+            // A creature type by name ("Elf"): its index among the database's creature types.
+            DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
+                let want = match choices[pl.0 as usize].front() {
+                    Some(Choice::Name(t)) => db.creature_types().iter().position(|c| c.eq_ignore_ascii_case(t)),
+                    _ => None,
+                };
+                match want.map(|i| Response::Number(i as u32)).filter(|r| legal.contains(r)) {
+                    Some(r) => {
+                        choices[pl.0 as usize].pop_front();
+                        r
+                    }
+                    None => first(),
+                }
             }
             // XMage sets X (and other numbers) with a choice "X=2".
             DecisionKind::ChooseNumber { .. } => {

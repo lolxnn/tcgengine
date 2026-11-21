@@ -1,0 +1,7 @@
+name: Bear Cub
+oracle_id: ed206651-3d9b-4546-8d45-0682817192fd
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Bear
+power/toughness: 2/2
+oracle_text: (none)

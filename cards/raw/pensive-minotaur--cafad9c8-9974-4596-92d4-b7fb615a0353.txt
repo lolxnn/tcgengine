@@ -1,0 +1,7 @@
+name: Pensive Minotaur
+oracle_id: cafad9c8-9974-4596-92d4-b7fb615a0353
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Minotaur Warrior
+power/toughness: 2/3
+oracle_text: (none)

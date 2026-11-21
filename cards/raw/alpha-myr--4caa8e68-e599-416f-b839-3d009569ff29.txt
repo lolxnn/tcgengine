@@ -1,0 +1,7 @@
+name: Alpha Myr
+oracle_id: 4caa8e68-e599-416f-b839-3d009569ff29
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Myr
+power/toughness: 2/1
+oracle_text: (none)

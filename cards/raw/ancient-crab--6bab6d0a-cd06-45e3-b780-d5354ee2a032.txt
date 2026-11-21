@@ -1,0 +1,7 @@
+name: Ancient Crab
+oracle_id: 6bab6d0a-cd06-45e3-b780-d5354ee2a032
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Crab
+power/toughness: 1/5
+oracle_text: (none)

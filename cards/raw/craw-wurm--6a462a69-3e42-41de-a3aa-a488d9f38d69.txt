@@ -1,0 +1,7 @@
+name: Craw Wurm
+oracle_id: 6a462a69-3e42-41de-a3aa-a488d9f38d69
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 6/4
+oracle_text: (none)

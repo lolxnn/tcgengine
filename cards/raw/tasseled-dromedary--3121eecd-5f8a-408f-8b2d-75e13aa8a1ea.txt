@@ -1,0 +1,7 @@
+name: Tasseled Dromedary
+oracle_id: 3121eecd-5f8a-408f-8b2d-75e13aa8a1ea
+layout: normal
+mana_cost: {W}
+type_line: Creature — Camel
+power/toughness: 0/4
+oracle_text: (none)

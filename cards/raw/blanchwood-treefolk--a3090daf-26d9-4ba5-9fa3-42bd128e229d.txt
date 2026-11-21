@@ -1,0 +1,7 @@
+name: Blanchwood Treefolk
+oracle_id: a3090daf-26d9-4ba5-9fa3-42bd128e229d
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Treefolk
+power/toughness: 4/5
+oracle_text: (none)

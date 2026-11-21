@@ -1,0 +1,7 @@
+name: Merfolk of the Pearl Trident
+oracle_id: 218d9277-c179-4de3-9c7f-79b5a6d4fa38
+layout: normal
+mana_cost: {U}
+type_line: Creature — Merfolk
+power/toughness: 1/1
+oracle_text: (none)

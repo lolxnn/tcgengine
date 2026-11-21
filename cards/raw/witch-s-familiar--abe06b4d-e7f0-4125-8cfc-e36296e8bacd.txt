@@ -1,0 +1,7 @@
+name: Witch's Familiar
+oracle_id: abe06b4d-e7f0-4125-8cfc-e36296e8bacd
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Frog
+power/toughness: 2/3
+oracle_text: (none)

@@ -1,0 +1,7 @@
+name: Squire
+oracle_id: aa6cdcc7-f5ea-47bf-9448-1c63e36b18d1
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text: (none)

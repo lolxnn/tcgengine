@@ -1,0 +1,7 @@
+name: Isamaru, Hound of Konda
+oracle_id: cfb756dd-6fe1-430a-8f04-8b10cac62a86
+layout: normal
+mana_cost: {W}
+type_line: Legendary Creature — Dog
+power/toughness: 2/2
+oracle_text: (none)

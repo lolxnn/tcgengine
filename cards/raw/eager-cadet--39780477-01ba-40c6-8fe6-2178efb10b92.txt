@@ -1,0 +1,7 @@
+name: Eager Cadet
+oracle_id: 39780477-01ba-40c6-8fe6-2178efb10b92
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text: (none)

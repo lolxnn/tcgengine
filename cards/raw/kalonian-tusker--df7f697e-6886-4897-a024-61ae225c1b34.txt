@@ -1,0 +1,7 @@
+name: Kalonian Tusker
+oracle_id: df7f697e-6886-4897-a024-61ae225c1b34
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Beast
+power/toughness: 3/3
+oracle_text: (none)

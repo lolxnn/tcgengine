@@ -1,0 +1,7 @@
+name: Balduvian Bears
+oracle_id: 32c10a3e-85b0-49af-9b23-81d0b7e407df
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Bear
+power/toughness: 2/2
+oracle_text: (none)

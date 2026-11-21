@@ -381,3 +381,49 @@ fn x_dependent_targets_dont_block_casting() {
     let raise = d.find(P0, "Raise X", false);
     assert!(!legal(&d).contains(&Response::Cast(raise)), "the Mastodon needs X = 5");
 }
+
+/// Firing coverage's second run flagged Blood Seeker (a creature entering under an opponent's
+/// control), Unruly Mob (another creature you control dies) and Pride Guardian (blocks).
+#[test]
+fn flagged_triggers_fire() {
+    let src = r#"(card "Gift Soldier" (cost {0}) (types sorcery)
+  (spell (for-each p (opponents) (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (pt 1 1)) :under p))))
+(card "Kill Bear" (cost {0}) (types sorcery)
+  (spell (for-each c (permanents (and creature (subtype bear))) (destroy c))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Blood Seeker", "Unruly Mob", "Runeclaw Bear", "Runeclaw Bear"],
+            hand: vec!["Gift Soldier", "Kill Bear"],
+            ..Spec::default()
+        },
+        Spec { battlefield: vec!["Pride Guardian"], ..Spec::default() },
+    );
+    let yes = |d: &mut tcg_harness::Driver| {
+        for _ in 0..30 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                Some(DecisionKind::Priority) | None => break,
+                _ => {
+                    let l = legal(d);
+                    let r =
+                        l.iter().find(|r| matches!(r, Response::Bool(true))).cloned().unwrap_or_else(|| l[0].clone());
+                    d.answer(r);
+                }
+            }
+        }
+    };
+    d.cast(P0, "Gift Soldier", &[], vec![]);
+    yes(&mut d);
+    assert_eq!(d.game.life(P1), 19, "Blood Seeker: the token entered under the opponent's control");
+    d.cast(P0, "Kill Bear", &[], vec![]);
+    yes(&mut d);
+    let mob = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Unruly Mob"))
+        .unwrap();
+    assert_eq!(d.game.chars(mob).unwrap().power, Some(3), "Unruly Mob: two counters for the two Bears");
+}

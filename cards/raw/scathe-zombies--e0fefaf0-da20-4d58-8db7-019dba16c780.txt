@@ -1,0 +1,7 @@
+name: Scathe Zombies
+oracle_id: e0fefaf0-da20-4d58-8db7-019dba16c780
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text: (none)

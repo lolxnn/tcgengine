@@ -1,0 +1,7 @@
+name: Kraken Hatchling
+oracle_id: 08e6c786-d553-4c23-9137-cfad84146739
+layout: normal
+mana_cost: {U}
+type_line: Creature — Kraken
+power/toughness: 0/4
+oracle_text: (none)

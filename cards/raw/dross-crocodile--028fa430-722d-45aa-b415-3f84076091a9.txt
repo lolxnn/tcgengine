@@ -1,0 +1,7 @@
+name: Dross Crocodile
+oracle_id: 028fa430-722d-45aa-b415-3f84076091a9
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Crocodile
+power/toughness: 5/1
+oracle_text: (none)

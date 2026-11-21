@@ -1,0 +1,8 @@
+name: Kobolds of Kher Keep
+oracle_id: badf0669-9f65-44e3-bf91-6c57ac2fecff
+layout: normal
+mana_cost: {0}
+type_line: Creature — Kobold
+power/toughness: 0/1
+color_indicator: R
+oracle_text: (none)

@@ -1,0 +1,7 @@
+name: Muck Rats
+oracle_id: bca13a12-6723-4a5e-8f1b-21646a8b3e7e
+layout: normal
+mana_cost: {B}
+type_line: Creature — Rat
+power/toughness: 1/1
+oracle_text: (none)

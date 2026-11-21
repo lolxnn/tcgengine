@@ -195,14 +195,14 @@
 <text x="16.0" y="36.0" class="h" font-size="20" text-anchor="start">tcg-engine: what the engine plays and follows</text>
 <text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-21 by scripts/coverage-map.py</text>
 <text x="16.0" y="60.0" class="m" font-size="12" text-anchor="start">Each small cell is one item. Green: done; yellow: blocked by a known missing piece; grey: not attempted or not reviewed yet.</text>
-<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 5.7% (1,842 of 32,495)</text>
+<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 5.9% (1,912 of 32,495)</text>
 <text x="16.0" y="111.0" class="m" font-size="12" text-anchor="start">Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been attempted; a sampled estimate says about half of them need nothing new.</text>
 <rect x="18.0" y="141.0" width="269.6" height="3.4" class="s-good"/>
-<rect x="18.0" y="144.4" width="134.8" height="3.4" class="s-good"/>
-<rect x="152.8" y="144.4" width="134.8" height="3.4" class="s-warning"/>
+<rect x="18.0" y="144.4" width="168.5" height="3.4" class="s-good"/>
+<rect x="186.5" y="144.4" width="101.1" height="3.4" class="s-warning"/>
 <rect x="18.0" y="147.8" width="269.6" height="3.4" class="s-warning"/>
-<rect x="18.0" y="151.2" width="192.1" height="3.4" class="s-warning"/>
-<rect x="210.1" y="151.2" width="77.5" height="3.4" class="s-none"/>
+<rect x="18.0" y="151.2" width="225.8" height="3.4" class="s-warning"/>
+<rect x="243.8" y="151.2" width="43.8" height="3.4" class="s-none"/>
 <rect x="18.0" y="154.6" width="269.6" height="3.4" class="s-none"/>
 <rect x="18.0" y="158.0" width="269.6" height="3.4" class="s-none"/>
 <rect x="18.0" y="161.4" width="269.6" height="3.4" class="s-none"/>
@@ -267,12 +267,11 @@
 <rect x="18.0" y="141.0" width="269.6" height="217.9" class="grid" fill="url(#g0)"/>
 <rect x="18.0" y="358.9" width="171.9" height="3.4" class="grid" fill="url(#g0)"/>
 <rect x="289.6" y="141.0" width="38.7" height="3.4" class="s-good"/>
-<rect x="289.6" y="144.4" width="19.3" height="3.4" class="s-good"/>
-<rect x="308.9" y="144.4" width="19.3" height="3.4" class="s-warning"/>
+<rect x="289.6" y="144.4" width="38.7" height="3.4" class="s-good"/>
 <rect x="289.6" y="147.8" width="38.7" height="3.4" class="s-warning"/>
 <rect x="289.6" y="151.1" width="38.7" height="3.4" class="s-warning"/>
-<rect x="289.6" y="154.5" width="3.2" height="3.4" class="s-warning"/>
-<rect x="292.8" y="154.5" width="35.4" height="3.4" class="s-none"/>
+<rect x="289.6" y="154.5" width="22.5" height="3.4" class="s-warning"/>
+<rect x="312.2" y="154.5" width="16.1" height="3.4" class="s-none"/>
 <rect x="289.6" y="157.9" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="161.3" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="164.6" width="38.7" height="3.4" class="s-none"/>
@@ -313,10 +312,10 @@
 <rect x="289.6" y="276.1" width="22.5" height="3.4" class="grid" fill="url(#g1)"/>
 <rect x="289.6" y="281.5" width="38.7" height="3.4" class="s-good"/>
 <rect x="289.6" y="284.9" width="38.7" height="3.4" class="s-good"/>
-<rect x="289.6" y="288.2" width="9.7" height="3.4" class="s-good"/>
-<rect x="299.3" y="288.2" width="12.9" height="3.4" class="s-warning"/>
-<rect x="312.2" y="288.2" width="16.1" height="3.4" class="s-none"/>
-<rect x="289.6" y="291.6" width="38.7" height="3.4" class="s-none"/>
+<rect x="289.6" y="288.2" width="38.7" height="3.4" class="s-good"/>
+<rect x="289.6" y="291.6" width="3.2" height="3.4" class="s-good"/>
+<rect x="292.8" y="291.6" width="12.9" height="3.4" class="s-warning"/>
+<rect x="305.7" y="291.6" width="22.5" height="3.4" class="s-none"/>
 <rect x="289.6" y="295.0" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="298.3" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="301.7" width="38.7" height="3.4" class="s-none"/>
@@ -339,22 +338,22 @@
 <rect x="289.6" y="358.9" width="35.4" height="3.4" class="s-none"/>
 <rect x="289.6" y="281.5" width="38.7" height="77.4" class="grid" fill="url(#g2)"/>
 <rect x="289.6" y="358.9" width="35.4" height="3.4" class="grid" fill="url(#g2)"/>
-<text x="21.0" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 2%</text>
+<text x="21.0" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 3%</text>
 <text x="292.6" y="152.0" class="bl" font-size="10" text-anchor="start">Othe…</text>
 <text x="292.6" y="292.5" class="bl" font-size="10" text-anchor="start">Core…</text>
 <rect x="16.0" y="122.0" width="314.3" height="242.3" class="frame"/>
-<text x="19.0" y="135.0" class="bl" font-size="12" text-anchor="start">1993-2002: 3% (165/5,945)</text>
+<text x="19.0" y="135.0" class="bl" font-size="12" text-anchor="start">1993-2002: 3% (191/5,945)</text>
 <rect x="18.0" y="383.3" width="294.2" height="3.3" class="s-good"/>
-<rect x="18.0" y="386.6" width="155.4" height="3.3" class="s-good"/>
-<rect x="173.4" y="386.6" width="138.8" height="3.3" class="s-warning"/>
+<rect x="18.0" y="386.6" width="191.7" height="3.3" class="s-good"/>
+<rect x="209.7" y="386.6" width="102.5" height="3.3" class="s-warning"/>
 <rect x="18.0" y="390.0" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="393.3" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="396.6" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="400.0" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="403.3" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="406.6" width="294.2" height="3.3" class="s-warning"/>
-<rect x="18.0" y="410.0" width="3.3" height="3.3" class="s-warning"/>
-<rect x="21.3" y="410.0" width="290.9" height="3.3" class="s-none"/>
+<rect x="18.0" y="410.0" width="39.7" height="3.3" class="s-warning"/>
+<rect x="57.7" y="410.0" width="254.5" height="3.3" class="s-none"/>
 <rect x="18.0" y="413.3" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="416.6" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="420.0" width="294.2" height="3.3" class="s-none"/>
@@ -432,8 +431,8 @@
 <rect x="314.2" y="485.3" width="14.1" height="3.4" class="s-good"/>
 <rect x="314.2" y="488.7" width="14.1" height="3.4" class="s-good"/>
 <rect x="314.2" y="492.1" width="14.1" height="3.4" class="s-good"/>
-<rect x="314.2" y="495.5" width="2.8" height="3.4" class="s-good"/>
-<rect x="317.0" y="495.5" width="11.3" height="3.4" class="s-none"/>
+<rect x="314.2" y="495.5" width="8.4" height="3.4" class="s-good"/>
+<rect x="322.6" y="495.5" width="5.6" height="3.4" class="s-none"/>
 <rect x="314.2" y="499.0" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="502.4" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="505.8" width="14.1" height="3.4" class="s-none"/>
@@ -451,7 +450,7 @@
 <rect x="314.2" y="546.6" width="8.4" height="3.4" class="s-none"/>
 <text x="21.0" y="394.3" class="bl" font-size="10" text-anchor="start">Expansions 3%</text>
 <rect x="16.0" y="364.3" width="314.3" height="187.7" class="frame"/>
-<text x="19.0" y="377.3" class="bl" font-size="12" text-anchor="start">2003-2009: 4% (169/4,605)</text>
+<text x="19.0" y="377.3" class="bl" font-size="12" text-anchor="start">2003-2009: 4% (182/4,605)</text>
 <rect x="332.3" y="141.0" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="144.4" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="147.7" width="188.3" height="3.4" class="s-good"/>
@@ -465,16 +464,16 @@
 <rect x="332.3" y="174.6" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="177.9" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="181.3" width="188.3" height="3.4" class="s-good"/>
-<rect x="332.3" y="184.6" width="79.3" height="3.4" class="s-good"/>
-<rect x="411.6" y="184.6" width="109.0" height="3.4" class="s-warning"/>
+<rect x="332.3" y="184.6" width="112.3" height="3.4" class="s-good"/>
+<rect x="444.6" y="184.6" width="76.0" height="3.4" class="s-warning"/>
 <rect x="332.3" y="188.0" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="191.3" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="194.7" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="198.0" width="188.3" height="3.4" class="s-warning"/>
-<rect x="332.3" y="201.4" width="152.0" height="3.4" class="s-warning"/>
-<rect x="484.3" y="201.4" width="6.6" height="3.4" class="s-critical"/>
-<rect x="490.9" y="201.4" width="29.7" height="3.4" class="s-none"/>
-<rect x="332.3" y="204.7" width="188.3" height="3.4" class="s-none"/>
+<rect x="332.3" y="201.4" width="185.0" height="3.4" class="s-warning"/>
+<rect x="517.3" y="201.4" width="3.3" height="3.4" class="s-critical"/>
+<rect x="332.3" y="204.7" width="3.3" height="3.4" class="s-critical"/>
+<rect x="335.6" y="204.7" width="185.0" height="3.4" class="s-none"/>
 <rect x="332.3" y="208.1" width="188.3" height="3.4" class="s-none"/>
 <rect x="332.3" y="211.5" width="188.3" height="3.4" class="s-none"/>
 <rect x="332.3" y="214.8" width="188.3" height="3.4" class="s-none"/>
@@ -511,8 +510,8 @@
 <rect x="522.6" y="150.8" width="64.1" height="3.3" class="s-good"/>
 <rect x="522.6" y="154.1" width="64.1" height="3.3" class="s-good"/>
 <rect x="522.6" y="157.4" width="64.1" height="3.3" class="s-good"/>
-<rect x="522.6" y="160.7" width="19.2" height="3.3" class="s-good"/>
-<rect x="541.8" y="160.7" width="44.9" height="3.3" class="s-none"/>
+<rect x="522.6" y="160.7" width="38.5" height="3.3" class="s-good"/>
+<rect x="561.1" y="160.7" width="25.6" height="3.3" class="s-none"/>
 <rect x="522.6" y="164.0" width="64.1" height="3.3" class="s-none"/>
 <rect x="522.6" y="167.2" width="64.1" height="3.3" class="s-none"/>
 <rect x="522.6" y="170.5" width="64.1" height="3.3" class="s-none"/>
@@ -581,18 +580,18 @@
 <text x="525.6" y="242.6" class="bl" font-size="10" text-anchor="start">Other pro…</text>
 <text x="525.6" y="278.0" class="bl" font-size="10" text-anchor="start">Comman…</text>
 <rect x="330.3" y="122.0" width="258.5" height="182.0" class="frame"/>
-<text x="333.3" y="135.0" class="bl" font-size="12" text-anchor="start">2010-2014: 26% (944/3,673)</text>
+<text x="333.3" y="135.0" class="bl" font-size="12" text-anchor="start">2010-2014: 26% (960/3,673)</text>
 <rect x="332.3" y="323.0" width="161.2" height="3.4" class="s-good"/>
-<rect x="332.3" y="326.4" width="50.4" height="3.4" class="s-good"/>
-<rect x="382.7" y="326.4" width="110.8" height="3.4" class="s-warning"/>
+<rect x="332.3" y="326.4" width="90.7" height="3.4" class="s-good"/>
+<rect x="423.0" y="326.4" width="70.5" height="3.4" class="s-warning"/>
 <rect x="332.3" y="329.8" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="333.2" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="336.6" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="340.0" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="343.4" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="346.8" width="161.2" height="3.4" class="s-warning"/>
-<rect x="332.3" y="350.1" width="73.9" height="3.4" class="s-warning"/>
-<rect x="406.2" y="350.1" width="87.3" height="3.4" class="s-none"/>
+<rect x="332.3" y="350.1" width="114.2" height="3.4" class="s-warning"/>
+<rect x="446.5" y="350.1" width="47.0" height="3.4" class="s-none"/>
 <rect x="332.3" y="353.5" width="161.2" height="3.4" class="s-none"/>
 <rect x="332.3" y="356.9" width="161.2" height="3.4" class="s-none"/>
 <rect x="332.3" y="360.3" width="161.2" height="3.4" class="s-none"/>
@@ -759,10 +758,10 @@
 <text x="498.5" y="483.2" class="bl" font-size="10" text-anchor="start">Draft …</text>
 <text x="549.7" y="483.2" class="bl" font-size="10" text-anchor="start">Comma…</text>
 <rect x="330.3" y="304.0" width="258.5" height="248.0" class="frame"/>
-<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 3% (146/5,003)</text>
+<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 3% (158/5,003)</text>
 <rect x="590.7" y="141.0" width="391.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="144.5" width="61.8" height="3.5" class="s-good"/>
-<rect x="652.5" y="144.5" width="329.5" height="3.5" class="s-warning"/>
+<rect x="590.7" y="144.5" width="72.1" height="3.5" class="s-good"/>
+<rect x="662.8" y="144.5" width="319.2" height="3.5" class="s-warning"/>
 <rect x="590.7" y="147.9" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="151.4" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="154.9" width="391.3" height="3.5" class="s-warning"/>
@@ -772,10 +771,10 @@
 <rect x="590.7" y="168.8" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="172.3" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="175.7" width="391.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="179.2" width="374.1" height="3.5" class="s-warning"/>
-<rect x="964.8" y="179.2" width="17.2" height="3.5" class="s-critical"/>
-<rect x="590.7" y="182.7" width="82.4" height="3.5" class="s-critical"/>
-<rect x="673.1" y="182.7" width="308.9" height="3.5" class="s-none"/>
+<rect x="590.7" y="179.2" width="384.4" height="3.5" class="s-warning"/>
+<rect x="975.1" y="179.2" width="6.9" height="3.5" class="s-critical"/>
+<rect x="590.7" y="182.7" width="92.7" height="3.5" class="s-critical"/>
+<rect x="683.4" y="182.7" width="298.6" height="3.5" class="s-none"/>
 <rect x="590.7" y="186.2" width="391.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="189.6" width="391.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="193.1" width="391.3" height="3.5" class="s-none"/>
@@ -1009,7 +1008,7 @@
 <text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 8%</text>
 <text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 1%</text>
 <rect x="588.7" y="122.0" width="395.3" height="430.0" class="frame"/>
-<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 3% (418/13,269)</text>
+<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 3% (421/13,269)</text>
 <rect x="16.0" y="556.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="566.0" class="t" font-size="12" text-anchor="start">playable</text>
 <rect x="103.8" y="556.0" width="12.0" height="12.0" class="s-warning"/>
@@ -1018,7 +1017,7 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 14.0% (447 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 14.2% (451 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
 <rect x="18.0" y="659.0" width="17.9" height="9.8" class="s-good"/>
 <rect x="35.9" y="659.0" width="9.0" height="9.8" class="s-warning"/>
@@ -1132,9 +1131,9 @@
 <rect x="18.0" y="987.7" width="25.8" height="10.3" class="s-none"/>
 <rect x="18.0" y="946.5" width="34.4" height="41.2" class="grid" fill="url(#g30)"/>
 <rect x="18.0" y="987.7" width="25.8" height="10.3" class="grid" fill="url(#g30)"/>
-<rect x="54.4" y="890.2" width="22.3" height="11.8" class="s-good"/>
-<rect x="76.7" y="890.2" width="7.4" height="11.8" class="s-good-untested"/>
-<rect x="84.1" y="890.2" width="14.9" height="11.8" class="s-none"/>
+<rect x="54.4" y="890.2" width="29.7" height="11.8" class="s-good"/>
+<rect x="84.1" y="890.2" width="7.4" height="11.8" class="s-good-untested"/>
+<rect x="91.5" y="890.2" width="7.4" height="11.8" class="s-none"/>
 <rect x="54.4" y="901.9" width="44.6" height="11.8" class="s-none"/>
 <rect x="54.4" y="913.7" width="37.2" height="11.8" class="s-none"/>
 <rect x="54.4" y="890.2" width="44.6" height="23.6" class="grid" fill="url(#g31)"/>
@@ -1316,7 +1315,8 @@
 <rect x="171.9" y="891.3" width="37.6" height="19.4" class="grid" fill="url(#g60)"/>
 <rect x="171.9" y="910.7" width="22.6" height="9.7" class="grid" fill="url(#g60)"/>
 <rect x="211.6" y="817.0" width="33.9" height="9.0" class="s-good"/>
-<rect x="211.6" y="826.0" width="33.9" height="9.0" class="s-none"/>
+<rect x="211.6" y="826.0" width="8.5" height="9.0" class="s-good"/>
+<rect x="220.0" y="826.0" width="25.4" height="9.0" class="s-none"/>
 <rect x="211.6" y="835.1" width="25.4" height="9.0" class="s-none"/>
 <rect x="211.6" y="817.0" width="33.9" height="18.1" class="grid" fill="url(#g61)"/>
 <rect x="211.6" y="835.1" width="25.4" height="9.0" class="grid" fill="url(#g61)"/>
@@ -1666,10 +1666,10 @@
 <rect x="424.7" y="659.0" width="232.5" height="328.7" class="grid" fill="url(#g112)"/>
 <rect x="424.7" y="987.7" width="58.1" height="10.3" class="grid" fill="url(#g112)"/>
 <rect x="659.2" y="659.0" width="230.6" height="10.3" class="s-good"/>
-<rect x="659.2" y="669.3" width="134.5" height="10.3" class="s-good"/>
-<rect x="793.7" y="669.3" width="9.6" height="10.3" class="s-good-untested"/>
-<rect x="803.3" y="669.3" width="9.6" height="10.3" class="s-warning"/>
-<rect x="812.9" y="669.3" width="76.9" height="10.3" class="s-none"/>
+<rect x="659.2" y="669.3" width="153.8" height="10.3" class="s-good"/>
+<rect x="812.9" y="669.3" width="9.6" height="10.3" class="s-good-untested"/>
+<rect x="822.6" y="669.3" width="9.6" height="10.3" class="s-warning"/>
+<rect x="832.2" y="669.3" width="57.7" height="10.3" class="s-none"/>
 <rect x="659.2" y="679.5" width="230.6" height="10.3" class="s-none"/>
 <rect x="659.2" y="689.8" width="230.6" height="10.3" class="s-none"/>
 <rect x="659.2" y="700.1" width="230.6" height="10.3" class="s-none"/>
@@ -1892,7 +1892,7 @@
 <text x="829.3" y="929.1" class="bl" font-size="10" text-anchor="start">714…</text>
 <text x="862.1" y="929.1" class="bl" font-size="10" text-anchor="start">717…</text>
 <rect x="422.7" y="640.0" width="469.1" height="360.0" class="frame"/>
-<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 12% (183/1,542)</text>
+<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 12% (185/1,542)</text>
 <rect x="893.8" y="659.0" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="668.5" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="678.1" width="43.9" height="9.5" class="s-none"/>
@@ -2885,7 +2885,7 @@
 <rect x="66.4" y="846.3" width="8.1" height="10.5" class="hatch"/>
 <rect x="18.0" y="856.8" width="8.1" height="10.5" class="hatch"/>
 <rect x="132.1" y="846.3" width="17.9" height="10.5" class="hatch"/>
-<rect x="76.7" y="890.2" width="7.4" height="11.8" class="hatch"/>
+<rect x="84.1" y="890.2" width="7.4" height="11.8" class="hatch"/>
 <rect x="245.7" y="659.0" width="8.1" height="9.1" class="hatch"/>
 <rect x="241.5" y="878.0" width="6.3" height="12.6" class="hatch"/>
 <rect x="317.4" y="667.9" width="8.8" height="8.9" class="hatch"/>
@@ -2897,7 +2897,7 @@
 <rect x="360.3" y="908.6" width="7.3" height="9.9" class="hatch"/>
 <rect x="412.9" y="940.3" width="7.8" height="11.0" class="hatch"/>
 <rect x="550.6" y="679.5" width="77.5" height="10.3" class="hatch"/>
-<rect x="793.7" y="669.3" width="9.6" height="10.3" class="hatch"/>
+<rect x="812.9" y="669.3" width="9.6" height="10.3" class="hatch"/>
 <rect x="685.6" y="814.9" width="8.8" height="10.2" class="hatch"/>
 <rect x="668.0" y="946.2" width="8.8" height="10.4" class="hatch"/>
 <rect x="812.4" y="852.4" width="7.8" height="10.4" class="hatch"/>

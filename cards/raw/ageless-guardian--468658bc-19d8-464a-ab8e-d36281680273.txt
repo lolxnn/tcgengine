@@ -1,0 +1,7 @@
+name: Ageless Guardian
+oracle_id: 468658bc-19d8-464a-ab8e-d36281680273
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Spirit Soldier
+power/toughness: 1/4
+oracle_text: (none)

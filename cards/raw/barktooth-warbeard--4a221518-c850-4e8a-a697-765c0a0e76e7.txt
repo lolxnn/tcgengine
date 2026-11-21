@@ -1,0 +1,7 @@
+name: Barktooth Warbeard
+oracle_id: 4a221518-c850-4e8a-a697-765c0a0e76e7
+layout: normal
+mana_cost: {4}{B}{R}{R}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 6/5
+oracle_text: (none)

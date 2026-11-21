@@ -1,0 +1,7 @@
+name: Sliver Construct
+oracle_id: 7d592d5b-95cf-4416-9ade-1c23a8ba01d1
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Sliver Construct
+power/toughness: 2/2
+oracle_text: (none)

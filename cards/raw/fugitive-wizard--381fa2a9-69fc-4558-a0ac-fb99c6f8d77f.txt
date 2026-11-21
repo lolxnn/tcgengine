@@ -1,0 +1,7 @@
+name: Fugitive Wizard
+oracle_id: 381fa2a9-69fc-4558-a0ac-fb99c6f8d77f
+layout: normal
+mana_cost: {U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text: (none)

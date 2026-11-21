@@ -1,0 +1,7 @@
+name: Earth Elemental
+oracle_id: 3c97c311-7ad5-47ec-b421-f6c3bfbda9fb
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 4/5
+oracle_text: (none)

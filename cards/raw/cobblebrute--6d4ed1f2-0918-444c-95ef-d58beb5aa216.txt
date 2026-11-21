@@ -1,0 +1,7 @@
+name: Cobblebrute
+oracle_id: 6d4ed1f2-0918-444c-95ef-d58beb5aa216
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental
+power/toughness: 5/2
+oracle_text: (none)

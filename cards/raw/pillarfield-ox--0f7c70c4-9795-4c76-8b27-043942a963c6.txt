@@ -1,0 +1,7 @@
+name: Pillarfield Ox
+oracle_id: 0f7c70c4-9795-4c76-8b27-043942a963c6
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Ox
+power/toughness: 2/4
+oracle_text: (none)

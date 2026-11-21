@@ -1,0 +1,7 @@
+name: Gray Ogre
+oracle_id: 83c8a3a6-2e1a-4e26-8847-6d066f42d906
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ogre
+power/toughness: 2/2
+oracle_text: (none)

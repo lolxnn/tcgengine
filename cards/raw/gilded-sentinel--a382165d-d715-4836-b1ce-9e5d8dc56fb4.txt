@@ -1,0 +1,7 @@
+name: Gilded Sentinel
+oracle_id: a382165d-d715-4836-b1ce-9e5d8dc56fb4
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: 3/3
+oracle_text: (none)

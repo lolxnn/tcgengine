@@ -1,0 +1,7 @@
+name: Trained Jackal
+oracle_id: 99545320-b6ad-4caf-b29a-47f637395ef7
+layout: normal
+mana_cost: {G}
+type_line: Creature — Jackal
+power/toughness: 1/2
+oracle_text: (none)

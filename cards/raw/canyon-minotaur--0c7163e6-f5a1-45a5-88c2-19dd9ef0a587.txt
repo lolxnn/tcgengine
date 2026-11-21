@@ -1,0 +1,7 @@
+name: Canyon Minotaur
+oracle_id: 0c7163e6-f5a1-45a5-88c2-19dd9ef0a587
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Minotaur Warrior
+power/toughness: 3/3
+oracle_text: (none)

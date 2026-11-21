@@ -1,0 +1,7 @@
+name: Stonework Puma
+oracle_id: 841b1010-a7d3-415e-b76d-7b50fea909cb
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Cat Ally
+power/toughness: 2/2
+oracle_text: (none)

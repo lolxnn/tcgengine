@@ -1,0 +1,7 @@
+name: Goblin Assailant
+oracle_id: bc654150-b051-40bd-81f8-621abbb17e91
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text: (none)

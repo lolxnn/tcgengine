@@ -1,0 +1,7 @@
+name: Goblin Hero
+oracle_id: ee969637-a20e-4163-97c0-9fd5cb17b741
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin
+power/toughness: 2/2
+oracle_text: (none)

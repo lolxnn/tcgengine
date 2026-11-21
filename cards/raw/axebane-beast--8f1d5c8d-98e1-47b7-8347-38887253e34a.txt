@@ -1,0 +1,7 @@
+name: Axebane Beast
+oracle_id: 8f1d5c8d-98e1-47b7-8347-38887253e34a
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Beast
+power/toughness: 3/4
+oracle_text: (none)

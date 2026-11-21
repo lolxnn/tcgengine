@@ -1,0 +1,7 @@
+name: Savai Sabertooth
+oracle_id: 24f2cf61-22db-4e34-898f-6baa2957d3ae
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat
+power/toughness: 3/1
+oracle_text: (none)

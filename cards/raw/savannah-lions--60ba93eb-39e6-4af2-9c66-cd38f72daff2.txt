@@ -1,0 +1,7 @@
+name: Savannah Lions
+oracle_id: 60ba93eb-39e6-4af2-9c66-cd38f72daff2
+layout: normal
+mana_cost: {W}
+type_line: Creature — Cat
+power/toughness: 2/1
+oracle_text: (none)

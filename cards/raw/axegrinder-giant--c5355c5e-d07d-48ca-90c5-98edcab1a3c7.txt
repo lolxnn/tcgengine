@@ -1,0 +1,7 @@
+name: Axegrinder Giant
+oracle_id: c5355c5e-d07d-48ca-90c5-98edcab1a3c7
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Giant Warrior
+power/toughness: 6/4
+oracle_text: (none)

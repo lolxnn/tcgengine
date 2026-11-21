@@ -266,9 +266,15 @@ pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Op
     if buf.len() > 1
         && buf.contains(&Response::Done)
         && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::ManaAbilities))
-        && rng.below(2) == 0
     {
-        return Some(Response::Done);
+        // Only once the pool covers what's owed: stopping earlier abandons payments that could
+        // be finished (the random games then cast far less).
+        let p = g.pending().map(|p| p.decider);
+        let owed = g.paying().map_or(0, |(gen_, c)| gen_ + c.iter().sum::<u32>());
+        let pool: u32 = p.map_or(0, |p| g.pool(p).iter().sum());
+        if pool >= owed {
+            return Some(Response::Done);
+        }
     }
     Some(buf[rng.below(buf.len() as u64) as usize].clone())
 }

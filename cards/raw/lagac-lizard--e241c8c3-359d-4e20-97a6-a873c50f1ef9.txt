@@ -1,0 +1,7 @@
+name: Lagac Lizard
+oracle_id: e241c8c3-359d-4e20-97a6-a873c50f1ef9
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Lizard
+power/toughness: 3/3
+oracle_text: (none)

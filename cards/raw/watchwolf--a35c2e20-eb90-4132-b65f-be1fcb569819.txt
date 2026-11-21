@@ -1,0 +1,7 @@
+name: Watchwolf
+oracle_id: a35c2e20-eb90-4132-b65f-be1fcb569819
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Wolf
+power/toughness: 3/3
+oracle_text: (none)

@@ -1,0 +1,7 @@
+name: Aegis Turtle
+oracle_id: f84c30e7-2ea8-43ff-9356-1f907558cfd9
+layout: normal
+mana_cost: {U}
+type_line: Creature — Turtle
+power/toughness: 0/5
+oracle_text: (none)

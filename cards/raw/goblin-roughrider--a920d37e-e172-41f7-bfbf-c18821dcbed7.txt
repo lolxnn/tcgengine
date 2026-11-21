@@ -1,0 +1,7 @@
+name: Goblin Roughrider
+oracle_id: a920d37e-e172-41f7-bfbf-c18821dcbed7
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Knight
+power/toughness: 3/2
+oracle_text: (none)

@@ -5,6 +5,3 @@ mana_cost: {1}{G}
 type_line: Creature — Bear
 power/toughness: 2/2
 oracle_text: (none)
-
-engine triage (heuristic; `tcg check` is authoritative):
-  candidate: every line maps to a supported DSL construct

@@ -1,0 +1,7 @@
+name: Silvercoat Lion
+oracle_id: e3c0b11e-7340-4e0a-98b7-91b38439d4f9
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat
+power/toughness: 2/2
+oracle_text: (none)

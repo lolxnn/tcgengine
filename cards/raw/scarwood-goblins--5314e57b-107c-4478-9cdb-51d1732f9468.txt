@@ -1,0 +1,7 @@
+name: Scarwood Goblins
+oracle_id: 5314e57b-107c-4478-9cdb-51d1732f9468
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Goblin
+power/toughness: 2/2
+oracle_text: (none)

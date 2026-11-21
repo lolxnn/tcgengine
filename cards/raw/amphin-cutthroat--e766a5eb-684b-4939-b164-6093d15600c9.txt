@@ -5,6 +5,3 @@ mana_cost: {3}{U}
 type_line: Creature — Salamander Rogue
 power/toughness: 2/4
 oracle_text: (none)
-
-engine triage (heuristic; `tcg check` is authoritative):
-  candidate: every line maps to a supported DSL construct

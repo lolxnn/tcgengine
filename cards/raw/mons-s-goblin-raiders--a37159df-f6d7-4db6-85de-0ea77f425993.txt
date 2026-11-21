@@ -1,0 +1,7 @@
+name: Mons's Goblin Raiders
+oracle_id: a37159df-f6d7-4db6-85de-0ea77f425993
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text: (none)

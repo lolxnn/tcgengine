@@ -1,0 +1,7 @@
+name: Barbarian Horde
+oracle_id: eca9cb24-4dc8-48eb-b055-5fdf7c67bd43
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Barbarian Soldier
+power/toughness: 3/3
+oracle_text: (none)

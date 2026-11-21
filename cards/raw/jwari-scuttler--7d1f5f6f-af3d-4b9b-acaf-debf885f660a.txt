@@ -1,0 +1,7 @@
+name: Jwari Scuttler
+oracle_id: 7d1f5f6f-af3d-4b9b-acaf-debf885f660a
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Crab
+power/toughness: 2/3
+oracle_text: (none)
