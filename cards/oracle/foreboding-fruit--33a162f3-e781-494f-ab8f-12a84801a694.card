@@ -1,0 +1,11 @@
+(card "Foreboding Fruit"
+  (oracle-id "33a162f3-e781-494f-ab8f-12a84801a694")
+  (cost {2}{B})
+  (types sorcery)
+  ; Target player draws two cards and loses 2 life.
+  ; Adamant — If at least three black mana was spent to cast this spell, create a Food token.
+  (spell
+    (target p (players))
+    (draw p 2)
+    (lose-life p 2)
+    (if (>= (mana-spent this black) 3) (create-food 1))))

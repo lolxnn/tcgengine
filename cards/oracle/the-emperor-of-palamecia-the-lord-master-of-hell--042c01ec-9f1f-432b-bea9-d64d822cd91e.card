@@ -1,0 +1,23 @@
+(card "The Emperor of Palamecia"
+  (oracle-id "042c01ec-9f1f-432b-bea9-d64d822cd91e")
+  (cost {U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble wizard)
+  (pt 2 2)
+  ; {T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.
+  (activated (cost (tap)) (add-mana you (one-of U R) :only (not creature)))
+  ; Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4)
+    (put-counters this +1/+1 1)
+    (if (>= (counters this +1/+1) 3) (transform this)))
+  (back-face "The Lord Master of Hell"
+    (supertypes legendary)
+    (types creature)
+    (subtypes demon noble wizard)
+    (colors red blue)
+    (pt 3 3)
+    ; Starfall — Whenever The Lord Master of Hell attacks, it deals X damage to each opponent, where X is the number of noncreature, nonland cards in your graveyard.
+    (triggered (attacks x (is this))
+      (let n (count (cards-in you graveyard (and (not creature) (not land)))))
+      (for-each o (opponents) (damage this n o)))))

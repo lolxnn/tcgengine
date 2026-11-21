@@ -1,0 +1,14 @@
+(card "Torrent of Souls"
+  (oracle-id "3ec1b309-8c26-4dc4-b4c3-f97c2c3f8a68")
+  (cost {4}{B/R})
+  (types sorcery)
+  ; Return up to one target creature card from your graveyard to the battlefield if {B} was spent to cast this spell. Creatures target player controls get +2/+0 and gain haste until end of turn if {R} was spent to cast this spell.
+  (spell
+    (target c (cards-in you graveyard creature) :up-to 1)
+    (target p (players))
+    (if (>= (mana-spent this black) 1)
+      (move c :to battlefield))
+    (if (>= (mana-spent this red) 1)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by p)))
+          (modify-pt 2 0) (add-ability (keyword haste)))))))

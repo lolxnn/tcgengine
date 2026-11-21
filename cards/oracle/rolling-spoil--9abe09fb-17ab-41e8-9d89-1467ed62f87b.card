@@ -1,0 +1,10 @@
+(card "Rolling Spoil"
+  (oracle-id "9abe09fb-17ab-41e8-9d89-1467ed62f87b")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Destroy target land. If {B} was spent to cast this spell, all creatures get -1/-1 until end of turn.
+  (spell
+    (target t (permanents land))
+    (destroy t)
+    (if (>= (mana-spent this black) 1)
+      (effect :end-of-turn (affect (permanents creature) (modify-pt -1 -1))))))

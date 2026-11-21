@@ -1,0 +1,11 @@
+(card "Drover Grizzly"
+  (oracle-id "290fe09e-04ab-48d1-a60e-db47ea8c4d00")
+  (cost {2}{G})
+  (types creature)
+  (subtypes bear mount)
+  (pt 4 2)
+  ; Whenever this creature attacks while saddled, creatures you control gain trample until end of turn.
+  (triggered (attacks x (and (is this) saddled))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)))))
+  ; Saddle 1
+  (keyword saddle 1))

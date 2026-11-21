@@ -1,0 +1,14 @@
+(card "Seraphic Steed"
+  (oracle-id "51622e89-aa5e-4dd6-a078-eb45e8ebb434")
+  (cost {G}{W})
+  (types creature)
+  (subtypes unicorn mount)
+  (pt 2 2)
+  ; First strike, lifelink
+  (keyword first-strike)
+  (keyword lifelink)
+  ; Whenever this creature attacks while saddled, create a 3/3 white Angel creature token with flying.
+  (triggered (attacks x (and (is this) saddled))
+    (create-tokens 1 (token "Angel" (types creature) (subtypes angel) (colors white) (pt 3 3) (keyword flying))))
+  ; Saddle 4
+  (keyword saddle 4))

@@ -1,0 +1,11 @@
+(card "Turn into a Pumpkin"
+  (oracle-id "cfda6f65-3755-40e5-8061-a21941c4b1bd")
+  (cost {3}{U})
+  (types instant)
+  ; Return target nonland permanent to its owner's hand. Draw a card.
+  ; Adamant — If at least three blue mana was spent to cast this spell, create a Food token.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand)
+    (draw you 1)
+    (if (>= (mana-spent this blue) 3) (create-food 1))))

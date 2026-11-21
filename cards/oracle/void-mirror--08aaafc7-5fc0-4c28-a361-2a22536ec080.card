@@ -1,0 +1,7 @@
+(card "Void Mirror"
+  (oracle-id "08aaafc7-5fc0-4c28-a361-2a22536ec080")
+  (cost {2})
+  (types artifact)
+  ; Whenever a player casts a spell, if no colored mana was spent to cast it, counter that spell.
+  (triggered (casts s any) :if (= (- (mana-spent s) (mana-spent s colorless)) 0)
+    (counter s)))

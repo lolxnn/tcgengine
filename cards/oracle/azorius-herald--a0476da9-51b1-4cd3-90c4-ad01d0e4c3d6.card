@@ -1,0 +1,13 @@
+(card "Azorius Herald"
+  (oracle-id "a0476da9-51b1-4cd3-90c4-ad01d0e4c3d6")
+  (cost {2}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; When this creature enters, you gain 4 life.
+  (triggered (enters x (is this)) (gain-life you 4))
+  ; When this creature enters, sacrifice it unless {U} was spent to cast it.
+  (triggered (enters x (is this))
+    (if (= (mana-spent this blue) 0) (sacrifice this))))

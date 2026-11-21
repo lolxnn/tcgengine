@@ -1,0 +1,21 @@
+(card "Court Hussar"
+  (oracle-id "74fedfc4-3eb7-4845-9d3e-9d5243a0062a")
+  (cost {2}{U})
+  (types creature)
+  (subtypes vedalken knight)
+  (pt 1 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, look at the top three cards of your library, then put one of them into your hand and the rest on the bottom of your library in any order.
+  (triggered (enters x (is this))
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (top-of-library you 2))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom))
+  ; When this creature enters, sacrifice it unless {W} was spent to cast it.
+  ; (Ruling: if it entered without being cast, no mana was spent: it is sacrificed.)
+  (triggered (enters x (is this))
+    (if (= (mana-spent this white) 0) (sacrifice this))))

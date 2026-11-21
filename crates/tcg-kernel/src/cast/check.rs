@@ -175,6 +175,23 @@ impl Game {
         })
     }
 
+    /// 601.2c: whether choosing mode `m` (a number, or a bitmask with `modes_any`) leaves every
+    /// target slot of the chosen modes a candidate. Choosing one that doesn't is legal, but the
+    /// cast is then undone (734); the legal moves offer only the ones that can finish.
+    pub(crate) fn mode_targets_possible(&self, c: &super::CastFrame, m: u32) -> bool {
+        let Some(h) = self.frame_header(c) else { return true };
+        let all = match &c.rule {
+            Some(p) => p.header.targets.clone(),
+            None => self.targets_of(c.key),
+        };
+        let ctx = Ctx { this: c.object.unwrap_or(c.from), you: c.player, it: None };
+        all.iter().filter(|t| t.mode.is_some() && super::mode_applies(t.mode, Some(m), h.modes_any)).all(|t| {
+            t.min == 0
+                || alloc::format!("{:?}", t.from).contains("Var(")
+                || !target_candidates(self, ctx, &[], &t.from).is_empty()
+        })
+    }
+
     /// "You may play that card": an effect lets `p` play `o` from the zone it's in.
     pub(crate) fn may_play(&self, p: PlayerId, o: ObjectId) -> bool {
         self.legal_mods_env(Subject::Object(o)).iter().any(|(m, ctx, _)| *m == Mod::MayPlay && ctx.you == p)

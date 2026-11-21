@@ -1,0 +1,10 @@
+(card "Unnerving Assault"
+  (oracle-id "023f9e20-51fc-493d-a7aa-c9fcbdc7cd04")
+  (cost {2}{U/R})
+  (types instant)
+  ; Creatures your opponents control get -1/-0 until end of turn if {U} was spent to cast this spell, and creatures you control get +1/+0 until end of turn if {R} was spent to cast this spell. (Do both if {U}{R} was spent.)
+  (spell
+    (if (>= (mana-spent this blue) 1)
+      (effect :end-of-turn (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -1 0))))
+    (if (>= (mana-spent this red) 1)
+      (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0))))))

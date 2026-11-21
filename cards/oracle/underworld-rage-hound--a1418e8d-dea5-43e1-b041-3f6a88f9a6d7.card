@@ -1,0 +1,12 @@
+(card "Underworld Rage-Hound"
+  (oracle-id "a1418e8d-dea5-43e1-b041-3f6a88f9a6d7")
+  (cost {1}{R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 3 1)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; Escape—{3}{R}, Exile three other cards from your graveyard.
+  (keyword escape (cost {3}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 3)))
+  ; This creature escapes with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 1)))))

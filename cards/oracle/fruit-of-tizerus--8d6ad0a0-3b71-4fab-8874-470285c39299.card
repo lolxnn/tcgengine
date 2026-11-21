@@ -1,0 +1,10 @@
+(card "Fruit of Tizerus"
+  (oracle-id "8d6ad0a0-3b71-4fab-8874-470285c39299")
+  (cost {B})
+  (types sorcery)
+  ; Target player loses 2 life.
+  (spell
+    (target p (players))
+    (lose-life p 2))
+  ; Escape—{3}{B}, Exile three other cards from your graveyard.
+  (keyword escape (cost {3}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 3))))

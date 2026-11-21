@@ -1,0 +1,11 @@
+(card "Tackle Artist"
+  (oracle-id "2e80d632-cf84-4562-8c93-5850cceb5bec")
+  (cost {3}{R})
+  (types creature)
+  (subtypes orc sorcerer)
+  (pt 4 3)
+  ; Trample
+  (keyword trample)
+  ; Opus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, put two +1/+1 counters on this creature instead.
+  (triggered (casts s (or instant sorcery) :by you)
+    (if (>= (mana-spent s) 5) (put-counters this +1/+1 2) :else (put-counters this +1/+1 1))))

@@ -1,0 +1,13 @@
+(card "Colorstorm Stallion"
+  (oracle-id "47ee6837-2e2f-4344-ab9f-6b8887874f77")
+  (cost {1}{U}{R})
+  (types creature)
+  (subtypes elemental horse)
+  (pt 3 3)
+  ; Ward {1}, haste
+  (keyword ward {1})
+  (keyword haste)
+  ; Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, create a token that's a copy of this creature.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 1)))
+    (if (>= (mana-spent s) 5) (create-token-copy this))))

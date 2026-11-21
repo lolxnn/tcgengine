@@ -1,0 +1,11 @@
+(card "Mogis's Favor"
+  (oracle-id "312dbc3a-3ffb-4ed2-a278-8950d8ce8c86")
+  (cost {B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/-1.
+  (static (affect (enchanted) (modify-pt 2 -1)))
+  ; Escape—{2}{B}, Exile two other cards from your graveyard.
+  (keyword escape (cost {2}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 2))))

@@ -1768,3 +1768,43 @@ fn escape() {
         d.game.view(Audience::Omniscient).exile.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Forest"))
     );
 }
+
+/// 608.2h: the mana spent on a spell that has left the stack (countered before a cast trigger
+/// resolves) is read as it last existed (Roiling Vortex, Expressive Firedancer; a conversion
+/// agent found it read 0).
+/// CR: 608.2h, 601.2h
+#[test]
+fn mana_spent_on_a_countered_spell() {
+    let src = r#"(card "Spent Watch" (cost {0}) (types enchantment)
+  (triggered (casts s (and instant (not (name "Cancel It"))) :by you) (gain-life you (mana-spent s))))
+(card "Red Ping" (cost {R}) (types instant) (spell (gain-life you 0)))
+(card "Cancel It" (cost {0}) (types instant) (spell (target s (spells any)) (counter s)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Spent Watch", "Mountain"], hand: vec!["Red Ping", "Cancel It"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Red Ping", false);
+    d.answer(Response::Cast(o));
+    for _ in 0..10 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            _ => break,
+        }
+    }
+    let spell = d.game.view(Audience::Omniscient).stack.first().unwrap().id;
+    let c = d.find(P0, "Cancel It", false);
+    d.answer(Response::Cast(c));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Object(spell))),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 21, "1 mana was spent on the countered spell");
+}

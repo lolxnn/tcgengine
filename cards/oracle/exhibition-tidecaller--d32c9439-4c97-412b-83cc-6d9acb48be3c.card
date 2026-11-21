@@ -1,0 +1,10 @@
+(card "Exhibition Tidecaller"
+  (oracle-id "d32c9439-4c97-412b-83cc-6d9acb48be3c")
+  (cost {U})
+  (types creature)
+  (subtypes djinn wizard)
+  (pt 0 2)
+  ; Opus — Whenever you cast an instant or sorcery spell, target player mills three cards. If five or more mana was spent to cast that spell, that player mills ten cards instead.
+  (triggered (casts s (or instant sorcery) :by you)
+    (target p (players))
+    (if (>= (mana-spent s) 5) (mill p 10) :else (mill p 3))))

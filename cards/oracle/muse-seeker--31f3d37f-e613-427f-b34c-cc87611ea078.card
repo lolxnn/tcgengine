@@ -1,0 +1,12 @@
+(card "Muse-Seeker"
+  (oracle-id "31f3d37f-e613-427f-b34c-cc87611ea078")
+  (cost {1}{U})
+  (types creature)
+  (subtypes elf wizard)
+  (pt 1 2)
+  ; Opus — Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless five or more mana was spent to cast that spell.
+  (triggered (casts s (or instant sorcery) :by you)
+    (draw you 1)
+    (if (< (mana-spent s) 5)
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

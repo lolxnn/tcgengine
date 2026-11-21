@@ -1,0 +1,11 @@
+(card "Satyr's Cunning"
+  (oracle-id "46fd9b9e-ef8f-41d6-9f1d-040bb7fe74c1")
+  (cost {R})
+  (types sorcery)
+  ; Create a 1/1 red Satyr creature token with "This token can't block."
+  (spell
+    (create-tokens 1
+      (token "Satyr" (types creature) (subtypes satyr) (colors red) (pt 1 1)
+        (static (affect this (cant-block))))))
+  ; Escape—{2}{R}, Exile two other cards from your graveyard.
+  (keyword escape (cost {2}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 2))))

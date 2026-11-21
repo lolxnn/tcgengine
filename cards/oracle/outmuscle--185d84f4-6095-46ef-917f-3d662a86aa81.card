@@ -1,0 +1,15 @@
+(card "Outmuscle"
+  (oracle-id "185d84f4-6095-46ef-917f-3d662a86aa81")
+  (cost {3}{G})
+  (types sorcery)
+  ; Put a +1/+1 counter on target creature you control, then it fights target creature you don't control.
+  ; Adamant — If at least three green mana was spent to cast this spell, the creature you control gains indestructible until end of turn.
+  ; (Rulings: in order; indestructible still saves it from lethal fight damage, as state-based
+  ; actions wait until the spell has resolved.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (put-counters a +1/+1 1)
+    (fight a b)
+    (if (>= (mana-spent this green) 3)
+      (effect :end-of-turn (affect a (add-ability (keyword indestructible)))))))

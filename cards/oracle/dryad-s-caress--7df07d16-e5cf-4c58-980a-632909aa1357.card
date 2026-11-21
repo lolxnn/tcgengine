@@ -1,0 +1,8 @@
+(card "Dryad's Caress"
+  (oracle-id "7df07d16-e5cf-4c58-980a-632909aa1357")
+  (cost {4}{G}{G})
+  (types instant)
+  ; You gain 1 life for each creature on the battlefield. If {W} was spent to cast this spell, untap all creatures you control.
+  (spell
+    (gain-life you (count (permanents creature)))
+    (if (>= (mana-spent this white) 1) (untap (permanents (and creature (controlled-by you)))))))

@@ -1,0 +1,10 @@
+(card "Silverflame Ritual"
+  (oracle-id "d511573b-35c7-4934-aa46-906e14101664")
+  (cost {3}{W})
+  (types sorcery)
+  ; Put a +1/+1 counter on each creature you control.
+  ; Adamant — If at least three white mana was spent to cast this spell, creatures you control gain vigilance until end of turn.
+  (spell
+    (together (for-each c (permanents (and creature (controlled-by you))) (put-counters c +1/+1 1)))
+    (if (>= (mana-spent this white) 3)
+      (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance)))))))

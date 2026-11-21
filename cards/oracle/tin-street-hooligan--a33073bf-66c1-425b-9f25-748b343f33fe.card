@@ -1,0 +1,10 @@
+(card "Tin Street Hooligan"
+  (oracle-id "a33073bf-66c1-425b-9f25-748b343f33fe")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 2 1)
+  ; When this creature enters, if {G} was spent to cast it, destroy target artifact.
+  (triggered (enters x (is this)) :if (>= (mana-spent this green) 1)
+    (target t (permanents artifact))
+    (destroy t)))

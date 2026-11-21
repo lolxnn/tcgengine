@@ -1,0 +1,17 @@
+(card "Squealing Devil"
+  (oracle-id "9a5b404c-b55f-47ad-8f5d-322a1ec6650f")
+  (cost {1}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 2 1)
+  ; Fear
+  (keyword fear)
+  ; When this creature enters, you may pay {X}. If you do, target creature gets +X/+0 until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents creature))
+    (choose-number n :by you :max (mana-potential you))
+    (as paid (pay (cost (mana-x n)) :by you :optional))
+    (if paid (effect :end-of-turn (affect t (modify-pt n 0)))))
+  ; When this creature enters, sacrifice it unless {B} was spent to cast it.
+  (triggered (enters x (is this))
+    (if (< (mana-spent this black) 1) (sacrifice this))))

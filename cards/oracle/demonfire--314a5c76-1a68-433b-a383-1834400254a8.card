@@ -1,0 +1,15 @@
+(card "Demonfire"
+  (oracle-id "314a5c76-1a68-433b-a383-1834400254a8")
+  (cost {X}{R})
+  (types sorcery)
+  ; Hellbent — If you have no cards in hand, this spell can't be countered and the damage can't be prevented.
+  (static :zone stack :if (= (count (cards-in you hand)) 0) (affect this (cant-be-countered)))
+  ; Demonfire deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead.
+  (spell
+    (target t any-target)
+    (if (= (count (cards-in you hand)) 0)
+      (damage this x t :unpreventable)
+      :else (damage this x t))
+    (effect :end-of-turn
+      (replace (moves h (and (is t) creature (dealt-damage-by this)) :from battlefield :to graveyard)
+        (instead (exile h))))))

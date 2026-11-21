@@ -1,0 +1,12 @@
+(card "Unswerving Sloth"
+  (oracle-id "5e512ce9-5e2e-4ec3-9486-a10c63cff299")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes sloth mount)
+  (pt 5 5)
+  ; Whenever this creature attacks while saddled, it gains indestructible until end of turn. Untap all creatures you control.
+  (triggered (attacks x (and (is this) saddled))
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))
+    (untap (permanents (and creature (controlled-by you)))))
+  ; Saddle 4
+  (keyword saddle 4))

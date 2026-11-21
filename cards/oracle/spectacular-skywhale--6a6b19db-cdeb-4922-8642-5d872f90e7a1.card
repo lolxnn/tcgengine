@@ -1,0 +1,13 @@
+(card "Spectacular Skywhale"
+  (oracle-id "6a6b19db-cdeb-4922-8642-5d872f90e7a1")
+  (cost {2}{U}{R})
+  (types creature)
+  (subtypes elemental whale)
+  (pt 1 4)
+  ; Flying
+  (keyword flying)
+  ; Opus — Whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn. If five or more mana was spent to cast that spell, put three +1/+1 counters on this creature instead.
+  (triggered (casts s (or instant sorcery) :by you)
+    (if (>= (mana-spent s) 5)
+      (put-counters this +1/+1 3)
+      :else (effect :end-of-turn (affect this (modify-pt 3 0))))))

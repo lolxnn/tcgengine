@@ -1,0 +1,16 @@
+(card "Ornery Tumblewagg"
+  (oracle-id "f8d7bcbd-9a1d-4fc6-abdd-88a7e01b9411")
+  (cost {2}{G})
+  (types creature)
+  (subtypes brushwagg mount)
+  (pt 2 2)
+  ; At the beginning of combat on your turn, put a +1/+1 counter on target creature.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; Whenever this creature attacks while saddled, double the number of +1/+1 counters on target creature.
+  (triggered (attacks x (and (is this) saddled))
+    (target t creature-permanent)
+    (double-counters t +1/+1))
+  ; Saddle 2
+  (keyword saddle 2))

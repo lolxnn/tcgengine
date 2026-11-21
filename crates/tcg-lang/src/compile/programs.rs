@@ -115,6 +115,8 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
         Some("owner") => 2,
         Some(_) => return err(f, ":one-each controller | owner"),
     };
+    // An unknown option was once silently dropped (`:if` on Unstable Footing's target).
+    named.finish(f)?;
     Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count, one_each })
 }
 

@@ -1,0 +1,15 @@
+(card "Dracosaur Auxiliary"
+  (oracle-id "457e3218-b2ef-4280-931a-5320987b9657")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dinosaur dragon mount)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever this creature attacks while saddled, it deals 2 damage to any target.
+  (triggered (attacks x (and (is this) saddled))
+    (target t any-target)
+    (damage this 2 t))
+  ; Saddle 3
+  (keyword saddle 3))

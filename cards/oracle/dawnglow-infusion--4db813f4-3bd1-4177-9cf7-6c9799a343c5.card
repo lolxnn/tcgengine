@@ -1,0 +1,8 @@
+(card "Dawnglow Infusion"
+  (oracle-id "4db813f4-3bd1-4177-9cf7-6c9799a343c5")
+  (cost {X}{G/W})
+  (types sorcery)
+  ; You gain X life if {G} was spent to cast this spell and X life if {W} was spent to cast this spell.
+  (spell
+    (if (>= (mana-spent this green) 1) (gain-life you x))
+    (if (>= (mana-spent this white) 1) (gain-life you x))))

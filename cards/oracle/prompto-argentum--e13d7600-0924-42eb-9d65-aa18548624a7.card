@@ -1,0 +1,12 @@
+(card "Prompto Argentum"
+  (oracle-id "e13d7600-0924-42eb-9d65-aa18548624a7")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token.
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4)
+    (create-treasures 1)))

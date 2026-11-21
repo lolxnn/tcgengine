@@ -1,0 +1,13 @@
+(card "Venomsac Lagac"
+  (oracle-id "2fac62be-dcbe-409f-a362-f0e519ec14a9")
+  (cost {1}{G})
+  (types creature)
+  (subtypes lizard mount)
+  (pt 2 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature attacks while saddled, it gets +0/+3 until end of turn.
+  (triggered (attacks x (and (is this) saddled))
+    (effect :end-of-turn (affect this (modify-pt 0 3))))
+  ; Saddle 2
+  (keyword saddle 2))

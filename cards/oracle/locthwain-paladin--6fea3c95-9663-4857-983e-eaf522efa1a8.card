@@ -1,0 +1,10 @@
+(card "Locthwain Paladin"
+  (oracle-id "6fea3c95-9663-4857-983e-eaf522efa1a8")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 2)
+  ; Menace
+  (keyword menace)
+  ; Adamant — If at least three black mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (>= (mana-spent this black) 3) (modify (with-counters +1/+1 1)))))

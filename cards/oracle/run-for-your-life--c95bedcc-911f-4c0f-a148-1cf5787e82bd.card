@@ -1,0 +1,10 @@
+(card "Run for Your Life"
+  (oracle-id "c95bedcc-911f-4c0f-a148-1cf5787e82bd")
+  (cost {U}{R})
+  (types instant)
+  ; One or two target creatures each gain haste until end of turn. They can't be blocked this turn except by creatures with haste.
+  (spell
+    (target ts creature-permanent :up-to 2 :min 1)
+    (effect :end-of-turn (affect ts (add-ability (keyword haste)) (block-restriction (has haste)))))
+  ; Escape—{2}{U}{R}, Exile four other cards from your graveyard.
+  (keyword escape (cost {2}{U}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 4))))

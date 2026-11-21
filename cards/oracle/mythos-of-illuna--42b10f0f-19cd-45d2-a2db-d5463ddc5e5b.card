@@ -1,0 +1,15 @@
+(card "Mythos of Illuna"
+  (oracle-id "42b10f0f-19cd-45d2-a2db-d5463ddc5e5b")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target permanent. If {R}{G} was spent to cast this spell, instead create a token that's a copy of that permanent, except the token has "When this token enters, if it's a creature, it fights up to one target creature you don't control."
+  (spell
+    (target t (permanents))
+    (if (and (>= (mana-spent this red) 1) (>= (mana-spent this green) 1))
+      (create-token-copy t :except
+        ((add-ability
+          (triggered (enters x (is this)) :if (holds this creature)
+            (target u (permanents (and creature (not (controlled-by you)))) :up-to 1)
+            (for-each v u (fight this v))))))
+      :else
+      (create-token-copy t))))

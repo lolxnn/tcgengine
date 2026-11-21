@@ -1,0 +1,16 @@
+(card "Lunar Hatchling"
+  (oracle-id "cb2c8ea9-c125-4742-a562-b693254152e5")
+  (cost {4}{G}{U})
+  (types creature)
+  (subtypes alien beast)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Basic landcycling {2}
+  (keyword typecycling (and land (supertype basic)) {2})
+  ; Escape—{4}{G}{U}, Exile a land you control, Exile five other cards from your graveyard.
+  (keyword escape
+    (cost {4}{G}{U}
+      (exile-from l (permanents (and land (controlled-by you))))
+      (exile-from e (cards-in you graveyard (not (is this))) :count 5))))

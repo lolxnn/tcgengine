@@ -1,0 +1,15 @@
+(card "Lagorin, Soul of Alacria"
+  (oracle-id "f7b6f5d4-b122-4ab4-a2c2-449ac781359a")
+  (cost {G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes beast mount)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever Lagorin attacks while saddled, put a +1/+1 counter on each of up to two target Mounts and/or Vehicles.
+  (triggered (attacks x (and (is this) saddled))
+    (target ts (permanents (or (subtype mount) (subtype vehicle))) :up-to 2)
+    (put-counters ts +1/+1 1))
+  ; Saddle 1
+  (keyword saddle 1))

@@ -1,0 +1,11 @@
+(card "Sleep of the Dead"
+  (oracle-id "5e1b400f-ec5c-4703-bf30-65bb16bd3ca6")
+  (cost {U})
+  (types sorcery)
+  ; Tap target creature. It doesn't untap during its controller's next untap step.
+  (spell
+    (target t (permanents creature))
+    (tap t)
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))
+  ; Escape—{2}{U}, Exile three other cards from your graveyard.
+  (keyword escape (cost {2}{U} (exile-from e (cards-in you graveyard (not (is this))) :count 3))))

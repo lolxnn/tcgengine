@@ -1,0 +1,17 @@
+(card "District Mascot"
+  (oracle-id "5fa7cf3a-2a4d-4dd7-890b-49c497570b16")
+  (cost {G})
+  (types creature)
+  (subtypes dog mount)
+  (pt 0 0)
+  ; This creature enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 1))))
+  ; {1}{G}, Remove two +1/+1 counters from this creature: Destroy target artifact.
+  (activated (cost {1}{G} (remove-counters +1/+1 2))
+    (target t (permanents artifact))
+    (destroy t))
+  ; Whenever this creature attacks while saddled, put a +1/+1 counter on it.
+  (triggered (attacks x (and (is this) saddled))
+    (put-counters this +1/+1 1))
+  ; Saddle 1
+  (keyword saddle 1))

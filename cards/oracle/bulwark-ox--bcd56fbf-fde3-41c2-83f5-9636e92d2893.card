@@ -1,0 +1,18 @@
+(card "Bulwark Ox"
+  (oracle-id "bcd56fbf-fde3-41c2-83f5-9636e92d2893")
+  (cost {1}{W})
+  (types creature)
+  (subtypes ox mount)
+  (pt 2 2)
+  ; Whenever this creature attacks while saddled, put a +1/+1 counter on target creature.
+  (triggered (attacks x (and (is this) saddled))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; Sacrifice this creature: Creatures you control with counters on them gain hexproof and indestructible until end of turn.
+  (activated (cost (sacrifice b (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (counters any >= 1)))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible)))))
+  ; Saddle 1
+  (keyword saddle 1))

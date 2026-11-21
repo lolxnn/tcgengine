@@ -1,0 +1,11 @@
+(card "Slaying Fire"
+  (oracle-id "1e94e647-9150-4b22-aa9f-d195f64fb20a")
+  (cost {2}{R})
+  (types instant)
+  ; Slaying Fire deals 3 damage to any target.
+  ; Adamant — If at least three red mana was spent to cast this spell, it deals 4 damage instead.
+  (spell
+    (target t any-target)
+    (if (>= (mana-spent this red) 3)
+      (damage this 4 t)
+      :else (damage this 3 t))))

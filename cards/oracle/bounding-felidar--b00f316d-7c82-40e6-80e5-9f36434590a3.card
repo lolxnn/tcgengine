@@ -1,0 +1,15 @@
+(card "Bounding Felidar"
+  (oracle-id "b00f316d-7c82-40e6-80e5-9f36434590a3")
+  (cost {5}{W})
+  (types creature)
+  (subtypes cat beast mount)
+  (pt 4 7)
+  ; Whenever this creature attacks while saddled, put a +1/+1 counter on each other creature you control. You gain 1 life for each of those creatures.
+  ; (Rulings: the life is gained for each of those creatures even if counters can't be put on
+  ; some of them.)
+  (triggered (attacks x (and (is this) saddled))
+    (let cs (permanents (and creature other (controlled-by you))))
+    (put-counters cs +1/+1 1)
+    (gain-life you (count cs)))
+  ; Saddle 2
+  (keyword saddle 2))

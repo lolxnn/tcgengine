@@ -1,0 +1,14 @@
+(card "Sunspine Lynx"
+  (oracle-id "479adf64-f42c-4cb6-bf25-648c044bca8b")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes elemental cat)
+  (pt 5 4)
+  ; Players can't gain life.
+  (static (affect (players) (cant-gain-life)))
+  ; Damage can't be prevented.
+  (static (affect (players) (damage-cant-be-prevented)))
+  ; When this creature enters, it deals damage to each player equal to the number of nonbasic lands that player controls.
+  (triggered (enters x (is this))
+    (for-each p (players)
+      (damage this (count (permanents (and land (not (supertype basic)) (controlled-by p)))) p))))

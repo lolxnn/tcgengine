@@ -1,0 +1,10 @@
+(card "Seed Spark"
+  (oracle-id "fc2e441c-bc0b-439f-af71-daba3b033381")
+  (cost {3}{W})
+  (types instant)
+  ; Destroy target artifact or enchantment. If {G} was spent to cast this spell, create two 1/1 green Saproling creature tokens.
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)
+    (if (>= (mana-spent this green) 1)
+      (create-tokens 2 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))))

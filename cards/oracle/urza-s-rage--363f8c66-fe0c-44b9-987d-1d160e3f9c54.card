@@ -1,0 +1,15 @@
+(card "Urza's Rage"
+  (oracle-id "363f8c66-fe0c-44b9-987d-1d160e3f9c54")
+  (cost {2}{R})
+  (types instant)
+  ; Kicker {8}{R}
+  (keyword kicker {8}{R})
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Urza's Rage deals 3 damage to any target. If this spell was kicked, instead it deals 10 damage to that permanent or player and the damage can't be prevented.
+  (spell
+    (target t any-target)
+    (if (kicked)
+      (damage this 10 t :unpreventable)
+      :else
+      (damage this 3 t))))

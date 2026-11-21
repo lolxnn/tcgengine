@@ -1,0 +1,12 @@
+(card "Invert the Skies"
+  (oracle-id "ea5ef11d-635f-4f62-908d-6d14465eb921")
+  (cost {3}{G/U})
+  (types instant)
+  ; Creatures your opponents control lose flying until end of turn if {G} was spent to cast this spell, and creatures you control gain flying until end of turn if {U} was spent to cast this spell.
+  (spell
+    (if (>= (mana-spent this green) 1)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by (opponents)))) (lose-ability flying))))
+    (if (>= (mana-spent this blue) 1)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you))) (add-ability (keyword flying)))))))

@@ -510,7 +510,14 @@ impl Game {
                 if let Frame::Cast(c) = frame
                     && let Some(n) = self.frame_header(c).and_then(|h| h.modes_count) =>
             {
-                out.extend((*min..=*max).filter(|m| m.count_ones() == u32::from(n)).map(Response::Number));
+                let sets: Vec<u32> = (*min..=*max).filter(|m| m.count_ones() == u32::from(n)).collect();
+                let ok: Vec<u32> = sets.iter().copied().filter(|&m| self.mode_targets_possible(c, m)).collect();
+                out.extend(if ok.is_empty() { sets } else { ok }.into_iter().map(Response::Number));
+            }
+            // 601.2c: a mode whose targets can't be chosen only when no mode's can.
+            DecisionKind::ChooseNumber { reason: Reason::Mode, min, max } if let Frame::Cast(c) = frame => {
+                let ok: Vec<u32> = (*min..=*max).filter(|&m| self.mode_targets_possible(c, m)).collect();
+                out.extend(if ok.is_empty() { (*min..=*max).collect() } else { ok }.into_iter().map(Response::Number));
             }
             DecisionKind::ChooseNumber { min, max, .. } => out.extend((*min..=*max).map(Response::Number)),
             DecisionKind::Priority => {

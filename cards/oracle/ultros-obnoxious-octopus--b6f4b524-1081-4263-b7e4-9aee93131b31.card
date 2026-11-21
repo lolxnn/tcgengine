@@ -1,0 +1,15 @@
+(card "Ultros, Obnoxious Octopus"
+  (oracle-id "b6f4b524-1081-4263-b7e4-9aee93131b31")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes octopus)
+  (pt 2 1)
+  ; Whenever you cast a noncreature spell, if at least four mana was spent to cast it, tap target creature an opponent controls and put a stun counter on it.
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4)
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1))
+  ; Whenever you cast a noncreature spell, if at least eight mana was spent to cast it, put eight +1/+1 counters on Ultros.
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 8)
+    (put-counters this +1/+1 8)))

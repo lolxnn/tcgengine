@@ -1,0 +1,12 @@
+(card "Revenant Patriarch"
+  (oracle-id "942f6260-055e-4cc7-bec6-3a46fd4b048e")
+  (cost {4}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 3)
+  ; When this creature enters, if {W} was spent to cast it, target player skips their next combat phase.
+  (triggered (enters x (is this)) :if (>= (mana-spent this white) 1)
+    (target p (players))
+    (skip-next-combat p))
+  ; This creature can't block.
+  (static (affect this (cant-block))))

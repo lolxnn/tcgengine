@@ -1,0 +1,8 @@
+(card "Glimpse of Freedom"
+  (oracle-id "02d78e76-8151-4851-bb4e-e0a1fa98756f")
+  (cost {1}{U})
+  (types instant)
+  ; Draw a card.
+  (spell (draw you 1))
+  ; Escape—{2}{U}, Exile five other cards from your graveyard.
+  (keyword escape (cost {2}{U} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))

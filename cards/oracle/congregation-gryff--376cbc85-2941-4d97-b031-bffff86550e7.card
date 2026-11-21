@@ -1,0 +1,15 @@
+(card "Congregation Gryff"
+  (oracle-id "376cbc85-2941-4d97-b031-bffff86550e7")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes hippogriff mount)
+  (pt 1 4)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Whenever this creature attacks while saddled, it gets +X/+X until end of turn, where X is the number of Mounts you control.
+  (triggered (attacks x (and (is this) saddled))
+    (let n (count (permanents (and (subtype mount) (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt n n))))
+  ; Saddle 3
+  (keyword saddle 3))

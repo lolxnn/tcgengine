@@ -1,0 +1,10 @@
+(card "Vantress Paladin"
+  (oracle-id "1965ca0e-1357-4437-82d3-1a78353ab5f1")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Adamant — If at least three blue mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (>= (mana-spent this blue) 3) (modify (with-counters +1/+1 1)))))

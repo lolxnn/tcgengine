@@ -1,0 +1,15 @@
+(card "Elemental Mascot"
+  (oracle-id "882f30e4-4ce1-4581-8d2d-d763aa13befe")
+  (cost {1}{U}{R})
+  (types creature)
+  (subtypes elemental bird)
+  (pt 1 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn. If five or more mana was spent to cast that spell, exile the top card of your library. You may play that card until the end of your next turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 0)))
+    (if (>= (mana-spent s) 5)
+      (as e (exile (top-of-library you 1)))
+      (effect :until-end-of-your-next-turn (affect e (may-play))))))

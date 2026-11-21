@@ -1,0 +1,13 @@
+(card "Firespout"
+  (oracle-id "eb2524ae-899a-4f91-9feb-0716cf689db3")
+  (cost {2}{R/G})
+  (types sorcery)
+  ; Firespout deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell. (Do both if {R}{G} was spent.)
+  ; (One damage event: 120.3, both halves dealt simultaneously.)
+  (spell
+    (let r (>= (mana-spent this red) 1))
+    (let g (>= (mana-spent this green) 1))
+    (together
+      (for-each c (permanents creature)
+        (if (and r (not (holds c (has flying)))) (damage this 3 c))
+        (if (and g (holds c (has flying))) (damage this 3 c))))))

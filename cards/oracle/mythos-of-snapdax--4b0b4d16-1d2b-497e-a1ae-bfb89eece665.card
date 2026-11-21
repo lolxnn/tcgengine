@@ -1,0 +1,26 @@
+(card "Mythos of Snapdax"
+  (oracle-id "4b0b4d16-1d2b-497e-a1ae-bfb89eece665")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest. If {B}{R} was spent to cast this spell, you choose the permanents for each player instead.
+  ; (Rulings: players choose in turn order; a permanent with several types may be chosen for each
+  ; of them; lands aren't chosen and aren't sacrificed; all the rest are sacrificed at once.)
+  (spell
+    (if (and (>= (mana-spent this black) 1) (>= (mana-spent this red) 1))
+      (as kept
+        (for-each q (players)
+          (choose a (permanents (and (not land) artifact (controlled-by q))) :by you)
+          (choose c (permanents (and (not land) creature (controlled-by q))) :by you)
+          (choose e (permanents (and (not land) enchantment (controlled-by q))) :by you)
+          (choose w (permanents (and (not land) planeswalker (controlled-by q))) :by you)
+          (yield (permanents (or (is a) (is c) (is e) (is w))))))
+      (sacrifice (permanents (and (not land) (not (is kept)))))
+      :else
+      (as kept
+        (for-each q (players)
+          (choose a (permanents (and (not land) artifact (controlled-by q))) :by q)
+          (choose c (permanents (and (not land) creature (controlled-by q))) :by q)
+          (choose e (permanents (and (not land) enchantment (controlled-by q))) :by q)
+          (choose w (permanents (and (not land) planeswalker (controlled-by q))) :by q)
+          (yield (permanents (or (is a) (is c) (is e) (is w))))))
+      (sacrifice (permanents (and (not land) (not (is kept))))))))

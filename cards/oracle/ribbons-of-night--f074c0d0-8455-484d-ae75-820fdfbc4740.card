@@ -1,0 +1,10 @@
+(card "Ribbons of Night"
+  (oracle-id "f074c0d0-8455-484d-ae75-820fdfbc4740")
+  (cost {4}{B})
+  (types sorcery)
+  ; Ribbons of Night deals 4 damage to target creature and you gain 4 life. If {U} was spent to cast this spell, draw a card.
+  (spell
+    (target t creature-permanent)
+    (damage this 4 t)
+    (gain-life you 4)
+    (if (>= (mana-spent this blue) 1) (draw you 1))))

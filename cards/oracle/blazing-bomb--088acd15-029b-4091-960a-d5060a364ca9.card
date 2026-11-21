@@ -1,0 +1,13 @@
+(card "Blazing Bomb"
+  (oracle-id "088acd15-029b-4091-960a-d5060a364ca9")
+  (cost {R})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 1)
+  ; Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on this creature.
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4) (put-counters this +1/+1 1))
+  ; Blow Up — {T}, Sacrifice this creature: It deals damage equal to its power to target creature. Activate only as a sorcery.
+  ; (Its power as it last existed on the battlefield, 608.2h.)
+  (activated (cost (tap) (sacrifice b (permanents (is this)))) :sorcery
+    (target t creature-permanent)
+    (damage b (power b) t)))

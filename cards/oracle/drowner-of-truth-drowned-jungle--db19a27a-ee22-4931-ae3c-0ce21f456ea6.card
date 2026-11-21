@@ -1,0 +1,21 @@
+(card "Drowner of Truth"
+  (oracle-id "db19a27a-ee22-4931-ae3c-0ce21f456ea6")
+  (layout modal-dfc)
+  (cost {5}{G/U}{G/U})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 7 6)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; When you cast this spell, if {C} was spent to cast it, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+  ; (Ruling: resolves even if this spell is countered in response; 608.2h reads the spell as it last existed.)
+  (triggered (casts s (is this)) :zone stack :if (>= (mana-spent s colorless) 1)
+    (create-tokens 2
+      (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+        (activated (cost (sacrifice t (permanents (is this)))) (add-mana you {C})))))
+  (back-face "Drowned Jungle"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {G} or {U}.
+    (activated (cost (tap)) (add-mana you (one-of G U)))))

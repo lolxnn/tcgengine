@@ -1,0 +1,13 @@
+(card "Shrieking Grotesque"
+  (oracle-id "20c8b03c-303d-4e19-96ec-3fabae843352")
+  (cost {2}{W})
+  (types creature)
+  (subtypes gargoyle)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, if {B} was spent to cast it, target player discards a card.
+  (triggered (enters x (is this)) :if (>= (mana-spent this black) 1)
+    (target p (players))
+    (choose d (cards-in p hand) :by p)
+    (discard d)))

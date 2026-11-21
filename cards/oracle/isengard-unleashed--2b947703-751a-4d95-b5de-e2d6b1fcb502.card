@@ -1,0 +1,15 @@
+(card "Isengard Unleashed"
+  (oracle-id "2b947703-751a-4d95-b5de-e2d6b1fcb502")
+  (cost {2}{R}{R}{R})
+  (types sorcery)
+  ; Damage can't be prevented this turn. If a source you control would deal damage this turn to an opponent or a permanent an opponent controls, it deals triple that damage instead.
+  (spell
+    (effect :end-of-turn (affect (players) (damage-cant-be-prevented)))
+    (effect :end-of-turn
+      (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :amount n)
+        (modify (amount (* 3 n)))))
+    (effect :end-of-turn
+      (replace (dealt-damage :source (s (controlled-by you)) :to-object (o (controlled-by (opponents))) :amount n)
+        (modify (amount (* 3 n))))))
+  ; Flashback {4}{R}{R}{R}
+  (keyword flashback {4}{R}{R}{R}))

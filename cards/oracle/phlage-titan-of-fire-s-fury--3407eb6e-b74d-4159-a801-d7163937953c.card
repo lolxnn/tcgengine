@@ -1,0 +1,20 @@
+(card "Phlage, Titan of Fire's Fury"
+  (oracle-id "3407eb6e-b74d-4159-a801-d7163937953c")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder giant)
+  (pt 6 6)
+  ; When Phlage enters, sacrifice it unless it escaped.
+  (triggered (enters x (is this)) (if (not (holds this (cast-via escape))) (sacrifice this)))
+  ; Whenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life.
+  (triggered (enters x (is this))
+    (target t any-target)
+    (damage this 3 t)
+    (gain-life you 3))
+  (triggered (attacks x (is this))
+    (target t any-target)
+    (damage this 3 t)
+    (gain-life you 3))
+  ; Escape—{R}{R}{W}{W}, Exile five other cards from your graveyard.
+  (keyword escape (cost {R}{R}{W}{W} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))

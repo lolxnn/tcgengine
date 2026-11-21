@@ -1,0 +1,16 @@
+(card "Once and Future"
+  (oracle-id "f666c38d-e601-4aa9-b140-4b6607bb12dd")
+  (cost {3}{G})
+  (types instant)
+  ; Return target card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile Once and Future.
+  ; Adamant — If at least three green mana was spent to cast this spell, instead return those cards to your hand and exile Once and Future.
+  (spell
+    (target a (cards-in you graveyard any))
+    (target b (cards-in you graveyard (not (is a))) :up-to 1)
+    (if (>= (mana-spent this green) 3)
+      (move a :to hand)
+      (move b :to hand)
+      :else
+      (move a :to hand)
+      (move b :to library))
+    (move this :to exile)))

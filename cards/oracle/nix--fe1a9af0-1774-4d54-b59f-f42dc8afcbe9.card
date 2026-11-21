@@ -1,0 +1,9 @@
+(card "Nix"
+  (oracle-id "fe1a9af0-1774-4d54-b59f-f42dc8afcbe9")
+  (cost {U})
+  (types instant)
+  ; Counter target spell if no mana was spent to cast it.
+  ; (Any spell can be targeted; the condition is checked on resolution, ruling 2007-05-01.)
+  (spell
+    (target s (spells any))
+    (if (= (mana-spent s) 0) (counter s))))

@@ -1,0 +1,16 @@
+(card "Woe Strider"
+  (oracle-id "3adbd963-e85d-4569-963a-4472594f06f9")
+  (cost {2}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 3 2)
+  ; When this creature enters, create a 0/1 white Goat creature token.
+  (triggered (enters x (is this))
+    (create-tokens 1 (token "Goat" (types creature) (subtypes goat) (colors white) (pt 0 1))))
+  ; Sacrifice another creature: Scry 1.
+  (activated (cost (sacrifice c (permanents (and creature other (controlled-by you)))))
+    (scry you 1))
+  ; Escape—{3}{B}{B}, Exile four other cards from your graveyard.
+  (keyword escape (cost {3}{B}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 4)))
+  ; This creature escapes with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 2)))))

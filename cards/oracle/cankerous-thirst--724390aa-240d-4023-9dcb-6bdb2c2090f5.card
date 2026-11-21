@@ -1,0 +1,13 @@
+(card "Cankerous Thirst"
+  (oracle-id "724390aa-240d-4023-9dcb-6bdb2c2090f5")
+  (cost {3}{B/G})
+  (types instant)
+  ; If {B} was spent to cast this spell, you may have target creature get -3/-3 until end of turn. If {G} was spent to cast this spell, you may have target creature get +3/+3 until end of turn.
+  ; (Ruling: both targets are chosen as it is cast; on resolution you decide whether to apply each.)
+  (spell
+    (target a (permanents creature))
+    (target b (permanents creature))
+    (if (>= (mana-spent this black) 1)
+      (may :by you (effect :end-of-turn (affect a (modify-pt -3 -3)))))
+    (if (>= (mana-spent this green) 1)
+      (may :by you (effect :end-of-turn (affect b (modify-pt 3 3)))))))

@@ -1,0 +1,10 @@
+(card "Rally for the Throne"
+  (oracle-id "0a557383-596b-4b8f-b81f-21706fef7b63")
+  (cost {2}{W})
+  (types instant)
+  ; Create two 1/1 white Human creature tokens.
+  ; Adamant — If at least three white mana was spent to cast this spell, you gain 1 life for each creature you control.
+  (spell
+    (create-tokens 2 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))
+    (if (>= (mana-spent this white) 3)
+      (gain-life you (count (permanents (and creature (controlled-by you))))))))

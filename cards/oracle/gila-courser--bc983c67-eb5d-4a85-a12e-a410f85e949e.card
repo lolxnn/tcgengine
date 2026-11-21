@@ -1,0 +1,12 @@
+(card "Gila Courser"
+  (oracle-id "bc983c67-eb5d-4a85-a12e-a410f85e949e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes lizard mount)
+  (pt 4 2)
+  ; Whenever this creature attacks while saddled, exile the top card of your library. Until the end of your next turn, you may play that card.
+  (triggered (attacks x (and (is this) saddled))
+    (as e (exile (top-of-library you 1)))
+    (effect :until-end-of-your-next-turn (affect e (may-play))))
+  ; Saddle 1
+  (keyword saddle 1))

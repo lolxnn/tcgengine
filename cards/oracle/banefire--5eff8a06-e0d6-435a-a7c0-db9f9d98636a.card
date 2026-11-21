@@ -1,0 +1,11 @@
+(card "Banefire"
+  (oracle-id "5eff8a06-e0d6-435a-a7c0-db9f9d98636a")
+  (cost {X}{R})
+  (types sorcery)
+  ; Banefire deals X damage to any target.
+  ; If X is 5 or more, this spell can't be countered and the damage can't be prevented.
+  ; (It checks the number chosen for X, ruling 2018-07-13.)
+  (static :zone stack :if (>= x 5) (affect this (cant-be-countered)))
+  (spell
+    (target t any-target)
+    (if (>= x 5) (damage this x t :unpreventable) :else (damage this x t))))

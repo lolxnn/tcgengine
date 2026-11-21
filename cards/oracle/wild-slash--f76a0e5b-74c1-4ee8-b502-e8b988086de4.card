@@ -1,0 +1,11 @@
+(card "Wild Slash"
+  (oracle-id "f76a0e5b-74c1-4ee8-b502-e8b988086de4")
+  (cost {R})
+  (types instant)
+  ; Ferocious — If you control a creature with power 4 or greater, damage can't be prevented this turn.
+  ; Wild Slash deals 2 damage to any target.
+  (spell
+    (target t any-target)
+    (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+      (effect :end-of-turn (affect (players) (damage-cant-be-prevented))))
+    (damage this 2 t)))

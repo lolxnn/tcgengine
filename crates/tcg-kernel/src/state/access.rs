@@ -177,6 +177,8 @@ impl State {
             .map(|d| d.spent)
             .filter(|s| *s != [0; 6])
             .or_else(|| self.core.spent_perm.iter().find(|(x, _)| *x == o).map(|(_, s)| *s))
+            // 608.2h: a spell that has left the stack (countered), as it last existed there.
+            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.spent))
             .unwrap_or_default()
     }
 
@@ -185,6 +187,7 @@ impl State {
         self.stack_data(o)
             .and_then(|d| d.via.as_deref())
             .or_else(|| self.core.cast_via.iter().find(|(x, _)| *x == o).map(|(_, l)| l.as_str()))
+            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).and_then(|b| b.1.via.as_deref()))
     }
 
     /// 702.171b: whether the permanent is saddled.

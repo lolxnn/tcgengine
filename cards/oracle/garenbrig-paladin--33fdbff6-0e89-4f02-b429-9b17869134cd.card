@@ -1,0 +1,10 @@
+(card "Garenbrig Paladin"
+  (oracle-id "33fdbff6-0e89-4f02-b429-9b17869134cd")
+  (cost {4}{G})
+  (types creature)
+  (subtypes giant knight)
+  (pt 4 4)
+  ; Adamant — If at least three green mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+  (static (replace (enters h (is this)) :if (>= (mana-spent this green) 3) (modify (with-counters +1/+1 1))))
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2))))))

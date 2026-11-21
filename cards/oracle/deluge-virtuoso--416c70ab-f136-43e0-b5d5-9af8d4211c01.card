@@ -1,0 +1,17 @@
+(card "Deluge Virtuoso"
+  (oracle-id "416c70ab-f136-43e0-b5d5-9af8d4211c01")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, tap target creature an opponent controls and put a stun counter on it.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1))
+  ; Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature gets +2/+2 until end of turn instead.
+  (triggered (casts s (or instant sorcery) :by you)
+    (if (>= (mana-spent s) 5)
+      (effect :end-of-turn (affect this (modify-pt 2 2)))
+      :else
+      (effect :end-of-turn (affect this (modify-pt 1 1))))))

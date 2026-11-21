@@ -1,0 +1,15 @@
+(card "The Prima Vista"
+  (oracle-id "a09d9754-a321-4018-a237-e613e915b642")
+  (cost {4}{U})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a noncreature spell, if at least four mana was spent to cast it, The Prima Vista becomes an artifact creature until end of turn.
+  ; (Ruling: resolves even if that spell is countered or leaves the stack; 608.2h.)
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4)
+    (effect :end-of-turn (affect this (add-types creature))))
+  ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 2))

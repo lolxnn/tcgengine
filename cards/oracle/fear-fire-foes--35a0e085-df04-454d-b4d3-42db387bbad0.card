@@ -1,0 +1,12 @@
+(card "Fear, Fire, Foes!"
+  (oracle-id "35a0e085-df04-454d-b4d3-42db387bbad0")
+  (cost {X}{R})
+  (types sorcery)
+  ; Damage can't be prevented this turn. Fear, Fire, Foes! deals X damage to target creature and 1 damage to each other creature with the same controller.
+  (spell
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (effect :end-of-turn (affect (players) (damage-cant-be-prevented)))
+    (together
+      (damage this x t)
+      (for-each c (permanents (and creature (controlled-by p) (not (is t)))) (damage this 1 c)))))

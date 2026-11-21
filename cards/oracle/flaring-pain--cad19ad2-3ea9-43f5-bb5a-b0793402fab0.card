@@ -1,0 +1,8 @@
+(card "Flaring Pain"
+  (oracle-id "cad19ad2-3ea9-43f5-bb5a-b0793402fab0")
+  (cost {1}{R})
+  (types instant)
+  ; Damage can't be prevented this turn.
+  (spell (effect :end-of-turn (affect (players) (damage-cant-be-prevented))))
+  ; Flashback {R}
+  (flashback (cost {R})))

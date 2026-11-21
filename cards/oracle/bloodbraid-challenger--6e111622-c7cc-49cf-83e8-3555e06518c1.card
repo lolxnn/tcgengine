@@ -1,0 +1,12 @@
+(card "Bloodbraid Challenger"
+  (oracle-id "6e111622-c7cc-49cf-83e8-3555e06518c1")
+  (cost {3}{R}{G})
+  (types creature)
+  (subtypes elf berserker)
+  (pt 4 3)
+  ; Cascade
+  (keyword cascade)
+  ; Haste
+  (keyword haste)
+  ; Escape—{3}{R}{G}, Exile three other cards from your graveyard.
+  (keyword escape (cost {3}{R}{G} (exile-from e (cards-in you graveyard (not (is this))) :count 3))))

@@ -1,0 +1,17 @@
+(card "Wistfulness"
+  (oracle-id "e5e8fce4-c97a-4ae4-9583-003c565e3bd6")
+  (cost {3}{G/U}{G/U})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 6 5)
+  ; When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.
+  (triggered (enters x (is this)) :if (>= (mana-spent this green) 2)
+    (target t (permanents (and (or artifact enchantment) (controlled-by (opponents)))))
+    (exile t))
+  ; When this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.
+  (triggered (enters x (is this)) :if (>= (mana-spent this blue) 2)
+    (draw you 2)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Evoke {G/U}{G/U}
+  (keyword evoke {G/U}{G/U}))

@@ -1,0 +1,9 @@
+(card "Impractical Joke"
+  (oracle-id "c8da73ed-2834-4094-8723-a4ad75660290")
+  (cost {R})
+  (types sorcery)
+  ; Damage can't be prevented this turn. Impractical Joke deals 3 damage to up to one target creature or planeswalker.
+  (spell
+    (target t (permanents (or creature planeswalker)) :up-to 1)
+    (effect :end-of-turn (affect (players) (damage-cant-be-prevented)))
+    (for-each o t (damage this 3 o))))

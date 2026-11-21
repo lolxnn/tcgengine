@@ -1,0 +1,10 @@
+(card "Ogre Savant"
+  (oracle-id "2ce12817-a7b5-475a-87d0-718d77349a6d")
+  (cost {4}{R})
+  (types creature)
+  (subtypes ogre wizard)
+  (pt 3 2)
+  ; When this creature enters, if {U} was spent to cast it, return target creature to its owner's hand.
+  (triggered (enters x (is this)) :if (>= (mana-spent this blue) 1)
+    (target t (permanents creature))
+    (move t :to hand)))

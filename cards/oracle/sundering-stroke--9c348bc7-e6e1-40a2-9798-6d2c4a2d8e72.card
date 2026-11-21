@@ -1,0 +1,12 @@
+(card "Sundering Stroke"
+  (oracle-id "9c348bc7-e6e1-40a2-9798-6d2c4a2d8e72")
+  (cost {6}{R})
+  (types sorcery)
+  ; Sundering Stroke deals 7 damage divided as you choose among one, two, or three targets. If at least seven red mana was spent to cast this spell, instead Sundering Stroke deals 7 damage to each of those permanents and/or players.
+  ; (The damage is divided as it's cast either way, ruling 2019-10-04.)
+  (spell
+    (target ts any-target :up-to 3 :min 1 :divide 7)
+    (if (>= (mana-spent this red) 7)
+      (for-each t ts (damage this 7 t))
+      :else
+      (for-each t ts (damage this (share ts t) t)))))

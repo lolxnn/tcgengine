@@ -1,0 +1,9 @@
+(card "Boros Fury-Shield"
+  (oracle-id "20eff2ce-f26d-48a2-8a1f-435a7e2968c8")
+  (cost {2}{W})
+  (types instant)
+  ; Prevent all combat damage that would be dealt by target attacking or blocking creature this turn. If {R} was spent to cast this spell, Boros Fury-Shield deals damage to that creature's controller equal to the creature's power.
+  (spell
+    (target t (permanents (and creature (or attacking blocking))))
+    (effect :end-of-turn (prevent (dealt-damage :source (s (is t)) :combat)))
+    (if (>= (mana-spent this red) 1) (damage this (power t) (controller-of t)))))

@@ -1,0 +1,18 @@
+(card "Elspeth, Sun's Nemesis"
+  (oracle-id "faf296b0-59e5-4ec9-9912-e5e21c0ce9f5")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes elspeth)
+  (loyalty 5)
+  ; −1: Up to two target creatures you control each get +2/+1 until end of turn.
+  (loyalty-ability -1
+    (target ts (permanents (and creature (controlled-by you))) :up-to 2)
+    (effect :end-of-turn (affect ts (modify-pt 2 1))))
+  ; −2: Create two 1/1 white Human Soldier creature tokens.
+  (loyalty-ability -2
+    (create-tokens 2 (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
+  ; −3: You gain 5 life.
+  (loyalty-ability -3 (gain-life you 5))
+  ; Escape—{4}{W}{W}, Exile four other cards from your graveyard.
+  (keyword escape (cost {4}{W}{W} (exile-from e (cards-in you graveyard (not (is this))) :count 4))))

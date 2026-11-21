@@ -1,0 +1,15 @@
+(card "Pharika's Spawn"
+  (oracle-id "a44955e7-f1ad-41b9-b93d-0a980ac341d8")
+  (cost {3}{B})
+  (types creature)
+  (subtypes gorgon)
+  (pt 3 4)
+  ; Escape—{5}{B}, Exile three other cards from your graveyard.
+  (keyword escape (cost {5}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 3)))
+  ; This creature escapes with two +1/+1 counters on it. When it enters this way, each opponent sacrifices a non-Gorgon creature of their choice.
+  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 2))))
+  (triggered (enters x (and (is this) (cast-via escape)))
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and creature (not (subtype gorgon)) (controlled-by p))) :by p)
+        (sacrifice c)))))

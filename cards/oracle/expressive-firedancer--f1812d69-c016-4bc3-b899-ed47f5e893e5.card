@@ -1,0 +1,11 @@
+(card "Expressive Firedancer"
+  (oracle-id "f1812d69-c016-4bc3-b899-ed47f5e893e5")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human sorcerer)
+  (pt 2 2)
+  ; Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature also gains double strike until end of turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 1)))
+    (if (>= (mana-spent s) 5)
+      (effect :end-of-turn (affect this (add-ability (keyword double-strike)))))))

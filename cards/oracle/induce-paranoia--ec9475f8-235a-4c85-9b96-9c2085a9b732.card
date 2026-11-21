@@ -1,0 +1,11 @@
+(card "Induce Paranoia"
+  (oracle-id "ec9475f8-235a-4c85-9b96-9c2085a9b732")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's mana value.
+  (spell
+    (target s (spells any))
+    (let p (controller-of s))
+    (let n (mana-value s))
+    (counter s)
+    (if (>= (mana-spent this black) 1) (mill p n))))
