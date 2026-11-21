@@ -132,3 +132,22 @@ Briefs now tell agents to leave nothing running.
 
 **Bench:** 98–102% of the baseline in the last gates (105% earlier); within the gate's
 tolerance, but worth watching.
+
+## Second continuation (after the owner's go-ahead)
+
+Commits `6762f32` and `955bf5e`; playable cards 1,749 → 1,778 (5.5%), tests 383 → 388.
+
+| Gap built | Corpus cards | Construct |
+|---|---:|---|
+| An existing card onto the battlefield attacking | 57 | `(move c :to battlefield :tapped :attacking)` |
+| Devotion | 61 | `(devotion you red)`, `(devotion you black green)` |
+| Different names | 56 | `(names-among SET)` |
+| Changeling | 62 | `(keyword changeling)`, with all 367 creature types of 205.3m |
+
+**Targeted slice g2:** a seeded 45 of the 235 untried cards using them: 29 accepted. Ninjutsu
+blocked 7 of the other 16: the obvious next gap (36 corpus cards).
+
+**Defect 8, found by the sampled second run:** a continuous effect from a resolving spell or
+ability re-read its numbers on every layer pass, so "+X/+X where X is your devotion" kept
+following devotion. Numbers are now fixed as the effect is created (611.2c); 8 pooled cards were
+affected, all fixed at once, with a test.
