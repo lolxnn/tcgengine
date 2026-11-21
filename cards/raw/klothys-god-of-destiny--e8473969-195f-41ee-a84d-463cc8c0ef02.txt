@@ -1,0 +1,11 @@
+name: Klothys, God of Destiny
+oracle_id: e8473969-195f-41ee-a84d-463cc8c0ef02
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 4/5
+oracle_text:
+  Indestructible
+  As long as your devotion to red and green is less than seven, Klothys isn't a creature.
+  At the beginning of your first main phase, exile target card from a graveyard. If it was a land card, add {R} or {G}. Otherwise, you gain 2 life and Klothys deals 2 damage to each opponent.
+keywords: Indestructible

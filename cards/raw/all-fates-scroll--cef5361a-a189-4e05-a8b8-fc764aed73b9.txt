@@ -1,0 +1,8 @@
+name: All-Fates Scroll
+oracle_id: cef5361a-a189-4e05-a8b8-fc764aed73b9
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {7}, {T}, Sacrifice this artifact: Draw X cards, where X is the number of differently named lands you control.

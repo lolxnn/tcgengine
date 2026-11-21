@@ -1,0 +1,5 @@
+name: Chief Montgomery Scott
+oracle_id: 07f9c121-8a12-4f28-ae89-ec71f073b9ba
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): To determine the number of differently named lands you control, count each land you control once, but only if its English name isn't exactly the same as another land you've already counted this way.

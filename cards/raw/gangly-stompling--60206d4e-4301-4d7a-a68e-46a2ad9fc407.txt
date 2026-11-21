@@ -1,0 +1,10 @@
+name: Gangly Stompling
+oracle_id: 60206d4e-4301-4d7a-a68e-46a2ad9fc407
+layout: normal
+mana_cost: {2}{R/G}
+type_line: Creature — Shapeshifter
+power/toughness: 4/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  Trample
+keywords: Trample, Changeling

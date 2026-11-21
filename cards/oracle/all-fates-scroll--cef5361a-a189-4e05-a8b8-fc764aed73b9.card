@@ -1,0 +1,9 @@
+(card "All-Fates Scroll"
+  (oracle-id "cef5361a-a189-4e05-a8b8-fc764aed73b9")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {7}, {T}, Sacrifice this artifact: Draw X cards, where X is the number of differently named lands you control.
+  (activated (cost {7} (tap) (sacrifice s (permanents (is this))))
+    (draw you (names-among (permanents (and land (controlled-by you)))))))

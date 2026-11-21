@@ -1,0 +1,10 @@
+name: The Traveler
+oracle_id: b61718eb-dc6a-4199-b7c7-42eccf4158e8
+layout: normal
+mana_cost: {G}{U}
+type_line: Legendary Creature — Scout
+power/toughness: */3
+oracle_text:
+  Reach, vigilance
+  Strange new worlds — The Traveler's power is equal to the number of differently named lands you control.
+keywords: Reach, Vigilance, Strange new worlds

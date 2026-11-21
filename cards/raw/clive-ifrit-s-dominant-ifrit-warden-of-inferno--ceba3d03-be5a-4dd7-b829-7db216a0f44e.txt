@@ -1,0 +1,21 @@
+name: Clive, Ifrit's Dominant // Ifrit, Warden of Inferno
+oracle_id: ceba3d03-be5a-4dd7-b829-7db216a0f44e
+layout: transform
+faces: 2
+face 1: Clive, Ifrit's Dominant
+  mana_cost: {4}{R}{R}
+  type_line: Legendary Creature — Human Noble Warrior
+  power/toughness: 5/5
+  oracle_text:
+    When Clive enters, you may discard your hand, then draw cards equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)
+    {4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+face 2: Ifrit, Warden of Inferno
+  mana_cost: 
+  type_line: Legendary Enchantment Creature — Saga Demon
+  power/toughness: 9/9
+  color_indicator: R
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — Lunge — Ifrit fights up to one other target creature.
+    II, III — Brimstone — Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield (front face up).
+keywords: Transform, Fight

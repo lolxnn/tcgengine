@@ -1,0 +1,10 @@
+(card "Skeletal Changeling"
+  (oracle-id "b9d388ca-1a63-4a11-bf33-9f7b87305a52")
+  (cost {1}{B})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; Changeling
+  (keyword changeling)
+  ; {1}{B}: Regenerate this creature.
+  (activated (cost {1}{B}) (regenerate this)))

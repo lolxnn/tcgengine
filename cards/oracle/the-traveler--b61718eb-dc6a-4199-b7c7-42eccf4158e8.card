@@ -1,0 +1,12 @@
+(card "The Traveler"
+  (oracle-id "b61718eb-dc6a-4199-b7c7-42eccf4158e8")
+  (cost {G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes scout)
+  (pt 0 3)
+  ; Reach, vigilance
+  (keyword reach)
+  (keyword vigilance)
+  ; Strange new worlds — The Traveler's power is equal to the number of differently named lands you control.
+  (static (affect this (cda-pt (names-among (permanents (and land (controlled-by you)))) 3))))

@@ -1,0 +1,134 @@
+{
+ "batch": "g2-01",
+ "cards": [
+  {
+   "oracle_id": "cef5361a-a189-4e05-a8b8-fc764aed73b9",
+   "name": "All-Fates Scroll",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6f6e0abb-18d0-4a15-9b21-0a72542998ac",
+   "name": "Azra Smokeshaper",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/ninjutsu",
+     "sentence": "Ninjutsu {1}{B}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "f7f4ddc9-cea0-42f9-bbca-2ad87a24bfc8",
+   "name": "Underworld Hermit",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "fdf0fba8-f335-419c-b96b-e99037727c43",
+   "name": "Kinscaer Sentry",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "930035c6-cde7-40ac-98ef-0840812037db",
+   "name": "Chitinous Graspling",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b9d388ca-1a63-4a11-bf33-9f7b87305a52",
+   "name": "Skeletal Changeling",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bf44b9b7-180c-4d8c-a410-9561e4c8fb9b",
+   "name": "Ninja of the New Moon",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/ninjutsu",
+     "sentence": "Ninjutsu {3}{B}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "9eb427ab-1483-4c40-8cb2-fd463e1e5fe0",
+   "name": "March of the Canonized",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bc5d9899-1a1c-4779-b9f0-b00f2c233699",
+   "name": "Thassa's Rebuff",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bf2dc318-7b51-451e-ac4d-0f1b756dc860",
+   "name": "Senu, Keen-Eyed Protector",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/attacker-becomes-unblocked-trigger",
+     "construct": "an event pattern for an attacking creature becoming an unblocked creature at the declare blockers step (\"attacks and isn't blocked\"), matched against a predicate on the attacker",
+     "rule": "509.1h",
+     "pattern": "attacks and isn't blocked",
+     "corpus_matches": 40,
+     "sentence": "When a legendary creature you control attacks and isn't blocked, if this card is exiled, put it onto the battlefield attacking."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/triggered-ability-functions-from-exile",
+     "construct": "a triggered ability that functions while its source card is in exile (`:zone exile`; the compiler refuses it: 'triggered abilities in this zone aren't listened for yet')",
+     "rule": "113.6",
+     "pattern": "if (this card|it) is (exiled|in exile)",
+     "corpus_matches": 5,
+     "sentence": "When a legendary creature you control attacks and isn't blocked, if this card is exiled, put it onto the battlefield attacking."
+    }
+   ]
+  },
+  {
+   "oracle_id": "cb8d80c9-ed58-4f2d-aa8c-c383370c7f1a",
+   "name": "Kaalia of the Vast",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/put-onto-battlefield-attacking-specified",
+     "sentence": "you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent."
+    }
+   ]
+  },
+  {
+   "oracle_id": "b61718eb-dc6a-4199-b7c7-42eccf4158e8",
+   "name": "The Traveler",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9aacc1ce-8d0d-4a24-9a15-74635f2f127d",
+   "name": "Athreos, Shroud-Veiled",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "43674fdf-496f-42dc-8a0a-5c42a7c7d910",
+   "name": "Nylea, God of the Hunt",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "5674f6ae-ed5d-441e-a534-b5dd415165fd",
+   "name": "Eerie Ultimatum",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/chosen-objects-with-different-values",
+     "sentence": "Return any number of permanent cards with different names from your graveyard to the battlefield."
+    }
+   ]
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Athreos, Shroud-Veiled: 'dies or is put into exile' written as two triggers (moves from battlefield to graveyard, to exile) since :to takes one zone; counter read via LKI. Return is under my control.",
+  "March of the Canonized: X in the enters trigger is the cast X (107.3m) via `x`; the binding of the entering object renamed to e.",
+  "Kinscaer Sentry: X computed once at resolution with let; 'may' is choose :up-to 1; attack target is asked by the engine. Cards with X in cost count X as 0 assumed handled by mana-value.",
+  "Nylea/Athreos: 'isn't a creature' as set-types enchantment (type-setting layer 4) while devotion < threshold.",
+  "The Traveler: printed */3 written as (pt 0 3) plus cda-pt for power, as Callaphe does.",
+  "Thassa's Rebuff: unless-pays with (cost (mana-x (devotion you blue))), generic {X} where X computed.",
+  "Kaalia: a scratch version with (attacks x (is this) :defender (p (opponents))) checks playable but would let the creature attack any chosen defender, not p: left blocked."
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "batch": "g2-02",
+ "cards": [
+  {
+   "oracle_id": "b713ee3a-b6cd-4cd7-b403-f0bbc683ea99",
+   "name": "Covert Technician",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/ninjutsu",
+     "sentence": "Ninjutsu {1}{U}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "a2ea435c-5a61-4c98-bb76-8ff4ef0a0da9",
+   "name": "Daybreak Chimera",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8cb6dbb5-9ea2-4c19-8173-148080fb898e",
+   "name": "Reverent Hoplite",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "1de1b591-a73f-4974-b507-8c63e07a0868",
+   "name": "Thassa's Oracle",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "60206d4e-4301-4d7a-a68e-46a2ad9fc407",
+   "name": "Gangly Stompling",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7e4d1ce3-92f0-4acc-962b-8073d41d3673",
+   "name": "Unsettled Mariner",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/player-becomes-target",
+     "construct": "an event pattern for a player becoming the target of a spell or ability (becomes-target takes objects only; the permanent half composes, checked in a scratch file)",
+     "rule": "115.1, 603.2",
+     "pattern": "\\byou( or [^.]{0,60})? becomes? the target of|you become the target of",
+     "corpus_matches": 8,
+     "sentence": "Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}."
+    }
+   ]
+  },
+  {
+   "oracle_id": "e7d22ef6-a926-4964-bfd6-f7345b20e74e",
+   "name": "Suus Mahna Practitioner",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d1580692-ca1c-4682-8cad-7ad380b39454",
+   "name": "Aspect of Hydra",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a7a47969-b29a-4f99-9500-29c59af43c48",
+   "name": "Ego Erasure",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "type/kindred",
+     "sentence": "Kindred Instant \u2014 Shapeshifter"
+    }
+   ]
+  },
+  {
+   "oracle_id": "aa630f3d-9443-46fe-a54f-8b3c9fcb872e",
+   "name": "Shadowfax, Lord of Horses",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a7043fbd-1dfd-42cf-be4b-cc343d0949e5",
+   "name": "Yuriko, the Tiger's Shadow",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/ninjutsu",
+     "sentence": "Commander ninjutsu {U}{B}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "faf081dc-1fb2-47ac-a9c7-8001b4904120",
+   "name": "Callaphe, Beloved of the Sea",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "a5690dc9-f12e-4ecc-b528-f2f83c79c3c8",
+   "name": "Erebos, Bleak-Hearted",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b7d05d00-1e69-4d11-bff0-c1ca2026aad6",
+   "name": "Pharika, God of Affliction",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "85c20c39-7b9c-4661-9372-e659b321773f",
+   "name": "Klothys's Design",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Thassa's Oracle: rest is computed from the looked-at set minus the chosen card before the chosen card goes on top; the win check compares X to the library count after the moves (unchanged). Not run in a game.",
+  "Suus Mahna Practitioner: cost {U} plus (mana-x (- 4 names)), relying on the generic part never going below 0 (a census_c1 test says it does).",
+  "Callaphe: power as (cda-pt (devotion you blue) 3) with (pt 0 3) printed; granted static cost-increase uses (targets (is this)) with this = the holder.",
+  "Erebos/Pharika: 'isn't a creature' via set-types enchantment as instructed; subtype God is kept.",
+  "Pharika: the token is created under (owner-of t) after t was exiled.",
+  "Shadowfax: 'lesser power' is (power < (power this)) read on resolution; Ego Erasure and Yuriko/Covert Technician bodies checked in scratch minus their gaps (Ego's 'lose all creature types' as (set-subtypes) with no args also drops non-creature subtypes, none relevant)."
+ ]
+}

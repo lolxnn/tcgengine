@@ -1,0 +1,7 @@
+name: Aspect of Hydra
+oracle_id: d1580692-ca1c-4682-8cad-7ad380b39454
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature gets +X/+X until end of turn, where X is your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)

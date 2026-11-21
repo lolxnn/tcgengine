@@ -1,0 +1,11 @@
+name: March of the Canonized
+oracle_id: 9eb427ab-1483-4c40-8cb2-fd463e1e5fe0
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Colorless and generic mana symbols ({C}, {0}, {1}, {2}, {X}, and so on) in mana costs of permanents you control don't count toward your devotion to any color.
+- 2023-11-10 (wotc): Hybrid mana symbols, monocolored hybrid mana symbols, and Phyrexian mana symbols do count toward your devotion to their color(s).
+- 2023-11-10 (wotc): If you put an Aura on an opponent's permanent, you still control the Aura, and mana symbols in its mana cost count toward your devotion.
+- 2023-11-10 (wotc): Mana symbols in the text boxes of permanents you control don't count toward your devotion to any color.
+- 2023-11-10 (wotc): March of the Canonized's last ability will trigger only if your devotion to white and black is seven or greater at the beginning of your upkeep. As the triggered ability tries to resolve, if your devotion to white and black is no longer at least seven, the ability won't do anything.
+- 2023-11-10 (wotc): The back face of a transforming double-faced permanent has no mana cost. Mana symbols on a transforming double-faced permanent's front face don't count toward your devotion to any color while it's on the battlefield with its back face up.
+- 2023-11-10 (wotc): Your devotion to two colors is the number of mana symbols among mana costs of permanents you control that are the first color, the second, or both. If an effect counts your devotion to two colors, a hybrid symbol that is both of those colors is counted just once.

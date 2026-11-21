@@ -1,0 +1,7 @@
+name: Klothys's Design
+oracle_id: 85c20c39-7b9c-4661-9372-e659b321773f
+layout: normal
+mana_cost: {5}{G}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +X/+X until end of turn, where X is your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)

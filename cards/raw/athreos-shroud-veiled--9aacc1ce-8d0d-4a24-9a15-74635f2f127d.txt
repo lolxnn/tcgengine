@@ -1,0 +1,12 @@
+name: Athreos, Shroud-Veiled
+oracle_id: 9aacc1ce-8d0d-4a24-9a15-74635f2f127d
+layout: normal
+mana_cost: {4}{W}{B}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 4/7
+oracle_text:
+  Indestructible
+  As long as your devotion to white and black is less than seven, Athreos isn't a creature.
+  At the beginning of your end step, put a coin counter on another target creature.
+  Whenever a creature with a coin counter on it dies or is put into exile, return that card to the battlefield under your control.
+keywords: Indestructible

@@ -1,0 +1,7 @@
+name: Eerie Ultimatum
+oracle_id: 5674f6ae-ed5d-441e-a534-b5dd415165fd
+layout: normal
+mana_cost: {W}{W}{B}{B}{B}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Return any number of permanent cards with different names from your graveyard to the battlefield.

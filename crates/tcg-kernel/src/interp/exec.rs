@@ -213,11 +213,42 @@ impl Game {
                     })
                     .collect();
                 let grant_args = self.grant_args_now(ctx, &env, rules, &sets);
+                // 611.2c: a variable in a continuous effect from a resolving spell or ability is
+                // determined once, as it's created ("+X/+X where X is your devotion"); found in
+                // census g2 (Aspect of Hydra's X followed devotion). A granted CDA stays live.
+                // An expression reading the affected object (`it`) is per object: left live.
+                let per_object = |e: &Expr| {
+                    let t = alloc::format!("{e:?}");
+                    t == "It" || t.contains("(It)") || t.contains("It,") || t.contains("It)")
+                };
+                let lock = |e: &Expr| match e {
+                    Expr::Int(_) => e.clone(),
+                    _ if per_object(e) => e.clone(),
+                    _ => Expr::Int(self.eval(ctx, &env, e).int()),
+                };
+                let rules: Vec<tcg_ir::Rule> = rules
+                    .iter()
+                    .map(|r| match r {
+                        tcg_ir::Rule::Affect { set, mods } => tcg_ir::Rule::Affect {
+                            set: set.clone(),
+                            mods: mods
+                                .iter()
+                                .map(|m| match m {
+                                    tcg_ir::Mod::ModifyPt(a, b) => tcg_ir::Mod::ModifyPt(lock(a), lock(b)),
+                                    tcg_ir::Mod::SetBasePt(a, b) => tcg_ir::Mod::SetBasePt(lock(a), lock(b)),
+                                    tcg_ir::Mod::SetBaseToughness(t) => tcg_ir::Mod::SetBaseToughness(lock(t)),
+                                    _ => m.clone(),
+                                })
+                                .collect(),
+                        },
+                        _ => r.clone(),
+                    })
+                    .collect();
                 let e = Event::CreateEffect {
                     source: ctx.this,
                     controller: ctx.you,
                     duration: duration.clone(),
-                    rules: rules.clone(),
+                    rules,
                     sets,
                     players,
                     env: env.clone(),

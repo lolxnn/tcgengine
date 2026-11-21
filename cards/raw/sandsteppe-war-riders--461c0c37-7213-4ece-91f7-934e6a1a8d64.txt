@@ -1,0 +1,10 @@
+name: Sandsteppe War Riders
+oracle_id: 461c0c37-7213-4ece-91f7-934e6a1a8d64
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  Trample
+  At the beginning of combat on your turn, bolster X, where X is the number of differently named artifact tokens you control. (Choose a creature with the least toughness among creatures you control and put X +1/+1 counters on it.)
+keywords: Trample, Bolster

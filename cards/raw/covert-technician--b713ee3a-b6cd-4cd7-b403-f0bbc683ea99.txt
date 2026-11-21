@@ -1,0 +1,10 @@
+name: Covert Technician
+oracle_id: b713ee3a-b6cd-4cd7-b403-f0bbc683ea99
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact Creature — Human Ninja
+power/toughness: 2/4
+oracle_text:
+  Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever this creature deals combat damage to a player, you may put an artifact card with mana value less than or equal to that damage from your hand onto the battlefield.
+keywords: Ninjutsu

@@ -1,0 +1,16 @@
+name: Nylea, God of the Hunt
+oracle_id: 43674fdf-496f-42dc-8a0a-5c42a7c7d910
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Hybrid mana symbols, monocolored hybrid mana symbols, and Phyrexian mana symbols do count toward your devotion to their color(s).
+- 2013-09-15 (wotc): If an activated ability or triggered ability has an effect that depends on your devotion to a color, you count the number of mana symbols of that color among the mana costs of permanents you control as the ability resolves. The permanent with that ability will be counted if it's still on the battlefield at that time.
+- 2013-09-15 (wotc): Mana symbols in the text boxes of permanents you control don't count toward your devotion to any color.
+- 2013-09-15 (wotc): Numeric mana symbols ({0}, {1}, and so on) in mana costs of permanents you control don't count toward your devotion to any color.
+- 2020-01-24 (wotc): As a God enters the battlefield, your devotion to its color will determine whether any replacement effects that affect creatures entering the battlefield apply to that God. Because replacement effects are considered before the God is on the battlefield, the mana symbols in its mana cost won't be counted when determining this.
+- 2020-01-24 (wotc): Counters put on a God remain on it while it's not a creature, even if they have no effect.
+- 2020-01-24 (wotc): If a God is attacking or blocking and it stops being a creature, it will be removed from combat. It won't rejoin combat if it resumes being a creature later during that combat.
+- 2020-01-24 (wotc): If a God stops being a creature, it loses the type creature and the creature type God. It continues to be a legendary enchantment.
+- 2020-01-24 (wotc): If an effect causes a God to lose all abilities, its ability that causes it to stop being a creature still applies if appropriate.
+- 2020-01-24 (wotc): The abilities of Gods function as long as they're on the battlefield, regardless of whether they're creatures.
+- 2020-01-24 (wotc): The type-changing ability that can make a God not be a creature functions only on the battlefield. It's always a creature card in other zones, regardless of your devotion to its color. It's always a creature spell while it's on the stack.
+- 2020-01-24 (wotc): When a God enters the battlefield, your devotion to its color (including the mana symbols in the mana cost of the God itself) will determine if a creature entered the battlefield or not for abilities that trigger whenever a creature enters the battlefield.

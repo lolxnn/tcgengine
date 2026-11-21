@@ -1,0 +1,5 @@
+name: Seven of Nine, Unassimilated
+oracle_id: af9c9b8a-0713-4904-8e86-2b3331ec5495
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Seven of Nine's last ability has no duration. If it resolves, it will remain in effect until the game ends, Seven of Nine leaves the battlefield, or some subsequent effect changes her base power and/or toughness, whichever comes first.

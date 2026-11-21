@@ -2029,3 +2029,50 @@ fn changeling() {
     }
     assert_eq!(d.game.life(P0), 23, "an Elf, a Goblin and a Kraken; the Bear is none");
 }
+
+/// 611.2c: "+X/+X until end of turn, where X is your devotion" is fixed as the effect is created:
+/// more devotion afterwards doesn't change it (census g2, Aspect of Hydra).
+/// CR: 611.2c
+#[test]
+fn effect_values_fixed_on_resolution() {
+    let src = r#"(card "Hydra Aspect" (cost {0}) (types instant)
+  (spell (target t (permanents creature)) (effect :end-of-turn (affect t (modify-pt (devotion you green) 0)))))
+(card "Green Rock" (cost {G}{G}) (types artifact))
+(card "Rock Drop" (cost {0}) (types sorcery)
+  (spell (choose c (cards-in you hand (named-as-rock)) :by you) (move c :to battlefield)))"#;
+    let src = src.replace("(named-as-rock)", "artifact");
+    let mut d = tcg_harness::scenario_with(
+        cards(&src),
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Green Rock"],
+            hand: vec!["Hydra Aspect", "Rock Drop", "Green Rock"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let bear = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .unwrap();
+    let settle = |d: &mut tcg_harness::Driver| {
+        for _ in 0..20 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::ChooseObject { .. }) => {
+                    let r = legal(d).into_iter().find(|r| matches!(r, Response::Object(_))).unwrap();
+                    d.answer(r);
+                }
+                Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                _ => break,
+            }
+        }
+    };
+    d.cast(P0, "Hydra Aspect", &[TargetChoice::Object(bear)], vec![]);
+    settle(&mut d);
+    assert_eq!(d.game.chars(bear).unwrap().power, Some(5), "2 + devotion 3 (the Bear's G, the Rock's GG)");
+    d.cast(P0, "Rock Drop", &[], vec![]);
+    settle(&mut d);
+    assert_eq!(d.game.chars(bear).unwrap().power, Some(5), "devotion is 5 now; X stays 3");
+}

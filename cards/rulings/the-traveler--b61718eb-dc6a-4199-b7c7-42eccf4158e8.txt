@@ -1,0 +1,6 @@
+name: The Traveler
+oracle_id: b61718eb-dc6a-4199-b7c7-42eccf4158e8
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): The ability that defines The Traveler's power applies in all zones, not just the battlefield.
+- 2026-10-07 (wotc): To determine the number of differently named lands you control, count each land you control once, but only if its English name isn't exactly the same as another land you've already counted this way.

@@ -1,0 +1,10 @@
+name: Fallen Shinobi
+oracle_id: 4fc5f871-a809-4a4a-adfb-eb4cd52837c8
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Creature — Zombie Ninja
+power/toughness: 5/4
+oracle_text:
+  Ninjutsu {2}{U}{B} ({2}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever this creature deals combat damage to a player, that player exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana costs.
+keywords: Ninjutsu

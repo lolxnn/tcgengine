@@ -1,0 +1,11 @@
+name: Webweaver Changeling
+oracle_id: c8cf9387-54df-45b1-ad8d-9de57ed8916b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Shapeshifter
+power/toughness: 3/5
+oracle_text:
+  Changeling (This card is every creature type.)
+  Reach
+  When this creature enters, if there are three or more creature cards in your graveyard, you gain 5 life.
+keywords: Reach, Changeling

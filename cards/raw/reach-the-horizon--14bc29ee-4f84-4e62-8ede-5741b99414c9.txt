@@ -1,0 +1,7 @@
+name: Reach the Horizon
+oracle_id: 14bc29ee-4f84-4e62-8ede-5741b99414c9
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two basic land cards and/or Town cards with different names, put them onto the battlefield tapped, then shuffle.

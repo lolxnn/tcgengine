@@ -1,0 +1,14 @@
+(card "Callaphe, Beloved of the Sea"
+  (oracle-id "faf081dc-1fb2-47ac-a9c7-8001b4904120")
+  (cost {1}{U}{U})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes demigod)
+  (pt 0 3)
+  ; Callaphe's power is equal to your devotion to blue.
+  (static (affect this (cda-pt (devotion you blue) 3)))
+  ; Creatures and enchantments you control have "Spells your opponents cast that target this permanent cost {1} more to cast."
+  (static (affect (permanents (and (or creature enchantment) (controlled-by you)))
+    (add-ability (static (cost-increase
+      (and spell (controlled-by (opponents)) (targets (is this)))
+      1))))))

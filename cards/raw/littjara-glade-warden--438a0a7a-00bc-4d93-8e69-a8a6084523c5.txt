@@ -1,0 +1,10 @@
+name: Littjara Glade-Warden
+oracle_id: 438a0a7a-00bc-4d93-8e69-a8a6084523c5
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Shapeshifter
+power/toughness: 3/3
+oracle_text:
+  Changeling (This card is every creature type.)
+  {2}{G}, {T}, Exile a creature card from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.
+keywords: Changeling

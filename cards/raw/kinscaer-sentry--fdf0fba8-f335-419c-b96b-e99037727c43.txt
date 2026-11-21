@@ -1,0 +1,10 @@
+name: Kinscaer Sentry
+oracle_id: fdf0fba8-f335-419c-b96b-e99037727c43
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kithkin Soldier
+power/toughness: 2/2
+oracle_text:
+  First strike, lifelink
+  Whenever this creature attacks, you may put a creature card with mana value X or less from your hand onto the battlefield tapped and attacking, where X is the number of attacking creatures you control.
+keywords: Lifelink, First strike

@@ -1,0 +1,10 @@
+name: Chitinous Graspling
+oracle_id: 930035c6-cde7-40ac-98ef-0840812037db
+layout: normal
+mana_cost: {3}{G/U}
+type_line: Creature — Shapeshifter
+power/toughness: 3/4
+oracle_text:
+  Changeling (This card is every creature type.)
+  Reach
+keywords: Reach, Changeling

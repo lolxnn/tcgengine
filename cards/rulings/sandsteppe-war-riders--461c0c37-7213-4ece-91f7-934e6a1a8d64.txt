@@ -1,0 +1,6 @@
+name: Sandsteppe War Riders
+oracle_id: 461c0c37-7213-4ece-91f7-934e6a1a8d64
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): A token’s name is its subtypes plus the word “Token” unless it’s copying another object or it was given a specific name by the effect that created it. For example, Myr tokens are named “Myr Token,” and they have a different name than Phyrexian Myr tokens, which are named “Phyrexian Myr Token.”
+- 2023-04-14 (wotc): To determine the number of differently named artifact tokens you control, count each artifact token you control once, but only if its English name isn’t exactly the same as another artifact token you’ve already counted this way.

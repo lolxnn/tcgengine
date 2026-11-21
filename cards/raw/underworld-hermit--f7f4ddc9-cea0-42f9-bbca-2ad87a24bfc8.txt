@@ -1,0 +1,8 @@
+name: Underworld Hermit
+oracle_id: f7f4ddc9-cea0-42f9-bbca-2ad87a24bfc8
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Human Peasant
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, create a number of 1/1 green Squirrel creature tokens equal to your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)

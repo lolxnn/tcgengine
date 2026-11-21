@@ -1,0 +1,9 @@
+name: Ninja of the New Moon
+oracle_id: bf44b9b7-180c-4d8c-a410-9561e4c8fb9b
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Spirit Ninja
+power/toughness: 6/3
+oracle_text:
+  Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+keywords: Ninjutsu

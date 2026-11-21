@@ -2258,7 +2258,7 @@
     {
       "rule": "611.2c",
       "status": "implemented",
-      "reasoning": "A recorded effect's affected sets are fixed when it begins.",
+      "reasoning": "An effect created by a resolving spell or ability has its P/T numbers evaluated once, at creation (exec.rs, Stmt::Effect); statics stay live. Test: census_c1::effect_values_fixed_on_resolution.",
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs"
       ],

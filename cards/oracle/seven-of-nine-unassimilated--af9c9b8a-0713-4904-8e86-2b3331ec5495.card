@@ -1,0 +1,16 @@
+(card "Seven of Nine, Unassimilated"
+  (oracle-id "af9c9b8a-0713-4904-8e86-2b3331ec5495")
+  (cost {1}{U})
+  (types artifact creature)
+  (supertypes legendary)
+  (subtypes human officer)
+  (pt 0 4)
+  ; At the beginning of your first main phase, draw a card. Then discard a card unless you control five or more differently named lands.
+  (triggered (step-begins precombat-main :of you)
+    (draw you 1)
+    (if (< (names-among (permanents (and land (controlled-by you)))) 5)
+      (choose c (cards-in you hand) :by you)
+      (discard c)))
+  ; {6}{U}: Seven of Nine's base power and toughness become 7/9. Activate only if you control seven or more differently named lands.
+  (activated (cost {6}{U}) :if (>= (names-among (permanents (and land (controlled-by you)))) 7)
+    (effect :forever (affect this (set-base-pt 7 9)))))

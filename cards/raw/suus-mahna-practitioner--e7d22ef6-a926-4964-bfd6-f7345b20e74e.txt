@@ -1,0 +1,9 @@
+name: Suus Mahna Practitioner
+oracle_id: e7d22ef6-a926-4964-bfd6-f7345b20e74e
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Vulcan Officer
+power/toughness: 3/2
+oracle_text:
+  Strange new worlds — {4}{U}, {T}: Tap target creature. This ability costs {X} less to activate, where X is the number of differently named lands you control.
+keywords: Strange new worlds

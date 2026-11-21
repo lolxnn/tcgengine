@@ -1,0 +1,9 @@
+name: Seven of Nine, Unassimilated
+oracle_id: af9c9b8a-0713-4904-8e86-2b3331ec5495
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Artifact Creature — Human Officer
+power/toughness: 0/4
+oracle_text:
+  At the beginning of your first main phase, draw a card. Then discard a card unless you control five or more differently named lands.
+  {6}{U}: Seven of Nine's base power and toughness become 7/9. Activate only if you control seven or more differently named lands.

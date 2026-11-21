@@ -1,0 +1,12 @@
+name: Thassa, God of the Sea
+oracle_id: 69e5df2f-be1f-4608-a90f-3e2f51e2fea4
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 5/5
+oracle_text:
+  Indestructible
+  As long as your devotion to blue is less than five, Thassa isn't a creature. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)
+  At the beginning of your upkeep, scry 1.
+  {1}{U}: Target creature you control can't be blocked this turn.
+keywords: Indestructible, Scry

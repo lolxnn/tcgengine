@@ -1,0 +1,9 @@
+name: Callaphe, Beloved of the Sea
+oracle_id: faf081dc-1fb2-47ac-a9c7-8001b4904120
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Enchantment Creature — Demigod
+power/toughness: */3
+oracle_text:
+  Callaphe's power is equal to your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)
+  Creatures and enchantments you control have "Spells your opponents cast that target this permanent cost {1} more to cast."

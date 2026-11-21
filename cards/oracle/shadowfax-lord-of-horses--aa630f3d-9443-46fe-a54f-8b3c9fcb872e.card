@@ -1,0 +1,13 @@
+(card "Shadowfax, Lord of Horses"
+  (oracle-id "aa630f3d-9443-46fe-a54f-8b3c9fcb872e")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes horse)
+  (pt 4 4)
+  ; Horses you control have haste.
+  (static (affect (permanents (and (subtype horse) (controlled-by you))) (add-ability (keyword haste))))
+  ; Whenever Shadowfax attacks, you may put a creature card with lesser power from your hand onto the battlefield tapped and attacking.
+  (triggered (attacks x (is this))
+    (choose c (cards-in you hand (and creature (power < (power this)))) :by you :up-to 1)
+    (move c :to battlefield :tapped :attacking)))

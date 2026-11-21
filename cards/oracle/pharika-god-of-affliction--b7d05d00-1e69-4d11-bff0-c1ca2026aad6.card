@@ -1,0 +1,18 @@
+(card "Pharika, God of Affliction"
+  (oracle-id "b7d05d00-1e69-4d11-bff0-c1ca2026aad6")
+  (cost {1}{B}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 5 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to black and green is less than seven, Pharika isn't a creature.
+  (static :if (< (devotion you black green) 7) (affect this (set-types enchantment)))
+  ; {B}{G}: Exile target creature card from a graveyard. Its owner creates a 1/1 black and green Snake enchantment creature token with deathtouch.
+  (activated (cost {B}{G})
+    (target t (cards-in (players) graveyard creature))
+    (exile t)
+    (create-tokens 1
+      (token "Snake" (types enchantment creature) (subtypes snake) (colors black green) (pt 1 1) (keyword deathtouch))
+      :under (owner-of t))))

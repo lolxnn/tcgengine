@@ -1,0 +1,7 @@
+name: Senu, Keen-Eyed Protector
+oracle_id: bf2dc318-7b51-451e-ac4d-0f1b756dc860
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): Although Senu enters the battlefield attacking as a result of its last ability, it was never declared as an attacking creature. Abilities that trigger whenever a creature attacks won't trigger when Senu enters the battlefield attacking.
+- 2024-07-05 (wotc): Senu's last ability will trigger only if Senu is already exiled at the point immediately after blockers are declared and at least one legendary creature you control that attacked isn't blocked. It's not possible to exile Senu during the declare blockers step in time to have the ability trigger.
+- 2024-07-05 (wotc): You choose which player, planeswalker, or battle Senu is attacking when you put it onto the battlefield attacking. It doesn't have to be the same one that the unblocked legendary creature you control is attacking.

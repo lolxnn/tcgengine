@@ -1,0 +1,10 @@
+(card "March of the Canonized"
+  (oracle-id "9eb427ab-1483-4c40-8cb2-fd463e1e5fe0")
+  (cost {X}{W}{W})
+  (types enchantment)
+  ; When this enchantment enters, create X 1/1 white Vampire creature tokens with lifelink.
+  (triggered (enters e (is this))
+    (create-tokens x (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink))))
+  ; At the beginning of your upkeep, if your devotion to white and black is seven or greater, create a 4/3 white and black Vampire Demon creature token with flying.
+  (triggered (step-begins upkeep :player you) :if (>= (devotion you white black) 7)
+    (create-tokens 1 (token "Vampire Demon" (types creature) (subtypes vampire demon) (colors white black) (pt 4 3) (keyword flying)))))

@@ -1,0 +1,6 @@
+(card "Thassa's Rebuff"
+  (oracle-id "bc5d9899-1a1c-4779-b9f0-b00f2c233699")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {X}, where X is your devotion to blue.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost (mana-x (devotion you blue))) (counter s))))

@@ -1,0 +1,6 @@
+name: Unsettled Mariner
+oracle_id: 7e4d1ce3-92f0-4acc-962b-8073d41d3673
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If a spell or ability an opponent controls targets only you or only one permanent you control, but it targets you or that permanent multiple times, Unsettled Mariner’s ability triggers only once.
+- 2019-06-14 (wotc): If you and a permanent you control each become the targets of the same spell or ability an opponent controls, Unsettled Mariner’s ability will trigger twice. The same is true if two permanents you control each become the targets of the same spell or ability an opponent controls.

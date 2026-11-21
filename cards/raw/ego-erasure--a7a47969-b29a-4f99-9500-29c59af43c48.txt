@@ -1,0 +1,9 @@
+name: Ego Erasure
+oracle_id: a7a47969-b29a-4f99-9500-29c59af43c48
+layout: normal
+mana_cost: {2}{U}
+type_line: Kindred Instant — Shapeshifter
+oracle_text:
+  Changeling (This card is every creature type.)
+  Creatures target player controls get -2/-0 and lose all creature types until end of turn.
+keywords: Changeling

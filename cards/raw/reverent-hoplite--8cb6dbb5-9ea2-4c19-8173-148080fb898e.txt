@@ -1,0 +1,8 @@
+name: Reverent Hoplite
+oracle_id: 8cb6dbb5-9ea2-4c19-8173-148080fb898e
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, create a number of 1/1 white Human Soldier creature tokens equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)

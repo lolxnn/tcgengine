@@ -1,0 +1,7 @@
+name: Thassa's Rebuff
+oracle_id: bc5d9899-1a1c-4779-b9f0-b00f2c233699
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {X}, where X is your devotion to blue. (Each {U} in the mana costs of permanents you control counts toward your devotion to blue.)

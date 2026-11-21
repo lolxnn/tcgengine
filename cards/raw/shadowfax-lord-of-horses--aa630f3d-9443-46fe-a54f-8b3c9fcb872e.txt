@@ -1,0 +1,9 @@
+name: Shadowfax, Lord of Horses
+oracle_id: aa630f3d-9443-46fe-a54f-8b3c9fcb872e
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Creature — Horse
+power/toughness: 4/4
+oracle_text:
+  Horses you control have haste. (They can attack and {T} as soon as they come under your control.)
+  Whenever Shadowfax attacks, you may put a creature card with lesser power from your hand onto the battlefield tapped and attacking.

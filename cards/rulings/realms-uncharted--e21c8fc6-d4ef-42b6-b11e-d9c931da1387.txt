@@ -1,0 +1,5 @@
+name: Realms Uncharted
+oracle_id: e21c8fc6-d4ef-42b6-b11e-d9c931da1387
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): You may reveal fewer than four land cards if you like. If you reveal one or two cards, those cards are put into your graveyard. If you reveal three cards, an opponent will choose two of those cards and you’ll put them into your graveyard; the remaining revealed card is put into your hand.
