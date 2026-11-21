@@ -1134,13 +1134,14 @@ impl Game {
                             // triggers separately (702.85c cascade, 702.86b annihilator, 702.45b
                             // bushido, 702.83b exalted; found by a conversion agent: Zhulodok's
                             // "cascade, cascade" was one cascade).
-                            let stacks =
-                                self.db.keyword(k).iter().any(|x| matches!(x.unhidden(), Ability::Triggered { .. }));
-                            if stacks
-                                || !c
-                                    .abilities
-                                    .iter()
-                                    .any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args == args)
+                            // (The definition is looked up only for a duplicate: rare, and the
+                            // lookup is a scan.)
+                            let dup = c
+                                .abilities
+                                .iter()
+                                .any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args == args);
+                            if !dup
+                                || self.db.keyword(k).iter().any(|x| matches!(x.unhidden(), Ability::Triggered { .. }))
                             {
                                 c.abilities.push(AbilityInst {
                                     def: AbilityRef::Keyword(k.clone()),
