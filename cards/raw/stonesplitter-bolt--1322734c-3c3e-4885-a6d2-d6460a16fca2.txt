@@ -1,0 +1,9 @@
+name: Stonesplitter Bolt
+oracle_id: 1322734c-3c3e-4885-a6d2-d6460a16fca2
+layout: normal
+mana_cost: {X}{R}
+type_line: Instant
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Stonesplitter Bolt deals X damage to target creature or planeswalker. If this spell was bargained, it deals twice X damage to that permanent instead.
+keywords: Bargain

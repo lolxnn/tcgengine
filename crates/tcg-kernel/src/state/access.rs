@@ -203,6 +203,8 @@ impl State {
             .map(|d| d.optional.iter().any(|l| l == label))
             .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.optional.iter().any(|l| l == label)))
             .unwrap_or(false)
+            // The permanent the spell became.
+            || self.core.cast_via.iter().any(|(x, l)| *x == o && l == label)
     }
 
     /// 118.9: the named alternative cost a spell, or the permanent it became, was cast with.

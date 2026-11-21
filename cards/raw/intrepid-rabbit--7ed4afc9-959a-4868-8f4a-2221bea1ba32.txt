@@ -1,0 +1,10 @@
+name: Intrepid Rabbit
+oracle_id: 7ed4afc9-959a-4868-8f4a-2221bea1ba32
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Rabbit Soldier
+power/toughness: 3/2
+oracle_text:
+  Offspring {1} (You may pay an additional {1} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  When this creature enters, target creature you control gets +1/+1 until end of turn.
+keywords: Offspring

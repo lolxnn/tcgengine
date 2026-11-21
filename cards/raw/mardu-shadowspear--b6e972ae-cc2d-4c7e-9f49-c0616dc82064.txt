@@ -1,0 +1,10 @@
+name: Mardu Shadowspear
+oracle_id: b6e972ae-cc2d-4c7e-9f49-c0616dc82064
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Warrior
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature attacks, each opponent loses 1 life.
+  Dash {1}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

@@ -1,0 +1,10 @@
+name: Johann's Stopgap
+oracle_id: c7b235e1-746e-4467-be54-4e11e2bf6362
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  This spell costs {2} less to cast if it's bargained.
+  Return target nonland permanent to its owner's hand. Draw a card.
+keywords: Bargain

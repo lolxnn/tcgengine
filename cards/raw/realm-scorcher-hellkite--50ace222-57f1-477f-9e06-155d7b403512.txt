@@ -1,0 +1,12 @@
+name: Realm-Scorcher Hellkite
+oracle_id: 50ace222-57f1-477f-9e06-155d7b403512
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/6
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Flying, haste
+  When this creature enters, if it was bargained, add four mana in any combination of colors.
+  {1}{R}: This creature deals 1 damage to any target.
+keywords: Flying, Haste, Bargain

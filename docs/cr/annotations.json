@@ -3875,6 +3875,15 @@
       "text_hash": "f215a66ceb2e1c58"
     },
     {
+      "rule": "702.109a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword: a named alternative cost (:as dash); an enters replacement (614.12) that moves it in and creates the end-step return; haste while (cast-via dash). Test audit_paths::dash.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "c6562291ae7ff5c7"
+    },
+    {
       "rule": "702.111b",
       "status": "implemented",
       "reasoning": "Menace: a prelude keyword granting min-blockers 2.",
@@ -3981,6 +3990,15 @@
       "text_hash": "ee460588a02047aa"
     },
     {
+      "rule": "702.166a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword: (optional-cost (cost (sacrifice …)) :as bargain); 702.166b read by (cast-via bargain), carried to the permanent. Test audit_paths::bargain.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "bac2939ed7bd443a"
+    },
+    {
       "rule": "702.168a",
       "status": "implemented",
       "reasoning": "defkeyword disguise ((c cost)): cast face down like morph (CastMode.down_as = FaceDown::Ward); face down it has ward {2} (base_chars).",
@@ -4049,6 +4067,15 @@
         "crates/tcg-kernel/src/state/apply.rs"
       ],
       "text_hash": "86523d3d1d9da3af"
+    },
+    {
+      "rule": "702.175a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword: an optional cost :as offspring and an enters trigger creating a 1/1 token copy; 702.175b (several instances) not modeled. Test audit_paths::offspring.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "4d483ce0744f7a82"
     },
     {
       "rule": "704.3",

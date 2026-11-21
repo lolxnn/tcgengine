@@ -1,0 +1,10 @@
+name: Vaultbreaker
+oracle_id: 2577860a-663a-4b56-880c-05576522e3b7
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Orc Rogue
+power/toughness: 4/2
+oracle_text:
+  Whenever this creature attacks, you may discard a card. If you do, draw a card.
+  Dash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

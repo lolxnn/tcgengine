@@ -1,0 +1,9 @@
+name: Screamreach Brawler
+oracle_id: ffc84ff4-22eb-4652-9723-2f40d637a427
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Orc Berserker
+power/toughness: 2/3
+oracle_text:
+  Dash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

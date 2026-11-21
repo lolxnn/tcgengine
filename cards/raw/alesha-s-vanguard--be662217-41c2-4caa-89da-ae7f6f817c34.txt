@@ -1,0 +1,9 @@
+name: Alesha's Vanguard
+oracle_id: be662217-41c2-4caa-89da-ae7f6f817c34
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Orc Warrior
+power/toughness: 3/3
+oracle_text:
+  Dash {2}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

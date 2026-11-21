@@ -1,0 +1,10 @@
+name: Zurgo Bellstriker
+oracle_id: 46808926-d95b-4313-89d1-6bdfe13fcb77
+layout: normal
+mana_cost: {R}
+type_line: Legendary Creature — Orc Warrior
+power/toughness: 2/2
+oracle_text:
+  Zurgo can't block creatures with power 2 or greater.
+  Dash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

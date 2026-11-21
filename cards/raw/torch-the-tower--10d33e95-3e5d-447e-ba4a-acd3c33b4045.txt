@@ -1,0 +1,10 @@
+name: Torch the Tower
+oracle_id: 10d33e95-3e5d-447e-ba4a-acd3c33b4045
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Torch the Tower deals 2 damage to target creature or planeswalker. If this spell was bargained, instead it deals 3 damage to that permanent and you scry 1.
+  If a permanent dealt damage by Torch the Tower would die this turn, exile it instead.
+keywords: Bargain, Scry

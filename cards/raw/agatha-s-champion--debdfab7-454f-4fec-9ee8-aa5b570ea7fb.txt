@@ -1,0 +1,11 @@
+name: Agatha's Champion
+oracle_id: debdfab7-454f-4fec-9ee8-aa5b570ea7fb
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Knight
+power/toughness: 4/4
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Trample
+  When this creature enters, if it was bargained, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+keywords: Trample, Fight, Bargain

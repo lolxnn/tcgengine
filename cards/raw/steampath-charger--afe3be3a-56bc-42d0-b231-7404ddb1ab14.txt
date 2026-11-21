@@ -1,0 +1,9 @@
+name: Steampath Charger
+oracle_id: afe3be3a-56bc-42d0-b231-7404ddb1ab14
+layout: token
+mana_cost: {1}{R}
+type_line: Token Creature — Lizard Warlock
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, it deals 1 damage to target player.
+  (This token's mana cost is {1}{R}.)

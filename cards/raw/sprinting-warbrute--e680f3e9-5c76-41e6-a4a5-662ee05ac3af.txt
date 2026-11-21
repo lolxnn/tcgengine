@@ -1,0 +1,10 @@
+name: Sprinting Warbrute
+oracle_id: e680f3e9-5c76-41e6-a4a5-662ee05ac3af
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Ogre Berserker
+power/toughness: 5/4
+oracle_text:
+  This creature attacks each combat if able.
+  Dash {3}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

@@ -1,0 +1,9 @@
+name: Thornplate Intimidator
+oracle_id: 56e6c439-6d10-4a69-92c4-9c63a9b1dfb2
+layout: token
+mana_cost: {3}{B}
+type_line: Token Creature — Rat Rogue
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, target opponent loses 3 life unless they sacrifice a nonland permanent or discard a card.
+  (This token's mana cost is {3}{B}.)

@@ -1,0 +1,9 @@
+name: Mardu Scout
+oracle_id: c18ab011-c5e0-4174-b623-d89e4d745ce6
+layout: normal
+mana_cost: {R}{R}
+type_line: Creature — Goblin Scout
+power/toughness: 3/1
+oracle_text:
+  Dash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

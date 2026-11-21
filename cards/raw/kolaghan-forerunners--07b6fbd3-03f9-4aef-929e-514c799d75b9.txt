@@ -1,0 +1,11 @@
+name: Kolaghan Forerunners
+oracle_id: 07b6fbd3-03f9-4aef-929e-514c799d75b9
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Berserker
+power/toughness: */3
+oracle_text:
+  Trample
+  Kolaghan Forerunners's power is equal to the number of creatures you control.
+  Dash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Trample, Dash

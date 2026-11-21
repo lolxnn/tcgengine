@@ -1,0 +1,12 @@
+name: Warren Warleader
+oracle_id: a7e7059e-83f8-4124-9cc0-64ba150b5d96
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Rabbit Knight
+power/toughness: 4/4
+oracle_text:
+  Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  Whenever you attack, choose one —
+  • Create a 1/1 white Rabbit creature token that's tapped and attacking.
+  • Attacking creatures you control get +1/+1 until end of turn.
+keywords: Offspring

@@ -1,0 +1,11 @@
+name: Death-Greeter's Champion
+oracle_id: 81abb451-5ee0-4f90-bacc-a8ff69726a27
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/1
+oracle_text:
+  Dash {3}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  Double strike
+keywords: Backup, Double strike, Dash

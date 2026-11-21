@@ -1,0 +1,11 @@
+name: Reckless Imp
+oracle_id: e8e88e9a-0097-49ac-8b23-482a3190f21b
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Imp
+power/toughness: 2/2
+oracle_text:
+  Flying
+  This creature can't block.
+  Dash {1}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Flying, Dash

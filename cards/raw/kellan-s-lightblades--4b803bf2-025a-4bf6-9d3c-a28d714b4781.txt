@@ -1,0 +1,9 @@
+name: Kellan's Lightblades
+oracle_id: 4b803bf2-025a-4bf6-9d3c-a28d714b4781
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Kellan's Lightblades deals 3 damage to target attacking or blocking creature. If this spell was bargained, destroy that creature instead.
+keywords: Bargain

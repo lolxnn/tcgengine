@@ -1,0 +1,11 @@
+name: Darkstar Augur
+oracle_id: 67d2a021-a042-4e5f-b6e4-39cb35514794
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Bat Warlock
+power/toughness: 2/3
+oracle_text:
+  Offspring {B} (You may pay an additional {B} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  Flying
+  At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.
+keywords: Flying, Offspring

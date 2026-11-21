@@ -1,0 +1,9 @@
+name: Archon's Glory
+oracle_id: bc5631ae-494e-4987-8d17-57674bfbdb9f
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Target creature gets +2/+2 until end of turn. If this spell was bargained, that creature also gains flying and lifelink until end of turn.
+keywords: Bargain

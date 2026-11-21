@@ -501,6 +501,36 @@
   (static :zone hand (affect you (alternative-cost (is this) (cost (mana c)) :as evoke)))
   (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))
 
+; 702.109a Dash [cost]: "You may cast this card by paying [cost] rather than its mana cost," "If
+; this spell's dash cost was paid, return the permanent this spell becomes to its owner's hand at
+; the beginning of the next end step," and "As long as this permanent's dash cost was paid, it has
+; haste." (The delayed trigger is created as the spell resolves, not by a trigger: a replacement
+; of how it enters, judged as the permanent it will be, 614.12.)
+(defkeyword dash ((c mana))
+  (static :zone hand (affect you (alternative-cost (is this) (cost (mana c)) :as dash)))
+  (static
+    (replace (enters h (is this)) :if (holds this (cast-via dash))
+      (instead
+        (as e (move h :to battlefield :under you))
+        (delayed (step-begins end) :once (move e :to hand)))))
+  (static :if (holds this (cast-via dash)) (affect this (add-ability (keyword haste)))))
+
+; 702.166a Bargain: "As an additional cost to cast this spell, you may sacrifice an artifact,
+; enchantment, or token." 702.166b: then it was bargained, `(cast-via bargain)`.
+(defkeyword bargain ()
+  (static :zone stack
+    (affect this
+      (optional-cost (cost (sacrifice b (permanents (and (or artifact enchantment token) (controlled-by you)))))
+        :as bargain))))
+
+; 702.175a Offspring [cost]: "You may pay an additional [cost] as you cast this spell" and "When
+; this permanent enters, if its offspring cost was paid, create a token that's a copy of it,
+; except it's 1/1." (702.175b, several instances paid separately, isn't modeled: one is asked.)
+(defkeyword offspring ((c mana))
+  (static :zone stack (affect this (optional-cost (cost (mana c)) :as offspring)))
+  (triggered (enters x (is this)) :if (holds this (cast-via offspring))
+    (create-token-copy this :except ((set-base-pt 1 1)))))
+
 ; 702.36b Fear: "This creature can't be blocked except by artifact creatures and/or black
 ; creatures."
 (defkeyword fear ()

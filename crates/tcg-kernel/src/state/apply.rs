@@ -1004,6 +1004,7 @@ impl State {
     ) -> Result<ObjectId, Limit> {
         let old = self.core.objects.remove(id.0).expect("relocate a live object");
         let via = self.stack_data(id).and_then(|d| d.via.clone());
+        let optional = self.stack_data(id).map(|d| d.optional.clone()).unwrap_or_default();
         let spent = self.stack_data(id).map(|d| d.spent).unwrap_or_default();
         let spent_from = self.stack_data(id).map(|d| d.spent_from.clone()).unwrap_or_default();
         self.core.stack_data.retain(|(x, _)| *x != id);
@@ -1093,6 +1094,12 @@ impl State {
         // 118.9: the named alternative cost it was cast with stays known on the permanent.
         if spell_to_permanent && let Some(l) = via {
             self.core.cast_via.push((new_id, l));
+        }
+        // 601.2b: and the optional additional costs paid ("if it was bargained", offspring).
+        if spell_to_permanent {
+            for l in optional {
+                self.core.cast_via.push((new_id, l));
+            }
         }
         // 601.2h: so does the mana spent to cast it.
         if spell_to_permanent && spent != [0; 6] {

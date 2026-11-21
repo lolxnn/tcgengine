@@ -1,0 +1,10 @@
+name: Tenacious Tomeseeker
+oracle_id: b07bf08b-d9ec-429f-be6d-a7afa27c60c4
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Knight
+power/toughness: 3/2
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  When this creature enters, if it was bargained, return target instant or sorcery card from your graveyard to your hand.
+keywords: Bargain

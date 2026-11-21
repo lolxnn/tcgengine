@@ -1,0 +1,11 @@
+name: High Fae Negotiator
+oracle_id: 90ecd452-333a-43b0-be08-a61f3779b3bd
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Faerie Warlock
+power/toughness: 3/5
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Flying
+  When this creature enters, if it was bargained, each opponent loses 3 life and you gain 3 life.
+keywords: Flying, Bargain

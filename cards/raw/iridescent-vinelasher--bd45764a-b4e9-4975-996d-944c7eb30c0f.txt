@@ -1,0 +1,10 @@
+name: Iridescent Vinelasher
+oracle_id: bd45764a-b4e9-4975-996d-944c7eb30c0f
+layout: token
+mana_cost: {B}
+type_line: Token Creature — Lizard Assassin
+power/toughness: 1/1
+oracle_text:
+  Landfall — Whenever a land you control enters, this creature deals 1 damage to target opponent.
+  (This token's mana cost is {B}.)
+keywords: Landfall

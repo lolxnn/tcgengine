@@ -1,0 +1,10 @@
+name: Ice Out
+oracle_id: fed3bc35-4269-48f0-9133-a595ce49c2d1
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  This spell costs {1} less to cast if it's bargained.
+  Counter target spell.
+keywords: Bargain

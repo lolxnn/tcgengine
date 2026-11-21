@@ -1,0 +1,10 @@
+name: Brave the Wilds
+oracle_id: 49d189dd-9ce7-434f-931b-7110cd5255e7
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  If this spell was bargained, target land you control becomes a 3/3 Elemental creature with haste that's still a land.
+  Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+keywords: Bargain

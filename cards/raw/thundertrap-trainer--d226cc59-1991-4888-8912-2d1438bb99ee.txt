@@ -1,0 +1,9 @@
+name: Thundertrap Trainer
+oracle_id: d226cc59-1991-4888-8912-2d1438bb99ee
+layout: token
+mana_cost: {1}{U}
+type_line: Token Creature — Otter Wizard
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (This token's mana cost is {1}{U}.)

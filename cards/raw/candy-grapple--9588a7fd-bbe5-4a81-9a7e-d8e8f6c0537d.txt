@@ -1,0 +1,9 @@
+name: Candy Grapple
+oracle_id: 9588a7fd-bbe5-4a81-9a7e-d8e8f6c0537d
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Target creature gets -3/-3 until end of turn. If this spell was bargained, that creature gets -5/-5 until end of turn instead.
+keywords: Bargain

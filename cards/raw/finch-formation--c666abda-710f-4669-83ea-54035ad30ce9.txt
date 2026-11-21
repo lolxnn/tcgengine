@@ -1,0 +1,11 @@
+name: Finch Formation
+oracle_id: c666abda-710f-4669-83ea-54035ad30ce9
+layout: token
+mana_cost: {2}{U}
+type_line: Token Creature — Bird Scout
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, target creature you control gains flying until end of turn.
+  (This token's mana cost is {2}{U}.)
+keywords: Flying

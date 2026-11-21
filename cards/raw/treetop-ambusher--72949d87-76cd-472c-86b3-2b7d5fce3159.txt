@@ -1,0 +1,10 @@
+name: Treetop Ambusher
+oracle_id: 72949d87-76cd-472c-86b3-2b7d5fce3159
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Berserker
+power/toughness: 2/1
+oracle_text:
+  Dash {1}{G} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  Whenever this creature attacks, target creature you control gets +1/+1 until end of turn.
+keywords: Dash

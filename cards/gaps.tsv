@@ -69,13 +69,13 @@ keyword/exploit	open	702.110		23	23	e0f47fe2-9e97-400e-98c1-a80ca8be66f3		the ex
 keyword/improvise	open	702.126		23	23			the improvise keyword
 keyword/myriad	open	702.116		23	23	3beed054-a099-4887-b1bd-39cf9e514e94,eee99fdc-b116-4f06-9f9f-7b7dda5743c1		the myriad keyword
 keyword/collect evidence	open	701.59		22	21			the collect evidence keyword
-keyword/dash	open	702.109		22	21	f797a325-ec2a-4142-b0ff-90cac1356da9		the dash keyword
+keyword/dash	built	702.109		22	21	f797a325-ec2a-4142-b0ff-90cac1356da9		the dash keyword
 keyword/evolve	open	702.100		22	21	9485db26-7e03-4a66-beeb-627a3bc6f367		the evolve keyword
 keyword/undying	built	702.93		22	22	689cd6a8-8be0-49a6-9758-a81cc9f55cc8		the undying keyword
 keyword/learn	open	701.48		21	21			the learn keyword
 keyword/spree	open	702.172		21	21			the spree keyword
-keyword/bargain	open	702.166		20	20	07995092-af6c-43b8-b30b-17e020ead37c		the bargain keyword
-keyword/offspring	open	702.175		20	19	523d075d-b577-4f24-8c14-9a76761a2eaf		the offspring keyword
+keyword/bargain	built	702.166		20	20	07995092-af6c-43b8-b30b-17e020ead37c		the bargain keyword
+keyword/offspring	built	702.175		20	19	523d075d-b577-4f24-8c14-9a76761a2eaf		the offspring keyword
 keyword/renown	open	702.112		20	20	59c898d8-14f0-4645-84e7-aeedb2ee6c5e		the renown keyword
 keyword/vanishing	open	702.63		20	20	351988f0-59c6-492d-8a39-efa0329e1447		the vanishing keyword
 keyword/job select	open	702.182		19	19			the job select keyword

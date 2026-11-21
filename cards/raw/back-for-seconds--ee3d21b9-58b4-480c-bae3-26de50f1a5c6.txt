@@ -1,0 +1,9 @@
+name: Back for Seconds
+oracle_id: ee3d21b9-58b4-480c-bae3-26de50f1a5c6
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  Return up to two target creature cards from your graveyard to your hand. If this spell was bargained, you may put one of those cards with mana value 4 or less onto the battlefield instead of putting it into your hand.
+keywords: Bargain

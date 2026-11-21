@@ -1,0 +1,10 @@
+name: Troublemaker Ouphe
+oracle_id: 16cdba97-73cf-44ba-9d64-f27009b829f8
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Ouphe
+power/toughness: 2/2
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  When this creature enters, if it was bargained, exile target artifact or enchantment an opponent controls.
+keywords: Bargain

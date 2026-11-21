@@ -1,0 +1,10 @@
+name: Pitiless Horde
+oracle_id: d5726b60-60f6-4481-bc76-759fbb55bb49
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Orc Berserker
+power/toughness: 5/3
+oracle_text:
+  At the beginning of your upkeep, you lose 2 life.
+  Dash {2}{B}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

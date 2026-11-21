@@ -1,0 +1,7 @@
+name: Riders of Rohan
+oracle_id: 688a559d-249f-4d03-98e6-581843e7ddc3
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If a creature enters the battlefield as a copy of or becomes a copy of a creature whose dash cost was paid, the copy won't have haste and won't be returned to its owner's hand.
+- 2023-06-16 (wotc): If you pay the dash cost to cast a creature spell, that card will be returned to its owner's hand only if it's still on the battlefield when its triggered ability resolves. If it dies or goes to another zone before then, it will stay where it is.
+- 2023-06-16 (wotc): You don't have to attack with the creature with dash unless another ability says you do.

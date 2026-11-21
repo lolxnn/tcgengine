@@ -1,0 +1,11 @@
+name: Tender Wildguide
+oracle_id: 74868bc0-6081-4f46-a2c6-9521cd5465aa
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Possum Druid
+power/toughness: 2/2
+oracle_text:
+  Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  {T}: Add one mana of any color.
+  {T}: Put a +1/+1 counter on this creature.
+keywords: Offspring

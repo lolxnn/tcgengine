@@ -2055,3 +2055,93 @@ fn delve() {
     assert!(v.players[0].graveyard.iter().all(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Delver Bolt")));
     assert_eq!(v.exile.len(), 2, "both Forests exiled");
 }
+
+/// Drives a cast to resolution: `cost` picks the casting-cost option, `optional` answers each
+/// optional additional cost, `parts` pays cost choices.
+fn cast_driving(d: &mut tcg_harness::Driver, name: &str, cost: Option<u32>, optional: u32, parts: Vec<Response>) {
+    let o = d.find(P0, name, false);
+    d.answer(Response::Cast(o));
+    let mut parts = parts;
+    for _ in 0..40 {
+        match d.pending() {
+            DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::CastingCost, .. } if cost.is_some() => {
+                d.answer(Response::Number(cost.unwrap()))
+            }
+            DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::OptionalCost(_), .. } => {
+                d.answer(Response::Number(optional))
+            }
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(core::mem::take(&mut parts)),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+}
+
+/// 702.109a Dash: cast for its dash cost, it has haste and returns to its owner's hand at the
+/// beginning of the next end step.
+/// CR: 702.109a
+#[test]
+fn dash() {
+    let src = r#"(card "Dasher" (cost {3}{R}) (types creature) (pt 3 3) (keyword dash {R}))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Dasher"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_driving(&mut d, "Dasher", Some(1), 0, vec![]);
+    let o = d.find(P0, "Dasher", true);
+    assert!(d.game.chars(o).unwrap().has("haste"), "dashed: haste");
+    d.pass_until(|g| g.step() == Some(tcg_kernel::Step::Cleanup) || g.turn_number() == 2);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.players[0].hand.iter().any(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Dasher")), "back to hand");
+}
+
+/// 702.175a Offspring: paid, a 1/1 token copy as it enters.
+/// CR: 702.175a
+#[test]
+fn offspring() {
+    let src = r#"(card "Breeder" (cost {1}{G}) (types creature) (pt 3 3) (keyword offspring {2}))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Forest"; 4], hand: vec!["Breeder"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_driving(&mut d, "Breeder", None, 1, vec![]);
+    let v = d.game.view(Audience::Omniscient);
+    let mut pts: Vec<(Option<i32>, bool)> = v
+        .battlefield
+        .iter()
+        .filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Breeder"))
+        .map(|o| (d.game.chars(o.id).unwrap().power, o.token))
+        .collect();
+    pts.sort();
+    assert_eq!(pts, vec![(Some(1), true), (Some(3), false)]);
+}
+
+/// 702.166a Bargain: sacrificing an artifact, enchantment, or token as the spell is cast; then it
+/// was bargained (702.166b).
+/// CR: 702.166a, 702.166b
+#[test]
+fn bargain() {
+    let src = r#"(card "Deal" (cost {0}) (types sorcery) (keyword bargain)
+  (spell (if (holds this (cast-via bargain)) (draw you 2) :else (draw you 1))))
+(card "Trinket" (cost {0}) (types artifact))"#;
+    for pay in [0, 1] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Trinket"], hand: vec!["Deal"], ..Spec::default() },
+            Spec::default(),
+        );
+        let t = d.find(P0, "Trinket", true);
+        let before = d.game.view(Audience::Omniscient).players[0].hand.len();
+        cast_driving(&mut d, "Deal", None, pay, vec![Response::Object(t)]);
+        let v = d.game.view(Audience::Omniscient);
+        assert_eq!(v.players[0].hand.len(), before - 1 + 1 + pay as usize, "bargained: one more card");
+        let trinket = v.battlefield.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Trinket"));
+        assert_eq!(trinket, pay == 0, "sacrificed only when bargained");
+    }
+}

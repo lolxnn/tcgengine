@@ -1,0 +1,12 @@
+name: Hamlet Glutton
+oracle_id: aa1b7cdd-0296-418c-ac3b-7ad3c51f1760
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  This spell costs {2} less to cast if it's bargained.
+  Trample
+  When this creature enters, you gain 3 life.
+keywords: Trample, Bargain

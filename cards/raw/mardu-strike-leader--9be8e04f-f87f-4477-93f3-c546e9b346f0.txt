@@ -1,0 +1,10 @@
+name: Mardu Strike Leader
+oracle_id: 9be8e04f-f87f-4477-93f3-c546e9b346f0
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature attacks, create a 2/1 black Warrior creature token.
+  Dash {3}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+keywords: Dash

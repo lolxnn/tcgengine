@@ -1,0 +1,10 @@
+name: Steelburr Champion
+oracle_id: f3b82966-c474-4825-8beb-58a180c0b26a
+layout: token
+mana_cost: {2}{W}
+type_line: Token Creature — Mouse Soldier
+power/toughness: 1/1
+oracle_text:
+  Vigilance
+  Whenever an opponent casts a noncreature spell, put a +1/+1 counter on this creature. (This token's mana cost is {2}{W}.)
+keywords: Vigilance
