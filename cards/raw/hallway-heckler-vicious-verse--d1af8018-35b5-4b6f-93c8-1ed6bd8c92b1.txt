@@ -1,0 +1,17 @@
+name: Hallway Heckler // Vicious Verse
+oracle_id: d1af8018-35b5-4b6f-93c8-1ed6bd8c92b1
+layout: prepare
+faces: 2
+face 1: Hallway Heckler
+  mana_cost: {2}{R}
+  type_line: Creature — Elemental Sorcerer
+  power/toughness: 2/3
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    {T}, Discard a card: Draw a card.
+face 2: Vicious Verse
+  mana_cost: {B/R}
+  type_line: Sorcery
+  oracle_text:
+    Vicious Verse deals 1 damage to target opponent.
+keywords: Prepared

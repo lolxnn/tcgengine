@@ -1,0 +1,14 @@
+(card "Spotter Thopter"
+  (oracle-id "ccf13531-60bd-4ebd-9a5b-68e2d05ce620")
+  (cost {8})
+  (types artifact creature)
+  (subtypes thopter)
+  (pt 4 5)
+  ; Prototype {3}{U} — 2/3
+  (prototype {3}{U} 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, scry X, where X is its power.
+  ; (Its power as the ability resolves, or as it last existed on the battlefield: ruling.)
+  (triggered (enters x (is this))
+    (scry you (power this))))

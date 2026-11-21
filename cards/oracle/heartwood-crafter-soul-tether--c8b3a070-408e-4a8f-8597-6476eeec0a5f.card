@@ -1,0 +1,23 @@
+(card "Heartwood Crafter"
+  (oracle-id "c8b3a070-408e-4a8f-8597-6476eeec0a5f")
+  (cost {G})
+  (types creature)
+  (subtypes elf artificer)
+  (pt 1 1)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  ; {T}: Add {C}. This mana can't be spent to cast spells from your hand.
+  ; (106.6: as Vhal, Candlekeep Researcher: a spell cast from your hand was put onto the stack
+  ; from your hand this turn, 601.2a; a card still in your hand is one you'd cast from there.)
+  (activated (cost (tap))
+    (add-mana you {C}
+      :only (not (and spell (or (in-zone hand) (arrived-this-turn :from hand))))))
+  (prepare-spell "Soul Tether"
+    (cost {2}{R/G})
+    (types sorcery)
+    ; Create a Heartwood token. (It's a red and green artifact with "{T}: Add {R} or {G}.")
+    ; (A predefined token, 111.10: a red and green Heartwood artifact.)
+    (spell
+      (create-tokens 1
+        (token "Heartwood" (types artifact) (subtypes heartwood) (colors red green)
+          (activated (cost (tap)) (add-mana you (one-of R G))))))))

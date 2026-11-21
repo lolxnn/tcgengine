@@ -12,6 +12,5 @@
     (target t (players))
     (may :by you
       (search c you library (subtype curse) 1)
-      (as m (move c :to battlefield))
-      (for-each a m (attach a t))
+      (move c :to battlefield :attached-to t)
       (shuffle you))))

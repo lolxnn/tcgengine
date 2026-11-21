@@ -1,0 +1,16 @@
+name: Grave Researcher // Reanimate
+oracle_id: 6cb8b8c4-0674-4f14-9d89-010969fbb80e
+layout: prepare
+faces: 2
+face 1: Grave Researcher
+  mana_cost: {2}{B}
+  type_line: Creature — Troll Warlock
+  power/toughness: 3/3
+  oracle_text:
+    At the beginning of your upkeep, surveil 1. Then if there are three or more creature cards in your graveyard, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Reanimate
+  mana_cost: {B}
+  type_line: Sorcery
+  oracle_text:
+    Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.
+keywords: Surveil, Prepared

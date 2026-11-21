@@ -1,0 +1,17 @@
+(card "Hallway Heckler"
+  (oracle-id "d1af8018-35b5-4b6f-93c8-1ed6bd8c92b1")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental sorcerer)
+  (pt 2 3)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  ; {T}, Discard a card: Draw a card.
+  (activated (cost (tap) (discard d (cards-in you hand))) (draw you 1))
+  (prepare-spell "Vicious Verse"
+    (cost {B/R})
+    (types sorcery)
+    ; Vicious Verse deals 1 damage to target opponent.
+    (spell
+      (target p (opponents))
+      (damage this 1 p))))

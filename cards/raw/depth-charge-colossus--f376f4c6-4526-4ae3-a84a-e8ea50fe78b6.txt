@@ -1,0 +1,11 @@
+name: Depth Charge Colossus
+oracle_id: f376f4c6-4526-4ae3-a84a-e8ea50fe78b6
+layout: prototype
+mana_cost: {9}
+type_line: Artifact Creature — Dreadnought
+power/toughness: 9/9
+oracle_text:
+  Prototype {4}{U}{U} — 6/6 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  This creature doesn't untap during your untap step.
+  {3}: Untap this creature.
+keywords: Prototype

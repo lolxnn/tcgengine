@@ -1,0 +1,17 @@
+name: Heartwood Crafter // Soul Tether
+oracle_id: c8b3a070-408e-4a8f-8597-6476eeec0a5f
+layout: prepare
+faces: 2
+face 1: Heartwood Crafter
+  mana_cost: {G}
+  type_line: Creature — Elf Artificer
+  power/toughness: 1/1
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    {T}: Add {C}. This mana can't be spent to cast spells from your hand.
+face 2: Soul Tether
+  mana_cost: {2}{R/G}
+  type_line: Sorcery
+  oracle_text:
+    Create a Heartwood token. (It's a red and green artifact with "{T}: Add {R} or {G}.")
+keywords: Prepared

@@ -1,0 +1,13 @@
+(card "Leech Collector"
+  (oracle-id "84bb960c-c34e-4979-8c0f-893c85cee27d")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human warlock)
+  (pt 2 2)
+  ; Whenever you gain life for the first time each turn, this creature becomes prepared.
+  (triggered (gains-life you) :nth 1 (prepare this))
+  (prepare-spell "Bloodletting"
+    (cost {B})
+    (types sorcery)
+    ; Each opponent loses 2 life.
+    (spell (for-each p (opponents) (lose-life p 2)))))

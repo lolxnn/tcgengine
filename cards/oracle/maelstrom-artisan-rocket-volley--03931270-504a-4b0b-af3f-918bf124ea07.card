@@ -1,0 +1,17 @@
+(card "Maelstrom Artisan"
+  (oracle-id "03931270-504a-4b0b-af3f-918bf124ea07")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes minotaur sorcerer)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Rocket Volley"
+    (cost {1}{R})
+    (types sorcery)
+    ; Destroy target nonbasic land.
+    (spell
+      (target t (permanents (and land (not (supertype basic)))))
+      (destroy t))))

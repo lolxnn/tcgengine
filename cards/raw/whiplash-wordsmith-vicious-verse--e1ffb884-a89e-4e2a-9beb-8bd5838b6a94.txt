@@ -1,0 +1,17 @@
+name: Whiplash Wordsmith // Vicious Verse
+oracle_id: e1ffb884-a89e-4e2a-9beb-8bd5838b6a94
+layout: prepare
+faces: 2
+face 1: Whiplash Wordsmith
+  mana_cost: {3}{B/R}
+  type_line: Creature — Vampire Sorcerer
+  power/toughness: 3/3
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    As long as an opponent was dealt noncombat damage this turn, this creature has flying and haste.
+face 2: Vicious Verse
+  mana_cost: {B/R}
+  type_line: Sorcery
+  oracle_text:
+    Vicious Verse deals 1 damage to target opponent.
+keywords: Prepared

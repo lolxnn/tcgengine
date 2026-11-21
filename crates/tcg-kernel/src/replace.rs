@@ -56,6 +56,8 @@ struct Pend {
     applied: Vec<RuleKey>,
     /// 903.9b: its owner has been asked about the command zone for this event.
     commander_asked: bool,
+    /// 303.4f: what this Aura will enchant has been settled for this event.
+    aura_asked: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -66,6 +68,8 @@ enum Wait {
     May(Box<(EventRule, Vec<Value>)>),
     /// 903.9b: whether to put this commander into the command zone instead.
     Commander,
+    /// 303.4f: what this Aura entering the battlefield will enchant.
+    Aura(ObjectId),
 }
 
 #[derive(Clone, Debug)]
@@ -85,6 +89,7 @@ impl ProposeFrame {
                 lineage: inherit.map(|i| i.lineage),
                 applied: inherit.map(|i| i.applied.clone()).unwrap_or_default(),
                 commander_asked: false,
+                aura_asked: false,
             })
             .collect();
         ProposeFrame { queue, done: Vec::new(), wait: None }
@@ -94,7 +99,14 @@ impl ProposeFrame {
     pub fn mixed(events: Vec<(Cause, Event)>) -> ProposeFrame {
         let queue = events
             .into_iter()
-            .map(|(cause, event)| Pend { event, cause, lineage: None, applied: Vec::new(), commander_asked: false })
+            .map(|(cause, event)| Pend {
+                event,
+                cause,
+                lineage: None,
+                applied: Vec::new(),
+                commander_asked: false,
+                aura_asked: false,
+            })
             .collect();
         ProposeFrame { queue, done: Vec::new(), wait: None }
     }
@@ -131,6 +143,101 @@ impl Game {
                     return Next::Then(propose(Cause::Procedure, follow));
                 }
                 return Next::Pop;
+            }
+            // 303.4f: an Aura entering the battlefield other than by resolving as an Aura spell: the
+            // player putting it there chooses what it will enchant (not targeted); 303.4g: with
+            // nothing it could enchant, it stays where it is (found by XMage's AttachmentTest:
+            // Replenish returned an Aura with nothing to enchant, and its enters trigger fired).
+            if let Event::Move { object, to: Zone::Battlefield, controller, .. } = f.queue[0].event
+                && !f.queue[0].aura_asked
+                && let Some(o) = self.state.object(object).cloned()
+                && !matches!(o.zone, Zone::Stack | Zone::Staging)
+                && self.db.def(o.card).subtypes.iter().any(|s| s == "aura")
+            {
+                f.queue[0].aura_asked = true;
+                let preset = f.queue.iter().chain(f.done.iter()).any(|p| {
+                    matches!(p.event, Event::Attach { object: a, .. } | Event::AttachPlayer { object: a, .. } if a == object)
+                });
+                if let (false, Some(t)) = (preset, self.aura_targets(o.card).first()) {
+                    let you = controller.unwrap_or(o.owner);
+                    let ctx = crate::interp::Ctx { this: object, you, it: None };
+                    let cands: Vec<crate::protocol::TargetChoice> = {
+                        use crate::protocol::TargetChoice;
+                        let mut v = Vec::new();
+                        match &t.from {
+                            tcg_ir::Expr::PlayersOrObjects { players, objects } => {
+                                if *players {
+                                    v.extend(
+                                        self.state
+                                            .turn_order_from(self.state.active())
+                                            .into_iter()
+                                            .map(TargetChoice::Player),
+                                    );
+                                }
+                                v.extend(self.eval(ctx, &[], objects).objects().into_iter().map(TargetChoice::Object));
+                            }
+                            e => match self.eval(ctx, &[], e) {
+                                Value::Players(ps) => v.extend(ps.into_iter().map(TargetChoice::Player)),
+                                x => v.extend(x.objects().into_iter().map(TargetChoice::Object)),
+                            },
+                        }
+                        // 702.16c: not something with protection from it.
+                        v.retain(|c| match c {
+                            TargetChoice::Object(x) => !self
+                                .legal_mods(crate::chars::Subject::Object(*x))
+                                .iter()
+                                .any(|(m, mctx)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*mctx, &[], object, p))),
+                            TargetChoice::Player(_) => true,
+                        });
+                        v
+                    };
+                    let objs: Vec<ObjectId> = cands
+                        .iter()
+                        .filter_map(|c| match c {
+                            crate::protocol::TargetChoice::Object(x) => Some(*x),
+                            _ => None,
+                        })
+                        .collect();
+                    let players: Vec<PlayerId> = cands
+                        .iter()
+                        .filter_map(|c| match c {
+                            crate::protocol::TargetChoice::Player(p) => Some(*p),
+                            _ => None,
+                        })
+                        .collect();
+                    if objs.is_empty() && players.is_empty() {
+                        f.queue.remove(0);
+                        continue;
+                    }
+                    // One possibility: no choice to make.
+                    if objs.len() + players.len() == 1 {
+                        let e = match (objs.first(), players.first()) {
+                            (Some(&to), _) => Event::Attach { object, to, from: None },
+                            (None, Some(&to)) => Event::AttachPlayer { object, to },
+                            _ => unreachable!(),
+                        };
+                        let cause = f.queue[0].cause;
+                        f.queue.insert(
+                            1,
+                            Pend {
+                                event: e,
+                                cause,
+                                lineage: None,
+                                applied: Vec::new(),
+                                commander_asked: false,
+                                aura_asked: false,
+                            },
+                        );
+                        continue;
+                    }
+                    f.wait = Some(Wait::Aura(object));
+                    let kind = if objs.is_empty() {
+                        DecisionKind::ChoosePlayer { reason: Reason::Effect, among: players }
+                    } else {
+                        DecisionKind::ChooseObject { reason: Reason::Effect, from: objs, remaining: 1, can_stop: false }
+                    };
+                    return Next::Ask(Frame::Propose(f), you, kind);
+                }
             }
             // 903.9b: a commander that would be put into its owner's hand or library may be put
             // into the command zone instead: its owner chooses (this may apply again to the same
@@ -215,7 +322,14 @@ impl Game {
                     for (i, r) in results.into_iter().enumerate() {
                         f.queue.insert(
                             i,
-                            Pend { event: r, cause, lineage: None, applied: Vec::new(), commander_asked: false },
+                            Pend {
+                                event: r,
+                                cause,
+                                lineage: None,
+                                applied: Vec::new(),
+                                commander_asked: false,
+                                aura_asked: false,
+                            },
                         );
                     }
                 }
@@ -258,6 +372,27 @@ impl Game {
                     *to = Zone::Command;
                     *position = Position::Top;
                 }
+                Next::Keep(Frame::Propose(f))
+            }
+            // 303.4f: attached as it enters (a companion event after the move).
+            (Some(Wait::Aura(object)), r) => {
+                let e = match r {
+                    Response::Object(to) => Event::Attach { object, to, from: None },
+                    Response::Player(to) => Event::AttachPlayer { object, to },
+                    r => unreachable!("an Aura's choice {r:?}"),
+                };
+                let cause = f.queue[0].cause;
+                f.queue.insert(
+                    1,
+                    Pend {
+                        event: e,
+                        cause,
+                        lineage: None,
+                        applied: Vec::new(),
+                        commander_asked: false,
+                        aura_asked: false,
+                    },
+                );
                 Next::Keep(Frame::Propose(f))
             }
             (w, r) => unreachable!("propose response {r:?} while waiting for {w:?}"),
@@ -351,6 +486,7 @@ impl Game {
                                     lineage: None,
                                     applied: Vec::new(),
                                     commander_asked: false,
+                                    aura_asked: false,
                                 },
                             );
                         }
@@ -369,6 +505,7 @@ impl Game {
                                     lineage: None,
                                     applied: Vec::new(),
                                     commander_asked: false,
+                                    aura_asked: false,
                                 },
                             );
                         }
@@ -583,6 +720,7 @@ impl Game {
                 match p.cause {
                     Some(PatCause::Discard) if !matches!(cause, Cause::Discard | Cause::Cycle) => return None,
                     Some(PatCause::Cycle) if cause != Cause::Cycle => return None,
+                    Some(PatCause::Resolve) if cause != Cause::Resolve => return None,
                     // 701.19c: a destruction that can't be regenerated, or of something that can't be.
                     Some(PatCause::Destroy)
                         if cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>

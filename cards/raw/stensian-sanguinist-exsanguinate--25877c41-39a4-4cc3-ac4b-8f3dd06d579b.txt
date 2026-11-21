@@ -1,0 +1,16 @@
+name: Stensian Sanguinist // Exsanguinate
+oracle_id: 25877c41-39a4-4cc3-ac4b-8f3dd06d579b
+layout: prepare
+faces: 2
+face 1: Stensian Sanguinist
+  mana_cost: {1}{B}
+  type_line: Creature — Vampire Cleric
+  power/toughness: 2/2
+  oracle_text:
+    Whenever you attack, target creature gains deathtouch until end of turn. Whenever that creature deals combat damage to a player this combat, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Exsanguinate
+  mana_cost: {X}{B}{B}
+  type_line: Sorcery
+  oracle_text:
+    Each opponent loses X life. You gain life equal to the life lost this way.
+keywords: Prepared

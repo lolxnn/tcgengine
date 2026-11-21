@@ -1,0 +1,14 @@
+(card "Phyrexian Fleshgorger"
+  (oracle-id "d3a5a830-cd14-49da-9412-c50049c74c92")
+  (cost {7})
+  (types artifact creature)
+  (subtypes phyrexian wurm)
+  (pt 7 5)
+  ; Prototype {1}{B}{B} — 3/3
+  (prototype {1}{B}{B} 3 3)
+  ; Menace, lifelink
+  (keyword menace)
+  (keyword lifelink)
+  ; Ward—Pay life equal to this creature's power.
+  ; (Ruling: its power as the ward ability resolves, or as it last existed on the battlefield.)
+  (keyword ward (cost (pay-life (power this)))))

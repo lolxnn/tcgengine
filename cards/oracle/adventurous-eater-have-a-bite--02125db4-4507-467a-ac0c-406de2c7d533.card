@@ -1,0 +1,13 @@
+(card "Adventurous Eater"
+  (oracle-id "02125db4-4507-467a-ac0c-406de2c7d533")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human warlock)
+  (pt 3 2)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Have a Bite"
+    (cost {B})
+    (types sorcery)
+    ; Put a +1/+1 counter on target creature. You gain 1 life.
+    (spell (target t creature-permanent) (put-counters t +1/+1 1) (gain-life you 1))))

@@ -1,0 +1,18 @@
+(card "Vastlands Scavenger"
+  (oracle-id "3a97bc8d-bd81-468e-9277-eba4fac11ee0")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes bear druid)
+  (pt 4 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Bind to Life"
+    (cost {4}{G})
+    (types instant)
+    ; Mill seven cards. Then put a creature card from among them onto the battlefield.
+    (spell
+      (as milled (mill you 7))
+      (choose c (objects graveyard (and (is milled) creature)) :by you)
+      (move c :to battlefield))))

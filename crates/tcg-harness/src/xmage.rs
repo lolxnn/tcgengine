@@ -65,6 +65,8 @@ enum Act {
         attacker: String,
     },
     Wait,
+    /// waitStackResolved(…, true): until the object on top when it began has resolved.
+    WaitOne(Option<ObjectId>),
     /// checkPlayableAbility: whether a cast ("Cast Name") or an ability is available now.
     Check {
         text: String,
@@ -387,6 +389,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     }
                     "block" => Act::Block { blocker: arg(5), attacker: arg(6) },
                     "wait" => Act::Wait,
+                    "wait-one" => Act::WaitOne(None),
                     "check" => Act::Check { text: arg(5), want: arg(6) == "yes" },
                     _ => return Outcome::Unsupported(format!("action {kind}")),
                 };
@@ -509,6 +512,23 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 match next {
                     None => Response::Pass,
                     Some(a) => match &a.act {
+                        Act::WaitOne(top) => {
+                            let now = g.view(Audience::Omniscient).stack.last().map(|o| o.id);
+                            let watched = *top;
+                            match watched {
+                                None if now.is_some() => {
+                                    a.act = Act::WaitOne(now);
+                                    Response::Pass
+                                }
+                                Some(t) if g.view(Audience::Omniscient).stack.iter().any(|o| o.id == t) => {
+                                    Response::Pass
+                                }
+                                _ => {
+                                    a.done = true;
+                                    continue;
+                                }
+                            }
+                        }
                         Act::Wait => {
                             if g.stack_len() > 0 {
                                 Response::Pass
@@ -949,7 +969,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         }
     }
     for a in &actions {
-        if !a.done && !matches!(a.act, Act::Wait) && (a.turn, order(a.step)) < (stop.0, order(stop.1)) {
+        if !a.done && !matches!(a.act, Act::Wait | Act::WaitOne(_)) && (a.turn, order(a.step)) < (stop.0, order(stop.1))
+        {
             fails.push(format!("action not performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
         }
     }

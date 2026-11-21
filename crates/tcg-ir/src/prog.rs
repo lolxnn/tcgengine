@@ -64,6 +64,8 @@ pub enum Pred {
     Transformed,
     /// 723.3a: a permanent with the prepared designation.
     Prepared,
+    /// 601.2a: a spell cast from this zone ("if you cast it from your hand"); a copy wasn't cast.
+    CastFrom(ZoneName),
     Tapped,
     Untapped,
     /// 107.4f: a Phyrexian mana symbol in its mana cost ("a spell with {P} in its mana cost").
@@ -363,6 +365,9 @@ pub enum Verb {
         /// 712.14: onto the battlefield transformed, back face up (`:transformed`; a card without
         /// a back face enters front face up).
         transformed: bool,
+        /// 303.4f: an Aura put onto the battlefield attached to this object or player
+        /// (`:attached-to X`): the effect says what it enchants, so its player doesn't choose.
+        attached_to: Option<Expr>,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {
@@ -1261,6 +1266,9 @@ pub enum PatCause {
     TapForMana,
     /// 701.21a: sacrificed (as a cost or by an effect).
     Sacrifice,
+    /// 608.2n: a spell put into a zone as the last step of its resolution ("as it resolves"),
+    /// not countered or moved by an effect; on `moves` patterns (`:resolves`).
+    Resolve,
 }
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.

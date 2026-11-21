@@ -1,0 +1,16 @@
+name: Kirol, History Buff // Pack a Punch
+oracle_id: df1c0d06-2109-4297-9271-8a003fc892bc
+layout: prepare
+faces: 2
+face 1: Kirol, History Buff
+  mana_cost: {R}{W}
+  type_line: Legendary Creature — Vampire Cleric
+  power/toughness: 2/3
+  oracle_text:
+    Whenever one or more cards leave your graveyard, Kirol becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Pack a Punch
+  mana_cost: {1}{R}{W}
+  type_line: Sorcery
+  oracle_text:
+    Mill a card. Put two +1/+1 counters on target creature. It gains trample until end of turn.
+keywords: Prepared, Mill

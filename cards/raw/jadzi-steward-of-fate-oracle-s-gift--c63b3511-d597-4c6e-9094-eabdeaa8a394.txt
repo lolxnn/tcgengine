@@ -1,0 +1,17 @@
+name: Jadzi, Steward of Fate // Oracle's Gift
+oracle_id: c63b3511-d597-4c6e-9094-eabdeaa8a394
+layout: prepare
+faces: 2
+face 1: Jadzi, Steward of Fate
+  mana_cost: {2}{U}
+  type_line: Legendary Creature — Human Wizard
+  power/toughness: 2/4
+  oracle_text:
+    Jadzi enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    When Jadzi enters, draw two cards, then discard two cards.
+face 2: Oracle's Gift
+  mana_cost: {X}{X}{U}
+  type_line: Sorcery
+  oracle_text:
+    Create X 0/0 green and blue Fractal creature tokens, then put X +1/+1 counters on each Fractal you control.
+keywords: Prepared

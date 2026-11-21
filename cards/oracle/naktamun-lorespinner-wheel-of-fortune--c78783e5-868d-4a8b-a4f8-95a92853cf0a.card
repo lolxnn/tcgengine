@@ -1,0 +1,17 @@
+(card "Naktamun Lorespinner"
+  (oracle-id "c78783e5-868d-4a8b-a4f8-95a92853cf0a")
+  (cost {2}{R})
+  (types creature)
+  (subtypes jackal wizard)
+  (pt 3 3)
+  ; At the beginning of your upkeep, if a player has one or fewer cards in hand, this creature becomes prepared.
+  (triggered (step-begins upkeep :of you)
+    :if (some-player q (players) (<= (count (cards-in q hand)) 1))
+    (prepare this))
+  (prepare-spell "Wheel of Fortune"
+    (cost {2}{R})
+    (types sorcery)
+    ; Each player discards their hand, then draws seven cards.
+    (spell
+      (each-player p (discard (cards-in p hand)))
+      (for-each p (players) (draw p 7)))))

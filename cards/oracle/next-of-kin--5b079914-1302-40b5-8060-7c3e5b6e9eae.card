@@ -16,5 +16,4 @@
         (delayed (step-begins end) :once
           (for-each k m
             (if (and (holds k (and creature (in-zone battlefield))) (holds aura (in-zone graveyard)))
-              (as r (move aura :to battlefield))
-              (for-each a r (attach a k)))))))))
+              (move aura :to battlefield :attached-to k))))))))

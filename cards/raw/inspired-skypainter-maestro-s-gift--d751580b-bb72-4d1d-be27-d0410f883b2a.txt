@@ -1,0 +1,17 @@
+name: Inspired Skypainter // Maestro's Gift
+oracle_id: d751580b-bb72-4d1d-be27-d0410f883b2a
+layout: prepare
+faces: 2
+face 1: Inspired Skypainter
+  mana_cost: {U}{R}
+  type_line: Creature — Lizard Wizard
+  power/toughness: 2/2
+  oracle_text:
+    Flying
+    When this creature enters and whenever one or more creature tokens you control deal combat damage to a player, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Maestro's Gift
+  mana_cost: {3}{U}{R}
+  type_line: Sorcery
+  oracle_text:
+    Create a token that's a copy of target creature you control. That token gains haste until end of turn.
+keywords: Flying, Prepared

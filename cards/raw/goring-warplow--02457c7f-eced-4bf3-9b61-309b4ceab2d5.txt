@@ -1,0 +1,10 @@
+name: Goring Warplow
+oracle_id: 02457c7f-eced-4bf3-9b61-309b4ceab2d5
+layout: prototype
+mana_cost: {6}
+type_line: Artifact Creature — Construct
+power/toughness: 5/4
+oracle_text:
+  Prototype {1}{B} — 1/1 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Deathtouch
+keywords: Prototype, Deathtouch

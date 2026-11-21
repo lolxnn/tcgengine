@@ -1,0 +1,17 @@
+name: Prudent Fateseer // Peer Review
+oracle_id: 63f67baa-3f37-41b8-9ee6-3c37f828917d
+layout: prepare
+faces: 2
+face 1: Prudent Fateseer
+  mana_cost: {1}{W/U}{W/U}
+  type_line: Creature — Dwarf Wizard
+  power/toughness: 1/4
+  oracle_text:
+    This creature enters prepared.
+    Whenever you scry or surveil, creatures you control get +1/+0 until end of turn. This ability triggers only once each turn.
+face 2: Peer Review
+  mana_cost: {2}{W/U}
+  type_line: Sorcery
+  oracle_text:
+    Create a 2/2 colorless Wizard Soldier creature token named Cadet. Surveil 1.
+keywords: Surveil, Prepared

@@ -1,0 +1,10 @@
+(card "Boulderbranch Golem"
+  (oracle-id "82caf3e2-da42-4851-b4db-546e2403c4bf")
+  (cost {7})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 6 5)
+  ; Prototype {3}{G} — 3/3
+  (prototype {3}{G} 3 3)
+  ; When this creature enters, you gain life equal to its power.
+  (triggered (enters x (is this)) (gain-life you (power this))))

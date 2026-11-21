@@ -1,0 +1,17 @@
+name: Quill-Blade Laureate // Twofold Intent
+oracle_id: bd9d3a70-faed-4bc6-97d8-1601b36cdb21
+layout: prepare
+faces: 2
+face 1: Quill-Blade Laureate
+  mana_cost: {1}{W}
+  type_line: Creature — Human Cleric
+  power/toughness: 1/1
+  oracle_text:
+    Double strike
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Twofold Intent
+  mana_cost: {1}{W}
+  type_line: Sorcery
+  oracle_text:
+    Target creature gets +1/+0 and gains double strike until end of turn.
+keywords: Prepared, Double strike

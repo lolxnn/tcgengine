@@ -29,7 +29,7 @@ keyword/daybound and nightbound	open	702.145		35	35	1ed2d8e0-462b-468e-8fd3-1f3c
 keyword/empower jace	open	701.71		35	33			the empower jace keyword
 keyword/evoke	open	702.74		35	33			the evoke keyword
 keyword/max speed	open	702.178		34	0			the max speed keyword
-keyword/rebound	open	702.88		34	34	0a911cb2-caae-4378-bf09-1c5b0751dd35,4c7f3fbf-6b68-492f-893d-853c73cfa463		the rebound keyword
+keyword/rebound	built	702.88		34	34	0a911cb2-caae-4378-bf09-1c5b0751dd35,4c7f3fbf-6b68-492f-893d-853c73cfa463		the rebound keyword
 keyword/incubate	open	701.53		33	33			the incubate keyword
 keyword/storm	open	702.40		33	31	ebd2d760-5ad8-4027-b124-171822f3edfe		the storm keyword
 keyword/discover	open	701.57		32	30			the discover keyword

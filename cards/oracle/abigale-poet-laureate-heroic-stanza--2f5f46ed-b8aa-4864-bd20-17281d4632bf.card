@@ -1,0 +1,16 @@
+(card "Abigale, Poet Laureate"
+  (oracle-id "2f5f46ed-b8aa-4864-bd20-17281d4632bf")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird bard)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a creature spell, Abigale becomes prepared.
+  (triggered (casts s creature :by you) (prepare this))
+  (prepare-spell "Heroic Stanza"
+    (cost {1}{W/B})
+    (types sorcery)
+    ; Put a +1/+1 counter on target creature.
+    (spell (target t creature-permanent) (put-counters t +1/+1 1))))

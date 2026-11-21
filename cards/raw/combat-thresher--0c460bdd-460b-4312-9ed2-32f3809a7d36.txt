@@ -1,0 +1,11 @@
+name: Combat Thresher
+oracle_id: 0c460bdd-460b-4312-9ed2-32f3809a7d36
+layout: prototype
+mana_cost: {7}
+type_line: Artifact Creature — Construct
+power/toughness: 3/3
+oracle_text:
+  Prototype {2}{W} — 1/1 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Double strike
+  When this creature enters, draw a card.
+keywords: Double strike, Prototype

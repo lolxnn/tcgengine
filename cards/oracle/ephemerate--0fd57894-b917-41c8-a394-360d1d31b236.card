@@ -1,0 +1,12 @@
+(card "Ephemerate"
+  (oracle-id "0fd57894-b917-41c8-a394-360d1d31b236")
+  (cost {W})
+  (types instant)
+  ; Exile target creature you control, then return it to the battlefield under its owner's
+  ; control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as e (exile t))
+    (move e :to battlefield))
+  ; Rebound
+  (keyword rebound))

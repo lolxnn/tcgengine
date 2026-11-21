@@ -1,0 +1,16 @@
+name: Naktamun Lorespinner // Wheel of Fortune
+oracle_id: c78783e5-868d-4a8b-a4f8-95a92853cf0a
+layout: prepare
+faces: 2
+face 1: Naktamun Lorespinner
+  mana_cost: {2}{R}
+  type_line: Creature — Jackal Wizard
+  power/toughness: 3/3
+  oracle_text:
+    At the beginning of your upkeep, if a player has one or fewer cards in hand, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Wheel of Fortune
+  mana_cost: {2}{R}
+  type_line: Sorcery
+  oracle_text:
+    Each player discards their hand, then draws seven cards.
+keywords: Prepared

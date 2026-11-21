@@ -1,0 +1,16 @@
+(card "Stingerquill Voxmancer"
+  (oracle-id "e8f755f7-ec93-4d2e-bffc-c719984fa13d")
+  (cost {B/R})
+  (types creature)
+  (subtypes goblin sorcerer)
+  (pt 1 2)
+  ; At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared.
+  (triggered (step-begins upkeep :of you) :if (not (holds this prepared))
+    (prepare this))
+  (prepare-spell "Vicious Verse"
+    (cost {B/R})
+    (types sorcery)
+    ; Vicious Verse deals 1 damage to target opponent.
+    (spell
+      (target p (opponents))
+      (damage this 1 p))))

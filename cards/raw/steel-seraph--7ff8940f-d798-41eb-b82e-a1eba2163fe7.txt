@@ -1,0 +1,11 @@
+name: Steel Seraph
+oracle_id: 7ff8940f-d798-41eb-b82e-a1eba2163fe7
+layout: prototype
+mana_cost: {6}
+type_line: Artifact Creature — Angel
+power/toughness: 5/4
+oracle_text:
+  Prototype {1}{W}{W} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Flying
+  At the beginning of combat on your turn, target creature you control gains your choice of flying, vigilance, or lifelink until end of turn.
+keywords: Prototype, Flying, Vigilance

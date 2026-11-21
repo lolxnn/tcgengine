@@ -1,0 +1,16 @@
+name: Yavimaya Bloomsage // Channel
+oracle_id: d9068051-b51c-4700-b492-30b148e3a72c
+layout: prepare
+faces: 2
+face 1: Yavimaya Bloomsage
+  mana_cost: {2}{G}
+  type_line: Creature — Dryad Druid
+  power/toughness: 2/2
+  oracle_text:
+    At the beginning of your end step, put a +1/+1 counter on target creature you control. Then if that creature has power 7 or greater, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Channel
+  mana_cost: {G}{G}
+  type_line: Sorcery
+  oracle_text:
+    Until end of turn, any time you could activate a mana ability, you may pay 1 life. If you do, add {C}.
+keywords: Prepared

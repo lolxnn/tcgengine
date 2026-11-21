@@ -1,0 +1,16 @@
+name: Studious First-Year // Rampant Growth
+oracle_id: 58b0c737-0a84-4f9a-b3b7-300c5de43874
+layout: prepare
+faces: 2
+face 1: Studious First-Year
+  mana_cost: {G}
+  type_line: Creature — Bear Wizard
+  power/toughness: 1/1
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Rampant Growth
+  mana_cost: {1}{G}
+  type_line: Sorcery
+  oracle_text:
+    Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+keywords: Prepared

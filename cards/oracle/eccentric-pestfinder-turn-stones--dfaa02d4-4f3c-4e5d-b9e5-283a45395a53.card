@@ -1,0 +1,18 @@
+(card "Eccentric Pestfinder"
+  (oracle-id "dfaa02d4-4f3c-4e5d-b9e5-283a45395a53")
+  (cost {2}{B}{G})
+  (types creature)
+  (subtypes troll druid)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; At the beginning of each end step, if you gained life this turn, this creature becomes prepared.
+  (triggered (step-begins end) :if (> (life-gained-this-turn you) 0) (prepare this))
+  (prepare-spell "Turn Stones"
+    (cost {B}{G})
+    (types sorcery)
+    ; For each opponent, you create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+    (spell
+      (create-tokens (count (opponents))
+        (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+          (triggered (dies x (is this)) (gain-life you 1)))))))

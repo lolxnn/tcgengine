@@ -1,0 +1,13 @@
+(card "Bloodline Recollector"
+  (oracle-id "c8e9a7e1-28ae-40e3-8715-1bb0aa2057c7")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire warlock)
+  (pt 2 2)
+  ; At the beginning of each end step, if three or more creatures died this turn, this creature becomes prepared.
+  (triggered (step-begins end) :if (>= (this-turn (dies d creature)) 3) (prepare this))
+  (prepare-spell "Ancestral Craving"
+    (cost {B})
+    (types instant)
+    ; Target player draws three cards and loses 3 life.
+    (spell (target p (players)) (draw p 3) (lose-life p 3))))

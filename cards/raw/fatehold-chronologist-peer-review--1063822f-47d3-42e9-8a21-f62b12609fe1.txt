@@ -1,0 +1,17 @@
+name: Fatehold Chronologist // Peer Review
+oracle_id: 1063822f-47d3-42e9-8a21-f62b12609fe1
+layout: prepare
+faces: 2
+face 1: Fatehold Chronologist
+  mana_cost: {1}{W/U}
+  type_line: Creature — Bird Wizard
+  power/toughness: 1/2
+  oracle_text:
+    Flying
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Peer Review
+  mana_cost: {2}{W/U}
+  type_line: Sorcery
+  oracle_text:
+    Create a 2/2 colorless Wizard Soldier creature token named Cadet. Surveil 1.
+keywords: Flying, Surveil, Prepared

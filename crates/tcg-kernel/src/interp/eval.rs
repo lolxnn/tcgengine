@@ -643,6 +643,7 @@ impl Game {
             },
             Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
             Pred::Prepared => self.state.prepared(id),
+            Pred::CastFrom(z) => self.cast_zone(id) == Some(crate::interp::zone_of(*z)),
             Pred::Untapped => match self.state.object(id) {
                 Some(o) => !o.tapped,
                 None => self.state.lki(id).is_some_and(|l| !l.tapped),

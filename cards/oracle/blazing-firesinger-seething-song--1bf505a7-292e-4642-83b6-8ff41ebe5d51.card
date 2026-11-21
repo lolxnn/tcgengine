@@ -1,0 +1,13 @@
+(card "Blazing Firesinger"
+  (oracle-id "1bf505a7-292e-4642-83b6-8ff41ebe5d51")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dwarf bard)
+  (pt 2 3)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Seething Song"
+    (cost {2}{R})
+    (types instant)
+    ; Add {R}{R}{R}{R}{R}.
+    (spell (add-mana you {R}{R}{R}{R}{R}))))

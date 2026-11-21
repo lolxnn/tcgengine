@@ -1,0 +1,17 @@
+(card "Harmonized Trio"
+  (oracle-id "f6036065-7196-44d4-8a27-2199f0e1a03c")
+  (cost {U})
+  (types creature)
+  (subtypes merfolk bard wizard)
+  (pt 1 1)
+  ; {T}, Tap two untapped creatures you control: This creature becomes prepared.
+  (activated (cost (tap) (tap-untapped s (permanents (and creature (controlled-by you) other)) :count 2))
+    (prepare this))
+  (prepare-spell "Brainstorm"
+    (cost {U})
+    (types instant)
+    ; Draw three cards, then put two cards from your hand on top of your library in any order.
+    (spell
+      (draw you 3)
+      (choose cs (cards-in you hand) :by you :count 2 :hidden :in-order)
+      (move cs :to library))))

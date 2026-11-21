@@ -67,6 +67,18 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             if attacking && to != ZoneName::Battlefield {
                 return err(x, ":attacking is for a move onto the battlefield (508.4)");
             }
+            // 303.4f: (move AURA :to battlefield :attached-to X), X an object or a player.
+            let attached_to = match named.get("attached-to").copied().flatten() {
+                Some(a) => {
+                    if to != ZoneName::Battlefield {
+                        return err(a, ":attached-to is for a move onto the battlefield (303.4f)");
+                    }
+                    let (e, t) = expr(a, cx)?;
+                    expect(a, t, &[Ty::Object, Ty::Objects, Ty::Player], "an object or a player")?;
+                    Some(e)
+                }
+                None => None,
+            };
             Verb::Move {
                 objs: objs(0, cx)?,
                 to,
@@ -77,6 +89,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 attacking,
                 attacks,
                 transformed: named.contains_key("transformed"),
+                attached_to,
             }
         }
         "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },

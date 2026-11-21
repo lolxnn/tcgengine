@@ -1,0 +1,18 @@
+(card "Steel Seraph"
+  (oracle-id "7ff8940f-d798-41eb-b82e-a1eba2163fe7")
+  (cost {6})
+  (types artifact creature)
+  (subtypes angel)
+  (pt 5 4)
+  ; Prototype {1}{W}{W} — 3/3
+  (prototype {1}{W}{W} 3 3)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of combat on your turn, target creature you control gains your choice of flying, vigilance, or lifelink until end of turn.
+  ; The choice is made on resolution (ruling): 0 flying, 1 vigilance, 2 lifelink.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (choose-number k :by you :max 2)
+    (if (= k 0) (effect :end-of-turn (affect t (add-ability (keyword flying)))))
+    (if (= k 1) (effect :end-of-turn (affect t (add-ability (keyword vigilance)))))
+    (if (= k 2) (effect :end-of-turn (affect t (add-ability (keyword lifelink)))))))

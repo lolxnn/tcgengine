@@ -1,0 +1,16 @@
+(card "Spiritcall Enthusiast"
+  (oracle-id "c77ddcac-ce54-4348-bde2-5d9caf3d5b04")
+  (cost {2}{W})
+  (types creature)
+  (subtypes cat cleric)
+  (pt 3 3)
+  ; Whenever one or more tokens you control enter, this creature becomes prepared.
+  (triggered (one-or-more (enters x (and token (controlled-by you))))
+    (prepare this))
+  (prepare-spell "Scrollboost"
+    (cost {1}{W})
+    (types sorcery)
+    ; One or two target creatures each get +2/+2 until end of turn.
+    (spell
+      (target ts creature-permanent :up-to 2 :min 1)
+      (effect :end-of-turn (affect ts (modify-pt 2 2))))))

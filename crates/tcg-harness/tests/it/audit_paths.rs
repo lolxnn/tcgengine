@@ -854,3 +854,123 @@ fn prepare_spells() {
     let c = d.game.chars(bear).unwrap();
     assert_eq!(c.name, "Prep Bear");
 }
+
+/// 702.88a Rebound: cast from hand, the spell is exiled as it resolves; at its controller's next
+/// upkeep they may cast it from exile without paying its mana cost; cast that way (not from hand)
+/// it goes to the graveyard. Built on (cast-from hand) and `:resolves` (608.2n).
+/// CR: 702.88a, 601.2a, 608.2n
+#[test]
+fn rebound() {
+    let src = r#"(card "Rebounder" (cost {U}) (types instant) (spell (gain-life you 2)) (keyword rebound))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Island"], hand: vec!["Rebounder"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Rebounder", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.life(P0), 22);
+    let in_zone = |d: &tcg_harness::Driver, graveyard: bool| {
+        let v = d.game.view(Audience::Omniscient);
+        let list = if graveyard { v.players[0].graveyard.clone() } else { v.exile.clone() };
+        list.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Rebounder"))
+    };
+    assert!(in_zone(&d, false) && !in_zone(&d, true), "exiled as it resolved");
+    // Next upkeep: the trigger offers the free cast.
+    let mut cast_again = false;
+    for _ in 0..400 {
+        match d.pending() {
+            DecisionKind::YesNo { .. } => {
+                cast_again = true;
+                d.answer(Response::Bool(true));
+            }
+            DecisionKind::Priority if cast_again && d.game.stack_len() == 0 => break,
+            DecisionKind::Priority => d.answer(Response::Pass),
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert!(cast_again, "offered at the next upkeep");
+    assert_eq!(d.game.life(P0), 24, "cast again for free");
+    assert!(in_zone(&d, true) && !in_zone(&d, false), "cast from exile: no rebound, to the graveyard");
+}
+
+/// 719.3d: a token copy of a prototyped permanent has the prototype's characteristics (a doubt
+/// from the Skitterbeam Battalion conversion).
+/// CR: 719.3d, 707.2
+#[test]
+fn token_copy_of_a_prototyped_permanent() {
+    let src = r#"(card "Token Copier" (cost {0}) (types instant)
+  (spell (target t (permanents creature)) (create-token-copy t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mountain"; 3], hand: vec!["Blitz Automaton", "Token Copier"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Blitz Automaton", tcg_kernel::CastFace::Prototype, None);
+    let blitz = d.find(P0, "Blitz Automaton", true);
+    cast_as(&mut d, "Token Copier", tcg_kernel::CastFace::Front, Some(blitz));
+    let v = d.game.view(Audience::Omniscient);
+    let pts: Vec<(Option<i32>, Option<i32>, bool)> = v
+        .battlefield
+        .iter()
+        .filter_map(|o| {
+            d.game.chars(o.id).filter(|c| c.name == "Blitz Automaton").map(|c| (c.power, c.toughness, o.token))
+        })
+        .collect();
+    assert_eq!(pts.len(), 2);
+    assert!(pts.iter().all(|p| (p.0, p.1) == (Some(3), Some(2))), "both 3/2: {pts:?}");
+}
+
+/// 303.4f: an Aura put onto the battlefield by an effect (not resolving as an Aura spell) is
+/// attached to what its player chooses as it enters; 303.4g: with nothing it could enchant it
+/// stays in its zone, and its "enters" trigger never fires (found by XMage's AttachmentTest:
+/// Replenish returned Divine Favor with no creature around and it gained 3 life).
+/// CR: 303.4f, 303.4g
+#[test]
+fn aura_entering_without_being_cast() {
+    let src = r#"(card "Test Favor" (cost {W}) (types enchantment) (subtypes aura)
+  (enchant creature)
+  (triggered (enters x (is this)) (gain-life you 3)))
+(card "Return Enchantments" (cost {0}) (types sorcery)
+  (spell (move (cards-in you graveyard enchantment) :to battlefield)))"#;
+    for creature in [false, true] {
+        let battlefield = if creature { vec!["Runeclaw Bear"] } else { Vec::new() };
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield, hand: vec!["Return Enchantments"], graveyard: vec!["Test Favor"], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, "Return Enchantments", false);
+        d.answer(Response::Cast(o));
+        let mut chose = false;
+        for _ in 0..30 {
+            match d.pending() {
+                DecisionKind::ChooseObject { from, .. } => {
+                    chose = true;
+                    d.answer(Response::Object(from[0]));
+                }
+                DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                DecisionKind::Priority => break,
+                _ => {
+                    let l = legal(&d);
+                    d.answer(l[0].clone());
+                }
+            }
+        }
+        let v = d.game.view(Audience::Omniscient);
+        let aura = v.battlefield.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Test Favor"));
+        if creature {
+            // A single legal object: attached without asking.
+            assert!(!chose);
+            let aura = aura.expect("it entered");
+            assert!(aura.attached.is_some(), "attached as it entered");
+            assert_eq!(d.game.life(P0), 23);
+        } else {
+            assert!(aura.is_none(), "nothing to enchant: it stays in the graveyard");
+            assert!(v.players[0].graveyard.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Test Favor")));
+            assert_eq!(d.game.life(P0), 20, "its enters trigger never fired");
+        }
+    }
+}

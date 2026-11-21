@@ -1060,14 +1060,23 @@
     {
       "rule": "303.4f",
       "status": "partial",
-      "reasoning": "An Aura spell that resolves enters attached to its target (Attach after the Move). Auras entering other ways: later.",
+      "reasoning": "An Aura moving to the battlefield other than resolving as an Aura spell (not from the stack or staging) with no attachment in its batch: its controller-to-be chooses what it enchants among what the enchant restriction allows (not targeted; protection excludes), automatically when there's one; a companion Attach after the move. (move X :to battlefield :attached-to Y) states it (Arachnus Spinner, Bitterheart Witch, Next of Kin). Test audit_paths::aura_entering_without_being_cast; XMage AttachmentTest.",
       "code": [
-        "crates/tcg-kernel/src/cast/resolve.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k4"
       ],
       "text_hash": "767813a110c4db8d"
+    },
+    {
+      "rule": "303.4g",
+      "reasoning": "With nothing it could enchant, the move doesn't happen: the Aura stays in its zone (and its enters trigger never fires). Tokens and Auras from the stack aren't handled here yet. Test audit_paths::aura_entering_without_being_cast.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "b05ff420dfd0815a"
     },
     {
       "rule": "305.1",
@@ -3692,6 +3701,14 @@
       "text_hash": "48af50b7c134bc9b"
     },
     {
+      "rule": "702.88a",
+      "reasoning": "Prelude keyword: a :zone stack replacement on the spell's move off the stack as it resolves (:resolves, Cause::Resolve, 608.2n) when it was cast from hand ((cast-from hand), read from the move that put it on the stack; a copy wasn't cast) exiles it instead and creates a delayed trigger at your next upkeep that may cast it free. Test audit_paths::rebound; Ephemerate, Distortion Strike.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "97aa92b25d22bb12"
+    },
+    {
       "rule": "702.90",
       "status": "implemented",
       "reasoning": "Infect is an intrinsic keyword read by the damage results (120.3b, 120.3d); works from any zone since the source's characteristics are read when damage is dealt (702.90e).",
@@ -4589,6 +4606,14 @@
         "crates/tcg-kernel/src/state/apply.rs"
       ],
       "text_hash": "c3e02c84676699eb"
+    },
+    {
+      "rule": "719.3d",
+      "reasoning": "A token copy of a prototyped permanent copies the prototype definition (create-token-copy). Found by a conversion doubt (Skitterbeam Battalion). Test audit_paths::token_copy_of_a_prototyped_permanent.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "9d8fb37db80e2914"
     },
     {
       "rule": "719.4",

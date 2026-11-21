@@ -564,11 +564,24 @@ impl State {
                 o.timestamp = ts;
                 o.transformed_at = ts;
             }
-            Event::Attach { object, to, .. } => self.object_mut(*object).attached = Some(*to),
+            // (A companion of an Aura's move names the object it was: 303.4f.)
+            Event::Attach { object, to, .. } => {
+                let id = if self.core.objects.get(object.0).is_some() {
+                    *object
+                } else {
+                    self.successor(*object).unwrap_or(*object)
+                };
+                self.object_mut(id).attached = Some(*to);
+            }
             // 303.4, 613.7e: attached to a player, with a new timestamp.
             Event::AttachPlayer { object, to } => {
                 let ts = self.timestamp();
-                let o = self.object_mut(*object);
+                let id = if self.core.objects.get(object.0).is_some() {
+                    *object
+                } else {
+                    self.successor(*object).unwrap_or(*object)
+                };
+                let o = self.object_mut(id);
                 o.attached_player = Some(*to);
                 o.timestamp = ts;
             }

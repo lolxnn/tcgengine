@@ -1,0 +1,22 @@
+(card "Emeritus of Ideation"
+  (oracle-id "24a29be4-5bc2-469b-b2ce-2fb305c3facb")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 5 5)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  ; Whenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared.
+  (triggered (attacks x (is this))
+    (as paid (pay (cost (exile-from c (cards-in you graveyard) :count 8)) :by you :optional))
+    (if paid (prepare this)))
+  (prepare-spell "Ancestral Recall"
+    (cost {U})
+    (types instant)
+    ; Target player draws three cards.
+    (spell
+      (target p (players))
+      (draw p 3))))

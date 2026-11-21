@@ -1,0 +1,10 @@
+name: Boulderbranch Golem
+oracle_id: 82caf3e2-da42-4851-b4db-546e2403c4bf
+layout: prototype
+mana_cost: {7}
+type_line: Artifact Creature — Golem
+power/toughness: 6/5
+oracle_text:
+  Prototype {3}{G} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  When this creature enters, you gain life equal to its power.
+keywords: Prototype

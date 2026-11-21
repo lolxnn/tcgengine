@@ -1,0 +1,17 @@
+(card "Konstrari Improviser"
+  (oracle-id "bad2e3b2-ad47-4e17-b35e-0fcc13e82937")
+  (cost {1}{R/G})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 2)
+  ; This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Soul Tether"
+    (cost {2}{R/G})
+    (types sorcery)
+    ; Create a Heartwood token. (It's a red and green artifact with "{T}: Add {R} or {G}.")
+    ; 111.10x Heartwood: a red and green Heartwood artifact token with "{T}: Add {R} or {G}."
+    (spell
+      (create-tokens 1
+        (token "Heartwood" (types artifact) (subtypes heartwood) (colors red green)
+          (activated (cost (tap)) (add-mana you (one-of R G))))))))

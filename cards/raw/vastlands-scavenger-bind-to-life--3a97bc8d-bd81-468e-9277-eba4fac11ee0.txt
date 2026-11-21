@@ -1,0 +1,17 @@
+name: Vastlands Scavenger // Bind to Life
+oracle_id: 3a97bc8d-bd81-468e-9277-eba4fac11ee0
+layout: prepare
+faces: 2
+face 1: Vastlands Scavenger
+  mana_cost: {1}{G}{G}
+  type_line: Creature — Bear Druid
+  power/toughness: 4/4
+  oracle_text:
+    Deathtouch
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Bind to Life
+  mana_cost: {4}{G}
+  type_line: Instant
+  oracle_text:
+    Mill seven cards. Then put a creature card from among them onto the battlefield.
+keywords: Prepared, Mill, Deathtouch

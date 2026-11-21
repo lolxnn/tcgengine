@@ -417,3 +417,14 @@
   (triggered (discarded x (is this)) :zone exile
     (may :by you (cast-paying this (cost (mana c))))
     (if (holds this (in-zone exile)) (move this :to graveyard))))
+
+; 702.88a Rebound: "If you cast this spell from your hand, exile it as it resolves. At the
+; beginning of your next upkeep, you may cast this card from exile without paying its mana cost."
+; A copy wasn't cast (no rebound); countered, it isn't exiled (only as it resolves, 608.2n).
+(defkeyword rebound ()
+  (static :zone stack
+    (replace (moves h (is this) :from stack :resolves) :if (holds this (cast-from hand))
+      (instead
+        (as e (move h :to exile))
+        (delayed (step-begins upkeep :of you) :once
+          (for-each o e (may :by you (play-free o))))))))

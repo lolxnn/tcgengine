@@ -24,7 +24,7 @@ impl Game {
         };
         let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
-            Verb::Move { objs, to, place, tapped, under, cause, attacking, attacks, transformed } => {
+            Verb::Move { objs, to, place, tapped, under, cause, attacking, attacks, transformed, attached_to } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
                 let c = match cause {
@@ -64,8 +64,21 @@ impl Game {
                         let _ = self.state.apply(&self.db, env);
                     }
                 }
+                // 303.4f: attached as it enters, to what the effect says (a companion in the batch).
+                let attach = attached_to.as_ref().filter(|_| to == Zone::Battlefield).map(|a| ev(self, a));
+                let attaches: Vec<Event> = match &attach {
+                    Some(Value::Player(p)) => {
+                        objs.iter().map(|&object| Event::AttachPlayer { object, to: *p }).collect()
+                    }
+                    Some(v) => match v.objects().first() {
+                        Some(&t) => objs.iter().map(|&object| Event::Attach { object, to: t, from: None }).collect(),
+                        None => Vec::new(),
+                    },
+                    None => Vec::new(),
+                };
                 e.extend(objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)));
                 e.extend(joins);
+                e.extend(attaches);
                 (c, e, Capture::Moved)
             }
             // 701.8: only permanents can be destroyed.
@@ -489,8 +502,17 @@ impl Game {
             Verb::CreateTokenCopy { of, count, under, except, tapped, attacking, attacks } => {
                 let n = ev(self, count).int().max(0) as u32;
                 let source = ev(self, of).objects().first().copied();
-                let card = source
-                    .and_then(|o| self.state.object(o).map(|x| x.card).or_else(|| self.state.lki(o).map(|l| l.card)));
+                // 719.3d: a copy of a prototyped permanent has the prototype's characteristics
+                // (found by a conversion doubt: the token copy was the normal 6/4 Blitz Automaton).
+                let card = source.and_then(|o| {
+                    self.state
+                        .object(o)
+                        .map(|x| match self.db.prototype_of(x.card) {
+                            Some(p) if x.prototyped && matches!(x.zone, Zone::Stack | Zone::Battlefield) => p,
+                            _ => x.card,
+                        })
+                        .or_else(|| self.state.lki(o).map(|l| l.card))
+                });
                 // 707.2: a token's own power and toughness are copiable values.
                 let pt = source.and_then(|o| self.state.object(o)).and_then(|x| x.base_pt);
                 // 800.4b, 800.4d: not under the control of a player who left.

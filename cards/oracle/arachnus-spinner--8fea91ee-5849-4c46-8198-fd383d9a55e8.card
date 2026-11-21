@@ -11,6 +11,5 @@
     (target t creature-permanent)
     (choose w (union (cards-in you graveyard (name "Arachnus Web")) (cards-in you library (name "Arachnus Web"))) :by you :hidden)
     (let from-library (holds w (in-zone library)))
-    (move w :to battlefield)
-    (attach (new-object w) t)
+    (move w :to battlefield :attached-to t)
     (if from-library (shuffle you))))

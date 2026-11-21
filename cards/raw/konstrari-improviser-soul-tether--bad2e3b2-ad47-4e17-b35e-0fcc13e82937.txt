@@ -1,0 +1,16 @@
+name: Konstrari Improviser // Soul Tether
+oracle_id: bad2e3b2-ad47-4e17-b35e-0fcc13e82937
+layout: prepare
+faces: 2
+face 1: Konstrari Improviser
+  mana_cost: {1}{R/G}
+  type_line: Creature — Human Artificer
+  power/toughness: 2/2
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Soul Tether
+  mana_cost: {2}{R/G}
+  type_line: Sorcery
+  oracle_text:
+    Create a Heartwood token. (It's a red and green artifact with "{T}: Add {R} or {G}.")
+keywords: Prepared

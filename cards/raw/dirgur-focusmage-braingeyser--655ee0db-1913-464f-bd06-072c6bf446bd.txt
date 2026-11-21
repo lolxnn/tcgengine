@@ -1,0 +1,17 @@
+name: Dirgur Focusmage // Braingeyser
+oracle_id: 655ee0db-1913-464f-bd06-072c6bf446bd
+layout: prepare
+faces: 2
+face 1: Dirgur Focusmage
+  mana_cost: {2}{U}
+  type_line: Creature — Djinn Monk
+  power/toughness: 1/4
+  oracle_text:
+    Instant and sorcery spells you cast cost {1} less to cast.
+    Whenever you cast an instant or sorcery spell with mana value 5 or greater from your hand, this creature becomes prepared.
+face 2: Braingeyser
+  mana_cost: {X}{U}{U}
+  type_line: Sorcery
+  oracle_text:
+    Target player draws X cards.
+keywords: Prepared

@@ -1,0 +1,10 @@
+(card "Frogmyr Enforcer"
+  (oracle-id "ccc7de36-aafc-4d87-80f7-fc2effc976eb")
+  (cost {7})
+  (types artifact creature)
+  (subtypes frog myr)
+  (pt 4 4)
+  ; Prototype {3}{R} — 2/2
+  (prototype {3}{R} 2 2)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact))

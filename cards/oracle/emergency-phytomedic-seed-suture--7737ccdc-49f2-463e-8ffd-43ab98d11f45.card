@@ -1,0 +1,13 @@
+(card "Emergency Phytomedic"
+  (oracle-id "7737ccdc-49f2-463e-8ffd-43ab98d11f45")
+  (cost {G/W})
+  (types creature)
+  (subtypes dryad cleric)
+  (pt 1 1)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Seed Suture"
+    (cost {G/W})
+    (types sorcery)
+    ; Put a +1/+1 counter on target creature. You gain 1 life.
+    (spell (target t creature-permanent) (put-counters t +1/+1 1) (gain-life you 1))))

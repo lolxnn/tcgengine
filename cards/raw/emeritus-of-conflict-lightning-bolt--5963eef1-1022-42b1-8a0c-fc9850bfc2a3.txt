@@ -1,0 +1,17 @@
+name: Emeritus of Conflict // Lightning Bolt
+oracle_id: 5963eef1-1022-42b1-8a0c-fc9850bfc2a3
+layout: prepare
+faces: 2
+face 1: Emeritus of Conflict
+  mana_cost: {1}{R}
+  type_line: Creature — Human Wizard
+  power/toughness: 2/2
+  oracle_text:
+    First strike
+    Whenever you cast your third spell each turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Lightning Bolt
+  mana_cost: {R}
+  type_line: Instant
+  oracle_text:
+    Lightning Bolt deals 3 damage to any target.
+keywords: First strike, Prepared

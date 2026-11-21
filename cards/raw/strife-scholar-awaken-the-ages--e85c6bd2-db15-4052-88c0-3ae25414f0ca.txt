@@ -1,0 +1,17 @@
+name: Strife Scholar // Awaken the Ages
+oracle_id: e85c6bd2-db15-4052-88c0-3ae25414f0ca
+layout: prepare
+faces: 2
+face 1: Strife Scholar
+  mana_cost: {2}{R}
+  type_line: Creature — Orc Sorcerer
+  power/toughness: 3/2
+  oracle_text:
+    Ward—Pay 2 life.
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Awaken the Ages
+  mana_cost: {5}{R}
+  type_line: Sorcery
+  oracle_text:
+    Create two 2/2 red and white Spirit creature tokens.
+keywords: Prepared, Ward

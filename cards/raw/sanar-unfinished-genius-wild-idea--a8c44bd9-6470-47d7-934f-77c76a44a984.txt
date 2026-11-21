@@ -1,0 +1,17 @@
+name: Sanar, Unfinished Genius // Wild Idea
+oracle_id: a8c44bd9-6470-47d7-934f-77c76a44a984
+layout: prepare
+faces: 2
+face 1: Sanar, Unfinished Genius
+  mana_cost: {U}{R}
+  type_line: Legendary Creature — Goblin Sorcerer
+  power/toughness: 0/4
+  oracle_text:
+    Sanar enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    {T}: Create a Treasure token. Activate only if you've cast an instant or sorcery spell this turn.
+face 2: Wild Idea
+  mana_cost: {3}{U}{R}
+  type_line: Sorcery
+  oracle_text:
+    Search your library for an instant or sorcery card, reveal it, put it into your hand, then shuffle.
+keywords: Treasure, Prepared

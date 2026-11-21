@@ -1,0 +1,10 @@
+name: Rust Goliath
+oracle_id: 61df991d-32e7-4b6b-b8e6-700ba915c3f2
+layout: prototype
+mana_cost: {10}
+type_line: Artifact Creature — Construct
+power/toughness: 10/10
+oracle_text:
+  Prototype {3}{G}{G} — 3/5 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Reach, trample
+keywords: Reach, Trample, Prototype

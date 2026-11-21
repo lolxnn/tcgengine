@@ -1,0 +1,16 @@
+name: Emeritus of Truce // Swords to Plowshares
+oracle_id: e6c41473-2398-4888-9f0c-467dce7c39a4
+layout: prepare
+faces: 2
+face 1: Emeritus of Truce
+  mana_cost: {1}{W}{W}
+  type_line: Creature — Cat Cleric
+  power/toughness: 3/3
+  oracle_text:
+    When this creature enters, target player creates a 1/1 white and black Inkling creature token with flying. Then if an opponent controls more creatures than you, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Swords to Plowshares
+  mana_cost: {W}
+  type_line: Instant
+  oracle_text:
+    Exile target creature. Its controller gains life equal to its power.
+keywords: Prepared

@@ -1,0 +1,17 @@
+name: Eiganjo Dynastorian // Replenish
+oracle_id: 09b7ea91-2620-4c45-af3c-60bbeab89966
+layout: prepare
+faces: 2
+face 1: Eiganjo Dynastorian
+  mana_cost: {2}{W}
+  type_line: Creature — Fox Advisor
+  power/toughness: 2/3
+  oracle_text:
+    Vigilance
+    Whenever you attack with two or more creatures, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Replenish
+  mana_cost: {3}{W}
+  type_line: Sorcery
+  oracle_text:
+    Return all enchantment cards from your graveyard to the battlefield.
+keywords: Vigilance, Prepared

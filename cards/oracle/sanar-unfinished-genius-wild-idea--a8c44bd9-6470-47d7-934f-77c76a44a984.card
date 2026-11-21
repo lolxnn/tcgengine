@@ -1,0 +1,21 @@
+(card "Sanar, Unfinished Genius"
+  (oracle-id "a8c44bd9-6470-47d7-934f-77c76a44a984")
+  (cost {U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin sorcerer)
+  (pt 0 4)
+  ; Sanar enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  ; {T}: Create a Treasure token. Activate only if you've cast an instant or sorcery spell this turn.
+  (activated (cost (tap)) :if (>= (this-turn (casts s (or instant sorcery) :by you)) 1)
+    (create-treasures 1))
+  (prepare-spell "Wild Idea"
+    (cost {3}{U}{R})
+    (types sorcery)
+    ; Search your library for an instant or sorcery card, reveal it, put it into your hand, then shuffle.
+    (spell
+      (search c you library (or instant sorcery) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

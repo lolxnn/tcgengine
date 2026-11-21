@@ -1,0 +1,17 @@
+name: Abigale, Poet Laureate // Heroic Stanza
+oracle_id: 2f5f46ed-b8aa-4864-bd20-17281d4632bf
+layout: prepare
+faces: 2
+face 1: Abigale, Poet Laureate
+  mana_cost: {1}{W}{B}
+  type_line: Legendary Creature — Bird Bard
+  power/toughness: 2/3
+  oracle_text:
+    Flying
+    Whenever you cast a creature spell, Abigale becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Heroic Stanza
+  mana_cost: {1}{W/B}
+  type_line: Sorcery
+  oracle_text:
+    Put a +1/+1 counter on target creature.
+keywords: Flying, Prepared

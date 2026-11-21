@@ -1,0 +1,17 @@
+name: Scheming Silvertongue // Sign in Blood
+oracle_id: 44443716-8356-40cd-a879-35264b29108c
+layout: prepare
+faces: 2
+face 1: Scheming Silvertongue
+  mana_cost: {1}{B}
+  type_line: Creature — Vampire Warlock
+  power/toughness: 1/3
+  oracle_text:
+    Flying, lifelink
+    At the beginning of your second main phase, if you gained 2 or more life this turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Sign in Blood
+  mana_cost: {B}{B}
+  type_line: Sorcery
+  oracle_text:
+    Target player draws two cards and loses 2 life.
+keywords: Flying, Lifelink, Prepared

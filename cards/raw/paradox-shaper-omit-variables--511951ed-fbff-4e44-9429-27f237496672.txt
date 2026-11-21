@@ -1,0 +1,17 @@
+name: Paradox Shaper // Omit Variables
+oracle_id: 511951ed-fbff-4e44-9429-27f237496672
+layout: prepare
+faces: 2
+face 1: Paradox Shaper
+  mana_cost: {1}{U/B}
+  type_line: Creature — Octopus Wizard
+  power/toughness: 1/3
+  oracle_text:
+    At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared.
+    {2}: Put target card from your graveyard on the bottom of your library.
+face 2: Omit Variables
+  mana_cost: {U/B}
+  type_line: Sorcery
+  oracle_text:
+    Mill three cards. (Put the top three cards of your library into your graveyard.)
+keywords: Prepared, Mill

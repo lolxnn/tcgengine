@@ -1,0 +1,17 @@
+name: Diviner of Victory // Unwind History
+oracle_id: e7b78acd-5288-4528-97a8-a5b43de90bf5
+layout: prepare
+faces: 2
+face 1: Diviner of Victory
+  mana_cost: {U}
+  type_line: Creature — Dwarf Wizard
+  power/toughness: 1/1
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    Whenever you scry or surveil, this creature gets +1/+1 until end of turn.
+face 2: Unwind History
+  mana_cost: {1}{U}
+  type_line: Sorcery
+  oracle_text:
+    Return target creature an opponent controls with mana value 3 or less to its owner's hand. Surveil 1.
+keywords: Surveil, Prepared

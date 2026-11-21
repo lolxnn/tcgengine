@@ -1,0 +1,15 @@
+(card "Infirmary Healer"
+  (oracle-id "4cbbdebc-b807-4d7b-92dd-312637d2a5de")
+  (cost {1}{G})
+  (types creature)
+  (subtypes cat cleric)
+  (pt 2 3)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Stream of Life"
+    (cost {X}{G})
+    (types sorcery)
+    ; Target player gains X life.
+    (spell
+      (target p (players))
+      (gain-life p x))))

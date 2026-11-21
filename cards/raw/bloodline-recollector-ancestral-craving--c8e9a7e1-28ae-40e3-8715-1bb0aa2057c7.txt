@@ -1,0 +1,16 @@
+name: Bloodline Recollector // Ancestral Craving
+oracle_id: c8e9a7e1-28ae-40e3-8715-1bb0aa2057c7
+layout: prepare
+faces: 2
+face 1: Bloodline Recollector
+  mana_cost: {1}{B}
+  type_line: Creature — Vampire Warlock
+  power/toughness: 2/2
+  oracle_text:
+    At the beginning of each end step, if three or more creatures died this turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Ancestral Craving
+  mana_cost: {B}
+  type_line: Instant
+  oracle_text:
+    Target player draws three cards and loses 3 life.
+keywords: Prepared

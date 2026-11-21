@@ -497,6 +497,8 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             if head == "subtype-value" { Pred::SubtypeValue(b(e)) } else { Pred::DealtDamageBy(b(e)) }
         }
         "in-zone" => Pred::InZone(zone(arg(1)?)?),
+        // 601.2a: (cast-from ZONE), a spell cast from that zone.
+        "cast-from" => Pred::CastFrom(zone(arg(1)?)?),
         "color-is" | "named" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Int], "a value")?;

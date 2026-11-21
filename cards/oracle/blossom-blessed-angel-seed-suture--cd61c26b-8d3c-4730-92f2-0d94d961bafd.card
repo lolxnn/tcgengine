@@ -1,0 +1,16 @@
+(card "Blossom-Blessed Angel"
+  (oracle-id "cd61c26b-8d3c-4730-92f2-0d94d961bafd")
+  (cost {3}{W})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 2 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Seed Suture"
+    (cost {G/W})
+    (types sorcery)
+    ; Put a +1/+1 counter on target creature. You gain 1 life.
+    (spell (target t creature-permanent) (put-counters t +1/+1 1) (gain-life you 1))))

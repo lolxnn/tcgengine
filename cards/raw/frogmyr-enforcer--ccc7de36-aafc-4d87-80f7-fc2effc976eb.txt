@@ -1,0 +1,10 @@
+name: Frogmyr Enforcer
+oracle_id: ccc7de36-aafc-4d87-80f7-fc2effc976eb
+layout: prototype
+mana_cost: {7}
+type_line: Artifact Creature — Frog Myr
+power/toughness: 4/4
+oracle_text:
+  Prototype {3}{R} — 2/2 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+keywords: Affinity, Prototype

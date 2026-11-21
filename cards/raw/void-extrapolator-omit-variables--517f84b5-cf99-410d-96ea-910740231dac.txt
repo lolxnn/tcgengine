@@ -1,0 +1,17 @@
+name: Void Extrapolator // Omit Variables
+oracle_id: 517f84b5-cf99-410d-96ea-910740231dac
+layout: prepare
+faces: 2
+face 1: Void Extrapolator
+  mana_cost: {1}{B}
+  type_line: Creature — Aetherborn Warlock
+  power/toughness: 2/2
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    Threshold — This creature gets +1/+1 as long as there are seven or more cards in your graveyard.
+face 2: Omit Variables
+  mana_cost: {U/B}
+  type_line: Sorcery
+  oracle_text:
+    Mill three cards. (Put the top three cards of your library into your graveyard.)
+keywords: Threshold, Prepared, Mill

@@ -1,0 +1,11 @@
+name: Autonomous Assembler
+oracle_id: 3afdc98e-aeeb-43e9-bdcd-0c51da44d2f8
+layout: prototype
+mana_cost: {5}
+type_line: Artifact Creature — Assembly-Worker
+power/toughness: 4/5
+oracle_text:
+  Prototype {1}{W} — 2/2 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Vigilance
+  {1}, {T}: Put a +1/+1 counter on target Assembly-Worker you control.
+keywords: Vigilance, Prototype

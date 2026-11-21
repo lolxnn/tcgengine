@@ -1,0 +1,17 @@
+name: Campus Composer // Aqueous Aria
+oracle_id: 9b3155c1-c662-4ff1-80e2-4064e6233dc5
+layout: prepare
+faces: 2
+face 1: Campus Composer
+  mana_cost: {3}{U}
+  type_line: Creature — Merfolk Bard
+  power/toughness: 3/4
+  oracle_text:
+    Ward {2}
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Aqueous Aria
+  mana_cost: {4}{U}
+  type_line: Sorcery
+  oracle_text:
+    Create a 3/3 blue and red Elemental creature token with flying.
+keywords: Prepared, Ward

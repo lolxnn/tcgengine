@@ -199,9 +199,14 @@ def translate(method, body, consts):
                 continue
             if fn == 'waitStackResolved':
                 turn, step = int(args[0]), STEPS[re.fullmatch(r'PhaseStep\.(\w+)', args[1]).group(1)]
-                # Without a player, every player's next action waits for the stack.
-                for p in ([player(args[2])] if len(args) > 2 else ['A', 'B']):
-                    forms.append(f'(action {turn} {step} {p} wait)')
+                # Without a player, every player's next action waits for the stack; a final true
+                # (skipOneStackObjectOnly) waits for only the top object to resolve.
+                rest = args[2:]
+                one = bool(rest) and rest[-1].strip() == 'true'
+                if rest and rest[-1].strip() in ('true', 'false'):
+                    rest = rest[:-1]
+                for p in ([player(rest[0])] if rest else ['A', 'B']):
+                    forms.append(f'(action {turn} {step} {p} {"wait-one" if one else "wait"})')
                 continue
             if fn == 'assertCounterCount':
                 # (player?, card, CounterType.X | "name", n)

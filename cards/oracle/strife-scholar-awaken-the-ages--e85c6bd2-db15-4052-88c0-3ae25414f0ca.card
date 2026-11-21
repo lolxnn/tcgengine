@@ -1,0 +1,15 @@
+(card "Strife Scholar"
+  (oracle-id "e85c6bd2-db15-4052-88c0-3ae25414f0ca")
+  (cost {2}{R})
+  (types creature)
+  (subtypes orc sorcerer)
+  (pt 3 2)
+  ; Ward—Pay 2 life.
+  (keyword ward (cost (pay-life 2)))
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Awaken the Ages"
+    (cost {5}{R})
+    (types sorcery)
+    ; Create two 2/2 red and white Spirit creature tokens.
+    (spell (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (colors red white) (pt 2 2))))))

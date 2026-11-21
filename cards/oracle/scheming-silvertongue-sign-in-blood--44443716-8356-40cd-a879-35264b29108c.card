@@ -1,0 +1,23 @@
+(card "Scheming Silvertongue"
+  (oracle-id "44443716-8356-40cd-a879-35264b29108c")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire warlock)
+  (pt 1 3)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; At the beginning of your second main phase, if you gained 2 or more life this turn, this creature becomes prepared.
+  ; 505.1a: every main phase after the first is a postcombat main phase; the second main phase
+  ; is the first of them this turn.
+  (triggered (step-begins postcombat-main :of you)
+    :if (and (= (this-turn (step-begins postcombat-main)) 1) (>= (life-gained-this-turn you) 2))
+    (prepare this))
+  (prepare-spell "Sign in Blood"
+    (cost {B}{B})
+    (types sorcery)
+    ; Target player draws two cards and loses 2 life.
+    (spell
+      (target p (players))
+      (draw p 2)
+      (lose-life p 2))))

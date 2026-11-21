@@ -1,0 +1,17 @@
+name: Blossom-Blessed Angel // Seed Suture
+oracle_id: cd61c26b-8d3c-4730-92f2-0d94d961bafd
+layout: prepare
+faces: 2
+face 1: Blossom-Blessed Angel
+  mana_cost: {3}{W}
+  type_line: Creature — Angel Cleric
+  power/toughness: 2/4
+  oracle_text:
+    Flying, vigilance
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Seed Suture
+  mana_cost: {G/W}
+  type_line: Sorcery
+  oracle_text:
+    Put a +1/+1 counter on target creature. You gain 1 life.
+keywords: Flying, Vigilance, Prepared

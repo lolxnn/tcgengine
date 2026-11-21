@@ -1,0 +1,16 @@
+name: Stingerquill Voxmancer // Vicious Verse
+oracle_id: e8f755f7-ec93-4d2e-bffc-c719984fa13d
+layout: prepare
+faces: 2
+face 1: Stingerquill Voxmancer
+  mana_cost: {B/R}
+  type_line: Creature — Goblin Sorcerer
+  power/toughness: 1/2
+  oracle_text:
+    At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Vicious Verse
+  mana_cost: {B/R}
+  type_line: Sorcery
+  oracle_text:
+    Vicious Verse deals 1 damage to target opponent.
+keywords: Prepared

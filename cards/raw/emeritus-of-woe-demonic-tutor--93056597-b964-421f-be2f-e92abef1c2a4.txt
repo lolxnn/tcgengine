@@ -1,0 +1,17 @@
+name: Emeritus of Woe // Demonic Tutor
+oracle_id: 93056597-b964-421f-be2f-e92abef1c2a4
+layout: prepare
+faces: 2
+face 1: Emeritus of Woe
+  mana_cost: {3}{B}
+  type_line: Creature — Vampire Warlock
+  power/toughness: 5/4
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+    At the beginning of your end step, if two or more creatures died this turn, this creature becomes prepared.
+face 2: Demonic Tutor
+  mana_cost: {1}{B}
+  type_line: Sorcery
+  oracle_text:
+    Search your library for a card, put that card into your hand, then shuffle.
+keywords: Prepared

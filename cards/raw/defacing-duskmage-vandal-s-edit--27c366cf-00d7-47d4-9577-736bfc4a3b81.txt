@@ -1,0 +1,17 @@
+name: Defacing Duskmage // Vandal's Edit
+oracle_id: 27c366cf-00d7-47d4-9577-736bfc4a3b81
+layout: prepare
+faces: 2
+face 1: Defacing Duskmage
+  mana_cost: {W}{B}
+  type_line: Creature — Dog Warlock
+  power/toughness: 2/2
+  oracle_text:
+    Deathtouch
+    Whenever an opponent draws their second card each turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Vandal's Edit
+  mana_cost: {1}{W}{B}
+  type_line: Instant
+  oracle_text:
+    Draw two cards. Each player loses 2 life.
+keywords: Prepared, Deathtouch

@@ -1,0 +1,17 @@
+name: Eccentric Pestfinder // Turn Stones
+oracle_id: dfaa02d4-4f3c-4e5d-b9e5-283a45395a53
+layout: prepare
+faces: 2
+face 1: Eccentric Pestfinder
+  mana_cost: {2}{B}{G}
+  type_line: Creature — Troll Druid
+  power/toughness: 5/5
+  oracle_text:
+    Trample
+    At the beginning of each end step, if you gained life this turn, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Turn Stones
+  mana_cost: {B}{G}
+  type_line: Sorcery
+  oracle_text:
+    For each opponent, you create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+keywords: Trample, Prepared

@@ -1,0 +1,10 @@
+name: Iron-Craw Crusher
+oracle_id: b04f45de-cb35-45a4-b039-0bf008c3ca56
+layout: prototype
+mana_cost: {7}
+type_line: Artifact Creature — Wurm
+power/toughness: 4/6
+oracle_text:
+  Prototype {2}{G}{G} — 2/5 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Whenever this creature attacks, target attacking creature gets +X/+0 until end of turn, where X is this creature's power.
+keywords: Prototype

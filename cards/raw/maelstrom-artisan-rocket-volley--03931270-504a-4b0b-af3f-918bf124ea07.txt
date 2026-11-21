@@ -1,0 +1,17 @@
+name: Maelstrom Artisan // Rocket Volley
+oracle_id: 03931270-504a-4b0b-af3f-918bf124ea07
+layout: prepare
+faces: 2
+face 1: Maelstrom Artisan
+  mana_cost: {1}{R}{R}
+  type_line: Creature — Minotaur Sorcerer
+  power/toughness: 3/2
+  oracle_text:
+    Haste
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Rocket Volley
+  mana_cost: {1}{R}
+  type_line: Sorcery
+  oracle_text:
+    Destroy target nonbasic land.
+keywords: Haste, Prepared

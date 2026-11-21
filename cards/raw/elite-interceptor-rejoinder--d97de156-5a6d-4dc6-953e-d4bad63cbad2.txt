@@ -1,0 +1,17 @@
+name: Elite Interceptor // Rejoinder
+oracle_id: d97de156-5a6d-4dc6-953e-d4bad63cbad2
+layout: prepare
+faces: 2
+face 1: Elite Interceptor
+  mana_cost: {W}
+  type_line: Creature — Human Wizard
+  power/toughness: 1/2
+  oracle_text:
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Rejoinder
+  mana_cost: {1}{W}
+  type_line: Sorcery
+  oracle_text:
+    You may tap or untap target creature.
+    Draw a card.
+keywords: Prepared

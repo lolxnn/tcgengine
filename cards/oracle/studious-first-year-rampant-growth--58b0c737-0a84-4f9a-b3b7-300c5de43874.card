@@ -1,0 +1,13 @@
+(card "Studious First-Year"
+  (oracle-id "58b0c737-0a84-4f9a-b3b7-300c5de43874")
+  (cost {G})
+  (types creature)
+  (subtypes bear wizard)
+  (pt 1 1)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Rampant Growth"
+    (cost {1}{G})
+    (types sorcery)
+    ; Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+    (spell (search c you library (and land (supertype basic)) 1) (move c :to battlefield :tapped) (shuffle you))))

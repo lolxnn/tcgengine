@@ -1,0 +1,18 @@
+name: Emeritus of Abundance // Regrowth
+oracle_id: e5152e8d-9f55-493d-a0fc-753cc72ee299
+layout: prepare
+faces: 2
+face 1: Emeritus of Abundance
+  mana_cost: {2}{G}
+  type_line: Creature — Elf Druid
+  power/toughness: 3/4
+  oracle_text:
+    Vigilance
+    This creature enters prepared.
+    Whenever this creature attacks, if you control eight or more lands, this creature becomes prepared.
+face 2: Regrowth
+  mana_cost: {1}{G}
+  type_line: Sorcery
+  oracle_text:
+    Return target card from your graveyard to your hand.
+keywords: Vigilance, Prepared

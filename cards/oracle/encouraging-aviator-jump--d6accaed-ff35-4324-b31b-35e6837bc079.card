@@ -1,0 +1,17 @@
+(card "Encouraging Aviator"
+  (oracle-id "d6accaed-ff35-4324-b31b-35e6837bc079")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird wizard)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, it becomes prepared.
+  (triggered (attacks x (is this)) (prepare this))
+  (prepare-spell "Jump"
+    (cost {U})
+    (types instant)
+    ; Target creature gains flying until end of turn.
+    (spell
+      (target t creature-permanent)
+      (effect :end-of-turn (affect t (add-ability (keyword flying)))))))

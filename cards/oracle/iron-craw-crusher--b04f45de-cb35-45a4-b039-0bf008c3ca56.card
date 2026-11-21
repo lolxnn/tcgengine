@@ -1,0 +1,14 @@
+(card "Iron-Craw Crusher"
+  (oracle-id "b04f45de-cb35-45a4-b039-0bf008c3ca56")
+  (cost {7})
+  (types artifact creature)
+  (subtypes wurm)
+  (pt 4 6)
+  ; Prototype {2}{G}{G} — 2/5
+  (prototype {2}{G}{G} 2 5)
+  ; Whenever this creature attacks, target attacking creature gets +X/+0 until end of turn, where X is this creature's power.
+  ; (X is fixed as the ability resolves, 608.2h.)
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature attacking)))
+    (let n (power this))
+    (effect :end-of-turn (affect t (modify-pt n 0)))))

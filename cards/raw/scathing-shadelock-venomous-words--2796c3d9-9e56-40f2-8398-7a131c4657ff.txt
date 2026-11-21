@@ -1,0 +1,16 @@
+name: Scathing Shadelock // Venomous Words
+oracle_id: 2796c3d9-9e56-40f2-8398-7a131c4657ff
+layout: prepare
+faces: 2
+face 1: Scathing Shadelock
+  mana_cost: {4}{B}
+  type_line: Creature — Snake Warlock
+  power/toughness: 4/6
+  oracle_text:
+    At the beginning of your first main phase, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Venomous Words
+  mana_cost: {B}
+  type_line: Sorcery
+  oracle_text:
+    Target creature you control gets +2/+0 and gains deathtouch until end of turn.
+keywords: Prepared

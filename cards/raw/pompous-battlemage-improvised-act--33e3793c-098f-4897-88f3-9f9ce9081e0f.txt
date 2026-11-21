@@ -1,0 +1,17 @@
+name: Pompous Battlemage // Improvised Act
+oracle_id: 33e3793c-098f-4897-88f3-9f9ce9081e0f
+layout: prepare
+faces: 2
+face 1: Pompous Battlemage
+  mana_cost: {R}
+  type_line: Creature — Goblin Sorcerer
+  power/toughness: 1/1
+  oracle_text:
+    Prowess
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Improvised Act
+  mana_cost: {R}
+  type_line: Sorcery
+  oracle_text:
+    You may discard a card. If you do, draw a card.
+keywords: Prowess, Prepared

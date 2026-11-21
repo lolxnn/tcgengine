@@ -1,0 +1,15 @@
+(card "Eiganjo Dynastorian"
+  (oracle-id "09b7ea91-2620-4c45-af3c-60bbeab89966")
+  (cost {2}{W})
+  (types creature)
+  (subtypes fox advisor)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever you attack with two or more creatures, this creature becomes prepared.
+  (triggered (one-or-more (attacks x (controlled-by you)) :count n) :if (>= n 2) (prepare this))
+  (prepare-spell "Replenish"
+    (cost {3}{W})
+    (types sorcery)
+    ; Return all enchantment cards from your graveyard to the battlefield.
+    (spell (move (cards-in you graveyard enchantment) :to battlefield))))

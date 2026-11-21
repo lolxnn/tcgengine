@@ -1,0 +1,21 @@
+(card "Jadzi, Steward of Fate"
+  (oracle-id "c63b3511-d597-4c6e-9094-eabdeaa8a394")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 4)
+  ; Jadzi enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  ; When Jadzi enters, draw two cards, then discard two cards.
+  (triggered (enters x (is this))
+    (draw you 2)
+    (choose c (cards-in you hand) :by you :count 2)
+    (discard c))
+  (prepare-spell "Oracle's Gift"
+    (cost {X}{X}{U})
+    (types sorcery)
+    ; Create X 0/0 green and blue Fractal creature tokens, then put X +1/+1 counters on each Fractal you control.
+    (spell
+      (create-tokens x (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0)))
+      (put-counters (permanents (and (subtype fractal) (controlled-by you))) +1/+1 x))))

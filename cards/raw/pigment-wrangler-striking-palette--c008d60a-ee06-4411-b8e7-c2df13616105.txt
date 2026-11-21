@@ -1,0 +1,17 @@
+name: Pigment Wrangler // Striking Palette
+oracle_id: c008d60a-ee06-4411-b8e7-c2df13616105
+layout: prepare
+faces: 2
+face 1: Pigment Wrangler
+  mana_cost: {4}{R}
+  type_line: Creature — Orc Sorcerer
+  power/toughness: 4/4
+  oracle_text:
+    Flying
+    This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Striking Palette
+  mana_cost: {R}
+  type_line: Sorcery
+  oracle_text:
+    When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+keywords: Flying, Prepared

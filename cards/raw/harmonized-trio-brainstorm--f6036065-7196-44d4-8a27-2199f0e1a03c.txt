@@ -1,0 +1,16 @@
+name: Harmonized Trio // Brainstorm
+oracle_id: f6036065-7196-44d4-8a27-2199f0e1a03c
+layout: prepare
+faces: 2
+face 1: Harmonized Trio
+  mana_cost: {U}
+  type_line: Creature — Merfolk Bard Wizard
+  power/toughness: 1/1
+  oracle_text:
+    {T}, Tap two untapped creatures you control: This creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Brainstorm
+  mana_cost: {U}
+  type_line: Instant
+  oracle_text:
+    Draw three cards, then put two cards from your hand on top of your library in any order.
+keywords: Prepared

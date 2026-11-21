@@ -149,6 +149,15 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
 }
 
 impl Game {
+    /// 601.2a: the zone a spell was cast from (the move that put it on the stack); `None` for a
+    /// copy, which wasn't cast (707.10).
+    pub(crate) fn cast_zone(&self, spell: ObjectId) -> Option<Zone> {
+        self.state.log().iter().rev().find_map(|e| match e.env.event {
+            Event::Move { new: Some(n), from, to: Zone::Stack, .. } if n == spell => Some(from),
+            _ => None,
+        })
+    }
+
     /// The triggered abilities of permanents, from the projection (v0.5 §5.6).
     fn listeners(&self) -> Vec<Listener> {
         let db = self.db.clone();
@@ -683,12 +692,7 @@ impl Game {
                 // (History: a spell that has resolved is read through its stand-in in `before`.)
                 let caster = pre(*spell).map(|c| c.controller);
                 // 601.2a: the zone it was cast from (the move that put it on the stack).
-                let from_ok = p.from.is_none_or(|z| {
-                    self.state.log().iter().rev().find_map(|e| match e.env.event {
-                        Event::Move { new: Some(n), from, to: Zone::Stack, .. } if n == *spell => Some(from),
-                        _ => None,
-                    }) == Some(zone_of(z))
-                });
+                let from_ok = p.from.is_none_or(|z| self.cast_zone(*spell) == Some(zone_of(z)));
                 from_ok
                     && caster.is_some_and(|c| player_ok(env, c))
                     && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *spell, q))
@@ -738,6 +742,7 @@ impl Game {
                     Some(PatCause::Cycle) if cause != Cause::Cycle => return false,
                     Some(PatCause::Destroy) if cause != Cause::Destroy => return false,
                     Some(PatCause::Sacrifice) if cause != Cause::Sacrifice => return false,
+                    Some(PatCause::Resolve) if cause != Cause::Resolve => return false,
                     _ => {}
                 }
                 // Leaving the battlefield: the object as it last existed there (603.10a); otherwise

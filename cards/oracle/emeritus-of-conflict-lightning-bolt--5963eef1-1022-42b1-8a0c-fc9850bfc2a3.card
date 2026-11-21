@@ -1,0 +1,17 @@
+(card "Emeritus of Conflict"
+  (oracle-id "5963eef1-1022-42b1-8a0c-fc9850bfc2a3")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever you cast your third spell each turn, this creature becomes prepared.
+  (triggered (casts s any :by you) :nth 3 (prepare this))
+  (prepare-spell "Lightning Bolt"
+    (cost {R})
+    (types instant)
+    ; Lightning Bolt deals 3 damage to any target.
+    (spell
+      (target t any-target)
+      (damage this 3 t))))

@@ -1,0 +1,11 @@
+name: Phyrexian Fleshgorger
+oracle_id: d3a5a830-cd14-49da-9412-c50049c74c92
+layout: prototype
+mana_cost: {7}
+type_line: Artifact Creature — Phyrexian Wurm
+power/toughness: 7/5
+oracle_text:
+  Prototype {1}{B}{B} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Menace, lifelink
+  Ward—Pay life equal to this creature's power.
+keywords: Lifelink, Menace, Ward, Prototype

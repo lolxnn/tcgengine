@@ -1,0 +1,20 @@
+(card "Inspired Skypainter"
+  (oracle-id "d751580b-bb72-4d1d-be27-d0410f883b2a")
+  (cost {U}{R})
+  (types creature)
+  (subtypes lizard wizard)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters and whenever one or more creature tokens you control deal combat damage to a player, this creature becomes prepared.
+  (triggered (enters x (is this)) (prepare this))
+  (triggered (one-or-more (dealt-damage :source (s (and creature token (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+    (prepare this))
+  (prepare-spell "Maestro's Gift"
+    (cost {3}{U}{R})
+    (types sorcery)
+    ; Create a token that's a copy of target creature you control. That token gains haste until end of turn.
+    (spell
+      (target c (permanents (and creature (controlled-by you))))
+      (as t (create-token-copy c))
+      (effect :end-of-turn (affect t (add-ability (keyword haste)))))))

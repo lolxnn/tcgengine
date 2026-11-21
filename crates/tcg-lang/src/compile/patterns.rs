@@ -13,7 +13,7 @@ pub(super) fn head_is(x: &Sx, h: &str) -> bool {
 pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let l = list(x, "an event pattern")?;
     let head = x.head().unwrap_or("");
-    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana", "combat"]);
+    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana", "combat", "resolves"]);
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
         let (name, set) = match pos[..] {
@@ -79,7 +79,14 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         "loses-life" => players_kind(EventKind::LifeLoss, cx, true)?,
         "loses-game" => players_kind(EventKind::LoseGame, cx, false)?,
         "wins-game" => players_kind(EventKind::WinGame, cx, false)?,
-        "moves" => object_kind(EventPattern::new(EventKind::Move), cx)?,
+        "moves" => {
+            let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
+            // 608.2n: (moves NAME PRED :from stack :resolves): put somewhere as it resolves.
+            if l.iter().any(|a| a.atom() == Some(":resolves")) {
+                p.cause = Some(PatCause::Resolve);
+            }
+            p
+        }
         "enters" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             p.to = Some(ZoneName::Battlefield);

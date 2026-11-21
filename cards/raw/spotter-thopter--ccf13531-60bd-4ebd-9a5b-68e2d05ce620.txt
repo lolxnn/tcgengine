@@ -1,0 +1,11 @@
+name: Spotter Thopter
+oracle_id: ccf13531-60bd-4ebd-9a5b-68e2d05ce620
+layout: prototype
+mana_cost: {8}
+type_line: Artifact Creature — Thopter
+power/toughness: 4/5
+oracle_text:
+  Prototype {3}{U} — 2/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Flying
+  When this creature enters, scry X, where X is its power.
+keywords: Prototype, Scry, Flying

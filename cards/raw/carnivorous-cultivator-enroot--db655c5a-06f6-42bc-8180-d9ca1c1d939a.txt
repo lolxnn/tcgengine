@@ -1,0 +1,18 @@
+name: Carnivorous Cultivator // Enroot
+oracle_id: db655c5a-06f6-42bc-8180-d9ca1c1d939a
+layout: prepare
+faces: 2
+face 1: Carnivorous Cultivator
+  mana_cost: {1}{G}
+  type_line: Creature — Elf Warlock
+  power/toughness: 2/3
+  oracle_text:
+    Deathtouch
+    This creature enters prepared.
+    Whenever this creature deals combat damage to a player, return target land card from your graveyard to your hand.
+face 2: Enroot
+  mana_cost: {G}
+  type_line: Sorcery
+  oracle_text:
+    Search your library for a land card, put it into your graveyard, then shuffle.
+keywords: Prepared, Deathtouch

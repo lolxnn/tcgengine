@@ -214,7 +214,7 @@ impl Game {
 
     /// 303.4a, 702.5d: an Aura spell's target slot, from its "Enchant …" ability (none for other
     /// cards).
-    pub(super) fn aura_targets(&self, card: crate::db::CardId) -> Vec<tcg_ir::Target> {
+    pub(crate) fn aura_targets(&self, card: crate::db::CardId) -> Vec<tcg_ir::Target> {
         match () {
             _ if self.enchant_players(card).is_some() => alloc::vec![tcg_ir::Target {
                 bind: tcg_ir::Bind(0),

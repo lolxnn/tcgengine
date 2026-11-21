@@ -1,0 +1,20 @@
+(card "Lorehold Archivist"
+  (oracle-id "a371d035-488e-4b3d-81de-ee7859452c0e")
+  (cost {1}{R}{W})
+  (types creature)
+  (subtypes dwarf artificer)
+  (pt 3 2)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of your upkeep, if there are three or more artifact and/or creature cards in your graveyard, this creature becomes prepared.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (cards-in you graveyard (or artifact creature))) 3)
+    (prepare this))
+  (prepare-spell "Restore Relic"
+    (cost {2}{R}{W})
+    (types sorcery)
+    ; Exile target artifact or creature card from your graveyard. Create a token that's a copy of it.
+    (spell
+      (target t (cards-in you graveyard (or artifact creature)))
+      (as e (exile t))
+      (create-token-copy e))))

@@ -136,6 +136,15 @@ fields and abilities. The back face has no mana cost, so give it its color indic
       (transform this))))
 ```
 
+**Prototype cards** (719): `(prototype {2}{R} 3 2)` gives the prototype's mana cost, power and
+toughness; everything else is the card's (see Blitz Automaton).
+
+**Preparation cards** (723): `(prepare-spell "Name" (cost …) (types sorcery) (spell …))` is the
+prepare spell. "This creature enters prepared" is
+`(static (replace (enters h (is this)) (modify prepared)))`; "it becomes prepared" is
+`(prepare X)`, "becomes unprepared" `(unprepare X)`; "if it's prepared" is the predicate
+`prepared`. See Goblin Glasswright.
+
 **Granting abilities** (docs/opinions/granting-abilities.md):
 - a keyword: `(add-ability (keyword flying))`; with arguments: `(keyword flashback {2}{U})`,
   `(add-ability (keyword flashback (mana-cost-of it)))`;

@@ -1,0 +1,17 @@
+(card "Pompous Battlemage"
+  (oracle-id "33e3793c-098f-4897-88f3-9f9ce9081e0f")
+  (cost {R})
+  (types creature)
+  (subtypes goblin sorcerer)
+  (pt 1 1)
+  ; Prowess
+  (keyword prowess)
+  ; This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Improvised Act"
+    (cost {R})
+    (types sorcery)
+    ; You may discard a card. If you do, draw a card.
+    (spell
+      (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+      (if paid (draw you 1)))))

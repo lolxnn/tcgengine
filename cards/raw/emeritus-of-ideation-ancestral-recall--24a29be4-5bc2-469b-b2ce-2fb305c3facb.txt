@@ -1,0 +1,18 @@
+name: Emeritus of Ideation // Ancestral Recall
+oracle_id: 24a29be4-5bc2-469b-b2ce-2fb305c3facb
+layout: prepare
+faces: 2
+face 1: Emeritus of Ideation
+  mana_cost: {3}{U}{U}
+  type_line: Creature — Human Wizard
+  power/toughness: 5/5
+  oracle_text:
+    Flying, ward {2}
+    This creature enters prepared.
+    Whenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared.
+face 2: Ancestral Recall
+  mana_cost: {U}
+  type_line: Instant
+  oracle_text:
+    Target player draws three cards.
+keywords: Flying, Prepared, Ward

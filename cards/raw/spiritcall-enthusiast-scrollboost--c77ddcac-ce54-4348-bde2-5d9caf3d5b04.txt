@@ -1,0 +1,16 @@
+name: Spiritcall Enthusiast // Scrollboost
+oracle_id: c77ddcac-ce54-4348-bde2-5d9caf3d5b04
+layout: prepare
+faces: 2
+face 1: Spiritcall Enthusiast
+  mana_cost: {2}{W}
+  type_line: Creature — Cat Cleric
+  power/toughness: 3/3
+  oracle_text:
+    Whenever one or more tokens you control enter, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
+face 2: Scrollboost
+  mana_cost: {1}{W}
+  type_line: Sorcery
+  oracle_text:
+    One or two target creatures each get +2/+2 until end of turn.
+keywords: Prepared

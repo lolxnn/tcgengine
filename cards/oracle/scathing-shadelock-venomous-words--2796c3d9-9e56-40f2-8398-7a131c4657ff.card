@@ -1,0 +1,15 @@
+(card "Scathing Shadelock"
+  (oracle-id "2796c3d9-9e56-40f2-8398-7a131c4657ff")
+  (cost {4}{B})
+  (types creature)
+  (subtypes snake warlock)
+  (pt 4 6)
+  ; At the beginning of your first main phase, this creature becomes prepared.
+  (triggered (step-begins precombat-main :of you) (prepare this))
+  (prepare-spell "Venomous Words"
+    (cost {B})
+    (types sorcery)
+    ; Target creature you control gets +2/+0 and gains deathtouch until end of turn.
+    (spell
+      (target t (permanents (and creature (controlled-by you))))
+      (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword deathtouch)))))))

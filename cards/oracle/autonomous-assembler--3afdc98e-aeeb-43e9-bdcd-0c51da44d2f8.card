@@ -1,0 +1,14 @@
+(card "Autonomous Assembler"
+  (oracle-id "3afdc98e-aeeb-43e9-bdcd-0c51da44d2f8")
+  (cost {5})
+  (types artifact creature)
+  (subtypes assembly-worker)
+  (pt 4 5)
+  ; Prototype {1}{W} — 2/2
+  (prototype {1}{W} 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; {1}, {T}: Put a +1/+1 counter on target Assembly-Worker you control.
+  (activated (cost {1} (tap))
+    (target t (permanents (and (subtype assembly-worker) (controlled-by you))))
+    (put-counters t +1/+1 1)))

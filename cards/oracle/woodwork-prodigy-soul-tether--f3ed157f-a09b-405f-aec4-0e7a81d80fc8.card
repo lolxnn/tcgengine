@@ -1,0 +1,18 @@
+(card "Woodwork Prodigy"
+  (oracle-id "f3ed157f-a09b-405f-aec4-0e7a81d80fc8")
+  (cost {2}{R/G})
+  (types creature)
+  (subtypes cat druid)
+  (pt 3 3)
+  ; At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared.
+  (triggered (step-begins upkeep :of you) :if (not (holds this prepared))
+    (prepare this))
+  (prepare-spell "Soul Tether"
+    (cost {2}{R/G})
+    (types sorcery)
+    ; Create a Heartwood token. (It's a red and green artifact with "{T}: Add {R} or {G}.")
+    ; (A predefined token, 111.10: a red and green Heartwood artifact.)
+    (spell
+      (create-tokens 1
+        (token "Heartwood" (types artifact) (subtypes heartwood) (colors red green)
+          (activated (cost (tap)) (add-mana you (one-of R G))))))))

@@ -1,0 +1,19 @@
+(card "Elite Interceptor"
+  (oracle-id "d97de156-5a6d-4dc6-953e-d4bad63cbad2")
+  (cost {W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Rejoinder"
+    (cost {1}{W})
+    (types sorcery)
+    ; You may tap or untap target creature.
+    ; (Tapping a tapped permanent, or untapping an untapped one, does nothing, so the choice is
+    ; whether to change it.)
+    ; Draw a card.
+    (spell
+      (target t creature-permanent)
+      (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t)))
+      (draw you 1))))

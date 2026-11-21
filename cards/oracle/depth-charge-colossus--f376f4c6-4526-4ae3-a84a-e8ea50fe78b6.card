@@ -1,0 +1,12 @@
+(card "Depth Charge Colossus"
+  (oracle-id "f376f4c6-4526-4ae3-a84a-e8ea50fe78b6")
+  (cost {9})
+  (types artifact creature)
+  (subtypes dreadnought)
+  (pt 9 9)
+  ; Prototype {4}{U}{U} — 6/6
+  (prototype {4}{U}{U} 6 6)
+  ; This creature doesn't untap during your untap step.
+  (static (forbid (untaps u (is this) :untap-step)))
+  ; {3}: Untap this creature.
+  (activated (cost {3}) (untap this)))
