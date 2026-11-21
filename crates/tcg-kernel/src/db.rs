@@ -46,6 +46,9 @@ pub struct CardDb {
     keyword_holders: Vec<(String, CardId)>,
     /// 205.3m: the creature types of its creature and kindred cards, sorted.
     creature_types: Vec<String>,
+    /// 113.6: cards with a triggered ability that functions in exile (madness): the only
+    /// exiled cards the trigger listeners look at.
+    exile_triggers: Vec<bool>,
 }
 
 impl CardDb {
@@ -229,10 +232,23 @@ impl CardDb {
         // (an artifact creature's "Equipment" isn't one: reconfigure cards; census g3 found it
         // through "loses all creature types").
         let mut creature_types: Vec<String> = tcg_ir::CREATURE_TYPES.iter().map(|s| String::from(*s)).collect();
+        let in_exile = |a: &tcg_ir::Ability| matches!(a.unhidden(), tcg_ir::Ability::Triggered { opts, .. } if opts.zone == Some(tcg_ir::ZoneName::Exile));
+        let exile_triggers: Vec<bool> = cards
+            .iter()
+            .map(|c| {
+                c.abilities.iter().any(|a| match a.unhidden() {
+                    tcg_ir::Ability::Keyword(k, _) => {
+                        keywords.iter().find(|(n, _)| n == k).is_some_and(|(_, abs)| abs.iter().any(in_exile))
+                    }
+                    other => in_exile(other),
+                })
+            })
+            .collect();
         creature_types.sort();
         creature_types.dedup();
         Ok(CardDb {
             creature_types,
+            exile_triggers,
             hash: h.finish(),
             cards,
             supported,
@@ -277,6 +293,11 @@ impl CardDb {
     }
 
     /// A keyword's prelude definition; empty for intrinsic keywords (read by procedures).
+    /// 113.6: whether a card has a triggered ability that functions in exile.
+    pub(crate) fn exile_triggers(&self, card: CardId) -> bool {
+        self.exile_triggers.get(card.0 as usize).copied().unwrap_or(false)
+    }
+
     pub(crate) fn keyword(&self, name: &str) -> &[tcg_ir::Ability] {
         self.keywords.iter().find(|(n, _)| n == name).map_or(&[], |(_, a)| a.as_slice())
     }

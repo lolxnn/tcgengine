@@ -151,3 +151,40 @@ blocked 7 of the other 16: the obvious next gap (36 corpus cards).
 ability re-read its numbers on every layer pass, so "+X/+X where X is your devotion" kept
 following devotion. Numbers are now fixed as the effect is created (611.2c); 8 pooled cards were
 affected, all fixed at once, with a test.
+
+## Third continuation ("implement a bunch more")
+
+Commits `5b75ad2` to the one carrying this section; playable cards 1,778 → 1,842 (5.7%), tests
+388 → 404, cards blocked by a known missing piece 4,401 → 3,893.
+
+| Built | Corpus cards | Construct |
+|---|---:|---|
+| Ninjutsu | 36 | `(keyword ninjutsu {1}{U})`: a return-to-hand cost, `unblocked`, `:attacks` |
+| Attacking a given player | 43 | `:attacks P` on move, create-tokens, create-token-copy |
+| Unearth, explore, amass | 56, 55, 71 | prelude |
+| Goad | 83 | `(goad t)`: must attack, a player other than the goader if able |
+| Extra turns | 54 | `(extra-turn you)` |
+| The next turn's upkeep | 57 | `(delayed … :next-turn …)` |
+| Cumulative upkeep (mana costs) | 65 of 85 | `(mana-times COST N)` |
+| Madness, exile-zone triggers | 61 | `(cast-paying X COST)`, `:zone exile` |
+| Kindred | 73 | the capability gate lifted |
+| Enters transformed | 67 | `(move … :transformed)` |
+| Moving counters | 54 | `(move-counters FROM TO [N] [:kind K])` |
+| All / no creature types | 17 | `(all-creature-types)`, `(no-creature-types)` |
+
+**Cards converted:** 26 that earlier censuses had blocked on gaps now built, and slice g3 (a
+seeded 60 of the 616 untried cards using the new keywords): 38 accepted; second run 11 identical,
+4 equivalent.
+
+**Defects found and fixed:**
+
+9. **Macro hygiene renamed words**: a binding name that was also a subtype word in the same
+   prelude macro became `army%1` everywhere. The compiler now refuses such a card (none in the
+   pool had one).
+10. **"Creature types" were the subtypes found on creature cards**, so an artifact creature's
+    Equipment counted as one. Now the rules' list (205.3m).
+
+**Bench:** the exile-zone listeners cost about 3% (every exiled card was scanned on each
+event batch); the database now marks the few cards whose triggers work in exile. Measured alone:
+about 99% of the baseline (it was 105% earlier in the run; part of the rest is noise while
+agents share the machine).
