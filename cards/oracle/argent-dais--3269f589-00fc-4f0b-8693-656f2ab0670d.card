@@ -1,0 +1,16 @@
+(card "Argent Dais"
+  (oracle-id "3269f589-00fc-4f0b-8693-656f2ab0670d")
+  (cost {1}{W})
+  (types artifact)
+  ; This artifact enters with two oil counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters oil 2))))
+  ; Whenever two or more creatures attack, put an oil counter on this artifact.
+  ; (Ruling: any player's creatures, not only yours.)
+  (triggered (one-or-more (attacks x creature) :count n) :if (>= n 2)
+    (put-counters this oil 1))
+  ; {2}, {T}, Remove two oil counters from this artifact: Exile another target nonland permanent. Its controller draws two cards.
+  (activated (cost {2} (tap) (remove-counters oil 2))
+    (target t (permanents (and (not land) other)))
+    (let p (controller-of t))
+    (exile t)
+    (draw p 2)))

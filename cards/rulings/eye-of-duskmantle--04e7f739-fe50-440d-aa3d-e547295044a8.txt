@@ -1,0 +1,7 @@
+name: Eye of Duskmantle
+oracle_id: 04e7f739-fe50-440d-aa3d-e547295044a8
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you cast a spell with {X} in its mana cost this way, the only legal choice for X is 0.
+- 2024-02-02 (wotc): You may only cast spells this way by paying the appropriate amount of life. You may not pay their normal costs and may not pay any other alternative costs. You may still pay for additional costs, such as kicker costs. If the spell has mandatory additional costs, you must pay those.
+- 2024-02-02 (wotc): “Cards in your graveyard you’ve surveilled this turn” includes cards you put into your graveyard while surveilling. It does not include cards you saw while surveilling, left on top of your library, and then put into your graveyard later that turn by other means.

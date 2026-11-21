@@ -1,0 +1,8 @@
+(card "Raging Goblin"
+  (oracle-id "30997b43-fc13-41d3-8064-1ccc2cb6fd2b")
+  (cost {R})
+  (types creature)
+  (subtypes goblin berserker)
+  (pt 1 1)
+  ; Haste
+  (keyword haste))

@@ -1,0 +1,7 @@
+name: Scrubland
+oracle_id: c8d95ca8-7d12-4072-aeaf-e20f248c7e39
+layout: normal
+mana_cost: 
+type_line: Land — Plains Swamp
+oracle_text:
+  ({T}: Add {W} or {B}.)

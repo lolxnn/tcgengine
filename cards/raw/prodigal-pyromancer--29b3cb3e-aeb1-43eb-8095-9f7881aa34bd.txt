@@ -1,0 +1,8 @@
+name: Prodigal Pyromancer
+oracle_id: 29b3cb3e-aeb1-43eb-8095-9f7881aa34bd
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: This creature deals 1 damage to any target.

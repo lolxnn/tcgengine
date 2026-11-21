@@ -1,0 +1,9 @@
+name: Basri Ket
+oracle_id: 497d7ab8-07f1-4c8a-a45a-52b9a4d9400f
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Although the Soldiers are attacking creatures, they were never declared as attacking creatures. This means that abilities that trigger whenever a creature attacks won't trigger when the Soldiers enter the battlefield attacking.
+- 2020-06-23 (wotc): Any effects that say that the Soldiers can't attack (such as that of Propaganda) affect only the declaration of attackers. They won't stop the Soldier tokens from entering the battlefield attacking.
+- 2020-06-23 (wotc): The Soldier token created by Basri's last ability can't attack during the turn you create it unless it gains haste somehow.
+- 2020-06-23 (wotc): The delayed triggered ability of Basri's second ability triggers if any nontoken creatures attack, and it counts how many nontoken creatures attacked. Attacking nontoken creatures that leave combat before the triggered ability resolves are counted. Token creatures that are attacking don't stop the ability from triggering and aren't counted.
+- 2020-06-23 (wotc): You choose which player or planeswalker each Soldier token is attacking. They don't have to be attacking the same players or planeswalkers that the nontoken creatures are attacking, and they don't have to be attacking the same player or planeswalker as each other.

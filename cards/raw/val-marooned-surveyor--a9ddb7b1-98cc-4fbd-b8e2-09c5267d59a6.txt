@@ -1,0 +1,10 @@
+name: Val, Marooned Surveyor
+oracle_id: a9ddb7b1-98cc-4fbd-b8e2-09c5267d59a6
+layout: normal
+mana_cost: {2}{R}{G/W}
+type_line: Legendary Creature — Human Scout
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  Whenever you discover, investigate, scry, surveil, or seek one or more cards, Val deals 2 damage to each opponent and you gain 2 life.
+keywords: Investigate, Seek, Vigilance

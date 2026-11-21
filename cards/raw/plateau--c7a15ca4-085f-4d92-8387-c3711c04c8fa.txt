@@ -1,0 +1,7 @@
+name: Plateau
+oracle_id: c7a15ca4-085f-4d92-8387-c3711c04c8fa
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Plains
+oracle_text:
+  ({T}: Add {R} or {W}.)

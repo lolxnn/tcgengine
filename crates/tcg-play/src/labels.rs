@@ -252,10 +252,17 @@ impl Session {
                 }
                 // 601.2b: how it's cast: for its mana cost, or an alternative cost (flashback, …).
                 DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => match g.decision_context() {
-                    Some(DecisionContext::Cast { card, ways, .. }) => {
-                        let printed =
-                            g.db().get(card).and_then(|d| d.mana_cost.as_ref().map(mana_text)).unwrap_or_default();
+                    Some(DecisionContext::Cast { card, ways, faces, .. }) => {
+                        let def = g.db().get(card);
+                        let printed = def.and_then(|d| d.mana_cost.as_ref().map(mana_text)).unwrap_or_default();
+                        let adventure = def.and_then(|d| d.adventure.as_ref());
                         match ways.get(*n as usize) {
+                            Some((Some(c), _))
+                                if faces.get(*n as usize) == Some(&tcg_kernel::CastFace::Adventure)
+                                    && let Some(a) = adventure =>
+                            {
+                                format!("Cast its Adventure, {}, for {}", a.name, cost_text(c))
+                            }
                             Some((None, _)) => format!("Cast it for its mana cost {printed}"),
                             Some((Some(c), true)) => format!("Flashback: {} (then exile it)", cost_text(c)),
                             Some((Some(c), false)) => format!("Cast it for {} instead", cost_text(c)),

@@ -1,0 +1,10 @@
+name: Eye of Duskmantle
+oracle_id: 04e7f739-fe50-440d-aa3d-e547295044a8
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Eye
+power/toughness: 3/8
+oracle_text:
+  Flying, lifelink
+  You may play lands and cast spells from among cards in your graveyard you've surveilled this turn. If you cast a spell this way, you pay life equal to its mana value rather than paying its mana cost.
+keywords: Flying, Lifelink

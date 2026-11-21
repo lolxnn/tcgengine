@@ -1,0 +1,8 @@
+(card "Giant Growth"
+  (oracle-id "5748ebf1-24e3-499d-ab7c-c2cebd462a24")
+  (cost {G})
+  (types instant)
+  ; Target creature gets +3/+3 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3)))))

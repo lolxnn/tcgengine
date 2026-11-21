@@ -1,0 +1,9 @@
+name: Elrond, Moon-Reader
+oracle_id: 3f4d6f91-95ad-4687-8899-5a21a0abb49e
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 3/3
+oracle_text:
+  Whenever you activate an ability of a creature, draw a card. This ability triggers only once each turn.
+  {5}{U}{U}: Exile up to two other target nonland permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.

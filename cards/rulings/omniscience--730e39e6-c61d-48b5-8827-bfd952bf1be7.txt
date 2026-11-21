@@ -1,0 +1,8 @@
+name: Omniscience
+oracle_id: 730e39e6-c61d-48b5-8827-bfd952bf1be7
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2018-07-13 (wotc): If you cast a spell "without paying its mana cost," you can't choose to cast it for any alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, such as that of Tormenting Voice, those must be paid to cast the spell.
+- 2018-07-13 (wotc): Once you cast Omniscience, if it's your turn, you'll have priority immediately after it resolves. You can cast another spell before any player can attempt to remove Omniscience with spells or abilities.
+- 2018-07-13 (wotc): You must follow the normal timing permissions and restrictions of each spell you cast.

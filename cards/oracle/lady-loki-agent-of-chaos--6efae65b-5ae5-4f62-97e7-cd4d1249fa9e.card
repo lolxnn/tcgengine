@@ -1,0 +1,19 @@
+(card "Lady Loki, Agent of Chaos"
+  (oracle-id "6efae65b-5ae5-4f62-97e7-cd4d1249fa9e")
+  (cost {5}{R})
+  (types creature)
+  (supertypes legendary)
+  (subtypes god sorcerer villain)
+  (pt 5 5)
+  ; Whenever you cast your first instant, sorcery, or Villain spell each turn, exile it, then exile cards from the top of your library until you exile a nonland card. Lady Loki deals damage to each opponent equal to the difference between that spell's mana value and that nonland card's mana value. You may cast that card without paying its mana cost.
+  (triggered (casts s (or instant sorcery (subtype villain)) :by you) :nth 1
+    (let a (mana-value s))
+    (exile s)
+    (as ex (exile (library-until you (not land))))
+    (for-each c (objects exile (and (is ex) (not land)))
+      (let b (mana-value c))
+      (if (>= a b)
+        (together (for-each p (opponents) (damage this (- a b) p)))
+        :else
+        (together (for-each p (opponents) (damage this (- b a) p))))
+      (may :by you (play-free c)))))

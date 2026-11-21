@@ -105,28 +105,49 @@ impl Game {
 
     /// Cast a card paying `cost` rather than its mana cost, as part of a resolving effect (madness).
     pub(crate) fn begin_cast_paying(&self, player: PlayerId, card: ObjectId, cost: tcg_ir::Cost) -> Frame {
-        let Frame::Cast(mut c) = self.begin_cast_free(player, card) else { unreachable!() };
-        c.free = false;
-        if let Some(m) = c.mode.as_mut() {
-            m.alt = Some(cost);
-        }
+        let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
+        c.modes = Vec::new();
+        c.mode = Some(CastMode { alt: Some(cost), ..Self::free_mode(CastFace::Front) });
         Frame::Cast(c)
     }
 
-    /// Cast a card without paying its mana cost, as part of a resolving effect.
+    /// Cast a card without paying its mana cost, as part of a resolving effect. It may be cast as
+    /// any face it could be cast as (found by XMage's AdventureCardsTest: cascade into Curious
+    /// Pair could only cast the creature): 716.3 its Adventure, 712.8b a modal double-faced
+    /// card's back face (not a land), 709.3 one half of a split card (never whole).
     pub(crate) fn begin_cast_free(&self, player: PlayerId, card: ObjectId) -> Frame {
         let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };
         c.free = true;
-        c.modes = Vec::new();
-        c.mode = Some(CastMode {
+        let def = self.state.object(card).map(|o| o.card);
+        let mut faces = Vec::new();
+        match def.and_then(|d| self.db.halves_of(d)) {
+            Some(_) => faces.extend([CastFace::Half(0), CastFace::Half(1)]),
+            None => faces.push(CastFace::Front),
+        }
+        if let Some(d) = def {
+            if self.db.adventure_of(d).is_some() {
+                faces.push(CastFace::Adventure);
+            }
+            if self.db.def(d).modal
+                && self.db.back_of(d).is_some_and(|b| !self.db.def(b).has_type(tcg_ir::CardType::Land))
+            {
+                faces.push(CastFace::Back);
+            }
+        }
+        c.modes = faces.into_iter().map(Self::free_mode).collect();
+        c.mode = (c.modes.len() == 1).then(|| c.modes[0].clone());
+        Frame::Cast(c)
+    }
+
+    fn free_mode(face: CastFace) -> CastMode {
+        CastMode {
             alt: None,
             exile: false,
             coupled: false,
             face_down: false,
             down_as: crate::state::FaceDown::Plain,
-            face: CastFace::Front,
-        });
-        Frame::Cast(c)
+            face,
+        }
     }
 
     /// The target slots of what a cast frame announces.

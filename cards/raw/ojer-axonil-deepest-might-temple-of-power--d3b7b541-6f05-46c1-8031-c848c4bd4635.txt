@@ -1,0 +1,20 @@
+name: Ojer Axonil, Deepest Might // Temple of Power
+oracle_id: d3b7b541-6f05-46c1-8031-c848c4bd4635
+layout: transform
+faces: 2
+face 1: Ojer Axonil, Deepest Might
+  mana_cost: {2}{R}{R}
+  type_line: Legendary Creature — God
+  power/toughness: 4/4
+  oracle_text:
+    Trample
+    If a red source you control would deal an amount of noncombat damage less than Ojer Axonil's power to an opponent, that source deals damage equal to Ojer Axonil's power instead.
+    When Ojer Axonil dies, return it to the battlefield tapped and transformed under its owner's control.
+face 2: Temple of Power
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Ojer Axonil, Deepest Might.)
+    {T}: Add {R}.
+    {2}{R}, {T}: Transform this land. Activate only if red sources you controlled dealt 4 or more noncombat damage this turn and only as a sorcery.
+keywords: Transform, Trample

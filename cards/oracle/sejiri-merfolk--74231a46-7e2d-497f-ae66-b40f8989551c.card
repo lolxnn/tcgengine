@@ -1,0 +1,9 @@
+(card "Sejiri Merfolk"
+  (oracle-id "74231a46-7e2d-497f-ae66-b40f8989551c")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk soldier)
+  (pt 2 1)
+  ; As long as you control a Plains, this creature has first strike and lifelink.
+  (static :if (exists (permanents (and (subtype plains) (controlled-by you))))
+    (affect this (add-ability (keyword first-strike)) (add-ability (keyword lifelink)))))

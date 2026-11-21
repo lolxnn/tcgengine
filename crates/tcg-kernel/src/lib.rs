@@ -34,7 +34,7 @@ mod triggers;
 mod value;
 mod view;
 
-pub use cast::Unplayable;
+pub use cast::{CastFace, Unplayable};
 pub use chars::Chars;
 pub use db::{CardDb, CardId, DbError};
 pub use event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};

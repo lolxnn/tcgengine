@@ -1,0 +1,9 @@
+name: Reanimate
+oracle_id: a044474a-cd72-4e9d-bd8d-a08f2de9cdc0
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): If a card in a graveyard has {X} in its mana cost, X is 0.
+- 2025-09-19 (wotc): If any abilities trigger on the creature entering the battlefield, those abilities resolve after you lose life. If losing life results in you losing the game, those abilities won't resolve.
+- 2025-09-19 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, the creature you control from Reanimate is exiled.
+- 2025-09-19 (wotc): The amount of life you lose is determined by the mana value of the card in your graveyard, not the creature once it's on the battlefield.
+- 2025-09-19 (wotc): You lose life after the creature is already on the battlefield. Any abilities it has that interact with loss of life, such as that of Platinum Emperion, apply to that loss of life.

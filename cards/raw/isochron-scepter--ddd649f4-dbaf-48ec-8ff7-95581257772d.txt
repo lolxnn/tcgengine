@@ -1,0 +1,9 @@
+name: Isochron Scepter
+oracle_id: ddd649f4-dbaf-48ec-8ff7-95581257772d
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Imprint — When this artifact enters, you may exile an instant card with mana value 2 or less from your hand.
+  {2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying its mana cost.
+keywords: Imprint

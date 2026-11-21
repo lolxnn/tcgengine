@@ -1,0 +1,10 @@
+name: Ash, Party Crasher
+oracle_id: 1bc701e2-913a-45d5-bc3f-16f87e7e2653
+layout: normal
+mana_cost: {R}{W}
+type_line: Legendary Creature — Human Peasant
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Celebration — Whenever Ash attacks, if two or more nonland permanents entered the battlefield under your control this turn, put a +1/+1 counter on Ash.
+keywords: Celebration, Haste

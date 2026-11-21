@@ -1,0 +1,7 @@
+name: Elrond, Moon-Reader
+oracle_id: 3f4d6f91-95ad-4687-8899-5a21a0abb49e
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): After each permanent returns to the battlefield, it will be a new object with no connection to the permanent that was exiled. It won't be in combat or have any additional abilities it may have had when it was exiled. Any counters on it cease to exist; Auras attached to it are put into their owner's graveyards; and any Equipment will become unattached.
+- 2026-06-29 (wotc): An activated ability of a creature that's also a mana ability (such as "{T}: Add {G}") can cause Elrond's first ability to trigger.
+- 2026-06-29 (wotc): If a token is exiled this way, it will cease to exist and will not return to the battlefield.

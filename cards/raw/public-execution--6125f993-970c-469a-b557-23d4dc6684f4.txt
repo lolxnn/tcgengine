@@ -1,0 +1,7 @@
+name: Public Execution
+oracle_id: 6125f993-970c-469a-b557-23d4dc6684f4
+layout: normal
+mana_cost: {5}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn.

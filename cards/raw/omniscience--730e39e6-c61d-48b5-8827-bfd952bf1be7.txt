@@ -1,0 +1,7 @@
+name: Omniscience
+oracle_id: 730e39e6-c61d-48b5-8827-bfd952bf1be7
+layout: normal
+mana_cost: {7}{U}{U}{U}
+type_line: Enchantment
+oracle_text:
+  You may cast spells from your hand without paying their mana costs.

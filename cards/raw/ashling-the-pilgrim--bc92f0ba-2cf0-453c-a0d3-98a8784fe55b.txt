@@ -1,0 +1,8 @@
+name: Ashling the Pilgrim
+oracle_id: bc92f0ba-2cf0-453c-a0d3-98a8784fe55b
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Elemental Shaman
+power/toughness: 1/1
+oracle_text:
+  {1}{R}: Put a +1/+1 counter on Ashling. If this is the third time this ability has resolved this turn, remove all +1/+1 counters from Ashling, and it deals that much damage to each creature and each player.

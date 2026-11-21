@@ -1,0 +1,15 @@
+name: Curious Pair // Treats to Share
+oracle_id: e67bd8eb-66db-48af-82f8-74f5595f1928
+layout: adventure
+faces: 2
+face 1: Curious Pair
+  mana_cost: {1}{G}
+  type_line: Creature — Human Peasant
+  power/toughness: 1/3
+  oracle_text: (none)
+face 2: Treats to Share
+  mana_cost: {G}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Create a Food token. (Then exile this card. You may cast the creature later from exile. A Food token is an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

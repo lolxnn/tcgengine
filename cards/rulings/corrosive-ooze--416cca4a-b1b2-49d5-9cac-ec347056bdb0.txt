@@ -1,0 +1,6 @@
+name: Corrosive Ooze
+oracle_id: 416cca4a-b1b2-49d5-9cac-ec347056bdb0
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): If the creature Corrosive Ooze blocks or is blocking leaves the battlefield, the Equipment that was attached to that creature immediately before it left the battlefield will be destroyed as Corrosive Ooze’s delayed triggered ability resolves at the end of combat.
+- 2018-04-27 (wotc): The set of Equipment to be destroyed is determined only as Corrosive Ooze’s delayed triggered ability resolves at the end of combat. The Equipment will be destroyed even if Corrosive Ooze leaves the battlefield before that time.

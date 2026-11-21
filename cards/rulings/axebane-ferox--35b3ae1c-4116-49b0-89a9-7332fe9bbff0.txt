@@ -1,0 +1,6 @@
+name: Axebane Ferox
+oracle_id: 35b3ae1c-4116-49b0-89a9-7332fe9bbff0
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you can't exile enough cards to meet or exceed the required mana value, you can't choose to collect evidence at all.
+- 2024-02-02 (wotc): Once you've announced that you're casting a spell, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to stop you from collecting evidence.

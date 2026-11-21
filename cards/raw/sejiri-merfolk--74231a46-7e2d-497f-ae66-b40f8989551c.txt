@@ -1,0 +1,8 @@
+name: Sejiri Merfolk
+oracle_id: 74231a46-7e2d-497f-ae66-b40f8989551c
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Soldier
+power/toughness: 2/1
+oracle_text:
+  As long as you control a Plains, this creature has first strike and lifelink. (Damage dealt by a creature with lifelink also causes its controller to gain that much life.)

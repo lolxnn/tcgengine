@@ -1,0 +1,10 @@
+name: Axebane Ferox
+oracle_id: 35b3ae1c-4116-49b0-89a9-7332fe9bbff0
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Deathtouch, haste
+  Ward—Collect evidence 4. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player exiles cards with total mana value 4 or greater from their graveyard.)
+keywords: Collect evidence, Haste, Ward, Deathtouch

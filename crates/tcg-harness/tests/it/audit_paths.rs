@@ -550,3 +550,79 @@ fn modal_trigger_asks_its_mode() {
     assert!(asked, "the mode is chosen");
     assert_eq!(d.game.life(P0), 25);
 }
+
+/// 716.3, 702.85a: a card cast without paying its mana cost by an effect (here cascade) may be
+/// cast as its Adventure; the way offered says which face (found by XMage's
+/// AdventureCardsTest::test_Cascade_CuriousPair: only the creature could be cast).
+/// CR: 716.3, 702.85a, 601.3e
+#[test]
+fn free_cast_may_be_an_adventure() {
+    let src = r#"(card "Big Cascader" (cost {3}) (types sorcery) (keyword cascade) (spell (gain-life you 1)))
+(card "Pair" (cost {1}{G}) (types creature) (subtypes human) (pt 1 3)
+  (adventure "Treat" (cost {G}) (types sorcery) (subtypes adventure) (spell (gain-life you 7))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Forest", "Forest", "Forest"],
+            hand: vec!["Big Cascader"],
+            library: Some({
+                let mut l = vec!["Forest"; 29];
+                l.push("Pair");
+                l
+            }),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Big Cascader", false);
+    d.answer(Response::Cast(card));
+    d.pay(vec![]);
+    let mut asked = false;
+    for _ in 0..30 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseObject { .. }) => {
+                let r = legal(&d).into_iter().find(|r| matches!(r, Response::Object(_))).unwrap();
+                d.answer(r);
+            }
+            Some(DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::CastingCost, .. }) => {
+                let Some(tcg_kernel::DecisionContext::Cast { faces, .. }) = d.game.decision_context() else {
+                    panic!("a cast context")
+                };
+                let i =
+                    faces.iter().position(|f| *f == tcg_kernel::CastFace::Adventure).expect("the Adventure is offered");
+                asked = true;
+                d.answer(Response::Number(i as u32));
+            }
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            Some(_) => {
+                let r = legal(&d)[0].clone();
+                d.answer(r);
+            }
+            None => break,
+        }
+        if asked && d.game.stack_len() == 0 {
+            break;
+        }
+    }
+    assert!(asked, "the face is chosen");
+    assert_eq!(d.game.life(P0), 28, "Treat (7) cast free, then the cascade spell (1)");
+    let exile = &d.game.view(Audience::Omniscient).exile;
+    assert!(exile.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Pair")), "on an adventure in exile");
+}
+
+/// 614.1c: a permanent on the battlefield from the start of a scenario has the counters it would
+/// have entered with (as a planeswalker has its loyalty, 306.5b); found by XMage's ArgentDaisTest.
+/// CR: 614.1c, 122.6
+#[test]
+fn starting_permanents_have_their_enters_with_counters() {
+    let src = r#"(card "Oil Box" (cost {1}) (types artifact)
+  (static (replace (enters h (is this)) (modify (with-counters oil 2)))))"#;
+    let d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Oil Box"], ..Spec::default() },
+        Spec::default(),
+    );
+    let v = d.game.view(Audience::Omniscient);
+    let o = v.battlefield.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Oil Box")).unwrap();
+    assert_eq!(o.counters, vec![("oil".to_string(), 2)]);
+}

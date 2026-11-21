@@ -1,0 +1,7 @@
+name: Wastes
+oracle_id: 05d24b0c-904a-46b6-b42a-96a4d91a0dd4
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Because Wastes is a basic land, you can include as many of them as you like in your Constructed decks.
+- 2021-03-19 (wotc): In Limited events (including Sealed Deck and Booster Draft), Wastes must be in your card pool to be included in your deck. You can't add Wastes to your card pool in the same way that you can add other basic lands.
+- 2021-03-19 (wotc): Wastes is not a land type. If something asks you to name a land type, you can't choose Wastes.

@@ -53,7 +53,14 @@ pub enum DecisionContext<'a> {
     /// A spell being cast (`ability: None`) or an ability being activated: its card, and the
     /// ways it may be cast (601.2b: an alternative cost, `None` for its mana cost; whether it's
     /// then exiled, 702.34a), in the order `Reason::CastingCost` numbers them.
-    Cast { card: crate::db::CardId, ability: Option<u16>, ways: Vec<(Option<&'a tcg_ir::Cost>, bool)> },
+    /// `faces`: the face each way casts it as (716.3 an Adventure, 712.8b a back face, 709.3 a
+    /// split half), so a host can tell "cast Treats to Share" from "cast Curious Pair".
+    Cast {
+        card: crate::db::CardId,
+        ability: Option<u16>,
+        ways: Vec<(Option<&'a tcg_ir::Cost>, bool)>,
+        faces: Vec<crate::cast::CastFace>,
+    },
     /// A cost being paid: its non-mana components still to pay (`Response::PayPart(index)`),
     /// and what it's for (the spell, or the source of the ability).
     Pay { parts: &'a [(u32, tcg_ir::CostPart)], source: Option<ObjectId> },
@@ -137,6 +144,12 @@ impl Game {
                 // loyalty (it would have entered with it).
                 if let Some(n) = db.def(card).loyalty.filter(|n| *n > 0) {
                     state.setup_counters(o, "loyalty", n as u32);
+                }
+                // 614.1c, 122.6: likewise the counters it would have entered with, by its own
+                // unconditional "enters with N counters" (a constant N; found by XMage's
+                // ArgentDaisTest: a permanent placed for a test had none).
+                for (kind, n) in enters_with_counters(db.def(card)) {
+                    state.setup_counters(o, &kind, n);
                 }
             }
             for &card in &p.hand {
@@ -599,6 +612,35 @@ fn commander_deck(db: &CardDb, p: &crate::setup::PlayerSetup) -> Result<(), allo
         }
     }
     Ok(())
+}
+
+/// The counters a card's own unconditional replacement "this enters with N counters" gives it
+/// (614.1c), for a constant N.
+fn enters_with_counters(d: &tcg_ir::CardDef) -> Vec<(alloc::string::String, u32)> {
+    use tcg_ir::{Ability, Change, EventKind, Expr, Pred, ReplaceAction, Rule, ZoneName};
+    let mut out = Vec::new();
+    for a in &d.abilities {
+        let Ability::Static { opts, rules } = a.unhidden() else { continue };
+        if opts.cond.is_some() || opts.zone.is_some() {
+            continue;
+        }
+        for r in rules {
+            if let Rule::Replace { pattern, cond: None, optional: None, action: ReplaceAction::Modify(changes), .. } = r
+                && pattern.kind == EventKind::Move
+                && pattern.to == Some(ZoneName::Battlefield)
+                && matches!(&pattern.object_pred, Some(Pred::Is(e)) if **e == Expr::This)
+            {
+                for c in changes {
+                    if let Change::WithCounters(kind, Expr::Int(n)) = c
+                        && *n > 0
+                    {
+                        out.push((kind.clone(), *n as u32));
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 #[cfg(test)]

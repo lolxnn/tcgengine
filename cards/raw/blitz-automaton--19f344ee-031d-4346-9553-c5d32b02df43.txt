@@ -1,0 +1,10 @@
+name: Blitz Automaton
+oracle_id: 19f344ee-031d-4346-9553-c5d32b02df43
+layout: prototype
+mana_cost: {7}
+type_line: Artifact Creature — Construct
+power/toughness: 6/4
+oracle_text:
+  Prototype {2}{R} — 3/2 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)
+  Haste
+keywords: Haste, Prototype

@@ -1,0 +1,13 @@
+(card "Public Execution"
+  (oracle-id "6125f993-970c-469a-b557-23d4dc6684f4")
+  (cost {5}{B})
+  (types instant)
+  ; Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn.
+  ; (The rulings: "that player" is the target's controller; the -2/-0 applies even if the creature
+  ; survives, only to creatures that player controls as the spell resolves.)
+  (spell
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (let p (controller-of t))
+    (destroy t)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by p) (not (is t)))) (modify-pt -2 0)))))

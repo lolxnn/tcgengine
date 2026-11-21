@@ -1,0 +1,7 @@
+name: Public Execution
+oracle_id: 6125f993-970c-469a-b557-23d4dc6684f4
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): Only creatures controlled by the player when Public Execution resolves will get -2/-0. Creatures that enter under that player's control or that the player gains control of later in the turn are unaffected.
+- 2012-07-01 (wotc): Public Execution targets only the creature it destroys. If that creature is an illegal target when Public Execution tries to resolve, it won't resolve and none of its effects will happen. No creature will get -2/-0.
+- 2013-07-01 (wotc): If the target creature regenerates or has indestructible, each other creature controlled by that creature's controller will still get -2/-0.

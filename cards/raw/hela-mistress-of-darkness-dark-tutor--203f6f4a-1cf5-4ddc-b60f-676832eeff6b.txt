@@ -1,0 +1,16 @@
+name: Hela, Mistress of Darkness // Dark Tutor
+oracle_id: 203f6f4a-1cf5-4ddc-b60f-676832eeff6b
+layout: adventure
+faces: 2
+face 1: Hela, Mistress of Darkness
+  mana_cost: {4}{B}{B}
+  type_line: Legendary Creature — God Sorcerer Villain
+  power/toughness: 6/6
+  oracle_text:
+    Whenever a player loses life during your turn, you may create that many tapped 2/2 black Zombie creature tokens. Do this only once each turn.
+face 2: Dark Tutor
+  mana_cost: {1}{B}{B}
+  type_line: Sorcery — Vengeance
+  oracle_text:
+    (Cast only from your graveyard. Then exile it.)
+    Search your library for a card, put it into your hand or graveyard, then shuffle. You lose 3 life.

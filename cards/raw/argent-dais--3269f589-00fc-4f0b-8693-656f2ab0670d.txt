@@ -1,0 +1,9 @@
+name: Argent Dais
+oracle_id: 3269f589-00fc-4f0b-8693-656f2ab0670d
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact
+oracle_text:
+  This artifact enters with two oil counters on it.
+  Whenever two or more creatures attack, put an oil counter on this artifact.
+  {2}, {T}, Remove two oil counters from this artifact: Exile another target nonland permanent. Its controller draws two cards.

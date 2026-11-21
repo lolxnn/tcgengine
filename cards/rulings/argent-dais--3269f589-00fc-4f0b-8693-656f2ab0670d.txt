@@ -1,0 +1,6 @@
+name: Argent Dais
+oracle_id: 3269f589-00fc-4f0b-8693-656f2ab0670d
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Argent Dais's second ability triggers whenever two or more creatures attack, not just when you attack with two or more creatures.
+- 2024-06-07 (wotc): If the target nonland permanent is illegal as Argent Dais's last ability tries to resolve, it won't resolve and none of its effects will happen. No player will draw cards.

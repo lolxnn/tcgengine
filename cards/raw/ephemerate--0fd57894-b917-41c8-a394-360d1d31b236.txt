@@ -1,0 +1,9 @@
+name: Ephemerate
+oracle_id: 0fd57894-b917-41c8-a394-360d1d31b236
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Exile target creature you control, then return it to the battlefield under its owner's control.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

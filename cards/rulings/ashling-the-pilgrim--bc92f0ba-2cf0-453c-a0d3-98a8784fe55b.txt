@@ -1,0 +1,8 @@
+name: Ashling the Pilgrim
+oracle_id: bc92f0ba-2cf0-453c-a0d3-98a8784fe55b
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): "That much damage" refers to the number of +1/+1 counters removed from Ashling the Pilgrim. Since the counters are removed, it's likely that the damage will kill Ashling.
+- 2023-07-28 (wotc): Ashling the Pilgrim's ability counts resolutions, not activations. Any such abilities that are still on the stack won't count toward the total.
+- 2023-07-28 (wotc): When the ability resolves, it counts the number of times that same ability from that this creature has already resolved that turn. It doesn't matter who controlled the creature or the previous abilities when they resolved. A copy of this ability (created by Rings of Brighthearth, for example) will count toward the total. Abilities from other creatures with the same name don't count towards the total. Neither does an ability that's been countered.
+- 2023-07-28 (wotc): You get the bonus only the third time the ability resolves. You won't get the bonus the fourth, fifth, sixth, or any subsequent times.

@@ -153,15 +153,22 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
                 {
                     return colors.iter().map(|&c| c as usize).collect();
                 }
-                // An ability with a cost of its own (a filter: "{1}, {T}: Add one mana of
-                // any color") asks for that payment first: count it as any color; it's
-                // tried last (sorted by the number of colors).
-                if matches!(h.pending().map(|q| &q.kind), Some(DecisionKind::ManaAbilities | DecisionKind::Pay { .. }))
+                // What it added. Else, an ability with a cost of its own (a filter: "{1}, {T}:
+                // Add one mana of any color") asks for that payment first: count it as any color;
+                // it's tried last (sorted by the number of colors). The pool is read first: after
+                // a plain tap the player is still activating mana abilities too (that test alone
+                // made every land "any color").
+                let after = h.pool(p.decider);
+                let made: Vec<usize> = (0..6).filter(|&c| after[c] > pool[c]).collect();
+                if made.is_empty()
+                    && matches!(
+                        h.pending().map(|q| &q.kind),
+                        Some(DecisionKind::ManaAbilities | DecisionKind::Pay { .. })
+                    )
                 {
                     return (0..6).collect();
                 }
-                let after = h.pool(p.decider);
-                (0..6).filter(|&c| after[c] > pool[c]).collect()
+                made
             };
             // Candidates: (index, colors, from a creature). Lands first, then sources
             // making fewer colors (keep flexible ones for later).
@@ -186,27 +193,18 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
                     .find(|c| c.1.iter().any(|&x| x < 5 && phyrexian[x] > pool[x].saturating_sub(colored[x])))
                     .map(|c| c.0)
             };
+            // A color still owed that no source makes: the payment can't finish; stop (the
+            // player cancels). Without this the lookahead below took any source whose copy
+            // "finished" by abandoning the payment, tapping lands for nothing.
+            if missing_colored > 0 && choice.is_none() {
+                return None;
+            }
             // Lookahead: the greedy choice first, then the other sources; the first after
             // which a greedy finish completes the payment (on a copy) is taken.
             let finishes = |i: usize| {
                 trace::COPY.bump();
                 let mut h = g.clone();
-                if h.respond(p.id, legal[i].clone()).is_err() {
-                    return false;
-                }
-                for _ in 0..100 {
-                    if h.paying().is_none() {
-                        return true;
-                    }
-                    let Some(q) = h.pending() else { return false };
-                    let Some(j) = pay_pick(&h, false) else { return false };
-                    let mut l = Vec::new();
-                    h.legal(&mut l);
-                    if h.respond(q.id, l[j].clone()).is_err() {
-                        return false;
-                    }
-                }
-                false
+                h.respond(p.id, legal[i].clone()).is_ok() && greedy_finishes(&mut h)
             };
             let choice = if lookahead && short && choice.is_none_or(|c| !finishes(c)) {
                 cands.iter().map(|c| c.0).find(|&i| finishes(i)).or(choice)
@@ -216,7 +214,20 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
             choice.or_else(|| (!short).then(|| legal.iter().position(|r| *r == Response::Done)).flatten())
         }
         DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. } => {
-            let i = colors.iter().position(|&c| (c as usize) < 5 && need[c as usize]).unwrap_or(0);
+            let owed: Vec<usize> =
+                (0..colors.len()).filter(|&i| (colors[i] as usize) < 5 && need[colors[i] as usize]).collect();
+            // Several owed colors: the first after which a greedy finish completes the payment
+            // (on a copy). The first owed color in the list could starve a later symbol that only
+            // this source makes (found with a five-color spell: the auto-pay test ran for minutes).
+            let i = if lookahead && owed.len() > 1 {
+                owed.iter().copied().find(|&i| {
+                    let mut h = g.clone();
+                    h.respond(p.id, Response::Number(i as u32)).is_ok() && greedy_finishes(&mut h)
+                })
+            } else {
+                None
+            };
+            let i = i.or(owed.first().copied()).unwrap_or(0);
             legal.iter().position(|r| *r == Response::Number(i as u32))
         }
         DecisionKind::Pay { colored: owed, .. } => {
@@ -244,4 +255,21 @@ pub(super) fn pay_pick(g: &Game, lookahead: bool) -> Option<usize> {
         }
         _ => None,
     }
+}
+
+/// Whether paying greedily (no lookahead) from here completes the payment.
+fn greedy_finishes(h: &mut Game) -> bool {
+    for _ in 0..100 {
+        if h.paying().is_none() {
+            return true;
+        }
+        let Some(q) = h.pending() else { return false };
+        let Some(j) = pay_pick(h, false) else { return false };
+        let mut l = Vec::new();
+        h.legal(&mut l);
+        if h.respond(q.id, l[j].clone()).is_err() {
+            return false;
+        }
+    }
+    false
 }

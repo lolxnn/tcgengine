@@ -377,8 +377,12 @@ fn log_and_reasons_read_well() {
             // Every line reads as a sentence (step names aside).
             for line in log.split("{\"k\":").skip(1) {
                 let t = line.split("\"t\":\"").nth(1).unwrap().split('"').next().unwrap();
+                // CamelCase (an event's Rust name), not a word in capitals ("HYDRA" in a card name).
                 let camel = t.split(' ').any(|w| {
-                    w.len() > 3 && w.chars().skip(1).any(|c| c.is_uppercase()) && w.chars().all(char::is_alphabetic)
+                    w.len() > 3
+                        && w.chars().skip(1).any(|c| c.is_uppercase())
+                        && w.chars().any(|c| c.is_lowercase())
+                        && w.chars().all(char::is_alphabetic)
                 });
                 assert!(!camel || line.starts_with("\"step\""), "raw event name in {t:?}");
             }

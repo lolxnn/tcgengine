@@ -141,7 +141,7 @@ pub(crate) struct CastMode {
 
 /// The face a card is cast as (716.3, 712.8b).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum CastFace {
+pub enum CastFace {
     Front,
     /// 716.3: as its Adventure.
     Adventure,
@@ -163,6 +163,7 @@ impl CastFrame {
             card: self.key.card,
             ability: self.ability,
             ways: self.modes.iter().map(|m| (m.alt.as_ref(), m.exile)).collect(),
+            faces: self.modes.iter().map(|m| m.face).collect(),
         }
     }
 }

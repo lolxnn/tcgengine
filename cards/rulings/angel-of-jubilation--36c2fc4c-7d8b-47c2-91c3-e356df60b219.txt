@@ -1,0 +1,7 @@
+name: Angel of Jubilation
+oracle_id: 36c2fc4c-7d8b-47c2-91c3-e356df60b219
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Angel of Jubilation’s last ability doesn’t look for specific words on other cards. Rather, it stops players from taking specific actions. For example, you couldn’t activate an ability with an activation of cost of “Sacrifice an artifact:” by sacrificing an artifact creature (although you could sacrifice a noncreature artifact).
+- 2012-05-01 (wotc): If a spell or activated ability has a cost that requires a player to pay life (as Griselbrand’s activated ability does) or sacrifice a creature (as Fling does), that spell or ability can’t be cast or activated.
+- 2012-05-01 (wotc): Other things may still cause players to pay life or sacrifice creatures, such as a resolving spell or ability.

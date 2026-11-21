@@ -1,0 +1,11 @@
+(card "Reanimate"
+  (oracle-id "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0")
+  (cost {B})
+  (types sorcery)
+  ; Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.
+  ; (Ruling: the mana value is the card's in the graveyard, not the permanent's.)
+  (spell
+    (target c (cards-in (players) graveyard creature))
+    (let v (mana-value c))
+    (move c :to battlefield :under you)
+    (lose-life you v)))

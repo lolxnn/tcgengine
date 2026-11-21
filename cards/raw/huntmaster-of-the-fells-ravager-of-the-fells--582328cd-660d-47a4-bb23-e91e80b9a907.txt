@@ -1,0 +1,21 @@
+name: Huntmaster of the Fells // Ravager of the Fells
+oracle_id: 582328cd-660d-47a4-bb23-e91e80b9a907
+layout: transform
+faces: 2
+face 1: Huntmaster of the Fells
+  mana_cost: {2}{R}{G}
+  type_line: Creature — Human Werewolf
+  power/toughness: 2/2
+  oracle_text:
+    Whenever this creature enters or transforms into Huntmaster of the Fells, create a 2/2 green Wolf creature token and you gain 2 life.
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Ravager of the Fells
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 4/4
+  color_indicator: GR
+  oracle_text:
+    Trample
+    Whenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player or that planeswalker's controller controls.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform, Trample

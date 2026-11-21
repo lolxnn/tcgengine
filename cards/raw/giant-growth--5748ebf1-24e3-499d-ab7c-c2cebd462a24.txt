@@ -1,0 +1,7 @@
+name: Giant Growth
+oracle_id: 5748ebf1-24e3-499d-ab7c-c2cebd462a24
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+3 until end of turn.

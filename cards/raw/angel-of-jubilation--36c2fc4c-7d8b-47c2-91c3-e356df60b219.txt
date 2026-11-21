@@ -1,0 +1,11 @@
+name: Angel of Jubilation
+oracle_id: 36c2fc4c-7d8b-47c2-91c3-e356df60b219
+layout: normal
+mana_cost: {1}{W}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Other nonblack creatures you control get +1/+1.
+  Players can't pay life or sacrifice creatures to cast spells or activate abilities.
+keywords: Flying

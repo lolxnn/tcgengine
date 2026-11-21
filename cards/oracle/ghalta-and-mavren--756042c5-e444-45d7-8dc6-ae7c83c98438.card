@@ -1,0 +1,22 @@
+(card "Ghalta and Mavren"
+  (oracle-id "756042c5-e444-45d7-8dc6-ae7c83c98438")
+  (cost {3}{G}{G}{W}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes dinosaur vampire)
+  (pt 12 12)
+  ; Trample
+  (keyword trample)
+  ; Whenever you attack, choose one —
+  ; • Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures.
+  ; • Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures.
+  ; (Rulings: X is determined as the ability resolves; with no other attackers the Dinosaur is 0/0.)
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (choose-one
+      (mode
+        (let n (max-over c (permanents (and creature attacking other)) (power c)))
+        (create-tokens 1 (token "Dinosaur" (types creature) (subtypes dinosaur) (colors green) (keyword trample))
+          :pt (n n) :tapped :attacking))
+      (mode
+        (create-tokens (count (permanents (and creature attacking other)))
+          (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink)))))))

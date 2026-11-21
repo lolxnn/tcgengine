@@ -46,6 +46,11 @@ ZONES = {'HAND': 'hand', 'BATTLEFIELD': 'battlefield', 'GRAVEYARD': 'graveyard',
          'LIBRARY': 'library'}
 
 
+CHECKS = {'checkPermanentCount', 'checkExileCount', 'checkGraveyardCount', 'checkHandCardCount',
+          'checkHandCount', 'checkPT', 'checkLife', 'checkStackSize', 'checkPermanentCounters',
+          'checkAbility'}
+
+
 def q(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
@@ -137,7 +142,10 @@ def translate(method, body, consts):
             return bytes(a[1:-1], 'utf-8').decode('unicode_escape')
         if a in consts:
             return consts[a]
-        # "Name" + "..." concatenations and other expressions aren't supported
+        # "Cast " + NAME: literals and string constants joined by +.
+        parts = re.findall(r'\s*("(?:[^"\\]|\\.)*"|\w+)\s*(\+|$)', a)
+        if len(parts) > 1 and ''.join(x + y for x, y in parts).replace(' ', '') == a.replace(' ', ''):
+            return ''.join(string(x) for x, _ in parts)
         raise ValueError(a)
 
     def number(a):
@@ -317,7 +325,9 @@ def translate(method, body, consts):
                 else:
                     forms.append(f'(assert hand {player(args[0])} - {number(args[1])})')
             elif fn == 'assertExileCount':
-                if len(args) == 2:
+                if len(args) == 2 and re.fullmatch(r'player[A-D]', args[0].strip()):
+                    forms.append(f'(assert exile {player(args[0])} - {number(args[1])})')
+                elif len(args) == 2:
                     forms.append(f'(assert exile - {q(string(args[0]))} {number(args[1])})')
                 elif len(args) == 3:
                     forms.append(f'(assert exile {player(args[0])} {q(string(args[1]))} {number(args[2])})')
@@ -356,6 +366,51 @@ def translate(method, body, consts):
                 forms.append(f'(assert damage {player(args[0])} {q(string(args[1]))} {number(args[2])})')
             elif fn == 'setModeChoice':
                 forms.append(f'(choice {player(args[0])} {q("mode=" + string(args[1]))})')
+            elif fn in CHECKS:
+                # Mid-game checks: (checkName, turn, step, player, …): an assertion evaluated when
+                # that player gets priority at that turn and step.
+                turn, step = int(number(args[1])), STEPS[re.fullmatch(r'PhaseStep\.(\w+)', args[2]).group(1)]
+                who, a = player(args[3]), args[4:]
+                if fn == 'checkPermanentCount':
+                    if len(a) == 3:
+                        who2, a = player(a[0]), a[1:]
+                    else:
+                        who2 = who
+                    body = f'(assert permanents {who2} {q(string(a[0]))} {number(a[1])})'
+                elif fn == 'checkExileCount':
+                    body = f'(assert exile - {q(string(a[0]))} {number(a[1])})'
+                elif fn == 'checkGraveyardCount':
+                    body = f'(assert graveyard {who} {q(string(a[0]))} {number(a[1])})'
+                elif fn == 'checkHandCardCount':
+                    body = f'(assert hand {who} {q(string(a[0]))} {number(a[1])})'
+                elif fn == 'checkHandCount':
+                    body = f'(assert hand {who} - {number(a[0])})'
+                elif fn == 'checkPT':
+                    body = f'(assert pt {who} {q(string(a[0]))} {number(a[1])} {number(a[2])})'
+                elif fn == 'checkLife':
+                    body = f'(assert life {who} {number(a[0])})'
+                elif fn == 'checkStackSize':
+                    body = f'(assert stack {number(a[0])})'
+                elif fn == 'checkPermanentCounters':
+                    kind = re.fullmatch(r'CounterType\.(\w+)', a[1])
+                    if not kind:
+                        raise ValueError('counter kind')
+                    k = kind.group(1).lower().replace('_', '-')
+                    k = {'p1p1': '+1/+1', 'm1m1': '-1/-1'}.get(k, k)
+                    body = f'(assert counters {q(string(a[0]))} {q(k)} {number(a[2])})'
+                elif fn == 'checkAbility':
+                    m2 = re.fullmatch(r'(\w+)Ability\.class', a[1].strip())
+                    if not m2 or a[2] not in ('true', 'false'):
+                        raise ValueError('checkAbility form')
+                    kw = re.sub(r'(?<!^)([A-Z])', r'-\1', m2.group(1)).lower()
+                    body = f'(assert has {who} {q(string(a[0]))} {q(kw)} {"yes" if a[2] == "true" else "no"})'
+                forms.append(f'(check {turn} {step} {who} {body})')
+            elif fn in ('assertSubtype', 'assertNotSubtype'):
+                st = re.fullmatch(r'SubType\.(\w+)', args[1].strip())
+                if not st:
+                    raise ValueError('subtype form')
+                yes = 'yes' if fn == 'assertSubtype' else 'no'
+                forms.append(f'(assert subtype {q(string(args[0]))} {q(st.group(1).lower().replace("_", "-"))} {yes})')
             elif fn == 'checkPlayableAbility':
                 turn, step = int(args[1]), STEPS[re.fullmatch(r'PhaseStep\.(\w+)', args[2]).group(1)]
                 forms.append(f'(action {turn} {step} {player(args[3])} check {q(string(args[4]))} {"yes" if args[5] == "true" else "no"})')

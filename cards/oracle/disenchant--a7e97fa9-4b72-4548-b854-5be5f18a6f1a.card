@@ -1,0 +1,6 @@
+(card "Disenchant"
+  (oracle-id "a7e97fa9-4b72-4548-b854-5be5f18a6f1a")
+  (cost {1}{W})
+  (types instant)
+  ; Destroy target artifact or enchantment.
+  (spell (target t (permanents (or artifact enchantment))) (destroy t)))

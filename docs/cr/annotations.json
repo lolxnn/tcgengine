@@ -2500,9 +2500,10 @@
     {
       "rule": "614.1c",
       "status": "partial",
-      "reasoning": "Enters-tapped as a modify on the entering Move; as-enters choices and enters-with-counters later in K4.",
+      "reasoning": "A permanent on the battlefield from the start of a scenario has the counters its own unconditional 'enters with N counters' would have given it (as a planeswalker has its loyalty, 306.5b). Found by XMage's ArgentDaisTest. Test audit_paths::starting_permanents_have_their_enters_with_counters.",
       "code": [
-        "crates/tcg-kernel/src/replace.rs"
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/game.rs"
       ],
       "tags": [
         "k4"
@@ -4487,10 +4488,11 @@
     {
       "rule": "716.3",
       "status": "implemented",
-      "reasoning": "cast_modes adds the Adventure way (its mana cost); the way is chosen before the card moves.",
+      "reasoning": "A card cast without paying its mana cost by an effect (cascade, Sram's Expertise, …) may be cast as any face it could be cast as: its Adventure, a modal DFC's nonland back face, either split half. The free path forced the front face. Found by XMage's AdventureCardsTest::test_Cascade_CuriousPair. Test audit_paths::free_cast_may_be_an_adventure.",
       "code": [
         "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/cast/casting.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/cast/announce.rs"
       ],
       "tags": [
         "layouts"

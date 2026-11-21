@@ -1,0 +1,8 @@
+(card "Omniscience"
+  (oracle-id "730e39e6-c61d-48b5-8827-bfd952bf1be7")
+  (cost {7}{U}{U}{U})
+  (types enchantment)
+  ; You may cast spells from your hand without paying their mana costs.
+  ; (118.9: casting without paying the mana cost is an alternative cost; X is 0, other
+  ; alternative costs can't be combined with it, additional costs are still paid.)
+  (static (affect you (alternative-cost (in-zone hand) (cost {0})))))

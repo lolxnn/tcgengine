@@ -70,6 +70,9 @@ enum Act {
         text: String,
         want: bool,
     },
+    /// A mid-game check (checkPermanentCount, checkLife, …): an assertion when the player gets
+    /// priority at that turn and step.
+    Assert(Assert),
 }
 
 #[derive(Debug)]
@@ -104,6 +107,7 @@ enum Assert {
     TappedCount(String, bool, usize),
     Library(PlayerId, usize),
     Damage(PlayerId, String, u32),
+    Stack(usize),
 }
 
 fn items(x: &Sx) -> &[Sx] {
@@ -186,6 +190,28 @@ fn names_match(g: &Game, o: ObjectId, n: &str) -> bool {
             || c.name.split(" // ").any(|h| h == n)
             || (token && (n.strip_suffix(" Token") == Some(c.name.as_str()) || by_subtypes()))
     })
+}
+
+/// Whether a response plays the land named `n`: a land card, or a modal double-faced card's
+/// back face played as a land (712.8b).
+fn land_named(g: &Game, r: &Response, n: &str) -> bool {
+    match r {
+        Response::PlayLand(o) => names_match(g, *o, n),
+        Response::PlayLandBack(o) => {
+            let v = g.view(Audience::Omniscient);
+            let card = v.players.iter().flat_map(|p| p.hand.iter()).find(|x| x.id == *o).and_then(|x| x.card);
+            card.and_then(|c| g.db().get(c)).and_then(|d| d.back.as_ref()).is_some_and(|b| b.name == n)
+        }
+        _ => false,
+    }
+}
+
+/// Whether the object is an adventurer card whose Adventure is named `n` (716).
+fn adventure_named(g: &Game, o: ObjectId, n: &str) -> bool {
+    let v = g.view(Audience::Omniscient);
+    let card =
+        v.players.iter().flat_map(|p| p.hand.iter()).chain(v.exile.iter()).find(|x| x.id == o).and_then(|x| x.card);
+    card.and_then(|c| g.db().get(c)).and_then(|d| d.adventure.as_ref()).is_some_and(|a| a.name == n)
 }
 
 fn norm(s: &str) -> String {
@@ -378,6 +404,17 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 let Some(p) = l.get(1).and_then(who) else { return Outcome::Unsupported("target".into()) };
                 targets[p.0 as usize].extend(l[2..].iter().filter_map(tgt));
             }
+            "check" => {
+                let (Some(turn), Some(st), Some(player), Some(a)) = (
+                    l.get(1).and_then(num::<u32>),
+                    l.get(2).and_then(step),
+                    l.get(3).and_then(who),
+                    l.get(4).and_then(|x| parse_assert(items(x))),
+                ) else {
+                    return Outcome::Unsupported("check".into());
+                };
+                actions.push(Action { turn, step: st, player, act: Act::Assert(a), done: false });
+            }
             "stop" => {
                 let (Some(t), Some(s)) = (l.get(1).and_then(num::<u32>), l.get(2).and_then(step)) else {
                     return Outcome::Unsupported("stop".into());
@@ -386,66 +423,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             "assert" => {
                 let k = l.get(1).and_then(text).unwrap_or_default();
-                let a = match k.as_str() {
-                    "life" => l.get(2).and_then(who).zip(l.get(3).and_then(num)).map(|(p, n)| Assert::Life(p, n)),
-                    "permanents" | "graveyard" | "hand" => {
-                        l.get(2).and_then(who).zip(l.get(4).and_then(num::<usize>)).map(|(p, n)| {
-                            let c = l.get(3).and_then(name_opt);
-                            match k.as_str() {
-                                "permanents" => Assert::Permanents(p, c, n),
-                                "graveyard" => Assert::Graveyard(p, c, n),
-                                _ => Assert::Hand(p, c, n),
-                            }
-                        })
-                    }
-                    "exile" => l
-                        .get(3)
-                        .and_then(text)
-                        .zip(l.get(4).and_then(num::<usize>))
-                        .map(|(c, n)| Assert::Exile(l.get(2).and_then(who), c, n)),
-                    "pt" => match (
-                        l.get(2).and_then(who),
-                        l.get(3).and_then(text),
-                        l.get(4).and_then(num),
-                        l.get(5).and_then(num),
-                    ) {
-                        (Some(p), Some(c), Some(pw), Some(t)) => Some(Assert::Pt(p, c, pw, t)),
-                        _ => None,
-                    },
-                    "tapped" => l
-                        .get(3)
-                        .and_then(text)
-                        .map(|c| Assert::Tapped(c, l.get(4).and_then(text).as_deref() == Some("yes"))),
-                    "counters" => match (l.get(2).and_then(text), l.get(3).and_then(text), l.get(4).and_then(num)) {
-                        (Some(c), Some(k), Some(n)) => Some(Assert::Counters(c, k, n)),
-                        _ => None,
-                    },
-                    "has" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(text)) {
-                        (Some(p), Some(c), Some(k)) => {
-                            Some(Assert::Has(p, c, k, l.get(5).and_then(text).as_deref() == Some("yes")))
-                        }
-                        _ => None,
-                    },
-                    "type" | "subtype" => match (l.get(2).and_then(text), l.get(3).and_then(text)) {
-                        (Some(c), Some(t)) => {
-                            let yes = l.get(4).and_then(text).as_deref() == Some("yes");
-                            Some(if k == "type" { Assert::Type(c, t, yes) } else { Assert::Subtype(c, t, yes) })
-                        }
-                        _ => None,
-                    },
-                    "tapped-count" => match (l.get(2).and_then(text), l.get(4).and_then(num)) {
-                        (Some(c), Some(n)) => {
-                            Some(Assert::TappedCount(c, l.get(3).and_then(text).as_deref() == Some("yes"), n))
-                        }
-                        _ => None,
-                    },
-                    "library" => l.get(2).and_then(who).zip(l.get(3).and_then(num)).map(|(p, n)| Assert::Library(p, n)),
-                    "damage" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(num)) {
-                        (Some(p), Some(c), Some(n)) => Some(Assert::Damage(p, c, n)),
-                        _ => None,
-                    },
-                    _ => None,
-                };
+                let a = parse_assert(l);
                 match a {
                     Some(a) => asserts.push(a),
                     None => return Outcome::Unsupported(format!("assert {k}")),
@@ -478,6 +456,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     let mut after_x = false;
     // A target was chosen with no scripted answer (XMage's test player decides those itself).
     let mut guessed = false;
+    // The face a scripted cast asked for ("Treats to Share" is Curious Pair's Adventure).
+    let mut face_want: Option<tcg_kernel::CastFace> = None;
     // TCG_XMAGE_TRACE=1: every decision and the answer given.
     let trace = std::env::var_os("TCG_XMAGE_TRACE").is_some();
     loop {
@@ -546,8 +526,16 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         }
                         Act::Cast { card, targets: ts, .. } => {
                             a.done = true;
-                            let r =
+                            let mut r =
                                 legal.iter().find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card))).cloned();
+                            face_want = Some(tcg_kernel::CastFace::Front);
+                            if r.is_none() {
+                                r = legal
+                                    .iter()
+                                    .find(|r| matches!(r, Response::Cast(o) if adventure_named(&g, *o, card)))
+                                    .cloned();
+                                face_want = Some(tcg_kernel::CastFace::Adventure);
+                            }
                             match r {
                                 Some(r) => {
                                     casting = ts.iter().cloned().collect();
@@ -559,11 +547,23 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 }
                             }
                         }
+                        Act::Assert(x) => {
+                            a.done = true;
+                            if let Err(e) = eval_assert(&g, x) {
+                                fails.push(format!("check (turn {turn} {st:?}): {e}"));
+                            }
+                            continue;
+                        }
                         Act::Check { text, want } => {
                             a.done = true;
                             let have = match text.strip_prefix("Cast ") {
+                                _ if text.starts_with("Play ") => {
+                                    legal.iter().any(|r| land_named(&g, r, &text["Play ".len()..]))
+                                }
                                 Some(card) => {
-                                    legal.iter().any(|r| matches!(r, Response::Cast(o) if named(&g, *o, card)))
+                                    legal.iter().any(|r| {
+                                        matches!(r, Response::Cast(o) if named(&g, *o, card) || adventure_named(&g, *o, card))
+                                    })
                                 }
                                 None => legal.iter().any(|r| match r {
                                     Response::Activate { card, ability, .. } => {
@@ -626,11 +626,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         }
                         Act::Land(card) => {
                             a.done = true;
-                            match legal
-                                .iter()
-                                .find(|r| matches!(r, Response::PlayLand(o) if named(&g, *o, card)))
-                                .cloned()
-                            {
+                            match legal.iter().find(|r| land_named(&g, r, card)).cloned() {
                                 Some(r) => r,
                                 None => {
                                     fails.push(format!("couldn't play {card}"));
@@ -736,21 +732,32 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 let owed = generic + colored.iter().sum::<u32>();
                 let pool = g.pool(pl);
                 let have: u32 = pool.iter().sum();
-                let basics: Vec<(Response, u8)> = legal
+                let basics: Vec<(Response, u8, ObjectId)> = legal
                     .iter()
                     .filter_map(|r| match r {
-                        Response::ActivateMana { ability: tcg_kernel::ManaAbility::Intrinsic(c), .. } => {
-                            Some((r.clone(), *c))
+                        Response::ActivateMana { source, ability: tcg_kernel::ManaAbility::Intrinsic(c) } => {
+                            Some((r.clone(), *c, *source))
                         }
                         _ => None,
                     })
                     .collect();
+                // How many colors a source can make: flexible sources (dual lands) are kept for
+                // colored costs.
+                let width = |o: ObjectId| basics.iter().filter(|(_, _, s)| *s == o).count();
                 let need = (0..5u8).find(|&c| colored[c as usize] > pool[c as usize]);
                 let pick = match need {
-                    Some(c) => basics.iter().find(|(_, k)| *k == c).map(|(r, _)| r.clone()),
-                    None => (0..5u8)
-                        .max_by_key(|&c| basics.iter().filter(|(_, k)| *k == c).count())
-                        .and_then(|c| basics.iter().find(|(_, k)| *k == c).map(|(r, _)| r.clone())),
+                    Some(c) => basics
+                        .iter()
+                        .filter(|(_, k, _)| *k == c)
+                        .min_by_key(|(_, _, o)| width(*o))
+                        .map(|(r, _, _)| r.clone()),
+                    // Generic: the narrowest source, then the most abundant color.
+                    None => basics
+                        .iter()
+                        .min_by_key(|(_, k, o)| {
+                            (width(*o), std::cmp::Reverse(basics.iter().filter(|(_, x, _)| x == k).count()))
+                        })
+                        .map(|(r, _, _)| r.clone()),
                 };
                 match pick.or_else(|| legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned()) {
                     Some(r) if have < owed => r,
@@ -798,6 +805,44 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     }
                 }
                 hit.unwrap_or_else(first)
+            }
+            // How to cast it: the face the script named.
+            DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => {
+                let mut return_number: Option<u32> = None;
+                // A free cast's face by a choice ("Cast Treats to Share"). XMage asks "cast it?"
+                // first where we offer the card as an optional choice: a yes before it is spent.
+                let q = &mut choices[pl.0 as usize];
+                if matches!(q.front(), Some(Choice::Yes))
+                    && matches!(q.get(1), Some(Choice::Name(t)) if t.starts_with("Cast "))
+                {
+                    q.pop_front();
+                }
+                // "Cast without paying its mana cost (source: Omniscience)": the alternative cost.
+                if let Some(Choice::Name(t)) = choices[pl.0 as usize].front()
+                    && t.starts_with("Cast without paying")
+                    && let Some(tcg_kernel::DecisionContext::Cast { ways, faces, .. }) = g.decision_context()
+                    && let Some(i) =
+                        ways.iter().zip(&faces).position(|(w, f)| w.0.is_some() && *f == tcg_kernel::CastFace::Front)
+                {
+                    choices[pl.0 as usize].pop_front();
+                    return_number = Some(i as u32);
+                }
+                if let Some(Choice::Name(t)) = choices[pl.0 as usize].front()
+                    && let Some(n) = t.strip_prefix("Cast ")
+                    && let Some(tcg_kernel::DecisionContext::Cast { card, .. }) = g.decision_context()
+                {
+                    let adv = g.db().get(card).and_then(|d| d.adventure.as_ref()).is_some_and(|a| a.name == n);
+                    face_want = Some(if adv { tcg_kernel::CastFace::Adventure } else { tcg_kernel::CastFace::Front });
+                    choices[pl.0 as usize].pop_front();
+                }
+                let i = match (g.decision_context(), face_want) {
+                    _ if return_number.is_some() => return_number.map(|n| n as usize),
+                    (Some(tcg_kernel::DecisionContext::Cast { faces, .. }), Some(f)) => {
+                        faces.iter().position(|x| *x == f)
+                    }
+                    _ => None,
+                };
+                i.map(|i| Response::Number(i as u32)).filter(|r| legal.contains(r)).unwrap_or_else(first)
             }
             // Modes by number ("mode=1"); several queued ones make a "one or more" bitmask when
             // this decision takes one (else only the first is used).
@@ -852,13 +897,21 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             // XMage sets X (and other numbers) with a choice "X=2".
             DecisionKind::ChooseNumber { .. } => {
-                let n = match choices[pl.0 as usize].front() {
+                // "You may pay {X}": XMage asks the yes/no first, we ask X first; the X may sit
+                // behind one yes/no (which stays queued for the question that follows).
+                let q = &choices[pl.0 as usize];
+                let x_of = |c: Option<&Choice>| match c {
                     Some(Choice::Name(t)) => t.strip_prefix("X=").and_then(|x| x.parse::<u32>().ok()),
                     _ => None,
                 };
+                let (at, n) = match (x_of(q.front()), q.front()) {
+                    (Some(n), _) => (0, Some(n)),
+                    (None, Some(Choice::Yes | Choice::No)) => (1, x_of(q.get(1))),
+                    _ => (0, None),
+                };
                 match n.map(Response::Number).filter(|r| legal.contains(r)) {
                     Some(r) => {
-                        choices[pl.0 as usize].pop_front();
+                        choices[pl.0 as usize].remove(at);
                         r
                     }
                     // Unscripted, XMage's test player takes the largest X it can pay.
@@ -892,101 +945,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             fails.push(format!("action not performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
         }
     }
-    let v = g.view(Audience::Omniscient);
-    let name_is = |o: ObjectId, n: &str| names_match(&g, o, n);
     for a in &asserts {
-        let ok = match a {
-            Assert::Life(p, n) => {
-                let l = g.life(*p);
-                (l == *n).then_some(()).ok_or(format!("life of P{}: {l}, expected {n}", p.0))
-            }
-            Assert::Permanents(p, c, n) => {
-                let k = v
-                    .battlefield
-                    .iter()
-                    .filter(|o| o.controller == *p && c.as_ref().is_none_or(|c| name_is(o.id, c)))
-                    .count();
-                (k == *n).then_some(()).ok_or(format!("permanents P{} {c:?}: {k}, expected {n}", p.0))
-            }
-            Assert::Graveyard(p, c, n) | Assert::Hand(p, c, n) => {
-                let zone = if matches!(a, Assert::Graveyard(..)) {
-                    &v.players[p.0 as usize].graveyard
-                } else {
-                    &v.players[p.0 as usize].hand
-                };
-                let k = zone.iter().filter(|o| c.as_ref().is_none_or(|c| name_is(o.id, c))).count();
-                (k == *n).then_some(()).ok_or(format!("{a:?}: {k}"))
-            }
-            Assert::Exile(p, c, n) => {
-                let k = v.exile.iter().filter(|o| name_is(o.id, c) && p.is_none_or(|p| o.controller == p)).count();
-                (k == *n).then_some(()).ok_or(format!("exile {c}: {k}, expected {n}"))
-            }
-            Assert::Pt(p, c, pw, t) => {
-                let found: Vec<(Option<i32>, Option<i32>)> = v
-                    .battlefield
-                    .iter()
-                    .filter(|o| o.controller == *p && name_is(o.id, c))
-                    .filter_map(|o| g.chars(o.id).map(|x| (x.power, x.toughness)))
-                    .collect();
-                found
-                    .contains(&(Some(*pw), Some(*t)))
-                    .then_some(())
-                    .ok_or(format!("{c} P{}: {found:?}, expected {pw}/{t}", p.0))
-            }
-            Assert::Tapped(c, t) => {
-                let found: Vec<bool> = v.battlefield.iter().filter(|o| name_is(o.id, c)).map(|o| o.tapped).collect();
-                found.contains(t).then_some(()).ok_or(format!("{c} tapped {found:?}, expected {t}"))
-            }
-            Assert::Has(p, c, k, want) => {
-                let found: Vec<bool> = v
-                    .battlefield
-                    .iter()
-                    .filter(|o| o.controller == *p && name_is(o.id, c))
-                    .filter_map(|o| g.chars(o.id).map(|x| x.has(k)))
-                    .collect();
-                found.contains(want).then_some(()).ok_or(format!("{c} has {k}: {found:?}, expected {want}"))
-            }
-            Assert::Type(c, t, want) | Assert::Subtype(c, t, want) => {
-                let sub = matches!(a, Assert::Subtype(..));
-                let found: Vec<bool> = v
-                    .battlefield
-                    .iter()
-                    .filter(|o| name_is(o.id, c))
-                    .filter_map(|o| g.chars(o.id))
-                    .map(|x| {
-                        if sub {
-                            x.subtypes.iter().any(|s| s == t)
-                        } else {
-                            tcg_ir::CardType::parse(t).is_some_and(|ty| x.is(ty))
-                        }
-                    })
-                    .collect();
-                found.contains(want).then_some(()).ok_or(format!("{c} {t}: {found:?}, expected {want}"))
-            }
-            Assert::TappedCount(c, t, n) => {
-                let k = v.battlefield.iter().filter(|o| name_is(o.id, c) && o.tapped == *t).count();
-                (k == *n).then_some(()).ok_or(format!("{c} tapped={t}: {k}, expected {n}"))
-            }
-            Assert::Library(p, n) => {
-                let k = v.players[p.0 as usize].library as usize;
-                (k == *n).then_some(()).ok_or(format!("library P{}: {k}, expected {n}", p.0))
-            }
-            Assert::Damage(p, c, n) => {
-                let found: Vec<u32> =
-                    v.battlefield.iter().filter(|o| o.controller == *p && name_is(o.id, c)).map(|o| o.damage).collect();
-                found.contains(n).then_some(()).ok_or(format!("{c} damage {found:?}, expected {n}"))
-            }
-            Assert::Counters(c, k, n) => {
-                let found: Vec<u32> = v
-                    .battlefield
-                    .iter()
-                    .filter(|o| name_is(o.id, c))
-                    .map(|o| o.counters.iter().filter(|(x, _)| x == k).map(|(_, m)| *m).sum())
-                    .collect();
-                found.contains(n).then_some(()).ok_or(format!("{c} {k} counters {found:?}, expected {n}"))
-            }
-        };
-        if let Err(e) = ok {
+        if let Err(e) = eval_assert(&g, a) {
             fails.push(e);
         }
     }
@@ -996,5 +956,170 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         Outcome::Ambiguous(fails)
     } else {
         Outcome::Fail(fails)
+    }
+}
+
+/// An assertion form `(assert KIND …)`, also the body of a mid-game `(check …)`.
+fn parse_assert(l: &[Sx]) -> Option<Assert> {
+    let k = l.get(1).and_then(text).unwrap_or_default();
+    match k.as_str() {
+        "life" => l.get(2).and_then(who).zip(l.get(3).and_then(num)).map(|(p, n)| Assert::Life(p, n)),
+        "permanents" | "graveyard" | "hand" => {
+            l.get(2).and_then(who).zip(l.get(4).and_then(num::<usize>)).map(|(p, n)| {
+                let c = l.get(3).and_then(name_opt);
+                match k.as_str() {
+                    "permanents" => Assert::Permanents(p, c, n),
+                    "graveyard" => Assert::Graveyard(p, c, n),
+                    _ => Assert::Hand(p, c, n),
+                }
+            })
+        }
+        "exile" => l
+            .get(3)
+            .and_then(text)
+            .zip(l.get(4).and_then(num::<usize>))
+            .map(|(c, n)| Assert::Exile(l.get(2).and_then(who), c, n)),
+        "pt" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(num), l.get(5).and_then(num))
+        {
+            (Some(p), Some(c), Some(pw), Some(t)) => Some(Assert::Pt(p, c, pw, t)),
+            _ => None,
+        },
+        "tapped" => {
+            l.get(3).and_then(text).map(|c| Assert::Tapped(c, l.get(4).and_then(text).as_deref() == Some("yes")))
+        }
+        "counters" => match (l.get(2).and_then(text), l.get(3).and_then(text), l.get(4).and_then(num)) {
+            (Some(c), Some(k), Some(n)) => Some(Assert::Counters(c, k, n)),
+            _ => None,
+        },
+        "has" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(text)) {
+            (Some(p), Some(c), Some(k)) => {
+                Some(Assert::Has(p, c, k, l.get(5).and_then(text).as_deref() == Some("yes")))
+            }
+            _ => None,
+        },
+        "type" | "subtype" => match (l.get(2).and_then(text), l.get(3).and_then(text)) {
+            (Some(c), Some(t)) => {
+                let yes = l.get(4).and_then(text).as_deref() == Some("yes");
+                Some(if k == "type" { Assert::Type(c, t, yes) } else { Assert::Subtype(c, t, yes) })
+            }
+            _ => None,
+        },
+        "tapped-count" => match (l.get(2).and_then(text), l.get(4).and_then(num)) {
+            (Some(c), Some(n)) => Some(Assert::TappedCount(c, l.get(3).and_then(text).as_deref() == Some("yes"), n)),
+            _ => None,
+        },
+        "library" => l.get(2).and_then(who).zip(l.get(3).and_then(num)).map(|(p, n)| Assert::Library(p, n)),
+        "damage" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(num)) {
+            (Some(p), Some(c), Some(n)) => Some(Assert::Damage(p, c, n)),
+            _ => None,
+        },
+        "stack" => l.get(2).and_then(num).map(Assert::Stack),
+        _ => None,
+    }
+}
+
+/// Whether an assertion holds in the game now.
+fn eval_assert(g: &Game, a: &Assert) -> Result<(), String> {
+    let v = g.view(Audience::Omniscient);
+    let name_is = |o: ObjectId, n: &str| names_match(g, o, n);
+    match a {
+        Assert::Life(p, n) => {
+            let l = g.life(*p);
+            (l == *n).then_some(()).ok_or(format!("life of P{}: {l}, expected {n}", p.0))
+        }
+        Assert::Permanents(p, c, n) => {
+            let k = v
+                .battlefield
+                .iter()
+                .filter(|o| o.controller == *p && c.as_ref().is_none_or(|c| name_is(o.id, c)))
+                .count();
+            (k == *n).then_some(()).ok_or(format!("permanents P{} {c:?}: {k}, expected {n}", p.0))
+        }
+        Assert::Graveyard(p, c, n) | Assert::Hand(p, c, n) => {
+            let zone = if matches!(a, Assert::Graveyard(..)) {
+                &v.players[p.0 as usize].graveyard
+            } else {
+                &v.players[p.0 as usize].hand
+            };
+            let k = zone.iter().filter(|o| c.as_ref().is_none_or(|c| name_is(o.id, c))).count();
+            (k == *n).then_some(()).ok_or(format!("{a:?}: {k}"))
+        }
+        Assert::Exile(p, c, n) => {
+            // "-": any card (assertExileCount(player, n)).
+            let k = v
+                .exile
+                .iter()
+                .filter(|o| (c == "-" || name_is(o.id, c)) && p.is_none_or(|p| o.controller == p))
+                .count();
+            (k == *n).then_some(()).ok_or(format!("exile {c}: {k}, expected {n}"))
+        }
+        Assert::Pt(p, c, pw, t) => {
+            let found: Vec<(Option<i32>, Option<i32>)> = v
+                .battlefield
+                .iter()
+                .filter(|o| o.controller == *p && name_is(o.id, c))
+                .filter_map(|o| g.chars(o.id).map(|x| (x.power, x.toughness)))
+                .collect();
+            found
+                .contains(&(Some(*pw), Some(*t)))
+                .then_some(())
+                .ok_or(format!("{c} P{}: {found:?}, expected {pw}/{t}", p.0))
+        }
+        Assert::Tapped(c, t) => {
+            let found: Vec<bool> = v.battlefield.iter().filter(|o| name_is(o.id, c)).map(|o| o.tapped).collect();
+            found.contains(t).then_some(()).ok_or(format!("{c} tapped {found:?}, expected {t}"))
+        }
+        Assert::Has(p, c, k, want) => {
+            let found: Vec<bool> = v
+                .battlefield
+                .iter()
+                .filter(|o| o.controller == *p && name_is(o.id, c))
+                .filter_map(|o| g.chars(o.id).map(|x| x.has(k)))
+                .collect();
+            found.contains(want).then_some(()).ok_or(format!("{c} has {k}: {found:?}, expected {want}"))
+        }
+        Assert::Type(c, t, want) | Assert::Subtype(c, t, want) => {
+            let sub = matches!(a, Assert::Subtype(..));
+            let found: Vec<bool> = v
+                .battlefield
+                .iter()
+                .filter(|o| name_is(o.id, c))
+                .filter_map(|o| g.chars(o.id))
+                .map(|x| {
+                    if sub {
+                        x.subtypes.iter().any(|s| s == t)
+                    } else {
+                        tcg_ir::CardType::parse(t).is_some_and(|ty| x.is(ty))
+                    }
+                })
+                .collect();
+            found.contains(want).then_some(()).ok_or(format!("{c} {t}: {found:?}, expected {want}"))
+        }
+        Assert::TappedCount(c, t, n) => {
+            let k = v.battlefield.iter().filter(|o| name_is(o.id, c) && o.tapped == *t).count();
+            (k == *n).then_some(()).ok_or(format!("{c} tapped={t}: {k}, expected {n}"))
+        }
+        Assert::Library(p, n) => {
+            let k = v.players[p.0 as usize].library as usize;
+            (k == *n).then_some(()).ok_or(format!("library P{}: {k}, expected {n}", p.0))
+        }
+        Assert::Damage(p, c, n) => {
+            let found: Vec<u32> =
+                v.battlefield.iter().filter(|o| o.controller == *p && name_is(o.id, c)).map(|o| o.damage).collect();
+            found.contains(n).then_some(()).ok_or(format!("{c} damage {found:?}, expected {n}"))
+        }
+        Assert::Stack(n) => {
+            let k = g.stack_len();
+            (k == *n).then_some(()).ok_or(format!("stack size {k}, expected {n}"))
+        }
+        Assert::Counters(c, k, n) => {
+            let found: Vec<u32> = v
+                .battlefield
+                .iter()
+                .filter(|o| name_is(o.id, c))
+                .map(|o| o.counters.iter().filter(|(x, _)| x == k).map(|(_, m)| *m).sum())
+                .collect();
+            found.contains(n).then_some(()).ok_or(format!("{c} {k} counters {found:?}, expected {n}"))
+        }
     }
 }
