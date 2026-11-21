@@ -180,6 +180,8 @@ pub(crate) struct PayFrame {
     ctx: Ctx,
     generic: u32,
     colored: [u32; 5],
+    /// 107.4c: {C} still owed (only colorless mana pays it).
+    colorless: u32,
     parts: Vec<(u32, CostPart)>,
     /// Still in 601.2g (mana abilities may be activated).
     abilities_phase: bool,
@@ -211,12 +213,13 @@ pub(crate) struct PayFrame {
 impl PayFrame {
     /// Mana still owed: generic, and W U B R G.
     pub fn owed(&self) -> (u32, [u32; 5]) {
+        // (Shown to hosts with the generic: which mana may pay it is the kernel's legal spends.)
         if self.hybrid.is_empty() {
-            return (self.generic, self.colored);
+            return (self.generic + self.colorless, self.colored);
         }
         // Generic and hybrid together ({2/c}: up to two), less what was committed to them.
         let flexible: u32 = self.generic + self.hybrid.iter().map(|&h| if h & 0x80 != 0 { 2 } else { 1 }).sum::<u32>();
-        (flexible.saturating_sub(self.spent.len() as u32), self.colored)
+        (flexible.saturating_sub(self.spent.len() as u32) + self.colorless, self.colored)
     }
 
     /// The cost's non-mana components still to pay, by index (`Response::PayPart`).
@@ -248,6 +251,7 @@ impl PayFrame {
             ctx,
             generic: m.generic,
             colored: m.colored,
+            colorless: m.colorless,
             parts: cost.parts.iter().cloned().chain(phyrexian).enumerate().map(|(i, p)| (i as u32, p)).collect(),
             abilities_phase: m.mana_value() > 0,
             cancellable,

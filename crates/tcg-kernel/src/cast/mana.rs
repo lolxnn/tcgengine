@@ -598,9 +598,13 @@ impl Game {
                     total += 1;
                 }
             }
+            // 107.4c: {C} is a demand for colorless mana (bit 5), like a sixth color.
             (units.len() as u32) >= total
-                && (1u8..32).all(|subset| {
+                && (1u8..64).all(|subset| {
                     let mut demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| colored[c]).sum();
+                    if subset & (1 << 5) != 0 {
+                        demand += m.colorless;
+                    }
                     for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
                         if subset & (1 << a) != 0 && subset & (1 << b) != 0 {
                             demand += u32::from(m.hybrid[k]);

@@ -119,6 +119,8 @@ pub struct ManaCost {
     /// 107.4e: monocolored hybrid symbols {2/W} …, W U B R G: each paid with one mana of its
     /// color or two generic mana.
     pub twobrid: [u8; 5],
+    /// 107.4c: {C} symbols, each paid only with colorless mana.
+    pub colorless: u32,
 }
 
 impl ManaCost {
@@ -138,6 +140,7 @@ impl ManaCost {
                 "R" => cost.colored[3] += 1,
                 "G" => cost.colored[4] += 1,
                 "X" => cost.x += 1,
+                "C" => cost.colorless += 1,
                 "W/P" => cost.phyrexian[0] += 1,
                 "U/P" => cost.phyrexian[1] += 1,
                 "B/P" => cost.phyrexian[2] += 1,
@@ -166,6 +169,7 @@ impl ManaCost {
     pub fn add(&mut self, o: &ManaCost) {
         self.generic += o.generic;
         self.x += o.x;
+        self.colorless += o.colorless;
         for k in 0..5 {
             self.colored[k] += o.colored[k];
             self.phyrexian[k] += o.phyrexian[k];
@@ -197,6 +201,7 @@ impl ManaCost {
         // 202.3: a Phyrexian symbol counts 1, like its colored symbol.
         // 202.3f: a hybrid symbol counts 1, a {2/W} symbol 2.
         self.generic
+            + self.colorless
             + self.colored.iter().sum::<u32>()
             + self.phyrexian.iter().sum::<u32>()
             + self.hybrid.iter().map(|&n| u32::from(n)).sum::<u32>()
@@ -353,7 +358,9 @@ mod tests {
         assert_eq!(h.color_bits(), 0b01011);
         assert_eq!(ManaCost::parse("{W/W}"), None);
         assert_eq!(ManaCost::parse("{B/G/P}"), None);
-        assert_eq!(ManaCost::parse("{C}"), None);
+        // 107.4c: {C}, paid only with colorless mana.
+        let c = ManaCost::parse("{5}{C}").unwrap();
+        assert_eq!((c.generic, c.colorless, c.mana_value()), (5, 1, 6));
     }
 
     #[test]

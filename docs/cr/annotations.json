@@ -273,6 +273,14 @@
       "text_hash": "88e8f426202c2b3b"
     },
     {
+      "rule": "107.4c",
+      "reasoning": "ManaCost.colorless counts {C}; affordability treats it as a demand for colorless units (Hall's condition over six colors); the payment owes it separately (shown to hosts with the generic), and colorless mana pays it first. Test audit_paths::colorless_mana_symbol.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "text_hash": "0497716bc0bf3a3b"
+    },
+    {
       "rule": "107.4e",
       "status": "implemented",
       "reasoning": "ManaCost.hybrid (ten color pairs, either order) and .twobrid ({2/c}); 202.3f mana value; 105.2/202.2 colors (color_bits). Affordability: Hall's condition with pair demands, each {2/c} tried both ways. Payment: colored symbols first (never worse); mana toward generic and hybrid symbols is committed and matched (flexible_fit), each spend offered only if a matching still exists, complete on a perfect one: exact in any order. Recorded bound: a cost mixing Phyrexian and hybrid symbols is rejected by the gate (life payment would join the matching); Phyrexian hybrid symbols and {C} don't parse.",

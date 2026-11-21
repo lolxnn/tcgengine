@@ -1366,3 +1366,26 @@ fn storm_copies_a_countered_spell() {
     }
     assert_eq!(d.game.life(P0), 21, "the original was countered; its one copy resolved");
 }
+
+/// 107.4c: {C} in a cost is paid only with colorless mana (Eldrazi: Flayer of Loyalties).
+/// CR: 107.4c, 202.3
+#[test]
+fn colorless_mana_symbol() {
+    let src = r#"(card "C Spell" (cost {2}{C}) (types sorcery) (spell (gain-life you 3)))"#;
+    for wastes in [false, true] {
+        let lands = if wastes { vec!["Wastes", "Mountain", "Mountain"] } else { vec!["Mountain"; 3] };
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: lands, hand: vec!["C Spell"], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, "C Spell", false);
+        assert_eq!(d.game.chars(o).unwrap().mana_value, 3);
+        let castable = legal(&d).contains(&Response::Cast(o));
+        assert_eq!(castable, wastes, "only colorless mana pays {{C}}");
+        if wastes {
+            cast_as(&mut d, "C Spell", tcg_kernel::CastFace::Front, None);
+            assert_eq!(d.game.life(P0), 23);
+        }
+    }
+}

@@ -430,6 +430,7 @@ pub(super) fn mana_text(m: &tcg_ir::ManaCost) -> String {
     if m.generic > 0 || m.mana_value() == 0 {
         s.push_str(&format!("{{{}}}", m.generic));
     }
+    s.push_str(&"{C}".repeat(m.colorless as usize));
     for (k, n) in m.colored.iter().enumerate() {
         s.push_str(&format!("{{{}}}", "WUBRG".chars().nth(k).unwrap_or('C')).repeat(*n as usize));
     }

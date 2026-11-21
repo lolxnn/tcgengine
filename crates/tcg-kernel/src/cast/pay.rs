@@ -56,6 +56,7 @@ impl Game {
     /// Whether the mana is paid: colored, generic and hybrid symbols.
     pub(super) fn mana_paid(f: &PayFrame) -> bool {
         f.colored == [0; 5]
+            && f.colorless == 0
             && if f.hybrid.is_empty() { f.generic == 0 } else { flexible_fit(&f.spent, f.generic, &f.hybrid).1 }
     }
 
@@ -64,6 +65,7 @@ impl Game {
         let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
         let fits = |c: u8| {
             (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c)))
+                || (c == 5 && f.colorless > 0)
                 || if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, c) }
         };
         let pool = p.pool();
@@ -224,6 +226,7 @@ impl Game {
             });
             if any {
                 f.generic += added.generic;
+                f.colorless += added.colorless;
                 for k in 0..5 {
                     f.colored[k] += added.colored[k];
                 }
@@ -367,6 +370,9 @@ impl Game {
                 let phyrexian = f.parts.iter().position(|(_, p)| c < 5 && *p == CostPart::Phyrexian(c));
                 if c < 5 && f.colored[c as usize] > 0 {
                     f.colored[c as usize] -= 1;
+                } else if c == 5 && f.colorless > 0 {
+                    // 107.4c: colorless mana pays {C} first (only it can).
+                    f.colorless -= 1;
                 } else if let Some(k) = phyrexian {
                     f.parts.remove(k);
                 } else if !f.hybrid.is_empty() {
