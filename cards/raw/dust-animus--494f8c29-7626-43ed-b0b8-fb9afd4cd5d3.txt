@@ -1,0 +1,11 @@
+name: Dust Animus
+oracle_id: 494f8c29-7626-43ed-b0b8-fb9afd4cd5d3
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  Flying
+  If you control five or more untapped lands, this creature enters with two +1/+1 counters and a lifelink counter on it.
+  Plot {1}{W} (You may pay {1}{W} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Flying, Plot

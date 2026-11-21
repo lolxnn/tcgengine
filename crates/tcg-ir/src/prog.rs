@@ -70,6 +70,8 @@ pub enum Pred {
     Paired,
     /// 702.171b: a saddled permanent (until end of turn).
     Saddled,
+    /// 702.170a: a plotted card (in exile).
+    Plotted,
     /// 118.9: a spell (or the permanent it became) cast with the alternative cost of this name.
     CastVia(alloc::string::String),
     Tapped,
@@ -579,6 +581,8 @@ pub enum Verb {
     /// 702.171a: the permanents become saddled until end of turn; 702.171c: the creatures that
     /// saddled them (tapped to pay the cost), when given.
     BecomeSaddled(Expr, Option<Expr>),
+    /// 702.170a, 702.170c: the exiled cards become plotted (this turn).
+    Plot(Expr),
     /// 702.95a, 702.95c: pair two creatures (soulbond), if both are still unpaired creatures on
     /// the battlefield under the ability's controller's control.
     Pair(Expr, Expr),
@@ -939,6 +943,9 @@ pub struct ActivationOpts {
     pub zone: Option<ZoneName>,
     /// 602.5b: "Activate only if COND" (checked when activating; `this` is the source).
     pub cond: Option<Expr>,
+    /// 116: a special action (plot, 702.170b): taken like an activation (its cost paid), its
+    /// effect happens immediately, without the stack.
+    pub special: bool,
 }
 
 /// ir-v2 §5: K2 kinds.

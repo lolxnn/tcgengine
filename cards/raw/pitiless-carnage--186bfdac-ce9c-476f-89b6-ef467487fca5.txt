@@ -1,0 +1,9 @@
+name: Pitiless Carnage
+oracle_id: 186bfdac-ce9c-476f-89b6-ef467487fca5
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Sacrifice any number of permanents you control, then draw that many cards.
+  Plot {1}{B}{B} (You may pay {1}{B}{B} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

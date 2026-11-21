@@ -432,6 +432,15 @@ impl Game {
                     }
                     Some(i) => match self.db.def(c.key.card).abilities[i as usize].unhidden() {
                         // 602.2b: with the changes to its source's activated abilities.
+                        // A keyword's cost parameter (plot): fixed with the instance's arguments, its
+                        // first bindings.
+                        Ability::Activated { cost, .. }
+                            if cost.parts.iter().any(|p| matches!(p, CostPart::Given(_))) =>
+                        {
+                            let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                            let ctx = Ctx { this: c.from, you: c.player, it: None };
+                            self.fix_cost(ctx, &env, self.ability_cost(c.from, cost))
+                        }
                         Ability::Activated { cost, .. } => self.ability_cost(c.from, cost),
                         _ => Cost::default(),
                     },
@@ -510,6 +519,14 @@ impl Game {
                     return Next::Pop;
                 }
                 let object = c.object.expect("on the stack");
+                // 116: a special action's effect happens now, without the stack (or a trigger
+                // on activating: it isn't an activated ability being activated).
+                if let Some(i) = c.ability
+                    && matches!(self.db.def(c.key.card).abilities.get(usize::from(i)).map(Ability::unhidden),
+                        Some(Ability::Activated { opts, .. }) if opts.special)
+                {
+                    return Next::Then(Frame::Resolve { object, stage: 0 });
+                }
                 let e = if c.ability.is_some() {
                     Event::Activated { ability: object }
                 } else {

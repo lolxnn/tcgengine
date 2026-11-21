@@ -1,0 +1,11 @@
+name: Spinewoods Paladin
+oracle_id: d2aa9649-8394-48ca-bee6-a044e5a86b38
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Knight
+power/toughness: 5/4
+oracle_text:
+  Trample
+  When this creature enters, you gain 3 life.
+  Plot {3}{G} (You may pay {3}{G} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot, Trample

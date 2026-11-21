@@ -1,0 +1,9 @@
+name: Kellan Joins Up
+oracle_id: 9b3ddd31-c058-4846-8784-25c7a9bbcb31
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Legendary Enchantment
+oracle_text:
+  When Kellan Joins Up enters, you may exile a nonland card with mana value 3 or less from your hand. If you do, it becomes plotted. (You may cast it as a sorcery on a later turn without paying its mana cost.)
+  Whenever a legendary creature you control enters, put a +1/+1 counter on each creature you control.
+keywords: Plot

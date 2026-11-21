@@ -434,6 +434,8 @@ pub(crate) struct Core {
     saddled: Vec<ObjectId>,
     /// 702.171c: (permanent, creature that saddled it) this turn.
     saddlers: Vec<(ObjectId, ObjectId)>,
+    /// 702.170a: plotted cards, with the turn each became plotted.
+    plotted: Vec<(ObjectId, u32)>,
     /// 118.9: permanents that were spells cast with a named alternative cost.
     cast_via: Vec<(ObjectId, alloc::string::String)>,
     /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).

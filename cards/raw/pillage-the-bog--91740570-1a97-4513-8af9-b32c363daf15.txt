@@ -1,0 +1,9 @@
+name: Pillage the Bog
+oracle_id: 91740570-1a97-4513-8af9-b32c363daf15
+layout: normal
+mana_cost: {B}{G}
+type_line: Sorcery
+oracle_text:
+  Look at the top X cards of your library, where X is twice the number of lands you control. Put one of them into your hand and the rest on the bottom of your library in a random order.
+  Plot {1}{B}{G} (You may pay {1}{B}{G} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

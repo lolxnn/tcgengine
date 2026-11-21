@@ -1,0 +1,9 @@
+name: Step Between Worlds
+oracle_id: 48b43d53-9a8a-47a2-8610-a54d276d7be7
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Each player may shuffle their hand and graveyard into their library. Each player who does draws seven cards. Exile Step Between Worlds.
+  Plot {4}{U}{U} (You may pay {4}{U}{U} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

@@ -519,6 +519,15 @@
     (if (holds card (in-zone graveyard))
       (move card :to battlefield :with-counters +1/+1 1))))
 
+; 702.170a Plot [cost]: "Any time you have priority during your main phase while the stack is
+; empty, you may exile this card from your hand and pay [cost]. It becomes a plotted card." A
+; special action (702.170b, 116: `:special`, no stack). 702.170d (casting a plotted card free on a
+; later turn) is the kernel's: it holds for any plotted card, plot ability or not.
+(defkeyword plot ((c cost))
+  (activated (cost (given c)) :zone hand :sorcery :special
+    (as e (move this :to exile))
+    (plot e)))
+
 ; 702.171a Saddle N: "Tap any number of other untapped creatures you control with total power N
 ; or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."
 ; (702.171b: saddled is a designation, not an ability: the predicate `saddled`; 702.171c: the

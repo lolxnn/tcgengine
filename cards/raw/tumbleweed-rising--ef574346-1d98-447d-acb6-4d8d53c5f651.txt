@@ -1,0 +1,9 @@
+name: Tumbleweed Rising
+oracle_id: ef574346-1d98-447d-acb6-4d8d53c5f651
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Create an X/X green Elemental creature token, where X is the greatest power among creatures you control.
+  Plot {2}{G} (You may pay {2}{G} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

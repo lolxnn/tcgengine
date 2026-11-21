@@ -337,6 +337,15 @@ impl State {
             s.u8(0x58);
             c.saddled.canon(s);
         }
+        // 702.170a: written only when there are some.
+        if !c.plotted.is_empty() {
+            s.u8(0x5d);
+            s.len(c.plotted.len());
+            for (o, t) in &c.plotted {
+                o.canon(s);
+                s.u32(*t);
+            }
+        }
         // 702.171c: written only when there are some.
         if !c.saddlers.is_empty() {
             s.u8(0x59);

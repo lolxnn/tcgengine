@@ -64,6 +64,7 @@ impl State {
                 cast_via: Vec::new(),
                 saddled: Vec::new(),
                 saddlers: Vec::new(),
+                plotted: Vec::new(),
                 spent_perm: Vec::new(),
                 spent_from_perm: Vec::new(),
                 prepare_copies: Vec::new(),
@@ -215,6 +216,13 @@ impl State {
     /// 702.171b: whether the permanent is saddled.
     pub(crate) fn saddled(&self, o: ObjectId) -> bool {
         self.core.saddled.contains(&o)
+    }
+    /// 702.170a: the turn `o` became plotted, if it is a plotted card (in exile).
+    pub(crate) fn plotted(&self, o: ObjectId) -> Option<u32> {
+        if self.object(o).is_none_or(|x| x.zone != Zone::Exile) {
+            return None;
+        }
+        self.core.plotted.iter().find(|(x, _)| *x == o).map(|(_, t)| *t)
     }
     /// 702.171c: the creatures that saddled `o` this turn.
     pub(crate) fn saddlers(&self, o: ObjectId) -> Vec<ObjectId> {

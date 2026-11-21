@@ -1,0 +1,10 @@
+name: Visage Bandit
+oracle_id: db11596a-6704-427b-aaef-0211e7822127
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Shapeshifter Rogue
+power/toughness: 2/2
+oracle_text:
+  You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.
+  Plot {2}{U} (You may pay {2}{U} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

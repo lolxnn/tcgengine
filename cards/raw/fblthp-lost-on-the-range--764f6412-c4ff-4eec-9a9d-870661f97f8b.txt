@@ -1,0 +1,12 @@
+name: Fblthp, Lost on the Range
+oracle_id: 764f6412-c4ff-4eec-9a9d-870661f97f8b
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Homunculus
+power/toughness: 1/1
+oracle_text:
+  Ward {2}
+  You may look at the top card of your library any time.
+  The top card of your library has plot. The plot cost is equal to its mana cost.
+  You may plot nonland cards from the top of your library.
+keywords: Plot, Ward

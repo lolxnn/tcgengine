@@ -478,7 +478,8 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
         });
         bad?;
     }
-    // A given cost is folded only by a payment during resolution (interp/exec.rs, start_pay).
+    // A given cost is folded only by a payment during resolution (interp/exec.rs, start_pay), or
+    // an activation (a keyword's cost parameter, fixed with the instance's arguments).
     let given = |c: &tcg_ir::Cost| c.parts.iter().any(|p| matches!(p, tcg_ir::CostPart::Given(_)));
     for a in c.abilities.iter().chain(
         c.abilities
@@ -490,7 +491,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             .flatten(),
     ) {
         match a.unhidden() {
-            Ability::Activated { cost, .. } | Ability::AdditionalCost(cost) if given(cost) => {
+            Ability::AdditionalCost(cost) if given(cost) => {
                 return Err("a given cost outside a resolving payment".into());
             }
             _ => {}

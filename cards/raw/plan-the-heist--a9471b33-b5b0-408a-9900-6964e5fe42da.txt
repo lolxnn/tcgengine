@@ -1,0 +1,9 @@
+name: Plan the Heist
+oracle_id: a9471b33-b5b0-408a-9900-6964e5fe42da
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Surveil 3 if you have no cards in hand. Then draw three cards. (To surveil 3, look at the top three cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  Plot {3}{U} (You may pay {3}{U} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Surveil, Plot

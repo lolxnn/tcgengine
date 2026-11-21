@@ -321,6 +321,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "tap" => Verb::Tap(objs(0, cx)?),
         // 723.3a, 723.3b
         "prepare" => Verb::Prepare(objs(0, cx)?),
+        "plot" => Verb::Plot(objs(0, cx)?),
         // (become-saddled X [:by C]): C, the creatures tapped to pay the saddle cost (702.171c).
         "become-saddled" => Verb::BecomeSaddled(
             objs(0, cx)?,

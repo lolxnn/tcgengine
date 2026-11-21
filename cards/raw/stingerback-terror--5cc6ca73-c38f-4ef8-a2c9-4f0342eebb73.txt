@@ -1,0 +1,11 @@
+name: Stingerback Terror
+oracle_id: 5cc6ca73-c38f-4ef8-a2c9-4f0342eebb73
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Scorpion Dragon
+power/toughness: 7/7
+oracle_text:
+  Flying, trample
+  This creature gets -1/-1 for each card in your hand.
+  Plot {2}{R} (You may pay {2}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Flying, Plot, Trample

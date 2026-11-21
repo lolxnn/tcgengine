@@ -1,0 +1,11 @@
+name: Aloe Alchemist
+oracle_id: 97489ef7-98c3-4700-bbe6-185215d41b25
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant Warlock
+power/toughness: 3/2
+oracle_text:
+  Trample
+  When this card becomes plotted, target creature gets +3/+2 and gains trample until end of turn.
+  Plot {1}{G} (You may pay {1}{G} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot, Trample

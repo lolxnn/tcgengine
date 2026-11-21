@@ -1,0 +1,10 @@
+name: Lilah, Undefeated Slickshot
+oracle_id: 0757c5a7-e51b-4c39-bb4d-b32657c10cb4
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Human Rogue
+power/toughness: 3/3
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Whenever you cast a multicolored instant or sorcery spell from your hand, exile that spell instead of putting it into your graveyard as it resolves. If you do, it becomes plotted. (You may cast it as a sorcery on a later turn without paying its mana cost.)
+keywords: Plot, Prowess

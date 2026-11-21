@@ -1,0 +1,10 @@
+name: Slickshot Lockpicker
+oracle_id: e6e4ad3c-079d-429b-9f29-b9e42a1a236f
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Rogue
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)
+  Plot {2}{U} (You may pay {2}{U} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

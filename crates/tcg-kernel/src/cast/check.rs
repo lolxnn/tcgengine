@@ -105,7 +105,7 @@ impl Game {
             .legal_mods(Subject::Player(p))
             .iter()
             .any(|(m, ctx)| matches!(m, Mod::FlashFor(pred) if self.matches(*ctx, &[], o, pred)));
-        if !(is(CardType::Instant) || has_flash || flash_for) {
+        if !(is(CardType::Instant) || has_flash || flash_for) || self.plot_timing(p, o) {
             if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
                 return Err(Unplayable::SorceryTiming);
             }
@@ -201,6 +201,35 @@ impl Game {
     /// with the alternative cost it requires, if any, and its exile rider.
     pub(super) fn permissions(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(zone) = self.state.object(o).map(|x| x.zone) else { return Vec::new() };
+        let mut out = self.mod_permissions(p, o, zone);
+        // 702.170d: a plotted card's owner may cast it without paying its mana cost on a later
+        // turn (at sorcery timing: `plot_timing`), plot ability or not.
+        if self.state.plotted(o).is_some_and(|t| t < self.state.turn_number())
+            && self.state.object(o).is_some_and(|x| x.owner == p)
+        {
+            out.push(CastMode {
+                alt: Some(Cost::default()),
+                exile: false,
+                coupled: true,
+                face_down: false,
+                down_as: crate::state::FaceDown::Plain,
+                face: CastFace::Front,
+                label: Some("plot".into()),
+            });
+        }
+        out
+    }
+
+    /// 702.170d: `o` may be cast only as a plotted card (during its owner's main phase while
+    /// the stack is empty).
+    pub(super) fn plot_timing(&self, p: PlayerId, o: ObjectId) -> bool {
+        let Some(zone) = self.state.object(o).map(|x| x.zone) else { return false };
+        zone == crate::state::Zone::Exile
+            && self.state.plotted(o).is_some()
+            && self.mod_permissions(p, o, zone).is_empty()
+    }
+
+    fn mod_permissions(&self, p: PlayerId, o: ObjectId, zone: crate::state::Zone) -> Vec<CastMode> {
         self.legal_mods_env(Subject::Object(o))
             .into_iter()
             .filter_map(|(m, ctx, env)| match m {

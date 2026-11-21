@@ -1,0 +1,12 @@
+name: Jace Reawakened
+oracle_id: cbd483b5-5554-43ed-a729-535d01b0d5d3
+layout: normal
+mana_cost: {U}{U}
+type_line: Legendary Planeswalker — Jace
+loyalty: 3
+oracle_text:
+  You can't cast Jace Reawakened during your first, second, or third turns of the game.
+  +1: Draw a card, then discard a card.
+  +1: You may exile a nonland card with mana value 3 or less from your hand. If you do, it becomes plotted.
+  −6: Until end of turn, whenever you cast a spell, copy it. You may choose new targets for the copy.
+keywords: Plot

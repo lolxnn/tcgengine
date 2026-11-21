@@ -1,0 +1,12 @@
+name: Aven Interrupter
+oracle_id: d31fd12f-b4dd-4bc3-ace4-703dabd0f607
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Bird Rogue
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, exile target spell. It becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)
+  Spells your opponents cast from graveyards or from exile cost {2} more to cast.
+keywords: Flying, Plot, Flash

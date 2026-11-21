@@ -510,6 +510,10 @@ pub enum Event {
         player: PlayerId,
         action: alloc::string::String,
     },
+    /// 702.170a: the exiled card becomes plotted.
+    Plot {
+        object: ObjectId,
+    },
     /// 702.171a: the permanent becomes saddled (until end of turn).
     Saddle {
         object: ObjectId,

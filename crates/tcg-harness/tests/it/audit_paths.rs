@@ -1918,3 +1918,56 @@ fn buyback() {
         assert_eq!(untapped, !pay, "{{3}} more paid when bought back");
     }
 }
+
+/// 702.170 Plot: a special action from the hand at sorcery timing (116: no stack; the player
+/// keeps priority), the card exiled and plotted; cast from exile without paying its mana cost on
+/// a later turn, during its owner's main phase while the stack is empty (702.170d).
+/// CR: 702.170a, 702.170b, 702.170d, 116.2
+#[test]
+fn plot() {
+    let src = r#"(card "Plotter" (cost {3}{R}) (types instant)
+  (spell (target t (players)) (damage this 3 t))
+  (keyword plot (cost {R})))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mountain"], hand: vec!["Plotter"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Plotter", false);
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == o))
+        .expect("plot offered in the main phase");
+    d.answer(act);
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            _ => break,
+        }
+    }
+    assert_eq!(d.game.stack_len(), 0, "no stack");
+    assert!(matches!(d.pending(), DecisionKind::Priority), "the player keeps priority");
+    let v = d.game.view(Audience::Omniscient);
+    let plotted = v.exile.iter().find(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Plotter")).expect("exiled").id;
+    assert!(!legal(&d).contains(&Response::Cast(plotted)), "not the turn it was plotted");
+    // The owner's next turn: not in combat (sorcery timing, though it's an instant), then in the
+    // main phase, free.
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::BeginningOfCombat));
+    assert!(!legal(&d).contains(&Response::Cast(plotted)), "only in a main phase");
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::PostcombatMain));
+    assert!(legal(&d).contains(&Response::Cast(plotted)), "castable from exile");
+    d.answer(Response::Cast(plotted));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Player(P1))),
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P1), 17, "cast without paying {{3}}{{R}}");
+}

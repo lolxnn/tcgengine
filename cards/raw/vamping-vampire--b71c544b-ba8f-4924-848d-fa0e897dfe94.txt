@@ -1,0 +1,12 @@
+name: Vamping Vampire
+oracle_id: b71c544b-ba8f-4924-848d-fa0e897dfe94
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire Advisor
+power/toughness: 2/2
+oracle_text:
+  Flying, lifelink
+  Plot {2}{B}
+  Whenever you cast a spell while this card is exiled, put a stall counter on it.
+  When this creature enters, it deals damage equal to the number of stall counters that were on it to target creature an opponent controls.
+keywords: Flying, Lifelink, Plot

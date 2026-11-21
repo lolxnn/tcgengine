@@ -46,6 +46,7 @@ pub(super) fn ability_params(
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
                 match a {
                     ":sorcery" => opts.sorcery = true,
+                    ":special" => opts.special = true,
                     ":your-turn" => opts.your_turn = true,
                     ":once-each-turn" => opts.once_each_turn = true,
                     ":zone" => {

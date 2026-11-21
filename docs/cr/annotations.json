@@ -3997,6 +3997,33 @@
       "text_hash": "8c0ba6051122e745"
     },
     {
+      "rule": "702.170a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword: an activated ability from the hand, :sorcery :special, cost (given c): exile it, then (plot e) records the turn (core.plotted, predicate plotted). Test audit_paths::plot.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "aaf4dbc199002979"
+    },
+    {
+      "rule": "702.170b",
+      "status": "implemented",
+      "reasoning": "ActivationOpts.special: activated like any ability (cost, targets) but resolved at once, no Activated event (cast/casting.rs). Test audit_paths::plot.",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "text_hash": "610286e186a79eea"
+    },
+    {
+      "rule": "702.170d",
+      "status": "implemented",
+      "reasoning": "cast::check permissions: a plotted card plotted on an earlier turn may be cast by its owner for an empty alternative cost (label plot); plot_timing imposes sorcery timing when that is the only permission. Test audit_paths::plot.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "text_hash": "ec3a9195c4e54212"
+    },
+    {
       "rule": "702.171a",
       "reasoning": "Prelude keyword: a sorcery-speed ability with a tap-power cost (as crew) that makes it saddled (become-saddled): a designation in core.saddled, cleared as the next turn begins (until end of turn), not an ability (702.171b), read by the predicate saddled. Test audit_paths::saddle.",
       "code": [

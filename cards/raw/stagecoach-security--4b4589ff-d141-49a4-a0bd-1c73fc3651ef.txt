@@ -1,0 +1,10 @@
+name: Stagecoach Security
+oracle_id: 4b4589ff-d141-49a4-a0bd-1c73fc3651ef
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Soldier
+power/toughness: 4/5
+oracle_text:
+  When this creature enters, creatures you control get +1/+1 and gain vigilance until end of turn.
+  Plot {3}{W} (You may pay {3}{W} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

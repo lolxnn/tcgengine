@@ -669,6 +669,14 @@ impl State {
             }
             Event::Unprepare { object } => self.core.prepared.retain(|o| o != object),
             Event::Pair { a, b, controller } => self.core.pairs.push((*a, *b, *controller)),
+            Event::Plot { object } => {
+                let turn = self.turn_number();
+                if self.object(*object).is_some_and(|o| o.zone == Zone::Exile)
+                    && !self.core.plotted.iter().any(|(x, _)| x == object)
+                {
+                    self.core.plotted.push((*object, turn));
+                }
+            }
             Event::Saddle { object, by } => {
                 if !self.core.saddled.contains(object) {
                     self.core.saddled.push(*object);

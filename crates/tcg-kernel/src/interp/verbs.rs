@@ -504,6 +504,16 @@ impl Game {
                 Capture::Moved,
             ),
             // 702.171a
+            // 702.170a
+            Verb::Plot(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Exile))
+                    .map(|object| Event::Plot { object })
+                    .collect(),
+                Capture::Moved,
+            ),
             Verb::BecomeSaddled(x, by) => {
                 let by: Vec<ObjectId> = by.as_ref().map(|c| live(self, c)).unwrap_or_default();
                 (

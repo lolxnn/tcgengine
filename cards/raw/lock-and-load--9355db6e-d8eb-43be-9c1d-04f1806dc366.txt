@@ -1,0 +1,9 @@
+name: Lock and Load
+oracle_id: 9355db6e-d8eb-43be-9c1d-04f1806dc366
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Draw a card, then draw a card for each other instant and sorcery spell you've cast this turn.
+  Plot {3}{U} (You may pay {3}{U} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

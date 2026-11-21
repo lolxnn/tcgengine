@@ -1,0 +1,11 @@
+name: Demonic Ruckus
+oracle_id: a861ee41-a2c6-4530-9974-82f55ce712b1
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and has menace and trample.
+  When this Aura is put into a graveyard from the battlefield, draw a card.
+  Plot {R} (You may pay {R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot, Enchant

@@ -1,0 +1,11 @@
+name: Slickshot Show-Off
+oracle_id: 74c7a029-59aa-4511-8e4c-f8f167cda4e2
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Bird Wizard
+power/toughness: 1/2
+oracle_text:
+  Flying, haste
+  Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.
+  Plot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Flying, Plot, Haste

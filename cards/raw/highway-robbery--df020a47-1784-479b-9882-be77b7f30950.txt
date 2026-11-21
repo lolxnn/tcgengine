@@ -1,0 +1,9 @@
+name: Highway Robbery
+oracle_id: df020a47-1784-479b-9882-be77b7f30950
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  You may discard a card or sacrifice a land. If you do, draw two cards.
+  Plot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

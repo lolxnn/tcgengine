@@ -1,0 +1,9 @@
+name: Pyretic Charge
+oracle_id: 01766d9b-b2af-4a27-9e65-08c82e7d7637
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Discard your hand, then draw four cards. For each card discarded this way, creatures you control get +1/+0 until end of turn.
+  Plot {3}{R} (You may pay {3}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Plot

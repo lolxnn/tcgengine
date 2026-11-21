@@ -1,0 +1,11 @@
+name: Blacksnag Buzzard
+oracle_id: 99da512c-e222-4e5c-aa64-a276ed9ebe87
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Bird
+power/toughness: 2/1
+oracle_text:
+  Flying
+  This creature enters with a +1/+1 counter on it if a creature died this turn.
+  Plot {1}{B} (You may pay {1}{B} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)
+keywords: Flying, Plot
