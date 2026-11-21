@@ -88,7 +88,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (373 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `canon`, `mana_costs`, `type_names`
-- **`src/prog.rs`** (1452 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1457 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `fmt`, `unhidden`, `new`
 
@@ -129,7 +129,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `apply_events`, `controllers`, `after_batch`
 - **`src/frames/leave.rs`** (108 lines): Leaving the game (800.4): unlike a two-player game, a multiplayer game goes on after a player leaves it (104.5: a player who loses leaves the game).
   - fns: `departing`, `leave_game`, `turn_would_have_begun`
-- **`src/frames/mod.rs`** (805 lines): Procedures as frames on the one continuation stack (v0.5 §5.2).
+- **`src/frames/mod.rs`** (812 lines): Procedures as frames on the one continuation stack (v0.5 §5.2).
   - types: `Frame`, `Mulligan`, `Damage`, `Next`
   - fns: `step_frame`, `handle`, `legal_into`, `playable_lands`, `land_back`, `playable_land_backs`, `land_play_left`, `land_check`, `move_to`, `whiles`, `turn_face_up`, `unlock_door`
 - **`src/frames/sba.rs`** (195 lines): State-based actions (704) and the end of the game (104).
@@ -189,11 +189,11 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (471 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (472 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - fns: `ability_with`, `ability_params`, `rule`
 - **`src/compile/exprs.rs`** (538 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`
-- **`src/compile/mod.rs`** (639 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (641 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
   - fns: `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `compile_card`, `compile_card_inner`
 - **`src/compile/mods.rs`** (328 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
@@ -202,7 +202,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (194 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (749 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (762 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `cost`, `block`, `nested`, `expect`, `stmt`, `named_expr`, `zone`
 - **`src/compile/verbs.rs`** (375 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `verb`

@@ -1423,3 +1423,37 @@ fn spell_cast_during_resolution_can_be_followed() {
     assert!(v.exile.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Gain Two")), "exiled instead");
     assert!(!v.players[0].graveyard.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Gain Two")));
 }
+
+/// 700.2: "Choose two —": exactly two different modes (Kozilek's Command, the Commands, the
+/// charms): the choice is a set of exactly that many.
+/// CR: 700.2, 700.2d
+#[test]
+fn choose_two_modes() {
+    let src = r#"(card "Pick Two" (cost {0}) (types sorcery)
+  (spell (choose-one :count 2
+    (mode (gain-life you 1))
+    (mode (gain-life you 2))
+    (mode (gain-life you 4)))))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Pick Two"], ..Spec::default() }, Spec::default());
+    let o = d.find(P0, "Pick Two", false);
+    d.answer(Response::Cast(o));
+    let DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::Mode, .. } = d.pending() else {
+        panic!("modes first")
+    };
+    let numbers: Vec<u32> =
+        legal(&d).iter().filter_map(|r| if let Response::Number(n) = r { Some(*n) } else { None }).collect();
+    assert_eq!(numbers, vec![3, 5, 6], "exactly two modes");
+    d.answer(Response::Number(5));
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 25, "modes 1 and 3");
+}

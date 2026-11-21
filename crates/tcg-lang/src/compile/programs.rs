@@ -18,6 +18,7 @@ pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Re
         nest: 0,
         modes_any: false,
         modes_any_if: None,
+        modes_count: None,
         it: None,
         hidden: HashMap::new(),
         shares: Vec::new(),
@@ -155,6 +156,7 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
         header.mode = Some(b);
         header.modes_any = std::mem::take(&mut cx.modes_any);
         header.modes_any_if = cx.modes_any_if.take();
+        header.modes_count = cx.modes_count.take();
     }
     Ok(Program { header, body, binds: std::mem::take(&mut cx.kinds) })
 }
@@ -504,7 +506,15 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             // `:one-or-more-if COND`: one or more if COND holds as the modes are chosen, else one
             // ("choose one; if you control a commander, you may choose both instead").
             let cond_any = l.get(1).and_then(Sx::atom) == Some(":one-or-more-if");
-            let any = cond_any || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
+            // 700.2: (choose-one :count N (mode …) …), "choose two": exactly N different modes.
+            let count = (l.get(1).and_then(Sx::atom) == Some(":count"))
+                .then(|| l.get(2).and_then(Sx::atom).and_then(|n| n.parse::<u8>().ok()))
+                .flatten();
+            if l.get(1).and_then(Sx::atom) == Some(":count") && count.is_none_or(|n| n < 2) {
+                return err(x, "(choose-one :count N …) with N at least 2");
+            }
+            cx.modes_count = count;
+            let any = cond_any || count.is_some() || l.get(1).and_then(Sx::atom) == Some(":one-or-more");
             if cond_any {
                 let c = l.get(2).ok_or_else(|| Error {
                     message: "(choose-one :one-or-more-if COND (mode …) …)".into(),
@@ -514,13 +524,16 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 expect(c, t, &[Ty::Bool], "a condition")?;
                 cx.modes_any_if = Some(e);
             }
-            let modes = &l[if cond_any {
+            let modes = &l[if cond_any || count.is_some() {
                 3
             } else if any {
                 2
             } else {
                 1
             }..];
+            if count.is_some_and(|c| u32::from(c) > modes.len() as u32) {
+                return err(x, "more modes to choose than there are");
+            }
             let n = modes.len() as u32;
             let bind = cx.bind("%mode", Ty::Int, BindKind::Result);
             cx.modes = Some((n, bind));

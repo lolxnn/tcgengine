@@ -505,6 +505,13 @@ impl Game {
                     self.legal_pay(f, out);
                 }
             }
+            // 700.2: "choose two": only sets of exactly that many modes.
+            DecisionKind::ChooseNumber { reason: Reason::Mode, min, max }
+                if let Frame::Cast(c) = frame
+                    && let Some(n) = self.frame_header(c).and_then(|h| h.modes_count) =>
+            {
+                out.extend((*min..=*max).filter(|m| m.count_ones() == u32::from(n)).map(Response::Number));
+            }
             DecisionKind::ChooseNumber { min, max, .. } => out.extend((*min..=*max).map(Response::Number)),
             DecisionKind::Priority => {
                 out.push(Response::Pass);

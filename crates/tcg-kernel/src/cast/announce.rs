@@ -169,7 +169,7 @@ impl Game {
     }
 
     /// The program header of what a cast frame announces (none for a permanent spell).
-    pub(super) fn frame_header(&self, c: &CastFrame) -> Option<tcg_ir::Header> {
+    pub(crate) fn frame_header(&self, c: &CastFrame) -> Option<tcg_ir::Header> {
         match &c.rule {
             Some(p) => Some(p.header.clone()),
             None => self.header(c.key).map(|p| p.header.clone()),

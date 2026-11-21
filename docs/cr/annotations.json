@@ -2753,9 +2753,10 @@
     },
     {
       "rule": "700.2",
-      "reasoning": "(choose-one [:one-or-more | :one-or-more-if COND] (mode …) …): one mode, any nonempty set (700.2d), or a set only if COND holds as the modes are chosen ('choose one; if you control a commander, you may choose both instead'); otherwise one mode, bound as a one-mode set.",
+      "reasoning": "(choose-one :count N …): Header.modes_count; the mode choice is a bitmask (modes_any) whose legal values have exactly N bits. Test audit_paths::choose_two_modes.",
       "code": [
-        "crates/tcg-kernel/src/cast/casting.rs"
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/frames/mod.rs"
       ],
       "text_hash": "fb8376749e11f16c"
     },

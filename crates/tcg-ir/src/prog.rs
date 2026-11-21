@@ -872,6 +872,8 @@ pub struct Header {
     /// 700.2: "choose one; if COND, you may choose both / any number instead": with `modes_any`,
     /// the set may have more than one mode only if this holds as the modes are chosen.
     pub modes_any_if: Option<Expr>,
+    /// 700.2: "choose two" (and so on): with `modes_any`, exactly this many modes.
+    pub modes_count: Option<u8>,
 }
 
 // The derived text without `modes_any_if` when it is unset: abilities are hashed through their
@@ -888,6 +890,9 @@ impl core::fmt::Debug for Header {
             .field("x_color", &self.x_color);
         if let Some(e) = &self.modes_any_if {
             d.field("modes_any_if", e);
+        }
+        if let Some(n) = &self.modes_count {
+            d.field("modes_count", n);
         }
         d.finish()
     }
