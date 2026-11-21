@@ -311,7 +311,8 @@ pub enum Expr {
     ExcessDamage(Box<Expr>),
     /// 601.2h: the mana of this color (W U B R G C = 0..5; `None`: any) spent to cast this spell,
     /// or the spell the permanent was.
-    ManaSpent(Box<Expr>, Option<u8>),
+    /// The third: only mana whose source matched this, as it was then (106.3).
+    ManaSpent(Box<Expr>, Option<u8>, Option<Pred>),
     /// 607: the objects `this` exiled with a linked ability.
     Linked,
     /// Some player of the set satisfies the condition (`some-player`), binding the player.

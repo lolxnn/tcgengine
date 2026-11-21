@@ -91,12 +91,23 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "unlocked-doors" => (Expr::UnlockedDoors(b(one(cx, &[Ty::Objects, Ty::Object])?)), Ty::Int),
         // 702.40a: (cast-before SPELL), the spells cast before it this turn.
         "cast-before" => (Expr::CastBefore(b(one(cx, &[Ty::Object])?)), Ty::Int),
-        // 601.2h: (mana-spent X [COLOR]), the mana spent to cast X (of that color).
+        // 601.2h: (mana-spent X [COLOR] [:from PRED]), the mana spent to cast X (of that color;
+        // produced by a source matching PRED as it was then, 106.3: "mana from a Treasure").
         "mana-spent" => {
             let o = l.get(1).ok_or_else(|| Error { message: "(mana-spent X [COLOR])".into(), span: x.span() })?;
             let (e, t) = expr(o, cx)?;
             expect(o, t, &[Ty::Object], "an object")?;
-            let color = match l.get(2).and_then(Sx::atom) {
+            let (from, rest) = match l.iter().position(|a| a.atom() == Some(":from")) {
+                Some(i) => {
+                    let p = l.get(i + 1).ok_or_else(|| Error { message: ":from PRED".into(), span: x.span() })?;
+                    (Some(pred(p, cx)?), &l[..i])
+                }
+                None => (None, l),
+            };
+            if rest.len() > 3 {
+                return err(x, "(mana-spent X [COLOR] [:from PRED])");
+            }
+            let color = match rest.get(2).and_then(Sx::atom) {
                 None => None,
                 Some("colorless") => Some(5),
                 Some(c) => Some(
@@ -107,7 +118,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                         as u8,
                 ),
             };
-            (Expr::ManaSpent(b(e), color), Ty::Int)
+            (Expr::ManaSpent(b(e), color, from), Ty::Int)
         }
         // 120.10: (excess-damage X), "the excess damage dealt this way".
         "excess-damage" => (Expr::ExcessDamage(b(one(cx, &[Ty::Object, Ty::Objects, Ty::Target])?)), Ty::Int),

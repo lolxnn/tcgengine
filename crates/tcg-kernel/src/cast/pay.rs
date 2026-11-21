@@ -365,6 +365,7 @@ impl Game {
                         .expect("spendable")
                 };
                 let (c, event) = (mana[unit].color, Event::SpendMana { player, unit: unit as u32 });
+                let source = mana[unit].source.clone();
                 // Colored first, then a Phyrexian symbol of that color (only its color or life
                 // pays it, so this is never worse than paying generic), then generic.
                 let phyrexian = f.parts.iter().position(|(_, p)| c < 5 && *p == CostPart::Phyrexian(c));
@@ -390,7 +391,7 @@ impl Game {
                         .object(spell)
                         .is_some_and(|o| o.zone == Zone::Stack && o.instance != crate::state::NO_INSTANCE)
                 {
-                    events.push(Event::ManaSpentOn { object: spell, color: c });
+                    events.push(Event::ManaSpentOn { object: spell, color: c, source });
                 }
                 Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
             }

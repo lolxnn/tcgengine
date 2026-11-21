@@ -234,7 +234,15 @@ impl Game {
                 Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
-            Expr::ManaSpent(x, color) => {
+            Expr::ManaSpent(x, color, Some(from)) => {
+                let s = ev(x).objects().first().map(|&o| self.state.mana_spent_from(o)).unwrap_or_default();
+                Value::Int(
+                    s.iter()
+                        .filter(|(c, src)| color.is_none_or(|k| *c == k) && crate::cast::source_from(src, from))
+                        .count() as i64,
+                )
+            }
+            Expr::ManaSpent(x, color, None) => {
                 let s = ev(x).objects().first().map(|&o| self.state.mana_spent(o)).unwrap_or_default();
                 Value::Int(match color {
                     Some(c) => i64::from(s[usize::from(*c).min(5)]),

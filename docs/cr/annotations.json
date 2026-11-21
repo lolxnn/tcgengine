@@ -199,12 +199,13 @@
     {
       "rule": "106.3",
       "status": "implemented",
-      "reasoning": "Every unit of mana in a pool records its source as it was when it produced the mana (the spell, or the ability's source; ManaUnit, ManaSource: types, supertypes, subtypes, and whether it was a permanent on the battlefield, 109.2). (spend-only-from PRED) admits only units from a permanent matching PRED, in castability (pool and untapped sources) and spending; when a card in the game has such a rule, a color made by different kinds of source is one spend choice per kind.",
+      "reasoning": "Spent units keep their source (StackData.spent_from, carried to the permanent and in LKI); (mana-spent X [COLOR] :from PRED) counts them, matched by cast::source_from. Test audit_paths::mana_spent_from_a_treasure.",
       "code": [
         "crates/tcg-kernel/src/state/mod.rs",
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/cast/mod.rs"
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/state/access.rs"
       ],
       "text_hash": "475ca385f1547c26"
     },
@@ -370,9 +371,10 @@
     },
     {
       "rule": "113.7a",
-      "reasoning": "A spell's LKI keeps its last stack state (object and stack data) when it leaves the stack; copying a spell that left (storm's copies of a countered spell) copies that. Found by XMage StormTest::testStormSpellCountered. Test audit_paths::storm_copies_a_countered_spell.",
+      "reasoning": "A mana ability whose cost sacrifices its source (Treasure) still resolves (cast/abilities.rs no longer requires the source). Test audit_paths::mana_spent_from_a_treasure.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/cast/abilities.rs"
       ],
       "text_hash": "5f5ecac0f2145da6"
     },

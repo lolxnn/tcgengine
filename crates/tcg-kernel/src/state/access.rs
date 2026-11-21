@@ -65,6 +65,7 @@ impl State {
                 saddled: Vec::new(),
                 saddlers: Vec::new(),
                 spent_perm: Vec::new(),
+                spent_from_perm: Vec::new(),
                 prepare_copies: Vec::new(),
                 memory: Vec::new(),
                 turn_number: 0,
@@ -180,6 +181,17 @@ impl State {
             .or_else(|| self.core.spent_perm.iter().find(|(x, _)| *x == o).map(|(_, s)| *s))
             // 608.2h: a spell that has left the stack (countered), as it last existed there.
             .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.spent))
+            .unwrap_or_default()
+    }
+
+    /// 106.3: the units of mana spent to cast a spell, or the spell a permanent was, with their
+    /// sources (608.2h: as it last existed on the stack if it has left).
+    pub(crate) fn mana_spent_from(&self, o: ObjectId) -> Vec<(u8, ManaSource)> {
+        self.stack_data(o)
+            .map(|d| d.spent_from.clone())
+            .filter(|s| !s.is_empty())
+            .or_else(|| self.core.spent_from_perm.iter().find(|(x, _)| *x == o).map(|(_, s)| s.clone()))
+            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.spent_from.clone()))
             .unwrap_or_default()
     }
 

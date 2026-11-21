@@ -363,6 +363,8 @@ pub enum Event {
     ManaSpentOn {
         object: ObjectId,
         color: u8,
+        /// 106.3: what produced it.
+        source: Option<crate::state::ManaSource>,
     },
     /// 118.9: the spell is being cast with this named alternative cost.
     CastVia {

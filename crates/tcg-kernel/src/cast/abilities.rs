@@ -43,22 +43,19 @@ impl Game {
             (ManaAbility::Printed { .. }, 2) if self.last_pay.take() != Some(true) => Next::Pop,
             (ManaAbility::Printed { card, ability: i }, _) => {
                 let tapped_for_mana = stage == 1;
-                match self.chars(source).map(|_| card) {
-                    Some(card) => {
-                        let key = ProgKey { card, ability: i };
-                        let mut pf = ProgFrame::new(
-                            key,
-                            Ctx { this: source, you: player, it: None },
-                            vec![Value::None; program_of(self, key).binds.len()],
-                        );
-                        // 106.12: a {T} mana ability taps its permanent for mana.
-                        if tapped_for_mana {
-                            pf.mana_cause = Some(Cause::TapForMana);
-                        }
-                        Next::Then(Frame::Program(Box::new(pf)))
-                    }
-                    None => Next::Pop,
+                // 113.7a: the ability exists independently of its source: a Treasure sacrificed
+                // to pay for it still adds its mana (it was dropped when the source was gone).
+                let key = ProgKey { card, ability: i };
+                let mut pf = ProgFrame::new(
+                    key,
+                    Ctx { this: source, you: player, it: None },
+                    vec![Value::None; program_of(self, key).binds.len()],
+                );
+                // 106.12: a {T} mana ability taps its permanent for mana.
+                if tapped_for_mana {
+                    pf.mana_cause = Some(Cause::TapForMana);
                 }
+                Next::Then(Frame::Program(Box::new(pf)))
             }
         }
     }

@@ -139,6 +139,11 @@ impl State {
                     s.u8(n);
                 }
             }
+            // 106.3: written only when there are some.
+            if !d.spent_from.is_empty() {
+                s.u8(0x5a);
+                spent_from_canon(&d.spent_from, s);
+            }
             // 709.3b: written only when set (earlier encodings unchanged).
             if d.half != 0 {
                 s.u8(0x53);
@@ -305,6 +310,14 @@ impl State {
             s.u32(u32::from(*a));
         }
         // 601.2h: written only when there are some (earlier encodings unchanged).
+        if !c.spent_from_perm.is_empty() {
+            s.u8(0x5b);
+            s.len(c.spent_from_perm.len());
+            for (o, from) in &c.spent_from_perm {
+                o.canon(s);
+                spent_from_canon(from, s);
+            }
+        }
         if !c.spent_perm.is_empty() {
             s.u8(0x4d);
             s.len(c.spent_perm.len());
@@ -418,5 +431,16 @@ impl State {
             Some(Outcome::Draw) => 2,
             Some(Outcome::LimitDraw { .. }) => 3,
         });
+    }
+}
+
+/// 106.3: units of mana spent with their sources.
+fn spent_from_canon(from: &[(u8, super::ManaSource)], s: &mut impl Sink) {
+    s.len(from.len());
+    for (c, src) in from {
+        s.u8(*c);
+        src.object.canon(s);
+        s.u8(u8::from(src.permanent));
+        alloc::format!("{:?}{:?}{:?}", src.types, src.supertypes, src.subtypes).canon(s);
     }
 }

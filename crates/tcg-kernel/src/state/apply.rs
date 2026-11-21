@@ -608,9 +608,12 @@ impl State {
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
             Event::CastVia { object, label } => self.stack_data_mut(*object).via = Some(label.clone()),
-            Event::ManaSpentOn { object, color } => {
+            Event::ManaSpentOn { object, color, source } => {
                 let d = self.stack_data_mut(*object);
                 d.spent[usize::from(*color).min(5)] = d.spent[usize::from(*color).min(5)].saturating_add(1);
+                if let Some(s) = source {
+                    d.spent_from.push((*color, s.clone()));
+                }
             }
             Event::Prototyped { object } => self.object_mut(*object).prototyped = true,
             // 723.3a: not twice; 723.3c: the copy in exile, its controller's (a copy of a card:
@@ -993,6 +996,7 @@ impl State {
         let old = self.core.objects.remove(id.0).expect("relocate a live object");
         let via = self.stack_data(id).and_then(|d| d.via.clone());
         let spent = self.stack_data(id).map(|d| d.spent).unwrap_or_default();
+        let spent_from = self.stack_data(id).map(|d| d.spent_from.clone()).unwrap_or_default();
         self.core.stack_data.retain(|(x, _)| *x != id);
         let list = match old.zone {
             Zone::Library => &mut self.core.players[old.owner.0 as usize].library,
@@ -1084,6 +1088,9 @@ impl State {
         // 601.2h: so does the mana spent to cast it.
         if spell_to_permanent && spent != [0; 6] {
             self.core.spent_perm.push((new_id, spent));
+        }
+        if spell_to_permanent && !spent_from.is_empty() {
+            self.core.spent_from_perm.push((new_id, spent_from));
         }
         let owner = old.owner.0 as usize;
         let list = match to {

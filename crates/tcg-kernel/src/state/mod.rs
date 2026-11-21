@@ -158,6 +158,9 @@ pub(crate) struct StackData {
     pub via: Option<alloc::string::String>,
     /// 601.2h: the mana spent to cast it, by color (W U B R G C).
     pub spent: [u8; 6],
+    /// 106.3, 601.2h: each unit spent to cast it that had a source: its color and what produced
+    /// it, as it was then ("if mana from a Treasure was spent", snow mana, 107.4h).
+    pub spent_from: Vec<(u8, ManaSource)>,
 }
 
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it
@@ -423,6 +426,8 @@ pub(crate) struct Core {
     activated: Vec<(ObjectId, u16)>,
     /// 601.2h: the mana spent to cast the spells these permanents were.
     spent_perm: Vec<(ObjectId, [u8; 6])>,
+    /// 106.3: and the sources of that mana (StackData.spent_from).
+    spent_from_perm: Vec<(ObjectId, Vec<(u8, ManaSource)>)>,
     /// 702.171b: saddled permanents (cleared as the next turn begins: until end of turn).
     saddled: Vec<ObjectId>,
     /// 702.171c: (permanent, creature that saddled it) this turn.

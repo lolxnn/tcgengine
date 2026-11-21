@@ -1813,3 +1813,40 @@ fn mana_spent_on_a_countered_spell() {
     }
     assert_eq!(d.game.life(P0), 21, "1 mana was spent on the countered spell");
 }
+
+/// 106.3, 601.2h: "if mana from a Treasure was spent to cast it": the mana's source as it was
+/// when it produced the mana (a Treasure sacrificed for its own mana), counted per unit. (Writing
+/// it found that a mana ability whose cost sacrificed its source added no mana: 113.7a.)
+/// CR: 106.3, 601.2h, 113.7a
+#[test]
+fn mana_spent_from_a_treasure() {
+    let src = r#"(card "Hoard Watch" (cost {0}) (types enchantment)
+  (triggered (casts s any :by you) (gain-life you (mana-spent s :from (subtype treasure)))))
+(card "Old Treasure" (cost {0}) (types artifact) (subtypes treasure)
+  (activated (cost (tap) (sacrifice c (permanents (is this)))) (add-mana you (one-of W U B R G))))
+(card "Two Ping" (cost {1}{R}) (types instant) (spell (gain-life you 0)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Hoard Watch", "Old Treasure", "Mountain"],
+            hand: vec!["Two Ping"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Two Ping", false);
+    let t = d.find(P0, "Old Treasure", true);
+    d.answer(Response::Cast(o));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ChooseObject { .. } => d.answer(Response::Object(t)),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 21, "one of the two mana came from a Treasure");
+}
