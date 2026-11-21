@@ -1,0 +1,8 @@
+name: Fathom Fleet Cutthroat
+oracle_id: e90e3f58-1197-41c1-81c5-008e946eb539
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Pirate
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.

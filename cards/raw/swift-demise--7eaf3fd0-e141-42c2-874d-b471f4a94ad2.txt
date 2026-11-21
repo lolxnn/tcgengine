@@ -1,0 +1,7 @@
+name: Swift Demise
+oracle_id: 7eaf3fd0-e141-42c2-874d-b471f4a94ad2
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Swift Demise deals 1 damage to target creature. Then destroy each creature you don't control that was dealt damage this turn.

@@ -412,6 +412,7 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "paired" => Pred::Paired,
             "saddled" => Pred::Saddled,
             "plotted" => Pred::Plotted,
+            "damaged-this-turn" => Pred::DamagedThisTurn,
             "colorless" => Pred::ColorCount(0, 0),
             "monocolored" => Pred::ColorCount(1, 1),
             "multicolored" => Pred::ColorCount(2, 5),

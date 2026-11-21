@@ -1,0 +1,8 @@
+name: Giant Shark
+oracle_id: 44a10a63-be9c-4f1d-aad6-b5337112bda5
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Giant Shark gets the bonus once for each creature it blocks or is blocked by that meets the criteria.
+- 2004-10-04 (wotc): Giant Shark only gains its bonus if the blocking creature was damaged before blocking was declared. Damaging the creature later will not give the Shark the bonus.
+- 2004-10-04 (wotc): If a creature enters a blocking situation with the Giant Shark due to being part of a banded group of attackers, the Shark will get the bonus if that creature is damaged at that time.
+- 2004-10-04 (wotc): The bonus happens when a previously damaged creature becomes a blocker and the bonus is not removed if that creature is removed from the blocking situation by any means.

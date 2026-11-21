@@ -1,0 +1,8 @@
+name: You Are Already Dead
+oracle_id: c1157d79-38ea-4a88-b346-7b12614ff78a
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Destroy target creature that was dealt damage this turn.
+  Draw a card.

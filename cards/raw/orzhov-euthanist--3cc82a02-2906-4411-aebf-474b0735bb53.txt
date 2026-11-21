@@ -1,0 +1,10 @@
+name: Orzhov Euthanist
+oracle_id: 3cc82a02-2906-4411-aebf-474b0735bb53
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Assassin
+power/toughness: 2/2
+oracle_text:
+  Haunt (When this creature dies, exile it haunting target creature.)
+  When this creature enters or the creature it haunts dies, destroy target creature that was dealt damage this turn.
+keywords: Haunt

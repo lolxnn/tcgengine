@@ -1,0 +1,10 @@
+name: Final-Sting Faerie
+oracle_id: 299765d8-72b9-4ada-a607-efb36aa0f5db
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Faerie Assassin
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, destroy target creature that was dealt damage this turn.
+keywords: Flying

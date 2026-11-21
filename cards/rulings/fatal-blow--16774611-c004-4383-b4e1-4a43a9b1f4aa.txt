@@ -1,0 +1,6 @@
+name: Fatal Blow
+oracle_id: 16774611-c004-4383-b4e1-4a43a9b1f4aa
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): Fatal Blow can’t target a creature that hasn’t been dealt damage this turn.
+- 2008-04-01 (wotc): Fatal Blow cares whether the creature had been dealt damage during the turn, not whether there is still damage on it. If the creature had regenerated, causing all damage to clear, Fatal Blow can still target and destroy it.

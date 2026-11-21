@@ -1,0 +1,8 @@
+name: Mirrodin Avenged
+oracle_id: ec83f398-31af-484d-b6d2-8c7add142260
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Destroy target creature that was dealt damage this turn.
+  Draw a card.

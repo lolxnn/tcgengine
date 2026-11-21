@@ -1,0 +1,10 @@
+name: Hooded Assassin
+oracle_id: a3f76c99-b608-425e-83ca-675acb7c2693
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Assassin
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, choose one —
+  • Put a +1/+1 counter on this creature.
+  • Destroy target creature that was dealt damage this turn.

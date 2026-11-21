@@ -735,6 +735,7 @@ impl Game {
                 let i = ev(v).int();
                 i >= 0 && self.db.creature_types().get(i as usize).is_some_and(|t| c.subtypes.contains(t))
             }
+            Pred::DamagedThisTurn => self.state.damaged_object_this_turn(id),
             Pred::DealtDamageBy(o) => ev(o).objects().first().is_some_and(|&src| self.state.dealt_damage(src, id)),
             Pred::InZone(z) => self.state.object(id).is_some_and(|x| x.zone == zone_of(*z)),
             Pred::Spell => {

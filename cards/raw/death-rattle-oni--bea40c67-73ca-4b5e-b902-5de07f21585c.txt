@@ -1,0 +1,11 @@
+name: Death-Rattle Oni
+oracle_id: bea40c67-73ca-4b5e-b902-5de07f21585c
+layout: normal
+mana_cost: {6}{B}
+type_line: Creature — Demon Spirit
+power/toughness: 5/4
+oracle_text:
+  Flash
+  This spell costs {2} less to cast for each creature that died this turn.
+  When this creature enters, destroy all other creatures that were dealt damage this turn.
+keywords: Flash

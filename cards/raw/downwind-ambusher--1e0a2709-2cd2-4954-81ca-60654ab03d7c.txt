@@ -1,0 +1,12 @@
+name: Downwind Ambusher
+oracle_id: 1e0a2709-2cd2-4954-81ca-60654ab03d7c
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Skunk Assassin
+power/toughness: 4/2
+oracle_text:
+  Flash
+  When this creature enters, choose one —
+  • Target creature an opponent controls gets -1/-1 until end of turn.
+  • Destroy target creature an opponent controls that was dealt damage this turn.
+keywords: Flash

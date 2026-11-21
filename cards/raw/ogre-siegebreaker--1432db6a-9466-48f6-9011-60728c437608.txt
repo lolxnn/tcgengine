@@ -1,0 +1,8 @@
+name: Ogre Siegebreaker
+oracle_id: 1432db6a-9466-48f6-9011-60728c437608
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Creature — Ogre Berserker
+power/toughness: 4/3
+oracle_text:
+  {2}{B}{R}: Destroy target creature that was dealt damage this turn.

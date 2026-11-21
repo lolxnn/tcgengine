@@ -1,0 +1,16 @@
+name: Initiate of Blood // Goka the Unjust
+oracle_id: 5b18d2fd-bc65-49a2-b812-c217f125571d
+layout: flip
+faces: 2
+face 1: Initiate of Blood
+  mana_cost: {3}{R}
+  type_line: Creature — Ogre Shaman
+  power/toughness: 2/2
+  oracle_text:
+    {T}: This creature deals 1 damage to target creature that was dealt damage this turn. When that creature dies this turn, flip this creature.
+face 2: Goka the Unjust
+  mana_cost: 
+  type_line: Legendary Creature — Ogre Shaman
+  power/toughness: 4/4
+  oracle_text:
+    {T}: Goka deals 4 damage to target creature that was dealt damage this turn.

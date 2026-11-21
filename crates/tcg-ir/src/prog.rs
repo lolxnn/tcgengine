@@ -107,6 +107,9 @@ pub enum Pred {
     TypeValue(Box<Expr>),
     /// Was dealt damage this turn by the object (turn history).
     DealtDamageBy(Box<Expr>),
+    /// 120.3: an object dealt damage this turn, by any source ("each creature that was dealt
+    /// damage this turn").
+    DamagedThisTurn,
     /// Is in this zone.
     InZone(ZoneName),
     /// Is a spell (a card or copy on the stack, not an ability, 112.1).

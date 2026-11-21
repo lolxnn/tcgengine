@@ -1,0 +1,10 @@
+name: Lurking Deadeye
+oracle_id: d1dd27eb-ba7b-4d5d-a36c-3f350df2ad51
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Assassin
+power/toughness: 4/2
+oracle_text:
+  Flash
+  When this creature enters, destroy target creature that was dealt damage this turn.
+keywords: Flash

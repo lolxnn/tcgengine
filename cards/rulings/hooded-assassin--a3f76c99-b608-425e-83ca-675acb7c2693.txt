@@ -1,0 +1,7 @@
+name: Hooded Assassin
+oracle_id: a3f76c99-b608-425e-83ca-675acb7c2693
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): If a creature was dealt damage but regenerated (which removes all damage from it), it will still be a legal target for the second mode of the triggered ability.
+- 2014-11-24 (wotc): If a mode requires a target and there are no legal targets available, that mode can't be chosen. You must choose another mode if able.
+- 2014-11-24 (wotc): You choose which mode you're using as you put the ability on the stack, after the creature has entered the battlefield. Once you've chosen a mode, you can't change that mode even if the creature leaves the battlefield in response to that ability.

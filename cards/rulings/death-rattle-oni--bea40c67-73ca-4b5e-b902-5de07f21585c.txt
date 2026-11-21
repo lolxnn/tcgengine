@@ -1,0 +1,6 @@
+name: Death-Rattle Oni
+oracle_id: bea40c67-73ca-4b5e-b902-5de07f21585c
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): Count any creature that died during the turn, including token creatures, when calculating the cost reduction. For nontoken creatures that died, it doesn't matter what happened to the creature cards after they died.
+- 2023-05-12 (wotc): The cost-reduction ability of Death-Rattle Oni doesn't change its mana cost or mana value, only the total cost you pay. Specifically, Death-Rattle Oni's mana value is always 7.

@@ -1,0 +1,20 @@
+name: Covert Cutpurse // Covetous Geist
+oracle_id: 5d0b8dc6-f4b6-4650-805d-4240d4a4ab82
+layout: transform
+faces: 2
+face 1: Covert Cutpurse
+  mana_cost: {2}{B}
+  type_line: Creature — Human Rogue
+  power/toughness: 2/1
+  oracle_text:
+    When this creature enters, destroy target creature you don't control that was dealt damage this turn.
+    Disturb {4}{B} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Covetous Geist
+  mana_cost: 
+  type_line: Creature — Spirit Rogue
+  power/toughness: 2/2
+  color_indicator: B
+  oracle_text:
+    Flying, deathtouch
+    If Covetous Geist would be put into a graveyard from anywhere, exile it instead.
+keywords: Deathtouch, Flying, Transform, Disturb

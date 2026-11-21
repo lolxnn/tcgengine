@@ -1,0 +1,11 @@
+name: Manticore
+oracle_id: fe35b55e-52ae-428e-b27e-817ee78b5d8c
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Manticore
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  Tail Spikes — When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.
+keywords: Flying, Flash

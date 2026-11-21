@@ -1976,3 +1976,30 @@ fn plot() {
     }
     assert_eq!(d.game.life(P1), 17, "cast without paying {{3}}{{R}}");
 }
+
+/// 120.3: "each creature that was dealt damage this turn" (by any source).
+/// CR: 120.3
+#[test]
+fn damaged_this_turn() {
+    let src = r#"(card "Ping One" (cost {0}) (types instant)
+  (spell (target t (permanents creature)) (damage this 1 t)))
+(card "Finish Them" (cost {0}) (types instant)
+  (spell (destroy (permanents (and creature damaged-this-turn)))))
+(card "Big Bear" (cost {0}) (types creature) (pt 4 4))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Big Bear", "Runeclaw Bear"],
+            hand: vec!["Ping One", "Finish Them"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let big = d.find(P0, "Big Bear", true);
+    cast_as(&mut d, "Ping One", tcg_kernel::CastFace::Front, Some(big));
+    cast_as(&mut d, "Finish Them", tcg_kernel::CastFace::Front, None);
+    let v = d.game.view(Audience::Omniscient);
+    let alive = |n: &str| v.battlefield.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == n));
+    assert!(!alive("Big Bear"), "dealt damage this turn: destroyed");
+    assert!(alive("Runeclaw Bear"), "not dealt damage");
+}

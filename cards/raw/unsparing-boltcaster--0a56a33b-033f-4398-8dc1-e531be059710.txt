@@ -1,0 +1,8 @@
+name: Unsparing Boltcaster
+oracle_id: 0a56a33b-033f-4398-8dc1-e531be059710
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Ogre Wizard
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, it deals 5 damage to target creature an opponent controls that was dealt damage this turn.

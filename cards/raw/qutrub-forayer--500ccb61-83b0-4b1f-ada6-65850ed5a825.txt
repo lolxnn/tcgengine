@@ -1,0 +1,10 @@
+name: Qutrub Forayer
+oracle_id: 500ccb61-83b0-4b1f-ada6-65850ed5a825
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Horror
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, choose one —
+  • Destroy target creature that was dealt damage this turn.
+  • Exile up to two target cards from a single graveyard.

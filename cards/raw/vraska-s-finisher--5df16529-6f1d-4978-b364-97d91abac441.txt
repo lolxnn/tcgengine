@@ -1,0 +1,8 @@
+name: Vraska's Finisher
+oracle_id: 5df16529-6f1d-4978-b364-97d91abac441
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Gorgon Assassin
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, destroy target creature or planeswalker an opponent controls that was dealt damage this turn.

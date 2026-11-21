@@ -252,6 +252,11 @@ impl State {
         self.core.activated.contains(&(o, ability))
     }
 
+    /// 120.3: `to` was dealt damage this turn (by any source).
+    pub fn damaged_object_this_turn(&self, to: ObjectId) -> bool {
+        self.core.damage_history.iter().any(|(_, o)| *o == to)
+    }
+
     pub fn dealt_damage(&self, source: ObjectId, to: ObjectId) -> bool {
         self.core.damage_history.contains(&(source, to))
     }

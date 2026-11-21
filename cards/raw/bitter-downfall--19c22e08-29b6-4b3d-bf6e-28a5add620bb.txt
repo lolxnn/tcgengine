@@ -1,0 +1,8 @@
+name: Bitter Downfall
+oracle_id: 19c22e08-29b6-4b3d-bf6e-28a5add620bb
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  This spell costs {3} less to cast if it targets a creature that was dealt damage this turn.
+  Destroy target creature. Its controller loses 2 life.

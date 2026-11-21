@@ -1,0 +1,6 @@
+name: Witch's Mist
+oracle_id: 4327225e-140f-45a4-a56f-dcf472f6c062
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): If a creature is lethally damaged and regenerates, all damage is removed from that creature. But since it was actually dealt damage earlier in the turn, it can be targeted by Witch’s Mist.
+- 2007-05-01 (wotc): If all damage that would be dealt to a creature is prevented, no damage is actually dealt and that creature can’t be targeted by Witch’s Mist.

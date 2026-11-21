@@ -1,0 +1,11 @@
+name: Stingblade Assassin
+oracle_id: 7938112a-3832-42b4-b123-27a42c06a290
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Faerie Assassin
+power/toughness: 3/1
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.
+keywords: Flying, Flash
