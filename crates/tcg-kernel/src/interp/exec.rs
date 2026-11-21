@@ -145,6 +145,8 @@ impl Game {
                             crate::protocol::TargetChoice::Player(p) => Value::Player(p),
                         })
                         .collect(),
+                    // A number of times (bounded like other magnitudes).
+                    Value::Int(n) => (1..=n.clamp(0, self.state.limits().max_magnitude)).map(Value::Int).collect(),
                     _ => Vec::new(),
                 };
                 if let Some(b) = capture {

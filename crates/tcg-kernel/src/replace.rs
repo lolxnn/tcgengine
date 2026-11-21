@@ -786,7 +786,7 @@ impl Game {
                 object_ok(&env, *object, &p.object_pred).then_some(env)
             }
             (EventKind::Damage, Event::Damage { source, to, amount, combat, .. }) => {
-                if p.combat && !*combat {
+                if (p.combat && !*combat) || (p.noncombat && *combat) {
                     return None;
                 }
                 set(&mut env, p.source, Value::Object(*source));

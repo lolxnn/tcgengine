@@ -298,6 +298,9 @@ pub enum Expr {
     PairedWith(Box<Expr>),
     /// 709.5c: the number of unlocked doors among these Rooms.
     UnlockedDoors(Box<Expr>),
+    /// 702.40a: the number of other spells cast before this spell this turn (fixed by when it
+    /// was cast, not by spells cast since).
+    CastBefore(Box<Expr>),
     /// 607: the objects `this` exiled with a linked ability.
     Linked,
     /// Some player of the set satisfies the condition (`some-player`), binding the player.
@@ -1312,6 +1315,8 @@ pub struct EventPattern {
     pub step: Option<StepName>,
     /// Damage: only combat damage (510.2).
     pub combat: bool,
+    /// Damage: only noncombat damage (120.2b: any damage not dealt as combat damage).
+    pub noncombat: bool,
     /// The kind of counters (`PutCounters`).
     pub counter: Option<alloc::string::String>,
     /// 603.8: a state trigger's condition.
@@ -1335,6 +1340,7 @@ impl EventPattern {
             step: None,
             counter: None,
             combat: false,
+            noncombat: false,
             state: None,
         }
     }

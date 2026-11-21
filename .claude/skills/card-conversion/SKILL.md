@@ -152,6 +152,11 @@ this creature is paired with another creature, each of those creatures gets +1/+
 is `(cast-from hand)`; "as it resolves" on a move pattern is `:resolves`. An Aura put onto the
 battlefield attached to something an effect names: `(move X :to battlefield :attached-to Y)`.
 
+**Keywords and forms added 2026-11-21**: `(keyword storm)`, `(keyword bushido 2)`,
+`(keyword annihilator 2)`, `(bolster N)`; noncombat damage is `(dealt-damage … :noncombat)`;
+`(for-each i N BODY…)` repeats N times; `(cast-before SPELL)` counts spells cast before it this
+turn.
+
 **`if` and "otherwise"**: `(if COND A B)` runs A *and* B when COND holds; "Otherwise, …" is
 `(if COND A :else B)` (Check for Traps had this wrong: both players lost life).
 

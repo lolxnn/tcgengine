@@ -234,6 +234,24 @@ impl Game {
                 Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::CastBefore(x) => {
+                let log = self.state.log();
+                let spell = ev(x).objects().first().copied();
+                let at = spell
+                    .and_then(|s| log.iter().rposition(|e| matches!(e.env.event, Event::Cast { spell: t } if t == s)));
+                match at {
+                    Some(at) => {
+                        let start = log[..at]
+                            .iter()
+                            .rposition(|e| matches!(e.env.event, Event::TurnBegan { .. }))
+                            .map_or(0, |i| i + 1);
+                        Value::Int(
+                            log[start..at].iter().filter(|e| matches!(e.env.event, Event::Cast { .. })).count() as i64
+                        )
+                    }
+                    None => Value::Int(0),
+                }
+            }
             Expr::UnlockedDoors(x) => {
                 Value::Int(ev(x).objects().iter().map(|&o| i64::from(self.state.unlocked(o).count_ones())).sum())
             }

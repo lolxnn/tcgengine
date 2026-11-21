@@ -804,7 +804,7 @@ impl Game {
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *object, q))
             }
             (EventKind::Damage, Event::Damage { source, to, amount, combat, .. }) => {
-                if p.combat && !*combat {
+                if (p.combat && !*combat) || (p.noncombat && *combat) {
                     return false;
                 }
                 set(env, p.source, Value::Object(*source));

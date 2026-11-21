@@ -445,3 +445,33 @@
   (triggered (enters x (and creature other (controlled-by you)))
     :if (and (holds this (and (not paired) (controlled-by you))) (holds x (and (not paired) (controlled-by you))))
     (may :by you (pair this x))))
+
+; 702.40a Storm: "When you cast this spell, copy it for each other spell that was cast before it
+; this turn. If the spell has any targets, you may choose new targets for any of the copies."
+; The number is fixed by when it was cast (cast-before), not by spells cast in response.
+(defkeyword storm ()
+  (triggered (casts s (is this)) :zone stack
+    (for-each i (cast-before this)
+      (as k (copy-spell this))
+      (choose-new-targets k))))
+
+; 702.45a Bushido N: "Whenever this creature blocks or becomes blocked, it gets +N/+N until end of
+; turn."
+(defkeyword bushido ((n int))
+  (triggered (blocks x (is this)) (effect :end-of-turn (affect this (modify-pt n n))))
+  (triggered (becomes-blocked x (is this)) (effect :end-of-turn (affect this (modify-pt n n)))))
+
+; 702.86a Annihilator N: "Whenever this creature attacks, defending player sacrifices N
+; permanents."
+(defkeyword annihilator ((n int))
+  (triggered (attacks x (is this))
+    (let p (defending-player this))
+    (choose c (permanents (controlled-by p)) :by p :count n)
+    (sacrifice c)))
+
+; 701.39a Bolster N: "Choose a creature with the least toughness among creatures you control and
+; put N +1/+1 counters on it." (The least toughness as the negated greatest negated toughness.)
+(defverb bolster (n)
+  (let least (- 0 (max-over k (permanents (and creature (controlled-by you))) (- 0 (toughness k)))))
+  (choose b (permanents (and creature (controlled-by you) (toughness = least))) :by you)
+  (put-counters b +1/+1 n))

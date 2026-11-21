@@ -453,7 +453,9 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 Ty::Players => Ty::Player,
                 Ty::Objects => Ty::Object,
                 Ty::Targets => Ty::Target,
-                _ => return err(set, "for-each ranges over players or objects"),
+                // (for-each i N BODY…): N times, i = 1..N.
+                Ty::Int => Ty::Int,
+                _ => return err(set, "for-each ranges over players, objects or a number"),
             };
             let body_items: Vec<Sx> = l[3..].to_vec();
             cx.scoped(|cx| {

@@ -705,6 +705,14 @@
       "text_hash": "4b31ecd98b66d1d1"
     },
     {
+      "rule": "120.2b",
+      "reasoning": "(dealt-damage … :noncombat) matches damage not dealt as combat damage (EventPattern.noncombat), for triggers, replacements and this-turn counts. Test audit_paths::noncombat_damage_and_bolster.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "text_hash": "f35bd6d19d5c1741"
+    },
+    {
       "rule": "120.3",
       "status": "needed",
       "reasoning": "Results of damage are separate events in the same batch, each replaceable and triggerable (Q15). Lifelink still gains when life can't change (Teferi's Protection ruling).",
@@ -3576,6 +3584,14 @@
         "face-down"
       ],
       "text_hash": "ea4d3ce8bce0d0e1"
+    },
+    {
+      "rule": "702.40a",
+      "reasoning": "Prelude keyword: a cast trigger copying the spell (cast-before this) times ((for-each i N …)), each copy may get new targets. cast-before counts Cast events this turn before the spell's own, fixed when it was cast. Test audit_paths::storm.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "ad002ff1c0635f06"
     },
     {
       "rule": "702.41a",

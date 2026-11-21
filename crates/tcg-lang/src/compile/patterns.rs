@@ -13,7 +13,7 @@ pub(super) fn head_is(x: &Sx, h: &str) -> bool {
 pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let l = list(x, "an event pattern")?;
     let head = x.head().unwrap_or("");
-    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana", "combat", "resolves"]);
+    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana", "combat", "noncombat", "resolves"]);
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
         let (name, set) = match pos[..] {
@@ -296,6 +296,11 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
 
             p.combat = named.contains_key("combat");
+            // 120.2b: (dealt-damage … :noncombat).
+            p.noncombat = named.contains_key("noncombat");
+            if p.combat && p.noncombat {
+                return err(x, ":combat and :noncombat together match nothing");
+            }
             if let Some(a) = named.get("amount").copied().flatten() {
                 p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
             }

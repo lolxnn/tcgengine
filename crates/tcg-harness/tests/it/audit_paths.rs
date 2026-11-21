@@ -1176,3 +1176,47 @@ fn granted_dies_trigger_on_a_paired_creature() {
     // Kill left the hand (-1); the Bear's granted trigger drew 2 (its power).
     assert_eq!(hand(&d), before - 1 + 2, "drew cards equal to the dead creature's power");
 }
+
+/// 702.40a Storm: copied once for each other spell cast before it this turn (for-each over a
+/// number, cast-before).
+/// CR: 702.40a
+#[test]
+fn storm() {
+    let src = r#"(card "Cantrip" (cost {0}) (types instant) (spell (gain-life you 0)))
+(card "Cantrip Two" (cost {0}) (types instant) (spell (gain-life you 0)))
+(card "Storm Gain" (cost {0}) (types instant) (spell (gain-life you 1)) (keyword storm))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Cantrip", "Cantrip Two", "Storm Gain"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Cantrip", tcg_kernel::CastFace::Front, None);
+    cast_as(&mut d, "Cantrip Two", tcg_kernel::CastFace::Front, None);
+    cast_as(&mut d, "Storm Gain", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.life(P0), 23, "the spell and two copies");
+}
+
+/// 120.2b: `:noncombat` damage patterns; 701.39a bolster: the creature with the least toughness.
+/// CR: 120.2b, 701.39a
+#[test]
+fn noncombat_damage_and_bolster() {
+    let src = r#"(card "Burn Watch" (cost {0}) (types enchantment)
+  (triggered (dealt-damage :to-player (p (opponents)) :noncombat) (gain-life you 1)))
+(card "Shock Them" (cost {0}) (types instant) (spell (for-each p (opponents) (damage this 2 p))))
+(card "Bolster Two" (cost {0}) (types sorcery) (spell (bolster 2)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Burn Watch", "Runeclaw Bear", "Memnite"],
+            hand: vec!["Shock Them", "Bolster Two"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Shock Them", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.life(P1), 18);
+    assert_eq!(d.game.life(P0), 21, "noncombat damage to an opponent");
+    cast_as(&mut d, "Bolster Two", tcg_kernel::CastFace::Front, None);
+    let m = d.find(P0, "Memnite", true);
+    assert_eq!(d.game.chars(m).unwrap().power, Some(3), "Memnite (toughness 1) got the counters");
+}
