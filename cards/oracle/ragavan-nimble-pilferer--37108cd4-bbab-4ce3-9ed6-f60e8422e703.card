@@ -1,0 +1,14 @@
+(card "Ragavan, Nimble Pilferer"
+  (oracle-id "37108cd4-bbab-4ce3-9ed6-f60e8422e703")
+  (cost {R})
+  (types creature)
+  (supertypes legendary)
+  (subtypes monkey pirate)
+  (pt 2 1)
+  ; Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (create-treasures 1)
+    (as e (exile (top-of-library p 1)))
+    (effect :end-of-turn (affect e (may-cast :from exile))))
+  ; Dash {1}{R}
+  (keyword dash {1}{R}))

@@ -1,0 +1,19 @@
+(card "Warren Warleader"
+  (oracle-id "a7e7059e-83f8-4124-9cc0-64ba150b5d96")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes rabbit knight)
+  (pt 4 4)
+  ; Offspring {2}
+  (keyword offspring {2})
+  ; Whenever you attack, choose one —
+  ; • Create a 1/1 white Rabbit creature token that's tapped and attacking.
+  ; • Attacking creatures you control get +1/+1 until end of turn.
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (choose-one
+      (mode
+        (create-tokens 1 (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1))
+          :tapped :attacking))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature attacking (controlled-by you))) (modify-pt 1 1)))))))

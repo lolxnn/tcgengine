@@ -1,0 +1,24 @@
+(card "Farsight Ritual"
+  (oracle-id "7de66ba3-6e97-4e0a-928e-7ce45dee278b")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  (keyword bargain)
+  ; Look at the top four cards of your library. If this spell was bargained, look at the top eight cards of your library instead. Put two of them into your hand and the rest on the bottom of your library in a random order.
+  (spell
+    (if (holds this (cast-via bargain))
+      (let top (top-of-library you 8))
+      (look-at you top)
+      (choose kept top :by you :count 2 :hidden)
+      (move kept :to hand)
+      (let rest (objects library (and (is top) (not (is kept)))))
+      (choose-random order rest :count (count rest))
+      (move order :to library :position bottom)
+      :else
+      (let top (top-of-library you 4))
+      (look-at you top)
+      (choose kept top :by you :count 2 :hidden)
+      (move kept :to hand)
+      (let rest (objects library (and (is top) (not (is kept)))))
+      (choose-random order rest :count (count rest))
+      (move order :to library :position bottom))))

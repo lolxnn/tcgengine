@@ -1,0 +1,12 @@
+(card "Stonesplitter Bolt"
+  (oracle-id "1322734c-3c3e-4885-a6d2-d6460a16fca2")
+  (cost {X}{R})
+  (types instant)
+  ; Bargain
+  (keyword bargain)
+  ; Stonesplitter Bolt deals X damage to target creature or planeswalker. If this spell was bargained, it deals twice X damage to that permanent instead.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (if (holds this (cast-via bargain))
+      (damage this (* 2 x) t)
+      :else (damage this x t))))

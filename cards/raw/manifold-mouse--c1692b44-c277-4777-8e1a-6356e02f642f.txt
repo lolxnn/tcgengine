@@ -1,9 +1,0 @@
-name: Manifold Mouse
-oracle_id: c1692b44-c277-4777-8e1a-6356e02f642f
-layout: token
-mana_cost: {1}{R}
-type_line: Token Creature — Mouse Soldier
-power/toughness: 1/1
-oracle_text:
-  At the beginning of combat on your turn, target Mouse you control gains your choice of double strike or trample until end of turn.
-  (This token's mana cost is {1}{R}.)

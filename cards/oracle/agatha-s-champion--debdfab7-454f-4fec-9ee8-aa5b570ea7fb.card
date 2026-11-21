@@ -1,0 +1,14 @@
+(card "Agatha's Champion"
+  (oracle-id "debdfab7-454f-4fec-9ee8-aa5b570ea7fb")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human knight)
+  (pt 4 4)
+  ; Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  (keyword bargain)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, if it was bargained, it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u))))

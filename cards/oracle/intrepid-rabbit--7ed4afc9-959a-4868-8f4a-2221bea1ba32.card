@@ -1,0 +1,12 @@
+(card "Intrepid Rabbit"
+  (oracle-id "7ed4afc9-959a-4868-8f4a-2221bea1ba32")
+  (cost {2}{W})
+  (types creature)
+  (subtypes rabbit soldier)
+  (pt 3 2)
+  ; Offspring {1} (You may pay an additional {1} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  (keyword offspring {1})
+  ; When this creature enters, target creature you control gets +1/+1 until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1)))))

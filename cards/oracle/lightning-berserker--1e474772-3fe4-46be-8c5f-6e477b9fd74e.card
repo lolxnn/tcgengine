@@ -1,0 +1,10 @@
+(card "Lightning Berserker"
+  (oracle-id "1e474772-3fe4-46be-8c5f-6e477b9fd74e")
+  (cost {R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 1 1)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; Dash {R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  (keyword dash {R}))

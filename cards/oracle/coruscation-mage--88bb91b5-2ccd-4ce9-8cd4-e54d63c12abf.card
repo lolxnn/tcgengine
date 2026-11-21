@@ -1,0 +1,11 @@
+(card "Coruscation Mage"
+  (oracle-id "88bb91b5-2ccd-4ce9-8cd4-e54d63c12abf")
+  (cost {1}{R})
+  (types creature)
+  (subtypes otter wizard)
+  (pt 2 2)
+  ; Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  (keyword offspring {2})
+  ; Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.
+  (triggered (casts s (not creature) :by you)
+    (together (for-each p (opponents) (damage this 1 p)))))

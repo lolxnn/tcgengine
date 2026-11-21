@@ -1,0 +1,10 @@
+(card "Sprinting Warbrute"
+  (oracle-id "e680f3e9-5c76-41e6-a4a5-662ee05ac3af")
+  (cost {4}{R})
+  (types creature)
+  (subtypes ogre berserker)
+  (pt 5 4)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; Dash {3}{R}
+  (keyword dash {3}{R}))

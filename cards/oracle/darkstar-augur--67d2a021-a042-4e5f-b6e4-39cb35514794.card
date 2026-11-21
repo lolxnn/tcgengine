@@ -1,0 +1,18 @@
+(card "Darkstar Augur"
+  (oracle-id "67d2a021-a042-4e5f-b6e4-39cb35514794")
+  (cost {2}{B})
+  (types creature)
+  (subtypes bat warlock)
+  (pt 2 3)
+  ; Offspring {B} (You may pay an additional {B} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  (keyword offspring {B})
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, reveal the top card of your library and put that card into your hand. You lose life equal to its mana value.
+  (triggered (step-begins upkeep :of you)
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each c top
+      (let v (mana-value c))
+      (move c :to hand)
+      (lose-life you v))))

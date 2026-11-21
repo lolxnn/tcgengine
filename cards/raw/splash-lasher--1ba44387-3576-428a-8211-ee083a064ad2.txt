@@ -1,9 +1,0 @@
-name: Splash Lasher
-oracle_id: 1ba44387-3576-428a-8211-ee083a064ad2
-layout: token
-mana_cost: {3}{U}
-type_line: Token Creature — Frog Wizard
-power/toughness: 1/1
-oracle_text:
-  When this creature enters, tap up to one target creature and put a stun counter on it.
-  (This token's mana cost is {3}{U}.)

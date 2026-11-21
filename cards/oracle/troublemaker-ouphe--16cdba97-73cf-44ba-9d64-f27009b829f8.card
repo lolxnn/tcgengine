@@ -1,0 +1,12 @@
+(card "Troublemaker Ouphe"
+  (oracle-id "16cdba97-73cf-44ba-9d64-f27009b829f8")
+  (cost {1}{G})
+  (types creature)
+  (subtypes ouphe)
+  (pt 2 2)
+  ; Bargain
+  (keyword bargain)
+  ; When this creature enters, if it was bargained, exile target artifact or enchantment an opponent controls.
+  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+    (target t (permanents (and (or artifact enchantment) (controlled-by (opponents)))))
+    (exile t)))

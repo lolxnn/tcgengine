@@ -1,0 +1,14 @@
+(card "High Fae Negotiator"
+  (oracle-id "90ecd452-333a-43b0-be08-a61f3779b3bd")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes faerie warlock)
+  (pt 3 5)
+  ; Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  (keyword bargain)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, if it was bargained, each opponent loses 3 life and you gain 3 life.
+  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+    (for-each p (opponents) (lose-life p 3))
+    (gain-life you 3)))

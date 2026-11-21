@@ -1,0 +1,12 @@
+(card "Tender Wildguide"
+  (oracle-id "74868bc0-6081-4f46-a2c6-9521cd5465aa")
+  (cost {1}{G})
+  (types creature)
+  (subtypes possum druid)
+  (pt 2 2)
+  ; Offspring {2}
+  (keyword offspring {2})
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {T}: Put a +1/+1 counter on this creature.
+  (activated (cost (tap)) (put-counters this +1/+1 1)))

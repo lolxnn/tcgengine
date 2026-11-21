@@ -1,0 +1,11 @@
+(card "Ambuscade Shaman"
+  (oracle-id "96e1d890-4ebb-4c79-8df9-24e3adaf4d9b")
+  (cost {2}{B})
+  (types creature)
+  (subtypes orc shaman)
+  (pt 2 2)
+  ; Whenever this creature or another creature you control enters, that creature gets +2/+2 until end of turn.
+  (triggered (enters x (and creature (controlled-by you)))
+    (effect :end-of-turn (affect x (modify-pt 2 2))))
+  ; Dash {3}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  (keyword dash {3}{B}))

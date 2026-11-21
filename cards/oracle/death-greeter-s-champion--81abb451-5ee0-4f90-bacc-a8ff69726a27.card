@@ -1,0 +1,17 @@
+(card "Death-Greeter's Champion"
+  (oracle-id "81abb451-5ee0-4f90-bacc-a8ff69726a27")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 1)
+  ; Dash {3}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  (keyword dash {3}{R})
+  ; Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  ; (702.165a: the abilities printed below it, here double strike.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))
+  ; Double strike
+  (keyword double-strike))

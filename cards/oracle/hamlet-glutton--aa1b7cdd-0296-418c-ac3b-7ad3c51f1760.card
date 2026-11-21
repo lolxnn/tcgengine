@@ -1,0 +1,15 @@
+(card "Hamlet Glutton"
+  (oracle-id "aa1b7cdd-0296-418c-ac3b-7ad3c51f1760")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes giant)
+  (pt 6 6)
+  ; Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  (keyword bargain)
+  ; This spell costs {2} less to cast if it's bargained.
+  (static :zone stack :if (holds this (cast-via bargain))
+    (cost-reduction (is this) 2))
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

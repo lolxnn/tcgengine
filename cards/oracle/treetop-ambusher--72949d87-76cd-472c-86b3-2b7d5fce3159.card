@@ -1,0 +1,12 @@
+(card "Treetop Ambusher"
+  (oracle-id "72949d87-76cd-472c-86b3-2b7d5fce3159")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf berserker)
+  (pt 2 1)
+  ; Dash {1}{G}
+  (keyword dash {1}{G})
+  ; Whenever this creature attacks, target creature you control gets +1/+1 until end of turn.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1)))))

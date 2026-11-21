@@ -1,0 +1,10 @@
+(card "Pitiless Horde"
+  (oracle-id "d5726b60-60f6-4481-bc76-759fbb55bb49")
+  (cost {2}{B})
+  (types creature)
+  (subtypes orc berserker)
+  (pt 5 3)
+  ; At the beginning of your upkeep, you lose 2 life.
+  (triggered (step-begins upkeep :of you) (lose-life you 2))
+  ; Dash {2}{B}{B}
+  (keyword dash {2}{B}{B}))

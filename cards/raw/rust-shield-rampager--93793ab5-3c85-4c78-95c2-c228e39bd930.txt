@@ -1,9 +1,0 @@
-name: Rust-Shield Rampager
-oracle_id: 93793ab5-3c85-4c78-95c2-c228e39bd930
-layout: token
-mana_cost: {3}{G}
-type_line: Token Creature — Raccoon Warrior
-power/toughness: 1/1
-oracle_text:
-  This creature can't be blocked by creatures with power 2 or less.
-  (This token's mana cost is {3}{G}.)

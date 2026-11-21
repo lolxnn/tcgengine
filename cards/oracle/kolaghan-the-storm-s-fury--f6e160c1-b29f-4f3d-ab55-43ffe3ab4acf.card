@@ -1,0 +1,14 @@
+(card "Kolaghan, the Storm's Fury"
+  (oracle-id "f6e160c1-b29f-4f3d-ab55-43ffe3ab4acf")
+  (cost {3}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever a Dragon you control attacks, creatures you control get +1/+0 until end of turn.
+  (triggered (attacks x (and (subtype dragon) (controlled-by you)))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0))))
+  ; Dash {3}{B}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  (keyword dash {3}{B}{R}))

@@ -1,0 +1,12 @@
+(card "Tenacious Tomeseeker"
+  (oracle-id "b07bf08b-d9ec-429f-be6d-a7afa27c60c4")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 2)
+  ; Bargain
+  (keyword bargain)
+  ; When this creature enters, if it was bargained, return target instant or sorcery card from your graveyard to your hand.
+  (triggered (enters x (is this)) :if (holds this (cast-via bargain))
+    (target c (cards-in you graveyard (or instant sorcery)))
+    (move c :to hand)))

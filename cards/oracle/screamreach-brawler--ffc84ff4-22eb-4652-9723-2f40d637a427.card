@@ -1,0 +1,8 @@
+(card "Screamreach Brawler"
+  (oracle-id "ffc84ff4-22eb-4652-9723-2f40d637a427")
+  (cost {2}{R})
+  (types creature)
+  (subtypes orc berserker)
+  (pt 2 3)
+  ; Dash {1}{R}
+  (keyword dash {1}{R}))

@@ -1,0 +1,13 @@
+(card "Kellan's Lightblades"
+  (oracle-id "4b803bf2-025a-4bf6-9d3c-a28d714b4781")
+  (cost {1}{W})
+  (types instant)
+  ; Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  (keyword bargain)
+  ; Kellan's Lightblades deals 3 damage to target attacking or blocking creature. If this spell was bargained, destroy that creature instead.
+  (spell
+    (target t (permanents (and creature (or attacking blocking))))
+    (if (holds this (cast-via bargain))
+      (destroy t)
+      :else
+      (damage this 3 t))))

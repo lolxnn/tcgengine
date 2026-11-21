@@ -1,0 +1,12 @@
+(card "Riders of Rohan"
+  (oracle-id "688a559d-249f-4d03-98e6-581843e7ddc3")
+  (cost {3}{R}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 4 4)
+  ; When this creature enters, create two 2/2 red Human Knight creature tokens with trample and haste.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Human Knight" (types creature) (subtypes human knight) (colors red) (pt 2 2)
+      (keyword trample) (keyword haste))))
+  ; Dash {4}{R}{W}
+  (keyword dash {4}{R}{W}))

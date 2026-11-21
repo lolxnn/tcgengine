@@ -1,0 +1,11 @@
+(card "Zurgo Bellstriker"
+  (oracle-id "46808926-d95b-4313-89d1-6bdfe13fcb77")
+  (cost {R})
+  (types creature)
+  (supertypes legendary)
+  (subtypes orc warrior)
+  (pt 2 2)
+  ; Zurgo can't block creatures with power 2 or greater.
+  (static (affect this (can-block-only (not (power >= 2)))))
+  ; Dash {1}{R}
+  (keyword dash {1}{R}))

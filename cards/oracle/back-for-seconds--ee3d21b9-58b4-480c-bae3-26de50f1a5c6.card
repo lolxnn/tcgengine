@@ -1,0 +1,15 @@
+(card "Back for Seconds"
+  (oracle-id "ee3d21b9-58b4-480c-bae3-26de50f1a5c6")
+  (cost {2}{B})
+  (types sorcery)
+  ; Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)
+  (keyword bargain)
+  ; Return up to two target creature cards from your graveyard to your hand. If this spell was bargained, you may put one of those cards with mana value 4 or less onto the battlefield instead of putting it into your hand.
+  (spell
+    (target t (cards-in you graveyard creature) :up-to 2)
+    (if (holds this (cast-via bargain))
+      (choose b (objects graveyard (and (is t) (mana-value <= 4))) :by you :up-to 1)
+      (move b :to battlefield)
+      (move (objects graveyard (and (is t) (not (is b)))) :to hand)
+      :else
+      (move t :to hand))))

@@ -1,0 +1,8 @@
+(card "Mardu Scout"
+  (oracle-id "c18ab011-c5e0-4174-b623-d89e4d745ce6")
+  (cost {R}{R})
+  (types creature)
+  (subtypes goblin scout)
+  (pt 3 1)
+  ; Dash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  (keyword dash {1}{R}))

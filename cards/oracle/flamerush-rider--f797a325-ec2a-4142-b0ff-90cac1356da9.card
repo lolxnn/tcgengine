@@ -1,0 +1,13 @@
+(card "Flamerush Rider"
+  (oracle-id "f797a325-ec2a-4142-b0ff-90cac1356da9")
+  (cost {4}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Whenever this creature attacks, create a token that's a copy of another target attacking creature and that's tapped and attacking. Exile the token at end of combat.
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature attacking other)))
+    (as a (create-token-copy t :tapped :attacking))
+    (delayed (step-begins end-of-combat) :once (exile a)))
+  ; Dash {2}{R}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)
+  (keyword dash {2}{R}{R}))

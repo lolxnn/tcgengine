@@ -1,0 +1,18 @@
+(card "Rowan's Grim Search"
+  (oracle-id "f60234e4-9b53-47a5-a21a-82c80b5af072")
+  (cost {2}{B})
+  (types instant)
+  ; Bargain
+  (keyword bargain)
+  ; If this spell was bargained, look at the top four cards of your library, then put up to two of them back on top of your library in any order and the rest into your graveyard.
+  ; You draw two cards and you lose 2 life.
+  (spell
+    (if (holds this (cast-via bargain))
+      (let top (top-of-library you 4))
+      (look-at you top)
+      (choose kept top :by you :up-to 2 :hidden)
+      (move (objects library (and (is top) (not (is kept)))) :to graveyard)
+      (choose order kept :by you :count (count kept) :hidden :in-order)
+      (move order :to library))
+    (draw you 2)
+    (lose-life you 2)))

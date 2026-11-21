@@ -1,0 +1,11 @@
+(card "Mardu Strike Leader"
+  (oracle-id "9be8e04f-f87f-4477-93f3-c546e9b346f0")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; Whenever this creature attacks, create a 2/1 black Warrior creature token.
+  (triggered (attacks x (is this))
+    (create-tokens 1 (token "Warrior" (types creature) (subtypes warrior) (colors black) (pt 2 1))))
+  ; Dash {3}{B}
+  (keyword dash {3}{B}))
