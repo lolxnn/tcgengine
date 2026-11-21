@@ -2,7 +2,7 @@
 layout/prepare	built	723	card-model	67	67	08a0e845-9ef9-4de1-b9fe-4530357346ca	becomes? (prepared|unprepared)|enters prepared	the prepare layout (card model)
 layout/class	open	717	card-model	34	34	6c948f71-5c86-450c-8828-df4d8deaf1dd		the class layout (card model)
 layout/mutate	open	702.140	card-model	34	34	0a766368-c982-4cba-9638-c7a56978c240		the mutate layout (card model)
-layout/room	open	709.5	card-model	28	24			the room layout (card model)
+layout/room	built	709.5	card-model	28	24			the room layout (card model)
 layout/leveler	open	711	card-model	25	25			the leveler layout (card model)
 layout/meld	open	713	card-model	21	21			the meld layout (card model)
 layout/flip	open	710	card-model	20	19			the flip layout (card model)

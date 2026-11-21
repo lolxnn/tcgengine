@@ -234,6 +234,9 @@ impl Game {
                 Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::UnlockedDoors(x) => {
+                Value::Int(ev(x).objects().iter().map(|&o| i64::from(self.state.unlocked(o).count_ones())).sum())
+            }
             Expr::PairedWith(o) => {
                 Value::Objects(ev(o).objects().first().and_then(|&x| self.paired_with_by(x, &cv)).into_iter().collect())
             }

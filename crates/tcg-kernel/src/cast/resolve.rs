@@ -91,19 +91,24 @@ impl Game {
                 return Next::Call(Frame::Resolve { object, stage: 2 }, propose(Cause::Resolve, vec![e]));
             }
             // 608.3: a permanent spell enters the battlefield under its controller's control.
-            return Next::Then(propose(
-                Cause::Resolve,
-                vec![Event::Move {
-                    object,
-                    card: None,
-                    from: Zone::Stack,
-                    to: Zone::Battlefield,
-                    position: Position::Top,
-                    tapped: false,
-                    controller: Some(controller),
-                    new: None,
-                }],
-            ));
+            let mut events = vec![Event::Move {
+                object,
+                card: None,
+                from: Zone::Stack,
+                to: Zone::Battlefield,
+                position: Position::Top,
+                tapped: false,
+                controller: Some(controller),
+                new: None,
+            }];
+            // 709.5d: a Room enters with the half that was cast unlocked (709.5h: that unlocks it).
+            if data.half != 0
+                && let Some((l, r)) = self.db.halves_of(card)
+            {
+                let half = data.half - 1;
+                events.push(Event::Unlock { object, half, door: if half == 0 { l } else { r } });
+            }
+            return Next::Then(propose(Cause::Resolve, events));
         };
         let prog = match &data.program {
             Some(p) => (**p).clone(),

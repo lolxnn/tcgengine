@@ -1,0 +1,16 @@
+name: Restricted Office // Lecture Hall
+oracle_id: b36286fa-4007-4276-af9c-d8f0da9e94d1
+layout: split
+faces: 2
+face 1: Restricted Office
+  mana_cost: {2}{W}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, destroy all creatures with power 3 or greater.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Lecture Hall
+  mana_cost: {5}{U}{U}
+  type_line: Enchantment — Room
+  oracle_text:
+    Other permanents you control have hexproof.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

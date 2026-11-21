@@ -51,7 +51,9 @@ fn raw_mismatches(d: &tcg_ir::CardDef, raw: &str) -> Vec<String> {
             out.push(format!("toughness {:?}, printed {t}", d.toughness));
         }
     }
-    if let Some(cost) = field("mana_cost:")
+    // A split card's own mana cost is its halves' combined (709.4); the raw file lists each face's.
+    if d.halves.is_empty()
+        && let Some(cost) = field("mana_cost:")
         && !cost.is_empty()
         && let Some(printed) = tcg_ir::ManaCost::parse(cost)
         && d.mana_cost.as_ref() != Some(&printed)

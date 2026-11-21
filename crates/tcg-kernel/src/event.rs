@@ -471,6 +471,13 @@ pub enum Event {
         face: crate::db::CardId,
         copy: Option<ObjectId>,
     },
+    /// 709.5c-e: a Room's half (0 left, 1 right) gets its unlocked designation; `door` is that
+    /// half's definition (709.5h: "when you unlock this door").
+    Unlock {
+        object: ObjectId,
+        half: u8,
+        door: crate::db::CardId,
+    },
     /// 702.95a: two creatures become paired (soulbond).
     Pair {
         a: ObjectId,

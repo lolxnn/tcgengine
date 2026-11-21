@@ -1,0 +1,17 @@
+name: Roaring Furnace // Steaming Sauna
+oracle_id: d5f31713-d380-42ba-8052-4b8d9beb3958
+layout: split
+faces: 2
+face 1: Roaring Furnace
+  mana_cost: {1}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, this Room deals damage equal to the number of cards in your hand to target creature an opponent controls.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Steaming Sauna
+  mana_cost: {3}{U}{U}
+  type_line: Enchantment — Room
+  oracle_text:
+    You have no maximum hand size.
+    At the beginning of your end step, draw a card.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

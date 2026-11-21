@@ -4337,9 +4337,10 @@
     {
       "rule": "709.5",
       "status": "gated",
-      "reasoning": "Split permanents (Rooms) are refused by the capability gate; the certain-gap detector lists them as layout/room.",
+      "reasoning": "Rooms: split cards whose halves are Room enchantments (the gate allows them). Unlocked designations per permanent (core.unlocked, bits); on the battlefield a Room has only its unlocked halves' names, mana costs and abilities (base_chars), with the shared types. A half cast enters unlocked (709.5d: a companion Unlock on resolution); Response::UnlockDoor is the special action paying the half's mana cost (709.5e, 116.2m: own main phase, empty stack); (door-unlocked x (is this)) triggers only for the ability's own half (709.5h); (unlocked-doors X). Test audit_paths::rooms; XMage RoomCardTest.",
       "code": [
-        "crates/tcg-kernel/src/db.rs"
+        "crates/tcg-kernel/src/db.rs",
+        "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
         "layouts"

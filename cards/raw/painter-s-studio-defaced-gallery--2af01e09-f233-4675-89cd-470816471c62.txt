@@ -1,0 +1,16 @@
+name: Painter's Studio // Defaced Gallery
+oracle_id: 2af01e09-f233-4675-89cd-470816471c62
+layout: split
+faces: 2
+face 1: Painter's Studio
+  mana_cost: {2}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, exile the top two cards of your library. You may play them until the end of your next turn.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Defaced Gallery
+  mana_cost: {1}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever you attack, attacking creatures you control get +1/+0 until end of turn.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

@@ -1,0 +1,17 @@
+name: Ticket Booth // Tunnel of Hate
+oracle_id: 4d01b62b-b924-4da5-8ff5-b2f29d7f19b2
+layout: split
+faces: 2
+face 1: Ticket Booth
+  mana_cost: {2}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, manifest dread.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Tunnel of Hate
+  mana_cost: {4}{R}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever you attack, target attacking creature gains double strike until end of turn.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+keywords: Manifest, Manifest dread

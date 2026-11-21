@@ -1,0 +1,16 @@
+name: Defiled Crypt // Cadaver Lab
+oracle_id: f97de425-c7ab-4688-8606-159370d179ee
+layout: split
+faces: 2
+face 1: Defiled Crypt
+  mana_cost: {3}{B}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever one or more cards leave your graveyard, create a 2/2 black Horror enchantment creature token. This ability triggers only once each turn.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Cadaver Lab
+  mana_cost: {B}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, return target creature card from your graveyard to your hand.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

@@ -1,0 +1,17 @@
+name: Greenhouse // Rickety Gazebo
+oracle_id: a341eb75-e6a0-468b-8c83-61102249c648
+layout: split
+faces: 2
+face 1: Greenhouse
+  mana_cost: {2}{G}
+  type_line: Enchantment — Room
+  oracle_text:
+    Lands you control have "{T}: Add one mana of any color."
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Rickety Gazebo
+  mana_cost: {3}{G}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, mill four cards, then return up to two permanent cards from among them to your hand.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+keywords: Mill

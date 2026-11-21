@@ -1,0 +1,16 @@
+name: Grand Entryway // Elegant Rotunda
+oracle_id: f7574379-d10e-4bbf-b0b1-13feee753d8b
+layout: split
+faces: 2
+face 1: Grand Entryway
+  mana_cost: {1}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, create a 1/1 white Glimmer enchantment creature token.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Elegant Rotunda
+  mana_cost: {2}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, put a +1/+1 counter on each of up to two target creatures.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

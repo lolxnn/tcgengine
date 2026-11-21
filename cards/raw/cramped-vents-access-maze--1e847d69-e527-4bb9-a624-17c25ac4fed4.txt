@@ -1,0 +1,16 @@
+name: Cramped Vents // Access Maze
+oracle_id: 1e847d69-e527-4bb9-a624-17c25ac4fed4
+layout: split
+faces: 2
+face 1: Cramped Vents
+  mana_cost: {3}{B}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, this Room deals 6 damage to target creature an opponent controls. You gain life equal to the excess damage dealt this way.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Access Maze
+  mana_cost: {5}{B}{B}
+  type_line: Enchantment — Room
+  oracle_text:
+    Once during each of your turns, you may cast a spell from your hand by paying life equal to its mana value rather than paying its mana cost.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

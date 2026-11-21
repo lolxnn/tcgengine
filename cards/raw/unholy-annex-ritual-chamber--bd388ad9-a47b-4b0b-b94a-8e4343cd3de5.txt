@@ -1,0 +1,16 @@
+name: Unholy Annex // Ritual Chamber
+oracle_id: bd388ad9-a47b-4b0b-b94a-8e4343cd3de5
+layout: split
+faces: 2
+face 1: Unholy Annex
+  mana_cost: {2}{B}
+  type_line: Enchantment — Room
+  oracle_text:
+    At the beginning of your end step, draw a card. If you control a Demon, each opponent loses 2 life and you gain 2 life. Otherwise, you lose 2 life.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Ritual Chamber
+  mana_cost: {3}{B}{B}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, create a 6/6 black Demon creature token with flying.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

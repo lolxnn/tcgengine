@@ -1,0 +1,17 @@
+name: Experimental Lab // Staff Room
+oracle_id: 8869df0c-fe84-4964-8d38-a8ecefa9c252
+layout: split
+faces: 2
+face 1: Experimental Lab
+  mana_cost: {3}{G}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, manifest dread, then put two +1/+1 counters and a trample counter on that creature.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Staff Room
+  mana_cost: {2}{G}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever a creature you control deals combat damage to a player, turn that creature face up or put a +1/+1 counter on it.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+keywords: Manifest, Manifest dread

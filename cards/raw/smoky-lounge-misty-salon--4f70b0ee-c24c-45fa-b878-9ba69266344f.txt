@@ -1,0 +1,16 @@
+name: Smoky Lounge // Misty Salon
+oracle_id: 4f70b0ee-c24c-45fa-b878-9ba69266344f
+layout: split
+faces: 2
+face 1: Smoky Lounge
+  mana_cost: {2}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    At the beginning of your first main phase, add {R}{R}. Spend this mana only to cast Room spells and unlock doors.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Misty Salon
+  mana_cost: {3}{U}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, create an X/X blue Spirit creature token with flying, where X is the number of unlocked doors among Rooms you control.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

@@ -316,6 +316,52 @@ impl Game {
             });
         }
         let card = self.face_card(id);
+        // 709.5: a Room on the battlefield has the name, mana cost and rules text of its unlocked
+        // halves only (709.5a: the shared types always).
+        if o.zone == Zone::Battlefield
+            && let Some((l, r)) = self.db.halves_of(o.card)
+            && self.db.def(l).subtypes.iter().any(|t| t == "room")
+        {
+            let bits = self.state.unlocked(id);
+            let open: Vec<CardId> =
+                [(0, l), (1, r)].into_iter().filter(|(h, _)| bits & (1 << h) != 0).map(|(_, c)| c).collect();
+            let d = self.db.def(o.card);
+            let mana_cost =
+                open.iter().filter_map(|&c| self.db.def(c).mana_cost).fold(None, |acc: Option<tcg_ir::ManaCost>, m| {
+                    let mut a = acc.unwrap_or_default();
+                    a.add(&m);
+                    Some(a)
+                });
+            let name = open.iter().map(|&c| self.db.def(c).name.clone()).collect::<Vec<_>>().join(" // ");
+            let abilities = open
+                .iter()
+                .flat_map(|&c| {
+                    self.db.def(c).abilities.iter().enumerate().filter_map(move |(i, a)| match a {
+                        Ability::Keyword(k, args) => Some(AbilityInst {
+                            def: AbilityRef::Keyword(k.clone()),
+                            args: args.iter().map(crate::interp::constant).collect(),
+                            provenance: Provenance::Printed,
+                        }),
+                        Ability::Hidden(_) => None,
+                        _ => Some(AbilityInst::printed(AbilityRef::Card { card: c, index: i as u16 })),
+                    })
+                })
+                .collect();
+            return Some(Chars {
+                card: o.card,
+                name,
+                mana_cost,
+                colors: colors_of(mana_cost),
+                supertypes: d.supertypes.clone(),
+                types: d.types.clone(),
+                subtypes: d.subtypes.clone(),
+                power: None,
+                toughness: None,
+                mana_value: mana_cost.map_or(0, |c| c.mana_value()),
+                controller: o.controller,
+                abilities,
+            });
+        }
         let d = self.db.def(card);
         let abilities = if o.instance == NO_INSTANCE {
             Vec::new() // an ability on the stack has no abilities of its own

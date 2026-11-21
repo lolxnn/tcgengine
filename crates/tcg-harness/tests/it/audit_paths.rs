@@ -1075,3 +1075,59 @@ fn cant_pay_life_or_sacrifice_creatures_for_costs() {
         assert!(activatable("Artifact Altar"), "sacrificing a noncreature artifact is allowed");
     }
 }
+
+/// 709.5: a Room cast as one half enters with that half unlocked (709.5d) and only its
+/// characteristics; its controller may pay a locked half's mana cost to unlock it (709.5e, a
+/// special action at sorcery speed), which triggers "when you unlock this door" (709.5h).
+/// CR: 709.5, 709.5d, 709.5e, 709.5h, 116.2m
+#[test]
+fn rooms() {
+    let mut d = tcg_harness::scenario_with(
+        Vec::new(),
+        Spec {
+            battlefield: [["Island"; 6].as_slice(), &["Memnite"]].concat(),
+            hand: vec!["Bottomless Pool // Locker Room"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Bottomless Pool // Locker Room", tcg_kernel::CastFace::Half(1), None);
+    let room = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .find(|o| d.game.db().get(o.card.unwrap()).is_some_and(|c| c.name == "Bottomless Pool // Locker Room"))
+        .map(|o| o.id)
+        .expect("the Room entered");
+    let c = d.game.chars(room).unwrap();
+    assert_eq!(c.name, "Locker Room", "only the unlocked half's name");
+    assert_eq!(c.mana_value, 5);
+    let l = legal(&d);
+    assert!(l.contains(&Response::UnlockDoor { object: room, half: 0 }), "the locked door can be unlocked: {l:?}");
+    assert!(!l.contains(&Response::UnlockDoor { object: room, half: 1 }));
+    // Unlocking Bottomless Pool: its trigger returns Memnite.
+    let memnite = d.find(P0, "Memnite", true);
+    d.answer(Response::UnlockDoor { object: room, half: 0 });
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Object(memnite))),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    let c = d.game.chars(room).unwrap();
+    assert_eq!(c.name, "Bottomless Pool // Locker Room", "both doors unlocked");
+    assert_eq!(c.mana_value, 6);
+    assert!(
+        d.game.view(Audience::Omniscient).players[0]
+            .hand
+            .iter()
+            .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Memnite"))
+    );
+}

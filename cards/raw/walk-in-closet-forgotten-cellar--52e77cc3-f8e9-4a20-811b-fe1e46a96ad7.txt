@@ -1,0 +1,16 @@
+name: Walk-In Closet // Forgotten Cellar
+oracle_id: 52e77cc3-f8e9-4a20-811b-fe1e46a96ad7
+layout: split
+faces: 2
+face 1: Walk-In Closet
+  mana_cost: {2}{G}
+  type_line: Enchantment — Room
+  oracle_text:
+    You may play lands from your graveyard.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Forgotten Cellar
+  mana_cost: {3}{G}{G}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, you may cast spells from your graveyard this turn, and if a card would be put into your graveyard from anywhere this turn, exile it instead.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

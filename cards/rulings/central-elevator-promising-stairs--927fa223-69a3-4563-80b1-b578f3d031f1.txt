@@ -1,0 +1,6 @@
+name: Central Elevator // Promising Stairs
+oracle_id: 927fa223-69a3-4563-80b1-b578f3d031f1
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Promising Stairs's ability counts names, not permanents. A Room with two unlocked doors has two names.
+- 2024-09-20 (wotc): Two or more objects (cards, permanents, spells, etc.) have the same name if they have at least one name in common, even if one or more of those objects have additional names. Central Elevator's ability lets you search your library for any Room card that doesn't share a name with a Room you control on the battlefield, checking only the names of unlocked doors. If a Room on the battlefield has no unlocked doors, it doesn't have either of its names.

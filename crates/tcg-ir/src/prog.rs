@@ -296,6 +296,8 @@ pub enum Expr {
     EnchantedPlayer,
     /// 702.95b: the creature an object is paired with (none if it's unpaired).
     PairedWith(Box<Expr>),
+    /// 709.5c: the number of unlocked doors among these Rooms.
+    UnlockedDoors(Box<Expr>),
     /// 607: the objects `this` exiled with a linked ability.
     Linked,
     /// Some player of the set satisfies the condition (`some-player`), binding the player.
@@ -557,6 +559,8 @@ pub enum Verb {
     /// 702.95a, 702.95c: pair two creatures (soulbond), if both are still unpaired creatures on
     /// the battlefield under the ability's controller's control.
     Pair(Expr, Expr),
+    /// 709.5e: unlock this half (0 left, 1 right) of these Rooms (the unlock special action).
+    UnlockDoor(Expr, u8),
 }
 
 /// How many objects a choice takes.
@@ -1170,6 +1174,9 @@ pub enum EventKind {
     AddMana,
     /// 708.8, 702.37e: a face-down permanent was turned face up (triggers only).
     TurnedFaceUp,
+    /// 709.5h: a door of a Room was unlocked ("when you unlock this door": the ability's own
+    /// half; triggers only).
+    DoorUnlocked,
     /// 613.1b, v0.5 §5.3.5: a projected control change (triggers only).
     ControlChanged,
     PutCounters,

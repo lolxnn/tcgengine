@@ -1,0 +1,16 @@
+name: Charred Foyer // Warped Space
+oracle_id: 9f50ec9f-78e6-403f-8f41-84d603fee0eb
+layout: split
+faces: 2
+face 1: Charred Foyer
+  mana_cost: {3}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    At the beginning of your upkeep, exile the top card of your library. You may play it this turn.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Warped Space
+  mana_cost: {4}{R}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast from exile.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

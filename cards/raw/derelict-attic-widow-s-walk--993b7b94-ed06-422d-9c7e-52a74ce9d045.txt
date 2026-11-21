@@ -1,0 +1,16 @@
+name: Derelict Attic // Widow's Walk
+oracle_id: 993b7b94-ed06-422d-9c7e-52a74ce9d045
+layout: split
+faces: 2
+face 1: Derelict Attic
+  mana_cost: {2}{B}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, you draw two cards and you lose 2 life.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Widow's Walk
+  mana_cost: {3}{B}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever a creature you control attacks alone, it gets +1/+0 and gains deathtouch until end of turn.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

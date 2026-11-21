@@ -1,0 +1,16 @@
+name: Surgical Suite // Hospital Room
+oracle_id: 68bb76af-f933-430a-a66a-fe4a7d6be4e0
+layout: split
+faces: 2
+face 1: Surgical Suite
+  mana_cost: {1}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, return target creature card with mana value 3 or less from your graveyard to the battlefield.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Hospital Room
+  mana_cost: {3}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever you attack, put a +1/+1 counter on target attacking creature.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

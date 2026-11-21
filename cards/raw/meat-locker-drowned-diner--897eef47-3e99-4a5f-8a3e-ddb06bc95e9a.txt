@@ -1,0 +1,16 @@
+name: Meat Locker // Drowned Diner
+oracle_id: 897eef47-3e99-4a5f-8a3e-ddb06bc95e9a
+layout: split
+faces: 2
+face 1: Meat Locker
+  mana_cost: {2}{U}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, tap up to one target creature and put two stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Drowned Diner
+  mana_cost: {3}{U}{U}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, draw three cards, then discard a card.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

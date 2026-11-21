@@ -1,0 +1,16 @@
+name: Dollmaker's Shop // Porcelain Gallery
+oracle_id: e633412b-e36b-4ec5-b0d0-7cb24c7503f4
+layout: split
+faces: 2
+face 1: Dollmaker's Shop
+  mana_cost: {1}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Porcelain Gallery
+  mana_cost: {4}{W}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    Creatures you control have base power and toughness each equal to the number of creatures you control.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

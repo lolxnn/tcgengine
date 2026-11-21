@@ -1,0 +1,16 @@
+name: Dazzling Theater // Prop Room
+oracle_id: c46a02db-13d6-477f-9da0-822599470168
+layout: split
+faces: 2
+face 1: Dazzling Theater
+  mana_cost: {3}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    Creature spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a creature spell pays for {1} or one mana of that creature's color.)
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Prop Room
+  mana_cost: {2}{W}
+  type_line: Enchantment — Room
+  oracle_text:
+    Untap each creature you control during each other player's untap step.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

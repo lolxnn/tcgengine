@@ -289,6 +289,15 @@ impl State {
             o.canon(s);
             s.u32(u32::from(*a));
         }
+        // 709.5c: written only when some Room has an unlocked half (earlier encodings unchanged).
+        if !c.unlocked.is_empty() {
+            s.u8(0x55);
+            s.len(c.unlocked.len());
+            for (o, b) in &c.unlocked {
+                o.canon(s);
+                s.u8(*b);
+            }
+        }
         // 702.95: written only when there are pairs (earlier encodings unchanged).
         if !c.pairs.is_empty() {
             s.u8(0x50);

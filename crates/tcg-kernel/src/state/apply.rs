@@ -652,6 +652,19 @@ impl State {
             }
             Event::Unprepare { object } => self.core.prepared.retain(|o| o != object),
             Event::Pair { a, b, controller } => self.core.pairs.push((*a, *b, *controller)),
+            // (A companion of the move onto the battlefield names the spell it was: 709.5d.)
+            Event::Unlock { object, half, .. } => {
+                let id = if self.core.objects.get(object.0).is_some() {
+                    *object
+                } else {
+                    self.successor(*object).unwrap_or(*object)
+                };
+                let bit = 1u8 << *half;
+                match self.core.unlocked.iter_mut().find(|(x, _)| *x == id) {
+                    Some((_, b)) => *b |= bit,
+                    None => self.core.unlocked.push((id, bit)),
+                }
+            }
             Event::Unpair { a } => self.core.pairs.retain(|(x, y, _)| x != a && y != a),
             Event::Half { object, half } => self.stack_data_mut(*object).half = *half,
             Event::CommanderStays { object } => self.core.commander_stays.push(*object),

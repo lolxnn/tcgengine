@@ -428,10 +428,12 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     if c.has_type(CardType::Creature) && (c.power.is_none() || c.toughness.is_none()) && !cda {
         return Err("creature without printed power/toughness".into());
     }
-    // 709.5: Rooms (split permanents with doors to unlock) aren't built.
+    // 709.5: split permanents are Rooms (both halves Room enchantments); others aren't built.
     if !c.halves.is_empty() {
-        if c.halves.iter().any(|h| !(h.has_type(CardType::Instant) || h.has_type(CardType::Sorcery))) {
-            return Err("a split permanent (709.5, Rooms)".into());
+        let spell = |h: &CardDef| h.has_type(CardType::Instant) || h.has_type(CardType::Sorcery);
+        let room = |h: &CardDef| h.subtypes.iter().any(|s| s == "room");
+        if !(c.halves.iter().all(spell) || c.halves.iter().all(room)) {
+            return Err("a split permanent other than a Room (709.5)".into());
         }
         return Ok(());
     }

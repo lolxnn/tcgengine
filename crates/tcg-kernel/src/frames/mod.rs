@@ -371,6 +371,17 @@ impl Game {
                     Frame::Program(Box::new(turn_face_up(object, player, cost, mega))),
                 )
             }
+            // 709.5e, 116.2m: pay the half's mana cost, then it's unlocked; no stack (117.3c).
+            (Frame::Priority { player, .. }, Response::UnlockDoor { object, half }) => {
+                let card = self.state.object(object).expect("a Room").card;
+                let (l, r) = self.db.halves_of(card).expect("a Room");
+                let d = self.db.def(if half == 0 { l } else { r });
+                let cost = tcg_ir::Cost { mana: Some(d.mana_cost.unwrap_or_default()), parts: Vec::new() };
+                Next::Call(
+                    Frame::Priority { player, passes: 0, sba: true },
+                    Frame::Program(Box::new(unlock_door(object, player, cost, half))),
+                )
+            }
             (Frame::Priority { player, .. }, r @ (Response::PlayLand(_) | Response::PlayLandBack(_))) => {
                 let (Response::PlayLand(card) | Response::PlayLandBack(card)) = r else { unreachable!() };
                 // 712.3: a modal double-faced card's land back face is turned up as the land is
@@ -501,6 +512,11 @@ impl Game {
                     out.extend(self.playable_lands(*player).into_iter().map(Response::PlayLand));
                     out.extend(self.playable_land_backs(*player).into_iter().map(Response::PlayLandBack));
                     out.extend(self.turnable_face_up(*player).into_iter().map(Response::TurnFaceUp));
+                    out.extend(
+                        self.unlockable_doors(*player)
+                            .into_iter()
+                            .map(|(object, half)| Response::UnlockDoor { object, half }),
+                    );
                     out.extend(self.castable(*player).into_iter().map(Response::Cast));
                     out.extend(
                         self.activatable(*player).into_iter().map(|(source, card, ability, nth)| Response::Activate {
@@ -750,6 +766,33 @@ fn turn_face_up(object: ObjectId, player: PlayerId, cost: tcg_ir::Cost, mega: bo
                     .into_iter()
                     .chain([Stmt::Verb(Verb::TurnFace { objs: Expr::This, down: false })])
                     .collect(),
+                otherwise: Vec::new(),
+            },
+        ],
+        binds: alloc::vec![BindKind::Result, BindKind::Result],
+    };
+    let ctx = crate::interp::Ctx { this: object, you: player, it: None };
+    let env = alloc::vec![crate::Value::None, crate::Value::Cost(alloc::sync::Arc::new(cost))];
+    crate::interp::ProgFrame::rule(crate::interp::Prog::Rule(alloc::sync::Arc::new(program)), ctx, env)
+}
+
+/// 709.5e: the unlock special action: pay the half's mana cost; if paid, unlock it.
+fn unlock_door(object: ObjectId, player: PlayerId, cost: tcg_ir::Cost, half: u8) -> crate::interp::ProgFrame {
+    use tcg_ir::{Bind, BindKind, CostPart, Expr, Header, Program, Stmt, Verb};
+    let program = Program {
+        header: Header::default(),
+        body: alloc::vec![
+            Stmt::As {
+                bind: Bind(0),
+                stmt: alloc::boxed::Box::new(Stmt::Pay {
+                    cost: tcg_ir::Cost { mana: None, parts: alloc::vec![CostPart::Given(Expr::Var(Bind(1)))] },
+                    by: Expr::You,
+                    optional: false,
+                }),
+            },
+            Stmt::If {
+                cond: Expr::Var(Bind(0)),
+                then: alloc::vec![Stmt::Verb(Verb::UnlockDoor(Expr::This, half))],
                 otherwise: Vec::new(),
             },
         ],

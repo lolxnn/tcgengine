@@ -1,0 +1,16 @@
+name: Spiked Corridor // Torture Pit
+oracle_id: e49b902f-a556-4dab-8928-93caf0a3f609
+layout: split
+faces: 2
+face 1: Spiked Corridor
+  mana_cost: {3}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, create three 1/1 red Devil creature tokens with "When this token dies, it deals 1 damage to any target."
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Torture Pit
+  mana_cost: {3}{R}
+  type_line: Enchantment — Room
+  oracle_text:
+    If a source you control would deal noncombat damage to an opponent, it deals that much damage plus 2 instead.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

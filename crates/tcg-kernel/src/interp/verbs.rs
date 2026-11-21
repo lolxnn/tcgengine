@@ -459,6 +459,19 @@ impl Game {
                 };
                 (Cause::Effect, e, Capture::Moved)
             }
+            // 709.5e-f: a locked half gets its unlocked designation.
+            Verb::UnlockDoor(x, half) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield) && self.state.unlocked(o) & (1 << half) == 0)
+                    .filter_map(|object| {
+                        let (l, r) = self.db.halves_of(self.state.object(object)?.card)?;
+                        Some(Event::Unlock { object, half: *half, door: if *half == 0 { l } else { r } })
+                    })
+                    .collect(),
+                Capture::Moved,
+            ),
             // 723.3b
             Verb::Unprepare(x) => (
                 Cause::Effect,

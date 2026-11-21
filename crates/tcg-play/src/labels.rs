@@ -11,7 +11,7 @@ impl Session {
             Response::Done => ("done", "null".into()),
             Response::Cancel => ("cancel", "null".into()),
             Response::PlayLand(o) | Response::PlayLandBack(o) => ("play", obj(o)),
-            Response::TurnFaceUp(o) => ("activate", obj(o)),
+            Response::TurnFaceUp(o) | Response::UnlockDoor { object: o, .. } => ("activate", obj(o)),
             Response::Cast(o) => ("cast", obj(o)),
             Response::Activate { source, .. } => ("activate", obj(source)),
             Response::ActivateMana { source, .. } => ("mana", obj(source)),
@@ -164,6 +164,23 @@ impl Session {
             Response::PlayLand(o) => format!("Play {}", self.name(*o)),
             Response::PlayLandBack(o) => format!("Play {} (back face)", self.name(*o)),
             Response::TurnFaceUp(o) => format!("Turn {} face up", self.name(*o)),
+            // 709.5e: named by the half's own name.
+            Response::UnlockDoor { object, half } => {
+                let door = self
+                    .game
+                    .as_ref()
+                    .and_then(|g| {
+                        let c = g
+                            .view(tcg_kernel::Audience::Omniscient)
+                            .battlefield
+                            .iter()
+                            .find(|x| x.id == *object)?
+                            .card?;
+                        g.db().get(c)?.halves.get(*half as usize).map(|h| h.name.clone())
+                    })
+                    .unwrap_or_else(|| "a door".into());
+                format!("Unlock {door} ({})", self.name(*object))
+            }
             Response::Cast(o) => format!("Cast {}", self.name(*o)),
             Response::Activate { source, card, ability, .. } => {
                 format!("Activate {}: {}", self.name(*source), self.ability_text(*card, *ability))

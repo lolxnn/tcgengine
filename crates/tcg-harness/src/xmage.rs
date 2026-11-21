@@ -192,8 +192,22 @@ fn names_match(g: &Game, o: ObjectId, n: &str) -> bool {
         };
         c.name == n
             || c.name.split(" // ").any(|h| h == n)
+            // XMage names a Room permanent by its card's full name, whatever is unlocked.
+            || (n.contains(" // ") && g.db().get(c.card).is_some_and(|d| d.name == n))
             || (token && (n.strip_suffix(" Token") == Some(c.name.as_str()) || by_subtypes()))
     })
+}
+
+/// XMage's unlock "ability" text: "{U}: Unlock the left half." (0) or "… right half." (1).
+fn unlock_text(text: &str) -> Option<u8> {
+    let t = norm(text);
+    if t.ends_with("unlocktheleft half.".replace(' ', "").as_str()) {
+        Some(0)
+    } else if t.ends_with("unlocktherighthalf.") {
+        Some(1)
+    } else {
+        None
+    }
 }
 
 /// Whether a response plays the land named `n`: a land card, or a modal double-faced card's
@@ -557,6 +571,21 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 legal.iter().find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card))).cloned();
                             face_want =
                                 Some(if proto { tcg_kernel::CastFace::Prototype } else { tcg_kernel::CastFace::Front });
+                            // 709.3: a split card cast by one half's name is cast as that half.
+                            if let Some(Response::Cast(o)) = &r
+                                && let Some(h) = g
+                                    .view(Audience::Omniscient)
+                                    .players
+                                    .iter()
+                                    .flat_map(|p| p.hand.iter().chain(p.graveyard.iter()))
+                                    .chain(g.view(Audience::Omniscient).exile.iter())
+                                    .find(|x| x.id == *o)
+                                    .and_then(|x| x.card)
+                                    .and_then(|c| g.db().get(c))
+                                    .and_then(|d| d.halves.iter().position(|h| h.name == card))
+                            {
+                                face_want = Some(tcg_kernel::CastFace::Half(h as u8));
+                            }
                             if r.is_none() {
                                 r = legal
                                     .iter()
@@ -594,6 +623,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                     })
                                 }
                                 None => legal.iter().any(|r| match r {
+                                    Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     Response::Activate { card, ability, .. } => {
                                         ability_matches(db, *card, *ability, text)
                                     }
@@ -622,6 +652,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 .iter()
                                 .find(|r| match r {
                                     Response::Cast(o) if flashback => gy.contains(o),
+                                    // 709.5e: XMage's "{U}: Unlock the left half." is the special action.
+                                    Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     Response::Activate { card, ability, .. } => {
                                         ability_matches(db, *card, *ability, text)
                                     }

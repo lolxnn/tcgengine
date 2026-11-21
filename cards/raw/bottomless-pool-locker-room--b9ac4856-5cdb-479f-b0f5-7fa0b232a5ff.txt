@@ -1,0 +1,16 @@
+name: Bottomless Pool // Locker Room
+oracle_id: b9ac4856-5cdb-479f-b0f5-7fa0b232a5ff
+layout: split
+faces: 2
+face 1: Bottomless Pool
+  mana_cost: {U}
+  type_line: Enchantment — Room
+  oracle_text:
+    When you unlock this door, return up to one target creature to its owner's hand.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)
+face 2: Locker Room
+  mana_cost: {4}{U}
+  type_line: Enchantment — Room
+  oracle_text:
+    Whenever one or more creatures you control deal combat damage to a player, draw a card.
+    (You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)

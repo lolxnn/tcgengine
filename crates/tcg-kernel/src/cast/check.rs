@@ -234,6 +234,33 @@ impl Game {
 
     /// 702.37e: the face-down permanents `p` controls that have morph and whose morph cost they
     /// can pay now.
+    /// 709.5e, 116.2m: the locked halves of Rooms `p` controls they may unlock now (their main
+    /// phase, the stack empty) and can pay for.
+    pub(crate) fn unlockable_doors(&self, p: PlayerId) -> Vec<(ObjectId, u8)> {
+        let st = &self.state;
+        if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) || !st.stack().is_empty() {
+            return Vec::new();
+        }
+        let mut out = Vec::new();
+        for &o in st.battlefield() {
+            let Some(x) = st.object(o) else { continue };
+            let Some((l, r)) = self.db.halves_of(x.card) else { continue };
+            if self.controller(o) != p || x.face_down {
+                continue;
+            }
+            for (half, h) in [(0u8, l), (1u8, r)] {
+                if st.unlocked(o) & (1 << half) != 0 {
+                    continue;
+                }
+                let cost = Cost { mana: Some(self.db.def(h).mana_cost.unwrap_or_default()), parts: Vec::new() };
+                if self.afford(p, Ctx { this: o, you: p, it: None }, &cost, Some(o)) != Afford::Unpayable {
+                    out.push((o, half));
+                }
+            }
+        }
+        out
+    }
+
     pub(crate) fn turnable_face_up(&self, p: PlayerId) -> Vec<ObjectId> {
         self.state
             .battlefield()

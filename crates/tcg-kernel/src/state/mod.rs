@@ -414,6 +414,8 @@ pub(crate) struct Core {
     /// activated this turn ("only once each turn").
     loyalty_used: Vec<ObjectId>,
     activated: Vec<(ObjectId, u16)>,
+    /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).
+    unlocked: Vec<(ObjectId, u8)>,
     /// 702.95: paired creatures (soulbond) and the player who controlled both when paired.
     pairs: Vec<(ObjectId, ObjectId, PlayerId)>,
     /// 723.3a: permanents with the prepared designation.

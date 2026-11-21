@@ -1,0 +1,5 @@
+name: Bottomless Pool // Locker Room
+oracle_id: b9ac4856-5cdb-479f-b0f5-7fa0b232a5ff
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If creatures you control deal combat damage to multiple players at the same time, Locker Room's ability will trigger once for each player dealt combat damage this way.

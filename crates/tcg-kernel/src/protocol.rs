@@ -175,6 +175,12 @@ pub enum Response {
     /// 116.2b, 702.37e: turn this face-down permanent face up (a special action), paying its
     /// morph cost.
     TurnFaceUp(ObjectId),
+    /// 709.5e, 116.2m: pay the mana cost of this locked half (0 left, 1 right) of a Room to unlock
+    /// it (a special action).
+    UnlockDoor {
+        object: ObjectId,
+        half: u8,
+    },
     /// 601: cast this card.
     Cast(ObjectId),
     /// 602: activate a non-mana activated ability (index among the card's abilities).

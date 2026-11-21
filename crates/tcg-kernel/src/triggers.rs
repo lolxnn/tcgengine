@@ -142,6 +142,7 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::PutCounters
         | EventKind::CreateTokens
         | EventKind::TurnedFaceUp
+        | EventKind::DoorUnlocked
         | EventKind::BecomesTarget => true,
         // 104.3: winning ends the game; nothing would resolve. A forbid rule only (Platinum Angel).
         EventKind::WinGame => false,
@@ -387,6 +388,13 @@ impl Game {
                 let mut env = alloc::vec![Value::None; program.binds.len().max(l.args.len())];
                 env[..l.args.len()].clone_from_slice(&l.args);
                 if !self.trigger_matches(pattern, ctx, &mut env, *cause, e, &before.chars) {
+                    continue;
+                }
+                // 709.5h: "when you unlock this door": only the ability's own half.
+                if pattern.kind == tcg_ir::EventKind::DoorUnlocked
+                    && let Event::Unlock { door, .. } = e
+                    && *door != l.card
+                {
                     continue;
                 }
                 // "Your second spell each turn": this is the Nth matching event of the turn.
@@ -739,6 +747,16 @@ impl Game {
                 set(env, p.object, Value::Object(*object));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
             }
+            // 709.5h: the Room it became, if it unlocked as it entered.
+            (EventKind::DoorUnlocked, Event::Unlock { object, .. }) => {
+                let o = if self.state.object(*object).is_some_and(|x| x.zone == Zone::Battlefield) {
+                    *object
+                } else {
+                    self.state.successor(*object).unwrap_or(*object)
+                };
+                set(env, p.object, Value::Object(o));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, o, q))
+            }
             (EventKind::TurnedFaceUp, Event::TurnFace { object, down: false, .. }) => {
                 set(env, p.object, Value::Object(*object));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
@@ -1022,6 +1040,7 @@ mod tests {
                 EventKind::Unattached => Event::Unattach { object: o, from: q },
                 EventKind::Cast => Event::Cast { spell: o },
                 EventKind::Untap => Event::Untap { object: o },
+                EventKind::DoorUnlocked => Event::Unlock { object: o, half: 0, door: crate::db::CardId(0) },
                 EventKind::TurnedFaceUp => Event::TurnFace {
                     object: o,
                     down: false,
