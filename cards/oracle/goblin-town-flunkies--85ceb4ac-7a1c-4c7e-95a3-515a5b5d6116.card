@@ -1,0 +1,10 @@
+(card "Goblin-town Flunkies"
+  (oracle-id "85ceb4ac-7a1c-4c7e-95a3-515a5b5d6116")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin soldier)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, amass Goblins 1.
+  (triggered (enters x (is this)) (amass you goblin 1)))

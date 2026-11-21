@@ -1,0 +1,9 @@
+name: Fiery Temper
+oracle_id: f07bd49d-8e71-4d56-be2a-638514011318
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Instant
+oracle_text:
+  Fiery Temper deals 3 damage to any target.
+  Madness {R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

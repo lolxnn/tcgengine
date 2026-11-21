@@ -1,0 +1,6 @@
+name: Krovikan Fetish
+oracle_id: 20c7630d-a97f-4f09-9ec5-b7a1739107de
+source: Scryfall rulings API
+
+- 2005-08-01 (wotc): If it is moved to a new creature by something that moves Auras, the controller of the Fetish does not get to draw another card.
+- 2005-08-01 (wotc): You do not get a card if the target becomes illegal and Krovikan Fetish doesn't resolve. This is because it never successfully enters.

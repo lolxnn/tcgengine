@@ -41,6 +41,7 @@ impl State {
                 left_game: 0,
                 monarch: None,
                 extra_turns: Vec::new(),
+                enter_transformed: Vec::new(),
                 regular: None,
                 adventures: Vec::new(),
                 commanders: Vec::new(),

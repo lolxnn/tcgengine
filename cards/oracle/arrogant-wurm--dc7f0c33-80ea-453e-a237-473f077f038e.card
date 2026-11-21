@@ -1,0 +1,10 @@
+(card "Arrogant Wurm"
+  (oracle-id "dc7f0c33-80ea-453e-a237-473f077f038e")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; Madness {2}{G}
+  (keyword madness {2}{G}))

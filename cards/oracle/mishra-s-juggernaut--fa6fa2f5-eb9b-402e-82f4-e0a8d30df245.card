@@ -1,0 +1,12 @@
+(card "Mishra's Juggernaut"
+  (oracle-id "fa6fa2f5-eb9b-402e-82f4-e0a8d30df245")
+  (cost {5})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 5 3)
+  ; Trample
+  (keyword trample)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; Unearth {5}{R}
+  (keyword unearth {5}{R}))

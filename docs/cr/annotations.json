@@ -846,6 +846,14 @@
       "text_hash": "cfdfc884f688af50"
     },
     {
+      "rule": "122.5",
+      "reasoning": "(move-counters FROM TO [N] [:kind K]): remove and put in one batch; nothing if either object is gone or the same; the kind chosen on resolution when not named. Test census_c1::move_counters.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "ab66c8bd1b3ba55d"
+    },
+    {
       "rule": "122.6",
       "status": "implemented",
       "reasoning": "Trigger matching too (M1 saga): a PutCounters event naming the entering object's previous id is matched against the permanent it became.",
@@ -965,10 +973,11 @@
     },
     {
       "rule": "205.3m",
-      "reasoning": "tcg_ir::CREATURE_TYPES, extracted from the CR; is_creature_type knows them all, not only the pool's.",
+      "reasoning": "The creature types are the rules' list (tcg_ir::CREATURE_TYPES) only, not subtypes found on creature cards (an artifact creature's Equipment). (all-creature-types), (no-creature-types) in layer 4. Test census_c1::all_and_no_creature_types.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
-        "crates/tcg-ir/src/creature_types.rs"
+        "crates/tcg-ir/src/creature_types.rs",
+        "crates/tcg-kernel/src/db.rs"
       ],
       "text_hash": "265cfbdf362b5c34"
     },
@@ -4320,6 +4329,14 @@
         "layouts"
       ],
       "text_hash": "ad05eacb72741e39"
+    },
+    {
+      "rule": "712.14",
+      "reasoning": "(move … :transformed): a kernel-only mark proposed with the move makes the new object enter back face up (a card without a back face enters front up). Test census_c1::enters_transformed.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "84576e16cb83352e"
     },
     {
       "rule": "715.2",

@@ -1,0 +1,11 @@
+name: Mishra's Juggernaut
+oracle_id: fa6fa2f5-eb9b-402e-82f4-e0a8d30df245
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 5/3
+oracle_text:
+  Trample
+  This creature attacks each combat if able.
+  Unearth {5}{R} ({5}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth, Trample

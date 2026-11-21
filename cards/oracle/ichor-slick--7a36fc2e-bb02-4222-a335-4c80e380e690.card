@@ -1,0 +1,12 @@
+(card "Ichor Slick"
+  (oracle-id "7a36fc2e-bb02-4222-a335-4c80e380e690")
+  (cost {2}{B})
+  (types sorcery)
+  ; Target creature gets -3/-3 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -3 -3))))
+  ; Cycling {2}
+  (keyword cycling {2})
+  ; Madness {3}{B}
+  (keyword madness {3}{B}))

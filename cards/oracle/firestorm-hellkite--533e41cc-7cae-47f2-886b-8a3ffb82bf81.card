@@ -1,0 +1,11 @@
+(card "Firestorm Hellkite"
+  (oracle-id "533e41cc-7cae-47f2-886b-8a3ffb82bf81")
+  (cost {4}{U}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Cumulative upkeep {U}{R}
+  (keyword cumulative-upkeep {U}{R}))

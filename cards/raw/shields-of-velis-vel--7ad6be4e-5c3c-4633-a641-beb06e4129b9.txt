@@ -1,0 +1,9 @@
+name: Shields of Velis Vel
+oracle_id: 7ad6be4e-5c3c-4633-a641-beb06e4129b9
+layout: normal
+mana_cost: {W}
+type_line: Kindred Instant — Shapeshifter
+oracle_text:
+  Changeling (This card is every creature type.)
+  Creatures target player controls get +0/+1 and gain all creature types until end of turn.
+keywords: Changeling

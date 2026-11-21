@@ -1,0 +1,10 @@
+name: Brand of Ill Omen
+oracle_id: 947bd180-ee95-4db4-b5d9-432428018eb8
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Cumulative upkeep {R} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  Enchanted creature's controller can't cast creature spells.
+keywords: Enchant, Cumulative upkeep

@@ -1,0 +1,201 @@
+{
+ "batch": "g3-03",
+ "cards": [
+  {
+   "oracle_id": "49c0aac5-d650-4ada-a194-3bf77f104bc1",
+   "name": "Ransom Note",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "533e41cc-7cae-47f2-886b-8a3ffb82bf81",
+   "name": "Firestorm Hellkite",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "146de263-fece-4a00-ab67-35dc934165d8",
+   "name": "Jeering Homunculus",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bdbf70da-af38-4827-9b8b-39f553ebd34a",
+   "name": "Sage of Hours",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/remove-all-counters-as-cost",
+     "construct": "a cost component removing every counter of a kind from the object, with the number removed readable by the effect (remove-counters takes a fixed integer N)",
+     "rule": "118.1, 602.2b, 122.1",
+     "pattern": "(^|\\n|, )remove all [^.:\\n\"]*counters from [^.:\\n\"]*:",
+     "corpus_matches": 10,
+     "sentence": "Remove all +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one."
+    },
+    {
+     "id": "prose/repeat-action-n-times",
+     "sentence": "For each five counters removed this way, take an extra turn after this one (repeat extra-turn n/5 times)"
+    }
+   ]
+  },
+  {
+   "oracle_id": "ec3911c0-686f-4c78-838d-a683eed6c01c",
+   "name": "Cenote Scout",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "60ec735d-c9be-4776-beb7-f603ae22edbf",
+   "name": "Silver-Fur Master",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/ability-kind-cost-reduction",
+     "sentence": "Ninjutsu abilities you activate cost {1} less to activate."
+    }
+   ]
+  },
+  {
+   "oracle_id": "dc7f0c33-80ea-453e-a237-473f077f038e",
+   "name": "Arrogant Wurm",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0efbf29c-09a0-4472-83ad-8d692c0232a5",
+   "name": "Lost Isle Calling",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/scry-trigger",
+     "sentence": "Whenever you scry, put a verse counter on this enchantment."
+    }
+   ]
+  },
+  {
+   "oracle_id": "20c7630d-a97f-4f09-9ec5-b7a1739107de",
+   "name": "Krovikan Fetish",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "fa43793d-a215-4a64-a09c-ed9799f745a4",
+   "name": "Abandon Reason",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b34080fe-69d1-4cc9-9feb-c37762f26a23",
+   "name": "Immortal Obligation",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cant-block-attackers-matching",
+     "construct": "a blocker-side restriction: this creature can't block attackers matching a predicate (here creatures you control); block-restriction constrains who may block the affected attacker, cant-block is unconditional",
+     "rule": "509.1b",
+     "pattern": "(^|\\n|, |\\. )(this creature |it )?can't block (creatures|[a-z]+ creatures)",
+     "corpus_matches": 12,
+     "sentence": "For as long as that creature has a duty counter on it, it ... can't block creatures you control."
+    }
+   ]
+  },
+  {
+   "oracle_id": "23a79523-4be0-4d17-80aa-5ea024cb3463",
+   "name": "Echoes of Eternity",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "cost/colorless",
+     "sentence": "{3}{C}{C}{C} mana cost"
+    },
+    {
+     "id": "prose/trigger-doubling-any-event",
+     "sentence": "If a triggered ability of a colorless spell you control or another colorless permanent you control triggers, that ability triggers an additional time."
+    }
+   ]
+  },
+  {
+   "oracle_id": "a7a47969-b29a-4f99-9500-29c59af43c48",
+   "name": "Ego Erasure",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/lose-all-creature-types",
+     "construct": "a modification removing all creature types (set-subtypes with no types removes nothing; only same-set replacement exists)",
+     "rule": "205.3, 613.1d",
+     "pattern": "(lose|loses) all creature types",
+     "corpus_matches": 4,
+     "sentence": "Creatures target player controls get -2/-0 and lose all creature types until end of turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "fe2afa18-54d0-4595-af27-256398793a42",
+   "name": "Ugin's Nexus",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/skip-turn-replacement",
+     "construct": "a replacement effect making a player skip a turn (here: an extra turn they would begin); only skip-next-combat exists",
+     "rule": "614.10, 500.7",
+     "pattern": "(would begin an extra turn|skips? (that|their|your|the next|an extra|that player's) (extra )?turn)",
+     "corpus_matches": 5,
+     "sentence": "If a player would begin an extra turn, that player skips that turn instead."
+    }
+   ]
+  },
+  {
+   "oracle_id": "88522a0f-5377-4522-97f4-4148bef954af",
+   "name": "Bolg of the North",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/excess-damage",
+     "construct": "excess damage: the amount of damage dealt to a creature beyond lethal damage (damage marked and deathtouch counted), readable as a number by the rest of the effect",
+     "rule": "120.10",
+     "pattern": "excess damage",
+     "corpus_matches": 31,
+     "sentence": "If excess damage was dealt this way, amass Goblins X, where X is that excess damage."
+    }
+   ]
+  },
+  {
+   "oracle_id": "01b7ced9-5dcb-45ce-bcda-ffdc1afefb2a",
+   "name": "Koloth, Tribble Hunter",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "306b6b9b-f488-4ea8-9f5e-9e8e7354df64",
+   "name": "The Master, Mesmerist",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/skulk",
+     "sentence": "Target creature ... gains skulk until end of turn. / Whenever a creature with skulk deals combat damage to one of your opponents ..."
+    }
+   ]
+  },
+  {
+   "oracle_id": "fc80380c-7d75-4556-aaf2-bf7b2c757e75",
+   "name": "Besmirch",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7a36fc2e-bb02-4222-a335-4c80e380e690",
+   "name": "Ichor Slick",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9138a768-d01d-4603-9bae-d3bff6cd2f61",
+   "name": "Taunt from the Rampart",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Abandon Reason: 'up to two target creatures each get +1/+0 and gain first strike' written as one up-to-2 target with a for-each applying the effect to each.",
+  "Taunt from the Rampart: the set of creatures is fixed on resolution (goad and can't-block both apply to the same creatures, as 611.2c).",
+  "Besmirch: goad is applied after the control change and lasts until my next turn independent of control; the creature returns to its owner at end of turn still goaded.",
+  "Koloth: the goaded static is '(goaded you)' on every Tribble, including Tribbles Koloth did not make; 'all Tribbles' read as every creature with subtype tribble.",
+  "Ransom Note: Clue subtype given although the card's own ability replaces the standard Clue ability (no Clue ability from the subtype is assumed by the engine).",
+  "Krovikan Fetish: the delayed draw is by the Aura's controller at the next upkeep of any player (next turn's upkeep), unaffected by the Aura leaving."
+ ]
+}

@@ -323,11 +323,51 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         cx.depth -= 1;
         return Ok(());
     }
-    let (pos, named) =
-        args(&l[1..], &["hidden", "optional", "tapped", "attacking", "no-regenerate", "unpreventable", "face-down"]);
+    let (pos, named) = args(
+        &l[1..],
+        &["hidden", "optional", "tapped", "attacking", "transformed", "no-regenerate", "unpreventable", "face-down"],
+    );
     // These parse their options by position and reject unknown ones themselves.
     if matches!(head, "effect" | "delayed" | "if" | "choose-one") {
         named.all_read();
+    }
+    // (move-counters FROM TO [N] [:kind K]) (122.5): all counters, or N of kind K, or N of a kind
+    // the controller chooses among FROM's (a hidden choice first).
+    if head == "move-counters" {
+        let usage = "(move-counters FROM TO [N] [:kind K])";
+        let (Some(f0), Some(t0)) = (pos.first(), pos.get(1)) else { return err(x, usage) };
+        let (from, ft) = expr(f0, cx)?;
+        expect(f0, ft, &[Ty::Object], "an object")?;
+        let (to, tt) = expr(t0, cx)?;
+        expect(t0, tt, &[Ty::Object], "an object")?;
+        let n = match pos.get(2) {
+            Some(a) => {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Int], "a number")?;
+                Some(e)
+            }
+            None => None,
+        };
+        let kind = match named.get("kind").copied().flatten() {
+            Some(k) => Some(atom(k, "a counter kind")?.to_string()),
+            None => None,
+        };
+        named.finish(x)?;
+        let kind_index = if n.is_some() && kind.is_none() {
+            cx.fresh += 1;
+            let name = format!("%kind{}", cx.fresh);
+            let bind = cx.bind(&name, Ty::Int, BindKind::Result);
+            out.push(Stmt::ChooseNumber {
+                bind,
+                by: Expr::You,
+                max: Expr::Sub(Box::new(Expr::CounterKinds(Box::new(from.clone()))), Box::new(Expr::Int(1))),
+            });
+            Some(Expr::Var(bind))
+        } else {
+            None
+        };
+        out.push(Stmt::Verb(Verb::MoveCounters { from, to, n, kind, kind_index }));
+        return Ok(());
     }
     let s = match head {
         "as" => {

@@ -364,6 +364,11 @@ impl Game {
             Stmt::ChooseNumber { bind, by, max } => {
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 let max = self.eval(ctx, &env, max).int().max(0) as u32;
+                // A choice with one option isn't asked.
+                if max == 0 {
+                    f.env[bind.0 as usize] = Value::Int(0);
+                    return None;
+                }
                 f.wait = Some(Wait::Number { bind: bind.0 });
                 Some(Next::Ask(
                     Frame::Program(f.clone()),

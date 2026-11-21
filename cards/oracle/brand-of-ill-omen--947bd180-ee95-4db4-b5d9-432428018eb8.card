@@ -1,0 +1,11 @@
+(card "Brand of Ill Omen"
+  (oracle-id "947bd180-ee95-4db4-b5d9-432428018eb8")
+  (cost {3}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Cumulative upkeep {R}
+  (keyword cumulative-upkeep {R})
+  ; Enchanted creature's controller can't cast creature spells.
+  (static (affect (controller-of (enchanted)) (cant-cast creature))))

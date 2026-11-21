@@ -1,0 +1,9 @@
+name: Glowcap Lantern
+oracle_id: 2034d41b-5e77-49a6-884e-d3a6017f84d0
+layout: normal
+mana_cost: {G}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has "You may look at the top card of your library any time" and "Whenever this creature attacks, it explores." (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)
+  Equip {2}
+keywords: Explore, Equip

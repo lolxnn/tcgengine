@@ -1,0 +1,8 @@
+name: Lost Isle Calling
+oracle_id: 0efbf29c-09a0-4472-83ad-8d692c0232a5
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you scry, put a verse counter on this enchantment.
+  {4}{U}{U}, Exile this enchantment: Draw a card for each verse counter on this enchantment. If it had seven or more verse counters on it, take an extra turn after this one. Activate only as a sorcery.

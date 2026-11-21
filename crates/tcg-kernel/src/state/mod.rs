@@ -367,6 +367,8 @@ pub(crate) struct Core {
     left_game: u32,
     /// 726: the monarch, once a player has become it.
     monarch: Option<PlayerId>,
+    /// 712.14: objects whose move onto the battlefield (proposed with them) is transformed.
+    enter_transformed: Vec<ObjectId>,
     /// 500.7: extra turns to be taken, the most recently created last (taken first).
     extra_turns: Vec<PlayerId>,
     /// 500.7: whose regular turn came last: the turn order resumes after it once extra turns

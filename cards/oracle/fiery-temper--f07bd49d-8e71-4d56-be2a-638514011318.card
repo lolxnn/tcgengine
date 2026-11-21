@@ -1,0 +1,10 @@
+(card "Fiery Temper"
+  (oracle-id "f07bd49d-8e71-4d56-be2a-638514011318")
+  (cost {1}{R}{R})
+  (types instant)
+  ; Fiery Temper deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t))
+  ; Madness {R}
+  (keyword madness {R}))

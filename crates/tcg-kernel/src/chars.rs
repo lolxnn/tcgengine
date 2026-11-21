@@ -188,6 +188,8 @@ fn layer_of(m: &Mod) -> Option<Layer> {
         Mod::SetTypes(_)
         | Mod::AddTypes(_)
         | Mod::RemoveSupertypes(_)
+        | Mod::AllCreatureTypes
+        | Mod::NoCreatureTypes
         | Mod::SetSubtypes(_)
         | Mod::AddSubtypes(_)
         | Mod::AddSubtypeValue(_) => Layer::Type,
@@ -1024,6 +1026,12 @@ impl Game {
                         c.types.dedup();
                     }
                     Mod::RemoveSupertypes(v) => c.supertypes.retain(|s| !v.contains(s)),
+                    Mod::AllCreatureTypes => {
+                        c.subtypes.extend(tcg_ir::CREATURE_TYPES.iter().map(|t| String::from(*t)));
+                        c.subtypes.sort();
+                        c.subtypes.dedup();
+                    }
+                    Mod::NoCreatureTypes => c.subtypes.retain(|s| !self.db.is_creature_type(s)),
                     // 205.1a: the new subtypes replace the existing ones of the same set only
                     // (creature types, land types, artifact types, …): a Spirit Equipment creature
                     // made a Zombie stays an Equipment.

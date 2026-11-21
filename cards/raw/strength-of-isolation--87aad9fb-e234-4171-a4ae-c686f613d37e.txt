@@ -1,0 +1,10 @@
+name: Strength of Isolation
+oracle_id: 87aad9fb-e234-4171-a4ae-c686f613d37e
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+2 and has protection from black.
+  Madness {W} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness, Enchant

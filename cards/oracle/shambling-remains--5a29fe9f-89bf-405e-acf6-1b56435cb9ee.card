@@ -1,0 +1,10 @@
+(card "Shambling Remains"
+  (oracle-id "5a29fe9f-89bf-405e-acf6-1b56435cb9ee")
+  (cost {1}{B}{R})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 4 3)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Unearth {B}{R}
+  (keyword unearth {B}{R}))

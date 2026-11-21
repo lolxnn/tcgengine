@@ -1,0 +1,10 @@
+name: Goblin-town Flunkies
+oracle_id: 85ceb4ac-7a1c-4c7e-95a3-515a5b5d6116
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Soldier
+power/toughness: 1/1
+oracle_text:
+  Haste
+  When this creature enters, amass Goblins 1. (Put a +1/+1 counter on an Army you control. It's also a Goblin. If you don't control an Army, create a 0/0 black Goblin Army creature token first.)
+keywords: Amass, Haste

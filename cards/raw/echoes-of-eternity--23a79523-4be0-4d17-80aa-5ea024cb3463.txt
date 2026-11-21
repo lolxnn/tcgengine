@@ -1,0 +1,8 @@
+name: Echoes of Eternity
+oracle_id: 23a79523-4be0-4d17-80aa-5ea024cb3463
+layout: normal
+mana_cost: {3}{C}{C}{C}
+type_line: Kindred Enchantment — Eldrazi
+oracle_text:
+  If a triggered ability of a colorless spell you control or another colorless permanent you control triggers, that ability triggers an additional time.
+  Whenever you cast a colorless spell, copy it. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)

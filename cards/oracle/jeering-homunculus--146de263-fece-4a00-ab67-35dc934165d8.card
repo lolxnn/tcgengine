@@ -1,0 +1,10 @@
+(card "Jeering Homunculus"
+  (oracle-id "146de263-fece-4a00-ab67-35dc934165d8")
+  (cost {1}{U})
+  (types creature)
+  (subtypes homunculus)
+  (pt 0 4)
+  ; When this creature enters, you may goad target creature.
+  (triggered (enters x (is this))
+    (target t (permanents creature))
+    (may :by you (goad t))))

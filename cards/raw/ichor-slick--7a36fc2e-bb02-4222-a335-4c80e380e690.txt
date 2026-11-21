@@ -1,0 +1,10 @@
+name: Ichor Slick
+oracle_id: 7a36fc2e-bb02-4222-a335-4c80e380e690
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Target creature gets -3/-3 until end of turn.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+  Madness {3}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness, Cycling

@@ -1,0 +1,10 @@
+name: Koloth, Tribble Hunter
+oracle_id: 01b7ced9-5dcb-45ce-bcda-ffdc1afefb2a
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Klingon Warrior Officer
+power/toughness: 3/3
+oracle_text:
+  At the beginning of your end step, each player creates two 1/1 white Tribble creature tokens with "This token can't block."
+  All Tribbles get +1/+0 and are goaded. (They attack each combat if able and attack a player other than you if able.)
+keywords: Goad

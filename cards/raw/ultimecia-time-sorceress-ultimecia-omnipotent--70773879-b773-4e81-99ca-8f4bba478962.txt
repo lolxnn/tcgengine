@@ -1,0 +1,20 @@
+name: Ultimecia, Time Sorceress // Ultimecia, Omnipotent
+oracle_id: 70773879-b773-4e81-99ca-8f4bba478962
+layout: transform
+faces: 2
+face 1: Ultimecia, Time Sorceress
+  mana_cost: {3}{U}{B}
+  type_line: Legendary Creature — Human Warlock
+  power/toughness: 4/5
+  oracle_text:
+    Whenever Ultimecia enters or attacks, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+    At the beginning of your end step, you may pay {4}{U}{U}{B}{B} and exile eight cards from your graveyard. If you do, transform Ultimecia.
+face 2: Ultimecia, Omnipotent
+  mana_cost: 
+  type_line: Legendary Creature — Nightmare Warlock
+  power/toughness: 7/7
+  color_indicator: BU
+  oracle_text:
+    Menace (This creature can't be blocked except by two or more creatures.)
+    Time Compression — When this creature transforms into Ultimecia, Omnipotent, take an extra turn after this one.
+keywords: Surveil, Transform, Menace, Time Compression

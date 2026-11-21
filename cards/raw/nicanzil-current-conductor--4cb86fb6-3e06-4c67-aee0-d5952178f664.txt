@@ -1,0 +1,10 @@
+name: Nicanzil, Current Conductor
+oracle_id: 4cb86fb6-3e06-4c67-aee0-d5952178f664
+layout: normal
+mana_cost: {G}{U}
+type_line: Legendary Creature — Merfolk Scout
+power/toughness: 2/3
+oracle_text:
+  Whenever a creature you control explores a land card, you may put a land card from your hand onto the battlefield tapped.
+  Whenever a creature you control explores a nonland card, put a +1/+1 counter on Nicanzil.
+keywords: Explore

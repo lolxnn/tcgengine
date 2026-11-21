@@ -1,0 +1,9 @@
+name: Library of Lat-Nam
+oracle_id: 67f68a0f-bd3d-47ba-ad99-95c1a2acd170
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  An opponent chooses one —
+  • You draw three cards at the beginning of the next turn's upkeep.
+  • You search your library for a card, put that card into your hand, then shuffle.

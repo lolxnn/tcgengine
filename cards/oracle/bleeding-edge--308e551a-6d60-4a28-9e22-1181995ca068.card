@@ -1,0 +1,9 @@
+(card "Bleeding Edge"
+  (oracle-id "308e551a-6d60-4a28-9e22-1181995ca068")
+  (cost {1}{B}{B})
+  (types sorcery)
+  ; Up to one target creature gets -2/-2 until end of turn. Amass Zombies 2.
+  (spell
+    (target t creature-permanent :up-to 1)
+    (effect :end-of-turn (affect t (modify-pt -2 -2)))
+    (amass you zombie 2)))

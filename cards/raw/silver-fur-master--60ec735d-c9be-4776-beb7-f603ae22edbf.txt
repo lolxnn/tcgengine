@@ -1,0 +1,11 @@
+name: Silver-Fur Master
+oracle_id: 60ec735d-c9be-4776-beb7-f603ae22edbf
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Rat Ninja
+power/toughness: 2/2
+oracle_text:
+  Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Ninjutsu abilities you activate cost {1} less to activate.
+  Other Ninja and Rogue creatures you control get +1/+1.
+keywords: Ninjutsu

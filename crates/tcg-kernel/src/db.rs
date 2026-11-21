@@ -225,13 +225,10 @@ impl CardDb {
                 })
             })
             .collect();
-        let mut creature_types: Vec<String> = cards
-            .iter()
-            .filter(|c| c.has_type(CardType::Creature) || c.has_type(CardType::Kindred))
-            .flat_map(|c| c.subtypes.iter().cloned())
-            // 205.3m: and every creature type the rules list (a changeling has them all).
-            .chain(tcg_ir::CREATURE_TYPES.iter().map(|s| String::from(*s)))
-            .collect();
+        // 205.3m: the creature types are the rules' list, not the subtypes found on creature cards
+        // (an artifact creature's "Equipment" isn't one: reconfigure cards; census g3 found it
+        // through "loses all creature types").
+        let mut creature_types: Vec<String> = tcg_ir::CREATURE_TYPES.iter().map(|s| String::from(*s)).collect();
         creature_types.sort();
         creature_types.dedup();
         Ok(CardDb {

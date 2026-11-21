@@ -1,0 +1,7 @@
+name: Faerie Trickery
+oracle_id: bbe370ba-412b-4052-89d9-2d0ae4928118
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Kindred Instant — Faerie
+oracle_text:
+  Counter target non-Faerie spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.

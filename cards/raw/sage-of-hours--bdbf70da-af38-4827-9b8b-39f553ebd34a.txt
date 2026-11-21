@@ -1,0 +1,10 @@
+name: Sage of Hours
+oracle_id: bdbf70da-af38-4827-9b8b-39f553ebd34a
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  Heroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.
+  Remove all +1/+1 counters from this creature: For each five counters removed this way, take an extra turn after this one.
+keywords: Heroic

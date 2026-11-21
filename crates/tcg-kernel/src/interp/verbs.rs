@@ -24,7 +24,7 @@ impl Game {
         };
         let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
-            Verb::Move { objs, to, place, tapped, under, cause, attacking, attacks } => {
+            Verb::Move { objs, to, place, tapped, under, cause, attacking, attacks, transformed } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
                 let c = match cause {
@@ -54,7 +54,11 @@ impl Game {
                         .map(|(&object, (player, walker))| Event::JoinCombat { object, player, walker })
                         .collect();
                 }
-                let mut e: Vec<Event> = objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)).collect();
+                let mut e: Vec<Event> = Vec::new();
+                if *transformed && to == Zone::Battlefield {
+                    e.extend(objs.iter().map(|&object| Event::WillEnterTransformed { object }));
+                }
+                e.extend(objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)));
                 e.extend(joins);
                 (c, e, Capture::Moved)
             }
@@ -152,6 +156,46 @@ impl Game {
                         })
                     })
                     .collect();
+                (Cause::Effect, e, Capture::Moved)
+            }
+            // 122.5: moving counters removes them and puts them onto the other object; if either
+            // isn't possible (the same object, gone, nothing of that kind), nothing moves.
+            Verb::MoveCounters { from, to, n, kind, kind_index } => {
+                let src = ev(self, from).objects().first().copied();
+                let dst = ev(self, to).objects().first().copied();
+                let mut e = Vec::new();
+                if let (Some(s), Some(t)) = (src, dst)
+                    && s != t
+                    && on(self, s, Zone::Battlefield)
+                    && on(self, t, Zone::Battlefield)
+                {
+                    let mut kinds: Vec<(alloc::string::String, u32)> = self
+                        .state
+                        .object(s)
+                        .map(|o| o.counters.iter().filter(|(_, n)| *n > 0).cloned().collect())
+                        .unwrap_or_default();
+                    kinds.sort();
+                    let moves: Vec<(alloc::string::String, u32)> = match (n, kind, kind_index) {
+                        (None, _, _) => kinds,
+                        (Some(n), Some(k), _) => {
+                            let have = self.counters_on(s, k);
+                            alloc::vec![(k.clone(), (ev(self, n).int().max(0) as u32).min(have))]
+                        }
+                        (Some(n), None, Some(i)) => {
+                            let i = ev(self, i).int().max(0) as usize;
+                            kinds
+                                .get(i)
+                                .map(|(k, have)| (k.clone(), (ev(self, n).int().max(0) as u32).min(*have)))
+                                .into_iter()
+                                .collect()
+                        }
+                        _ => Vec::new(),
+                    };
+                    for (k, amount) in moves.into_iter().filter(|m| m.1 > 0) {
+                        e.push(Event::RemoveCounters { object: s, kind: k.clone(), amount });
+                        e.push(Event::PutCounters { object: t, kind: k, amount });
+                    }
+                }
                 (Cause::Effect, e, Capture::Moved)
             }
             // 701.3

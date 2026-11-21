@@ -1,0 +1,10 @@
+name: Blazing Rootwalla
+oracle_id: d43f5977-0532-4653-bc57-ce29f9a531c9
+layout: normal
+mana_cost: {R}
+type_line: Creature — Lizard
+power/toughness: 1/1
+oracle_text:
+  {R}: This creature gets +2/+0 until end of turn. Activate only once each turn.
+  Madness {0} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

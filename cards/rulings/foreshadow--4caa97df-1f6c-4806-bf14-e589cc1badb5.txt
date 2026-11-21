@@ -1,0 +1,5 @@
+name: Foreshadow
+oracle_id: 4caa97df-1f6c-4806-bf14-e589cc1badb5
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You name the card on resolution.

@@ -91,6 +91,16 @@ impl State {
                 self.core.commander_stays.retain(|x| x != object);
                 *new = Some(moved);
                 self.core.successors.push((*object, moved));
+                // 712.14: put onto the battlefield transformed (a card with a back face only).
+                if self.core.enter_transformed.contains(object) {
+                    self.core.enter_transformed.retain(|x| x != object);
+                    if *to == Zone::Battlefield
+                        && db.def(*card.as_ref().expect("set above")).back.is_some()
+                        && let Some(n) = self.core.objects.get_mut(moved.0)
+                    {
+                        n.transformed = true;
+                    }
+                }
                 // 614.12a: what was chosen or set up as it entered belongs to the permanent.
                 let old = *object;
                 if *to == Zone::Battlefield {
@@ -575,6 +585,7 @@ impl State {
             Event::Kicked { .. } => {}
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),
             Event::ExtraTurn { player } => self.core.extra_turns.push(*player),
+            Event::WillEnterTransformed { object } => self.core.enter_transformed.push(*object),
             // 508.4: the moved card (by its new id) attacks, if it's on the battlefield and a
             // combat is going on; never declared, so no "attacks" trigger.
             Event::JoinCombat { object, player, walker } => {

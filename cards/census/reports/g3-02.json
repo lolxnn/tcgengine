@@ -1,0 +1,175 @@
+{
+ "batch": "g3-02",
+ "cards": [
+  {
+   "oracle_id": "fa6fa2f5-eb9b-402e-82f4-e0a8d30df245",
+   "name": "Mishra's Juggernaut",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7986fcb6-bafb-4bbc-9f2f-fd9e2a5fcad1",
+   "name": "Shadowed Caravel",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/explore-trigger",
+     "construct": "an event pattern for a permanent exploring (a creature you control explores), so a trigger can fire on explore",
+     "rule": "701.44",
+     "pattern": "whenever (a|an|another|one or more|you|this)[^.]{0,40}\\bexplores?\\b",
+     "corpus_matches": 9,
+     "sentence": "Whenever a creature you control explores, put a +1/+1 counter on this Vehicle."
+    }
+   ]
+  },
+  {
+   "oracle_id": "85ceb4ac-7a1c-4c7e-95a3-515a5b5d6116",
+   "name": "Goblin-town Flunkies",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "c8afa4b5-01be-400a-836f-aa27e1ae1346",
+   "name": "Brazen Buccaneers",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d43f5977-0532-4653-bc57-ce29f9a531c9",
+   "name": "Blazing Rootwalla",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "db65f874-6bf3-4fdb-a977-10b01b7ee2e9",
+   "name": "Waterwind Scout",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2eed5eb1-ab67-4f23-885d-922131364aba",
+   "name": "Bloodhall Priest",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d0e6203b-cef2-470f-8c79-7b139290e2d5",
+   "name": "Dystopia",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "dbb8a3d9-6b1b-4ad1-b8b9-f92ead03d1d9",
+   "name": "Coercive Impetus",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4598c221-b111-4bde-b4dc-673186c4efe6",
+   "name": "Book of Mazarbul",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4caa97df-1f6c-4806-bf14-e589cc1badb5",
+   "name": "Foreshadow",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ba0082fb-2d4c-489e-8140-93a6fa693fd0",
+   "name": "Lazotep Plating",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bbe370ba-412b-4052-89d9-2d0ae4928118",
+   "name": "Faerie Trickery",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "61ad3299-474a-400f-a1c1-b86024aca3e8",
+   "name": "Knowledge Exploitation",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/prowl",
+     "sentence": "Prowl {3}{U}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "debeb004-3157-43cf-95fd-220777417ff7",
+   "name": "Kros, Defense Contractor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/counters-put-by-player",
+     "sentence": "Whenever you put one or more counters on a creature you don't control, tap that creature and goad it."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/shield-counters",
+     "construct": "shield counters: if it would be dealt damage or destroyed, remove a shield counter instead (the compiler refuses the kind)",
+     "rule": "122.1c",
+     "pattern": "\\bshield counters?\\b",
+     "corpus_matches": 29,
+     "sentence": "At the beginning of your upkeep, put a shield counter on target creature an opponent controls."
+    }
+   ]
+  },
+  {
+   "oracle_id": "70773879-b773-4e81-99ca-8f4bba478962",
+   "name": "Ultimecia, Time Sorceress // Ultimecia, Omnipotent",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/transforms-into-trigger",
+     "sentence": "Time Compression \u2014 When this creature transforms into Ultimecia, Omnipotent, take an extra turn after this one."
+    }
+   ]
+  },
+  {
+   "oracle_id": "d04b6c2c-50fc-464d-9991-230efec70d2b",
+   "name": "Nashi, Moon Sage's Scion",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/play-only-one-of-exiled-cards",
+     "construct": "a limit that the player may play (or cast) only one of a set of exiled cards: after one is played the others lose the permission; also a mandatory alternative cost (pay life equal to mana value) with no normal-cost option, since (may-play) also allows the normal cost",
+     "rule": "601.2b, 118.9",
+     "pattern": "you may (play|cast) one of (those|them|the exiled)",
+     "corpus_matches": 8,
+     "sentence": "Until end of turn, you may play one of those cards. If you cast a spell this way, pay life equal to its mana value rather than paying its mana cost."
+    }
+   ]
+  },
+  {
+   "oracle_id": "e9ee4257-5df8-4f4e-b821-b6313ded1802",
+   "name": "Glacial Plating",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "cost/snow",
+     "sentence": "Cumulative upkeep {S}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "60bfcaef-9014-4707-b681-cc3920bf223e",
+   "name": "Foray of Orcs",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8fd8b4ef-69c8-43aa-9cbe-c46dba845ba8",
+   "name": "Murderous Compulsion",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [
+  "amass should expose the amassed Army to the caller (e.g. an optional result binding), so 'the amassed Army's power' (Foray of Orcs) does not need the verb inlined"
+ ],
+ "doubts": [
+  "Dystopia: cumulative upkeep with life written inline as (pay (cost (pay-life N)) :optional) since the keyword takes mana only; check that an optional pay-life cost works at runtime and N counts age counters after the new one is added.",
+  "Foray of Orcs: amass inlined (choose my own Army binding) to read its power in the reflexive trigger; damage source is the spell (this).",
+  "Foreshadow: name chosen on resolution (ruling) after targeting; milled card matched with (objects any (and (is m) (named n))), assuming m tracks the cards after they moved to the graveyard.",
+  "Bloodhall Priest: 'enters or attacks' as two triggers each with an intervening-if on an empty hand.",
+  "Waterwind Scout: Map token written inline (sorcery-speed activated, cost {1},{T}, sacrifice), no prelude Map verb exists.",
+  "Lazotep Plating: 'You and permanents you control gain hexproof' as hexproof on the player plus add-ability on each permanent controlled now (permanents entering later do not gain it, matching 611.2c).",
+  "Faerie Trickery: (counter s :to exile) for the replaced graveyard destination.",
+  "Glacial Plating: aside from {S}, rest compiles playable in scratch with {1} substituted.",
+  "Ultimecia: front face and back-face menace plus the pay-and-exile-eight transform check in scratch; only the transforms-into trigger is missing.",
+  "Knowledge Exploitation: rest (search, may play-free, shuffle) checked in scratch."
+ ]
+}

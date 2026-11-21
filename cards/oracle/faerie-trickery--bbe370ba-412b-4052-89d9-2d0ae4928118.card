@@ -1,0 +1,7 @@
+(card "Faerie Trickery"
+  (oracle-id "bbe370ba-412b-4052-89d9-2d0ae4928118")
+  (cost {1}{U}{U})
+  (types kindred instant)
+  (subtypes faerie)
+  ; Counter target non-Faerie spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+  (spell (target s (spells (not (subtype faerie)))) (counter s :to exile)))

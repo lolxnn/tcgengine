@@ -273,6 +273,8 @@ pub enum Expr {
     /// 201.2b: the number of different names among these objects (a face-down or token object
     /// without a name doesn't count).
     NamesAmong(Box<Expr>),
+    /// The number of kinds of counters on an object (122.1).
+    CounterKinds(Box<Expr>),
     /// A mana cost N times over (cumulative upkeep: "[cost] for each age counter", 702.24a).
     ManaTimes(Box<Expr>, Box<Expr>),
     /// 105.1: the number of different colors among these objects ("for each color among
@@ -356,6 +358,9 @@ pub enum Verb {
         attacking: bool,
         /// 508.4: attacking this player or planeswalker (`:attacks X`; implies `:attacking`).
         attacks: Option<Expr>,
+        /// 712.14: onto the battlefield transformed, back face up (`:transformed`; a card without
+        /// a back face enters front face up).
+        transformed: bool,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {
@@ -404,6 +409,16 @@ pub enum Verb {
         objs: Expr,
         kind: alloc::string::String,
         n: Expr,
+    },
+    /// 122.5: move counters from one object to another: all of every kind (`n: None`), or `n` of
+    /// a named kind, or of the kind at `kind_index` among the source's kinds (sorted by name;
+    /// chosen on resolution).
+    MoveCounters {
+        from: Expr,
+        to: Expr,
+        n: Option<Expr>,
+        kind: Option<alloc::string::String>,
+        kind_index: Option<Expr>,
     },
     /// 701.10e: double the number of counters of a kind (put that many more).
     DoubleCounters {
@@ -949,6 +964,10 @@ pub enum Mod {
     AddTypes(Vec<CardType>),
     /// Layer 4 (205.4): it loses these supertypes ("except it isn't legendary", 707.9b).
     RemoveSupertypes(Vec<Supertype>),
+    /// Layer 4 (205.3m): it is every creature type ("gains all creature types").
+    AllCreatureTypes,
+    /// Layer 4 (205.3m): it loses all creature types (other subtypes stay).
+    NoCreatureTypes,
     /// Layer 4 (205.1a, 305.7): replaces the subtypes of the kinds given.
     SetSubtypes(Vec<alloc::string::String>),
     AddSubtypes(Vec<alloc::string::String>),

@@ -1,0 +1,9 @@
+name: Goblin Racketeer
+oracle_id: 9336a62c-f2f9-45a8-bf69-86060aa0ce59
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 4/2
+oracle_text:
+  Whenever this creature attacks, you may goad target creature defending player controls. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)
+keywords: Goad

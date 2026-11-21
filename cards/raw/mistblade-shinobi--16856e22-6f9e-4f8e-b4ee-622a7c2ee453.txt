@@ -1,0 +1,10 @@
+name: Mistblade Shinobi
+oracle_id: 16856e22-6f9e-4f8e-b4ee-622a7c2ee453
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Ninja
+power/toughness: 1/1
+oracle_text:
+  Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever this creature deals combat damage to a player, you may return target creature that player controls to its owner's hand.
+keywords: Ninjutsu

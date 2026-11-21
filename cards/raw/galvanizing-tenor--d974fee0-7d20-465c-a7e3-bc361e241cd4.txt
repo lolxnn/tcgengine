@@ -1,0 +1,10 @@
+name: Galvanizing Tenor
+oracle_id: d974fee0-7d20-465c-a7e3-bc361e241cd4
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Klingon Performer
+power/toughness: 4/3
+oracle_text:
+  Menace
+  Battlefront — Whenever this creature attacks, goad up to X target creatures, where X is the number of opponents you attacked this turn. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+keywords: Goad, Menace, Battlefront

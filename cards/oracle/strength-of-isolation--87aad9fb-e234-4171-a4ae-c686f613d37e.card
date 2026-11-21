@@ -1,0 +1,11 @@
+(card "Strength of Isolation"
+  (oracle-id "87aad9fb-e234-4171-a4ae-c686f613d37e")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+2 and has protection from black.
+  (static (affect (enchanted) (modify-pt 1 2) (protection (color black))))
+  ; Madness {W}
+  (keyword madness {W}))

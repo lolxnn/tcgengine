@@ -1,0 +1,12 @@
+name: Ransom Note
+oracle_id: 49c0aac5-d650-4ada-a194-3bf77f104bc1
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Clue
+oracle_text:
+  When this artifact enters, surveil 1.
+  {2}, Sacrifice this artifact: Choose one —
+  • Cloak the top card of your library.
+  • Goad target creature.
+  • Draw a card.
+keywords: Surveil, Goad, Cloak

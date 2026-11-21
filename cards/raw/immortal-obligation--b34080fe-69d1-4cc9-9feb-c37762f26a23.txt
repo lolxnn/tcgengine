@@ -1,0 +1,8 @@
+name: Immortal Obligation
+oracle_id: b34080fe-69d1-4cc9-9feb-c37762f26a23
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Return target creature card from an opponent's graveyard to the battlefield under their control with a duty counter on it. For as long as that creature has a duty counter on it, it is goaded, can't attack you or a permanent you control, and can't block creatures you control.
+keywords: Goad

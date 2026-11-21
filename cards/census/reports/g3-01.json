@@ -1,0 +1,180 @@
+{
+ "batch": "g3-01",
+ "cards": [
+  {
+   "oracle_id": "17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24",
+   "name": "Urza's Bauble",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2034d41b-5e77-49a6-884e-d3a6017f84d0",
+   "name": "Glowcap Lantern",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/look-at-top-of-library-any-time",
+     "sentence": "Equipped creature has \"You may look at the top card of your library any time\""
+    }
+   ]
+  },
+  {
+   "oracle_id": "9336a62c-f2f9-45a8-bf69-86060aa0ce59",
+   "name": "Goblin Racketeer",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "16856e22-6f9e-4f8e-b4ee-622a7c2ee453",
+   "name": "Mistblade Shinobi",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d974fee0-7d20-465c-a7e3-bc361e241cd4",
+   "name": "Galvanizing Tenor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/opponents-attacked-this-turn",
+     "construct": "the number of opponents you attacked this turn (Battlefront), counting opponents who left the game later in the turn; a count of distinct attacked players that survives a player leaving. Composes for players still in the game (scratch target/census-scratch/g3-01/tenor-try.card is playable, using sum-over over (opponents) with 1 - 1/(1+attacks)), but the ruling of 2026-10-07 says departed opponents still count, and counting players who have left the game doesn't work yet",
+     "rule": "207.2c, 800.4",
+     "pattern": "battlefront|number of opponents you attacked|opponents you('ve)? attacked this turn",
+     "corpus_matches": 9,
+     "sentence": "Battlefront \u2014 Whenever this creature attacks, goad up to X target creatures, where X is the number of opponents you attacked this turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "0171861e-98d5-4e58-834f-899d8ad7acea",
+   "name": "Topography Tracker",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/explore-replacement",
+     "construct": "a replacement event pattern for a permanent about to explore (explore is a prelude verb, not an event), so 'if a creature you control would explore, instead it explores, then it explores again' / 'instead you scry 1, then it explores' can be written. The Map token and the rest compose (scratch target/census-scratch/g3-01/topo-partial.card is playable)",
+     "rule": "701.44, 614.1a",
+     "pattern": "would explore",
+     "corpus_matches": 2,
+     "sentence": "If a creature you control would explore, instead it explores, then it explores again."
+    }
+   ]
+  },
+  {
+   "oracle_id": "6d9ab641-ba99-4b27-a84e-8c2ae57a2fc1",
+   "name": "Orochi Soul-Reaver",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "5a29fe9f-89bf-405e-acf6-1b56435cb9ee",
+   "name": "Shambling Remains",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "947bd180-ee95-4db4-b5d9-432428018eb8",
+   "name": "Brand of Ill Omen",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "87aad9fb-e234-4171-a4ae-c686f613d37e",
+   "name": "Strength of Isolation",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "f07bd49d-8e71-4d56-be2a-638514011318",
+   "name": "Fiery Temper",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "761ebd6a-8f53-46fa-b3cd-16616b773007",
+   "name": "Just the Wind",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "fb868840-09fa-49b1-85cb-b08ad065e972",
+   "name": "Bitterblossom",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "7ad6be4e-5c3c-4633-a641-beb06e4129b9",
+   "name": "Shields of Velis Vel",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/gain-all-creature-types",
+     "construct": "an effect that gives an object every creature type (a modification, not the changeling keyword): changeling is a characteristic-defining ability read from the printed definition only (chars.rs), so granting (keyword changeling) gives no types, and no modification adds all creature types. Changeling itself and the +0/+1 for a target player's creatures compose (scratch target/census-scratch/g3-01/shields-partial.card is playable)",
+     "rule": "205.3m, 702.73a, 613.1d",
+     "pattern": "(gains?|have|has|becomes?)\\b[^.\"]*\\ball creature types",
+     "corpus_matches": 13,
+     "sentence": "Creatures target player controls get +0/+1 and gain all creature types until end of turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "2207fb3f-45a1-401b-99e9-f75723495c3f",
+   "name": "Rendmaw, Creaking Nest",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/land-played-trigger",
+     "sentence": "whenever you play a card with two or more card types"
+    }
+   ]
+  },
+  {
+   "oracle_id": "417b9d9c-0a67-4554-a275-a6ae15a04bfb",
+   "name": "Seifer, Balamb Rival",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/becomes-blocked-by-n-creatures",
+     "construct": "a 'becomes blocked by N or more creatures' trigger: becomes-blocked fires once per attacker however many block it (509.3c) and there is no expression for the number of creatures blocking an attacker, so 'blocked by two or more creatures' can't be tested. The attack-a-player goad trigger and first strike compose (scratch target/census-scratch/g3-01/seifer-partial.card is playable); 'attacking one of your opponents' as a predicate of the attacker is a possible second gap (attack-target is an expression, unchecked)",
+     "rule": "509.3c, 509.1h",
+     "pattern": "becomes blocked by (two|three|four)|blocked by (two|three) or more",
+     "corpus_matches": 2,
+     "sentence": "Whenever a creature attacking one of your opponents becomes blocked by two or more creatures, that attacking creature gains deathtouch until end of turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "4cb86fb6-3e06-4c67-aee0-d5952178f664",
+   "name": "Nicanzil, Current Conductor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/explore-event-pattern",
+     "construct": "an event pattern '(explores x PRED)' for a permanent exploring (701.44b), with the revealed card's type (land / nonland) readable by the trigger. `explores` is an unknown event pattern in the compiler (Shadowed Caravel, already in cards/oracle, doesn't compile either). The put-a-land-from-hand part composes (scratch target/census-scratch/g3-01/nicanzil-partial.card)",
+     "rule": "701.44b",
+     "pattern": "(whenever|when) (a|one or more|another|each)?[^.,]{0,60}\\bexplores?\\b",
+     "corpus_matches": 5,
+     "sentence": "Whenever a creature you control explores a land card / a nonland card, ..."
+    }
+   ]
+  },
+  {
+   "oracle_id": "34e1477a-c0fb-4364-bb93-04a85c0c2517",
+   "name": "Mu Yanling",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "308e551a-6d60-4a28-9e22-1181995ca068",
+   "name": "Bleeding Edge",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "67f68a0f-bd3d-47ba-ad99-95c1a2acd170",
+   "name": "Library of Lat-Nam",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Library of Lat-Nam: 'an opponent chooses one' written as (choose-player o (opponents) :by you) then (choose-number k :by o :max 1) selecting between two branches of a spell body, since choose-one modes are chosen by the controller on cast. Check that a resolution-time choice by an opponent is the right reading (the card's modes are chosen on resolution).",
+  "Orochi Soul-Reaver: (manifest (top-of-library p 1)) manifests another player's top card; confirm the manifested creature comes under the ability controller's control (701.40a).",
+  "Urza's Bauble: 'at random' is choose-random over the target player's hand, the look is look-at you; the delayed draw is (delayed (step-begins upkeep) :next-turn ...).",
+  "Brand of Ill Omen: (affect (controller-of (enchanted)) (cant-cast creature)), cumulative upkeep from the prelude keyword.",
+  "Galvanizing Tenor: blocked only because of departed opponents; if the reviewer accepts ignoring them, the sum-over/(/ 1 (+ 1 n)) composition in target/census-scratch/g3-01/tenor-try.card is playable."
+ ]
+}

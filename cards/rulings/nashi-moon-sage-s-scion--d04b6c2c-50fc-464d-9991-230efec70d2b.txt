@@ -1,0 +1,14 @@
+name: Nashi, Moon Sage's Scion
+oracle_id: d04b6c2c-50fc-464d-9991-230efec70d2b
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Although the Ninja is attacking, it was never declared as an attacking creature (for purposes of abilities that trigger whenever a creature attacks, for example).
+- 2022-02-18 (wotc): As you activate a ninjutsu ability, you reveal the Ninja card in your hand and return the attacking creature. The Ninja card stays revealed and isn't put onto the battlefield until the ability resolves. If it leaves your hand before then, it won't enter the battlefield at all.
+- 2022-02-18 (wotc): If a creature in combat has first strike or double strike, you can activate the ninjutsu ability during the first-strike combat damage step. The Ninja will deal combat damage during the regular combat damage step, even if it has first strike.
+- 2022-02-18 (wotc): If you cast a spell with {X} in its mana cost this way, the only legal choice for X is 0.
+- 2022-02-18 (wotc): Puff of smoke not included.
+- 2022-02-18 (wotc): The creature with ninjutsu enters the battlefield attacking the same player or planeswalker that the returned creature was attacking. This is a rule specific to ninjutsu; in other cases, when a creature is put onto the battlefield attacking, that creature's controller chooses which player or planeswalker it's attacking.
+- 2022-02-18 (wotc): The ninjutsu ability can be activated during the declare blockers step, combat damage step, or end of combat step. In most cases (see below), if you wait until the combatdamage step or end of combat step, it will be after combat damage has been dealt, so the Ninja won't deal combat damage.
+- 2022-02-18 (wotc): The ninjutsu ability can be activated only after blockers have been declared. Before then, attacking creatures are neither blocked nor unblocked.
+- 2022-02-18 (wotc): You may only cast a spell this way by paying the appropriate amount of life. You may not pay its normal cost and may not pay any other alternative costs. You may still pay for additional costs, such as kicker costs. If the spell has mandatory additional costs, you must pay those.
+- 2022-02-18 (wotc): You must follow all normal timing rules when casting a spell or playing a land this way. For example, you cannot normally play a land card this way if you have already played a land this turn.

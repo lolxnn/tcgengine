@@ -1,0 +1,9 @@
+name: Cenote Scout
+oracle_id: ec3911c0-686f-4c78-838d-a683eed6c01c
+layout: normal
+mana_cost: {G}
+type_line: Creature — Merfolk Scout
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+keywords: Explore

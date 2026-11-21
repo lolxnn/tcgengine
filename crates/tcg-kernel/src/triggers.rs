@@ -106,6 +106,7 @@ fn kernel_only(e: &Event) -> bool {
             | Event::EndEffect { .. }
             | Event::Link { .. }
             | Event::JoinCombat { .. }
+            | Event::WillEnterTransformed { .. }
             | Event::WatchFailed { .. }
             | Event::EndTurn
     )

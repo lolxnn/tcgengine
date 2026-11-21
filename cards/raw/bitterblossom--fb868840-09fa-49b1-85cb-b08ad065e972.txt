@@ -1,0 +1,7 @@
+name: Bitterblossom
+oracle_id: fb868840-09fa-49b1-85cb-b08ad065e972
+layout: normal
+mana_cost: {1}{B}
+type_line: Kindred Enchantment — Faerie
+oracle_text:
+  At the beginning of your upkeep, you lose 1 life and create a 1/1 black Faerie Rogue creature token with flying.

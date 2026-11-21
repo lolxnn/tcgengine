@@ -1,0 +1,9 @@
+name: Dystopia
+oracle_id: d0e6203b-cef2-470f-8c79-7b139290e2d5
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Cumulative upkeep—Pay 1 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+  At the beginning of each player's upkeep, that player sacrifices a green or white permanent of their choice.
+keywords: Cumulative upkeep

@@ -73,6 +73,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         }
         "set-types" => Mod::SetTypes(types(&l[1..])?),
         "add-types" => Mod::AddTypes(types(&l[1..])?),
+        "all-creature-types" => Mod::AllCreatureTypes,
+        "no-creature-types" => Mod::NoCreatureTypes,
         "remove-supertypes" => Mod::RemoveSupertypes(
             l[1..]
                 .iter()

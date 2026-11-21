@@ -2467,3 +2467,102 @@ fn madness() {
         assert!(v.exile.is_empty());
     }
 }
+
+/// 712.14: a double-faced card put onto the battlefield transformed enters back face up (its
+/// back face's enters trigger fires); a card without a back face enters as it is.
+/// CR: 712.14
+#[test]
+fn enters_transformed() {
+    let src = r#"(card "Two Faced" (cost {5}) (types creature) (pt 1 1)
+  (back-face "Back Side" (types creature) (colors black) (pt 4 4)
+    (triggered (enters x (is this)) (gain-life you 7))))
+(card "One Faced" (cost {5}) (types creature) (pt 2 2))
+(card "Raise Turned" (cost {0}) (types sorcery)
+  (spell (for-each c (cards-in you graveyard creature) (move c :to battlefield :transformed))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { graveyard: vec!["Two Faced", "One Faced"], hand: vec!["Raise Turned"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Raise Turned", &[], vec![]);
+    settle_all(&mut d);
+    let names: Vec<String> = d.game.battlefield().iter().filter_map(|&o| d.game.chars(o).map(|c| c.name)).collect();
+    assert!(names.contains(&"Back Side".to_string()), "{names:?}");
+    assert!(names.contains(&"One Faced".to_string()), "{names:?}");
+    assert_eq!(d.game.life(P0), 27, "the back face's enters trigger");
+}
+
+/// 122.5: move counters: one of the kind the controller picks among the source's kinds, or all of
+/// every kind; never onto the same object.
+/// CR: 122.5
+#[test]
+fn move_counters() {
+    let src = r#"(card "Bear A" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
+(card "Elf B" (cost {0}) (types creature) (subtypes elf) (pt 2 2))
+(card "Rig" (cost {0}) (types sorcery)
+  (spell (for-each c (permanents (subtype bear)) (put-counters c +1/+1 2) (put-counters c charge 1))))
+(card "Move One" (cost {0}) (types sorcery)
+  (spell (for-each a (permanents (subtype bear)) (for-each b (permanents (subtype elf)) (move-counters a b 1)))))
+(card "Move All" (cost {0}) (types sorcery)
+  (spell (for-each a (permanents (subtype bear)) (for-each b (permanents (subtype elf)) (move-counters a b)))))"#;
+    let counters = |d: &tcg_harness::Driver, sub: &str| -> Vec<(String, u32)> {
+        let o = d
+            .game
+            .battlefield()
+            .iter()
+            .copied()
+            .find(|&o| d.game.chars(o).is_some_and(|c| c.subtypes.iter().any(|s| s == sub)))
+            .unwrap();
+        let mut v = d.game.view(Audience::Omniscient).battlefield.iter().find(|x| x.id == o).unwrap().counters.clone();
+        v.sort();
+        v
+    };
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Bear A", "Elf B"], hand: vec!["Rig", "Move One", "Move All"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Rig", &[], vec![]);
+    settle_all(&mut d);
+    d.cast(P0, "Move One", &[], vec![]);
+    // Two kinds: the controller picks one (index 0 of +1/+1, charge in name order: +1/+1).
+    for _ in 0..20 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseNumber { max, .. }) => {
+                assert_eq!(max, 1, "two kinds to pick from");
+                d.answer(Response::Number(0));
+            }
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            _ => break,
+        }
+    }
+    assert_eq!(counters(&d, "elf"), vec![("+1/+1".to_string(), 1)]);
+    d.cast(P0, "Move All", &[], vec![]);
+    settle_all(&mut d);
+    assert!(counters(&d, "bear").is_empty());
+    assert_eq!(counters(&d, "elf"), vec![("+1/+1".to_string(), 2), ("charge".to_string(), 1)]);
+}
+
+/// 205.3m: an effect making a creature every creature type, and one taking all its creature
+/// types away (its other subtypes stay).
+/// CR: 205.3m, 613.1d
+#[test]
+fn all_and_no_creature_types() {
+    let src = r#"(card "Every Type" (cost {0}) (types enchantment)
+  (static (affect (permanents (and creature (subtype bear))) (all-creature-types))))
+(card "No Type" (cost {0}) (types enchantment)
+  (static (affect (permanents (and artifact creature)) (no-creature-types))))
+(card "Golem Gear" (cost {0}) (types artifact creature) (subtypes equipment golem) (pt 1 1))"#;
+    let d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Every Type", "No Type", "Runeclaw Bear", "Golem Gear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let find = |name: &str| {
+        d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == name)).unwrap()
+    };
+    let bear = d.game.chars(find("Runeclaw Bear")).unwrap();
+    assert!(bear.subtypes.iter().any(|s| s == "kraken") && bear.subtypes.iter().any(|s| s == "elf"));
+    let gear = d.game.chars(find("Golem Gear")).unwrap();
+    assert_eq!(gear.subtypes, vec!["equipment".to_string()], "the creature type gone, the artifact type kept");
+}

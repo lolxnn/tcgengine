@@ -76,6 +76,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 cause,
                 attacking,
                 attacks,
+                transformed: named.contains_key("transformed"),
             }
         }
         "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },

@@ -372,6 +372,13 @@ impl Game {
                 let bits = ev(set).objects().into_iter().filter_map(cv).fold(0u8, |m, c| m | (c.colors & 0x1f));
                 Value::Int(i64::from(bits.count_ones()))
             }
+            Expr::CounterKinds(o) => {
+                let id = ev(o).objects().first().copied();
+                let n = id
+                    .and_then(|i| self.state.object(i))
+                    .map_or(0, |x| x.counters.iter().filter(|(_, n)| *n > 0).count());
+                Value::Int(n as i64)
+            }
             Expr::NamesAmong(set) => {
                 let mut seen: Vec<alloc::string::String> = Vec::new();
                 for o in ev(set).objects() {

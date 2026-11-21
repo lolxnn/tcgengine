@@ -1,0 +1,15 @@
+(card "Book of Mazarbul"
+  (oracle-id "4598c221-b111-4bde-b4dc-673186c4efe6")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Amass Orcs 1.
+  (chapter 1 (amass you orc 1))
+  ; II — Amass Orcs 2.
+  (chapter 2 (amass you orc 2))
+  ; III — Creatures you control get +1/+0 and gain menace until end of turn.
+  (chapter 3
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 0) (add-ability (keyword menace))))))

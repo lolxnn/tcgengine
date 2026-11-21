@@ -1,0 +1,11 @@
+(card "Abandon Reason"
+  (oracle-id "fa43793d-a215-4a64-a09c-ed9799f745a4")
+  (cost {2}{R})
+  (types instant)
+  ; Up to two target creatures each get +1/+0 and gain first strike until end of turn.
+  (spell
+    (target ts (permanents creature) :up-to 2)
+    (for-each t ts
+      (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword first-strike))))))
+  ; Madness {1}{R}
+  (keyword madness {1}{R}))

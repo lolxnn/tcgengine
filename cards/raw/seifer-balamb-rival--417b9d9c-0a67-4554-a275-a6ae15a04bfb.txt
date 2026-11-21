@@ -1,0 +1,11 @@
+name: Seifer, Balamb Rival
+oracle_id: 417b9d9c-0a67-4554-a275-a6ae15a04bfb
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Legendary Creature — Human Mercenary
+power/toughness: 4/3
+oracle_text:
+  First strike
+  Whenever you attack a player, goad target creature that player controls.
+  Whenever a creature attacking one of your opponents becomes blocked by two or more creatures, that attacking creature gains deathtouch until end of turn.
+keywords: Goad, First strike

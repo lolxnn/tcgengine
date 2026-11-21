@@ -1,0 +1,10 @@
+name: The Master, Mesmerist
+oracle_id: 306b6b9b-f488-4ea8-9f5e-9e8e7354df64
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Time Lord Rogue
+power/toughness: 3/3
+oracle_text:
+  {T}: Target creature an opponent controls with power less than or equal to The Master's power gains skulk until end of turn. Goad it. (A creature with skulk can't be blocked by creatures with greater power.)
+  Whenever a creature with skulk deals combat damage to one of your opponents, put a +1/+1 counter on The Master and draw a card.
+keywords: Goad

@@ -1,0 +1,10 @@
+(card "Just the Wind"
+  (oracle-id "761ebd6a-8f53-46fa-b3cd-16616b773007")
+  (cost {1}{U})
+  (types instant)
+  ; Return target creature to its owner's hand.
+  (spell
+    (target t creature-permanent)
+    (move t :to hand))
+  ; Madness {U}
+  (keyword madness {U}))

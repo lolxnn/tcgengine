@@ -1,0 +1,10 @@
+name: Krovikan Fetish
+oracle_id: 20c7630d-a97f-4f09-9ec5-b7a1739107de
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+  Enchanted creature gets +1/+1.
+keywords: Enchant

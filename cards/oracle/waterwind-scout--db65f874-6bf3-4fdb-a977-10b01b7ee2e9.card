@@ -1,0 +1,15 @@
+(card "Waterwind Scout"
+  (oracle-id "db65f874-6bf3-4fdb-a977-10b01b7ee2e9")
+  (cost {2}{U})
+  (types creature)
+  (subtypes merfolk scout)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, create a Map token.
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Map" (types artifact) (subtypes map)
+        (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (explore t))))))

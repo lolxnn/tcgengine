@@ -1,0 +1,10 @@
+name: Mu Yanling
+oracle_id: 34e1477a-c0fb-4364-bb93-04a85c0c2517
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Legendary Planeswalker — Yanling
+loyalty: 5
+oracle_text:
+  +2: Target creature can't be blocked this turn.
+  −3: Draw two cards.
+  −10: Tap all creatures your opponents control. You take an extra turn after this one.

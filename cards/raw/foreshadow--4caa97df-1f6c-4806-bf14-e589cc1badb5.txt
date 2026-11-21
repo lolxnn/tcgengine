@@ -1,0 +1,9 @@
+name: Foreshadow
+oracle_id: 4caa97df-1f6c-4806-bf14-e589cc1badb5
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Choose a card name, then target opponent mills a card. If a card with the chosen name was milled this way, you draw a card.
+  Draw a card at the beginning of the next turn's upkeep.
+keywords: Mill
