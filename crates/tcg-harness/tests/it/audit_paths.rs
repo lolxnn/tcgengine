@@ -974,3 +974,31 @@ fn aura_entering_without_being_cast() {
         }
     }
 }
+
+/// 303.4g: an Aura token with nothing it could enchant isn't created; with something, it's
+/// attached as it enters (303.4f).
+/// CR: 303.4f, 303.4g
+#[test]
+fn aura_token_with_nothing_to_enchant() {
+    let src = r#"(card "Aura Maker" (cost {0}) (types sorcery)
+  (spell (create-tokens 1 (token "Aura Tok" (types enchantment) (subtypes aura) (enchant creature)
+    (triggered (enters x (is this)) (gain-life you 3))))))"#;
+    for creature in [false, true] {
+        let battlefield = if creature { vec!["Runeclaw Bear"] } else { Vec::new() };
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield, hand: vec!["Aura Maker"], ..Spec::default() },
+            Spec::default(),
+        );
+        cast_as(&mut d, "Aura Maker", tcg_kernel::CastFace::Front, None);
+        let v = d.game.view(Audience::Omniscient);
+        let tok = v.battlefield.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Aura Tok"));
+        if creature {
+            assert!(tok.expect("created").attached.is_some());
+            assert_eq!(d.game.life(P0), 23);
+        } else {
+            assert!(tok.is_none(), "not created");
+            assert_eq!(d.game.life(P0), 20);
+        }
+    }
+}

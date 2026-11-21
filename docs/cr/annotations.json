@@ -1072,7 +1072,7 @@
     },
     {
       "rule": "303.4g",
-      "reasoning": "With nothing it could enchant, the move doesn't happen: the Aura stays in its zone (and its enters trigger never fires). Tokens and Auras from the stack aren't handled here yet. Test audit_paths::aura_entering_without_being_cast.",
+      "reasoning": "With nothing it could enchant: the move doesn't happen (it stays in its zone); from the stack (not resolving as an Aura spell) it goes to the graveyard instead; a token isn't created (its staged object ceases to exist). Its enters trigger never fires. Tests audit_paths::aura_entering_without_being_cast, aura_token_with_nothing_to_enchant.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],

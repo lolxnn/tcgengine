@@ -151,7 +151,8 @@ impl Game {
             if let Event::Move { object, to: Zone::Battlefield, controller, .. } = f.queue[0].event
                 && !f.queue[0].aura_asked
                 && let Some(o) = self.state.object(object).cloned()
-                && !matches!(o.zone, Zone::Stack | Zone::Staging)
+                // (A resolving Aura spell attaches to its target, 303.4f's exception.)
+                && !(o.zone == Zone::Stack && f.queue[0].cause == Cause::Resolve)
                 && self.db.def(o.card).subtypes.iter().any(|s| s == "aura")
             {
                 f.queue[0].aura_asked = true;
@@ -206,7 +207,19 @@ impl Game {
                         })
                         .collect();
                     if objs.is_empty() && players.is_empty() {
-                        f.queue.remove(0);
+                        // 303.4g: it stays in its zone; from the stack it goes to its owner's
+                        // graveyard instead; a token isn't created.
+                        match o.zone {
+                            Zone::Stack => {
+                                if let Event::Move { to, .. } = &mut f.queue[0].event {
+                                    *to = Zone::Graveyard;
+                                }
+                            }
+                            Zone::Staging => f.queue[0].event = Event::CeaseToExist { object },
+                            _ => {
+                                f.queue.remove(0);
+                            }
+                        }
                         continue;
                     }
                     // One possibility: no choice to make.
