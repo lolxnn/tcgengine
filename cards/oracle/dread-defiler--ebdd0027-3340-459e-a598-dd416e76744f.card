@@ -1,0 +1,12 @@
+(card "Dread Defiler"
+  (oracle-id "ebdd0027-3340-459e-a598-dd416e76744f")
+  (cost {6}{B})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 6 8)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {3}{C}, Exile a creature card from your graveyard: Target opponent loses life equal to the exiled card's power. ({C} represents colorless mana.)
+  (activated (cost {3}{C} (exile-from g (cards-in you graveyard creature)))
+    (target p (opponents))
+    (lose-life p (power g))))

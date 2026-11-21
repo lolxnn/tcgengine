@@ -1,0 +1,10 @@
+name: Prophet of Distortion
+oracle_id: 6bc82093-0246-4c60-bf30-0b605bef01cd
+layout: normal
+mana_cost: {U}
+type_line: Creature — Eldrazi Drone
+power/toughness: 1/2
+oracle_text:
+  Devoid (This card has no color.)
+  {3}{C}: Draw a card. ({C} represents colorless mana.)
+keywords: Devoid

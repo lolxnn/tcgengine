@@ -1,0 +1,9 @@
+name: It That Heralds the End
+oracle_id: c14ac951-329d-452b-be75-5c72166cd9c7
+layout: normal
+mana_cost: {1}{C}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/2
+oracle_text:
+  Colorless spells you cast with mana value 7 or greater cost {1} less to cast.
+  Other colorless creatures you control get +1/+1.

@@ -1,0 +1,5 @@
+name: Walker of the Wastes
+oracle_id: fb818376-6e87-4aa3-a050-4b5f82942593
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): The last ability applies only if Walker of the Wastes is on the battlefield.

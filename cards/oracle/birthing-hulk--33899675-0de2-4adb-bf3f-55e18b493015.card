@@ -1,0 +1,15 @@
+(card "Birthing Hulk"
+  (oracle-id "33899675-0de2-4adb-bf3f-55e18b493015")
+  (cost {6}{G})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 5 4)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; When this creature enters, create two 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."
+  (triggered (enters x (is this))
+    (create-tokens 2
+      (token "Eldrazi Scion" (types creature) (subtypes eldrazi scion) (pt 1 1)
+        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))))
+  ; {1}{C}: Regenerate this creature.
+  (activated (cost {1}{C}) (regenerate this)))

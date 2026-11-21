@@ -1,0 +1,9 @@
+name: Rise of the Eldrazi
+oracle_id: 982f70af-077f-40df-b2fe-7c80ebcc7712
+layout: normal
+mana_cost: {9}{C}{C}{C}
+type_line: Sorcery
+oracle_text:
+  This spell can't be countered.
+  Destroy target permanent. Target player draws four cards. Take an extra turn after this one.
+  Exile Rise of the Eldrazi.

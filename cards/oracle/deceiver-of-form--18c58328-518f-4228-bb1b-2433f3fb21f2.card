@@ -1,0 +1,18 @@
+(card "Deceiver of Form"
+  (oracle-id "18c58328-518f-4228-bb1b-2433f3fb21f2")
+  (cost {6}{C})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 8 8)
+  ; ({C} represents colorless mana.)
+  ; At the beginning of combat on your turn, reveal the top card of your library. If a creature card is revealed this way, you may have creatures you control other than this creature become copies of that card until end of turn. You may put that card on the bottom of your library.
+  ; (707.2c: the copiable values are fixed as the effect begins, so moving the card afterwards
+  ; doesn't end the copies.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose c (top-of-library you 1) :by you)
+    (reveal c)
+    (if (holds c creature)
+      (may :by you
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you) other)) (copy-of c)))))
+    (may :by you (move c :to library :position bottom))))

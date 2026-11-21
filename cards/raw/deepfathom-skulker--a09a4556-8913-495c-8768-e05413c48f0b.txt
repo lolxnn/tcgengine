@@ -1,0 +1,11 @@
+name: Deepfathom Skulker
+oracle_id: a09a4556-8913-495c-8768-e05413c48f0b
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Eldrazi
+power/toughness: 4/4
+oracle_text:
+  Devoid (This card has no color.)
+  Whenever a creature you control deals combat damage to a player, you may draw a card.
+  {3}{C}: Target creature can't be blocked this turn. ({C} represents colorless mana.)
+keywords: Devoid

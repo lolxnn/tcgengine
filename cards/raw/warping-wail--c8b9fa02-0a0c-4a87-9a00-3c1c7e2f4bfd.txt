@@ -1,0 +1,11 @@
+name: Warping Wail
+oracle_id: c8b9fa02-0a0c-4a87-9a00-3c1c7e2f4bfd
+layout: normal
+mana_cost: {1}{C}
+type_line: Instant
+oracle_text:
+  ({C} represents colorless mana.)
+  Choose one —
+  • Exile target creature with power or toughness 1 or less.
+  • Counter target sorcery spell.
+  • Create a 1/1 colorless Eldrazi Scion creature token. It has "Sacrifice this token: Add {C}."

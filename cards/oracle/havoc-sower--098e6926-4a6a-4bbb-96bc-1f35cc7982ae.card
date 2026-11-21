@@ -1,0 +1,10 @@
+(card "Havoc Sower"
+  (oracle-id "098e6926-4a6a-4bbb-96bc-1f35cc7982ae")
+  (cost {3}{B})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 3 3)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {1}{C}: This creature gets +2/+1 until end of turn. ({C} represents colorless mana.)
+  (activated (cost {1}{C}) (effect :end-of-turn (affect this (modify-pt 2 1)))))

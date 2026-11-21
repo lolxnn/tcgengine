@@ -1,0 +1,14 @@
+(card "Selective Obliteration"
+  (oracle-id "9f95027a-5f04-48b4-99a0-8913be3a520a")
+  (cost {3}{C}{C})
+  (types sorcery)
+  ; Each player chooses a color. Then exile each permanent unless it's colorless or it's only the color its controller chose.
+  ; Ruling: players choose in turn order, starting with the active player; each choice matters
+  ; only for the permanents that player controls. All are exiled at once, after every choice.
+  (spell
+    (as doomed
+      (for-each q (players)
+        (choose-color c :by q)
+        (yield (permanents (and (controlled-by q) (not colorless)
+                                (not (and monocolored (color-is c))))))))
+    (exile doomed)))

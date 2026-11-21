@@ -1,0 +1,8 @@
+name: Sea Gate Wreckage
+oracle_id: 91f34686-cb96-49c0-b4a7-49dd1fd076e2
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}. ({C} represents colorless mana.)
+  {2}{C}, {T}: Draw a card. Activate only if you have no cards in hand.

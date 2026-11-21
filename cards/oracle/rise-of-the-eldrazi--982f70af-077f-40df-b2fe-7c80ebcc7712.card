@@ -1,0 +1,15 @@
+(card "Rise of the Eldrazi"
+  (oracle-id "982f70af-077f-40df-b2fe-7c80ebcc7712")
+  (cost {9}{C}{C}{C})
+  (types sorcery)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Destroy target permanent. Target player draws four cards. Take an extra turn after this one.
+  ; Exile Rise of the Eldrazi.
+  (spell
+    (target t (permanents any))
+    (target p (players))
+    (destroy t)
+    (draw p 4)
+    (extra-turn you)
+    (move this :to exile)))

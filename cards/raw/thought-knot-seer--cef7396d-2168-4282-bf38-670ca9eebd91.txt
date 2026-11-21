@@ -1,0 +1,10 @@
+name: Thought-Knot Seer
+oracle_id: cef7396d-2168-4282-bf38-670ca9eebd91
+layout: normal
+mana_cost: {3}{C}
+type_line: Creature — Eldrazi
+power/toughness: 4/4
+oracle_text:
+  ({C} represents colorless mana.)
+  When this creature enters, target opponent reveals their hand. You choose a nonland card from it and exile that card.
+  When this creature leaves the battlefield, target opponent draws a card.

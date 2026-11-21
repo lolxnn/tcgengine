@@ -1,0 +1,10 @@
+name: Essence Depleter
+oracle_id: 19ea37cc-e715-4a3c-87f3-5ed9d44f42d9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/3
+oracle_text:
+  Devoid (This card has no color.)
+  {1}{C}: Target opponent loses 1 life and you gain 1 life. ({C} represents colorless mana.)
+keywords: Devoid

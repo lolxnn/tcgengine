@@ -1,0 +1,10 @@
+name: Immobilizer Eldrazi
+oracle_id: 416f9656-9247-4ef2-971b-1515fc8e031b
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/1
+oracle_text:
+  Devoid (This card has no color.)
+  {2}{C}: Each creature with toughness greater than its power can't block this turn. ({C} represents colorless mana.)
+keywords: Devoid

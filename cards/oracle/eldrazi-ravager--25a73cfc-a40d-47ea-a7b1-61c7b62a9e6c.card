@@ -1,0 +1,13 @@
+(card "Eldrazi Ravager"
+  (oracle-id "25a73cfc-a40d-47ea-a7b1-61c7b62a9e6c")
+  (cost {5}{C})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 6 6)
+  ; Annihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent of their choice.)
+  (keyword annihilator 1)
+  ; Sacrifice two Eldrazi: Return this card from your graveyard to your hand.
+  (activated (cost (sacrifice s (permanents (and (subtype eldrazi) (controlled-by you))) :count 2)) :zone graveyard
+    (move this :to hand))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

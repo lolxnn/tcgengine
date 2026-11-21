@@ -1,0 +1,10 @@
+(card "Inversion Behemoth"
+  (oracle-id "fedcb737-723b-4a38-b86c-dad6ac7bec7b")
+  (cost {2}{C}{C})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 2 9)
+  ; At the beginning of combat on your turn, switch the power and toughness of each of any number of target creatures until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target ts creature-permanent :any-number)
+    (effect :end-of-turn (affect ts (switch-pt)))))

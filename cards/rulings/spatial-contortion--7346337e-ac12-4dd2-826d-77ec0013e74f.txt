@@ -1,0 +1,5 @@
+name: Spatial Contortion
+oracle_id: 7346337e-ac12-4dd2-826d-77ec0013e74f
+source: Scryfall rulings API
+
+- 2021-02-01 (scryfall): Spatial Contortion is banned in Pauper (not just non-legal), due to a special case on MTGO: https://magic.wizards.com/en/articles/archive/news/january-21-2019-banned-and-restricted-announcement

@@ -1,0 +1,9 @@
+name: Null Elemental Blast
+oracle_id: ec7699e3-ce56-46e4-9e4d-5ed2bd5fca83
+layout: normal
+mana_cost: {C}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Counter target multicolored spell.
+  • Destroy target multicolored permanent.

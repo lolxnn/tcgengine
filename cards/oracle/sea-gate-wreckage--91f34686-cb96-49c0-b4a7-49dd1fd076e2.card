@@ -1,0 +1,7 @@
+(card "Sea Gate Wreckage"
+  (oracle-id "91f34686-cb96-49c0-b4a7-49dd1fd076e2")
+  (types land)
+  ; {T}: Add {C}. ({C} represents colorless mana.)
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}{C}, {T}: Draw a card. Activate only if you have no cards in hand.
+  (activated (cost {2}{C} (tap)) :if (= (count (cards-in you hand)) 0) (draw you 1)))

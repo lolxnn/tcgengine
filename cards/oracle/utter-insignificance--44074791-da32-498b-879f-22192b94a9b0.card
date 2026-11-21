@@ -1,0 +1,13 @@
+(card "Utter Insignificance"
+  (oracle-id "44074791-da32-498b-879f-22192b94a9b0")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature loses all abilities and has base power and toughness 1/1.
+  (static (affect (enchanted) (lose-all-abilities) (set-base-pt 1 1)))
+  ; {2}{C}: Exile enchanted creature.
+  (activated (cost {2}{C}) (exile (enchanted))))

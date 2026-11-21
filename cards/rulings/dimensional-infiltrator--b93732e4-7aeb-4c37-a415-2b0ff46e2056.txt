@@ -1,0 +1,5 @@
+name: Dimensional Infiltrator
+oracle_id: b93732e4-7aeb-4c37-a415-2b0ff46e2056
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): You choose whether to return Dimensional Infiltrator to its owner’s hand as its ability resolves. If the exiled card is a land card, you can’t wait and return Dimensional Infiltrator at a later time.

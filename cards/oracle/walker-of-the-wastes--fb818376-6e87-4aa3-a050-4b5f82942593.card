@@ -1,0 +1,12 @@
+(card "Walker of the Wastes"
+  (oracle-id "fb818376-6e87-4aa3-a050-4b5f82942593")
+  (cost {4}{C})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; This creature gets +1/+1 for each land you control named Wastes.
+  (static (affect this
+    (modify-pt (count (permanents (and land (controlled-by you) (name "Wastes"))))
+               (count (permanents (and land (controlled-by you) (name "Wastes"))))))))

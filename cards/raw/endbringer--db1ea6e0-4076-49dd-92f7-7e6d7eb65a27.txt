@@ -1,0 +1,11 @@
+name: Endbringer
+oracle_id: db1ea6e0-4076-49dd-92f7-7e6d7eb65a27
+layout: normal
+mana_cost: {5}{C}
+type_line: Creature — Eldrazi
+power/toughness: 5/5
+oracle_text:
+  Untap this creature during each other player's untap step.
+  {T}: This creature deals 1 damage to any target.
+  {C}, {T}: Target creature can't attack or block this turn.
+  {C}{C}, {T}: Draw a card.

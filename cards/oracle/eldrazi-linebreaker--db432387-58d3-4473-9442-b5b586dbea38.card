@@ -1,0 +1,15 @@
+(card "Eldrazi Linebreaker"
+  (oracle-id "db432387-58d3-4473-9442-b5b586dbea38")
+  (cost {1}{C}{R})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 3 3)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Trample
+  (keyword trample)
+  ; At the beginning of combat on your turn, target creature you control gains haste and gets +X/+0 until end of turn, where X is the number of Eldrazi you control.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (let n (count (permanents (and (subtype eldrazi) (controlled-by you)))))
+    (effect :end-of-turn (affect t (add-ability (keyword haste)) (modify-pt n 0)))))

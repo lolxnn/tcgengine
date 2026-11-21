@@ -1,0 +1,9 @@
+name: Deceiver of Form
+oracle_id: 18c58328-518f-4228-bb1b-2433f3fb21f2
+layout: normal
+mana_cost: {6}{C}
+type_line: Creature — Eldrazi
+power/toughness: 8/8
+oracle_text:
+  ({C} represents colorless mana.)
+  At the beginning of combat on your turn, reveal the top card of your library. If a creature card is revealed this way, you may have creatures you control other than this creature become copies of that card until end of turn. You may put that card on the bottom of your library.

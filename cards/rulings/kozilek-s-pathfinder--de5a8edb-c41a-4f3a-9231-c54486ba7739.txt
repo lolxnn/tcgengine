@@ -1,0 +1,5 @@
+name: Kozilek's Pathfinder
+oracle_id: de5a8edb-c41a-4f3a-9231-c54486ba7739
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Activating the ability once Kozilek’s Pathfinder has been legally blocked won’t change or undo that block.

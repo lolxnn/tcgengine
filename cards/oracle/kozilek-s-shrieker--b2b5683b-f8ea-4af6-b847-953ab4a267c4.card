@@ -1,0 +1,11 @@
+(card "Kozilek's Shrieker"
+  (oracle-id "b2b5683b-f8ea-4af6-b847-953ab4a267c4")
+  (cost {2}{B})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 3 2)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {C}: This creature gets +1/+0 and gains menace until end of turn.
+  (activated (cost {C})
+    (effect :end-of-turn (affect this (modify-pt 1 0) (add-ability (keyword menace))))))

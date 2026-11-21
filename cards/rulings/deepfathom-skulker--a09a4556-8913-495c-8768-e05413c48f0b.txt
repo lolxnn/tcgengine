@@ -1,0 +1,5 @@
+name: Deepfathom Skulker
+oracle_id: a09a4556-8913-495c-8768-e05413c48f0b
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Activating Deepfathom Skulker’s last ability after it’s been legally blocked won’t change or undo that block. The declare attackers step is the last time you can activate the ability and have it be effective.

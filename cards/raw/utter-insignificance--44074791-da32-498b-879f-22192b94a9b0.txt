@@ -1,0 +1,11 @@
+name: Utter Insignificance
+oracle_id: 44074791-da32-498b-879f-22192b94a9b0
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature loses all abilities and has base power and toughness 1/1.
+  {2}{C}: Exile enchanted creature.
+keywords: Enchant, Flash

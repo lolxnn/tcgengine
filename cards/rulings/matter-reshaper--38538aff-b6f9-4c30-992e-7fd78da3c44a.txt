@@ -1,0 +1,6 @@
+name: Matter Reshaper
+oracle_id: 38538aff-b6f9-4c30-992e-7fd78da3c44a
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): If you don’t put the card onto the battlefield for any reason, you put the card into your hand.
+- 2016-01-22 (wotc): If you put an Aura card onto the battlefield this way, you choose what it enchants as it enters the battlefield. You must be able to choose a legal player or permanent or you can’t put the Aura onto the battlefield.

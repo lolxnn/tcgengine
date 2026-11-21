@@ -1,0 +1,12 @@
+name: Kozilek's Command
+oracle_id: 2f2c549d-0293-4b9d-b9a8-ff392800f3a5
+layout: normal
+mana_cost: {X}{C}{C}
+type_line: Kindred Instant — Eldrazi
+oracle_text:
+  Choose two —
+  • Target player creates X 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+  • Target player scries X, then draws a card.
+  • Exile target creature with mana value X or less.
+  • Exile up to X target cards from graveyards.
+keywords: Scry

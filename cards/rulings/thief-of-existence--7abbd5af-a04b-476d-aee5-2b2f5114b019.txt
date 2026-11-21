@@ -1,0 +1,11 @@
+name: Thief of Existence
+oracle_id: 7abbd5af-a04b-476d-aee5-2b2f5114b019
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A card with devoid is just colorless. It's not colorless and the colors of mana in its mana cost.
+- 2024-06-07 (wotc): Devoid doesn't affect the color identity of the card for the purposes of the Commander variant. For example, while Abstruse Appropriation is colorless because it has devoid, its color identity is still white and black, and it can't be included in a Commander deck where the commander's color identity doesn't include both white and black.
+- 2024-06-07 (wotc): Devoid works in all zones, not just on the battlefield.
+- 2024-06-07 (wotc): If a card loses devoid, it will still be colorless. This is because effects that change an object's color (like the one created by devoid) are considered before the object loses devoid.
+- 2024-06-07 (wotc): If the target of Thief of Existence's triggered ability is illegal as the ability tries to resolve, it won't resolve and none of its effects will happen. Thief of Existence won't gain another ability.
+- 2024-06-07 (wotc): Other cards and abilities can give a card with devoid a color. If that happens, it's just the new color, not that color and colorless.
+- 2024-06-07 (wotc): Thief of Existence's triggered ability will resolve before Thief of Existence does. If Thief of Existence is countered or otherwise leaves the stack in response to that triggered ability, the triggered ability will still resolve as normal.

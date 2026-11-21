@@ -1,0 +1,5 @@
+name: Glaring Fleshraker
+oracle_id: 0ffce5e0-6b1d-4d1a-9318-1a1a219df532
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Glaring Fleshraker's first ability goes on the stack above the spell that caused it to trigger and resolves first. It resolves even if that spell is countered or otherwise leaves the stack.

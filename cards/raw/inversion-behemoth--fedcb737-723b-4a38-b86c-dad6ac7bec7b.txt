@@ -1,0 +1,8 @@
+name: Inversion Behemoth
+oracle_id: fedcb737-723b-4a38-b86c-dad6ac7bec7b
+layout: normal
+mana_cost: {2}{C}{C}
+type_line: Creature — Eldrazi
+power/toughness: 2/9
+oracle_text:
+  At the beginning of combat on your turn, switch the power and toughness of each of any number of target creatures until end of turn.

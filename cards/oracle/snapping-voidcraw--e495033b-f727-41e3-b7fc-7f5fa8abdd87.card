@@ -1,0 +1,12 @@
+(card "Snapping Voidcraw"
+  (oracle-id "e495033b-f727-41e3-b7fc-7f5fa8abdd87")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes eldrazi turtle)
+  (pt 1 3)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}))
+  ; {3}{C}, {T}: Draw a card.
+  (activated (cost {3}{C} (tap)) (draw you 1)))

@@ -1,0 +1,6 @@
+name: Calamity of the Titans
+oracle_id: 4bb3edc5-2616-4d0d-b9dc-32ed79f38f67
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): The colorless creature card stays revealed until Calamity of the Titans leaves the stack.
+- 2023-07-28 (wotc): The colorless creature card you reveal doesn't have to still be in your hand as Calamity of the Titans resolves. If it's not, use its mana value as it last existed in your hand.

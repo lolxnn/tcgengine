@@ -1,0 +1,11 @@
+name: Mindmelter
+oracle_id: dbcceed6-51a9-4ab4-b9a8-d65140661195
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/2
+oracle_text:
+  Devoid (This card has no color.)
+  This creature can't be blocked.
+  {3}{C}: Target opponent exiles a card from their hand. Activate only as a sorcery. ({C} represents colorless mana.)
+keywords: Devoid

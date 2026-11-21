@@ -1217,6 +1217,14 @@
       "text_hash": "a6793cacdbdc695a"
     },
     {
+      "rule": "400.7a",
+      "reasoning": "When a spell moves from the stack to the battlefield, effects whose rules all change characteristics or control (Affect rules) remap their sets to the new permanent (relocate). Test k8_doubts::an_effect_on_a_permanent_spell_follows_it_onto_the_battlefield (Lifelace); the test once asserted the opposite.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "ce28832309a1346d"
+    },
+    {
       "rule": "400.7f",
       "status": "implemented",
       "reasoning": "new-object follows the most recent zone change of this turn, if that object still exists (Angelic Destiny).",
@@ -2242,6 +2250,14 @@
         "k2"
       ],
       "text_hash": "c00e73c052579bd9"
+    },
+    {
+      "rule": "608.2g",
+      "reasoning": "(as s (play-free X)) and (as s (cast-paying X COST)) bind the spell the cast put on the stack (Capture::Cast: the first Cast event after the call), so later effects can follow it. Test audit_paths::spell_cast_during_resolution_can_be_followed.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "21fff53b1b149a32"
     },
     {
       "rule": "608.2h",

@@ -1,0 +1,10 @@
+name: Stalking Drone
+oracle_id: 2659cc53-d20d-476f-bc64-4b35a4288d0e
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/2
+oracle_text:
+  Devoid (This card has no color.)
+  {C}: This creature gets +1/+2 until end of turn. Activate only once each turn. ({C} represents colorless mana.)
+keywords: Devoid

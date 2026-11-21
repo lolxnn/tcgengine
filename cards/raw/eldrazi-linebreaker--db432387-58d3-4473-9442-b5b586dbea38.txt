@@ -1,0 +1,11 @@
+name: Eldrazi Linebreaker
+oracle_id: db432387-58d3-4473-9442-b5b586dbea38
+layout: normal
+mana_cost: {1}{C}{R}
+type_line: Creature — Eldrazi
+power/toughness: 3/3
+oracle_text:
+  Devoid (This card has no color.)
+  Trample
+  At the beginning of combat on your turn, target creature you control gains haste and gets +X/+0 until end of turn, where X is the number of Eldrazi you control.
+keywords: Devoid, Trample

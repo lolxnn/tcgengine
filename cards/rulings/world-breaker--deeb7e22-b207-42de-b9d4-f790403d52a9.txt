@@ -1,0 +1,5 @@
+name: World Breaker
+oracle_id: deeb7e22-b207-42de-b9d4-f790403d52a9
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): You can activate the last ability only if World Breaker is in your graveyard.

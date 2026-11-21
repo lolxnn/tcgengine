@@ -1,0 +1,7 @@
+name: Selective Obliteration
+oracle_id: 9f95027a-5f04-48b4-99a0-8913be3a520a
+layout: normal
+mana_cost: {3}{C}{C}
+type_line: Sorcery
+oracle_text:
+  Each player chooses a color. Then exile each permanent unless it's colorless or it's only the color its controller chose.

@@ -1,0 +1,11 @@
+name: Birthing Hulk
+oracle_id: 33899675-0de2-4adb-bf3f-55e18b493015
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Eldrazi Drone
+power/toughness: 5/4
+oracle_text:
+  Devoid (This card has no color.)
+  When this creature enters, create two 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}." ({C} represents colorless mana.)
+  {1}{C}: Regenerate this creature.
+keywords: Devoid, Regenerate

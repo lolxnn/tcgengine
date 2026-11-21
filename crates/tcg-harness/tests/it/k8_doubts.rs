@@ -136,10 +136,11 @@ fn simultaneous_damage_from_two_blockers_gains_one_life() {
     assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 21, "1 life, once");
 }
 
-/// An effect on a spell doesn't follow it onto the battlefield: the permanent is a new object.
-/// CR: 400.7, 611.2c
+/// 400.7a: an effect that changed a permanent spell's characteristics continues to apply to the
+/// permanent it becomes (this test once asserted the opposite; a conversion agent read 400.7a).
+/// CR: 400.7a
 #[test]
-fn an_effect_on_a_spell_ends_when_it_becomes_a_permanent() {
+fn an_effect_on_a_permanent_spell_follows_it_onto_the_battlefield() {
     let mut d = scenario(
         Spec { battlefield: vec!["Plains", "Forest"], hand: vec!["Elite Vanguard", "Lifelace"], ..Spec::default() },
         Spec::default(),
@@ -151,7 +152,7 @@ fn an_effect_on_a_spell_ends_when_it_becomes_a_permanent() {
     let vanguard = named(&d, P0, "Elite Vanguard")[0];
     let c = d.game.chars(vanguard).unwrap();
     assert!(c.is(CardType::Creature));
-    assert_eq!(c.colors, 1, "white only (bit W): the green effect applied to the spell");
+    assert_eq!(c.colors, 1 << 4, "green: Lifelace's effect on the spell applies to the permanent");
 }
 
 /// A discard paid as a cost is a discard: "if you've discarded a card this turn".

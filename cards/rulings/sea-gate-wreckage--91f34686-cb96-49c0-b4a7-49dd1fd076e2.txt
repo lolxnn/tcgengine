@@ -1,0 +1,5 @@
+name: Sea Gate Wreckage
+oracle_id: 91f34686-cb96-49c0-b4a7-49dd1fd076e2
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): It doesn’t matter how many cards are in your hand as the last ability resolves. For example, if you have no cards in hand and control two Sea Gate Wreckages, you can activate the last ability of each of them. You’ll draw a card as each ability resolves.

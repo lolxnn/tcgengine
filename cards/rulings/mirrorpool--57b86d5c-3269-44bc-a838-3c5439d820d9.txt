@@ -1,0 +1,15 @@
+name: Mirrorpool
+oracle_id: 57b86d5c-3269-44bc-a838-3c5439d820d9
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any “as [this permanent] enters the battlefield” or “[this permanent] enters the battlefield with” abilities of the copied creature will also work.
+- 2016-01-22 (wotc): For Mirrorpool’s last ability, the token copies exactly what’s printed on the original creature and nothing else (unless that creature is copying something else; see below). It doesn’t copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2016-01-22 (wotc): For example, if a token copies a Plains that’s been affected by a spell with awaken, the token will be just a land, even though the object being copied is currently a land creature. The same is true if the land has an ability that animates it.
+- 2016-01-22 (wotc): If the copied creature has {X} in its mana cost, X is 0.
+- 2016-01-22 (wotc): If the copied creature is copying something else when the ability resolves, then the token enters the battlefield as a copy of whatever that creature is copying.
+- 2016-01-22 (wotc): If the copied spell has an X whose value was determined as it was cast (like Fall of the Titans does), the copy has the same value of X.
+- 2016-01-22 (wotc): If the copied spell is modal (that is, it says “Choose one —” or the like), the copy will have the same modes. You can’t choose different ones.
+- 2016-01-22 (wotc): Mirrorpool’s third ability can target (and copy) any instant or sorcery spell, not just one with targets.
+- 2016-01-22 (wotc): The copy is created on the stack, so it’s not cast. Abilities that trigger when a player casts a spell won’t trigger. The copy will then resolve like a normal spell, after players get a chance to cast spells and activate abilities.
+- 2016-01-22 (wotc): The copy will have the same targets as the spell it’s copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If, for one of the targets, you can’t choose a new legal target, then it remains unchanged (even if the current target is illegal).
+- 2016-01-22 (wotc): You can’t choose to pay any additional costs for the copy. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copy, too. For example, if a player sacrifices a 3/3 creature to cast Fling, and you copy it, the copy of Fling will also deal 3 damage to its target.

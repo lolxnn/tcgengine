@@ -1,0 +1,6 @@
+name: Eldrazi Displacer
+oracle_id: 9b1f552a-bddc-4fcb-ac67-b4a65b2f48ba
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): After the creature returns to the battlefield, it will be a new object with no connection to the creature that was exiled. It won’t be in combat or have any additional abilities it may have had when it was exiled. Any +1/+1 counters on it or Auras attached to it are removed, and any Equipment will no longer be attached.
+- 2016-01-22 (wotc): If a creature token is exiled this way, it will cease to exist and will not return to the battlefield.

@@ -1,0 +1,11 @@
+name: Reality Smasher
+oracle_id: 17c651c7-da4e-45e9-9a64-fad3e873123d
+layout: normal
+mana_cost: {4}{C}
+type_line: Creature — Eldrazi
+power/toughness: 5/5
+oracle_text:
+  ({C} represents colorless mana.)
+  Trample, haste
+  Whenever this creature becomes the target of a spell an opponent controls, counter that spell unless its controller discards a card.
+keywords: Haste, Trample

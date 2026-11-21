@@ -1389,3 +1389,37 @@ fn colorless_mana_symbol() {
         }
     }
 }
+
+/// 608.2g, 400.7: `(as s (play-free X))` binds the spell the cast put on the stack, so an effect
+/// can follow it ("if that spell would be put into a graveyard, exile it instead": Toshiro
+/// Umezawa, Storm of Memories; agents found the binding empty).
+/// CR: 608.2g, 400.7
+#[test]
+fn spell_cast_during_resolution_can_be_followed() {
+    let src = r#"(card "Gain Two" (cost {0}) (types instant) (spell (gain-life you 2)))
+(card "Recaster" (cost {0}) (types sorcery)
+  (spell
+    (choose c (cards-in you graveyard instant) :by you)
+    (as s (play-free c))
+    (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Recaster"], graveyard: vec!["Gain Two"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Recaster", tcg_kernel::CastFace::Front, None);
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 22, "the free cast resolved");
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.exile.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Gain Two")), "exiled instead");
+    assert!(!v.players[0].graveyard.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Gain Two")));
+}

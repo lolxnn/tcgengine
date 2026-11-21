@@ -1,0 +1,6 @@
+name: It That Heralds the End
+oracle_id: c14ac951-329d-452b-be75-5c72166cd9c7
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): For spells with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.
+- 2024-06-07 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of It That Heralds the End). The mana value of the spell remains unchanged, no matter what the total cost to cast it was.

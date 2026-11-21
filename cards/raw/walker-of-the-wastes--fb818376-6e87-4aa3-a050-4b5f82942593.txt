@@ -1,0 +1,11 @@
+name: Walker of the Wastes
+oracle_id: fb818376-6e87-4aa3-a050-4b5f82942593
+layout: normal
+mana_cost: {4}{C}
+type_line: Creature — Eldrazi
+power/toughness: 4/4
+oracle_text:
+  ({C} represents colorless mana.)
+  Trample
+  This creature gets +1/+1 for each land you control named Wastes.
+keywords: Trample

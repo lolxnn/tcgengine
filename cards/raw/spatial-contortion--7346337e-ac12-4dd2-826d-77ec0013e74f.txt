@@ -1,0 +1,8 @@
+name: Spatial Contortion
+oracle_id: 7346337e-ac12-4dd2-826d-77ec0013e74f
+layout: normal
+mana_cost: {1}{C}
+type_line: Instant
+oracle_text:
+  ({C} represents colorless mana.)
+  Target creature gets +3/-3 until end of turn.

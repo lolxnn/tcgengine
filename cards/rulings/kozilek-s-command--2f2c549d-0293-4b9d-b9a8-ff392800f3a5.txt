@@ -1,0 +1,8 @@
+name: Kozilek's Command
+oracle_id: 2f2c549d-0293-4b9d-b9a8-ff392800f3a5
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If a creature has {X} in its mana cost, X is 0 when determining its mana value.
+- 2024-06-07 (wotc): If all of Kozilek's Command's targets are illegal as it tries to resolve, it will do nothing. If at least one target is still legal, it will resolve and do as much as it can.
+- 2024-06-07 (wotc): Kindred is a card type that allows noncreature cards to have creature types. For example, Echoes of Eternity is an Eldrazi (although not a creature) while on the battlefield and an Eldrazi card (although not a creature card) in zones other than the battlefield.
+- 2024-06-07 (wotc): While it appears only on cards that already have other card types, kindred is a card type and will be counted by effects that refer to the number of card types among cards in a zone.

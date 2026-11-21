@@ -1,0 +1,10 @@
+(card "Prophet of Distortion"
+  (oracle-id "6bc82093-0246-4c60-bf30-0b605bef01cd")
+  (cost {U})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 1 2)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {3}{C}: Draw a card. ({C} represents colorless mana.)
+  (activated (cost {3}{C}) (draw you 1)))

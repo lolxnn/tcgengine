@@ -1,0 +1,6 @@
+name: Immobilizer Eldrazi
+oracle_id: 416f9656-9247-4ef2-971b-1515fc8e031b
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): If a creature has already been legally declared as a blocker, Immobilizer Eldrazi’s ability won’t change or undo that block.
+- 2016-01-22 (wotc): You compare the power and toughness as you declare blockers, not as Immobilizer Eldrazi’s ability resolves. For example, if you control a 3/3 creature as the ability resolves, then later that turn it gets +0/+1 such that it’s 3/4 as blockers are declared, it won’t be able to block.

@@ -771,6 +771,9 @@ impl Game {
                         return None;
                     }
                     let cast = self.begin_cast_free(ctx.you, card);
+                    if let Some(b) = capture {
+                        f.wait = Some(Wait::Child { bind: b, kind: Capture::Cast, log_from: self.state.log().len() });
+                    }
                     return Some(Next::Call(Frame::Program(f.clone()), cast));
                 }
             }
@@ -800,6 +803,9 @@ impl Game {
                 });
                 cost.mana = Some(mana);
                 let cast = self.begin_cast_paying(ctx.you, card, cost);
+                if let Some(b) = capture {
+                    f.wait = Some(Wait::Child { bind: b, kind: Capture::Cast, log_from: self.state.log().len() });
+                }
                 return Some(Next::Call(Frame::Program(f.clone()), cast));
             }
             Verb::PhaseOut(x) => (

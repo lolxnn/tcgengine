@@ -1,0 +1,11 @@
+(card "Null Elemental Blast"
+  (oracle-id "ec7699e3-ce56-46e4-9e4d-5ed2bd5fca83")
+  (cost {C})
+  (types instant)
+  ; Choose one —
+  ; • Counter target multicolored spell.
+  ; • Destroy target multicolored permanent.
+  (spell
+    (choose-one
+      (mode (target s (spells multicolored)) (counter s))
+      (mode (target p (permanents multicolored)) (destroy p)))))

@@ -1,0 +1,6 @@
+name: Dread Defiler
+oracle_id: ebdd0027-3340-459e-a598-dd416e76744f
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): A creature token is not a creature card. Although a token does go to the graveyard briefly if it dies, it ceases to exist before you have the opportunity to do anything.
+- 2016-01-22 (wotc): Use the card’s power as it last existed in your graveyard to determine how much life is lost.

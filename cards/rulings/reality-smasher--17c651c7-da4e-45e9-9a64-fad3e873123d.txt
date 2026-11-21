@@ -1,0 +1,5 @@
+name: Reality Smasher
+oracle_id: 17c651c7-da4e-45e9-9a64-fad3e873123d
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): The last ability will trigger due to any spell controlled by an opponent (including an Aura spell) that targets Reality Smasher.

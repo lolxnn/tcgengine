@@ -1,0 +1,11 @@
+name: Wastescape Battlemage
+oracle_id: 3cc6475d-aae9-4592-a26b-0fbb4269759d
+layout: normal
+mana_cost: {1}{C}
+type_line: Creature — Eldrazi Wizard
+power/toughness: 2/2
+oracle_text:
+  Kicker {G} and/or {1}{U}
+  When you cast this spell, if it was kicked with its {G} kicker, exile target artifact or enchantment an opponent controls.
+  When you cast this spell, if it was kicked with its {1}{U} kicker, return target creature an opponent controls to its owner's hand.
+keywords: Kicker

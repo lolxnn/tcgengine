@@ -1,0 +1,12 @@
+name: World Breaker
+oracle_id: deeb7e22-b207-42de-b9d4-f790403d52a9
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Eldrazi
+power/toughness: 5/7
+oracle_text:
+  Devoid (This card has no color.)
+  When you cast this spell, exile target artifact, enchantment, or land.
+  Reach
+  {2}{C}, Sacrifice a land: Return this card from your graveyard to your hand. ({C} represents colorless mana.)
+keywords: Reach, Devoid

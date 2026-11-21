@@ -1,0 +1,17 @@
+(card "Idol of False Gods"
+  (oracle-id "b30d583b-e770-47e8-9f26-fca7ef43285c")
+  (cost {2})
+  (types kindred artifact)
+  (subtypes eldrazi)
+  ; {1}{C}, {T}: Create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+  (activated (cost {1}{C} (tap))
+    (create-tokens 1
+      (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))))
+  ; Whenever another Eldrazi you control dies, put a +1/+1 counter on this artifact.
+  ; (Ruling: also a noncreature Eldrazi put into a graveyard from the battlefield.)
+  (triggered (moves x (and (subtype eldrazi) other (controlled-by you)) :from battlefield :to graveyard)
+    (put-counters this +1/+1 1))
+  ; As long as this artifact has eight or more +1/+1 counters on it, it's a 0/0 creature in addition to its other types and it has annihilator 2.
+  (static :if (>= (counters this +1/+1) 8)
+    (affect this (add-types creature) (set-base-pt 0 0) (add-ability (keyword annihilator 2)))))

@@ -1,0 +1,9 @@
+name: Glaring Fleshraker
+oracle_id: 0ffce5e0-6b1d-4d1a-9318-1a1a219df532
+layout: normal
+mana_cost: {2}{C}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/2
+oracle_text:
+  Whenever you cast a colorless spell, create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+  Whenever another colorless creature you control enters, this creature deals 1 damage to each opponent.

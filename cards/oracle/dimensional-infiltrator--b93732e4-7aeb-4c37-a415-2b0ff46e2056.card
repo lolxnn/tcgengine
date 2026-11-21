@@ -1,0 +1,18 @@
+(card "Dimensional Infiltrator"
+  (oracle-id "b93732e4-7aeb-4c37-a415-2b0ff46e2056")
+  (cost {1}{U})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 2 1)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; {1}{C}: Target opponent exiles the top card of their library. If it's a land card, you may return this creature to its owner's hand. ({C} represents colorless mana.)
+  (activated (cost {1}{C})
+    (target p (opponents))
+    (as e (exile (top-of-library p 1)))
+    (if (exists (objects any (and (is e) land)))
+      (may :by you (move this :to hand)))))

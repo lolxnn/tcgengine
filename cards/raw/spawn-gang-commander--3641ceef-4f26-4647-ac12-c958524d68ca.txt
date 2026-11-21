@@ -1,0 +1,11 @@
+name: Spawn-Gang Commander
+oracle_id: 3641ceef-4f26-4647-ac12-c958524d68ca
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Eldrazi Goblin
+power/toughness: 2/2
+oracle_text:
+  Devoid (This card has no color.)
+  When you cast this spell, create three 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+  {1}{C}, Sacrifice an Eldrazi: This creature deals 2 damage to any target.
+keywords: Devoid

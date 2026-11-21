@@ -584,6 +584,16 @@ impl Game {
                 moved
             }
             Capture::Paid => Value::Bool(self.last_pay.take().unwrap_or(false)),
+            Capture::Cast => Value::Objects(
+                self.state.log()[log_from..]
+                    .iter()
+                    .find_map(|e| match e.env.event {
+                        Event::Cast { spell } => Some(spell),
+                        _ => None,
+                    })
+                    .into_iter()
+                    .collect(),
+            ),
             Capture::Moved => Value::Objects(
                 self.state.log()[log_from..]
                     .iter()

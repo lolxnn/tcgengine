@@ -1,0 +1,10 @@
+name: Mirrorpool
+oracle_id: 57b86d5c-3269-44bc-a838-3c5439d820d9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {2}{C}, {T}, Sacrifice this land: Copy target instant or sorcery spell you control. You may choose new targets for the copy.
+  {4}{C}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control.

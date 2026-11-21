@@ -1,0 +1,8 @@
+name: Utter Insignificance
+oracle_id: 44074791-da32-498b-879f-22192b94a9b0
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a creature may become lethal if Utter Insignificance becomes attached to it during that turn.
+- 2024-06-07 (wotc): Effects that modify the creature's power and/or toughness, such as the effect of Wing It, will apply to the creature no matter when they started to take effect. The same is true for counters that change its power and/or toughness and effects that switch its power and toughness.
+- 2024-06-07 (wotc): If the enchanted creature gains an ability after Utter Insignificance becomes attached to it, it will keep that ability.
+- 2024-06-07 (wotc): Utter Insignificance overwrites all previous effects that set the creature's base power and toughness to specific values. Any power- or toughness-setting effects that start to apply afterward will overwrite this effect.

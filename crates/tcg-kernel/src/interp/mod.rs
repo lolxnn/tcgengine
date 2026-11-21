@@ -131,6 +131,9 @@ enum Capture {
     Link(ObjectId),
     /// The copy a `copy-spell` put on the stack.
     Copied,
+    /// 608.2g, 400.7: the spell a cast during resolution put on the stack (none if it wasn't
+    /// cast), so later effects can follow it ("if that spell would be put into a graveyard").
+    Cast,
     /// The moved objects, linked to this source without automatic return (607).
     LinkedOnly(ObjectId),
     /// Whether the coin flip was won.

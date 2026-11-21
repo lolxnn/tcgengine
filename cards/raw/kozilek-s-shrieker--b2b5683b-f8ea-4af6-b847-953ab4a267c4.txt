@@ -1,0 +1,10 @@
+name: Kozilek's Shrieker
+oracle_id: b2b5683b-f8ea-4af6-b847-953ab4a267c4
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Eldrazi Drone
+power/toughness: 3/2
+oracle_text:
+  Devoid (This card has no color.)
+  {C}: This creature gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures. {C} represents colorless mana.)
+keywords: Devoid

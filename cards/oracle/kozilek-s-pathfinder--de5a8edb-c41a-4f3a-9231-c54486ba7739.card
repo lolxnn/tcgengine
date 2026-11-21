@@ -1,0 +1,10 @@
+(card "Kozilek's Pathfinder"
+  (oracle-id "de5a8edb-c41a-4f3a-9231-c54486ba7739")
+  (cost {6})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 5 5)
+  ; {C}: Target creature can't block this creature this turn. ({C} represents colorless mana.)
+  (activated (cost {C})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect this (block-restriction (not (is t)))))))

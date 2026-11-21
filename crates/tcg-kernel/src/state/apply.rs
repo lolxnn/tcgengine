@@ -1040,9 +1040,15 @@ impl State {
         }
         let new_id = ObjectId(self.core.objects.insert(new).ok_or(Limit::Objects)?);
         // 707.9: a token's copy exceptions were recorded on it as it was created; they follow it
-        // onto the battlefield.
-        if old.zone == Zone::Staging {
+        // onto the battlefield. 400.7a: so do effects that changed a permanent spell's
+        // characteristics or controller (Lifelace on a creature spell: the creature is green;
+        // found by a conversion agent: a test had it the other way).
+        let spell_to_permanent = old.zone == Zone::Stack && to == Zone::Battlefield;
+        if old.zone == Zone::Staging || spell_to_permanent {
             for e in &mut self.core.effects {
+                if spell_to_permanent && !e.rules.iter().all(|r| matches!(r, tcg_ir::Rule::Affect { .. })) {
+                    continue;
+                }
                 for set in &mut e.sets {
                     for x in set.iter_mut() {
                         if *x == id {

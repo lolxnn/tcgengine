@@ -1,0 +1,10 @@
+name: Blinding Drone
+oracle_id: c924e240-02a0-46b5-b004-d5c42db277ec
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Eldrazi Drone
+power/toughness: 1/3
+oracle_text:
+  Devoid (This card has no color.)
+  {C}, {T}: Tap target creature. ({C} represents colorless mana.)
+keywords: Devoid

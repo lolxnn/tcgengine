@@ -1,0 +1,20 @@
+(card "Warping Wail"
+  (oracle-id "c8b9fa02-0a0c-4a87-9a00-3c1c7e2f4bfd")
+  (cost {1}{C})
+  (types instant)
+  ; Choose one —
+  ; • Exile target creature with power or toughness 1 or less.
+  ; • Counter target sorcery spell.
+  ; • Create a 1/1 colorless Eldrazi Scion creature token. It has "Sacrifice this token: Add {C}."
+  (spell
+    (choose-one
+      (mode
+        (target t (permanents (and creature (or (power <= 1) (toughness <= 1)))))
+        (exile t))
+      (mode
+        (target s (spells sorcery))
+        (counter s))
+      (mode
+        (create-tokens 1
+          (token "Eldrazi Scion" (types creature) (subtypes eldrazi scion) (pt 1 1)
+            (activated (cost (sacrifice c (permanents (is this)))) (add-mana you {C}))))))))

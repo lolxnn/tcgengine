@@ -1,0 +1,10 @@
+name: Maw of Kozilek
+oracle_id: 11b529f0-e365-4500-b54a-44e2ac6e709f
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/5
+oracle_text:
+  Devoid (This card has no color.)
+  {C}: This creature gets +2/-2 until end of turn. ({C} represents colorless mana.)
+keywords: Devoid

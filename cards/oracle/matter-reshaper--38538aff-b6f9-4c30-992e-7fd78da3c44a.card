@@ -1,0 +1,15 @@
+(card "Matter Reshaper"
+  (oracle-id "38538aff-b6f9-4c30-992e-7fd78da3c44a")
+  (cost {2}{C})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 3 2)
+  ; When this creature dies, reveal the top card of your library. You may put that card onto the battlefield if it's a permanent card with mana value 3 or less. Otherwise, put that card into your hand.
+  ; "Otherwise" covers both a card that doesn't qualify and declining: the card is still in the
+  ; library then.
+  (triggered (dies x (is this))
+    (choose c (top-of-library you 1) :by you)
+    (reveal c)
+    (if (holds c (and (or creature artifact enchantment land planeswalker battle) (mana-value <= 3)))
+      (may :by you (move c :to battlefield)))
+    (if (holds c (in-zone library)) (move c :to hand))))

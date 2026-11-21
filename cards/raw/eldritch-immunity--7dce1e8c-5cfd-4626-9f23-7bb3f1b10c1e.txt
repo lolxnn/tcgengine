@@ -1,0 +1,9 @@
+name: Eldritch Immunity
+oracle_id: 7dce1e8c-5cfd-4626-9f23-7bb3f1b10c1e
+layout: normal
+mana_cost: {C}
+type_line: Kindred Instant — Eldrazi
+oracle_text:
+  Target creature you control gains protection from each color until end of turn.
+  Overload {4}{C} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

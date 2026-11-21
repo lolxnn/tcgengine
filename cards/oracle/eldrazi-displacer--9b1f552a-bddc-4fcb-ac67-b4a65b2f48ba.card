@@ -1,0 +1,13 @@
+(card "Eldrazi Displacer"
+  (oracle-id "9b1f552a-bddc-4fcb-ac67-b4a65b2f48ba")
+  (cost {2}{W})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 3 3)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {2}{C}: Exile another target creature, then return it to the battlefield tapped under its owner's control.
+  (activated (cost {2}{C})
+    (target t (permanents (and creature other)))
+    (as x (exile t))
+    (move x :to battlefield :tapped)))

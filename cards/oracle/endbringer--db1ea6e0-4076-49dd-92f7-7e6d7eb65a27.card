@@ -1,0 +1,16 @@
+(card "Endbringer"
+  (oracle-id "db1ea6e0-4076-49dd-92f7-7e6d7eb65a27")
+  (cost {5}{C})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 5 5)
+  ; Untap this creature during each other player's untap step.
+  (static (affect this (untaps-during-others-untap-steps)))
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap)) (target t any-target) (damage this 1 t))
+  ; {C}, {T}: Target creature can't attack or block this turn.
+  (activated (cost {C} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-attack) (cant-block))))
+  ; {C}{C}, {T}: Draw a card.
+  (activated (cost {C}{C} (tap)) (draw you 1)))

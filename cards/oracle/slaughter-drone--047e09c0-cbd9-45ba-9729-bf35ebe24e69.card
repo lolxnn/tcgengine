@@ -1,0 +1,11 @@
+(card "Slaughter Drone"
+  (oracle-id "047e09c0-cbd9-45ba-9729-bf35ebe24e69")
+  (cost {1}{B})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 2 2)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {C}: This creature gains deathtouch until end of turn.
+  (activated (cost {C})
+    (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

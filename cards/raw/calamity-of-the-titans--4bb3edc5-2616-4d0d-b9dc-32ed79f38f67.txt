@@ -1,0 +1,8 @@
+name: Calamity of the Titans
+oracle_id: 4bb3edc5-2616-4d0d-b9dc-32ed79f38f67
+layout: normal
+mana_cost: {4}{C}{C}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, reveal a colorless creature card from your hand.
+  Exile each creature and planeswalker with mana value less than the revealed card's mana value.

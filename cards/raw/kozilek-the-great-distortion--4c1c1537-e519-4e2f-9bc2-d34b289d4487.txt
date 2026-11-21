@@ -1,0 +1,11 @@
+name: Kozilek, the Great Distortion
+oracle_id: 4c1c1537-e519-4e2f-9bc2-d34b289d4487
+layout: normal
+mana_cost: {8}{C}{C}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 12/12
+oracle_text:
+  When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.
+  Menace
+  Discard a card with mana value X: Counter target spell with mana value X.
+keywords: Menace

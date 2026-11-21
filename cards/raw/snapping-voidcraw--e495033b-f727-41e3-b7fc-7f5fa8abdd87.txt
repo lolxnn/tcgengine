@@ -1,0 +1,11 @@
+name: Snapping Voidcraw
+oracle_id: e495033b-f727-41e3-b7fc-7f5fa8abdd87
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Eldrazi Turtle
+power/toughness: 1/3
+oracle_text:
+  Devoid (This card has no color.)
+  {T}: Add {C}{C}.
+  {3}{C}, {T}: Draw a card.
+keywords: Devoid
