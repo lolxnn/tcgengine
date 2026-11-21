@@ -50,6 +50,10 @@ impl Game {
                     counters: o.counters.clone(),
                     token: o.token,
                     tapped: o.tapped,
+                    // (A spell's stack data exists only once something was recorded for it.)
+                    spell: (o.zone == Zone::Stack && o.instance != crate::state::NO_INSTANCE).then(|| {
+                        alloc::boxed::Box::new((o.clone(), self.state.stack_data(id).cloned().unwrap_or_default()))
+                    }),
                     attachments: self
                         .state
                         .battlefield()

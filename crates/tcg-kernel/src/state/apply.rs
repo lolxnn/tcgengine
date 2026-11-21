@@ -360,7 +360,14 @@ impl State {
             // 707.10: the copy has the original's characteristics and choices (S14); it isn't a
             // card (a token-like object that ceases to exist off the stack, 704.5e).
             Event::CopySpell { original, controller, object } => {
-                let Some(o) = self.core.objects.get(original.0).cloned() else { return Ok(()) };
+                // 113.7a: a spell that has left the stack is copied as it last existed there.
+                let gone = self.core.objects.get(original.0).is_none();
+                let last = self.core.lki.iter().rev().find(|(id, _)| id == original).and_then(|(_, l)| l.spell.clone());
+                let (o, lki_data) = match (self.core.objects.get(original.0).cloned(), last) {
+                    (Some(o), _) if !gone => (o, None),
+                    (_, Some(b)) => (b.0, Some(b.1)),
+                    _ => return Ok(()),
+                };
                 if self.core.objects.len() >= self.limits.max_objects {
                     return Err(Limit::Objects);
                 }
@@ -391,7 +398,7 @@ impl State {
                         })
                         .ok_or(Limit::Objects)?,
                 );
-                let data = self.stack_data(*original).cloned().unwrap_or_default();
+                let data = lki_data.or_else(|| self.stack_data(*original).cloned()).unwrap_or_default();
                 self.core.stack.push(id);
                 self.core.stack_data.push((id, StackData { flashback: false, ..data }));
                 *object = Some(id);

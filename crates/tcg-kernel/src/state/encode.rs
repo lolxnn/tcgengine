@@ -178,6 +178,11 @@ impl State {
                     s.u32(*n);
                 }
             }
+            // 113.7a: a spell's last stack state (only for spells).
+            if let Some(sp) = &l.spell {
+                s.u8(0x53);
+                alloc::format!("{sp:?}").canon(s);
+            }
         }
         s.len(c.effects.len());
         for e in &c.effects {

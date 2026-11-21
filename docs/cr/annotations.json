@@ -361,6 +361,14 @@
       "text_hash": "c94cfbc45c4a7f0e"
     },
     {
+      "rule": "113.7a",
+      "reasoning": "A spell's LKI keeps its last stack state (object and stack data) when it leaves the stack; copying a spell that left (storm's copies of a countered spell) copies that. Found by XMage StormTest::testStormSpellCountered. Test audit_paths::storm_copies_a_countered_spell.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "5f5ecac0f2145da6"
+    },
+    {
       "rule": "113.10",
       "reasoning": "Granted abilities are instances (definition, arguments, provenance); inline quoted abilities are hoisted by the compiler into definitions of the granting card, closed over granter and the bindings in scope (docs/opinions/granting-abilities.md).",
       "code": [

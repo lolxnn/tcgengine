@@ -671,7 +671,11 @@ impl Game {
                 Capture::Flip,
             ),
             Verb::CopySpell { spell, by } => {
-                let spell = ev(self, spell).objects().into_iter().find(|&o| on(self, o, Zone::Stack));
+                // 113.7a: or as it last existed on the stack (storm copies of a countered spell).
+                let spell = ev(self, spell).objects().into_iter().find(|&o| {
+                    on(self, o, Zone::Stack)
+                        || (self.state.object(o).is_none() && self.state.lki(o).is_some_and(|l| l.spell.is_some()))
+                });
                 let controller = match by {
                     Some(p) => player(self, p).unwrap_or(ctx.you),
                     None => ctx.you,

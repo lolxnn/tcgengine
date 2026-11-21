@@ -321,6 +321,16 @@ fn main() -> ExitCode {
             let show = args.iter().any(|a| a == "--show");
             let db = db();
             let (mut pass, mut fail, mut missing, mut unsupported, mut error, mut ambiguous) = (0, 0, 0, 0, 0, 0);
+            // Tests whose expectation contradicts our reading of the rules, with the reason
+            // (scripts/xmage-disputed.txt: "TEST<TAB>REASON"): a failure there is "disputed".
+            let disputed: Vec<(String, String)> =
+                std::fs::read_to_string(tcg_harness::repo_root().join("scripts/xmage-disputed.txt"))
+                    .unwrap_or_default()
+                    .lines()
+                    .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
+                    .filter_map(|l| l.split_once('\t').map(|(a, b)| (a.to_string(), b.to_string())))
+                    .collect();
+            let mut disputes = 0;
             let mut missing_cards: std::collections::BTreeMap<String, u32> = std::collections::BTreeMap::new();
             let mut tsv = String::from("# test\tstatus\tdetail\n");
             std::panic::set_hook(Box::new(|_| {}));
@@ -335,6 +345,14 @@ fn main() -> ExitCode {
                     tcg_harness::xmage::Outcome::Pass => {
                         pass += 1;
                         ("pass", String::new())
+                    }
+                    tcg_harness::xmage::Outcome::Fail(why) if disputed.iter().any(|(t, _)| *t == *name) => {
+                        disputes += 1;
+                        if show {
+                            let reason = &disputed.iter().find(|(t, _)| *t == *name).expect("listed").1;
+                            println!("DISPUTED {name}: {reason}");
+                        }
+                        ("disputed", why.join("; "))
                     }
                     tcg_harness::xmage::Outcome::Fail(why) => {
                         fail += 1;
@@ -376,9 +394,9 @@ fn main() -> ExitCode {
                 tsv.push_str(&format!("{name}\t{status}\t{detail}\n"));
             }
             std::fs::write(root.join("target/xmage/report.tsv"), tsv).expect("write report");
-            let ran = pass + fail + error + ambiguous;
+            let ran = pass + fail + error + ambiguous + disputes;
             println!(
-                "ran {ran}: {pass} pass, {fail} fail, {ambiguous} ambiguous (a guessed target), {error} error; not run: {missing} missing a card, {unsupported} unsupported"
+                "ran {ran}: {pass} pass, {fail} fail, {ambiguous} ambiguous (a guessed target), {disputes} disputed (scripts/xmage-disputed.txt), {error} error; not run: {missing} missing a card, {unsupported} unsupported"
             );
             let mut top: Vec<_> = missing_cards.into_iter().collect();
             top.sort_by_key(|x| std::cmp::Reverse(x.1));

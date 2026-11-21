@@ -1332,3 +1332,37 @@ fn put_into_a_graveyard_from_anywhere() {
     cast_as(&mut d, "Toss", tcg_kernel::CastFace::Front, None);
     assert_eq!(d.game.life(P0), 22, "discarded: one trigger");
 }
+
+/// 113.7a, 702.40a: storm's copies are made even if the spell was countered before its trigger
+/// resolves: it's copied as it last existed on the stack (found by XMage's StormTest).
+/// CR: 702.40a, 113.7a, 707.10
+#[test]
+fn storm_copies_a_countered_spell() {
+    let src = r#"(card "Cantrip" (cost {0}) (types instant) (spell (gain-life you 0)))
+(card "Storm Gain" (cost {0}) (types instant) (spell (gain-life you 1)) (keyword storm))
+(card "Cancel It" (cost {0}) (types instant) (spell (target s (spells any)) (counter s)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Cantrip", "Storm Gain", "Cancel It"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Cantrip", tcg_kernel::CastFace::Front, None);
+    let o = d.find(P0, "Storm Gain", false);
+    d.answer(Response::Cast(o));
+    // The storm trigger is on the stack above the spell: counter the spell first.
+    let spell = d.game.view(Audience::Omniscient).stack.first().unwrap().id;
+    let c = d.find(P0, "Cancel It", false);
+    d.answer(Response::Cast(c));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Object(spell))),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 21, "the original was countered; its one copy resolved");
+}
