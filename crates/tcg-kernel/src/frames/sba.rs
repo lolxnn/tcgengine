@@ -34,6 +34,11 @@ impl Game {
             elsewhere.extend(pl.hand.iter().chain(&pl.graveyard).chain(&pl.library));
         }
         for id in elsewhere {
+            // 723.3c: a prepare spell's copy stays in exile while its permanent is on the
+            // battlefield and prepared (an exception to 704.5e).
+            if self.prepare_caster(id).is_some() {
+                continue;
+            }
             if self.state.object(id).is_some_and(|o| o.token) {
                 out.push((Cause::Sba, Event::CeaseToExist { object: id }));
             }

@@ -1,0 +1,13 @@
+(card "Goblin Glasswright"
+  (oracle-id "23c3de07-8aa2-48e9-848c-50b5a40bd133")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin sorcerer)
+  (pt 2 2)
+  ; This creature enters prepared.
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Craft with Pride"
+    (cost {R})
+    (types sorcery)
+    ; Create a Treasure token.
+    (spell (create-treasures 1))))

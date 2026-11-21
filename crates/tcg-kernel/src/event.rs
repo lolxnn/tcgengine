@@ -464,6 +464,17 @@ pub enum Event {
         id: u32,
         amount: u32,
     },
+    /// 723.3a, 723.3c: the permanent becomes prepared, and its controller creates a copy of its
+    /// prepare spell (`face`) in exile (`copy`, filled in as it's applied).
+    Prepare {
+        object: ObjectId,
+        face: crate::db::CardId,
+        copy: Option<ObjectId>,
+    },
+    /// 723.3b: the permanent becomes unprepared.
+    Unprepare {
+        object: ObjectId,
+    },
     /// 704.5d: a token outside the battlefield ceases to exist (kernel-only).
     CeaseToExist {
         object: ObjectId,

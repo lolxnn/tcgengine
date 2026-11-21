@@ -288,6 +288,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "lose-life" => Verb::LoseLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
         "shuffle" => Verb::Shuffle(typed(0, &[Ty::Player], cx)?),
         "tap" => Verb::Tap(objs(0, cx)?),
+        // 723.3a, 723.3b
+        "prepare" => Verb::Prepare(objs(0, cx)?),
+        "unprepare" => Verb::Unprepare(objs(0, cx)?),
         "untap" => Verb::Untap(objs(0, cx)?),
         "add-mana" => {
             let who = typed(0, &[Ty::Player], cx)?;

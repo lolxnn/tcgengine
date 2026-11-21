@@ -366,6 +366,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                     for c in &al[1..] {
                         changes.push(match (c.atom(), c.head()) {
                             (Some("tapped"), _) => Change::Tapped,
+                            // 723.3a: "enters prepared".
+                            (Some("prepared"), _) => Change::Prepared,
                             (_, Some("to")) => {
                                 let cl = list(c, "(to ZONE [:bottom])")?;
                                 let z = zone(

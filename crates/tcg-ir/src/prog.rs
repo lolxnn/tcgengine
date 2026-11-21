@@ -62,6 +62,8 @@ pub enum Pred {
     Token,
     /// 701.27h: a double-faced permanent with its back face up.
     Transformed,
+    /// 723.3a: a permanent with the prepared designation.
+    Prepared,
     Tapped,
     Untapped,
     /// 107.4f: a Phyrexian mana symbol in its mana cost ("a spell with {P} in its mana cost").
@@ -538,6 +540,11 @@ pub enum Verb {
     },
     Tap(Expr),
     Untap(Expr),
+    /// 723.3a: the permanents become prepared (only one with a prepare spell, not already
+    /// prepared).
+    Prepare(Expr),
+    /// 723.3b: they become unprepared.
+    Unprepare(Expr),
 }
 
 /// How many objects a choice takes.
@@ -1319,6 +1326,8 @@ pub enum Change {
     /// 614.1c, 122.6: the permanent enters with counters (a companion `PutCounters` in the same
     /// batch, S5).
     WithCounters(alloc::string::String, Expr),
+    /// 723.3a: the permanent enters prepared (a companion `Prepare` in the same batch).
+    Prepared,
 }
 
 /// What a replacement or prevention effect does (614, 615).

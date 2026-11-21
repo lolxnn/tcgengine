@@ -26,8 +26,9 @@ impl Game {
         // cast this card from your graveyard"); cards a rule lets them cast from the top of
         // their library (Garruk's Horde).
         let from_graveyard = st.player(p).graveyard.iter().chain(st.exile()).copied().filter(|&o| {
-            st.object(o).is_some_and(|x| x.owner == p || self.may_play(p, o))
-                && (!self.permissions(p, o).is_empty() || st.on_adventure(o, p))
+            (st.object(o).is_some_and(|x| x.owner == p || self.may_play(p, o))
+                && (!self.permissions(p, o).is_empty() || st.on_adventure(o, p)))
+                || self.prepare_caster(o) == Some(p)
         });
         // 903.8: a commander its owner may cast from the command zone.
         let from_graveyard =
@@ -288,6 +289,16 @@ impl Game {
             .then(|| (Cost { mana: Some(d.mana_cost.unwrap_or_default()), parts: Vec::new() }, false))
     }
 
+    /// 723.3c: who may cast a prepare spell's copy in exile: the controller of its permanent,
+    /// while that is on the battlefield and prepared (else the copy ceases to exist).
+    pub(crate) fn prepare_caster(&self, copy: ObjectId) -> Option<PlayerId> {
+        let perm = self.state.prepare_copy_of(copy)?;
+        let ok = self.state.object(copy).is_some_and(|c| c.zone == Zone::Exile)
+            && self.state.object(perm).is_some_and(|x| x.zone == Zone::Battlefield)
+            && self.state.prepared(perm);
+        ok.then(|| self.controller(perm))
+    }
+
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(obj) = self.state.object(o) else { return Vec::new() };
         let alts: Vec<Cost> = self
@@ -378,6 +389,10 @@ impl Game {
         }
         // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
         if obj.zone == Zone::Exile && self.state.on_adventure(o, p) {
+            out.extend(normal(false));
+        }
+        // 723.3c: the copy of a prepared permanent's prepare spell, by that permanent's controller.
+        if obj.zone == Zone::Exile && self.prepare_caster(o) == Some(p) {
             out.extend(normal(false));
         }
         // 709.3: a split card is cast as one of its halves, never whole: each way becomes one way

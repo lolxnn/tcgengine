@@ -414,6 +414,10 @@ pub(crate) struct Core {
     /// activated this turn ("only once each turn").
     loyalty_used: Vec<ObjectId>,
     activated: Vec<(ObjectId, u16)>,
+    /// 723.3a: permanents with the prepared designation.
+    prepared: Vec<ObjectId>,
+    /// 723.3c: (copy in exile, the prepared permanent it was created for).
+    prepare_copies: Vec<(ObjectId, ObjectId)>,
     /// Turn history: (source, object) for damage dealt to objects this turn.
     damage_history: Vec<(ObjectId, ObjectId)>,
     /// Turn history: players dealt damage this turn (bloodthirst).

@@ -233,6 +233,9 @@ pub struct CardDef {
     /// prototype's mana cost, power and toughness (its color follows that mana cost, 719.3b);
     /// everything else the same (719.5).
     pub prototype: Option<alloc::boxed::Box<CardDef>>,
+    /// 723.2: a preparation card's prepare spell: the alternative characteristics a copy cast
+    /// from exile has (never the card itself, 723.3, 723.4).
+    pub prepare: Option<alloc::boxed::Box<CardDef>>,
     /// 712.3: a modal double-faced card (`back` is its other face, cast or played instead).
     pub modal: bool,
     /// 709.1: a split card's two halves (the card's own characteristics are the combined ones,

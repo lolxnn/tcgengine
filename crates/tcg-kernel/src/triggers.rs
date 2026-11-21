@@ -912,6 +912,7 @@ mod tests {
             back: None,
             adventure: None,
             prototype: None,
+            prepare: None,
             modal: false,
             halves: Vec::new(),
         };

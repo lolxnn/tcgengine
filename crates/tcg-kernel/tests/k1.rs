@@ -23,6 +23,7 @@ fn land(name: &str, subtype: &str) -> CardDef {
         back: None,
         adventure: None,
         prototype: None,
+        prepare: None,
         modal: false,
         halves: Vec::new(),
     }
@@ -44,6 +45,7 @@ fn creature(name: &str, p: i32, t: i32) -> CardDef {
         back: None,
         adventure: None,
         prototype: None,
+        prepare: None,
         modal: false,
         halves: Vec::new(),
     }

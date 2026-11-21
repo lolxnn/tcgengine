@@ -4599,6 +4599,22 @@
       "text_hash": "da578eb09e260420"
     },
     {
+      "rule": "723.3a",
+      "reasoning": "(prepare X) / (unprepare X) verbs, the 'prepared' change on an enters replacement ('enters prepared', a companion Prepare after the move) and the 'prepared' predicate. Only a permanent with a prepare spell (its copiable values' card) that isn't prepared. Test audit_paths::prepare_spells; XMage Goblin Glasswright tests.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "b30e6d911d11166f"
+    },
+    {
+      "rule": "723.3c",
+      "reasoning": "Event::Prepare creates the copy in exile (token-like, linked to the permanent); it's castable by the permanent's controller while that is on the battlefield and prepared (prepare_caster), exempt from 704.5d/e until then; casting it unprepares the permanent at 601.2i. Test audit_paths::prepare_spells.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "text_hash": "2d0762971ad87a7f"
+    },
+    {
       "rule": "724.1",
       "status": "partial",
       "reasoning": "control-next-turn: the effect starts with that player's next turn and ends with it; later ones overwrite pending ones (724.1a); decisions are routed to the controller (Pending.decider vs for_player). 724.4 view routing later.",

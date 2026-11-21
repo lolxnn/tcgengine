@@ -35,6 +35,7 @@ pub struct CardDb {
     /// 716.2: each adventurer card's Adventure, a definition of its own.
     adventure: Vec<Option<CardId>>,
     prototype: Vec<Option<CardId>>,
+    prepare: Vec<Option<CardId>>,
     /// 709.1: each split card's two halves, definitions of their own.
     halves: Vec<Option<(CardId, CardId)>>,
     /// 903.4: each card's color identity (W U B R G bits), fixed as the database is built.
@@ -71,6 +72,11 @@ impl CardDb {
     /// 709.1: the two halves of a split card.
     pub fn halves_of(&self, c: CardId) -> Option<(CardId, CardId)> {
         self.halves.get(c.0 as usize).copied().flatten()
+    }
+
+    /// 723.2: a preparation card's prepare spell.
+    pub fn prepare_of(&self, c: CardId) -> Option<CardId> {
+        self.prepare.get(c.0 as usize).copied().flatten()
     }
 
     /// 719.2: the alternative characteristics of a prototype card.
@@ -111,6 +117,9 @@ impl CardDb {
             if let Some(p) = &mut c.prototype {
                 p.normalize();
             }
+            if let Some(p) = &mut c.prepare {
+                p.normalize();
+            }
             for h in &mut c.halves {
                 h.normalize();
             }
@@ -137,6 +146,14 @@ impl CardDb {
         for i in 0..printed {
             if let Some(p) = cards[i].prototype.clone() {
                 prototype[i] = Some(CardId(cards.len() as u32));
+                cards.push(*p);
+            }
+        }
+        // 723.2: and a preparation card's prepare spell (the characteristics of its copies).
+        let mut prepare = alloc::vec![None; printed];
+        for i in 0..printed {
+            if let Some(p) = cards[i].prepare.clone() {
+                prepare[i] = Some(CardId(cards.len() as u32));
                 cards.push(*p);
             }
         }
@@ -188,6 +205,7 @@ impl CardDb {
                     back: None,
                     adventure: None,
                     prototype: None,
+                    prepare: None,
                     modal: false,
                     halves: Vec::new(),
                 });
@@ -218,6 +236,15 @@ impl CardDb {
                 }
             }
         }
+        // A preparation card is supported when its prepare spell is.
+        for (i, a) in prepare.iter().enumerate() {
+            if let Some(a) = a
+                && let Err(e) = supported[a.0 as usize].clone()
+                && supported[i].is_ok()
+            {
+                supported[i] = Err(alloc::format!("prepare spell: {e}"));
+            }
+        }
         // An adventurer card is supported when its Adventure is.
         for (i, a) in adventure.iter().enumerate() {
             if let Some(a) = a
@@ -231,6 +258,7 @@ impl CardDb {
         back.resize(cards.len(), None);
         adventure.resize(cards.len(), None);
         prototype.resize(cards.len(), None);
+        prepare.resize(cards.len(), None);
         halves.resize(cards.len(), None);
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
@@ -276,6 +304,7 @@ impl CardDb {
             back,
             adventure,
             prototype,
+            prepare,
             halves,
             identity,
             spend_rules,

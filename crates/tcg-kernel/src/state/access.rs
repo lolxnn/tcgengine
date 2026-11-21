@@ -58,6 +58,8 @@ impl State {
                 damage_history: Vec::new(),
                 loyalty_used: Vec::new(),
                 activated: Vec::new(),
+                prepared: Vec::new(),
+                prepare_copies: Vec::new(),
                 memory: Vec::new(),
                 turn_number: 0,
                 active: PlayerId(0),
@@ -157,6 +159,16 @@ impl State {
 
     pub fn memory(&self, id: ObjectId) -> Option<&Value> {
         self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
+    }
+
+    /// 723.3a: whether the permanent is prepared.
+    pub fn prepared(&self, o: ObjectId) -> bool {
+        self.core.prepared.contains(&o)
+    }
+
+    /// 723.3c: the prepared permanent a copy in exile was created for.
+    pub fn prepare_copy_of(&self, copy: ObjectId) -> Option<ObjectId> {
+        self.core.prepare_copies.iter().find(|(c, _)| *c == copy).map(|(_, p)| *p)
     }
 
     pub fn loyalty_used(&self, o: ObjectId) -> bool {

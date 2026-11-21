@@ -797,3 +797,60 @@ fn copy_of_a_prototyped_spell_is_prototyped() {
         .collect();
     assert_eq!(blitzes, vec![(Some(3), Some(2), 1 << 3); 2], "the original and the copy, both prototyped");
 }
+
+/// 723.3: a permanent that enters prepared gets the designation, and its controller a copy of its
+/// prepare spell in exile, castable while it stays prepared; casting it unprepares the permanent
+/// (601.2i); the copy is a copy of a card (it ceases to exist off the stack once used, 704.5e),
+/// and one whose permanent left ceases to exist (723.3c).
+/// CR: 723.2, 723.3a, 723.3b, 723.3c, 723.4
+#[test]
+fn prepare_spells() {
+    let src = r#"(card "Prep Bear" (cost {1}{R}) (types creature) (subtypes bear) (pt 2 2)
+  (static (replace (enters h (is this)) (modify prepared)))
+  (prepare-spell "Bear Gift" (cost {R}) (types sorcery) (spell (gain-life you 3))))
+(card "Unprep" (cost {0}) (types instant) (spell (target t (permanents creature)) (unprepare t)))
+(card "Prep Again" (cost {0}) (types instant) (spell (target t (permanents creature)) (prepare t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mountain"; 4], hand: vec!["Prep Bear", "Unprep", "Prep Again"], ..Spec::default() },
+        Spec::default(),
+    );
+    let exile_named = |d: &tcg_harness::Driver, n: &str| {
+        d.game
+            .view(Audience::Omniscient)
+            .exile
+            .iter()
+            .filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == n))
+            .map(|o| o.id)
+            .collect::<Vec<_>>()
+    };
+    cast_as(&mut d, "Prep Bear", tcg_kernel::CastFace::Front, None);
+    let bear = d.find(P0, "Prep Bear", true);
+    let copies = exile_named(&d, "Bear Gift");
+    assert_eq!(copies.len(), 1, "a copy of its prepare spell in exile");
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(legal.contains(&Response::Cast(copies[0])), "castable by the prepared permanent's controller");
+    // Casting it: the permanent is unprepared, the spell resolves (3 life), the copy is gone.
+    d.answer(Response::Cast(copies[0]));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            k => panic!("unexpected {k:?}"),
+        }
+    }
+    assert_eq!(d.game.life(P0), 23);
+    assert!(exile_named(&d, "Bear Gift").is_empty());
+    let g = &d.game.view(Audience::Omniscient).players[0].graveyard;
+    assert!(!g.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Bear Gift")), "a copy ceases to exist");
+    // Prepared again by an effect: a new copy; unprepared: the copy ceases to exist.
+    cast_as(&mut d, "Prep Again", tcg_kernel::CastFace::Front, Some(bear));
+    assert_eq!(exile_named(&d, "Bear Gift").len(), 1, "prepared again");
+    cast_as(&mut d, "Unprep", tcg_kernel::CastFace::Front, Some(bear));
+    assert!(exile_named(&d, "Bear Gift").is_empty(), "unprepared: the copy is gone");
+    // 723.4: the card itself is only the creature, in every zone.
+    let c = d.game.chars(bear).unwrap();
+    assert_eq!(c.name, "Prep Bear");
+}

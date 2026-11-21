@@ -481,7 +481,15 @@ impl Game {
                 } else {
                     Event::Cast { spell: object }
                 };
-                Next::Then(propose(Cause::Cast, vec![e]))
+                let mut events = vec![e];
+                // 723.3c: casting a prepare spell's copy unprepares its permanent as it becomes cast.
+                if c.ability.is_none()
+                    && let Some(perm) = self.state.prepare_copy_of(c.from)
+                    && self.state.prepared(perm)
+                {
+                    events.push(Event::Unprepare { object: perm });
+                }
+                Next::Then(propose(Cause::Cast, events))
             }
         }
     }

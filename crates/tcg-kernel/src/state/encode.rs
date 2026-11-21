@@ -278,6 +278,12 @@ impl State {
             b.canon(s);
         }
         c.loyalty_used.canon(s);
+        c.prepared.canon(s);
+        s.len(c.prepare_copies.len());
+        for (a, b) in &c.prepare_copies {
+            a.canon(s);
+            b.canon(s);
+        }
         s.len(c.activated.len());
         for (o, a) in &c.activated {
             o.canon(s);

@@ -462,6 +462,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         back: None,
         adventure: None,
         prototype: None,
+        prepare: None,
         modal: false,
         halves: Vec::new(),
     };
@@ -547,6 +548,12 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     (Some(m), Some(p), Some(t)) => prototype = Some((mana(m)?, p, t)),
                     _ => return err(f, "(prototype MANA POWER TOUGHNESS)"),
                 }
+            }
+            // 723.2: (prepare-spell "Name" FIELD… ABILITY…), the prepare spell's characteristics.
+            "prepare-spell" => {
+                let mut items = fl.to_vec();
+                items[0] = Sx::Atom("card".into(), f.span());
+                card.prepare = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
             }
             // 716.2: (adventure "Name" FIELD… ABILITY…), the Adventure's characteristics.
             "adventure" => {

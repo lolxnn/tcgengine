@@ -336,6 +336,26 @@ impl Game {
                         }
                         continue;
                     }
+                    // 723.3a: "enters prepared": a companion Prepare in the same batch (applied to the
+                    // object it becomes, after the move).
+                    if let (Event::Move { object, .. }, Change::Prepared) = (&f.queue[0].event, c) {
+                        let face = self.state.object(*object).and_then(|o| self.db.prepare_of(o.card));
+                        if let Some(face) = face {
+                            let companion = Event::Prepare { object: *object, face, copy: None };
+                            let cause = f.queue[0].cause;
+                            f.queue.insert(
+                                1,
+                                Pend {
+                                    event: companion,
+                                    cause,
+                                    lineage: None,
+                                    applied: Vec::new(),
+                                    commander_asked: false,
+                                },
+                            );
+                        }
+                        continue;
+                    }
                     // 122.6, S5: a companion event in the same batch, through this step too.
                     if let (Event::Move { object, .. }, Change::WithCounters(kind, _)) = (&f.queue[0].event, c) {
                         if amount > 0 {

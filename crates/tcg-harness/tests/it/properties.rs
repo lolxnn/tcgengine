@@ -223,6 +223,8 @@ fn golden_hash_is_pinned() {
     let hex: String = tcg_golden::golden_hash().iter().map(|b| format!("{b:02x}")).collect();
     // Re-pinned 2026-11-19, twice: the state records creatures removed from combat (802.2a),
     // then players who left the game and the cards that left with them (800.4a). The game itself
-    // is unchanged each time (the previous hash returns without the new fields).
-    assert_eq!(hex, "86731b908f19ece70cdf911d94b01d3a", "if intentional, re-pin here and nowhere else");
+    // is unchanged each time (the previous hash returns without the new fields). Re-pinned
+    // 2026-11-21: the state records prepared permanents and their copies (723.3); the previous
+    // hash returns without them.
+    assert_eq!(hex, "4f3050ff93a635a3e2787f52e43e1871", "if intentional, re-pin here and nowhere else");
 }

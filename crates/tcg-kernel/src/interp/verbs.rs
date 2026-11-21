@@ -414,6 +414,30 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
+            // 723.3a: only a permanent with a prepare spell (its copiable values', 723.2b) that
+            // isn't prepared already.
+            Verb::Prepare(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| !self.state.prepared(o))
+                    .filter_map(|object| {
+                        let face = self.chars(object).and_then(|c| self.db.prepare_of(c.card))?;
+                        Some(Event::Prepare { object, face, copy: None })
+                    })
+                    .collect(),
+                Capture::Moved,
+            ),
+            // 723.3b
+            Verb::Unprepare(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| self.state.prepared(o))
+                    .map(|object| Event::Unprepare { object })
+                    .collect(),
+                Capture::Moved,
+            ),
             // 701.19a
             Verb::RemoveDamage(x) => (
                 Cause::Effect,
