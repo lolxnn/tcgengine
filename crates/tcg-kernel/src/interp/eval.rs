@@ -391,13 +391,15 @@ impl Game {
                 Value::Int(n as i64)
             }
             Expr::NamesAmong(set) => {
+                // 201.2a, 709.4a: a split card or a fully unlocked Room has two names.
                 let mut seen: Vec<alloc::string::String> = Vec::new();
                 for o in ev(set).objects() {
-                    if let Some(c) = cv(o)
-                        && !c.name.is_empty()
-                        && !seen.contains(&c.name)
-                    {
-                        seen.push(c.name.clone());
+                    if let Some(c) = cv(o) {
+                        for n in names_of(&c.name) {
+                            if !seen.iter().any(|s| s == n) {
+                                seen.push(n.into());
+                            }
+                        }
                     }
                 }
                 Value::Int(seen.len() as i64)
@@ -661,7 +663,8 @@ impl Game {
             // object last existed; an object with no name (face down, 708.2) shares none.
             Pred::SameNameAs(x) => ev(x).objects().first().is_some_and(|&o| {
                 let name = self.chars(o).map(|x| x.name).or_else(|| self.state.lki(o).map(|l| l.chars.name.clone()));
-                name.is_some_and(|n| !n.is_empty() && n == c.name)
+                // 201.2a: at least one name in common.
+                name.is_some_and(|n| names_of(&n).any(|a| names_of(&c.name).any(|b| a == b)))
             }),
             Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
             Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
@@ -670,7 +673,7 @@ impl Game {
             Pred::Color(i) => c.colors & (1 << i) != 0,
             Pred::ColorCount(lo, hi) => (*lo..=*hi).contains(&((c.colors & 0x1f).count_ones() as u8)),
             Pred::DrawnThisTurn => self.state.drawn_this_turn(id),
-            Pred::NameIs(n) => c.name == *n,
+            Pred::NameIs(n) => names_of(&c.name).any(|x| x == n) || c.name == *n,
             Pred::TypeValue(v) => {
                 let i = ev(v).int();
                 i >= 0 && tcg_ir::PERMANENT_TYPES.get(i as usize).is_some_and(|t| c.is(*t))
@@ -755,7 +758,11 @@ impl Game {
                 _ => false,
             },
             Pred::Named(v) => match ev(v) {
-                Value::Int(i) if i >= 0 => self.db.get(crate::db::CardId(i as u32)).is_some_and(|d| d.name == c.name),
+                // 709.4a: an object has the chosen name if one of its names is it.
+                Value::Int(i) if i >= 0 => self
+                    .db
+                    .get(crate::db::CardId(i as u32))
+                    .is_some_and(|d| names_of(&d.name).any(|a| names_of(&c.name).any(|b| a == b))),
                 _ => false,
             },
             Pred::Counters(k, op, n) => cmp(*op, i64::from(self.counters_on(id, k)), ev(n).int()),
@@ -846,4 +853,10 @@ impl Game {
             })
             .count()
     }
+}
+
+/// 201.2a, 709.4a: an object's names: a split card's (or a Room's) "A // B" is two; no name is
+/// none.
+pub(crate) fn names_of(name: &str) -> impl Iterator<Item = &str> {
+    name.split(" // ").filter(|n| !n.is_empty())
 }

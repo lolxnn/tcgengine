@@ -1,0 +1,20 @@
+(card "Meat Locker // Drowned Diner"
+  (oracle-id "897eef47-3e99-4a5f-8a3e-ddb06bc95e9a")
+  (half "Meat Locker"
+    (cost {2}{U})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, tap up to one target creature and put two stun counters on it.
+    (triggered (door-unlocked x (is this))
+      (target t creature-permanent :up-to 1)
+      (tap t)
+      (put-counters t stun 2)))
+  (half "Drowned Diner"
+    (cost {3}{U}{U})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, draw three cards, then discard a card.
+    (triggered (door-unlocked x (is this))
+      (draw you 3)
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

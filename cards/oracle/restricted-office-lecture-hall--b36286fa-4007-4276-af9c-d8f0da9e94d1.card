@@ -1,0 +1,15 @@
+(card "Restricted Office // Lecture Hall"
+  (oracle-id "b36286fa-4007-4276-af9c-d8f0da9e94d1")
+  (half "Restricted Office"
+    (cost {2}{W}{W})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, destroy all creatures with power 3 or greater.
+    (triggered (door-unlocked x (is this))
+      (destroy (permanents (and creature (power >= 3))))))
+  (half "Lecture Hall"
+    (cost {5}{U}{U})
+    (types enchantment)
+    (subtypes room)
+    ; Other permanents you control have hexproof.
+    (static (affect (permanents (and other (controlled-by you))) (add-ability (keyword hexproof))))))

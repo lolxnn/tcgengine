@@ -1,0 +1,18 @@
+(card "Roaring Furnace // Steaming Sauna"
+  (oracle-id "d5f31713-d380-42ba-8052-4b8d9beb3958")
+  (half "Roaring Furnace"
+    (cost {1}{R})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, this Room deals damage equal to the number of cards in your hand to target creature an opponent controls.
+    (triggered (door-unlocked x (is this))
+      (target t (permanents (and creature (controlled-by (opponents)))))
+      (damage this (count (cards-in you hand)) t)))
+  (half "Steaming Sauna"
+    (cost {3}{U}{U})
+    (types enchantment)
+    (subtypes room)
+    ; You have no maximum hand size.
+    (static (affect you (no-max-hand-size)))
+    ; At the beginning of your end step, draw a card.
+    (triggered (step-begins end :of you) (draw you 1))))

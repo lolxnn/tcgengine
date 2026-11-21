@@ -1,0 +1,22 @@
+(card "Underwater Tunnel // Slimy Aquarium"
+  (oracle-id "2b46394e-d337-4b1a-88e6-7fdac2ee4ac4")
+  (half "Underwater Tunnel"
+    (cost {U})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, surveil 2.
+    (triggered (door-unlocked x (is this)) (surveil you 2)))
+  (half "Slimy Aquarium"
+    (cost {3}{U})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, manifest dread, then put a +1/+1 counter on that creature.
+    ; (701.62a: look at the top two cards of your library, manifest one of them, then put the
+    ; cards you looked at that weren't manifested into your graveyard.)
+    (triggered (door-unlocked x (is this))
+      (let cs (top-of-library you 2))
+      (look-at you cs)
+      (choose m cs :by you :count 1 :hidden)
+      (as d (manifest m))
+      (move (objects library (and (is cs) (not (is m)))) :to graveyard)
+      (put-counters d +1/+1 1))))

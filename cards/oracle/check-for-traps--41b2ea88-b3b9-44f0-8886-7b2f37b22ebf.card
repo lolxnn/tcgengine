@@ -12,4 +12,4 @@
     (as e (exile c))
     (if (exists (objects exile (and (is e) (or instant (has flash)))))
       (lose-life p 1)
-      (lose-life you 1))))
+      :else (lose-life you 1))))

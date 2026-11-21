@@ -1,0 +1,18 @@
+(card "Greenhouse // Rickety Gazebo"
+  (oracle-id "a341eb75-e6a0-468b-8c83-61102249c648")
+  (half "Greenhouse"
+    (cost {2}{G})
+    (types enchantment)
+    (subtypes room)
+    ; Lands you control have "{T}: Add one mana of any color."
+    (static (affect (permanents (and land (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))
+  (half "Rickety Gazebo"
+    (cost {3}{G})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, mill four cards, then return up to two permanent cards from among them to your hand.
+    (triggered (door-unlocked x (is this))
+      (as milled (mill you 4))
+      (choose c (objects graveyard (and (is milled) (or creature artifact enchantment land planeswalker battle))) :by you :up-to 2)
+      (move c :to hand))))

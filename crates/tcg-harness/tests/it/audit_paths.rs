@@ -1082,10 +1082,13 @@ fn cant_pay_life_or_sacrifice_creatures_for_costs() {
 /// CR: 709.5, 709.5d, 709.5e, 709.5h, 116.2m
 #[test]
 fn rooms() {
+    // 201.2a, 709.4a: a fully unlocked Room has two names.
+    let src = r#"(card "Name Counter" (cost {0}) (types creature) (pt 0 1)
+  (static (affect this (modify-pt (names-among (permanents (subtype room))) 0))))"#;
     let mut d = tcg_harness::scenario_with(
-        Vec::new(),
+        cards(src),
         Spec {
-            battlefield: [["Island"; 6].as_slice(), &["Memnite"]].concat(),
+            battlefield: [["Island"; 6].as_slice(), &["Memnite", "Name Counter"]].concat(),
             hand: vec!["Bottomless Pool // Locker Room"],
             ..Spec::default()
         },
@@ -1130,4 +1133,46 @@ fn rooms() {
             .iter()
             .any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Memnite"))
     );
+    let counter = d.find(P0, "Name Counter", true);
+    assert_eq!(d.game.chars(counter).unwrap().power, Some(2), "two names among the Rooms");
+}
+
+/// 603.10a, 702.95: an ability granted to a paired creature ("when this creature dies") looks
+/// back in time: it triggers as the creature dies, though leaving ends the pairing (Doom Weaver;
+/// a conversion doubt).
+/// CR: 603.10a, 702.95e
+#[test]
+fn granted_dies_trigger_on_a_paired_creature() {
+    let src = r#"(card "Kill" (cost {0}) (types instant)
+  (spell (target t (permanents creature)) (destroy t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: [["Swamp"; 6].as_slice(), &["Runeclaw Bear"]].concat(),
+            hand: vec!["Doom Weaver", "Kill"],
+            library: Some(vec!["Forest"; 20]),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Doom Weaver", false);
+    d.answer(Response::Cast(o));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    let hand = |d: &tcg_harness::Driver| d.game.view(Audience::Omniscient).players[0].hand.len();
+    let before = hand(&d);
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    cast_as(&mut d, "Kill", tcg_kernel::CastFace::Front, Some(bear));
+    // Kill left the hand (-1); the Bear's granted trigger drew 2 (its power).
+    assert_eq!(hand(&d), before - 1 + 2, "drew cards equal to the dead creature's power");
 }

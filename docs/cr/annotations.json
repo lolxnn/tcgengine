@@ -4328,7 +4328,10 @@
     {
       "rule": "709.4a",
       "status": "partial",
-      "reasoning": "Recorded bound: the name is one string 'A // B'; choosing a name or comparing names doesn't see the two names separately.",
+      "reasoning": "Names are compared per name (names_of splits 'A // B'): same-name-as, a named card, (name X) and names-among see a split card's or a fully unlocked Room's two names (201.2a). Still partial: choosing a card name picks a whole card, not one of a split card's names. Test audit_paths::rooms (names-among).",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
       "tags": [
         "layouts"
       ],

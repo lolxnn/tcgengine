@@ -1,0 +1,18 @@
+(card "Painter's Studio // Defaced Gallery"
+  (oracle-id "2af01e09-f233-4675-89cd-470816471c62")
+  (half "Painter's Studio"
+    (cost {2}{R})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, exile the top two cards of your library. You may play them until the end of your next turn.
+    (triggered (door-unlocked x (is this))
+      (as e (exile (top-of-library you 2)))
+      (effect :until-end-of-your-next-turn (affect e (may-play)))))
+  (half "Defaced Gallery"
+    (cost {1}{R})
+    (types enchantment)
+    (subtypes room)
+    ; Whenever you attack, attacking creatures you control get +1/+0 until end of turn.
+    (triggered (one-or-more (attacks x (controlled-by you)))
+      (effect :end-of-turn
+        (affect (permanents (and creature attacking (controlled-by you))) (modify-pt 1 0))))))

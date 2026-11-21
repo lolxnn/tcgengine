@@ -152,6 +152,15 @@ this creature is paired with another creature, each of those creatures gets +1/+
 is `(cast-from hand)`; "as it resolves" on a move pattern is `:resolves`. An Aura put onto the
 battlefield attached to something an effect names: `(move X :to battlefield :attached-to Y)`.
 
+**`if` and "otherwise"**: `(if COND A B)` runs A *and* B when COND holds; "Otherwise, …" is
+`(if COND A :else B)` (Check for Traps had this wrong: both players lost life).
+
+**Rooms** (709.5): a split card with two `(half "Name" (cost …) (types enchantment) (subtypes room)
+…)`; "When you unlock this door" is `(triggered (door-unlocked x (is this)) …)` inside that half;
+"the number of unlocked doors among Rooms you control" is
+`(unlocked-doors (permanents (and (subtype room) (controlled-by you))))`. See Bottomless Pool //
+Locker Room.
+
 **Granting abilities** (docs/opinions/granting-abilities.md):
 - a keyword: `(add-ability (keyword flying))`; with arguments: `(keyword flashback {2}{U})`,
   `(add-ability (keyword flashback (mana-cost-of it)))`;

@@ -1,0 +1,17 @@
+(card "Glassworks // Shattered Yard"
+  (oracle-id "4122720b-cad9-4ebb-b458-be71411c21e3")
+  (half "Glassworks"
+    (cost {2}{R})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, this Room deals 4 damage to target creature an opponent controls.
+    (triggered (door-unlocked x (is this))
+      (target t (permanents (and creature (controlled-by (opponents)))))
+      (damage this 4 t)))
+  (half "Shattered Yard"
+    (cost {4}{R})
+    (types enchantment)
+    (subtypes room)
+    ; At the beginning of your end step, this Room deals 1 damage to each opponent.
+    (triggered (step-begins end :of you)
+      (together (for-each p (opponents) (damage this 1 p))))))

@@ -1,0 +1,18 @@
+(card "Derelict Attic // Widow's Walk"
+  (oracle-id "993b7b94-ed06-422d-9c7e-52a74ce9d045")
+  (half "Derelict Attic"
+    (cost {2}{B})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, you draw two cards and you lose 2 life.
+    (triggered (door-unlocked x (is this))
+      (draw you 2)
+      (lose-life you 2)))
+  (half "Widow's Walk"
+    (cost {3}{B})
+    (types enchantment)
+    (subtypes room)
+    ; Whenever a creature you control attacks alone, it gets +1/+0 and gains deathtouch until end of turn.
+    (triggered (attacks x (and creature (controlled-by you)) :alone)
+      (effect :end-of-turn
+        (affect x (modify-pt 1 0) (add-ability (keyword deathtouch)))))))

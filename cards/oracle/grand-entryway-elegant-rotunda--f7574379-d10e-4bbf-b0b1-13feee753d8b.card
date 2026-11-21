@@ -1,0 +1,17 @@
+(card "Grand Entryway // Elegant Rotunda"
+  (oracle-id "f7574379-d10e-4bbf-b0b1-13feee753d8b")
+  (half "Grand Entryway"
+    (cost {1}{W})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, create a 1/1 white Glimmer enchantment creature token.
+    (triggered (door-unlocked x (is this))
+      (create-tokens 1 (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1)))))
+  (half "Elegant Rotunda"
+    (cost {2}{W})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, put a +1/+1 counter on each of up to two target creatures.
+    (triggered (door-unlocked x (is this))
+      (target ts creature-permanent :up-to 2)
+      (put-counters ts +1/+1 1))))
