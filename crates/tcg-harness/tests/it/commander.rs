@@ -353,8 +353,8 @@ fn partner_decks() {
 fn random_commander_games() {
     let db = tcg_harness::db();
     let limits = Limits { max_turns: 100, ..Limits::default() };
-    let mut cast = 0;
-    for seed in 0..10u64 {
+    let cast: u32 = tcg_harness::par_seeds(0..10u64, |seed| {
+        let mut cast = 0u32;
         // 20 life, so random games also reach their ends (at 40 they rarely leave turn limits).
         // Two- and four-player games (903.2).
         let mut setup = tcg_harness::random_commander_setup(&db, seed, limits, if seed % 2 == 0 { 2 } else { 4 });
@@ -378,7 +378,10 @@ fn random_commander_games() {
         assert!(g.outcome().is_some(), "seed {seed}: no outcome");
         let again = Game::from_replay(db.clone(), &g.replay()).unwrap();
         assert_eq!(again.full_hash(), g.full_hash(), "seed {seed}: replay diverged");
-    }
+        cast
+    })
+    .into_iter()
+    .sum();
     // Random games rarely kill a commander (few attacks in random decks), so the 903.9 choices are
     // covered by commander_returns; here, that commanders are cast from the command zone.
     assert!(cast > 0, "commanders were cast from the command zone");

@@ -84,14 +84,24 @@ case "${1:-quick}" in
       step "tcg check ($(echo "$cards" | wc -l | tr -d ' ') cards)" 120 \
         sh -c "./target/release/tcg check $(echo $cards) | grep -v ': playable' | grep . && exit 1 || exit 0"
     fi
-    step "harness tests ${filter:-(all)}" 300 cargo test --release -p tcg-harness --test it -- "$filter"
+    if cargo nextest --version >/dev/null 2>&1; then
+      step "harness tests ${filter:-(all)}" 300 cargo nextest run --release -p tcg-harness --test it -- "$filter"
+    else
+      step "harness tests ${filter:-(all)}" 300 cargo test --release -p tcg-harness --test it -- "$filter"
+    fi
     ;;
   commit)
     # Cheap checks first: they fail in a second instead of after the tests.
     step "code map up to date" 30 python3 -I scripts/code-map.py --check
     step fmt 60 cargo fmt --all
     step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
-    step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo test --release --workspace
+    # cargo-nextest when installed (.config/nextest.toml: every test in parallel, a stuck one
+    # killed after 60 s); plain cargo test otherwise.
+    if cargo nextest --version >/dev/null 2>&1; then
+      step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo nextest run --release --workspace
+    else
+      step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo test --release --workspace
+    fi
     step "cr check" 120 cargo cr check
     step "golden native == wasm" 400 sh -c \
       'cargo build -q --release -p tcg-golden --target wasm32-unknown-unknown &&

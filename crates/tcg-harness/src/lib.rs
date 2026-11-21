@@ -279,6 +279,27 @@ pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Op
     Some(buf[rng.below(buf.len() as u64) as usize].clone())
 }
 
+/// Run `f` for each seed on all cores (scoped threads), results in seed order. Each game is its
+/// own deterministic computation, so the results are the same as a sequential loop; a panic in
+/// any seed's run fails the caller with that seed's message.
+pub fn par_seeds<T: Send>(seeds: std::ops::Range<u64>, f: impl Fn(u64) -> T + Sync) -> Vec<T> {
+    let all: Vec<u64> = seeds.collect();
+    let n = std::thread::available_parallelism().map_or(4, |n| n.get()).min(all.len().max(1));
+    let chunks: Vec<Vec<u64>> = (0..n).map(|i| all.iter().copied().skip(i).step_by(n).collect()).collect();
+    let mut out: Vec<(u64, T)> = std::thread::scope(|s| {
+        let handles: Vec<_> = chunks
+            .iter()
+            .map(|c| {
+                let f = &f;
+                s.spawn(move || c.iter().map(|&seed| (seed, f(seed))).collect::<Vec<_>>())
+            })
+            .collect();
+        handles.into_iter().flat_map(|h| h.join().unwrap_or_else(|e| std::panic::resume_unwind(e))).collect()
+    });
+    out.sort_by_key(|(seed, _)| *seed);
+    out.into_iter().map(|(_, t)| t).collect()
+}
+
 /// More decisions than any real random game takes (a few hundred to a few thousand): past this, a
 /// random game is taken to be looping, and the tests fail at once instead of hanging.
 pub const MAX_DECISIONS: u64 = 100_000;

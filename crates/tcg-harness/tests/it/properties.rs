@@ -41,8 +41,8 @@ fn seeds(default: u64) -> u64 {
 #[test]
 fn random_games_terminate_and_conserve_cards() {
     let db = db();
-    let mut limit_draws = 0;
-    for seed in 0..seeds(30) {
+    // The games run on all cores (tcg_harness::par_seeds): the gate's longest test otherwise.
+    let limit_draws = tcg_harness::par_seeds(0..seeds(30), |seed| {
         let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
         let objects = g.card_count();
         let mut rng = Pcg64::new(u128::from(seed), 3);
@@ -58,11 +58,13 @@ fn random_games_terminate_and_conserve_cards() {
             assert_eq!(g.card_count(), objects, "seed {seed}: cards appeared or vanished");
         }
         match g.outcome() {
-            Some(Outcome::LimitDraw { .. }) => limit_draws += 1,
-            Some(_) => {}
+            Some(Outcome::LimitDraw { .. }) => 1,
+            Some(_) => 0,
             None => panic!("seed {seed}: no outcome"),
         }
-    }
+    })
+    .into_iter()
+    .sum::<u32>();
     assert_eq!(limit_draws, 0, "no real game should reach a default limit");
 }
 
@@ -76,31 +78,33 @@ fn random_games_with_any_number_of_players() {
     let db = db();
     let attack = [AttackOption::Multiple, AttackOption::Left, AttackOption::Right];
     let limits = Limits { max_turns: 24, ..Limits::default() };
-    for players in 2..=6usize {
-        for seed in 0..seeds(3).min(20) {
-            let options = Options { attack: attack[(seed % 3) as usize], ..Options::default() };
-            let mut g = Game::new(db.clone(), random_setup_n(&db, seed, limits, players, options)).unwrap();
-            let objects = g.card_count();
-            let mut rng = Pcg64::new(u128::from(seed), 3);
-            let mut buf = Vec::new();
-            // 104.3a, 800.4: now and then a random player concedes, whatever is going on.
-            let mut quit = Pcg64::new(u128::from(seed), 9);
-            while let Some(r) = random_response(&g, &mut rng, &mut buf) {
-                if players > 2 && quit.below(400) == 0 {
-                    let p = PlayerId(quit.below(players as u64) as u8);
-                    let _ = g.concede(p);
-                    assert_eq!(g.card_count(), objects, "{players} players, seed {seed}: cards lost on leaving");
-                    continue;
-                }
-                let id = g.pending().unwrap().id;
-                g.respond(id, r).unwrap();
-                assert_eq!(g.card_count(), objects, "{players} players, seed {seed}: cards appeared or vanished");
+    // Every (players, seed) pair on all cores.
+    let n = seeds(3).min(20);
+    tcg_harness::par_seeds(0..5 * n, |k| {
+        let players = 2 + (k / n) as usize;
+        let seed = k % n;
+        let options = Options { attack: attack[(seed % 3) as usize], ..Options::default() };
+        let mut g = Game::new(db.clone(), random_setup_n(&db, seed, limits, players, options)).unwrap();
+        let objects = g.card_count();
+        let mut rng = Pcg64::new(u128::from(seed), 3);
+        let mut buf = Vec::new();
+        // 104.3a, 800.4: now and then a random player concedes, whatever is going on.
+        let mut quit = Pcg64::new(u128::from(seed), 9);
+        while let Some(r) = random_response(&g, &mut rng, &mut buf) {
+            if players > 2 && quit.below(400) == 0 {
+                let p = PlayerId(quit.below(players as u64) as u8);
+                let _ = g.concede(p);
+                assert_eq!(g.card_count(), objects, "{players} players, seed {seed}: cards lost on leaving");
+                continue;
             }
-            assert!(g.outcome().is_some(), "{players} players, seed {seed}: no outcome");
-            let again = Game::from_replay(db.clone(), &g.replay()).unwrap();
-            assert_eq!(again.full_hash(), g.full_hash(), "{players} players, seed {seed}: replay diverged");
+            let id = g.pending().unwrap().id;
+            g.respond(id, r).unwrap();
+            assert_eq!(g.card_count(), objects, "{players} players, seed {seed}: cards appeared or vanished");
         }
-    }
+        assert!(g.outcome().is_some(), "{players} players, seed {seed}: no outcome");
+        let again = Game::from_replay(db.clone(), &g.replay()).unwrap();
+        assert_eq!(again.full_hash(), g.full_hash(), "{players} players, seed {seed}: replay diverged");
+    });
 }
 
 /// P3 with four players: a snapshot taken at every decision of the first turns resumes to the
@@ -157,7 +161,7 @@ fn snapshot_resume_at_every_suspension() {
 #[test]
 fn replays_round_trip_and_detect_tampering() {
     let db = db();
-    for seed in 0..seeds(30).min(30) {
+    tcg_harness::par_seeds(0..seeds(30).min(30), |seed| {
         let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
         play_out(&mut g, &mut Pcg64::new(u128::from(seed), 5));
         let mut replay = g.replay();
@@ -165,7 +169,7 @@ fn replays_round_trip_and_detect_tampering() {
         assert_eq!(again.full_hash(), g.full_hash());
         replay.setup.seed += 1;
         assert!(Game::from_replay(db.clone(), &replay).is_err(), "seed {seed}: tampering went unnoticed");
-    }
+    });
 }
 
 /// Invalid responses are rejected and change nothing (v0.5 B.5).

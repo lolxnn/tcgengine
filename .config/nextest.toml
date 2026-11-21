@@ -1,0 +1,8 @@
+# cargo-nextest (scripts/check.sh uses it when installed): every test is a process, all run in
+# parallel, and a stuck test is reported at 15 s and killed at 60 s instead of holding the gate
+# until its step limit. The longest test takes about 15 s on 16 cores (2026-11-21).
+[profile.default]
+slow-timeout = { period = "15s", terminate-after = 4 }
+fail-fast = false
+status-level = "fail"
+final-status-level = "slow"
