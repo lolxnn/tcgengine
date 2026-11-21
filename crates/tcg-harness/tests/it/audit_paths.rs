@@ -485,3 +485,30 @@ fn first_time_each_turn_counts_departed_sources() {
         .unwrap();
     assert_eq!(d.game.chars(h).unwrap().power, Some(4), "one counter: the second damage isn't the first");
 }
+
+/// 707.2b: once copied, a copy keeps the copiable values it got; the original transforming
+/// later doesn't change it (found by XMage's TwoFacedCardEffectsTest: a Clone of Mayor of
+/// Avabruck became Howlpack Alpha).
+/// CR: 707.2b, 707.2c
+#[test]
+fn copy_keeps_its_values() {
+    let src = r#"(card "Two Face" (cost {0}) (types creature) (pt 1 1)
+  (back-face "Other Face" (types creature) (colors red) (pt 5 5)))
+(card "Copy Cat" (cost {0}) (types creature) (pt 0 0)
+  (static (replace (enters h (is this))
+    (as-enters (choose c (permanents (and creature (named-x))) :by you) (effect :forever (affect this (copy-of c)))))))
+(card "Flip All" (cost {0}) (types sorcery) (spell (for-each c (permanents creature) (transform c))))"#;
+    let src = src.replace("(named-x)", "(power = 1)");
+    let mut d = tcg_harness::scenario_with(
+        cards(&src),
+        Spec { battlefield: vec!["Two Face"], hand: vec!["Copy Cat", "Flip All"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Copy Cat", &[], vec![]);
+    settle(&mut d);
+    d.cast(P0, "Flip All", &[], vec![]);
+    settle(&mut d);
+    let names: Vec<String> = d.game.battlefield().iter().filter_map(|&o| d.game.chars(o).map(|c| c.name)).collect();
+    assert!(names.contains(&"Other Face".to_string()), "the original transformed: {names:?}");
+    assert!(names.contains(&"Two Face".to_string()), "the copy didn't follow: {names:?}");
+}

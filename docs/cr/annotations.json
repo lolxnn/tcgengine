@@ -4072,9 +4072,10 @@
     },
     {
       "rule": "707.2b",
-      "reasoning": "OPEN: copy effects re-read the original's copiable values on every layer pass instead of keeping those it had when copied (gap prose/copy-values-fixed-when-copied; XMage TwoFacedCardEffectsTest::testCopyCantTransform).",
+      "reasoning": "A recorded copy effect keeps the copiable values it got as it began (RecordedEffect::copied, from copiable_values: the copied object's own copy snapshot, else its printed face). Found by XMage's TwoFacedCardEffectsTest. Test audit_paths::copy_keeps_its_values.",
       "code": [
-        "crates/tcg-kernel/src/interp/verbs.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/chars.rs"
       ],
       "text_hash": "33a26fb7fd4088a4"
     },

@@ -869,8 +869,11 @@ impl Game {
                     let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
                     let num = |e: &tcg_ir::Expr| self.eval_in(&view, ctx, &inst.env, e).int() as i32;
                     match m {
+                        // 707.2b: a recorded copy effect uses the values it got as it began.
                         Mod::CopyOf(e, _) => (
-                            self.eval_in(&view, ctx, &inst.env, e).objects().first().and_then(|&o| view(o)),
+                            self.recorded_copy(inst).or_else(|| {
+                                self.eval_in(&view, ctx, &inst.env, e).objects().first().and_then(|&o| view(o))
+                            }),
                             None,
                             0,
                             0,
@@ -1172,6 +1175,24 @@ impl Game {
     /// 608.2h: an object's characteristics, or for one that left its zone, as it last existed.
     pub(crate) fn chars_or_lki(&self, id: ObjectId) -> Option<Chars> {
         self.chars(id).or_else(|| self.state.lki(id).map(|l| l.chars.clone()))
+    }
+
+    /// 707.2b: the copiable values a recorded copy effect fixed as it began.
+    fn recorded_copy(&self, inst: &Inst) -> Option<Chars> {
+        if inst.key.0 != 1 {
+            return None;
+        }
+        self.state.effects().iter().find(|e| u64::from(e.id) == inst.key.1).and_then(|e| e.copied.as_deref().cloned())
+    }
+
+    /// 707.2: an object's copiable values now: those of the latest copy effect recorded on it,
+    /// else its printed face (the face it shows, 712).
+    pub(crate) fn copiable_values(&self, o: ObjectId) -> Option<Chars> {
+        let from_copy = self.state.effects().iter().rev().find_map(|e| {
+            let on_it = e.sets.iter().any(|s| s.contains(&o));
+            if on_it { e.copied.as_deref().cloned() } else { None }
+        });
+        from_copy.or_else(|| self.base_chars(o))
     }
 
     pub(crate) fn cant_win(&self, p: PlayerId) -> bool {

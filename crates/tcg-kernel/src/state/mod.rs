@@ -235,6 +235,9 @@ pub(crate) struct RecordedEffect {
     pub grant_args: Vec<(u32, u32, ObjectId, Vec<crate::value::Value>)>,
     /// 614.12a: created as this object entered: its sets follow it onto the battlefield.
     pub follows: Option<ObjectId>,
+    /// 707.2b, 707.2c: a copy effect's copiable values, fixed when it began (later changes to
+    /// the original don't follow).
+    pub copied: Option<alloc::boxed::Box<crate::chars::Chars>>,
 }
 
 /// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose

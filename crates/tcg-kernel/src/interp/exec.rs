@@ -244,6 +244,16 @@ impl Game {
                         _ => r.clone(),
                     })
                     .collect();
+                // 707.2c: a copy effect's copiable values are fixed as it begins.
+                let copied = rules.iter().find_map(|r| match r {
+                    tcg_ir::Rule::Affect { mods, .. } => mods.iter().find_map(|m| match m {
+                        tcg_ir::Mod::CopyOf(e, _) => {
+                            self.eval(ctx, &env, e).objects().first().and_then(|&o| self.copiable_values(o))
+                        }
+                        _ => None,
+                    }),
+                    _ => None,
+                });
                 let e = Event::CreateEffect {
                     source: ctx.this,
                     controller: ctx.you,
@@ -256,6 +266,7 @@ impl Game {
                     grant_args,
                     follows: f.entering,
                     id: None,
+                    copied: copied.map(alloc::boxed::Box::new),
                 };
                 if let Some(buf) = f.together.last_mut() {
                     buf.push(e);

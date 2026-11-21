@@ -279,6 +279,8 @@ pub enum Event {
         /// the battlefield.
         follows: Option<ObjectId>,
         id: Option<u32>,
+        /// 707.2c: a copy effect's copiable values, as it began.
+        copied: Option<alloc::boxed::Box<crate::chars::Chars>>,
     },
     /// 603.7: a delayed triggered ability is created; `id` is filled in when applied.
     CreateDelayed {

@@ -198,6 +198,11 @@ impl State {
             s.bool(e.started);
             s.u32(e.used);
             s.u32(e.x);
+            // Written only for a copy effect (earlier encodings unchanged).
+            if let Some(c) = &e.copied {
+                s.u8(0x43);
+                alloc::format!("{c:?}").canon(s);
+            }
             if let Some(f) = e.follows {
                 s.u8(0x46);
                 f.canon(s);

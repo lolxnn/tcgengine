@@ -420,6 +420,7 @@ impl State {
                 grant_args,
                 follows,
                 id,
+                copied,
             } => {
                 let ts = self.timestamp();
                 self.core.next_effect += 1;
@@ -439,6 +440,7 @@ impl State {
                     x: *x,
                     grant_args: grant_args.clone(),
                     follows: *follows,
+                    copied: copied.clone(),
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
@@ -702,6 +704,7 @@ impl State {
                         x: 0,
                         grant_args: Vec::new(),
                         follows: None,
+                        copied: None,
                     });
                 }
             }
