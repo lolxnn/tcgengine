@@ -24,7 +24,19 @@ impl Game {
         };
         let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
-            Verb::Move { objs, to, place, tapped, under, cause, attacking, attacks, transformed, attached_to } => {
+            Verb::Move {
+                objs,
+                to,
+                place,
+                tapped,
+                under,
+                cause,
+                attacking,
+                attacks,
+                transformed,
+                attached_to,
+                with_counters,
+            } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
                 let c = match cause {
@@ -76,9 +88,21 @@ impl Game {
                     },
                     None => Vec::new(),
                 };
+                // 122.6: the counters it enters with (a companion; it follows the moved object).
+                let counters: Vec<Event> = match with_counters.as_ref().filter(|_| to == Zone::Battlefield) {
+                    Some((kind, n)) => {
+                        let amount = ev(self, n).int().max(0) as u32;
+                        objs.iter()
+                            .filter(|_| amount > 0)
+                            .map(|&object| Event::PutCounters { object, kind: kind.clone(), amount })
+                            .collect()
+                    }
+                    None => Vec::new(),
+                };
                 e.extend(objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)));
                 e.extend(joins);
                 e.extend(attaches);
+                e.extend(counters);
                 (c, e, Capture::Moved)
             }
             // 701.8: only permanents can be destroyed.

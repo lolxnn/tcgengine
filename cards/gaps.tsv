@@ -61,7 +61,7 @@ keyword/soulbond	built	702.95		25	25	663ef3c9-f897-4875-b029-82ee6672db00,bf9a62
 keyword/banding	open	702.22		24	24	f71f01bc-caae-426b-a25a-bfbfeb9feb67		the banding keyword
 keyword/craft	open	702.167		24	24	883a4180-9ede-4249-a4b8-3a29c998fb63		the craft keyword
 keyword/modular	open	702.43		24	20			the modular keyword
-keyword/persist	open	702.79		24	23	bf0ee9da-6071-440c-9149-d441f730fcfb		the persist keyword
+keyword/persist	built	702.79		24	23	bf0ee9da-6071-440c-9149-d441f730fcfb		the persist keyword
 keyword/behold	open	701.4		23	20	82aa1402-4b1c-4343-aba5-dd3271cc1ac5,c7ca6371-73bb-4717-a148-0804b8f4c1e6		the behold keyword
 keyword/bolster	built	701.39		23	22	461c0c37-7213-4ece-91f7-934e6a1a8d64,b90af42d-edb6-4654-b7dc-10f0f272c883		the bolster keyword
 keyword/devour	open	702.82		23	23	a9a6c2ba-30ba-4e45-9ea0-ea9833342069		the devour keyword
@@ -71,7 +71,7 @@ keyword/myriad	open	702.116		23	23	3beed054-a099-4887-b1bd-39cf9e514e94,eee99fdc
 keyword/collect evidence	open	701.59		22	21			the collect evidence keyword
 keyword/dash	open	702.109		22	21	f797a325-ec2a-4142-b0ff-90cac1356da9		the dash keyword
 keyword/evolve	open	702.100		22	21	9485db26-7e03-4a66-beeb-627a3bc6f367		the evolve keyword
-keyword/undying	open	702.93		22	22	689cd6a8-8be0-49a6-9758-a81cc9f55cc8		the undying keyword
+keyword/undying	built	702.93		22	22	689cd6a8-8be0-49a6-9758-a81cc9f55cc8		the undying keyword
 keyword/learn	open	701.48		21	21			the learn keyword
 keyword/spree	open	702.172		21	21			the spree keyword
 keyword/bargain	open	702.166		20	20	07995092-af6c-43b8-b30b-17e020ead37c		the bargain keyword

@@ -491,3 +491,21 @@
 ; creatures."
 (defkeyword fear ()
   (static (affect this (block-restriction (or artifact (color black))))))
+
+; 702.79a Persist: "When this permanent is put into a graveyard from the battlefield, if it had no
+; -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1
+; counter on it." (Its counters as it last existed; it returns only from the graveyard.)
+(defkeyword persist ()
+  (triggered (moves x (is this) :from battlefield :to graveyard) :if (= (counters x -1/-1) 0)
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :with-counters -1/-1 1))))
+
+; 702.93a Undying: "When this permanent is put into a graveyard from the battlefield, if it had
+; no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1
+; counter on it."
+(defkeyword undying ()
+  (triggered (moves x (is this) :from battlefield :to graveyard) :if (= (counters x +1/+1) 0)
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :with-counters +1/+1 1))))

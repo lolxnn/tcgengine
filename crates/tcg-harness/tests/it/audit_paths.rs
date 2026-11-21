@@ -1546,3 +1546,31 @@ fn cant_gain_life() {
         assert_eq!(d.game.life(P0), if blocked { 20 } else { 23 });
     }
 }
+
+/// 702.79a Persist (and 702.93a undying, its mirror): it returns with a -1/-1 counter the first
+/// time; with one on it, it stays in the graveyard (`(move … :with-counters …)`, 122.6).
+/// CR: 702.79a, 702.93a, 122.6
+#[test]
+fn persist() {
+    let src = r#"(card "Persister" (cost {0}) (types creature) (pt 2 2) (keyword persist))
+(card "Kill" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+(card "Kill Again" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Persister"], hand: vec!["Kill", "Kill Again"], ..Spec::default() },
+        Spec::default(),
+    );
+    let p = d.find(P0, "Persister", true);
+    cast_as(&mut d, "Kill", tcg_kernel::CastFace::Front, Some(p));
+    let back = d.find(P0, "Persister", true);
+    let c = d.game.chars(back).unwrap();
+    assert_eq!((c.power, c.toughness), (Some(1), Some(1)), "returned with a -1/-1 counter");
+    cast_as(&mut d, "Kill Again", tcg_kernel::CastFace::Front, Some(back));
+    let on = d
+        .game
+        .view(Audience::Omniscient)
+        .battlefield
+        .iter()
+        .any(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Persister"));
+    assert!(!on, "it had a -1/-1 counter: it stays dead");
+}

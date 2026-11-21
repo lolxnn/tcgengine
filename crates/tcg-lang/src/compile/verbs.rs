@@ -79,6 +79,23 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 }
                 None => None,
             };
+            // 122.6: (move X :to battlefield :with-counters KIND N).
+            let with_counters = match named.get("with-counters").copied().flatten() {
+                Some(k) => {
+                    if to != ZoneName::Battlefield {
+                        return err(k, ":with-counters is for a move onto the battlefield (122.6)");
+                    }
+                    super::counter_kind_supported(k)?;
+                    let n = pos.get(1).ok_or_else(|| Error {
+                        message: "(move X :to battlefield :with-counters KIND N)".into(),
+                        span: x.span(),
+                    })?;
+                    let (e, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    Some((atom(k, "counter kind")?.to_string(), e))
+                }
+                None => None,
+            };
             Verb::Move {
                 objs: objs(0, cx)?,
                 to,
@@ -90,6 +107,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 attacks,
                 transformed: named.contains_key("transformed"),
                 attached_to,
+                with_counters,
             }
         }
         "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },

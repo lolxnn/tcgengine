@@ -381,6 +381,8 @@ pub enum Verb {
         /// 303.4f: an Aura put onto the battlefield attached to this object or player
         /// (`:attached-to X`): the effect says what it enchants, so its player doesn't choose.
         attached_to: Option<Expr>,
+        /// 122.6: onto the battlefield with counters (`:with-counters KIND N`: persist, undying).
+        with_counters: Option<(alloc::string::String, Expr)>,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {
