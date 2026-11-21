@@ -1,0 +1,9 @@
+name: Clockspinning
+oracle_id: 3e1b32a9-27a4-4550-a644-ebe254e1f512
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Choose a counter on target permanent or suspended card. Remove that counter from that permanent or card or put another of those counters on it.
+keywords: Buyback

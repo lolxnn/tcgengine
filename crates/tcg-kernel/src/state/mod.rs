@@ -161,6 +161,8 @@ pub(crate) struct StackData {
     /// 106.3, 601.2h: each unit spent to cast it that had a source: its color and what produced
     /// it, as it was then ("if mana from a Treasure was spent", snow mana, 107.4h).
     pub spent_from: Vec<(u8, ManaSource)>,
+    /// 601.2b: the optional additional costs paid to cast it, by name (buyback).
+    pub optional: Vec<alloc::string::String>,
 }
 
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it

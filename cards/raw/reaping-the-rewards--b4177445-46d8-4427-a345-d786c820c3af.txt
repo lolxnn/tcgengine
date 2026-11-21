@@ -1,0 +1,9 @@
+name: Reaping the Rewards
+oracle_id: b4177445-46d8-4427-a345-d786c820c3af
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Buyback—Sacrifice a land. (You may sacrifice a land in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  You gain 2 life.
+keywords: Buyback

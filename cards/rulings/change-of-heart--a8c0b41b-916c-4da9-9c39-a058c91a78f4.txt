@@ -1,0 +1,5 @@
+name: Change of Heart
+oracle_id: a8c0b41b-916c-4da9-9c39-a058c91a78f4
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Change of Heart will not remove an already attacking creature from combat. It must be cast before attackers are declared or it won’t have any noticeable effect on the game.

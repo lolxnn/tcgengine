@@ -1,0 +1,10 @@
+name: Worthy Cause
+oracle_id: b24063f7-157f-47c0-919a-33856d53b902
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  As an additional cost to cast this spell, sacrifice a creature.
+  You gain life equal to the sacrificed creature's toughness.
+keywords: Buyback

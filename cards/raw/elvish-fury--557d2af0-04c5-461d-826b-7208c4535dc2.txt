@@ -1,0 +1,9 @@
+name: Elvish Fury
+oracle_id: 557d2af0-04c5-461d-826b-7208c4535dc2
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Buyback {4} (You may pay an additional {4} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Target creature gets +2/+2 until end of turn.
+keywords: Buyback

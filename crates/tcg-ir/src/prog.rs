@@ -1132,6 +1132,12 @@ pub enum Mod {
         exile: bool,
         label: alloc::string::String,
     },
+    /// 601.2b, 601.2f: an optional additional cost of this spell (buyback, 702.27a), asked as
+    /// it is cast; paid, its name is recorded on the spell (`(cast-via NAME)`).
+    OptionalCost {
+        cost: Cost,
+        label: alloc::string::String,
+    },
     /// 118.9: players may pay this rather than the mana cost of spells matching they cast.
     AltCost {
         spells: Pred,

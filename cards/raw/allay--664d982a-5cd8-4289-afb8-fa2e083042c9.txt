@@ -1,0 +1,9 @@
+name: Allay
+oracle_id: 664d982a-5cd8-4289-afb8-fa2e083042c9
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Destroy target enchantment.
+keywords: Buyback

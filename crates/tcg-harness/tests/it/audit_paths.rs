@@ -1869,3 +1869,52 @@ fn mana_spent_from_a_treasure() {
     }
     assert_eq!(d.game.life(P0), 21, "one of the two mana came from a Treasure");
 }
+
+/// 702.27a Buyback: an optional additional cost asked as the spell is cast (601.2b, 601.2f);
+/// paid, the spell returns to its owner's hand as it resolves instead of the graveyard.
+/// CR: 702.27a, 601.2b, 601.2f
+#[test]
+fn buyback() {
+    let src = r#"(card "Buy Ping" (cost {R}) (types instant)
+  (spell (target t (players)) (damage this 1 t))
+  (keyword buyback (cost {3})))"#;
+    for pay in [false, true] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec {
+                battlefield: vec!["Mountain", "Mountain", "Mountain", "Mountain"],
+                hand: vec!["Buy Ping"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        let o = d.find(P0, "Buy Ping", false);
+        d.answer(Response::Cast(o));
+        let mut asked = false;
+        for _ in 0..40 {
+            match d.pending() {
+                DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::OptionalCost(l), .. } => {
+                    assert_eq!(l, "buyback");
+                    asked = true;
+                    d.answer(Response::Number(u32::from(pay)));
+                }
+                DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Player(P1))),
+                DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+                DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                DecisionKind::Priority => break,
+                _ => {
+                    let l = legal(&d);
+                    d.answer(l[0].clone());
+                }
+            }
+        }
+        assert!(asked, "buyback asked");
+        assert_eq!(d.game.life(P1), 19);
+        let v = d.game.view(Audience::Omniscient);
+        let in_hand = v.players[0].hand.iter().any(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Buy Ping"));
+        assert_eq!(in_hand, pay, "back to hand only if bought back");
+        // 601.2f: the buyback cost was paid: all four Mountains, or only one.
+        let untapped = legal(&d).iter().any(|r| matches!(r, Response::ActivateMana { .. }));
+        assert_eq!(untapped, !pay, "{{3}} more paid when bought back");
+    }
+}

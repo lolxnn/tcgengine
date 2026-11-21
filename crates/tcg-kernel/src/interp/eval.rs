@@ -703,7 +703,7 @@ impl Game {
             Pred::Prepared => self.state.prepared(id),
             Pred::Paired => self.paired_with_by(id, &cv).is_some(),
             Pred::Saddled => self.state.saddled(id),
-            Pred::CastVia(l) => self.state.cast_via(id) == Some(l.as_str()),
+            Pred::CastVia(l) => self.state.cast_via(id) == Some(l.as_str()) || self.state.paid_optional(id, l),
             Pred::CastFrom(z) => self.cast_zone(id) == Some(crate::interp::zone_of(*z)),
             Pred::Untapped => match self.state.object(id) {
                 Some(o) => !o.tapped,

@@ -699,6 +699,7 @@ impl State {
             Event::CommanderStays { object } => self.core.commander_stays.push(*object),
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
+            Event::OptionalCost { object, label } => self.stack_data_mut(*object).optional.push(label.clone()),
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),
             Event::ExtraTurn { player } => self.core.extra_turns.push(*player),
             // It shows its back face from now (the move onto the battlefield follows): 614.12.

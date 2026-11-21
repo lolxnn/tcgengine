@@ -1,0 +1,9 @@
+name: Change of Heart
+oracle_id: a8c0b41b-916c-4da9-9c39-a058c91a78f4
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Target creature can't attack this turn.
+keywords: Buyback

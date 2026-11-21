@@ -1,0 +1,5 @@
+name: Innocuous Insect
+oracle_id: 78b676ce-4d6e-41eb-acb1-f1f8e9aad85b
+source: Scryfall rulings API
+
+- 2019-11-12 (wotc): If you pay the buyback cost for a permanent spell, it doesn’t enter the battlefield as it resolves. It moves from the stack to its owner’s hand.

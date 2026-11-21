@@ -1,0 +1,9 @@
+name: Constant Mists
+oracle_id: c850a29e-dc40-4ab6-89f1-d501a1a350d1
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Buyback—Sacrifice a land. (You may sacrifice a land in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Prevent all combat damage that would be dealt this turn.
+keywords: Buyback

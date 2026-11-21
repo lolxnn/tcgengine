@@ -1,0 +1,5 @@
+name: Flowstone Flood
+oracle_id: 7f77de5d-1088-42d0-8f68-5633aeab0d74
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can’t pay the Buyback cost unless you have at least one card in your hand to discard.

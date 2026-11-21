@@ -308,6 +308,19 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 None => Mod::MayCast { from, cost, exile: named.contains_key("exile") },
             }
         }
+        // (optional-cost (cost …) :as NAME): 601.2b, an optional additional cost of this spell.
+        "optional-cost" => {
+            let c = l
+                .get(1)
+                .ok_or_else(|| Error { message: "(optional-cost (cost …) :as NAME)".into(), span: x.span() })?;
+            let (_, named) = args(&l[2..], &[]);
+            let label = named
+                .get("as")
+                .copied()
+                .flatten()
+                .ok_or_else(|| Error { message: "(optional-cost (cost …) :as NAME)".into(), span: x.span() })?;
+            Mod::OptionalCost { cost: cost(c, cx)?, label: atom(label, "a cost name")?.to_string() }
+        }
         // (alternative-cost SPELLS (cost …)): 118.9.
         "alternative-cost" => {
             let p = l

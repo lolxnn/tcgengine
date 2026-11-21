@@ -1,0 +1,9 @@
+name: Shattering Pulse
+oracle_id: 77953b7a-813e-45f5-ad7f-ab72a79a0112
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Destroy target artifact.
+keywords: Buyback

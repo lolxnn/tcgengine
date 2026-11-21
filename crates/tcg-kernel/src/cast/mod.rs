@@ -118,6 +118,9 @@ pub(crate) struct CastFrame {
     /// 702.33a: the kicker question was asked (and is awaiting its answer while `kick_pending`).
     kick_asked: bool,
     kick_pending: bool,
+    /// 601.2b: how many optional additional costs were asked; the one awaiting its answer.
+    opt_asked: u8,
+    opt_pending: Option<alloc::string::String>,
     /// An activated ability instance's arguments, bound once it's on the stack.
     args: Vec<Value>,
 }

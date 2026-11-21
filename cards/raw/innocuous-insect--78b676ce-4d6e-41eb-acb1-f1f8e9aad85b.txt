@@ -1,0 +1,12 @@
+name: Innocuous Insect
+oracle_id: 78b676ce-4d6e-41eb-acb1-f1f8e9aad85b
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Eldrazi Insect
+power/toughness: 2/1
+oracle_text:
+  Buyback {1}{U} (You may pay an additional {1}{U} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Flash
+  Flying
+  When you cast this spell, draw a card.
+keywords: Flying, Buyback, Flash

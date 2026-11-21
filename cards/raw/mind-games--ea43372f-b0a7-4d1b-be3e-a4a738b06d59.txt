@@ -1,0 +1,9 @@
+name: Mind Games
+oracle_id: ea43372f-b0a7-4d1b-be3e-a4a738b06d59
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Buyback {2}{U} (You may pay an additional {2}{U} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Tap target artifact, creature, or land.
+keywords: Buyback

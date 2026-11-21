@@ -1,0 +1,9 @@
+name: Brush with Death
+oracle_id: d87e580f-eca1-4f91-962b-82d684cba5e7
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Buyback {2}{B}{B} (You may pay an additional {2}{B}{B} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Target opponent loses 2 life. You gain 2 life.
+keywords: Buyback

@@ -3487,6 +3487,16 @@
       "text_hash": "dd47292ccdeae8f0"
     },
     {
+      "rule": "702.27a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword: (affect this (optional-cost (cost (given c)) :as buyback)), an optional additional cost asked as the spell is cast (Reason::OptionalCost; added to the total cost, 601.2f; recorded in StackData.optional, read by (cast-via buyback)); and a replacement of its move from the stack to the graveyard as it resolves (to hand). Test audit_paths::buyback.",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "text_hash": "fe8203f309516908"
+    },
+    {
       "rule": "702.28b",
       "status": "implemented",
       "reasoning": "Prelude defkeyword shadow: block-restriction (has shadow) and can-block-only (has shadow).",

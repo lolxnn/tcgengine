@@ -1,0 +1,11 @@
+name: Whim of Volrath
+oracle_id: 51a20c9f-68d2-471b-8622-67d481b53b92
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Alters all occurrences of the chosen word in the text box and the type line of the given card.
+- 2004-10-04 (wotc): Can target a card with no appropriate words on it, or even one with no words at all.
+- 2004-10-04 (wotc): It can be used to change a land’s type from one basic land type to another. For example, Forest can be changed to Island so it produces blue mana. It doesn’t change the name of any permanent.
+- 2004-10-04 (wotc): It can’t change a word to the same word. It must be a different word.
+- 2004-10-04 (wotc): It only changes what is printed on the card (or set on a token when it was created or set by a copy effect). It will not change any effects that are on the permanent.
+- 2004-10-04 (wotc): You can’t change proper nouns (i.e. card names) such as “Island Fish Jasconius”.
+- 2004-10-04 (wotc): You choose the words to change on resolution.

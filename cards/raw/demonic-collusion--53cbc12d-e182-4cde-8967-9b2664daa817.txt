@@ -1,0 +1,9 @@
+name: Demonic Collusion
+oracle_id: 53cbc12d-e182-4cde-8967-9b2664daa817
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Buyback—Discard two cards. (You may discard two cards in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Search your library for a card, put that card into your hand, then shuffle.
+keywords: Buyback

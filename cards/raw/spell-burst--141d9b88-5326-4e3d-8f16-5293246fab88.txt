@@ -1,0 +1,9 @@
+name: Spell Burst
+oracle_id: 141d9b88-5326-4e3d-8f16-5293246fab88
+layout: normal
+mana_cost: {X}{U}
+type_line: Instant
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Counter target spell with mana value X.
+keywords: Buyback

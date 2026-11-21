@@ -1,0 +1,9 @@
+name: Reiterate
+oracle_id: 38394ee3-6726-4f91-bc25-36bce0c6aab9
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Instant
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Copy target instant or sorcery spell. You may choose new targets for the copy.
+keywords: Buyback

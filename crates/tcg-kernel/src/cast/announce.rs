@@ -37,6 +37,8 @@ impl Game {
             mode_bound: false,
             kick_asked: false,
             kick_pending: false,
+            opt_asked: 0,
+            opt_pending: None,
             args: Vec::new(),
         }))
     }
@@ -75,6 +77,8 @@ impl Game {
             mode_bound: false,
             kick_asked: false,
             kick_pending: false,
+            opt_asked: 0,
+            opt_pending: None,
             args,
         }))
     }
@@ -99,6 +103,8 @@ impl Game {
             mode_bound: false,
             kick_asked: false,
             kick_pending: false,
+            opt_asked: 0,
+            opt_pending: None,
             args: Vec::new(),
         }))
     }

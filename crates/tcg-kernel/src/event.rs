@@ -413,6 +413,11 @@ pub enum Event {
     Kicked {
         object: ObjectId,
     },
+    /// 601.2b: the spell's controller declared paying this optional additional cost.
+    OptionalCost {
+        object: ObjectId,
+        label: alloc::string::String,
+    },
     /// 601.2b: the value of X of a spell being cast.
     ChooseX {
         object: ObjectId,

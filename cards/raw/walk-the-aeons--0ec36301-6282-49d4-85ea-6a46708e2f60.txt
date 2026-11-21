@@ -1,0 +1,9 @@
+name: Walk the Aeons
+oracle_id: 0ec36301-6282-49d4-85ea-6a46708e2f60
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Buyback—Sacrifice three Islands. (You may sacrifice three Islands in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Target player takes an extra turn after this one.
+keywords: Buyback

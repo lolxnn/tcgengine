@@ -1,0 +1,5 @@
+name: Slaughter
+oracle_id: 37de575d-15d4-42a2-a3d2-3855fb6ab110
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can’t pay the buyback if you have less than 4 life, even if an effect would keep you from losing for having 0 or less life.

@@ -126,6 +126,15 @@
 ; the spell is cast (601.2b) and adds the cost (601.2f); (kicked) reads whether it was (702.33d).
 (defkeyword kicker ((c mana)))
 
+; 702.27a Buyback [cost]: "You may pay an additional [cost] as you cast this spell" and "If the
+; buyback cost was paid, put this spell into its owner's hand instead of into that player's
+; graveyard as it resolves." (Countered, it goes to the graveyard: only as it resolves, 608.2n.)
+(defkeyword buyback ((c cost))
+  (static :zone stack (affect this (optional-cost (cost (given c)) :as buyback)))
+  (static :zone stack
+    (replace (moves h (is this) :from stack :to graveyard :resolves) :if (holds this (cast-via buyback))
+      (modify (to hand)))))
+
 ; 702.29a Cycling: "[Cost], Discard this card: Draw a card", an activated ability that functions
 ; only while the card is in a player's hand (602.1: the hand of whoever may activate it, its owner).
 (defkeyword cycling ((c mana))

@@ -1,0 +1,9 @@
+name: Slaughter
+oracle_id: 37de575d-15d4-42a2-a3d2-3855fb6ab110
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Instant
+oracle_text:
+  Buyback—Pay 4 life. (You may pay 4 life in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Destroy target nonblack creature. It can't be regenerated.
+keywords: Buyback

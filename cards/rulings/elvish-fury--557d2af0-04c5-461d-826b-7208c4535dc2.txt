@@ -1,0 +1,5 @@
+name: Elvish Fury
+oracle_id: 557d2af0-04c5-461d-826b-7208c4535dc2
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If the target creature is an illegal target by the time Elvish Fury tries to resolve, the spell doesn’t resolve. If its buyback cost was paid, you won’t return it to your hand.

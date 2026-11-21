@@ -143,6 +143,20 @@ impl Game {
                         );
                     }
                 }
+                // 601.2b: each optional additional cost (buyback), announced with the way it's cast.
+                if c.ability.is_none() && c.trigger.is_none() {
+                    let object = c.object.expect("on the stack");
+                    if let Some((label, _)) = self.optional_costs(object).into_iter().nth(usize::from(c.opt_asked)) {
+                        c.opt_asked += 1;
+                        c.opt_pending = Some(label.clone());
+                        let player = c.player;
+                        return Next::Ask(
+                            Frame::Cast(c),
+                            player,
+                            DecisionKind::ChooseNumber { reason: Reason::OptionalCost(label), min: 0, max: 1 },
+                        );
+                    }
+                }
                 // 709.3: the half being cast, recorded on the spell.
                 if let Some(CastFace::Half(h)) = c.mode.as_ref().map(|m| m.face) {
                     let object = c.object.expect("on the stack");
@@ -397,6 +411,16 @@ impl Game {
                         {
                             m.add(&k);
                         }
+                        // 601.2f: the optional additional costs paid (buyback).
+                        let paid = self.state.stack_data(object).map(|d| d.optional.clone()).unwrap_or_default();
+                        for (label, oc) in self.optional_costs(object) {
+                            if paid.contains(&label) {
+                                if let Some(om) = &oc.mana {
+                                    m.add(om);
+                                }
+                                cost.parts.extend(oc.parts.iter().cloned());
+                            }
+                        }
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
                             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
@@ -570,6 +594,15 @@ impl Game {
                 let b = Event::Bound { object, slot: bind, value: v };
                 Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![e, b]))
             }
+            // 601.2b: an optional additional cost paid or not.
+            Response::Number(n) if c.opt_pending.is_some() => {
+                let label = c.opt_pending.take().expect("pending");
+                if n == 0 {
+                    return Next::Keep(Frame::Cast(c));
+                }
+                let object = c.object.expect("on the stack");
+                Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::OptionalCost { object, label }]))
+            }
             // 702.33a: kicked or not.
             Response::Number(n) if c.kick_pending => {
                 c.kick_pending = false;
@@ -606,6 +639,21 @@ impl Game {
 }
 
 impl Game {
+    /// 601.2b: the optional additional costs of a spell (`optional-cost`), by name, fixed with
+    /// their bindings (a keyword's cost parameter).
+    pub(crate) fn optional_costs(&self, spell: ObjectId) -> Vec<(alloc::string::String, Cost)> {
+        let mut out: Vec<(alloc::string::String, Cost)> = Vec::new();
+        for (m, ctx, env) in self.legal_mods_env(crate::chars::Subject::Object(spell)) {
+            if let tcg_ir::Mod::OptionalCost { cost, label } = m
+                && ctx.this == spell
+                && !out.iter().any(|(l, _)| *l == label)
+            {
+                out.push((label, self.fix_cost(ctx, &env, cost)));
+            }
+        }
+        out
+    }
+
     /// 702.33a: the kicker cost of a spell (its first kicker ability's). Recorded bound: a second
     /// kicker cost (702.33b, f) and multikicker (702.33c) aren't offered.
     pub(crate) fn kicker_cost(&self, spell: ObjectId) -> Option<ManaCost> {

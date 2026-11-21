@@ -370,6 +370,9 @@ impl Session {
                 Reason::Kicker => {
                     casting.as_ref().map_or_else(|| "Pay the kicker cost?".into(), |n| format!("Kick {n}?"))
                 }
+                Reason::OptionalCost(l) => {
+                    casting.as_ref().map_or_else(|| format!("Pay {l}?"), |n| format!("Pay {l} for {n}?"))
+                }
                 Reason::LegendRule => "Legend rule: keep which one?".into(),
                 Reason::Divide(t) => format!("Divide: how much to {}", self.target(t)),
             }

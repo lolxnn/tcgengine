@@ -1,0 +1,9 @@
+name: Imps' Taunt
+oracle_id: 7ebec169-d941-460e-9e3c-ba54b5066b05
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Target creature attacks this turn if able.
+keywords: Buyback

@@ -195,6 +195,15 @@ impl State {
             .unwrap_or_default()
     }
 
+    /// 601.2b: whether this named optional additional cost was paid to cast the spell (608.2h:
+    /// as it last existed on the stack).
+    pub(crate) fn paid_optional(&self, o: ObjectId, label: &str) -> bool {
+        self.stack_data(o)
+            .map(|d| d.optional.iter().any(|l| l == label))
+            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.optional.iter().any(|l| l == label)))
+            .unwrap_or(false)
+    }
+
     /// 118.9: the named alternative cost a spell, or the permanent it became, was cast with.
     pub(crate) fn cast_via(&self, o: ObjectId) -> Option<&str> {
         self.stack_data(o)

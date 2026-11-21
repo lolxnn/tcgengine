@@ -1,0 +1,9 @@
+name: Evangelize
+oracle_id: 23a60803-6b0f-48ee-aa3b-12a3c5fc62cf
+layout: normal
+mana_cost: {4}{W}
+type_line: Sorcery
+oracle_text:
+  Buyback {2}{W}{W} (You may pay an additional {2}{W}{W} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Gain control of target creature of an opponent's choice they control.
+keywords: Buyback

@@ -293,9 +293,12 @@ impl Session {
                         .collect(),
                     Reason::OpeningHand(o) | Reason::AsThoughUnblocked(o) | Reason::CombatDamageTo(o) => vec![*o],
                     Reason::Replacement { sources } => sources.clone(),
-                    Reason::May | Reason::Effect | Reason::ChooseX | Reason::CastingCost | Reason::Kicker => {
-                        g.stack_top().into_iter().collect()
-                    }
+                    Reason::May
+                    | Reason::Effect
+                    | Reason::ChooseX
+                    | Reason::CastingCost
+                    | Reason::Kicker
+                    | Reason::OptionalCost(_) => g.stack_top().into_iter().collect(),
                     _ => Vec::new(),
                 };
                 let cards: Vec<String> = about.iter().map(|&o| self.card_json(g, o)).collect();

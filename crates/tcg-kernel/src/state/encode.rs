@@ -140,6 +140,10 @@ impl State {
                 }
             }
             // 106.3: written only when there are some.
+            if !d.optional.is_empty() {
+                s.u8(0x5c);
+                d.optional.canon(s);
+            }
             if !d.spent_from.is_empty() {
                 s.u8(0x5a);
                 spent_from_canon(&d.spent_from, s);

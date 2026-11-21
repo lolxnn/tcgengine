@@ -1,0 +1,9 @@
+name: Wurmcalling
+oracle_id: 8dd0f86d-6f9e-47e3-97dd-3a3fc075ea93
+layout: normal
+mana_cost: {X}{G}
+type_line: Sorcery
+oracle_text:
+  Buyback {2}{G} (You may pay an additional {2}{G} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Create an X/X green Wurm creature token.
+keywords: Buyback
