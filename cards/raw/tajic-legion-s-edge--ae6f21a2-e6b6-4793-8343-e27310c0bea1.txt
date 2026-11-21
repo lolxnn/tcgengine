@@ -1,0 +1,12 @@
+name: Tajic, Legion's Edge
+oracle_id: ae6f21a2-e6b6-4793-8343-e27310c0bea1
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Haste
+  Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)
+  Prevent all noncombat damage that would be dealt to other creatures you control.
+  {R}{W}: Tajic gains first strike until end of turn.
+keywords: Mentor, Haste

@@ -1,0 +1,10 @@
+(card "Cursed Ronin"
+  (oracle-id "23e98711-0b3f-446d-abcc-9b0378178feb")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human samurai)
+  (pt 1 1)
+  ; Bushido 1
+  (keyword bushido 1)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

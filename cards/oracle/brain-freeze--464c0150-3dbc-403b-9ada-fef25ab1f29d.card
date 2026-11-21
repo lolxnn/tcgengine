@@ -1,0 +1,10 @@
+(card "Brain Freeze"
+  (oracle-id "464c0150-3dbc-403b-9ada-fef25ab1f29d")
+  (cost {1}{U})
+  (types instant)
+  ; Target player mills three cards.
+  (spell
+    (target p (players))
+    (mill p 3))
+  ; Storm
+  (keyword storm))

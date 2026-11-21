@@ -1,0 +1,10 @@
+name: Sandsteppe Mastodon
+oracle_id: 99fa202b-052c-4627-b78c-f0b323f7bdf3
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Elephant
+power/toughness: 5/5
+oracle_text:
+  Reach
+  When this creature enters, bolster 5. (Choose a creature with the least toughness among creatures you control and put five +1/+1 counters on it.)
+keywords: Reach, Bolster

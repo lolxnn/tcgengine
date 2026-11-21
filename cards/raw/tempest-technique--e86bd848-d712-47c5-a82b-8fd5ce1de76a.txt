@@ -1,0 +1,10 @@
+name: Tempest Technique
+oracle_id: e86bd848-d712-47c5-a82b-8fd5ce1de76a
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies. Copies become tokens.)
+  Enchant creature you control
+  Enchanted creature gets +1/+1 for each enchantment you control.
+keywords: Storm, Enchant

@@ -1,0 +1,10 @@
+(card "Abzan Skycaptain"
+  (oracle-id "866fc4b9-f661-444b-b7fd-929814dbc69d")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature dies, bolster 2.
+  (triggered (dies x (is this)) (bolster 2)))

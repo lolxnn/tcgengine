@@ -1,0 +1,10 @@
+(card "Astral Steel"
+  (oracle-id "ef8ac291-3789-4147-a11f-c62fd8566dbe")
+  (cost {2}{W})
+  (types instant)
+  ; Target creature gets +1/+2 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 2))))
+  ; Storm
+  (keyword storm))

@@ -1,0 +1,10 @@
+name: Battle-Mad Ronin
+oracle_id: 39a7c52d-0b89-47c1-a376-5004c94c2e0f
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Samurai
+power/toughness: 1/1
+oracle_text:
+  Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+  This creature attacks each combat if able.
+keywords: Bushido

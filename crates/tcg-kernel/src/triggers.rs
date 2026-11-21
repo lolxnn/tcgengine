@@ -108,6 +108,7 @@ fn kernel_only(e: &Event) -> bool {
             | Event::JoinCombat { .. }
             | Event::WillEnterTransformed { .. }
             | Event::WatchFailed { .. }
+            | Event::ExcessDamage { .. }
             | Event::EndTurn
     )
 }
@@ -143,6 +144,7 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::CreateTokens
         | EventKind::TurnedFaceUp
         | EventKind::DoorUnlocked
+        | EventKind::KeywordAction
         | EventKind::BecomesTarget => true,
         // 104.3: winning ends the game; nothing would resolve. A forbid rule only (Platinum Angel).
         EventKind::WinGame => false,
@@ -648,6 +650,13 @@ impl Game {
         let pre = |o: ObjectId| before.get(&o).cloned().or_else(|| self.chars(o));
         let now = |o: ObjectId| self.chars(o);
         match (p.kind, e) {
+            (EventKind::KeywordAction, Event::KeywordAction { player, action }) => {
+                if p.action.as_ref().is_some_and(|a| a != action) {
+                    return false;
+                }
+                set(env, p.player, Value::Player(*player));
+                player_ok(env, *player)
+            }
             (EventKind::Draw, Event::Draw { player, card: Some(_) })
             | (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
                 set(env, p.player, Value::Player(*player));
@@ -1041,6 +1050,7 @@ mod tests {
                 EventKind::Cast => Event::Cast { spell: o },
                 EventKind::Untap => Event::Untap { object: o },
                 EventKind::DoorUnlocked => Event::Unlock { object: o, half: 0, door: crate::db::CardId(0) },
+                EventKind::KeywordAction => Event::KeywordAction { player: p, action: "scry".into() },
                 EventKind::TurnedFaceUp => Event::TurnFace {
                     object: o,
                     down: false,

@@ -155,7 +155,8 @@ battlefield attached to something an effect names: `(move X :to battlefield :att
 **Keywords and forms added 2026-11-21**: `(keyword storm)`, `(keyword bushido 2)`,
 `(keyword annihilator 2)`, `(bolster N)`; noncombat damage is `(dealt-damage … :noncombat)`;
 `(for-each i N BODY…)` repeats N times; `(cast-before SPELL)` counts spells cast before it this
-turn.
+turn. "Whenever you scry/surveil" is `(triggered (acts p you :action scry) …)`; "the excess damage
+dealt this way" is `(excess-damage X)` after the damage.
 
 **`if` and "otherwise"**: `(if COND A B)` runs A *and* B when COND holds; "Otherwise, …" is
 `(if COND A :else B)` (Check for Traps had this wrong: both players lost life).

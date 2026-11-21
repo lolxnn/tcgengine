@@ -1,0 +1,14 @@
+(card "Sensei Golden-Tail"
+  (oracle-id "63305fd4-068f-498b-a01e-0b375c592797")
+  (cost {1}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes fox samurai)
+  (pt 2 1)
+  ; Bushido 1
+  (keyword bushido 1)
+  ; {1}{W}, {T}: Put a training counter on target creature. That creature gains bushido 1 and becomes a Samurai in addition to its other creature types. Activate only as a sorcery.
+  (activated (cost {1}{W} (tap)) :sorcery
+    (target t creature-permanent)
+    (put-counters t training 1)
+    (effect :forever (affect t (add-ability (keyword bushido 1)) (add-subtypes samurai)))))

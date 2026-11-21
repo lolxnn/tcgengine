@@ -1,0 +1,12 @@
+name: Mordor on the March
+oracle_id: 60fa9f5f-2360-4d5e-b291-1318803e3c9f
+source: Scryfall rulings API
+
+- 2023-11-03 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with storm won't affect the copies.
+- 2023-11-03 (wotc): Any enters-the-battlefield abilities of the copied creature card will trigger when the token enters the battlefield. Any "as [this permanent] enters the battlefield" or "[this permanent] enters the battlefield with" abilities of the copied creature card will also work.
+- 2023-11-03 (wotc): If Mordor on the March creates multiple tokens due to a replacement effect (such as the one Doubling Season creates), each of those tokens will gain haste, and you'll exile each of them at the beginning of the next end step.
+- 2023-11-03 (wotc): If another creature becomes a copy of, or enters the battlefield as, a copy of the token, that creature will copy the creature card the token is copying. However, the new copy won't gain haste and you won't exile it at the beginning of the next end step.
+- 2023-11-03 (wotc): If the copied creature card has {X} in its mana cost, X is 0.
+- 2023-11-03 (wotc): Spells cast from zones other than a player's hand and spells that were countered or otherwise failed to resolve are still counted by the storm ability.
+- 2023-11-03 (wotc): The copies of Mordor on the March created by its storm ability are put directly onto the stack. They aren't cast and won't be counted by other spells with storm cast later in the turn.
+- 2023-11-03 (wotc): The token copies exactly what was printed on the original creature card and nothing else.

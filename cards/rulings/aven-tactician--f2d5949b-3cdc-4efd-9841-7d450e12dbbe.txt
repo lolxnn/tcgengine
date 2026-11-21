@@ -1,0 +1,6 @@
+name: Aven Tactician
+oracle_id: f2d5949b-3cdc-4efd-9841-7d450e12dbbe
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Bolster itself doesn’t target any creature, though some spells and abilities that bolster may have other effects that target creatures. For example, you could put counters on a creature with protection from white with Aven Tactician’s bolster ability.
+- 2015-02-25 (wotc): You determine which creature to put counters on as the spell or ability that instructs you to bolster resolves. That could be the creature with the bolster ability, if it’s still under your control and has the least toughness.

@@ -1,0 +1,11 @@
+name: Magmatic Galleon
+oracle_id: 59322432-591a-4e8d-aff5-12ca1feb1028
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Artifact — Vehicle
+power/toughness: 5/5
+oracle_text:
+  When this Vehicle enters, it deals 5 damage to target creature an opponent controls.
+  Whenever one or more creatures your opponents control are dealt excess noncombat damage, create a Treasure token.
+  Crew 2
+keywords: Treasure, Crew

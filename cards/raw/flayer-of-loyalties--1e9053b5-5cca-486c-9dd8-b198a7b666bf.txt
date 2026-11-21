@@ -1,0 +1,11 @@
+name: Flayer of Loyalties
+oracle_id: 1e9053b5-5cca-486c-9dd8-b198a7b666bf
+layout: normal
+mana_cost: {8}{C}{C}
+type_line: Creature — Eldrazi
+power/toughness: 10/10
+oracle_text:
+  When you cast this spell, gain control of target creature until end of turn. Untap that creature. Until end of turn, it has base power and toughness 10/10 and gains trample, annihilator 2, and haste.
+  Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)
+  Trample
+keywords: Annihilator, Trample

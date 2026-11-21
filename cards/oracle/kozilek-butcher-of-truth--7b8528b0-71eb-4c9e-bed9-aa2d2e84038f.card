@@ -1,0 +1,23 @@
+(card "Kozilek, Butcher of Truth"
+  (oracle-id "7b8528b0-71eb-4c9e-bed9-aa2d2e84038f")
+  (cost {10})
+  (types creature)
+  (supertypes legendary)
+  (subtypes eldrazi)
+  (pt 12 12)
+  ; When you cast this spell, draw four cards.
+  (triggered (casts s (is this)) :zone stack (draw you 4))
+  ; Annihilator 4 (Whenever this creature attacks, defending player sacrifices four permanents of their choice.)
+  (keyword annihilator 4)
+  ; When Kozilek is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
+  ; From the battlefield the ability looks back (603.10a) and triggers from the battlefield; from
+  ; any other zone it triggers from the graveyard it was put into (113.6). Two abilities, one for
+  ; each case; exactly one of them triggers on any one move.
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (let o (owner-of x))
+    (move (cards-in o graveyard) :to library)
+    (shuffle o))
+  (triggered (moves x (is this) :to graveyard) :zone graveyard
+    (let o (owner-of x))
+    (move (cards-in o graveyard) :to library)
+    (shuffle o)))

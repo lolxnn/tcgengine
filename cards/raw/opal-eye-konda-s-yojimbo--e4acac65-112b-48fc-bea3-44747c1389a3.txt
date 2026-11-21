@@ -1,0 +1,12 @@
+name: Opal-Eye, Konda's Yojimbo
+oracle_id: e4acac65-112b-48fc-bea3-44747c1389a3
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Creature — Fox Samurai
+power/toughness: 1/4
+oracle_text:
+  Defender (This creature can't attack.)
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  {T}: The next time a source of your choice would deal damage this turn, that damage is dealt to Opal-Eye instead.
+  {1}{W}: Prevent the next 1 damage that would be dealt to Opal-Eye this turn.
+keywords: Bushido, Defender

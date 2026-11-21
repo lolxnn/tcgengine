@@ -1,0 +1,8 @@
+name: Abzan Advantage
+oracle_id: e7b2f844-2ba2-4465-bb80-358a4d915f36
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target player sacrifices an enchantment of their choice. Bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+keywords: Bolster

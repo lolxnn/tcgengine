@@ -1,0 +1,10 @@
+name: Ronin Houndmaster
+oracle_id: 69a3de91-bb18-4e37-975e-0f4becafa34f
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Samurai
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Bushido, Haste

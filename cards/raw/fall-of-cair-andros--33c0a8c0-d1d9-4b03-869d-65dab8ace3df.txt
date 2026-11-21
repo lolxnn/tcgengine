@@ -1,0 +1,9 @@
+name: Fall of Cair Andros
+oracle_id: 33c0a8c0-d1d9-4b03-869d-65dab8ace3df
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature an opponent controls is dealt excess noncombat damage, amass Orcs X, where X is that excess damage. (Put X +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+  {7}{R}: This enchantment deals 7 damage to target creature.
+keywords: Amass

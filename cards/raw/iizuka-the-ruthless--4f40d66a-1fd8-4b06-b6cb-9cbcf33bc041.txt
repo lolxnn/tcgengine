@@ -1,0 +1,10 @@
+name: Iizuka the Ruthless
+oracle_id: 4f40d66a-1fd8-4b06-b6cb-9cbcf33bc041
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Human Samurai
+power/toughness: 3/3
+oracle_text:
+  Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+  {2}{R}, Sacrifice a Samurai: Samurai creatures you control gain double strike until end of turn.
+keywords: Bushido

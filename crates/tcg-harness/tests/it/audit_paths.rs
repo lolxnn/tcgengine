@@ -1220,3 +1220,115 @@ fn noncombat_damage_and_bolster() {
     let m = d.find(P0, "Memnite", true);
     assert_eq!(d.game.chars(m).unwrap().power, Some(3), "Memnite (toughness 1) got the counters");
 }
+
+/// 120.10: excess damage is the damage beyond lethal (toughness less damage already marked; any
+/// from a deathtouch source), computed as the damage is dealt.
+/// CR: 120.10, 120.6, 702.2c
+#[test]
+fn excess_damage() {
+    let src = r#"(card "Excess Bolt" (cost {0}) (types instant)
+  (spell (target t creature-permanent) (damage this 6 t) (gain-life you (excess-damage t))))
+(card "Deadly Bolt" (cost {0}) (types instant) (keyword deathtouch)
+  (spell (target t creature-permanent) (damage this 3 t) (gain-life you (excess-damage t))))
+(card "Nick" (cost {0}) (types instant)
+  (spell (target t creature-permanent) (damage this 1 t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Runeclaw Bear", "Alpha Tyrranax"],
+            hand: vec!["Excess Bolt", "Deadly Bolt", "Nick"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    cast_as(&mut d, "Excess Bolt", tcg_kernel::CastFace::Front, Some(bear));
+    assert_eq!(d.game.life(P0), 24, "6 to a 2/2: 4 excess");
+    // Alpha Tyrranax is 6/5: 1 marked, then 3 from a deathtouch source: lethal is 1, excess 2.
+    let rex = d.find(P0, "Alpha Tyrranax", true);
+    cast_as(&mut d, "Nick", tcg_kernel::CastFace::Front, Some(rex));
+    cast_as(&mut d, "Deadly Bolt", tcg_kernel::CastFace::Front, Some(rex));
+    assert_eq!(d.game.life(P0), 26, "deathtouch: lethal is 1");
+}
+
+/// 701.22b, 701.22d: "whenever you scry" triggers after a scry, never for scry 0.
+/// CR: 701.22b, 701.22d
+#[test]
+fn scry_triggers() {
+    let src = r#"(card "Scry Watch" (cost {0}) (types enchantment)
+  (triggered (acts p you :action scry) (gain-life you 1)))
+(card "Scry Two" (cost {0}) (types sorcery) (spell (scry you 2)))
+(card "Scry Zero" (cost {0}) (types sorcery) (spell (scry you 0)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Scry Watch"],
+            hand: vec!["Scry Two", "Scry Zero"],
+            library: Some(vec!["Forest"; 10]),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Scry Zero", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.life(P0), 20, "scry 0 is no scry");
+    let o = d.find(P0, "Scry Two", false);
+    d.answer(Response::Cast(o));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 21);
+}
+
+/// 707.10, 111.12: a copy of a permanent spell (storm) resolves into a token.
+/// CR: 707.10, 702.40a
+#[test]
+fn copy_of_a_permanent_spell_becomes_a_token() {
+    let src = r#"(card "Cantrip" (cost {0}) (types instant) (spell (gain-life you 0)))
+(card "Storm Bear" (cost {0}) (types creature) (subtypes bear) (pt 2 2) (keyword storm))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Cantrip", "Storm Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    cast_as(&mut d, "Cantrip", tcg_kernel::CastFace::Front, None);
+    cast_as(&mut d, "Storm Bear", tcg_kernel::CastFace::Front, None);
+    let v = d.game.view(Audience::Omniscient);
+    let bears: Vec<bool> = v
+        .battlefield
+        .iter()
+        .filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Storm Bear"))
+        .map(|o| o.token)
+        .collect();
+    assert_eq!(bears.len(), 2);
+    assert_eq!(bears.iter().filter(|t| **t).count(), 1, "the copy is a token");
+}
+
+/// "When this is put into a graveyard from anywhere" written as two triggers (from the
+/// battlefield, looking back; from any other zone, `:zone graveyard`): exactly one triggers per
+/// move (Kozilek, Emrakul, Ulamog; a conversion doubt).
+/// CR: 603.10a, 603.6d
+#[test]
+fn put_into_a_graveyard_from_anywhere() {
+    let src = r#"(card "Gy Watcher" (cost {0}) (types creature) (pt 1 1)
+  (triggered (moves x (is this) :from battlefield :to graveyard) (gain-life you 1))
+  (triggered (moves x (is this) :to graveyard) :zone graveyard (gain-life you 1)))
+(card "Kill" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
+(card "Toss" (cost {0}) (types sorcery) (spell (discard (cards-in you hand (name "Gy Watcher")))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Gy Watcher"], hand: vec!["Kill", "Toss", "Gy Watcher"], ..Spec::default() },
+        Spec::default(),
+    );
+    let w = d.find(P0, "Gy Watcher", true);
+    cast_as(&mut d, "Kill", tcg_kernel::CastFace::Front, Some(w));
+    assert_eq!(d.game.life(P0), 21, "dies: one trigger");
+    cast_as(&mut d, "Toss", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.life(P0), 22, "discarded: one trigger");
+}

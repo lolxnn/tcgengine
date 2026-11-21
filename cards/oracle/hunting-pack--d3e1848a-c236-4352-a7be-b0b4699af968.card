@@ -1,0 +1,9 @@
+(card "Hunting Pack"
+  (oracle-id "d3e1848a-c236-4352-a7be-b0b4699af968")
+  (cost {5}{G}{G})
+  (types instant)
+  ; Create a 4/4 green Beast creature token.
+  (spell
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4))))
+  ; Storm
+  (keyword storm))

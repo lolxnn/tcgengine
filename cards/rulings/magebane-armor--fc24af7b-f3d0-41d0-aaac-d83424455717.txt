@@ -1,0 +1,7 @@
+name: Magebane Armor
+oracle_id: fc24af7b-f3d0-41d0-aaac-d83424455717
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Combat damage is the damage that’s dealt automatically by attacking and blocking creatures, even if it’s redirected (by Harm’s Way, perhaps). Noncombat damage is any other damage (generally, it’s damage dealt as the result of a spell or ability).
+- 2009-10-01 (wotc): Magebane Armor can equip a creature that doesn’t have flying. The “lose flying” effect just won’t do anything in that case.
+- 2009-10-01 (wotc): Magebane Armor causes the equipped creature to lose flying at the time it became equipped. Any ability that grants that creature flying that starts to work later (such as a Jump that resolves later, or a Levitation that comes under your control later) will work normally.

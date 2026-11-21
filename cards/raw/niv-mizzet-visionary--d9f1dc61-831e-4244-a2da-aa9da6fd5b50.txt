@@ -1,0 +1,11 @@
+name: Niv-Mizzet, Visionary
+oracle_id: d9f1dc61-831e-4244-a2da-aa9da6fd5b50
+layout: normal
+mana_cost: {4}{U}{R}
+type_line: Legendary Creature — Dragon Wizard
+power/toughness: 5/5
+oracle_text:
+  Flying
+  You have no maximum hand size.
+  Whenever a source you control deals noncombat damage to an opponent, you draw that many cards.
+keywords: Flying

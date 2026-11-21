@@ -1,0 +1,9 @@
+name: Galvanic Relay
+oracle_id: 973c684c-a396-4e40-8aaa-365bc64a6f9a
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top card of your library. During your next turn, you may play that card.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm

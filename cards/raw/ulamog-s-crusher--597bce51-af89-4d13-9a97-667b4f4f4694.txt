@@ -1,0 +1,10 @@
+name: Ulamog's Crusher
+oracle_id: 597bce51-af89-4d13-9a97-667b4f4f4694
+layout: normal
+mana_cost: {8}
+type_line: Creature — Eldrazi
+power/toughness: 8/8
+oracle_text:
+  Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)
+  This creature attacks each combat if able.
+keywords: Annihilator

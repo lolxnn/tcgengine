@@ -1,0 +1,10 @@
+name: Pathrazer of Ulamog
+oracle_id: 4bf95747-4572-49b8-b892-87fe7f910252
+layout: normal
+mana_cost: {11}
+type_line: Creature — Eldrazi
+power/toughness: 9/9
+oracle_text:
+  Annihilator 3 (Whenever this creature attacks, defending player sacrifices three permanents of their choice.)
+  This creature can't be blocked except by three or more creatures.
+keywords: Annihilator

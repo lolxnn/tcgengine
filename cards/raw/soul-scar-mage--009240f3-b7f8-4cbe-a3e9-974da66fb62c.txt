@@ -1,0 +1,10 @@
+name: Soul-Scar Mage
+oracle_id: 009240f3-b7f8-4cbe-a3e9-974da66fb62c
+layout: normal
+mana_cost: {R}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  Prowess
+  If a source you control would deal noncombat damage to a creature an opponent controls, put that many -1/-1 counters on that creature instead.
+keywords: Prowess

@@ -1,0 +1,8 @@
+name: Stormscale Scion
+oracle_id: cf37426d-b0ad-42c3-81be-79701aa4e0cf
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with storm won’t affect the copies.
+- 2025-04-04 (wotc): Spells cast from zones other than a player’s hand and spells that were countered or otherwise failed to resolve are counted by the storm ability.
+- 2025-04-04 (wotc): The copies are put directly onto the stack. They aren’t cast and won’t be counted by other spells with storm cast later in the turn.
+- 2025-04-04 (wotc): The triggered ability that creates the copies can itself be countered by anything that can counter a triggered ability. If it is countered, no copies will be put onto the stack.

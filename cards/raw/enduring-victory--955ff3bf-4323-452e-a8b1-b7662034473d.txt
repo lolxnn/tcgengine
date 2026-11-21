@@ -1,0 +1,8 @@
+name: Enduring Victory
+oracle_id: 955ff3bf-4323-452e-a8b1-b7662034473d
+layout: normal
+mana_cost: {4}{W}
+type_line: Instant
+oracle_text:
+  Destroy target attacking or blocking creature. Bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+keywords: Bolster

@@ -1,0 +1,10 @@
+(card "Elemental Eruption"
+  (oracle-id "8629fdef-dbbe-4a97-a7e1-6b1646f4ca0b")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; Create a 4/4 red Dragon Elemental creature token with flying and prowess.
+  (spell
+    (create-tokens 1 (token "Dragon Elemental" (types creature) (subtypes dragon elemental) (colors red) (pt 4 4)
+      (keyword flying) (keyword prowess))))
+  ; Storm
+  (keyword storm))

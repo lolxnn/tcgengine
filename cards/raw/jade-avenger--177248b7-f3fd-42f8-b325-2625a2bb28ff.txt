@@ -1,0 +1,9 @@
+name: Jade Avenger
+oracle_id: 177248b7-f3fd-42f8-b325-2625a2bb28ff
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Frog Samurai
+power/toughness: 2/2
+oracle_text:
+  Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+keywords: Bushido

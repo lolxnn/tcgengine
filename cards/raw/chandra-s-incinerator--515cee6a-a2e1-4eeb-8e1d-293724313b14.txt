@@ -1,0 +1,11 @@
+name: Chandra's Incinerator
+oracle_id: 515cee6a-a2e1-4eeb-8e1d-293724313b14
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Elemental
+power/toughness: 6/6
+oracle_text:
+  This spell costs {X} less to cast, where X is the total amount of noncombat damage dealt to your opponents this turn.
+  Trample
+  Whenever a source you control deals noncombat damage to an opponent, this creature deals that much damage to target creature or planeswalker that player controls.
+keywords: Trample

@@ -1,0 +1,5 @@
+name: Grim Repriser
+oracle_id: e853e2fb-f90d-4934-aa70-c8d3cdf12e56
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): Grim Repriser doesn't need to have been in your graveyard at the time the damage was dealt. For example, if you cast a spell that deals damage to an opponent before combat, then Grim Repriser dies due to combat damage, you can activate its ability the same turn.

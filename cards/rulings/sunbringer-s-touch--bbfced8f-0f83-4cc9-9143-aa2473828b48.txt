@@ -1,0 +1,7 @@
+name: Sunbringer's Touch
+oracle_id: bbfced8f-0f83-4cc9-9143-aa2473828b48
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Bolster itself doesn’t target any creature, though some spells and abilities that bolster may have other effects that target creatures. For example, you could put counters on a creature with protection from white with Aven Tactician’s bolster ability.
+- 2015-02-25 (wotc): Count the number of cards in your hand as Sunbringer’s Touch resolves to determine the value of X.
+- 2015-02-25 (wotc): You determine which creature to put counters on as the spell or ability that instructs you to bolster resolves. That could be the creature with the bolster ability, if it’s still under your control and has the least toughness.

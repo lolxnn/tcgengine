@@ -1,0 +1,10 @@
+(card "Samurai of the Pale Curtain"
+  (oracle-id "6df6e834-1917-4bf4-b0b7-09834bf90fb2")
+  (cost {W}{W})
+  (types creature)
+  (subtypes fox samurai)
+  (pt 2 2)
+  ; Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  (keyword bushido 1)
+  ; If a permanent would be put into a graveyard, exile it instead.
+  (static (replace (moves x :from battlefield :to graveyard) (modify (to exile)))))

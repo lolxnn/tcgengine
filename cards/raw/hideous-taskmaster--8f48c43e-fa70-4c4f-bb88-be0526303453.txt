@@ -1,0 +1,11 @@
+name: Hideous Taskmaster
+oracle_id: 8f48c43e-fa70-4c4f-bb88-be0526303453
+layout: normal
+mana_cost: {6}{R}
+type_line: Creature — Eldrazi
+power/toughness: 7/2
+oracle_text:
+  Devoid (This card has no color.)
+  When you cast this spell, for each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain trample, haste, and annihilator 1 until end of turn.
+  Trample, haste, annihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent of their choice.)
+keywords: Devoid, Annihilator, Haste, Trample

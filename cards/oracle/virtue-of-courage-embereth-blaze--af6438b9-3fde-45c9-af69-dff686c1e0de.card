@@ -1,0 +1,19 @@
+(card "Virtue of Courage"
+  (oracle-id "af6438b9-3fde-45c9-af69-dff686c1e0de")
+  (cost {3}{R}{R})
+  (types enchantment)
+  ; Whenever a source you control deals noncombat damage to an opponent, you may exile that many cards
+  ; from the top of your library. You may play those cards this turn.
+  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
+    (may :by you
+      (as e (exile (top-of-library you n)))
+      (effect :end-of-turn (affect e (may-play)))))
+  ; Embereth Blaze {1}{R} — Instant — Adventure
+  (adventure "Embereth Blaze"
+    (cost {1}{R})
+    (types instant)
+    (subtypes adventure)
+    ; Embereth Blaze deals 2 damage to any target.
+    (spell
+      (target t any-target)
+      (damage this 2 t))))

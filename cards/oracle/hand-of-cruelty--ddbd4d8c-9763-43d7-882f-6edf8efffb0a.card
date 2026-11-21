@@ -1,0 +1,10 @@
+(card "Hand of Cruelty"
+  (oracle-id "ddbd4d8c-9763-43d7-882f-6edf8efffb0a")
+  (cost {B}{B})
+  (types creature)
+  (subtypes human samurai)
+  (pt 2 2)
+  ; Protection from white
+  (static (affect this (protection (color white))))
+  ; Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  (keyword bushido 1))

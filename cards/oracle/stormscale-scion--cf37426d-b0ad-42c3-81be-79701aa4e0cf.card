@@ -1,0 +1,13 @@
+(card "Stormscale Scion"
+  (oracle-id "cf37426d-b0ad-42c3-81be-79701aa4e0cf")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Other Dragons you control get +1/+1.
+  (static (affect (permanents (and (subtype dragon) other (controlled-by you))) (modify-pt 1 1)))
+  ; Storm
+  ; (111.13: a copy of a permanent spell becomes a token as it resolves.)
+  (keyword storm))

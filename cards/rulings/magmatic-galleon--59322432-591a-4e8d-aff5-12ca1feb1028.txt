@@ -1,0 +1,5 @@
+name: Magmatic Galleon
+oracle_id: 59322432-591a-4e8d-aff5-12ca1feb1028
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Excess damage has been dealt to a creature if the damage dealt to it is greater than lethal damage. Usually, this means damage greater than its toughness, although damage already marked on the creature is taken into account.

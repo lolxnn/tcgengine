@@ -1,0 +1,10 @@
+name: Magebane Armor
+oracle_id: fc24af7b-f3d0-41d0-aaac-d83424455717
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+4 and loses flying.
+  Prevent all noncombat damage that would be dealt to equipped creature.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -303,6 +303,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "tap" => Verb::Tap(objs(0, cx)?),
         // 723.3a, 723.3b
         "prepare" => Verb::Prepare(objs(0, cx)?),
+        // (keyword-action P NAME): P performed this keyword action (for its triggers).
+        "keyword-action" => {
+            let n = pos.get(1).ok_or_else(|| Error { message: "(keyword-action P NAME)".into(), span: x.span() })?;
+            Verb::KeywordAction(typed(0, &[Ty::Player], cx)?, atom(n, "an action")?.to_string())
+        }
         // 702.95a: (pair A B)
         "pair" => Verb::Pair(typed(0, &[Ty::Object], cx)?, objs(1, cx)?),
         "unprepare" => Verb::Unprepare(objs(0, cx)?),

@@ -1,0 +1,9 @@
+name: Wing Shards
+oracle_id: b302bce5-d7ad-46d8-9dbf-8159e8709b4f
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Instant
+oracle_text:
+  Target player sacrifices an attacking creature of their choice.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

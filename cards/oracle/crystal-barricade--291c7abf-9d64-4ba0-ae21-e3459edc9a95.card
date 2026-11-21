@@ -1,0 +1,12 @@
+(card "Crystal Barricade"
+  (oracle-id "291c7abf-9d64-4ba0-ae21-e3459edc9a95")
+  (cost {1}{W})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; You have hexproof.
+  (static (affect you (hexproof)))
+  ; Prevent all noncombat damage that would be dealt to other creatures you control.
+  (static (prevent (dealt-damage :to-object (o (and creature other (controlled-by you))) :noncombat))))

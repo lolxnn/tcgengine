@@ -1,0 +1,11 @@
+name: Brothers Yamazaki
+oracle_id: 5c820811-1775-4ea4-b003-721750a4d90f
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Samurai
+power/toughness: 2/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  If there are exactly two permanents named Brothers Yamazaki on the battlefield, the "legend rule" doesn't apply to them.
+  Each other creature named Brothers Yamazaki gets +2/+2 and has haste.
+keywords: Bushido

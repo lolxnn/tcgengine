@@ -1,0 +1,11 @@
+(card "Dromoka, the Eternal"
+  (oracle-id "73520b5a-3d55-40c9-af60-90fdd811934f")
+  (cost {3}{G}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever a Dragon you control attacks, bolster 2. (Choose a creature with the least toughness among creatures you control and put two +1/+1 counters on it.)
+  (triggered (attacks x (and (subtype dragon) (controlled-by you))) (bolster 2)))

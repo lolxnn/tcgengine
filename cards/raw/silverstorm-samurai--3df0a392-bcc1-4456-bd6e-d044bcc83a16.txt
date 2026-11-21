@@ -1,0 +1,10 @@
+name: Silverstorm Samurai
+oracle_id: 3df0a392-bcc1-4456-bd6e-d044bcc83a16
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Fox Samurai
+power/toughness: 3/3
+oracle_text:
+  Flash
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Bushido, Flash

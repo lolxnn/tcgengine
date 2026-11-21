@@ -1,0 +1,7 @@
+name: The Rollercrusher Ride
+oracle_id: aed1f0cd-8df8-415f-afd6-ccfd12234334
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): If another effect (or effects) modifies how much damage a source you control would deal while you have delirium—by preventing some of it, for example—the player being dealt damage or the controller of the permanent being dealt damage chooses the order in which any such effects apply. If all of the damage is prevented, the effect of The Rollercrusher Ride's first ability no longer applies.
+- 2024-09-20 (wotc): If damage dealt by a source you control is being divided among multiple permanents and/or players while you have delirium, that damage is divided before doubling.
+- 2024-09-20 (wotc): The damage is dealt by the same source as the original source of damage. The doubled damage isn't dealt by The Rollercrusher Ride unless it was the original source of damage.

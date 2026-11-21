@@ -1,0 +1,9 @@
+name: All of History, All at Once
+oracle_id: 48f80047-a4f9-4ebb-a97a-cad157b9bb64
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Time travel. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm, Time Travel

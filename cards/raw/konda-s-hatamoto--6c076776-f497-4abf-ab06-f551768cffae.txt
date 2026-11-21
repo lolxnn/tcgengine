@@ -1,0 +1,10 @@
+name: Konda's Hatamoto
+oracle_id: 6c076776-f497-4abf-ab06-f551768cffae
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Samurai
+power/toughness: 1/2
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  As long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance. (Attacking doesn't cause this creature to tap.)
+keywords: Bushido

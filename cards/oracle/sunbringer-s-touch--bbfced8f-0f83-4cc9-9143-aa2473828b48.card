@@ -1,0 +1,11 @@
+(card "Sunbringer's Touch"
+  (oracle-id "bbfced8f-0f83-4cc9-9143-aa2473828b48")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Bolster X, where X is the number of cards in your hand. Each creature you control with a +1/+1
+  ; counter on it gains trample until end of turn.
+  (spell
+    (bolster (count (cards-in you hand)))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+        (add-ability (keyword trample))))))

@@ -1,0 +1,10 @@
+name: Takeno's Cavalry
+oracle_id: c5577514-d2af-4904-9f94-b472228c6e3d
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Samurai Archer
+power/toughness: 1/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  {T}: This creature deals 1 damage to target attacking or blocking Spirit.
+keywords: Bushido

@@ -269,7 +269,9 @@
   (move under :to library :position bottom)
   (let rest (objects library (and (is cs) (not (is under)))))
   (choose top rest :by p :count (count rest) :hidden :in-order)
-  (move top :to library))
+  (move top :to library)
+  ; 701.22b, 701.22d: "whenever you scry" (scrying 0 is no scry).
+  (if (> n 0) (keyword-action p scry)))
 
 ; 701.25a Surveil N: look at the top N cards of your library, then put any number of them into
 ; your graveyard and the rest on top of your library in any order.
@@ -280,7 +282,9 @@
   (move gone :to graveyard)
   (let rest (objects library (and (is cs) (not (is gone)))))
   (choose top rest :by p :count (count rest) :hidden :in-order)
-  (move top :to library))
+  (move top :to library)
+  ; 701.25c, 701.25d: "whenever you surveil" (surveilling 0 is no surveil).
+  (if (> n 0) (keyword-action p surveil)))
 
 ; 701.14a-b Fight: each creature deals damage equal to its power to the other (not combat
 ; damage); if either isn't a creature on the battlefield any more, neither deals damage.

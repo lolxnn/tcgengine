@@ -1,0 +1,9 @@
+name: Elemental Eruption
+oracle_id: 8629fdef-dbbe-4a97-a7e1-6b1646f4ca0b
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Create a 4/4 red Dragon Elemental creature token with flying and prowess.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm

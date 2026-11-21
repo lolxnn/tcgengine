@@ -1,0 +1,11 @@
+(card "The Wanderer"
+  (oracle-id "4c2196e5-6ed7-4cd2-b8e7-f01aff236569")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (loyalty 5)
+  ; Prevent all noncombat damage that would be dealt to you and other permanents you control.
+  (static (prevent (dealt-damage :to-player (p you) :noncombat)))
+  (static (prevent (dealt-damage :to-object (o (and other (controlled-by you))) :noncombat)))
+  ; −2: Exile target creature with power 4 or greater.
+  (loyalty-ability -2 (target t (permanents (and creature (power >= 4)))) (exile t)))

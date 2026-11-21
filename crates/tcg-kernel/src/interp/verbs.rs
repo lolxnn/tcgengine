@@ -472,6 +472,13 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
+            Verb::KeywordAction(p, action) => (
+                Cause::Effect,
+                player(self, p)
+                    .map(|player| alloc::vec![Event::KeywordAction { player, action: action.clone() }])
+                    .unwrap_or_default(),
+                Capture::Moved,
+            ),
             // 723.3b
             Verb::Unprepare(x) => (
                 Cause::Effect,

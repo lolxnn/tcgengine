@@ -1,0 +1,10 @@
+name: Aven Tactician
+oracle_id: f2d5949b-3cdc-4efd-9841-7d450e12dbbe
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 2/3
+oracle_text:
+  Flying
+  When this creature enters, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+keywords: Bolster, Flying

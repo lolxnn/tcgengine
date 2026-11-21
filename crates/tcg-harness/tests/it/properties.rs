@@ -226,5 +226,7 @@ fn golden_hash_is_pinned() {
     // is unchanged each time (the previous hash returns without the new fields). Re-pinned
     // 2026-11-21: the state records prepared permanents and their copies (723.3); the previous
     // hash returns without them.
-    assert_eq!(hex, "4f3050ff93a635a3e2787f52e43e1871", "if intentional, re-pin here and nowhere else");
+    // Re-pinned 2026-11-21 again: the log records excess damage (120.10) and keyword actions
+    // (701.22d); the previous hash returns without those events.
+    assert_eq!(hex, "3e310ec546eecaca28673a1ecf82f42c", "if intentional, re-pin here and nowhere else");
 }

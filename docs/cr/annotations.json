@@ -812,6 +812,14 @@
       "text_hash": "a715520d66515dbe"
     },
     {
+      "rule": "120.10",
+      "reasoning": "Damage results include ExcessDamage (kernel-only), computed before the damage is marked: beyond lethal for a creature (toughness less marked damage; 1 from deathtouch), beyond loyalty or defense; the greatest. (excess-damage X) reads the latest for X ('excess damage dealt this way'). Not yet a trigger pattern ('is dealt excess damage'). Test audit_paths::excess_damage.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "f80d56c1793cf50a"
+    },
+    {
       "rule": "121.2",
       "status": "implemented",
       "reasoning": "Each draw is its own event.",
@@ -3003,6 +3011,14 @@
         "k7"
       ],
       "text_hash": "90048971387c5e5e"
+    },
+    {
+      "rule": "701.22d",
+      "reasoning": "Scry and surveil (prelude verbs) end with (keyword-action p scry|surveil) when N > 0 (701.22b, 701.25c); (acts p PLAYERS :action NAME) triggers on it. Test audit_paths::scry_triggers.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "02a0ad5dedce424a"
     },
     {
       "rule": "701.23",

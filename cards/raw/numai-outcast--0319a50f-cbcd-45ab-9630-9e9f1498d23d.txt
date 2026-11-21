@@ -1,0 +1,10 @@
+name: Numai Outcast
+oracle_id: 0319a50f-cbcd-45ab-9630-9e9f1498d23d
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Samurai
+power/toughness: 1/1
+oracle_text:
+  Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+  {B}, Pay 5 life: Regenerate this creature.
+keywords: Bushido, Regenerate

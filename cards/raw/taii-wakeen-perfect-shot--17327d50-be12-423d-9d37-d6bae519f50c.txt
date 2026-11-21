@@ -1,0 +1,9 @@
+name: Taii Wakeen, Perfect Shot
+oracle_id: 17327d50-be12-423d-9d37-d6bae519f50c
+layout: normal
+mana_cost: {R}{W}
+type_line: Legendary Creature — Human Mercenary
+power/toughness: 2/3
+oracle_text:
+  Whenever a source you control deals noncombat damage to a creature equal to that creature's toughness, draw a card.
+  {X}, {T}: If a source you control would deal noncombat damage to a permanent or player this turn, it deals that much damage plus X instead.

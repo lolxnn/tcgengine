@@ -1,0 +1,6 @@
+name: Sandsteppe Mastodon
+oracle_id: 99fa202b-052c-4627-b78c-f0b323f7bdf3
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): Bolster itself doesn’t target any creature, though some spells and abilities that bolster may have other effects that target creatures. For example, you could put counters on a creature with protection from white with Abzan Skycaptain’s bolster ability.
+- 2014-11-24 (wotc): You determine which creature to put counters on as the spell or ability that instructs you to bolster resolves.

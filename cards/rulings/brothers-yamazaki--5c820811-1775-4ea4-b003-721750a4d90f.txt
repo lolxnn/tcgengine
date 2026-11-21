@@ -1,0 +1,7 @@
+name: Brothers Yamazaki
+oracle_id: 5c820811-1775-4ea4-b003-721750a4d90f
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): The two Brothers could be controlled by different players.
+- 2004-12-01 (wotc): There are two versions of this card, each with different art. The cards are numbered 160a/306 and 160b/306. The art has no effect on game play.
+- 2013-07-01 (wotc): If a third Brothers Yamazaki enters the battlefield, the legend rule will apply. If one player controls more than one Brothers Yamazaki at that time, that player will have to choose one and put the rest into their graveyard.

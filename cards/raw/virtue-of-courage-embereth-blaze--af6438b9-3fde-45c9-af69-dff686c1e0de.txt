@@ -1,0 +1,14 @@
+name: Virtue of Courage // Embereth Blaze
+oracle_id: af6438b9-3fde-45c9-af69-dff686c1e0de
+layout: adventure
+faces: 2
+face 1: Virtue of Courage
+  mana_cost: {3}{R}{R}
+  type_line: Enchantment
+  oracle_text:
+    Whenever a source you control deals noncombat damage to an opponent, you may exile that many cards from the top of your library. You may play those cards this turn.
+face 2: Embereth Blaze
+  mana_cost: {1}{R}
+  type_line: Instant — Adventure
+  oracle_text:
+    Embereth Blaze deals 2 damage to any target. (Then exile this card. You may cast the enchantment later from exile.)

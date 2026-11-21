@@ -234,6 +234,16 @@ impl Game {
                 Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::ExcessDamage(x) => {
+                let t = ev(x).objects().first().copied();
+                let n = t.and_then(|t| {
+                    self.state.log().iter().rev().find_map(|e| match e.env.event {
+                        Event::ExcessDamage { object, amount } if object == t => Some(amount),
+                        _ => None,
+                    })
+                });
+                Value::Int(i64::from(n.unwrap_or(0)))
+            }
             Expr::CastBefore(x) => {
                 let log = self.state.log();
                 let spell = ev(x).objects().first().copied();

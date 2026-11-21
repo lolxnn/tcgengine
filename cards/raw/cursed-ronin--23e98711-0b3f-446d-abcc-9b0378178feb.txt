@@ -1,0 +1,10 @@
+name: Cursed Ronin
+oracle_id: 23e98711-0b3f-446d-abcc-9b0378178feb
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Samurai
+power/toughness: 1/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: Bushido

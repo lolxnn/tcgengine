@@ -1,0 +1,10 @@
+name: Smaug the Impenetrable
+oracle_id: ce2fc562-7a71-4846-bfef-0a7c5f6c1ff3
+layout: normal
+mana_cost: {5}{B}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 8/7
+oracle_text:
+  Flying, indestructible, haste
+  Whenever Smaug is dealt noncombat damage, create that many Treasure tokens.
+keywords: Flying, Indestructible, Treasure, Haste

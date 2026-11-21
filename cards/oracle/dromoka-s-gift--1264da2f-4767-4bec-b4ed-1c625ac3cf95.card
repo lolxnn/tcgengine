@@ -1,0 +1,6 @@
+(card "Dromoka's Gift"
+  (oracle-id "1264da2f-4767-4bec-b4ed-1c625ac3cf95")
+  (cost {4}{G})
+  (types instant)
+  ; Bolster 4.
+  (spell (bolster 4)))

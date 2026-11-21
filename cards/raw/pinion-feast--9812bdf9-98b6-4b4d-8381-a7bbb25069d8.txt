@@ -1,0 +1,8 @@
+name: Pinion Feast
+oracle_id: 9812bdf9-98b6-4b4d-8381-a7bbb25069d8
+layout: normal
+mana_cost: {4}{G}
+type_line: Instant
+oracle_text:
+  Destroy target creature with flying. Bolster 2. (Choose a creature with the least toughness among creatures you control and put two +1/+1 counters on it.)
+keywords: Bolster

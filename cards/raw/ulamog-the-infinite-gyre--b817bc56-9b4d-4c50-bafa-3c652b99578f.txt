@@ -1,0 +1,12 @@
+name: Ulamog, the Infinite Gyre
+oracle_id: b817bc56-9b4d-4c50-bafa-3c652b99578f
+layout: normal
+mana_cost: {11}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 10/10
+oracle_text:
+  When you cast this spell, destroy target permanent.
+  Indestructible
+  Annihilator 4 (Whenever this creature attacks, defending player sacrifices four permanents of their choice.)
+  When Ulamog is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
+keywords: Indestructible, Annihilator

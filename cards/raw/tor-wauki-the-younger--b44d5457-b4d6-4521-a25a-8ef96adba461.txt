@@ -1,0 +1,11 @@
+name: Tor Wauki the Younger
+oracle_id: b44d5457-b4d6-4521-a25a-8ef96adba461
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Legendary Creature — Human Archer
+power/toughness: 3/3
+oracle_text:
+  Reach, lifelink
+  If another source you control would deal noncombat damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.
+  Whenever you cast an instant or sorcery spell, Tor Wauki deals 2 damage to any target.
+keywords: Lifelink, Reach

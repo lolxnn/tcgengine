@@ -1,0 +1,8 @@
+(card "Weather the Storm"
+  (oracle-id "3a091f7b-efc9-4aaa-9da8-157ef8099a36")
+  (cost {1}{G})
+  (types instant)
+  ; You gain 3 life.
+  (spell (gain-life you 3))
+  ; Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+  (keyword storm))

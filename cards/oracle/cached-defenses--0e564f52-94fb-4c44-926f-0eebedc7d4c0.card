@@ -1,0 +1,6 @@
+(card "Cached Defenses"
+  (oracle-id "0e564f52-94fb-4c44-926f-0eebedc7d4c0")
+  (cost {2}{G})
+  (types sorcery)
+  ; Bolster 3.
+  (spell (bolster 3)))

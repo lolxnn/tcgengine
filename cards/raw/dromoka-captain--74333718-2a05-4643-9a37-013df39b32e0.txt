@@ -1,0 +1,10 @@
+name: Dromoka Captain
+oracle_id: 74333718-2a05-4643-9a37-013df39b32e0
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  First strike
+  Whenever this creature attacks, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+keywords: First strike, Bolster

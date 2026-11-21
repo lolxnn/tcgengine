@@ -1,0 +1,9 @@
+name: Sandcrafter Mage
+oracle_id: 6bf9c91f-f278-4b97-8517-d062118c4e56
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+keywords: Bolster

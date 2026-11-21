@@ -652,6 +652,8 @@ impl State {
             }
             Event::Unprepare { object } => self.core.prepared.retain(|o| o != object),
             Event::Pair { a, b, controller } => self.core.pairs.push((*a, *b, *controller)),
+            // Read from the log (its triggers).
+            Event::KeywordAction { .. } | Event::ExcessDamage { .. } => {}
             // (A companion of the move onto the battlefield names the spell it was: 709.5d.)
             Event::Unlock { object, half, .. } => {
                 let id = if self.core.objects.get(object.0).is_some() {

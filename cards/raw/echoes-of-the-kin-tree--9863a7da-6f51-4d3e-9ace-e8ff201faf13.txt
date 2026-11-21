@@ -1,0 +1,8 @@
+name: Echoes of the Kin Tree
+oracle_id: 9863a7da-6f51-4d3e-9ace-e8ff201faf13
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  {2}{W}: Bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+keywords: Bolster

@@ -1,0 +1,11 @@
+name: Aeve, Progenitor Ooze
+oracle_id: 44600a74-9584-488b-a342-2fccd8fa7599
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Legendary Creature — Ooze
+power/toughness: 2/2
+oracle_text:
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. Copies become tokens.)
+  Aeve isn't legendary if it's a token.
+  Aeve enters with a +1/+1 counter on it for each other Ooze you control.
+keywords: Storm

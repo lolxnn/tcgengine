@@ -1,0 +1,9 @@
+name: Scattershot
+oracle_id: ed3652da-0127-4c9e-9913-f20becdd0ba9
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Scattershot deals 1 damage to target creature.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

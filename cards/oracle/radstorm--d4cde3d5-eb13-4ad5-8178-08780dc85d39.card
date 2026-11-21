@@ -1,0 +1,8 @@
+(card "Radstorm"
+  (oracle-id "d4cde3d5-eb13-4ad5-8178-08780dc85d39")
+  (cost {3}{U})
+  (types instant)
+  ; Storm
+  (keyword storm)
+  ; Proliferate.
+  (spell (proliferate you)))

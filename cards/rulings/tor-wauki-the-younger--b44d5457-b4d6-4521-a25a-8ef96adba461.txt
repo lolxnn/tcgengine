@@ -1,0 +1,5 @@
+name: Tor Wauki the Younger
+oracle_id: b44d5457-b4d6-4521-a25a-8ef96adba461
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Tor Wauki the Younger's triggered ability resolves before the spell that caused it to trigger. The ability will resolve even if that spell is countered.

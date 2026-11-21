@@ -1,0 +1,9 @@
+name: Nezumi Ronin
+oracle_id: 0f9672ac-f4fc-46e8-9fe5-93b3e66810a4
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Rat Samurai
+power/toughness: 3/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Bushido

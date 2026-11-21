@@ -1,0 +1,7 @@
+name: Kozilek, Butcher of Truth
+oracle_id: 7b8528b0-71eb-4c9e-bed9-aa2d2e84038f
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): Annihilator abilities trigger and resolve during the declare attackers step. The defending player chooses and sacrifices the required number of permanents before they declare blockers. Any creatures sacrificed this way won't be able to block.
+- 2010-06-15 (wotc): If a creature with annihilator is attacking a planeswalker, and the defending player chooses to sacrifice that planeswalker, the attacking creature continues to attack. It may be blocked. If it isn't blocked, it simply won't deal combat damage to anything.
+- 2018-12-07 (wotc): Kozilek's first ability triggers as you cast it, and that ability resolves before the spell itself. It resolves even if the spell is countered.

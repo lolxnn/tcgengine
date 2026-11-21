@@ -1,0 +1,15 @@
+(card "Tempest Technique"
+  (oracle-id "e86bd848-d712-47c5-a82b-8fd5ce1de76a")
+  (cost {3}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies. Copies become tokens.)
+  ; (608.3f: a resolving copy of a permanent spell becomes a token.)
+  (keyword storm)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; Enchanted creature gets +1/+1 for each enchantment you control.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and enchantment (controlled-by you))))
+                 (count (permanents (and enchantment (controlled-by you))))))))

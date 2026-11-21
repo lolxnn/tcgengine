@@ -1,0 +1,9 @@
+name: Devoted Retainer
+oracle_id: 54970935-b3d3-4f65-a262-c4975f2787e5
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Samurai
+power/toughness: 1/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Bushido

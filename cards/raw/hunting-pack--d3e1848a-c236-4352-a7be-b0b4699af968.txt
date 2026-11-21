@@ -1,0 +1,9 @@
+name: Hunting Pack
+oracle_id: d3e1848a-c236-4352-a7be-b0b4699af968
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Instant
+oracle_text:
+  Create a 4/4 green Beast creature token.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm

@@ -1,0 +1,9 @@
+name: Dragonstorm
+oracle_id: d74c3871-018a-4450-a613-f67703bb0d72
+layout: normal
+mana_cost: {8}{R}
+type_line: Sorcery
+oracle_text:
+  Search your library for a Dragon permanent card, put it onto the battlefield, then shuffle.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm

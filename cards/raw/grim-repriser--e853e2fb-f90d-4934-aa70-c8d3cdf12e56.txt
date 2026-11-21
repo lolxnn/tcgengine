@@ -1,0 +1,10 @@
+name: Grim Repriser
+oracle_id: e853e2fb-f90d-4934-aa70-c8d3cdf12e56
+layout: normal
+mana_cost: {B}{R}
+type_line: Creature — Zombie Bard
+power/toughness: 2/2
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  {B}{R}: Return this card from your graveyard to the battlefield with a finality counter on it. Activate only if an opponent has been dealt noncombat damage this turn. (If a creature with a finality counter on it would die, exile it instead.)
+keywords: Prowess

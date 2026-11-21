@@ -1,0 +1,8 @@
+(card "Inner-Chamber Guard"
+  (oracle-id "ea5e8920-1343-4335-b516-6db43c3bfeb0")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human samurai)
+  (pt 0 2)
+  ; Bushido 2
+  (keyword bushido 2))

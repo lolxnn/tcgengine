@@ -1,0 +1,5 @@
+name: Sokenzan Renegade
+oracle_id: 63f414ed-01f4-428a-b65f-5c640679d5ef
+source: Scryfall rulings API
+
+- 2005-06-01 (wotc): If multiple players are tied for the most cards in hand, either when Sokenzan Renegade’s ability triggers or as it resolves, the ability does nothing.

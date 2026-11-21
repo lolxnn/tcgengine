@@ -1,0 +1,9 @@
+name: Mind's Desire
+oracle_id: b3739b5a-5731-4c64-a244-815a363b0d5c
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Shuffle your library. Then exile the top card of your library. Until end of turn, you may play that card without paying its mana cost.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm

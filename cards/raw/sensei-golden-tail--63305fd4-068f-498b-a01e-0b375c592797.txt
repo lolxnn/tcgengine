@@ -1,0 +1,10 @@
+name: Sensei Golden-Tail
+oracle_id: 63305fd4-068f-498b-a01e-0b375c592797
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Fox Samurai
+power/toughness: 2/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  {1}{W}, {T}: Put a training counter on target creature. That creature gains bushido 1 and becomes a Samurai in addition to its other creature types. Activate only as a sorcery.
+keywords: Bushido

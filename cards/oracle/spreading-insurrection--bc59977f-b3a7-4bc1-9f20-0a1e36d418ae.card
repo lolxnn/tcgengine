@@ -1,0 +1,12 @@
+(card "Spreading Insurrection"
+  (oracle-id "bc59977f-b3a7-4bc1-9f20-0a1e36d418ae")
+  (cost {4}{R})
+  (types sorcery)
+  ; Gain control of target creature you don't control until end of turn. Untap that creature. It
+  ; gains haste until end of turn.
+  (spell
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t))
+  ; Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+  (keyword storm))

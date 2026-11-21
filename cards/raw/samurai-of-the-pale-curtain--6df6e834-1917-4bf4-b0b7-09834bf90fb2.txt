@@ -1,0 +1,10 @@
+name: Samurai of the Pale Curtain
+oracle_id: 6df6e834-1917-4bf4-b0b7-09834bf90fb2
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Fox Samurai
+power/toughness: 2/2
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  If a permanent would be put into a graveyard, exile it instead.
+keywords: Bushido

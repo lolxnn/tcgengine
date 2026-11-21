@@ -1,0 +1,10 @@
+(card "Hand of Honor"
+  (oracle-id "feb65f2e-6f71-4f29-bf31-b210c85f3ab3")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human samurai)
+  (pt 2 2)
+  ; Protection from black
+  (static (affect this (protection (color black))))
+  ; Bushido 1
+  (keyword bushido 1))

@@ -1,0 +1,8 @@
+name: Command the Stage
+oracle_id: 13bfc51f-d079-40ef-a4ba-47d06d3150a3
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Create a 2/2 colorless Wizard Soldier creature token named Cadet, then put a +1/+1 counter on each other Wizard token you control.
+  At the beginning of each upkeep, if an opponent was dealt noncombat damage last turn, return this card from your graveyard to your hand.

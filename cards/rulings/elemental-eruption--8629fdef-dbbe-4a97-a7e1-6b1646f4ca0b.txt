@@ -1,0 +1,7 @@
+name: Elemental Eruption
+oracle_id: 8629fdef-dbbe-4a97-a7e1-6b1646f4ca0b
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with storm won’t affect the copies.
+- 2024-04-12 (wotc): Spells cast from zones other than a player’s hand and spells that were countered or otherwise failed to resolve are counted by the storm ability.
+- 2024-04-12 (wotc): The copies of Elemental Eruption created by its storm ability are put directly onto the stack. They aren’t cast and won’t be counted by other spells with storm cast later in the turn.

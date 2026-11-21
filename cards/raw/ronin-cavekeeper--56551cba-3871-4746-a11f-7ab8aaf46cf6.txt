@@ -1,0 +1,9 @@
+name: Ronin Cavekeeper
+oracle_id: 56551cba-3871-4746-a11f-7ab8aaf46cf6
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Human Samurai
+power/toughness: 4/3
+oracle_text:
+  Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+keywords: Bushido

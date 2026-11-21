@@ -1,0 +1,10 @@
+name: Araba Mothrider
+oracle_id: d6b54f58-7775-4180-b2e5-1b57da65a409
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Samurai
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Flying, Bushido

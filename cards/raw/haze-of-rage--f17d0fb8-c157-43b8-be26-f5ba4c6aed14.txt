@@ -1,0 +1,10 @@
+name: Haze of Rage
+oracle_id: f17d0fb8-c157-43b8-be26-f5ba4c6aed14
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  Creatures you control get +1/+0 until end of turn.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm, Buyback

@@ -1,0 +1,10 @@
+(card "Silverstorm Samurai"
+  (oracle-id "3df0a392-bcc1-4456-bd6e-d044bcc83a16")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes fox samurai)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Bushido 1
+  (keyword bushido 1))

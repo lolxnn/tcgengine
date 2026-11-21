@@ -1,0 +1,26 @@
+(card "Ulamog, the Infinite Gyre"
+  (oracle-id "b817bc56-9b4d-4c50-bafa-3c652b99578f")
+  (cost {11})
+  (types creature)
+  (supertypes legendary)
+  (subtypes eldrazi)
+  (pt 10 10)
+  ; When you cast this spell, destroy target permanent.
+  (triggered (casts s (is this)) :zone stack
+    (target t (permanents any))
+    (destroy t))
+  ; Indestructible
+  (keyword indestructible)
+  ; Annihilator 4
+  (keyword annihilator 4)
+  ; When Ulamog is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
+  ; (From the battlefield the ability looks back (603.10a); from any other zone it triggers from
+  ; the graveyard, where the card now is.)
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (let o (owner-of this))
+    (move (cards-in o graveyard) :to library)
+    (shuffle o))
+  (triggered (moves x (is this) :to graveyard) :zone graveyard
+    (let o (owner-of this))
+    (move (cards-in o graveyard) :to library)
+    (shuffle o)))

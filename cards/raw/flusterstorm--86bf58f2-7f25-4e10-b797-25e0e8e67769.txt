@@ -1,0 +1,9 @@
+name: Flusterstorm
+oracle_id: 86bf58f2-7f25-4e10-b797-25e0e8e67769
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target instant or sorcery spell unless its controller pays {1}.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

@@ -1,0 +1,6 @@
+name: Dromoka's Gift
+oracle_id: 1264da2f-4767-4bec-b4ed-1c625ac3cf95
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Bolster itself doesn’t target any creature, though some spells and abilities that bolster may have other effects that target creatures. For example, you could put counters on a creature with protection from white with Aven Tactician’s bolster ability.
+- 2015-02-25 (wotc): You determine which creature to put counters on as the spell or ability that instructs you to bolster resolves. That could be the creature with the bolster ability, if it’s still under your control and has the least toughness.

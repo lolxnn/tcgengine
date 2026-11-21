@@ -1,0 +1,9 @@
+name: Chatterstorm
+oracle_id: 7e6c7b57-bd6a-4ac8-bcab-c3a879f479c2
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 1/1 green Squirrel creature token.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm

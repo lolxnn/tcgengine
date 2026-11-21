@@ -1,0 +1,10 @@
+(card "Dromoka Captain"
+  (oracle-id "74333718-2a05-4643-9a37-013df39b32e0")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever this creature attacks, bolster 1.
+  (triggered (attacks x (is this)) (bolster 1)))

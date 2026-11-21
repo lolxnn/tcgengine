@@ -1,0 +1,10 @@
+name: Indebted Samurai
+oracle_id: fee392d9-a961-4f41-81ba-ab1b87c931fa
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Samurai
+power/toughness: 2/3
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature.
+keywords: Bushido

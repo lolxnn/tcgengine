@@ -1,0 +1,9 @@
+name: Brain Freeze
+oracle_id: 464c0150-3dbc-403b-9ada-fef25ab1f29d
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Target player mills three cards.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm, Mill

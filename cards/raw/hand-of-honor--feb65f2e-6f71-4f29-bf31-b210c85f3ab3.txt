@@ -1,0 +1,10 @@
+name: Hand of Honor
+oracle_id: feb65f2e-6f71-4f29-bf31-b210c85f3ab3
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Samurai
+power/toughness: 2/2
+oracle_text:
+  Protection from black
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Bushido, Protection

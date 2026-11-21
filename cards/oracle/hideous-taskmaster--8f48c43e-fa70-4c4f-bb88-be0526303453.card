@@ -1,0 +1,21 @@
+(card "Hideous Taskmaster"
+  (oracle-id "8f48c43e-fa70-4c4f-bb88-be0526303453")
+  (cost {6}{R})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 7 2)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; When you cast this spell, for each opponent, gain control of up to one target creature that
+  ; player controls until end of turn. Untap those creatures. They gain trample, haste, and
+  ; annihilator 1 until end of turn.
+  (triggered (casts s (is this)) :zone stack
+    (target ts (permanents (and creature (controlled-by (opponents)))) :up-to (count (opponents)) :one-each controller)
+    (effect :end-of-turn (affect ts (control you)))
+    (untap ts)
+    (effect :end-of-turn
+      (affect ts (add-ability (keyword trample)) (add-ability (keyword haste)) (add-ability (keyword annihilator 1)))))
+  ; Trample, haste, annihilator 1
+  (keyword trample)
+  (keyword haste)
+  (keyword annihilator 1))

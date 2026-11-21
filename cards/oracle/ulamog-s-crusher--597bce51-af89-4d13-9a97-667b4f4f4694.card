@@ -1,0 +1,10 @@
+(card "Ulamog's Crusher"
+  (oracle-id "597bce51-af89-4d13-9a97-667b4f4f4694")
+  (cost {8})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 8 8)
+  ; Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)
+  (keyword annihilator 2)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

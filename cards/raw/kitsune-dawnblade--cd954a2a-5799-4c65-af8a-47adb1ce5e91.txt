@@ -1,0 +1,10 @@
+name: Kitsune Dawnblade
+oracle_id: cd954a2a-5799-4c65-af8a-47adb1ce5e91
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Fox Samurai
+power/toughness: 2/3
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  When this creature enters, you may tap target creature.
+keywords: Bushido

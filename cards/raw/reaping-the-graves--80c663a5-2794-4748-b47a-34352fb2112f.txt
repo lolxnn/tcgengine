@@ -1,0 +1,9 @@
+name: Reaping the Graves
+oracle_id: 80c663a5-2794-4748-b47a-34352fb2112f
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Return target creature card from your graveyard to your hand.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

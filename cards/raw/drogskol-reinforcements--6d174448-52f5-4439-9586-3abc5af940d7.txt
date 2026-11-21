@@ -1,0 +1,11 @@
+name: Drogskol Reinforcements
+oracle_id: 6d174448-52f5-4439-9586-3abc5af940d7
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Spirit Soldier
+power/toughness: 2/2
+oracle_text:
+  Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  Other Spirits you control have melee.
+  Prevent all noncombat damage that would be dealt to Spirits you control.
+keywords: Melee

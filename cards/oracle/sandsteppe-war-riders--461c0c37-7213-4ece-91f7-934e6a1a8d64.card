@@ -1,0 +1,11 @@
+(card "Sandsteppe War Riders"
+  (oracle-id "461c0c37-7213-4ece-91f7-934e6a1a8d64")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; At the beginning of combat on your turn, bolster X, where X is the number of differently named artifact tokens you control.
+  (triggered (step-begins beginning-of-combat :of you)
+    (bolster (names-among (permanents (and artifact token (controlled-by you)))))))

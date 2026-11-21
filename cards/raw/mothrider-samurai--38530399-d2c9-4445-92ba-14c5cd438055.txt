@@ -1,0 +1,10 @@
+name: Mothrider Samurai
+oracle_id: 38530399-d2c9-4445-92ba-14c5cd438055
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Samurai
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Flying, Bushido

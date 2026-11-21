@@ -1,0 +1,6 @@
+name: Sensei Golden-Tail
+oracle_id: 63305fd4-068f-498b-a01e-0b375c592797
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Note that multiple instances of the bushido ability each trigger separately.
+- 2004-12-01 (wotc): The training counter just marks which creatures have been changed; an effect that removes the counter doesn’t change the creature’s types or abilities.

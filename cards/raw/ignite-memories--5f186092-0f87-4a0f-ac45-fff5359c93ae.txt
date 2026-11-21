@@ -1,0 +1,9 @@
+name: Ignite Memories
+oracle_id: 5f186092-0f87-4a0f-ac45-fff5359c93ae
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Target player reveals a card at random from their hand. Ignite Memories deals damage to that player equal to that card's mana value.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

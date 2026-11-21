@@ -478,6 +478,17 @@ pub enum Event {
         half: u8,
         door: crate::db::CardId,
     },
+    /// 120.10: a damage event dealt this much excess damage to the permanent (a result,
+    /// computed before the damage was marked; kernel-only, read from the log).
+    ExcessDamage {
+        object: ObjectId,
+        amount: u32,
+    },
+    /// 701.22d, 701.25d: a player performed a keyword action (scry, surveil, …).
+    KeywordAction {
+        player: PlayerId,
+        action: alloc::string::String,
+    },
     /// 702.95a: two creatures become paired (soulbond).
     Pair {
         a: ObjectId,

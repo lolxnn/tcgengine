@@ -1,0 +1,9 @@
+name: Fiery Encore
+oracle_id: 921e7f6b-bf49-46f1-9fdd-b0e5fde5a5a1
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Discard a card, then draw a card. When you discard a nonland card this way, Fiery Encore deals damage equal to that card's mana value to target creature or planeswalker.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm

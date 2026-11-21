@@ -1,0 +1,14 @@
+(card "Niv-Mizzet, Visionary"
+  (oracle-id "d9f1dc61-831e-4244-a2da-aa9da6fd5b50")
+  (cost {4}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon wizard)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size)))
+  ; Whenever a source you control deals noncombat damage to an opponent, you draw that many cards.
+  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
+    (draw you n)))

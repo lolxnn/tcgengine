@@ -1,0 +1,11 @@
+name: Eldrazi Ravager
+oracle_id: 25a73cfc-a40d-47ea-a7b1-61c7b62a9e6c
+layout: normal
+mana_cost: {5}{C}
+type_line: Creature — Eldrazi
+power/toughness: 6/6
+oracle_text:
+  Annihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent of their choice.)
+  Sacrifice two Eldrazi: Return this card from your graveyard to your hand.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Annihilator, Cycling

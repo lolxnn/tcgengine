@@ -1,0 +1,9 @@
+name: Hand of Emrakul
+oracle_id: b206d3bc-1203-4f00-997e-5da706346a24
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): Annihilator abilities trigger and resolve during the declare attackers step. The defending player chooses and sacrifices the required number of permanents before they declare blockers. Any creatures sacrificed this way won't be able to block.
+- 2010-06-15 (wotc): Casting Hand of Emrakul by paying its alternative cost doesn't change its mana cost or mana value.
+- 2010-06-15 (wotc): Casting Hand of Emrakul by paying its alternative cost doesn't change when you can cast it. You can cast it only at the normal time you could cast a creature spell.
+- 2010-06-15 (wotc): Effects that increase or reduce the cost to cast Hand of Emrakul will apply to it even if you choose to pay its alternative cost.
+- 2010-06-15 (wotc): If a creature with annihilator is attacking a planeswalker, and the defending player chooses to sacrifice that planeswalker, the attacking creature continues to attack. It may be blocked. If it isn't blocked, it simply won't deal combat damage to anything.

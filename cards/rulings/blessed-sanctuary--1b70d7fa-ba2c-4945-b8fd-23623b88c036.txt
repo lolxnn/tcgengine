@@ -1,0 +1,6 @@
+name: Blessed Sanctuary
+oracle_id: 1b70d7fa-ba2c-4945-b8fd-23623b88c036
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Combat damage is the damage that’s dealt automatically by attacking and blocking creatures. Any other damage is noncombat damage, even if it’s dealt during a combat phase by an attacking or blocking creature.
+- 2020-06-23 (wotc): Effects that cause you to lose life aren’t prevented.

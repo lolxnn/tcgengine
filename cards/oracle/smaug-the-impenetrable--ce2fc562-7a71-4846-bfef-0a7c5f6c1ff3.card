@@ -1,0 +1,14 @@
+(card "Smaug the Impenetrable"
+  (oracle-id "ce2fc562-7a71-4846-bfef-0a7c5f6c1ff3")
+  (cost {5}{B}{R})
+  (types creature)
+  (supertypes legendary)
+  (subtypes dragon)
+  (pt 8 7)
+  ; Flying, indestructible, haste
+  (keyword flying)
+  (keyword indestructible)
+  (keyword haste)
+  ; Whenever Smaug is dealt noncombat damage, create that many Treasure tokens.
+  (triggered (dealt-damage :to-object (o (is this)) :noncombat :amount n)
+    (create-treasures n)))

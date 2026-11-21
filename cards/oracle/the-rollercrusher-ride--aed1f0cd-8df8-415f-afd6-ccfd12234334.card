@@ -1,0 +1,14 @@
+(card "The Rollercrusher Ride"
+  (oracle-id "aed1f0cd-8df8-415f-afd6-ccfd12234334")
+  (cost {X}{2}{R})
+  (types enchantment)
+  (supertypes legendary)
+  ; Delirium — If a source you control would deal noncombat damage to a permanent or player while there are four or more card types among cards in your graveyard, it deals double that damage instead.
+  (static :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (replace (dealt-damage :source (s (controlled-by you)) :noncombat :amount n)
+      (modify (amount (* 2 n)))))
+  ; When The Rollercrusher Ride enters, it deals X damage to each of up to X target creatures.
+  ; (107.3m: X is the X paid for the spell it was.)
+  (triggered (enters e (is this))
+    (target ts creature-permanent :up-to x)
+    (together (for-each t ts (damage this x t)))))

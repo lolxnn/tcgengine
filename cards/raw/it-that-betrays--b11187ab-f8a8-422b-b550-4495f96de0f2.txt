@@ -1,0 +1,10 @@
+name: It That Betrays
+oracle_id: b11187ab-f8a8-422b-b550-4495f96de0f2
+layout: normal
+mana_cost: {12}
+type_line: Creature — Eldrazi
+power/toughness: 11/11
+oracle_text:
+  Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)
+  Whenever an opponent sacrifices a nontoken permanent, put that card onto the battlefield under your control.
+keywords: Annihilator

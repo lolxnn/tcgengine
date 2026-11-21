@@ -1,0 +1,14 @@
+(card "Tomik, Izzet Sparkmage"
+  (oracle-id "16604fee-cd8d-41e4-8269-3c7ff756613d")
+  (cost {1}{R})
+  (types creature)
+  (supertypes legendary)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; Prowess
+  (keyword prowess)
+  ; If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
+  (static (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
+    (modify (amount (+ n 1)))))
+  (static (replace (dealt-damage :source (s (controlled-by you)) :to-object (o (controlled-by (opponents))) :noncombat :amount n)
+    (modify (amount (+ n 1))))))

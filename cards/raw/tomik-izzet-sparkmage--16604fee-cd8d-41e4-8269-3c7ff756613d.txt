@@ -1,0 +1,10 @@
+name: Tomik, Izzet Sparkmage
+oracle_id: 16604fee-cd8d-41e4-8269-3c7ff756613d
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
+keywords: Prowess

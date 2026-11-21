@@ -1,0 +1,13 @@
+(card "Master of Barbs"
+  (oracle-id "e8c36337-135c-460d-a1da-cc01743dda71")
+  (cost {1}{R})
+  (types creature)
+  (subtypes lizard bard)
+  (pt 2 1)
+  ; Menace
+  (keyword menace)
+  ; Whenever one or more opponents are dealt noncombat damage, creatures you control get +1/+0 until
+  ; end of turn.
+  (triggered (one-or-more (dealt-damage :to-player (p (opponents)) :noncombat))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

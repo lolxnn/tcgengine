@@ -1,0 +1,10 @@
+name: Master of Barbs
+oracle_id: e8c36337-135c-460d-a1da-cc01743dda71
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Lizard Bard
+power/toughness: 2/1
+oracle_text:
+  Menace
+  Whenever one or more opponents are dealt noncombat damage, creatures you control get +1/+0 until end of turn.
+keywords: Menace

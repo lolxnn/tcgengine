@@ -75,6 +75,17 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     };
     Ok(match head {
         "draws" => players_kind(EventKind::Draw, cx, false)?,
+        // (acts NAME PLAYERS :action scry): a player performed a keyword action (701.22d).
+        "acts" => {
+            let mut p = players_kind(EventKind::KeywordAction, cx, false)?;
+            let a = named
+                .get("action")
+                .copied()
+                .flatten()
+                .ok_or_else(|| Error { message: "(acts NAME PLAYERS :action ACTION)".into(), span: x.span() })?;
+            p.action = Some(atom(a, "an action")?.to_string());
+            p
+        }
         "gains-life" => players_kind(EventKind::LifeGain, cx, true)?,
         "loses-life" => players_kind(EventKind::LifeLoss, cx, true)?,
         "loses-game" => players_kind(EventKind::LoseGame, cx, false)?,

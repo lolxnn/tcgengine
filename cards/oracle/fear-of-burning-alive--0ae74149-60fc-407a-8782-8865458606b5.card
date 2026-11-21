@@ -1,0 +1,15 @@
+(card "Fear of Burning Alive"
+  (oracle-id "0ae74149-60fc-407a-8782-8865458606b5")
+  (cost {4}{R}{R})
+  (types enchantment creature)
+  (subtypes nightmare)
+  (pt 4 4)
+  ; When this creature enters, it deals 4 damage to each opponent.
+  (triggered (enters x (is this)) (together (for-each q (opponents) (damage this 4 q))))
+  ; Delirium — Whenever a source you control deals noncombat damage to an opponent, if there are
+  ; four or more card types among cards in your graveyard, this creature deals that amount of
+  ; damage to target creature that player controls.
+  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
+    :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (target t (permanents (and creature (controlled-by p))))
+    (damage this n t)))

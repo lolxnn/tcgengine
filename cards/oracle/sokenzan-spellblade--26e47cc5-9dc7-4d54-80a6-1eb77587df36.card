@@ -1,0 +1,12 @@
+(card "Sokenzan Spellblade"
+  (oracle-id "26e47cc5-9dc7-4d54-80a6-1eb77587df36")
+  (cost {4}{R})
+  (types creature)
+  (subtypes ogre samurai shaman)
+  (pt 2 3)
+  ; Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  (keyword bushido 1)
+  ; {1}{R}: This creature gets +X/+0 until end of turn, where X is the number of cards in your hand.
+  (activated (cost {1}{R})
+    (let n (count (cards-in you hand)))
+    (effect :end-of-turn (affect this (modify-pt n 0)))))

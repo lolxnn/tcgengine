@@ -1,0 +1,8 @@
+name: Asgardian Inspiration
+oracle_id: 1be4bb28-6ad7-4df9-98b7-fa32061e7a95
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Exile the top card of your library. You may play it this turn.
+  Whenever a source you control deals noncombat damage to an opponent, you may pay {2}. If you do, return this card from your graveyard to your hand.

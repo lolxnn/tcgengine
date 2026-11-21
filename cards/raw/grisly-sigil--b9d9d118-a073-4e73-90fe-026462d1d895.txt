@@ -1,0 +1,9 @@
+name: Grisly Sigil
+oracle_id: b9d9d118-a073-4e73-90fe-026462d1d895
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  Choose target creature or planeswalker. If it was dealt noncombat damage this turn, Grisly Sigil deals 3 damage to it and you gain 3 life. Otherwise, Grisly Sigil deals 1 damage to it and you gain 1 life.
+keywords: Casualty

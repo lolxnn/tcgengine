@@ -1,0 +1,9 @@
+name: Astral Steel
+oracle_id: ef8ac291-3789-4147-a11f-c62fd8566dbe
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Target creature gets +1/+2 until end of turn.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

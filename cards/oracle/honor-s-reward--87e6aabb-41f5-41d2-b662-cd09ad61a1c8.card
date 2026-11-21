@@ -1,0 +1,6 @@
+(card "Honor's Reward"
+  (oracle-id "87e6aabb-41f5-41d2-b662-cd09ad61a1c8")
+  (cost {2}{W})
+  (types instant)
+  ; You gain 4 life. Bolster 2.
+  (spell (gain-life you 4) (bolster 2)))

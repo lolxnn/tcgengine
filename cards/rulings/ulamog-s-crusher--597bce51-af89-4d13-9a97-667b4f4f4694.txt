@@ -1,0 +1,7 @@
+name: Ulamog's Crusher
+oracle_id: 597bce51-af89-4d13-9a97-667b4f4f4694
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): Annihilator abilities trigger and resolve during the declare attackers step. The defending player chooses and sacrifices the required number of permanents before they declare blockers. Any creatures sacrificed this way won't be able to block.
+- 2010-06-15 (wotc): If a creature with annihilator is attacking a planeswalker, and the defending player chooses to sacrifice that planeswalker, the attacking creature continues to attack. It may be blocked. If it isn't blocked, it simply won't deal combat damage to anything.
+- 2018-12-07 (wotc): If Ulamog's Crusher can't attack for any reason (such as becoming tapped or having just entered the battlefield), then it doesn't attack. If there's a cost associated with having it attack, its controller isn't forced to pay that cost, so it doesn't have to attack in that case either.

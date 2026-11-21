@@ -1,0 +1,9 @@
+(card "Pinion Feast"
+  (oracle-id "9812bdf9-98b6-4b4d-8381-a7bbb25069d8")
+  (cost {4}{G})
+  (types instant)
+  ; Destroy target creature with flying. Bolster 2.
+  (spell
+    (target t (permanents (and creature (has flying))))
+    (destroy t)
+    (bolster 2)))

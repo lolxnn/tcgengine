@@ -1,0 +1,9 @@
+name: Temporal Fissure
+oracle_id: 8a9525f4-74a6-44f0-a1b1-d57937d7783b
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Return target permanent to its owner's hand.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

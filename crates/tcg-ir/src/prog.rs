@@ -301,6 +301,8 @@ pub enum Expr {
     /// 702.40a: the number of other spells cast before this spell this turn (fixed by when it
     /// was cast, not by spells cast since).
     CastBefore(Box<Expr>),
+    /// 120.10: the excess damage most recently dealt to this permanent.
+    ExcessDamage(Box<Expr>),
     /// 607: the objects `this` exiled with a linked ability.
     Linked,
     /// Some player of the set satisfies the condition (`some-player`), binding the player.
@@ -564,6 +566,9 @@ pub enum Verb {
     Pair(Expr, Expr),
     /// 709.5e: unlock this half (0 left, 1 right) of these Rooms (the unlock special action).
     UnlockDoor(Expr, u8),
+    /// 701.22d, 701.25d: the player performed this keyword action (raised by the prelude's
+    /// definitions of the action, for "whenever you scry"-style triggers).
+    KeywordAction(Expr, alloc::string::String),
 }
 
 /// How many objects a choice takes.
@@ -1180,6 +1185,9 @@ pub enum EventKind {
     /// 709.5h: a door of a Room was unlocked ("when you unlock this door": the ability's own
     /// half; triggers only).
     DoorUnlocked,
+    /// 701.22d, 701.25d: a player performed a keyword action ("whenever you scry", "surveil";
+    /// `action` names it; triggers only).
+    KeywordAction,
     /// 613.1b, v0.5 §5.3.5: a projected control change (triggers only).
     ControlChanged,
     PutCounters,
@@ -1317,6 +1325,8 @@ pub struct EventPattern {
     pub combat: bool,
     /// Damage: only noncombat damage (120.2b: any damage not dealt as combat damage).
     pub noncombat: bool,
+    /// `KeywordAction`: which action ("scry", "surveil", …).
+    pub action: Option<alloc::string::String>,
     /// The kind of counters (`PutCounters`).
     pub counter: Option<alloc::string::String>,
     /// 603.8: a state trigger's condition.
@@ -1341,6 +1351,7 @@ impl EventPattern {
             counter: None,
             combat: false,
             noncombat: false,
+            action: None,
             state: None,
         }
     }

@@ -1,0 +1,10 @@
+(card "Ronin Houndmaster"
+  (oracle-id "69a3de91-bb18-4e37-975e-0f4becafa34f")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human samurai)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Bushido 1
+  (keyword bushido 1))

@@ -1,0 +1,12 @@
+(card "Ignite Memories"
+  (oracle-id "5f186092-0f87-4a0f-ac45-fff5359c93ae")
+  (cost {4}{R})
+  (types sorcery)
+  ; Target player reveals a card at random from their hand. Ignite Memories deals damage to that player equal to that card's mana value.
+  (spell
+    (target p (players))
+    (choose-random c (cards-in p hand))
+    (reveal c)
+    (damage this (sum-over o c (mana-value o)) p))
+  ; Storm
+  (keyword storm))

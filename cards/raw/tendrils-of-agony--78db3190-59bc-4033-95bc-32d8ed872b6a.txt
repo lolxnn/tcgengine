@@ -1,0 +1,9 @@
+name: Tendrils of Agony
+oracle_id: 78db3190-59bc-4033-95bc-32d8ed872b6a
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player loses 2 life and you gain 2 life.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

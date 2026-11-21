@@ -1,0 +1,13 @@
+(card "Asgardian Inspiration"
+  (oracle-id "1be4bb28-6ad7-4df9-98b7-fa32061e7a95")
+  (cost {R})
+  (types sorcery)
+  ; Exile the top card of your library. You may play it this turn.
+  (spell
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play))))
+  ; Whenever a source you control deals noncombat damage to an opponent, you may pay {2}. If you do,
+  ; return this card from your graveyard to your hand.
+  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat) :zone graveyard
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (move this :to hand))))

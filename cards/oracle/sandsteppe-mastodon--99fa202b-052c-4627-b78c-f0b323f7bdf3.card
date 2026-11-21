@@ -1,0 +1,10 @@
+(card "Sandsteppe Mastodon"
+  (oracle-id "99fa202b-052c-4627-b78c-f0b323f7bdf3")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes elephant)
+  (pt 5 5)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, bolster 5.
+  (triggered (enters x (is this)) (bolster 5)))

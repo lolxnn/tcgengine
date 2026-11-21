@@ -1,0 +1,8 @@
+name: Abzan Advantage
+oracle_id: e7b2f844-2ba2-4465-bb80-358a4d915f36
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): Bolster itself doesn't target any creature, though some spells and abilities that bolster may have other effects that target creatures. For example, you could put counters on a creature with protection from white with Abzan Skycaptain's bolster ability.
+- 2014-11-24 (wotc): The enchantment will have already left the battlefield when you bolster 1.
+- 2014-11-24 (wotc): You can target any player with Abzan Advantage, even if that player doesn't control an enchantment.
+- 2014-11-24 (wotc): You determine which creature to put counters on as the spell or ability that instructs you to bolster resolves.

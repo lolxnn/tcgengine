@@ -1,0 +1,5 @@
+name: The Wanderer
+oracle_id: 4c2196e5-6ed7-4cd2-b8e7-f01aff236569
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If The Wanderer would be dealt lethal damage at the same time as you and/or other permanents you control would be dealt noncombat damage, the damage that would be dealt to you and your other permanents is prevented.

@@ -1,0 +1,10 @@
+(card "Galvanic Relay"
+  (oracle-id "973c684c-a396-4e40-8aaa-365bc64a6f9a")
+  (cost {2}{R})
+  (types sorcery)
+  ; Exile the top card of your library. During your next turn, you may play that card.
+  (spell
+    (as e (exile (top-of-library you 1)))
+    (effect (:during-next-turn-of you) (affect e (may-play))))
+  ; Storm
+  (keyword storm))

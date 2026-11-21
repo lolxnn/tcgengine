@@ -1,0 +1,8 @@
+name: Dragonscale General
+oracle_id: 9fc6e1db-cf09-4b8c-be4f-bb02ffe7a188
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): Bolster itself doesn’t target any creature, though some spells and abilities that bolster may have other effects that target creatures. For example, you could put counters on a creature with protection from white with Abzan Skycaptain’s bolster ability.
+- 2014-11-24 (wotc): Count the number of tapped creatures you control as the ability resolves to determine the value of X.
+- 2014-11-24 (wotc): The creature you put the counters on doesn’t have to be one of the tapped creatures.
+- 2014-11-24 (wotc): You determine which creature to put counters on as the spell or ability that instructs you to bolster resolves.

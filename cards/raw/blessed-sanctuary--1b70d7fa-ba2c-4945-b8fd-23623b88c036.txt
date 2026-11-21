@@ -1,0 +1,8 @@
+name: Blessed Sanctuary
+oracle_id: 1b70d7fa-ba2c-4945-b8fd-23623b88c036
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Prevent all noncombat damage that would be dealt to you and creatures you control.
+  Whenever a nontoken creature you control enters, create a 2/2 white Unicorn creature token.

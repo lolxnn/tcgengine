@@ -1,0 +1,11 @@
+name: Kozilek, Butcher of Truth
+oracle_id: 7b8528b0-71eb-4c9e-bed9-aa2d2e84038f
+layout: normal
+mana_cost: {10}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 12/12
+oracle_text:
+  When you cast this spell, draw four cards.
+  Annihilator 4 (Whenever this creature attacks, defending player sacrifices four permanents of their choice.)
+  When Kozilek is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
+keywords: Annihilator

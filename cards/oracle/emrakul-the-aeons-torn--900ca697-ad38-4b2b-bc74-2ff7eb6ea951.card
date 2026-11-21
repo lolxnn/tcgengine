@@ -1,0 +1,26 @@
+(card "Emrakul, the Aeons Torn"
+  (oracle-id "900ca697-ad38-4b2b-bc74-2ff7eb6ea951")
+  (cost {15})
+  (types creature)
+  (supertypes legendary)
+  (subtypes eldrazi)
+  (pt 15 15)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; When you cast this spell, take an extra turn after this one.
+  (triggered (casts s (is this)) :zone stack (extra-turn you))
+  ; Flying, protection from spells that are one or more colors, annihilator 6
+  (keyword flying)
+  (static (affect this (protection (and spell (not colorless)))))
+  (keyword annihilator 6)
+  ; When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
+  ; (From the battlefield the ability looks back (603.10a); from any other zone it triggers from
+  ; the graveyard, where the card now is.)
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (let o (owner-of this))
+    (move (cards-in o graveyard) :to library)
+    (shuffle o))
+  (triggered (moves x (is this) :to graveyard) :zone graveyard
+    (let o (owner-of this))
+    (move (cards-in o graveyard) :to library)
+    (shuffle o)))

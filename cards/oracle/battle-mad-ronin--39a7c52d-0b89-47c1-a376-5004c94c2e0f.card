@@ -1,0 +1,10 @@
+(card "Battle-Mad Ronin"
+  (oracle-id "39a7c52d-0b89-47c1-a376-5004c94c2e0f")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human samurai)
+  (pt 1 1)
+  ; Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+  (keyword bushido 2)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

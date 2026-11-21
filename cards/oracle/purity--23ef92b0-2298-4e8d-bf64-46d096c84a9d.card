@@ -1,0 +1,16 @@
+(card "Purity"
+  (oracle-id "23ef92b0-2298-4e8d-bf64-46d096c84a9d")
+  (cost {3}{W}{W}{W})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; If noncombat damage would be dealt to you, prevent that damage. You gain life equal to the damage
+  ; prevented this way.
+  (static (prevent (dealt-damage :to-player (p you) :noncombat :amount n) :then (gain-life you n)))
+  ; When Purity is put into a graveyard from anywhere, shuffle it into its owner's library.
+  (triggered (moves x (is this) :to graveyard) :zone graveyard
+    (let o (owner-of this))
+    (move this :to library)
+    (shuffle o)))

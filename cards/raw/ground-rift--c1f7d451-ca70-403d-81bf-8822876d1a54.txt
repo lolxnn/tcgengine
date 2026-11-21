@@ -1,0 +1,9 @@
+name: Ground Rift
+oracle_id: c1f7d451-ca70-403d-81bf-8822876d1a54
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Target creature without flying can't block this turn.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Storm

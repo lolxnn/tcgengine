@@ -1,0 +1,14 @@
+(card "Hand of Emrakul"
+  (oracle-id "b206d3bc-1203-4f00-997e-5da706346a24")
+  (cost {9})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 7 7)
+  ; You may sacrifice four Eldrazi Spawn rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (sacrifice s (permanents (and (subtype eldrazi) (subtype spawn) (controlled-by you))) :count 4)))))
+  ; Annihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent of their choice.)
+  (keyword annihilator 1))

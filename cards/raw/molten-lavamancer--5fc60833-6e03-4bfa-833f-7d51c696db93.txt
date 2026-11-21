@@ -1,0 +1,10 @@
+name: Molten Lavamancer
+oracle_id: 5fc60833-6e03-4bfa-833f-7d51c696db93
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Elemental Warlock Villain
+power/toughness: 2/3
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Whenever a source you control deals noncombat damage to one or more of your opponents during your turn, you create a 1/1 red Elemental creature token. This ability triggers only once each turn.
+keywords: Prowess

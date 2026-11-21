@@ -1,0 +1,9 @@
+name: Samurai Enforcers
+oracle_id: 9d0d19e4-34f9-4bfa-9c8b-74356d223a18
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Human Samurai
+power/toughness: 4/4
+oracle_text:
+  Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+keywords: Bushido

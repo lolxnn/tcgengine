@@ -1,0 +1,10 @@
+(card "Kitsune Blademaster"
+  (oracle-id "2db73fff-1a89-4006-945d-a244ff2f0bef")
+  (cost {2}{W})
+  (types creature)
+  (subtypes fox samurai)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Bushido 1
+  (keyword bushido 1))

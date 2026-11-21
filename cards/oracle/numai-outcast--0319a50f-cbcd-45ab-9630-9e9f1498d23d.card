@@ -1,0 +1,10 @@
+(card "Numai Outcast"
+  (oracle-id "0319a50f-cbcd-45ab-9630-9e9f1498d23d")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human samurai)
+  (pt 1 1)
+  ; Bushido 2
+  (keyword bushido 2)
+  ; {B}, Pay 5 life: Regenerate this creature.
+  (activated (cost {B} (pay-life 5)) (regenerate this)))

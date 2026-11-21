@@ -1,0 +1,11 @@
+name: Stormscale Scion
+oracle_id: cf37426d-b0ad-42c3-81be-79701aa4e0cf
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Other Dragons you control get +1/+1.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. Copies become tokens.)
+keywords: Flying, Storm

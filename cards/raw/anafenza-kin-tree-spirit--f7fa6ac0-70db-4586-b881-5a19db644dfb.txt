@@ -1,0 +1,9 @@
+name: Anafenza, Kin-Tree Spirit
+oracle_id: f7fa6ac0-70db-4586-b881-5a19db644dfb
+layout: normal
+mana_cost: {W}{W}
+type_line: Legendary Creature — Spirit Soldier
+power/toughness: 2/2
+oracle_text:
+  Whenever another nontoken creature you control enters, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+keywords: Bolster

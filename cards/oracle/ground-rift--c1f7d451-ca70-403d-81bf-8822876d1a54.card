@@ -1,0 +1,10 @@
+(card "Ground Rift"
+  (oracle-id "c1f7d451-ca70-403d-81bf-8822876d1a54")
+  (cost {R})
+  (types sorcery)
+  ; Target creature without flying can't block this turn.
+  (spell
+    (target t (permanents (and creature (not (has flying)))))
+    (effect :end-of-turn (affect t (cant-block))))
+  ; Storm
+  (keyword storm))

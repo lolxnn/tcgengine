@@ -1,0 +1,6 @@
+name: Toshiro Umezawa
+oracle_id: 11838086-db2f-4588-ae18-4129c9e2b67d
+source: Scryfall rulings API
+
+- 2005-02-01 (wotc): You must still pay the mana cost of the target instant in your graveyard to cast it using Toshiro’s ability.
+- 2011-01-01 (wotc): Creatures destroyed by an instant that you cast normally can cause a trigger that allows the instant to be cast again. For example, cast Terror on an opponent’s creature. The creature is destroyed, triggering Toshiro’s ability, and then the Terror is put into your graveyard. You can put Toshiro’s ability on the stack targeting the Terror and then recast it when the ability resolves.

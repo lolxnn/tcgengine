@@ -1,0 +1,10 @@
+name: Hand of Cruelty
+oracle_id: ddbd4d8c-9763-43d7-882f-6edf8efffb0a
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Human Samurai
+power/toughness: 2/2
+oracle_text:
+  Protection from white
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+keywords: Bushido, Protection

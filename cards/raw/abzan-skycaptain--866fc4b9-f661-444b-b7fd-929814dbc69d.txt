@@ -1,0 +1,10 @@
+name: Abzan Skycaptain
+oracle_id: 866fc4b9-f661-444b-b7fd-929814dbc69d
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature dies, bolster 2. (Choose a creature with the least toughness among creatures you control and put two +1/+1 counters on it.)
+keywords: Bolster, Flying

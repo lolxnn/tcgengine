@@ -1,0 +1,10 @@
+name: Kuro's Taken
+oracle_id: 8b787ba5-0b87-449f-98cd-9454445e2f48
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Rat Samurai
+power/toughness: 1/1
+oracle_text:
+  Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  {1}{B}: Regenerate this creature.
+keywords: Bushido, Regenerate

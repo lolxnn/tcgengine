@@ -1,0 +1,9 @@
+name: Inner-Chamber Guard
+oracle_id: ea5e8920-1343-4335-b516-6db43c3bfeb0
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Samurai
+power/toughness: 0/2
+oracle_text:
+  Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+keywords: Bushido

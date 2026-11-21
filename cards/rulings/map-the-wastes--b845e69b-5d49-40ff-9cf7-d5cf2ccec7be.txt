@@ -1,0 +1,6 @@
+name: Map the Wastes
+oracle_id: b845e69b-5d49-40ff-9cf7-d5cf2ccec7be
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): Bolster itself doesn’t target any creature, though some spells and abilities that bolster may have other effects that target creatures. For example, you could put counters on a creature with protection from white with Abzan Skycaptain’s bolster ability.
+- 2014-11-24 (wotc): You determine which creature to put counters on as the spell or ability that instructs you to bolster resolves.

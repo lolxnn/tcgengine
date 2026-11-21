@@ -1,0 +1,5 @@
+name: Mark of Asylum
+oracle_id: d4327e06-ee89-459c-a43a-dc064e198fef
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): “Noncombat damage” is damage dealt as the result of a spell or ability. (In unusual cases involving a card like Words of War, noncombat damage can also be dealt as the result of a turn-based action.)

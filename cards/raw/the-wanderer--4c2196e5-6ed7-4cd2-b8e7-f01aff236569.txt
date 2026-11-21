@@ -1,0 +1,9 @@
+name: The Wanderer
+oracle_id: 4c2196e5-6ed7-4cd2-b8e7-f01aff236569
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Planeswalker
+loyalty: 5
+oracle_text:
+  Prevent all noncombat damage that would be dealt to you and other permanents you control.
+  −2: Exile target creature with power 4 or greater.

@@ -1,0 +1,8 @@
+(card "Temporal Fissure"
+  (oracle-id "8a9525f4-74a6-44f0-a1b1-d57937d7783b")
+  (cost {4}{U})
+  (types sorcery)
+  ; Return target permanent to its owner's hand.
+  (spell (target t (permanents any)) (move t :to hand))
+  ; Storm
+  (keyword storm))

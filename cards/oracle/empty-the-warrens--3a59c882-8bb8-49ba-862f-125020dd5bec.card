@@ -1,0 +1,8 @@
+(card "Empty the Warrens"
+  (oracle-id "3a59c882-8bb8-49ba-862f-125020dd5bec")
+  (cost {3}{R})
+  (types sorcery)
+  ; Create two 1/1 red Goblin creature tokens.
+  (spell (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
+  ; Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+  (keyword storm))

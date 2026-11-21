@@ -1,0 +1,8 @@
+(card "Samurai Enforcers"
+  (oracle-id "9d0d19e4-34f9-4bfa-9c8b-74356d223a18")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes human samurai)
+  (pt 4 4)
+  ; Bushido 2
+  (keyword bushido 2))

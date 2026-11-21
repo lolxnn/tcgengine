@@ -1,0 +1,8 @@
+(card "Chatterstorm"
+  (oracle-id "7e6c7b57-bd6a-4ac8-bcab-c3a879f479c2")
+  (cost {1}{G})
+  (types sorcery)
+  ; Create a 1/1 green Squirrel creature token.
+  (spell (create-tokens 1 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))))
+  ; Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+  (keyword storm))

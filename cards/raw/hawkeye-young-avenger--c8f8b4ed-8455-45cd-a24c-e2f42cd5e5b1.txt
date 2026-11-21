@@ -1,0 +1,10 @@
+name: Hawkeye, Young Avenger
+oracle_id: c8f8b4ed-8455-45cd-a24c-e2f42cd5e5b1
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Archer Hero
+power/toughness: 2/4
+oracle_text:
+  Reach
+  If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, instead it deals that much damage plus X, where X is Hawkeye's power.
+keywords: Reach

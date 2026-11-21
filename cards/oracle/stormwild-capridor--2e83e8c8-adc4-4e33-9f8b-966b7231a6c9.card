@@ -1,0 +1,11 @@
+(card "Stormwild Capridor"
+  (oracle-id "2e83e8c8-adc4-4e33-9f8b-966b7231a6c9")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bird goat)
+  (pt 1 3)
+  ; Flying
+  (keyword flying)
+  ; If noncombat damage would be dealt to this creature, prevent that damage. Put a +1/+1 counter
+  ; on this creature for each 1 damage prevented this way.
+  (static (prevent (dealt-damage :to-object (o (is this)) :noncombat :amount n) :then (put-counters this +1/+1 n))))

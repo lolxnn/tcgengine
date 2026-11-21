@@ -835,8 +835,32 @@ impl Game {
 
     /// 120.3: the results of a damage event, as events of the same batch.
     fn damage_results(&self, e: &Event) -> Vec<Event> {
-        let Event::Damage { source, to, amount, wither, infect, .. } = e else { return Vec::new() };
+        let Event::Damage { source, to, amount, wither, infect, deathtouch, .. } = e else { return Vec::new() };
         let mut out = Vec::new();
+        // 120.10: excess damage: beyond lethal damage to a creature (120.6, 702.2c: any from a
+        // deathtouch source), beyond loyalty or defense; the greatest of those that apply.
+        if let DamageTarget::Object(o) = to
+            && let Some(c) = self.chars(*o)
+            && let Some(obj) = self.state.object(*o)
+        {
+            let mut excess = 0u32;
+            if c.is(tcg_ir::CardType::Creature) {
+                let mut lethal = (i64::from(c.toughness.unwrap_or(0)) - i64::from(obj.damage)).max(0) as u32;
+                if *deathtouch && lethal > 0 {
+                    lethal = 1;
+                }
+                excess = excess.max(amount.saturating_sub(lethal));
+            }
+            if c.is(tcg_ir::CardType::Planeswalker) {
+                excess = excess.max(amount.saturating_sub(self.counters_on(*o, "loyalty")));
+            }
+            if c.is(tcg_ir::CardType::Battle) {
+                excess = excess.max(amount.saturating_sub(self.counters_on(*o, "defense")));
+            }
+            if excess > 0 {
+                out.push(Event::ExcessDamage { object: *o, amount: excess });
+            }
+        }
         // 120.3a; 120.3b, 702.90b: from a source with infect, poison counters instead of life loss.
         if let DamageTarget::Player(p) = to {
             out.push(if *infect {

@@ -1,0 +1,5 @@
+name: Crystal Barricade
+oracle_id: 291c7abf-9d64-4ba0-ae21-e3459edc9a95
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Crystal Barricade and other creatures you control would be dealt noncombat damage at the same time, the damage that would be dealt to your other creatures is prevented even if the damage being dealt to Crystal Barricade is lethal damage.

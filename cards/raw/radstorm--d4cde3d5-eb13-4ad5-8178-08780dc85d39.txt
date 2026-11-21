@@ -1,0 +1,9 @@
+name: Radstorm
+oracle_id: d4cde3d5-eb13-4ad5-8178-08780dc85d39
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+  Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Storm, Proliferate

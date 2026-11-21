@@ -1,0 +1,9 @@
+name: The Rollercrusher Ride
+oracle_id: aed1f0cd-8df8-415f-afd6-ccfd12234334
+layout: normal
+mana_cost: {X}{2}{R}
+type_line: Legendary Enchantment
+oracle_text:
+  Delirium — If a source you control would deal noncombat damage to a permanent or player while there are four or more card types among cards in your graveyard, it deals double that damage instead.
+  When The Rollercrusher Ride enters, it deals X damage to each of up to X target creatures.
+keywords: Delirium, Double

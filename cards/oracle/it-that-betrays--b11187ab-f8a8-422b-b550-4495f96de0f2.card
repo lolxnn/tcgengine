@@ -1,0 +1,13 @@
+(card "It That Betrays"
+  (oracle-id "b11187ab-f8a8-422b-b550-4495f96de0f2")
+  (cost {12})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 11 11)
+  ; Annihilator 2
+  (keyword annihilator 2)
+  ; Whenever an opponent sacrifices a nontoken permanent, put that card onto the battlefield under your control.
+  ; (Last controlled by an opponent, whoever owns it; if the card has left the graveyard, nothing
+  ; happens: rulings.)
+  (triggered (sacrificed s (and (not token) (controlled-by (opponents))))
+    (move (new-object s) :to battlefield :under you)))

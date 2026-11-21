@@ -1,0 +1,11 @@
+(card "Konda's Hatamoto"
+  (oracle-id "6c076776-f497-4abf-ab06-f551768cffae")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human samurai)
+  (pt 1 2)
+  ; Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+  (keyword bushido 1)
+  ; As long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance.
+  (static :if (exists (permanents (and (supertype legendary) (subtype samurai) (controlled-by you))))
+    (affect this (modify-pt 1 2) (add-ability (keyword vigilance)))))

@@ -1,0 +1,11 @@
+name: Amphibian Downpour
+oracle_id: a4280cea-386b-450d-a7e9-29c7aa58ce5a
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies. Copies become tokens.)
+  Enchant creature
+  Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1.
+keywords: Storm, Enchant, Flash

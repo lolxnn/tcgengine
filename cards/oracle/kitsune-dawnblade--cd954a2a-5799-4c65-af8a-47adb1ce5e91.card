@@ -1,0 +1,12 @@
+(card "Kitsune Dawnblade"
+  (oracle-id "cd954a2a-5799-4c65-af8a-47adb1ce5e91")
+  (cost {4}{W})
+  (types creature)
+  (subtypes fox samurai)
+  (pt 2 3)
+  ; Bushido 1
+  (keyword bushido 1)
+  ; When this creature enters, you may tap target creature.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (may :by you (tap t))))

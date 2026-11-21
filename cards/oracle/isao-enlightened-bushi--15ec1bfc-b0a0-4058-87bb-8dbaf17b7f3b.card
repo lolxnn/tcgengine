@@ -1,0 +1,13 @@
+(card "Isao, Enlightened Bushi"
+  (oracle-id "15ec1bfc-b0a0-4058-87bb-8dbaf17b7f3b")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human samurai)
+  (pt 2 1)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Bushido 2
+  (keyword bushido 2)
+  ; {2}: Regenerate target Samurai.
+  (activated (cost {2}) (target t (permanents (subtype samurai))) (regenerate t)))

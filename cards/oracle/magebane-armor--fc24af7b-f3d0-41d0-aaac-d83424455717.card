@@ -1,0 +1,11 @@
+(card "Magebane Armor"
+  (oracle-id "fc24af7b-f3d0-41d0-aaac-d83424455717")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+4 and loses flying.
+  (static (affect (enchanted) (modify-pt 2 4) (lose-ability flying)))
+  ; Prevent all noncombat damage that would be dealt to equipped creature.
+  (static (prevent (dealt-damage :to-object (o (is (enchanted))) :noncombat)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,10 @@
+name: All of History, All at Once
+oracle_id: 48f80047-a4f9-4ebb-a97a-cad157b9bb64
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): A copy of a spell can be countered like any other spell, but each copy must be countered individually. Countering a spell with storm won't affect the copies.
+- 2023-10-13 (wotc): Spells cast from zones other than a player's hand and spells that were countered are counted by the storm ability.
+- 2023-10-13 (wotc): The copies are put directly onto the stack. They aren't cast and won't be counted by other spells with storm cast later in the turn.
+- 2023-10-13 (wotc): The triggered ability that creates the copies can itself be countered by anything that can counter a triggered ability. If it is countered, no copies will be put onto the stack.
+- 2023-10-13 (wotc): Time counters are usually found on cards with suspend and vanishing, but may be found on other cards as well. Notably, Sagas use lore counters to track their progress, not time counters. You can't move a Saga's chapters forward and backward this way.
+- 2023-10-13 (wotc): To time travel, look at each permanent you control with a time counter on it and each suspended card you own in exile with a time counter on it. For each of them, you choose whether you want to put a time counter on that card or permanent, remove a time counter from it, or do neither. Then those changes all happen simultaneously.

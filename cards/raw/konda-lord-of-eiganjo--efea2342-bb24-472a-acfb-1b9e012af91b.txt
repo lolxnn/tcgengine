@@ -1,0 +1,10 @@
+name: Konda, Lord of Eiganjo
+oracle_id: efea2342-bb24-472a-acfb-1b9e012af91b
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Legendary Creature — Human Samurai
+power/toughness: 3/3
+oracle_text:
+  Vigilance, indestructible
+  Bushido 5 (Whenever this creature blocks or becomes blocked, it gets +5/+5 until end of turn.)
+keywords: Indestructible, Bushido, Vigilance

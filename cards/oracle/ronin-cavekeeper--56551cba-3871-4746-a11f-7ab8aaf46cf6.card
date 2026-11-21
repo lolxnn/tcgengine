@@ -1,0 +1,8 @@
+(card "Ronin Cavekeeper"
+  (oracle-id "56551cba-3871-4746-a11f-7ab8aaf46cf6")
+  (cost {5}{R})
+  (types creature)
+  (subtypes human samurai)
+  (pt 4 3)
+  ; Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+  (keyword bushido 2))

@@ -1,0 +1,12 @@
+(card "Takeno's Cavalry"
+  (oracle-id "c5577514-d2af-4904-9f94-b472228c6e3d")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human samurai archer)
+  (pt 1 1)
+  ; Bushido 1
+  (keyword bushido 1)
+  ; {T}: This creature deals 1 damage to target attacking or blocking Spirit.
+  (activated (cost (tap))
+    (target t (permanents (and creature (subtype spirit) (or attacking blocking))))
+    (damage this 1 t)))

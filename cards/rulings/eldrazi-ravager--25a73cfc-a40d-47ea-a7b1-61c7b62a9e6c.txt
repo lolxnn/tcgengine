@@ -1,0 +1,6 @@
+name: Eldrazi Ravager
+oracle_id: 25a73cfc-a40d-47ea-a7b1-61c7b62a9e6c
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Annihilator abilities trigger and resolve during the declare attackers step. The defending player sacrifices the required number of permanents of their choice before they declare blockers. Any creatures sacrificed this way won't be able to block.
+- 2024-06-07 (wotc): If a creature with annihilator is attacking a planeswalker, and the defending player chooses to sacrifice that planeswalker, the attacking creature continues to attack. It may be blocked. If it isn't blocked, it simply won't deal combat damage to anything.

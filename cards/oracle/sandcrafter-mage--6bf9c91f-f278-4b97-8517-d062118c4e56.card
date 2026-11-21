@@ -1,0 +1,8 @@
+(card "Sandcrafter Mage"
+  (oracle-id "6bf9c91f-f278-4b97-8517-d062118c4e56")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)
+  (triggered (enters x (is this)) (bolster 1)))

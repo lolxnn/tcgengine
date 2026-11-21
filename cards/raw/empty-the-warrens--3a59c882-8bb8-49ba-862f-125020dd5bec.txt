@@ -1,0 +1,9 @@
+name: Empty the Warrens
+oracle_id: 3a59c882-8bb8-49ba-862f-125020dd5bec
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Create two 1/1 red Goblin creature tokens.
+  Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+keywords: Storm
