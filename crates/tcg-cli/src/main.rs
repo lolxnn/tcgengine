@@ -485,6 +485,13 @@ fn main() -> ExitCode {
                 turns as f64 / games as f64,
                 decisions as f64 / games as f64
             );
+            // Kernel counters per decision (TCG_TRACE builds count them): where time goes.
+            let per = |n: u64| n as f64 / decisions.max(1) as f64;
+            let stats: Vec<String> =
+                tcg_kernel::stats::snapshot().iter().map(|(k, n)| format!("{k} {:.1}", per(*n))).collect();
+            if tcg_kernel::stats::snapshot().iter().any(|(_, n)| *n > 0) {
+                eprintln!("per decision: {}", stats.join(", "));
+            }
         }
         _ => {
             eprintln!("{USAGE}");
