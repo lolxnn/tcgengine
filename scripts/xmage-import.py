@@ -168,6 +168,9 @@ def translate(method, body, consts):
         if a == 'TestPlayer.TARGET_SKIP':
             return [['skip']]
         s = string(a)
+        # Object qualifiers ("Name[only copy]", "Name[no copy]") aren't supported by the runner.
+        if '[' in s:
+            raise ValueError('target qualifier ' + s[:30])
         out = []
         for t in s.split('^'):
             t = t.strip()

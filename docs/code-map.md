@@ -125,7 +125,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `canon`, `visible_to`
 - **`src/frames/attack.rs`** (392 lines): Combat (506–511): declaring attackers and blockers with their restrictions and requirements, and combat damage (510).
   - fns: `attack_candidates`, `cant_attack`, `may_attack`, `attack_cost`, `pay_to_attack`, `finish_attackers`, `defending_players`, `attackable`, `defender_of`, `own_blocks`, `attacked_players`, `block_options`, `finish_blockers`, `step_damage`, `power`, `controller`, `attack_target`
-- **`src/frames/events.rs`** (282 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
+- **`src/frames/events.rs`** (306 lines): Applying events (v0.5 §5.3.2, the pipeline): a batch through the state, then what follows it: triggers (603.2), control changes, and the checks that run after every batch.
   - fns: `apply_events`, `controllers`, `after_batch`
 - **`src/frames/leave.rs`** (108 lines): Leaving the game (800.4): unlike a two-player game, a multiplayer game goes on after a player leaves it (104.5: a player who loses leaves the game).
   - fns: `departing`, `leave_game`, `turn_would_have_begun`

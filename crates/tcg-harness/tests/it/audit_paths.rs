@@ -1676,3 +1676,25 @@ fn damage_cant_be_prevented() {
         assert_eq!(d.game.life(P0), if rule { 18 } else { 20 });
     }
 }
+
+/// 122.6: counters a permanent enters with are judged on the permanent it will be: "creatures
+/// you control can't have -1/-1 counters placed on them" (Melira) stops persist's counter (found
+/// by XMage's PersistTest).
+/// CR: 122.6, 122.1
+#[test]
+fn entering_counters_respect_cant_have_counters() {
+    let src = r#"(card "Persister" (cost {0}) (types creature) (pt 2 2) (keyword persist))
+(card "No Minus" (cost {0}) (types enchantment)
+  (static (affect (permanents (and creature (controlled-by you))) (cant-have-counters -1/-1))))
+(card "Kill" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Persister", "No Minus"], hand: vec!["Kill"], ..Spec::default() },
+        Spec::default(),
+    );
+    let p = d.find(P0, "Persister", true);
+    cast_as(&mut d, "Kill", tcg_kernel::CastFace::Front, Some(p));
+    let back = d.find(P0, "Persister", true);
+    let c = d.game.chars(back).unwrap();
+    assert_eq!((c.power, c.toughness), (Some(2), Some(2)), "no -1/-1 counter");
+}

@@ -915,10 +915,11 @@
     {
       "rule": "122.6",
       "status": "implemented",
-      "reasoning": "Trigger matching too (M1 saga): a PutCounters event naming the entering object's previous id is matched against the permanent it became.",
+      "reasoning": "Counters a permanent enters with (a PutCounters companion of its move onto the battlefield, from (move … :with-counters) or an enters-with replacement) are judged against the hypothetical projection with it on the battlefield (apply_events): 'can't have counters' rules on creatures you control apply (Melira, XMage PersistTest). Test audit_paths::entering_counters_respect_cant_have_counters.",
       "code": [
         "crates/tcg-kernel/src/replace.rs",
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.3.1",

@@ -10,7 +10,31 @@ impl Game {
         let blocked = |mods: Vec<(Mod, crate::interp::Ctx)>, kind: &str| {
             mods.iter().any(|(m, _)| matches!(m, Mod::CantHaveCounters(k) if k.as_deref().is_none_or(|k| k == kind)))
         };
+        // 122.6: counters it enters with are judged on the permanent it will be (a creature you
+        // control: Melira; found by XMage's PersistTest, persist's -1/-1 counter was placed).
+        let entering: Vec<(ObjectId, PlayerId)> = events
+            .iter()
+            .filter_map(|(_, e, _)| match e {
+                Event::Move { object, to: Zone::Battlefield, controller, .. } => {
+                    let owner = self.state.object(*object)?.owner;
+                    Some((*object, controller.unwrap_or(owner)))
+                }
+                _ => None,
+            })
+            .collect();
         events.retain(|(_, e, _)| match e {
+            Event::PutCounters { object, kind, .. }
+                if let Some(&(_, c)) = entering.iter().find(|(o, _)| o == object) =>
+            {
+                let p = self.project_hypothetical(*object, c);
+                let mods: Vec<(Mod, crate::interp::Ctx)> = p
+                    .legal
+                    .iter()
+                    .filter(|l| l.subject == Subject::Object(*object))
+                    .map(|l| (l.rule.clone(), l.ctx))
+                    .collect();
+                !blocked(mods, kind)
+            }
             Event::PutCounters { object, kind, .. } => !blocked(self.legal_mods(Subject::Object(*object)), kind),
             Event::PutPlayerCounters { player, kind, .. } => !blocked(self.legal_mods(Subject::Player(*player)), kind),
             _ => true,
