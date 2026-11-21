@@ -86,6 +86,9 @@ pub struct Game {
     /// While deciding whether a card could be cast (its total cost, 601.2f): the card treated as
     /// the spell it would become, so "spells cost less" rules see it.
     pub(crate) casting_probe: core::cell::Cell<Option<ObjectId>>,
+    /// 601.2b: a hypothetical X for an object being checked for castability (its targets may
+    /// depend on X).
+    pub(crate) x_probe: core::cell::Cell<Option<(ObjectId, u32)>>,
     /// `legal()` for the pending decision, cached for one epoch (respond() reuses it).
     legal_cache: RefCell<Option<(usize, DecisionId, Vec<Response>)>>,
     /// Step 4 of v0.5 §5.3.2: events proposed right after a batch (610.3 returns).
@@ -137,6 +140,9 @@ impl Game {
             for &card in &p.graveyard {
                 state.setup_card(card, owner, Zone::Graveyard).ok_or(SetupError::TooManyObjects)?;
             }
+            for &card in &p.exile {
+                state.setup_card(card, owner, Zone::Exile).ok_or(SetupError::TooManyObjects)?;
+            }
             // 903.6: each commander begins the game face up in the command zone.
             for &card in &p.commanders {
                 let o = state.setup_card(card, owner, Zone::Command).ok_or(SetupError::TooManyObjects)?;
@@ -172,6 +178,7 @@ impl Game {
             convoking: core::cell::Cell::new(None),
             hypothetical: core::cell::Cell::new(None),
             casting_probe: core::cell::Cell::new(None),
+            x_probe: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
             follow_up: Vec::new(),
             immediate: Vec::new(),
@@ -625,9 +632,17 @@ mod tests {
                     battlefield: vec![],
                     hand: vec![],
                     graveyard: vec![],
+                    exile: Vec::new(),
                     commanders: Vec::new(),
                 },
-                PlayerSetup { deck, battlefield: vec![], hand: vec![], graveyard: vec![], commanders: Vec::new() },
+                PlayerSetup {
+                    deck,
+                    battlefield: vec![],
+                    hand: vec![],
+                    graveyard: vec![],
+                    exile: Vec::new(),
+                    commanders: Vec::new(),
+                },
             ],
             seed: 11,
             limits: Limits::default(),

@@ -42,6 +42,8 @@ pub struct PlayerSetup {
     pub hand: Vec<CardId>,
     /// Scenario setup: cards in the graveyard. Empty in a normal game.
     pub graveyard: Vec<CardId>,
+    /// Scenario setup: cards in exile. Empty in a normal game.
+    pub exile: Vec<CardId>,
     /// 903.3, 702.124: with the Commander variant, this player's commander (or two, partners),
     /// besides the deck; they begin the game in the command zone (903.6).
     pub commanders: Vec<CardId>,
@@ -50,7 +52,14 @@ pub struct PlayerSetup {
 impl PlayerSetup {
     /// A normal game: just a deck.
     pub fn deck(deck: Vec<CardId>) -> PlayerSetup {
-        PlayerSetup { deck, battlefield: Vec::new(), hand: Vec::new(), graveyard: Vec::new(), commanders: Vec::new() }
+        PlayerSetup {
+            deck,
+            battlefield: Vec::new(),
+            hand: Vec::new(),
+            graveyard: Vec::new(),
+            exile: Vec::new(),
+            commanders: Vec::new(),
+        }
     }
 }
 
@@ -78,6 +87,10 @@ pub struct Options {
     pub attack: AttackOption,
     /// 903: the Commander variant (`None`: a normal game).
     pub commander: Option<CommanderOptions>,
+    /// A rules scenario, not a game (translated card tests, `tcg xmage`): the libraries are the
+    /// decks exactly as given (last card on top; no shuffle), and there are no opening hands or
+    /// mulligans: each player starts with only the cards the scenario gives.
+    pub scenario: bool,
 }
 
 /// 903: the Commander variant's settings (docs/plans/commander.md).

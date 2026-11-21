@@ -1,0 +1,638 @@
+//! Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside
+//! oracle written from real games (docs/opinions/engine-and-calibration.md, review §4).
+//!
+//! A test sets up both players' zones exactly (no shuffle, no opening hands: `Options::scenario`),
+//! performs its scripted actions when their player has priority (or declares) at the scripted
+//! turn and step, answers choices and targets from the script, pays costs with what it has, stops
+//! at the scripted point, and checks the assertions. XMage's turn 1 is player A's, as here (A is
+//! P0 and starts). A disagreement is a triage item, not a verdict: the translation, the test's
+//! assumptions about XMage defaults, or the engine can be wrong.
+
+use std::collections::VecDeque;
+use std::sync::Arc;
+
+use tcg_kernel::{
+    Audience, CardDb, DecisionKind, DeclareKind, Game, Limits, ObjectId, Options, PlayerId, PlayerSetup, Reason,
+    Response, Setup, Step, TargetChoice,
+};
+use tcg_lang::Sx;
+
+/// What happened to one test.
+#[derive(Debug)]
+pub enum Outcome {
+    Pass,
+    /// An assertion or a scripted action failed (the reasons).
+    Fail(Vec<String>),
+    /// The test uses a card the pool doesn't have (or gates).
+    MissingCard(String),
+    /// The translator couldn't express part of it.
+    Unsupported(String),
+    /// The run didn't reach its stop point (a decision limit).
+    Error(String),
+}
+
+#[derive(Debug, Clone)]
+enum Tgt {
+    Player(PlayerId),
+    Card(String),
+}
+
+#[derive(Debug)]
+enum Act {
+    Cast { card: String, targets: Vec<Tgt>, on_stack: Option<String> },
+    Land(String),
+    Attack { card: String, defender: PlayerId },
+    Block { blocker: String, attacker: String },
+    Wait,
+}
+
+#[derive(Debug)]
+struct Action {
+    turn: u32,
+    step: Step,
+    player: PlayerId,
+    act: Act,
+    done: bool,
+}
+
+#[derive(Debug, Clone)]
+enum Choice {
+    Yes,
+    No,
+    Name(String),
+}
+
+#[derive(Debug)]
+enum Assert {
+    Life(PlayerId, i64),
+    Permanents(PlayerId, Option<String>, usize),
+    Graveyard(PlayerId, Option<String>, usize),
+    Hand(PlayerId, Option<String>, usize),
+    Exile(Option<PlayerId>, String, usize),
+    Pt(PlayerId, String, i32, i32),
+    Tapped(String, bool),
+    Counters(String, String, u32),
+}
+
+fn items(x: &Sx) -> &[Sx] {
+    match x {
+        Sx::List(v, _) => v,
+        _ => &[],
+    }
+}
+
+fn text(x: &Sx) -> Option<String> {
+    match x {
+        Sx::Str(s, _) | Sx::Atom(s, _) => Some(s.clone()),
+        Sx::List(..) => None,
+    }
+}
+
+fn who(x: &Sx) -> Option<PlayerId> {
+    match text(x)?.as_str() {
+        "A" => Some(PlayerId(0)),
+        "B" => Some(PlayerId(1)),
+        _ => None,
+    }
+}
+
+fn step(x: &Sx) -> Option<Step> {
+    Some(match text(x)?.as_str() {
+        "untap" => Step::Untap,
+        "upkeep" => Step::Upkeep,
+        "draw" => Step::Draw,
+        "precombat-main" => Step::PrecombatMain,
+        "beginning-of-combat" => Step::BeginningOfCombat,
+        "declare-attackers" => Step::DeclareAttackers,
+        "declare-blockers" => Step::DeclareBlockers,
+        "combat-damage" => Step::CombatDamage,
+        "end-of-combat" => Step::EndOfCombat,
+        "postcombat-main" => Step::PostcombatMain,
+        "end" => Step::End,
+        "cleanup" => Step::Cleanup,
+        _ => return None,
+    })
+}
+
+fn order(s: Step) -> usize {
+    Step::TURN.iter().position(|&x| x == s).unwrap_or(0)
+}
+
+fn num<T: std::str::FromStr>(x: &Sx) -> Option<T> {
+    text(x)?.parse().ok()
+}
+
+fn name_opt(x: &Sx) -> Option<String> {
+    match x {
+        Sx::Atom(a, _) if a == "-" => None,
+        _ => text(x),
+    }
+}
+
+/// Whether an object goes by this XMage name: its name, one half of a split name, or for a token
+/// its name followed by " Token" (XMage names tokens "Angel Token").
+fn names_match(g: &Game, o: ObjectId, n: &str) -> bool {
+    let token = g.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == o && x.token);
+    g.chars(o).is_some_and(|c| {
+        c.name == n
+            || c.name.split(" // ").any(|h| h == n)
+            || (token && n.strip_suffix(" Token") == Some(c.name.as_str()))
+    })
+}
+
+/// The test's name (its first argument).
+pub fn test_name(form: &Sx) -> String {
+    items(form).get(1).and_then(text).unwrap_or_default()
+}
+
+/// Run one `(test …)` form against the card pool in `db`.
+pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
+    let parts = items(form);
+    let mut sides: Vec<PlayerSetup> = (0..2).map(|_| PlayerSetup::deck(Vec::new())).collect();
+    let mut actions: Vec<Action> = Vec::new();
+    let mut choices: [VecDeque<Choice>; 2] = [VecDeque::new(), VecDeque::new()];
+    let mut targets: [VecDeque<Tgt>; 2] = [VecDeque::new(), VecDeque::new()];
+    let mut asserts: Vec<Assert> = Vec::new();
+    let mut stop = (2u32, Step::Untap);
+    let id = |n: &str| -> Result<tcg_kernel::CardId, Outcome> {
+        match db.find(n) {
+            Some(c) if db.support(c).is_some_and(|s| s.is_ok()) => Ok(c),
+            _ => Err(Outcome::MissingCard(n.to_string())),
+        }
+    };
+    let tgt = |x: &Sx| -> Option<Tgt> {
+        match x {
+            Sx::List(v, _) if v.first().and_then(text).as_deref() == Some("player") => {
+                v.get(1).and_then(who).map(Tgt::Player)
+            }
+            _ => text(x).map(Tgt::Card),
+        }
+    };
+    for f in &parts[2..] {
+        let l = items(f);
+        let head = l.first().and_then(text).unwrap_or_default();
+        match head.as_str() {
+            "unsupported" => return Outcome::Unsupported(l.get(1).and_then(text).unwrap_or_default()),
+            "player" => {
+                let Some(p) = l.get(1).and_then(who) else { return Outcome::Unsupported("player".into()) };
+                let s = &mut sides[p.0 as usize];
+                let mut library: Vec<tcg_kernel::CardId> = Vec::new();
+                let mut filler = true;
+                for z in &l[2..] {
+                    let zl = items(z);
+                    let zone = zl.first().and_then(text).unwrap_or_default();
+                    let mut cards = Vec::new();
+                    for n in &zl[1..] {
+                        match id(&text(n).unwrap_or_default()) {
+                            Ok(c) => cards.push(c),
+                            Err(o) => return o,
+                        }
+                    }
+                    match zone.as_str() {
+                        "hand" => s.hand = cards,
+                        "battlefield" => s.battlefield = cards,
+                        "graveyard" => s.graveyard = cards,
+                        "exile" => s.exile = cards,
+                        "library" => library = cards,
+                        "no-library" => filler = false,
+                        _ => return Outcome::Unsupported(format!("zone {zone}")),
+                    }
+                }
+                // XMage's default library (a deck file) stands behind the added cards: basic lands
+                // here; the added cards go on top, the last added on top.
+                let mut deck: Vec<tcg_kernel::CardId> = if filler {
+                    match id("Mountain") {
+                        Ok(m) => vec![m; 40],
+                        Err(o) => return o,
+                    }
+                } else {
+                    Vec::new()
+                };
+                deck.extend(library);
+                s.deck = deck;
+            }
+            "action" => {
+                let (Some(turn), Some(st), Some(player)) =
+                    (l.get(1).and_then(num::<u32>), l.get(2).and_then(step), l.get(3).and_then(who))
+                else {
+                    return Outcome::Unsupported("action".into());
+                };
+                let kind = l.get(4).and_then(text).unwrap_or_default();
+                let arg = |i: usize| l.get(i).and_then(text).unwrap_or_default();
+                let act = match kind.as_str() {
+                    "cast" => {
+                        if let Err(o) = id(&arg(5)) {
+                            return o;
+                        }
+                        let ts = l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default();
+                        let on_stack = l.get(7).and_then(|x| items(x).get(1)).and_then(text);
+                        Act::Cast { card: arg(5), targets: ts, on_stack }
+                    }
+                    "land" => Act::Land(arg(5)),
+                    "attack" => {
+                        Act::Attack { card: arg(5), defender: l.get(6).and_then(who).unwrap_or(PlayerId(1 - player.0)) }
+                    }
+                    "block" => Act::Block { blocker: arg(5), attacker: arg(6) },
+                    "wait" => Act::Wait,
+                    _ => return Outcome::Unsupported(format!("action {kind}")),
+                };
+                actions.push(Action { turn, step: st, player, act, done: false });
+            }
+            "choice" => {
+                let Some(p) = l.get(1).and_then(who) else { return Outcome::Unsupported("choice".into()) };
+                let c = match l.get(2) {
+                    Some(Sx::Atom(a, _)) if a == "yes" => Choice::Yes,
+                    Some(Sx::Atom(a, _)) if a == "no" => Choice::No,
+                    Some(x) => Choice::Name(text(x).unwrap_or_default()),
+                    None => return Outcome::Unsupported("choice".into()),
+                };
+                choices[p.0 as usize].push_back(c);
+            }
+            "target" => {
+                let Some(p) = l.get(1).and_then(who) else { return Outcome::Unsupported("target".into()) };
+                targets[p.0 as usize].extend(l[2..].iter().filter_map(tgt));
+            }
+            "stop" => {
+                let (Some(t), Some(s)) = (l.get(1).and_then(num::<u32>), l.get(2).and_then(step)) else {
+                    return Outcome::Unsupported("stop".into());
+                };
+                stop = (t, s);
+            }
+            "assert" => {
+                let k = l.get(1).and_then(text).unwrap_or_default();
+                let a = match k.as_str() {
+                    "life" => l.get(2).and_then(who).zip(l.get(3).and_then(num)).map(|(p, n)| Assert::Life(p, n)),
+                    "permanents" | "graveyard" | "hand" => {
+                        l.get(2).and_then(who).zip(l.get(4).and_then(num::<usize>)).map(|(p, n)| {
+                            let c = l.get(3).and_then(name_opt);
+                            match k.as_str() {
+                                "permanents" => Assert::Permanents(p, c, n),
+                                "graveyard" => Assert::Graveyard(p, c, n),
+                                _ => Assert::Hand(p, c, n),
+                            }
+                        })
+                    }
+                    "exile" => l
+                        .get(3)
+                        .and_then(text)
+                        .zip(l.get(4).and_then(num::<usize>))
+                        .map(|(c, n)| Assert::Exile(l.get(2).and_then(who), c, n)),
+                    "pt" => match (
+                        l.get(2).and_then(who),
+                        l.get(3).and_then(text),
+                        l.get(4).and_then(num),
+                        l.get(5).and_then(num),
+                    ) {
+                        (Some(p), Some(c), Some(pw), Some(t)) => Some(Assert::Pt(p, c, pw, t)),
+                        _ => None,
+                    },
+                    "tapped" => l
+                        .get(3)
+                        .and_then(text)
+                        .map(|c| Assert::Tapped(c, l.get(4).and_then(text).as_deref() == Some("yes"))),
+                    "counters" => match (l.get(2).and_then(text), l.get(3).and_then(text), l.get(4).and_then(num)) {
+                        (Some(c), Some(k), Some(n)) => Some(Assert::Counters(c, k, n)),
+                        _ => None,
+                    },
+                    _ => None,
+                };
+                match a {
+                    Some(a) => asserts.push(a),
+                    None => return Outcome::Unsupported(format!("assert {k}")),
+                }
+            }
+            _ => return Outcome::Unsupported(format!("form {head}")),
+        }
+    }
+    let setup = Setup {
+        players: sides,
+        seed: 1,
+        limits: Limits::default(),
+        options: Options { scenario: true, ..Options::default() },
+    };
+    let mut g = match Game::new(db.clone(), setup) {
+        Ok(g) => g,
+        Err(e) => return Outcome::Error(format!("setup: {e:?}")),
+    };
+    let mut fails: Vec<String> = Vec::new();
+    let mut casting: VecDeque<Tgt> = VecDeque::new();
+    let mut buf: Vec<Response> = Vec::new();
+    let mut n = 0u32;
+    // The largest X that could be paid, learned by retrying (XMage takes the largest it can pay),
+    // and the X last chosen and the action being cast with it.
+    let mut x_cap: Option<u32> = None;
+    let mut last_x: Option<u32> = None;
+    let mut casting_action: Option<usize> = None;
+    // The last answer was an X: a priority decision right after it means the cast was rolled
+    // back (no legal target for that X, 601.2c), so it is retried with a smaller X.
+    let mut after_x = false;
+    // TCG_XMAGE_TRACE=1: every decision and the answer given.
+    let trace = std::env::var_os("TCG_XMAGE_TRACE").is_some();
+    loop {
+        n += 1;
+        if n > 20_000 {
+            return Outcome::Error("no stop after 20000 decisions".into());
+        }
+        let Some(p) = g.pending().cloned() else { break };
+        let (turn, st) = (g.turn_number(), g.step().unwrap_or(Step::Untap));
+        if turn > stop.0 || (turn == stop.0 && order(st) >= order(stop.1)) {
+            break;
+        }
+        g.legal(&mut buf);
+        let legal = buf.clone();
+        let pl = p.decider;
+        let named = |g: &Game, o: ObjectId, n: &str| names_match(g, o, n);
+        let first = || legal.iter().find(|r| **r != Response::Cancel).cloned().unwrap_or(legal[0].clone());
+        let r = match &p.kind {
+            DecisionKind::ChoosePlayer { reason: Reason::StartingPlayer, .. } => Response::Player(PlayerId(0)),
+            DecisionKind::Priority => {
+                if after_x
+                    && let (Some(i), Some(x)) = (casting_action, last_x)
+                    && x > 0
+                {
+                    x_cap = Some(x - 1);
+                    actions[i].done = false;
+                }
+                let next_i = actions.iter().position(|a| {
+                    !a.done
+                        && a.player == pl
+                        && a.turn == turn
+                        && a.step == st
+                        && !matches!(a.act, Act::Attack { .. } | Act::Block { .. })
+                });
+                casting_action = next_i;
+                let next = actions.iter_mut().find(|a| {
+                    !a.done
+                        && a.player == pl
+                        && a.turn == turn
+                        && a.step == st
+                        && !matches!(a.act, Act::Attack { .. } | Act::Block { .. })
+                });
+                match next {
+                    None => Response::Pass,
+                    Some(a) => match &a.act {
+                        Act::Wait => {
+                            if g.stack_len() > 0 {
+                                Response::Pass
+                            } else {
+                                a.done = true;
+                                continue;
+                            }
+                        }
+                        Act::Cast { on_stack: Some(s), .. }
+                            if !g.view(Audience::Omniscient).stack.iter().any(|o| named(&g, o.id, s)) =>
+                        {
+                            Response::Pass
+                        }
+                        Act::Cast { card, targets: ts, .. } => {
+                            a.done = true;
+                            let r =
+                                legal.iter().find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card))).cloned();
+                            match r {
+                                Some(r) => {
+                                    casting = ts.iter().cloned().collect();
+                                    r
+                                }
+                                None => {
+                                    fails.push(format!("couldn't cast {card} (turn {turn} {st:?})"));
+                                    continue;
+                                }
+                            }
+                        }
+                        Act::Land(card) => {
+                            a.done = true;
+                            match legal
+                                .iter()
+                                .find(|r| matches!(r, Response::PlayLand(o) if named(&g, *o, card)))
+                                .cloned()
+                            {
+                                Some(r) => r,
+                                None => {
+                                    fails.push(format!("couldn't play {card}"));
+                                    continue;
+                                }
+                            }
+                        }
+                        _ => Response::Pass,
+                    },
+                }
+            }
+            DecisionKind::Declare(DeclareKind::Attackers) => {
+                let mut r = None;
+                for a in actions.iter_mut().filter(|a| !a.done && a.player == pl && a.turn == turn) {
+                    if let Act::Attack { card, defender } = &a.act {
+                        let hit = legal.iter().find(
+                            |x| matches!(x, Response::Attack { attacker, defender: d } if d == defender && named(&g, *attacker, card)),
+                        );
+                        if let Some(x) = hit {
+                            a.done = true;
+                            r = Some(x.clone());
+                            break;
+                        }
+                    }
+                }
+                r.unwrap_or_else(|| if legal.contains(&Response::Done) { Response::Done } else { first() })
+            }
+            DecisionKind::Declare(DeclareKind::Blockers) => {
+                let mut r = None;
+                for a in actions.iter_mut().filter(|a| !a.done && a.player == pl && a.turn == turn) {
+                    if let Act::Block { blocker, attacker } = &a.act {
+                        let hit = legal.iter().find(|x| {
+                            matches!(x, Response::Block { blocker: b, attacker: at } if named(&g, *b, blocker) && named(&g, *at, attacker))
+                        });
+                        if let Some(x) = hit {
+                            a.done = true;
+                            r = Some(x.clone());
+                            break;
+                        }
+                    }
+                }
+                r.unwrap_or_else(|| if legal.contains(&Response::Done) { Response::Done } else { first() })
+            }
+            DecisionKind::ChooseTarget { .. } => {
+                let want = casting.pop_front().or_else(|| targets[pl.0 as usize].pop_front());
+                let hit = want.and_then(|t| {
+                    legal
+                        .iter()
+                        .find(|r| match (r, &t) {
+                            (Response::Target(TargetChoice::Player(q)), Tgt::Player(w)) => q == w,
+                            (Response::Target(TargetChoice::Object(o)), Tgt::Card(c)) => named(&g, *o, c),
+                            _ => false,
+                        })
+                        .cloned()
+                });
+                hit.unwrap_or_else(first)
+            }
+            // Pay like a careful player: an owed color with a land of that color; generic mana
+            // with the color that has the most untapped sources (scarce colors kept for later).
+            DecisionKind::ManaAbilities => {
+                let (generic, colored) = g.paying().unwrap_or((0, [0; 5]));
+                let owed = generic + colored.iter().sum::<u32>();
+                let pool = g.pool(pl);
+                let have: u32 = pool.iter().sum();
+                let basics: Vec<(Response, u8)> = legal
+                    .iter()
+                    .filter_map(|r| match r {
+                        Response::ActivateMana { ability: tcg_kernel::ManaAbility::Intrinsic(c), .. } => {
+                            Some((r.clone(), *c))
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                let need = (0..5u8).find(|&c| colored[c as usize] > pool[c as usize]);
+                let pick = match need {
+                    Some(c) => basics.iter().find(|(_, k)| *k == c).map(|(r, _)| r.clone()),
+                    None => (0..5u8)
+                        .max_by_key(|&c| basics.iter().filter(|(_, k)| *k == c).count())
+                        .and_then(|c| basics.iter().find(|(_, k)| *k == c).map(|(r, _)| r.clone())),
+                };
+                match pick.or_else(|| legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned()) {
+                    Some(r) if have < owed => r,
+                    _ => Response::Done,
+                }
+            }
+            DecisionKind::Pay { .. } => match legal
+                .iter()
+                .find(|r| matches!(r, Response::PayPart(_)))
+                .or_else(|| legal.iter().find(|r| matches!(r, Response::Spend(_))))
+                .cloned()
+            {
+                Some(r) => r,
+                // Can't be paid with the X chosen: back out and cast it again with a smaller X.
+                None if legal.contains(&Response::Cancel) && last_x.is_some_and(|x| x > 0) => {
+                    x_cap = last_x.map(|x| x - 1);
+                    if let Some(i) = casting_action {
+                        actions[i].done = false;
+                    }
+                    Response::Cancel
+                }
+                None => first(),
+            },
+            DecisionKind::YesNo { .. } => match choices[pl.0 as usize].pop_front() {
+                Some(Choice::No) => Response::Bool(false),
+                _ => Response::Bool(true),
+            },
+            DecisionKind::ChooseObject { .. } => {
+                let want = match choices[pl.0 as usize].front() {
+                    Some(Choice::Name(n)) => Some(n.clone()),
+                    _ => None,
+                }
+                .or_else(|| match targets[pl.0 as usize].front() {
+                    Some(Tgt::Card(c)) => Some(c.clone()),
+                    _ => None,
+                });
+                let hit = want
+                    .as_ref()
+                    .and_then(|w| legal.iter().find(|r| matches!(r, Response::Object(o) if named(&g, *o, w))).cloned());
+                if hit.is_some() {
+                    if matches!(choices[pl.0 as usize].front(), Some(Choice::Name(_))) {
+                        choices[pl.0 as usize].pop_front();
+                    } else {
+                        targets[pl.0 as usize].pop_front();
+                    }
+                }
+                hit.unwrap_or_else(first)
+            }
+            // XMage sets X (and other numbers) with a choice "X=2".
+            DecisionKind::ChooseNumber { .. } => {
+                let n = match choices[pl.0 as usize].front() {
+                    Some(Choice::Name(t)) => t.strip_prefix("X=").and_then(|x| x.parse::<u32>().ok()),
+                    _ => None,
+                };
+                match n.map(Response::Number).filter(|r| legal.contains(r)) {
+                    Some(r) => {
+                        choices[pl.0 as usize].pop_front();
+                        r
+                    }
+                    // Unscripted, XMage's test player takes the largest X it can pay.
+                    None if matches!(p.kind, DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. }) => {
+                        let k = legal
+                            .iter()
+                            .filter_map(|r| match r {
+                                Response::Number(k) => Some(*k),
+                                _ => None,
+                            })
+                            .filter(|k| x_cap.is_none_or(|c| *k <= c))
+                            .max();
+                        last_x = k;
+                        k.map_or_else(first, Response::Number)
+                    }
+                    None => first(),
+                }
+            }
+            _ => first(),
+        };
+        if trace {
+            eprintln!("turn {turn} {st:?} P{} {:?} -> {r:?}", pl.0, p.kind);
+        }
+        after_x = matches!(p.kind, DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. });
+        if g.respond(p.id, r.clone()).is_err() {
+            return Outcome::Error(format!("illegal response {r:?}"));
+        }
+    }
+    for a in &actions {
+        if !a.done && !matches!(a.act, Act::Wait) && (a.turn, order(a.step)) < (stop.0, order(stop.1)) {
+            fails.push(format!("action not performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
+        }
+    }
+    let v = g.view(Audience::Omniscient);
+    let name_is = |o: ObjectId, n: &str| names_match(&g, o, n);
+    for a in &asserts {
+        let ok = match a {
+            Assert::Life(p, n) => {
+                let l = g.life(*p);
+                (l == *n).then_some(()).ok_or(format!("life of P{}: {l}, expected {n}", p.0))
+            }
+            Assert::Permanents(p, c, n) => {
+                let k = v
+                    .battlefield
+                    .iter()
+                    .filter(|o| o.controller == *p && c.as_ref().is_none_or(|c| name_is(o.id, c)))
+                    .count();
+                (k == *n).then_some(()).ok_or(format!("permanents P{} {c:?}: {k}, expected {n}", p.0))
+            }
+            Assert::Graveyard(p, c, n) | Assert::Hand(p, c, n) => {
+                let zone = if matches!(a, Assert::Graveyard(..)) {
+                    &v.players[p.0 as usize].graveyard
+                } else {
+                    &v.players[p.0 as usize].hand
+                };
+                let k = zone.iter().filter(|o| c.as_ref().is_none_or(|c| name_is(o.id, c))).count();
+                (k == *n).then_some(()).ok_or(format!("{a:?}: {k}"))
+            }
+            Assert::Exile(p, c, n) => {
+                let k = v.exile.iter().filter(|o| name_is(o.id, c) && p.is_none_or(|p| o.controller == p)).count();
+                (k == *n).then_some(()).ok_or(format!("exile {c}: {k}, expected {n}"))
+            }
+            Assert::Pt(p, c, pw, t) => {
+                let found: Vec<(Option<i32>, Option<i32>)> = v
+                    .battlefield
+                    .iter()
+                    .filter(|o| o.controller == *p && name_is(o.id, c))
+                    .filter_map(|o| g.chars(o.id).map(|x| (x.power, x.toughness)))
+                    .collect();
+                found
+                    .contains(&(Some(*pw), Some(*t)))
+                    .then_some(())
+                    .ok_or(format!("{c} P{}: {found:?}, expected {pw}/{t}", p.0))
+            }
+            Assert::Tapped(c, t) => {
+                let found: Vec<bool> = v.battlefield.iter().filter(|o| name_is(o.id, c)).map(|o| o.tapped).collect();
+                found.contains(t).then_some(()).ok_or(format!("{c} tapped {found:?}, expected {t}"))
+            }
+            Assert::Counters(c, k, n) => {
+                let found: Vec<u32> = v
+                    .battlefield
+                    .iter()
+                    .filter(|o| name_is(o.id, c))
+                    .map(|o| o.counters.iter().filter(|(x, _)| x == k).map(|(_, m)| *m).sum())
+                    .collect();
+                found.contains(n).then_some(()).ok_or(format!("{c} {k} counters {found:?}, expected {n}"))
+            }
+        };
+        if let Err(e) = ok {
+            fails.push(e);
+        }
+    }
+    if fails.is_empty() { Outcome::Pass } else { Outcome::Fail(fails) }
+}

@@ -1688,7 +1688,7 @@
     {
       "rule": "601.2b",
       "status": "partial",
-      "reasoning": "X is also announced for an additional cost that exiles X cards ((exile-from NAME SET :count x), CostPart::ExileX), at most the cards available; the part becomes an exile of X cards when the total cost is fixed.",
+      "reasoning": "Spells with X in the cost: target existence is checked when targets are chosen (after X is announced), as for activated abilities. Found by XMage's Postmortem Lunge test. Test audit_paths::x_dependent_targets_dont_block_casting.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",

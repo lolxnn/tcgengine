@@ -193,6 +193,11 @@ impl Game {
             // of the ability resolving now, else of its topmost ability on the stack (the one
             // being activated, 601.2a: its targets may depend on X).
             Expr::X => {
+                if let Some((o, x)) = self.x_probe.get()
+                    && o == ctx.this
+                {
+                    return Value::Int(i64::from(x));
+                }
                 let resolving = self.frames.iter().rev().find_map(|f| match f {
                     crate::frames::Frame::Resolve { object, .. } => Some(*object),
                     _ => None,

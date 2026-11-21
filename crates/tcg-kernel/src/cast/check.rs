@@ -133,7 +133,26 @@ impl Game {
             // A permanent spell: an Aura targets what it will enchant (303.4a).
             None => (self.targets_possible(ctx, &[], &self.aura_targets(card)), self.card_additional_cost(card)),
         };
-        if !header_ok {
+        // 601.2b: X is announced before targets are chosen, and they may depend on it ("target
+        // creature card with mana value X"): with X in the cost their existence is checked when
+        // they're chosen, as for activated abilities (602.2b). Found by XMage's Postmortem Lunge
+        // test: the spell was never offered.
+        // Offered only if some X the player could pay has a target (else every attempt would be
+        // rolled back).
+        let x_cost = d.mana_cost.is_some_and(|m| m.x > 0);
+        let some_x = || {
+            let targets = match spell {
+                Some(prog) => prog.header.targets.clone(),
+                None => self.aura_targets(card),
+            };
+            (0..=self.mana_potential(p).min(40)).any(|x| {
+                self.x_probe.set(Some((o, x)));
+                let ok = self.targets_possible(ctx, &[], &targets);
+                self.x_probe.set(None);
+                ok
+            })
+        };
+        if !header_ok && !(x_cost && some_x()) {
             return Err(Unplayable::NoTargets);
         }
         if !self.payable_modes(p, o, extra.as_ref()).iter().any(|m| m.face == way) {

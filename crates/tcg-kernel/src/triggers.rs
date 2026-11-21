@@ -921,6 +921,7 @@ mod tests {
             battlefield: Vec::new(),
             hand: Vec::new(),
             graveyard: Vec::new(),
+            exile: Vec::new(),
             commanders: Vec::new(),
         };
         let setup = crate::setup::Setup {

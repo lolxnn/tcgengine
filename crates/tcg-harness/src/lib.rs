@@ -2,6 +2,8 @@
 //! `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a scripted
 //! driver for scenarios.
 
+pub mod xmage;
+
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -508,6 +510,7 @@ fn scenario_start_db(db: Arc<CardDb>, sides: Vec<Spec>, options: Options) -> Dri
         battlefield: s.battlefield.iter().map(|n| id(n)).collect(),
         hand: s.hand.iter().map(|n| id(n)).collect(),
         graveyard: s.graveyard.iter().map(|n| id(n)).collect(),
+        exile: Vec::new(),
         commanders: s.commanders.iter().map(|n| id(n)).collect(),
     };
     let setup = Setup { players: sides.iter().map(side).collect(), seed: 1, limits: Limits::default(), options };

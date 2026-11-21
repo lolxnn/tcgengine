@@ -47,6 +47,7 @@ pub fn golden_game() -> Game {
                 battlefield: vec![CardId(1), CardId(2), CardId(3)],
                 hand: vec![],
                 graveyard: vec![],
+                exile: Vec::new(),
                 commanders: Vec::new(),
             },
             PlayerSetup {
@@ -54,6 +55,7 @@ pub fn golden_game() -> Game {
                 battlefield: vec![CardId(1), CardId(1), CardId(2)],
                 hand: vec![],
                 graveyard: vec![],
+                exile: Vec::new(),
                 commanders: Vec::new(),
             },
         ],

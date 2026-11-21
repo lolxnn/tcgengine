@@ -346,3 +346,38 @@ fn enters_replacements_see_the_face_that_enters() {
         .expect("entered transformed");
     assert!(back.tapped, "the back face's 'enters tapped'");
 }
+
+/// 601.2b: a spell whose targets depend on X ("target creature card with mana value X") is
+/// castable when some X would have a target; found by XMage's Postmortem Lunge test (the spell
+/// was never offered: targets were checked before X existed).
+/// CR: 601.2b, 601.2c
+#[test]
+fn x_dependent_targets_dont_block_casting() {
+    let src = r#"(card "Raise X" (cost {X}) (types sorcery)
+  (spell (target c (cards-in you graveyard (and creature (mana-value = x)))) (move c :to battlefield)))"#;
+    let d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Swamp", "Swamp"],
+            hand: vec!["Raise X"],
+            graveyard: vec!["Runeclaw Bear"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let raise = d.find(P0, "Raise X", false);
+    assert!(legal(&d).contains(&Response::Cast(raise)), "X = 2 has a target");
+    // With no target for any X it could pay, it isn't offered (each attempt would roll back).
+    let d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Swamp"],
+            hand: vec!["Raise X"],
+            graveyard: vec!["Siege Mastodon"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let raise = d.find(P0, "Raise X", false);
+    assert!(!legal(&d).contains(&Response::Cast(raise)), "the Mastodon needs X = 5");
+}

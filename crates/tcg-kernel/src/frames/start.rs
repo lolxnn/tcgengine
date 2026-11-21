@@ -30,6 +30,8 @@ impl Game {
                     DecisionKind::ChoosePlayer { reason: Reason::StartingPlayer, among },
                 )
             }
+            // A scenario: no shuffle, no opening hands, no mulligans (Options::scenario).
+            2 if self.setup().options.scenario => Next::Pop,
             // 103.3: shuffle every library.
             2 => Next::Call(
                 Frame::Start { stage: 3 },

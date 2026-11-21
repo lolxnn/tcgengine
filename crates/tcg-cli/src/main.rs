@@ -19,6 +19,10 @@ usage:
   tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
   tcg bench [--games N] [--pool F] random games per second and decisions per second (--pool:
                                    decks from the card names in F only)
+  tcg xmage [--only S] [--show]    run XMage's card tests translated by scripts/xmage-import.py
+                                   (target/xmage/tests.sx): pass, fail, missing card, unsupported;
+                                   writes target/xmage/report.tsv (--only: names containing S;
+                                   --show: print each failure's reasons)
   tcg stuck --seed N [--tail K]    replay a random game that doesn't end (tcg fired reports its
                                    seed) up to the decision cap; print its last K decisions
   tcg fired [--games N]            firing coverage: random games over the pool; for each card's
@@ -305,6 +309,69 @@ fn main() -> ExitCode {
                 println!("games that hit the decision cap (seeds): {hung:?}");
             }
             println!("wrote target/coverage/fired.tsv");
+        }
+        Some("xmage") => {
+            let root = tcg_harness::repo_root();
+            let src =
+                std::fs::read_to_string(root.join("target/xmage/tests.sx")).expect("run scripts/xmage-import.py first");
+            let forms = tcg_lang::read(&src).expect("tests.sx reads");
+            let only = args.iter().position(|a| a == "--only").and_then(|i| args.get(i + 1)).cloned();
+            let show = args.iter().any(|a| a == "--show");
+            let db = db();
+            let (mut pass, mut fail, mut missing, mut unsupported, mut error) = (0, 0, 0, 0, 0);
+            let mut missing_cards: std::collections::BTreeMap<String, u32> = std::collections::BTreeMap::new();
+            let mut tsv = String::from("# test\tstatus\tdetail\n");
+            std::panic::set_hook(Box::new(|_| {}));
+            for f in &forms {
+                let name = tcg_harness::xmage::test_name(f);
+                if only.as_ref().is_some_and(|o| !name.contains(o.as_str())) {
+                    continue;
+                }
+                let out = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| tcg_harness::xmage::run(&db, f)))
+                    .unwrap_or_else(|_| tcg_harness::xmage::Outcome::Error("panic".into()));
+                let (status, detail) = match &out {
+                    tcg_harness::xmage::Outcome::Pass => {
+                        pass += 1;
+                        ("pass", String::new())
+                    }
+                    tcg_harness::xmage::Outcome::Fail(why) => {
+                        fail += 1;
+                        if show {
+                            println!("FAIL {name}");
+                            for w in why {
+                                println!("     {w}");
+                            }
+                        }
+                        ("fail", why.join("; "))
+                    }
+                    tcg_harness::xmage::Outcome::MissingCard(c) => {
+                        missing += 1;
+                        *missing_cards.entry(c.clone()).or_default() += 1;
+                        ("missing", c.clone())
+                    }
+                    tcg_harness::xmage::Outcome::Unsupported(w) => {
+                        unsupported += 1;
+                        ("unsupported", w.clone())
+                    }
+                    tcg_harness::xmage::Outcome::Error(w) => {
+                        error += 1;
+                        if show {
+                            println!("ERROR {name}: {w}");
+                        }
+                        ("error", w.clone())
+                    }
+                };
+                tsv.push_str(&format!("{name}\t{status}\t{detail}\n"));
+            }
+            std::fs::write(root.join("target/xmage/report.tsv"), tsv).expect("write report");
+            let ran = pass + fail + error;
+            println!(
+                "ran {ran}: {pass} pass, {fail} fail, {error} error; not run: {missing} missing a card, {unsupported} unsupported"
+            );
+            let mut top: Vec<_> = missing_cards.into_iter().collect();
+            top.sort_by_key(|x| std::cmp::Reverse(x.1));
+            println!("most-wanted missing cards: {:?}", &top[..top.len().min(12)]);
+            println!("wrote target/xmage/report.tsv");
         }
         Some("stuck") => {
             let seed = flag(&args, "--seed").unwrap_or(1);

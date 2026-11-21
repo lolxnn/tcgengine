@@ -67,6 +67,7 @@ fn setup(seed: u64, p0_board: Vec<CardId>, p1_board: Vec<CardId>) -> Setup {
                 battlefield: p0_board,
                 hand: vec![],
                 graveyard: vec![],
+                exile: Vec::new(),
                 commanders: Vec::new(),
             },
             PlayerSetup {
@@ -74,6 +75,7 @@ fn setup(seed: u64, p0_board: Vec<CardId>, p1_board: Vec<CardId>) -> Setup {
                 battlefield: p1_board,
                 hand: vec![],
                 graveyard: vec![],
+                exile: Vec::new(),
                 commanders: Vec::new(),
             },
         ],
@@ -196,6 +198,7 @@ fn drawing_from_an_empty_library_loses() {
                 battlefield: vec![],
                 hand: vec![],
                 graveyard: vec![],
+                exile: Vec::new(),
                 commanders: Vec::new(),
             },
             PlayerSetup {
@@ -203,6 +206,7 @@ fn drawing_from_an_empty_library_loses() {
                 battlefield: vec![],
                 hand: vec![],
                 graveyard: vec![],
+                exile: Vec::new(),
                 commanders: Vec::new(),
             },
         ],

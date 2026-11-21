@@ -265,6 +265,7 @@ fn deck_setup(commanders: &[&str], deck: Vec<&str>) -> Result<Game, SetupError> 
         battlefield: Vec::new(),
         hand: Vec::new(),
         graveyard: Vec::new(),
+        exile: Vec::new(),
         commanders: commanders.iter().map(|n| id(n)).collect(),
     };
     let other =
