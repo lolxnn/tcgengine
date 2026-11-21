@@ -3828,6 +3828,14 @@
       "text_hash": "9e22853fbbaed0ff"
     },
     {
+      "rule": "702.160a",
+      "reasoning": "(prototype MANA POWER TOUGHNESS) in the card language; the compiler derives the prototype definition (719.5: everything else the card's own). Blitz Automaton.",
+      "code": [
+        "crates/tcg-lang/src/compile/mod.rs"
+      ],
+      "text_hash": "ee460588a02047aa"
+    },
+    {
       "rule": "702.168a",
       "status": "implemented",
       "reasoning": "defkeyword disguise ((c cost)): cast face down like morph (CastMode.down_as = FaceDown::Ward); face down it has ward {2} (base_chars).",
@@ -4158,6 +4166,14 @@
         "k4"
       ],
       "text_hash": "a16f4e224910f647"
+    },
+    {
+      "rule": "707.10g",
+      "reasoning": "A spell copy keeps the original's transformed flag (a modal DFC cast back face up): the copy is created back face up. Before, it was always front face up.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "dd72dd919c12deb6"
     },
     {
       "rule": "708.2a",
@@ -4557,6 +4573,30 @@
         "layouts"
       ],
       "text_hash": "3659496755ecdba3"
+    },
+    {
+      "rule": "719.3b",
+      "reasoning": "A prototype card cast prototyped (CastFace::Prototype, its own way of casting for the prototype's mana cost) is marked prototyped (Event::Prototyped) before it moves to the stack; face_card gives it the prototype definition (the card with the alternative mana cost, power and toughness, no color indicator so colored by that cost) on the stack and battlefield. Copies take copiable values from it (719.3d). Test audit_paths::prototype_cards; XMage PrototypeTest.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "5b8fa6e6d29db5bf"
+    },
+    {
+      "rule": "719.3c",
+      "reasoning": "A spell copy keeps the original's prototyped flag (CopySpell), so it has the prototype characteristics. Test audit_paths::copy_of_a_prototyped_spell_is_prototyped.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "c3e02c84676699eb"
+    },
+    {
+      "rule": "719.4",
+      "reasoning": "The prototyped flag is kept only on moves to the stack or battlefield (relocate); anywhere else the card has its normal characteristics. Test audit_paths::prototype_cards.",
+      "code": [
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "text_hash": "da578eb09e260420"
     },
     {
       "rule": "724.1",

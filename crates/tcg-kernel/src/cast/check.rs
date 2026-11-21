@@ -81,7 +81,8 @@ impl Game {
         let st = &self.state;
         let card = st.object(o).expect("card").card;
         let face = match way {
-            CastFace::Front => card,
+            // 719.5: a prototyped spell keeps the card's types and abilities (timing, flash).
+            CastFace::Front | CastFace::Prototype => card,
             CastFace::Adventure => self.db.adventure_of(card).expect("an Adventure"),
             CastFace::Back => self.db.back_of(card).expect("a back face"),
             CastFace::Half(h) => {
@@ -89,7 +90,7 @@ impl Game {
                 if h == 0 { l } else { r }
             }
         };
-        let adventure = way != CastFace::Front;
+        let adventure = !matches!(way, CastFace::Front | CastFace::Prototype);
         let d = self.db.def(face);
         let c = if adventure { None } else { self.chars(o) };
         let is = |t: CardType| c.as_ref().map_or(d.has_type(t), |c| c.is(t));
@@ -351,18 +352,29 @@ impl Game {
                 face: CastFace::Back,
             })
         });
+        // 719.3, 702.160a: a prototype card may be cast prototyped, for the prototype's mana cost.
+        let proto = self.db.prototype_of(obj.card).map(|p| CastMode {
+            alt: Some(Cost { mana: Some(self.db.def(p).mana_cost.unwrap_or_default()), parts: Vec::new() }),
+            exile: false,
+            coupled: false,
+            face_down: false,
+            down_as: crate::state::FaceDown::Plain,
+            face: CastFace::Prototype,
+        });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
         if obj.zone == Zone::Hand || top {
             out.extend(normal(false));
             out.extend(adventure.clone());
             out.extend(back.clone());
+            out.extend(proto.clone());
         }
         // 903.8: a commander may be cast from the command zone by its owner.
         if obj.zone == Zone::Command && self.state.commander_of(o) == Some(p) {
             out.extend(normal(false));
             out.extend(adventure.clone());
             out.extend(back.clone());
+            out.extend(proto.clone());
         }
         // 716.3d: sent on an Adventure, it may be cast from exile, but not as an Adventure.
         if obj.zone == Zone::Exile && self.state.on_adventure(o, p) {

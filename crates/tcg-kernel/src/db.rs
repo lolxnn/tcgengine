@@ -34,6 +34,7 @@ pub struct CardDb {
     back: Vec<Option<CardId>>,
     /// 716.2: each adventurer card's Adventure, a definition of its own.
     adventure: Vec<Option<CardId>>,
+    prototype: Vec<Option<CardId>>,
     /// 709.1: each split card's two halves, definitions of their own.
     halves: Vec<Option<(CardId, CardId)>>,
     /// 903.4: each card's color identity (W U B R G bits), fixed as the database is built.
@@ -72,6 +73,11 @@ impl CardDb {
         self.halves.get(c.0 as usize).copied().flatten()
     }
 
+    /// 719.2: the alternative characteristics of a prototype card.
+    pub fn prototype_of(&self, c: CardId) -> Option<CardId> {
+        self.prototype.get(c.0 as usize).copied().flatten()
+    }
+
     /// 716.2: the Adventure of an adventurer card.
     pub fn adventure_of(&self, c: CardId) -> Option<CardId> {
         self.adventure.get(c.0 as usize).copied().flatten()
@@ -102,6 +108,9 @@ impl CardDb {
             if let Some(a) = &mut c.adventure {
                 a.normalize();
             }
+            if let Some(p) = &mut c.prototype {
+                p.normalize();
+            }
             for h in &mut c.halves {
                 h.normalize();
             }
@@ -121,6 +130,14 @@ impl CardDb {
             if let Some(a) = cards[i].adventure.clone() {
                 adventure[i] = Some(CardId(cards.len() as u32));
                 cards.push(*a);
+            }
+        }
+        // 719.2: and a prototype's alternative characteristics.
+        let mut prototype = alloc::vec![None; printed];
+        for i in 0..printed {
+            if let Some(p) = cards[i].prototype.clone() {
+                prototype[i] = Some(CardId(cards.len() as u32));
+                cards.push(*p);
             }
         }
         // 709.1: so are a split card's halves.
@@ -170,6 +187,7 @@ impl CardDb {
                     abilities: abilities.clone(),
                     back: None,
                     adventure: None,
+                    prototype: None,
                     modal: false,
                     halves: Vec::new(),
                 });
@@ -212,6 +230,7 @@ impl CardDb {
         let identity = cards.iter().map(color_identity).collect();
         back.resize(cards.len(), None);
         adventure.resize(cards.len(), None);
+        prototype.resize(cards.len(), None);
         halves.resize(cards.len(), None);
         let mut h = SipHasher128::default();
         cards.canon(&mut h);
@@ -256,6 +275,7 @@ impl CardDb {
             generated,
             back,
             adventure,
+            prototype,
             halves,
             identity,
             spend_rules,

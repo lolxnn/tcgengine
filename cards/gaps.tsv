@@ -6,7 +6,7 @@ layout/room	open	709.5	card-model	28	24			the room layout (card model)
 layout/leveler	open	711	card-model	25	25			the leveler layout (card model)
 layout/meld	open	713	card-model	21	21			the meld layout (card model)
 layout/flip	open	710	card-model	20	19			the flip layout (card model)
-layout/prototype	open	719	card-model	19	19			the prototype layout (card model)
+layout/prototype	built	719	card-model	19	19			the prototype layout (card model)
 layout/case	open	720	card-model	13	12			the case layout (card model)
 keyword/suspend	open	702.62		70	66	16a44586-ea1d-45f1-b9de-da1c11f729df,2f56de72-80d7-48c6-9b57-84fbd252c699,49f2cbc3-bd03-48e6-b1c4-d7f315b8579d,aa7d3e99-fc14-4f62-bf00-c0428c11e4f2		the suspend keyword
 keyword/station	open	702.184		66	64			the station keyword

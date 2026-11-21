@@ -219,8 +219,10 @@ def translate(method, body, consts):
                     raise ValueError(args[0])
                 p = player(args[1])
                 n = string(args[2])
-                count = int(args[3]) if len(args) > 3 and args[3].isdigit() else 1
-                if len(args) > 4 or (len(args) == 4 and not args[3].isdigit()):
+                # A count may be arithmetic ("2 + 1") or a constant; a fifth argument is "tapped"
+                # (only false is supported: setups place permanents untapped).
+                count = int(number(args[3])) if len(args) > 3 else 1
+                if len(args) > 5 or (len(args) == 5 and args[4].strip() != 'false'):
                     raise ValueError('addCard options')
                 players[p][ZONES[z.group(1)]].extend([n] * count)
             elif fn == 'removeAllCardsFromLibrary':
@@ -366,6 +368,17 @@ def translate(method, body, consts):
                 forms.append(f'(assert damage {player(args[0])} {q(string(args[1]))} {number(args[2])})')
             elif fn == 'setModeChoice':
                 forms.append(f'(choice {player(args[0])} {q("mode=" + string(args[1]))})')
+            elif fn == 'checkAutomaton' and 'Blitz Automaton' in str(consts.values()):
+                # PrototypeTest's helper: N Blitz Automatons, each prototyped (3/2, mana value 3,
+                # red) or not (6/4, 7, colorless), with haste.
+                proto = args[0] == 'true'
+                count = number(args[1]) if len(args) > 1 else 1
+                forms.append(f'(assert permanents A "Blitz Automaton" {count})')
+                if int(count) > 0:
+                    p, t, mv = (3, 2, 3) if proto else (6, 4, 7)
+                    forms.append(f'(assert pt A "Blitz Automaton" {p} {t})')
+                    forms.append(f'(assert mv "Blitz Automaton" {mv})')
+                    forms.append('(assert has A "Blitz Automaton" "haste" yes)')
             elif fn in CHECKS:
                 # Mid-game checks: (checkName, turn, step, player, …): an assertion evaluated when
                 # that player gets priority at that turn and step.
@@ -445,6 +458,11 @@ def main():
                 skipped += 1
                 continue
             consts = dict(re.findall(r'(?:static\s+)?final\s+String\s+(\w+)\s*=\s*"([^"]+)"\s*;', src))
+            # Constants joined from others (NAME = a + b + "c"), resolved in order.
+            for k, v in re.findall(r'(?:static\s+)?final\s+String\s+(\w+)\s*=\s*([^;"]*\+[^;]*);', src):
+                parts = [x.strip() for x in v.split('+')]
+                if all(x in consts or re.fullmatch(r'"[^"]*"', x) for x in parts):
+                    consts[k] = ''.join(consts[x] if x in consts else x[1:-1] for x in parts)
             # A shared setup (@Before) runs before each test: its statements come first.
             before = ''
             b = re.search(r'@Before\s+public void \w+\s*\(\s*\)\s*(?:throws [\w, ]+)?\{(.*?)\n    \}', src, re.S)

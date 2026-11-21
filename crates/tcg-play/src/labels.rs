@@ -263,6 +263,9 @@ impl Session {
                             {
                                 format!("Cast its Adventure, {}, for {}", a.name, cost_text(c))
                             }
+                            Some((Some(c), _)) if faces.get(*n as usize) == Some(&tcg_kernel::CastFace::Prototype) => {
+                                format!("Cast it prototyped for {}", cost_text(c))
+                            }
                             Some((None, _)) => format!("Cast it for its mana cost {printed}"),
                             Some((Some(c), true)) => format!("Flashback: {} (then exile it)", cost_text(c)),
                             Some((Some(c), false)) => format!("Cast it for {} instead", cost_text(c)),

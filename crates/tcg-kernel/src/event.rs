@@ -359,6 +359,11 @@ pub enum Event {
     Adventure {
         object: ObjectId,
     },
+    /// 719.3, 702.160a: the card is being cast as a prototyped spell (before it moves to the
+    /// stack; the spell and the permanent it becomes are prototyped).
+    Prototyped {
+        object: ObjectId,
+    },
     /// 903.9a: its owner left this commander where it is (asked once for this object).
     CommanderStays {
         object: ObjectId,

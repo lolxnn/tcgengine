@@ -461,10 +461,12 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         abilities: Vec::new(),
         back: None,
         adventure: None,
+        prototype: None,
         modal: false,
         halves: Vec::new(),
     };
     // Hidden abilities by name: their index among the card's abilities (for `grant-own`).
+    let mut prototype: Option<(tcg_ir::ManaCost, i32, i32)> = None;
     let mut hidden: HashMap<String, u16> = HashMap::new();
     let mut n = 0u16;
     for f in &items[2..] {
@@ -537,6 +539,15 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 items[0] = Sx::Atom("card".into(), f.span());
                 card.halves.push(compile_card(&Sx::List(items, f.span()), prelude)?);
             }
+            // 719.1, 702.160a: (prototype MANA POWER TOUGHNESS): the alternative mana cost, power
+            // and toughness (the rest is the card's own, 719.5: derived after the card).
+            "prototype" => {
+                let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
+                match (rest.first(), n(rest.get(1)), n(rest.get(2))) {
+                    (Some(m), Some(p), Some(t)) => prototype = Some((mana(m)?, p, t)),
+                    _ => return err(f, "(prototype MANA POWER TOUGHNESS)"),
+                }
+            }
             // 716.2: (adventure "Name" FIELD… ABILITY…), the Adventure's characteristics.
             "adventure" => {
                 let mut items = fl.to_vec();
@@ -599,6 +610,15 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                 );
             }
         }
+    }
+    // 719.3b, 719.5: the prototype is the card with the other mana cost, power and toughness; no
+    // color indicator, so its color is that mana cost's (105.2).
+    if let Some((m, p, t)) = prototype {
+        let mut proto = card.clone();
+        proto.mana_cost = Some(m);
+        (proto.power, proto.toughness) = (Some(p), Some(t));
+        proto.colors = Vec::new();
+        card.prototype = Some(Box::new(proto));
     }
     card.normalize();
     Ok(card)

@@ -672,3 +672,128 @@ fn free_alternative_cost_makes_x_zero() {
         }
     }
 }
+
+/// Cast `card` (by name, from P0's hand) choosing the way of casting whose face is `face`, with
+/// `target` for its first target if any; pay; resolve it.
+fn cast_as(d: &mut tcg_harness::Driver, card: &str, face: tcg_kernel::CastFace, target: Option<tcg_kernel::ObjectId>) {
+    let o = d.find(P0, card, false);
+    d.answer(Response::Cast(o));
+    for _ in 0..50 {
+        match d.pending() {
+            DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::CastingCost, .. } => {
+                let Some(tcg_kernel::DecisionContext::Cast { faces, .. }) = d.game.decision_context() else { panic!() };
+                let i = faces.iter().position(|f| *f == face).expect("that way of casting");
+                d.answer(Response::Number(i as u32));
+            }
+            DecisionKind::ChooseTarget { .. } => {
+                d.answer(Response::Target(tcg_kernel::TargetChoice::Object(target.expect("a target"))))
+            }
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => return,
+            k => panic!("unexpected {k:?}"),
+        }
+    }
+}
+
+/// 719: a prototype card cast prototyped is a spell and then a permanent with the prototype's
+/// mana cost, power and toughness, colored by that cost (719.3b); a copy of it is prototyped too
+/// (719.3d); anywhere else it has its normal characteristics (719.4). Cast normally, it is the
+/// normal card.
+/// CR: 719.2, 719.3, 719.3b, 719.3d, 719.4, 702.160a
+#[test]
+fn prototype_cards() {
+    const RED: u8 = 1 << 3;
+    let mut d = tcg_harness::scenario_with(
+        Vec::new(),
+        Spec {
+            battlefield: [["Mountain"; 3].as_slice(), &["Island"; 4], &["Swamp"; 3]].concat(),
+            hand: vec!["Blitz Automaton", "Clone", "Murder"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Blitz Automaton", false);
+    let c = d.game.chars(o).unwrap();
+    assert_eq!((c.power, c.toughness, c.colors), (Some(6), Some(4), 0), "in hand: the normal card");
+    cast_as(&mut d, "Blitz Automaton", tcg_kernel::CastFace::Prototype, None);
+    let blitz = d.find(P0, "Blitz Automaton", true);
+    let c = d.game.chars(blitz).unwrap();
+    assert_eq!((c.power, c.toughness, c.colors), (Some(3), Some(2), RED), "prototyped: a red 3/2");
+    assert_eq!(c.mana_cost.map(|m| m.mana_value()), Some(3));
+    assert!(c.has("haste"), "its abilities are the card's (719.5)");
+    // 719.3d: Clone copying it is a red 3/2 too.
+    let o = d.find(P0, "Clone", false);
+    d.answer(Response::Cast(o));
+    for _ in 0..50 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+            DecisionKind::ChooseObject { .. } => d.answer(Response::Object(blitz)),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            k => panic!("unexpected {k:?}"),
+        }
+    }
+    let clone = d.find(P0, "Clone", true);
+    let c = d.game.chars(clone).unwrap();
+    assert_eq!((c.name.as_str(), c.power, c.toughness, c.colors), ("Blitz Automaton", Some(3), Some(2), RED));
+    // 719.4: in the graveyard it is the normal card again.
+    cast_as(&mut d, "Murder", tcg_kernel::CastFace::Front, Some(blitz));
+    let g = &d.game.view(Audience::Omniscient).players[0].graveyard;
+    let dead = g.iter().find(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Blitz Automaton")).expect("it died");
+    let c = d.game.chars(dead.id).unwrap();
+    assert_eq!((c.power, c.toughness, c.colors), (Some(6), Some(4), 0), "in the graveyard: the normal card");
+}
+
+/// 719.3c: a copy of a prototyped spell is a prototyped spell (707.10g: likewise a copy of a
+/// spell with its back face up has its back face up). Before, the copy had the normal card's
+/// characteristics.
+/// CR: 719.3c, 707.10g
+#[test]
+fn copy_of_a_prototyped_spell_is_prototyped() {
+    let src = r#"(card "Spell Copier" (cost {0}) (types instant)
+  (spell (target t (spells creature)) (copy-spell t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mountain"; 3], hand: vec!["Blitz Automaton", "Spell Copier"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Blitz Automaton", false);
+    d.answer(Response::Cast(o));
+    loop {
+        match d.pending() {
+            DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::CastingCost, .. } => {
+                let Some(tcg_kernel::DecisionContext::Cast { faces, .. }) = d.game.decision_context() else { panic!() };
+                let i = faces.iter().position(|f| *f == tcg_kernel::CastFace::Prototype).unwrap();
+                d.answer(Response::Number(i as u32));
+            }
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority => break,
+            k => panic!("unexpected {k:?}"),
+        }
+    }
+    let spell = d.game.view(Audience::Omniscient).stack.last().unwrap().id;
+    let copier = d.find(P0, "Spell Copier", false);
+    d.answer(Response::Cast(copier));
+    for _ in 0..40 {
+        match d.pending() {
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Object(spell))),
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    let v = d.game.view(Audience::Omniscient);
+    let blitzes: Vec<(Option<i32>, Option<i32>, u8)> = v
+        .battlefield
+        .iter()
+        .filter_map(|o| d.game.chars(o.id).filter(|c| c.name == "Blitz Automaton"))
+        .map(|c| (c.power, c.toughness, c.colors))
+        .collect();
+    assert_eq!(blitzes, vec![(Some(3), Some(2), 1 << 3); 2], "the original and the copy, both prototyped");
+}

@@ -667,6 +667,7 @@ mod tests {
             abilities: vec![],
             back: None,
             adventure: None,
+            prototype: None,
             modal: false,
             halves: Vec::new(),
         };

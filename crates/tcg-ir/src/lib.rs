@@ -229,6 +229,10 @@ pub struct CardDef {
     /// 716.2: an adventurer card's Adventure: the alternative characteristics it has as a spell
     /// cast as an Adventure (an instant or sorcery with the Adventure subtype).
     pub adventure: Option<alloc::boxed::Box<CardDef>>,
+    /// 719.2, 702.160a: a prototype card's alternative characteristics: the card with the
+    /// prototype's mana cost, power and toughness (its color follows that mana cost, 719.3b);
+    /// everything else the same (719.5).
+    pub prototype: Option<alloc::boxed::Box<CardDef>>,
     /// 712.3: a modal double-faced card (`back` is its other face, cast or played instead).
     pub modal: bool,
     /// 709.1: a split card's two halves (the card's own characteristics are the combined ones,

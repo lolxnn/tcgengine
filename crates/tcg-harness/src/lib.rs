@@ -94,6 +94,7 @@ pub fn parse_raw(text: &str) -> Result<CardDef, Skip> {
         abilities: Vec::new(),
         back: None,
         adventure: None,
+        prototype: None,
         modal: false,
         halves: Vec::new(),
     };

@@ -128,6 +128,9 @@ impl Game {
             if self.db.adventure_of(d).is_some() {
                 faces.push(CastFace::Adventure);
             }
+            if self.db.prototype_of(d).is_some() {
+                faces.push(CastFace::Prototype);
+            }
             if self.db.def(d).modal
                 && self.db.back_of(d).is_some_and(|b| !self.db.def(b).has_type(tcg_ir::CardType::Land))
             {

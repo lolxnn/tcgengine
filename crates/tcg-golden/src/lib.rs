@@ -23,6 +23,7 @@ fn card(name: &str, types: Vec<CardType>, supertypes: Vec<Supertype>, sub: &str,
         abilities: vec![],
         back: None,
         adventure: None,
+        prototype: None,
         modal: false,
         halves: Vec::new(),
     }

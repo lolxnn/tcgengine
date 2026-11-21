@@ -338,6 +338,7 @@ impl State {
                             down_as: crate::state::FaceDown::Plain,
                             transformed: false,
                             transformed_at: 0,
+                            prototyped: false,
                             base_pt: None,
                             attached_player: None,
                             known_to: all,
@@ -379,8 +380,11 @@ impl State {
                             deathtouched: false,
                             face_down: false,
                             down_as: crate::state::FaceDown::Plain,
-                            transformed: false,
+                            // 707.10g: a copy of a spell with its back face up has its back face up;
+                            // 719.3c: a copy of a prototyped spell is prototyped.
+                            transformed: o.transformed,
                             transformed_at: 0,
+                            prototyped: o.prototyped,
                             base_pt: None,
                             attached_player: None,
                             ..o
@@ -581,6 +585,7 @@ impl State {
             }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
+            Event::Prototyped { object } => self.object_mut(*object).prototyped = true,
             Event::Half { object, half } => self.stack_data_mut(*object).half = *half,
             Event::CommanderStays { object } => self.core.commander_stays.push(*object),
             // Read from the log (`Game::kicked`).
@@ -673,6 +678,7 @@ impl State {
                                 down_as: crate::state::FaceDown::Plain,
                                 transformed: false,
                                 transformed_at: 0,
+                                prototyped: false,
                                 base_pt: *pt,
                                 attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
@@ -739,6 +745,7 @@ impl State {
                                 down_as: crate::state::FaceDown::Plain,
                                 transformed: false,
                                 transformed_at: 0,
+                                prototyped: false,
                                 base_pt: None,
                                 attached_player: None,
                                 known_to: PlayerSet::all(self.players()),
@@ -931,6 +938,9 @@ impl State {
                 && matches!(old.zone, Zone::Hand | Zone::Stack | Zone::Library)
                 && matches!(to, Zone::Stack | Zone::Battlefield),
             transformed_at: 0,
+            // 719.3b, 719.4: a prototyped spell stays prototyped onto the battlefield; anywhere
+            // else it has its normal characteristics.
+            prototyped: old.prototyped && matches!(to, Zone::Stack | Zone::Battlefield),
             // 111.3: a token entering from staging keeps the P/T the effect that created it gave.
             base_pt: if old.zone == Zone::Staging { old.base_pt } else { None },
             attached_player: None,

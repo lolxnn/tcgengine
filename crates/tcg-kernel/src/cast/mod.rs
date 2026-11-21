@@ -149,6 +149,8 @@ pub enum CastFace {
     Back,
     /// 709.3: one half of a split card (0: left, 1: right).
     Half(u8),
+    /// 719.3, 702.160a: a prototyped spell.
+    Prototype,
 }
 
 impl CastFrame {

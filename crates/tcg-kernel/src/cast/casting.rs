@@ -102,6 +102,10 @@ impl Game {
                 if back {
                     events.insert(0, Event::Transform { object: c.from });
                 }
+                // 719.3b: cast prototyped: its prototype characteristics from the stack on.
+                if c.ability.is_none() && c.mode.as_ref().is_some_and(|m| m.face == CastFace::Prototype) {
+                    events.insert(0, Event::Prototyped { object: c.from });
+                }
                 if face_down {
                     let known = crate::ids::PlayerSet::only(c.player);
                     let how = c.mode.as_ref().map_or(crate::state::FaceDown::Plain, |m| m.down_as);

@@ -403,6 +403,7 @@ impl State {
             down_as: crate::state::FaceDown::Plain,
             transformed: false,
             transformed_at: 0,
+            prototyped: false,
             base_pt: None,
             attached_player: None,
             known_to,

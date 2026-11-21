@@ -108,6 +108,8 @@ enum Assert {
     Library(PlayerId, usize),
     Damage(PlayerId, String, u32),
     Stack(usize),
+    /// The mana value of each permanent with that name.
+    ManaValue(String, u32),
 }
 
 fn items(x: &Sx) -> &[Sx] {
@@ -368,7 +370,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 let arg = |i: usize| l.get(i).and_then(text).unwrap_or_default();
                 let act = match kind.as_str() {
                     "cast" => {
-                        if let Err(o) = id(&arg(5)) {
+                        if let Err(o) = id(arg(5).trim_end_matches(" using Prototype")) {
                             return o;
                         }
                         let ts = l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default();
@@ -526,9 +528,15 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         }
                         Act::Cast { card, targets: ts, .. } => {
                             a.done = true;
+                            // "Blitz Automaton using Prototype": cast prototyped (719.3).
+                            let (card, proto) = match card.strip_suffix(" using Prototype") {
+                                Some(c) => (c, true),
+                                None => (card.as_str(), false),
+                            };
                             let mut r =
                                 legal.iter().find(|r| matches!(r, Response::Cast(o) if named(&g, *o, card))).cloned();
-                            face_want = Some(tcg_kernel::CastFace::Front);
+                            face_want =
+                                Some(if proto { tcg_kernel::CastFace::Prototype } else { tcg_kernel::CastFace::Front });
                             if r.is_none() {
                                 r = legal
                                     .iter()
@@ -1013,6 +1021,7 @@ fn parse_assert(l: &[Sx]) -> Option<Assert> {
             (Some(p), Some(c), Some(n)) => Some(Assert::Damage(p, c, n)),
             _ => None,
         },
+        "mv" => l.get(2).and_then(text).zip(l.get(3).and_then(num)).map(|(c, n)| Assert::ManaValue(c, n)),
         "stack" => l.get(2).and_then(num).map(Assert::Stack),
         _ => None,
     }
@@ -1107,6 +1116,17 @@ fn eval_assert(g: &Game, a: &Assert) -> Result<(), String> {
             let found: Vec<u32> =
                 v.battlefield.iter().filter(|o| o.controller == *p && name_is(o.id, c)).map(|o| o.damage).collect();
             found.contains(n).then_some(()).ok_or(format!("{c} damage {found:?}, expected {n}"))
+        }
+        Assert::ManaValue(c, n) => {
+            let found: Vec<u32> = v
+                .battlefield
+                .iter()
+                .filter(|o| name_is(o.id, c))
+                .filter_map(|o| g.chars(o.id).map(|x| x.mana_cost.map_or(0, |m| m.mana_value())))
+                .collect();
+            (!found.is_empty() && found.iter().all(|m| m == n))
+                .then_some(())
+                .ok_or(format!("{c} mana value {found:?}, expected {n}"))
         }
         Assert::Stack(n) => {
             let k = g.stack_len();

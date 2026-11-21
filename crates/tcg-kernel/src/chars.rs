@@ -257,6 +257,13 @@ impl Game {
         {
             return b;
         }
+        // 719.3b, 719.4: a prototyped spell or permanent has the prototype's characteristics.
+        if o.prototyped
+            && matches!(o.zone, Zone::Stack | Zone::Battlefield)
+            && let Some(p) = self.db.prototype_of(o.card)
+        {
+            return p;
+        }
         if o.zone == Zone::Stack
             && self.state.stack_data(id).is_some_and(|d| d.adventure)
             && let Some(a) = self.db.adventure_of(o.card)

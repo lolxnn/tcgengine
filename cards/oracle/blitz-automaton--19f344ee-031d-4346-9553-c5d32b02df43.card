@@ -1,0 +1,10 @@
+(card "Blitz Automaton"
+  (oracle-id "19f344ee-031d-4346-9553-c5d32b02df43")
+  (cost {7})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 6 4)
+  ; Prototype {2}{R} — 3/2
+  (prototype {2}{R} 3 2)
+  ; Haste
+  (keyword haste))
