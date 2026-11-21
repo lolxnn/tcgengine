@@ -1,0 +1,9 @@
+name: Consuming Vapors
+oracle_id: a10ce333-48d7-499b-9355-f381f2395497
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Target player sacrifices a creature of their choice. You gain life equal to that creature's toughness.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

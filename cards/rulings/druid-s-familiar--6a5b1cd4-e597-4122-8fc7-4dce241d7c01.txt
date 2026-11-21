@@ -1,0 +1,5 @@
+name: Druid's Familiar
+oracle_id: 6a5b1cd4-e597-4122-8fc7-4dce241d7c01
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): If Druid’s Familiar becomes unpaired, it will immediately lose the +2/+2 bonus. If this causes it to have damage marked on it equal to it or greater than its new toughness, it will be destroyed. The same is true for the creature it was paired with.

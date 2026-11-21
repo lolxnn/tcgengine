@@ -207,6 +207,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "unblockable" => Mod::Unblockable,
         "cant-be-regenerated" => Mod::CantBeRegenerated,
         "cant-be-countered" => Mod::CantBeCountered,
+        "cant-sacrifice-for-costs" => Mod::CantSacrificeForCosts(pred(
+            l.get(1).ok_or_else(|| Error { message: "(cant-sacrifice-for-costs PRED)".into(), span: x.span() })?,
+            cx,
+        )?),
         "cant-be-countered-by" | "cant-be-targeted-by" => {
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED)"), span: x.span() })?, cx)?;
             if head == "cant-be-countered-by" { Mod::CantBeCounteredBy(p) } else { Mod::CantBeTargetedBy(p) }
@@ -316,6 +320,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 .ok_or_else(|| Error { message: "(min-blockers N)".into(), span: x.span() })?,
         ),
         "life-cant-change" => Mod::LifeCantChange,
+        "cant-pay-life-for-costs" => Mod::CantPayLifeForCosts,
         "protection-from-everything" => Mod::ProtectionFromEverything,
         other => return err(x, format!("unknown modification `{other}`")),
     })

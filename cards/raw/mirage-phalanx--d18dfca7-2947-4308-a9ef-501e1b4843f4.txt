@@ -1,0 +1,10 @@
+name: Mirage Phalanx
+oracle_id: d18dfca7-2947-4308-a9ef-501e1b4843f4
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Human Soldier
+power/toughness: 4/4
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as Mirage Phalanx is paired with another creature, each of those creatures has "At the beginning of combat on your turn, create a token that's a copy of this creature, except it has haste and loses soulbond. Exile it at end of combat."
+keywords: Soulbond

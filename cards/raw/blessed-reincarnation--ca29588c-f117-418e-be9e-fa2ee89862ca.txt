@@ -1,0 +1,9 @@
+name: Blessed Reincarnation
+oracle_id: ca29588c-f117-418e-be9e-fa2ee89862ca
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Exile target creature an opponent controls. That player reveals cards from the top of their library until a creature card is revealed. The player puts that card onto the battlefield, then shuffles the rest into their library.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

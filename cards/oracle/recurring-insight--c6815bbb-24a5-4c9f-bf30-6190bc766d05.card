@@ -1,0 +1,8 @@
+(card "Recurring Insight"
+  (oracle-id "c6815bbb-24a5-4c9f-bf30-6190bc766d05")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Draw cards equal to the number of cards in target opponent's hand.
+  (spell (target p (opponents)) (draw you (count (cards-in p hand))))
+  ; Rebound
+  (keyword rebound))

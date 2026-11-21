@@ -320,20 +320,20 @@ impl Game {
                 }
                 CostPart::PayLife(n) => {
                     // 119.4; 119.8: not while the player's life total can't change (audit S8).
-                    if self.state.player(p).life < i64::from(*n) || (*n > 0 && self.life_cant_change(p)) {
+                    if self.state.player(p).life < i64::from(*n) || (*n > 0 && self.cant_pay_life(p)) {
                         return Afford::Unpayable;
                     }
                 }
                 // 119.4: any amount (0 always; negative is 0, 107.1b).
                 CostPart::PayLifeExpr(e) => {
                     let n = self.eval(ctx, env, e).int().max(0);
-                    if n > 0 && (self.state.player(p).life < n || self.life_cant_change(p)) {
+                    if n > 0 && (self.state.player(p).life < n || self.cant_pay_life(p)) {
                         return Afford::Unpayable;
                     }
                 }
                 // 107.4f: 2 life, or else one mana of its color.
                 CostPart::Phyrexian(c) => {
-                    if self.state.player(p).life < 2 || self.life_cant_change(p) {
+                    if self.state.player(p).life < 2 || self.cant_pay_life(p) {
                         extra_mana.colored[*c as usize] += 1;
                     }
                 }
@@ -391,7 +391,13 @@ impl Game {
                 | CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. }
                 | CostPart::ReturnToHand { from, count, .. } => {
-                    let c = self.eval(ctx, env, from).objects();
+                    let sacrifice = matches!(part, CostPart::Sacrifice { .. });
+                    let c: Vec<ObjectId> = self
+                        .eval(ctx, env, from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| !(sacrifice && self.sac_forbidden(p, o)))
+                        .collect();
                     if (c.len() as u32) < *count {
                         return Afford::Unpayable;
                     }
@@ -405,7 +411,8 @@ impl Game {
         // with mana of their color. Life for some but not all: which ones is a choice (Unknown).
         let phyrexian: u32 = m.phyrexian.iter().sum();
         if phyrexian > 0 {
-            let life = self.state.player(p).life;
+            // 119.8, 118.3: no life can be paid at all where it can't (all with mana).
+            let life = if self.cant_pay_life(p) { 0 } else { self.state.player(p).life };
             if life < 2 {
                 for k in 0..5 {
                     m.colored[k] += m.phyrexian[k];

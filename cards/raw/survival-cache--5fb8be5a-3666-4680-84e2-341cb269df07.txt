@@ -1,0 +1,9 @@
+name: Survival Cache
+oracle_id: 5fb8be5a-3666-4680-84e2-341cb269df07
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  You gain 2 life. Then if you have more life than an opponent, draw a card.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

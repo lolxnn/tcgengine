@@ -1,0 +1,16 @@
+(card "Doom Weaver"
+  (oracle-id "172b94a0-2801-4623-aed8-902591c2d591")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes spider horror)
+  (pt 1 8)
+  ; Reach
+  (keyword reach)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as Doom Weaver is paired with another creature, each of those creatures has "When this
+  ; creature dies, draw cards equal to its power."
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (add-ability
+      (triggered (dies x (is this))
+        (draw you (power x)))))))

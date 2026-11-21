@@ -1,0 +1,9 @@
+name: Emerge Unscathed
+oracle_id: 894015d5-ee78-45df-8d37-53df963c59a6
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Target creature you control gains protection from the color of your choice until end of turn.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

@@ -1,0 +1,10 @@
+(card "Into the Time Vortex"
+  (oracle-id "ad9d969e-def5-45a3-b65b-0c776f62ef0e")
+  (cost {4}{R})
+  (types sorcery)
+  ; Cascade
+  (keyword cascade)
+  ; No spell ability: the spell resolves doing nothing (rebound still exiles it as it resolves).
+  (spell)
+  ; Rebound
+  (keyword rebound))

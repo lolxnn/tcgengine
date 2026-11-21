@@ -125,7 +125,13 @@ impl Game {
         if !self.source_still_needed(f) {
             return true;
         }
-        let others = self.eval(f.ctx, &f.env, from).objects().into_iter().filter(|&o| o != f.ctx.this).count();
+        let sacrifice = matches!(part, CostPart::Sacrifice { .. });
+        let others = self
+            .eval(f.ctx, &f.env, from)
+            .objects()
+            .into_iter()
+            .filter(|&o| o != f.ctx.this && !(sacrifice && self.sac_forbidden(f.player, o)))
+            .count();
         others as u32 >= *count
     }
 
@@ -168,7 +174,7 @@ impl Game {
         // spent like any other).
         if matches!(part, CostPart::Phyrexian(_)) {
             // 119.8: not while the player's life total can't change.
-            return self.state.player(f.player).life >= 2 && !self.life_cant_change(f.player);
+            return self.state.player(f.player).life >= 2 && !self.cant_pay_life(f.player);
         }
         let cost = Cost { mana: None, parts: vec![part.clone()] };
         self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this)) != Afford::Unpayable
@@ -263,8 +269,16 @@ impl Game {
                 );
             }
             let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
-                CostPart::Sacrifice { from, count, .. }
-                | CostPart::Discard { from, count, .. }
+                // 118.3: what a rule forbids sacrificing for costs isn't offered.
+                CostPart::Sacrifice { from, count, .. } => (
+                    self.eval(f.ctx, &f.env, from)
+                        .objects()
+                        .into_iter()
+                        .filter(|&o| !self.sac_forbidden(f.player, o))
+                        .collect(),
+                    *count,
+                ),
+                CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. }
                 | CostPart::ReturnToHand { from, count, .. } => (self.eval(f.ctx, &f.env, from).objects(), *count),
                 CostPart::TapUntapped { from, count, .. } => (
@@ -528,8 +542,13 @@ impl Game {
         } else if let Some((i, chosen)) = &f.choosing {
             let waiting = self.source_still_needed(f);
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
-                CostPart::Sacrifice { from, .. }
-                | CostPart::Discard { from, .. }
+                CostPart::Sacrifice { from, .. } => self
+                    .eval(f.ctx, &f.env, from)
+                    .objects()
+                    .into_iter()
+                    .filter(|&o| !self.sac_forbidden(f.player, o))
+                    .collect(),
+                CostPart::Discard { from, .. }
                 | CostPart::ExileFrom { from, .. }
                 | CostPart::ReturnToHand { from, .. } => self.eval(f.ctx, &f.env, from).objects(),
                 CostPart::TapUntapped { from, .. } => self

@@ -1,0 +1,10 @@
+name: Druid's Familiar
+oracle_id: 6a5b1cd4-e597-4122-8fc7-4dce241d7c01
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Bear
+power/toughness: 2/2
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, each of those creatures gets +2/+2.
+keywords: Soulbond

@@ -1,0 +1,5 @@
+name: Doom Weaver
+oracle_id: 172b94a0-2801-4623-aed8-902591c2d591
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Use the creature's power as it last existed on the battlefield to determine how many cards to draw.

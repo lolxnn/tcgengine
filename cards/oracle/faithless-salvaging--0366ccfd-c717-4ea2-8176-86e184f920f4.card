@@ -1,0 +1,11 @@
+(card "Faithless Salvaging"
+  (oracle-id "0366ccfd-c717-4ea2-8176-86e184f920f4")
+  (cost {1}{R})
+  (types instant)
+  ; Discard a card, then draw a card.
+  (spell
+    (choose c (cards-in you hand) :by you)
+    (discard c)
+    (draw you 1))
+  ; Rebound
+  (keyword rebound))

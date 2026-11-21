@@ -1,0 +1,9 @@
+name: Ojutai's Breath
+oracle_id: 2c09d296-5d15-449a-9b98-cf5056a17b91
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Tap target creature. It doesn't untap during its controller's next untap step.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

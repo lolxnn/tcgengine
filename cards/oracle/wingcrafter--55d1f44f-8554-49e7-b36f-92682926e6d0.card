@@ -1,0 +1,11 @@
+(card "Wingcrafter"
+  (oracle-id "55d1f44f-8554-49e7-b36f-92682926e6d0")
+  (cost {U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have flying.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (add-ability (keyword flying)))))

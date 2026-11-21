@@ -1,0 +1,9 @@
+name: Center Soul
+oracle_id: 686b44ec-3446-4e1f-a15f-9d8557db6d70
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature you control gains protection from the color of your choice until end of turn.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

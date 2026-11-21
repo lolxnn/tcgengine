@@ -1,0 +1,10 @@
+name: Spectral Gateguards
+oracle_id: 334f7cd5-6c7b-4592-b564-8a0edac4a1b4
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Spirit Soldier
+power/toughness: 2/5
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, both creatures have vigilance.
+keywords: Soulbond

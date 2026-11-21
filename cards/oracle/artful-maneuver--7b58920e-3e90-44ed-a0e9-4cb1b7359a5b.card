@@ -1,0 +1,10 @@
+(card "Artful Maneuver"
+  (oracle-id "7b58920e-3e90-44ed-a0e9-4cb1b7359a5b")
+  (cost {1}{W})
+  (types instant)
+  ; Target creature gets +2/+2 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2))))
+  ; Rebound
+  (keyword rebound))

@@ -1124,6 +1124,12 @@ pub enum Mod {
     ExtraLandDrops(u32),
     /// Players: life total can't change (life gain and loss are forbidden, 119.10).
     LifeCantChange,
+    /// Players (118.3, 101.2): can't pay life to cast spells or activate abilities (a cost with
+    /// life in it can't be paid; Phyrexian mana is paid with mana).
+    CantPayLifeForCosts,
+    /// Players (118.3, 101.2): can't sacrifice permanents matching this to cast spells or
+    /// activate abilities.
+    CantSacrificeForCosts(Pred),
     /// Players (702.16j): protection from everything: can't be targeted; damage is prevented.
     ProtectionFromEverything,
 }

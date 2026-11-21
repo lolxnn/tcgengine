@@ -1,0 +1,11 @@
+(card "Ojutai's Breath"
+  (oracle-id "2c09d296-5d15-449a-9b98-cf5056a17b91")
+  (cost {2}{U})
+  (types instant)
+  ; Tap target creature. It doesn't untap during its controller's next untap step.
+  (spell
+    (target t creature-permanent)
+    (tap t)
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))
+  ; Rebound
+  (keyword rebound))

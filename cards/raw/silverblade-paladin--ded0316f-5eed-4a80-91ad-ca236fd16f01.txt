@@ -1,0 +1,10 @@
+name: Silverblade Paladin
+oracle_id: ded0316f-5eed-4a80-91ad-ca236fd16f01
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, both creatures have double strike.
+keywords: Soulbond

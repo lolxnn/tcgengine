@@ -1,0 +1,10 @@
+(card "Quantum Misalignment"
+  (oracle-id "197582b9-4c86-41a3-ad0c-789a0db8e087")
+  (cost {4}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target creature you control, except it isn't legendary.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (create-token-copy t :except ((remove-supertypes legendary))))
+  ; Rebound
+  (keyword rebound))

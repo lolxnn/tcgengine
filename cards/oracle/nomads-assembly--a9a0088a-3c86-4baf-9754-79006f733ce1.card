@@ -1,0 +1,10 @@
+(card "Nomads' Assembly"
+  (oracle-id "a9a0088a-3c86-4baf-9754-79006f733ce1")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Create a 1/1 white Kor Soldier creature token for each creature you control.
+  (spell
+    (create-tokens (count (permanents (and creature (controlled-by you))))
+      (token "Kor Soldier" (types creature) (subtypes kor soldier) (colors white) (pt 1 1))))
+  ; Rebound
+  (keyword rebound))

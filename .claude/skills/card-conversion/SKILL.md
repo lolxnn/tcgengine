@@ -145,6 +145,13 @@ prepare spell. "This creature enters prepared" is
 `(prepare X)`, "becomes unprepared" `(unprepare X)`; "if it's prepared" is the predicate
 `prepared`. See Goblin Glasswright.
 
+**Soulbond and rebound** are keywords: `(keyword soulbond)`, `(keyword rebound)`. "As long as
+this creature is paired with another creature, each of those creatures gets +1/+1" is
+`(static (affect (union (permanents (and (is this) paired)) (paired-with this)) (modify-pt 1 1)))`;
+"paired" is a predicate, `(paired-with X)` the partner. "If you cast it from your hand" on a spell
+is `(cast-from hand)`; "as it resolves" on a move pattern is `:resolves`. An Aura put onto the
+battlefield attached to something an effect names: `(move X :to battlefield :attached-to Y)`.
+
 **Granting abilities** (docs/opinions/granting-abilities.md):
 - a keyword: `(add-ability (keyword flying))`; with arguments: `(keyword flashback {2}{U})`,
   `(add-ability (keyword flashback (mana-cost-of it)))`;

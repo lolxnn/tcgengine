@@ -1,0 +1,10 @@
+(card "Nearheath Pilgrim"
+  (oracle-id "54c10a1d-360a-42cb-bb3b-c3ab57e1d7ea")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 1)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have lifelink.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this)) (add-ability (keyword lifelink)))))

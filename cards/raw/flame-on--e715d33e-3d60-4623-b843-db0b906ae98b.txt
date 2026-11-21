@@ -1,0 +1,9 @@
+name: Flame On!
+oracle_id: e715d33e-3d60-4623-b843-db0b906ae98b
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Put X +1/+1 counters on target creature, where X is the number of noncreature, nonland cards in your graveyard. It gains flying until end of turn.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

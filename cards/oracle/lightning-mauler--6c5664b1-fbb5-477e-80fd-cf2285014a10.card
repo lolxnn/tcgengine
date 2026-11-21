@@ -1,0 +1,10 @@
+(card "Lightning Mauler"
+  (oracle-id "6c5664b1-fbb5-477e-80fd-cf2285014a10")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 2 1)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have haste.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this)) (add-ability (keyword haste)))))

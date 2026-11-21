@@ -1,0 +1,5 @@
+name: Diregraf Escort
+oracle_id: f28a67d8-05ec-4d72-aa17-670ce1136f5c
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Diregraf Escort can be paired with a Zombie. The protection will have no effect on the pairing.

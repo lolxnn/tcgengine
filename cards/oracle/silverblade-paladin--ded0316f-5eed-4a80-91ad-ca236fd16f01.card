@@ -1,0 +1,11 @@
+(card "Silverblade Paladin"
+  (oracle-id "ded0316f-5eed-4a80-91ad-ca236fd16f01")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have double strike.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (add-ability (keyword double-strike)))))

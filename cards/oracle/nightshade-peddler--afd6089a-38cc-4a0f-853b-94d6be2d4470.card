@@ -1,0 +1,10 @@
+(card "Nightshade Peddler"
+  (oracle-id "afd6089a-38cc-4a0f-853b-94d6be2d4470")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have deathtouch.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this)) (add-ability (keyword deathtouch)))))

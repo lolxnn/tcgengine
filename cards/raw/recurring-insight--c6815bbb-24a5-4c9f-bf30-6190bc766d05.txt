@@ -1,0 +1,9 @@
+name: Recurring Insight
+oracle_id: c6815bbb-24a5-4c9f-bf30-6190bc766d05
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Draw cards equal to the number of cards in target opponent's hand.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

@@ -1,0 +1,10 @@
+(card "Pathbreaker Wurm"
+  (oracle-id "ab342d57-240a-4c56-aed6-ac3cdc51af8d")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 6 4)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have trample.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this)) (add-ability (keyword trample)))))

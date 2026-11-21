@@ -1,0 +1,9 @@
+name: Trumpeting Herd
+oracle_id: 69501650-ed48-4ebf-9287-b0338c5bc5d5
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 3/3 green Elephant creature token.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

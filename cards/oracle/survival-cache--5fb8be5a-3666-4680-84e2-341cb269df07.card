@@ -1,0 +1,11 @@
+(card "Survival Cache"
+  (oracle-id "5fb8be5a-3666-4680-84e2-341cb269df07")
+  (cost {2}{W})
+  (types sorcery)
+  ; You gain 2 life. Then if you have more life than an opponent, draw a card.
+  (spell
+    (gain-life you 2)
+    (if (some-player q (opponents) (> (life you) (life q)))
+      (draw you 1)))
+  ; Rebound
+  (keyword rebound))

@@ -1,0 +1,5 @@
+name: Tandem Lookout
+oracle_id: 1576f031-57ca-4894-b461-8ea57b6cefdc
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): If Tandem Lookout or the creature it’s paired with is dealt lethal damage at the same time that either deals damage to an opponent, its ability triggers. You’ll draw a card even though that creature no longer has the ability.

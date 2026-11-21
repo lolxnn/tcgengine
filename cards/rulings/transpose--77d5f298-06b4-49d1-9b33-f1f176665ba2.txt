@@ -1,0 +1,7 @@
+name: Transpose
+oracle_id: 77d5f298-06b4-49d1-9b33-f1f176665ba2
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Casting the card again due to rebound's delayed triggered ability is optional. If you choose not to cast the card, or if you can't because an effect prohibits it, the card will stay exiled. You won't get another chance to cast it on a future turn. If you do cast the card, it's put into its owner's graveyard as normal once it resolves.
+- 2025-06-06 (wotc): If a spell with rebound that you cast from your hand doesn't resolve for any reason, including being countered, that spell won't resolve and none of its effects will happen, including rebound. The spell will be put into its owner's graveyard and you won't get to cast it again on your next turn.
+- 2025-06-06 (wotc): The Wizard token's ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

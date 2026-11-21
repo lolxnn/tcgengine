@@ -1,0 +1,10 @@
+name: Pathbreaker Wurm
+oracle_id: ab342d57-240a-4c56-aed6-ac3cdc51af8d
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Wurm
+power/toughness: 6/4
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, both creatures have trample.
+keywords: Soulbond

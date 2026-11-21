@@ -1,0 +1,13 @@
+(card "Sight Beyond Sight"
+  (oracle-id "c2905e12-8af1-46f4-b888-be272a9b9748")
+  (cost {3}{U})
+  (types sorcery)
+  ; Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.
+  (spell
+    (let cs (top-of-library you 2))
+    (look-at you cs)
+    (choose kept cs :by you :count 1 :hidden)
+    (move kept :to hand)
+    (move (objects library (and (is cs) (not (is kept)))) :to library :position bottom))
+  ; Rebound
+  (keyword rebound))

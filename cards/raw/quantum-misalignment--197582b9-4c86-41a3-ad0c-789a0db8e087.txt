@@ -1,0 +1,9 @@
+name: Quantum Misalignment
+oracle_id: 197582b9-4c86-41a3-ad0c-789a0db8e087
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target creature you control, except it isn't legendary.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

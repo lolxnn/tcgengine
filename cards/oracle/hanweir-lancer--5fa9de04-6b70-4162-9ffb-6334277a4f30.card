@@ -1,0 +1,10 @@
+(card "Hanweir Lancer"
+  (oracle-id "5fa9de04-6b70-4162-9ffb-6334277a4f30")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have first strike.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this)) (add-ability (keyword first-strike)))))

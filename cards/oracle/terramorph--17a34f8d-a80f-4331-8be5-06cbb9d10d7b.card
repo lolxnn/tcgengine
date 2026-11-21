@@ -1,0 +1,11 @@
+(card "Terramorph"
+  (oracle-id "17a34f8d-a80f-4331-8be5-06cbb9d10d7b")
+  (cost {3}{G})
+  (types sorcery)
+  ; Search your library for a basic land card, put it onto the battlefield, then shuffle.
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield)
+    (shuffle you))
+  ; Rebound
+  (keyword rebound))

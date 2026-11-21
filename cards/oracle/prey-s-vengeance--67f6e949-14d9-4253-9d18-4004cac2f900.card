@@ -1,0 +1,8 @@
+(card "Prey's Vengeance"
+  (oracle-id "67f6e949-14d9-4253-9d18-4004cac2f900")
+  (cost {G})
+  (types instant)
+  ; Target creature gets +2/+2 until end of turn.
+  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 2))))
+  ; Rebound
+  (keyword rebound))

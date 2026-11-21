@@ -1,0 +1,12 @@
+(card "Flame On!"
+  (oracle-id "e715d33e-3d60-4623-b843-db0b906ae98b")
+  (cost {4}{R})
+  (types sorcery)
+  ; Put X +1/+1 counters on target creature, where X is the number of noncreature, nonland cards
+  ; in your graveyard. It gains flying until end of turn.
+  (spell
+    (target t creature-permanent)
+    (put-counters t +1/+1 (count (cards-in you graveyard (and (not creature) (not land)))))
+    (effect :end-of-turn (affect t (add-ability (keyword flying)))))
+  ; Rebound
+  (keyword rebound))

@@ -1,0 +1,11 @@
+name: Doom Weaver
+oracle_id: 172b94a0-2801-4623-aed8-902591c2d591
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Spider Horror
+power/toughness: 1/8
+oracle_text:
+  Reach
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as Doom Weaver is paired with another creature, each of those creatures has "When this creature dies, draw cards equal to its power."
+keywords: Reach, Soulbond

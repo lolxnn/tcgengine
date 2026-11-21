@@ -1,0 +1,10 @@
+name: Diregraf Escort
+oracle_id: f28a67d8-05ec-4d72-aa17-670ce1136f5c
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, both creatures have protection from Zombies.
+keywords: Soulbond

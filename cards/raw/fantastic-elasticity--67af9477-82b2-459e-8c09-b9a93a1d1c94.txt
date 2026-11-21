@@ -1,0 +1,11 @@
+name: Fantastic Elasticity
+oracle_id: 67af9477-82b2-459e-8c09-b9a93a1d1c94
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Return target nonland permanent to its owner's hand.
+  • Return target instant or sorcery card from your graveyard to your hand.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

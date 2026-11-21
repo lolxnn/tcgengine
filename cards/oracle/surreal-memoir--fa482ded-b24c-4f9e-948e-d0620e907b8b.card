@@ -1,0 +1,10 @@
+(card "Surreal Memoir"
+  (oracle-id "fa482ded-b24c-4f9e-948e-d0620e907b8b")
+  (cost {3}{R})
+  (types sorcery)
+  ; Return an instant card at random from your graveyard to your hand.
+  (spell
+    (choose-random c (cards-in you graveyard instant))
+    (move c :to hand))
+  ; Rebound
+  (keyword rebound))

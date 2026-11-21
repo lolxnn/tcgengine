@@ -122,6 +122,21 @@ impl Game {
         self.legal_mods(crate::chars::Subject::Player(p)).iter().any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
     }
 
+    /// 119.4, 119.8, 118.3: whether `p` can't pay life as a cost (their life can't change, or a
+    /// rule forbids paying life for costs, Angel of Jubilation).
+    pub(crate) fn cant_pay_life(&self, p: PlayerId) -> bool {
+        self.legal_mods(crate::chars::Subject::Player(p))
+            .iter()
+            .any(|(m, _)| matches!(m, tcg_ir::Mod::LifeCantChange | tcg_ir::Mod::CantPayLifeForCosts))
+    }
+
+    /// 118.3: whether `p` can't sacrifice `o` as a cost.
+    pub(crate) fn sac_forbidden(&self, p: PlayerId, o: ObjectId) -> bool {
+        self.legal_mods(crate::chars::Subject::Player(p))
+            .iter()
+            .any(|(m, ctx)| matches!(m, tcg_ir::Mod::CantSacrificeForCosts(q) if self.matches(*ctx, &[], o, q)))
+    }
+
     pub(crate) fn step_propose(&mut self, mut f: Box<ProposeFrame>) -> Next {
         loop {
             if self.state.outcome().is_some() {

@@ -1,0 +1,9 @@
+name: Great Teacher's Decree
+oracle_id: 9a6e5834-a89c-44af-b297-1b8ccbfbc907
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +2/+1 until end of turn.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

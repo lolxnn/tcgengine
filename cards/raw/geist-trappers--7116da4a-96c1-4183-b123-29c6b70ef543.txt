@@ -1,0 +1,10 @@
+name: Geist Trappers
+oracle_id: 7116da4a-96c1-4183-b123-29c6b70ef543
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Warrior
+power/toughness: 3/5
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, both creatures have reach.
+keywords: Soulbond

@@ -1,0 +1,10 @@
+name: Hanweir Lancer
+oracle_id: 5fa9de04-6b70-4162-9ffb-6334277a4f30
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, both creatures have first strike.
+keywords: Soulbond

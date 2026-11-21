@@ -1,0 +1,9 @@
+name: Staggershock
+oracle_id: 056c3b7d-b603-40b8-8404-18c2eb7e7129
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Staggershock deals 2 damage to any target.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

@@ -1,0 +1,10 @@
+name: Deadeye Navigator
+oracle_id: ebef6d84-b724-4a84-bcde-8eb6dc06717d
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Spirit
+power/toughness: 5/5
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as Deadeye Navigator is paired with another creature, each of those creatures has "{1}{U}: Exile this creature, then return it to the battlefield under your control."
+keywords: Soulbond

@@ -1,0 +1,13 @@
+(card "Fantastic Elasticity"
+  (oracle-id "67af9477-82b2-459e-8c09-b9a93a1d1c94")
+  (cost {2}{U})
+  (types sorcery)
+  ; Choose one —
+  ; • Return target nonland permanent to its owner's hand.
+  ; • Return target instant or sorcery card from your graveyard to your hand.
+  (spell
+    (choose-one
+      (mode (target t (permanents (not land))) (move t :to hand))
+      (mode (target c (cards-in you graveyard (or instant sorcery))) (move c :to hand))))
+  ; Rebound
+  (keyword rebound))

@@ -1,0 +1,12 @@
+(card "Angel of Jubilation"
+  (oracle-id "36c2fc4c-7d8b-47c2-91c3-e356df60b219")
+  (cost {1}{W}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Other nonblack creatures you control get +1/+1.
+  (static (affect (permanents (and creature other (not (color black)) (controlled-by you))) (modify-pt 1 1)))
+  ; Players can't pay life or sacrifice creatures to cast spells or activate abilities.
+  (static (affect (players) (cant-pay-life-for-costs) (cant-sacrifice-for-costs creature))))

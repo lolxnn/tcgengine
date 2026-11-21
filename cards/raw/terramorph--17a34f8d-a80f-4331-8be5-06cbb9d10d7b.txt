@@ -1,0 +1,9 @@
+name: Terramorph
+oracle_id: 17a34f8d-a80f-4331-8be5-06cbb9d10d7b
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, put it onto the battlefield, then shuffle.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

@@ -1,0 +1,9 @@
+name: Blossoming Calm
+oracle_id: 489a60f1-83f8-465b-918f-7d63d4f76d14
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  You gain hexproof until your next turn. You gain 2 life.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

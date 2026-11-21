@@ -1,0 +1,11 @@
+(card "Elgaud Shieldmate"
+  (oracle-id "a85f7e34-7783-474c-ac96-9b075b296b8f")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have hexproof.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (add-ability (keyword hexproof)))))

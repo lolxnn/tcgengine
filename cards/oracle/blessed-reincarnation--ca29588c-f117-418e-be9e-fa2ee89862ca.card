@@ -1,0 +1,17 @@
+(card "Blessed Reincarnation"
+  (oracle-id "ca29588c-f117-418e-be9e-fa2ee89862ca")
+  (cost {3}{U})
+  (types instant)
+  ; Exile target creature an opponent controls. That player reveals cards from the top of their
+  ; library until a creature card is revealed. The player puts that card onto the battlefield, then
+  ; shuffles the rest into their library.
+  (spell
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (let p (controller-of t))
+    (exile t)
+    (let cs (library-until p creature))
+    (reveal cs)
+    (move (objects library (and (is cs) creature)) :to battlefield :under p)
+    (shuffle p))
+  ; Rebound
+  (keyword rebound))

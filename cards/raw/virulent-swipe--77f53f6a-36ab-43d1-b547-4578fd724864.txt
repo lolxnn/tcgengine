@@ -1,0 +1,9 @@
+name: Virulent Swipe
+oracle_id: 77f53f6a-36ab-43d1-b547-4578fd724864
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+0 and gains deathtouch until end of turn.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

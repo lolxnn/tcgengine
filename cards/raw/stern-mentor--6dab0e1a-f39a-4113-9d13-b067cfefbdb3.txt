@@ -1,0 +1,10 @@
+name: Stern Mentor
+oracle_id: 6dab0e1a-f39a-4113-9d13-b067cfefbdb3
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, each of those creatures has "{T}: Target player mills two cards."
+keywords: Mill, Soulbond

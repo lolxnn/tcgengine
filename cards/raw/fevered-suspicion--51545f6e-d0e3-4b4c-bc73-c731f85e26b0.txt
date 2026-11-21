@@ -1,0 +1,9 @@
+name: Fevered Suspicion
+oracle_id: 51545f6e-d0e3-4b4c-bc73-c731f85e26b0
+layout: normal
+mana_cost: {6}{B}{R}
+type_line: Sorcery
+oracle_text:
+  Each opponent exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among those nonland cards without paying their mana costs.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

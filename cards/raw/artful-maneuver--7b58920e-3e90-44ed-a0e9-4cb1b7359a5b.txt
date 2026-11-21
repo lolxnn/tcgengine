@@ -1,0 +1,9 @@
+name: Artful Maneuver
+oracle_id: 7b58920e-3e90-44ed-a0e9-4cb1b7359a5b
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 until end of turn.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

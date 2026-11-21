@@ -1,0 +1,9 @@
+name: Profound Journey
+oracle_id: 070e3224-0f89-4716-b91b-0131eff6146f
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Return target permanent card from your graveyard to the battlefield.
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound

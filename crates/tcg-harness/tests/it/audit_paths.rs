@@ -1046,3 +1046,32 @@ fn soulbond() {
     cast_as(&mut d, "Bounce", tcg_kernel::CastFace::Front, Some(bear));
     assert_eq!(pt(&d, "Trusted Forcemage"), (Some(2), Some(2)), "unpaired when its partner left");
 }
+
+/// 118.3, 101.2: "Players can't pay life or sacrifice creatures to cast spells or activate
+/// abilities" (Angel of Jubilation): an ability costing life, or a creature sacrifice, isn't
+/// offered; sacrificing a noncreature artifact still is.
+/// CR: 118.3, 119.4, 101.2
+#[test]
+fn cant_pay_life_or_sacrifice_creatures_for_costs() {
+    let src = r#"(card "Life Engine" (cost {0}) (types artifact)
+  (activated (cost (pay-life 2)) (draw you 1)))
+(card "Creature Altar" (cost {0}) (types artifact)
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you))))) (draw you 1)))
+(card "Artifact Altar" (cost {0}) (types artifact)
+  (activated (cost (sacrifice s (permanents (and artifact (not creature) other (controlled-by you))))) (draw you 1)))"#;
+    for angel in [false, true] {
+        let mut battlefield =
+            vec!["Life Engine", "Creature Altar", "Artifact Altar", "Runeclaw Bear", "Memnite", "Ornithopter"];
+        if angel {
+            battlefield.push("Angel of Jubilation");
+        }
+        let d = tcg_harness::scenario_with(cards(src), Spec { battlefield, ..Spec::default() }, Spec::default());
+        let activatable = |name: &str| {
+            let o = d.find(P0, name, true);
+            legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == o))
+        };
+        assert_eq!(activatable("Life Engine"), !angel, "paying life");
+        assert_eq!(activatable("Creature Altar"), !angel, "sacrificing a creature");
+        assert!(activatable("Artifact Altar"), "sacrificing a noncreature artifact is allowed");
+    }
+}

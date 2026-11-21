@@ -1,0 +1,9 @@
+name: Into the Time Vortex
+oracle_id: ad9d969e-def5-45a3-b65b-0c776f62ef0e
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+keywords: Rebound, Cascade

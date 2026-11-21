@@ -1,0 +1,10 @@
+name: Wolfir Silverheart
+oracle_id: dccf9497-cc7b-42df-9b46-f5ffea0c7474
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Wolf Warrior
+power/toughness: 4/4
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, each of those creatures gets +4/+4.
+keywords: Soulbond

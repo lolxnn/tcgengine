@@ -1,0 +1,12 @@
+(card "Diregraf Escort"
+  (oracle-id "f28a67d8-05ec-4d72-aa17-670ce1136f5c")
+  (cost {G})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have protection from
+  ; Zombies.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (protection (subtype zombie)))))

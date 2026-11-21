@@ -1,0 +1,10 @@
+(card "Blossoming Calm"
+  (oracle-id "489a60f1-83f8-465b-918f-7d63d4f76d14")
+  (cost {W})
+  (types instant)
+  ; You gain hexproof until your next turn. You gain 2 life.
+  (spell
+    (effect :until-your-next-turn (affect you (hexproof)))
+    (gain-life you 2))
+  ; Rebound
+  (keyword rebound))

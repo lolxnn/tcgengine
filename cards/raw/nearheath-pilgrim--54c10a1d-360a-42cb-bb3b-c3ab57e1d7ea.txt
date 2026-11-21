@@ -1,0 +1,10 @@
+name: Nearheath Pilgrim
+oracle_id: 54c10a1d-360a-42cb-bb3b-c3ab57e1d7ea
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/1
+oracle_text:
+  Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)
+  As long as this creature is paired with another creature, both creatures have lifelink.
+keywords: Soulbond

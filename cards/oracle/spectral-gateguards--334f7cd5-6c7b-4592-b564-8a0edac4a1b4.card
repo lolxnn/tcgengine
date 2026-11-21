@@ -1,0 +1,11 @@
+(card "Spectral Gateguards"
+  (oracle-id "334f7cd5-6c7b-4592-b564-8a0edac4a1b4")
+  (cost {4}{W})
+  (types creature)
+  (subtypes spirit soldier)
+  (pt 2 5)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have vigilance.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (add-ability (keyword vigilance)))))

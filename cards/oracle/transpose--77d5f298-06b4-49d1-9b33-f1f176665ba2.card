@@ -1,0 +1,17 @@
+(card "Transpose"
+  (oracle-id "77d5f298-06b4-49d1-9b33-f1f176665ba2")
+  (cost {2}{B})
+  (types instant)
+  ; Draw a card, then discard a card. You lose 1 life. If this spell was cast from your hand, create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."
+  (spell
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)
+    (lose-life you 1)
+    (if (holds this (cast-from hand))
+      (create-tokens 1
+        (token "Wizard" (types creature) (subtypes wizard) (colors black) (pt 0 1)
+          (triggered (casts s (not creature) :by you)
+            (together (for-each p (opponents) (damage this 1 p))))))))
+  ; Rebound
+  (keyword rebound))

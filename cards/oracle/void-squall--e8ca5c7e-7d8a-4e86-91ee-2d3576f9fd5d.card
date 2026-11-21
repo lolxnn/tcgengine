@@ -1,0 +1,10 @@
+(card "Void Squall"
+  (oracle-id "e8ca5c7e-7d8a-4e86-91ee-2d3576f9fd5d")
+  (cost {4}{U})
+  (types sorcery)
+  ; Return target nonland permanent to its owner's hand.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand))
+  ; Rebound
+  (keyword rebound))

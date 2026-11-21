@@ -1,0 +1,9 @@
+(card "Ojutai's Summons"
+  (oracle-id "def45f3a-dba0-4d08-b086-5236d6e0edb1")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Create a 2/2 blue Djinn Monk creature token with flying.
+  (spell
+    (create-tokens 1 (token "Djinn Monk" (types creature) (subtypes djinn monk) (colors blue) (pt 2 2) (keyword flying))))
+  ; Rebound
+  (keyword rebound))

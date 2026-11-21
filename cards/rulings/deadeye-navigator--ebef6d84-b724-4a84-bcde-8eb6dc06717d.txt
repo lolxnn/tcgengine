@@ -1,0 +1,6 @@
+name: Deadeye Navigator
+oracle_id: ebef6d84-b724-4a84-bcde-8eb6dc06717d
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): If you activate the ability granted by Deadeye Navigator, the creature will be exiled, the pair will immediately be broken, and then the card will be returned to the battlefield. Deadeye Navigator’s soulbond ability triggers when that card enters the battlefield and the pair can then be reunited.
+- 2017-03-14 (wotc): Once Deadeye Navigator or the creature it’s paired with is exiled, the other creature will no longer have the activated ability. However, you can activate the ability of one creature in response to activating the ability of the other creature.

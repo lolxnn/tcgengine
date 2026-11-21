@@ -1,0 +1,10 @@
+(card "Profound Journey"
+  (oracle-id "070e3224-0f89-4716-b91b-0131eff6146f")
+  (cost {5}{W}{W})
+  (types sorcery)
+  ; Return target permanent card from your graveyard to the battlefield.
+  (spell
+    (target t (cards-in you graveyard (or creature artifact enchantment land planeswalker battle)))
+    (move t :to battlefield))
+  ; Rebound
+  (keyword rebound))

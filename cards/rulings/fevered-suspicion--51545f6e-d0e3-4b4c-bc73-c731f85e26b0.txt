@@ -1,0 +1,9 @@
+name: Fevered Suspicion
+oracle_id: 51545f6e-d0e3-4b4c-bc73-c731f85e26b0
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Cards you don't cast this way, including any exiled land cards, will remain in exile indefinitely.
+- 2021-07-23 (wotc): If the card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2021-07-23 (wotc): If you cast a spell “without paying its mana cost,” you can't choose to cast it for any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, you must pay those to cast the spell.
+- 2021-07-23 (wotc): You cast the cards exiled with Fevered Suspicion as it is resolving. If you choose not to cast them, you cannot cast them later.
+- 2021-07-23 (wotc): You may cast the exiled cards in any order, not just the order they were exiled.

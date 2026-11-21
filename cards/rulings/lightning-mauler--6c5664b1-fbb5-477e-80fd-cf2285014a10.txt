@@ -1,0 +1,5 @@
+name: Lightning Mauler
+oracle_id: 6c5664b1-fbb5-477e-80fd-cf2285014a10
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): A creature that loses haste after it’s been declared as an attacking creature doesn’t stop attacking.

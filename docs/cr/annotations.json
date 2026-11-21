@@ -592,12 +592,13 @@
     {
       "rule": "118.3",
       "status": "implemented",
-      "reasoning": "A cost component that can't be paid isn't offered; a payment that can't complete can only be cancelled. An optional payment during resolution the player can't afford isn't offered either: it is declined without a question (exec.rs, Stmt::Pay).",
+      "reasoning": "Rules forbidding costs: Mod::CantPayLifeForCosts (life parts unpayable; Phyrexian mana paid with mana) and Mod::CantSacrificeForCosts(PRED) (matching permanents aren't sacrifice candidates when checking or paying), on players. Angel of Jubilation. Test audit_paths::cant_pay_life_or_sacrifice_creatures_for_costs.",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs",
-        "crates/tcg-kernel/src/interp/exec.rs"
+        "crates/tcg-kernel/src/interp/exec.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k2"

@@ -1,0 +1,11 @@
+(card "Geist Trappers"
+  (oracle-id "7116da4a-96c1-4183-b123-29c6b70ef543")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 5)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, both creatures have reach.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (add-ability (keyword reach)))))

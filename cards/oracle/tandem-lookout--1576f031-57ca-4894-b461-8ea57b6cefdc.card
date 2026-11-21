@@ -1,0 +1,13 @@
+(card "Tandem Lookout"
+  (oracle-id "1576f031-57ca-4894-b461-8ea57b6cefdc")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 1)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as Tandem Lookout is paired with another creature, each of those creatures has "Whenever this creature deals damage to an opponent, draw a card."
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
+    (add-ability
+      (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+        (draw you 1))))))
