@@ -226,6 +226,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         "turned-face-up" => object_kind(EventPattern::new(EventKind::TurnedFaceUp), cx)?,
         // 709.5h: (door-unlocked NAME [PRED]): "when you unlock this door", written in a half.
         "door-unlocked" => object_kind(EventPattern::new(EventKind::DoorUnlocked), cx)?,
+        // 702.170a: (becomes-plotted x PRED)
+        "becomes-plotted" => object_kind(EventPattern::new(EventKind::Plotted), cx)?,
         "untaps" => {
             let mut p = object_kind(EventPattern::new(EventKind::Untap), cx)?;
             if l.iter().any(|a| a.atom() == Some(":untap-step")) {

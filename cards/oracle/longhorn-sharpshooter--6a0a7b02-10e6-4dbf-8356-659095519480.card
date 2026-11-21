@@ -1,0 +1,14 @@
+(card "Longhorn Sharpshooter"
+  (oracle-id "6a0a7b02-10e6-4dbf-8356-659095519480")
+  (cost {2}{R})
+  (types creature)
+  (subtypes minotaur rogue)
+  (pt 3 3)
+  ; Reach
+  (keyword reach)
+  ; When this card becomes plotted, it deals 2 damage to any target.
+  (triggered (becomes-plotted x (is this)) :zone exile
+    (target t any-target)
+    (damage this 2 t))
+  ; Plot {3}{R}
+  (keyword plot (cost {3}{R})))

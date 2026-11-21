@@ -1,0 +1,14 @@
+(card "Aloe Alchemist"
+  (oracle-id "97489ef7-98c3-4700-bbe6-185215d41b25")
+  (cost {1}{G})
+  (types creature)
+  (subtypes plant warlock)
+  (pt 3 2)
+  ; Trample
+  (keyword trample)
+  ; When this card becomes plotted, target creature gets +3/+2 and gains trample until end of turn.
+  (triggered (becomes-plotted x (is this)) :zone exile
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 3 2) (add-ability (keyword trample)))))
+  ; Plot {1}{G}
+  (keyword plot (cost {1}{G})))

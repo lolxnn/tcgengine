@@ -145,6 +145,7 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::CreateTokens
         | EventKind::TurnedFaceUp
         | EventKind::DoorUnlocked
+        | EventKind::Plotted
         | EventKind::KeywordAction
         | EventKind::BecomesTarget => true,
         // 104.3: winning ends the game; nothing would resolve. A forbid rule only (Platinum Angel).
@@ -749,6 +750,10 @@ impl Game {
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
             }
+            (EventKind::Plotted, Event::Plot { object }) => {
+                set(env, p.object, Value::Object(*object));
+                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *object, q))
+            }
             (EventKind::ControlLost, Event::ControlChanged { object, from, .. }) => {
                 set(env, p.object, Value::Object(*object));
                 player_ok(env, *from)
@@ -1071,6 +1076,7 @@ mod tests {
                 EventKind::Cast => Event::Cast { spell: o },
                 EventKind::Untap => Event::Untap { object: o },
                 EventKind::DoorUnlocked => Event::Unlock { object: o, half: 0, door: crate::db::CardId(0) },
+                EventKind::Plotted => Event::Plot { object: o },
                 EventKind::KeywordAction => Event::KeywordAction { player: p, action: "scry".into() },
                 EventKind::TurnedFaceUp => Event::TurnFace {
                     object: o,

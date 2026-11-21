@@ -1240,6 +1240,8 @@ pub enum EventKind {
     AddMana,
     /// 708.8, 702.37e: a face-down permanent was turned face up (triggers only).
     TurnedFaceUp,
+    /// 702.170a: a card became plotted ("when this card becomes plotted"; triggers only).
+    Plotted,
     /// 709.5h: a door of a Room was unlocked ("when you unlock this door": the ability's own
     /// half; triggers only).
     DoorUnlocked,

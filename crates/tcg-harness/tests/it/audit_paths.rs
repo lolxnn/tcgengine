@@ -1922,11 +1922,13 @@ fn buyback() {
 /// 702.170 Plot: a special action from the hand at sorcery timing (116: no stack; the player
 /// keeps priority), the card exiled and plotted; cast from exile without paying its mana cost on
 /// a later turn, during its owner's main phase while the stack is empty (702.170d).
+/// "When this card becomes plotted" triggers from exile (Aloe Alchemist).
 /// CR: 702.170a, 702.170b, 702.170d, 116.2
 #[test]
 fn plot() {
     let src = r#"(card "Plotter" (cost {3}{R}) (types instant)
   (spell (target t (players)) (damage this 3 t))
+  (triggered (becomes-plotted x (is this)) :zone exile (gain-life you 5))
   (keyword plot (cost {R})))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
@@ -1945,8 +1947,11 @@ fn plot() {
             _ => break,
         }
     }
-    assert_eq!(d.game.stack_len(), 0, "no stack");
+    assert_eq!(d.game.stack_len(), 1, "no stack for the plot; its 'becomes plotted' trigger");
     assert!(matches!(d.pending(), DecisionKind::Priority), "the player keeps priority");
+    d.answer(Response::Pass);
+    d.answer(Response::Pass);
+    assert_eq!(d.game.life(P0), 25, "when this card becomes plotted");
     let v = d.game.view(Audience::Omniscient);
     let plotted = v.exile.iter().find(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Plotter")).expect("exiled").id;
     assert!(!legal(&d).contains(&Response::Cast(plotted)), "not the turn it was plotted");
