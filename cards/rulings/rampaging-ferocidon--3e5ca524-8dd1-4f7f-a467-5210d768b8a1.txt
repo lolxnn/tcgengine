@@ -1,0 +1,8 @@
+name: Rampaging Ferocidon
+oracle_id: 3e5ca524-8dd1-4f7f-a467-5210d768b8a1
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If an effect says to set a player's life total to a number that's higher than the player's current life total while Rampaging Ferocidon is on the battlefield, the player's life total doesn't change.
+- 2017-09-29 (wotc): If another creature enters the battlefield at the same time as Rampaging Ferocidon, its last ability triggers.
+- 2017-09-29 (wotc): Rampaging Ferocidon's last ability triggers whenever any player has a creature enter the battlefield, including you.
+- 2017-09-29 (wotc): Spells and abilities that cause players to gain life still resolve while Rampaging Ferocidon is on the battlefield. No player will gain life, but any other effects of that spell or ability will happen.

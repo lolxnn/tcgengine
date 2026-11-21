@@ -1,0 +1,10 @@
+name: Dross Golem
+oracle_id: 336d51cf-dcb3-4257-bd6c-926820a2f9de
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 3/2
+oracle_text:
+  Affinity for Swamps (This spell costs {1} less to cast for each Swamp you control.)
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Affinity, Fear

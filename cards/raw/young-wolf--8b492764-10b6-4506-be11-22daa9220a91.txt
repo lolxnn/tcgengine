@@ -1,0 +1,9 @@
+name: Young Wolf
+oracle_id: 8b492764-10b6-4506-be11-22daa9220a91
+layout: normal
+mana_cost: {G}
+type_line: Creature — Wolf
+power/toughness: 1/1
+oracle_text:
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying

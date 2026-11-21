@@ -355,6 +355,11 @@ pub enum Event {
     Flashback {
         object: ObjectId,
     },
+    /// 601.2h: one mana of this color (W U B R G C = 0..5) was spent to cast this spell.
+    ManaSpentOn {
+        object: ObjectId,
+        color: u8,
+    },
     /// 118.9: the spell is being cast with this named alternative cost.
     CastVia {
         object: ObjectId,

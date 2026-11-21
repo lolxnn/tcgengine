@@ -1,0 +1,6 @@
+name: Demonlord of Ashmouth
+oracle_id: 049777d0-910d-46d2-9ca1-10277b2fb845
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Demonlord of Ashmouth's "enters" ability will trigger no matter how it entered, including because of its undying ability.
+- 2012-05-01 (wotc): You don't have to sacrifice another creature, even if you control one. You may choose to exile Demonlord of Ashmouth.

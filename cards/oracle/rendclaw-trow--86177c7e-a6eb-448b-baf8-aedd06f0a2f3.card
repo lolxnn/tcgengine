@@ -1,0 +1,10 @@
+(card "Rendclaw Trow"
+  (oracle-id "86177c7e-a6eb-448b-baf8-aedd06f0a2f3")
+  (cost {2}{B/G})
+  (types creature)
+  (subtypes troll)
+  (pt 2 2)
+  ; Wither
+  (keyword wither)
+  ; Persist
+  (keyword persist))

@@ -1574,3 +1574,105 @@ fn persist() {
         .any(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Persister"));
     assert!(!on, "it had a -1/-1 counter: it stays dead");
 }
+
+/// 601.2h: "if {R}{R} was spent to cast it" reads the mana spent on the spell, kept on the
+/// permanent it became (the hybrid evoke Elementals: Catharsis, Deceit, Vibrance…).
+/// CR: 601.2h
+#[test]
+fn mana_spent_to_cast() {
+    let src = r#"(card "Hybrid Thing" (cost {R/W}{R/W}) (types creature) (pt 1 1)
+  (triggered (enters x (is this)) :if (>= (mana-spent this red) 2) (gain-life you 5)))"#;
+    for (lands, expected) in [(vec!["Mountain", "Mountain"], 25), (vec!["Mountain", "Plains"], 20)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: lands, hand: vec!["Hybrid Thing"], ..Spec::default() },
+            Spec::default(),
+        );
+        cast_as(&mut d, "Hybrid Thing", tcg_kernel::CastFace::Front, None);
+        assert_eq!(d.game.life(P0), expected);
+    }
+}
+
+/// 608.2h: `(was X PRED)` reads a sacrificed creature as it last existed (`holds` needs it to
+/// still exist: "if the sacrificed creature was legendary", Gríma Wormtongue; a conversion
+/// doubt).
+/// CR: 608.2h
+#[test]
+fn was_reads_last_known_information() {
+    let src = r#"(card "Altar of Legends" (cost {0}) (types artifact)
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (if (was s (supertype legendary)) (gain-life you 3))))
+(card "Legend Bear" (cost {0}) (supertypes legendary) (types creature) (pt 2 2))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Altar of Legends", "Legend Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let altar = d.find(P0, "Altar of Legends", true);
+    let r = legal(&d).into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == altar)).unwrap();
+    d.answer(r);
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 23);
+}
+
+/// "Whenever an opponent draws their second card each turn": `:nth` counts each player's own
+/// events (Kraum, Defacing Duskmage; conversion agents found it counted all opponents together).
+/// CR: 603.2
+#[test]
+fn nth_counts_per_player() {
+    let src = r#"(card "Second Draw Watch" (cost {0}) (types enchantment)
+  (triggered (draws p (opponents)) :nth 2 (gain-life you 1)))
+(card "Each Draws" (cost {0}) (types sorcery) (spell (for-each p (opponents) (draw p 1))))
+(card "Each Draws Again" (cost {0}) (types sorcery) (spell (for-each p (opponents) (draw p 1))))"#;
+    let lib = Some(vec!["Forest"; 10]);
+    let mut d = tcg_harness::scenario_with_n(
+        cards(src),
+        vec![
+            Spec {
+                battlefield: vec!["Second Draw Watch"],
+                hand: vec!["Each Draws", "Each Draws Again"],
+                library: lib.clone(),
+                ..Spec::default()
+            },
+            Spec { library: lib.clone(), ..Spec::default() },
+            Spec { library: lib, ..Spec::default() },
+        ],
+        tcg_kernel::Options { scenario: true, ..tcg_kernel::Options::default() },
+    );
+    cast_as(&mut d, "Each Draws", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.life(P0), 20, "each opponent's first card: no trigger");
+    cast_as(&mut d, "Each Draws Again", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.life(P0), 22, "each opponent's second card: one trigger each");
+}
+
+/// 615.12: "Damage can't be prevented" makes prevention effects not apply (Skullcrack, Leyline
+/// of Punishment, Sunspine Lynx).
+/// CR: 615.12
+#[test]
+fn damage_cant_be_prevented() {
+    let src = r#"(card "Shield" (cost {0}) (types enchantment) (static (prevent (dealt-damage :to-player (p you)))))
+(card "No Prevention" (cost {0}) (types enchantment) (static (affect (players) (damage-cant-be-prevented))))
+(card "Self Shock" (cost {0}) (types instant) (spell (damage this 2 you)))"#;
+    for rule in [false, true] {
+        let mut battlefield = vec!["Shield"];
+        if rule {
+            battlefield.push("No Prevention");
+        }
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield, hand: vec!["Self Shock"], ..Spec::default() },
+            Spec::default(),
+        );
+        cast_as(&mut d, "Self Shock", tcg_kernel::CastFace::Front, None);
+        assert_eq!(d.game.life(P0), if rule { 18 } else { 20 });
+    }
+}

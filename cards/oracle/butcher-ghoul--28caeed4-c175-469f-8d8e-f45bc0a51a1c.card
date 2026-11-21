@@ -1,0 +1,8 @@
+(card "Butcher Ghoul"
+  (oracle-id "28caeed4-c175-469f-8d8e-f45bc0a51a1c")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; Undying
+  (keyword undying))

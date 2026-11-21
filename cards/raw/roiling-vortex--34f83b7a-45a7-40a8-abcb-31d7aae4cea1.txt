@@ -1,0 +1,9 @@
+name: Roiling Vortex
+oracle_id: 34f83b7a-45a7-40a8-abcb-31d7aae4cea1
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each player's upkeep, this enchantment deals 1 damage to them.
+  Whenever a player casts a spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to that player.
+  {R}: Your opponents can't gain life this turn.

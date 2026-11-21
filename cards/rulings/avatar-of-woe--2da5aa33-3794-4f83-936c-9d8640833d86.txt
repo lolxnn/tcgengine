@@ -1,0 +1,5 @@
+name: Avatar of Woe
+oracle_id: 2da5aa33-3794-4f83-936c-9d8640833d86
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The mana value of this card is still 8, even if you only pay {B}{B} to cast it.

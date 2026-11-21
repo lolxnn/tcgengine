@@ -1,0 +1,11 @@
+(card "Phobian Phantasm"
+  (oracle-id "df680ccd-7e76-4a05-9bdf-4f437b4bfbb3")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes illusion)
+  (pt 3 3)
+  ; Flying; fear
+  (keyword flying)
+  (keyword fear)
+  ; Cumulative upkeep {B}
+  (keyword cumulative-upkeep {B}))

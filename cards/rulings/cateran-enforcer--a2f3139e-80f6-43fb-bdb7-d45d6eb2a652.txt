@@ -1,0 +1,5 @@
+name: Cateran Enforcer
+oracle_id: a2f3139e-80f6-43fb-bdb7-d45d6eb2a652
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don’t have to find the card if you don’t want to.

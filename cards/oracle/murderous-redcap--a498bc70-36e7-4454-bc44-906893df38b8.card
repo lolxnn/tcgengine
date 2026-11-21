@@ -1,0 +1,11 @@
+(card "Murderous Redcap"
+  (oracle-id "a498bc70-36e7-4454-bc44-906893df38b8")
+  (cost {2}{B/R}{B/R})
+  (types creature)
+  (subtypes goblin assassin)
+  (pt 2 2)
+  ; When this creature enters, it deals damage equal to its power to any target.
+  ; Power on resolution, or last known information if it left the battlefield (608.2h).
+  (triggered (enters x (is this)) (target t any-target) (damage this (power this) t))
+  ; Persist
+  (keyword persist))

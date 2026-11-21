@@ -1,0 +1,10 @@
+(card "Sightless Ghoul"
+  (oracle-id "8791adf7-16b5-4692-9eaa-0d0c58867d9d")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie soldier)
+  (pt 2 2)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Undying
+  (keyword undying))

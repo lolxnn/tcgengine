@@ -1,0 +1,11 @@
+name: The Lord of Pain
+oracle_id: b194f277-5045-4391-8b48-d555a6d657a7
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 5/5
+oracle_text:
+  Menace
+  Your opponents can't gain life.
+  Whenever a player casts their first spell each turn, choose another target player. The Lord of Pain deals damage equal to that spell's mana value to the chosen player.
+keywords: Menace

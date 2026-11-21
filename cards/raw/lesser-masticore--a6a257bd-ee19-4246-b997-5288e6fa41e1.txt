@@ -1,0 +1,11 @@
+name: Lesser Masticore
+oracle_id: a6a257bd-ee19-4246-b997-5288e6fa41e1
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Masticore
+power/toughness: 2/2
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  {4}: This creature deals 1 damage to target creature.
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Persist

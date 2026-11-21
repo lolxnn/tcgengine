@@ -1,0 +1,5 @@
+name: Hancock, Ghoulish Mayor
+oracle_id: adf9aed9-dd63-48da-b799-ea94839fc22a
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): A creature that's both a Zombie and a Mutant will get +X/+X only once from Hancock's first ability.

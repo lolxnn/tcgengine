@@ -1,0 +1,10 @@
+(card "Vengeful Vampire"
+  (oracle-id "1fcf95d7-fd70-474b-be0a-e43502633556")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Undying
+  (keyword undying))

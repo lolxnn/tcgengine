@@ -1,0 +1,5 @@
+name: Call In a Professional
+oracle_id: ca54e14c-67ee-4de2-bc0f-19a5f9461d37
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): If Call In a Professional deals damage to a creature with a shield counter on it, that damage will not be prevented, but a shield counter will still be removed. If that damage is enough to be lethal damage, the creature will be destroyed, even if it still has more shield counters on it.

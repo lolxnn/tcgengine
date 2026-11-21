@@ -1,0 +1,6 @@
+name: Tibalt, Rakish Instigator
+oracle_id: 0b768f8f-2213-45b9-bced-8fb1bbb441c3
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If an effect says to set an opponent's life total to a number that's higher than their current life total while Tibalt is on the battlefield, the player's life total doesn't change.
+- 2019-05-03 (wotc): Spells and abilities that cause opponents to gain life still resolve while Tibalt is on the battlefield. No opponent will gain life, but any other effects of that spell or ability will happen.

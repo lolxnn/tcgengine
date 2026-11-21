@@ -1,0 +1,14 @@
+(card "Twilight Shepherd"
+  (oracle-id "eff736bc-d311-4bef-9c7e-de4ebe32e46f")
+  (cost {3}{W}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 5 5)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; When this creature enters, return to your hand all cards in your graveyard that were put there from the battlefield this turn.
+  (triggered (enters x (is this))
+    (move (cards-in you graveyard (arrived-this-turn :from battlefield)) :to hand))
+  ; Persist
+  (keyword persist))

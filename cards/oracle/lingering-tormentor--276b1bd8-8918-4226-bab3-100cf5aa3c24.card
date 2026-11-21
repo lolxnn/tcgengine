@@ -1,0 +1,10 @@
+(card "Lingering Tormentor"
+  (oracle-id "276b1bd8-8918-4226-bab3-100cf5aa3c24")
+  (cost {3}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Fear
+  (keyword fear)
+  ; Persist
+  (keyword persist))

@@ -1,0 +1,18 @@
+(card "Screaming Nemesis"
+  (oracle-id "fcb7c93c-46ab-49b5-a6e0-35d73f3be8f0")
+  (cost {2}{R})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.
+  ; (One trigger per simultaneous damage event, ruling 2024-09-20. A target that isn't a
+  ; permanent is a player; the player is their own controller. The effect lasts whether or not
+  ; this creature stays on the battlefield.)
+  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+    (target t (players-or (permanents (and (or creature planeswalker battle) other))))
+    (as d (damage this n t))
+    (if (and (> d 0) (not (exists (permanents (is t)))))
+      (let p (controller-of t))
+      (effect :forever (affect p (cant-gain-life))))))

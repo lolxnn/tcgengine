@@ -1,0 +1,12 @@
+(card "Grazing Kelpie"
+  (oracle-id "a2db1035-008e-4de3-b5e5-2a0de83082b2")
+  (cost {3}{G/U})
+  (types creature)
+  (subtypes beast)
+  (pt 2 3)
+  ; {G/U}, Sacrifice this creature: Put target card from a graveyard on the bottom of its owner's library.
+  (activated (cost {G/U} (sacrifice s (permanents (is this))))
+    (target c (cards-in (players) graveyard any))
+    (move c :to library :position bottom))
+  ; Persist
+  (keyword persist))

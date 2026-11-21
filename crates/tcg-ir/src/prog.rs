@@ -305,6 +305,9 @@ pub enum Expr {
     CastBefore(Box<Expr>),
     /// 120.10: the excess damage most recently dealt to this permanent.
     ExcessDamage(Box<Expr>),
+    /// 601.2h: the mana of this color (W U B R G C = 0..5; `None`: any) spent to cast this spell,
+    /// or the spell the permanent was.
+    ManaSpent(Box<Expr>, Option<u8>),
     /// 607: the objects `this` exiled with a linked ability.
     Linked,
     /// Some player of the set satisfies the condition (`some-player`), binding the player.
@@ -330,6 +333,9 @@ pub enum Expr {
     NewObject(Box<Expr>),
     /// The object still exists (400.7) and matches the predicate (`holds`).
     Holds(Box<Expr>, Pred),
+    /// 608.2h: the object matches the predicate as it is now, or as it last existed if it has
+    /// left ("if the sacrificed creature was legendary"; `was`).
+    Was(Box<Expr>, Pred),
 }
 
 /// Where a moved object goes in its new zone.
@@ -1154,6 +1160,9 @@ pub enum Mod {
     LifeCantChange,
     /// Players (119.7): can't gain life.
     CantGainLife,
+    /// 615.12: "Damage can't be prevented" (a rule of the game while it applies; written as an
+    /// effect on players).
+    DamageCantBePrevented,
     /// Players (118.3, 101.2): can't pay life to cast spells or activate abilities (a cost with
     /// life in it can't be paid; Phyrexian mana is paid with mana).
     CantPayLifeForCosts,

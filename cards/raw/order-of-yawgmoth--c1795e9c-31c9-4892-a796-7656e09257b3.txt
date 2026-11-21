@@ -1,0 +1,10 @@
+name: Order of Yawgmoth
+oracle_id: c1795e9c-31c9-4892-a796-7656e09257b3
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Phyrexian Zombie Knight
+power/toughness: 2/2
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  Whenever this creature deals damage to a player, that player discards a card.
+keywords: Fear

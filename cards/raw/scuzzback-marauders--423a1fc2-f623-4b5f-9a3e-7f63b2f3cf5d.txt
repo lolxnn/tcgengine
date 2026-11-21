@@ -1,0 +1,10 @@
+name: Scuzzback Marauders
+oracle_id: 423a1fc2-f623-4b5f-9a3e-7f63b2f3cf5d
+layout: normal
+mana_cost: {4}{R/G}
+type_line: Creature — Goblin Warrior
+power/toughness: 5/2
+oracle_text:
+  Trample
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Persist, Trample

@@ -1,0 +1,11 @@
+name: Arcbound Fiend
+oracle_id: 72e6cc74-0574-4421-a6b8-97d180484950
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Horror
+power/toughness: 0/0
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  At the beginning of your upkeep, you may move a +1/+1 counter from target creature onto this creature.
+  Modular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+keywords: Modular, Fear

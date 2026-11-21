@@ -1,0 +1,10 @@
+name: Vorapede
+oracle_id: fd44986c-cf37-4f6e-b8d6-1795ec794b5f
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Creature — Insect
+power/toughness: 5/4
+oracle_text:
+  Vigilance, trample
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying, Vigilance, Trample

@@ -381,7 +381,18 @@ impl Game {
                 } else {
                     f.generic -= 1;
                 }
-                Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![event]))
+                // 601.2h: mana spent to cast a spell is recorded on it (by color).
+                let mut events = vec![event];
+                if let Some(spell) = f.object
+                    && self.state.stack_data(spell).is_none_or(|d| d.ability.is_none())
+                    && self
+                        .state
+                        .object(spell)
+                        .is_some_and(|o| o.zone == Zone::Stack && o.instance != crate::state::NO_INSTANCE)
+                {
+                    events.push(Event::ManaSpentOn { object: spell, color: c });
+                }
+                Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
             }
             Response::PayPart(i) => {
                 let part = f.parts.iter().find(|(j, _)| *j == i).expect("part").1.clone();

@@ -1,0 +1,10 @@
+(card "Giant Cindermaw"
+  (oracle-id "bd0c0e85-ff24-46c9-a547-4f633355c131")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dinosaur beast)
+  (pt 4 3)
+  ; Trample
+  (keyword trample)
+  ; Players can't gain life.
+  (static (affect (players) (cant-gain-life))))

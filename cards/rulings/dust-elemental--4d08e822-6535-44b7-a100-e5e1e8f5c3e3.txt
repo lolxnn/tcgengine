@@ -1,0 +1,6 @@
+name: Dust Elemental
+oracle_id: 4d08e822-6535-44b7-a100-e5e1e8f5c3e3
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): The ability of Dust Elemental doesn’t target any creature. Because of this, no player may take action between the time you choose the creature to return and the time you return it.
+- 2016-06-08 (wotc): You may return Dust Elemental creature itself to its owner’s hand as its triggered ability resolves. If you don’t control three other creatures, you must return it.

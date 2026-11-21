@@ -1,0 +1,8 @@
+(card "Safehold Elite"
+  (oracle-id "68ca91ba-31fb-47e0-9b32-e4f3504cbbca")
+  (cost {1}{G/W})
+  (types creature)
+  (subtypes elf scout)
+  (pt 2 2)
+  ; Persist
+  (keyword persist))

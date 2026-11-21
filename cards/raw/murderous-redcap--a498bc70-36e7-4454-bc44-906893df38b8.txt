@@ -1,0 +1,10 @@
+name: Murderous Redcap
+oracle_id: a498bc70-36e7-4454-bc44-906893df38b8
+layout: normal
+mana_cost: {2}{B/R}{B/R}
+type_line: Creature — Goblin Assassin
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, it deals damage equal to its power to any target.
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Persist

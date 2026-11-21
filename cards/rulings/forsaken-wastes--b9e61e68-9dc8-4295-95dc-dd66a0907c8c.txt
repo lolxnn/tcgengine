@@ -1,0 +1,10 @@
+name: Forsaken Wastes
+oracle_id: b9e61e68-9dc8-4295-95dc-dd66a0907c8c
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The loss of life from targeting this card does not work until after this card enters, so you can counter it without losing life.
+- 2008-05-01 (wotc): Effects that replace an event with gaining life (like Words of Worship's effect does) will end up replacing the event with nothing.
+- 2008-05-01 (wotc): Effects that would replace gaining life with some other effect won't be able to do anything because it's impossible for players to gain life.
+- 2008-05-01 (wotc): If a cost includes life gain (like Invigorate's alternative cost does), that cost can't be paid.
+- 2008-05-01 (wotc): If an effect says to set your life total to a certain number, and that number is higher than your current life total, that effect will normally cause you to gain life equal to the difference. With Forsaken Wastes on the battlefield, that part of the effect won't do anything. (If the number is lower than your current life total, the effect will work as normal.)
+- 2008-10-01 (wotc): This has the supertype world. When a world permanent enters, any world permanents that were already on the battlefield are put into their owners' graveyards. This is a state-based action called the "world rule." The new world permanent stays on the battlefield. If two world permanents enter at the same time, they're both put into their owners' graveyards.

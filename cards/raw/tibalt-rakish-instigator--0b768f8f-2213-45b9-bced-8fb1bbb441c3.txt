@@ -1,0 +1,9 @@
+name: Tibalt, Rakish Instigator
+oracle_id: 0b768f8f-2213-45b9-bced-8fb1bbb441c3
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Planeswalker — Tibalt
+loyalty: 5
+oracle_text:
+  Your opponents can't gain life.
+  −2: Create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."

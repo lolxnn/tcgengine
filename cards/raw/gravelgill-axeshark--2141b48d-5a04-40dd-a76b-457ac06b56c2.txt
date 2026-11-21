@@ -1,0 +1,9 @@
+name: Gravelgill Axeshark
+oracle_id: 2141b48d-5a04-40dd-a76b-457ac06b56c2
+layout: normal
+mana_cost: {4}{U/B}
+type_line: Creature — Merfolk Soldier
+power/toughness: 3/3
+oracle_text:
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Persist

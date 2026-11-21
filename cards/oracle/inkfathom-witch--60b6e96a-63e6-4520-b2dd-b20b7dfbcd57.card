@@ -1,0 +1,12 @@
+(card "Inkfathom Witch"
+  (oracle-id "60b6e96a-63e6-4520-b2dd-b20b7dfbcd57")
+  (cost {1}{U/B})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; Fear
+  (keyword fear)
+  ; {2}{U}{B}: Each unblocked creature has base power and toughness 4/1 until end of turn.
+  ; (611.2c: the affected set is fixed as the ability resolves.)
+  (activated (cost {2}{U}{B})
+    (effect :end-of-turn (affect (permanents (and creature unblocked)) (set-base-pt 4 1)))))

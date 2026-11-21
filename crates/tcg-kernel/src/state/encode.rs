@@ -133,6 +133,12 @@ impl State {
                 s.u8(0x56);
                 v.canon(s);
             }
+            if d.spent != [0; 6] {
+                s.u8(0x4d);
+                for n in d.spent {
+                    s.u8(n);
+                }
+            }
             // 709.3b: written only when set (earlier encodings unchanged).
             if d.half != 0 {
                 s.u8(0x53);
@@ -297,6 +303,17 @@ impl State {
         for (o, a) in &c.activated {
             o.canon(s);
             s.u32(u32::from(*a));
+        }
+        // 601.2h: written only when there are some (earlier encodings unchanged).
+        if !c.spent_perm.is_empty() {
+            s.u8(0x4d);
+            s.len(c.spent_perm.len());
+            for (o, sp) in &c.spent_perm {
+                o.canon(s);
+                for n in sp {
+                    s.u8(*n);
+                }
+            }
         }
         // 118.9: written only when there are some (earlier encodings unchanged).
         if !c.cast_via.is_empty() {

@@ -1,0 +1,10 @@
+(card "Howlgeist"
+  (oracle-id "5a00eb94-6c0f-4f41-8c16-fc4e2f7cb9aa")
+  (cost {5}{G})
+  (types creature)
+  (subtypes spirit wolf)
+  (pt 4 2)
+  ; Creatures with power less than this creature's power can't block it.
+  (static (affect this (block-restriction (not (power < (power this))))))
+  ; Undying
+  (keyword undying))

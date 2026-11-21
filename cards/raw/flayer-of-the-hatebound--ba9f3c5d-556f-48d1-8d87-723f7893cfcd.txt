@@ -1,0 +1,10 @@
+name: Flayer of the Hatebound
+oracle_id: ba9f3c5d-556f-48d1-8d87-723f7893cfcd
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Devil
+power/toughness: 4/2
+oracle_text:
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+  Whenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.
+keywords: Undying

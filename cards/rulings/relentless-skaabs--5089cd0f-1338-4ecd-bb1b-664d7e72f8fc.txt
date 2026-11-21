@@ -1,0 +1,7 @@
+name: Relentless Skaabs
+oracle_id: 5089cd0f-1338-4ecd-bb1b-664d7e72f8fc
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): When Relentless Skaabs returns to the battlefield because of its undying ability, it’s not being cast. You won’t exile a creature card from your graveyard.
+- 2013-04-15 (wotc): Players can only respond once this spell has been cast and all its costs have been paid. No one can try to otherwise remove the creature card you exiled in order to prevent you from casting this spell.
+- 2013-04-15 (wotc): You must exile exactly one creature card from your graveyard to cast this spell; you cannot cast it without exiling a creature card, and you cannot exile additional creature cards.

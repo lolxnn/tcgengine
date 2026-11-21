@@ -1,0 +1,10 @@
+name: Suq'Ata Assassin
+oracle_id: db43b866-13e0-4336-a580-b64fe1ee5954
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Human Assassin
+power/toughness: 1/1
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  Whenever this creature attacks and isn't blocked, defending player gets a poison counter. (A player with ten or more poison counters loses the game.)
+keywords: Fear

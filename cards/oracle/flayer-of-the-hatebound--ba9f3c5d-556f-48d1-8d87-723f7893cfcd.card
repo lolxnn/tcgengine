@@ -1,0 +1,13 @@
+(card "Flayer of the Hatebound"
+  (oracle-id "ba9f3c5d-556f-48d1-8d87-723f7893cfcd")
+  (cost {5}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 4 2)
+  ; Undying
+  (keyword undying)
+  ; Whenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.
+  ; (A card goes to its owner's graveyard: "your graveyard" is one you own.)
+  (triggered (enters x (and creature (owned-by you)) :from graveyard)
+    (target t any-target)
+    (damage x (power x) t)))

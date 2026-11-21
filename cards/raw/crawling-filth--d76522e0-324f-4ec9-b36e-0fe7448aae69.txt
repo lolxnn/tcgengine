@@ -1,0 +1,10 @@
+name: Crawling Filth
+oracle_id: d76522e0-324f-4ec9-b36e-0fe7448aae69
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  Soulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.)
+keywords: Fear, Soulshift

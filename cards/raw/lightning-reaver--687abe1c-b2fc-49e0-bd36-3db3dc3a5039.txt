@@ -1,0 +1,11 @@
+name: Lightning Reaver
+oracle_id: 687abe1c-b2fc-49e0-bd36-3db3dc3a5039
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Creature — Zombie Beast
+power/toughness: 3/3
+oracle_text:
+  Haste; fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  Whenever this creature deals combat damage to a player, put a charge counter on it.
+  At the beginning of your end step, this creature deals damage equal to the number of charge counters on it to each opponent.
+keywords: Haste, Fear

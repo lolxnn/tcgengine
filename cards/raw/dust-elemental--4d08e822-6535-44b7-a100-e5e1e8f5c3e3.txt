@@ -1,0 +1,11 @@
+name: Dust Elemental
+oracle_id: 4d08e822-6535-44b7-a100-e5e1e8f5c3e3
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Elemental
+power/toughness: 6/6
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying; fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  When this creature enters, return three creatures you control to their owner's hand.
+keywords: Flying, Fear, Flash

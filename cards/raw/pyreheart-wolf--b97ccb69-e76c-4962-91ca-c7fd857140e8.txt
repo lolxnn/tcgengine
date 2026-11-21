@@ -1,0 +1,10 @@
+name: Pyreheart Wolf
+oracle_id: b97ccb69-e76c-4962-91ca-c7fd857140e8
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Wolf
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature attacks, creatures you control gain menace until end of turn. (They can't be blocked except by two or more creatures.)
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying

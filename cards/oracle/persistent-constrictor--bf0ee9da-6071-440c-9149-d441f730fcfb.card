@@ -1,0 +1,13 @@
+(card "Persistent Constrictor"
+  (oracle-id "bf0ee9da-6071-440c-9149-d441f730fcfb")
+  (cost {4}{B})
+  (types creature)
+  (subtypes zombie snake)
+  (pt 5 3)
+  ; At the beginning of each opponent's upkeep, they lose 1 life and you put a -1/-1 counter on up to one target creature they control.
+  (triggered (step-begins upkeep :of (opponents))
+    (target c (permanents (and creature (controlled-by (active-player)))) :up-to 1)
+    (lose-life (active-player) 1)
+    (put-counters c -1/-1 1))
+  ; Persist
+  (keyword persist))

@@ -1,0 +1,10 @@
+(card "Kitchen Finks"
+  (oracle-id "5470dcfa-4eff-43da-abf7-19922841f719")
+  (cost {1}{G/W}{G/W})
+  (types creature)
+  (subtypes ouphe)
+  (pt 3 2)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2))
+  ; Persist
+  (keyword persist))

@@ -1,0 +1,14 @@
+(card "Painwracker Oni"
+  (oracle-id "4c033502-2005-4e13-96b6-3f8c0a4b6a81")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes demon spirit)
+  (pt 5 4)
+  ; Fear
+  (keyword fear)
+  ; At the beginning of your upkeep, sacrifice a creature if you don't control an Ogre.
+  ; (Not an intervening if: the condition is checked only as the ability resolves.)
+  (triggered (step-begins upkeep :of you)
+    (if (not (exists (permanents (and (subtype ogre) (controlled-by you)))))
+      (choose c (permanents (and creature (controlled-by you))) :by you)
+      (sacrifice c))))

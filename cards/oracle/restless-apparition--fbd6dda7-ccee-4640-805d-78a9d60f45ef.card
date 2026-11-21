@@ -1,0 +1,10 @@
+(card "Restless Apparition"
+  (oracle-id "fbd6dda7-ccee-4640-805d-78a9d60f45ef")
+  (cost {W/B}{W/B}{W/B})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; {W/B}{W/B}{W/B}: This creature gets +3/+3 until end of turn.
+  (activated (cost {W/B}{W/B}{W/B}) (effect :end-of-turn (affect this (modify-pt 3 3))))
+  ; Persist
+  (keyword persist))

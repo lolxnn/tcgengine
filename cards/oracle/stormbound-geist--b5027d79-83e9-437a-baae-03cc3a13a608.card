@@ -1,0 +1,12 @@
+(card "Stormbound Geist"
+  (oracle-id "b5027d79-83e9-437a-baae-03cc3a13a608")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying))))
+  ; Undying
+  (keyword undying))

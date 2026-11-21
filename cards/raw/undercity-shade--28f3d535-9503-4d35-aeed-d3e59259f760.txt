@@ -1,0 +1,10 @@
+name: Undercity Shade
+oracle_id: 28f3d535-9503-4d35-aeed-d3e59259f760
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Shade
+power/toughness: 1/1
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  {B}: This creature gets +1/+1 until end of turn.
+keywords: Fear

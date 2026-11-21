@@ -1,0 +1,10 @@
+(card "Undercity Shade"
+  (oracle-id "28f3d535-9503-4d35-aeed-d3e59259f760")
+  (cost {4}{B})
+  (types creature)
+  (subtypes shade)
+  (pt 1 1)
+  ; Fear
+  (keyword fear)
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

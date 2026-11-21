@@ -157,7 +157,11 @@ battlefield attached to something an effect names: `(move X :to battlefield :att
 `(for-each i N BODY…)` repeats N times; `(cast-before SPELL)` counts spells cast before it this
 turn. "Choose two —" is `(choose-one :count 2 (mode …) …)`. `(keyword persist)`, `(keyword undying)`,
 `(keyword fear)`; "returns with a +1/+1 counter on it" is `(move X :to battlefield :with-counters
-+1/+1 1)`; "can't gain life" is `(cant-gain-life)` on players. `(keyword evoke {1}{R})`; a named alternative
++1/+1 1)`; "can't gain life" is `(cant-gain-life)` on players; "damage can't be prevented" is
+`(damage-cant-be-prevented)` on players. "If {R}{R} was spent to cast it" is
+`(>= (mana-spent this red) 2)` (`(mana-spent X)` alone: all mana). "If the sacrificed creature was
+legendary" (an object that has left) is `(was s (supertype legendary))`; `holds` needs the object
+to still exist. `:nth` counts each player's own casts or draws ("their second spell"). `(keyword evoke {1}{R})`; a named alternative
 cost is `(alternative-cost PRED (cost …) :as NAME)` and "if its NAME cost was paid" is
 `(cast-via NAME)` (on the spell or the permanent it became). "Whenever you scry/surveil" is `(triggered (acts p you :action scry) …)`; "the excess damage
 dealt this way" is `(excess-damage X)` after the damage.

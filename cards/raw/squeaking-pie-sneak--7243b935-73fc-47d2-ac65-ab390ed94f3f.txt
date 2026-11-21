@@ -1,0 +1,10 @@
+name: Squeaking Pie Sneak
+oracle_id: 7243b935-73fc-47d2-ac65-ab390ed94f3f
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Goblin Rogue
+power/toughness: 2/2
+oracle_text:
+  As an additional cost to cast this spell, reveal a Goblin card from your hand or pay {3}.
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Fear

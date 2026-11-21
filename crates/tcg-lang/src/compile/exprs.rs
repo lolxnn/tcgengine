@@ -89,6 +89,24 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "unlocked-doors" => (Expr::UnlockedDoors(b(one(cx, &[Ty::Objects, Ty::Object])?)), Ty::Int),
         // 702.40a: (cast-before SPELL), the spells cast before it this turn.
         "cast-before" => (Expr::CastBefore(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        // 601.2h: (mana-spent X [COLOR]), the mana spent to cast X (of that color).
+        "mana-spent" => {
+            let o = l.get(1).ok_or_else(|| Error { message: "(mana-spent X [COLOR])".into(), span: x.span() })?;
+            let (e, t) = expr(o, cx)?;
+            expect(o, t, &[Ty::Object], "an object")?;
+            let color = match l.get(2).and_then(Sx::atom) {
+                None => None,
+                Some("colorless") => Some(5),
+                Some(c) => Some(
+                    ["white", "blue", "black", "red", "green"]
+                        .iter()
+                        .position(|n| *n == c)
+                        .ok_or_else(|| Error { message: "a color or colorless".into(), span: x.span() })?
+                        as u8,
+                ),
+            };
+            (Expr::ManaSpent(b(e), color), Ty::Int)
+        }
         // 120.10: (excess-damage X), "the excess damage dealt this way".
         "excess-damage" => (Expr::ExcessDamage(b(one(cx, &[Ty::Object, Ty::Objects, Ty::Target])?)), Ty::Int),
         "owner-of" => (Expr::OwnerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
@@ -271,6 +289,12 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let o = one(cx, &[Ty::Object])?;
             let p = pred(l.get(2).ok_or_else(|| Error { message: "(holds OBJECT PRED)".into(), span: x.span() })?, cx)?;
             (Expr::Holds(b(o), p), Ty::Bool)
+        }
+        // 608.2h: (was OBJECT PRED), as it is or as it last existed.
+        "was" => {
+            let o = one(cx, &[Ty::Object])?;
+            let p = pred(l.get(2).ok_or_else(|| Error { message: "(was OBJECT PRED)".into(), span: x.span() })?, cx)?;
+            (Expr::Was(b(o), p), Ty::Bool)
         }
         "not" => (Expr::Not(b(one(cx, &[Ty::Bool])?)), Ty::Bool),
         // 601.2d: (share TARGETS T)

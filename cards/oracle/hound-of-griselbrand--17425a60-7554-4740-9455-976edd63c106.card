@@ -1,0 +1,10 @@
+(card "Hound of Griselbrand"
+  (oracle-id "17425a60-7554-4740-9455-976edd63c106")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 2 2)
+  ; Double strike
+  (keyword double-strike)
+  ; Undying
+  (keyword undying))

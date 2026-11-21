@@ -1,0 +1,10 @@
+(card "Dross Golem"
+  (oracle-id "336d51cf-dcb3-4257-bd6c-926820a2f9de")
+  (cost {5})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 2)
+  ; Affinity for Swamps
+  (keyword affinity (subtype swamp))
+  ; Fear
+  (keyword fear))

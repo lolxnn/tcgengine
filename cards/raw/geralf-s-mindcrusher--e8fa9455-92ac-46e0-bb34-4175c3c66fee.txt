@@ -1,0 +1,10 @@
+name: Geralf's Mindcrusher
+oracle_id: e8fa9455-92ac-46e0-bb34-4175c3c66fee
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Zombie Horror
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, target player mills five cards.
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying, Mill

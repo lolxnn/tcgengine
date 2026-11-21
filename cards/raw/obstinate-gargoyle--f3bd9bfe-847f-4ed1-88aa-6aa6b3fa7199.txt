@@ -1,0 +1,10 @@
+name: Obstinate Gargoyle
+oracle_id: f3bd9bfe-847f-4ed1-88aa-6aa6b3fa7199
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Artifact Creature — Gargoyle
+power/toughness: 2/2
+oracle_text:
+  This creature has flying as long as it's modified. (Equipment, Auras you control, and counters are modifications.)
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Persist

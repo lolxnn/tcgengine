@@ -1835,7 +1835,7 @@
     {
       "rule": "601.2h",
       "status": "implemented",
-      "reasoning": "A mana cost that depends on another part of the same cost ('exile a card and pay its mana cost') stays pending and is added to the mana owed once that part is paid. Parts are paid in any order the player chooses, but only orders that can finish are offered: while a part needs the source ({T}, loyalty, removing its counters), a part that could move it (sacrifice, exile, discard) can't choose the source ('{T}, Sacrifice this': tap first).",
+      "reasoning": "Mana spent to cast a spell is logged per unit (ManaSpentOn, by color) onto its stack data and carried to the permanent it becomes; (mana-spent X [COLOR]) reads it. Test audit_paths::mana_spent_to_cast.",
       "code": [
         "crates/tcg-kernel/src/cast/mod.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
@@ -2270,7 +2270,7 @@
     {
       "rule": "608.2h",
       "status": "partial",
-      "reasoning": "Predicates on an object that left (owned-by, token, tapped, untapped) read its last known information (Lki gained token and tapped); found by firing coverage (Nim Deathmantle). Test audit_paths::nim_deathmantle_dies_trigger_fires.",
+      "reasoning": "(was X PRED): X as it is, or its LKI characteristics if it has left (holds requires it to exist). Test audit_paths::was_reads_last_known_information.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
         "crates/tcg-kernel/src/chars.rs",
@@ -2698,7 +2698,7 @@
     {
       "rule": "615.12",
       "status": "implemented",
-      "reasoning": "Unpreventable damage skips prevention (Combust).",
+      "reasoning": "Mod::DamageCantBePrevented (an effect on players): damage events are made unpreventable in the propose step, so no prevention applies. Test audit_paths::damage_cant_be_prevented.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],

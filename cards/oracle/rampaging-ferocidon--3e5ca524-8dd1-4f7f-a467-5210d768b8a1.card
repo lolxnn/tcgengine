@@ -1,0 +1,13 @@
+(card "Rampaging Ferocidon"
+  (oracle-id "3e5ca524-8dd1-4f7f-a467-5210d768b8a1")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 3)
+  ; Menace
+  (keyword menace)
+  ; Players can't gain life.
+  (static (affect (players) (cant-gain-life)))
+  ; Whenever another creature enters, this creature deals 1 damage to that creature's controller.
+  (triggered (enters x (and creature other))
+    (damage this 1 (controller-of x))))

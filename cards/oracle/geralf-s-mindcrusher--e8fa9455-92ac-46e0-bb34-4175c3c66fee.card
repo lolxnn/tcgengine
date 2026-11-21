@@ -1,0 +1,10 @@
+(card "Geralf's Mindcrusher"
+  (oracle-id "e8fa9455-92ac-46e0-bb34-4175c3c66fee")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 5 5)
+  ; When this creature enters, target player mills five cards.
+  (triggered (enters x (is this)) (target p (players)) (mill p 5))
+  ; Undying
+  (keyword undying))

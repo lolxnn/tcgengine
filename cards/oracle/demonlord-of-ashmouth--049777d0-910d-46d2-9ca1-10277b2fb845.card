@@ -1,0 +1,15 @@
+(card "Demonlord of Ashmouth"
+  (oracle-id "049777d0-910d-46d2-9ca1-10277b2fb845")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile it unless you sacrifice another creature.
+  ; (You may choose not to sacrifice, ruling 2012-05-01.)
+  (triggered (enters x (is this))
+    (unless-pays you (cost (sacrifice c (permanents (and creature other (controlled-by you)))))
+      (exile this)))
+  ; Undying
+  (keyword undying))

@@ -1,0 +1,11 @@
+(card "Frightcrawler"
+  (oracle-id "96b611e9-38cc-4326-bb38-73084e99e6f5")
+  (cost {1}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 1 1)
+  ; Fear
+  (keyword fear)
+  ; Threshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and can't block.
+  (static :if (>= (count (cards-in you graveyard any)) 7)
+    (affect this (modify-pt 2 2) (cant-block))))

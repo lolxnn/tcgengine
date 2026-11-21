@@ -234,6 +234,13 @@ impl Game {
                 Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::ManaSpent(x, color) => {
+                let s = ev(x).objects().first().map(|&o| self.state.mana_spent(o)).unwrap_or_default();
+                Value::Int(match color {
+                    Some(c) => i64::from(s[usize::from(*c).min(5)]),
+                    None => s.iter().map(|&n| i64::from(n)).sum(),
+                })
+            }
             Expr::ExcessDamage(x) => {
                 let t = ev(x).objects().first().copied();
                 let n = t.and_then(|t| {
@@ -274,6 +281,10 @@ impl Game {
             Expr::NewObject(o) => {
                 ev(o).objects().first().and_then(|&id| self.state.successor(id)).map_or(Value::None, Value::Object)
             }
+            Expr::Was(o, p) => Value::Bool(ev(o).objects().first().is_some_and(|&id| {
+                let last = |x: ObjectId| cv(x).or_else(|| self.state.lki(x).map(|l| l.chars.clone()));
+                self.matches_in(&last, ctx, env, id, p)
+            })),
             Expr::Holds(o, p) => Value::Bool(
                 ev(o)
                     .objects()

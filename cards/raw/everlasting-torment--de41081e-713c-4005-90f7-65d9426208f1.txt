@@ -1,0 +1,9 @@
+name: Everlasting Torment
+oracle_id: de41081e-713c-4005-90f7-65d9426208f1
+layout: normal
+mana_cost: {2}{B/R}
+type_line: Enchantment
+oracle_text:
+  Players can't gain life.
+  Damage can't be prevented.
+  All damage is dealt as though its source had wither. (A source with wither deals damage to creatures in the form of -1/-1 counters.)

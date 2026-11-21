@@ -62,6 +62,7 @@ impl State {
                 pairs: Vec::new(),
                 unlocked: Vec::new(),
                 cast_via: Vec::new(),
+                spent_perm: Vec::new(),
                 prepare_copies: Vec::new(),
                 memory: Vec::new(),
                 turn_number: 0,
@@ -167,6 +168,15 @@ impl State {
     /// 702.95: the recorded pairs (validity is the game's: `Game::paired_with`).
     pub(crate) fn pairs(&self) -> &[(ObjectId, ObjectId, PlayerId)] {
         &self.core.pairs
+    }
+
+    /// 601.2h: the mana spent to cast a spell, or the spell a permanent was, by color.
+    pub(crate) fn mana_spent(&self, o: ObjectId) -> [u8; 6] {
+        self.stack_data(o)
+            .map(|d| d.spent)
+            .filter(|s| *s != [0; 6])
+            .or_else(|| self.core.spent_perm.iter().find(|(x, _)| *x == o).map(|(_, s)| *s))
+            .unwrap_or_default()
     }
 
     /// 118.9: the named alternative cost a spell, or the permanent it became, was cast with.

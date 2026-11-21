@@ -1,0 +1,11 @@
+name: Woodfall Primus
+oracle_id: 2f70f1bb-29fa-4abb-afc2-653acd0a08b9
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Creature — Treefolk Shaman
+power/toughness: 6/6
+oracle_text:
+  Trample
+  When this creature enters, destroy target noncreature permanent.
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Persist, Trample

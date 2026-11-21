@@ -1,0 +1,10 @@
+name: Cateran Enforcer
+oracle_id: a2f3139e-80f6-43fb-bdb7-d45d6eb2a652
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Horror Mercenary
+power/toughness: 4/3
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  {4}, {T}: Search your library for a Mercenary permanent card with mana value 4 or less, put it onto the battlefield, then shuffle.
+keywords: Fear

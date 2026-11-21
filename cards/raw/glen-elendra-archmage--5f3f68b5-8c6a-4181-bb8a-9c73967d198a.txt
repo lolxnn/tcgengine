@@ -1,0 +1,11 @@
+name: Glen Elendra Archmage
+oracle_id: 5f3f68b5-8c6a-4181-bb8a-9c73967d198a
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Faerie Wizard
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {U}, Sacrifice this creature: Counter target noncreature spell.
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Flying, Persist

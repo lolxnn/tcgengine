@@ -1,0 +1,10 @@
+name: Sightless Ghoul
+oracle_id: 8791adf7-16b5-4692-9eaa-0d0c58867d9d
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Soldier
+power/toughness: 2/2
+oracle_text:
+  This creature can't block.
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying

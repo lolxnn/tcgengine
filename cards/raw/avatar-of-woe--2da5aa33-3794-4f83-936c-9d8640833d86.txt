@@ -1,0 +1,11 @@
+name: Avatar of Woe
+oracle_id: 2da5aa33-3794-4f83-936c-9d8640833d86
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Creature — Avatar
+power/toughness: 6/5
+oracle_text:
+  If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  {T}: Destroy target creature. It can't be regenerated.
+keywords: Fear

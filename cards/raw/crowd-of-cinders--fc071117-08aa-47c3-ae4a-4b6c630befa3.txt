@@ -1,0 +1,10 @@
+name: Crowd of Cinders
+oracle_id: fc071117-08aa-47c3-ae4a-4b6c630befa3
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Elemental
+power/toughness: */*
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  Crowd of Cinders's power and toughness are each equal to the number of black permanents you control.
+keywords: Fear

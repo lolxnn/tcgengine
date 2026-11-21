@@ -1,0 +1,14 @@
+(card "Woodfall Primus"
+  (oracle-id "2f70f1bb-29fa-4abb-afc2-653acd0a08b9")
+  (cost {5}{G}{G}{G})
+  (types creature)
+  (subtypes treefolk shaman)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, destroy target noncreature permanent.
+  (triggered (enters x (is this))
+    (target t (permanents (not creature)))
+    (destroy t))
+  ; Persist
+  (keyword persist))

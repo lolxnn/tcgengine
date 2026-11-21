@@ -1,0 +1,15 @@
+(card "Avatar of Woe"
+  (oracle-id "2da5aa33-3794-4f83-936c-9d8640833d86")
+  (cost {6}{B}{B})
+  (types creature)
+  (subtypes avatar)
+  (pt 6 5)
+  ; If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.
+  (static :zone stack :if (>= (count (cards-in (players) graveyard creature)) 10)
+    (cost-reduction (is this) 6))
+  ; Fear
+  (keyword fear)
+  ; {T}: Destroy target creature. It can't be regenerated.
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (destroy t :no-regenerate)))

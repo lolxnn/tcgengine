@@ -1,0 +1,9 @@
+name: Razortooth Rats
+oracle_id: 72e9a207-dad9-4c51-8040-e90a36bd35e6
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Rat
+power/toughness: 2/1
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Fear

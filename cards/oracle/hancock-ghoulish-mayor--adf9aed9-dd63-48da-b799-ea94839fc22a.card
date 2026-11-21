@@ -1,0 +1,14 @@
+(card "Hancock, Ghoulish Mayor"
+  (oracle-id "adf9aed9-dd63-48da-b799-ea94839fc22a")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie mutant advisor)
+  (pt 2 1)
+  ; Each other creature you control that's a Zombie or Mutant gets +X/+X, where X is the number of
+  ; counters on Hancock.
+  (static
+    (affect (permanents (and creature other (controlled-by you) (or (subtype zombie) (subtype mutant))))
+      (modify-pt (counters this any) (counters this any))))
+  ; Undying
+  (keyword undying))

@@ -1,0 +1,13 @@
+(card "Commander Greven il-Vec"
+  (oracle-id "08fa1bee-cedf-4a29-9b02-cbdcc0926f8f")
+  (cost {3}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian human warrior)
+  (pt 7 5)
+  ; Fear
+  (keyword fear)
+  ; When Commander Greven il-Vec enters, sacrifice a creature.
+  (triggered (enters x (is this))
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (sacrifice c)))

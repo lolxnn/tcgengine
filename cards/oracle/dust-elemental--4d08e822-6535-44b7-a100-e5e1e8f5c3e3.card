@@ -1,0 +1,16 @@
+(card "Dust Elemental"
+  (oracle-id "4d08e822-6535-44b7-a100-e5e1e8f5c3e3")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 6)
+  ; Flash
+  (keyword flash)
+  ; Flying; fear
+  (keyword flying)
+  (keyword fear)
+  ; When this creature enters, return three creatures you control to their owner's hand.
+  ; (Not targeted; this creature itself may be chosen, and with fewer than three all return.)
+  (triggered (enters x (is this))
+    (choose cs (permanents (and creature (controlled-by you))) :by you :count 3)
+    (move cs :to hand)))

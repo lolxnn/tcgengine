@@ -1,0 +1,14 @@
+(card "Grievous Wound"
+  (oracle-id "4d97b9d1-1138-40da-b593-8065ea6ed7b3")
+  (cost {3}{B}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant player
+  (enchant player)
+  ; Enchanted player can't gain life.
+  (static (affect (enchanted-player) (cant-gain-life)))
+  ; Whenever enchanted player is dealt damage, they lose half their life, rounded up.
+  ; (Once per simultaneous damage event, ruling 2024-09-20; (life + 1) / 2 rounds up, and a
+  ; negative total loses no life, 107.1b.)
+  (triggered (one-or-more (dealt-damage :to-player (p (enchanted-player))))
+    (lose-life p (/ (+ (life p) 1) 2))))

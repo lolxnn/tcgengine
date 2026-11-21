@@ -1,0 +1,9 @@
+name: Dross Prowler
+oracle_id: a3122c6a-20be-4bb3-ab2f-928143378ea6
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 2/1
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Fear

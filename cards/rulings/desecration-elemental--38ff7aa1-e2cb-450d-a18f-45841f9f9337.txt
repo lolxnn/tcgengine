@@ -1,0 +1,6 @@
+name: Desecration Elemental
+oracle_id: 38ff7aa1-e2cb-450d-a18f-45841f9f9337
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If Desecration Elemental is the only creature you control when its triggered ability resolves, you’ll have to sacrifice it.
+- 2004-12-01 (wotc): This ability triggers off anyone casting a spell, including you, not just Desecration Elemental’s controller or an opponent.

@@ -1,0 +1,9 @@
+name: Gluttonous Zombie
+oracle_id: 6d329bd2-8825-4de9-b3de-749625085015
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie
+power/toughness: 3/3
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Fear

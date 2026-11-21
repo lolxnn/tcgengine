@@ -1,0 +1,10 @@
+name: Howlgeist
+oracle_id: 5a00eb94-6c0f-4f41-8c16-fc4e2f7cb9aa
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Spirit Wolf
+power/toughness: 4/2
+oracle_text:
+  Creatures with power less than this creature's power can't block it.
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying

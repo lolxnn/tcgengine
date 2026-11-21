@@ -1,0 +1,10 @@
+name: Inkfathom Witch
+oracle_id: 60b6e96a-63e6-4520-b2dd-b20b7dfbcd57
+layout: normal
+mana_cost: {1}{U/B}
+type_line: Creature — Merfolk Wizard
+power/toughness: 1/1
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  {2}{U}{B}: Each unblocked creature has base power and toughness 4/1 until end of turn.
+keywords: Fear

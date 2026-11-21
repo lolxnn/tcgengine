@@ -1,0 +1,10 @@
+name: Witch Hunt
+oracle_id: e86bd38f-7804-449d-af29-21e96a56ab30
+source: Scryfall rulings API
+
+- 2013-10-17 (wotc): Abilities that trigger whenever a player gains life can’t trigger and effects that would replace gaining life with another effect won’t apply because it’s impossible for players to gain life.
+- 2013-10-17 (wotc): If an effect sets a player’s life total to a specific number and that number is higher than the player’s current life total, that part of the effect won’t do anything. (If the number is lower than the player’s current life total, the effect will work as normal.)
+- 2013-10-17 (wotc): If you control Witch Hunt, you are not a legal target. If there are no legal targets available, the ability is removed from the stack and you retain control of Witch Hunt.
+- 2013-10-17 (wotc): Spells and abilities that would cause a player to gain life still resolve, but the life-gain part has no effect.
+- 2013-10-17 (wotc): The target is chosen at random as you put the last ability on the stack. Players can respond to this ability knowing who the target is.
+- 2013-10-17 (wotc): To choose a target at random, all possible legal targets must have an equal chance of being chosen. There are many ways to do this, including assigning each possible legal target a number and rolling a die.

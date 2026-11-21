@@ -1,0 +1,12 @@
+(card "Gleeful Arsonist"
+  (oracle-id "9025b3ce-f6ae-431d-9eb5-02d713b8c9b8")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; Whenever an opponent casts a noncreature spell, this creature deals damage equal to its power
+  ; to that player.
+  (triggered (casts s (not creature) :by (opponents))
+    (damage this (power this) (controller-of s)))
+  ; Undying
+  (keyword undying))

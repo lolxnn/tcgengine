@@ -1,0 +1,12 @@
+(card "Lesser Masticore"
+  (oracle-id "a6a257bd-ee19-4246-b997-5288e6fa41e1")
+  (cost {2})
+  (types artifact creature)
+  (subtypes masticore)
+  (pt 2 2)
+  ; As an additional cost to cast this spell, discard a card.
+  (additional-cost (cost (discard d (cards-in you hand))))
+  ; {4}: This creature deals 1 damage to target creature.
+  (activated (cost {4}) (target t creature-permanent) (damage this 1 t))
+  ; Persist
+  (keyword persist))

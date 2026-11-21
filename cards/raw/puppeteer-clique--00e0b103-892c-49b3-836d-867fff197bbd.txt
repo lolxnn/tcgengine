@@ -1,0 +1,11 @@
+name: Puppeteer Clique
+oracle_id: 00e0b103-892c-49b3-836d-867fff197bbd
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Faerie Wizard
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. At the beginning of your next end step, exile it.
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Flying, Persist

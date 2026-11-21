@@ -1,0 +1,10 @@
+name: Giant Cindermaw
+oracle_id: bd0c0e85-ff24-46c9-a547-4f633355c131
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dinosaur Beast
+power/toughness: 4/3
+oracle_text:
+  Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  Players can't gain life.
+keywords: Trample

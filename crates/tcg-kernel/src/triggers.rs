@@ -928,7 +928,24 @@ impl Game {
             log[..upto].iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
         let mut env = alloc::vec![Value::None; binds.max(l.args.len())];
         env[..l.args.len()].clone_from_slice(&l.args);
-        self.count_turn_matches(pattern, ctx, &env, start, upto + 1) as u32
+        // "Their second spell each turn", "their second card": counted per player, the one who
+        // acted (found by conversion agents: Kraum counted all opponents' spells together).
+        let actor = |i: usize| -> Option<PlayerId> {
+            match log[i].env.event {
+                Event::Draw { player, .. } => Some(player),
+                Event::Cast { spell } => log[..i].iter().rev().find_map(|e| match e.env.event {
+                    Event::Move { new: Some(n), to: Zone::Stack, controller, .. } if n == spell => controller,
+                    _ => None,
+                }),
+                _ => None,
+            }
+        };
+        match actor(upto) {
+            Some(who) => (start..=upto)
+                .filter(|&i| actor(i) == Some(who) && self.count_turn_matches(pattern, ctx, &env, i, i + 1) > 0)
+                .count() as u32,
+            None => self.count_turn_matches(pattern, ctx, &env, start, upto + 1) as u32,
+        }
     }
 }
 

@@ -1,0 +1,11 @@
+name: Rampaging Ferocidon
+oracle_id: 3e5ca524-8dd1-4f7f-a467-5210d768b8a1
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dinosaur
+power/toughness: 3/3
+oracle_text:
+  Menace
+  Players can't gain life.
+  Whenever another creature enters, this creature deals 1 damage to that creature's controller.
+keywords: Menace

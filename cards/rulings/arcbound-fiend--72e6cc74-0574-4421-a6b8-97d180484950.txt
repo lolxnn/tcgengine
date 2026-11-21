@@ -1,0 +1,6 @@
+name: Arcbound Fiend
+oracle_id: 72e6cc74-0574-4421-a6b8-97d180484950
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): The creature that’s targeted by Arcbound Fiend’s middle ability doesn’t have to have any +1/+1 counters on it. If it doesn’t have a counter on it when the ability resolves, nothing happens.
+- 2006-09-25 (wotc): If this creature gets enough -1/-1 counters put on it to cause its toughness to be 0 or less (or the damage marked on it to be lethal), modular will put a number of +1/+1 counters on the target artifact creature equal to the number of +1/+1 counters on this creature before it left the battlefield.

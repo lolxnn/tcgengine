@@ -1,0 +1,11 @@
+name: Geralf's Messenger
+oracle_id: 740f9740-aaa7-4061-86f5-85be79742541
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 3/2
+oracle_text:
+  This creature enters tapped.
+  When this creature enters, target opponent loses 2 life.
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying

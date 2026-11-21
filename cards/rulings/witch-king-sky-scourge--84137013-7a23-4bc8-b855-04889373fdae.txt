@@ -1,0 +1,5 @@
+name: Witch-king, Sky Scourge
+oracle_id: 84137013-7a23-4bc8-b855-04889373fdae
+source: Scryfall rulings API
+
+- 2023-11-03 (wotc): Use the power of the Wraiths as the triggered ability resolves to determine the value of X. If one or more of those Wraiths are no longer on the battlefield at that time, use their power from when they were last on the battlefield.

@@ -1,0 +1,5 @@
+name: Howlgeist
+oracle_id: 5a00eb94-6c0f-4f41-8c16-fc4e2f7cb9aa
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The comparison of power is performed only when blockers are declared. Increasing the power of a blocking creature (or decreasing the power of Howlgeist) after this point won’t cause any creature to stop blocking or become unblocked.

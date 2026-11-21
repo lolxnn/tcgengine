@@ -1,0 +1,10 @@
+(card "Obstinate Gargoyle"
+  (oracle-id "f3bd9bfe-847f-4ed1-88aa-6aa6b3fa7199")
+  (cost {1}{W}{B})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 2 2)
+  ; This creature has flying as long as it's modified.
+  (static (affect (permanents (and (is this) modified)) (add-ability (keyword flying))))
+  ; Persist
+  (keyword persist))

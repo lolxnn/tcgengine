@@ -1,0 +1,14 @@
+(card "Glen Elendra Archmage"
+  (oracle-id "5f3f68b5-8c6a-4181-bb8a-9c73967d198a")
+  (cost {3}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {U}, Sacrifice this creature: Counter target noncreature spell.
+  (activated (cost {U} (sacrifice s (permanents (is this))))
+    (target t (spells (not creature)))
+    (counter t))
+  ; Persist
+  (keyword persist))

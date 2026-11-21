@@ -1,0 +1,11 @@
+name: Witch-king, Sky Scourge
+oracle_id: 84137013-7a23-4bc8-b855-04889373fdae
+layout: normal
+mana_cost: {5}{B}{R}
+type_line: Legendary Creature — Wraith Noble
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever you attack with one or more Wraiths, exile the top X cards of your library, where X is their total power. You may play those cards this turn.
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Flying, Undying

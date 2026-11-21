@@ -1,0 +1,12 @@
+(card "Thunderblust"
+  (oracle-id "30d961f7-aae2-4e5a-8f83-9dc17c7dee47")
+  (cost {2}{R}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 7 2)
+  ; Haste
+  (keyword haste)
+  ; This creature has trample as long as it has a -1/-1 counter on it.
+  (static :if (> (counters this -1/-1) 0) (affect this (add-ability (keyword trample))))
+  ; Persist
+  (keyword persist))

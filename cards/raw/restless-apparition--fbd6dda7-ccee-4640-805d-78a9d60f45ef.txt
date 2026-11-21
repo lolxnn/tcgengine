@@ -1,0 +1,10 @@
+name: Restless Apparition
+oracle_id: fbd6dda7-ccee-4640-805d-78a9d60f45ef
+layout: normal
+mana_cost: {W/B}{W/B}{W/B}
+type_line: Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  {W/B}{W/B}{W/B}: This creature gets +3/+3 until end of turn.
+  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)
+keywords: Persist

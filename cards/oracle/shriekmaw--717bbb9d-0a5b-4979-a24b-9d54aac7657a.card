@@ -1,0 +1,14 @@
+(card "Shriekmaw"
+  (oracle-id "717bbb9d-0a5b-4979-a24b-9d54aac7657a")
+  (cost {4}{B})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 2)
+  ; Fear
+  (keyword fear)
+  ; When this creature enters, destroy target nonartifact, nonblack creature.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (not artifact) (not (color black)))))
+    (destroy t))
+  ; Evoke {1}{B}
+  (keyword evoke {1}{B}))

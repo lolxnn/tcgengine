@@ -1,0 +1,9 @@
+name: Prickly Boggart
+oracle_id: fa110e05-6759-4eeb-96eb-9b7a8e4a94c3
+layout: normal
+mana_cost: {B}
+type_line: Creature — Goblin Rogue
+power/toughness: 1/1
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Fear

@@ -1,0 +1,10 @@
+name: Gríma Wormtongue
+oracle_id: 8f98806e-c6b7-44af-b436-88acf36d25ec
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 1/4
+oracle_text:
+  Your opponents can't gain life.
+  {T}, Sacrifice another creature: Target player loses 1 life. If the sacrificed creature was legendary, amass Orcs 2.
+keywords: Amass

@@ -1,0 +1,7 @@
+name: Squealing Devil
+oracle_id: 9a5b404c-b55f-47ad-8f5d-322a1ec6650f
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): For this creature to not be sacrificed, {B} must have been spent on the {1}{R} mana cost. It doesn't matter if {B} is spent on {X}.
+- 2006-05-01 (wotc): If this enters in a way other than announcing it as a spell, then the appropriate mana can't have been paid, and you'll have to sacrifice it.
+- 2006-05-01 (wotc): You choose the value of X as Squealing Devil's ability resolves. X can be 0.

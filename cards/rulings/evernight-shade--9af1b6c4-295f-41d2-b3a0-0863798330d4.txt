@@ -1,0 +1,5 @@
+name: Evernight Shade
+oracle_id: 9af1b6c4-295f-41d2-b3a0-0863798330d4
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Evernight Shade's ability doesn't put +1/+1 counters on it; it just gives Evernight Shade +1/+1 until end of turn. If Evernight Shade has no +1/+1 counters on it and dies after its ability has resolved, undying will still return it to the battlefield.

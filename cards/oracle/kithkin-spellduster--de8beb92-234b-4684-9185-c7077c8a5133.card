@@ -1,0 +1,14 @@
+(card "Kithkin Spellduster"
+  (oracle-id "de8beb92-234b-4684-9185-c7077c8a5133")
+  (cost {4}{W})
+  (types creature)
+  (subtypes kithkin wizard)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; {1}{W}, Sacrifice this creature: Destroy target enchantment.
+  (activated (cost {1}{W} (sacrifice s (permanents (is this))))
+    (target t (permanents enchantment))
+    (destroy t))
+  ; Persist
+  (keyword persist))

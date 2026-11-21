@@ -1,0 +1,11 @@
+name: Quakebringer
+oracle_id: bbe41a21-f8ad-4e5c-88d8-2a41dfd32d13
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Giant Berserker
+power/toughness: 5/4
+oracle_text:
+  Your opponents can't gain life.
+  At the beginning of your upkeep, Quakebringer deals 2 damage to each opponent. This ability triggers only if Quakebringer is on the battlefield or if Quakebringer is in your graveyard and you control a Giant.
+  Foretell {2}{R}{R}
+keywords: Foretell

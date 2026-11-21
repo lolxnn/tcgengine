@@ -156,6 +156,8 @@ pub(crate) struct StackData {
     pub tax: u32,
     /// 118.9: the named alternative cost it was cast with (`:as evoke`).
     pub via: Option<alloc::string::String>,
+    /// 601.2h: the mana spent to cast it, by color (W U B R G C).
+    pub spent: [u8; 6],
 }
 
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it
@@ -419,6 +421,8 @@ pub(crate) struct Core {
     /// activated this turn ("only once each turn").
     loyalty_used: Vec<ObjectId>,
     activated: Vec<(ObjectId, u16)>,
+    /// 601.2h: the mana spent to cast the spells these permanents were.
+    spent_perm: Vec<(ObjectId, [u8; 6])>,
     /// 118.9: permanents that were spells cast with a named alternative cost.
     cast_via: Vec<(ObjectId, alloc::string::String)>,
     /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).

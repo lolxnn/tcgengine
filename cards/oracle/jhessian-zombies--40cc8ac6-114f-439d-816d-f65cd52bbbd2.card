@@ -1,0 +1,11 @@
+(card "Jhessian Zombies"
+  (oracle-id "40cc8ac6-114f-439d-816d-f65cd52bbbd2")
+  (cost {4}{U}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 4)
+  ; Fear
+  (keyword fear)
+  ; Islandcycling {2}, swampcycling {2}
+  (keyword typecycling (subtype island) {2})
+  (keyword typecycling (subtype swamp) {2}))

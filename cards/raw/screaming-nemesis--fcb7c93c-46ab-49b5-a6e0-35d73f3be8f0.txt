@@ -1,0 +1,10 @@
+name: Screaming Nemesis
+oracle_id: fcb7c93c-46ab-49b5-a6e0-35d73f3be8f0
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Spirit
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.
+keywords: Haste

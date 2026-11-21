@@ -1,0 +1,16 @@
+(card "Puppeteer Clique"
+  (oracle-id "00e0b103-892c-49b3-836d-867fff197bbd")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. At the beginning of your next end step, exile it.
+  (triggered (enters x (is this))
+    (target c (cards-in (opponents) graveyard creature))
+    (as e (move c :to battlefield :under you))
+    (effect :forever (affect e (add-ability (keyword haste))))
+    (delayed (step-begins end :of you) :once (exile e)))
+  ; Persist
+  (keyword persist))

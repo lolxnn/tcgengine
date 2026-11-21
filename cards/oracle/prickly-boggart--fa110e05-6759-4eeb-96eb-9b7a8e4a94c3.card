@@ -1,0 +1,8 @@
+(card "Prickly Boggart"
+  (oracle-id "fa110e05-6759-4eeb-96eb-9b7a8e4a94c3")
+  (cost {B})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 1 1)
+  ; Fear
+  (keyword fear))

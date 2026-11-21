@@ -1,0 +1,10 @@
+name: Grievous Wound
+oracle_id: 4d97b9d1-1138-40da-b593-8065ea6ed7b3
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant player
+  Enchanted player can't gain life.
+  Whenever enchanted player is dealt damage, they lose half their life, rounded up.
+keywords: Enchant

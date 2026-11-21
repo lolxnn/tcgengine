@@ -1,0 +1,16 @@
+(card "Gríma Wormtongue"
+  (oracle-id "8f98806e-c6b7-44af-b436-88acf36d25ec")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 1 4)
+  ; Your opponents can't gain life.
+  (static (affect (opponents) (cant-gain-life)))
+  ; {T}, Sacrifice another creature: Target player loses 1 life. If the sacrificed creature was legendary, amass Orcs 2.
+  ; (Legendary as the creature last existed on the battlefield, ruling 2023-06-16: `holds`
+  ; reads only objects still there, so the sacrifice event this turn is read, with its LKI.)
+  (activated (cost (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (target p (players))
+    (lose-life p 1)
+    (if (> (this-turn (sacrificed y (and (is s) (supertype legendary)))) 0) (amass you orc 2))))

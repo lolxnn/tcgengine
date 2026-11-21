@@ -1,0 +1,6 @@
+name: Giant Cindermaw
+oracle_id: bd0c0e85-ff24-46c9-a547-4f633355c131
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If an effect says to set a player's life total to a number that's higher than the player's current life total while Giant Cindermaw is on the battlefield, the player's life total doesn't change.
+- 2022-10-14 (wotc): Spells and abilities that cause players to gain life still resolve while Giant Cindermaw is on the battlefield. No player will gain life, but any other effects of that spell or ability will happen.

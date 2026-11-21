@@ -1,0 +1,12 @@
+(card "Order of Yawgmoth"
+  (oracle-id "c1795e9c-31c9-4892-a796-7656e09257b3")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes phyrexian zombie knight)
+  (pt 2 2)
+  ; Fear
+  (keyword fear)
+  ; Whenever this creature deals damage to a player, that player discards a card.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

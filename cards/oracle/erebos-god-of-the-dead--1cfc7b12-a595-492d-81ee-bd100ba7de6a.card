@@ -1,0 +1,15 @@
+(card "Erebos, God of the Dead"
+  (oracle-id "1cfc7b12-a595-492d-81ee-bd100ba7de6a")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 5 7)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to black is less than five, Erebos isn't a creature.
+  (static :if (< (devotion you black) 5) (affect this (set-types enchantment)))
+  ; Your opponents can't gain life.
+  (static (affect (opponents) (cant-gain-life)))
+  ; {1}{B}, Pay 2 life: Draw a card.
+  (activated (cost {1}{B} (pay-life 2)) (draw you 1)))

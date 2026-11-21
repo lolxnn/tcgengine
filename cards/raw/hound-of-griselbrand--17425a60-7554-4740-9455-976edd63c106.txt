@@ -1,0 +1,10 @@
+name: Hound of Griselbrand
+oracle_id: 17425a60-7554-4740-9455-976edd63c106
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Elemental Dog
+power/toughness: 2/2
+oracle_text:
+  Double strike
+  Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+keywords: Undying, Double strike

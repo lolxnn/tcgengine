@@ -1,0 +1,8 @@
+(card "Gravelgill Axeshark"
+  (oracle-id "2141b48d-5a04-40dd-a76b-457ac06b56c2")
+  (cost {4}{U/B})
+  (types creature)
+  (subtypes merfolk soldier)
+  (pt 3 3)
+  ; Persist
+  (keyword persist))

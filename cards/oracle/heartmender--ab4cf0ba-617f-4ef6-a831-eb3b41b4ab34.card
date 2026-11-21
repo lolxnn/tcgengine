@@ -1,0 +1,11 @@
+(card "Heartmender"
+  (oracle-id "ab4cf0ba-617f-4ef6-a831-eb3b41b4ab34")
+  (cost {2}{G/W}{G/W})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; At the beginning of your upkeep, remove a -1/-1 counter from each creature you control.
+  (triggered (step-begins upkeep :of you)
+    (remove-counters (permanents (and creature (controlled-by you))) -1/-1 1))
+  ; Persist
+  (keyword persist))

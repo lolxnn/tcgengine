@@ -1,0 +1,9 @@
+name: Severed Legion
+oracle_id: 34a8a658-a5f6-406f-99d8-c32ea2e26202
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Fear

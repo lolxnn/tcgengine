@@ -1,0 +1,7 @@
+name: Gleeful Arsonist
+oracle_id: 9025b3ce-f6ae-431d-9eb5-02d713b8c9b8
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Gleeful Arsonist's first ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2024-09-20 (wotc): If Gleeful Arsonist is no longer on the battlefield when its first ability resolves, use its power as it last existed on the battlefield to determine how much damage it deals.
+- 2024-09-20 (wotc): Once undying returns the creature, it's considered a new object with no relation to the object that it was. Auras that were attached to it won't return to the battlefield. Equipment that was attached to it will remain unattached. Any counters that were on it won't be put on the new creature.

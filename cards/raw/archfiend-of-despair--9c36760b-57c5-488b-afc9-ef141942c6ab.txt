@@ -1,0 +1,11 @@
+name: Archfiend of Despair
+oracle_id: 9c36760b-57c5-488b-afc9-ef141942c6ab
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Your opponents can't gain life.
+  At the beginning of each end step, each opponent loses life equal to the life that player lost this turn. (Damage causes loss of life.)
+keywords: Flying

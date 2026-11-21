@@ -1,0 +1,10 @@
+(card "Scuzzback Marauders"
+  (oracle-id "423a1fc2-f623-4b5f-9a3e-7f63b2f3cf5d")
+  (cost {4}{R/G})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 5 2)
+  ; Trample
+  (keyword trample)
+  ; Persist
+  (keyword persist))

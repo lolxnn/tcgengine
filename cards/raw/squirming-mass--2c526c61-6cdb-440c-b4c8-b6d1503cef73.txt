@@ -1,0 +1,9 @@
+name: Squirming Mass
+oracle_id: 2c526c61-6cdb-440c-b4c8-b6d1503cef73
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Horror
+power/toughness: 1/1
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+keywords: Fear

@@ -1,0 +1,9 @@
+name: Forsaken Wastes
+oracle_id: b9e61e68-9dc8-4295-95dc-dd66a0907c8c
+layout: normal
+mana_cost: {2}{B}
+type_line: World Enchantment
+oracle_text:
+  Players can't gain life.
+  At the beginning of each player's upkeep, that player loses 1 life.
+  Whenever this enchantment becomes the target of a spell, that spell's controller loses 5 life.

@@ -1,0 +1,8 @@
+(card "Squirming Mass"
+  (oracle-id "2c526c61-6cdb-440c-b4c8-b6d1503cef73")
+  (cost {1}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 1 1)
+  ; Fear
+  (keyword fear))

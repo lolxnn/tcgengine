@@ -1,0 +1,10 @@
+name: Guiltfeeder
+oracle_id: 0285bd20-f49e-48f7-8c8c-960f9fbe4d34
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Horror
+power/toughness: 0/4
+oracle_text:
+  Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  Whenever this creature attacks and isn't blocked, defending player loses 1 life for each card in their graveyard.
+keywords: Fear

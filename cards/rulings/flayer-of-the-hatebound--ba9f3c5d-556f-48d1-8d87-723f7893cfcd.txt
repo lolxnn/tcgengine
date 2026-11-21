@@ -1,0 +1,9 @@
+name: Flayer of the Hatebound
+oracle_id: ba9f3c5d-556f-48d1-8d87-723f7893cfcd
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): Flayer of the Hatebound is the source of the ability, but it may be another creature that is the source of the damage. If a black creature enters from your graveyard, the ability could target a creature with protection from black, although the damage will be prevented. It couldn't target a creature with protection from red.
+- 2011-01-22 (wotc): Flayer of the Hatebound's last ability will trigger even if a creature enters from your graveyard under another player's control.
+- 2011-01-22 (wotc): If you cast a creature card from your graveyard, that card will be put on the stack before entering. Flayer of the Hatebound won't trigger.
+- 2011-01-22 (wotc): Since damage is dealt by the creature, abilities like lifelink and deathtouch are taken into account, even if the creature has left the battlefield by the time it deals damage.
+- 2011-01-22 (wotc): The creature that entered from your graveyard deals damage equal to its current power (including any +1/+1 counters it entered with) to the target permanent or player. If it's no longer on the battlefield when the ability resolves, its last known existence on the battlefield is checked to determine its power.

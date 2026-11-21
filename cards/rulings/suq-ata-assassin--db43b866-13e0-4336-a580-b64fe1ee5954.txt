@@ -1,0 +1,5 @@
+name: Suq'Ata Assassin
+oracle_id: db43b866-13e0-4336-a580-b64fe1ee5954
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): An ability that triggers when something “attacks and isn’t blocked” triggers in the declare blockers step after blockers are declared if (1) that creature is attacking and (2) no creatures are declared to block it. It will trigger even if that creature was put onto the battlefield attacking rather than having been declared as an attacker in the declare attackers step.
