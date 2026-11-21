@@ -516,3 +516,9 @@
 (defkeyword saddle ((n int))
   (activated (cost (tap-power c (permanents (and creature other (controlled-by you))) n)) :sorcery
     (become-saddled this)))
+
+; 702.138a Escape [cost]: "You may cast this card from your graveyard by paying [cost] rather
+; than paying its mana cost." The cost is named (`(cast-via escape)`: 702.138c "escapes with",
+; "if it escaped").
+(defkeyword escape ((c cost))
+  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost (given c)) :as escape))))

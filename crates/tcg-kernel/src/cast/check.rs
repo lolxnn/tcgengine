@@ -198,6 +198,19 @@ impl Game {
                         label: None,
                     })
                 }
+                Mod::MayCastNamed { from, cost, exile, label }
+                    if crate::interp::zone_of(from) == zone && ctx.you == p =>
+                {
+                    Some(CastMode {
+                        alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
+                        exile,
+                        coupled: true,
+                        face_down: false,
+                        down_as: crate::state::FaceDown::Plain,
+                        face: CastFace::Front,
+                        label: Some(label),
+                    })
+                }
                 Mod::MayPlay if ctx.you == p => Some(CastMode {
                     alt: None,
                     exile: false,
@@ -497,6 +510,19 @@ impl Game {
 
     /// A cost with its mana-valued parts fixed (a keyword's cost parameter, 601.2f).
     pub(super) fn fix_cost(&self, ctx: Ctx, env: &[Value], mut c: Cost) -> Cost {
+        // A whole cost given by a keyword's cost parameter (escape): that cost, fixed now while
+        // the keyword's bindings are at hand.
+        if let [CostPart::Given(e)] = c.parts.as_slice()
+            && let Value::Cost(given) = self.eval(ctx, env, e)
+        {
+            let mut g = (*given).clone();
+            if let Some(m) = c.mana {
+                let mut total = g.mana.unwrap_or_default();
+                total.add(&m);
+                g.mana = Some(total);
+            }
+            c = g;
+        }
         let mut m = c.mana.unwrap_or_default();
         let mut any = c.mana.is_some();
         c.parts.retain(|part| match part {

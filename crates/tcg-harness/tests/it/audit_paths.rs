@@ -1732,3 +1732,39 @@ fn saddle() {
     d.pass_until(|g| g.turn_number() == 2);
     assert_eq!(d.game.chars(m).unwrap().power, Some(3), "until end of turn");
 }
+
+/// 702.138a Escape: cast from the graveyard for its escape cost (mana and other cards exiled), a
+/// named cost (`(cast-via escape)`: "escapes with a +1/+1 counter").
+/// CR: 702.138a, 702.138c
+#[test]
+fn escape() {
+    let src = r#"(card "Escaper" (cost {3}) (types creature) (pt 1 1)
+  (keyword escape (cost {0} (exile-from e (cards-in you graveyard (not (is this))) :count 1)))
+  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 1)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { graveyard: vec!["Escaper", "Forest"], ..Spec::default() },
+        Spec::default(),
+    );
+    let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();
+    let esc = gy.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Escaper")).unwrap().id;
+    assert!(legal(&d).contains(&Response::Cast(esc)), "castable from the graveyard");
+    let forest = gy.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Forest")).unwrap().id;
+    d.answer(Response::Cast(esc));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![Response::Object(forest)]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    let e = d.find(P0, "Escaper", true);
+    assert_eq!(d.game.chars(e).unwrap().power, Some(2), "escaped with a +1/+1 counter");
+    assert!(
+        d.game.view(Audience::Omniscient).exile.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Forest"))
+    );
+}

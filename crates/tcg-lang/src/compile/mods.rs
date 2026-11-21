@@ -290,6 +290,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         // (may-cast :from ZONE [:cost (cost …)] [:exile]): 601.3, a casting permission.
         "may-cast" => {
             let (_, named) = args(&l[1..], &["exile"]);
+            let label =
+                named.get("as").copied().flatten().map(|a| atom(a, "a cost name").map(str::to_string)).transpose()?;
             let from = zone(
                 named
                     .get("from")
@@ -301,7 +303,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 Some(c) => Some(cost(c, cx)?),
                 None => None,
             };
-            Mod::MayCast { from, cost, exile: named.contains_key("exile") }
+            match label {
+                Some(label) => Mod::MayCastNamed { from, cost, exile: named.contains_key("exile"), label },
+                None => Mod::MayCast { from, cost, exile: named.contains_key("exile") },
+            }
         }
         // (alternative-cost SPELLS (cost …)): 118.9.
         "alternative-cost" => {

@@ -3944,6 +3944,14 @@
       "text_hash": "9e22853fbbaed0ff"
     },
     {
+      "rule": "702.138a",
+      "reasoning": "Prelude keyword: a graveyard permission named escape (may-cast :as escape, Mod::MayCastNamed) for the given cost (fix_cost expands a keyword's cost parameter, CostPart::Given, while the keyword's bindings are at hand); (cast-via escape) on the spell or permanent reads it (702.138c). Test audit_paths::escape.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "b819e793917881e8"
+    },
+    {
       "rule": "702.160a",
       "reasoning": "(prototype MANA POWER TOUGHNESS) in the card language; the compiler derives the prototype definition (719.5: everything else the card's own). Blitz Automaton.",
       "code": [

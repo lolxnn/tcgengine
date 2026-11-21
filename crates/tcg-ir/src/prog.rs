@@ -1120,6 +1120,14 @@ pub enum Mod {
         cost: Option<Cost>,
         exile: bool,
     },
+    /// `MayCast` with a name for its cost (`:as escape`), recorded like a named alternative cost
+    /// (118.9: "if it escaped").
+    MayCastNamed {
+        from: ZoneName,
+        cost: Option<Cost>,
+        exile: bool,
+        label: alloc::string::String,
+    },
     /// 118.9: players may pay this rather than the mana cost of spells matching they cast.
     AltCost {
         spells: Pred,
