@@ -193,16 +193,16 @@
 </defs>
 <rect class="bg" x="0" y="0" width="1000" height="1894"/>
 <text x="16.0" y="36.0" class="h" font-size="20" text-anchor="start">tcg-engine: what the engine plays and follows</text>
-<text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-21 by scripts/coverage-map.py</text>
+<text x="984.0" y="36.0" class="m" font-size="11" text-anchor="end">generated 2026-11-22 by scripts/coverage-map.py</text>
 <text x="16.0" y="60.0" class="m" font-size="12" text-anchor="start">Each small cell is one item. Green: done; yellow: blocked by a known missing piece; grey: not attempted or not reviewed yet.</text>
-<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 5.9% (1,931 of 32,495)</text>
+<text x="16.0" y="92.0" class="h" font-size="15" text-anchor="start">Cards playable: 8.2% (2,670 of 32,495)</text>
 <text x="16.0" y="111.0" class="m" font-size="12" text-anchor="start">Every card legal in Commander or Vintage, by era of first printing. Grey cards have not been attempted; a sampled estimate says about half of them need nothing new.</text>
 <rect x="18.0" y="141.0" width="269.6" height="3.4" class="s-good"/>
-<rect x="18.0" y="144.4" width="178.6" height="3.4" class="s-good"/>
-<rect x="196.6" y="144.4" width="91.0" height="3.4" class="s-warning"/>
-<rect x="18.0" y="147.8" width="269.6" height="3.4" class="s-warning"/>
-<rect x="18.0" y="151.2" width="242.7" height="3.4" class="s-warning"/>
-<rect x="260.7" y="151.2" width="27.0" height="3.4" class="s-none"/>
+<rect x="18.0" y="144.4" width="269.6" height="3.4" class="s-good"/>
+<rect x="18.0" y="147.8" width="23.6" height="3.4" class="s-good"/>
+<rect x="41.6" y="147.8" width="246.0" height="3.4" class="s-warning"/>
+<rect x="18.0" y="151.2" width="219.1" height="3.4" class="s-warning"/>
+<rect x="237.1" y="151.2" width="50.6" height="3.4" class="s-none"/>
 <rect x="18.0" y="154.6" width="269.6" height="3.4" class="s-none"/>
 <rect x="18.0" y="158.0" width="269.6" height="3.4" class="s-none"/>
 <rect x="18.0" y="161.4" width="269.6" height="3.4" class="s-none"/>
@@ -268,10 +268,11 @@
 <rect x="18.0" y="358.9" width="171.9" height="3.4" class="grid" fill="url(#g0)"/>
 <rect x="289.6" y="141.0" width="38.7" height="3.4" class="s-good"/>
 <rect x="289.6" y="144.4" width="38.7" height="3.4" class="s-good"/>
-<rect x="289.6" y="147.8" width="38.7" height="3.4" class="s-warning"/>
+<rect x="289.6" y="147.8" width="3.2" height="3.4" class="s-good"/>
+<rect x="292.8" y="147.8" width="35.4" height="3.4" class="s-warning"/>
 <rect x="289.6" y="151.1" width="38.7" height="3.4" class="s-warning"/>
-<rect x="289.6" y="154.5" width="22.5" height="3.4" class="s-warning"/>
-<rect x="312.2" y="154.5" width="16.1" height="3.4" class="s-none"/>
+<rect x="289.6" y="154.5" width="25.8" height="3.4" class="s-warning"/>
+<rect x="315.4" y="154.5" width="12.9" height="3.4" class="s-none"/>
 <rect x="289.6" y="157.9" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="161.3" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="164.6" width="38.7" height="3.4" class="s-none"/>
@@ -313,10 +314,10 @@
 <rect x="289.6" y="281.5" width="38.7" height="3.4" class="s-good"/>
 <rect x="289.6" y="284.9" width="38.7" height="3.4" class="s-good"/>
 <rect x="289.6" y="288.2" width="38.7" height="3.4" class="s-good"/>
-<rect x="289.6" y="291.6" width="16.1" height="3.4" class="s-good"/>
-<rect x="305.7" y="291.6" width="12.9" height="3.4" class="s-warning"/>
-<rect x="318.6" y="291.6" width="9.7" height="3.4" class="s-none"/>
-<rect x="289.6" y="295.0" width="38.7" height="3.4" class="s-none"/>
+<rect x="289.6" y="291.6" width="29.0" height="3.4" class="s-good"/>
+<rect x="318.6" y="291.6" width="9.7" height="3.4" class="s-warning"/>
+<rect x="289.6" y="295.0" width="3.2" height="3.4" class="s-warning"/>
+<rect x="292.8" y="295.0" width="35.4" height="3.4" class="s-none"/>
 <rect x="289.6" y="298.3" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="301.7" width="38.7" height="3.4" class="s-none"/>
 <rect x="289.6" y="305.1" width="38.7" height="3.4" class="s-none"/>
@@ -342,18 +343,18 @@
 <text x="292.6" y="152.0" class="bl" font-size="10" text-anchor="start">Othe…</text>
 <text x="292.6" y="292.5" class="bl" font-size="10" text-anchor="start">Core…</text>
 <rect x="16.0" y="122.0" width="314.3" height="242.3" class="frame"/>
-<text x="19.0" y="135.0" class="bl" font-size="12" text-anchor="start">1993-2002: 3% (198/5,945)</text>
+<text x="19.0" y="135.0" class="bl" font-size="12" text-anchor="start">1993-2002: 4% (237/5,945)</text>
 <rect x="18.0" y="383.3" width="294.2" height="3.3" class="s-good"/>
-<rect x="18.0" y="386.6" width="201.6" height="3.3" class="s-good"/>
-<rect x="219.6" y="386.6" width="92.6" height="3.3" class="s-warning"/>
-<rect x="18.0" y="390.0" width="294.2" height="3.3" class="s-warning"/>
-<rect x="18.0" y="393.3" width="294.2" height="3.3" class="s-warning"/>
+<rect x="18.0" y="386.6" width="294.2" height="3.3" class="s-good"/>
+<rect x="18.0" y="390.0" width="294.2" height="3.3" class="s-good"/>
+<rect x="18.0" y="393.3" width="125.6" height="3.3" class="s-good"/>
+<rect x="143.6" y="393.3" width="168.6" height="3.3" class="s-warning"/>
 <rect x="18.0" y="396.6" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="400.0" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="403.3" width="294.2" height="3.3" class="s-warning"/>
 <rect x="18.0" y="406.6" width="294.2" height="3.3" class="s-warning"/>
-<rect x="18.0" y="410.0" width="49.6" height="3.3" class="s-warning"/>
-<rect x="67.6" y="410.0" width="244.6" height="3.3" class="s-none"/>
+<rect x="18.0" y="410.0" width="162.0" height="3.3" class="s-warning"/>
+<rect x="180.0" y="410.0" width="132.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="413.3" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="416.6" width="294.2" height="3.3" class="s-none"/>
 <rect x="18.0" y="420.0" width="294.2" height="3.3" class="s-none"/>
@@ -397,12 +398,11 @@
 <rect x="18.0" y="546.7" width="23.1" height="3.3" class="s-none"/>
 <rect x="18.0" y="383.3" width="294.2" height="163.4" class="grid" fill="url(#g3)"/>
 <rect x="18.0" y="546.7" width="23.1" height="3.3" class="grid" fill="url(#g3)"/>
-<rect x="314.2" y="383.3" width="5.6" height="3.5" class="s-good"/>
-<rect x="319.8" y="383.3" width="8.4" height="3.5" class="s-warning"/>
+<rect x="314.2" y="383.3" width="14.1" height="3.5" class="s-good"/>
 <rect x="314.2" y="386.8" width="14.1" height="3.5" class="s-warning"/>
 <rect x="314.2" y="390.2" width="14.1" height="3.5" class="s-warning"/>
-<rect x="314.2" y="393.7" width="2.8" height="3.5" class="s-warning"/>
-<rect x="317.0" y="393.7" width="11.3" height="3.5" class="s-none"/>
+<rect x="314.2" y="393.7" width="8.4" height="3.5" class="s-warning"/>
+<rect x="322.6" y="393.7" width="5.6" height="3.5" class="s-none"/>
 <rect x="314.2" y="397.1" width="14.1" height="3.5" class="s-none"/>
 <rect x="314.2" y="400.6" width="14.1" height="3.5" class="s-none"/>
 <rect x="314.2" y="404.0" width="14.1" height="3.5" class="s-none"/>
@@ -431,8 +431,8 @@
 <rect x="314.2" y="485.3" width="14.1" height="3.4" class="s-good"/>
 <rect x="314.2" y="488.7" width="14.1" height="3.4" class="s-good"/>
 <rect x="314.2" y="492.1" width="14.1" height="3.4" class="s-good"/>
-<rect x="314.2" y="495.5" width="8.4" height="3.4" class="s-good"/>
-<rect x="322.6" y="495.5" width="5.6" height="3.4" class="s-none"/>
+<rect x="314.2" y="495.5" width="11.3" height="3.4" class="s-good"/>
+<rect x="325.5" y="495.5" width="2.8" height="3.4" class="s-none"/>
 <rect x="314.2" y="499.0" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="502.4" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="505.8" width="14.1" height="3.4" class="s-none"/>
@@ -448,9 +448,9 @@
 <rect x="314.2" y="539.8" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="543.2" width="14.1" height="3.4" class="s-none"/>
 <rect x="314.2" y="546.6" width="8.4" height="3.4" class="s-none"/>
-<text x="21.0" y="394.3" class="bl" font-size="10" text-anchor="start">Expansions 3%</text>
+<text x="21.0" y="394.3" class="bl" font-size="10" text-anchor="start">Expansions 7%</text>
 <rect x="16.0" y="364.3" width="314.3" height="187.7" class="frame"/>
-<text x="19.0" y="377.3" class="bl" font-size="12" text-anchor="start">2003-2009: 4% (185/4,605)</text>
+<text x="19.0" y="377.3" class="bl" font-size="12" text-anchor="start">2003-2009: 7% (344/4,605)</text>
 <rect x="332.3" y="141.0" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="144.4" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="147.7" width="188.3" height="3.4" class="s-good"/>
@@ -464,16 +464,16 @@
 <rect x="332.3" y="174.6" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="177.9" width="188.3" height="3.4" class="s-good"/>
 <rect x="332.3" y="181.3" width="188.3" height="3.4" class="s-good"/>
-<rect x="332.3" y="184.6" width="115.6" height="3.4" class="s-good"/>
-<rect x="447.9" y="184.6" width="72.7" height="3.4" class="s-warning"/>
-<rect x="332.3" y="188.0" width="188.3" height="3.4" class="s-warning"/>
+<rect x="332.3" y="184.6" width="188.3" height="3.4" class="s-good"/>
+<rect x="332.3" y="188.0" width="148.7" height="3.4" class="s-good"/>
+<rect x="481.0" y="188.0" width="39.6" height="3.4" class="s-warning"/>
 <rect x="332.3" y="191.3" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="194.7" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="198.0" width="188.3" height="3.4" class="s-warning"/>
 <rect x="332.3" y="201.4" width="188.3" height="3.4" class="s-warning"/>
-<rect x="332.3" y="204.7" width="6.6" height="3.4" class="s-warning"/>
-<rect x="338.9" y="204.7" width="6.6" height="3.4" class="s-critical"/>
-<rect x="345.5" y="204.7" width="175.1" height="3.4" class="s-none"/>
+<rect x="332.3" y="204.7" width="16.5" height="3.4" class="s-warning"/>
+<rect x="348.8" y="204.7" width="6.6" height="3.4" class="s-critical"/>
+<rect x="355.4" y="204.7" width="165.2" height="3.4" class="s-none"/>
 <rect x="332.3" y="208.1" width="188.3" height="3.4" class="s-none"/>
 <rect x="332.3" y="211.5" width="188.3" height="3.4" class="s-none"/>
 <rect x="332.3" y="214.8" width="188.3" height="3.4" class="s-none"/>
@@ -510,8 +510,8 @@
 <rect x="522.6" y="150.8" width="64.1" height="3.3" class="s-good"/>
 <rect x="522.6" y="154.1" width="64.1" height="3.3" class="s-good"/>
 <rect x="522.6" y="157.4" width="64.1" height="3.3" class="s-good"/>
-<rect x="522.6" y="160.7" width="41.7" height="3.3" class="s-good"/>
-<rect x="564.3" y="160.7" width="22.4" height="3.3" class="s-none"/>
+<rect x="522.6" y="160.7" width="57.7" height="3.3" class="s-good"/>
+<rect x="580.3" y="160.7" width="6.4" height="3.3" class="s-none"/>
 <rect x="522.6" y="164.0" width="64.1" height="3.3" class="s-none"/>
 <rect x="522.6" y="167.2" width="64.1" height="3.3" class="s-none"/>
 <rect x="522.6" y="170.5" width="64.1" height="3.3" class="s-none"/>
@@ -535,9 +535,9 @@
 <rect x="522.6" y="141.0" width="64.1" height="85.3" class="grid" fill="url(#g5)"/>
 <rect x="522.6" y="226.3" width="19.2" height="3.3" class="grid" fill="url(#g5)"/>
 <rect x="522.6" y="231.6" width="64.1" height="3.3" class="s-good"/>
-<rect x="522.6" y="234.9" width="55.0" height="3.3" class="s-good"/>
-<rect x="577.6" y="234.9" width="9.2" height="3.3" class="s-warning"/>
-<rect x="522.6" y="238.3" width="64.1" height="3.3" class="s-warning"/>
+<rect x="522.6" y="234.9" width="64.1" height="3.3" class="s-good"/>
+<rect x="522.6" y="238.3" width="6.1" height="3.3" class="s-good"/>
+<rect x="528.7" y="238.3" width="58.0" height="3.3" class="s-warning"/>
 <rect x="522.6" y="241.6" width="6.1" height="3.3" class="s-warning"/>
 <rect x="528.7" y="241.6" width="58.0" height="3.3" class="s-none"/>
 <rect x="522.6" y="244.9" width="64.1" height="3.3" class="s-none"/>
@@ -548,8 +548,8 @@
 <rect x="522.6" y="261.7" width="51.9" height="3.3" class="s-none"/>
 <rect x="522.6" y="231.6" width="64.1" height="30.1" class="grid" fill="url(#g6)"/>
 <rect x="522.6" y="261.7" width="51.9" height="3.3" class="grid" fill="url(#g6)"/>
-<rect x="522.6" y="267.0" width="42.1" height="3.2" class="s-good"/>
-<rect x="564.7" y="267.0" width="6.0" height="3.2" class="s-warning"/>
+<rect x="522.6" y="267.0" width="45.1" height="3.2" class="s-good"/>
+<rect x="567.7" y="267.0" width="3.0" height="3.2" class="s-warning"/>
 <rect x="522.6" y="270.2" width="3.0" height="3.2" class="s-warning"/>
 <rect x="525.6" y="270.2" width="45.1" height="3.2" class="s-none"/>
 <rect x="522.6" y="273.4" width="48.1" height="3.2" class="s-none"/>
@@ -575,24 +575,24 @@
 <rect x="572.7" y="292.5" width="14.0" height="3.2" class="s-none"/>
 <rect x="572.7" y="295.7" width="14.0" height="3.2" class="s-none"/>
 <rect x="572.7" y="298.9" width="5.6" height="3.2" class="s-none"/>
-<text x="335.3" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 28%</text>
+<text x="335.3" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 31%</text>
 <text x="525.6" y="152.0" class="bl" font-size="10" text-anchor="start">Core sets…</text>
 <text x="525.6" y="242.6" class="bl" font-size="10" text-anchor="start">Other pro…</text>
 <text x="525.6" y="278.0" class="bl" font-size="10" text-anchor="start">Comman…</text>
 <rect x="330.3" y="122.0" width="258.5" height="182.0" class="frame"/>
-<text x="333.3" y="135.0" class="bl" font-size="12" text-anchor="start">2010-2014: 26% (962/3,673)</text>
+<text x="333.3" y="135.0" class="bl" font-size="12" text-anchor="start">2010-2014: 28% (1,040/3,673)</text>
 <rect x="332.3" y="323.0" width="161.2" height="3.4" class="s-good"/>
-<rect x="332.3" y="326.4" width="94.0" height="3.4" class="s-good"/>
-<rect x="426.3" y="326.4" width="67.2" height="3.4" class="s-warning"/>
-<rect x="332.3" y="329.8" width="161.2" height="3.4" class="s-warning"/>
-<rect x="332.3" y="333.2" width="161.2" height="3.4" class="s-warning"/>
+<rect x="332.3" y="326.4" width="161.2" height="3.4" class="s-good"/>
+<rect x="332.3" y="329.8" width="161.2" height="3.4" class="s-good"/>
+<rect x="332.3" y="333.2" width="47.0" height="3.4" class="s-good"/>
+<rect x="379.3" y="333.2" width="114.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="336.6" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="340.0" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="343.4" width="161.2" height="3.4" class="s-warning"/>
 <rect x="332.3" y="346.8" width="161.2" height="3.4" class="s-warning"/>
-<rect x="332.3" y="350.1" width="120.9" height="3.4" class="s-warning"/>
-<rect x="453.2" y="350.1" width="40.3" height="3.4" class="s-none"/>
-<rect x="332.3" y="353.5" width="161.2" height="3.4" class="s-none"/>
+<rect x="332.3" y="350.1" width="161.2" height="3.4" class="s-warning"/>
+<rect x="332.3" y="353.5" width="57.1" height="3.4" class="s-warning"/>
+<rect x="389.4" y="353.5" width="104.1" height="3.4" class="s-none"/>
 <rect x="332.3" y="356.9" width="161.2" height="3.4" class="s-none"/>
 <rect x="332.3" y="360.3" width="161.2" height="3.4" class="s-none"/>
 <rect x="332.3" y="363.7" width="161.2" height="3.4" class="s-none"/>
@@ -652,12 +652,13 @@
 <rect x="332.3" y="546.6" width="53.7" height="3.4" class="s-none"/>
 <rect x="332.3" y="323.0" width="161.2" height="223.6" class="grid" fill="url(#g8)"/>
 <rect x="332.3" y="546.6" width="53.7" height="3.4" class="grid" fill="url(#g8)"/>
-<rect x="495.5" y="323.0" width="71.7" height="3.4" class="s-good"/>
-<rect x="567.2" y="323.0" width="19.6" height="3.4" class="s-warning"/>
-<rect x="495.5" y="326.4" width="91.2" height="3.4" class="s-warning"/>
+<rect x="495.5" y="323.0" width="91.2" height="3.4" class="s-good"/>
+<rect x="495.5" y="326.4" width="29.3" height="3.4" class="s-good"/>
+<rect x="524.8" y="326.4" width="61.9" height="3.4" class="s-warning"/>
 <rect x="495.5" y="329.8" width="91.2" height="3.4" class="s-warning"/>
 <rect x="495.5" y="333.1" width="91.2" height="3.4" class="s-warning"/>
-<rect x="495.5" y="336.5" width="91.2" height="3.4" class="s-none"/>
+<rect x="495.5" y="336.5" width="13.0" height="3.4" class="s-warning"/>
+<rect x="508.5" y="336.5" width="78.2" height="3.4" class="s-none"/>
 <rect x="495.5" y="339.8" width="91.2" height="3.4" class="s-none"/>
 <rect x="495.5" y="343.2" width="91.2" height="3.4" class="s-none"/>
 <rect x="495.5" y="346.6" width="91.2" height="3.4" class="s-none"/>
@@ -682,9 +683,9 @@
 <rect x="495.5" y="410.4" width="29.3" height="3.4" class="s-none"/>
 <rect x="495.5" y="323.0" width="91.2" height="87.4" class="grid" fill="url(#g9)"/>
 <rect x="495.5" y="410.4" width="29.3" height="3.4" class="grid" fill="url(#g9)"/>
-<rect x="495.5" y="415.8" width="26.1" height="3.4" class="s-good"/>
-<rect x="521.6" y="415.8" width="55.4" height="3.4" class="s-warning"/>
-<rect x="577.0" y="415.8" width="9.8" height="3.4" class="s-none"/>
+<rect x="495.5" y="415.8" width="32.6" height="3.4" class="s-good"/>
+<rect x="528.1" y="415.8" width="55.4" height="3.4" class="s-warning"/>
+<rect x="583.5" y="415.8" width="3.3" height="3.4" class="s-none"/>
 <rect x="495.5" y="419.2" width="91.2" height="3.4" class="s-none"/>
 <rect x="495.5" y="422.6" width="91.2" height="3.4" class="s-none"/>
 <rect x="495.5" y="426.0" width="91.2" height="3.4" class="s-none"/>
@@ -702,8 +703,8 @@
 <rect x="495.5" y="466.8" width="91.2" height="3.4" class="s-none"/>
 <rect x="495.5" y="415.8" width="91.2" height="54.4" class="grid" fill="url(#g10)"/>
 <rect x="495.5" y="472.2" width="49.2" height="3.5" class="s-good"/>
-<rect x="495.5" y="475.7" width="3.1" height="3.5" class="s-good"/>
-<rect x="498.6" y="475.7" width="46.1" height="3.5" class="s-warning"/>
+<rect x="495.5" y="475.7" width="30.7" height="3.5" class="s-good"/>
+<rect x="526.2" y="475.7" width="18.4" height="3.5" class="s-warning"/>
 <rect x="495.5" y="479.3" width="49.2" height="3.5" class="s-warning"/>
 <rect x="495.5" y="482.8" width="49.2" height="3.5" class="s-warning"/>
 <rect x="495.5" y="486.3" width="49.2" height="3.5" class="s-warning"/>
@@ -729,8 +730,7 @@
 <rect x="495.5" y="546.5" width="36.9" height="3.5" class="grid" fill="url(#g11)"/>
 <rect x="546.7" y="472.2" width="40.1" height="3.5" class="s-good"/>
 <rect x="546.7" y="475.7" width="40.1" height="3.5" class="s-good"/>
-<rect x="546.7" y="479.3" width="37.0" height="3.5" class="s-good"/>
-<rect x="583.6" y="479.3" width="3.1" height="3.5" class="s-warning"/>
+<rect x="546.7" y="479.3" width="40.1" height="3.5" class="s-good"/>
 <rect x="546.7" y="482.8" width="40.1" height="3.5" class="s-warning"/>
 <rect x="546.7" y="486.3" width="40.1" height="3.5" class="s-warning"/>
 <rect x="546.7" y="489.9" width="40.1" height="3.5" class="s-warning"/>
@@ -751,18 +751,18 @@
 <rect x="546.7" y="542.9" width="40.1" height="3.5" class="s-none"/>
 <rect x="546.7" y="546.5" width="40.1" height="3.5" class="s-none"/>
 <rect x="546.7" y="472.2" width="40.1" height="77.8" class="grid" fill="url(#g12)"/>
-<text x="335.3" y="334.0" class="bl" font-size="10" text-anchor="start">Expansions 2%</text>
+<text x="335.3" y="334.0" class="bl" font-size="10" text-anchor="start">Expansions 5%</text>
 <text x="498.5" y="334.0" class="bl" font-size="10" text-anchor="start">Other products…</text>
 <text x="498.5" y="426.8" class="bl" font-size="10" text-anchor="start">Core sets 2%</text>
 <text x="498.5" y="483.2" class="bl" font-size="10" text-anchor="start">Draft …</text>
 <text x="549.7" y="483.2" class="bl" font-size="10" text-anchor="start">Comma…</text>
 <rect x="330.3" y="304.0" width="258.5" height="248.0" class="frame"/>
-<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 3% (161/5,003)</text>
+<text x="333.3" y="317.0" class="bl" font-size="12" text-anchor="start">2015-2019: 5% (270/5,003)</text>
 <rect x="590.7" y="141.0" width="391.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="144.5" width="82.4" height="3.5" class="s-good"/>
-<rect x="673.1" y="144.5" width="308.9" height="3.5" class="s-warning"/>
-<rect x="590.7" y="147.9" width="391.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="151.4" width="391.3" height="3.5" class="s-warning"/>
+<rect x="590.7" y="144.5" width="391.3" height="3.5" class="s-good"/>
+<rect x="590.7" y="147.9" width="391.3" height="3.5" class="s-good"/>
+<rect x="590.7" y="151.4" width="37.8" height="3.5" class="s-good"/>
+<rect x="628.5" y="151.4" width="353.5" height="3.5" class="s-warning"/>
 <rect x="590.7" y="154.9" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="158.4" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="161.8" width="391.3" height="3.5" class="s-warning"/>
@@ -771,9 +771,9 @@
 <rect x="590.7" y="172.3" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="175.7" width="391.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="179.2" width="391.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="182.7" width="6.9" height="3.5" class="s-warning"/>
-<rect x="597.6" y="182.7" width="99.5" height="3.5" class="s-critical"/>
-<rect x="697.1" y="182.7" width="284.9" height="3.5" class="s-none"/>
+<rect x="590.7" y="182.7" width="130.4" height="3.5" class="s-warning"/>
+<rect x="721.2" y="182.7" width="99.5" height="3.5" class="s-critical"/>
+<rect x="820.7" y="182.7" width="161.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="186.2" width="391.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="189.6" width="391.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="193.1" width="391.3" height="3.5" class="s-none"/>
@@ -831,9 +831,9 @@
 <rect x="590.7" y="366.9" width="202.5" height="3.5" class="grid" fill="url(#g13)"/>
 <rect x="590.7" y="372.3" width="158.3" height="3.5" class="s-good"/>
 <rect x="590.7" y="375.8" width="158.3" height="3.5" class="s-good"/>
-<rect x="590.7" y="379.3" width="97.7" height="3.5" class="s-good"/>
-<rect x="688.4" y="379.3" width="60.6" height="3.5" class="s-warning"/>
-<rect x="590.7" y="382.8" width="158.3" height="3.5" class="s-warning"/>
+<rect x="590.7" y="379.3" width="158.3" height="3.5" class="s-good"/>
+<rect x="590.7" y="382.8" width="107.8" height="3.5" class="s-good"/>
+<rect x="698.5" y="382.8" width="50.5" height="3.5" class="s-warning"/>
 <rect x="590.7" y="386.3" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="389.8" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="393.2" width="158.3" height="3.5" class="s-warning"/>
@@ -841,9 +841,9 @@
 <rect x="590.7" y="400.2" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="403.7" width="158.3" height="3.5" class="s-warning"/>
 <rect x="590.7" y="407.2" width="158.3" height="3.5" class="s-warning"/>
-<rect x="590.7" y="410.7" width="138.1" height="3.5" class="s-warning"/>
-<rect x="728.8" y="410.7" width="16.8" height="3.5" class="s-critical"/>
-<rect x="745.7" y="410.7" width="3.4" height="3.5" class="s-none"/>
+<rect x="590.7" y="410.7" width="124.6" height="3.5" class="s-warning"/>
+<rect x="715.3" y="410.7" width="16.8" height="3.5" class="s-critical"/>
+<rect x="732.2" y="410.7" width="16.8" height="3.5" class="s-none"/>
 <rect x="590.7" y="414.1" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="417.6" width="158.3" height="3.5" class="s-none"/>
 <rect x="590.7" y="421.1" width="158.3" height="3.5" class="s-none"/>
@@ -886,9 +886,9 @@
 <rect x="590.7" y="372.3" width="158.3" height="174.2" class="grid" fill="url(#g14)"/>
 <rect x="590.7" y="546.5" width="47.2" height="3.5" class="grid" fill="url(#g14)"/>
 <rect x="751.0" y="372.3" width="113.8" height="3.5" class="s-good"/>
-<rect x="751.0" y="375.8" width="36.8" height="3.5" class="s-good"/>
-<rect x="787.8" y="375.8" width="77.0" height="3.5" class="s-warning"/>
-<rect x="751.0" y="379.3" width="113.8" height="3.5" class="s-warning"/>
+<rect x="751.0" y="375.8" width="113.8" height="3.5" class="s-good"/>
+<rect x="751.0" y="379.3" width="107.1" height="3.5" class="s-good"/>
+<rect x="858.1" y="379.3" width="6.7" height="3.5" class="s-warning"/>
 <rect x="751.0" y="382.8" width="113.8" height="3.5" class="s-warning"/>
 <rect x="751.0" y="386.3" width="113.8" height="3.5" class="s-warning"/>
 <rect x="751.0" y="389.8" width="113.8" height="3.5" class="s-warning"/>
@@ -896,10 +896,10 @@
 <rect x="751.0" y="396.7" width="113.8" height="3.5" class="s-warning"/>
 <rect x="751.0" y="400.2" width="113.8" height="3.5" class="s-warning"/>
 <rect x="751.0" y="403.7" width="113.8" height="3.5" class="s-warning"/>
-<rect x="751.0" y="407.2" width="26.8" height="3.5" class="s-warning"/>
-<rect x="777.8" y="407.2" width="73.6" height="3.5" class="s-critical"/>
-<rect x="851.4" y="407.2" width="13.4" height="3.5" class="s-none"/>
-<rect x="751.0" y="410.7" width="113.8" height="3.5" class="s-none"/>
+<rect x="751.0" y="407.2" width="60.3" height="3.5" class="s-warning"/>
+<rect x="811.3" y="407.2" width="53.6" height="3.5" class="s-critical"/>
+<rect x="751.0" y="410.7" width="20.1" height="3.5" class="s-critical"/>
+<rect x="771.1" y="410.7" width="93.7" height="3.5" class="s-none"/>
 <rect x="751.0" y="414.1" width="113.8" height="3.5" class="s-none"/>
 <rect x="751.0" y="417.6" width="113.8" height="3.5" class="s-none"/>
 <rect x="751.0" y="421.1" width="113.8" height="3.5" class="s-none"/>
@@ -944,17 +944,17 @@
 <rect x="866.8" y="372.3" width="115.2" height="3.4" class="s-good"/>
 <rect x="866.8" y="375.8" width="115.2" height="3.4" class="s-good"/>
 <rect x="866.8" y="379.2" width="115.2" height="3.4" class="s-good"/>
-<rect x="866.8" y="382.7" width="47.4" height="3.4" class="s-good"/>
-<rect x="914.3" y="382.7" width="67.7" height="3.4" class="s-warning"/>
-<rect x="866.8" y="386.1" width="115.2" height="3.4" class="s-warning"/>
+<rect x="866.8" y="382.7" width="115.2" height="3.4" class="s-good"/>
+<rect x="866.8" y="386.1" width="37.3" height="3.4" class="s-good"/>
+<rect x="904.1" y="386.1" width="77.9" height="3.4" class="s-warning"/>
 <rect x="866.8" y="389.5" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="393.0" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="396.4" width="115.2" height="3.4" class="s-warning"/>
 <rect x="866.8" y="399.8" width="115.2" height="3.4" class="s-warning"/>
-<rect x="866.8" y="403.3" width="61.0" height="3.4" class="s-warning"/>
-<rect x="927.8" y="403.3" width="54.2" height="3.4" class="s-critical"/>
-<rect x="866.8" y="406.7" width="33.9" height="3.4" class="s-critical"/>
-<rect x="900.7" y="406.7" width="81.3" height="3.4" class="s-none"/>
+<rect x="866.8" y="403.3" width="64.4" height="3.4" class="s-warning"/>
+<rect x="931.2" y="403.3" width="50.8" height="3.4" class="s-critical"/>
+<rect x="866.8" y="406.7" width="37.3" height="3.4" class="s-critical"/>
+<rect x="904.1" y="406.7" width="77.9" height="3.4" class="s-none"/>
 <rect x="866.8" y="410.2" width="115.2" height="3.4" class="s-none"/>
 <rect x="866.8" y="413.6" width="115.2" height="3.4" class="s-none"/>
 <rect x="866.8" y="417.0" width="115.2" height="3.4" class="s-none"/>
@@ -989,9 +989,8 @@
 <rect x="866.8" y="516.7" width="44.0" height="3.4" class="s-none"/>
 <rect x="866.8" y="372.3" width="115.2" height="144.4" class="grid" fill="url(#g16)"/>
 <rect x="866.8" y="516.7" width="44.0" height="3.4" class="grid" fill="url(#g16)"/>
-<rect x="866.8" y="522.2" width="9.6" height="3.5" class="s-good"/>
-<rect x="876.4" y="522.2" width="3.2" height="3.5" class="s-warning"/>
-<rect x="879.6" y="522.2" width="102.4" height="3.5" class="s-none"/>
+<rect x="866.8" y="522.2" width="19.2" height="3.5" class="s-good"/>
+<rect x="886.0" y="522.2" width="96.0" height="3.5" class="s-none"/>
 <rect x="866.8" y="525.6" width="115.2" height="3.5" class="s-none"/>
 <rect x="866.8" y="529.1" width="115.2" height="3.5" class="s-none"/>
 <rect x="866.8" y="532.6" width="115.2" height="3.5" class="s-none"/>
@@ -1001,13 +1000,13 @@
 <rect x="866.8" y="546.5" width="112.0" height="3.5" class="s-none"/>
 <rect x="866.8" y="522.2" width="115.2" height="24.4" class="grid" fill="url(#g17)"/>
 <rect x="866.8" y="546.5" width="112.0" height="3.5" class="grid" fill="url(#g17)"/>
-<text x="593.7" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 2%</text>
-<text x="593.7" y="383.3" class="bl" font-size="10" text-anchor="start">Commander products 5%</text>
-<text x="754.0" y="383.3" class="bl" font-size="10" text-anchor="start">Other products 3%</text>
-<text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 8%</text>
-<text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 1%</text>
+<text x="593.7" y="152.0" class="bl" font-size="10" text-anchor="start">Expansions 5%</text>
+<text x="593.7" y="383.3" class="bl" font-size="10" text-anchor="start">Commander products 7%</text>
+<text x="754.0" y="383.3" class="bl" font-size="10" text-anchor="start">Other products 6%</text>
+<text x="869.8" y="383.3" class="bl" font-size="10" text-anchor="start">Draft products 10%</text>
+<text x="869.8" y="533.2" class="bl" font-size="10" text-anchor="start">Core sets 2%</text>
 <rect x="588.7" y="122.0" width="395.3" height="430.0" class="frame"/>
-<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 3% (425/13,269)</text>
+<text x="591.7" y="135.0" class="bl" font-size="12" text-anchor="start">2020-2026: 6% (779/13,269)</text>
 <rect x="16.0" y="556.0" width="12.0" height="12.0" class="s-good"/>
 <text x="33.0" y="566.0" class="t" font-size="12" text-anchor="start">playable</text>
 <rect x="103.8" y="556.0" width="12.0" height="12.0" class="s-warning"/>
@@ -1016,11 +1015,11 @@
 <text x="301.0" y="566.0" class="t" font-size="12" text-anchor="start">not attempted yet</text>
 <rect x="431.2" y="556.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="448.2" y="566.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 14.2% (451 of 3,182)</text>
+<text x="16.0" y="610.0" class="h" font-size="15" text-anchor="start">Comprehensive Rules reviewed and implemented: 15.9% (507 of 3,182)</text>
 <text x="16.0" y="629.0" class="m" font-size="12" text-anchor="start">Every numbered rule, by chapter and section. A rule counts once its implementation is written down against the rule text; grey ones may already be followed.</text>
-<rect x="18.0" y="659.0" width="17.9" height="9.8" class="s-good"/>
-<rect x="35.9" y="659.0" width="9.0" height="9.8" class="s-warning"/>
-<rect x="44.9" y="659.0" width="53.8" height="9.8" class="s-none"/>
+<rect x="18.0" y="659.0" width="35.9" height="9.8" class="s-good"/>
+<rect x="53.9" y="659.0" width="9.0" height="9.8" class="s-warning"/>
+<rect x="62.8" y="659.0" width="35.9" height="9.8" class="s-none"/>
 <rect x="18.0" y="668.8" width="80.7" height="9.8" class="s-none"/>
 <rect x="18.0" y="678.6" width="80.7" height="9.8" class="s-none"/>
 <rect x="18.0" y="688.3" width="80.7" height="9.8" class="s-none"/>
@@ -1093,11 +1092,11 @@
 <rect x="121.8" y="833.7" width="15.4" height="10.7" class="s-none"/>
 <rect x="121.8" y="791.1" width="46.2" height="42.6" class="grid" fill="url(#g25)"/>
 <rect x="121.8" y="833.7" width="15.4" height="10.7" class="grid" fill="url(#g25)"/>
-<rect x="18.0" y="846.3" width="48.4" height="10.5" class="s-good"/>
-<rect x="66.4" y="846.3" width="8.1" height="10.5" class="s-good-untested"/>
-<rect x="18.0" y="856.8" width="8.1" height="10.5" class="s-good-untested"/>
-<rect x="26.1" y="856.8" width="8.1" height="10.5" class="s-critical"/>
-<rect x="34.1" y="856.8" width="40.3" height="10.5" class="s-none"/>
+<rect x="18.0" y="846.3" width="56.4" height="10.5" class="s-good"/>
+<rect x="18.0" y="856.8" width="16.1" height="10.5" class="s-good"/>
+<rect x="34.1" y="856.8" width="16.1" height="10.5" class="s-good-untested"/>
+<rect x="50.2" y="856.8" width="8.1" height="10.5" class="s-critical"/>
+<rect x="58.3" y="856.8" width="16.1" height="10.5" class="s-none"/>
 <rect x="18.0" y="867.2" width="56.4" height="10.5" class="s-none"/>
 <rect x="18.0" y="877.7" width="32.2" height="10.5" class="s-none"/>
 <rect x="18.0" y="846.3" width="56.4" height="31.4" class="grid" fill="url(#g26)"/>
@@ -1130,9 +1129,8 @@
 <rect x="18.0" y="987.7" width="25.8" height="10.3" class="s-none"/>
 <rect x="18.0" y="946.5" width="34.4" height="41.2" class="grid" fill="url(#g30)"/>
 <rect x="18.0" y="987.7" width="25.8" height="10.3" class="grid" fill="url(#g30)"/>
-<rect x="54.4" y="890.2" width="29.7" height="11.8" class="s-good"/>
-<rect x="84.1" y="890.2" width="7.4" height="11.8" class="s-good-untested"/>
-<rect x="91.5" y="890.2" width="7.4" height="11.8" class="s-none"/>
+<rect x="54.4" y="890.2" width="37.2" height="11.8" class="s-good"/>
+<rect x="91.5" y="890.2" width="7.4" height="11.8" class="s-good-untested"/>
 <rect x="54.4" y="901.9" width="44.6" height="11.8" class="s-none"/>
 <rect x="54.4" y="913.7" width="37.2" height="11.8" class="s-none"/>
 <rect x="54.4" y="890.2" width="44.6" height="23.6" class="grid" fill="url(#g31)"/>
@@ -1149,10 +1147,9 @@
 <rect x="54.4" y="986.9" width="29.7" height="11.1" class="s-none"/>
 <rect x="54.4" y="964.8" width="44.6" height="22.1" class="grid" fill="url(#g33)"/>
 <rect x="54.4" y="986.9" width="29.7" height="11.1" class="grid" fill="url(#g33)"/>
-<rect x="101.0" y="890.2" width="16.8" height="10.3" class="s-good"/>
-<rect x="117.8" y="890.2" width="8.4" height="10.3" class="s-warning"/>
-<rect x="126.2" y="890.2" width="8.4" height="10.3" class="s-none"/>
-<rect x="101.0" y="900.4" width="33.7" height="10.3" class="s-none"/>
+<rect x="101.0" y="890.2" width="33.7" height="10.3" class="s-good"/>
+<rect x="101.0" y="900.4" width="8.4" height="10.3" class="s-warning"/>
+<rect x="109.4" y="900.4" width="25.3" height="10.3" class="s-none"/>
 <rect x="101.0" y="910.7" width="33.7" height="10.3" class="s-none"/>
 <rect x="101.0" y="920.9" width="25.3" height="10.3" class="s-none"/>
 <rect x="101.0" y="890.2" width="33.7" height="30.8" class="grid" fill="url(#g34)"/>
@@ -1216,7 +1213,7 @@
 <text x="136.1" y="944.2" class="bl" font-size="10" text-anchor="start">105 …</text>
 <text x="136.1" y="966.5" class="bl" font-size="10" text-anchor="start">112 …</text>
 <rect x="16.0" y="640.0" width="153.9" height="360.0" class="frame"/>
-<text x="19.0" y="653.0" class="bl" font-size="12" text-anchor="start">1. Game Concepts: 15%…</text>
+<text x="19.0" y="653.0" class="bl" font-size="12" text-anchor="start">1. Game Concepts: 17%…</text>
 <rect x="171.9" y="659.0" width="47.6" height="9.7" class="s-good"/>
 <rect x="171.9" y="668.7" width="23.8" height="9.7" class="s-good"/>
 <rect x="195.7" y="668.7" width="23.8" height="9.7" class="s-none"/>
@@ -1287,9 +1284,9 @@
 <rect x="171.9" y="805.8" width="24.4" height="9.2" class="s-none"/>
 <rect x="171.9" y="778.3" width="57.0" height="27.5" class="grid" fill="url(#g56)"/>
 <rect x="171.9" y="805.8" width="24.4" height="9.2" class="grid" fill="url(#g56)"/>
-<rect x="230.9" y="778.3" width="23.6" height="9.2" class="s-good"/>
-<rect x="254.5" y="778.3" width="7.9" height="9.2" class="s-warning"/>
-<rect x="262.3" y="778.3" width="15.7" height="9.2" class="s-none"/>
+<rect x="230.9" y="778.3" width="31.4" height="9.2" class="s-good"/>
+<rect x="262.3" y="778.3" width="7.9" height="9.2" class="s-warning"/>
+<rect x="270.2" y="778.3" width="7.9" height="9.2" class="s-none"/>
 <rect x="230.9" y="787.5" width="47.1" height="9.2" class="s-none"/>
 <rect x="230.9" y="796.7" width="47.1" height="9.2" class="s-none"/>
 <rect x="230.9" y="805.8" width="15.7" height="9.2" class="s-none"/>
@@ -1373,8 +1370,7 @@
 <text x="250.4" y="828.0" class="bl" font-size="10" text-anchor="start">302…</text>
 <rect x="169.9" y="759.3" width="110.1" height="163.1" class="frame"/>
 <text x="172.9" y="772.3" class="bl" font-size="12" text-anchor="start">3. Card Types:…</text>
-<rect x="171.9" y="941.4" width="30.6" height="9.4" class="s-good"/>
-<rect x="202.5" y="941.4" width="7.6" height="9.4" class="s-none"/>
+<rect x="171.9" y="941.4" width="38.2" height="9.4" class="s-good"/>
 <rect x="171.9" y="950.9" width="38.2" height="9.4" class="s-none"/>
 <rect x="171.9" y="960.3" width="38.2" height="9.4" class="s-none"/>
 <rect x="171.9" y="969.7" width="38.2" height="9.4" class="s-none"/>
@@ -1419,7 +1415,7 @@
 <text x="215.1" y="952.4" class="bl" font-size="10" text-anchor="start">405…</text>
 <text x="215.1" y="986.6" class="bl" font-size="10" text-anchor="start">406…</text>
 <rect x="169.9" y="922.4" width="110.1" height="77.6" class="frame"/>
-<text x="172.9" y="935.4" class="bl" font-size="12" text-anchor="start">4. Zones: 12% …</text>
+<text x="172.9" y="935.4" class="bl" font-size="12" text-anchor="start">4. Zones: 13% …</text>
 <rect x="282.1" y="659.0" width="61.8" height="8.9" class="s-good"/>
 <rect x="282.1" y="667.9" width="35.3" height="8.9" class="s-good"/>
 <rect x="317.4" y="667.9" width="8.8" height="8.9" class="s-good-untested"/>
@@ -1497,9 +1493,10 @@
 <text x="283.1" y="653.0" class="bl" font-size="12" text-anchor="start">5. Turn Structure: …</text>
 <rect x="282.1" y="774.1" width="73.1" height="10.1" class="s-good"/>
 <rect x="282.1" y="784.2" width="73.1" height="10.1" class="s-good"/>
-<rect x="282.1" y="794.2" width="9.1" height="10.1" class="s-warning"/>
-<rect x="291.2" y="794.2" width="9.1" height="10.1" class="s-critical"/>
-<rect x="300.3" y="794.2" width="54.8" height="10.1" class="s-none"/>
+<rect x="282.1" y="794.2" width="18.3" height="10.1" class="s-good"/>
+<rect x="300.3" y="794.2" width="9.1" height="10.1" class="s-warning"/>
+<rect x="309.5" y="794.2" width="9.1" height="10.1" class="s-critical"/>
+<rect x="318.6" y="794.2" width="36.6" height="10.1" class="s-none"/>
 <rect x="282.1" y="804.3" width="73.1" height="10.1" class="s-none"/>
 <rect x="282.1" y="814.3" width="73.1" height="10.1" class="s-none"/>
 <rect x="282.1" y="824.4" width="64.0" height="10.1" class="s-none"/>
@@ -1526,9 +1523,10 @@
 <rect x="282.1" y="886.7" width="55.5" height="10.1" class="s-none"/>
 <rect x="282.1" y="836.4" width="55.5" height="60.3" class="grid" fill="url(#g98)"/>
 <rect x="339.6" y="836.4" width="41.2" height="10.1" class="s-good"/>
-<rect x="339.6" y="846.5" width="24.7" height="10.1" class="s-good"/>
-<rect x="364.3" y="846.5" width="16.5" height="10.1" class="s-warning"/>
-<rect x="339.6" y="856.5" width="41.2" height="10.1" class="s-none"/>
+<rect x="339.6" y="846.5" width="32.9" height="10.1" class="s-good"/>
+<rect x="372.5" y="846.5" width="8.2" height="10.1" class="s-warning"/>
+<rect x="339.6" y="856.5" width="8.2" height="10.1" class="s-warning"/>
+<rect x="347.8" y="856.5" width="32.9" height="10.1" class="s-none"/>
 <rect x="339.6" y="866.6" width="41.2" height="10.1" class="s-none"/>
 <rect x="339.6" y="876.6" width="41.2" height="10.1" class="s-none"/>
 <rect x="339.6" y="886.7" width="16.5" height="10.1" class="s-none"/>
@@ -1558,10 +1556,10 @@
 <rect x="282.1" y="987.3" width="32.2" height="10.7" class="s-none"/>
 <rect x="282.1" y="955.3" width="40.3" height="32.1" class="grid" fill="url(#g102)"/>
 <rect x="282.1" y="987.3" width="32.2" height="10.7" class="grid" fill="url(#g102)"/>
-<rect x="324.4" y="898.8" width="25.5" height="9.9" class="s-good"/>
-<rect x="349.8" y="898.8" width="8.5" height="9.9" class="s-warning"/>
-<rect x="324.4" y="908.6" width="8.5" height="9.9" class="s-critical"/>
-<rect x="332.9" y="908.6" width="25.5" height="9.9" class="s-none"/>
+<rect x="324.4" y="898.8" width="34.0" height="9.9" class="s-good"/>
+<rect x="324.4" y="908.6" width="8.5" height="9.9" class="s-warning"/>
+<rect x="332.9" y="908.6" width="8.5" height="9.9" class="s-critical"/>
+<rect x="341.4" y="908.6" width="17.0" height="9.9" class="s-none"/>
 <rect x="324.4" y="918.5" width="34.0" height="9.9" class="s-none"/>
 <rect x="324.4" y="928.4" width="25.5" height="9.9" class="s-none"/>
 <rect x="324.4" y="898.8" width="34.0" height="29.6" class="grid" fill="url(#g103)"/>
@@ -1628,11 +1626,10 @@
 <text x="283.1" y="768.1" class="bl" font-size="12" text-anchor="start">6. Spells, Abilitie…</text>
 <rect x="424.7" y="659.0" width="232.5" height="10.3" class="s-good"/>
 <rect x="424.7" y="669.3" width="232.5" height="10.3" class="s-good"/>
-<rect x="424.7" y="679.5" width="125.9" height="10.3" class="s-good"/>
-<rect x="550.6" y="679.5" width="77.5" height="10.3" class="s-good-untested"/>
-<rect x="628.1" y="679.5" width="29.1" height="10.3" class="s-warning"/>
-<rect x="424.7" y="689.8" width="19.4" height="10.3" class="s-warning"/>
-<rect x="444.1" y="689.8" width="213.1" height="10.3" class="s-none"/>
+<rect x="424.7" y="679.5" width="232.5" height="10.3" class="s-good"/>
+<rect x="424.7" y="689.8" width="116.2" height="10.3" class="s-good"/>
+<rect x="541.0" y="689.8" width="67.8" height="10.3" class="s-good-untested"/>
+<rect x="608.8" y="689.8" width="48.4" height="10.3" class="s-warning"/>
 <rect x="424.7" y="700.1" width="232.5" height="10.3" class="s-none"/>
 <rect x="424.7" y="710.4" width="232.5" height="10.3" class="s-none"/>
 <rect x="424.7" y="720.6" width="232.5" height="10.3" class="s-none"/>
@@ -1665,10 +1662,10 @@
 <rect x="424.7" y="659.0" width="232.5" height="328.7" class="grid" fill="url(#g112)"/>
 <rect x="424.7" y="987.7" width="58.1" height="10.3" class="grid" fill="url(#g112)"/>
 <rect x="659.2" y="659.0" width="230.6" height="10.3" class="s-good"/>
-<rect x="659.2" y="669.3" width="153.8" height="10.3" class="s-good"/>
-<rect x="812.9" y="669.3" width="9.6" height="10.3" class="s-good-untested"/>
-<rect x="822.6" y="669.3" width="9.6" height="10.3" class="s-warning"/>
-<rect x="832.2" y="669.3" width="57.7" height="10.3" class="s-none"/>
+<rect x="659.2" y="669.3" width="182.6" height="10.3" class="s-good"/>
+<rect x="841.8" y="669.3" width="9.6" height="10.3" class="s-good-untested"/>
+<rect x="851.4" y="669.3" width="9.6" height="10.3" class="s-warning"/>
+<rect x="861.0" y="669.3" width="28.8" height="10.3" class="s-none"/>
 <rect x="659.2" y="679.5" width="230.6" height="10.3" class="s-none"/>
 <rect x="659.2" y="689.8" width="230.6" height="10.3" class="s-none"/>
 <rect x="659.2" y="700.1" width="230.6" height="10.3" class="s-none"/>
@@ -1711,10 +1708,9 @@
 <rect x="659.2" y="987.6" width="35.2" height="10.4" class="s-none"/>
 <rect x="659.2" y="935.9" width="52.8" height="51.8" class="grid" fill="url(#g116)"/>
 <rect x="659.2" y="987.6" width="35.2" height="10.4" class="grid" fill="url(#g116)"/>
-<rect x="714.0" y="794.4" width="43.5" height="9.1" class="s-good"/>
-<rect x="757.4" y="794.4" width="8.7" height="9.1" class="s-warning"/>
-<rect x="766.1" y="794.4" width="17.4" height="9.1" class="s-none"/>
-<rect x="714.0" y="803.5" width="69.6" height="9.1" class="s-none"/>
+<rect x="714.0" y="794.4" width="69.6" height="9.1" class="s-good"/>
+<rect x="714.0" y="803.5" width="8.7" height="9.1" class="s-warning"/>
+<rect x="722.7" y="803.5" width="60.9" height="9.1" class="s-none"/>
 <rect x="714.0" y="812.7" width="69.6" height="9.1" class="s-none"/>
 <rect x="714.0" y="821.8" width="69.6" height="9.1" class="s-none"/>
 <rect x="714.0" y="830.9" width="8.7" height="9.1" class="s-none"/>
@@ -1727,9 +1723,10 @@
 <rect x="785.5" y="794.4" width="56.6" height="34.2" class="grid" fill="url(#g118)"/>
 <rect x="785.5" y="828.6" width="48.5" height="11.4" class="grid" fill="url(#g118)"/>
 <rect x="844.1" y="794.4" width="45.7" height="11.4" class="s-good"/>
-<rect x="844.1" y="805.8" width="7.6" height="11.4" class="s-warning"/>
-<rect x="851.7" y="805.8" width="7.6" height="11.4" class="s-critical"/>
-<rect x="859.3" y="805.8" width="30.5" height="11.4" class="s-none"/>
+<rect x="844.1" y="805.8" width="22.9" height="11.4" class="s-good"/>
+<rect x="867.0" y="805.8" width="7.6" height="11.4" class="s-warning"/>
+<rect x="874.6" y="805.8" width="7.6" height="11.4" class="s-critical"/>
+<rect x="882.2" y="805.8" width="7.6" height="11.4" class="s-none"/>
 <rect x="844.1" y="817.2" width="45.7" height="11.4" class="s-none"/>
 <rect x="844.1" y="828.6" width="30.5" height="11.4" class="s-none"/>
 <rect x="844.1" y="794.4" width="45.7" height="34.2" class="grid" fill="url(#g119)"/>
@@ -1798,8 +1795,9 @@
 <rect x="761.0" y="935.7" width="30.5" height="12.1" class="s-none"/>
 <rect x="761.0" y="947.8" width="30.5" height="12.1" class="s-none"/>
 <rect x="761.0" y="923.7" width="30.5" height="36.2" class="grid" fill="url(#g129)"/>
-<rect x="761.0" y="961.8" width="30.5" height="12.1" class="s-none"/>
-<rect x="761.0" y="973.9" width="30.5" height="12.1" class="s-none"/>
+<rect x="761.0" y="961.8" width="30.5" height="12.1" class="s-good"/>
+<rect x="761.0" y="973.9" width="7.6" height="12.1" class="s-good"/>
+<rect x="768.7" y="973.9" width="22.9" height="12.1" class="s-none"/>
 <rect x="761.0" y="985.9" width="30.5" height="12.1" class="s-none"/>
 <rect x="761.0" y="961.8" width="30.5" height="36.2" class="grid" fill="url(#g130)"/>
 <rect x="793.5" y="885.5" width="9.0" height="10.2" class="s-critical"/>
@@ -1807,8 +1805,9 @@
 <rect x="793.5" y="895.7" width="36.1" height="10.2" class="s-none"/>
 <rect x="793.5" y="905.9" width="36.1" height="10.2" class="s-none"/>
 <rect x="793.5" y="885.5" width="36.1" height="30.6" class="grid" fill="url(#g131)"/>
-<rect x="831.6" y="885.5" width="29.7" height="10.2" class="s-none"/>
-<rect x="831.6" y="895.7" width="29.7" height="10.2" class="s-none"/>
+<rect x="831.6" y="885.5" width="29.7" height="10.2" class="s-good"/>
+<rect x="831.6" y="895.7" width="14.9" height="10.2" class="s-good"/>
+<rect x="846.4" y="895.7" width="14.9" height="10.2" class="s-none"/>
 <rect x="831.6" y="905.9" width="14.9" height="10.2" class="s-none"/>
 <rect x="831.6" y="885.5" width="29.7" height="20.4" class="grid" fill="url(#g132)"/>
 <rect x="831.6" y="905.9" width="14.9" height="10.2" class="grid" fill="url(#g132)"/>
@@ -1864,8 +1863,8 @@
 <rect x="879.6" y="983.1" width="5.1" height="14.9" class="s-good-untested"/>
 <rect x="884.7" y="983.1" width="5.1" height="14.9" class="s-none"/>
 <rect x="879.6" y="983.1" width="10.2" height="14.9" class="grid" fill="url(#g146)"/>
-<text x="427.7" y="670.0" class="bl" font-size="10" text-anchor="start">702 Keyword Abilities 9%</text>
-<text x="662.2" y="670.0" class="bl" font-size="10" text-anchor="start">701 Keyword Actions 13%</text>
+<text x="427.7" y="670.0" class="bl" font-size="10" text-anchor="start">702 Keyword Abilities 12%</text>
+<text x="662.2" y="670.0" class="bl" font-size="10" text-anchor="start">701 Keyword Actions 14%</text>
 <text x="662.2" y="805.4" class="bl" font-size="10" text-anchor="start">704 Sta…</text>
 <text x="662.2" y="879.0" class="bl" font-size="10" text-anchor="start">700 Gen…</text>
 <text x="662.2" y="946.9" class="bl" font-size="10" text-anchor="start">712 Dou…</text>
@@ -1891,7 +1890,7 @@
 <text x="829.3" y="929.1" class="bl" font-size="10" text-anchor="start">714…</text>
 <text x="862.1" y="929.1" class="bl" font-size="10" text-anchor="start">717…</text>
 <rect x="422.7" y="640.0" width="469.1" height="360.0" class="frame"/>
-<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 12% (185/1,542)</text>
+<text x="425.7" y="653.0" class="bl" font-size="12" text-anchor="start">7. Additional Rules: 15% (227/1,542)</text>
 <rect x="893.8" y="659.0" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="668.5" width="43.9" height="9.5" class="s-none"/>
 <rect x="893.8" y="678.1" width="43.9" height="9.5" class="s-none"/>
@@ -2020,7 +2019,7 @@
 <text x="501.0" y="1014.0" class="t" font-size="12" text-anchor="start">known missing</text>
 <rect x="604.8" y="1004.0" width="12.0" height="12.0" class="s-none"/>
 <text x="621.8" y="1014.0" class="t" font-size="12" text-anchor="start">not reviewed yet</text>
-<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 377 open, 80 built, 7 quarantined</text>
+<text x="16.0" y="1058.0" class="h" font-size="15" text-anchor="start">Missing pieces: 349 open, 108 built, 7 quarantined</text>
 <text x="16.0" y="1077.0" class="m" font-size="12" text-anchor="start">Each piece the engine lacks, sized by how many cards use it (a card can need several).</text>
 <rect x="17.5" y="1106.5" width="103.6" height="137.1" class="s-good"><title>cost increases on free cast: 556 cards</title></rect>
 <text x="20.0" y="1117.0" class="bl" font-size="10" text-anchor="start">cost increases o…</text>
@@ -2084,10 +2083,10 @@
 <text x="311.3" y="1152.9" class="bl" font-size="10" text-anchor="start">shar…</text>
 <rect x="308.8" y="1178.2" width="38.1" height="34.9" class="s-warning"><title>the ring tempts you: 54 cards</title></rect>
 <text x="311.3" y="1188.7" class="bl" font-size="10" text-anchor="start">the …</text>
-<rect x="308.8" y="1214.1" width="38.1" height="34.2" class="s-good"><title>target for each player: 53 cards</title></rect>
-<text x="311.3" y="1224.6" class="bl" font-size="10" text-anchor="start">targ…</text>
-<rect x="308.8" y="1249.3" width="38.1" height="34.2" class="s-warning"><title>choose n modes: 53 cards</title></rect>
-<text x="311.3" y="1259.8" class="bl" font-size="10" text-anchor="start">choo…</text>
+<rect x="308.8" y="1214.1" width="38.1" height="34.2" class="s-good"><title>choose n modes: 53 cards</title></rect>
+<text x="311.3" y="1224.6" class="bl" font-size="10" text-anchor="start">choo…</text>
+<rect x="308.8" y="1249.3" width="38.1" height="34.2" class="s-good"><title>target for each player: 53 cards</title></rect>
+<text x="311.3" y="1259.8" class="bl" font-size="10" text-anchor="start">targ…</text>
 <rect x="308.8" y="1284.5" width="38.1" height="34.2" class="s-warning"><title>outside the game: 53 cards</title></rect>
 <text x="311.3" y="1295.0" class="bl" font-size="10" text-anchor="start">outs…</text>
 <rect x="308.8" y="1319.7" width="38.1" height="33.5" class="s-warning"><title>look at top of library any time: 52 cards</title></rect>
@@ -2120,9 +2119,9 @@
 <text x="350.4" y="1245.9" class="bl" font-size="10" text-anchor="start">copy…</text>
 <rect x="347.9" y="1266.3" width="33.5" height="29.9" class="s-good"><title>remove supertype modification: 41 cards</title></rect>
 <text x="350.4" y="1276.8" class="bl" font-size="10" text-anchor="start">remo…</text>
-<rect x="347.9" y="1297.1" width="33.5" height="29.1" class="s-warning"><title>attacker becomes unblocked trigger: 40 cards</title></rect>
+<rect x="347.9" y="1297.1" width="33.5" height="29.1" class="s-good"><title>attacker becomes unblocked trigger: 40 cards</title></rect>
 <text x="350.4" y="1307.6" class="bl" font-size="10" text-anchor="start">atta…</text>
-<rect x="347.9" y="1327.3" width="33.5" height="29.1" class="s-warning"><title>noncombat damage: 40 cards</title></rect>
+<rect x="347.9" y="1327.3" width="33.5" height="29.1" class="s-good"><title>noncombat damage: 40 cards</title></rect>
 <text x="350.4" y="1337.8" class="bl" font-size="10" text-anchor="start">nonc…</text>
 <rect x="347.9" y="1357.4" width="33.5" height="29.1" class="s-warning"><title>room door unlocking: 40 cards</title></rect>
 <text x="350.4" y="1367.9" class="bl" font-size="10" text-anchor="start">room…</text>
@@ -2137,8 +2136,8 @@
 <rect x="507.2" y="1140.5" width="28.2" height="31.1" class="s-warning"><title>activate ability trigger: 36 cards</title></rect>
 <rect x="536.3" y="1140.5" width="28.2" height="31.1" class="s-warning"><title>face down predicate: 36 cards</title></rect>
 <rect x="565.5" y="1140.5" width="28.2" height="31.1" class="s-warning"><title>pt counters other than plus minus one: 36 cards</title></rect>
-<rect x="594.7" y="1140.5" width="27.3" height="31.1" class="s-warning"><title>aura enters attached: 35 cards</title></rect>
-<rect x="382.5" y="1172.6" width="28.0" height="30.3" class="s-warning"><title>specific mana spent to cast: 35 cards</title></rect>
+<rect x="594.7" y="1140.5" width="27.3" height="31.1" class="s-good"><title>specific mana spent to cast: 35 cards</title></rect>
+<rect x="382.5" y="1172.6" width="28.0" height="30.3" class="s-warning"><title>aura enters attached: 35 cards</title></rect>
 <rect x="382.5" y="1203.9" width="28.0" height="30.3" class="s-warning"><title>vote: 35 cards</title></rect>
 <rect x="382.5" y="1235.3" width="28.0" height="29.4" class="s-good"><title>conditional mode count: 34 cards</title></rect>
 <rect x="382.5" y="1265.7" width="28.0" height="29.4" class="s-good"><title>must be blocked if able: 34 cards</title></rect>
@@ -2151,7 +2150,7 @@
 <rect x="470.1" y="1172.6" width="26.5" height="27.4" class="s-warning"><title>mana doesnt empty: 30 cards</title></rect>
 <rect x="497.6" y="1172.6" width="25.6" height="27.4" class="s-warning"><title>shield counters: 29 cards</title></rect>
 <rect x="524.1" y="1172.6" width="24.6" height="27.4" class="s-warning"><title>transforms into trigger: 28 cards</title></rect>
-<rect x="549.8" y="1172.6" width="23.7" height="27.4" class="s-warning"><title>dealt damage this turn predicate: 27 cards</title></rect>
+<rect x="549.8" y="1172.6" width="23.7" height="27.4" class="s-good"><title>dealt damage this turn predicate: 27 cards</title></rect>
 <rect x="574.5" y="1172.6" width="23.7" height="27.4" class="s-warning"><title>targets from single zone: 27 cards</title></rect>
 <rect x="599.2" y="1172.6" width="22.8" height="27.4" class="s-warning"><title>land played trigger: 26 cards</title></rect>
 <rect x="411.5" y="1200.9" width="22.8" height="27.4" class="s-critical"><title>the initiative: 26 cards</title></rect>
@@ -2163,11 +2162,11 @@
 <rect x="411.5" y="1362.4" width="22.8" height="24.1" class="s-warning"><title>amount of mana spent to cast: 23 cards</title></rect>
 <rect x="435.3" y="1200.9" width="23.8" height="23.1" class="s-warning"><title>cast from zone: 23 cards</title></rect>
 <rect x="435.3" y="1225.1" width="23.8" height="23.1" class="s-warning"><title>chosen objects with different values: 23 cards</title></rect>
-<rect x="435.3" y="1249.2" width="23.8" height="22.1" class="s-good"><title>can be your commander: 22 cards</title></rect>
-<rect x="435.3" y="1272.2" width="23.8" height="22.1" class="s-warning"><title>combat damage by toughness: 22 cards</title></rect>
-<rect x="435.3" y="1295.3" width="23.8" height="22.1" class="s-warning"><title>counters put by player: 22 cards</title></rect>
-<rect x="435.3" y="1318.3" width="23.8" height="22.1" class="s-warning"><title>repeated modes: 22 cards</title></rect>
-<rect x="435.3" y="1341.4" width="23.8" height="22.1" class="s-warning"><title>scry trigger: 22 cards</title></rect>
+<rect x="435.3" y="1249.2" width="23.8" height="22.1" class="s-good"><title>scry trigger: 22 cards</title></rect>
+<rect x="435.3" y="1272.2" width="23.8" height="22.1" class="s-good"><title>can be your commander: 22 cards</title></rect>
+<rect x="435.3" y="1295.3" width="23.8" height="22.1" class="s-warning"><title>combat damage by toughness: 22 cards</title></rect>
+<rect x="435.3" y="1318.3" width="23.8" height="22.1" class="s-warning"><title>counters put by player: 22 cards</title></rect>
+<rect x="435.3" y="1341.4" width="23.8" height="22.1" class="s-warning"><title>repeated modes: 22 cards</title></rect>
 <rect x="435.3" y="1364.4" width="23.8" height="22.1" class="s-warning"><title>trigger event condition: 22 cards</title></rect>
 <rect x="460.1" y="1200.9" width="23.3" height="20.4" class="s-warning"><title>event cause controller: 20 cards</title></rect>
 <rect x="484.4" y="1200.9" width="23.3" height="20.4" class="s-warning"><title>unattach non attachment permanent: 20 cards</title></rect>
@@ -2178,10 +2177,10 @@
 <rect x="601.1" y="1200.9" width="20.9" height="20.4" class="s-warning"><title>flash if additional cost: 18 cards</title></rect>
 <rect x="460.1" y="1222.3" width="20.3" height="19.7" class="s-warning"><title>cast from zone other than: 17 cards</title></rect>
 <rect x="481.4" y="1222.3" width="20.3" height="19.7" class="s-warning"><title>chosen player: 17 cards</title></rect>
-<rect x="502.7" y="1222.3" width="19.1" height="19.7" class="s-good"><title>counters as last existed: 16 cards</title></rect>
-<rect x="522.7" y="1222.3" width="19.1" height="19.7" class="s-good"><title>life lost this turn: 16 cards</title></rect>
-<rect x="542.8" y="1222.3" width="19.1" height="19.7" class="s-warning"><title>ability kind cost reduction: 16 cards</title></rect>
-<rect x="562.9" y="1222.3" width="19.1" height="19.7" class="s-warning"><title>mana spent from source type: 16 cards</title></rect>
+<rect x="502.7" y="1222.3" width="19.1" height="19.7" class="s-good"><title>mana spent from source type: 16 cards</title></rect>
+<rect x="522.7" y="1222.3" width="19.1" height="19.7" class="s-good"><title>counters as last existed: 16 cards</title></rect>
+<rect x="542.8" y="1222.3" width="19.1" height="19.7" class="s-good"><title>life lost this turn: 16 cards</title></rect>
+<rect x="562.9" y="1222.3" width="19.1" height="19.7" class="s-warning"><title>ability kind cost reduction: 16 cards</title></rect>
 <rect x="582.9" y="1222.3" width="19.1" height="19.7" class="s-warning"><title>permanent becomes aura: 16 cards</title></rect>
 <rect x="603.0" y="1222.3" width="19.1" height="19.7" class="s-warning"><title>times kicked: 16 cards</title></rect>
 <rect x="460.1" y="1243.0" width="17.7" height="19.8" class="s-good"><title>last known counters: 15 cards</title></rect>
@@ -2257,8 +2256,8 @@
 <rect x="596.0" y="1307.9" width="12.5" height="10.5" class="s-warning"><title>cost reduction for casting method: 6 cards</title></rect>
 <rect x="609.5" y="1307.9" width="12.5" height="10.5" class="s-warning"><title>once each turn cast permission: 6 cards</title></rect>
 <rect x="555.4" y="1319.4" width="12.1" height="10.9" class="s-warning"><title>sacrifice any number as additional cost: 6 cards</title></rect>
-<rect x="568.5" y="1319.4" width="9.9" height="10.9" class="s-good"><title>triggered ability functions from exile: 5 cards</title></rect>
-<rect x="579.4" y="1319.4" width="9.9" height="10.9" class="s-warning"><title>creatures that saddled this turn: 5 cards</title></rect>
+<rect x="568.5" y="1319.4" width="9.9" height="10.9" class="s-good"><title>creatures that saddled this turn: 5 cards</title></rect>
+<rect x="579.4" y="1319.4" width="9.9" height="10.9" class="s-good"><title>triggered ability functions from exile: 5 cards</title></rect>
 <rect x="590.3" y="1319.4" width="9.9" height="10.9" class="s-warning"><title>delayed trigger targets: 5 cards</title></rect>
 <rect x="601.2" y="1319.4" width="9.9" height="10.9" class="s-warning"><title>explore event pattern: 5 cards</title></rect>
 <rect x="612.1" y="1319.4" width="9.9" height="10.9" class="s-warning"><title>named cost kind reduction: 5 cards</title></rect>
@@ -2300,32 +2299,32 @@
 <rect x="592.0" y="1372.4" width="5.9" height="6.5" class="s-warning"><title>scry replacement: 2 cards</title></rect>
 <rect x="592.0" y="1380.0" width="5.9" height="6.5" class="s-warning"><title>shuffle trigger: 2 cards</title></rect>
 <rect x="598.9" y="1357.4" width="7.1" height="5.5" class="s-warning"><title>tapped by attack declaration: 2 cards</title></rect>
-<rect x="606.9" y="1357.4" width="3.0" height="5.5" class="s-warning"><title>amount of color mana spent on x: 1 cards</title></rect>
-<rect x="610.9" y="1357.4" width="3.0" height="5.5" class="s-warning"><title>attack batch attacked players: 1 cards</title></rect>
-<rect x="615.0" y="1357.4" width="3.0" height="5.5" class="s-warning"><title>batch trigger once per source: 1 cards</title></rect>
-<rect x="619.0" y="1357.4" width="3.0" height="5.5" class="s-warning"><title>block as though untapped: 1 cards</title></rect>
-<rect x="598.9" y="1363.8" width="4.5" height="3.7" class="s-warning"><title>cast from among linked: 1 cards</title></rect>
-<rect x="598.9" y="1368.6" width="4.5" height="3.7" class="s-warning"><title>choose among listed colors: 1 cards</title></rect>
-<rect x="598.9" y="1373.3" width="4.5" height="3.7" class="s-warning"><title>choose new targets by copy controller: 1 cards</title></rect>
-<rect x="598.9" y="1378.0" width="4.5" height="3.7" class="s-warning"><title>choose subtype of object: 1 cards</title></rect>
-<rect x="598.9" y="1382.8" width="4.5" height="3.7" class="s-warning"><title>commander tax alternative payment: 1 cards</title></rect>
-<rect x="604.4" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>countered spell to battlefield under control: 1 cards</title></rect>
-<rect x="609.0" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>creatures it blocked: 1 cards</title></rect>
-<rect x="613.7" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>gain activated abilities except mana: 1 cards</title></rect>
-<rect x="618.4" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>has protection predicate: 1 cards</title></rect>
-<rect x="604.4" y="1369.4" width="4.7" height="3.5" class="s-warning"><title>investigate event pattern: 1 cards</title></rect>
-<rect x="604.4" y="1373.9" width="4.7" height="3.5" class="s-warning"><title>mana added trigger: 1 cards</title></rect>
-<rect x="604.4" y="1378.5" width="4.7" height="3.5" class="s-warning"><title>mana burn: 1 cards</title></rect>
-<rect x="604.4" y="1383.0" width="4.7" height="3.5" class="s-warning"><title>must be blocked by exactly one: 1 cards</title></rect>
-<rect x="610.1" y="1369.4" width="3.3" height="5.0" class="s-warning"><title>must be blocked by n if able: 1 cards</title></rect>
-<rect x="614.4" y="1369.4" width="3.3" height="5.0" class="s-warning"><title>objects of events this turn: 1 cards</title></rect>
-<rect x="618.7" y="1369.4" width="3.3" height="5.0" class="s-warning"><title>protection from values among: 1 cards</title></rect>
-<rect x="610.1" y="1375.4" width="3.3" height="5.0" class="s-warning"><title>remove counters of any kind: 1 cards</title></rect>
-<rect x="610.1" y="1381.5" width="3.3" height="5.0" class="s-warning"><title>roll again: 1 cards</title></rect>
-<rect x="614.4" y="1375.4" width="3.3" height="5.0" class="s-warning"><title>x payable with two colors: 1 cards</title></rect>
-<rect x="618.7" y="1375.4" width="3.3" height="5.0" class="s-warning"><title>zone change caused by this ability: 1 cards</title></rect>
-<rect x="614.4" y="1381.5" width="3.3" height="5.0" class="s-warning"><title>zone change not by sacrifice: 1 cards</title></rect>
-<rect x="618.7" y="1381.5" width="3.3" height="5.0" class="s-warning"><title>copy values fixed when copied: 1 cards</title></rect>
+<rect x="606.9" y="1357.4" width="3.0" height="5.5" class="s-good"><title>copy values fixed when copied: 1 cards</title></rect>
+<rect x="610.9" y="1357.4" width="3.0" height="5.5" class="s-warning"><title>amount of color mana spent on x: 1 cards</title></rect>
+<rect x="615.0" y="1357.4" width="3.0" height="5.5" class="s-warning"><title>attack batch attacked players: 1 cards</title></rect>
+<rect x="619.0" y="1357.4" width="3.0" height="5.5" class="s-warning"><title>batch trigger once per source: 1 cards</title></rect>
+<rect x="598.9" y="1363.8" width="4.5" height="3.7" class="s-warning"><title>block as though untapped: 1 cards</title></rect>
+<rect x="598.9" y="1368.6" width="4.5" height="3.7" class="s-warning"><title>cast from among linked: 1 cards</title></rect>
+<rect x="598.9" y="1373.3" width="4.5" height="3.7" class="s-warning"><title>choose among listed colors: 1 cards</title></rect>
+<rect x="598.9" y="1378.0" width="4.5" height="3.7" class="s-warning"><title>choose new targets by copy controller: 1 cards</title></rect>
+<rect x="598.9" y="1382.8" width="4.5" height="3.7" class="s-warning"><title>choose subtype of object: 1 cards</title></rect>
+<rect x="604.4" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>commander tax alternative payment: 1 cards</title></rect>
+<rect x="609.0" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>countered spell to battlefield under control: 1 cards</title></rect>
+<rect x="613.7" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>creatures it blocked: 1 cards</title></rect>
+<rect x="618.4" y="1363.8" width="3.7" height="4.6" class="s-warning"><title>gain activated abilities except mana: 1 cards</title></rect>
+<rect x="604.4" y="1369.4" width="4.7" height="3.5" class="s-warning"><title>has protection predicate: 1 cards</title></rect>
+<rect x="604.4" y="1373.9" width="4.7" height="3.5" class="s-warning"><title>investigate event pattern: 1 cards</title></rect>
+<rect x="604.4" y="1378.5" width="4.7" height="3.5" class="s-warning"><title>mana added trigger: 1 cards</title></rect>
+<rect x="604.4" y="1383.0" width="4.7" height="3.5" class="s-warning"><title>mana burn: 1 cards</title></rect>
+<rect x="610.1" y="1369.4" width="3.3" height="5.0" class="s-warning"><title>must be blocked by exactly one: 1 cards</title></rect>
+<rect x="614.4" y="1369.4" width="3.3" height="5.0" class="s-warning"><title>must be blocked by n if able: 1 cards</title></rect>
+<rect x="618.7" y="1369.4" width="3.3" height="5.0" class="s-warning"><title>objects of events this turn: 1 cards</title></rect>
+<rect x="610.1" y="1375.4" width="3.3" height="5.0" class="s-warning"><title>protection from values among: 1 cards</title></rect>
+<rect x="610.1" y="1381.5" width="3.3" height="5.0" class="s-warning"><title>remove counters of any kind: 1 cards</title></rect>
+<rect x="614.4" y="1375.4" width="3.3" height="5.0" class="s-warning"><title>roll again: 1 cards</title></rect>
+<rect x="618.7" y="1375.4" width="3.3" height="5.0" class="s-warning"><title>x payable with two colors: 1 cards</title></rect>
+<rect x="614.4" y="1381.5" width="3.3" height="5.0" class="s-warning"><title>zone change caused by this ability: 1 cards</title></rect>
+<rect x="618.7" y="1381.5" width="3.3" height="5.0" class="s-warning"><title>zone change not by sacrifice: 1 cards</title></rect>
 <rect x="16.0" y="1088.0" width="607.5" height="300.0" class="frame"/>
 <text x="19.0" y="1101.0" class="bl" font-size="12" text-anchor="start">Rules templates (found by conversion attempts)</text>
 <rect x="625.0" y="1106.5" width="36.8" height="47.0" class="s-warning"><title>suspend: 70 cards</title></rect>
@@ -2340,40 +2339,40 @@
 <text x="627.5" y="1279.4" class="bl" font-size="10" text-anchor="start">echo</text>
 <rect x="625.0" y="1303.2" width="36.8" height="28.5" class="s-warning"><title>bestow: 43 cards</title></rect>
 <text x="627.5" y="1313.7" class="bl" font-size="10" text-anchor="start">best…</text>
-<rect x="625.0" y="1332.7" width="36.8" height="26.4" class="s-warning"><title>fear: 40 cards</title></rect>
+<rect x="625.0" y="1332.7" width="36.8" height="26.4" class="s-good"><title>fear: 40 cards</title></rect>
 <text x="627.5" y="1343.2" class="bl" font-size="10" text-anchor="start">fear</text>
 <rect x="625.0" y="1360.1" width="36.8" height="26.4" class="s-warning"><title>start your engines!: 40 cards</title></rect>
 <text x="627.5" y="1370.6" class="bl" font-size="10" text-anchor="start">star…</text>
-<rect x="662.8" y="1106.5" width="30.5" height="31.1" class="s-warning"><title>buyback: 39 cards</title></rect>
+<rect x="662.8" y="1106.5" width="30.5" height="31.1" class="s-good"><title>buyback: 39 cards</title></rect>
 <text x="665.3" y="1117.0" class="bl" font-size="10" text-anchor="start">buy…</text>
-<rect x="694.3" y="1106.5" width="30.5" height="31.1" class="s-warning"><title>plot: 39 cards</title></rect>
+<rect x="694.3" y="1106.5" width="30.5" height="31.1" class="s-good"><title>plot: 39 cards</title></rect>
 <text x="696.8" y="1117.0" class="bl" font-size="10" text-anchor="start">plot</text>
 <rect x="725.7" y="1106.5" width="29.6" height="31.1" class="s-critical"><title>venture into the dungeon: 38 cards</title></rect>
 <text x="728.2" y="1117.0" class="bl" font-size="10" text-anchor="start">ven…</text>
 <rect x="756.4" y="1106.5" width="28.8" height="31.1" class="s-warning"><title>power up: 37 cards</title></rect>
 <rect x="786.2" y="1106.5" width="28.8" height="31.1" class="s-warning"><title>toxic: 37 cards</title></rect>
-<rect x="816.1" y="1106.5" width="28.0" height="31.1" class="s-warning"><title>bushido: 36 cards</title></rect>
+<rect x="816.1" y="1106.5" width="28.0" height="31.1" class="s-good"><title>bushido: 36 cards</title></rect>
 <rect x="845.1" y="1106.5" width="28.0" height="31.1" class="s-warning"><title>earthbend: 36 cards</title></rect>
 <rect x="874.1" y="1106.5" width="28.0" height="31.1" class="s-warning"><title>exert: 36 cards</title></rect>
 <rect x="903.2" y="1106.5" width="28.0" height="31.1" class="s-warning"><title>exhaust: 36 cards</title></rect>
 <rect x="662.8" y="1138.6" width="27.6" height="31.6" class="s-warning"><title>monstrosity: 36 cards</title></rect>
-<rect x="662.8" y="1171.2" width="27.6" height="30.7" class="s-warning"><title>daybound and nightbound: 35 cards</title></rect>
-<rect x="662.8" y="1202.9" width="27.6" height="30.7" class="s-warning"><title>empower jace: 35 cards</title></rect>
-<rect x="662.8" y="1234.5" width="27.6" height="30.7" class="s-warning"><title>evoke: 35 cards</title></rect>
-<rect x="662.8" y="1266.2" width="27.6" height="29.8" class="s-warning"><title>max speed: 34 cards</title></rect>
-<rect x="662.8" y="1297.0" width="27.6" height="29.8" class="s-warning"><title>rebound: 34 cards</title></rect>
-<rect x="662.8" y="1327.8" width="27.6" height="28.9" class="s-warning"><title>incubate: 33 cards</title></rect>
-<rect x="662.8" y="1357.6" width="27.6" height="28.9" class="s-warning"><title>storm: 33 cards</title></rect>
-<rect x="691.4" y="1138.6" width="26.9" height="28.7" class="s-warning"><title>discover: 32 cards</title></rect>
-<rect x="719.3" y="1138.6" width="26.9" height="28.7" class="s-warning"><title>entwine: 32 cards</title></rect>
-<rect x="747.3" y="1138.6" width="26.9" height="28.7" class="s-warning"><title>escape: 32 cards</title></rect>
+<rect x="662.8" y="1171.2" width="27.6" height="30.7" class="s-good"><title>evoke: 35 cards</title></rect>
+<rect x="662.8" y="1202.9" width="27.6" height="30.7" class="s-warning"><title>daybound and nightbound: 35 cards</title></rect>
+<rect x="662.8" y="1234.5" width="27.6" height="30.7" class="s-warning"><title>empower jace: 35 cards</title></rect>
+<rect x="662.8" y="1266.2" width="27.6" height="29.8" class="s-good"><title>rebound: 34 cards</title></rect>
+<rect x="662.8" y="1297.0" width="27.6" height="29.8" class="s-warning"><title>max speed: 34 cards</title></rect>
+<rect x="662.8" y="1327.8" width="27.6" height="28.9" class="s-good"><title>storm: 33 cards</title></rect>
+<rect x="662.8" y="1357.6" width="27.6" height="28.9" class="s-warning"><title>incubate: 33 cards</title></rect>
+<rect x="691.4" y="1138.6" width="26.9" height="28.7" class="s-good"><title>escape: 32 cards</title></rect>
+<rect x="719.3" y="1138.6" width="26.9" height="28.7" class="s-warning"><title>discover: 32 cards</title></rect>
+<rect x="747.3" y="1138.6" width="26.9" height="28.7" class="s-warning"><title>entwine: 32 cards</title></rect>
 <rect x="775.2" y="1138.6" width="26.9" height="28.7" class="s-warning"><title>warp: 32 cards</title></rect>
-<rect x="803.1" y="1138.6" width="25.2" height="28.7" class="s-warning"><title>manifest dread: 30 cards</title></rect>
-<rect x="829.3" y="1138.6" width="25.2" height="28.7" class="s-warning"><title>saddle: 30 cards</title></rect>
+<rect x="803.1" y="1138.6" width="25.2" height="28.7" class="s-good"><title>saddle: 30 cards</title></rect>
+<rect x="829.3" y="1138.6" width="25.2" height="28.7" class="s-warning"><title>manifest dread: 30 cards</title></rect>
 <rect x="855.4" y="1138.6" width="25.2" height="28.7" class="s-warning"><title>splice: 30 cards</title></rect>
 <rect x="881.6" y="1138.6" width="24.3" height="28.7" class="s-warning"><title>clash: 29 cards</title></rect>
 <rect x="906.9" y="1138.6" width="24.3" height="28.7" class="s-warning"><title>flanking: 29 cards</title></rect>
-<rect x="691.4" y="1168.3" width="24.8" height="27.2" class="s-warning"><title>delve: 28 cards</title></rect>
+<rect x="691.4" y="1168.3" width="24.8" height="27.2" class="s-good"><title>delve: 28 cards</title></rect>
 <rect x="691.4" y="1196.4" width="24.8" height="27.2" class="s-warning"><title>horsemanship: 28 cards</title></rect>
 <rect x="691.4" y="1224.6" width="24.8" height="27.2" class="s-warning"><title>waterbend: 28 cards</title></rect>
 <rect x="691.4" y="1252.8" width="24.8" height="26.1" class="s-warning"><title>aftermath: 27 cards</title></rect>
@@ -2385,25 +2384,25 @@
 <rect x="744.6" y="1168.3" width="26.4" height="23.6" class="s-warning"><title>firebending: 26 cards</title></rect>
 <rect x="772.0" y="1168.3" width="26.4" height="23.6" class="s-warning"><title>populate: 26 cards</title></rect>
 <rect x="799.4" y="1168.3" width="26.4" height="23.6" class="s-warning"><title>soulshift: 26 cards</title></rect>
-<rect x="826.8" y="1168.3" width="25.4" height="23.6" class="s-warning"><title>adapt: 25 cards</title></rect>
-<rect x="853.1" y="1168.3" width="25.4" height="23.6" class="s-warning"><title>backup: 25 cards</title></rect>
-<rect x="879.5" y="1168.3" width="25.4" height="23.6" class="s-warning"><title>disturb: 25 cards</title></rect>
-<rect x="905.8" y="1168.3" width="25.4" height="23.6" class="s-warning"><title>gift: 25 cards</title></rect>
-<rect x="717.2" y="1192.9" width="24.3" height="24.6" class="s-warning"><title>soulbond: 25 cards</title></rect>
-<rect x="717.2" y="1218.5" width="24.3" height="23.6" class="s-warning"><title>banding: 24 cards</title></rect>
-<rect x="717.2" y="1243.1" width="24.3" height="23.6" class="s-warning"><title>craft: 24 cards</title></rect>
-<rect x="717.2" y="1267.6" width="24.3" height="23.6" class="s-warning"><title>modular: 24 cards</title></rect>
-<rect x="717.2" y="1292.2" width="24.3" height="23.6" class="s-warning"><title>persist: 24 cards</title></rect>
-<rect x="717.2" y="1316.8" width="24.3" height="22.6" class="s-warning"><title>behold: 23 cards</title></rect>
-<rect x="717.2" y="1340.4" width="24.3" height="22.6" class="s-warning"><title>bolster: 23 cards</title></rect>
+<rect x="826.8" y="1168.3" width="25.4" height="23.6" class="s-good"><title>soulbond: 25 cards</title></rect>
+<rect x="853.1" y="1168.3" width="25.4" height="23.6" class="s-warning"><title>adapt: 25 cards</title></rect>
+<rect x="879.5" y="1168.3" width="25.4" height="23.6" class="s-warning"><title>backup: 25 cards</title></rect>
+<rect x="905.8" y="1168.3" width="25.4" height="23.6" class="s-warning"><title>disturb: 25 cards</title></rect>
+<rect x="717.2" y="1192.9" width="24.3" height="24.6" class="s-warning"><title>gift: 25 cards</title></rect>
+<rect x="717.2" y="1218.5" width="24.3" height="23.6" class="s-good"><title>persist: 24 cards</title></rect>
+<rect x="717.2" y="1243.1" width="24.3" height="23.6" class="s-warning"><title>banding: 24 cards</title></rect>
+<rect x="717.2" y="1267.6" width="24.3" height="23.6" class="s-warning"><title>craft: 24 cards</title></rect>
+<rect x="717.2" y="1292.2" width="24.3" height="23.6" class="s-warning"><title>modular: 24 cards</title></rect>
+<rect x="717.2" y="1316.8" width="24.3" height="22.6" class="s-good"><title>bolster: 23 cards</title></rect>
+<rect x="717.2" y="1340.4" width="24.3" height="22.6" class="s-warning"><title>behold: 23 cards</title></rect>
 <rect x="717.2" y="1363.9" width="24.3" height="22.6" class="s-warning"><title>devour: 23 cards</title></rect>
 <rect x="742.5" y="1192.9" width="23.5" height="23.3" class="s-warning"><title>exploit: 23 cards</title></rect>
 <rect x="767.0" y="1192.9" width="23.5" height="23.3" class="s-warning"><title>improvise: 23 cards</title></rect>
 <rect x="791.5" y="1192.9" width="23.5" height="23.3" class="s-warning"><title>myriad: 23 cards</title></rect>
-<rect x="816.0" y="1192.9" width="22.5" height="23.3" class="s-warning"><title>collect evidence: 22 cards</title></rect>
-<rect x="839.5" y="1192.9" width="22.5" height="23.3" class="s-warning"><title>dash: 22 cards</title></rect>
-<rect x="862.9" y="1192.9" width="22.5" height="23.3" class="s-warning"><title>evolve: 22 cards</title></rect>
-<rect x="886.4" y="1192.9" width="22.5" height="23.3" class="s-warning"><title>undying: 22 cards</title></rect>
+<rect x="816.0" y="1192.9" width="22.5" height="23.3" class="s-good"><title>undying: 22 cards</title></rect>
+<rect x="839.5" y="1192.9" width="22.5" height="23.3" class="s-warning"><title>collect evidence: 22 cards</title></rect>
+<rect x="862.9" y="1192.9" width="22.5" height="23.3" class="s-warning"><title>dash: 22 cards</title></rect>
+<rect x="886.4" y="1192.9" width="22.5" height="23.3" class="s-warning"><title>evolve: 22 cards</title></rect>
 <rect x="909.8" y="1192.9" width="21.4" height="23.3" class="s-warning"><title>learn: 21 cards</title></rect>
 <rect x="742.5" y="1217.2" width="23.0" height="21.6" class="s-warning"><title>spree: 21 cards</title></rect>
 <rect x="742.5" y="1239.8" width="23.0" height="20.6" class="s-warning"><title>bargain: 20 cards</title></rect>
@@ -2439,7 +2438,7 @@
 <rect x="786.6" y="1277.1" width="19.4" height="18.0" class="s-warning"><title>more than meets the eye: 15 cards</title></rect>
 <rect x="786.6" y="1296.1" width="19.4" height="18.0" class="s-warning"><title>skulk: 15 cards</title></rect>
 <rect x="786.6" y="1315.2" width="19.4" height="18.0" class="s-warning"><title>umbra armor: 15 cards</title></rect>
-<rect x="786.6" y="1334.2" width="19.4" height="16.8" class="s-warning"><title>annihilator: 14 cards</title></rect>
+<rect x="786.6" y="1334.2" width="19.4" height="16.8" class="s-good"><title>annihilator: 14 cards</title></rect>
 <rect x="786.6" y="1352.0" width="19.4" height="16.8" class="s-warning"><title>dredge: 14 cards</title></rect>
 <rect x="786.6" y="1369.7" width="19.4" height="16.8" class="s-warning"><title>scavenge: 14 cards</title></rect>
 <rect x="807.0" y="1258.0" width="17.9" height="18.2" class="s-warning"><title>transmute: 14 cards</title></rect>
@@ -2535,22 +2534,22 @@
 <rect x="924.2" y="1384.3" width="7.0" height="2.2" class="s-warning"><title>transfigure: 1 cards</title></rect>
 <rect x="623.5" y="1088.0" width="309.2" height="300.0" class="frame"/>
 <text x="626.5" y="1101.0" class="bl" font-size="12" text-anchor="start">Keywords</text>
-<rect x="934.2" y="1089.5" width="48.3" height="34.8" class="s-warning"><title>prepare: 67 cards</title></rect>
+<rect x="934.2" y="1089.5" width="48.3" height="34.8" class="s-good"><title>prepare: 67 cards</title></rect>
 <text x="936.7" y="1100.0" class="bl" font-size="10" text-anchor="start">prepare</text>
 <rect x="934.2" y="1125.3" width="23.6" height="35.4" class="s-warning"><title>class: 34 cards</title></rect>
 <rect x="958.9" y="1125.3" width="23.6" height="35.4" class="s-warning"><title>mutate: 34 cards</title></rect>
-<rect x="934.2" y="1161.7" width="25.0" height="27.4" class="s-warning"><title>room: 28 cards</title></rect>
+<rect x="934.2" y="1161.7" width="25.0" height="27.4" class="s-good"><title>room: 28 cards</title></rect>
 <rect x="960.2" y="1161.7" width="22.3" height="27.4" class="s-warning"><title>leveler: 25 cards</title></rect>
 <rect x="934.2" y="1190.1" width="25.3" height="20.1" class="s-warning"><title>meld: 21 cards</title></rect>
 <rect x="934.2" y="1211.2" width="25.3" height="19.1" class="s-warning"><title>flip: 20 cards</title></rect>
-<rect x="960.5" y="1190.1" width="22.0" height="20.7" class="s-warning"><title>prototype: 19 cards</title></rect>
+<rect x="960.5" y="1190.1" width="22.0" height="20.7" class="s-good"><title>prototype: 19 cards</title></rect>
 <rect x="960.5" y="1211.8" width="16.6" height="18.5" class="s-warning"><title>case: 13 cards</title></rect>
 <rect x="978.1" y="1211.8" width="4.4" height="3.9" class="s-good"><title>adventure: 1 cards</title></rect>
 <rect x="978.1" y="1216.7" width="4.4" height="3.9" class="s-good"><title>modal_dfc: 1 cards</title></rect>
 <rect x="978.1" y="1221.5" width="4.4" height="3.9" class="s-good"><title>saga: 1 cards</title></rect>
 <rect x="978.1" y="1226.4" width="4.4" height="3.9" class="s-good"><title>split: 1 cards</title></rect>
 <rect x="932.7" y="1088.0" width="51.3" height="143.8" class="frame"/>
-<rect x="934.2" y="1233.3" width="48.3" height="27.7" class="s-warning"><title>colorless: 54 cards</title></rect>
+<rect x="934.2" y="1233.3" width="48.3" height="27.7" class="s-good"><title>colorless: 54 cards</title></rect>
 <text x="936.7" y="1243.8" class="bl" font-size="10" text-anchor="start">colorl…</text>
 <rect x="934.2" y="1261.9" width="48.3" height="27.7" class="s-warning"><title>energy: 54 cards</title></rect>
 <text x="936.7" y="1272.4" class="bl" font-size="10" text-anchor="start">energy</text>
@@ -2574,7 +2573,7 @@
 <text x="101.0" y="1402.0" class="t" font-size="12" text-anchor="start">open</text>
 <rect x="145.4" y="1392.0" width="12.0" height="12.0" class="s-critical"/>
 <text x="162.4" y="1402.0" class="t" font-size="12" text-anchor="start">quarantined</text>
-<text x="16.0" y="1446.0" class="h" font-size="15" text-anchor="start">Keywords: 61 of 235 supported, 83% of keyword uses</text>
+<text x="16.0" y="1446.0" class="h" font-size="15" text-anchor="start">Keywords: 79 of 235 supported, 85% of keyword uses</text>
 <text x="16.0" y="1465.0" class="m" font-size="12" text-anchor="start">The keyword abilities and actions (CR 702, 701) the cards use, sized by how many cards have each.</text>
 <rect x="17.5" y="1494.5" width="154.2" height="200.0" class="s-good"><title>flying: 3,176 cards</title></rect>
 <text x="20.0" y="1505.0" class="bl" font-size="10" text-anchor="start">flying 3,176</text>
@@ -2644,32 +2643,32 @@
 <rect x="639.8" y="1596.7" width="20.0" height="20.1" class="s-good"><title>infect: 45 cards</title></rect>
 <rect x="639.8" y="1617.8" width="20.0" height="19.1" class="s-good"><title>disguise: 43 cards</title></rect>
 <rect x="639.8" y="1637.9" width="20.0" height="19.1" class="s-warning"><title>bestow: 43 cards</title></rect>
-<rect x="639.8" y="1658.1" width="20.0" height="17.7" class="s-warning"><title>start your engines!: 40 cards</title></rect>
-<rect x="639.8" y="1676.8" width="20.0" height="17.7" class="s-warning"><title>fear: 40 cards</title></rect>
-<rect x="660.8" y="1523.3" width="18.9" height="18.2" class="s-warning"><title>buyback: 39 cards</title></rect>
-<rect x="680.7" y="1523.3" width="18.9" height="18.2" class="s-warning"><title>plot: 39 cards</title></rect>
+<rect x="639.8" y="1658.1" width="20.0" height="17.7" class="s-good"><title>fear: 40 cards</title></rect>
+<rect x="639.8" y="1676.8" width="20.0" height="17.7" class="s-warning"><title>start your engines!: 40 cards</title></rect>
+<rect x="660.8" y="1523.3" width="18.9" height="18.2" class="s-good"><title>buyback: 39 cards</title></rect>
+<rect x="680.7" y="1523.3" width="18.9" height="18.2" class="s-good"><title>plot: 39 cards</title></rect>
 <rect x="700.7" y="1523.3" width="17.9" height="18.2" class="s-good"><title>cascade: 37 cards</title></rect>
 <rect x="719.6" y="1523.3" width="17.9" height="18.2" class="s-warning"><title>power-up: 37 cards</title></rect>
 <rect x="738.5" y="1523.3" width="17.9" height="18.2" class="s-warning"><title>toxic: 37 cards</title></rect>
-<rect x="757.4" y="1523.3" width="17.4" height="18.2" class="s-good"><title>shadow: 36 cards</title></rect>
-<rect x="775.8" y="1523.3" width="17.4" height="18.2" class="s-good"><title>ninjutsu: 36 cards</title></rect>
-<rect x="794.3" y="1523.3" width="17.4" height="18.2" class="s-warning"><title>exhaust: 36 cards</title></rect>
-<rect x="660.8" y="1542.5" width="18.7" height="16.9" class="s-warning"><title>bushido: 36 cards</title></rect>
-<rect x="680.5" y="1542.5" width="18.2" height="16.9" class="s-good"><title>shroud: 35 cards</title></rect>
-<rect x="699.7" y="1542.5" width="18.2" height="16.9" class="s-warning"><title>evoke: 35 cards</title></rect>
+<rect x="757.4" y="1523.3" width="17.4" height="18.2" class="s-good"><title>bushido: 36 cards</title></rect>
+<rect x="775.8" y="1523.3" width="17.4" height="18.2" class="s-good"><title>shadow: 36 cards</title></rect>
+<rect x="794.3" y="1523.3" width="17.4" height="18.2" class="s-good"><title>ninjutsu: 36 cards</title></rect>
+<rect x="660.8" y="1542.5" width="18.7" height="16.9" class="s-warning"><title>exhaust: 36 cards</title></rect>
+<rect x="680.5" y="1542.5" width="18.2" height="16.9" class="s-good"><title>evoke: 35 cards</title></rect>
+<rect x="699.7" y="1542.5" width="18.2" height="16.9" class="s-good"><title>shroud: 35 cards</title></rect>
 <rect x="718.9" y="1542.5" width="18.2" height="16.9" class="s-warning"><title>daybound and nightbound: 35 cards</title></rect>
 <rect x="738.1" y="1542.5" width="17.6" height="16.9" class="s-good"><title>exalted: 34 cards</title></rect>
-<rect x="756.7" y="1542.5" width="17.6" height="16.9" class="s-warning"><title>max speed: 34 cards</title></rect>
-<rect x="775.4" y="1542.5" width="17.6" height="16.9" class="s-warning"><title>mutate: 34 cards</title></rect>
-<rect x="794.0" y="1542.5" width="17.6" height="16.9" class="s-warning"><title>rebound: 34 cards</title></rect>
-<rect x="660.8" y="1560.4" width="16.9" height="17.1" class="s-warning"><title>storm: 33 cards</title></rect>
-<rect x="660.8" y="1578.5" width="16.9" height="16.6" class="s-warning"><title>entwine: 32 cards</title></rect>
-<rect x="660.8" y="1596.1" width="16.9" height="16.6" class="s-warning"><title>escape: 32 cards</title></rect>
+<rect x="756.7" y="1542.5" width="17.6" height="16.9" class="s-good"><title>rebound: 34 cards</title></rect>
+<rect x="775.4" y="1542.5" width="17.6" height="16.9" class="s-warning"><title>max speed: 34 cards</title></rect>
+<rect x="794.0" y="1542.5" width="17.6" height="16.9" class="s-warning"><title>mutate: 34 cards</title></rect>
+<rect x="660.8" y="1560.4" width="16.9" height="17.1" class="s-good"><title>storm: 33 cards</title></rect>
+<rect x="660.8" y="1578.5" width="16.9" height="16.6" class="s-good"><title>escape: 32 cards</title></rect>
+<rect x="660.8" y="1596.1" width="16.9" height="16.6" class="s-warning"><title>entwine: 32 cards</title></rect>
 <rect x="660.8" y="1613.7" width="16.9" height="16.6" class="s-warning"><title>warp: 32 cards</title></rect>
-<rect x="660.8" y="1631.2" width="16.9" height="15.5" class="s-warning"><title>saddle: 30 cards</title></rect>
+<rect x="660.8" y="1631.2" width="16.9" height="15.5" class="s-good"><title>saddle: 30 cards</title></rect>
 <rect x="660.8" y="1647.7" width="16.9" height="15.5" class="s-warning"><title>splice: 30 cards</title></rect>
 <rect x="660.8" y="1664.2" width="16.9" height="14.9" class="s-warning"><title>flanking: 29 cards</title></rect>
-<rect x="660.8" y="1680.1" width="16.9" height="14.4" class="s-warning"><title>delve: 28 cards</title></rect>
+<rect x="660.8" y="1680.1" width="16.9" height="14.4" class="s-good"><title>delve: 28 cards</title></rect>
 <rect x="678.7" y="1560.4" width="16.5" height="14.7" class="s-warning"><title>horsemanship: 28 cards</title></rect>
 <rect x="696.2" y="1560.4" width="15.9" height="14.7" class="s-warning"><title>ascend: 27 cards</title></rect>
 <rect x="713.1" y="1560.4" width="15.9" height="14.7" class="s-warning"><title>aftermath: 27 cards</title></rect>
@@ -2679,12 +2678,12 @@
 <rect x="780.1" y="1560.4" width="15.3" height="14.7" class="s-warning"><title>encore: 26 cards</title></rect>
 <rect x="796.4" y="1560.4" width="15.3" height="14.7" class="s-warning"><title>firebending: 26 cards</title></rect>
 <rect x="678.7" y="1576.1" width="15.4" height="14.6" class="s-warning"><title>soulshift: 26 cards</title></rect>
-<rect x="678.7" y="1591.7" width="15.4" height="14.0" class="s-warning"><title>backup: 25 cards</title></rect>
-<rect x="678.7" y="1606.7" width="15.4" height="14.0" class="s-warning"><title>disturb: 25 cards</title></rect>
-<rect x="678.7" y="1621.7" width="15.4" height="14.0" class="s-warning"><title>level up: 25 cards</title></rect>
-<rect x="678.7" y="1636.7" width="15.4" height="14.0" class="s-warning"><title>gift: 25 cards</title></rect>
-<rect x="678.7" y="1651.7" width="15.4" height="14.0" class="s-warning"><title>soulbond: 25 cards</title></rect>
-<rect x="678.7" y="1666.7" width="15.4" height="13.4" class="s-warning"><title>persist: 24 cards</title></rect>
+<rect x="678.7" y="1591.7" width="15.4" height="14.0" class="s-good"><title>soulbond: 25 cards</title></rect>
+<rect x="678.7" y="1606.7" width="15.4" height="14.0" class="s-warning"><title>backup: 25 cards</title></rect>
+<rect x="678.7" y="1621.7" width="15.4" height="14.0" class="s-warning"><title>disturb: 25 cards</title></rect>
+<rect x="678.7" y="1636.7" width="15.4" height="14.0" class="s-warning"><title>level up: 25 cards</title></rect>
+<rect x="678.7" y="1651.7" width="15.4" height="14.0" class="s-warning"><title>gift: 25 cards</title></rect>
+<rect x="678.7" y="1666.7" width="15.4" height="13.4" class="s-good"><title>persist: 24 cards</title></rect>
 <rect x="678.7" y="1681.1" width="15.4" height="13.4" class="s-warning"><title>craft: 24 cards</title></rect>
 <rect x="695.0" y="1576.1" width="14.2" height="14.5" class="s-warning"><title>modular: 24 cards</title></rect>
 <rect x="710.2" y="1576.1" width="14.2" height="14.5" class="s-warning"><title>banding: 24 cards</title></rect>
@@ -2694,17 +2693,17 @@
 <rect x="769.0" y="1576.1" width="13.5" height="14.5" class="s-warning"><title>myriad: 23 cards</title></rect>
 <rect x="783.6" y="1576.1" width="13.5" height="14.5" class="s-warning"><title>devour: 23 cards</title></rect>
 <rect x="798.1" y="1576.1" width="13.5" height="14.5" class="s-warning"><title>exploit: 23 cards</title></rect>
-<rect x="695.0" y="1591.6" width="13.0" height="14.4" class="s-warning"><title>evolve: 22 cards</title></rect>
-<rect x="695.0" y="1607.0" width="13.0" height="14.4" class="s-warning"><title>dash: 22 cards</title></rect>
-<rect x="695.0" y="1622.5" width="13.0" height="14.4" class="s-warning"><title>undying: 22 cards</title></rect>
+<rect x="695.0" y="1591.6" width="13.0" height="14.4" class="s-good"><title>undying: 22 cards</title></rect>
+<rect x="695.0" y="1607.0" width="13.0" height="14.4" class="s-warning"><title>evolve: 22 cards</title></rect>
+<rect x="695.0" y="1622.5" width="13.0" height="14.4" class="s-warning"><title>dash: 22 cards</title></rect>
 <rect x="695.0" y="1637.9" width="13.0" height="13.7" class="s-good"><title>split second: 21 cards</title></rect>
 <rect x="695.0" y="1652.7" width="13.0" height="13.7" class="s-warning"><title>spree: 21 cards</title></rect>
 <rect x="695.0" y="1667.4" width="13.0" height="13.0" class="s-warning"><title>renown: 20 cards</title></rect>
 <rect x="695.0" y="1681.5" width="13.0" height="13.0" class="s-warning"><title>offspring: 20 cards</title></rect>
 <rect x="709.0" y="1591.6" width="12.5" height="13.5" class="s-warning"><title>bargain: 20 cards</title></rect>
 <rect x="722.6" y="1591.6" width="12.5" height="13.5" class="s-warning"><title>vanishing: 20 cards</title></rect>
-<rect x="736.1" y="1591.6" width="11.9" height="13.5" class="s-good"><title>living weapon: 19 cards</title></rect>
-<rect x="749.0" y="1591.6" width="11.9" height="13.5" class="s-warning"><title>prototype: 19 cards</title></rect>
+<rect x="736.1" y="1591.6" width="11.9" height="13.5" class="s-good"><title>prototype: 19 cards</title></rect>
+<rect x="749.0" y="1591.6" width="11.9" height="13.5" class="s-good"><title>living weapon: 19 cards</title></rect>
 <rect x="761.9" y="1591.6" width="11.9" height="13.5" class="s-warning"><title>job select: 19 cards</title></rect>
 <rect x="774.7" y="1591.6" width="11.9" height="13.5" class="s-warning"><title>mentor: 19 cards</title></rect>
 <rect x="787.6" y="1591.6" width="11.9" height="13.5" class="s-warning"><title>replicate: 19 cards</title></rect>
@@ -2732,7 +2731,7 @@
 <rect x="734.4" y="1617.4" width="11.6" height="10.7" class="s-warning"><title>hideaway: 15 cards</title></rect>
 <rect x="734.4" y="1629.1" width="11.6" height="10.7" class="s-warning"><title>skulk: 15 cards</title></rect>
 <rect x="734.4" y="1640.8" width="11.6" height="9.9" class="s-good"><title>battle cry: 14 cards</title></rect>
-<rect x="734.4" y="1651.8" width="11.6" height="9.9" class="s-warning"><title>annihilator: 14 cards</title></rect>
+<rect x="734.4" y="1651.8" width="11.6" height="9.9" class="s-good"><title>annihilator: 14 cards</title></rect>
 <rect x="734.4" y="1662.7" width="11.6" height="9.9" class="s-warning"><title>scavenge: 14 cards</title></rect>
 <rect x="734.4" y="1673.6" width="11.6" height="9.9" class="s-warning"><title>unleash: 14 cards</title></rect>
 <rect x="734.4" y="1684.6" width="11.6" height="9.9" class="s-warning"><title>transmute: 14 cards</title></rect>
@@ -2825,13 +2824,13 @@
 <rect x="913.8" y="1625.8" width="17.0" height="17.4" class="s-good"><title>heal: 34 cards</title></rect>
 <rect x="913.8" y="1644.2" width="17.0" height="16.8" class="s-warning"><title>incubate: 33 cards</title></rect>
 <rect x="913.8" y="1662.0" width="17.0" height="16.3" class="s-warning"><title>discover: 32 cards</title></rect>
-<rect x="913.8" y="1679.3" width="17.0" height="15.2" class="s-warning"><title>manifest dread: 30 cards</title></rect>
+<rect x="913.8" y="1679.3" width="17.0" height="15.2" class="s-good"><title>manifest dread: 30 cards</title></rect>
 <rect x="931.8" y="1625.8" width="17.1" height="14.6" class="s-warning"><title>clash: 29 cards</title></rect>
 <rect x="949.9" y="1625.8" width="16.4" height="14.6" class="s-warning"><title>waterbend: 28 cards</title></rect>
 <rect x="967.3" y="1625.8" width="15.2" height="14.6" class="s-warning"><title>populate: 26 cards</title></rect>
 <rect x="931.8" y="1641.5" width="17.2" height="12.9" class="s-warning"><title>blight: 26 cards</title></rect>
 <rect x="950.0" y="1641.5" width="16.5" height="12.9" class="s-warning"><title>adapt: 25 cards</title></rect>
-<rect x="967.4" y="1641.5" width="15.1" height="12.9" class="s-warning"><title>bolster: 23 cards</title></rect>
+<rect x="967.4" y="1641.5" width="15.1" height="12.9" class="s-good"><title>bolster: 23 cards</title></rect>
 <rect x="931.8" y="1655.4" width="15.0" height="13.0" class="s-warning"><title>behold: 23 cards</title></rect>
 <rect x="931.8" y="1669.4" width="15.0" height="12.4" class="s-warning"><title>collect evidence: 22 cards</title></rect>
 <rect x="931.8" y="1682.7" width="15.0" height="11.8" class="s-warning"><title>learn: 21 cards</title></rect>
@@ -2847,7 +2846,7 @@
 <rect x="976.4" y="1669.9" width="6.1" height="9.9" class="s-warning"><title>assimilate: 8 cards</title></rect>
 <rect x="968.3" y="1680.8" width="8.2" height="6.4" class="s-warning"><title>forage: 7 cards</title></rect>
 <rect x="968.3" y="1688.1" width="8.2" height="6.4" class="s-warning"><title>meld: 7 cards</title></rect>
-<rect x="977.6" y="1680.8" width="4.9" height="8.8" class="s-warning"><title>triple: 6 cards</title></rect>
+<rect x="977.6" y="1680.8" width="4.9" height="8.8" class="s-good"><title>triple: 6 cards</title></rect>
 <rect x="977.6" y="1690.6" width="3.0" height="3.9" class="s-warning"><title>fateseal: 2 cards</title></rect>
 <rect x="981.5" y="1690.6" width="1.0" height="3.9" class="s-warning"><title>assemble: 1 cards</title></rect>
 <rect x="813.2" y="1476.0" width="170.8" height="220.0" class="frame"/>
@@ -2857,36 +2856,35 @@
 <rect x="110.4" y="1700.0" width="12.0" height="12.0" class="s-warning"/>
 <text x="127.4" y="1710.0" class="t" font-size="12" text-anchor="start">not yet</text>
 <text x="16.0" y="1752.0" class="h" font-size="15" text-anchor="start">Next to build: open gaps that are the only certain gap of the most cards</text>
-<text x="16.0" y="1776.0" class="mono" font-size="11" text-anchor="start">layout/prepare</text>
-<text x="266.0" y="1776.0" class="m" font-size="11" text-anchor="start">67 cards (CR 723)</text>
-<text x="516.0" y="1776.0" class="mono" font-size="11" text-anchor="start">keyword/suspend</text>
-<text x="766.0" y="1776.0" class="m" font-size="11" text-anchor="start">66 cards (CR 702.62)</text>
-<text x="16.0" y="1793.0" class="mono" font-size="11" text-anchor="start">keyword/station</text>
-<text x="266.0" y="1793.0" class="m" font-size="11" text-anchor="start">64 cards (CR 702.184)</text>
-<text x="516.0" y="1793.0" class="mono" font-size="11" text-anchor="start">cost/energy</text>
-<text x="766.0" y="1793.0" class="m" font-size="11" text-anchor="start">52 cards (CR 107.14)</text>
-<text x="16.0" y="1810.0" class="mono" font-size="11" text-anchor="start">keyword/foretell</text>
-<text x="266.0" y="1810.0" class="m" font-size="11" text-anchor="start">51 cards (CR 702.143)</text>
-<text x="516.0" y="1810.0" class="mono" font-size="11" text-anchor="start">keyword/echo</text>
-<text x="766.0" y="1810.0" class="m" font-size="11" text-anchor="start">50 cards (CR 702.30)</text>
-<text x="16.0" y="1827.0" class="mono" font-size="11" text-anchor="start">cost/colorless</text>
-<text x="266.0" y="1827.0" class="m" font-size="11" text-anchor="start">49 cards (CR 107.4c)</text>
-<text x="516.0" y="1827.0" class="mono" font-size="11" text-anchor="start">keyword/connive</text>
-<text x="766.0" y="1827.0" class="m" font-size="11" text-anchor="start">48 cards (CR 701.50)</text>
-<text x="16.0" y="1844.0" class="mono" font-size="11" text-anchor="start">keyword/bestow</text>
-<text x="266.0" y="1844.0" class="m" font-size="11" text-anchor="start">40 cards (CR 702.103)</text>
-<text x="516.0" y="1844.0" class="mono" font-size="11" text-anchor="start">keyword/plot</text>
-<text x="766.0" y="1844.0" class="m" font-size="11" text-anchor="start">39 cards (CR 702.170)</text>
-<text x="16.0" y="1861.0" class="mono" font-size="11" text-anchor="start">keyword/buyback</text>
-<text x="266.0" y="1861.0" class="m" font-size="11" text-anchor="start">38 cards (CR 702.27)</text>
-<text x="516.0" y="1861.0" class="mono" font-size="11" text-anchor="start">keyword/toxic</text>
-<text x="766.0" y="1861.0" class="m" font-size="11" text-anchor="start">37 cards (CR 702.164)</text>
+<text x="16.0" y="1776.0" class="mono" font-size="11" text-anchor="start">keyword/suspend</text>
+<text x="266.0" y="1776.0" class="m" font-size="11" text-anchor="start">66 cards (CR 702.62)</text>
+<text x="516.0" y="1776.0" class="mono" font-size="11" text-anchor="start">keyword/station</text>
+<text x="766.0" y="1776.0" class="m" font-size="11" text-anchor="start">64 cards (CR 702.184)</text>
+<text x="16.0" y="1793.0" class="mono" font-size="11" text-anchor="start">cost/energy</text>
+<text x="266.0" y="1793.0" class="m" font-size="11" text-anchor="start">52 cards (CR 107.14)</text>
+<text x="516.0" y="1793.0" class="mono" font-size="11" text-anchor="start">keyword/foretell</text>
+<text x="766.0" y="1793.0" class="m" font-size="11" text-anchor="start">51 cards (CR 702.143)</text>
+<text x="16.0" y="1810.0" class="mono" font-size="11" text-anchor="start">keyword/echo</text>
+<text x="266.0" y="1810.0" class="m" font-size="11" text-anchor="start">50 cards (CR 702.30)</text>
+<text x="516.0" y="1810.0" class="mono" font-size="11" text-anchor="start">keyword/connive</text>
+<text x="766.0" y="1810.0" class="m" font-size="11" text-anchor="start">48 cards (CR 701.50)</text>
+<text x="16.0" y="1827.0" class="mono" font-size="11" text-anchor="start">keyword/bestow</text>
+<text x="266.0" y="1827.0" class="m" font-size="11" text-anchor="start">40 cards (CR 702.103)</text>
+<text x="516.0" y="1827.0" class="mono" font-size="11" text-anchor="start">keyword/toxic</text>
+<text x="766.0" y="1827.0" class="m" font-size="11" text-anchor="start">37 cards (CR 702.164)</text>
+<text x="16.0" y="1844.0" class="mono" font-size="11" text-anchor="start">keyword/power-up</text>
+<text x="266.0" y="1844.0" class="m" font-size="11" text-anchor="start">36 cards (CR 702.193)</text>
+<text x="516.0" y="1844.0" class="mono" font-size="11" text-anchor="start">cost/snow</text>
+<text x="766.0" y="1844.0" class="m" font-size="11" text-anchor="start">36 cards (CR 107.4h)</text>
+<text x="16.0" y="1861.0" class="mono" font-size="11" text-anchor="start">type/battle</text>
+<text x="266.0" y="1861.0" class="m" font-size="11" text-anchor="start">36 cards (CR 310)</text>
+<text x="516.0" y="1861.0" class="mono" font-size="11" text-anchor="start">keyword/exert</text>
+<text x="766.0" y="1861.0" class="m" font-size="11" text-anchor="start">35 cards (CR 701.43)</text>
 <rect x="141.6" y="729.6" width="8.8" height="9.9" class="hatch"/>
 <rect x="53.7" y="791.1" width="8.9" height="10.7" class="hatch"/>
-<rect x="66.4" y="846.3" width="8.1" height="10.5" class="hatch"/>
-<rect x="18.0" y="856.8" width="8.1" height="10.5" class="hatch"/>
+<rect x="34.1" y="856.8" width="16.1" height="10.5" class="hatch"/>
 <rect x="132.1" y="846.3" width="17.9" height="10.5" class="hatch"/>
-<rect x="84.1" y="890.2" width="7.4" height="11.8" class="hatch"/>
+<rect x="91.5" y="890.2" width="7.4" height="11.8" class="hatch"/>
 <rect x="245.7" y="659.0" width="8.1" height="9.1" class="hatch"/>
 <rect x="241.5" y="878.0" width="6.3" height="12.6" class="hatch"/>
 <rect x="317.4" y="667.9" width="8.8" height="8.9" class="hatch"/>
@@ -2897,8 +2895,8 @@
 <rect x="298.2" y="955.3" width="8.1" height="10.7" class="hatch"/>
 <rect x="360.3" y="908.6" width="7.3" height="9.9" class="hatch"/>
 <rect x="412.9" y="940.3" width="7.8" height="11.0" class="hatch"/>
-<rect x="550.6" y="679.5" width="77.5" height="10.3" class="hatch"/>
-<rect x="812.9" y="669.3" width="9.6" height="10.3" class="hatch"/>
+<rect x="541.0" y="689.8" width="67.8" height="10.3" class="hatch"/>
+<rect x="841.8" y="669.3" width="9.6" height="10.3" class="hatch"/>
 <rect x="685.6" y="814.9" width="8.8" height="10.2" class="hatch"/>
 <rect x="668.0" y="946.2" width="8.8" height="10.4" class="hatch"/>
 <rect x="812.4" y="852.4" width="7.8" height="10.4" class="hatch"/>
