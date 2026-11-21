@@ -249,6 +249,7 @@ impl State {
                 self.core.damaged_players.clear();
                 self.core.damage_history.clear();
                 self.core.loyalty_used.clear();
+                self.core.saddled.clear();
                 self.core.activated.clear();
                 for p in &mut self.core.players {
                     p.lands_played = 0;
@@ -664,6 +665,11 @@ impl State {
             }
             Event::Unprepare { object } => self.core.prepared.retain(|o| o != object),
             Event::Pair { a, b, controller } => self.core.pairs.push((*a, *b, *controller)),
+            Event::Saddle { object } => {
+                if !self.core.saddled.contains(object) {
+                    self.core.saddled.push(*object);
+                }
+            }
             // Read from the log (its triggers).
             Event::KeywordAction { .. } | Event::ExcessDamage { .. } => {}
             // (A companion of the move onto the battlefield names the spell it was: 709.5d.)

@@ -509,3 +509,10 @@
     (let card (new-object x))
     (if (holds card (in-zone graveyard))
       (move card :to battlefield :with-counters +1/+1 1))))
+
+; 702.171a Saddle N: "Tap any number of other untapped creatures you control with total power N
+; or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."
+; (702.171b: saddled is a designation, not an ability: the predicate `saddled`.)
+(defkeyword saddle ((n int))
+  (activated (cost (tap-power c (permanents (and creature other (controlled-by you))) n)) :sorcery
+    (become-saddled this)))

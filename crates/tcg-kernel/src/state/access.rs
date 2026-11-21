@@ -62,6 +62,7 @@ impl State {
                 pairs: Vec::new(),
                 unlocked: Vec::new(),
                 cast_via: Vec::new(),
+                saddled: Vec::new(),
                 spent_perm: Vec::new(),
                 prepare_copies: Vec::new(),
                 memory: Vec::new(),
@@ -184,6 +185,11 @@ impl State {
         self.stack_data(o)
             .and_then(|d| d.via.as_deref())
             .or_else(|| self.core.cast_via.iter().find(|(x, _)| *x == o).map(|(_, l)| l.as_str()))
+    }
+
+    /// 702.171b: whether the permanent is saddled.
+    pub(crate) fn saddled(&self, o: ObjectId) -> bool {
+        self.core.saddled.contains(&o)
     }
 
     /// 709.5c: a Room's unlocked halves (bit 0 left, bit 1 right).

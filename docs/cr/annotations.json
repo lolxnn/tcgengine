@@ -3977,6 +3977,14 @@
       "text_hash": "8c0ba6051122e745"
     },
     {
+      "rule": "702.171a",
+      "reasoning": "Prelude keyword: a sorcery-speed ability with a tap-power cost (as crew) that makes it saddled (become-saddled): a designation in core.saddled, cleared as the next turn begins (until end of turn), not an ability (702.171b), read by the predicate saddled. Test audit_paths::saddle.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "310b3a8d1effa558"
+    },
+    {
       "rule": "704.3",
       "status": "implemented",
       "reasoning": "All applicable SBAs as one batch, repeated until none apply.",

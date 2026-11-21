@@ -161,7 +161,8 @@ turn. "Choose two —" is `(choose-one :count 2 (mode …) …)`. `(keyword pers
 `(damage-cant-be-prevented)` on players. "If {R}{R} was spent to cast it" is
 `(>= (mana-spent this red) 2)` (`(mana-spent X)` alone: all mana). "If the sacrificed creature was
 legendary" (an object that has left) is `(was s (supertype legendary))`; `holds` needs the object
-to still exist. `:nth` counts each player's own casts or draws ("their second spell"). `(keyword evoke {1}{R})`; a named alternative
+to still exist. `:nth` counts each player's own casts or draws ("their second spell"). `(keyword saddle 2)`;
+"attacks while saddled" is `(attacks x (is this)) :if (holds this saddled)`. `(keyword evoke {1}{R})`; a named alternative
 cost is `(alternative-cost PRED (cost …) :as NAME)` and "if its NAME cost was paid" is
 `(cast-via NAME)` (on the spell or the permanent it became). "Whenever you scry/surveil" is `(triggered (acts p you :action scry) …)`; "the excess damage
 dealt this way" is `(excess-damage X)` after the damage.

@@ -1698,3 +1698,37 @@ fn entering_counters_respect_cant_have_counters() {
     let c = d.game.chars(back).unwrap();
     assert_eq!((c.power, c.toughness), (Some(2), Some(2)), "no -1/-1 counter");
 }
+
+/// 702.171 Saddle: tapping other creatures with total power N saddles it until end of turn (a
+/// designation, `saddled`).
+/// CR: 702.171a, 702.171b
+#[test]
+fn saddle() {
+    let src = r#"(card "Mount" (cost {0}) (types creature) (pt 3 3) (keyword saddle 2)
+  (static (affect (permanents (and (is this) saddled)) (modify-pt 2 0))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Mount", "Runeclaw Bear"], ..Spec::default() },
+        Spec::default(),
+    );
+    let m = d.find(P0, "Mount", true);
+    assert_eq!(d.game.chars(m).unwrap().power, Some(3));
+    let r = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == m))
+        .expect("saddle offered");
+    d.answer(r);
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.chars(m).unwrap().power, Some(5), "saddled");
+    d.pass_until(|g| g.turn_number() == 2);
+    assert_eq!(d.game.chars(m).unwrap().power, Some(3), "until end of turn");
+}

@@ -503,6 +503,16 @@ impl Game {
                     .unwrap_or_default(),
                 Capture::Moved,
             ),
+            // 702.171a
+            Verb::BecomeSaddled(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| on(self, o, Zone::Battlefield))
+                    .map(|object| Event::Saddle { object })
+                    .collect(),
+                Capture::Moved,
+            ),
             // 723.3b
             Verb::Unprepare(x) => (
                 Cause::Effect,

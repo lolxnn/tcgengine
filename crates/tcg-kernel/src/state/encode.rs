@@ -315,6 +315,11 @@ impl State {
                 }
             }
         }
+        // 702.171b: written only when there are some.
+        if !c.saddled.is_empty() {
+            s.u8(0x58);
+            c.saddled.canon(s);
+        }
         // 118.9: written only when there are some (earlier encodings unchanged).
         if !c.cast_via.is_empty() {
             s.u8(0x56);

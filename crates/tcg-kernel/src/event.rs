@@ -499,6 +499,10 @@ pub enum Event {
         player: PlayerId,
         action: alloc::string::String,
     },
+    /// 702.171a: the permanent becomes saddled (until end of turn).
+    Saddle {
+        object: ObjectId,
+    },
     /// 702.95a: two creatures become paired (soulbond).
     Pair {
         a: ObjectId,

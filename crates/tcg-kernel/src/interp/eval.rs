@@ -691,6 +691,7 @@ impl Game {
             Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
             Pred::Prepared => self.state.prepared(id),
             Pred::Paired => self.paired_with_by(id, &cv).is_some(),
+            Pred::Saddled => self.state.saddled(id),
             Pred::CastVia(l) => self.state.cast_via(id) == Some(l.as_str()),
             Pred::CastFrom(z) => self.cast_zone(id) == Some(crate::interp::zone_of(*z)),
             Pred::Untapped => match self.state.object(id) {

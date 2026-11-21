@@ -68,6 +68,8 @@ pub enum Pred {
     CastFrom(ZoneName),
     /// 702.95b: a creature paired with another (soulbond).
     Paired,
+    /// 702.171b: a saddled permanent (until end of turn).
+    Saddled,
     /// 118.9: a spell (or the permanent it became) cast with the alternative cost of this name.
     CastVia(alloc::string::String),
     Tapped,
@@ -571,6 +573,8 @@ pub enum Verb {
     Prepare(Expr),
     /// 723.3b: they become unprepared.
     Unprepare(Expr),
+    /// 702.171a: the permanents become saddled until end of turn.
+    BecomeSaddled(Expr),
     /// 702.95a, 702.95c: pair two creatures (soulbond), if both are still unpaired creatures on
     /// the battlefield under the ability's controller's control.
     Pair(Expr, Expr),
