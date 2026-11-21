@@ -191,8 +191,9 @@ def translate(method, body, consts):
                 continue
             if fn == 'waitStackResolved':
                 turn, step = int(args[0]), STEPS[re.fullmatch(r'PhaseStep\.(\w+)', args[1]).group(1)]
-                p = player(args[2]) if len(args) > 2 else 'A'
-                forms.append(f'(action {turn} {step} {p} wait)')
+                # Without a player, every player's next action waits for the stack.
+                for p in ([player(args[2])] if len(args) > 2 else ['A', 'B']):
+                    forms.append(f'(action {turn} {step} {p} wait)')
                 continue
             if fn == 'assertCounterCount':
                 # (player?, card, CounterType.X | "name", n)
@@ -284,7 +285,12 @@ def translate(method, body, consts):
                 if v in ('true', 'false'):
                     forms.append(f'(choice {p} {"yes" if v == "true" else "no"})')
                 else:
-                    forms.append(f'(choice {p} {q(string(v))})')
+                    c = string(v)
+                    # Choices by object qualifier ("Name[only copy]") or by ability text (the
+                    # order of triggers) aren't supported by the runner yet.
+                    if '[' in c or re.match(r'(When|Whenever|At) ', c):
+                        raise ValueError('choice form ' + c[:30])
+                    forms.append(f'(choice {p} {q(c)})')
             elif fn == 'addTarget':
                 p = player(args[0])
                 if len(args) != 2:
@@ -321,6 +327,38 @@ def translate(method, body, consts):
                 if len(args) != 4:
                     raise ValueError('assertPowerToughness form')
                 forms.append(f'(assert pt {player(args[0])} {q(string(args[1]))} {number(args[2])} {number(args[3])})')
+            elif fn == 'assertAbility':
+                m2 = re.fullmatch(r'(?:new\s+)?(\w+)Ability(?:\.getInstance\(\)|\(\))', args[2].strip())
+                if not m2 or len(args) != 4 or args[3] not in ('true', 'false'):
+                    raise ValueError('assertAbility form')
+                kw = re.sub(r'(?<!^)([A-Z])', r'-\1', m2.group(1)).lower()
+                forms.append(f'(assert has {player(args[0])} {q(string(args[1]))} {q(kw)} {"yes" if args[3] == "true" else "no"})')
+            elif fn == 'assertType':
+                t = re.fullmatch(r'CardType\.(\w+)', args[1].strip())
+                if not t:
+                    raise ValueError('assertType form')
+                if args[2] in ('true', 'false'):
+                    forms.append(f'(assert type {q(string(args[0]))} {q(t.group(1).lower())} {"yes" if args[2] == "true" else "no"})')
+                else:
+                    st = re.fullmatch(r'SubType\.(\w+)', args[2].strip())
+                    if not st:
+                        raise ValueError('assertType subtype')
+                    forms.append(f'(assert type {q(string(args[0]))} {q(t.group(1).lower())} yes)')
+                    forms.append(f'(assert subtype {q(string(args[0]))} {q(st.group(1).lower().replace("_", "-"))} yes)')
+            elif fn == 'assertTappedCount':
+                forms.append(f'(assert tapped-count {q(string(args[0]))} {"yes" if args[1] == "true" else "no"} {number(args[2])})')
+            elif fn == 'assertLibraryCount':
+                if len(args) == 2:
+                    forms.append(f'(assert library {player(args[0])} {number(args[1])})')
+                else:
+                    raise ValueError('assertLibraryCount by name')
+            elif fn == 'assertDamageReceived':
+                forms.append(f'(assert damage {player(args[0])} {q(string(args[1]))} {number(args[2])})')
+            elif fn == 'setModeChoice':
+                forms.append(f'(choice {player(args[0])} {q("mode=" + string(args[1]))})')
+            elif fn == 'checkPlayableAbility':
+                turn, step = int(args[1]), STEPS[re.fullmatch(r'PhaseStep\.(\w+)', args[2]).group(1)]
+                forms.append(f'(action {turn} {step} {player(args[3])} check {q(string(args[4]))} {"yes" if args[5] == "true" else "no"})')
             elif fn == 'assertTapped':
                 forms.append(f'(assert tapped - {q(string(args[0]))} {"yes" if args[1] == "true" else "no"})')
             else:

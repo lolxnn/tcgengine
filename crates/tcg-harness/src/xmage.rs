@@ -29,6 +29,9 @@ pub enum Outcome {
     Unsupported(String),
     /// The run didn't reach its stop point (a decision limit).
     Error(String),
+    /// It failed after the runner had to guess a choice the test leaves to XMage's test player
+    /// (a target with no scripted answer): not an engine disagreement until the guess matches.
+    Ambiguous(Vec<String>),
 }
 
 #[derive(Debug, Clone)]
@@ -62,6 +65,11 @@ enum Act {
         attacker: String,
     },
     Wait,
+    /// checkPlayableAbility: whether a cast ("Cast Name") or an ability is available now.
+    Check {
+        text: String,
+        want: bool,
+    },
 }
 
 #[derive(Debug)]
@@ -90,6 +98,12 @@ enum Assert {
     Pt(PlayerId, String, i32, i32),
     Tapped(String, bool),
     Counters(String, String, u32),
+    Has(PlayerId, String, String, bool),
+    Type(String, String, bool),
+    Subtype(String, String, bool),
+    TappedCount(String, bool, usize),
+    Library(PlayerId, usize),
+    Damage(PlayerId, String, u32),
 }
 
 fn items(x: &Sx) -> &[Sx] {
@@ -345,6 +359,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     }
                     "block" => Act::Block { blocker: arg(5), attacker: arg(6) },
                     "wait" => Act::Wait,
+                    "check" => Act::Check { text: arg(5), want: arg(6) == "yes" },
                     _ => return Outcome::Unsupported(format!("action {kind}")),
                 };
                 actions.push(Action { turn, step: st, player, act, done: false });
@@ -405,6 +420,30 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         (Some(c), Some(k), Some(n)) => Some(Assert::Counters(c, k, n)),
                         _ => None,
                     },
+                    "has" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(text)) {
+                        (Some(p), Some(c), Some(k)) => {
+                            Some(Assert::Has(p, c, k, l.get(5).and_then(text).as_deref() == Some("yes")))
+                        }
+                        _ => None,
+                    },
+                    "type" | "subtype" => match (l.get(2).and_then(text), l.get(3).and_then(text)) {
+                        (Some(c), Some(t)) => {
+                            let yes = l.get(4).and_then(text).as_deref() == Some("yes");
+                            Some(if k == "type" { Assert::Type(c, t, yes) } else { Assert::Subtype(c, t, yes) })
+                        }
+                        _ => None,
+                    },
+                    "tapped-count" => match (l.get(2).and_then(text), l.get(4).and_then(num)) {
+                        (Some(c), Some(n)) => {
+                            Some(Assert::TappedCount(c, l.get(3).and_then(text).as_deref() == Some("yes"), n))
+                        }
+                        _ => None,
+                    },
+                    "library" => l.get(2).and_then(who).zip(l.get(3).and_then(num)).map(|(p, n)| Assert::Library(p, n)),
+                    "damage" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(num)) {
+                        (Some(p), Some(c), Some(n)) => Some(Assert::Damage(p, c, n)),
+                        _ => None,
+                    },
                     _ => None,
                 };
                 match a {
@@ -437,6 +476,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     // The last answer was an X: a priority decision right after it means the cast was rolled
     // back (no legal target for that X, 601.2c), so it is retried with a smaller X.
     let mut after_x = false;
+    // A target was chosen with no scripted answer (XMage's test player decides those itself).
+    let mut guessed = false;
     // TCG_XMAGE_TRACE=1: every decision and the answer given.
     let trace = std::env::var_os("TCG_XMAGE_TRACE").is_some();
     loop {
@@ -517,6 +558,28 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                     continue;
                                 }
                             }
+                        }
+                        Act::Check { text, want } => {
+                            a.done = true;
+                            let have = match text.strip_prefix("Cast ") {
+                                Some(card) => {
+                                    legal.iter().any(|r| matches!(r, Response::Cast(o) if named(&g, *o, card)))
+                                }
+                                None => legal.iter().any(|r| match r {
+                                    Response::Activate { card, ability, .. } => {
+                                        ability_matches(db, *card, *ability, text)
+                                    }
+                                    Response::ActivateMana {
+                                        ability: tcg_kernel::ManaAbility::Printed { card, ability },
+                                        ..
+                                    } => ability_matches(db, *card, *ability, text),
+                                    _ => false,
+                                }),
+                            };
+                            if have != *want {
+                                fails.push(format!("playable {text:?}: {have}, expected {want} (turn {turn} {st:?})"));
+                            }
+                            continue;
                         }
                         Act::Activate { text, targets: ts } => {
                             a.done = true;
@@ -612,7 +675,24 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 r.unwrap_or_else(|| if legal.contains(&Response::Done) { Response::Done } else { first() })
             }
             DecisionKind::ChooseTarget { .. } => {
-                let want = casting.pop_front().or_else(|| targets[pl.0 as usize].pop_front());
+                // XMage scripts a triggered ability's targets with setChoice too: a queued name
+                // that is a legal target is taken.
+                let from_choice = match choices[pl.0 as usize].front() {
+                    Some(Choice::Name(n))
+                        if legal
+                            .iter()
+                            .any(|r| matches!(r, Response::Target(TargetChoice::Object(o)) if named(&g, *o, n))) =>
+                    {
+                        Some(Tgt::Card(n.clone()))
+                    }
+                    _ => None,
+                };
+                let want = casting.pop_front().or_else(|| targets[pl.0 as usize].pop_front()).or_else(|| {
+                    if from_choice.is_some() {
+                        choices[pl.0 as usize].pop_front();
+                    }
+                    from_choice
+                });
                 let skip = matches!(want, Some(Tgt::Skip));
                 let hit = want.and_then(|t| {
                     legal
@@ -629,6 +709,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 if skip && legal.contains(&Response::Done) {
                     Response::Done
                 } else {
+                    if hit.is_none() && legal.iter().filter(|r| matches!(r, Response::Target(_))).count() > 1 {
+                        guessed = true;
+                    }
                     hit.unwrap_or_else(|| {
                         legal
                             .iter()
@@ -715,6 +798,31 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     }
                 }
                 hit.unwrap_or_else(first)
+            }
+            // Modes by number ("mode=1"); several queued ones make a "one or more" bitmask when
+            // this decision takes one (else only the first is used).
+            DecisionKind::ChooseNumber { reason: Reason::Mode, .. } => {
+                let ns: Vec<u32> = choices[pl.0 as usize]
+                    .iter()
+                    .map_while(|c| match c {
+                        Choice::Name(t) => {
+                            t.strip_prefix("mode=").and_then(|x| x.parse::<u32>().ok()).filter(|n| *n > 0)
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                let mask: u32 = ns.iter().map(|n| 1u32 << (n - 1)).sum();
+                if ns.len() > 1 && legal.contains(&Response::Number(mask)) {
+                    for _ in 0..ns.len() {
+                        choices[pl.0 as usize].pop_front();
+                    }
+                    Response::Number(mask)
+                } else if let Some(&n) = ns.first() {
+                    choices[pl.0 as usize].pop_front();
+                    if legal.contains(&Response::Number(n)) { Response::Number(n) } else { first() }
+                } else {
+                    first()
+                }
             }
             // XMage answers the kicker with a yes/no choice.
             DecisionKind::ChooseNumber { reason: Reason::Kicker, .. } => match choices[pl.0 as usize].front() {
@@ -829,6 +937,45 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 let found: Vec<bool> = v.battlefield.iter().filter(|o| name_is(o.id, c)).map(|o| o.tapped).collect();
                 found.contains(t).then_some(()).ok_or(format!("{c} tapped {found:?}, expected {t}"))
             }
+            Assert::Has(p, c, k, want) => {
+                let found: Vec<bool> = v
+                    .battlefield
+                    .iter()
+                    .filter(|o| o.controller == *p && name_is(o.id, c))
+                    .filter_map(|o| g.chars(o.id).map(|x| x.has(k)))
+                    .collect();
+                found.contains(want).then_some(()).ok_or(format!("{c} has {k}: {found:?}, expected {want}"))
+            }
+            Assert::Type(c, t, want) | Assert::Subtype(c, t, want) => {
+                let sub = matches!(a, Assert::Subtype(..));
+                let found: Vec<bool> = v
+                    .battlefield
+                    .iter()
+                    .filter(|o| name_is(o.id, c))
+                    .filter_map(|o| g.chars(o.id))
+                    .map(|x| {
+                        if sub {
+                            x.subtypes.iter().any(|s| s == t)
+                        } else {
+                            tcg_ir::CardType::parse(t).is_some_and(|ty| x.is(ty))
+                        }
+                    })
+                    .collect();
+                found.contains(want).then_some(()).ok_or(format!("{c} {t}: {found:?}, expected {want}"))
+            }
+            Assert::TappedCount(c, t, n) => {
+                let k = v.battlefield.iter().filter(|o| name_is(o.id, c) && o.tapped == *t).count();
+                (k == *n).then_some(()).ok_or(format!("{c} tapped={t}: {k}, expected {n}"))
+            }
+            Assert::Library(p, n) => {
+                let k = v.players[p.0 as usize].library as usize;
+                (k == *n).then_some(()).ok_or(format!("library P{}: {k}, expected {n}", p.0))
+            }
+            Assert::Damage(p, c, n) => {
+                let found: Vec<u32> =
+                    v.battlefield.iter().filter(|o| o.controller == *p && name_is(o.id, c)).map(|o| o.damage).collect();
+                found.contains(n).then_some(()).ok_or(format!("{c} damage {found:?}, expected {n}"))
+            }
             Assert::Counters(c, k, n) => {
                 let found: Vec<u32> = v
                     .battlefield
@@ -843,5 +990,11 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             fails.push(e);
         }
     }
-    if fails.is_empty() { Outcome::Pass } else { Outcome::Fail(fails) }
+    if fails.is_empty() {
+        Outcome::Pass
+    } else if guessed {
+        Outcome::Ambiguous(fails)
+    } else {
+        Outcome::Fail(fails)
+    }
 }

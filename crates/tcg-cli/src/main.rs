@@ -318,7 +318,7 @@ fn main() -> ExitCode {
             let only = args.iter().position(|a| a == "--only").and_then(|i| args.get(i + 1)).cloned();
             let show = args.iter().any(|a| a == "--show");
             let db = db();
-            let (mut pass, mut fail, mut missing, mut unsupported, mut error) = (0, 0, 0, 0, 0);
+            let (mut pass, mut fail, mut missing, mut unsupported, mut error, mut ambiguous) = (0, 0, 0, 0, 0, 0);
             let mut missing_cards: std::collections::BTreeMap<String, u32> = std::collections::BTreeMap::new();
             let mut tsv = String::from("# test\tstatus\tdetail\n");
             std::panic::set_hook(Box::new(|_| {}));
@@ -353,6 +353,16 @@ fn main() -> ExitCode {
                         unsupported += 1;
                         ("unsupported", w.clone())
                     }
+                    tcg_harness::xmage::Outcome::Ambiguous(why) => {
+                        ambiguous += 1;
+                        if show {
+                            println!("AMBIGUOUS {name}");
+                            for w in why {
+                                println!("     {w}");
+                            }
+                        }
+                        ("ambiguous", why.join("; "))
+                    }
                     tcg_harness::xmage::Outcome::Error(w) => {
                         error += 1;
                         if show {
@@ -364,9 +374,9 @@ fn main() -> ExitCode {
                 tsv.push_str(&format!("{name}\t{status}\t{detail}\n"));
             }
             std::fs::write(root.join("target/xmage/report.tsv"), tsv).expect("write report");
-            let ran = pass + fail + error;
+            let ran = pass + fail + error + ambiguous;
             println!(
-                "ran {ran}: {pass} pass, {fail} fail, {error} error; not run: {missing} missing a card, {unsupported} unsupported"
+                "ran {ran}: {pass} pass, {fail} fail, {ambiguous} ambiguous (a guessed target), {error} error; not run: {missing} missing a card, {unsupported} unsupported"
             );
             let mut top: Vec<_> = missing_cards.into_iter().collect();
             top.sort_by_key(|x| std::cmp::Reverse(x.1));

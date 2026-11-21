@@ -512,3 +512,41 @@ fn copy_keeps_its_values() {
     assert!(names.contains(&"Other Face".to_string()), "the original transformed: {names:?}");
     assert!(names.contains(&"Two Face".to_string()), "the copy didn't follow: {names:?}");
 }
+
+/// 603.3c: a modal triggered ability's controller chooses its mode as it's put on the stack
+/// (found by XMage's ModeSelectionTest: SOLDIER Military Program's trigger did nothing).
+/// CR: 603.3c, 700.2
+#[test]
+fn modal_trigger_asks_its_mode() {
+    let src = r#"(card "Modal Trigger" (cost {0}) (types enchantment)
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose-one
+      (mode (gain-life you 1))
+      (mode (gain-life you 5)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Modal Trigger"], ..Spec::default() },
+        Spec::default(),
+    );
+    let mut asked = false;
+    for _ in 0..30 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::Mode, .. }) => {
+                asked = true;
+                d.answer(Response::Number(2));
+            }
+            Some(DecisionKind::Priority)
+                if d.game.step() == Some(tcg_kernel::Step::BeginningOfCombat) && d.game.stack_len() == 0 && asked =>
+            {
+                break;
+            }
+            Some(DecisionKind::Priority) => d.answer(Response::Pass),
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert!(asked, "the mode is chosen");
+    assert_eq!(d.game.life(P0), 25);
+}

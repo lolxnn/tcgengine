@@ -174,9 +174,9 @@ impl Game {
                     return Next::Call(Frame::Cast(c), propose(Cause::Cast, e));
                 }
                 c.stage = if c.trigger.is_some() { 11 } else { 2 };
-                // 700.2a: the mode is chosen first.
+                // 700.2a: the mode is chosen first; 603.3c: a modal triggered ability's too, as it
+                // is put on the stack (found by XMage's ModeSelectionTest: triggers never chose).
                 if !c.mode_bound
-                    && c.trigger.is_none()
                     && let Some(h) = self.frame_header(&c)
                     && h.modes > 0
                 {

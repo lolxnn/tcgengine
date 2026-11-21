@@ -1940,6 +1940,14 @@
       "text_hash": "fa02215db95baa84"
     },
     {
+      "rule": "603.3c",
+      "reasoning": "A modal triggered ability's mode is chosen as it's put on the stack (the trigger path skipped mode selection, so modal triggers did nothing). Found by XMage's ModeSelectionTest. Test audit_paths::modal_trigger_asks_its_mode.",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "text_hash": "0f059f3fc0610d17"
+    },
+    {
       "rule": "603.3d",
       "status": "implemented",
       "reasoning": "Targets are offered from the set evaluated with the trigger's pattern bindings and earlier slots (casting.rs, M1 saga: they were evaluated with none, so binding-dependent targets had no candidates).",
