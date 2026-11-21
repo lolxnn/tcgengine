@@ -250,6 +250,7 @@ impl State {
                 self.core.damage_history.clear();
                 self.core.loyalty_used.clear();
                 self.core.saddled.clear();
+                self.core.saddlers.clear();
                 self.core.activated.clear();
                 for p in &mut self.core.players {
                     p.lands_played = 0;
@@ -665,9 +666,14 @@ impl State {
             }
             Event::Unprepare { object } => self.core.prepared.retain(|o| o != object),
             Event::Pair { a, b, controller } => self.core.pairs.push((*a, *b, *controller)),
-            Event::Saddle { object } => {
+            Event::Saddle { object, by } => {
                 if !self.core.saddled.contains(object) {
                     self.core.saddled.push(*object);
+                }
+                for c in by {
+                    if !self.core.saddlers.contains(&(*object, *c)) {
+                        self.core.saddlers.push((*object, *c));
+                    }
                 }
             }
             // Read from the log (its triggers).

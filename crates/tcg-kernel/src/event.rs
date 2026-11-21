@@ -506,6 +506,8 @@ pub enum Event {
     /// 702.171a: the permanent becomes saddled (until end of turn).
     Saddle {
         object: ObjectId,
+        /// 702.171c: the creatures that saddled it.
+        by: Vec<ObjectId>,
     },
     /// 702.95a: two creatures become paired (soulbond).
     Pair {

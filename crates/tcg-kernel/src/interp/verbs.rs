@@ -504,15 +504,18 @@ impl Game {
                 Capture::Moved,
             ),
             // 702.171a
-            Verb::BecomeSaddled(x) => (
-                Cause::Effect,
-                live(self, x)
-                    .into_iter()
-                    .filter(|&o| on(self, o, Zone::Battlefield))
-                    .map(|object| Event::Saddle { object })
-                    .collect(),
-                Capture::Moved,
-            ),
+            Verb::BecomeSaddled(x, by) => {
+                let by: Vec<ObjectId> = by.as_ref().map(|c| live(self, c)).unwrap_or_default();
+                (
+                    Cause::Effect,
+                    live(self, x)
+                        .into_iter()
+                        .filter(|&o| on(self, o, Zone::Battlefield))
+                        .map(|object| Event::Saddle { object, by: by.clone() })
+                        .collect(),
+                    Capture::Moved,
+                )
+            }
             // 723.3b
             Verb::Unprepare(x) => (
                 Cause::Effect,

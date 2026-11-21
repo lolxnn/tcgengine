@@ -300,6 +300,8 @@ pub enum Expr {
     EnchantedPlayer,
     /// 702.95b: the creature an object is paired with (none if it's unpaired).
     PairedWith(Box<Expr>),
+    /// 702.171c: the creatures that saddled this permanent this turn.
+    Saddlers(Box<Expr>),
     /// 709.5c: the number of unlocked doors among these Rooms.
     UnlockedDoors(Box<Expr>),
     /// 702.40a: the number of other spells cast before this spell this turn (fixed by when it
@@ -573,8 +575,9 @@ pub enum Verb {
     Prepare(Expr),
     /// 723.3b: they become unprepared.
     Unprepare(Expr),
-    /// 702.171a: the permanents become saddled until end of turn.
-    BecomeSaddled(Expr),
+    /// 702.171a: the permanents become saddled until end of turn; 702.171c: the creatures that
+    /// saddled them (tapped to pay the cost), when given.
+    BecomeSaddled(Expr, Option<Expr>),
     /// 702.95a, 702.95c: pair two creatures (soulbond), if both are still unpaired creatures on
     /// the battlefield under the ability's controller's control.
     Pair(Expr, Expr),

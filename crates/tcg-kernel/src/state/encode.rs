@@ -320,6 +320,15 @@ impl State {
             s.u8(0x58);
             c.saddled.canon(s);
         }
+        // 702.171c: written only when there are some.
+        if !c.saddlers.is_empty() {
+            s.u8(0x59);
+            s.len(c.saddlers.len());
+            for (m, x) in &c.saddlers {
+                m.canon(s);
+                x.canon(s);
+            }
+        }
         // 118.9: written only when there are some (earlier encodings unchanged).
         if !c.cast_via.is_empty() {
             s.u8(0x56);

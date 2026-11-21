@@ -425,6 +425,8 @@ pub(crate) struct Core {
     spent_perm: Vec<(ObjectId, [u8; 6])>,
     /// 702.171b: saddled permanents (cleared as the next turn begins: until end of turn).
     saddled: Vec<ObjectId>,
+    /// 702.171c: (permanent, creature that saddled it) this turn.
+    saddlers: Vec<(ObjectId, ObjectId)>,
     /// 118.9: permanents that were spells cast with a named alternative cost.
     cast_via: Vec<(ObjectId, alloc::string::String)>,
     /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).

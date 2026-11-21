@@ -85,6 +85,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "controller-of" => (Expr::ControllerOf(b(one(cx, &[Ty::Object, Ty::Target])?)), Ty::Player),
         // 702.95b: (paired-with X), the creature X is paired with.
         "paired-with" => (Expr::PairedWith(b(one(cx, &[Ty::Object])?)), Ty::Objects),
+        // 702.171c: (saddlers X), the creatures that saddled X this turn.
+        "saddlers" => (Expr::Saddlers(b(one(cx, &[Ty::Object])?)), Ty::Objects),
         // 709.5c: (unlocked-doors OBJECTS)
         "unlocked-doors" => (Expr::UnlockedDoors(b(one(cx, &[Ty::Objects, Ty::Object])?)), Ty::Int),
         // 702.40a: (cast-before SPELL), the spells cast before it this turn.

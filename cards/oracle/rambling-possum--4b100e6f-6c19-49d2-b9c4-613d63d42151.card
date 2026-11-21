@@ -1,0 +1,14 @@
+(card "Rambling Possum"
+  (oracle-id "4b100e6f-6c19-49d2-b9c4-613d63d42151")
+  (cost {2}{G})
+  (types creature)
+  (subtypes possum mount)
+  (pt 3 3)
+  ; Whenever this creature attacks while saddled, it gets +1/+2 until end of turn. Then you may return any number of creatures that saddled it this turn to their owner's hand.
+  (triggered (attacks x (and (is this) saddled))
+    (effect :end-of-turn (affect this (modify-pt 1 2)))
+    (let found (permanents (and creature (is (saddlers this)))))
+    (choose r found :by you :up-to (count found))
+    (move r :to hand))
+  ; Saddle 1
+  (keyword saddle 1))

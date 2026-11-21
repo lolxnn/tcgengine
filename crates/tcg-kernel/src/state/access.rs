@@ -63,6 +63,7 @@ impl State {
                 unlocked: Vec::new(),
                 cast_via: Vec::new(),
                 saddled: Vec::new(),
+                saddlers: Vec::new(),
                 spent_perm: Vec::new(),
                 prepare_copies: Vec::new(),
                 memory: Vec::new(),
@@ -193,6 +194,10 @@ impl State {
     /// 702.171b: whether the permanent is saddled.
     pub(crate) fn saddled(&self, o: ObjectId) -> bool {
         self.core.saddled.contains(&o)
+    }
+    /// 702.171c: the creatures that saddled `o` this turn.
+    pub(crate) fn saddlers(&self, o: ObjectId) -> Vec<ObjectId> {
+        self.core.saddlers.iter().filter(|(m, _)| *m == o).map(|(_, c)| *c).collect()
     }
 
     /// 709.5c: a Room's unlocked halves (bit 0 left, bit 1 right).

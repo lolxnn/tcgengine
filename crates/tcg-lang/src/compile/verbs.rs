@@ -321,7 +321,18 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "tap" => Verb::Tap(objs(0, cx)?),
         // 723.3a, 723.3b
         "prepare" => Verb::Prepare(objs(0, cx)?),
-        "become-saddled" => Verb::BecomeSaddled(objs(0, cx)?),
+        // (become-saddled X [:by C]): C, the creatures tapped to pay the saddle cost (702.171c).
+        "become-saddled" => Verb::BecomeSaddled(
+            objs(0, cx)?,
+            match named.get("by").copied().flatten() {
+                Some(c) => {
+                    let (e, t) = expr(c, cx)?;
+                    expect(c, t, &[Ty::Object, Ty::Objects], "the creatures that saddled it")?;
+                    Some(e)
+                }
+                None => None,
+            },
+        ),
         // (keyword-action P NAME): P performed this keyword action (for its triggers).
         "keyword-action" => {
             let n = pos.get(1).ok_or_else(|| Error { message: "(keyword-action P NAME)".into(), span: x.span() })?;

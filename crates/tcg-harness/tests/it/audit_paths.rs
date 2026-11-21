@@ -1701,11 +1701,12 @@ fn entering_counters_respect_cant_have_counters() {
 
 /// 702.171 Saddle: tapping other creatures with total power N saddles it until end of turn (a
 /// designation, `saddled`).
-/// CR: 702.171a, 702.171b
+/// CR: 702.171a, 702.171b, 702.171c
 #[test]
 fn saddle() {
     let src = r#"(card "Mount" (cost {0}) (types creature) (pt 3 3) (keyword saddle 2)
-  (static (affect (permanents (and (is this) saddled)) (modify-pt 2 0))))"#;
+  (static (affect (permanents (and (is this) saddled)) (modify-pt 2 0)))
+  (static (affect (permanents (is (saddlers this))) (modify-pt 0 5))))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Mount", "Runeclaw Bear"], ..Spec::default() },
@@ -1729,8 +1730,12 @@ fn saddle() {
         }
     }
     assert_eq!(d.game.chars(m).unwrap().power, Some(5), "saddled");
+    // 702.171c: the creature tapped for the cost saddled it, for the rest of the turn.
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    assert_eq!(d.game.chars(bear).unwrap().toughness, Some(7), "the bear saddled it");
     d.pass_until(|g| g.turn_number() == 2);
     assert_eq!(d.game.chars(m).unwrap().power, Some(3), "until end of turn");
+    assert_eq!(d.game.chars(bear).unwrap().toughness, Some(2), "this turn only");
 }
 
 /// 702.138a Escape: cast from the graveyard for its escape cost (mana and other cards exiled), a

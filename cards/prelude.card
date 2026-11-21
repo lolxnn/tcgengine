@@ -512,10 +512,11 @@
 
 ; 702.171a Saddle N: "Tap any number of other untapped creatures you control with total power N
 ; or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."
-; (702.171b: saddled is a designation, not an ability: the predicate `saddled`.)
+; (702.171b: saddled is a designation, not an ability: the predicate `saddled`; 702.171c: the
+; creatures tapped for the cost saddled it, read by `(saddlers X)` for the rest of the turn.)
 (defkeyword saddle ((n int))
   (activated (cost (tap-power c (permanents (and creature other (controlled-by you))) n)) :sorcery
-    (become-saddled this)))
+    (become-saddled this :by c)))
 
 ; 702.138a Escape [cost]: "You may cast this card from your graveyard by paying [cost] rather
 ; than paying its mana cost." The cost is named (`(cast-via escape)`: 702.138c "escapes with",
