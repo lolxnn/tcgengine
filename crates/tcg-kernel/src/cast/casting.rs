@@ -218,7 +218,18 @@ impl Game {
                         DecisionKind::ChooseNumber { reason: Reason::ChooseX, min: 0, max },
                     );
                 }
-                if ability_x || (c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0)) {
+                // 107.3b: cast paying neither its mana cost nor an alternative cost that includes X
+                // ("without paying its mana cost", Omniscience's {0}), the only legal X is 0: not
+                // asked (found checking Omniscience: X was offered and never paid).
+                let x_unpaid = c.ability.is_none()
+                    && (c.free
+                        || c.mode
+                            .as_ref()
+                            .and_then(|m| m.alt.as_ref())
+                            .is_some_and(|a| a.mana.as_ref().is_none_or(|m| m.x == 0)));
+                if ability_x
+                    || (!x_unpaid && c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0))
+                {
                     let pool: u32 = self.state.player(c.player).pool().iter().sum();
                     let sources = self.mana_abilities(c.player).len() as u32;
                     let max = pool + if self.mana_can_grow() { 4 * sources } else { sources };

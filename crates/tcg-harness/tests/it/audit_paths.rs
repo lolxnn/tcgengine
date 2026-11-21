@@ -626,3 +626,49 @@ fn starting_permanents_have_their_enters_with_counters() {
     let o = v.battlefield.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Oil Box")).unwrap();
     assert_eq!(o.counters, vec![("oil".to_string(), 2)]);
 }
+
+/// 107.3b: cast for an alternative cost of {0} that doesn't include X ("without paying its mana
+/// cost", Omniscience), the only legal X is 0. Paying its mana cost, X is chosen as usual.
+/// CR: 107.3b, 118.9
+#[test]
+fn free_alternative_cost_makes_x_zero() {
+    let src = r#"(card "Free Cast" (cost {0}) (types enchantment)
+  (static (affect you (alternative-cost (in-zone hand) (cost {0})))))
+(card "X Burn" (cost {X}{R}) (types sorcery) (spell (for-each p (opponents) (lose-life p x))))"#;
+    for free in [true, false] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec {
+                battlefield: vec!["Free Cast", "Mountain", "Mountain", "Mountain"],
+                hand: vec!["X Burn"],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        let card = d.find(P0, "X Burn", false);
+        d.answer(Response::Cast(card));
+        let mut max_x = None;
+        for _ in 0..10 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::CastingCost, .. }) => {
+                    let Some(tcg_kernel::DecisionContext::Cast { ways, .. }) = d.game.decision_context() else {
+                        panic!()
+                    };
+                    let i = ways.iter().position(|w| w.0.is_some() == free).unwrap();
+                    d.answer(Response::Number(i as u32));
+                }
+                Some(DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::ChooseX, max, .. }) => {
+                    max_x = Some(max);
+                    break;
+                }
+                Some(DecisionKind::ManaAbilities | DecisionKind::Pay { .. } | DecisionKind::Priority) | None => break,
+                Some(k) => panic!("unexpected {k:?}"),
+            }
+        }
+        if free {
+            assert!(max_x.is_none_or(|m| m == 0), "free: X must be 0, offered up to {max_x:?}");
+        } else {
+            assert!(max_x.is_some_and(|m| m >= 2), "paid: X up to what the mana allows, got {max_x:?}");
+        }
+    }
+}
