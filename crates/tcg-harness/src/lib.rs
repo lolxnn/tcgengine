@@ -283,8 +283,13 @@ pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Op
 /// own deterministic computation, so the results are the same as a sequential loop; a panic in
 /// any seed's run fails the caller with that seed's message.
 pub fn par_seeds<T: Send>(seeds: std::ops::Range<u64>, f: impl Fn(u64) -> T + Sync) -> Vec<T> {
+    par_seeds_on(std::thread::available_parallelism().map_or(4, |n| n.get()), seeds, f)
+}
+
+/// [`par_seeds`] on `jobs` threads.
+pub fn par_seeds_on<T: Send>(jobs: usize, seeds: std::ops::Range<u64>, f: impl Fn(u64) -> T + Sync) -> Vec<T> {
     let all: Vec<u64> = seeds.collect();
-    let n = std::thread::available_parallelism().map_or(4, |n| n.get()).min(all.len().max(1));
+    let n = jobs.max(1).min(all.len().max(1));
     let chunks: Vec<Vec<u64>> = (0..n).map(|i| all.iter().copied().skip(i).step_by(n).collect()).collect();
     let mut out: Vec<(u64, T)> = std::thread::scope(|s| {
         let handles: Vec<_> = chunks

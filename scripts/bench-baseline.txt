@@ -1,4 +1,6 @@
-# Bench baseline: decisions/s, best of two runs of 40 games on the frozen pool (bench-pool.txt).
+# Bench baseline: decisions/s per core, best of two runs of the fixed games on the frozen pool (bench-pool.txt).
 # 13035: the earlier baseline, recorded on another computer (this machine read 83-90% of it).
 # 2026-11-20: re-recorded on this machine after 6860a20 (118.3 skips unaffordable payments).
-10979
+# 10979: 40 games on one thread (2026-11-20).
+# 2026-11-21: 80 games side by side on 4 threads (tcg bench --jobs), decisions/s per core.
+9825

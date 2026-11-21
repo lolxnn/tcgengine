@@ -7,7 +7,8 @@
 #   scripts/check.sh commit           before every commit: fmt, clippy, all tests with 150
 #                                     random games, `cargo cr check`, the code map (docs/code-map.md),
 #                                     golden native == wasm, bench
-#   scripts/check.sh bench [--save]   decisions/s on fixed random games (decks from the frozen pool
+#   scripts/check.sh bench [--save]   decisions/s per core on fixed random games, run side by side
+#                                     on 4 threads (decks from the frozen pool
 #                                     scripts/bench-pool.txt) vs scripts/bench-baseline.txt
 #                                     (fails below 85% of it; --save records a new baseline)
 set -uo pipefail
@@ -53,7 +54,7 @@ bench() {
   # Best of two runs (the machine's noise only ever slows a run down).
   local best=0 r
   for _ in 1 2; do
-    r=$(./target/release/tcg bench --games 40 --pool scripts/bench-pool.txt | sed -E 's/.* ([0-9]+) decisions\/s.*/\1/')
+    r=$(./target/release/tcg bench --games 80 --pool scripts/bench-pool.txt | sed -E 's/.* ([0-9]+) decisions\/s per core.*/\1/')
     [ "$r" -gt "$best" ] && best=$r
   done
   local file=scripts/bench-baseline.txt

@@ -476,22 +476,33 @@ fn main() -> ExitCode {
                 }
                 None => None,
             };
+            // The games run side by side, one per thread (each game is single-threaded, as the
+            // engine is). --jobs defaults to a quarter of the hardware threads: with fewer cores busy
+            // the boost clock holds and the per-core rate stays steady (2026-11-21, Ryzen 5800X, 80
+            // games: 4 threads read 98% of one thread with a 1.5% spread over five runs; 8 threads
+            // 85% with 7%). The rate is per core: decisions over the summed time of the games.
+            let jobs = flag(&args, "--jobs")
+                .map(|j| j as usize)
+                .unwrap_or_else(|| (std::thread::available_parallelism().map_or(4, |n| n.get()) / 4).max(1));
             let start = Instant::now();
-            let (mut decisions, mut turns) = (0u64, 0u64);
-            for seed in 0..games {
+            let runs = tcg_harness::par_seeds_on(jobs, 0..games, |seed| {
                 let setup = match &pool {
                     Some(p) => tcg_harness::random_setup_among(&db, p, seed, Limits::default(), 2, Default::default()),
                     None => random_setup(&db, seed, Limits::default()),
                 };
+                let t = Instant::now();
                 let mut g = Game::new(db.clone(), setup).expect("setup");
-                decisions += play_out(&mut g, &mut Pcg64::new(u128::from(seed), 1));
-                turns += u64::from(g.turn_number());
-            }
-            let secs = start.elapsed().as_secs_f64();
+                let d = play_out(&mut g, &mut Pcg64::new(u128::from(seed), 1));
+                (d, u64::from(g.turn_number()), t.elapsed().as_secs_f64())
+            });
+            let wall = start.elapsed().as_secs_f64();
+            let decisions: u64 = runs.iter().map(|r| r.0).sum();
+            let turns: u64 = runs.iter().map(|r| r.1).sum();
+            let secs: f64 = runs.iter().map(|r| r.2).sum();
             println!(
-                "{games} games in {secs:.2}s: {:.0} games/s, {:.0} decisions/s, {:.1} turns/game, {:.0} decisions/game",
-                games as f64 / secs,
+                "{games} games on {jobs} threads in {wall:.2}s: {:.0} decisions/s per core, {:.0} in all, {:.1} turns/game, {:.0} decisions/game",
                 decisions as f64 / secs,
+                decisions as f64 / wall,
                 turns as f64 / games as f64,
                 decisions as f64 / games as f64
             );
