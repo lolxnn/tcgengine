@@ -1,0 +1,14 @@
+(card "Manticore"
+  (oracle-id "fe35b55e-52ae-428e-b27e-817ee78b5d8c")
+  (cost {3}{B})
+  (types creature)
+  (subtypes manticore)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Tail Spikes — When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)) damaged-this-turn)))
+    (destroy t)))

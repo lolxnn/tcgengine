@@ -1,0 +1,11 @@
+name: Necropolis Fiend
+oracle_id: bb714bc6-9f32-42f6-9064-f28a383675b5
+layout: normal
+mana_cost: {7}{B}{B}
+type_line: Creature — Demon
+power/toughness: 4/5
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Flying
+  {X}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn.
+keywords: Flying, Delve

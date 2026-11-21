@@ -1,0 +1,9 @@
+name: Become Immense
+oracle_id: 40e5b83e-5f53-4b15-8bfd-c0c0b8355a6f
+layout: normal
+mana_cost: {5}{G}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Target creature gets +6/+6 until end of turn.
+keywords: Delve

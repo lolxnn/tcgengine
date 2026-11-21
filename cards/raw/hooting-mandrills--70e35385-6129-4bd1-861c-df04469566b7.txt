@@ -1,0 +1,10 @@
+name: Hooting Mandrills
+oracle_id: 70e35385-6129-4bd1-861c-df04469566b7
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Ape
+power/toughness: 4/4
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Trample
+keywords: Delve, Trample

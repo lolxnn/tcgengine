@@ -1,0 +1,10 @@
+(card "Vraska's Finisher"
+  (oracle-id "5df16529-6f1d-4978-b364-97d91abac441")
+  (cost {2}{B})
+  (types creature)
+  (subtypes gorgon assassin)
+  (pt 3 2)
+  ; When this creature enters, destroy target creature or planeswalker an opponent controls that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and (or creature planeswalker) (controlled-by (opponents)) damaged-this-turn)))
+    (destroy t)))

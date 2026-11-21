@@ -21,7 +21,9 @@ impl Session {
                 ("attack", obj(attacker))
             }
             Response::Block { blocker, .. } => ("block", obj(blocker)),
-            Response::Spend(_) | Response::PayPart(_) | Response::Convoke { .. } => ("pay", "null".into()),
+            Response::Spend(_) | Response::PayPart(_) | Response::Convoke { .. } | Response::Delve(_) => {
+                ("pay", "null".into())
+            }
             _ => ("other", "null".into()),
         }
     }
@@ -200,6 +202,7 @@ impl Session {
             },
             Response::Target(t) => format!("Target {}", self.target(t)),
             Response::Spend(c) if *c < 6 => format!("Spend {{{}}}", COLORS[*c as usize]),
+            Response::Delve(card) => format!("Delve: exile {}", self.name(*card)),
             Response::Convoke { creature, color } => match color {
                 Some(k) => format!("Convoke: tap {} for {{{}}}", self.name(*creature), COLORS[*k as usize]),
                 None => format!("Convoke: tap {} for {{1}}", self.name(*creature)),

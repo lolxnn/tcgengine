@@ -1,0 +1,12 @@
+(card "Final-Sting Faerie"
+  (oracle-id "299765d8-72b9-4ada-a607-efb36aa0f5db")
+  (cost {3}{B})
+  (types creature)
+  (subtypes faerie assassin)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, destroy target creature that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature damaged-this-turn)))
+    (destroy t)))

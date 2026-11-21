@@ -1,0 +1,9 @@
+name: Dig Through Time
+oracle_id: f8b17b89-26ce-4208-874a-9e1d66514640
+layout: normal
+mana_cost: {6}{U}{U}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.
+keywords: Delve

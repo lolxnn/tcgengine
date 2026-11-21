@@ -1,0 +1,9 @@
+name: Logic Knot
+oracle_id: b2da7acb-d80c-414c-9f7d-753a5d6ccad9
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Counter target spell unless its controller pays {X}.
+keywords: Delve

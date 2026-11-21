@@ -1,0 +1,9 @@
+(card "Crushing Pain"
+  (oracle-id "34424168-1353-46a9-9e60-d09a344c3573")
+  (cost {1}{R})
+  (types instant)
+  (subtypes arcane)
+  ; Crushing Pain deals 6 damage to target creature that was dealt damage this turn.
+  (spell
+    (target t (permanents (and creature damaged-this-turn)))
+    (damage this 6 t)))

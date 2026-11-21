@@ -1,0 +1,9 @@
+name: Delve too Deep
+oracle_id: 3ace4689-c822-4434-bb6f-64e56b167a44
+layout: normal
+mana_cost: {X}{B}
+type_line: Sorcery
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Target creature gets -X/-X until end of turn. If X was 7 or greater, create a 7/7 black and red Demon creature token.
+keywords: Delve

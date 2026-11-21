@@ -1,0 +1,9 @@
+name: Empty the Pits
+oracle_id: 089d91cf-ed7a-4859-8967-cad975a5127e
+layout: normal
+mana_cost: {X}{X}{B}{B}{B}{B}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Create X tapped 2/2 black Zombie creature tokens.
+keywords: Delve

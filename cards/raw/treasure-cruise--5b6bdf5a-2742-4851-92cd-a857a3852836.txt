@@ -1,0 +1,9 @@
+name: Treasure Cruise
+oracle_id: 5b6bdf5a-2742-4851-92cd-a857a3852836
+layout: normal
+mana_cost: {7}{U}
+type_line: Sorcery
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Draw three cards.
+keywords: Delve

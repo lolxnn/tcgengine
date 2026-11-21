@@ -1,0 +1,10 @@
+(card "You Are Already Dead"
+  (oracle-id "c1157d79-38ea-4a88-b346-7b12614ff78a")
+  (cost {B})
+  (types instant)
+  ; Destroy target creature that was dealt damage this turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature damaged-this-turn)))
+    (destroy t)
+    (draw you 1)))

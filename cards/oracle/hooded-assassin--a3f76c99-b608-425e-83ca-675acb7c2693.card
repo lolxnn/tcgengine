@@ -1,0 +1,15 @@
+(card "Hooded Assassin"
+  (oracle-id "a3f76c99-b608-425e-83ca-675acb7c2693")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 1 2)
+  ; When this creature enters, choose one —
+  ; • Put a +1/+1 counter on this creature.
+  ; • Destroy target creature that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (choose-one
+      (mode (put-counters this +1/+1 1))
+      (mode
+        (target t (permanents (and creature damaged-this-turn)))
+        (destroy t)))))

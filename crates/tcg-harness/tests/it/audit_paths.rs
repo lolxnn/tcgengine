@@ -2003,3 +2003,55 @@ fn damaged_this_turn() {
     assert!(!alive("Big Bear"), "dealt damage this turn: destroyed");
     assert!(alive("Runeclaw Bear"), "not dealt damage");
 }
+
+/// 702.66a Delve: each card exiled from the graveyard pays one generic mana of the total cost;
+/// castable with too little mana when the graveyard makes up the rest.
+/// CR: 702.66a, 702.66b
+#[test]
+fn delve() {
+    let src = r#"(card "Delver Bolt" (cost {2}{U}) (types instant)
+  (keyword delve)
+  (spell (target t (players)) (damage this 3 t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Island"],
+            hand: vec!["Delver Bolt"],
+            graveyard: vec!["Forest", "Forest"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Delver Bolt", false);
+    assert!(legal(&d).contains(&Response::Cast(o)), "castable with one land and two cards to delve");
+    d.answer(Response::Cast(o));
+    for _ in 0..30 {
+        if let Some(r) = legal(&d).into_iter().find(|r| matches!(r, Response::Delve(_))) {
+            d.answer(r);
+            continue;
+        }
+        match d.pending() {
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Player(P1))),
+            DecisionKind::ManaAbilities => {
+                let l = legal(&d);
+                let r = l.iter().find(|r| matches!(r, Response::ActivateMana { .. })).unwrap_or(&Response::Done);
+                d.answer(r.clone());
+            }
+            DecisionKind::Pay { .. } => {
+                let l = legal(&d);
+                let r = l.iter().find(|r| matches!(r, Response::Spend(_))).cloned().expect("spend the {U}");
+                d.answer(r);
+            }
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P1), 17);
+    let v = d.game.view(Audience::Omniscient);
+    assert!(v.players[0].graveyard.iter().all(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Delver Bolt")));
+    assert_eq!(v.exile.len(), 2, "both Forests exiled");
+}

@@ -1,0 +1,9 @@
+name: Dead Drop
+oracle_id: 09f3d60c-34ee-41ec-a047-fe2140b11950
+layout: normal
+mana_cost: {9}{B}
+type_line: Sorcery
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Target player sacrifices two creatures of their choice.
+keywords: Delve

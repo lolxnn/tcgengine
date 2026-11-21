@@ -1,0 +1,10 @@
+(card "Mirrodin Avenged"
+  (oracle-id "ec83f398-31af-484d-b6d2-8c7add142260")
+  (cost {B})
+  (types instant)
+  ; Destroy target creature that was dealt damage this turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature damaged-this-turn)))
+    (destroy t)
+    (draw you 1)))

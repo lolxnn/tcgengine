@@ -1,0 +1,9 @@
+name: Set Adrift
+oracle_id: f27f51e1-b881-4639-9d36-47cdf2a61117
+layout: normal
+mana_cost: {5}{U}
+type_line: Sorcery
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Put target nonland permanent on top of its owner's library.
+keywords: Delve

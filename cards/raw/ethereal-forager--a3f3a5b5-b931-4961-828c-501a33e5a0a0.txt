@@ -1,0 +1,11 @@
+name: Ethereal Forager
+oracle_id: a3f3a5b5-b931-4961-828c-501a33e5a0a0
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Elemental Whale
+power/toughness: 3/3
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Flying
+  Whenever this creature attacks, you may return an instant or sorcery card exiled with this creature to its owner's hand.
+keywords: Flying, Delve

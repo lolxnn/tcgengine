@@ -1,0 +1,12 @@
+(card "Lurking Deadeye"
+  (oracle-id "d1dd27eb-ba7b-4d5d-a36c-3f350df2ad51")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 4 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, destroy target creature that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature damaged-this-turn)))
+    (destroy t)))

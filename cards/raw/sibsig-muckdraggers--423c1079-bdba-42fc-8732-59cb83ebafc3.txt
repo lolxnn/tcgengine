@@ -1,0 +1,10 @@
+name: Sibsig Muckdraggers
+oracle_id: 423c1079-bdba-42fc-8732-59cb83ebafc3
+layout: normal
+mana_cost: {8}{B}
+type_line: Creature — Zombie
+power/toughness: 3/6
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  When this creature enters, return target creature card from your graveyard to your hand.
+keywords: Delve

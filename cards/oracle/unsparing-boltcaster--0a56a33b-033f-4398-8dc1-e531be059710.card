@@ -1,0 +1,10 @@
+(card "Unsparing Boltcaster"
+  (oracle-id "0a56a33b-033f-4398-8dc1-e531be059710")
+  (cost {2}{R})
+  (types creature)
+  (subtypes ogre wizard)
+  (pt 3 3)
+  ; When this creature enters, it deals 5 damage to target creature an opponent controls that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)) damaged-this-turn)))
+    (damage this 5 t)))

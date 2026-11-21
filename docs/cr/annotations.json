@@ -3748,6 +3748,15 @@
       "text_hash": "534454e348dea5a2"
     },
     {
+      "rule": "702.66a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword read by the payment (PayFrame.delve): Response::Delve(card) exiles a graveyard card instead of one generic mana (not toward hybrid symbols); castability counts the graveyard against the generic part. Test audit_paths::delve.",
+      "code": [
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "text_hash": "af4410b900b9756b"
+    },
+    {
       "rule": "702.73a",
       "reasoning": "Changeling: every creature type of 205.3m (tcg_ir::CREATURE_TYPES), part of the base characteristics (a CDA applied first in layer 4). Test: census_c1::changeling.",
       "code": [

@@ -1,0 +1,10 @@
+name: Will of the Naga
+oracle_id: 520b6637-0a9f-4dc4-846e-f1cd2b868263
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): If you chose two targets and one is an illegal target as Will of the Naga resolves, that creature won't become tapped and it won't be stopped from untapping during its controller's next untap step. It won't be affected by Will of the Naga in any way.
+- 2014-11-24 (wotc): Will of the Naga can target creatures that are already tapped. Those creatures won't untap during their controller's next untap step.
+- 2014-11-24 (wotc): Will of the Naga tracks the creatures, but not their controllers. If any of those creatures changes controllers before its first controller's next untap step, then it won't untap during its new controller's next untap step.
+- 2021-03-19 (wotc): Because delve isn't an alternative cost, it can be used in conjunction with alternative costs, such as flashback. It can also be used to pay for additional costs that include generic mana.
+- 2021-03-19 (wotc): Delve doesn't change a spell's mana cost or mana value. For example, Treasure Cruise's mana value is 8 even if you exiled three cards to cast it.
+- 2021-03-19 (wotc): You can exile cards to pay only for generic mana, and you can't exile more cards than the generic mana requirement of a spell with delve. For example, you can't exile more than seven cards from your graveyard to cast Treasure Cruise unless an effect has increased its cost.

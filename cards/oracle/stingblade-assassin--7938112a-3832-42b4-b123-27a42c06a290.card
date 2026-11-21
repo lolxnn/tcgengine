@@ -1,0 +1,14 @@
+(card "Stingblade Assassin"
+  (oracle-id "7938112a-3832-42b4-b123-27a42c06a290")
+  (cost {3}{B})
+  (types creature)
+  (subtypes faerie assassin)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, destroy target creature an opponent controls that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)) damaged-this-turn)))
+    (destroy t)))

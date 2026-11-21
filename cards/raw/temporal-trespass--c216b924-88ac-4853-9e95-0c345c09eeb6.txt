@@ -1,0 +1,9 @@
+name: Temporal Trespass
+oracle_id: c216b924-88ac-4853-9e95-0c345c09eeb6
+layout: normal
+mana_cost: {8}{U}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Take an extra turn after this one. Exile Temporal Trespass.
+keywords: Delve

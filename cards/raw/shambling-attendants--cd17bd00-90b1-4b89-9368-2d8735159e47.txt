@@ -1,0 +1,10 @@
+name: Shambling Attendants
+oracle_id: cd17bd00-90b1-4b89-9368-2d8735159e47
+layout: normal
+mana_cost: {7}{B}
+type_line: Creature — Zombie
+power/toughness: 3/5
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+keywords: Delve, Deathtouch

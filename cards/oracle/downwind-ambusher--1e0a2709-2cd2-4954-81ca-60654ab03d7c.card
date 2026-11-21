@@ -1,0 +1,19 @@
+(card "Downwind Ambusher"
+  (oracle-id "1e0a2709-2cd2-4954-81ca-60654ab03d7c")
+  (cost {3}{B})
+  (types creature)
+  (subtypes skunk assassin)
+  (pt 4 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, choose one —
+  ; • Target creature an opponent controls gets -1/-1 until end of turn.
+  ; • Destroy target creature an opponent controls that was dealt damage this turn.
+  (triggered (enters x (is this))
+    (choose-one
+      (mode
+        (target t (permanents (and creature (controlled-by (opponents)))))
+        (effect :end-of-turn (affect t (modify-pt -1 -1))))
+      (mode
+        (target t (permanents (and creature (controlled-by (opponents)) damaged-this-turn)))
+        (destroy t)))))

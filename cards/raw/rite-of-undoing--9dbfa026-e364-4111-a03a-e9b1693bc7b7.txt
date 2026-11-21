@@ -1,0 +1,9 @@
+name: Rite of Undoing
+oracle_id: 9dbfa026-e364-4111-a03a-e9b1693bc7b7
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Return target nonland permanent you control and target nonland permanent you don't control to their owners' hands.
+keywords: Delve

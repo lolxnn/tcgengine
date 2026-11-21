@@ -1,0 +1,9 @@
+name: Tasigur's Cruelty
+oracle_id: a232daf3-db54-4711-88b0-e5072c05f58e
+layout: normal
+mana_cost: {5}{B}
+type_line: Sorcery
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Each opponent discards two cards.
+keywords: Delve

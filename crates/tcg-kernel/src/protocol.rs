@@ -215,6 +215,8 @@ pub enum Response {
         creature: ObjectId,
         color: Option<u8>,
     },
+    /// 702.66a Delve: exile this card from the payer's graveyard instead of paying one generic.
+    Delve(ObjectId),
     /// Pay the non-mana cost component with this index.
     PayPart(u32),
     Attack {

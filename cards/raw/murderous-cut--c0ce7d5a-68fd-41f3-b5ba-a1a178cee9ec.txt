@@ -1,0 +1,9 @@
+name: Murderous Cut
+oracle_id: c0ce7d5a-68fd-41f3-b5ba-a1a178cee9ec
+layout: normal
+mana_cost: {4}{B}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Destroy target creature.
+keywords: Delve

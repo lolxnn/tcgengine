@@ -108,6 +108,11 @@
 ; offers it (Response::Convoke) for a spell with this keyword.
 (defkeyword convoke ())
 
+; 702.66a Delve: "For each generic mana in this spell's total cost, you may exile a card from your
+; graveyard rather than pay that mana." The kernel's payment offers it (Response::Delve); 702.66b:
+; after the total cost is determined; 702.66c: redundant.
+(defkeyword delve ())
+
 ; 702.21a Ward [cost]: "Whenever this permanent becomes the target of a spell or ability an
 ; opponent controls, counter that spell or ability unless that player pays [cost]." The cost is
 ; written as its payer pays it: (keyword ward {2}), (keyword ward (cost (pay-life 3))),

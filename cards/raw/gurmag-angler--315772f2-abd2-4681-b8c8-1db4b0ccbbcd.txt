@@ -1,0 +1,9 @@
+name: Gurmag Angler
+oracle_id: 315772f2-abd2-4681-b8c8-1db4b0ccbbcd
+layout: normal
+mana_cost: {6}{B}
+type_line: Creature — Zombie Fish
+power/toughness: 5/5
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+keywords: Delve

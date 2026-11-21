@@ -42,6 +42,15 @@ impl Game {
         out
     }
 
+    /// 702.66a: the cards in the payer's graveyard they may exile instead of paying one generic
+    /// mana (only generic: not toward a hybrid symbol).
+    pub(super) fn delvable(&self, f: &PayFrame) -> Vec<Response> {
+        if !f.delve || f.generic == 0 || !f.hybrid.is_empty() {
+            return Vec::new();
+        }
+        self.state.player(f.player).graveyard.iter().map(|&o| Response::Delve(o)).collect()
+    }
+
     /// 107.4e: whether one more unit of `color` (5: colorless) can go to the generic and hybrid
     /// symbols, which units already went there allowing.
     pub(super) fn flexible_takes(&self, f: &PayFrame, color: u8) -> bool {
@@ -305,7 +314,8 @@ impl Game {
         if Self::mana_paid(&f) && f.parts.is_empty() {
             return self.finish_pay(&f, true);
         }
-        let can_spend = !self.spendable(&f).is_empty() || !self.convokable(&f).is_empty();
+        let can_spend =
+            !self.spendable(&f).is_empty() || !self.convokable(&f).is_empty() || !self.delvable(&f).is_empty();
         let can_part = f.parts.iter().any(|(_, p)| self.part_payable(&f, p));
         if !can_spend && !can_part && !f.cancellable {
             return self.finish_pay(&f, false);
@@ -339,6 +349,26 @@ impl Game {
                 Next::Keep(Frame::Pay(f))
             }
             Response::Cancel => self.finish_pay(&f, false),
+            // 702.66a: exile a card from the graveyard instead of paying one generic mana.
+            Response::Delve(card) => {
+                f.generic -= 1;
+                Next::Call(
+                    Frame::Pay(f),
+                    propose(
+                        Cause::Cost,
+                        vec![Event::Move {
+                            object: card,
+                            card: None,
+                            from: Zone::Graveyard,
+                            to: Zone::Exile,
+                            position: Position::Top,
+                            tapped: false,
+                            controller: None,
+                            new: None,
+                        }],
+                    ),
+                )
+            }
             // 702.51a: tap a creature instead of paying one mana.
             Response::Convoke { creature, color } => {
                 match color {
@@ -585,6 +615,7 @@ impl Game {
         } else {
             out.extend(self.spendable(f).into_iter().map(Response::Spend));
             out.extend(self.convokable(f));
+            out.extend(self.delvable(f));
             out.extend(
                 f.parts
                     .iter()

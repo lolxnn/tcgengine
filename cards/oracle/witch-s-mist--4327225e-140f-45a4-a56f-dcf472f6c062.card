@@ -1,0 +1,8 @@
+(card "Witch's Mist"
+  (oracle-id "4327225e-140f-45a4-a56f-dcf472f6c062")
+  (cost {2}{B})
+  (types enchantment)
+  ; {2}{B}, {T}: Destroy target creature that was dealt damage this turn.
+  (activated (cost {2}{B} (tap))
+    (target t (permanents (and creature damaged-this-turn)))
+    (destroy t)))

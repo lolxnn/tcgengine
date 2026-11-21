@@ -261,7 +261,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             // card itself) does nothing when granted to spells on the stack: it compiled and
             // silently didn't work ("spells you cast have convoke", census c2). Refused until the
             // casting rules read granted keywords.
-            const CASTING: [&str; 7] = ["convoke", "flash", "kicker", "affinity", "morph", "megamorph", "disguise"];
+            const CASTING: [&str; 8] =
+                ["convoke", "delve", "flash", "kicker", "affinity", "morph", "megamorph", "disguise"];
             if let Expr::Objects { zones, .. } = &set
                 && zones.contains(&ZoneName::Stack)
                 && let Some(k) = mods.iter().find_map(|m| match m {

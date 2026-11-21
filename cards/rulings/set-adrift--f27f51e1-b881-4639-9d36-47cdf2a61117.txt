@@ -1,0 +1,7 @@
+name: Set Adrift
+oracle_id: f27f51e1-b881-4639-9d36-47cdf2a61117
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Because delve isn't an alternative cost, it can be used in conjunction with alternative costs, such as flashback. It can also be used to pay for additional costs that include generic mana.
+- 2021-03-19 (wotc): Delve doesn't change a spell's mana cost or mana value. For example, Treasure Cruise's mana value is 8 even if you exiled three cards to cast it.
+- 2021-03-19 (wotc): You can exile cards to pay only for generic mana, and you can't exile more cards than the generic mana requirement of a spell with delve. For example, you can't exile more than seven cards from your graveyard to cast Treasure Cruise unless an effect has increased its cost.

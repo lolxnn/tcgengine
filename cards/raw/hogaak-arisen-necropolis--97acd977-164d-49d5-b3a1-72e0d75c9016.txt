@@ -1,0 +1,12 @@
+name: Hogaak, Arisen Necropolis
+oracle_id: 97acd977-164d-49d5-b3a1-72e0d75c9016
+layout: normal
+mana_cost: {5}{B/G}{B/G}
+type_line: Legendary Creature — Avatar
+power/toughness: 8/8
+oracle_text:
+  You can't spend mana to cast this spell.
+  Convoke, delve (Each creature you tap while casting this spell pays for {1} or one mana of that creature's color. Each card you exile from your graveyard pays for {1}.)
+  You may cast this card from your graveyard.
+  Trample
+keywords: Delve, Trample, Convoke

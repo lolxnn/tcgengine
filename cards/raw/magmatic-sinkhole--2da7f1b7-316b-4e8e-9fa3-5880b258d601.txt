@@ -1,0 +1,9 @@
+name: Magmatic Sinkhole
+oracle_id: 2da7f1b7-316b-4e8e-9fa3-5880b258d601
+layout: normal
+mana_cost: {5}{R}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Magmatic Sinkhole deals 5 damage to target creature or planeswalker.
+keywords: Delve

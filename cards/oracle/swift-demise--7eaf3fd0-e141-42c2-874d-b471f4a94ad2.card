@@ -1,0 +1,9 @@
+(card "Swift Demise"
+  (oracle-id "7eaf3fd0-e141-42c2-874d-b471f4a94ad2")
+  (cost {2}{B})
+  (types instant)
+  ; Swift Demise deals 1 damage to target creature. Then destroy each creature you don't control that was dealt damage this turn.
+  (spell
+    (target t creature-permanent)
+    (damage this 1 t)
+    (destroy (permanents (and creature (not (controlled-by you)) damaged-this-turn)))))

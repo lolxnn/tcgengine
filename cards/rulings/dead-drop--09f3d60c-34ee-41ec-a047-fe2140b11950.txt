@@ -1,0 +1,9 @@
+name: Dead Drop
+oracle_id: 09f3d60c-34ee-41ec-a047-fe2140b11950
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Dead Drop doesn't target any creature. The target player could sacrifice a creature with hexproof, for example.
+- 2014-09-20 (wotc): The target player chooses which creatures they will sacrifice as Dead Drop resolves. If the player controls only one creature at that time, they will sacrifice it.
+- 2021-03-19 (wotc): Because delve isn't an alternative cost, it can be used in conjunction with alternative costs, such as flashback. It can also be used to pay for additional costs that include generic mana.
+- 2021-03-19 (wotc): Delve doesn't change a spell's mana cost or mana value. For example, Treasure Cruise's mana value is 8 even if you exiled three cards to cast it.
+- 2021-03-19 (wotc): You can exile cards to pay only for generic mana, and you can't exile more cards than the generic mana requirement of a spell with delve. For example, you can't exile more than seven cards from your graveyard to cast Treasure Cruise unless an effect has increased its cost.

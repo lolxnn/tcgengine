@@ -1,0 +1,10 @@
+(card "Ogre Siegebreaker"
+  (oracle-id "1432db6a-9466-48f6-9011-60728c437608")
+  (cost {2}{B}{R})
+  (types creature)
+  (subtypes ogre berserker)
+  (pt 4 3)
+  ; {2}{B}{R}: Destroy target creature that was dealt damage this turn.
+  (activated (cost {2}{B}{R})
+    (target t (permanents (and creature damaged-this-turn)))
+    (destroy t)))

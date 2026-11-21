@@ -539,6 +539,11 @@ impl Game {
                     None => self.prospective_mana_cost(o, p),
                 };
                 m.x = 0;
+                // 702.66a: a spell with delve may exile graveyard cards for its generic mana.
+                if self.chars(o).is_some_and(|c| c.has("delve")) {
+                    let gy = self.state.player(p).graveyard.iter().filter(|&&x| x != o).count() as u32;
+                    m.generic -= m.generic.min(gy);
+                }
                 cost.mana = Some(m);
                 // 702.51a: a spell with convoke may be paid by tapping creatures.
                 self.convoking.set(self.chars(o).is_some_and(|c| c.has("convoke")).then_some(o));

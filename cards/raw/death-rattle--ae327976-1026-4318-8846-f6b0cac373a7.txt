@@ -1,0 +1,9 @@
+name: Death Rattle
+oracle_id: ae327976-1026-4318-8846-f6b0cac373a7
+layout: normal
+mana_cost: {5}{B}
+type_line: Instant
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Destroy target nongreen creature. It can't be regenerated.
+keywords: Delve

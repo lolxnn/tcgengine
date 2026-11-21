@@ -206,6 +206,8 @@ pub(crate) struct PayFrame {
     rebind: Option<(u16, Vec<ObjectId>, bool)>,
     /// 702.51a: the spell being paid for has convoke.
     pub(crate) convoke: bool,
+    /// 702.66a: the spell being paid for has delve.
+    pub(crate) delve: bool,
     /// 107.4e: the hybrid symbols still owed, as color masks; bit 7 marks a {2/c} symbol (one
     /// mana of its color or two generic). While there are any, mana not paying a colored or
     /// Phyrexian symbol is committed to `spent` (W U B R G C = 0..5) instead of paying a
@@ -266,6 +268,7 @@ impl PayFrame {
             env: Vec::new(),
             rebind: None,
             convoke: false,
+            delve: false,
             hybrid: hybrid_masks(&m),
             spent: Vec::new(),
         }

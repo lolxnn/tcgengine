@@ -1,0 +1,10 @@
+(card "Opportunist"
+  (oracle-id "5b5524f7-3c68-4c7b-be1b-745ffcad8006")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; {T}: This creature deals 1 damage to target creature that was dealt damage this turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature damaged-this-turn)))
+    (damage this 1 t)))

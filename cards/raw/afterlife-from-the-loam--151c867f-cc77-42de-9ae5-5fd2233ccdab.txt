@@ -1,0 +1,9 @@
+name: Afterlife from the Loam
+oracle_id: 151c867f-cc77-42de-9ae5-5fd2233ccdab
+layout: normal
+mana_cost: {5}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  For each player, choose up to one target creature card in that player's graveyard. Put those cards onto the battlefield under your control. They're Zombies in addition to their other types.
+keywords: Delve

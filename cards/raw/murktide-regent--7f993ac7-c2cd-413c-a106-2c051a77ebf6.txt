@@ -1,0 +1,12 @@
+name: Murktide Regent
+oracle_id: 7f993ac7-c2cd-413c-a106-2c051a77ebf6
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Dragon
+power/toughness: 3/3
+oracle_text:
+  Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)
+  Flying
+  This creature enters with a +1/+1 counter on it for each instant and sorcery card exiled with it.
+  Whenever an instant or sorcery card leaves your graveyard, put a +1/+1 counter on this creature.
+keywords: Flying, Delve
