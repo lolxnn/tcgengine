@@ -1,0 +1,17 @@
+(card "Ojutai's Command"
+  (oracle-id "c1fafe93-8fd2-44c1-a4a0-5c9ecee550cc")
+  (cost {2}{W}{U})
+  (types instant)
+  ; Choose two —
+  ; • Return target creature card with mana value 2 or less from your graveyard to the battlefield.
+  ; • You gain 4 life.
+  ; • Counter target creature spell.
+  ; • Draw a card.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target c (cards-in you graveyard (and creature (mana-value <= 2))))
+        (move c :to battlefield))
+      (mode (gain-life you 4))
+      (mode (target s (spells creature)) (counter s))
+      (mode (draw you 1)))))

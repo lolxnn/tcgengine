@@ -1,0 +1,11 @@
+name: Vibrance
+oracle_id: 52867cdd-8bf2-4cae-bb8d-0f16a18a455b
+layout: normal
+mana_cost: {3}{R/G}{R/G}
+type_line: Creature — Elemental Incarnation
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target.
+  When this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life.
+  Evoke {R/G}{R/G}
+keywords: Evoke

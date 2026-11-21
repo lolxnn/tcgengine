@@ -1,0 +1,12 @@
+name: Prismari Command
+oracle_id: fa3e28b1-131c-4223-81e0-18dfbab22c26
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Prismari Command deals 2 damage to any target.
+  • Target player draws two cards, then discards two cards.
+  • Target player creates a Treasure token.
+  • Destroy target artifact.
+keywords: Treasure

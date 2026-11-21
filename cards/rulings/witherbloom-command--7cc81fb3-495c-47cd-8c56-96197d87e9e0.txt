@@ -1,0 +1,7 @@
+name: Witherbloom Command
+oracle_id: 7cc81fb3-495c-47cd-8c56-96197d87e9e0
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If all of Witherbloom Command's targets are illegal as it tries to resolve, it will do nothing.
+- 2021-04-16 (wotc): If at least one target is still legal as Witherbloom Command tries to resolve, it will resolve and do as much as it can.
+- 2021-04-16 (wotc): If you target yourself with the first mode, you may return any land card to your hand, including one you just milled or one that was already there.

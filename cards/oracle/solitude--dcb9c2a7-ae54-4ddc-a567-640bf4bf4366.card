@@ -1,0 +1,24 @@
+(card "Solitude"
+  (oracle-id "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, exile up to one other target creature. That creature's controller gains life equal to its power.
+  (triggered (enters x (is this))
+    (target ts (permanents (and creature other)) :up-to 1)
+    (for-each t ts
+      (let o (controller-of t))
+      (let n (power t))
+      (exile t)
+      (gain-life o n)))
+  ; Evoke—Exile a white card from your hand.
+  ; (702.74a, the evoke keyword with a nonmana cost: an alternative cost named evoke, and the
+  ; sacrifice trigger when it enters if that cost was paid.)
+  (static :zone hand
+    (affect you (alternative-cost (is this) (cost (exile-from e (cards-in you hand (and (color white) (not (is this)))))) :as evoke)))
+  (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

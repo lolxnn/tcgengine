@@ -1,0 +1,12 @@
+name: Dromoka's Command
+oracle_id: 3bd8ea71-cbcc-4659-b9a8-88cf27ee12d8
+layout: normal
+mana_cost: {G}{W}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Prevent all damage target instant or sorcery spell would deal this turn.
+  • Target player sacrifices an enchantment of their choice.
+  • Put a +1/+1 counter on target creature.
+  • Target creature you control fights target creature you don't control.
+keywords: Fight

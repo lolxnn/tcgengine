@@ -1,0 +1,22 @@
+(card "Grief"
+  (oracle-id "0d6b89dc-23fb-48e9-a54b-cea2838ae7c8")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 3 2)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (reveal (cards-in p hand))
+    (choose d (cards-in p hand (not land)) :by you)
+    (discard d))
+  ; Evoke—Exile a black card from your hand.
+  ; (702.74a, the prelude's evoke written out for a non-mana cost.)
+  (static :zone hand
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from e (cards-in you hand (and (color black) (not (is this))))))
+        :as evoke)))
+  (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

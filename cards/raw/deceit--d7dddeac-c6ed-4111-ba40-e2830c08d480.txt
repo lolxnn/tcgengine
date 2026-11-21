@@ -1,0 +1,11 @@
+name: Deceit
+oracle_id: d7dddeac-c6ed-4111-ba40-e2830c08d480
+layout: normal
+mana_cost: {4}{U/B}{U/B}
+type_line: Creature — Elemental Incarnation
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, if {U}{U} was spent to cast it, return up to one other target nonland permanent to its owner's hand.
+  When this creature enters, if {B}{B} was spent to cast it, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+  Evoke {U/B}{U/B}
+keywords: Evoke

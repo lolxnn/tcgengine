@@ -1,0 +1,13 @@
+(card "Mournwhelk"
+  (oracle-id "10277cc5-f53b-4b33-bd68-edb0534a2040")
+  (cost {6}{B})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 3)
+  ; When this creature enters, target player discards two cards.
+  (triggered (enters x (is this))
+    (target p (players))
+    (choose ds (cards-in p hand) :by p :count 2 :hidden)
+    (discard ds))
+  ; Evoke {3}{B}
+  (keyword evoke {3}{B}))

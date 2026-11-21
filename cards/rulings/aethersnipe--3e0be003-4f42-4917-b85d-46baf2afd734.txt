@@ -1,0 +1,6 @@
+name: Aethersnipe
+oracle_id: 3e0be003-4f42-4917-b85d-46baf2afd734
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If you cast this card for its evoke cost, you may put the sacrifice trigger and the regular enters-the-battlefield trigger on the stack in either order. The one put on the stack last will resolve first.
+- 2018-12-07 (wotc): Aethersnipe can be the target of its own ability. If it's the only nonland permanent on the battlefield, it must be the target of its ability.

@@ -639,6 +639,15 @@ impl Game {
         {
             return true;
         }
+        // 119.7: a player who can't gain life doesn't.
+        if let Event::LifeGain { player, .. } = e
+            && self
+                .legal_mods(crate::chars::Subject::Player(*player))
+                .iter()
+                .any(|(m, _)| *m == tcg_ir::Mod::CantGainLife)
+        {
+            return true;
+        }
         self.event_rules().iter().any(|r| match &r.rule {
             Rule::Forbid(p) => self.pattern_env(p, r, e, cause).is_some(),
             _ => false,

@@ -1,0 +1,11 @@
+name: Cryptic Command
+oracle_id: a3e51a35-09df-4189-b131-08a21e6a557d
+layout: normal
+mana_cost: {1}{U}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Counter target spell.
+  • Return target permanent to its owner's hand.
+  • Tap all creatures your opponents control.
+  • Draw a card.

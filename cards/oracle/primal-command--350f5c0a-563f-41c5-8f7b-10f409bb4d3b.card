@@ -1,0 +1,26 @@
+(card "Primal Command"
+  (oracle-id "350f5c0a-563f-41c5-8f7b-10f409bb4d3b")
+  (cost {3}{G}{G})
+  (types sorcery)
+  ; Choose two —
+  ; • Target player gains 7 life.
+  ; • Put target noncreature permanent on top of its owner's library.
+  ; • Target player shuffles their graveyard into their library.
+  ; • Search your library for a creature card, reveal it, put it into your hand, then shuffle.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target p (players))
+        (gain-life p 7))
+      (mode
+        (target t (permanents (not creature)))
+        (move t :to library))
+      (mode
+        (target q (players))
+        (move (cards-in q graveyard) :to library)
+        (shuffle q))
+      (mode
+        (search c you library creature 1)
+        (reveal c)
+        (move c :to hand)
+        (shuffle you)))))

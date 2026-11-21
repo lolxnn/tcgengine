@@ -1,0 +1,11 @@
+name: Lorehold Command
+oracle_id: 107becb1-f8a3-4777-b39f-a0456c2d580e
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Create a 3/2 red and white Spirit creature token.
+  • Creatures you control get +1/+0 and gain indestructible and haste until end of turn.
+  • Lorehold Command deals 3 damage to any target. Target player gains 3 life.
+  • Sacrifice a permanent, then draw two cards.

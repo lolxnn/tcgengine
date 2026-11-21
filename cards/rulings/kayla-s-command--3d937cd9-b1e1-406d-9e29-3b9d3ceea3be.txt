@@ -1,0 +1,5 @@
+name: Kayla's Command
+oracle_id: 3d937cd9-b1e1-406d-9e29-3b9d3ceea3be
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): None of the modes have any targets. Notably, this means that you don't have to choose a creature for the second mode until the spell resolves.

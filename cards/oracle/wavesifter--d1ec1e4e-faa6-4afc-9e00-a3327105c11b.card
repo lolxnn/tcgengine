@@ -1,0 +1,12 @@
+(card "Wavesifter"
+  (oracle-id "d1ec1e4e-faa6-4afc-9e00-a3327105c11b")
+  (cost {3}{G}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, investigate twice.
+  (triggered (enters x (is this)) (investigate) (investigate))
+  ; Evoke {G}{U}
+  (keyword evoke {G}{U}))

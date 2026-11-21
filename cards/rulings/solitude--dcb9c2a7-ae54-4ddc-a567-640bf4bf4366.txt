@@ -1,0 +1,6 @@
+name: Solitude
+oracle_id: dcb9c2a7-ae54-4ddc-a567-640bf4bf4366
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): If you pay the evoke cost, you can have the creature's own triggered ability resolve before the evoke triggered ability. You can cast spells after that ability resolves but before you have to sacrifice the creature.
+- 2021-06-18 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as an evoke cost), add any cost increases, then apply any cost reductions. The mana value of the spell is determined by only its mana cost, no matter what the total cost to cast that spell was.

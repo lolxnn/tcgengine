@@ -1,0 +1,14 @@
+(card "Nulldrifter"
+  (oracle-id "ef8d9c3a-5860-45bf-8205-14e2df9a6fc8")
+  (cost {7})
+  (types creature)
+  (subtypes eldrazi elemental)
+  (pt 4 4)
+  ; When you cast this spell, draw two cards.
+  (triggered (casts s (is this)) :zone stack (draw you 2))
+  ; Flying
+  (keyword flying)
+  ; Annihilator 1
+  (keyword annihilator 1)
+  ; Evoke {2}{U}
+  (keyword evoke {2}{U}))

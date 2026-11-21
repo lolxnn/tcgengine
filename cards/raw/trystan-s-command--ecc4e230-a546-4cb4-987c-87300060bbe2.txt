@@ -1,0 +1,11 @@
+name: Trystan's Command
+oracle_id: ecc4e230-a546-4cb4-987c-87300060bbe2
+layout: normal
+mana_cost: {4}{B}{G}
+type_line: Kindred Sorcery — Elf
+oracle_text:
+  Choose two —
+  • Create a token that's a copy of target Elf you control.
+  • Return one or two target permanent cards from your graveyard to your hand.
+  • Destroy target creature or enchantment.
+  • Creatures target player controls get +3/+3 until end of turn. Untap them.

@@ -1,0 +1,11 @@
+name: Primal Command
+oracle_id: 350f5c0a-563f-41c5-8f7b-10f409bb4d3b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Choose two —
+  • Target player gains 7 life.
+  • Put target noncreature permanent on top of its owner's library.
+  • Target player shuffles their graveyard into their library.
+  • Search your library for a creature card, reveal it, put it into your hand, then shuffle.

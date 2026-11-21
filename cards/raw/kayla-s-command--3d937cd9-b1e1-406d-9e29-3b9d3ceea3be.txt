@@ -1,0 +1,12 @@
+name: Kayla's Command
+oracle_id: 3d937cd9-b1e1-406d-9e29-3b9d3ceea3be
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose two —
+  • Create a 2/2 colorless Construct artifact creature token.
+  • Put a +1/+1 counter on a creature you control. It gains double strike until end of turn.
+  • Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
+  • You gain 2 life and scry 2.
+keywords: Scry

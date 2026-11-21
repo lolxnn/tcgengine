@@ -1,0 +1,6 @@
+name: Glarewielder
+oracle_id: 9d3136da-3efa-4103-9d35-8da87d318544
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): You may choose zero, one, or two target creatures.
+- 2013-04-15 (wotc): If you cast this card for its evoke cost, you may put the sacrifice trigger and the regular enters-the-battlefield trigger on the stack in either order. The one put on the stack last will resolve first.

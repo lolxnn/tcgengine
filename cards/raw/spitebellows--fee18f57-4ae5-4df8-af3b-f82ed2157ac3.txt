@@ -1,0 +1,10 @@
+name: Spitebellows
+oracle_id: fee18f57-4ae5-4df8-af3b-f82ed2157ac3
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Elemental
+power/toughness: 6/1
+oracle_text:
+  When this creature leaves the battlefield, it deals 6 damage to target creature.
+  Evoke {1}{R}{R} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Evoke

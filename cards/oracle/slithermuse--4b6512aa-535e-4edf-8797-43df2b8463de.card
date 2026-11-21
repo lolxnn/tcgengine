@@ -1,0 +1,13 @@
+(card "Slithermuse"
+  (oracle-id "4b6512aa-535e-4edf-8797-43df2b8463de")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 3)
+  ; When this creature leaves the battlefield, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.
+  (triggered (moves x (is this) :from battlefield)
+    (choose-player o (opponents) :by you)
+    (let n (- (count (cards-in o hand)) (count (cards-in you hand))))
+    (if (> n 0) (draw you n)))
+  ; Evoke {3}{U}
+  (keyword evoke {3}{U}))

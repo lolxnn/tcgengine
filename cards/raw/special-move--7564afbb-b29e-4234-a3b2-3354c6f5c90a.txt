@@ -1,0 +1,11 @@
+name: Special Move
+oracle_id: 7564afbb-b29e-4234-a3b2-3354c6f5c90a
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Jump Kick — Destroy target artifact.
+  • Dash Attack — Put two +1/+1 counters on target attacking or blocking creature you control.
+  • Foot Toss — Target creature you control deals damage equal to its power to any other target. Then sacrifice it.
+keywords: Foot Toss, Dash Attack, Jump Kick

@@ -1,0 +1,12 @@
+(card "Foundation Breaker"
+  (oracle-id "8b7a3613-f1bd-4262-9b11-b631167c2c2d")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; When this creature enters, you may destroy target artifact or enchantment.
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment)))
+    (may :by you (destroy t)))
+  ; Evoke {1}{G}
+  (keyword evoke {1}{G}))

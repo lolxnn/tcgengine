@@ -1,0 +1,6 @@
+name: Lorehold Command
+oracle_id: 107becb1-f8a3-4777-b39f-a0456c2d580e
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If the third mode is chosen and somehow both of its targets are illegal as Lorehold Command tries to resolve, the entire spell does nothing.
+- 2021-04-16 (wotc): Spell instructions are followed in order. If you choose the first and second modes, the Spirit token Lorehold Command creates will have +1/+0, indestructible, and haste. If you choose the first and fourth modes, you can sacrifice the Spirit token it creates.

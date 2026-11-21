@@ -1,0 +1,11 @@
+name: Emptiness
+oracle_id: dc5dd7f7-375e-4d51-85cb-1abf16ca3854
+layout: normal
+mana_cost: {4}{W/B}{W/B}
+type_line: Creature — Elemental Incarnation
+power/toughness: 3/5
+oracle_text:
+  When this creature enters, if {W}{W} was spent to cast it, return target creature card with mana value 3 or less from your graveyard to the battlefield.
+  When this creature enters, if {B}{B} was spent to cast it, put three -1/-1 counters on up to one target creature.
+  Evoke {W/B}{W/B}
+keywords: Evoke

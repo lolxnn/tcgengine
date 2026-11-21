@@ -1,0 +1,20 @@
+(card "Sygg's Command"
+  (oracle-id "7fe5baab-b182-4cd9-bea5-912ce9b1464a")
+  (cost {1}{W}{U})
+  (types kindred sorcery)
+  (subtypes merfolk)
+  ; Choose two —
+  ; • Create a token that's a copy of target Merfolk you control.
+  ; • Creatures target player controls gain lifelink until end of turn.
+  ; • Target player draws a card.
+  ; • Tap target creature. Put a stun counter on it.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target t (permanents (and (subtype merfolk) (controlled-by you))))
+        (create-token-copy t))
+      (mode
+        (target p (players))
+        (effect :end-of-turn (affect (permanents (and creature (controlled-by p))) (add-ability (keyword lifelink)))))
+      (mode (target q (players)) (draw q 1))
+      (mode (target u creature-permanent) (tap u) (put-counters u stun 1)))))

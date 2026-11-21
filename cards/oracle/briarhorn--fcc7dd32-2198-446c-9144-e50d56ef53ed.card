@@ -1,0 +1,14 @@
+(card "Briarhorn"
+  (oracle-id "fcc7dd32-2198-446c-9144-e50d56ef53ed")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, target creature gets +3/+3 until end of turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3))))
+  ; Evoke {1}{G}
+  (keyword evoke {1}{G}))

@@ -1,0 +1,8 @@
+name: Kaya's Guile
+oracle_id: a6becd5f-d279-4df8-81d9-deeb1b513c95
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): A creature sacrificed for the first mode of Kaya’s Guile will be exiled if it ends up in an opponent’s graveyard and the second mode was also chosen.
+- 2019-06-14 (wotc): As the first mode is performed, first the opponent whose turn it is (or, if it’s not an opponent’s turn, the next opponent in turn order) chooses a creature they control, then each other opponent in turn order does the same, knowing the choices made before them. Then all the chosen creatures are sacrificed at the same time.
+- 2019-06-14 (wotc): Each chosen mode is performed in the order specified. Abilities that trigger while one mode is being performed won’t be put onto the stack until Kaya’s Guile has finished resolving.
+- 2019-06-14 (wotc): If Kaya’s Guile isn’t entwined, you must choose two different modes.

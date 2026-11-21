@@ -1,0 +1,12 @@
+name: Solitude
+oracle_id: dcb9c2a7-ae54-4ddc-a567-640bf4bf4366
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Elemental Incarnation
+power/toughness: 3/2
+oracle_text:
+  Flash
+  Lifelink
+  When this creature enters, exile up to one other target creature. That creature's controller gains life equal to its power.
+  Evoke—Exile a white card from your hand.
+keywords: Lifelink, Evoke, Flash

@@ -1,0 +1,11 @@
+name: Profane Command
+oracle_id: 6f9ecfc4-85bd-4171-9031-dbe0e39e0135
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose two —
+  • Target player loses X life.
+  • Return target creature card with mana value X or less from your graveyard to the battlefield.
+  • Target creature gets -X/-X until end of turn.
+  • Up to X target creatures gain fear until end of turn. (They can't be blocked except by artifact creatures and/or black creatures.)

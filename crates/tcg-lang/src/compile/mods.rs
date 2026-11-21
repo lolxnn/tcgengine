@@ -328,6 +328,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         ),
         "life-cant-change" => Mod::LifeCantChange,
         "cant-pay-life-for-costs" => Mod::CantPayLifeForCosts,
+        "cant-gain-life" => Mod::CantGainLife,
         "protection-from-everything" => Mod::ProtectionFromEverything,
         other => return err(x, format!("unknown modification `{other}`")),
     })

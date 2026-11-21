@@ -1,0 +1,6 @@
+name: Prismari Command
+oracle_id: fa3e28b1-131c-4223-81e0-18dfbab22c26
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If all of Prismari Command's targets are illegal as it tries to resolve, it will do nothing.
+- 2021-04-16 (wotc): If at least one target is still legal as Prismari Command tries to resolve, it will resolve and do as much as it can.

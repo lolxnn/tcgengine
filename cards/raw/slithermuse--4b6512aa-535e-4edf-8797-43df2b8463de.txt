@@ -1,0 +1,10 @@
+name: Slithermuse
+oracle_id: 4b6512aa-535e-4edf-8797-43df2b8463de
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Elemental
+power/toughness: 3/3
+oracle_text:
+  When this creature leaves the battlefield, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.
+  Evoke {3}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Evoke

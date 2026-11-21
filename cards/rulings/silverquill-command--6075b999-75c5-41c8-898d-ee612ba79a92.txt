@@ -1,0 +1,6 @@
+name: Silverquill Command
+oracle_id: 6075b999-75c5-41c8-898d-ee612ba79a92
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If all of Silverquill Command’s targets are illegal as it tries to resolve, it will do nothing.
+- 2021-04-16 (wotc): If at least one target is still legal as Silverquill Command tries to resolve, it will resolve and do as much as it can.

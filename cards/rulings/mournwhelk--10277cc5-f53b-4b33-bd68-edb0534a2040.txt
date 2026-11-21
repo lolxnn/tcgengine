@@ -1,0 +1,5 @@
+name: Mournwhelk
+oracle_id: 10277cc5-f53b-4b33-bd68-edb0534a2040
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If you cast this card for its evoke cost, you may put the sacrifice trigger and the regular enters-the-battlefield trigger on the stack in either order. The one put on the stack last will resolve first.

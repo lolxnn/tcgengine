@@ -1,0 +1,14 @@
+(card "Offalsnout"
+  (oracle-id "f0a20c62-035d-408a-9385-8f2bc2a6d332")
+  (cost {2}{B})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature leaves the battlefield, exile target card from a graveyard.
+  (triggered (moves x (is this) :from battlefield)
+    (target t (objects graveyard any))
+    (exile t))
+  ; Evoke {B}
+  (keyword evoke {B}))

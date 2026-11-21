@@ -486,3 +486,8 @@
 (defkeyword evoke ((c mana))
   (static :zone hand (affect you (alternative-cost (is this) (cost (mana c)) :as evoke)))
   (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))
+
+; 702.36b Fear: "This creature can't be blocked except by artifact creatures and/or black
+; creatures."
+(defkeyword fear ()
+  (static (affect this (block-restriction (or artifact (color black))))))

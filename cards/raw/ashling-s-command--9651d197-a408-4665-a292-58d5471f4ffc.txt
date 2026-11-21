@@ -1,0 +1,12 @@
+name: Ashling's Command
+oracle_id: 9651d197-a408-4665-a292-58d5471f4ffc
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Kindred Instant — Elemental
+oracle_text:
+  Choose two —
+  • Create a token that's a copy of target Elemental you control.
+  • Target player draws two cards.
+  • Ashling's Command deals 2 damage to each creature target player controls.
+  • Target player creates two Treasure tokens.
+keywords: Treasure

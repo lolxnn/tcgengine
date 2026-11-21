@@ -1,0 +1,11 @@
+name: Briarhorn
+oracle_id: fcc7dd32-2198-446c-9144-e50d56ef53ed
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elemental
+power/toughness: 3/3
+oracle_text:
+  Flash
+  When this creature enters, target creature gets +3/+3 until end of turn.
+  Evoke {1}{G} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Evoke, Flash

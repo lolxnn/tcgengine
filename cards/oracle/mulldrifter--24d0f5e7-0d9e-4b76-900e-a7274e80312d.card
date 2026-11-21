@@ -1,0 +1,12 @@
+(card "Mulldrifter"
+  (oracle-id "24d0f5e7-0d9e-4b76-900e-a7274e80312d")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw two cards.
+  (triggered (enters x (is this)) (draw you 2))
+  ; Evoke {2}{U}
+  (keyword evoke {2}{U}))

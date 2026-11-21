@@ -1,0 +1,14 @@
+(card "Glarewielder"
+  (oracle-id "9d3136da-3efa-4103-9d35-8da87d318544")
+  (cost {4}{R})
+  (types creature)
+  (subtypes elemental shaman)
+  (pt 3 1)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, up to two target creatures can't block this turn.
+  (triggered (enters x (is this))
+    (target ts creature-permanent :up-to 2)
+    (effect :end-of-turn (affect ts (cant-block))))
+  ; Evoke {1}{R}
+  (keyword evoke {1}{R}))

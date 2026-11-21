@@ -14,7 +14,7 @@ keyword/foretell	open	702.143		51	51	294c1fed-9473-4fbe-b10e-71a7a432b98d		the f
 keyword/connive	open	701.50		50	48			the connive keyword
 keyword/echo	open	702.30		50	50	ad75efdb-3e36-4253-be47-1df5a3cf8204		the echo keyword
 keyword/bestow	open	702.103		43	40	0f7d76a9-3f47-4cfa-882b-1790256d15b2,13c1ca1e-cd17-49ef-bc31-97bff99ec1e3,ebf2974a-963e-425a-8f8c-55f0a36984c3		the bestow keyword
-keyword/fear	open	702.36		40	33	6f477e2e-220e-48d9-9236-9564478e796a		the fear keyword
+keyword/fear	built	702.36		40	33	6f477e2e-220e-48d9-9236-9564478e796a		the fear keyword
 keyword/start your engines!	open	702.179		40	6			the start your engines! keyword
 keyword/buyback	open	702.27		39	38	a58adf82-d9e2-4b47-933e-68180f280ba2		the buyback keyword
 keyword/plot	open	702.170		39	39			the plot keyword

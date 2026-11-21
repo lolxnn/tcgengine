@@ -1,0 +1,26 @@
+(card "Prismari Command"
+  (oracle-id "fa3e28b1-131c-4223-81e0-18dfbab22c26")
+  (cost {1}{U}{R})
+  (types instant)
+  ; Choose two —
+  ; • Prismari Command deals 2 damage to any target.
+  ; • Target player draws two cards, then discards two cards.
+  ; • Target player creates a Treasure token.
+  ; • Destroy target artifact.
+  (spell
+    (choose-one :count 2
+      (mode (target t any-target) (damage this 2 t))
+      (mode
+        (target p (players))
+        (draw p 2)
+        (choose ds (cards-in p hand) :by p :count 2)
+        (discard ds))
+      ; (The Treasure inline: the prelude's create-treasures has no :under.)
+      (mode
+        (target p (players))
+        (create-tokens 1
+          (token "Treasure" (types artifact) (subtypes treasure)
+            (activated (cost (tap) (sacrifice s (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
+          :under p))
+      (mode (target a (permanents artifact)) (destroy a)))))

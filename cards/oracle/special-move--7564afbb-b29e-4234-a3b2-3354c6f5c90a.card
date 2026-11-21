@@ -1,0 +1,22 @@
+(card "Special Move"
+  (oracle-id "7564afbb-b29e-4234-a3b2-3354c6f5c90a")
+  (cost {2}{R})
+  (types instant)
+  ; Choose two —
+  ; • Jump Kick — Destroy target artifact.
+  ; • Dash Attack — Put two +1/+1 counters on target attacking or blocking creature you control.
+  ; • Foot Toss — Target creature you control deals damage equal to its power to any other target. Then sacrifice it.
+  ; (The mode names have no rules meaning.)
+  (spell
+    (choose-one :count 2
+      (mode
+        (target a (permanents artifact))
+        (destroy a))
+      (mode
+        (target b (permanents (and creature (controlled-by you) (or attacking blocking))))
+        (put-counters b +1/+1 2))
+      (mode
+        (target f (permanents (and creature (controlled-by you))))
+        (target u any-target :other-than f)
+        (damage f (power f) u)
+        (sacrifice f)))))

@@ -1,0 +1,21 @@
+(card "Cryptic Command"
+  (oracle-id "a3e51a35-09df-4189-b131-08a21e6a557d")
+  (cost {1}{U}{U}{U})
+  (types instant)
+  ; Choose two —
+  ; • Counter target spell.
+  ; • Return target permanent to its owner's hand.
+  ; • Tap all creatures your opponents control.
+  ; • Draw a card.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target s (spells))
+        (counter s))
+      (mode
+        (target t (permanents any))
+        (move t :to hand))
+      (mode
+        (tap (permanents (and creature (controlled-by (opponents))))))
+      (mode
+        (draw you 1)))))

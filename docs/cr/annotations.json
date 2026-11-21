@@ -701,6 +701,14 @@
       "text_hash": "f07a3090e15fd25e"
     },
     {
+      "rule": "119.7",
+      "reasoning": "Mod::CantGainLife on players: LifeGain events for that player are forbidden (101.2). Exchanges/redistribution of life totals aren't in the language yet. Test audit_paths::cant_gain_life.",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "a24a82681a6c16ae"
+    },
+    {
       "rule": "119.8",
       "reasoning": "Life can't be paid (nor a Phyrexian symbol paid with life) while the player's life total can't change. Test audit_paths::life_cost_unpayable_when_life_cant_change.",
       "code": [

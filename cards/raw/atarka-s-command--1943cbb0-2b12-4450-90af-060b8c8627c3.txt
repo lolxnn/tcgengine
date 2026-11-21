@@ -1,0 +1,11 @@
+name: Atarka's Command
+oracle_id: 1943cbb0-2b12-4450-90af-060b8c8627c3
+layout: normal
+mana_cost: {R}{G}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Your opponents can't gain life this turn.
+  • Atarka's Command deals 3 damage to each opponent.
+  • You may put a land card from your hand onto the battlefield.
+  • Creatures you control get +1/+1 and gain reach until end of turn.

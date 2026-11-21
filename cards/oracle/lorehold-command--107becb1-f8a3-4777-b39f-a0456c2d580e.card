@@ -1,0 +1,28 @@
+(card "Lorehold Command"
+  (oracle-id "107becb1-f8a3-4777-b39f-a0456c2d580e")
+  (cost {3}{R}{W})
+  (types instant)
+  ; Choose two —
+  ; • Create a 3/2 red and white Spirit creature token.
+  ; • Creatures you control get +1/+0 and gain indestructible and haste until end of turn.
+  ; • Lorehold Command deals 3 damage to any target. Target player gains 3 life.
+  ; • Sacrifice a permanent, then draw two cards.
+  (spell
+    (choose-one :count 2
+      (mode
+        (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors red white) (pt 3 2))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you)))
+            (modify-pt 1 0)
+            (add-ability (keyword indestructible))
+            (add-ability (keyword haste)))))
+      (mode
+        (target t any-target)
+        (target p (players))
+        (damage this 3 t)
+        (gain-life p 3))
+      (mode
+        (choose s (permanents (controlled-by you)) :by you)
+        (sacrifice s)
+        (draw you 2)))))

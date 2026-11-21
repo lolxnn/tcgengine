@@ -1,0 +1,11 @@
+name: Austere Command
+oracle_id: 09cc8709-fe10-472a-b05c-e89f3523018d
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose two —
+  • Destroy all artifacts.
+  • Destroy all enchantments.
+  • Destroy all creatures with mana value 3 or less.
+  • Destroy all creatures with mana value 4 or greater.

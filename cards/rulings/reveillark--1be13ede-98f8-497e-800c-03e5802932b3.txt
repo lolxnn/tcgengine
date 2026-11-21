@@ -1,0 +1,11 @@
+name: Reveillark
+oracle_id: 1be13ede-98f8-497e-800c-03e5802932b3
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): Effects that cause you to pay more or less to cast a spell will cause you to pay that much more or less while casting it for its evoke cost, too. That's because they affect the total cost of the spell, not its mana cost.
+- 2008-04-01 (wotc): Evoke doesn't change the timing of when you can cast the creature that has it. If you could cast that creature spell only when you could cast a sorcery, the same is true for cast it with evoke.
+- 2008-04-01 (wotc): If a creature spell cast with evoke changes controllers before it enters, it will still be sacrificed when it enters. Similarly, if a creature cast with evoke changes controllers after it enters but before its sacrifice ability resolves, it will still be sacrificed. In both cases, the controller of the creature at the time it left the battlefield will control its leaves-the-battlefield ability.
+- 2008-04-01 (wotc): If you're casting a spell "without paying its mana cost," you can't use its evoke ability.
+- 2008-04-01 (wotc): When you cast a spell by paying its evoke cost, its mana cost doesn't change. You just pay the evoke cost instead.
+- 2008-04-01 (wotc): Whether evoke's sacrifice ability triggers when the creature enters depends on whether the spell's controller chose to pay the evoke cost, not whether they actually paid it (if it was reduced or otherwise altered by another ability, for example).
+- 2018-12-07 (wotc): Reveillark's ability may target zero, one, or two creature cards in your graveyard. Each target must have power 2 or less.

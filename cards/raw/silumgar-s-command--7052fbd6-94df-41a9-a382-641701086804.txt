@@ -1,0 +1,11 @@
+name: Silumgar's Command
+oracle_id: 7052fbd6-94df-41a9-a382-641701086804
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Counter target noncreature spell.
+  • Return target permanent to its owner's hand.
+  • Target creature gets -3/-3 until end of turn.
+  • Destroy target planeswalker.

@@ -1,0 +1,26 @@
+(card "Trystan's Command"
+  (oracle-id "ecc4e230-a546-4cb4-987c-87300060bbe2")
+  (cost {4}{B}{G})
+  (types kindred sorcery)
+  (subtypes elf)
+  ; Choose two —
+  ; • Create a token that's a copy of target Elf you control.
+  ; • Return one or two target permanent cards from your graveyard to your hand.
+  ; • Destroy target creature or enchantment.
+  ; • Creatures target player controls get +3/+3 until end of turn. Untap them.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target e (permanents (and (subtype elf) (controlled-by you))))
+        (create-token-copy e))
+      (mode
+        (target cs (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)) :up-to 2 :min 1)
+        (move cs :to hand))
+      (mode
+        (target t (permanents (or creature enchantment)))
+        (destroy t))
+      (mode
+        (target p (players))
+        (let cs (permanents (and creature (controlled-by p))))
+        (effect :end-of-turn (affect cs (modify-pt 3 3)))
+        (untap cs)))))

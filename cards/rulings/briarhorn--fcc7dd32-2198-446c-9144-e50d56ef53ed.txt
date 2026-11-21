@@ -1,0 +1,5 @@
+name: Briarhorn
+oracle_id: fcc7dd32-2198-446c-9144-e50d56ef53ed
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If you cast this card for its evoke cost, you may put the sacrifice trigger and the regular enters-the-battlefield trigger on the stack in either order. The one put on the stack last will resolve first.

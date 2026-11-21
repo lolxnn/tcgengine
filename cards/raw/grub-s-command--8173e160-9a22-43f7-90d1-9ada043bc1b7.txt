@@ -1,0 +1,12 @@
+name: Grub's Command
+oracle_id: 8173e160-9a22-43f7-90d1-9ada043bc1b7
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Kindred Sorcery — Goblin
+oracle_text:
+  Choose two —
+  • Create a token that's a copy of target Goblin you control.
+  • Creatures target player controls get +1/+1 and gain haste until end of turn.
+  • Destroy target artifact or creature.
+  • Target player mills five cards, then puts each Goblin card milled this way into their hand.
+keywords: Mill

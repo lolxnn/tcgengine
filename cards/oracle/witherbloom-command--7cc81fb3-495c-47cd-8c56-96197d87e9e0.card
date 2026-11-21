@@ -1,0 +1,26 @@
+(card "Witherbloom Command"
+  (oracle-id "7cc81fb3-495c-47cd-8c56-96197d87e9e0")
+  (cost {B}{G})
+  (types sorcery)
+  ; Choose two —
+  ; • Target player mills three cards, then you return a land card from your graveyard to your hand.
+  ; • Destroy target noncreature, nonland permanent with mana value 2 or less.
+  ; • Target creature gets -3/-1 until end of turn.
+  ; • Target opponent loses 2 life and you gain 2 life.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target p (players))
+        (mill p 3)
+        (choose c (cards-in you graveyard land) :by you)
+        (move c :to hand))
+      (mode
+        (target t (permanents (and (not creature) (not land) (mana-value <= 2))))
+        (destroy t))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt -3 -1))))
+      (mode
+        (target o (opponents))
+        (lose-life o 2)
+        (gain-life you 2)))))

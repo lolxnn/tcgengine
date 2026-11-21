@@ -1,0 +1,11 @@
+name: Dawnfluke
+oracle_id: 9ca9168f-54cb-4091-b80c-7c264773c1a2
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Elemental
+power/toughness: 0/3
+oracle_text:
+  Flash
+  When this creature enters, prevent the next 3 damage that would be dealt to any target this turn.
+  Evoke {W} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Evoke, Flash

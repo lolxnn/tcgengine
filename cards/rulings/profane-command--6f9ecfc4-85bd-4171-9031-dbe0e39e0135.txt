@@ -1,0 +1,5 @@
+name: Profane Command
+oracle_id: 6f9ecfc4-85bd-4171-9031-dbe0e39e0135
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): The value chosen for X applies to each X in the spell's effect. You pay {X} only once.

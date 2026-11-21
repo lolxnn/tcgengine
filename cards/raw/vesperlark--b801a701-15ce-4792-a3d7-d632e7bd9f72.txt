@@ -1,0 +1,11 @@
+name: Vesperlark
+oracle_id: b801a701-15ce-4792-a3d7-d632e7bd9f72
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Elemental
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature leaves the battlefield, return target creature card with power 1 or less from your graveyard to the battlefield.
+  Evoke {1}{W} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Flying, Evoke

@@ -1,0 +1,14 @@
+(card "Reveillark"
+  (oracle-id "1be13ede-98f8-497e-800c-03e5802932b3")
+  (cost {4}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature leaves the battlefield, return up to two target creature cards with power 2 or less from your graveyard to the battlefield.
+  (triggered (moves x (is this) :from battlefield)
+    (target cs (cards-in you graveyard (and creature (power <= 2))) :up-to 2)
+    (move cs :to battlefield))
+  ; Evoke {5}{W}
+  (keyword evoke {5}{W}))

@@ -1,0 +1,30 @@
+(card "Urza's Command"
+  (oracle-id "f5c30dec-072c-4f02-b5d8-5eccfd1cffcf")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Choose two —
+  ; • Creatures you don't control get -2/-0 until end of turn.
+  ; • Create a tapped Powerstone token.
+  ; • Create a tapped 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+  ; • Scry 1, then draw a card.
+  (spell
+    (choose-one :count 2
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (not (controlled-by you)))) (modify-pt -2 0))))
+      (mode
+        ; 111.10h Powerstone: a colorless Powerstone artifact token with "{T}: Add {C}. This mana
+        ; can't be spent to cast a nonartifact spell." (Tapped is this effect's, not the token's.)
+        (create-tokens 1
+          (token "Powerstone" (types artifact) (subtypes powerstone)
+            (activated (cost (tap)) (add-mana you {C} :only (not (and spell (not artifact))))))
+          :tapped))
+      (mode
+        (create-tokens 1
+          (token "Construct" (types artifact creature) (subtypes construct) (pt 0 0)
+            (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you))))
+                                            (count (permanents (and artifact (controlled-by you))))))))
+          :tapped))
+      (mode
+        (scry you 1)
+        (draw you 1)))))

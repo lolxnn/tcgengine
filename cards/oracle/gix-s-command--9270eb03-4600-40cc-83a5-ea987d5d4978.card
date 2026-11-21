@@ -1,0 +1,28 @@
+(card "Gix's Command"
+  (oracle-id "9270eb03-4600-40cc-83a5-ea987d5d4978")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Choose two —
+  ; • Put two +1/+1 counters on up to one creature. It gains lifelink until end of turn.
+  ; • Destroy each creature with power 2 or less.
+  ; • Return up to two creature cards from your graveyard to your hand.
+  ; • Each opponent sacrifices a creature with the greatest power among creatures they control.
+  ; (No targets: the choices are made on resolution; rulings.)
+  (spell
+    (choose-one :count 2
+      (mode
+        (choose c creature-permanent :by you :up-to 1)
+        (put-counters c +1/+1 2)
+        (effect :end-of-turn (affect c (add-ability (keyword lifelink)))))
+      (mode (destroy (permanents (and creature (power <= 2)))))
+      (mode
+        (choose cs (cards-in you graveyard creature) :by you :up-to 2)
+        (move cs :to hand))
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose d
+              (permanents (and creature (controlled-by p)
+                (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+              :by p)
+            (sacrifice d)))))))

@@ -1,0 +1,24 @@
+(card "Kolaghan's Command"
+  (oracle-id "45f1e957-09f0-4d46-8e32-238f26060a87")
+  (cost {1}{B}{R})
+  (types instant)
+  ; Choose two —
+  ; • Return target creature card from your graveyard to your hand.
+  ; • Target player discards a card.
+  ; • Destroy target artifact.
+  ; • Kolaghan's Command deals 2 damage to any target.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target c (cards-in you graveyard creature))
+        (move c :to hand))
+      (mode
+        (target p (players))
+        (choose d (cards-in p hand) :by p :hidden)
+        (discard d))
+      (mode
+        (target a (permanents artifact))
+        (destroy a))
+      (mode
+        (target t any-target)
+        (damage this 2 t)))))

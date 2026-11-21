@@ -1,0 +1,23 @@
+(card "Kayla's Command"
+  (oracle-id "3d937cd9-b1e1-406d-9e29-3b9d3ceea3be")
+  (cost {1}{W}{W})
+  (types sorcery)
+  ; Choose two —
+  ; • Create a 2/2 colorless Construct artifact creature token.
+  ; • Put a +1/+1 counter on a creature you control. It gains double strike until end of turn.
+  ; • Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
+  ; • You gain 2 life and scry 2.
+  ; (No targets: the creature is chosen on resolution; rulings.)
+  (spell
+    (choose-one :count 2
+      (mode (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 2 2))))
+      (mode
+        (choose c (permanents (and creature (controlled-by you))) :by you)
+        (put-counters c +1/+1 1)
+        (effect :end-of-turn (affect c (add-ability (keyword double-strike)))))
+      (mode
+        (search c you library (and land (supertype basic) (subtype plains)) 1)
+        (reveal c)
+        (move c :to hand)
+        (shuffle you))
+      (mode (gain-life you 2) (scry you 2)))))

@@ -1,0 +1,28 @@
+(card "Grub's Command"
+  (oracle-id "8173e160-9a22-43f7-90d1-9ada043bc1b7")
+  (cost {3}{B}{R})
+  (types kindred sorcery)
+  (subtypes goblin)
+  ; Choose two —
+  ; • Create a token that's a copy of target Goblin you control.
+  ; • Creatures target player controls get +1/+1 and gain haste until end of turn.
+  ; • Destroy target artifact or creature.
+  ; • Target player mills five cards, then puts each Goblin card milled this way into their hand.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target g (permanents (and (subtype goblin) (controlled-by you))))
+        (create-token-copy g))
+      (mode
+        (target p (players))
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by p)))
+            (modify-pt 1 1)
+            (add-ability (keyword haste)))))
+      (mode
+        (target t (permanents (or artifact creature)))
+        (destroy t))
+      (mode
+        (target p (players))
+        (as milled (mill p 5))
+        (move (objects graveyard (and (is milled) (subtype goblin))) :to hand)))))

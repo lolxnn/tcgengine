@@ -1,0 +1,11 @@
+name: Incendiary Command
+oracle_id: d45a4924-daa0-4ac3-afd7-b66f636ce870
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Choose two —
+  • Incendiary Command deals 4 damage to target player or planeswalker.
+  • Incendiary Command deals 2 damage to each creature.
+  • Destroy target nonbasic land.
+  • Each player discards all the cards in their hand, then draws that many cards.

@@ -1,0 +1,25 @@
+(card "Silverquill Command"
+  (oracle-id "6075b999-75c5-41c8-898d-ee612ba79a92")
+  (cost {2}{W}{B})
+  (types sorcery)
+  ; Choose two —
+  ; • Target creature gets +3/+3 and gains flying until end of turn.
+  ; • Return target creature card with mana value 2 or less from your graveyard to the battlefield.
+  ; • Target player draws a card and loses 1 life.
+  ; • Target opponent sacrifices a creature of their choice.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt 3 3) (add-ability (keyword flying)))))
+      (mode
+        (target c (cards-in you graveyard (and creature (mana-value <= 2))))
+        (move c :to battlefield))
+      (mode
+        (target p (players))
+        (draw p 1)
+        (lose-life p 1))
+      (mode
+        (target o (opponents))
+        (choose s (permanents (and creature (controlled-by o))) :by o)
+        (sacrifice s)))))

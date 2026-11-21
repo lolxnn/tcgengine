@@ -1,0 +1,6 @@
+name: Primal Command
+oracle_id: 350f5c0a-563f-41c5-8f7b-10f409bb4d3b
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): Primal Command won't be put into your graveyard until after it's finished resolving, which means it won't be shuffled into your library as part of its own effect if you target yourself with its third mode.
+- 2017-03-14 (wotc): Primal Command's modes are performed in the order listed. If you put a noncreature permanent on top of its owner's library and have that player shuffle their graveyard into their library, that card is shuffled away.

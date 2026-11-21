@@ -1,0 +1,11 @@
+name: Glarewielder
+oracle_id: 9d3136da-3efa-4103-9d35-8da87d318544
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Elemental Shaman
+power/toughness: 3/1
+oracle_text:
+  Haste
+  When this creature enters, up to two target creatures can't block this turn.
+  Evoke {1}{R} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Evoke, Haste

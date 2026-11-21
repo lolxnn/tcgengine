@@ -1,0 +1,25 @@
+(card "Subtlety"
+  (oracle-id "377179d5-ac83-4d34-b5b1-f3d8caa60f79")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, choose up to one target creature spell or planeswalker spell. Its owner puts it on their choice of the top or bottom of their library.
+  ; (The owner's choice: 0 top, 1 bottom.)
+  (triggered (enters x (is this))
+    (target ts (spells (or creature planeswalker)) :up-to 1)
+    (for-each t ts
+      (choose-number k :by (owner-of t) :max 1)
+      (if (= k 0)
+        (move t :to library)
+        :else (move t :to library :position bottom))))
+  ; Evoke—Exile a blue card from your hand.
+  ; (702.74a, the evoke keyword with a nonmana cost: an alternative cost named evoke, and the
+  ; sacrifice trigger when it enters if that cost was paid.)
+  (static :zone hand
+    (affect you (alternative-cost (is this) (cost (exile-from e (cards-in you hand (and (color blue) (not (is this)))))) :as evoke)))
+  (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

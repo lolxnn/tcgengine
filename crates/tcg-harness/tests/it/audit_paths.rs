@@ -691,6 +691,10 @@ fn cast_as(d: &mut tcg_harness::Driver, card: &str, face: tcg_kernel::CastFace, 
             DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
             DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
             DecisionKind::Priority => return,
+            // 603.3b: the order of simultaneous triggers.
+            DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::TriggerOrder { .. }, min, .. } => {
+                d.answer(Response::Number(min))
+            }
             k => panic!("unexpected {k:?}"),
         }
     }
@@ -1501,5 +1505,44 @@ fn evoke() {
             .iter()
             .any(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Evoker"));
         assert_eq!(on, !evoked, "evoked: sacrificed");
+    }
+}
+
+/// A granted triggered keyword isn't redundant with another instance: each triggers (702.85c,
+/// 702.108b prowess; Zhulodok's "cascade, cascade"). Static keywords like flying stay redundant.
+/// CR: 702.108b, 702.85c, 702.9c
+#[test]
+fn granted_triggered_keywords_stack() {
+    let src = r#"(card "Double Prowess" (cost {0}) (types enchantment)
+  (static (affect (permanents (and creature (controlled-by you)))
+    (add-ability (keyword prowess)) (add-ability (keyword prowess))
+    (add-ability (keyword flying)) (add-ability (keyword flying)))))
+(card "Cantrip" (cost {0}) (types instant) (spell (gain-life you 0)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Double Prowess", "Memnite"], hand: vec!["Cantrip"], ..Spec::default() },
+        Spec::default(),
+    );
+    let m = d.find(P0, "Memnite", true);
+    assert!(d.game.chars(m).unwrap().has("flying"));
+    cast_as(&mut d, "Cantrip", tcg_kernel::CastFace::Front, None);
+    assert_eq!(d.game.chars(m).unwrap().power, Some(3), "two prowess triggers: +2/+2");
+}
+
+/// 119.7: a player who can't gain life doesn't (Atarka's Command).
+/// CR: 119.7
+#[test]
+fn cant_gain_life() {
+    let src = r#"(card "No Gain" (cost {0}) (types enchantment) (static (affect you (cant-gain-life))))
+(card "Gain Three" (cost {0}) (types sorcery) (spell (gain-life you 3)))"#;
+    for blocked in [false, true] {
+        let battlefield = if blocked { vec!["No Gain"] } else { Vec::new() };
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield, hand: vec!["Gain Three"], ..Spec::default() },
+            Spec::default(),
+        );
+        cast_as(&mut d, "Gain Three", tcg_kernel::CastFace::Front, None);
+        assert_eq!(d.game.life(P0), if blocked { 20 } else { 23 });
     }
 }

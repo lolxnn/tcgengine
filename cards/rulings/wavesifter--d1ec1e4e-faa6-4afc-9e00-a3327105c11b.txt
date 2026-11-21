@@ -1,0 +1,7 @@
+name: Wavesifter
+oracle_id: d1ec1e4e-faa6-4afc-9e00-a3327105c11b
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): The token is named Clue Token and has the artifact subtype Clue. Clue isn't a creature type.
+- 2021-06-18 (wotc): The tokens are normal artifacts. For example, one can be sacrificed to activate the ability of Breya's Apprentice and one can be the target of Break Ties.
+- 2021-06-18 (wotc): You can't sacrifice a Clue to activate its own ability and also to activate another ability that requires sacrificing a Clue (or any artifact) as a cost, such as that of Lonis, Cryptozoologist.

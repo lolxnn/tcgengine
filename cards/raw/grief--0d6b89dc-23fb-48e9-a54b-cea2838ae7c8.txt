@@ -1,0 +1,11 @@
+name: Grief
+oracle_id: 0d6b89dc-23fb-48e9-a54b-cea2838ae7c8
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Elemental Incarnation
+power/toughness: 3/2
+oracle_text:
+  Menace
+  When this creature enters, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
+  Evoke—Exile a black card from your hand.
+keywords: Evoke, Menace

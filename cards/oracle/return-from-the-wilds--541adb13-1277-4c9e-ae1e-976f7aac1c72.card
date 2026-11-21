@@ -1,0 +1,18 @@
+(card "Return from the Wilds"
+  (oracle-id "541adb13-1277-4c9e-ae1e-976f7aac1c72")
+  (cost {2}{G})
+  (types sorcery)
+  ; Choose two —
+  ; • Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  ; • Create a 1/1 white Human creature token.
+  ; • Create a Food token.
+  (spell
+    (choose-one :count 2
+      (mode
+        (search c you library (and land (supertype basic)) 1)
+        (move c :to battlefield :tapped)
+        (shuffle you))
+      (mode
+        (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1))))
+      (mode
+        (create-food 1)))))

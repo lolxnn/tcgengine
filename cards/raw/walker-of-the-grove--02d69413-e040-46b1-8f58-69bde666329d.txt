@@ -1,0 +1,10 @@
+name: Walker of the Grove
+oracle_id: 02d69413-e040-46b1-8f58-69bde666329d
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 7/7
+oracle_text:
+  When this creature leaves the battlefield, create a 4/4 green Elemental creature token.
+  Evoke {4}{G} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Evoke

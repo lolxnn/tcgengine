@@ -1,0 +1,14 @@
+(card "Nevermaker"
+  (oracle-id "38a2ef3e-3311-4e0a-807d-e5ccdd05af49")
+  (cost {3}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature leaves the battlefield, put target nonland permanent on top of its owner's library.
+  (triggered (moves x (is this) :from battlefield)
+    (target t (permanents (not land)))
+    (move t :to library))
+  ; Evoke {3}{U}
+  (keyword evoke {3}{U}))

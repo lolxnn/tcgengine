@@ -1,0 +1,13 @@
+(card "Night Incarnate"
+  (oracle-id "abd1c415-8fd3-4852-92c6-4557453dfc41")
+  (cost {4}{B})
+  (types creature)
+  (subtypes elemental)
+  (pt 3 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature leaves the battlefield, all creatures get -3/-3 until end of turn.
+  (triggered (moves x (is this) :from battlefield)
+    (effect :end-of-turn (affect (permanents creature) (modify-pt -3 -3))))
+  ; Evoke {3}{B}
+  (keyword evoke {3}{B}))

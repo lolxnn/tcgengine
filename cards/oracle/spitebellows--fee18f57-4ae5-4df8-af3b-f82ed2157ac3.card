@@ -1,0 +1,12 @@
+(card "Spitebellows"
+  (oracle-id "fee18f57-4ae5-4df8-af3b-f82ed2157ac3")
+  (cost {5}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 1)
+  ; When this creature leaves the battlefield, it deals 6 damage to target creature.
+  (triggered (moves x (is this) :from battlefield)
+    (target t creature-permanent)
+    (damage this 6 t))
+  ; Evoke {1}{R}{R}
+  (keyword evoke {1}{R}{R}))

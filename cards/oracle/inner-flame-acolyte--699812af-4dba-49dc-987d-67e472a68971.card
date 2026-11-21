@@ -1,0 +1,12 @@
+(card "Inner-Flame Acolyte"
+  (oracle-id "699812af-4dba-49dc-987d-67e472a68971")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes elemental shaman)
+  (pt 2 2)
+  ; When this creature enters, target creature gets +2/+0 and gains haste until end of turn.
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword haste)))))
+  ; Evoke {R}
+  (keyword evoke {R}))

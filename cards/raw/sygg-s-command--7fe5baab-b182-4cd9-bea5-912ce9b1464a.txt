@@ -1,0 +1,11 @@
+name: Sygg's Command
+oracle_id: 7fe5baab-b182-4cd9-bea5-912ce9b1464a
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Kindred Sorcery — Merfolk
+oracle_text:
+  Choose two —
+  • Create a token that's a copy of target Merfolk you control.
+  • Creatures target player controls gain lifelink until end of turn.
+  • Target player draws a card.
+  • Tap target creature. Put a stun counter on it.

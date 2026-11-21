@@ -1,0 +1,12 @@
+name: Brigid's Command
+oracle_id: 6487fc1b-5c83-4d09-94d3-175725bcb922
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Kindred Sorcery — Kithkin
+oracle_text:
+  Choose two —
+  • Create a token that's a copy of target Kithkin you control.
+  • Target player creates a 1/1 green and white Kithkin creature token.
+  • Target creature you control gets +3/+3 until end of turn.
+  • Target creature you control fights target creature an opponent controls.
+keywords: Fight

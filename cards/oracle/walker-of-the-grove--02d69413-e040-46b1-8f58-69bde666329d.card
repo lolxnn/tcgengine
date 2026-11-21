@@ -1,0 +1,11 @@
+(card "Walker of the Grove"
+  (oracle-id "02d69413-e040-46b1-8f58-69bde666329d")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 7 7)
+  ; When this creature leaves the battlefield, create a 4/4 green Elemental creature token.
+  (triggered (moves x (is this) :from battlefield)
+    (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors green) (pt 4 4))))
+  ; Evoke {4}{G}
+  (keyword evoke {4}{G}))

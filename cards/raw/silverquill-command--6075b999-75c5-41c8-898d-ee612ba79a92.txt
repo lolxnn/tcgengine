@@ -1,0 +1,11 @@
+name: Silverquill Command
+oracle_id: 6075b999-75c5-41c8-898d-ee612ba79a92
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Sorcery
+oracle_text:
+  Choose two —
+  • Target creature gets +3/+3 and gains flying until end of turn.
+  • Return target creature card with mana value 2 or less from your graveyard to the battlefield.
+  • Target player draws a card and loses 1 life.
+  • Target opponent sacrifices a creature of their choice.

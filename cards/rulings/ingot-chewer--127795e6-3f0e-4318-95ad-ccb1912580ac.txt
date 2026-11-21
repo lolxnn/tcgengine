@@ -1,0 +1,5 @@
+name: Ingot Chewer
+oracle_id: 127795e6-3f0e-4318-95ad-ccb1912580ac
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If you cast this card for its evoke cost, you may put the sacrifice trigger and the regular enters-the-battlefield trigger on the stack in either order. The one put on the stack last will resolve first.

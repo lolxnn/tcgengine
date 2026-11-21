@@ -1,0 +1,12 @@
+(card "Faultgrinder"
+  (oracle-id "4aa34391-d532-48e5-a125-2619d04f27ff")
+  (cost {6}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, destroy target land.
+  (triggered (enters x (is this)) (target t (permanents land)) (destroy t))
+  ; Evoke {4}{R}
+  (keyword evoke {4}{R}))

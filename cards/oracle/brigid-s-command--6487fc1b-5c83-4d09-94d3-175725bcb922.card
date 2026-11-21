@@ -1,0 +1,25 @@
+(card "Brigid's Command"
+  (oracle-id "6487fc1b-5c83-4d09-94d3-175725bcb922")
+  (cost {1}{G}{W})
+  (types kindred sorcery)
+  (subtypes kithkin)
+  ; Choose two —
+  ; • Create a token that's a copy of target Kithkin you control.
+  ; • Target player creates a 1/1 green and white Kithkin creature token.
+  ; • Target creature you control gets +3/+3 until end of turn.
+  ; • Target creature you control fights target creature an opponent controls.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target t (permanents (and (subtype kithkin) (controlled-by you))))
+        (create-token-copy t))
+      (mode
+        (target p (players))
+        (create-tokens 1 (token "Kithkin" (types creature) (subtypes kithkin) (colors green white) (pt 1 1)) :under p))
+      (mode
+        (target u (permanents (and creature (controlled-by you))))
+        (effect :end-of-turn (affect u (modify-pt 3 3))))
+      (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (controlled-by (opponents)))))
+        (fight a b)))))

@@ -1,0 +1,11 @@
+name: Quandrix Command
+oracle_id: 9c0f7cdc-9095-40ae-bf83-75a5ffda72b9
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Return target creature or planeswalker to its owner's hand.
+  • Counter target artifact or enchantment spell.
+  • Put two +1/+1 counters on target creature.
+  • Target player shuffles up to three target cards from their graveyard into their library.

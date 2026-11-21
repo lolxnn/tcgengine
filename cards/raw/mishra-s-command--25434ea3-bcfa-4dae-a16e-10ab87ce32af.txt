@@ -1,0 +1,11 @@
+name: Mishra's Command
+oracle_id: 25434ea3-bcfa-4dae-a16e-10ab87ce32af
+layout: normal
+mana_cost: {X}{R}
+type_line: Sorcery
+oracle_text:
+  Choose two —
+  • Choose target player. They may discard up to X cards. Then they draw a card for each card discarded this way.
+  • This spell deals X damage to target creature.
+  • This spell deals X damage to target planeswalker.
+  • Target creature gets +X/+0 and gains haste until end of turn.

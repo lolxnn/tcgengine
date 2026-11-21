@@ -1,0 +1,5 @@
+name: Vesperlark
+oracle_id: b801a701-15ce-4792-a3d7-d632e7bd9f72
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): The ability that causes you to sacrifice an evoked creature is a triggered ability. Players may respond to this triggered ability while the creature is still on the battlefield.

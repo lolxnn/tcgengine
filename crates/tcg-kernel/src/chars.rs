@@ -1130,10 +1130,17 @@ impl Game {
                         // without arguments only once); one with other arguments is another.
                         if let Ability::Keyword(k, _) = a.as_ref() {
                             let args = grant_args.clone();
-                            if !c
-                                .abilities
-                                .iter()
-                                .any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args == args)
+                            // A keyword made of triggered abilities isn't redundant: each instance
+                            // triggers separately (702.85c cascade, 702.86b annihilator, 702.45b
+                            // bushido, 702.83b exalted; found by a conversion agent: Zhulodok's
+                            // "cascade, cascade" was one cascade).
+                            let stacks =
+                                self.db.keyword(k).iter().any(|x| matches!(x.unhidden(), Ability::Triggered { .. }));
+                            if stacks
+                                || !c
+                                    .abilities
+                                    .iter()
+                                    .any(|x| matches!(&x.def, AbilityRef::Keyword(y) if y == k) && x.args == args)
                             {
                                 c.abilities.push(AbilityInst {
                                     def: AbilityRef::Keyword(k.clone()),

@@ -1,0 +1,13 @@
+name: Kaya's Guile
+oracle_id: a6becd5f-d279-4df8-81d9-deeb1b513c95
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Instant
+oracle_text:
+  Choose two —
+  • Each opponent sacrifices a creature of their choice.
+  • Exile all opponents' graveyards.
+  • Create a 1/1 white and black Spirit creature token with flying.
+  • You gain 4 life.
+  Entwine {3} (Choose all if you pay the entwine cost.)
+keywords: Entwine

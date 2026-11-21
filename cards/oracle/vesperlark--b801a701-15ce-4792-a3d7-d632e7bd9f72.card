@@ -1,0 +1,14 @@
+(card "Vesperlark"
+  (oracle-id "b801a701-15ce-4792-a3d7-d632e7bd9f72")
+  (cost {2}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature leaves the battlefield, return target creature card with power 1 or less from your graveyard to the battlefield.
+  (triggered (moves x (is this) :from battlefield)
+    (target c (cards-in you graveyard (and creature (power <= 1))))
+    (move c :to battlefield))
+  ; Evoke {1}{W}
+  (keyword evoke {1}{W}))

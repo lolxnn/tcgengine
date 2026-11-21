@@ -1,0 +1,11 @@
+name: Nevermaker
+oracle_id: 38a2ef3e-3311-4e0a-807d-e5ccdd05af49
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Elemental
+power/toughness: 2/3
+oracle_text:
+  Flying
+  When this creature leaves the battlefield, put target nonland permanent on top of its owner's library.
+  Evoke {3}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Flying, Evoke

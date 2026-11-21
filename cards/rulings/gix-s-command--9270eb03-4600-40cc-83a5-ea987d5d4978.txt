@@ -1,0 +1,5 @@
+name: Gix's Command
+oracle_id: 9270eb03-4600-40cc-83a5-ea987d5d4978
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Since none of the modes have targets, you don't have to choose which creature is getting the counters or which cards you're returning until Gix's Command resolves.

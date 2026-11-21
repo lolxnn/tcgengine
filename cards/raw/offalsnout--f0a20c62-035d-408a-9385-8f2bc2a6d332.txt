@@ -1,0 +1,11 @@
+name: Offalsnout
+oracle_id: f0a20c62-035d-408a-9385-8f2bc2a6d332
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Elemental
+power/toughness: 2/2
+oracle_text:
+  Flash
+  When this creature leaves the battlefield, exile target card from a graveyard.
+  Evoke {B} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)
+keywords: Evoke, Flash

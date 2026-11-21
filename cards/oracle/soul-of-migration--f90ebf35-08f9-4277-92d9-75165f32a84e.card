@@ -1,0 +1,13 @@
+(card "Soul of Migration"
+  (oracle-id "f90ebf35-08f9-4277-92d9-75165f32a84e")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, create two 1/1 white Bird creature tokens with flying.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Bird" (types creature) (subtypes bird) (colors white) (pt 1 1) (keyword flying))))
+  ; Evoke {3}{W}
+  (keyword evoke {3}{W}))

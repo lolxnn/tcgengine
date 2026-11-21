@@ -1,0 +1,5 @@
+name: Slithermuse
+oracle_id: 4b6512aa-535e-4edf-8797-43df2b8463de
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): You choose an opponent when the ability resolves. Once you determine how many more cards than you that player has, that number is locked in as the amount you'll draw.

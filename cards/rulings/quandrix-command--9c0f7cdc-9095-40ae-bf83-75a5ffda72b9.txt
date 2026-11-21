@@ -1,0 +1,7 @@
+name: Quandrix Command
+oracle_id: 9c0f7cdc-9095-40ae-bf83-75a5ffda72b9
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): As Quandrix Command tries to resolve, if the fourth mode is chosen and all of the target cards are illegal, but the target player is still legal, that player will still shuffle their library.
+- 2021-04-16 (wotc): If all of Quandrix Command's targets are illegal as it tries to resolve, it will do nothing.
+- 2021-04-16 (wotc): If at least one target is still legal as Quandrix Command tries to resolve, it will resolve and do as much as it can.
