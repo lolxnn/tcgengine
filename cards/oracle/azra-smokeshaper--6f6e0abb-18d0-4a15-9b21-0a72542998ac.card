@@ -1,0 +1,12 @@
+(card "Azra Smokeshaper"
+  (oracle-id "6f6e0abb-18d0-4a15-9b21-0a72542998ac")
+  (cost {3}{B})
+  (types creature)
+  (subtypes azra ninja)
+  (pt 3 3)
+  ; Ninjutsu {1}{B}
+  (keyword ninjutsu {1}{B})
+  ; When this creature enters, target creature you control gains indestructible until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

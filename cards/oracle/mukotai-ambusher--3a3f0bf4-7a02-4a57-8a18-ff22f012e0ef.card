@@ -1,0 +1,10 @@
+(card "Mukotai Ambusher"
+  (oracle-id "3a3f0bf4-7a02-4a57-8a18-ff22f012e0ef")
+  (cost {3}{B})
+  (types artifact creature)
+  (subtypes rat ninja)
+  (pt 3 2)
+  ; Ninjutsu {1}{B}
+  (keyword ninjutsu {1}{B})
+  ; Lifelink
+  (keyword lifelink))

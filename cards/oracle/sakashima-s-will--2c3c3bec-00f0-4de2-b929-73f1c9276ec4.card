@@ -1,0 +1,15 @@
+(card "Sakashima's Will"
+  (oracle-id "2c3c3bec-00f0-4de2-b929-73f1c9276ec4")
+  (cost {3}{U})
+  (types sorcery)
+  ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  ; • Target opponent chooses a creature they control. You gain control of it.
+  ; • Choose a creature you control. Each other creature you control becomes a copy of that creature until end of turn.
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      (mode (target p (opponents))
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (effect :forever (affect c (control you))))
+      (mode
+        (choose c (permanents (and creature (controlled-by you))) :by you)
+        (effect :end-of-turn (affect (permanents (and creature (controlled-by you) (not (is c)))) (copy-of c)))))))

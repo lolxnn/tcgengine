@@ -1,0 +1,10 @@
+(card "God-Pharaoh's Gift"
+  (oracle-id "9f2d2fda-f098-4375-8fe9-63f929e3928c")
+  (cost {7})
+  (types artifact)
+  ; At the beginning of combat on your turn, you may exile a creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie. It gains haste until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (as paid (pay (cost (exile-from c (cards-in you graveyard creature))) :by you :optional))
+    (if paid
+      (as t (create-token-copy c :except ((set-base-pt 4 4) (set-colors black) (set-subtypes zombie))))
+      (effect :end-of-turn (affect t (add-ability (keyword haste)))))))

@@ -1,0 +1,91 @@
+{
+ "batch": "u1-02",
+ "cards": [
+  {
+   "oracle_id": "d16783a4-9980-451b-9af0-33866980bc8d",
+   "name": "Alphinaud Leveilleur",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "2c3c3bec-00f0-4de2-b929-73f1c9276ec4",
+   "name": "Sakashima's Will",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "0fd114c4-092b-4e28-b0dc-ef529f3bc73e",
+   "name": "Jeska's Will",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "863a148c-596a-492b-b68e-3e1cbfcb140f",
+   "name": "Tasha, the Witch Queen",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d15642e4-e61c-4d29-af48-de837991245e",
+   "name": "Tymna the Weaver",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/count-players-matching-condition",
+     "construct": "a number of players satisfying a condition (here: opponents dealt combat damage this turn); sum-over/count take only whole player sets, dealt-damage-this-turn is a Bool not limited to combat, and sum-over of this-turn counts events (a player hit by two creatures counts twice)",
+     "rule": "120.2, 603.4",
+     "pattern": "number of (opponents|players) (that|who|which)",
+     "corpus_matches": 11,
+     "sentence": "you may pay X life, where X is the number of opponents that were dealt combat damage this turn."
+    }
+   ]
+  },
+  {
+   "oracle_id": "f0d8bde1-76db-4bd2-ae90-3e3a3418de0b",
+   "name": "Szat's Will",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ebe1448e-21c5-4b73-8296-03d3e5097c50",
+   "name": "Will of the Temur",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "787e6a7b-64f9-48ba-bccd-68dda3489b0f",
+   "name": "Jocasta, Automaton Avenger",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6f6e0abb-18d0-4a15-9b21-0a72542998ac",
+   "name": "Azra Smokeshaper",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "cb8d80c9-ed58-4f2d-aa8c-c383370c7f1a",
+   "name": "Kaalia of the Vast",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3a3f0bf4-7a02-4a57-8a18-ff22f012e0ef",
+   "name": "Mukotai Ambusher",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4fc5f871-a809-4a4a-adfb-eb4cd52837c8",
+   "name": "Fallen Shinobi",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ee82947d-1cf0-4c53-84d4-81f81c6201ee",
+   "name": "Shredder, Shadow Master",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Fallen Shinobi: 'play without paying mana costs' is (may-play) plus (may-cast :from exile :cost (cost {0})); the player could pick the full-cost play, which is only ever worse for them. Lands are covered by may-play.",
+  "Jocasta: 'whenever you attack with your commander' written as one-or-more (attacks ...) on a commander you own and control (one trigger per declaration, even with two partner commanders attacking); 'your commander' as owned-by you.",
+  "Shredder: tokens collected with (as ts (together (for-each ...))) then sacrificed by a delayed trigger at end of combat; 'attacks a player' uses :defender (p (players)), so planeswalker attacks do not trigger.",
+  "Kaalia: (attacks x (is this) :defender (p (opponents))) so attacking a planeswalker does not trigger (ruling 2024-06-07); choose up-to-1 models the 'may'.",
+  "Sakashima's Will / Jeska's Will / Szat's Will / Will of the Temur: commander condition read as controlling a commander permanent now (cast-time check per the existing Will cards).",
+  "Szat's Will: 'greatest power' is per opponent among creatures that opponent controls; X uses printed power of the exiled cards (power in exile).",
+  "Tasha: -3 uses play-free over exiled non-land cards with page counters, optional via up-to 1; +1 uses :one-each owner for the per-opponent target."
+ ]
+}

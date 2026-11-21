@@ -34,6 +34,26 @@ impl Game {
                 Value::Bool(ev(p).players().first().is_some_and(|p| self.state.monarch() == Some(*p)))
             }
             Expr::Mana(m) => Value::Mana(*m),
+            Expr::ManaTimes(m, n) => {
+                let k = ev(n).int().clamp(0, 1000) as u32;
+                match ev(m) {
+                    Value::Mana(c) => {
+                        let mut t = c;
+                        t.generic = c.generic * k;
+                        t.x = c.x * k;
+                        for i in 0..5 {
+                            t.colored[i] = c.colored[i] * k;
+                            t.phyrexian[i] = c.phyrexian[i] * k;
+                            t.twobrid[i] = (u32::from(c.twobrid[i]) * k).min(255) as u8;
+                        }
+                        for i in 0..10 {
+                            t.hybrid[i] = (u32::from(c.hybrid[i]) * k).min(255) as u8;
+                        }
+                        Value::Mana(t)
+                    }
+                    v => v,
+                }
+            }
             // 202.1: no mana cost is no value (a spell with none can't be cast for "its mana
             // cost", e.g. with a granted flashback).
             // A card that has since moved (exiled to pay a cost): the card it became.

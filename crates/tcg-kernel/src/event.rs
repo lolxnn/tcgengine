@@ -287,6 +287,8 @@ pub enum Event {
         pattern: tcg_ir::EventPattern,
         once: bool,
         this_turn: bool,
+        /// Only during this turn number (`:next-turn`).
+        only_turn: Option<u32>,
         program: alloc::sync::Arc<tcg_ir::Program>,
         env: Vec<Value>,
         id: Option<u32>,
@@ -370,6 +372,10 @@ pub enum Event {
         object: ObjectId,
         player: PlayerId,
         walker: Option<ObjectId>,
+    },
+    /// 500.7: `player` takes an extra turn after this one.
+    ExtraTurn {
+        player: PlayerId,
     },
     /// 726.3: `player` becomes the monarch.
     BecameMonarch {

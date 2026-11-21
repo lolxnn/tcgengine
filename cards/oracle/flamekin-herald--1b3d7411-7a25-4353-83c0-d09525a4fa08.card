@@ -1,0 +1,8 @@
+(card "Flamekin Herald"
+  (oracle-id "1b3d7411-7a25-4353-83c0-d09525a4fa08")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental wizard)
+  (pt 3 2)
+  ; Commander spells you cast have cascade.
+  (static (affect (spells (and commander (controlled-by you))) (add-ability (keyword cascade)))))

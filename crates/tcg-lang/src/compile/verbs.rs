@@ -2,6 +2,18 @@
 
 use super::*;
 
+/// `:attacks X`: the player or planeswalker the objects enter attacking (508.4).
+fn attacks_opt(named: &Named, cx: &mut Cx) -> Result<Option<Expr>, Error> {
+    match named.get("attacks").copied().flatten() {
+        Some(a) => {
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Target, Ty::Player, Ty::Object], "a player or planeswalker")?;
+            Ok(Some(e))
+        }
+        None => Ok(None),
+    }
+}
+
 pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) -> Result<Verb, Error> {
     let objs = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
         let a = pos.get(i).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
@@ -50,14 +62,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 _ => MoveCause::Effect,
             };
             // (move X :to battlefield :attacks TARGET): attacking that player or planeswalker.
-            let attacks = match named.get("attacks").copied().flatten() {
-                Some(a) => {
-                    let (e, t) = expr(a, cx)?;
-                    expect(a, t, &[Ty::Target, Ty::Player, Ty::Object], "a player or planeswalker")?;
-                    Some(e)
-                }
-                None => None,
-            };
+            let attacks = attacks_opt(named, cx)?;
             let attacking = named.contains_key("attacking") || attacks.is_some();
             if attacking && to != ZoneName::Battlefield {
                 return err(x, ":attacking is for a move onto the battlefield (508.4)");
@@ -137,8 +142,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 def: Box::new(card),
                 count: typed(0, &[Ty::Int], cx)?,
                 under,
-                tapped: named.contains_key("tapped"),
-                attacking: named.contains_key("attacking"),
+                tapped: named.contains_key("tapped") || named.contains_key("attacks"),
+                attacking: named.contains_key("attacking") || named.contains_key("attacks"),
+                attacks: attacks_opt(named, cx)?,
                 pt,
             }
         }
@@ -193,8 +199,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 count,
                 under,
                 except,
-                tapped: named.contains_key("tapped"),
-                attacking: named.contains_key("attacking"),
+                tapped: named.contains_key("tapped") || named.contains_key("attacks"),
+                attacking: named.contains_key("attacking") || named.contains_key("attacks"),
+                attacks: attacks_opt(named, cx)?,
             }
         }
         // 122.1: on permanents and/or players (poison counters, 122.1f).
@@ -242,6 +249,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
         // 726.1: (become-monarch P)
         "become-monarch" => Verb::BecomeMonarch(typed(0, &[Ty::Player], cx)?),
+        // (extra-turn PLAYER): "take an extra turn after this one" (500.7).
+        "extra-turn" => Verb::ExtraTurn(typed(0, &[Ty::Player], cx)?),
         // (remove-counters OBJECTS KIND N) (122.8)
         "remove-counters" => Verb::RemoveCounters {
             objs: objs(0, cx)?,

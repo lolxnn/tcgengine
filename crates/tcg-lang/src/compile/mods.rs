@@ -249,6 +249,13 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 Mod::MustAttack(Some(e))
             }
         },
+        // (goaded PLAYERS) (701.15b): written by the prelude's (goad X).
+        "goaded" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(goaded PLAYERS)".into(), span: x.span() })?;
+            let (e, t) = expr(a, cx)?;
+            expect(a, t, &[Ty::Player, Ty::Players], "the goading player")?;
+            Mod::Goaded(e)
+        }
         // (activated-abilities-of OBJECTS) (613.1f): Necrotic Ooze.
         // (abilities-of OBJECTS [:kind activated|triggered|static|all]): a grant by query;
         // (activated-abilities-of OBJECTS) is :kind activated.

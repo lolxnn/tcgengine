@@ -2219,3 +2219,177 @@ fn ninjutsu() {
             .any(|o| o.id != ninja && d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear"))
     );
 }
+
+/// 508.4: a token created "tapped and attacking that player" attacks the named player, not one
+/// its controller picks.
+/// CR: 508.4
+#[test]
+fn token_attacks_given_player() {
+    let src = r#"(card "Herald" (cost {0}) (types creature) (pt 1 1)
+  (triggered (attacks x (is this) :defender (p (players)))
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (pt 2 2)) :attacks p)))"#;
+    let sides = vec![Spec { battlefield: vec!["Herald"], ..Spec::default() }, Spec::default(), Spec::default()];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    let h =
+        d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Herald")).unwrap();
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    d.answer(Response::Attack { attacker: h, defender: tcg_harness::P2 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    let life: Vec<i64> = d.game.view(Audience::Omniscient).players.iter().map(|p| p.life).collect();
+    assert_eq!(life, vec![20, 20, 17], "the token attacked P2 with the Herald");
+}
+
+/// 701.15b: a goaded creature must attack, and must attack a player other than its goader when
+/// it can; with only the goader to attack, it attacks the goader.
+/// CR: 701.15a, 701.15b, 508.1d
+#[test]
+fn goad() {
+    let src = r#"(card "Goader" (cost {0}) (types instant)
+  (spell (target t (permanents creature)) (goad t)))"#;
+    // Three players: P1 goads P0's Bear; on P0's turn it must attack, and not P1.
+    let sides = vec![
+        Spec { battlefield: vec!["Runeclaw Bear"], ..Spec::default() },
+        Spec { hand: vec!["Goader"], ..Spec::default() },
+        Spec::default(),
+    ];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    let bear = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .unwrap();
+    // P1 goads the Bear before P0's combat.
+    d.pass_until(|g| matches!(g.pending().map(|p| (&p.kind, p.decider)), Some((DecisionKind::Priority, P1))));
+    d.cast(P1, "Goader", &[TargetChoice::Object(bear)], vec![]);
+    settle_all(&mut d);
+    d.pass_until(|g| {
+        matches!(g.pending().map(|p| (&p.kind, p.decider)), Some((DecisionKind::Declare(DeclareKind::Attackers), P0)))
+    });
+    let l = legal(&d);
+    assert!(!l.contains(&Response::Done), "it must attack");
+    assert!(l.contains(&Response::Attack { attacker: bear, defender: tcg_harness::P2 }));
+    assert!(
+        !l.contains(&Response::Attack { attacker: bear, defender: P1 }),
+        "not the goader, when another player can be attacked"
+    );
+}
+
+/// 603.7: "at the beginning of the next turn's upkeep": it triggers in the next turn only (here
+/// the opponent's), not in a later one.
+/// CR: 603.7, 503.1
+#[test]
+fn next_turns_upkeep() {
+    let src = r#"(card "Later" (cost {0}) (types sorcery)
+  (spell (delayed (step-begins upkeep) :next-turn (gain-life you 5))))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Later"], ..Spec::default() }, Spec::default());
+    d.cast(P0, "Later", &[], vec![]);
+    settle_all(&mut d);
+    let turn = |d: &tcg_harness::Driver| d.game.view(Audience::Omniscient).turn;
+    let t0 = turn(&d);
+    d.pass_until(|g| g.view(Audience::Omniscient).turn == t0 + 1 && g.step() == Some(Step::Draw));
+    assert_eq!(d.game.life(P0), 25, "the next turn's upkeep");
+    d.pass_until(|g| g.view(Audience::Omniscient).turn == t0 + 2 && g.step() == Some(Step::Draw));
+    assert_eq!(d.game.life(P0), 25, "not the one after");
+}
+
+/// 500.7: an extra turn comes right after this one, and the turn order then resumes after the
+/// turn it followed: P0, P0 (extra), P1, P2 in a three-player game.
+/// CR: 500.7
+#[test]
+fn extra_turn() {
+    let src = r#"(card "Time Walk Test" (cost {0}) (types sorcery) (spell (extra-turn you)))"#;
+    let sides = vec![Spec { hand: vec!["Time Walk Test"], ..Spec::default() }, Spec::default(), Spec::default()];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    d.cast(P0, "Time Walk Test", &[], vec![]);
+    settle_all(&mut d);
+    let t0 = d.game.view(Audience::Omniscient).turn;
+    let mut order = Vec::new();
+    for k in 1..=3 {
+        d.pass_until(|g| g.view(Audience::Omniscient).turn == t0 + k);
+        order.push(d.game.view(Audience::Omniscient).active);
+    }
+    assert_eq!(order, vec![P0, P1, tcg_harness::P2]);
+}
+
+/// 702.85a, 113.6k: cascade granted to a spell on the stack ("commander spells you cast have
+/// cascade", Flamekin Herald) triggers like a printed one.
+/// CR: 702.85a, 113.6k
+#[test]
+fn granted_cascade() {
+    let src = r#"(card "Cascade Granter" (cost {0}) (types enchantment)
+  (static (affect (spells (controlled-by you)) (add-ability (keyword cascade)))))
+(card "Plain Big" (cost {3}) (types sorcery) (spell (gain-life you 1)))
+(card "Cheap Gift" (cost {1}) (types sorcery) (spell (gain-life you 5)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Forest", "Forest", "Forest", "Cascade Granter"],
+            hand: vec!["Plain Big"],
+            library: Some({
+                let mut l = vec!["Forest"; 29];
+                l.push("Cheap Gift");
+                l
+            }),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Plain Big", false);
+    d.answer(Response::Cast(card));
+    d.pay(vec![]);
+    settle_all(&mut d);
+    assert_eq!(d.game.life(P0), 26, "the cascaded Cheap Gift (5) and Plain Big (1)");
+}
+
+/// 702.24a: cumulative upkeep: an age counter each upkeep, then pay the cost once per counter
+/// or sacrifice it. With two Forests: {G}, then {G}{G}, then {G}{G}{G} can't be paid.
+/// CR: 702.24a
+#[test]
+fn cumulative_upkeep() {
+    let src = r#"(card "Ager" (cost {0}) (types creature) (pt 3 3) (keyword cumulative-upkeep {G}))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Forest", "Forest"], hand: vec!["Ager"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Ager", &[], vec![]);
+    settle_all(&mut d);
+    let ager =
+        d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Ager")).unwrap();
+    let mut seen = Vec::new();
+    for _ in 0..4000 {
+        let Some(p) = d.game.pending() else { break };
+        let l = legal(&d);
+        // Pay whenever possible; otherwise the first choice.
+        let r = l
+            .iter()
+            .find(|r| matches!(r, Response::Bool(true) | Response::PayPart(_) | Response::Spend(_)))
+            .cloned()
+            .unwrap_or_else(|| if matches!(p.kind, DecisionKind::Priority) { Response::Pass } else { l[0].clone() });
+        d.answer(r);
+        let age = d
+            .game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .find(|o| o.id == ager)
+            .map(|o| o.counters.iter().map(|c| c.1).sum::<u32>());
+        if seen.last() != Some(&age) {
+            seen.push(age);
+        }
+        if age.is_none() {
+            break;
+        }
+    }
+    assert_eq!(
+        seen,
+        vec![Some(0), Some(1), Some(2), None],
+        "paid {{G}} and {{G}}{{G}}; {{G}}{{G}}{{G}} unpayable: sacrificed"
+    );
+}

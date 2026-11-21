@@ -480,7 +480,7 @@ impl Game {
             }
             // 603.7: delayed triggered abilities.
             for d in self.state.delayed().to_vec() {
-                if ended.contains(&d.id) {
+                if ended.contains(&d.id) || d.only_turn.is_some_and(|t| t != self.state.turn_number()) {
                     continue;
                 }
                 let ctx = Ctx { this: d.source, you: d.controller, it: None };

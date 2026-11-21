@@ -1,0 +1,85 @@
+{
+ "batch": "u1-01",
+ "cards": [
+  {
+   "oracle_id": "a32860dd-e8df-4a3c-bdc2-948dcd07cf9a",
+   "name": "Kamahl's Will",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "5f694f2d-9349-4988-b2b4-788136d4293e",
+   "name": "Kraum, Ludevic's Opus",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "d8df9813-0376-4d30-8cdc-30451fb67726",
+   "name": "Will of the Mardu",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "299ff264-c6db-4b48-88fb-ca006cb84f88",
+   "name": "Ellie, Brick Master",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "6bbf1410-800d-4d05-93d2-ba3c1656728e",
+   "name": "Veteran Soldier",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "60644afe-9645-45a1-9eac-70f327daa6a7",
+   "name": "Commander Spock",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "1b3d7411-7a25-4353-83c0-d09525a4fa08",
+   "name": "Flamekin Herald",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "8c1fda45-09f1-4b58-a487-e11c868e1357",
+   "name": "Ainok Strike Leader",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "3e2034ee-adc5-4a24-9605-c9722bf813c1",
+   "name": "SOLDIER Military Program",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bf44b9b7-180c-4d8c-a410-9561e4c8fb9b",
+   "name": "Ninja of the New Moon",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b713ee3a-b6cd-4cd7-b403-f0bbc683ea99",
+   "name": "Covert Technician",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "1e79b7bf-8a2d-4585-81d0-755dce78a4ea",
+   "name": "Dokuchi Shadow-Walker",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "9f2d2fda-f098-4375-8fe9-63f929e3928c",
+   "name": "God-Pharaoh's Gift",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "1f82e4b9-e67f-4f34-ac4c-57b0b300ee42",
+   "name": "Mardu Siegebreaker",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Flamekin Herald: granting cascade to commander spells compiles and the kernel reads granted keywords on stack objects (triggers.rs listeners use projected abilities, zone stack), but I could not run a scenario to confirm the granted cascade fires on cast.",
+  "Commander Spock: 'still on top' is tested by comparing the current top card's id with the revealed card's id; 'differently named lands' is evaluated once per check at resolution; lands get no cast attempt (not cast-able).",
+  "Mardu Siegebreaker: 'your next end step' is (step-begins end :of you) delayed once; token copies use :tapped :attacks o per opponent; exile with :up-to 1 target then (linked).",
+  "Ainok Strike Leader: 'your commander' read as commander you own and control, attacking with either or both triggers once (one-or-more).",
+  "Ellie, Brick Master: (opponents) in the defender binding means Ellie's controller's opponents; token is created under the attacking player (controller-of x).",
+  "God-Pharaoh's Gift: set-subtypes zombie (ruling: Zombie instead of other types), haste via :end-of-turn on the token.",
+  "Covert Technician: 'you may put' is (choose ... :up-to 1) then move, as in Curzon Dax."
+ ]
+}

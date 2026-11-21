@@ -1,0 +1,8 @@
+(card "Ninja of the New Moon"
+  (oracle-id "bf44b9b7-180c-4d8c-a410-9561e4c8fb9b")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes spirit ninja)
+  (pt 6 3)
+  ; Ninjutsu {3}{B}
+  (keyword ninjutsu {3}{B}))

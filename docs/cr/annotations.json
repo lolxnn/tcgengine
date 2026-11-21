@@ -1208,6 +1208,14 @@
       "text_hash": "6bf49458d96e4b8d"
     },
     {
+      "rule": "500.7",
+      "reasoning": "Extra turns: a stack of extra turns, taken most recent first; the turn order resumes after the last regular turn. Test census_c1::extra_turn.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "a5549d0d072b3ef4"
+    },
+    {
       "rule": "500.11",
       "status": "implemented",
       "reasoning": "Skipping the next combat phase: the turn's combat steps are skipped once.",
@@ -1953,9 +1961,10 @@
     {
       "rule": "603.7",
       "status": "implemented",
-      "reasoning": "Delayed triggers: created by a statement with the program's bindings; once or this-turn lifetimes.",
+      "reasoning": "(delayed … :next-turn): only during the next turn, ending with it. Test census_c1::next_turns_upkeep.",
       "code": [
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "cards/prelude.card"
       ],
       "tags": [
         "k4",
@@ -2834,6 +2843,14 @@
       "text_hash": "13edfc14cb70311e"
     },
     {
+      "rule": "701.15b",
+      "reasoning": "Goad: Mod::Goaded(goaders) offers only attacks on other players when one can be attacked, and requires an attack; (goad X) lasts until the goader's next turn. Test census_c1::goad.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "44736229fb76a4cf"
+    },
+    {
       "rule": "701.16a",
       "status": "implemented",
       "reasoning": "A prelude verb (investigate) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
@@ -3313,6 +3330,14 @@
         "keywords"
       ],
       "text_hash": "0c4b88df469804c0"
+    },
+    {
+      "rule": "702.24a",
+      "reasoning": "Cumulative upkeep (mana costs): age counter, then one payment of (mana-times cost age) or sacrifice. Test census_c1::cumulative_upkeep.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "183e68ba44e15644"
     },
     {
       "rule": "702.26b",

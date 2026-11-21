@@ -228,6 +228,15 @@ impl State {
             }
             c.commander_stays.canon(s);
         }
+        // 500.7: written only when there are extra turns (earlier encodings unchanged).
+        if !c.extra_turns.is_empty() || c.regular.is_some_and(|r| r != c.active) {
+            s.u8(0x58);
+            s.len(c.extra_turns.len());
+            for p in &c.extra_turns {
+                p.canon(s);
+            }
+            c.regular.canon(s);
+        }
         // 726: written only once there is a monarch (earlier encodings unchanged).
         if let Some(m) = c.monarch {
             s.u8(0x4d);

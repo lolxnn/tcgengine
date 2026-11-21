@@ -1,0 +1,17 @@
+(card "Kamahl's Will"
+  (oracle-id "a32860dd-e8df-4a3c-bdc2-948dcd07cf9a")
+  (cost {3}{G})
+  (types instant)
+  ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      ; • Until end of turn, any number of target lands you control become 1/1 Elemental creatures with vigilance, indestructible, and haste. They're still lands.
+      (mode
+        (target ts (permanents (and land (controlled-by you))) :any-number)
+        (effect :end-of-turn
+          (affect ts (add-types creature) (add-subtypes elemental) (set-base-pt 1 1)
+            (add-ability (keyword vigilance)) (add-ability (keyword indestructible)) (add-ability (keyword haste)))))
+      ; • Choose target creature you don't control. Each creature you control deals damage equal to its power to that creature.
+      (mode
+        (target t (permanents (and creature (not (controlled-by you)))))
+        (together (for-each c (permanents (and creature (controlled-by you))) (damage c (power c) t)))))))

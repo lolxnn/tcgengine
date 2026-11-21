@@ -391,3 +391,19 @@
 (defkeyword ninjutsu ((c mana))
   (activated (cost (mana c) (return-to-hand ret (permanents (and creature unblocked (controlled-by you))))) :zone hand
     (move this :to battlefield :attacks (attack-target ret))))
+
+; 701.15a-b Goad: until your next turn, the creature is goaded: it attacks each combat if able,
+; and attacks a player other than you if able. (A designation, not an ability: a rule effect on
+; it, not copied.)
+(defverb goad (x)
+  (effect :until-your-next-turn (affect x (goaded you))))
+
+; 702.24a Cumulative upkeep [cost]: "At the beginning of your upkeep, if this permanent is on the
+; battlefield, put an age counter on this permanent. Then you may pay [cost] for each age counter
+; on it. If you don't, sacrifice it." One payment of the cost times the counters (a mana cost;
+; other costs aren't expressible yet).
+(defkeyword cumulative-upkeep ((c mana))
+  (triggered (step-begins upkeep :of you)
+    (put-counters this age 1)
+    (as paid (pay (cost (mana (mana-times c (counters this age)))) :by you :optional))
+    (if (not paid) (sacrifice this))))

@@ -273,6 +273,8 @@ pub enum Expr {
     /// 201.2b: the number of different names among these objects (a face-down or token object
     /// without a name doesn't count).
     NamesAmong(Box<Expr>),
+    /// A mana cost N times over (cumulative upkeep: "[cost] for each age counter", 702.24a).
+    ManaTimes(Box<Expr>, Box<Expr>),
     /// 105.1: the number of different colors among these objects ("for each color among
     /// permanents you control").
     ColorsAmong(Box<Expr>),
@@ -372,6 +374,8 @@ pub enum Verb {
         tapped: bool,
         /// 508.4: they enter attacking.
         attacking: bool,
+        /// 508.4: attacking this player or planeswalker (`:attacks X`; implies `:attacking`).
+        attacks: Option<Expr>,
         /// 111.3: power and toughness given by the effect ("an X/X token where X is …"),
         /// evaluated as it creates them.
         pt: Option<(Expr, Expr)>,
@@ -392,6 +396,8 @@ pub enum Verb {
         tapped: bool,
         /// 508.4: they enter attacking.
         attacking: bool,
+        /// 508.4: attacking this player or planeswalker (`:attacks X`).
+        attacks: Option<Expr>,
     },
     /// 122.1: put counters on objects.
     PutCounters {
@@ -450,6 +456,8 @@ pub enum Verb {
     WinGame(Expr),
     /// 726.1, 726.3: the player becomes the monarch (the current one ceases to be).
     BecomeMonarch(Expr),
+    /// 500.7: a player takes an extra turn after this one.
+    ExtraTurn(Expr),
     /// 122.8: remove N counters of a kind from objects (as an effect).
     RemoveCounters {
         objs: Expr,
@@ -589,6 +597,9 @@ pub enum Stmt {
         pattern: EventPattern,
         once: bool,
         this_turn: bool,
+        /// `:next-turn`: only during the next turn ("at the beginning of the next turn's upkeep",
+        /// 603.7): it doesn't wait for a later one, and it ends with that turn.
+        next_turn: bool,
         program: alloc::sync::Arc<Program>,
     },
     /// 603.12: a reflexive triggered ability ("when you do"): it triggers as it is created, with
@@ -1017,6 +1028,9 @@ pub enum Mod {
     /// 508.1d: attacks this object (a planeswalker) or player if able.
     /// 508.1d: attacks if able; `None`: any player or planeswalker ("attacks each combat").
     MustAttack(Option<Expr>),
+    /// 701.15b: goaded by these players: it attacks each combat if able, and attacks a player
+    /// other than them if able.
+    Goaded(Expr),
     /// 509.1c: blocks this attacker if able.
     MustBlock(Expr),
     /// 613.1f, grant by query: has the abilities of these kinds that these objects have

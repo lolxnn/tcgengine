@@ -455,7 +455,18 @@ impl State {
                     origin: origin.clone(),
                 });
             }
-            Event::CreateDelayed { source, controller, pattern, once, this_turn, program, env, id, from } => {
+            Event::CreateDelayed {
+                source,
+                controller,
+                pattern,
+                once,
+                this_turn,
+                only_turn,
+                program,
+                env,
+                id,
+                from,
+            } => {
                 self.core.next_delayed += 1;
                 *id = Some(self.core.next_delayed);
                 self.core.delayed.push(DelayedTrigger {
@@ -465,6 +476,7 @@ impl State {
                     pattern: pattern.clone(),
                     once: *once,
                     this_turn: *this_turn,
+                    only_turn: *only_turn,
                     program: program.clone(),
                     env: env.clone(),
                     from: *from,
@@ -562,6 +574,7 @@ impl State {
             // Read from the log (`Game::kicked`).
             Event::Kicked { .. } => {}
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),
+            Event::ExtraTurn { player } => self.core.extra_turns.push(*player),
             // 508.4: the moved card (by its new id) attacks, if it's on the battlefield and a
             // combat is going on; never declared, so no "attacks" trigger.
             Event::JoinCombat { object, player, walker } => {

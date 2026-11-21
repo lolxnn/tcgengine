@@ -1,0 +1,13 @@
+(card "Will of the Temur"
+  (oracle-id "ebe1448e-21c5-4b73-8296-03d3e5097c50")
+  (cost {5}{U})
+  (types sorcery)
+  ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  ; • Create a token that's a copy of target permanent, except it's a 4/4 Dragon creature with flying in addition to its other types.
+  ; • Target player draws cards equal to the greatest mana value among permanents you control.
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      (mode (target t (permanents any))
+        (create-token-copy t :except ((set-base-pt 4 4) (add-types creature) (add-subtypes dragon) (add-ability (keyword flying)))))
+      (mode (target p (players))
+        (draw p (max-over c (permanents (controlled-by you)) (mana-value c)))))))

@@ -1,0 +1,28 @@
+(card "Commander Spock"
+  (oracle-id "60644afe-9645-45a1-9eac-70f327daa6a7")
+  (cost {2}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vulcan human scientist)
+  (pt 3 5)
+  ; Strange new worlds — Whenever Commander Spock enters or attacks, reveal the top card of your library. You may cast that card without paying its mana cost if that spell's mana value is equal to or less than the number of differently named lands you control. If it's a land card, you may put it onto the battlefield tapped. If that card is still on top of your library, draw a card.
+  (triggered (enters x (is this))
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each c top
+      (if (and (holds c (not land)) (<= (mana-value c) (names-among (permanents (and land (controlled-by you))))))
+        (may :by you (play-free c)))
+      (if (holds c land)
+        (may :by you (move c :to battlefield :tapped)))
+      (for-each t (top-of-library you 1)
+        (if (holds t (is c)) (draw you 1)))))
+  (triggered (attacks x (is this))
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each c top
+      (if (and (holds c (not land)) (<= (mana-value c) (names-among (permanents (and land (controlled-by you))))))
+        (may :by you (play-free c)))
+      (if (holds c land)
+        (may :by you (move c :to battlefield :tapped)))
+      (for-each t (top-of-library you 1)
+        (if (holds t (is c)) (draw you 1))))))

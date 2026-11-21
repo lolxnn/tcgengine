@@ -158,6 +158,16 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "is-monarch" => (Expr::IsMonarch(b(one(cx, &[Ty::Player])?)), Ty::Bool),
         // 202.1: (mana-cost-of OBJECT)
         "mana-cost-of" => (Expr::ManaCostOf(b(one(cx, &[Ty::Object])?)), Ty::Mana),
+        // (mana-times COST N): COST paid N times over, as one cost (702.24a).
+        "mana-times" => {
+            let (m, n) = (l.get(1), l.get(2));
+            let (Some(m), Some(n)) = (m, n) else { return err(x, "(mana-times COST N)") };
+            let (me, mt) = expr(m, cx)?;
+            expect(m, mt, &[Ty::Mana], "a mana cost")?;
+            let (ne, nt) = expr(n, cx)?;
+            expect(n, nt, &[Ty::Int], "a number")?;
+            (Expr::ManaTimes(b(me), b(ne)), Ty::Mana)
+        }
         // (can-search P): the players among P who can search libraries (701.23).
         "can-search" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(can-search P)".into(), span: x.span() })?;

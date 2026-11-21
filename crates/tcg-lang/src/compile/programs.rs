@@ -540,12 +540,13 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             cx.scoped(|cx| {
                 let pattern = pattern(pat, cx)?;
                 let mut i = 2;
-                let (mut once, mut this_turn) = (false, false);
+                let (mut once, mut this_turn, mut next_turn) = (false, false, false);
                 while let Some(a) = l.get(i).and_then(Sx::atom) {
                     match a {
                         ":once" => once = true,
                         ":this-turn" => this_turn = true,
-                        _ => return err(&l[i], ":once or :this-turn"),
+                        ":next-turn" => next_turn = true,
+                        _ => return err(&l[i], ":once, :this-turn or :next-turn"),
                     }
                     i += 1;
                 }
@@ -557,7 +558,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 }
                 let body = block(&l[i..], cx)?;
                 let program = std::sync::Arc::new(Program { header, body, binds: cx.kinds.clone() });
-                Ok(Stmt::Delayed { pattern, once, this_turn, program })
+                Ok(Stmt::Delayed { pattern, once, this_turn, next_turn, program })
             })?
         }
         // 603.12: (reflexive (target …)… BODY…), "when you do": written where the action's

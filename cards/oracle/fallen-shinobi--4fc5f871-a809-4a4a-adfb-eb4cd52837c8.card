@@ -1,0 +1,12 @@
+(card "Fallen Shinobi"
+  (oracle-id "4fc5f871-a809-4a4a-adfb-eb4cd52837c8")
+  (cost {3}{U}{B})
+  (types creature)
+  (subtypes zombie ninja)
+  (pt 5 4)
+  ; Ninjutsu {2}{U}{B}
+  (keyword ninjutsu {2}{U}{B})
+  ; Whenever this creature deals combat damage to a player, that player exiles the top two cards of their library. Until end of turn, you may play those cards without paying their mana costs.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (as e (exile (top-of-library p 2)))
+    (effect :end-of-turn (affect e (may-play) (may-cast :from exile :cost (cost {0}))))))

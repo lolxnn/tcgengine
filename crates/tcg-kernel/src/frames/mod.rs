@@ -560,6 +560,29 @@ impl Game {
                             },
                             _ => None,
                         });
+                        // 701.15b: goaded: it attacks each combat if able, a player other than its
+                        // goaders if able (only those attacks are offered then: the declaration
+                        // obeys the most requirements, 508.1d).
+                        let goaders: Vec<PlayerId> = mods
+                            .iter()
+                            .filter_map(|(m, ctx)| match m {
+                                Mod::Goaded(e) => Some(self.eval(*ctx, &[], e).players()),
+                                _ => None,
+                            })
+                            .flatten()
+                            .collect();
+                        if must.is_none() && !mods.iter().all(|(m, _)| !matches!(m, Mod::Goaded(_))) {
+                            let others: Vec<PlayerId> =
+                                defenders.iter().copied().filter(|&d| free(a, d) && !goaders.contains(&d)).collect();
+                            if !others.is_empty() {
+                                required = true;
+                                out.extend(others.into_iter().map(|d| Response::Attack { attacker: a, defender: d }));
+                                continue;
+                            }
+                            if defenders.iter().any(|&d| free(a, d)) {
+                                required = true;
+                            }
+                        }
                         // "attacks each combat if able": any defender, but it must attack (if it
                         // can attack one for free, 508.1d).
                         if must.is_none()

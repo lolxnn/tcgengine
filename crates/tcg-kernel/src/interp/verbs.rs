@@ -43,24 +43,10 @@ impl Game {
                 let mut joins = Vec::new();
                 if *attacking && to == Zone::Battlefield {
                     let by = under.or_else(|| objs.first().and_then(|&o| self.state.object(o)).map(|o| o.owner));
-                    let attacks = match attacks.as_ref().map(|a| ev(self, a)) {
-                        // :attacks X: that player, or that planeswalker (and its controller); with
-                        // no combat, or nothing named, it doesn't attack.
-                        Some(v) => {
-                            let target = match v {
-                                Value::Player(p) => Some((p, None)),
-                                Value::Object(w) => Some((self.controller(w), Some(w))),
-                                _ => None,
-                            };
-                            match target.filter(|_| self.state.combat().is_some()) {
-                                Some(t) => alloc::vec![t; objs.len()],
-                                None => Vec::new(),
-                            }
-                        }
-                        None => match self.token_attacks(f, by, true, objs.len() as u32) {
-                            Ok(a) => a,
-                            Err(next) => return Some(*next),
-                        },
+                    let fixed = attacks.as_ref().map(|a| ev(self, a));
+                    let attacks = match self.token_attacks(f, by, true, objs.len() as u32, fixed.as_ref()) {
+                        Ok(a) => a,
+                        Err(next) => return Some(*next),
                     };
                     joins = objs
                         .iter()
@@ -128,6 +114,16 @@ impl Game {
             Verb::BecomeMonarch(p) => (
                 Cause::Effect,
                 player(self, p).map(|player| Event::BecameMonarch { player }).into_iter().collect(),
+                Capture::Moved,
+            ),
+            // 500.7: an extra turn, after this one (taken before the turn order resumes).
+            Verb::ExtraTurn(p) => (
+                Cause::Effect,
+                player(self, p)
+                    .filter(|p| self.state.player(*p).lost.is_none())
+                    .map(|player| Event::ExtraTurn { player })
+                    .into_iter()
+                    .collect(),
                 Capture::Moved,
             ),
             // 104.2b: each other player loses.
@@ -359,13 +355,14 @@ impl Game {
             ),
             // 610.3: exile until this leaves; if it already has, the exile doesn't happen.
             // 111.1
-            Verb::CreateTokens { def, count, under, tapped, attacking, pt } => {
+            Verb::CreateTokens { def, count, under, tapped, attacking, attacks, pt } => {
                 let n = ev(self, count).int().max(0) as u32;
                 let pt = pt.as_ref().map(|(p, t)| (ev(self, p).int() as i32, ev(self, t).int() as i32));
                 let card = self.db.token_id(def);
                 // 800.4b, 800.4d: no token is created under the control of a player who left.
                 let under = player(self, under).filter(|p| self.state.player(*p).lost.is_none());
-                let attacks = match self.token_attacks(f, under, *attacking, n) {
+                let fixed = attacks.as_ref().map(|a| ev(self, a));
+                let attacks = match self.token_attacks(f, under, *attacking, n, fixed.as_ref()) {
                     Ok(a) => a,
                     Err(next) => return Some(*next),
                 };
@@ -398,7 +395,7 @@ impl Game {
             // 707.2, 111.10: tokens that are copies of an object: created from its card, the
             // copiable values (copy effects on it aren't followed yet: a copy of a copy is a copy
             // of the original card).
-            Verb::CreateTokenCopy { of, count, under, except, tapped, attacking } => {
+            Verb::CreateTokenCopy { of, count, under, except, tapped, attacking, attacks } => {
                 let n = ev(self, count).int().max(0) as u32;
                 let source = ev(self, of).objects().first().copied();
                 let card = source
@@ -408,7 +405,8 @@ impl Game {
                 // 800.4b, 800.4d: not under the control of a player who left.
                 let under = player(self, under).filter(|p| self.state.player(*p).lost.is_none());
                 // 508.4, 110.5b: "tapped and attacking", as for other tokens.
-                let attacks = match self.token_attacks(f, under, *attacking, n) {
+                let fixed = attacks.as_ref().map(|a| ev(self, a));
+                let attacks = match self.token_attacks(f, under, *attacking, n, fixed.as_ref()) {
                     Ok(a) => a,
                     Err(next) => return Some(*next),
                 };

@@ -1,0 +1,8 @@
+(card "Dokuchi Shadow-Walker"
+  (oracle-id "1e79b7bf-8a2d-4585-81d0-755dce78a4ea")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes ogre ninja)
+  (pt 5 5)
+  ; Ninjutsu {3}{B}
+  (keyword ninjutsu {3}{B}))

@@ -1,0 +1,12 @@
+(card "Covert Technician"
+  (oracle-id "b713ee3a-b6cd-4cd7-b403-f0bbc683ea99")
+  (cost {2}{U})
+  (types artifact creature)
+  (subtypes human ninja)
+  (pt 2 4)
+  ; Ninjutsu {1}{U}
+  (keyword ninjutsu {1}{U})
+  ; Whenever this creature deals combat damage to a player, you may put an artifact card with mana value less than or equal to that damage from your hand onto the battlefield.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (choose c (cards-in you hand (and artifact (mana-value <= n))) :by you :up-to 1)
+    (move c :to battlefield)))

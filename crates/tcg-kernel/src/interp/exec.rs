@@ -303,13 +303,14 @@ impl Game {
                 }
             }
             // 603.7a: the delayed trigger keeps this program's bindings.
-            Stmt::Delayed { pattern, once, this_turn, program } => {
+            Stmt::Delayed { pattern, once, this_turn, next_turn, program } => {
                 let e = Event::CreateDelayed {
                     source: ctx.this,
                     controller: ctx.you,
                     pattern: pattern.clone(),
                     once: *once,
                     this_turn: *this_turn,
+                    only_turn: next_turn.then(|| self.state.turn_number() + 1),
                     program: program.clone(),
                     env: env.clone(),
                     id: None,
@@ -410,8 +411,23 @@ impl Game {
         under: Option<PlayerId>,
         attacking: bool,
         n: u32,
+        fixed: Option<&Value>,
     ) -> Result<Vec<(PlayerId, Option<ObjectId>)>, alloc::boxed::Box<Next>> {
         let mut attacks = Vec::new();
+        // `:attacks X`: each attacks that player or planeswalker (none when X is neither).
+        if let Some(v) = fixed {
+            if attacking && n > 0 && under.is_some() && self.state.combat().is_some() {
+                let t = match v {
+                    Value::Player(p) => Some((*p, None)),
+                    Value::Object(w) => Some((self.controller(*w), Some(*w))),
+                    _ => None,
+                };
+                if let Some(t) = t {
+                    attacks = alloc::vec![t; n as usize];
+                }
+            }
+            return Ok(attacks);
+        }
         if let Some(by) = under
             && attacking
             && self.state.combat().is_some()

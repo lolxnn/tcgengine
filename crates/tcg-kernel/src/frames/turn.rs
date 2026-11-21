@@ -5,13 +5,17 @@ use super::*;
 
 impl Game {
     pub(super) fn step_turns(&mut self) -> Next {
-        let next = match self.state.turn_number() {
-            0 => self.state.starting_player().unwrap_or(PlayerId(0)),
-            _ => {
+        // 500.7: an extra turn comes first (the most recently created); the turn order then
+        // resumes after the last regular turn.
+        let extra = if self.state.turn_number() == 0 { None } else { self.state.take_extra_turn() };
+        let next = match (extra, self.state.turn_number()) {
+            (Some(p), _) => p,
+            (None, 0) => self.state.starting_player().unwrap_or(PlayerId(0)),
+            (None, _) => {
                 // 800.4k: a player who left doesn't begin a turn. The turn order lists only
                 // players still in the game, so it starts with the active player only if they
                 // are still in it (800.4j: the turn went on without them).
-                let active = self.state.active();
+                let active = self.state.regular_turn().unwrap_or(self.state.active());
                 let order = self.state.turn_order_from(active);
                 let next = if order.first() == Some(&active) { order.get(1) } else { order.first() };
                 let next = next.copied().unwrap_or(active);
@@ -25,6 +29,9 @@ impl Game {
                 next
             }
         };
+        if extra.is_none() {
+            self.state.set_regular_turn(next);
+        }
         let number = self.state.turn_number() + 1;
         if number > self.state.limits().max_turns {
             self.state.end_on_limit(crate::setup::Limit::Turns);
@@ -292,7 +299,13 @@ impl Game {
                             .map(|e| Event::EndEffect { id: e.id }),
                     )
                     // ... and "this turn" delayed triggers.
-                    .chain(self.state.delayed().iter().filter(|d| d.this_turn).map(|d| Event::EndDelayed { id: d.id }))
+                    .chain(
+                        self.state
+                            .delayed()
+                            .iter()
+                            .filter(|d| d.this_turn || d.only_turn.is_some_and(|t| t <= self.state.turn_number()))
+                            .map(|d| Event::EndDelayed { id: d.id }),
+                    )
                     .collect();
                 let after = Frame::Cleanup { stage: 2 };
                 if events.is_empty() { Next::Keep(after) } else { Next::Call(after, propose(Cause::Procedure, events)) }

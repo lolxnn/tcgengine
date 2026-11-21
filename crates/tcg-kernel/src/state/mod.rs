@@ -197,6 +197,8 @@ pub(crate) struct DelayedTrigger {
     pub pattern: tcg_ir::EventPattern,
     pub once: bool,
     pub this_turn: bool,
+    /// Only during this turn number (`:next-turn`), ending with it.
+    pub only_turn: Option<u32>,
     pub program: alloc::sync::Arc<tcg_ir::Program>,
     pub env: Vec<Value>,
     /// The ability that created it.
@@ -365,6 +367,11 @@ pub(crate) struct Core {
     left_game: u32,
     /// 726: the monarch, once a player has become it.
     monarch: Option<PlayerId>,
+    /// 500.7: extra turns to be taken, the most recently created last (taken first).
+    extra_turns: Vec<PlayerId>,
+    /// 500.7: whose regular turn came last: the turn order resumes after it once extra turns
+    /// are over (`None` before the first turn: the active player).
+    regular: Option<PlayerId>,
     /// 716.3d: cards exiled by resolving as an Adventure, and who may cast them from exile.
     adventures: Vec<(ObjectId, PlayerId)>,
     /// 903.3: the commanders, by physical card (`Object::instance`, constant across zones), and

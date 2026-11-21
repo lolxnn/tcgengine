@@ -40,6 +40,8 @@ impl State {
                 next_effect: 0,
                 left_game: 0,
                 monarch: None,
+                extra_turns: Vec::new(),
+                regular: None,
                 adventures: Vec::new(),
                 commanders: Vec::new(),
                 commander_casts: Vec::new(),
@@ -266,6 +268,25 @@ impl State {
     /// 716.3d: whether `p` may cast `o` from exile, having sent it on an Adventure.
     pub fn on_adventure(&self, o: ObjectId, p: PlayerId) -> bool {
         self.core.adventures.contains(&(o, p))
+    }
+
+    /// 500.7: take the next extra turn (the most recently created) of a player still in the game.
+    pub(crate) fn take_extra_turn(&mut self) -> Option<PlayerId> {
+        while let Some(p) = self.core.extra_turns.pop() {
+            if self.core.players[p.0 as usize].lost.is_none() {
+                return Some(p);
+            }
+        }
+        None
+    }
+
+    /// 500.7: whose regular turn came last (the turn order continues from it).
+    pub(crate) fn regular_turn(&self) -> Option<PlayerId> {
+        self.core.regular
+    }
+
+    pub(crate) fn set_regular_turn(&mut self, p: PlayerId) {
+        self.core.regular = Some(p);
     }
 
     /// 726: the monarch, if there is one.

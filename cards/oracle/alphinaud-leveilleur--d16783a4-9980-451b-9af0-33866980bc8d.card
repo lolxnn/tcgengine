@@ -1,0 +1,13 @@
+(card "Alphinaud Leveilleur"
+  (oracle-id "d16783a4-9980-451b-9af0-33866980bc8d")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf wizard)
+  (pt 2 4)
+  ; Partner with Alisaie Leveilleur (When this creature enters, target player may put Alisaie Leveilleur into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Alisaie Leveilleur"))
+  ; Vigilance
+  (keyword vigilance)
+  ; Eukrasia — Whenever you cast your second spell each turn, draw a card.
+  (triggered (casts s (controlled-by you)) :nth 2 (draw you 1)))
