@@ -336,7 +336,9 @@ pub(crate) const INTRINSIC: [&str; 10] = [
 fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), String> {
     use tcg_ir::{Ability, Mod, Rule};
     for t in &c.types {
-        if matches!(t, CardType::Kindred | CardType::Battle) {
+        // 308.1: a kindred card is cast and resolves as its other card type; its subtypes are
+        // creature types (308.2), which the engine knows (205.3m). Battles aren't built.
+        if matches!(t, CardType::Battle) {
             return Err(alloc::format!("card type {} (K5+)", t.name()));
         }
     }

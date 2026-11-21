@@ -167,6 +167,9 @@ impl Game {
                 let g = &self.state.player(PlayerId(pl)).graveyard;
                 objects.extend(g.iter().map(|&o| (o, Some(tcg_ir::ZoneName::Graveyard))));
             }
+            // 113.6: abilities that say they function in exile (madness's "when this card is
+            // exiled this way", 702.35a).
+            objects.extend(self.state.exile().iter().map(|&o| (o, Some(tcg_ir::ZoneName::Exile))));
             // 113.6k: a spell's abilities that say they function on the stack ("when you cast
             // this spell"); abilities on the stack aren't cards and have none.
             objects.extend(

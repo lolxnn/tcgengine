@@ -432,6 +432,8 @@ pub enum Verb {
     },
     /// Play a card without paying its mana cost (601.2b alternative cost; 305.1 for a land).
     PlayFree(Expr),
+    /// 608.2g: cast it now, paying this cost rather than its mana cost (madness, 702.35a).
+    CastPaying(Expr, Cost),
     /// 707.10: put a copy of a spell on the stack under your control (it isn't cast).
     /// 707.10: copy a spell; `by` controls the copy (default: you).
     CopySpell {

@@ -198,7 +198,11 @@ pub(super) fn ability_params(
                         // would compile and never trigger.
                         if !matches!(
                             name,
-                            ZoneName::Battlefield | ZoneName::Graveyard | ZoneName::Command | ZoneName::Stack
+                            ZoneName::Battlefield
+                                | ZoneName::Graveyard
+                                | ZoneName::Command
+                                | ZoneName::Stack
+                                | ZoneName::Exile
                         ) {
                             return err(z, "triggered abilities in this zone aren't listened for yet (CR 113.6)");
                         }

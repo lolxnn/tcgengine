@@ -328,9 +328,10 @@
     {
       "rule": "113.6",
       "status": "partial",
-      "reasoning": "Eminence and other abilities that function from the command zone: :zone command (C0); one functioning 'in the command zone or on the battlefield' is written as two abilities, one per zone.",
+      "reasoning": "Triggered abilities are listened for in exile when they say :zone exile (madness).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars.rs",
+        "cards/prelude.card"
       ],
       "tags": [
         "k3"
@@ -1121,6 +1122,14 @@
         "k2"
       ],
       "text_hash": "bca34cd500487c01"
+    },
+    {
+      "rule": "308.1",
+      "reasoning": "Kindred cards are cast and resolve as their other type (the capability gate is lifted). Test census_c1::kindred.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "869553ef512c9ea0"
     },
     {
       "rule": "400.7",
@@ -3451,6 +3460,14 @@
         "k7"
       ],
       "text_hash": "db9c929fe2f884a5"
+    },
+    {
+      "rule": "702.35a",
+      "reasoning": "Madness: a hand-zone replacement exiles the discarded card (still a discard), and an exile-zone trigger casts it with (cast-paying this (cost (mana c))) or puts it into the graveyard. Test census_c1::madness.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "58a7e13bd240effe"
     },
     {
       "rule": "702.37a",

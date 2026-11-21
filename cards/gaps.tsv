@@ -8,12 +8,8 @@ layout/meld	open	713	card-model	21	21			the meld layout (card model)
 layout/flip	open	710	card-model	20	19			the flip layout (card model)
 layout/prototype	open	719	card-model	19	19			the prototype layout (card model)
 layout/case	open	720	card-model	13	12			the case layout (card model)
-keyword/goad	open	701.15		83	75			the goad keyword
-keyword/amass	open	701.47		71	71			the amass keyword
 keyword/suspend	open	702.62		70	66	16a44586-ea1d-45f1-b9de-da1c11f729df,2f56de72-80d7-48c6-9b57-84fbd252c699,49f2cbc3-bd03-48e6-b1c4-d7f315b8579d,aa7d3e99-fc14-4f62-bf00-c0428c11e4f2		the suspend keyword
 keyword/station	open	702.184		66	64			the station keyword
-keyword/madness	open	702.35		61	61			the madness keyword
-keyword/explore	open	701.44		55	54	24b5dbe3-578a-4897-8215-e723f00a8f1a,db65f874-6bf3-4fdb-a977-10b01b7ee2e9		the explore keyword
 keyword/foretell	open	702.143		51	51	294c1fed-9473-4fbe-b10e-71a7a432b98d		the foretell keyword
 keyword/connive	open	701.50		50	48			the connive keyword
 keyword/echo	open	702.30		50	50	ad75efdb-3e36-4253-be47-1df5a3cf8204		the echo keyword
@@ -28,7 +24,7 @@ keyword/bushido	open	702.45		36	35	bfaf20a7-a11c-4f57-8eb6-b03b5223704d		the bus
 keyword/earthbend	open	701.66		36	34			the earthbend keyword
 keyword/exert	open	701.43		36	35	d1597137-5609-4012-93bb-19c49c9cf2c3		the exert keyword
 keyword/exhaust	open	702.177		36	29			the exhaust keyword
-keyword/monstrosity	open	701.37		36	34			the monstrosity keyword
+keyword/monstrosity	open	701.37		36	35			the monstrosity keyword
 keyword/daybound and nightbound	open	702.145		35	35	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,58bd02ae-2676-4c9c-b24e-2bd51be8bde7,6e0b3317-394d-42cc-a350-cb5ce051787a		the daybound and nightbound keyword
 keyword/empower jace	open	701.71		35	33			the empower jace keyword
 keyword/evoke	open	702.74		35	33			the evoke keyword
@@ -42,17 +38,17 @@ keyword/escape	open	702.138		32	32			the escape keyword
 keyword/warp	open	702.185		32	32			the warp keyword
 keyword/manifest dread	open	701.62		30	26	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest dread keyword
 keyword/saddle	open	702.171		30	30	eb37496e-374f-41b9-bd52-f52f37bdac31		the saddle keyword
-keyword/splice	open	702.47		30	29	b377f717-d0c2-4db5-aba2-fa4bfa35de0f		the splice keyword
-keyword/clash	open	701.30		29	28			the clash keyword
+keyword/splice	open	702.47		30	30	b377f717-d0c2-4db5-aba2-fa4bfa35de0f		the splice keyword
+keyword/clash	open	701.30		29	29			the clash keyword
 keyword/flanking	open	702.25		29	27			the flanking keyword
 keyword/delve	open	702.66		28	28			the delve keyword
 keyword/horsemanship	open	702.31		28	28	ae8773a3-05f2-4074-9a53-033b0c127235		the horsemanship keyword
 keyword/waterbend	open	701.67		28	25	3d28886c-46bf-4d2e-a257-cb9016cc3573,8cf88fa8-2f47-4125-a59d-9c2b2d4765a7		the waterbend keyword
 keyword/aftermath	open	702.127		27	27			the aftermath keyword
 keyword/ascend	open	702.131		27	27	3bb518ff-399b-4ce7-b9ad-a1d563dd7792		the ascend keyword
-keyword/overload	open	702.96		27	25	3567c3c8-b3c7-45b7-935b-b1fdbc973720		the overload keyword
+keyword/overload	open	702.96		27	26	3567c3c8-b3c7-45b7-935b-b1fdbc973720		the overload keyword
 keyword/sneak	open	702.190		27	27			the sneak keyword
-keyword/blight	open	701.68		26	24	180286e4-67fa-44d5-9e90-4a4e99c016a7		the blight keyword
+keyword/blight	open	701.68		26	25	180286e4-67fa-44d5-9e90-4a4e99c016a7		the blight keyword
 keyword/encore	open	702.141		26	26			the encore keyword
 keyword/firebending	open	702.189		26	24	98f9b97b-4c15-4d24-895a-a9bebb68e79b		the firebending keyword
 keyword/populate	open	701.36		26	25	cb3328b5-a759-4c30-8b1f-202980bb6f6d		the populate keyword
@@ -63,10 +59,10 @@ keyword/disturb	open	702.146		25	25	67a025eb-6e65-435c-becb-b51085175292		the di
 keyword/gift	open	702.174		25	25			the gift keyword
 keyword/soulbond	open	702.95		25	25	bf9a6242-b608-46ef-a059-7e757dd52e9b		the soulbond keyword
 keyword/banding	open	702.22		24	24	f71f01bc-caae-426b-a25a-bfbfeb9feb67		the banding keyword
-keyword/craft	open	702.167		24	23	883a4180-9ede-4249-a4b8-3a29c998fb63		the craft keyword
+keyword/craft	open	702.167		24	24	883a4180-9ede-4249-a4b8-3a29c998fb63		the craft keyword
 keyword/modular	open	702.43		24	20			the modular keyword
 keyword/persist	open	702.79		24	23	bf0ee9da-6071-440c-9149-d441f730fcfb		the persist keyword
-keyword/behold	open	701.4		23	19	82aa1402-4b1c-4343-aba5-dd3271cc1ac5,c7ca6371-73bb-4717-a148-0804b8f4c1e6		the behold keyword
+keyword/behold	open	701.4		23	20	82aa1402-4b1c-4343-aba5-dd3271cc1ac5,c7ca6371-73bb-4717-a148-0804b8f4c1e6		the behold keyword
 keyword/bolster	open	701.39		23	22	461c0c37-7213-4ece-91f7-934e6a1a8d64		the bolster keyword
 keyword/devour	open	702.82		23	23	a9a6c2ba-30ba-4e45-9ea0-ea9833342069		the devour keyword
 keyword/exploit	open	702.110		23	23	e0f47fe2-9e97-400e-98c1-a80ca8be66f3		the exploit keyword
@@ -86,15 +82,15 @@ keyword/job select	open	702.182		19	19			the job select keyword
 keyword/mentor	open	702.134		19	18	77cff683-013c-4568-8ae0-f86ef0590fe1,98f9b97b-4c15-4d24-895a-a9bebb68e79b		the mentor keyword
 keyword/replicate	open	702.56		19	19	32c9ce8c-a19d-49e4-bc6d-c7182fa00b51		the replicate keyword
 keyword/support	open	701.41		19	18			the support keyword
-keyword/suspect	open	701.60		19	15			the suspect keyword
+keyword/suspect	open	701.60		19	18			the suspect keyword
 keyword/boast	open	702.142		18	17			the boast keyword
 keyword/blitz	open	702.152		17	17	5320f5a6-8066-47d4-aa0a-4c879f39d413		the blitz keyword
 keyword/extort	open	702.101		17	17			the extort keyword
 keyword/fading	open	702.32		17	17			the fading keyword
 keyword/fuse	open	702.102		17	17			the fuse keyword
 keyword/miracle	open	702.94		17	16	a2ae1a1b-5c4f-46ed-90da-bd50ca914e7c		the miracle keyword
-keyword/reconfigure	open	702.151		17	15			the reconfigure keyword
-keyword/retrace	open	702.81		17	16			the retrace keyword
+keyword/reconfigure	open	702.151		17	16			the reconfigure keyword
+keyword/retrace	open	702.81		17	17			the retrace keyword
 keyword/teamwork	open	702.194		17	17	74a478c8-7498-43a6-ae0b-3964c5815b3d		the teamwork keyword
 keyword/assist	open	702.132		16	15			the assist keyword
 keyword/fabricate	open	702.123		16	15			the fabricate keyword
@@ -138,7 +134,7 @@ keyword/afterlife	open	702.135		11	10			the afterlife keyword
 keyword/conspire	open	702.78		11	11			the conspire keyword
 keyword/forecast	open	702.57		11	11			the forecast keyword
 keyword/harmonize	open	702.180		11	11			the harmonize keyword
-keyword/reinforce	open	702.77		11	9			the reinforce keyword
+keyword/reinforce	open	702.77		11	10			the reinforce keyword
 keyword/spectacle	open	702.137		11	11			the spectacle keyword
 keyword/surge	open	702.117		11	11			the surge keyword
 keyword/training	open	702.149		11	10			the training keyword
@@ -148,7 +144,7 @@ keyword/beam me up	open	702.196		10	10			the beam me up keyword
 keyword/companion	open	702.139		10	10			the companion keyword
 keyword/endure	open	701.63		10	10			the endure keyword
 keyword/haunt	open	702.55		10	10			the haunt keyword
-keyword/prowl	open	702.76		10	5			the prowl keyword
+keyword/prowl	open	702.76		10	10			the prowl keyword
 keyword/read ahead	open	702.155		10	10	0e61a062-f13a-4958-91de-909650c662a8		the read ahead keyword
 keyword/recruit	open	701.70		10	10			the recruit keyword
 keyword/web-slinging	open	702.188		10	10			the web-slinging keyword
@@ -304,7 +300,6 @@ prose/named-cost-kind-reduction	open	601.2f		5		5320f5a6-8066-47d4-aa0a-4c879f39
 prose/put-onto-battlefield-face-down-with-characteristics	open	708.2, 708.3		5		f2bf5014-677a-4880-b926-d93457348bdc	onto the battlefield face down[^.]*\. (it|they)('s|'re| is| are) 	a verb putting cards onto the battlefield face down (turned face down before they enter, 708.3) with the characteristics the effect lists as their copiable values (708.2: '2/2 Cyberman artifact creatures', no name, no color), not manifest/cloak (which add the turn-face-up-for-mana-cost rule). Overlaps prose/enters-with-characteristics (611.2e), whose pattern also matches this sentence
 prose/repeat-until-condition	open	608.2c, 705.1		5		3bcc378c-4470-4757-a0d5-025a32c918ea,502849a6-8e65-40f3-b348-a41c4f939768,7dec219b-96d1-4d4c-b3ac-15eda9d2ccc6	flip a coin until you (lose|win) a flip	repeating an action within one resolution until a condition holds (flip a coin until you lose a flip); programs have no loop, and reflexive triggers would use the stack
 prose/tapped-for-mana-trigger	open	605.1b		5		dbf0ad03-ab31-49d2-89b1-05b45948a61f	whenever you tap a land for mana, add	add mana when a land is tapped for mana; doesn't untap next untap step (605.1b)
-prose/triggered-ability-functions-from-exile	open	113.6		5		bf2dc318-7b51-451e-ac4d-0f1b756dc860	if (this card|it) is (exiled|in exile)	a triggered ability that functions while its source card is in exile (`:zone exile`; the compiler refuses it: 'triggered abilities in this zone aren't listened for yet')
 prose/value-as-spell-is-cast	open	601.2, 608.2h		5		61dfb656-1cdd-4ab3-b533-93718cc66b15	(for each|where x is)[^.]*(you control|you controlled) as you cast (this spell|it)	an amount fixed as the spell is cast (a count of permanents 'you controlled as you cast this spell'), used when it resolves; (let n (count ...)) in the spell body evaluates at resolution, which differs if modified creatures change while the spell is on the stack. Only modes and X are fixed at cast.
 prose/cast-time-condition-on-resolution	open	601.2		4		fa4755c2-e573-45c3-bd6a-61b2b35fbd24	(?s)^(?!.*choose both).*if you (controlled|had|control) [^.]*as you cast (this|it)	a condition on the game state as the spell was cast (601.2), remembered and read by the spell's resolution effect ('if you controlled a modified creature as you cast this spell, X plus 2 damage instead'); a resolution-time (if ...) would read the state at resolution, which differs when the creature leaves in response. choose-one :one-or-more-if reads the cast-time state but only for modes
 prose/enters-under-control-of-chosen-player	open	614.12, 110.2a		4		e05efd01-0202-4bd6-bac6-c6210819d463	\benters under the control of	a self replacement effect that makes a permanent enter under the control of a chosen player (the as-enters/modify replacement changes have no controller change)
@@ -356,8 +351,7 @@ prose/remove-counters-of-any-kind	open	122.8		1		5168be9b-ffca-41c5-a944-92a1a2e
 prose/roll-again	open	706.3c		1		8d57dadb-c689-4691-b331-aba15daf46ff	you may roll (it )?again	an optional repeat of the die roll with the same results chart, unbounded (each further roll applies the table again)
 prose/zone-change-caused-by-this-ability	open	603.2, 603.6a		1		cb1afab6-b9c8-4b9c-840b-24106523a783	(if|unless) (it|that \w+) (wasn't|was|weren't) (put onto the battlefield|created|cast) (with|by|due to) (this|that) (ability|effect|way)	a cause filter on an enters event pattern: whether the permanent was put onto the battlefield by this same ability (event cause = a resolution of this ability); patterns have :cause only for sacrifice/discard/or-planeswalkers. The rest composes: scratch target/census-scratch/c3-01/kodama-of-the-east-tree--cb1afab6-b9c8-4b9c-840b-24106523a783.card (playable): (enters x (and other (controlled-by you))), (let n (mana-value x)), choose :up-to 1 a permanent card with (mana-value <= n) from hand and move it onto the battlefield.
 prose/zone-change-not-by-sacrifice	open	701.21a, 603.10a		1		57f0c89c-79ad-4786-9497-c7e668620fc0	(wasn't|weren't) sacrificed	a negated cause on a zone-change event pattern: put into a graveyard from the battlefield other than by being sacrificed (patterns can require a cause, e.g. (sacrificed …) or (destroyed …), but can't exclude one)
-type/kindred	open	308		73	59	a7a47969-b29a-4f99-9500-29c59af43c48,c7ca6371-73bb-4717-a148-0804b8f4c1e6	\bkindred\b	the kindred card type (capability gate)
-cost/colorless	open	107.4c		54	46	785026c5-3f26-489c-8e26-96dd3ca6bc98	(^|\n)[^.:\n"]*\{C\}[^.:\n"]*:	the {colorless} symbol in costs (mana cost parser)
+cost/colorless	open	107.4c		54	49	785026c5-3f26-489c-8e26-96dd3ca6bc98	(^|\n)[^.:\n"]*\{C\}[^.:\n"]*:	the {colorless} symbol in costs (mana cost parser)
 cost/energy	open	107.14		54	52	b3b23c58-0b7a-4fe4-a8e8-5320a7605724,ce8af7dd-49df-4419-9776-4157efc60b0f,df1a8846-b4da-4e9b-8cf3-ee687e4c606b	\bpay (\{E\})+|\bpay (an amount of|any amount of|one or more|x|\w+) \{E\}	the {energy} symbol in costs (mana cost parser)
 cost/snow	open	107.4h		37	36			the {snow} symbol in costs (mana cost parser)
 type/battle	open	310		36	36	66914a34-59b3-48a0-9305-ebd956d34f02,9794e31f-e73d-4aa0-a421-dc496080c987	choose an opponent to protect it	the battle card type (capability gate)
@@ -375,6 +369,7 @@ layout/modal_dfc	built	712	card-model	0	0	0b299983-9f0f-404a-acd1-8f142572b1f1,3
 layout/saga	built	715	card-model	0	0	09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb,0daefecb-7189-44bb-9ca0-96a9572cd240,c6655e05-9e31-4a74-a97d-1eeb473fe900,fd9cd2b0-3f43-41a6-b963-c781d0f285e8		the saga layout (card model)
 layout/split	built	709	card-model	0	0	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4,4744b086-fea2-4992-bfef-68c58cdf9cf0		the split layout (card model)
 keyword/affinity	built	702.41		0	0	06df923f-916e-49f4-960a-7b3fb108c704,1ab0a315-0d0d-4247-9bb9-107b35b353d6,799f31fc-3b6f-419a-8e70-b41c8e97f000		the affinity keyword
+keyword/amass	built	701.47		0	0			the amass keyword
 keyword/cascade	built	702.85		0	0	1b3d7411-7a25-4353-83c0-d09525a4fa08,2cbccc46-bdef-4dfb-90a4-0278c5c8488a,9167a585-b742-427d-b840-e024f6878a5c,9efe8aff-9a7d-4397-b5fd-c1a0fad7c15f		the cascade keyword
 keyword/changeling	built	702.73		0	0			the changeling keyword
 keyword/cloak	built	701.58		0	0			the cloak keyword
@@ -385,7 +380,10 @@ keyword/cycling	built	702.29		0	0	3992369a-2158-4cf8-b7e5-be517b91c1f5,5d957045-
 keyword/devoid	built	702.114		0	0	5168be9b-ffca-41c5-a944-92a1a2e30779,69cd25d2-206c-4572-95e7-d66973c94358,9485db26-7e03-4a66-beeb-627a3bc6f367		the devoid keyword
 keyword/disguise	built	702.168		0	0			the disguise keyword
 keyword/exalted	built	702.83		0	0	53d58401-c318-47e0-aab0-60001c071dbb		the exalted keyword
+keyword/explore	built	701.44		0	0	24b5dbe3-578a-4897-8215-e723f00a8f1a,db65f874-6bf3-4fdb-a977-10b01b7ee2e9		the explore keyword
+keyword/goad	built	701.15		0	0			the goad keyword
 keyword/kicker	built	702.33		0	0	4af2e62f-150e-4fd0-98b0-c6e72f5f9a51,5bf1c26b-12eb-4be7-b9d6-f8ad75a778aa,8959a147-75b1-4f4a-a699-cb354ff55e59,a5e28749-18ea-4a2b-b7d9-905cf2913d4e,a965898b-9c68-46cb-82a5-a1e11397f68f,fbe25c32-db20-464c-a0ed-d90e75b111a9		the kicker keyword
+keyword/madness	built	702.35		0	0			the madness keyword
 keyword/manifest	built	701.40		0	0	2b46394e-d337-4b1a-88e6-7fdac2ee4ac4		the manifest keyword
 keyword/morph	built	702.37		0	0	170adfe9-ffbe-40b1-b665-e756e7eb0302,351988f0-59c6-492d-8a39-efa0329e1447,67457ecb-5ff2-4f5d-9039-b9e80f54bba8,92d17a26-bf73-4b62-b826-4cbe913d5c5e,979a581b-22a0-4461-8638-d219587323d7,c7a60f81-f7cb-4fd7-b422-963290964069,c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f		the morph keyword
 keyword/ninjutsu	built	702.49		0	0	1e79b7bf-8a2d-4585-81d0-755dce78a4ea,3a3f0bf4-7a02-4a57-8a18-ff22f012e0ef,4fc5f871-a809-4a4a-adfb-eb4cd52837c8,6f6e0abb-18d0-4a15-9b21-0a72542998ac,a7043fbd-1dfd-42cf-be4b-cc343d0949e5,b713ee3a-b6cd-4cd7-b403-f0bbc683ea99,bf44b9b7-180c-4d8c-a410-9561e4c8fb9b		the ninjutsu keyword
@@ -440,4 +438,5 @@ prose/life-lost-this-turn	built	119.3		16		b09206a4-8b73-4125-8b79-53f6fd511b16	
 prose/last-known-counters	built	608.2h, 603.10a		15		a0892be5-3272-431e-bbed-fc6520b259a7	\bif (it|that creature|that permanent) had (a|an|one or more|any) [^.]*counters? on it	last known information about counters on an object that left the battlefield: the kernel's Lki keeps characteristics, controller, P/T and attachments but not counters, and (counters x KIND) / the counters predicate read the live object, which relocate() removes, so 'if it had a +1/+1 counter on it' on a dies trigger always reads 0. The rest composes: scratch target/census-scratch/c3-01/slurrk-all-ingesting--a0892be5-3272-431e-bbed-fc6520b259a7.card (playable): enters-with-five-counters replacement, the dies trigger and (permanents (and creature (controlled-by you) (counters +1/+1 >= 1))).
 prose/change-targets-of-ability	built	115.7		12		ae120613-97d6-4393-b39d-c3e6c076f5d6,af566158-23b2-4f91-8d59-a58342a9f576	(new targets? for|change (the|a) targets? of) (target|that|the copy|it)[^.]*abilit	choosing new targets for (or changing a target of) an activated or triggered ability on the stack: choose-new-targets and retarget read the target slots from the source card's spell ability (exec.rs spell_targets), so an ability gets none. The free-cast alternative cost and targeting (objects stack any) compose (scratch target/census-scratch/c3-03/deflecting-swat--ae120613-97d6-4393-b39d-c3e6c076f5d6.card, playable but inexact for abilities)
 prose/token-copy-enters-tapped	built	110.5b, 707.2		9		3346a585-d35a-4f8b-b9ab-7e453ebd15f4	tapped tokens? (that'?s|that are) (a )?cop(y|ies) of	a token copy that enters the battlefield tapped: create-token-copy has :count and :under but no :tapped (create-tokens has :tapped); creating it then tapping it is not the same event (enters untapped, then becomes tapped)
+prose/triggered-ability-functions-from-exile	built	113.6		5		bf2dc318-7b51-451e-ac4d-0f1b756dc860	if (this card|it) is (exiled|in exile)	a triggered ability that functions while its source card is in exile (`:zone exile`; the compiler refuses it: 'triggered abilities in this zone aren't listened for yet')
 prose/commander-cast-count-of-object	built	903.8		2		eb735501-19e7-4910-aa6a-6667fff6f4e5	times (it|that card|that commander|this card)('s| has) been cast from the command zone	the number of times a given commander (an object, not all of a player's commanders) has been cast from the command zone this game; (commander-casts P) sums over all of P's commanders, which differs with partners

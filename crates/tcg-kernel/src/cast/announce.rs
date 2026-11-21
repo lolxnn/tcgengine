@@ -103,6 +103,16 @@ impl Game {
         }))
     }
 
+    /// Cast a card paying `cost` rather than its mana cost, as part of a resolving effect (madness).
+    pub(crate) fn begin_cast_paying(&self, player: PlayerId, card: ObjectId, cost: tcg_ir::Cost) -> Frame {
+        let Frame::Cast(mut c) = self.begin_cast_free(player, card) else { unreachable!() };
+        c.free = false;
+        if let Some(m) = c.mode.as_mut() {
+            m.alt = Some(cost);
+        }
+        Frame::Cast(c)
+    }
+
     /// Cast a card without paying its mana cost, as part of a resolving effect.
     pub(crate) fn begin_cast_free(&self, player: PlayerId, card: ObjectId) -> Frame {
         let Frame::Cast(mut c) = self.begin_cast(player, card) else { unreachable!() };

@@ -37,7 +37,8 @@ INTRINSIC = {'first strike', 'double strike', 'trample', 'deathtouch', 'lifelink
 def defined_keywords(cards):
     """CR keyword rules the language has: prelude, intrinsic, or carried by a card we play."""
     prelude = open(os.path.join(corpus.ROOT, 'cards/prelude.card'), encoding='utf-8').read()
-    have = {k.replace('-', ' ') for k in re.findall(r'\(defkeyword ([a-z-]+)', prelude)} | INTRINSIC
+    # Keywords (defkeyword) and keyword actions (defverb: explore, amass, goad, 701).
+    have = {k.replace('-', ' ') for k in re.findall(r'\(def(?:keyword|verb) ([a-z-]+)', prelude)} | INTRINSIC
     have |= {k['rule'] for c in cards if c['ours'] for k in c['keywords']}
     # A landwalk keyword in the prelude defines landwalk for the corpus's other land types only
     # as far as the prelude goes; keep the variant names it has.
@@ -76,7 +77,7 @@ def gaps_of(card, have):
             g = symbol_gap(sym)
             if g and ('cost', g) not in out:
                 out.append(('cost', g))
-    for t, name in (('Kindred', 'kindred'), ('Tribal', 'kindred'), ('Battle', 'battle')):
+    for t, name in (('Battle', 'battle'),):
         if re.search(rf'\b{t}\b', card.get('type_line', '')) and ('type', name) not in out:
             out.append(('type', name))
     own = LAYOUT_KEYWORDS.get(card['layout'], set())

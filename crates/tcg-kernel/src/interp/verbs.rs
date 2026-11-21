@@ -616,6 +616,34 @@ impl Game {
                     return Some(Next::Call(Frame::Program(f.clone()), cast));
                 }
             }
+            // 608.2g: cast it now for the given cost (not a land; "can't cast" applies, 101.2).
+            Verb::CastPaying(x, cost) => {
+                let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
+                if self.chars(card).is_none_or(|c| c.is(tcg_ir::CardType::Land))
+                    || self.legal_mods(crate::chars::Subject::Player(ctx.you)).iter().any(
+                        |(m, mctx)| matches!(m, tcg_ir::Mod::CantCast(pred) if self.matches(*mctx, &[], card, pred)),
+                    )
+                {
+                    return None;
+                }
+                // A mana part given by an expression (a keyword's cost parameter) is fixed now,
+                // into the cost's mana (601.2f).
+                let mut cost = cost.clone();
+                let mut mana = cost.mana.unwrap_or_default();
+                cost.parts.retain(|part| match part {
+                    tcg_ir::CostPart::Mana(e) => match ev(self, e) {
+                        Value::Mana(m) => {
+                            mana.add(&m);
+                            false
+                        }
+                        _ => true,
+                    },
+                    _ => true,
+                });
+                cost.mana = Some(mana);
+                let cast = self.begin_cast_paying(ctx.you, card, cost);
+                return Some(Next::Call(Frame::Program(f.clone()), cast));
+            }
             Verb::PhaseOut(x) => (
                 Cause::Effect,
                 live(self, x)

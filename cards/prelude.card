@@ -407,3 +407,13 @@
     (put-counters this age 1)
     (as paid (pay (cost (mana (mana-times c (counters this age)))) :by you :optional))
     (if (not paid) (sacrifice this))))
+
+; 702.35a Madness [cost]: "If a player would discard this card, that player discards it, but
+; exiles it instead of putting it into their graveyard" and "When this card is exiled this way,
+; its owner may cast it by paying [cost] rather than paying its mana cost. If that player doesn't,
+; they put this card into their graveyard." (Still a discard: 701.9a.)
+(defkeyword madness ((c mana))
+  (static :zone hand (replace (discarded h (is this)) (instead (move h :to exile))))
+  (triggered (discarded x (is this)) :zone exile
+    (may :by you (cast-paying this (cost (mana c))))
+    (if (holds this (in-zone exile)) (move this :to graveyard))))

@@ -2393,3 +2393,77 @@ fn cumulative_upkeep() {
         "paid {{G}} and {{G}}{{G}}; {{G}}{{G}}{{G}} unpayable: sacrificed"
     );
 }
+
+/// 308.1, 308.2: a kindred instant is cast as an instant, and its subtype is a creature type.
+/// CR: 308.1, 308.2
+#[test]
+fn kindred() {
+    let src = r#"(card "Elvish Trick" (cost {0}) (types kindred instant) (subtypes elf)
+  (spell (gain-life you (count (cards-in you graveyard (subtype elf))))))
+(card "Elf Lord Test" (cost {0}) (types enchantment)
+  (static (affect (spells (subtype elf)) (add-ability (keyword cascade)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Elvish Trick", "Elvish Trick"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Elvish Trick", &[], vec![]);
+    settle_all(&mut d);
+    // Cast again in response-free time: the first is in the graveyard now and is an Elf.
+    d.cast(P0, "Elvish Trick", &[], vec![]);
+    settle_all(&mut d);
+    assert_eq!(d.game.life(P0), 21, "the first: none yet; the second: one Elf card in the graveyard");
+}
+
+/// 702.35a: madness: a discarded madness card is exiled instead (still a discard), and its owner
+/// may cast it for its madness cost; if not, it goes to the graveyard.
+/// CR: 702.35a, 701.9a
+#[test]
+fn madness() {
+    let src = r#"(card "Mad Bolt" (cost {3}{R}) (types instant) (keyword madness {R})
+  (spell (target t (players)) (damage this 3 t)))
+(card "Toss It" (cost {0}) (types sorcery)
+  (spell (choose c (cards-in you hand (named-mad)) :by you) (discard c)))"#;
+    let src = src.replace("(named-mad)", "instant");
+    for cast in [true, false] {
+        let mut d = tcg_harness::scenario_with(
+            cards(&src),
+            Spec {
+                battlefield: vec!["Mountain"],
+                hand: vec!["Toss It", "Mad Bolt"],
+                library: Some(vec!["Island"; 30]),
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        d.cast(P0, "Toss It", &[], vec![]);
+        for _ in 0..60 {
+            let Some(p) = d.game.pending() else { break };
+            let l = legal(&d);
+            let r = match p.kind {
+                DecisionKind::Priority if d.game.stack_len() > 0 => Response::Pass,
+                DecisionKind::Priority => break,
+                _ => l
+                    .iter()
+                    .find(|r| matches!(r, Response::Bool(b) if *b == cast))
+                    .or_else(|| l.iter().find(|r| matches!(r, Response::Target(TargetChoice::Player(P1)))))
+                    .or_else(|| {
+                        l.iter().find(|r| matches!(r, Response::PayPart(_) | Response::Spend(_) | Response::Object(_)))
+                    })
+                    .cloned()
+                    .unwrap_or_else(|| l[0].clone()),
+            };
+            d.answer(r);
+        }
+        let v = d.game.view(Audience::Omniscient);
+        let in_gy = v.players[0].graveyard.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Mad Bolt"));
+        if cast {
+            assert_eq!(d.game.life(P1), 17, "cast for its madness cost");
+            assert!(in_gy, "resolved");
+        } else {
+            assert_eq!(d.game.life(P1), 20);
+            assert!(in_gy, "declined: into the graveyard");
+        }
+        assert!(v.exile.is_empty());
+    }
+}

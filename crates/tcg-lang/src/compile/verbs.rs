@@ -87,6 +87,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "reveal" => Verb::Reveal(objs(0, cx)?),
         "look-at" => Verb::LookAt { who: typed(0, &[Ty::Player], cx)?, objs: objs(1, cx)? },
         "play-free" => Verb::PlayFree(typed(0, &[Ty::Object], cx)?),
+        // (cast-paying X (cost …)): cast X now for that cost instead of its mana cost.
+        "cast-paying" => {
+            let c = pos.get(1).ok_or_else(|| Error { message: "(cast-paying X (cost …))".into(), span: x.span() })?;
+            Verb::CastPaying(typed(0, &[Ty::Object], cx)?, super::programs::cost(c, cx)?)
+        }
         "copy-spell" => Verb::CopySpell {
             spell: typed(0, &[Ty::Object], cx)?,
             by: match named.get("by").copied().flatten() {
