@@ -1,0 +1,8 @@
+(card "Recruit the Worthy"
+  (oracle-id "e25e2a3f-4add-4744-b1f8-2e880998a51f")
+  (cost {W})
+  (types instant)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Create a 1/1 white Soldier creature token.
+  (spell (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

@@ -1,0 +1,8 @@
+(card "Mystic Speculation"
+  (oracle-id "a58adf82-d9e2-4b47-933e-68180f280ba2")
+  (cost {U})
+  (types sorcery)
+  ; Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {2}))
+  ; Scry 3.
+  (spell (scry you 3)))

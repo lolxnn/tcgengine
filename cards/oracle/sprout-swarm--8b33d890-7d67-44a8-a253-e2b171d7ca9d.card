@@ -1,0 +1,10 @@
+(card "Sprout Swarm"
+  (oracle-id "8b33d890-7d67-44a8-a253-e2b171d7ca9d")
+  (cost {1}{G})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Create a 1/1 green Saproling creature token.
+  (spell (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

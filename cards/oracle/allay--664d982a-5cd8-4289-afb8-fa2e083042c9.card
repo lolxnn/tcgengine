@@ -1,0 +1,8 @@
+(card "Allay"
+  (oracle-id "664d982a-5cd8-4289-afb8-fa2e083042c9")
+  (cost {1}{W})
+  (types instant)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Destroy target enchantment.
+  (spell (target t (permanents enchantment)) (destroy t)))

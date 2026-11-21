@@ -1,0 +1,11 @@
+(card "Worthy Cause"
+  (oracle-id "b24063f7-157f-47c0-919a-33856d53b902")
+  (cost {W})
+  (types instant)
+  ; Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {2}))
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; You gain life equal to the sacrificed creature's toughness.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (gain-life you (toughness c))))

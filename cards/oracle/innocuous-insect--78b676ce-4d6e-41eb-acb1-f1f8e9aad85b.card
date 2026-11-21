@@ -1,0 +1,19 @@
+(card "Innocuous Insect"
+  (oracle-id "78b676ce-4d6e-41eb-acb1-f1f8e9aad85b")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes eldrazi insect)
+  (pt 2 1)
+  ; Buyback {1}{U} (You may pay an additional {1}{U} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  ; (Ruling: a permanent spell whose buyback cost was paid doesn't enter the battlefield as it
+  ; resolves; it moves from the stack to its owner's hand.)
+  (keyword buyback (cost {1}{U}))
+  (static :zone stack
+    (replace (moves h (is this) :from stack :to battlefield :resolves) :if (holds this (cast-via buyback))
+      (modify (to hand))))
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When you cast this spell, draw a card.
+  (triggered (casts s (is this)) :zone stack (draw you 1)))

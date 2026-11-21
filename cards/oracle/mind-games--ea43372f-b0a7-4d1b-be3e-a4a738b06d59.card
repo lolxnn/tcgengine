@@ -1,0 +1,8 @@
+(card "Mind Games"
+  (oracle-id "ea43372f-b0a7-4d1b-be3e-a4a738b06d59")
+  (cost {U})
+  (types instant)
+  ; Buyback {2}{U} (You may pay an additional {2}{U} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {2}{U}))
+  ; Tap target artifact, creature, or land.
+  (spell (target t (permanents (or artifact creature land))) (tap t)))

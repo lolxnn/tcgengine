@@ -1,0 +1,10 @@
+(card "Change of Heart"
+  (oracle-id "a8c0b41b-916c-4da9-9c39-a058c91a78f4")
+  (cost {W})
+  (types instant)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Target creature can't attack this turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-attack)))))

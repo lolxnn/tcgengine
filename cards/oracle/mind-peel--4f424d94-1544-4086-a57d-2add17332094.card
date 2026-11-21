@@ -1,0 +1,8 @@
+(card "Mind Peel"
+  (oracle-id "4f424d94-1544-4086-a57d-2add17332094")
+  (cost {B})
+  (types sorcery)
+  ; Buyback {2}{B}{B} (You may pay an additional {2}{B}{B} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {2}{B}{B}))
+  ; Target player discards a card.
+  (spell (target p (players)) (choose c (cards-in p hand) :by p) (discard c)))

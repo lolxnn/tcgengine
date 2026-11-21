@@ -1,0 +1,8 @@
+(card "Shattering Pulse"
+  (oracle-id "77953b7a-813e-45f5-ad7f-ab72a79a0112")
+  (cost {1}{R})
+  (types instant)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Destroy target artifact.
+  (spell (target t (permanents artifact)) (destroy t)))

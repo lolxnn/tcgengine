@@ -1,0 +1,10 @@
+(card "Elvish Fury"
+  (oracle-id "557d2af0-04c5-461d-826b-7208c4535dc2")
+  (cost {G})
+  (types instant)
+  ; Buyback {4} (You may pay an additional {4} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {4}))
+  ; Target creature gets +2/+2 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2)))))

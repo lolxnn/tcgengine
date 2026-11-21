@@ -1,0 +1,10 @@
+(card "Imp's Taunt"
+  (oracle-id "7ebec169-d941-460e-9e3c-ba54b5066b05")
+  (cost {1}{B})
+  (types instant)
+  ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {3}))
+  ; Target creature attacks this turn if able.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-attack)))))

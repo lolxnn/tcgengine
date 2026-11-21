@@ -1,0 +1,10 @@
+(card "Slaughter"
+  (oracle-id "37de575d-15d4-42a2-a3d2-3855fb6ab110")
+  (cost {2}{B}{B})
+  (types instant)
+  ; Buyback—Pay 4 life. (You may pay 4 life in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost (pay-life 4)))
+  ; Destroy target nonblack creature. It can't be regenerated.
+  (spell
+    (target t (permanents (and creature (not (color black)))))
+    (destroy t :no-regenerate)))

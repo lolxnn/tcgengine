@@ -1,0 +1,17 @@
+(card "Blast from the Past"
+  (oracle-id "08638828-ce88-44d4-a6b2-1effb68ccbdf")
+  (cost {2}{R})
+  (types instant)
+  ; Madness {R}, cycling {1}{R}, kicker {2}{R}, flashback {3}{R}, buyback {4}{R}
+  ; (Ruling: cast with flashback, it is exiled rather than returned to hand.)
+  (keyword madness {R})
+  (keyword cycling {1}{R})
+  (keyword kicker {2}{R})
+  (flashback (cost {3}{R}))
+  (keyword buyback (cost {4}{R}))
+  ; Blast from the Past deals 2 damage to any target. If this spell was kicked, create a 1/1 red Goblin creature token.
+  (spell
+    (target t any-target)
+    (damage this 2 t)
+    (if (kicked)
+      (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))))

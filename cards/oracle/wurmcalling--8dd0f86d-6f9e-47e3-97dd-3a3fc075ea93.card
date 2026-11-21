@@ -1,0 +1,8 @@
+(card "Wurmcalling"
+  (oracle-id "8dd0f86d-6f9e-47e3-97dd-3a3fc075ea93")
+  (cost {X}{G})
+  (types sorcery)
+  ; Buyback {2}{G} (You may pay an additional {2}{G} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {2}{G}))
+  ; Create an X/X green Wurm creature token.
+  (spell (create-tokens 1 (token "Wurm" (types creature) (subtypes wurm) (colors green)) :pt (x x))))

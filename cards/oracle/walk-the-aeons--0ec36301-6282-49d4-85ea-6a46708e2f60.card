@@ -1,0 +1,8 @@
+(card "Walk the Aeons"
+  (oracle-id "0ec36301-6282-49d4-85ea-6a46708e2f60")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Buyback—Sacrifice three Islands. (You may sacrifice three Islands in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost (sacrifice s (permanents (and (subtype island) (controlled-by you))) :count 3)))
+  ; Target player takes an extra turn after this one.
+  (spell (target p (players)) (extra-turn p)))

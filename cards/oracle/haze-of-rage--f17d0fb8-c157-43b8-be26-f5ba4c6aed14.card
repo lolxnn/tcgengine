@@ -1,0 +1,11 @@
+(card "Haze of Rage"
+  (oracle-id "f17d0fb8-c157-43b8-be26-f5ba4c6aed14")
+  (cost {1}{R})
+  (types sorcery)
+  ; Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)
+  (keyword buyback (cost {2}))
+  ; Creatures you control get +1/+0 until end of turn.
+  (spell
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0))))
+  ; Storm (When you cast this spell, copy it for each spell cast before it this turn.)
+  (keyword storm))
