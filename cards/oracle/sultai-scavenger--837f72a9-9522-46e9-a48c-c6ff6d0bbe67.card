@@ -1,0 +1,11 @@
+(card "Sultai Scavenger"
+  (oracle-id "837f72a9-9522-46e9-a48c-c6ff6d0bbe67")
+  (cost {5}{B})
+  
+  (types creature)
+  (subtypes bird warrior)
+  (pt 3 3)
+  ; Delve
+  (keyword delve)
+  ; Flying
+  (keyword flying))

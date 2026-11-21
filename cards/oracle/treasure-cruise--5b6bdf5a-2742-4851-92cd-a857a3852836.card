@@ -1,0 +1,8 @@
+(card "Treasure Cruise"
+  (oracle-id "5b6bdf5a-2742-4851-92cd-a857a3852836")
+  (cost {7}{U})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; Draw three cards.
+  (spell (draw you 3)))

@@ -1,0 +1,12 @@
+(card "Delve too Deep"
+  (oracle-id "3ace4689-c822-4434-bb6f-64e56b167a44")
+  (cost {X}{B})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; Target creature gets -X/-X until end of turn. If X was 7 or greater, create a 7/7 black and red Demon creature token.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt (- 0 x) (- 0 x))))
+    (if (>= x 7)
+      (create-tokens 1 (token "Demon" (types creature) (subtypes demon) (colors black red) (pt 7 7))))))

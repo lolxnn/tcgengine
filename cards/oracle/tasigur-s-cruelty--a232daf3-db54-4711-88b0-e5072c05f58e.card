@@ -1,0 +1,10 @@
+(card "Tasigur's Cruelty"
+  (oracle-id "a232daf3-db54-4711-88b0-e5072c05f58e")
+  (cost {5}{B})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; Each opponent discards two cards.
+  (spell
+    (together
+      (for-each p (opponents) (choose d (cards-in p hand) :by p :count 2 :hidden) (discard d)))))

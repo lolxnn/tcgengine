@@ -1,0 +1,8 @@
+(card "Logic Knot"
+  (oracle-id "b2da7acb-d80c-414c-9f7d-753a5d6ccad9")
+  (cost {X}{U}{U})
+  (types instant)
+  ; Delve
+  (keyword delve)
+  ; Counter target spell unless its controller pays {X}.
+  (spell (target s (spells)) (unless-pays (controller-of s) (cost (mana-x x)) (counter s))))

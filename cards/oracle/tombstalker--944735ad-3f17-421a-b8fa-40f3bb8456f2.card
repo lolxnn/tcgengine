@@ -1,0 +1,11 @@
+(card "Tombstalker"
+  (oracle-id "944735ad-3f17-421a-b8fa-40f3bb8456f2")
+  (cost {6}{B}{B})
+  
+  (types creature)
+  (subtypes demon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Delve
+  (keyword delve))

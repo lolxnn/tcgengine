@@ -1,0 +1,10 @@
+(card "Become Immense"
+  (oracle-id "40e5b83e-5f53-4b15-8bfd-c0c0b8355a6f")
+  (cost {5}{G})
+  (types instant)
+  ; Delve
+  (keyword delve)
+  ; Target creature gets +6/+6 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 6 6)))))

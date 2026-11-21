@@ -1,0 +1,11 @@
+(card "Hooting Mandrills"
+  (oracle-id "70e35385-6129-4bd1-861c-df04469566b7")
+  (cost {5}{G})
+  
+  (types creature)
+  (subtypes ape)
+  (pt 4 4)
+  ; Delve
+  (keyword delve)
+  ; Trample
+  (keyword trample))

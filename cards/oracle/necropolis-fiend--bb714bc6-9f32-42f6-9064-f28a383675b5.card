@@ -1,0 +1,15 @@
+(card "Necropolis Fiend"
+  (oracle-id "bb714bc6-9f32-42f6-9064-f28a383675b5")
+  (cost {7}{B}{B})
+  
+  (types creature)
+  (subtypes demon)
+  (pt 4 5)
+  ; Delve
+  (keyword delve)
+  ; Flying
+  (keyword flying)
+  ; {X}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn.
+  (activated (cost {X} (tap) (exile-from g (cards-in you graveyard) :count x))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt (- 0 x) (- 0 x))))))

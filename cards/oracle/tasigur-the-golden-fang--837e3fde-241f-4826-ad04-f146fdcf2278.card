@@ -1,0 +1,15 @@
+(card "Tasigur, the Golden Fang"
+  (oracle-id "837e3fde-241f-4826-ad04-f146fdcf2278")
+  (cost {5}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 4 5)
+  ; Delve
+  (keyword delve)
+  ; {2}{G/U}{G/U}: Mill two cards, then return a nonland card of an opponent's choice from your graveyard to your hand.
+  (activated (cost {2}{G/U}{G/U})
+    (mill you 2)
+    (choose-player o (opponents) :by you)
+    (choose c (cards-in you graveyard (not land)) :by o)
+    (move c :to hand)))

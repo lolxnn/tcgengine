@@ -1,0 +1,15 @@
+(card "Dig Through Time"
+  (oracle-id "f8b17b89-26ce-4208-874a-9e1d66514640")
+  (cost {6}{U}{U})
+  (types instant)
+  ; Delve
+  (keyword delve)
+  ; Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.
+  (spell
+    (let top (top-of-library you 7))
+    (look-at you top)
+    (choose kept top :by you :count 2 :hidden)
+    (move kept :to hand)
+    (let rest (objects library (and (is top) (not (is kept)))))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

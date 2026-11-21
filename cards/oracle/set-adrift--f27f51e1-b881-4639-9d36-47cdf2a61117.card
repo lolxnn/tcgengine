@@ -1,0 +1,8 @@
+(card "Set Adrift"
+  (oracle-id "f27f51e1-b881-4639-9d36-47cdf2a61117")
+  (cost {5}{U})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; Put target nonland permanent on top of its owner's library.
+  (spell (target t (permanents (not land))) (move t :to library)))

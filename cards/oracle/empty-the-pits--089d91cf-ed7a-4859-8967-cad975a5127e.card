@@ -1,0 +1,8 @@
+(card "Empty the Pits"
+  (oracle-id "089d91cf-ed7a-4859-8967-cad975a5127e")
+  (cost {X}{X}{B}{B}{B}{B})
+  (types instant)
+  ; Delve
+  (keyword delve)
+  ; Create X tapped 2/2 black Zombie creature tokens.
+  (spell (create-tokens x (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)) :tapped)))

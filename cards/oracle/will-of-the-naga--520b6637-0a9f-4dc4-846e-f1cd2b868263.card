@@ -1,0 +1,12 @@
+(card "Will of the Naga"
+  (oracle-id "520b6637-0a9f-4dc4-846e-f1cd2b868263")
+  (cost {4}{U}{U})
+  (types instant)
+  ; Delve
+  (keyword delve)
+  ; Tap up to two target creatures. Those creatures don't untap during their controller's next untap step.
+  (spell
+    (target ts creature-permanent :up-to 2)
+    (tap ts)
+    (for-each t ts
+      (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))))

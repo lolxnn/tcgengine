@@ -1,0 +1,9 @@
+(card "Gurmag Angler"
+  (oracle-id "315772f2-abd2-4681-b8c8-1db4b0ccbbcd")
+  (cost {6}{B})
+  
+  (types creature)
+  (subtypes zombie fish)
+  (pt 5 5)
+  ; Delve
+  (keyword delve))

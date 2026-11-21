@@ -1,0 +1,10 @@
+(card "Death Rattle"
+  (oracle-id "ae327976-1026-4318-8846-f6b0cac373a7")
+  (cost {5}{B})
+  (types instant)
+  ; Delve
+  (keyword delve)
+  ; Destroy target nongreen creature. It can't be regenerated.
+  (spell
+    (target t (permanents (and creature (not (color green)))))
+    (destroy t :no-regenerate)))

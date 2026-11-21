@@ -1,0 +1,10 @@
+(card "Temporal Trespass"
+  (oracle-id "c216b924-88ac-4853-9e95-0c345c09eeb6")
+  (cost {8}{U}{U}{U})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; Take an extra turn after this one. Exile Temporal Trespass.
+  (spell
+    (extra-turn you)
+    (move this :to exile)))

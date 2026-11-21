@@ -1,0 +1,15 @@
+(card "Sorcerous Squall"
+  (oracle-id "a986d83d-22f1-45c3-bc2d-f5b210c539fb")
+  (cost {6}{U}{U}{U})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; Target opponent mills nine cards, then you may cast an instant or sorcery spell from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.
+  ; (The spell is cast during the resolution, ruling 2023-11-03.)
+  (spell
+    (target p (opponents))
+    (mill p 9)
+    (choose c (cards-in p graveyard (or instant sorcery)) :by you :up-to 1)
+    (for-each o c
+      (as s (play-free o))
+      (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h)))))))

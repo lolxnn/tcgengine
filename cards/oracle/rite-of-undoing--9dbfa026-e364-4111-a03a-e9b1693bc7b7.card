@@ -1,0 +1,11 @@
+(card "Rite of Undoing"
+  (oracle-id "9dbfa026-e364-4111-a03a-e9b1693bc7b7")
+  (cost {4}{U})
+  (types instant)
+  ; Delve
+  (keyword delve)
+  ; Return target nonland permanent you control and target nonland permanent you don't control to their owners' hands.
+  (spell
+    (target a (permanents (and (not land) (controlled-by you))))
+    (target b (permanents (and (not land) (not (controlled-by you)))))
+    (together (move a :to hand) (move b :to hand))))
