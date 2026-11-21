@@ -1,0 +1,12 @@
+(card "Make Your Own Luck"
+  (oracle-id "41246140-4b44-40c4-b92b-501e49c50bf7")
+  (cost {3}{G}{U})
+  (types sorcery)
+  ; Look at the top three cards of your library. You may exile a nonland card from among them. If you do, it becomes plotted. Put the rest into your hand. (You may cast it as a sorcery on a later turn without paying its mana cost.)
+  (spell
+    (let cs (top-of-library you 3))
+    (look-at you cs)
+    (choose c (objects library (and (is cs) (not land))) :by you :up-to 1 :hidden)
+    (as e (move c :to exile))
+    (plot e)
+    (move (objects library (is cs)) :to hand)))

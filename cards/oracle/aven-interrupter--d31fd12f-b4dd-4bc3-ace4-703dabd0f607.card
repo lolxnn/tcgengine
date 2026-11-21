@@ -1,0 +1,19 @@
+(card "Aven Interrupter"
+  (oracle-id "d31fd12f-b4dd-4bc3-ace4-703dabd0f607")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes bird rogue)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile target spell. It becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)
+  (triggered (enters x (is this))
+    (target t (spells))
+    (as e (move t :to exile))
+    (plot e))
+  ; Spells your opponents cast from graveyards or from exile cost {2} more to cast.
+  (static (cost-increase
+    (and spell (controlled-by (opponents)) (or (cast-from graveyard) (cast-from exile)))
+    2)))

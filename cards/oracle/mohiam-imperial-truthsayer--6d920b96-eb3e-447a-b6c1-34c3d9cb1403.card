@@ -1,0 +1,23 @@
+(card "Mohiam, Imperial Truthsayer"
+  (oracle-id "6d920b96-eb3e-447a-b6c1-34c3d9cb1403")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 1 3)
+  ; {T}: Look at the top card of target player's library. You may put it into their graveyard.
+  (activated (cost (tap))
+    (target p (players))
+    (let c (top-of-library p 1))
+    (look-at you c)
+    (may :by you (move c :to graveyard)))
+  ; At the beginning of your end step, you may pay {2}. When you do, exile the top card of two target players' libraries. For each nonland card exiled this way, its owner loses life equal to its mana value and it becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid
+      (reflexive (target ps (players) :count 2)
+        (for-each p ps
+          (as e (exile (top-of-library p 1)))
+          (for-each o (objects exile (and (is e) (not land)))
+            (lose-life (owner-of o) (mana-value o))
+            (plot o)))))))

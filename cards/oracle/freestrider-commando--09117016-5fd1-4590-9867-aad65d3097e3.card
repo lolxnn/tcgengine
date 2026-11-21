@@ -1,0 +1,14 @@
+(card "Freestrider Commando"
+  (oracle-id "09117016-5fd1-4590-9867-aad65d3097e3")
+  (cost {2}{G})
+  (types creature)
+  (subtypes centaur mercenary)
+  (pt 3 3)
+  ; This creature enters with two +1/+1 counters on it if it wasn't cast or no mana was spent to cast it.
+  ; (A permanent that wasn't cast had no mana spent to cast it: both cases are "no mana spent",
+  ; as Court Hussar's ruling reads it.)
+  (static
+    (replace (enters h (is this)) :if (= (mana-spent this) 0)
+      (modify (with-counters +1/+1 2))))
+  ; Plot {3}{G}
+  (keyword plot (cost {3}{G})))

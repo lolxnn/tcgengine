@@ -1,0 +1,10 @@
+(card "Rise of the Varmints"
+  (oracle-id "d981977d-acfa-432a-b1d7-1808a89a5998")
+  (cost {3}{G})
+  (types sorcery)
+  ; Create X 2/1 green Varmint creature tokens, where X is the number of creature cards in your graveyard.
+  (spell
+    (create-tokens (count (cards-in you graveyard creature))
+      (token "Varmint" (types creature) (subtypes varmint) (colors green) (pt 2 1))))
+  ; Plot {2}{G}
+  (keyword plot (cost {2}{G})))

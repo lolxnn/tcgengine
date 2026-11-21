@@ -1,0 +1,10 @@
+(card "Plan the Heist"
+  (oracle-id "a9471b33-b5b0-408a-9900-6964e5fe42da")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Surveil 3 if you have no cards in hand. Then draw three cards.
+  (spell
+    (if (= (count (cards-in you hand)) 0) (surveil you 3))
+    (draw you 3))
+  ; Plot {3}{U}
+  (keyword plot (cost {3}{U})))

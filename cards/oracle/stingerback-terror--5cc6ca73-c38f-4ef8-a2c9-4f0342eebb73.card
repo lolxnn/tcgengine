@@ -1,0 +1,15 @@
+(card "Stingerback Terror"
+  (oracle-id "5cc6ca73-c38f-4ef8-a2c9-4f0342eebb73")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes scorpion dragon)
+  (pt 7 7)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; This creature gets -1/-1 for each card in your hand.
+  (static
+    (affect this
+      (modify-pt (- 0 (count (cards-in you hand))) (- 0 (count (cards-in you hand))))))
+  ; Plot {2}{R}
+  (keyword plot (cost {2}{R})))

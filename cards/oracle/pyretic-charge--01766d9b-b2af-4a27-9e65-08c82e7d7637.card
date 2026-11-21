@@ -1,0 +1,13 @@
+(card "Pyretic Charge"
+  (oracle-id "01766d9b-b2af-4a27-9e65-08c82e7d7637")
+  (cost {4}{R})
+  (types sorcery)
+  ; Discard your hand, then draw four cards. For each card discarded this way, creatures you control get +1/+0 until end of turn.
+  ; (Only the creatures you control as it resolves, ruling; 611.2c.)
+  (spell
+    (as dd (discard (cards-in you hand)))
+    (let n (count dd))
+    (draw you 4)
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt n 0))))
+  ; Plot {3}{R}
+  (keyword plot (cost {3}{R})))

@@ -1,0 +1,13 @@
+(card "Outcaster Trailblazer"
+  (oracle-id "3b5ff623-c44e-4f2d-8ab7-ee6b11f1deee")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 4 2)
+  ; When this creature enters, add one mana of any color.
+  ; (Not a mana ability: it uses the stack, ruling.)
+  (triggered (enters x (is this)) (add-mana you (one-of W U B R G)))
+  ; Whenever another creature you control with power 4 or greater enters, draw a card.
+  (triggered (enters x (and creature other (controlled-by you) (power >= 4))) (draw you 1))
+  ; Plot {2}{G}
+  (keyword plot (cost {2}{G})))

@@ -1,0 +1,14 @@
+(card "Slickshot Show-Off"
+  (oracle-id "74c7a029-59aa-4511-8e4c-f8f167cda4e2")
+  (cost {1}{R})
+  (types creature)
+  (subtypes bird wizard)
+  (pt 1 2)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.
+  (triggered (casts s (not creature) :by you)
+    (effect :end-of-turn (affect this (modify-pt 2 0))))
+  ; Plot {1}{R}
+  (keyword plot (cost {1}{R})))

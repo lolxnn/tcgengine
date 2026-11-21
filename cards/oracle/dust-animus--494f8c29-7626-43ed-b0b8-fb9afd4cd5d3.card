@@ -1,0 +1,15 @@
+(card "Dust Animus"
+  (oracle-id "494f8c29-7626-43ed-b0b8-fb9afd4cd5d3")
+  (cost {1}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; If you control five or more untapped lands, this creature enters with two +1/+1 counters and a lifelink counter on it.
+  (static
+    (replace (enters h (is this))
+      :if (>= (count (permanents (and land untapped (controlled-by you)))) 5)
+      (modify (with-counters +1/+1 2) (with-counters lifelink 1))))
+  ; Plot {1}{W}
+  (keyword plot (cost {1}{W})))

@@ -1,0 +1,10 @@
+(card "Djinn of Fool's Fall"
+  (oracle-id "7dbb540f-ee96-4115-b6ef-28ffc73da8b7")
+  (cost {4}{U})
+  (types creature)
+  (subtypes djinn)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; Plot {3}{U}
+  (keyword plot (cost {3}{U})))

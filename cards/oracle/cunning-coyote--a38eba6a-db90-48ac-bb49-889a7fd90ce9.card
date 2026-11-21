@@ -1,0 +1,14 @@
+(card "Cunning Coyote"
+  (oracle-id "a38eba6a-db90-48ac-bb49-889a7fd90ce9")
+  (cost {1}{R})
+  (types creature)
+  (subtypes coyote)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, another target creature you control gets +1/+1 and gains haste until end of turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature other (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword haste)))))
+  ; Plot {1}{R}
+  (keyword plot (cost {1}{R})))

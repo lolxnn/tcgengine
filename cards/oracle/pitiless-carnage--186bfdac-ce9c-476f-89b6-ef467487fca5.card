@@ -1,0 +1,11 @@
+(card "Pitiless Carnage"
+  (oracle-id "186bfdac-ce9c-476f-89b6-ef467487fca5")
+  (cost {3}{B})
+  (types sorcery)
+  ; Sacrifice any number of permanents you control, then draw that many cards.
+  (spell
+    (choose ss (permanents (controlled-by you)) :by you :up-to (count (permanents (controlled-by you))))
+    (as sac (sacrifice ss))
+    (draw you (count sac)))
+  ; Plot {1}{B}{B}
+  (keyword plot (cost {1}{B}{B})))

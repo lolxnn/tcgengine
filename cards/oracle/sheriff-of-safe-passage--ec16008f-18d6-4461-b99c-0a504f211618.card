@@ -1,0 +1,13 @@
+(card "Sheriff of Safe Passage"
+  (oracle-id "ec16008f-18d6-4461-b99c-0a504f211618")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 0 0)
+  ; This creature enters with a +1/+1 counter on it plus an additional +1/+1 counter on it for each other creature you control.
+  ; (Creatures entering at the same time aren't counted, ruling.)
+  (static
+    (replace (enters h (is this))
+      (modify (with-counters +1/+1 (+ 1 (count (permanents (and creature other (controlled-by you)))))))))
+  ; Plot {1}{W}
+  (keyword plot (cost {1}{W})))

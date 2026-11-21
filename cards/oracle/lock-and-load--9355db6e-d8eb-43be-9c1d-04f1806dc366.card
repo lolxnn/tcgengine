@@ -1,0 +1,10 @@
+(card "Lock and Load"
+  (oracle-id "9355db6e-d8eb-43be-9c1d-04f1806dc366")
+  (cost {2}{U})
+  (types sorcery)
+  ; Draw a card, then draw a card for each other instant and sorcery spell you've cast this turn.
+  (spell
+    (draw you 1)
+    (draw you (this-turn (casts s (and (or instant sorcery) (not (is this))) :by you))))
+  ; Plot {3}{U}
+  (keyword plot (cost {3}{U})))

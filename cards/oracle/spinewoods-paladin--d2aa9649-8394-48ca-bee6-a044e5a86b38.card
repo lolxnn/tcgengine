@@ -1,0 +1,12 @@
+(card "Spinewoods Paladin"
+  (oracle-id "d2aa9649-8394-48ca-bee6-a044e5a86b38")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human knight)
+  (pt 5 4)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3))
+  ; Plot {3}{G}
+  (keyword plot (cost {3}{G})))

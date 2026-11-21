@@ -1,0 +1,15 @@
+(card "Highway Robbery"
+  (oracle-id "df020a47-1784-479b-9882-be77b7f30950")
+  (cost {1}{R})
+  (types sorcery)
+  ; You may discard a card or sacrifice a land. If you do, draw two cards.
+  ; (Offered in turn: declining the discard offers the sacrifice; the choices are the same.)
+  (spell
+    (as a (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if a
+      (draw you 2)
+      :else
+      (as b (pay (cost (sacrifice s (permanents (and land (controlled-by you))))) :by you :optional))
+      (if b (draw you 2))))
+  ; Plot {1}{R}
+  (keyword plot (cost {1}{R})))

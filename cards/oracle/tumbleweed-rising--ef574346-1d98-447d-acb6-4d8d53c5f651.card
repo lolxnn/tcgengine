@@ -1,0 +1,11 @@
+(card "Tumbleweed Rising"
+  (oracle-id "ef574346-1d98-447d-acb6-4d8d53c5f651")
+  (cost {1}{G})
+  (types sorcery)
+  ; Create an X/X green Elemental creature token, where X is the greatest power among creatures you control.
+  ; (X is fixed as it resolves; 0 if you control no creatures, ruling.)
+  (spell
+    (let x (max-over c (permanents (and creature (controlled-by you))) (power c)))
+    (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors green)) :pt (x x)))
+  ; Plot {2}{G}
+  (keyword plot (cost {2}{G})))

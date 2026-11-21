@@ -1,0 +1,12 @@
+(card "Beastbond Outcaster"
+  (oracle-id "19a32e29-45ec-433e-9cb4-b2c32cac8f80")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 3 3)
+  ; When this creature enters, if you control a creature with power 4 or greater, draw a card.
+  (triggered (enters x (is this))
+    :if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+    (draw you 1))
+  ; Plot {1}{G}
+  (keyword plot (cost {1}{G})))

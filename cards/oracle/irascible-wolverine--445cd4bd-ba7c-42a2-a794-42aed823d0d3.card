@@ -1,0 +1,12 @@
+(card "Irascible Wolverine"
+  (oracle-id "445cd4bd-ba7c-42a2-a794-42aed823d0d3")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wolverine)
+  (pt 3 2)
+  ; When this creature enters, exile the top card of your library. Until end of turn, you may play that card.
+  (triggered (enters x (is this))
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play))))
+  ; Plot {2}{R}
+  (keyword plot (cost {2}{R})))

@@ -1,0 +1,16 @@
+(card "Pillage the Bog"
+  (oracle-id "91740570-1a97-4513-8af9-b32c363daf15")
+  (cost {B}{G})
+  (types sorcery)
+  ; Look at the top X cards of your library, where X is twice the number of lands you control. Put one of them into your hand and the rest on the bottom of your library in a random order.
+  (spell
+    (let n (* 2 (count (permanents (and land (controlled-by you))))))
+    (let top (top-of-library you n))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Plot {1}{B}{G}
+  (keyword plot (cost {1}{B}{G})))
