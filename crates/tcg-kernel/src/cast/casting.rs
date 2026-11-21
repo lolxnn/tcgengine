@@ -594,6 +594,21 @@ impl Game {
                 _ => None,
             })
             .unwrap_or(o);
-        log.iter().any(|e| matches!(e.env.event, Event::Kicked { object } if object == spell))
+        // 707.10: a copy copies the decisions made casting it, kicked included (audit S5): follow
+        // a copy back to what it copied.
+        let mut spell = spell;
+        for _ in 0..8 {
+            if log.iter().any(|e| matches!(e.env.event, Event::Kicked { object } if object == spell)) {
+                return true;
+            }
+            match log.iter().find_map(|e| match e.env.event {
+                Event::CopySpell { original, object: Some(o), .. } if o == spell => Some(original),
+                _ => None,
+            }) {
+                Some(orig) => spell = orig,
+                None => return false,
+            }
+        }
+        false
     }
 }

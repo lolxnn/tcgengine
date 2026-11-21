@@ -585,7 +585,14 @@ impl State {
             Event::Kicked { .. } => {}
             Event::BecameMonarch { player } => self.core.monarch = Some(*player),
             Event::ExtraTurn { player } => self.core.extra_turns.push(*player),
-            Event::WillEnterTransformed { object } => self.core.enter_transformed.push(*object),
+            // It shows its back face from now (the move onto the battlefield follows): 614.12.
+            Event::WillEnterTransformed { object } => {
+                self.core.enter_transformed.push(*object);
+                let back = self.core.objects.get(object.0).is_some_and(|o| db.def(o.card).back.is_some());
+                if back && let Some(o) = self.core.objects.get_mut(object.0) {
+                    o.transformed = true;
+                }
+            }
             // 508.4: the moved card (by its new id) attacks, if it's on the battlefield and a
             // combat is going on; never declared, so no "attacks" trigger.
             Event::JoinCombat { object, player, walker } => {

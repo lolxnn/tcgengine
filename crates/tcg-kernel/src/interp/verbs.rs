@@ -55,8 +55,14 @@ impl Game {
                         .collect();
                 }
                 let mut e: Vec<Event> = Vec::new();
+                // 614.12: marked before the move is proposed, so the replacements of how it
+                // enters see the back face (audit S2).
                 if *transformed && to == Zone::Battlefield {
-                    e.extend(objs.iter().map(|&object| Event::WillEnterTransformed { object }));
+                    for &object in &objs {
+                        let batch = self.state.new_batch();
+                        let env = self.state.envelope(batch, Cause::Effect, Event::WillEnterTransformed { object });
+                        let _ = self.state.apply(&self.db, env);
+                    }
                 }
                 e.extend(objs.into_iter().map(|o| mv(o, to, *place, *tapped, under)));
                 e.extend(joins);
@@ -242,7 +248,13 @@ impl Game {
                     if self.state.object(object).is_none_or(|x| x.zone == Zone::Battlefield) {
                         continue;
                     }
-                    e.push(Event::TurnFace { object, down: true, known, how });
+                    // 614.12, 708.2: turned face down before its move is proposed, so the
+                    // replacements of how it enters see the 2/2 with no text that will enter, not
+                    // the card (audit S2; as the modal double-faced land path does).
+                    let batch = self.state.new_batch();
+                    let env =
+                        self.state.envelope(batch, Cause::Effect, Event::TurnFace { object, down: true, known, how });
+                    let _ = self.state.apply(&self.db, env);
                     e.push(Event::Move {
                         object,
                         card: None,
@@ -350,9 +362,10 @@ impl Game {
                         to,
                         amount,
                         combat: false,
-                        deathtouch: self.chars(source).is_some_and(|c| c.has("deathtouch")),
-                        wither: self.chars(source).is_some_and(|c| c.has("wither")),
-                        infect: self.chars(source).is_some_and(|c| c.has("infect")),
+                        // 608.2h: a source that left is read as it last existed (audit S6).
+                        deathtouch: self.chars_or_lki(source).is_some_and(|c| c.has("deathtouch")),
+                        wither: self.chars_or_lki(source).is_some_and(|c| c.has("wither")),
+                        infect: self.chars_or_lki(source).is_some_and(|c| c.has("infect")),
                         unpreventable: *unpreventable,
                     }],
                     _ => Vec::new(), // 120.8: 0 damage isn't dealt
@@ -642,7 +655,8 @@ impl Game {
                 let land = self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land));
                 if land {
                     let st = &self.state;
-                    let ok = st.active() == ctx.you && st.player(ctx.you).lands_played < 1;
+                    // 305.2, 305.4: only on your turn, and it uses a land play (extra ones count).
+                    let ok = st.active() == ctx.you && self.land_play_left(ctx.you);
                     let e = if ok {
                         vec![Event::Move {
                             object: card,

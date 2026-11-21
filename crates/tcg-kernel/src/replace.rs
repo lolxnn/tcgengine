@@ -463,12 +463,18 @@ impl Game {
     /// The replacement rules that would apply to this event now, with their bindings.
     fn replacements(&self, pend: &Pend, cause: Cause) -> Vec<(EventRule, Vec<Value>)> {
         // 614.12: replacements of how a permanent enters come from it as it would exist there.
-        let rules = match &pend.event {
+        // The rules, and the characteristics the patterns are matched against: for a permanent
+        // entering, both as it would exist on the battlefield (a face-down 2/2, a back face; audit
+        // S2).
+        let (rules, hyp) = match &pend.event {
             Event::Move { object, to: Zone::Battlefield, controller, .. } => match self.state.object(*object) {
-                Some(o) => self.project_hypothetical(*object, controller.unwrap_or(o.owner)).events,
-                None => Vec::new(),
+                Some(o) => {
+                    let p = self.project_hypothetical(*object, controller.unwrap_or(o.owner));
+                    (p.events, Some(p.chars))
+                }
+                None => (Vec::new(), None),
             },
-            _ => self.event_rules(),
+            _ => (self.event_rules(), None),
         };
         let mut out = Vec::new();
         for r in rules {
@@ -476,7 +482,7 @@ impl Game {
             if pend.applied.contains(&r.key) {
                 continue;
             }
-            let Some(env) = self.pattern_env(pattern, &r, &pend.event, cause) else { continue };
+            let Some(env) = self.pattern_env_in(pattern, &r, &pend.event, cause, hyp.as_ref()) else { continue };
             if let Some(c) = cond
                 && !self.eval(r.ctx, &env, c).truthy()
             {
@@ -489,6 +495,19 @@ impl Game {
 
     /// Match a pattern against a proposed event; the bindings it makes, if it matches.
     fn pattern_env(&self, p: &EventPattern, r: &EventRule, e: &Event, cause: Cause) -> Option<Vec<Value>> {
+        self.pattern_env_in(p, r, e, cause, None)
+    }
+
+    /// `pattern_env`, with object predicates read through `hyp` (a hypothetical projection's
+    /// characteristics) where it has them.
+    fn pattern_env_in(
+        &self,
+        p: &EventPattern,
+        r: &EventRule,
+        e: &Event,
+        cause: Cause,
+        hyp: Option<&alloc::collections::BTreeMap<ObjectId, crate::chars::Chars>>,
+    ) -> Option<Vec<Value>> {
         let size = match &r.rule {
             Rule::Replace { binds, .. } => *binds as usize,
             _ => 0,
@@ -509,9 +528,12 @@ impl Game {
             None => true,
             Some(x) => self.eval(r.ctx, env, x).players().contains(&pl),
         };
-        let object_ok = |env: &[Value], o: ObjectId, pred: &Option<tcg_ir::Pred>| match pred {
-            None => true,
-            Some(q) => self.matches(r.ctx, env, o, q),
+        let object_ok = |env: &[Value], o: ObjectId, pred: &Option<tcg_ir::Pred>| match (pred, hyp) {
+            (None, _) => true,
+            (Some(q), Some(h)) => {
+                self.matches_in(&|id| h.get(&id).cloned().or_else(|| self.chars(id)), r.ctx, env, o, q)
+            }
+            (Some(q), None) => self.matches(r.ctx, env, o, q),
         };
         match (p.kind, e) {
             // 106.12: "if you tap a permanent for mana" (not mana from a triggered ability).
@@ -655,7 +677,8 @@ impl Game {
             });
         }
         // 120.3f: damage from a source with lifelink causes its controller to gain that much life.
-        let lifelink = self.chars(*source).map(|c| (c.has("lifelink"), c.controller));
+        // 608.2h: a source that left the battlefield is read as it last existed.
+        let lifelink = self.chars_or_lki(*source).map(|c| (c.has("lifelink"), c.controller));
         if let Some((true, controller)) = lifelink {
             out.push(Event::LifeGain { player: controller, amount: *amount });
         }

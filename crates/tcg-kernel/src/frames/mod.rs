@@ -672,10 +672,9 @@ impl Game {
     }
 
     /// Why `p` can't play a land now (305.1, 305.2), or `Ok`.
-    pub(crate) fn land_check(&self, p: PlayerId) -> Result<(), crate::cast::Unplayable> {
-        use crate::cast::Unplayable;
-        let st = &self.state;
-        // 305.2: one land per turn, plus additional land plays from effects.
+    /// 305.2: whether a player has a land play left this turn: one, plus additional land plays
+    /// from effects. Shared by playing a land from priority and during resolution (audit S9).
+    pub(crate) fn land_play_left(&self, p: PlayerId) -> bool {
         let extra: u32 = self
             .legal_mods(Subject::Player(p))
             .iter()
@@ -684,13 +683,19 @@ impl Game {
                 _ => 0,
             })
             .sum();
+        self.state.player(p).lands_played <= extra
+    }
+
+    pub(crate) fn land_check(&self, p: PlayerId) -> Result<(), crate::cast::Unplayable> {
+        use crate::cast::Unplayable;
+        let st = &self.state;
         if p != st.active() {
             Err(Unplayable::NotYourTurn)
         } else if !st.step().is_some_and(Step::is_main) {
             Err(Unplayable::NotMainPhase)
         } else if !st.stack().is_empty() {
             Err(Unplayable::LandStackNotEmpty)
-        } else if st.player(p).lands_played > extra {
+        } else if !self.land_play_left(p) {
             Err(Unplayable::LandPlayed)
         } else {
             Ok(())

@@ -1077,9 +1077,10 @@
     {
       "rule": "305.2",
       "status": "implemented",
-      "reasoning": "Additional land plays from extra-land-drops player mods.",
+      "reasoning": "One land-play allowance (land_play_left), shared by playing from priority and during resolution. Test audit_paths::land_played_during_resolution_counts_extra_plays.",
       "code": [
-        "crates/tcg-kernel/src/frames/mod.rs"
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k1",
@@ -2530,9 +2531,10 @@
     {
       "rule": "614.12",
       "status": "implemented",
-      "reasoning": "Replacements of an entering permanent come from the hypothetical projection with it on the battlefield (Blood Moon + Glacial Fortress).",
+      "reasoning": "Replacements of how a permanent enters are found and matched against it as it would exist on the battlefield (hypothetical projection: a face-down 2/2, a back face); face changes are applied before the move is proposed. Test audit_paths::enters_replacements_see_the_face_that_enters.",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k4"
@@ -4106,10 +4108,11 @@
     {
       "rule": "707.10",
       "status": "implemented",
-      "reasoning": "(copy-spell S [:by P]) puts a copy controlled by P on the stack; (retarget C OBJ) sets each object target of the copy and the binding the spell reads it from (Precursor Golem); (choose-new-targets C) for 707.10c.",
+      "reasoning": "A copy of a spell copies its casting decisions, kicked included: kicked() follows a copy to its original. Test audit_paths::copy_of_a_kicked_spell_is_kicked.",
       "code": [
         "crates/tcg-kernel/src/state/apply.rs",
-        "crates/tcg-kernel/src/interp"
+        "crates/tcg-kernel/src/interp",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k4",

@@ -211,3 +211,138 @@ fn nim_deathmantle_dies_trigger_fires() {
     let triggered = d.game.log().iter().any(|e| matches!(e.env.event, tcg_kernel::Event::AbilityTriggered { .. }));
     assert!(triggered, "the Bear died: Nim Deathmantle triggers (asked: {asked})");
 }
+
+/// S5. 707.10: a copy of a kicked spell is kicked.
+/// CR: 707.10, 702.33d
+#[test]
+fn copy_of_a_kicked_spell_is_kicked() {
+    let src = r#"(card "Kicked Gain" (cost {0}) (types instant) (keyword kicker {0})
+  (spell (if (kicked) (gain-life you 5) :else (gain-life you 1))))
+(card "Copier" (cost {0}) (types instant)
+  (spell (target s (spells)) (copy-spell s)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Kicked Gain", "Copier"], ..Spec::default() },
+        Spec::default(),
+    );
+    let gain = d.find(P0, "Kicked Gain", false);
+    d.answer(Response::Cast(gain));
+    // Kick it; pay; until priority.
+    for _ in 0..20 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::Priority) => break,
+            _ => {
+                let l = legal(&d);
+                let r = l.iter().find(|r| matches!(r, Response::Number(1))).cloned().unwrap_or_else(|| l[0].clone());
+                d.answer(r);
+            }
+        }
+    }
+    let spell = d.game.view(Audience::Omniscient).stack[0].id;
+    d.cast(P0, "Copier", &[tcg_kernel::TargetChoice::Object(spell)], vec![]);
+    settle(&mut d);
+    assert_eq!(d.game.life(P0), 30, "the kicked spell and its kicked copy: 5 + 5");
+}
+
+/// S6. 608.2h: a creature with lifelink that dies and then deals damage ("when this dies, it
+/// deals 2 damage") still has lifelink as it last existed: its controller gains the life.
+/// CR: 608.2h, 120.3f
+#[test]
+fn damage_from_a_source_that_left_uses_lki() {
+    let src = r#"(card "Parting Shot" (cost {0}) (types creature) (pt 1 1) (keyword lifelink)
+  (triggered (dies x (is this)) (target t (players)) (damage this 2 t)))
+(card "Kill All" (cost {0}) (types sorcery) (spell (for-each c (permanents creature) (destroy c))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Parting Shot"], hand: vec!["Kill All"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Kill All", &[], vec![]);
+    for _ in 0..30 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            Some(DecisionKind::Priority) | None => break,
+            _ => {
+                let l = legal(&d);
+                let r = l
+                    .iter()
+                    .find(|r| matches!(r, Response::Target(tcg_kernel::TargetChoice::Player(P1))))
+                    .cloned()
+                    .unwrap_or_else(|| l[0].clone());
+                d.answer(r);
+            }
+        }
+    }
+    assert_eq!(d.game.life(P1), 18);
+    assert_eq!(d.game.life(P0), 22, "lifelink as it last existed");
+}
+
+/// S9. 305.2: a land played during resolution uses a land play, and additional land plays count.
+/// CR: 305.2, 305.4
+#[test]
+fn land_played_during_resolution_counts_extra_plays() {
+    let src = r#"(card "Extra Drop" (cost {0}) (types enchantment) (static (affect you (extra-land-drops 1))))
+(card "Land From Hand" (cost {0}) (types sorcery)
+  (spell (choose c (cards-in you hand land) :by you) (play-free c)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Extra Drop"],
+            hand: vec!["Land From Hand", "Forest", "Island"],
+            library: Some(vec!["Plains"; 30]),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let forest = d.find(P0, "Forest", false);
+    d.answer(Response::PlayLand(forest));
+    d.cast(P0, "Land From Hand", &[], vec![]);
+    settle(&mut d);
+    let lands =
+        d.game.battlefield().iter().filter(|&&o| d.game.chars(o).is_some_and(|c| c.is(tcg_ir::CardType::Land))).count();
+    assert_eq!(lands, 2, "the Forest, and a second land through the extra land play");
+}
+
+/// S2. 614.12, 708.2: replacements of how a permanent enters see what will enter: a manifested
+/// land is a face-down 2/2 creature ("creatures enter tapped" applies); a card put onto the
+/// battlefield transformed enters as its back face (the back face's "enters tapped" applies).
+/// CR: 614.12, 708.2, 701.40, 712.14
+#[test]
+fn enters_replacements_see_the_face_that_enters() {
+    let src = r#"(card "Slow Creatures" (cost {0}) (types enchantment)
+  (static (replace (enters h creature) (modify tapped))))
+(card "Manifest Top" (cost {0}) (types sorcery) (spell (manifest (top-of-library you 1))))
+(card "Two Faced Slow" (cost {5}) (types creature) (pt 1 1)
+  (back-face "Slow Back" (types artifact) (static (replace (enters x (is this)) (modify tapped)))))
+(card "Raise Turned" (cost {0}) (types sorcery)
+  (spell (for-each c (cards-in you graveyard (named-x)) (move c :to battlefield :transformed))))"#;
+    let src = src.replace("(named-x)", "creature");
+    let mut d = tcg_harness::scenario_with(
+        cards(&src),
+        Spec {
+            battlefield: vec!["Slow Creatures"],
+            hand: vec!["Manifest Top", "Raise Turned"],
+            graveyard: vec!["Two Faced Slow"],
+            library: Some(vec!["Forest"; 30]),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Manifest Top", &[], vec![]);
+    settle(&mut d);
+    d.cast(P0, "Raise Turned", &[], vec![]);
+    settle(&mut d);
+    let v = d.game.view(Audience::Omniscient);
+    let manifested = v
+        .battlefield
+        .iter()
+        .find(|o| d.game.chars(o.id).is_some_and(|c| c.name.is_empty()))
+        .expect("the face-down 2/2");
+    assert!(manifested.tapped, "a face-down creature: 'creatures enter tapped'");
+    let back = v
+        .battlefield
+        .iter()
+        .find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Slow Back"))
+        .expect("entered transformed");
+    assert!(back.tapped, "the back face's 'enters tapped'");
+}

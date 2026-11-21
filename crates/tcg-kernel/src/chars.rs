@@ -633,6 +633,13 @@ impl Game {
                     && h == id
                 {
                     c.controller = controller;
+                    // 708.2: projected as it will be on the battlefield: a face-down object
+                    // there is a 2/2 creature (in a library it has no characteristics at all).
+                    if self.state.object(id).is_some_and(|o| o.face_down) {
+                        c.types = alloc::vec![tcg_ir::CardType::Creature];
+                        c.power = Some(2);
+                        c.toughness = Some(2);
+                    }
                 }
                 partial.insert(id, c);
             }
@@ -1160,6 +1167,11 @@ impl Game {
 
     pub(crate) fn cant_lose(&self, p: PlayerId) -> bool {
         self.with_projection(|x| x.cant_lose.contains(&p))
+    }
+
+    /// 608.2h: an object's characteristics, or for one that left its zone, as it last existed.
+    pub(crate) fn chars_or_lki(&self, id: ObjectId) -> Option<Chars> {
+        self.chars(id).or_else(|| self.state.lki(id).map(|l| l.chars.clone()))
     }
 
     pub(crate) fn cant_win(&self, p: PlayerId) -> bool {
