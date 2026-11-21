@@ -1,0 +1,11 @@
+name: Apex Hawks
+oracle_id: c025d558-aae8-4146-923b-a98035025a42
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Multikicker {1}{W} (You may pay an additional {1}{W} any number of times as you cast this spell.)
+  Flying
+  This creature enters with a +1/+1 counter on it for each time it was kicked.
+keywords: Flying, Multikicker

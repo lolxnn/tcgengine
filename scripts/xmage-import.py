@@ -158,7 +158,7 @@ def translate(method, body, consts):
         if m:
             return [['player', m.group(1)]]
         if a == 'TestPlayer.TARGET_SKIP':
-            return []
+            return [['skip']]
         s = string(a)
         out = []
         for t in s.split('^'):
@@ -173,7 +173,7 @@ def translate(method, body, consts):
         return out
 
     def tsx(ts):
-        return ' '.join(f'(player {t[1]})' if t[0] == 'player' else q(t[1]) for t in ts)
+        return ' '.join('(skip)' if t[0] == 'skip' else f'(player {t[1]})' if t[0] == 'player' else q(t[1]) for t in ts)
 
     for st in statements(body):
         m = re.fullmatch(r'(\w+)\s*\((.*)\)', st, re.S)
@@ -245,6 +245,25 @@ def translate(method, body, consts):
                     raise ValueError('cast option ' + rest[0][:30])
                 extra = f' (on-stack {q(on_stack)})' if on_stack else ''
                 forms.append(f'(action {turn} {step} {p} cast {q(n)} ({tsx(ts)}){extra})')
+                if wait:
+                    forms.append(f'(action {turn} {step} {p} wait)')
+            elif fn in ('activateAbility', 'activateManaAbility'):
+                # activateAbility(turn, step, player, "ability text prefix"[, target][, wait]):
+                # XMage finds the ability by the start of its rules text.
+                turn, step = int(args[0]), STEPS[re.fullmatch(r'PhaseStep\.(\w+)', args[1]).group(1)]
+                p = player(args[2])
+                text = string(args[3])
+                rest = args[4:]
+                ts, wait = [], False
+                if rest and rest[0] not in ('true', 'false'):
+                    ts = target(rest[0])
+                    rest = rest[1:]
+                if rest and rest[0] in ('true', 'false'):
+                    wait = rest[0] == 'true'
+                    rest = rest[1:]
+                if rest:
+                    raise ValueError('activate option ' + rest[0][:30])
+                forms.append(f'(action {turn} {step} {p} activate {q(text)} ({tsx(ts)}))')
                 if wait:
                     forms.append(f'(action {turn} {step} {p} wait)')
             elif fn == 'attack':
@@ -333,8 +352,13 @@ def main():
                 skipped += 1
                 continue
             consts = dict(re.findall(r'(?:static\s+)?final\s+String\s+(\w+)\s*=\s*"([^"]+)"\s*;', src))
+            # A shared setup (@Before) runs before each test: its statements come first.
+            before = ''
+            b = re.search(r'@Before\s+public void \w+\s*\(\s*\)\s*(?:throws [\w, ]+)?\{(.*?)\n    \}', src, re.S)
+            if b:
+                before = b.group(1) + '\n'
             for m in re.finditer(r'@Test\s+public void (\w+)\s*\(\s*\)\s*(?:throws [\w, ]+)?\{(.*?)\n    \}', src, re.S):
-                out.append(translate(f'{os.path.relpath(os.path.join(d, f), base)}::{m.group(1)}', m.group(2), consts))
+                out.append(translate(f'{os.path.relpath(os.path.join(d, f), base)}::{m.group(1)}', before + m.group(2), consts))
                 n += 1
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as w:

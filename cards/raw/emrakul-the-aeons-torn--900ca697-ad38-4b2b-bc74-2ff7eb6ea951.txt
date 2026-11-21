@@ -1,0 +1,12 @@
+name: Emrakul, the Aeons Torn
+oracle_id: 900ca697-ad38-4b2b-bc74-2ff7eb6ea951
+layout: normal
+mana_cost: {15}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 15/15
+oracle_text:
+  This spell can't be countered.
+  When you cast this spell, take an extra turn after this one.
+  Flying, protection from spells that are one or more colors, annihilator 6
+  When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
+keywords: Flying, Annihilator, Protection

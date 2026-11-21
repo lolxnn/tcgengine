@@ -1,0 +1,10 @@
+name: Asylum Visitor
+oracle_id: 870deab4-8570-40e9-aeda-ac3726cebb84
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire Wizard
+power/toughness: 3/1
+oracle_text:
+  At the beginning of each player's upkeep, if that player has no cards in hand, you draw a card and you lose 1 life.
+  Madness {1}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

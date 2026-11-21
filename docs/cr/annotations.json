@@ -448,7 +448,7 @@
     {
       "rule": "115.7",
       "status": "partial",
-      "reasoning": "retarget changes an object target only to a legal one (the slot's candidates); retarget and choose-new-targets read the slots of the program the object resolves with: an ability's, a delayed trigger's, or the face cast (census c3). (abilities [activated|triggered]) names abilities on the stack.",
+      "reasoning": "Changing a target works for any target, a player's included (retarget). Found by XMage's Spellskite test. Test audit_paths::retarget_from_a_player.",
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs",
         "crates/tcg-kernel/src/interp/mod.rs",
@@ -1122,9 +1122,10 @@
     {
       "rule": "306.5b",
       "status": "implemented",
-      "reasoning": "A planeswalker enters with its printed loyalty as a companion PutCounters through the replacement step.",
+      "reasoning": "A planeswalker placed on the battlefield by a scenario setup has its printed loyalty.",
       "code": [
-        "crates/tcg-kernel/src/replace.rs"
+        "crates/tcg-kernel/src/replace.rs",
+        "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "tags": [
         "k6"
@@ -4068,6 +4069,14 @@
         "k7"
       ],
       "text_hash": "304a1346ec682406"
+    },
+    {
+      "rule": "707.2b",
+      "reasoning": "OPEN: copy effects re-read the original's copiable values on every layer pass instead of keeping those it had when copied (gap prose/copy-values-fixed-when-copied; XMage TwoFacedCardEffectsTest::testCopyCantTransform).",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "33a26fb7fd4088a4"
     },
     {
       "rule": "707.9",

@@ -1,0 +1,6 @@
+name: Slumbering Trudge
+oracle_id: d04bce9a-822b-4a52-8826-b503ef5f5b2e
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If Slumbering Trudge enters the battlefield without being cast, X is 0. The same is true if an effect lets you cast Slumbering Trudge without paying its mana cost.
+- 2026-03-20 (wotc): Slumbering Trudge has received an update to its rules text to clarify its function. Its updated Oracle text appears above.

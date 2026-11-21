@@ -1,0 +1,117 @@
+{
+ "batch": "x1-02",
+ "cards": [
+  {
+   "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+   "name": "Ornithopter",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "cf4d8b19-fd11-4200-9871-896772019f4c",
+   "name": "Spitemare",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b48e7e87-3adf-417d-b93b-bf67ad6cbf1d",
+   "name": "Arco-Flagellant",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/squad",
+     "sentence": "Squad {2}"
+    }
+   ]
+  },
+  {
+   "oracle_id": "15fee0bd-ede2-4f65-a9a1-2da4623679d5",
+   "name": "Aether Figment",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "42226b87-0746-4ebf-9fd0-108d508462af",
+   "name": "Clone",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "870deab4-8570-40e9-aeda-ac3726cebb84",
+   "name": "Asylum Visitor",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "49be65fd-3755-410d-b0dc-2e5861ea2552",
+   "name": "Thopter Spy Network",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+   "name": "Lightning Bolt",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "bf2dc318-7b51-451e-ac4d-0f1b756dc860",
+   "name": "Senu, Keen-Eyed Protector",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "prose/attacker-becomes-unblocked-trigger",
+     "sentence": "When a legendary creature you control attacks and isn't blocked, if this card is exiled, put it onto the battlefield attacking."
+    }
+   ]
+  },
+  {
+   "oracle_id": "a8b018a7-0350-4ee0-9582-8d391018bdee",
+   "name": "Azog, Moria's Ruin",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "4c7f3fbf-6b68-492f-893d-853c73cfa463",
+   "name": "Distortion Strike",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/rebound",
+     "sentence": "Rebound"
+    }
+   ]
+  },
+  {
+   "oracle_id": "063b0f5d-af27-4681-87b9-b553f6887061",
+   "name": "Soul Burn",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/x-payable-with-two-colors",
+     "construct": "X restricted to mana of two colors (black and/or red); (x-color COLOR) takes a single color",
+     "rule": "107.3",
+     "pattern": "spend only \\w+ and/or \\w+ mana on x",
+     "corpus_matches": 1,
+     "sentence": "Spend only black and/or red mana on X."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/amount-of-color-mana-spent-on-x",
+     "construct": "an expression: the amount of mana of a given color spent on X of a spell",
+     "rule": "601.2h",
+     "pattern": "\\{[wubrgc]\\} spent on x",
+     "corpus_matches": 1,
+     "sentence": "You gain life equal to the damage dealt, but not more than the amount of {B} spent on X, ..."
+    }
+   ]
+  },
+  {
+   "oracle_id": "68227969-39cf-42cf-b3b8-cf8a04647d7e",
+   "name": "Switcheroo",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Asylum Visitor: written as an intervening-if trigger on each upkeep, testing (active-player)'s hand size; you draw and lose life.",
+  "Azog: controller, power and 'did you control it' are captured before the destroy (last-known information); amass happens even if the creature survives (indestructible), per the text.",
+  "Clone: copy-of with no exceptions; chosen on entering via as-enters, may decline (enters as 0/0).",
+  "Spitemare: hybrid {R/W} cost; trigger amount is the damage dealt even when lethal.",
+  "Soul Burn: the lifegain cap (min of damage dealt, B spent on X, life/loyalty/toughness before damage) was not tested; only the two listed gaps are certain.",
+  "Thopter Spy Network: one-or-more combat damage to any player (including self)."
+ ]
+}

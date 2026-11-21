@@ -1,0 +1,7 @@
+name: Switcheroo
+oracle_id: 68227969-39cf-42cf-b3b8-cf8a04647d7e
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Exchange control of two target creatures.

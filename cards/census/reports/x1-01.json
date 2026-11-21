@@ -1,0 +1,174 @@
+{
+ "batch": "x1-01",
+ "cards": [
+  {
+   "oracle_id": "38ec5b13-b143-4818-9243-b1715dab3bef",
+   "name": "Paupers' Cage",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "5cb73cd3-2cd2-45e2-a593-a498a73b2cf5",
+   "name": "Kilnmouth Dragon",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/amplify",
+     "sentence": "Amplify 3"
+    }
+   ]
+  },
+  {
+   "oracle_id": "3f0c9466-5ab9-4205-a84f-b4b27b5a678e",
+   "name": "Bloodbraid Elf",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "b90af42d-edb6-4654-b7dc-10f0f272c883",
+   "name": "Elite Scaleguard",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/bolster",
+     "sentence": "When this creature enters, bolster 2."
+    }
+   ]
+  },
+  {
+   "oracle_id": "9d14c7bd-7802-401c-b02b-c7f3c51b007f",
+   "name": "Wandertale Mentor",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/expend-mana-spent-on-spells",
+     "construct": "an event for a player's cumulative mana spent on casting spells in a turn reaching N (expend N): no event or expression counts mana actually spent on spells this turn, and it can't be derived from mana values (cost changes, X, alternative costs)",
+     "rule": "700.14",
+     "pattern": "\\bexpend \\d",
+     "corpus_matches": 12,
+     "sentence": "Whenever you expend 4, put a +1/+1 counter on this creature."
+    }
+   ]
+  },
+  {
+   "oracle_id": "5ff4ef34-acb9-46c3-8530-f4b093807066",
+   "name": "Erdwal Illuminator",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/investigate-event-pattern",
+     "construct": "an event pattern for a player investigating (investigate is a prelude verb creating a Clue, not an event; creating a Clue by other means is not investigating), usable with :nth 1 for 'the first time each turn'",
+     "rule": "701.16a",
+     "pattern": "(whenever|if) (you|a player|an opponent|one or more players?) (would )?investigates?\\b",
+     "corpus_matches": 1,
+     "sentence": "Whenever you investigate for the first time each turn, investigate an additional time."
+    }
+   ]
+  },
+  {
+   "oracle_id": "699b192c-f3f2-4ac5-9ca9-e35bcf08ad8a",
+   "name": "Necromancy",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/cast-timing-dependent-penalty",
+     "construct": "a spell's own 'cast as though it had flash' with a consequence that depends on whether it was cast at a time a sorcery couldn't have been cast (sacrifice at the next cleanup step if so, and only when cast through this ability)",
+     "rule": "117.1a",
+     "pattern": "cast it any time a sorcery couldn't have been cast",
+     "corpus_matches": 10,
+     "sentence": "You may cast this spell as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step."
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/permanent-becomes-aura",
+     "construct": "a non-Aura permanent becoming an Aura on the battlefield with an enchant restriction ('enchant creature put onto the battlefield with X'), so attach legality and the state-based action for an illegally attached Aura apply (add-subtypes aura alone gives neither); the creature's controller sacrifices it when the Aura leaves needs the link to the attached creature as it last was",
+     "rule": "303.4",
+     "pattern": "becomes? an aura",
+     "corpus_matches": 16,
+     "sentence": "When this enchantment enters, if it's on the battlefield, it becomes an Aura with \"enchant creature put onto the battlefield with Necromancy.\""
+    }
+   ]
+  },
+  {
+   "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+   "name": "Counterspell",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "ff9f5bbb-43c4-481e-9bd7-db9f246355ae",
+   "name": "Kira Nerys, Firebrand",
+   "outcome": "playable"
+  },
+  {
+   "oracle_id": "900ca697-ad38-4b2b-bc74-2ff7eb6ea951",
+   "name": "Emrakul, the Aeons Torn",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/annihilator",
+     "sentence": "annihilator 6"
+    },
+    {
+     "id": "NEW",
+     "proposed_id": "prose/leaves-to-graveyard-from-any-zone-trigger",
+     "construct": "a triggered ability that fires when the card is put into a graveyard from any zone (hand by discard, library by mill, stack by counter, battlefield); triggered abilities may only be listened for on battlefield, graveyard, command, stack and exile, and a replacement can't also let the card go there then shuffle",
+     "rule": "603.10a",
+     "pattern": "when [^.]* is put into a graveyard from anywhere",
+     "corpus_matches": 10,
+     "sentence": "When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library."
+    }
+   ]
+  },
+  {
+   "oracle_id": "557bd3c9-1c60-480d-9650-30c317506097",
+   "name": "The Red Terror",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "NEW",
+     "proposed_id": "prose/batch-trigger-once-per-source",
+     "construct": "(one-or-more (dealt-damage :source \u2026)) triggers once per batch of simultaneous events; 'a red source you control deals damage to one or more permanents and/or players' triggers once per source (two red sources dealing damage together: two triggers, one source hitting several recipients: one). Plain dealt-damage overcounts the second case, one-or-more undercounts the first",
+     "rule": "603.2c",
+     "pattern": "(a|an|another)\\b[^.,]*\\bsource[^.,]*deals? (combat )?damage to one or more",
+     "corpus_matches": 1,
+     "sentence": "Whenever a red source you control deals damage to one or more permanents and/or players, put a +1/+1 counter on The Red Terror."
+    }
+   ]
+  },
+  {
+   "oracle_id": "a21c85f3-482b-47e5-9321-0ca21e110bd8",
+   "name": "Raven's Crime",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/retrace",
+     "sentence": "Retrace"
+    }
+   ]
+  },
+  {
+   "oracle_id": "dd7f46c2-98f7-46e6-92ce-51fa95d2f0c8",
+   "name": "Surging Dementia",
+   "outcome": "blocked",
+   "gaps": [
+    {
+     "id": "keyword/ripple",
+     "sentence": "Ripple 4"
+    }
+   ]
+  },
+  {
+   "oracle_id": "4e0b647a-6e1a-421b-bca9-8d5e346bda80",
+   "name": "Unearth",
+   "outcome": "playable"
+  }
+ ],
+ "prelude_proposals": [],
+ "doubts": [
+  "Kira Nerys, Firebrand: the second ability is written (replace (enters h (and creature (controlled-by you))) :if (exists (permanents (and creature attacking (controlled-by you)))) (instead (move h :to battlefield :tapped :attacking))); the 4 XMage tests pass, but 'instead' re-moves the object, so check that it doesn't lose enters-with-counters/other modifications of the original entry and that the attacked player is chosen by the controller (ruling 2026-10-07).",
+  "Paupers' Cage: 'that player' is the active player (the upkeep belongs to the opponent), checked as an intervening if on hand size at trigger time and again on resolution.",
+  "Necromancy: besides the two gaps, the 'leaves the battlefield: that creature's controller sacrifices it' link to the attached creature wasn't proven (`attached-to` is a predicate for what is attached to X, not an expression for what X is attached to); the enter-trigger part (flash, reanimate, attach) does compile in target/census-scratch/x1-01/necro.card.",
+  "The Red Terror: blocked for batching per source; a reviewer may judge that plain dealt-damage with :source is exact enough, but it triggers once per damaged recipient."
+ ]
+}

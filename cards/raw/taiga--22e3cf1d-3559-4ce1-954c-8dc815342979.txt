@@ -1,0 +1,7 @@
+name: Taiga
+oracle_id: 22e3cf1d-3559-4ce1-954c-8dc815342979
+layout: normal
+mana_cost: 
+type_line: Land — Mountain Forest
+oracle_text:
+  ({T}: Add {R} or {G}.)

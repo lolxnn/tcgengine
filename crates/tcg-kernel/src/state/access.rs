@@ -367,6 +367,14 @@ impl State {
         EventEnv { id, batch, lineage: id, cause, event }
     }
 
+    /// Scenario setup: counters an object begins the game with (a planeswalker's loyalty).
+    pub fn setup_counters(&mut self, id: ObjectId, kind: &str, n: u32) {
+        if let Some(o) = self.core.objects.get_mut(id.0) {
+            o.counters.push((alloc::string::String::from(kind), n));
+            o.counters.sort();
+        }
+    }
+
     pub fn setup_card(&mut self, card: CardId, owner: PlayerId, zone: Zone) -> Option<ObjectId> {
         let ts = self.timestamp();
         let instance = self.core.next_instance;

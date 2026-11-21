@@ -1,0 +1,7 @@
+name: Cast Through Time
+oracle_id: 0a911cb2-caae-4378-bf09-1c5b0751dd35
+layout: normal
+mana_cost: {4}{U}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Instant and sorcery spells you control have rebound. (Exile the spell as it resolves if you cast it from your hand. At the beginning of your next upkeep, you may cast that card from exile without paying its mana cost.)

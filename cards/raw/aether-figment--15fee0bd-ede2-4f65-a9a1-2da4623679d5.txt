@@ -1,0 +1,11 @@
+name: Aether Figment
+oracle_id: 15fee0bd-ede2-4f65-a9a1-2da4623679d5
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Illusion
+power/toughness: 1/1
+oracle_text:
+  Kicker {3} (You may pay an additional {3} as you cast this spell.)
+  If this creature was kicked, it enters with two +1/+1 counters on it.
+  This creature can't be blocked.
+keywords: Kicker

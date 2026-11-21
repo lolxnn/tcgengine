@@ -1,0 +1,9 @@
+(card "Switcheroo"
+  (oracle-id "68227969-39cf-42cf-b3b8-cf8a04647d7e")
+  (cost {4}{U})
+  (types sorcery)
+  ; Exchange control of two target creatures.
+  (spell
+    (target a creature-permanent)
+    (target b creature-permanent)
+    (exchange-control a b)))

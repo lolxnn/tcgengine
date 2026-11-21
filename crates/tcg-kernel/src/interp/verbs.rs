@@ -617,7 +617,9 @@ impl Game {
                         })
                     };
                     for (i, t) in targets.iter().enumerate() {
-                        if matches!(t, Some(crate::protocol::TargetChoice::Object(_))) && legal(i) {
+                        // 115.7: any target, a player's included (found by XMage's Spellskite
+                        // test: a Lightning Bolt aimed at a player wasn't redirected).
+                        if t.is_some() && legal(i) {
                             // The target and the binding the spell reads it from (as 707.10c).
                             let bind = slots.get(i).map_or(i as u16, |x| x.bind.0);
                             let target = crate::protocol::TargetChoice::Object(to);

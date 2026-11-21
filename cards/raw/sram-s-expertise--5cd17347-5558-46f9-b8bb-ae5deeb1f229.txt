@@ -1,0 +1,8 @@
+name: Sram's Expertise
+oracle_id: 5cd17347-5558-46f9-b8bb-ae5deeb1f229
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Create three 1/1 colorless Servo artifact creature tokens.
+  You may cast a spell with mana value 3 or less from your hand without paying its mana cost.

@@ -1,0 +1,8 @@
+name: Soul Burn
+oracle_id: 063b0f5d-af27-4681-87b9-b553f6887061
+layout: normal
+mana_cost: {X}{2}{B}
+type_line: Sorcery
+oracle_text:
+  Spend only black and/or red mana on X.
+  Soul Burn deals X damage to any target. You gain life equal to the damage dealt, but not more than the amount of {B} spent on X, the player's life total before the damage was dealt, the planeswalker's loyalty before the damage was dealt, or the creature's toughness.

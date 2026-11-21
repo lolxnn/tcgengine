@@ -1,0 +1,5 @@
+name: Unearth
+oracle_id: 4e0b647a-6e1a-421b-bca9-8d5e346bda80
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If a card in a player's graveyard has {X} in its mana cost, X is considered to be 0.

@@ -1,0 +1,17 @@
+(card "Kira Nerys, Firebrand"
+  (oracle-id "ff9f5bbb-43c4-481e-9bd7-db9f246355ae")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bajoran soldier)
+  (pt 4 3)
+  ; Trample
+  (keyword trample)
+  ; If a creature you control would enter while you control an attacking creature, instead it enters tapped and attacking.
+  (static
+    (replace (enters h (and creature (controlled-by you)))
+      :if (exists (permanents (and creature attacking (controlled-by you))))
+      (instead (move h :to battlefield :tapped :attacking))))
+  ; Whenever another creature you control enters, it gets +1/+1 until end of turn.
+  (triggered (enters x (and creature other (controlled-by you)))
+    (effect :end-of-turn (affect x (modify-pt 1 1)))))

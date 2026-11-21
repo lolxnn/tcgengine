@@ -1,0 +1,9 @@
+name: Unearth
+oracle_id: 4e0b647a-6e1a-421b-bca9-8d5e346bda80
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card with mana value 3 or less from your graveyard to the battlefield.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

@@ -1,0 +1,8 @@
+(card "Ornithopter"
+  (oracle-id "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba")
+  (cost {0})
+  (types artifact creature)
+  (subtypes thopter)
+  (pt 0 2)
+  ; Flying
+  (keyword flying))

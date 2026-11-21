@@ -1,0 +1,11 @@
+(card "Thopter Spy Network"
+  (oracle-id "49be65fd-3755-410d-b0dc-2e5861ea2552")
+  (cost {2}{U}{U})
+  (types enchantment)
+  ; At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.
+  (triggered (step-begins upkeep :player you)
+    :if (> (count (permanents (and artifact (controlled-by you)))) 0)
+    (create-tokens 1 (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
+  ; Whenever one or more artifact creatures you control deal combat damage to a player, draw a card.
+  (triggered (one-or-more (dealt-damage :source (s (and artifact creature (controlled-by you))) :to-player (p (players)) :combat))
+    (draw you 1)))

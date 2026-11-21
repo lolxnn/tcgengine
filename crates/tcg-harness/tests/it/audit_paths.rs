@@ -427,3 +427,61 @@ fn flagged_triggers_fire() {
         .unwrap();
     assert_eq!(d.game.chars(mob).unwrap().power, Some(3), "Unruly Mob: two counters for the two Bears");
 }
+
+/// 115.7: changing a spell's target to a new one works for a target that is a player (found by
+/// XMage's Spellskite test: a Lightning Bolt aimed at a player wasn't redirected).
+/// CR: 115.7
+#[test]
+fn retarget_from_a_player() {
+    let src = r#"(card "Bolt Test" (cost {0}) (types instant) (spell (target t any-target) (damage this 3 t)))
+(card "Skite Test" (cost {0}) (types artifact creature) (pt 0 4)
+  (activated (cost {0}) (target s (spells)) (retarget s this)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Bolt Test"], ..Spec::default() },
+        Spec { battlefield: vec!["Skite Test"], ..Spec::default() },
+    );
+    d.cast(P0, "Bolt Test", &[tcg_kernel::TargetChoice::Player(P1)], vec![]);
+    let skite = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Skite Test"))
+        .unwrap();
+    let spell = d.game.view(Audience::Omniscient).stack[0].id;
+    d.answer(Response::Pass);
+    let act =
+        legal(&d).into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == skite)).unwrap();
+    d.answer(act);
+    d.answer(Response::Target(tcg_kernel::TargetChoice::Object(spell)));
+    settle(&mut d);
+    assert_eq!(d.game.life(P1), 20, "redirected to the creature");
+}
+
+/// 603.2c, 608.2h: "the first time each turn" counts earlier damage whose source has since left
+/// (a resolved spell): found by XMage's Hercules test.
+#[test]
+fn first_time_each_turn_counts_departed_sources() {
+    let src = r#"(card "First Hurt" (cost {0}) (types creature) (pt 3 3)
+  (triggered (dealt-damage :source (s any) :to-object (o (is this)) :amount n) :nth 1 (put-counters this +1/+1 n)))
+(card "Ping" (cost {0}) (types instant) (spell (for-each c (permanents (and creature (named-x))) (damage this 1 c))))"#;
+    let src = src.replace("(named-x)", "(power >= 3)");
+    let mut d = tcg_harness::scenario_with(
+        cards(&src),
+        Spec { battlefield: vec!["First Hurt"], hand: vec!["Ping", "Ping"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Ping", &[], vec![]);
+    settle(&mut d);
+    d.cast(P0, "Ping", &[], vec![]);
+    settle(&mut d);
+    let h = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "First Hurt"))
+        .unwrap();
+    assert_eq!(d.game.chars(h).unwrap().power, Some(4), "one counter: the second damage isn't the first");
+}

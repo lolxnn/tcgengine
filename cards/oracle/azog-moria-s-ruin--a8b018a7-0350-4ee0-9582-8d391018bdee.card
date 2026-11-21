@@ -1,0 +1,17 @@
+(card "Azog, Moria's Ruin"
+  (oracle-id "a8b018a7-0350-4ee0-9582-8d391018bdee")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin soldier)
+  (pt 1 3)
+  ; When Azog enters, destroy up to one other target creature. Its controller amasses Goblins X, where X is that creature's power. If you controlled that creature, draw a card.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature other)) :up-to 1)
+    (for-each u t
+      (let q (controller-of u))
+      (let n (power u))
+      (let mine (holds u (controlled-by you)))
+      (destroy u)
+      (amass q goblin n)
+      (if mine (draw you 1)))))

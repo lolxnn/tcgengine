@@ -1,0 +1,9 @@
+name: The Red Terror
+oracle_id: 557bd3c9-1c60-480d-9650-30c317506097
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Tyranid
+power/toughness: 4/3
+oracle_text:
+  Advanced Species — Whenever a red source you control deals damage to one or more permanents and/or players, put a +1/+1 counter on The Red Terror.
+keywords: Advanced Species

@@ -1,0 +1,8 @@
+(card "Lightning Bolt"
+  (oracle-id "4457ed35-7c10-48c8-9776-456485fdf070")
+  (cost {R})
+  (types instant)
+  ; Lightning Bolt deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

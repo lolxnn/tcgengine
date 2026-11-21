@@ -1,0 +1,6 @@
+name: Kira Nerys, Firebrand
+oracle_id: ff9f5bbb-43c4-481e-9bd7-db9f246355ae
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Creatures that enter tapped and attacking because of Kira Nerys's second ability were never declared as attacking creatures. Abilities that trigger whenever a creature attacks won't trigger when those creatures enter attacking.
+- 2026-10-07 (wotc): If Kira Nerys's second ability causes a creature you control to enter tapped and attacking, you choose which opponent, planeswalker, or battle it's attacking as it enters. In some unusual cases, a creature you control will enter the battlefield attacking a specific opponent, planeswalker, or battle. In those cases, the creature will enter attacking that player or permanent and you won't get to choose.

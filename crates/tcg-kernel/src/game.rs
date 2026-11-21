@@ -132,7 +132,12 @@ impl Game {
                 if !db.def(card).types.iter().any(|t| t.is_permanent()) {
                     return Err(SetupError::NotAPermanent(card));
                 }
-                state.setup_card(card, owner, Zone::Battlefield).ok_or(SetupError::TooManyObjects)?;
+                let o = state.setup_card(card, owner, Zone::Battlefield).ok_or(SetupError::TooManyObjects)?;
+                // 306.5b: a planeswalker on the battlefield from the start has its printed
+                // loyalty (it would have entered with it).
+                if let Some(n) = db.def(card).loyalty.filter(|n| *n > 0) {
+                    state.setup_counters(o, "loyalty", n as u32);
+                }
             }
             for &card in &p.hand {
                 state.setup_card(card, owner, Zone::Hand).ok_or(SetupError::TooManyObjects)?;

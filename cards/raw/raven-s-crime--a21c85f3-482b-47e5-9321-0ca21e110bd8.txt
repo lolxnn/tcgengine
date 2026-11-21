@@ -1,0 +1,9 @@
+name: Raven's Crime
+oracle_id: a21c85f3-482b-47e5-9321-0ca21e110bd8
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target player discards a card.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

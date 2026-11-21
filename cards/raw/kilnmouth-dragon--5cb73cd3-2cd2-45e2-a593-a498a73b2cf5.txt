@@ -1,0 +1,11 @@
+name: Kilnmouth Dragon
+oracle_id: 5cb73cd3-2cd2-45e2-a593-a498a73b2cf5
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Amplify 3 (As this creature enters, put three +1/+1 counters on it for each Dragon card you reveal in your hand.)
+  Flying
+  {T}: This creature deals damage equal to the number of +1/+1 counters on it to any target.
+keywords: Flying, Amplify

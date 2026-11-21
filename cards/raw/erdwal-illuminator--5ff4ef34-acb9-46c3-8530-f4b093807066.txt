@@ -1,0 +1,10 @@
+name: Erdwal Illuminator
+oracle_id: 5ff4ef34-acb9-46c3-8530-f4b093807066
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Spirit
+power/toughness: 1/3
+oracle_text:
+  Flying
+  Whenever you investigate for the first time each turn, investigate an additional time.
+keywords: Flying, Investigate

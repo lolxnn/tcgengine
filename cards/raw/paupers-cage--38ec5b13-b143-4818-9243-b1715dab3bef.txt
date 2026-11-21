@@ -1,0 +1,7 @@
+name: Paupers' Cage
+oracle_id: 38ec5b13-b143-4818-9243-b1715dab3bef
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, this artifact deals 2 damage to that player.

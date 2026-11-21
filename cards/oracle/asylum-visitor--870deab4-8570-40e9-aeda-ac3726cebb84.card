@@ -1,0 +1,13 @@
+(card "Asylum Visitor"
+  (oracle-id "870deab4-8570-40e9-aeda-ac3726cebb84")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire wizard)
+  (pt 3 1)
+  ; At the beginning of each player's upkeep, if that player has no cards in hand, you draw a card and you lose 1 life.
+  (triggered (step-begins upkeep)
+    :if (= (count (cards-in (active-player) hand)) 0)
+    (draw you 1)
+    (lose-life you 1))
+  ; Madness {1}{B}
+  (keyword madness {1}{B}))

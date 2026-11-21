@@ -1,0 +1,10 @@
+(card "Bloodbraid Elf"
+  (oracle-id "3f0c9466-5ab9-4205-a84f-b4b27b5a678e")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes elf berserker)
+  (pt 3 2)
+  ; Haste
+  (keyword haste)
+  ; Cascade
+  (keyword cascade))

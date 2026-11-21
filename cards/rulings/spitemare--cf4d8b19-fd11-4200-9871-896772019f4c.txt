@@ -1,0 +1,5 @@
+name: Spitemare
+oracle_id: cf4d8b19-fd11-4200-9871-896772019f4c
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): Even if the amount of damage dealt to Spitemare is enough to destroy it, Spitemare’s ability will trigger and it will deal the full amount of damage to the target.

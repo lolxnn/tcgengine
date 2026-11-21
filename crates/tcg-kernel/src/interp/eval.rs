@@ -817,6 +817,21 @@ impl Game {
                 {
                     before.insert(spell, c);
                 }
+                // A damage event's source or object that has since left (a resolved Shock):
+                // found by XMage's Hercules test (":nth 1" didn't count the first damage).
+                if let Event::Damage { source, to, .. } = &e.env.event {
+                    let mut ids = alloc::vec![*source];
+                    if let crate::event::DamageTarget::Object(o) = to {
+                        ids.push(*o);
+                    }
+                    for id in ids {
+                        if self.state.object(id).is_none()
+                            && let Some(c) = stand_in(id)
+                        {
+                            before.insert(id, c);
+                        }
+                    }
+                }
                 let mut env2 = env.to_vec();
                 self.trigger_matches(p, ctx, &mut env2, e.env.cause, &e.env.event, &before)
             })

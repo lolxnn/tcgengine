@@ -1,0 +1,10 @@
+name: Emrakul, the Aeons Torn
+oracle_id: 900ca697-ad38-4b2b-bc74-2ff7eb6ea951
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): Annihilator abilities trigger and resolve during the declare attackers step. The defending player chooses and sacrifices the required number of permanents before they declare blockers. Any creatures sacrificed this way won't be able to block.
+- 2010-06-15 (wotc): If a creature with annihilator is attacking a planeswalker, and the defending player chooses to sacrifice that planeswalker, the attacking creature continues to attack. It may be blocked. If it isn't blocked, it simply won't deal combat damage to anything.
+- 2018-12-07 (wotc): "Colored spells" is not synonymous with "colored cards." For example, even though creatures are spells when they're cast, they're not spells when they're on the battlefield and can block Emrakul; and triggered abilities of permanents entering the battlefield (such as that of Banishing Light) can target it.
+- 2018-12-07 (wotc): Emrakul can be targeted by spells that try to counter it (such as Ionize). Those spells will resolve, but the part of their effect that would counter Emrakul won't do anything. Any other effects those spells have will work as normal.
+- 2018-12-07 (wotc): Emrakul can't be the target of colored Aura spells, but colored Auras can be put onto the battlefield enchanting it.
+- 2018-12-07 (wotc): Emrakul's second ability triggers as you cast it, and that ability resolves before the spell itself. It resolves even if that spell is somehow removed from the stack.

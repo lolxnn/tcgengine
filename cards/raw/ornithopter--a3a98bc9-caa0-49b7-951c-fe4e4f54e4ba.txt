@@ -1,0 +1,9 @@
+name: Ornithopter
+oracle_id: a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba
+layout: normal
+mana_cost: {0}
+type_line: Artifact Creature — Thopter
+power/toughness: 0/2
+oracle_text:
+  Flying
+keywords: Flying

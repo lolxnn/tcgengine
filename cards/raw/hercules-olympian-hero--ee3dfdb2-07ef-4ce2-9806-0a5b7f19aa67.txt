@@ -1,0 +1,9 @@
+name: Hercules, Olympian Hero
+oracle_id: ee3dfdb2-07ef-4ce2-9806-0a5b7f19aa67
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Demigod Warrior Hero
+power/toughness: 3/3
+oracle_text:
+  Whenever Hercules attacks, put a +1/+1 counter on him. He gains indestructible until end of turn.
+  Whenever Hercules is dealt damage for the first time each turn, put that many +1/+1 counters on him. (He must survive the damage to get the counters.)

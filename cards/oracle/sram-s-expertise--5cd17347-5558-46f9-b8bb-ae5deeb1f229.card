@@ -1,0 +1,10 @@
+(card "Sram's Expertise"
+  (oracle-id "5cd17347-5558-46f9-b8bb-ae5deeb1f229")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Create three 1/1 colorless Servo artifact creature tokens.
+  ; You may cast a spell with mana value 3 or less from your hand without paying its mana cost.
+  (spell
+    (create-tokens 3 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1)))
+    (choose c (objects hand (and (owned-by you) (not land) (mana-value <= 3))) :by you :up-to 1)
+    (for-each o c (may :by you (play-free o)))))

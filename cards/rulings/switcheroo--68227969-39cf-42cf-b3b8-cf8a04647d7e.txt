@@ -1,0 +1,8 @@
+name: Switcheroo
+oracle_id: 68227969-39cf-42cf-b3b8-cf8a04647d7e
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Gaining control of a creature doesn’t cause you to gain control of any Auras or Equipment attached to it.
+- 2018-07-13 (wotc): If one of the target creatures is an illegal target when Switcheroo resolves, the exchange won’t happen.
+- 2018-07-13 (wotc): If the same player controls both creatures when Switcheroo resolves, nothing happens.
+- 2018-07-13 (wotc): You don’t have to control either target.

@@ -1,0 +1,11 @@
+name: Kira Nerys, Firebrand
+oracle_id: ff9f5bbb-43c4-481e-9bd7-db9f246355ae
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Bajoran Soldier
+power/toughness: 4/3
+oracle_text:
+  Trample
+  If a creature you control would enter while you control an attacking creature, instead it enters tapped and attacking.
+  Whenever another creature you control enters, it gets +1/+1 until end of turn.
+keywords: Trample

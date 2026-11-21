@@ -1,0 +1,13 @@
+(card "Dungeon Geists"
+  (oracle-id "ab5ebae2-cd77-4a7d-a93b-8042cd486429")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's untap step for as long as you control this creature.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (effect (:while (holds this (controlled-by you))) (forbid (untaps u (is t) :untap-step)))))

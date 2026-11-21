@@ -35,14 +35,32 @@ pub enum Outcome {
 enum Tgt {
     Player(PlayerId),
     Card(String),
+    /// Choose no (more) targets ("up to one", TARGET_SKIP).
+    Skip,
 }
 
 #[derive(Debug)]
 enum Act {
-    Cast { card: String, targets: Vec<Tgt>, on_stack: Option<String> },
+    Cast {
+        card: String,
+        targets: Vec<Tgt>,
+        on_stack: Option<String>,
+    },
     Land(String),
-    Attack { card: String, defender: PlayerId },
-    Block { blocker: String, attacker: String },
+    /// An activated ability, found by the start of its rules text ("{T}: Add {R}", "{2}, {T}:",
+    /// "Sacrifice", "Cycling", "Equip").
+    Activate {
+        text: String,
+        targets: Vec<Tgt>,
+    },
+    Attack {
+        card: String,
+        defender: PlayerId,
+    },
+    Block {
+        blocker: String,
+        attacker: String,
+    },
     Wait,
 }
 
@@ -134,10 +152,98 @@ fn name_opt(x: &Sx) -> Option<String> {
 fn names_match(g: &Game, o: ObjectId, n: &str) -> bool {
     let token = g.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == o && x.token);
     g.chars(o).is_some_and(|c| {
+        // 111.4: a token with no stated name is named for its subtypes ("Goblin Army"); ours may
+        // carry a shorter name ("Army"), so the subtypes are accepted too.
+        let by_subtypes = || {
+            let mut words: Vec<String> = c
+                .subtypes
+                .iter()
+                .map(|s| {
+                    let mut ch = s.chars();
+                    ch.next().map_or(String::new(), |f| f.to_uppercase().collect::<String>() + ch.as_str())
+                })
+                .collect();
+            words.sort();
+            let mut want: Vec<String> = n.trim_end_matches(" Token").split(' ').map(String::from).collect();
+            want.sort();
+            !words.is_empty() && words == want
+        };
         c.name == n
             || c.name.split(" // ").any(|h| h == n)
-            || (token && n.strip_suffix(" Token") == Some(c.name.as_str()))
+            || (token && (n.strip_suffix(" Token") == Some(c.name.as_str()) || by_subtypes()))
     })
+}
+
+fn norm(s: &str) -> String {
+    s.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_lowercase()
+}
+
+fn mana_text(m: &tcg_ir::ManaCost) -> String {
+    let mut s = "{X}".repeat(m.x as usize);
+    if m.generic > 0 || m == &tcg_ir::ManaCost::default() {
+        s.push_str(&format!("{{{}}}", m.generic));
+    }
+    let w = |c: usize| "WUBRG".chars().nth(c).unwrap_or('C');
+    for (k, n) in m.colored.iter().enumerate() {
+        s.push_str(&format!("{{{}}}", w(k)).repeat(*n as usize));
+    }
+    for (k, n) in m.phyrexian.iter().enumerate() {
+        s.push_str(&format!("{{{}/P}}", w(k)).repeat(*n as usize));
+    }
+    for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
+        s.push_str(&format!("{{{}/{}}}", w(a as usize), w(b as usize)).repeat(m.hybrid[k] as usize));
+    }
+    for (k, n) in m.twobrid.iter().enumerate() {
+        s.push_str(&format!("{{2/{}}}", w(k)).repeat(*n as usize));
+    }
+    s
+}
+
+/// An activated ability's cost as Oracle text, near enough to compare with XMage's prefixes.
+fn cost_text(c: &tcg_ir::Cost) -> String {
+    use tcg_ir::CostPart::*;
+    let mut out: Vec<String> = c.mana.as_ref().map(mana_text).into_iter().collect();
+    for p in &c.parts {
+        out.push(match p {
+            Tap => "{T}".into(),
+            Sacrifice { .. } => "Sacrifice".into(),
+            Discard { .. } => "Discard".into(),
+            ExileFrom { .. } | ExileX { .. } => "Exile".into(),
+            PayLife(k) => format!("Pay {k} life"),
+            Loyalty(k) if *k >= 0 => format!("+{k}"),
+            Loyalty(k) => format!("{k}"),
+            RemoveCounters { .. } => "Remove".into(),
+            ReturnToHand { .. } => "Return".into(),
+            other => format!("{other:?}").split([' ', '{', '(']).next().unwrap_or("").to_string(),
+        });
+    }
+    out.join(", ")
+}
+
+/// Whether activated ability `ability` of `card` is the one XMage names by `text`: the part
+/// before the colon is its cost; without a colon, the start of its cost, or a keyword's name
+/// (the keyword abilities' holder cards are named "keyword NAME"); "Equip" an attaching ability.
+fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &str) -> bool {
+    let Some(d) = db.get(card) else { return false };
+    let t = text.trim();
+    if let Some(k) = d.name.strip_prefix("keyword ") {
+        let k = k.replace('-', " ");
+        return norm(t).starts_with(&norm(&k));
+    }
+    let Some(tcg_ir::Ability::Activated { cost, program, .. }) =
+        d.abilities.get(ability as usize).map(|a| a.unhidden())
+    else {
+        return false;
+    };
+    let ours = norm(&cost_text(cost));
+    if norm(t).starts_with("equip") {
+        return format!("{program:?}").contains("Attach")
+            && t.split_whitespace().nth(1).is_none_or(|m| ours == norm(m));
+    }
+    match t.split_once(':') {
+        Some((c, _)) => ours == norm(c),
+        None => !norm(t).is_empty() && ours.starts_with(&norm(t)),
+    }
 }
 
 /// The test's name (its first argument).
@@ -165,6 +271,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             Sx::List(v, _) if v.first().and_then(text).as_deref() == Some("player") => {
                 v.get(1).and_then(who).map(Tgt::Player)
             }
+            Sx::List(v, _) if v.first().and_then(text).as_deref() == Some("skip") => Some(Tgt::Skip),
             _ => text(x).map(Tgt::Card),
         }
     };
@@ -229,6 +336,10 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         Act::Cast { card: arg(5), targets: ts, on_stack }
                     }
                     "land" => Act::Land(arg(5)),
+                    "activate" => Act::Activate {
+                        text: arg(5),
+                        targets: l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default(),
+                    },
                     "attack" => {
                         Act::Attack { card: arg(5), defender: l.get(6).and_then(who).unwrap_or(PlayerId(1 - player.0)) }
                     }
@@ -384,7 +495,11 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                             }
                         }
                         Act::Cast { on_stack: Some(s), .. }
-                            if !g.view(Audience::Omniscient).stack.iter().any(|o| named(&g, o.id, s)) =>
+                            if !g.view(Audience::Omniscient).stack.iter().any(|o| {
+                                named(&g, o.id, s)
+                                    // A triggered ability named by its text ("When {this} enters").
+                                    || (["When", "Whenever", "At "].iter().any(|w| s.starts_with(w)) && o.ability)
+                            }) =>
                         {
                             Response::Pass
                         }
@@ -399,6 +514,49 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 }
                                 None => {
                                     fails.push(format!("couldn't cast {card} (turn {turn} {st:?})"));
+                                    continue;
+                                }
+                            }
+                        }
+                        Act::Activate { text, targets: ts } => {
+                            a.done = true;
+                            // XMage "activates" Flashback: here, a cast from the graveyard.
+                            let flashback = norm(text).starts_with("flashback");
+                            let gy: Vec<ObjectId> = g.view(Audience::Omniscient).players[pl.0 as usize]
+                                .graveyard
+                                .iter()
+                                .map(|o| o.id)
+                                .collect();
+                            let hit = legal
+                                .iter()
+                                .find(|r| match r {
+                                    Response::Cast(o) if flashback => gy.contains(o),
+                                    Response::Activate { card, ability, .. } => {
+                                        ability_matches(db, *card, *ability, text)
+                                    }
+                                    Response::ActivateMana {
+                                        ability: tcg_kernel::ManaAbility::Intrinsic(c), ..
+                                    } => {
+                                        norm(text)
+                                            == norm(&format!(
+                                                "{{T}}: Add {{{}}}",
+                                                "WUBRG".chars().nth(*c as usize).unwrap_or('C')
+                                            ))
+                                    }
+                                    Response::ActivateMana {
+                                        ability: tcg_kernel::ManaAbility::Printed { card, ability },
+                                        ..
+                                    } => ability_matches(db, *card, *ability, text),
+                                    _ => false,
+                                })
+                                .cloned();
+                            match hit {
+                                Some(r) => {
+                                    casting = ts.iter().cloned().collect();
+                                    r
+                                }
+                                None => {
+                                    fails.push(format!("couldn't activate {text:?} (turn {turn} {st:?})"));
                                     continue;
                                 }
                             }
@@ -455,6 +613,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             DecisionKind::ChooseTarget { .. } => {
                 let want = casting.pop_front().or_else(|| targets[pl.0 as usize].pop_front());
+                let skip = matches!(want, Some(Tgt::Skip));
                 let hit = want.and_then(|t| {
                     legal
                         .iter()
@@ -465,7 +624,27 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         })
                         .cloned()
                 });
-                hit.unwrap_or_else(first)
+                // Unscripted, XMage's test player picks a sensible target: the opponent, or one of
+                // the opponent's objects, before its own. A scripted skip chooses none.
+                if skip && legal.contains(&Response::Done) {
+                    Response::Done
+                } else {
+                    hit.unwrap_or_else(|| {
+                        legal
+                            .iter()
+                            .find(|r| match r {
+                                Response::Target(TargetChoice::Player(q)) => *q != pl,
+                                Response::Target(TargetChoice::Object(o)) => g
+                                    .view(Audience::Omniscient)
+                                    .battlefield
+                                    .iter()
+                                    .any(|x| x.id == *o && x.controller != pl),
+                                _ => false,
+                            })
+                            .cloned()
+                            .unwrap_or_else(first)
+                    })
+                }
             }
             // Pay like a careful player: an owed color with a land of that color; generic mana
             // with the color that has the most untapped sources (scarce colors kept for later).
@@ -537,6 +716,18 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 }
                 hit.unwrap_or_else(first)
             }
+            // XMage answers the kicker with a yes/no choice.
+            DecisionKind::ChooseNumber { reason: Reason::Kicker, .. } => match choices[pl.0 as usize].front() {
+                Some(Choice::Yes) => {
+                    choices[pl.0 as usize].pop_front();
+                    legal.iter().rfind(|r| matches!(r, Response::Number(_))).cloned().unwrap_or_else(first)
+                }
+                Some(Choice::No) => {
+                    choices[pl.0 as usize].pop_front();
+                    Response::Number(0)
+                }
+                _ => first(),
+            },
             // A creature type by name ("Elf"): its index among the database's creature types.
             DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
                 let want = match choices[pl.0 as usize].front() {

@@ -1,0 +1,9 @@
+name: Train of Thought
+oracle_id: 90ba0366-57ff-4dc4-a290-3925548129ce
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Replicate {1}{U} (When you cast this spell, copy it for each time you paid its replicate cost.)
+  Draw a card.
+keywords: Replicate

@@ -1,0 +1,5 @@
+name: Soul Burn
+oracle_id: 063b0f5d-af27-4681-87b9-b553f6887061
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Will give 1 life for each black mana used, but not more life than the amount of unprevented damage that is dealt.

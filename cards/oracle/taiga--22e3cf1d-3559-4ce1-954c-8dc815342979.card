@@ -1,0 +1,4 @@
+(card "Taiga"
+  (oracle-id "22e3cf1d-3559-4ce1-954c-8dc815342979")
+  (types land)
+  (subtypes mountain forest))

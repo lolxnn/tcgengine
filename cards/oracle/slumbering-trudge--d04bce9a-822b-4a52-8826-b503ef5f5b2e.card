@@ -1,0 +1,10 @@
+(card "Slumbering Trudge"
+  (oracle-id "d04bce9a-822b-4a52-8826-b503ef5f5b2e")
+  (cost {X}{G})
+  (types creature)
+  (subtypes plant beast)
+  (pt 6 6)
+  ; This creature enters with a number of stun counters on it equal to three minus X.
+  (static (replace (enters h (is this)) (modify (with-counters stun (- 3 x)))))
+  ; If X is 2 or less, it enters tapped.
+  (static (replace (enters h (is this)) :if (<= x 2) (modify tapped))))

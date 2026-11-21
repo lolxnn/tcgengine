@@ -1,0 +1,12 @@
+(card "Aether Figment"
+  (oracle-id "15fee0bd-ede2-4f65-a9a1-2da4623679d5")
+  (cost {1}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 1 1)
+  ; Kicker {3} (You may pay an additional {3} as you cast this spell.)
+  (keyword kicker {3})
+  ; If this creature was kicked, it enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2))))
+  ; This creature can't be blocked.
+  (static (affect this (unblockable))))

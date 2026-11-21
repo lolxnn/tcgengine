@@ -1,0 +1,36 @@
+{
+  "batch": "x1-03",
+  "cards": [
+    {"oracle_id": "c025d558-aae8-4146-923b-a98035025a42", "name": "Apex Hawks", "outcome": "blocked",
+     "gaps": [{"id": "prose/multikicker", "sentence": "Multikicker {1}{W}"},
+              {"id": "prose/times-kicked", "sentence": "This creature enters with a +1/+1 counter on it for each time it was kicked."}]},
+    {"oracle_id": "cbac75c6-6006-4025-b893-8828965b5f97", "name": "Barkweave Crusher", "outcome": "blocked",
+     "gaps": [{"id": "keyword/enlist", "sentence": "Enlist"}]},
+    {"oracle_id": "663ef3c9-f897-4875-b029-82ee6672db00", "name": "Trusted Forcemage", "outcome": "blocked",
+     "gaps": [{"id": "keyword/soulbond", "sentence": "Soulbond / As long as this creature is paired with another creature, each of those creatures gets +1/+1."}]},
+    {"oracle_id": "d04bce9a-822b-4a52-8826-b503ef5f5b2e", "name": "Slumbering Trudge", "outcome": "playable"},
+    {"oracle_id": "ab5ebae2-cd77-4a7d-a93b-8042cd486429", "name": "Dungeon Geists", "outcome": "playable"},
+    {"oracle_id": "0a911cb2-caae-4378-bf09-1c5b0751dd35", "name": "Cast Through Time", "outcome": "blocked",
+     "gaps": [{"id": "keyword/rebound", "sentence": "Instant and sorcery spells you control have rebound."}]},
+    {"oracle_id": "0f7d76a9-3f47-4cfa-882b-1790256d15b2", "name": "Sightless Brawler", "outcome": "blocked",
+     "gaps": [{"id": "keyword/bestow", "sentence": "Bestow {4}{W}"},
+              {"id": "NEW", "proposed_id": "prose/cant-attack-alone", "construct": "an attack restriction: a creature can't be declared as an attacker unless another creature also attacks (as a modification, so it can be granted by an Aura)", "rule": "508.1c (see 506.5)", "pattern": "can.t attack( or block)? alone", "corpus_matches": 14, "sentence": "This creature can't attack alone. / Enchanted creature gets +3/+2 and can't attack alone."}]},
+    {"oracle_id": "22e3cf1d-3559-4ce1-954c-8dc815342979", "name": "Taiga", "outcome": "playable"},
+    {"oracle_id": "ee3dfdb2-07ef-4ce2-9806-0a5b7f19aa67", "name": "Hercules, Olympian Hero", "outcome": "playable"},
+    {"oracle_id": "15ec1bfc-b0a0-4058-87bb-8dbaf17b7f3b", "name": "Isao, Enlightened Bushi", "outcome": "blocked",
+     "gaps": [{"id": "keyword/bushido", "sentence": "Bushido 2"}]},
+    {"oracle_id": "ebd2d760-5ad8-4027-b124-171822f3edfe", "name": "Grapeshot", "outcome": "blocked",
+     "gaps": [{"id": "keyword/storm", "sentence": "Storm"}]},
+    {"oracle_id": "5cd17347-5558-46f9-b8bb-ae5deeb1f229", "name": "Sram's Expertise", "outcome": "playable"},
+    {"oracle_id": "90ba0366-57ff-4dc4-a290-3925548129ce", "name": "Train of Thought", "outcome": "blocked",
+     "gaps": [{"id": "keyword/replicate", "sentence": "Replicate {1}{U}"}]}
+  ],
+  "prelude_proposals": [],
+  "doubts": [
+    "Slumbering Trudge: (with-counters stun (- 3 x)) relies on the kernel clamping a negative amount to 0 (replace.rs max(0)); X in the replacement is the spell's X (0 if not cast, per ruling) - verify via the xmage tests.",
+    "Hercules: 'for the first time each turn' is written as trigger option :nth 1 on dealt-damage; check that :nth counts damage events to this creature per turn and that zero-damage events do not count.",
+    "Dungeon Geists: duration (:while (holds this (controlled-by you))) as in Aegis Angel; expires permanently when control changes (matches the 2019 ruling) and when Geists leaves.",
+    "Sram's Expertise: 'not land' filter in the choice (lands can't be cast); play-free should force X=0 and allow additional costs; the choice is made after the tokens are created.",
+    "Taiga: file has only types and subtypes (intrinsic mana abilities from land types); a dual land has no raw-vanilla route, so a .card file was needed."
+  ]
+}

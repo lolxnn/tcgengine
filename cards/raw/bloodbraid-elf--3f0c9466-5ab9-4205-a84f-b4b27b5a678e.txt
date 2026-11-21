@@ -1,0 +1,10 @@
+name: Bloodbraid Elf
+oracle_id: 3f0c9466-5ab9-4205-a84f-b4b27b5a678e
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Elf Berserker
+power/toughness: 3/2
+oracle_text:
+  Haste (This creature can attack and {T} as soon as it comes under your control.)
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+keywords: Haste, Cascade

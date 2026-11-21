@@ -1,0 +1,9 @@
+name: Barkweave Crusher
+oracle_id: cbac75c6-6006-4025-b893-8828965b5f97
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elemental Warrior
+power/toughness: 2/5
+oracle_text:
+  Enlist (As this creature attacks, you may tap a nonattacking creature you control without summoning sickness. When you do, add its power to this creature's until end of turn.)
+keywords: Enlist
