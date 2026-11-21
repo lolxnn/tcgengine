@@ -471,6 +471,16 @@ pub enum Event {
         face: crate::db::CardId,
         copy: Option<ObjectId>,
     },
+    /// 702.95a: two creatures become paired (soulbond).
+    Pair {
+        a: ObjectId,
+        b: ObjectId,
+        controller: PlayerId,
+    },
+    /// 702.95e: a pair is broken (for good: re-forming needs a new soulbond).
+    Unpair {
+        a: ObjectId,
+    },
     /// 723.3b: the permanent becomes unprepared.
     Unprepare {
         object: ObjectId,

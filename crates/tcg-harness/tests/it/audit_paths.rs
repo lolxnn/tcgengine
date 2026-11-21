@@ -1002,3 +1002,47 @@ fn aura_token_with_nothing_to_enchant() {
         }
     }
 }
+
+/// 702.95 Soulbond: entering with another unpaired creature, its controller may pair them; the
+/// pair holds while both are creatures under that player's control on the battlefield, and
+/// read inside the layers it sees the controller after control-changing effects (found by
+/// XMage's SoulbondKeywordTest: a stolen Trusted Forcemage's pair never applied); once broken
+/// it stays broken (702.95e).
+/// CR: 702.95a, 702.95b, 702.95e
+#[test]
+fn soulbond() {
+    let src = r#"(card "Bounce" (cost {0}) (types instant)
+  (spell (target t (permanents creature)) (move t :to hand)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: [["Forest"; 3].as_slice(), &["Runeclaw Bear"]].concat(),
+            hand: vec!["Trusted Forcemage", "Bounce"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Trusted Forcemage", false);
+    d.answer(Response::Cast(o));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    let pt = |d: &tcg_harness::Driver, n: &str| {
+        let o = d.find(P0, n, true);
+        d.game.chars(o).map(|c| (c.power, c.toughness)).unwrap()
+    };
+    assert_eq!(pt(&d, "Trusted Forcemage"), (Some(3), Some(3)), "paired: +1/+1");
+    assert_eq!(pt(&d, "Runeclaw Bear"), (Some(3), Some(3)));
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    cast_as(&mut d, "Bounce", tcg_kernel::CastFace::Front, Some(bear));
+    assert_eq!(pt(&d, "Trusted Forcemage"), (Some(2), Some(2)), "unpaired when its partner left");
+}

@@ -66,6 +66,8 @@ pub enum Pred {
     Prepared,
     /// 601.2a: a spell cast from this zone ("if you cast it from your hand"); a copy wasn't cast.
     CastFrom(ZoneName),
+    /// 702.95b: a creature paired with another (soulbond).
+    Paired,
     Tapped,
     Untapped,
     /// 107.4f: a Phyrexian mana symbol in its mana cost ("a spell with {P} in its mana cost").
@@ -292,6 +294,8 @@ pub enum Expr {
     Enchanted,
     /// 303.4: the player `this` (an Aura) is attached to.
     EnchantedPlayer,
+    /// 702.95b: the creature an object is paired with (none if it's unpaired).
+    PairedWith(Box<Expr>),
     /// 607: the objects `this` exiled with a linked ability.
     Linked,
     /// Some player of the set satisfies the condition (`some-player`), binding the player.
@@ -550,6 +554,9 @@ pub enum Verb {
     Prepare(Expr),
     /// 723.3b: they become unprepared.
     Unprepare(Expr),
+    /// 702.95a, 702.95c: pair two creatures (soulbond), if both are still unpaired creatures on
+    /// the battlefield under the ability's controller's control.
+    Pair(Expr, Expr),
 }
 
 /// How many objects a choice takes.

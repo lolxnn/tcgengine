@@ -414,6 +414,8 @@ pub(crate) struct Core {
     /// activated this turn ("only once each turn").
     loyalty_used: Vec<ObjectId>,
     activated: Vec<(ObjectId, u16)>,
+    /// 702.95: paired creatures (soulbond) and the player who controlled both when paired.
+    pairs: Vec<(ObjectId, ObjectId, PlayerId)>,
     /// 723.3a: permanents with the prepared designation.
     prepared: Vec<ObjectId>,
     /// 723.3c: (copy in exile, the prepared permanent it was created for).

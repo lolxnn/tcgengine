@@ -83,6 +83,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         // A target that may be a player ("target player or planeswalker"): a player is their own
         // ("creatures controlled by that player or by that planeswalker's controller").
         "controller-of" => (Expr::ControllerOf(b(one(cx, &[Ty::Object, Ty::Target])?)), Ty::Player),
+        // 702.95b: (paired-with X), the creature X is paired with.
+        "paired-with" => (Expr::PairedWith(b(one(cx, &[Ty::Object])?)), Ty::Objects),
         "owner-of" => (Expr::OwnerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
         "permanents" => (
             Expr::Objects { zones: vec![ZoneName::Battlefield], owner: None, pred: pred_opt(l.get(1), cx)? },
@@ -364,6 +366,7 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "any" => Pred::Any,
             "tapped" => Pred::Tapped,
             "prepared" => Pred::Prepared,
+            "paired" => Pred::Paired,
             "colorless" => Pred::ColorCount(0, 0),
             "monocolored" => Pred::ColorCount(1, 1),
             "multicolored" => Pred::ColorCount(2, 5),

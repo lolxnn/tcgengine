@@ -59,6 +59,7 @@ impl State {
                 loyalty_used: Vec::new(),
                 activated: Vec::new(),
                 prepared: Vec::new(),
+                pairs: Vec::new(),
                 prepare_copies: Vec::new(),
                 memory: Vec::new(),
                 turn_number: 0,
@@ -159,6 +160,11 @@ impl State {
 
     pub fn memory(&self, id: ObjectId) -> Option<&Value> {
         self.core.memory.iter().find(|(o, _)| *o == id).map(|(_, v)| v)
+    }
+
+    /// 702.95: the recorded pairs (validity is the game's: `Game::paired_with`).
+    pub(crate) fn pairs(&self) -> &[(ObjectId, ObjectId, PlayerId)] {
+        &self.core.pairs
     }
 
     /// 723.3a: whether the permanent is prepared.

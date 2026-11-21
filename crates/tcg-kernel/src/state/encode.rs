@@ -289,6 +289,16 @@ impl State {
             o.canon(s);
             s.u32(u32::from(*a));
         }
+        // 702.95: written only when there are pairs (earlier encodings unchanged).
+        if !c.pairs.is_empty() {
+            s.u8(0x50);
+            s.len(c.pairs.len());
+            for (a, b, p) in &c.pairs {
+                a.canon(s);
+                b.canon(s);
+                s.u8(p.0);
+            }
+        }
         s.len(c.successors.len());
         for (a, b) in &c.successors {
             a.canon(s);

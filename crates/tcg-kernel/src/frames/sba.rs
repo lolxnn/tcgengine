@@ -27,6 +27,13 @@ impl Game {
                 out.push((Cause::Sba, Event::LoseGame { player: p, reason: LossReason::CommanderDamage }));
             }
         }
+        // 702.95e: a pair that stopped holding is broken for good (control changed, one left or
+        // stopped being a creature), even if that is later undone.
+        for (a, _, _) in self.state.pairs() {
+            if self.paired_with(*a).is_none() {
+                out.push((Cause::Sba, Event::Unpair { a: *a }));
+            }
+        }
         // 704.5d: a token in a zone other than the battlefield ceases to exist.
         let mut elsewhere: Vec<ObjectId> = self.state.exile().to_vec();
         for p in 0..self.state.players() {

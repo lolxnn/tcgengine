@@ -149,6 +149,24 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
 }
 
 impl Game {
+    /// 702.95b, 702.95e: the creature `o` is paired with: both still creatures on the battlefield
+    /// under the control of the player who paired them.
+    pub(crate) fn paired_with(&self, o: ObjectId) -> Option<ObjectId> {
+        self.paired_with_by(o, &|x| self.chars(x))
+    }
+
+    /// `paired_with` reading characteristics through `cv` (while they're being computed, the
+    /// projection's view: found by XMage's SoulbondKeywordTest, a stolen creature's pair read
+    /// its owner as controller and never applied).
+    pub(crate) fn paired_with_by(&self, o: ObjectId, cv: &dyn Fn(ObjectId) -> Option<Chars>) -> Option<ObjectId> {
+        let (a, b, p) = *self.state.pairs().iter().find(|(a, b, _)| *a == o || *b == o)?;
+        let ok = |x: ObjectId| {
+            self.state.object(x).is_some_and(|y| y.zone == Zone::Battlefield)
+                && cv(x).is_some_and(|c| c.is(tcg_ir::CardType::Creature) && c.controller == p)
+        };
+        (ok(a) && ok(b)).then_some(if a == o { b } else { a })
+    }
+
     /// 601.2a: the zone a spell was cast from (the move that put it on the stack); `None` for a
     /// copy, which wasn't cast (707.10).
     pub(crate) fn cast_zone(&self, spell: ObjectId) -> Option<Zone> {

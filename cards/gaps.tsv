@@ -57,7 +57,7 @@ keyword/adapt	open	701.46		25	23	07b0b2ad-4364-4a8d-94d5-8bf984b23d05,3e254cae-6
 keyword/backup	open	702.165		25	24	6a871d70-a46d-4357-8c7d-876f7a004eb7		the backup keyword
 keyword/disturb	open	702.146		25	25	67a025eb-6e65-435c-becb-b51085175292		the disturb keyword
 keyword/gift	open	702.174		25	25			the gift keyword
-keyword/soulbond	open	702.95		25	25	663ef3c9-f897-4875-b029-82ee6672db00,bf9a6242-b608-46ef-a059-7e757dd52e9b		the soulbond keyword
+keyword/soulbond	built	702.95		25	25	663ef3c9-f897-4875-b029-82ee6672db00,bf9a6242-b608-46ef-a059-7e757dd52e9b		the soulbond keyword
 keyword/banding	open	702.22		24	24	f71f01bc-caae-426b-a25a-bfbfeb9feb67		the banding keyword
 keyword/craft	open	702.167		24	24	883a4180-9ede-4249-a4b8-3a29c998fb63		the craft keyword
 keyword/modular	open	702.43		24	20			the modular keyword

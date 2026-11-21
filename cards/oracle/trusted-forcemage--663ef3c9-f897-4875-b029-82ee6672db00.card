@@ -1,0 +1,10 @@
+(card "Trusted Forcemage"
+  (oracle-id "663ef3c9-f897-4875-b029-82ee6672db00")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as this creature is paired with another creature, each of those creatures gets +1/+1.
+  (static (affect (union (permanents (and (is this) paired)) (paired-with this)) (modify-pt 1 1))))

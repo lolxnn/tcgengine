@@ -651,6 +651,8 @@ impl State {
                 *copy = Some(c);
             }
             Event::Unprepare { object } => self.core.prepared.retain(|o| o != object),
+            Event::Pair { a, b, controller } => self.core.pairs.push((*a, *b, *controller)),
+            Event::Unpair { a } => self.core.pairs.retain(|(x, y, _)| x != a && y != a),
             Event::Half { object, half } => self.stack_data_mut(*object).half = *half,
             Event::CommanderStays { object } => self.core.commander_stays.push(*object),
             // Read from the log (`Game::kicked`).

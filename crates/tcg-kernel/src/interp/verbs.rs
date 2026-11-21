@@ -441,6 +441,24 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
+            // 702.95c: only if both are still creatures on the battlefield under the ability's
+            // controller's control and both are unpaired (702.95d).
+            Verb::Pair(a, b) => {
+                let ok = |o: ObjectId| {
+                    on(self, o, Zone::Battlefield)
+                        && self.chars(o).is_some_and(|c| c.is(tcg_ir::CardType::Creature) && c.controller == ctx.you)
+                        && self.paired_with(o).is_none()
+                };
+                let a = ev(self, a).objects().first().copied();
+                let b = ev(self, b).objects().first().copied();
+                let e = match (a, b) {
+                    (Some(a), Some(b)) if a != b && ok(a) && ok(b) => {
+                        vec![Event::Pair { a, b, controller: ctx.you }]
+                    }
+                    _ => Vec::new(),
+                };
+                (Cause::Effect, e, Capture::Moved)
+            }
             // 723.3b
             Verb::Unprepare(x) => (
                 Cause::Effect,

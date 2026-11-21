@@ -974,6 +974,12 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             fails.push(format!("action not performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
         }
     }
+    // TCG_XMAGE_LOG=1: the omniscient event log of the run, for triage.
+    if std::env::var("TCG_XMAGE_LOG").is_ok() {
+        for e in g.events(Audience::Omniscient) {
+            eprintln!("{e:?}");
+        }
+    }
     for a in &asserts {
         if let Err(e) = eval_assert(&g, a) {
             fails.push(e);

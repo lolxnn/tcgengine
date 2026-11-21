@@ -234,6 +234,9 @@ impl Game {
                 Value::Int(i64::from(n))
             }
             Expr::Enchanted => self.state.object(ctx.this).and_then(|o| o.attached).map_or(Value::None, Value::Object),
+            Expr::PairedWith(o) => {
+                Value::Objects(ev(o).objects().first().and_then(|&x| self.paired_with_by(x, &cv)).into_iter().collect())
+            }
             Expr::EnchantedPlayer => {
                 self.state.object(ctx.this).and_then(|o| o.attached_player).map_or(Value::None, Value::Player)
             }
@@ -643,6 +646,7 @@ impl Game {
             },
             Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
             Pred::Prepared => self.state.prepared(id),
+            Pred::Paired => self.paired_with_by(id, &cv).is_some(),
             Pred::CastFrom(z) => self.cast_zone(id) == Some(crate::interp::zone_of(*z)),
             Pred::Untapped => match self.state.object(id) {
                 Some(o) => !o.tapped,

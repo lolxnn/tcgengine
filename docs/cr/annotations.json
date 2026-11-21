@@ -3731,6 +3731,14 @@
       "text_hash": "66387c366f44e15f"
     },
     {
+      "rule": "702.95a",
+      "reasoning": "Prelude keyword (two triggers with intervening ifs) and the verb (pair A B), which re-checks 702.95c as it resolves. Pairs are recorded with the controlling player; paired_with reads them as valid while both are creatures on the battlefield under that player (through the projection's view inside the layers: XMage SoulbondKeywordTest, a stolen creature's pair); the SBA pass removes a broken pair for good (702.95e; a creature that stops and resumes being a creature within one resolution isn't caught). Test audit_paths::soulbond; Trusted Forcemage.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "text_hash": "55b8cbd0ecfb8a4c"
+    },
+    {
       "rule": "702.108a",
       "status": "implemented",
       "reasoning": "Prelude defkeyword prowess: (casts s (not creature) :by you), +1/+1 until end of turn; each instance is its own ability, so several trigger separately (702.108b).",

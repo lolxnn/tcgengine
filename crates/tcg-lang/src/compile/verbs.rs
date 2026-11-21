@@ -303,6 +303,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "tap" => Verb::Tap(objs(0, cx)?),
         // 723.3a, 723.3b
         "prepare" => Verb::Prepare(objs(0, cx)?),
+        // 702.95a: (pair A B)
+        "pair" => Verb::Pair(typed(0, &[Ty::Object], cx)?, objs(1, cx)?),
         "unprepare" => Verb::Unprepare(objs(0, cx)?),
         "untap" => Verb::Untap(objs(0, cx)?),
         "add-mana" => {
