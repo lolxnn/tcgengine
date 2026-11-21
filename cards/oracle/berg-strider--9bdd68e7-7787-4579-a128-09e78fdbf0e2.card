@@ -1,0 +1,13 @@
+(card "Berg Strider"
+  (oracle-id "9bdd68e7-7787-4579-a128-09e78fdbf0e2")
+  (cost {4}{U})
+  (supertypes snow)
+  (types creature)
+  (subtypes giant wizard)
+  (pt 4 4)
+  ; When this creature enters, tap target artifact or creature an opponent controls. If {S} was spent to cast this spell, that permanent doesn't untap during its controller's next untap step.
+  (triggered (enters x (is this))
+    (target t (permanents (and (or artifact creature) (controlled-by (opponents)))))
+    (tap t)
+    (if (>= (mana-spent this :from (supertype snow)) 1)
+      (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))))

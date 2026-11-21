@@ -1429,7 +1429,8 @@ pub enum ReplaceAction {
     /// 615.1: prevent the damage (all of it, or up to the amount).
     Prevent(Option<Expr>),
     /// 615.5: prevent it, then an additional effect immediately afterward.
-    PreventThen(Option<Expr>, alloc::sync::Arc<Program>),
+    /// The bind: `prevented`, the damage prevented this way (0 if it can't be prevented, 615.12).
+    PreventThen(Option<Expr>, alloc::sync::Arc<Program>, Bind),
     /// 614.12a: "as ~ enters": the program runs (choices are made) before it enters; the event
     /// then happens, and what `this` remembers or is affected by carries to the new object.
     AsEnters(alloc::sync::Arc<Program>),

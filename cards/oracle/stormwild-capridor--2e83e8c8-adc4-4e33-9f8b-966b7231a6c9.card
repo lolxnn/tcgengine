@@ -8,4 +8,4 @@
   (keyword flying)
   ; If noncombat damage would be dealt to this creature, prevent that damage. Put a +1/+1 counter
   ; on this creature for each 1 damage prevented this way.
-  (static (prevent (dealt-damage :to-object (o (is this)) :noncombat :amount n) :then (put-counters this +1/+1 n))))
+  (static (prevent (dealt-damage :to-object (o (is this)) :noncombat :amount n) :then (put-counters this +1/+1 prevented))))

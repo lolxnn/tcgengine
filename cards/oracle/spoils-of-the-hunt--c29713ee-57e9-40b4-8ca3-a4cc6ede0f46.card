@@ -1,0 +1,11 @@
+(card "Spoils of the Hunt"
+  (oracle-id "c29713ee-57e9-40b4-8ca3-a4cc6ede0f46")
+  (cost {2}{G})
+  (types instant)
+  ; Target creature you control gets +1/+0 until end of turn for each mana from a Treasure that was spent to cast this spell. Then that creature deals damage equal to its power to target creature an opponent controls.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by (opponents)))))
+    (let n (mana-spent this :from (subtype treasure)))
+    (effect :end-of-turn (affect a (modify-pt n 0)))
+    (damage a (power a) b)))

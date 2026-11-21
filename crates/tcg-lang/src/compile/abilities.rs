@@ -331,8 +331,11 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 // 615.5: (prevent PATTERN [:amount Q] :then STMT…): an additional effect.
                 let action = match l.get(i).and_then(Sx::atom) {
                     Some(":then") => {
+                        // "for each 1 damage prevented this way": `prevented` (615.12: none when
+                        // the damage can't be prevented; "that much" is the pattern's amount).
+                        let pv = cx.bind("prevented", Ty::Int, BindKind::Result);
                         let program = program_in(&l[i + 1..], cx)?;
-                        ReplaceAction::PreventThen(amount, std::sync::Arc::new(program))
+                        ReplaceAction::PreventThen(amount, std::sync::Arc::new(program), pv)
                     }
                     Some(other) => return err(&l[i], format!("unexpected {other}")),
                     None => ReplaceAction::Prevent(amount),

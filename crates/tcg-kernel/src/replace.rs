@@ -582,22 +582,23 @@ impl Game {
                 None
             }
             // 615.12: damage that can't be prevented.
-            ReplaceAction::Prevent(_) | ReplaceAction::PreventThen(..)
-                if matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. }) =>
-            {
-                None
-            }
-            // 615.5: the prevention, then the additional effect immediately afterward.
-            ReplaceAction::PreventThen(up_to, program) => {
+            ReplaceAction::Prevent(_) if matches!(f.queue[0].event, Event::Damage { unpreventable: true, .. }) => None,
+            // 615.5: the prevention, then the additional effect immediately afterward; 615.12:
+            // with damage that can't be prevented, none is, but the additional effect happens.
+            ReplaceAction::PreventThen(up_to, program, pv) => {
                 let n = up_to.as_ref().map(|e| self.eval(rule.ctx, &env, e).int().max(0) as u32);
-                if let Event::Damage { amount, .. } = &mut f.queue[0].event {
-                    *amount = n.map_or(0, |n| amount.saturating_sub(n));
+                let mut prevented = 0;
+                if let Event::Damage { amount, unpreventable: false, .. } = &mut f.queue[0].event {
+                    let left = n.map_or(0, |n| amount.saturating_sub(n));
+                    prevented = *amount - left;
+                    *amount = left;
                 }
                 if matches!(f.queue[0].event, Event::Damage { amount: 0, .. }) {
                     f.queue.remove(0);
                 }
                 let mut prog_env = env;
-                prog_env.resize(program.binds.len().max(prog_env.len()), Value::None);
+                prog_env.resize(program.binds.len().max(prog_env.len()).max(usize::from(pv.0) + 1), Value::None);
+                prog_env[usize::from(pv.0)] = Value::Int(i64::from(prevented));
                 let pf = ProgFrame::rule(Prog::Rule(program.clone()), rule.ctx, prog_env);
                 Some(Next::Call(Frame::Propose(f.clone()), Frame::Program(Box::new(pf))))
             }

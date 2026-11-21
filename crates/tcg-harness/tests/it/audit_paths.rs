@@ -1654,9 +1654,9 @@ fn nth_counts_per_player() {
     assert_eq!(d.game.life(P0), 22, "each opponent's second card: one trigger each");
 }
 
-/// 615.12: "Damage can't be prevented" makes prevention effects not apply (Skullcrack, Leyline
-/// of Punishment, Sunspine Lynx).
-/// CR: 615.12
+/// 615.12: "Damage can't be prevented" makes prevention effects prevent nothing (Skullcrack,
+/// Leyline of Punishment, Sunspine Lynx), though their additional effects still happen.
+/// CR: 615.12, 615.12a
 #[test]
 fn damage_cant_be_prevented() {
     let src = r#"(card "Shield" (cost {0}) (types enchantment) (static (prevent (dealt-damage :to-player (p you)))))
@@ -1674,6 +1674,25 @@ fn damage_cant_be_prevented() {
         );
         cast_as(&mut d, "Self Shock", tcg_kernel::CastFace::Front, None);
         assert_eq!(d.game.life(P0), if rule { 18 } else { 20 });
+    }
+    // 615.12: the prevention effect still applies, preventing nothing, and its additional effect
+    // happens: "that much" is the damage, "prevented this way" none (Polukranos, Phyrexian Hydra).
+    let src = r#"(card "Echo Shield" (cost {0}) (types enchantment)
+  (static (prevent (dealt-damage :to-player (p you) :amount n) :then (gain-life you (+ n prevented)))))
+(card "No Prevention" (cost {0}) (types enchantment) (static (affect (players) (damage-cant-be-prevented))))
+(card "Self Shock" (cost {0}) (types instant) (spell (damage this 2 you)))"#;
+    for rule in [false, true] {
+        let mut battlefield = vec!["Echo Shield"];
+        if rule {
+            battlefield.push("No Prevention");
+        }
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield, hand: vec!["Self Shock"], ..Spec::default() },
+            Spec::default(),
+        );
+        cast_as(&mut d, "Self Shock", tcg_kernel::CastFace::Front, None);
+        assert_eq!(d.game.life(P0), if rule { 20 - 2 + 2 } else { 20 + 2 + 2 });
     }
 }
 

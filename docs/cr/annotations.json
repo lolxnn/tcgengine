@@ -2701,7 +2701,7 @@
     {
       "rule": "615.12",
       "status": "implemented",
-      "reasoning": "Mod::DamageCantBePrevented (an effect on players): damage events are made unpreventable in the propose step, so no prevention applies. Test audit_paths::damage_cant_be_prevented.",
+      "reasoning": "Mod::DamageCantBePrevented makes damage events unpreventable in the propose step. A plain prevention then prevents nothing; a prevention with :then still applies once (615.12a, marked applied), runs its additional effect with the pattern's amount ('that much') and `prevented` = 0 ('damage prevented this way'). Test audit_paths::damage_cant_be_prevented.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],

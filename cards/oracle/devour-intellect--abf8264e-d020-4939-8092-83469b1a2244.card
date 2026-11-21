@@ -1,0 +1,14 @@
+(card "Devour Intellect"
+  (oracle-id "abf8264e-d020-4939-8092-83469b1a2244")
+  (cost {B})
+  (types sorcery)
+  ; Target opponent discards a card. If mana from a Treasure was spent to cast this spell, instead that player reveals their hand, you choose a nonland card from it, then that player discards that card.
+  (spell
+    (target p (opponents))
+    (if (>= (mana-spent this :from (subtype treasure)) 1)
+      (reveal (cards-in p hand))
+      (choose k (cards-in p hand (not land)) :by you)
+      (discard k)
+      :else
+      (choose d (cards-in p hand) :by p :hidden)
+      (discard d))))

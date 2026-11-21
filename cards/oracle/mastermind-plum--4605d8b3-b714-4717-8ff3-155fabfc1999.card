@@ -1,0 +1,17 @@
+(card "Mastermind Plum"
+  (oracle-id "4605d8b3-b714-4717-8ff3-155fabfc1999")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Whenever Mastermind Plum attacks, exile up to one target card from a graveyard. If an artifact card was exiled this way, create a Treasure token.
+  (triggered (attacks x (is this))
+    (target t (objects graveyard any) :up-to 1)
+    (as e (exile t))
+    (if (exists (objects exile (and (is e) artifact)))
+      (create-treasures 1)))
+  ; Whenever you cast a spell, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life.
+  (triggered (casts s any :by you) :if (>= (mana-spent s :from (subtype treasure)) 1)
+    (draw you 1)
+    (lose-life you 1)))
