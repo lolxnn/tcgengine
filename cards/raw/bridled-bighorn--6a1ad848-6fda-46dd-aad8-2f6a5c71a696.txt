@@ -1,0 +1,11 @@
+name: Bridled Bighorn
+oracle_id: 6a1ad848-6fda-46dd-aad8-2f6a5c71a696
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Sheep Mount
+power/toughness: 3/4
+oracle_text:
+  Vigilance
+  Whenever this creature attacks while saddled, create a 1/1 white Sheep creature token.
+  Saddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle, Vigilance

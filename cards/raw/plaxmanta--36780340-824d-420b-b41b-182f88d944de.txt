@@ -1,0 +1,11 @@
+name: Plaxmanta
+oracle_id: 36780340-824d-420b-b41b-182f88d944de
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  Flash
+  When this creature enters, creatures you control gain shroud until end of turn. (They can't be the targets of spells or abilities.)
+  When this creature enters, sacrifice it unless {G} was spent to cast it.
+keywords: Flash

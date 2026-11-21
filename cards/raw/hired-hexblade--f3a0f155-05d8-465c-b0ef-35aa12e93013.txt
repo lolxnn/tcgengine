@@ -1,0 +1,8 @@
+name: Hired Hexblade
+oracle_id: f3a0f155-05d8-465c-b0ef-35aa12e93013
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Elf Warlock
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life.

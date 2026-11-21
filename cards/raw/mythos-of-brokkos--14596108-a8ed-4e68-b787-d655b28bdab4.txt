@@ -1,0 +1,8 @@
+name: Mythos of Brokkos
+oracle_id: 14596108-a8ed-4e68-b787-d655b28bdab4
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Sorcery
+oracle_text:
+  If {U}{B} was spent to cast this spell, search your library for a card, put that card into your graveyard, then shuffle.
+  Return up to two permanent cards from your graveyard to your hand.

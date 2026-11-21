@@ -1,0 +1,9 @@
+name: Unstable Footing
+oracle_id: fb901095-2ea4-4b9e-ad5a-2892894dc4c3
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Kicker {3}{R} (You may pay an additional {3}{R} as you cast this spell.)
+  Damage can't be prevented this turn. If this spell was kicked, it deals 5 damage to target player or planeswalker.
+keywords: Kicker

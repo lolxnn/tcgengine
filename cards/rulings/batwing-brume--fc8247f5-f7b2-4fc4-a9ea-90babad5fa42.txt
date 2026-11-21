@@ -1,0 +1,7 @@
+name: Batwing Brume
+oracle_id: fc8247f5-f7b2-4fc4-a9ea-90babad5fa42
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): If the spell is copied, the copy will never have had mana of the stated color paid for it, no matter what colors were spent on the original spell.
+- 2008-08-01 (wotc): The spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid part of its cost.
+- 2008-08-01 (wotc): The spell checks on resolution to see if any mana of the stated colors was spent to pay its cost. If so, it doesn’t matter how much mana of that color was spent.

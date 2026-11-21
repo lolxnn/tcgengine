@@ -1,0 +1,7 @@
+name: Lava Burst
+oracle_id: f7be3da5-55b2-46f2-a5aa-277dee242b94
+layout: normal
+mana_cost: {X}{R}
+type_line: Sorcery
+oracle_text:
+  Lava Burst deals X damage to any target. If Lava Burst would deal damage to a creature, that damage can't be prevented or dealt instead to another permanent or player.

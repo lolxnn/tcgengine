@@ -1,0 +1,10 @@
+name: Trained Arynx
+oracle_id: bc875500-f6df-4365-b2d6-7cf425daea97
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Beast Mount
+power/toughness: 3/1
+oracle_text:
+  Whenever this creature attacks while saddled, it gains first strike until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  Saddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle, Scry

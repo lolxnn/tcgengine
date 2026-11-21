@@ -1,0 +1,9 @@
+name: Arrow Storm
+oracle_id: a0ce2f5a-9c0b-4801-9105-72f84d8a4a1f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Arrow Storm deals 4 damage to any target.
+  Raid — If you attacked this turn, instead Arrow Storm deals 5 damage to that permanent or player and the damage can't be prevented.
+keywords: Raid

@@ -1,0 +1,11 @@
+name: Bounding Felidar
+oracle_id: b00f316d-7c82-40e6-80e5-9f36434590a3
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): An ability that triggers when a creature “attacks while saddled” will trigger only if that creature was saddled when it was declared as an attacker.
+- 2024-04-12 (wotc): Creatures with saddle can attack or block as normal even if they aren’t saddled.
+- 2024-04-12 (wotc): If a permanent becomes a copy of a saddled Mount, the copy won’t be saddled.
+- 2024-04-12 (wotc): In the rare case where +1/+1 counters can’t be put on one or more creatures you control, you still gain 1 life for each creature you control when Bounding Felidar’s first ability resolves.
+- 2024-04-12 (wotc): You may activate a permanent’s saddle ability even if that permanent is already saddled.
+- 2024-04-12 (wotc): “Saddle N” means “Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery.”
+- 2024-04-12 (wotc): “Saddled” isn’t an ability that a creature has. It’s just something true about that creature. It won’t stop being saddled until the turn ends or it leaves the battlefield.

@@ -1,0 +1,11 @@
+name: Underworld Rage-Hound
+oracle_id: a1418e8d-dea5-43e1-b041-3f6a88f9a6d7
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Elemental Dog
+power/toughness: 3/1
+oracle_text:
+  This creature attacks each combat if able.
+  Escape—{3}{R}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with a +1/+1 counter on it.
+keywords: Escape

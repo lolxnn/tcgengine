@@ -1,0 +1,13 @@
+name: Turn into a Pumpkin
+oracle_id: cfda6f65-3755-40e5-8061-a21941c4b1bd
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Adamant effects check what mana was actually spent to cast a spell. If an effect allows you to spend mana "as though it were mana" of any color or type, that allows you to spend mana you couldn't otherwise spend, but it doesn't change what mana you spent to cast the spell.
+- 2019-10-04 (wotc): If an effect allows you to cast a spell without paying its mana cost, you can't choose to cast it and pay unless another rule or effect allows you to cast that spell for a cost. Similarly, you can't waive a cost reduction unless that effect says you may.
+- 2019-10-04 (wotc): If an instant or sorcery spell has an adamant ability, you perform the spell's instructions in order. You don't perform the adamant instruction before the spell resolves or before any other effects printed above it.
+- 2019-10-04 (wotc): If the target nonland permanent is an illegal target by the time Turn into a Pumpkin tries to resolve, the spell won't resolve. You won't draw a card, and you won't create a Food if you spent three blue mana to cast the spell.
+- 2019-10-04 (wotc): If you copy a spell that has an adamant ability, no mana was spent to cast the copy at all, so that ability won't apply.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Some spells and abilities that create Food tokens may require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. You won't create any Food tokens.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

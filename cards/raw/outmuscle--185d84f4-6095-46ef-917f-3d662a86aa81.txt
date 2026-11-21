@@ -1,0 +1,9 @@
+name: Outmuscle
+oracle_id: 185d84f4-6095-46ef-917f-3d662a86aa81
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Put a +1/+1 counter on target creature you control, then it fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  Adamant — If at least three green mana was spent to cast this spell, the creature you control gains indestructible until end of turn.
+keywords: Adamant, Fight

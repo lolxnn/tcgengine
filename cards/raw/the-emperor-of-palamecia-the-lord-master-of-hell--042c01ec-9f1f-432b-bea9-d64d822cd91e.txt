@@ -1,0 +1,19 @@
+name: The Emperor of Palamecia // The Lord Master of Hell
+oracle_id: 042c01ec-9f1f-432b-bea9-d64d822cd91e
+layout: transform
+faces: 2
+face 1: The Emperor of Palamecia
+  mana_cost: {U}{R}
+  type_line: Legendary Creature — Human Noble Wizard
+  power/toughness: 2/2
+  oracle_text:
+    {T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell.
+    Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.
+face 2: The Lord Master of Hell
+  mana_cost: 
+  type_line: Legendary Creature — Demon Noble Wizard
+  power/toughness: 3/3
+  color_indicator: RU
+  oracle_text:
+    Starfall — Whenever The Lord Master of Hell attacks, it deals X damage to each opponent, where X is the number of noncreature, nonland cards in your graveyard.
+keywords: Starfall, Transform

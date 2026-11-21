@@ -1,0 +1,6 @@
+name: Lava Burst
+oracle_id: f7be3da5-55b2-46f2-a5aa-277dee242b94
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): A creature dealt damage by Lava Burst may be regenerated.
+- 2008-10-01 (wotc): Prevention and redirection effects will have no effect on damage dealt by Lava Burst to a creature. However, they will work on damage that Lava Burst would deal to a player.

@@ -1,0 +1,9 @@
+name: Revenant Patriarch
+oracle_id: 942f6260-055e-4cc7-bec6-3a46fd4b048e
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Spirit
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, if {W} was spent to cast it, target player skips their next combat phase.
+  This creature can't block.

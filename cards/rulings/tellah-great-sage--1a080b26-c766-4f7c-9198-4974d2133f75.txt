@@ -1,0 +1,6 @@
+name: Tellah, Great Sage
+oracle_id: 1a080b26-c766-4f7c-9198-4974d2133f75
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If Tellah is no longer on the battlefield when its ability resolves and eight or more mana was spent to cast the spell that caused its ability to trigger, the ability will still deal damage to each opponent.
+- 2025-06-06 (wotc): Tellah's ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

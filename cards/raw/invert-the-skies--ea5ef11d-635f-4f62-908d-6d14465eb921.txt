@@ -1,0 +1,7 @@
+name: Invert the Skies
+oracle_id: ea5ef11d-635f-4f62-908d-6d14465eb921
+layout: normal
+mana_cost: {3}{G/U}
+type_line: Instant
+oracle_text:
+  Creatures your opponents control lose flying until end of turn if {G} was spent to cast this spell, and creatures you control gain flying until end of turn if {U} was spent to cast this spell. (Do both if {G}{U} was spent.)

@@ -1,0 +1,10 @@
+name: Thunderdrum Soloist
+oracle_id: 43b5794a-4ed6-471d-bc45-22fac486895d
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dwarf Bard
+power/toughness: 1/3
+oracle_text:
+  Reach
+  Opus — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent. If five or more mana was spent to cast that spell, this creature deals 3 damage to each opponent instead.
+keywords: Reach, Opus

@@ -1,0 +1,10 @@
+name: Molten-Core Maestro
+oracle_id: 485233bf-dc4b-4f31-8dfb-5054aee70c08
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Bard
+power/toughness: 2/2
+oracle_text:
+  Menace
+  Opus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, add an amount of {R} equal to this creature's power.
+keywords: Menace, Opus

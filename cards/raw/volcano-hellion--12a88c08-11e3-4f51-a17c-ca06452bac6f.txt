@@ -1,0 +1,9 @@
+name: Volcano Hellion
+oracle_id: 12a88c08-11e3-4f51-a17c-ca06452bac6f
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Hellion
+power/toughness: 6/5
+oracle_text:
+  This creature has echo {X}, where X is your life total. (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
+  When this creature enters, it deals an amount of damage of your choice to you and target creature. The damage can't be prevented.

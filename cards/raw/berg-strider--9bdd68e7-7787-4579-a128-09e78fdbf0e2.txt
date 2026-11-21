@@ -1,0 +1,8 @@
+name: Berg Strider
+oracle_id: 9bdd68e7-7787-4579-a128-09e78fdbf0e2
+layout: normal
+mana_cost: {4}{U}
+type_line: Snow Creature — Giant Wizard
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, tap target artifact or creature an opponent controls. If {S} was spent to cast this spell, that permanent doesn't untap during its controller's next untap step. ({S} is mana from a snow source.)

@@ -1,0 +1,13 @@
+name: Alchemist's Talent
+oracle_id: 5a2dfff5-9dba-42f5-bcca-918c16f23807
+layout: class
+mana_cost: {3}{R}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  When this Class enters, create two tapped Treasure tokens.
+  {1}{R}: Level 2
+  Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."
+  {4}{R}: Level 3
+  Whenever you cast a spell, if mana from a Treasure was spent to cast it, this Class deals damage equal to that spell's mana value to each opponent.
+keywords: Treasure

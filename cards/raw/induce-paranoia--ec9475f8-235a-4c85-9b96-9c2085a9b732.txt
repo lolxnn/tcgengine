@@ -1,0 +1,8 @@
+name: Induce Paranoia
+oracle_id: ec9475f8-235a-4c85-9b96-9c2085a9b732
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. If {B} was spent to cast this spell, that spell's controller mills X cards, where X is the spell's mana value.
+keywords: Mill

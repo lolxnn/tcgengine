@@ -1,0 +1,9 @@
+name: Glimpse of Freedom
+oracle_id: 02d78e76-8151-4851-bb4e-e0a1fa98756f
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Draw a card.
+  Escape—{2}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Escape

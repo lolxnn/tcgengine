@@ -1,0 +1,10 @@
+name: Azorius Herald
+oracle_id: a0476da9-51b1-4cd3-90c4-ad01d0e4c3d6
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  This creature can't be blocked.
+  When this creature enters, you gain 4 life.
+  When this creature enters, sacrifice it unless {U} was spent to cast it.

@@ -1,0 +1,10 @@
+name: Loathsome Chimera
+oracle_id: fe983088-6e0d-4544-90bd-f5ebb95c3418
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Chimera
+power/toughness: 4/1
+oracle_text:
+  Escape—{4}{G}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with a +1/+1 counter on it.
+keywords: Escape

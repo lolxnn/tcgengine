@@ -1,0 +1,12 @@
+name: Elspeth, Sun's Nemesis
+oracle_id: faf296b0-59e5-4ec9-9912-e5e21c0ce9f5
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): After an escaped spell resolves, it returns to its owner's graveyard if it's not a permanent spell. If it is a permanent spell, it enters the battlefield and will return to its owner's graveyard if it dies later. Perhaps it will escape again—good underworld security is so hard to come by these days.
+- 2020-01-24 (wotc): Escape's permission doesn't change when you may cast the spell from your graveyard.
+- 2020-01-24 (wotc): If a card has multiple abilities giving you permission to cast it, such as two escape abilities or an escape ability and a flashback ability, you choose which one to apply. The others have no effect.
+- 2020-01-24 (wotc): If a card with escape is put into your graveyard during your turn, you'll be able to cast it right away if it's legal to do so, before an opponent can take any actions.
+- 2020-01-24 (wotc): If you activate a loyalty ability of Elspeth, she's put into your graveyard, and she escapes all in the same turn, she'll be a new permanent. You can activate one of her loyalty abilities even though she's represented by the same card.
+- 2020-01-24 (wotc): If you cast a spell with its escape permission, you can't choose to apply any other alternative costs or to cast it without paying its mana cost. If it has any additional costs, you must pay those.
+- 2020-01-24 (wotc): Once you begin casting a spell with escape, it immediately moves to the stack. Players can't take any other actions until you're done casting the spell.
+- 2020-01-24 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as an escape cost), add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was and no matter whether an alternative cost was paid.

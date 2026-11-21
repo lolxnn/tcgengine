@@ -1,0 +1,6 @@
+name: Arrow Storm
+oracle_id: a0ce2f5a-9c0b-4801-9105-72f84d8a4a1f
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Raid abilities care only that you attacked with a creature. It doesn't matter how many creatures you attacked with or which player, planeswalker, or battle those creatures attacked.
+- 2024-11-08 (wotc): Raid abilities evaluate the entire turn to see if you attacked with a creature. That creature doesn't have to still be on the battlefield. Similarly, the player, planeswalker, or battle it attacked doesn't have to still be in the game or on the battlefield.

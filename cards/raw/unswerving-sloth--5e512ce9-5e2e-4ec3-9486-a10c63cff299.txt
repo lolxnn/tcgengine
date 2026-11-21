@@ -1,0 +1,10 @@
+name: Unswerving Sloth
+oracle_id: 5e512ce9-5e2e-4ec3-9486-a10c63cff299
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Sloth Mount
+power/toughness: 5/5
+oracle_text:
+  Whenever this creature attacks while saddled, it gains indestructible until end of turn. Untap all creatures you control.
+  Saddle 4 (Tap any number of other creatures you control with total power 4 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

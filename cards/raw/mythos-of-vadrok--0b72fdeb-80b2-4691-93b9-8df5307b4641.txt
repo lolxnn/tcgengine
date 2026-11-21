@@ -1,0 +1,7 @@
+name: Mythos of Vadrok
+oracle_id: 0b72fdeb-80b2-4691-93b9-8df5307b4641
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Mythos of Vadrok deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers. If {W}{U} was spent to cast this spell, until your next turn, those permanents can't attack or block and their activated abilities can't be activated.

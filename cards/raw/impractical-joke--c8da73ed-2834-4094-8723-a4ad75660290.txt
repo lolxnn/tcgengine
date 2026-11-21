@@ -1,0 +1,7 @@
+name: Impractical Joke
+oracle_id: c8da73ed-2834-4094-8723-a4ad75660290
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Damage can't be prevented this turn. Impractical Joke deals 3 damage to up to one target creature or planeswalker.

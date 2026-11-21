@@ -1,0 +1,11 @@
+name: Venomsac Lagac
+oracle_id: 2fac62be-dcbe-409f-a362-f0e519ec14a9
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Lizard Mount
+power/toughness: 2/1
+oracle_text:
+  Deathtouch
+  Whenever this creature attacks while saddled, it gets +0/+3 until end of turn.
+  Saddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle, Deathtouch

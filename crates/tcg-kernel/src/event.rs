@@ -182,6 +182,10 @@ pub enum Event {
     },
     /// 509.1
     /// 509.1h, 509.3c: an attacking creature became blocked.
+    /// 509.1h: an attacking creature had no blockers declared.
+    AttackerUnblocked {
+        attacker: ObjectId,
+    },
     AttackerBlocked {
         attacker: ObjectId,
     },

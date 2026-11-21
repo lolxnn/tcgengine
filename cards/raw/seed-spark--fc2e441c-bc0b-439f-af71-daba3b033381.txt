@@ -1,0 +1,7 @@
+name: Seed Spark
+oracle_id: fc2e441c-bc0b-439f-af71-daba3b033381
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Destroy target artifact or enchantment. If {G} was spent to cast this spell, create two 1/1 green Saproling creature tokens.

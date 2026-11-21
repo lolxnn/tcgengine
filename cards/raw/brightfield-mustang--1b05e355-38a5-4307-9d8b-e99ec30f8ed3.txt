@@ -1,0 +1,10 @@
+name: Brightfield Mustang
+oracle_id: 1b05e355-38a5-4307-9d8b-e99ec30f8ed3
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Horse Mount
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks while saddled, untap it and put a +1/+1 counter on it.
+  Saddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

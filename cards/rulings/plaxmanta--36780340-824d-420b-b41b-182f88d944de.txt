@@ -1,0 +1,5 @@
+name: Plaxmanta
+oracle_id: 36780340-824d-420b-b41b-182f88d944de
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): If this enters in a way other than announcing it as a spell, then the appropriate mana can't have been paid, and you'll have to sacrifice it.

@@ -1,0 +1,10 @@
+name: Pyrewood Gearhulk
+oracle_id: c4c6083a-b0b5-4c6b-9f11-9f4fe38417c2
+layout: normal
+mana_cost: {2}{R}{R}{G}{G}
+type_line: Artifact Creature — Construct
+power/toughness: 7/7
+oracle_text:
+  Vigilance, menace
+  When this creature enters, other creatures you control get +2/+2 and gain vigilance and menace until end of turn. Damage can't be prevented this turn.
+keywords: Vigilance, Menace

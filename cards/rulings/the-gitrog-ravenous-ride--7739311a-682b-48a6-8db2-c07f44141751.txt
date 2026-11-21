@@ -1,0 +1,12 @@
+name: The Gitrog, Ravenous Ride
+oracle_id: 7739311a-682b-48a6-8db2-c07f44141751
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): "Saddle N" means "Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."
+- 2024-04-12 (wotc): "Saddled" isn't an ability that a creature has. It's just something true about that creature. It won't stop being saddled until the turn ends or it leaves the battlefield.
+- 2024-04-12 (wotc): An ability that triggers when a creature "attacks while saddled" will trigger only if that creature was saddled when it was declared as an attacker.
+- 2024-04-12 (wotc): Creatures with saddle can attack or block as normal even if they aren't saddled.
+- 2024-04-12 (wotc): If a permanent becomes a copy of a saddled Mount, the copy won't be saddled.
+- 2024-04-12 (wotc): Putting one or more land cards onto the battlefield with The Gitrog's triggered ability doesn't count as playing a land. It can put land cards onto the battlefield even if you've already played your land for the turn.
+- 2024-04-12 (wotc): Use the power of the sacrificed creature as it last existed on the battlefield to determine the value of X.
+- 2024-04-12 (wotc): You may activate a permanent's saddle ability even if that permanent is already saddled.

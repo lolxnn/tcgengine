@@ -1,0 +1,10 @@
+name: Urza's Rage
+oracle_id: 363f8c66-fe0c-44b9-987d-1d160e3f9c54
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Kicker {8}{R} (You may pay an additional {8}{R} as you cast this spell.)
+  This spell can't be countered.
+  Urza's Rage deals 3 damage to any target. If this spell was kicked, instead it deals 10 damage to that permanent or player and the damage can't be prevented.
+keywords: Kicker

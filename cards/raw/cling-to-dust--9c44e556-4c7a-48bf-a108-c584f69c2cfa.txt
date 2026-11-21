@@ -1,0 +1,9 @@
+name: Cling to Dust
+oracle_id: 9c44e556-4c7a-48bf-a108-c584f69c2cfa
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Exile target card from a graveyard. If it was a creature card, you gain 3 life. Otherwise, you draw a card.
+  Escape—{3}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Escape

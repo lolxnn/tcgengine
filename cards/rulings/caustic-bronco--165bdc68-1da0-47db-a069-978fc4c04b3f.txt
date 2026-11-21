@@ -1,0 +1,14 @@
+name: Caustic Bronco
+oracle_id: 165bdc68-1da0-47db-a069-978fc4c04b3f
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): An ability that triggers when a creature “attacks while saddled” will trigger only if that creature was saddled when it was declared as an attacker.
+- 2024-04-12 (wotc): Creatures with saddle can attack or block as normal even if they aren’t saddled.
+- 2024-04-12 (wotc): If Caustic Bronco isn’t on the battlefield as its triggered ability resolves, use whether it was saddled or not before it left the battlefield to determine who loses life.
+- 2024-04-12 (wotc): If a permanent becomes a copy of a saddled Mount, the copy won’t be saddled.
+- 2024-04-12 (wotc): If the revealed card doesn’t have a mana cost (because it’s a land card, for example), its mana value is 0.
+- 2024-04-12 (wotc): If the revealed card is a split card, that card’s mana value is based on the combined mana cost of its two halves.
+- 2024-04-12 (wotc): If the revealed card’s mana cost includes {X}, X is 0 for the purpose of determining its mana value.
+- 2024-04-12 (wotc): You may activate a permanent’s saddle ability even if that permanent is already saddled.
+- 2024-04-12 (wotc): “Saddle N” means “Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery.”
+- 2024-04-12 (wotc): “Saddled” isn’t an ability that a creature has. It’s just something true about that creature. It won’t stop being saddled until the turn ends or it leaves the battlefield.

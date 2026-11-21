@@ -1,0 +1,8 @@
+name: Banefire
+oracle_id: 5eff8a06-e0d6-435a-a7c0-db9f9d98636a
+layout: normal
+mana_cost: {X}{R}
+type_line: Sorcery
+oracle_text:
+  Banefire deals X damage to any target.
+  If X is 5 or more, this spell can't be countered and the damage can't be prevented.

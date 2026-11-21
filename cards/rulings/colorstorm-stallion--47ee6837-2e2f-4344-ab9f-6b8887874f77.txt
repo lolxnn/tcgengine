@@ -1,0 +1,8 @@
+name: Colorstorm Stallion
+oracle_id: 47ee6837-2e2f-4344-ab9f-6b8887874f77
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): An opus ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.
+- 2026-03-20 (wotc): In the unusual case where Colorstorm Stallion becomes a copy of something else while its triggered ability is on the stack but before it resolves, the token will enter as a copy of whatever Colorstorm Stallion is copying.
+- 2026-03-20 (wotc): The token copy will have Colorstorm Stallion's ability and will be able to create copies of itself.
+- 2026-03-20 (wotc): The token doesn't copy whether Colorstorm Stallion is tapped or untapped, whether it has any counters on it or Auras attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.

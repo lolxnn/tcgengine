@@ -1,0 +1,12 @@
+name: Spider-Punk
+oracle_id: 03bf7a90-78c1-4e83-8553-e22d85e49876
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 2/1
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+  Other Spiders you control have riot.
+  Spells and abilities can't be countered.
+  Damage can't be prevented.
+keywords: Riot

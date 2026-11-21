@@ -1,0 +1,7 @@
+name: Firespout
+oracle_id: eb2524ae-899a-4f91-9feb-0716cf689db3
+layout: normal
+mana_cost: {2}{R/G}
+type_line: Sorcery
+oracle_text:
+  Firespout deals 3 damage to each creature without flying if {R} was spent to cast this spell and 3 damage to each creature with flying if {G} was spent to cast this spell. (Do both if {R}{G} was spent.)

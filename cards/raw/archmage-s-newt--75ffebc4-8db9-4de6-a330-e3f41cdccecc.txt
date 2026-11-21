@@ -1,0 +1,10 @@
+name: Archmage's Newt
+oracle_id: 75ffebc4-8db9-4de6-a330-e3f41cdccecc
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Salamander Mount
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature deals combat damage to a player, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. That card gains flashback {0} until end of turn instead if this creature is saddled. (You may cast that card from your graveyard for its flashback cost. Then exile it.)
+  Saddle 3
+keywords: Saddle

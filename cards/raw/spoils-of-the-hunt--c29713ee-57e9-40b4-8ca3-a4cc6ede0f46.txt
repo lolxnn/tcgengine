@@ -1,0 +1,7 @@
+name: Spoils of the Hunt
+oracle_id: c29713ee-57e9-40b4-8ca3-a4cc6ede0f46
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Target creature you control gets +1/+0 until end of turn for each mana from a Treasure that was spent to cast this spell. Then that creature deals damage equal to its power to target creature an opponent controls.

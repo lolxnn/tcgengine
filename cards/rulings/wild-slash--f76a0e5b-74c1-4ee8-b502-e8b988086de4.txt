@@ -1,0 +1,6 @@
+name: Wild Slash
+oracle_id: f76a0e5b-74c1-4ee8-b502-e8b988086de4
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): If you control a creature with power 4 or greater as Wild Slash resolves, the ferocious ability will apply. Damage dealt that turn can't be prevented, even if you no longer control a creature with power 4 or greater as that damage would be dealt.
+- 2014-11-24 (wotc): Wild Slash's ferocious ability applies to all damage that would be dealt that turn, including the damage Wild Slash deals.

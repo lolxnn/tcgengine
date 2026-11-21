@@ -1,0 +1,7 @@
+name: Cankerous Thirst
+oracle_id: 724390aa-240d-4023-9dcb-6bdb2c2090f5
+layout: normal
+mana_cost: {3}{B/G}
+type_line: Instant
+oracle_text:
+  If {B} was spent to cast this spell, you may have target creature get -3/-3 until end of turn. If {G} was spent to cast this spell, you may have target creature get +3/+3 until end of turn. (Do both if {B}{G} was spent.)

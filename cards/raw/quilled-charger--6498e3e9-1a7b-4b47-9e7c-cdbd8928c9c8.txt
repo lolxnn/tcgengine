@@ -1,0 +1,10 @@
+name: Quilled Charger
+oracle_id: 6498e3e9-1a7b-4b47-9e7c-cdbd8928c9c8
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Porcupine Mount
+power/toughness: 4/3
+oracle_text:
+  Whenever this creature attacks while saddled, it gets +1/+2 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)
+  Saddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

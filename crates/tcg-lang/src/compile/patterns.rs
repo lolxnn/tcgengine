@@ -278,6 +278,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         }
         // (becomes-blocked NAME [PRED]) (509.3c): once per attacker, however many block it.
         "becomes-blocked" => object_kind(EventPattern::new(EventKind::AttackerBlocked), cx)?,
+        // 509.1h: (not-blocked x PRED), "attacks and isn't blocked".
+        "not-blocked" => object_kind(EventPattern::new(EventKind::AttackerUnblocked), cx)?,
         // (casts NAME [PRED] [:by PLAYERS]) (601.2i)
         "casts" => {
             let mut p = object_kind(EventPattern::new(EventKind::Cast), cx)?;

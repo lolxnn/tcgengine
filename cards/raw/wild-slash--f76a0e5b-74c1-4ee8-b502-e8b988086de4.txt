@@ -1,0 +1,9 @@
+name: Wild Slash
+oracle_id: f76a0e5b-74c1-4ee8-b502-e8b988086de4
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Ferocious — If you control a creature with power 4 or greater, damage can't be prevented this turn.
+  Wild Slash deals 2 damage to any target.
+keywords: Ferocious

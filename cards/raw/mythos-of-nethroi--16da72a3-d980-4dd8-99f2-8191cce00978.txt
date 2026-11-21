@@ -1,0 +1,7 @@
+name: Mythos of Nethroi
+oracle_id: 16da72a3-d980-4dd8-99f2-8191cce00978
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Destroy target nonland permanent if it's a creature or if {G}{W} was spent to cast this spell.

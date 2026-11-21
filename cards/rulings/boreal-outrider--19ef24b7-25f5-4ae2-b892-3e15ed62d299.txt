@@ -1,0 +1,12 @@
+name: Boreal Outrider
+oracle_id: 19ef24b7-25f5-4ae2-b892-3e15ed62d299
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): A creature affected by Boreal Outrider’s triggered ability will enter with only one additional +1/+1 counter on it, even if you spent more than one snow mana of the appropriate color(s) to cast it.
+- 2021-02-05 (wotc): If you control multiple Boreal Outriders, each of their triggered abilities will trigger separately. A creature could enter the battlefield with multiple +1/+1 counters on it this way, even if you spent only a single snow mana of the appropriate color(s) to cast the creature spell.
+- 2021-02-05 (wotc): Snow is a supertype, not a card type. It has no rules meaning or function by itself, but spells and abilities may refer to it.
+- 2021-02-05 (wotc): Snow isn’t a type of mana. If an effect says you may spend mana as though it were any type, you can’t pay for {S} using mana that wasn’t produced by a snow source.
+- 2021-02-05 (wotc): Some cards have additional effects for each {S} spent to cast them. You can cast these spells even if you don’t spend any snow mana to cast them; their additional effects simply won’t do anything.
+- 2021-02-05 (wotc): The Kaldheim set doesn’t have any cards with mana costs that include {S}, but some previous sets do. If an effect says such a spell costs {1} less to cast, that reduction doesn’t apply to any {S} costs. This is also true for activated abilities that include {S} in their activation costs and effects that reduce those costs.
+- 2021-02-05 (wotc): The {S} symbol is a generic mana symbol. It represents a cost that can be paid by one mana that was produced by a snow source. That mana can be any color or colorless.
+- 2021-02-05 (wotc): Unlike effects that care only whether or not you spent snow mana to cast a spell, Boreal Outrider cares about the color of that snow mana. It doesn’t matter which part of the total cost to cast the creature spell the snow mana was spent on, only that the spent snow mana matches one of the creature spell’s colors. For example, if a red creature spell has an additional cost to cast it and you spend red mana from a snow source to pay that cost, Boreal Outrider’s ability will trigger.

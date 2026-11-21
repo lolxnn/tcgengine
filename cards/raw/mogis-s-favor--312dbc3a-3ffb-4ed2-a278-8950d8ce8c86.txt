@@ -1,0 +1,10 @@
+name: Mogis's Favor
+oracle_id: 312dbc3a-3ffb-4ed2-a278-8950d8ce8c86
+layout: normal
+mana_cost: {B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/-1.
+  Escape—{2}{B}, Exile two other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Enchant, Escape

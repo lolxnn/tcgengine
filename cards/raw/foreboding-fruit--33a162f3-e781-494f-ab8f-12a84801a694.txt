@@ -1,0 +1,9 @@
+name: Foreboding Fruit
+oracle_id: 33a162f3-e781-494f-ab8f-12a84801a694
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Target player draws two cards and loses 2 life.
+  Adamant — If at least three black mana was spent to cast this spell, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Adamant, Food

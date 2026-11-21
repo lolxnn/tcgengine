@@ -1,0 +1,9 @@
+name: Rally for the Throne
+oracle_id: 0a557383-596b-4b8f-b81f-21706fef7b63
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Create two 1/1 white Human creature tokens.
+  Adamant — If at least three white mana was spent to cast this spell, you gain 1 life for each creature you control.
+keywords: Adamant

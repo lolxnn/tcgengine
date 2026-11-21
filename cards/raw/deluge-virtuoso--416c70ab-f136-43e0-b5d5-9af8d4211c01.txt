@@ -1,0 +1,10 @@
+name: Deluge Virtuoso
+oracle_id: 416c70ab-f136-43e0-b5d5-9af8d4211c01
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature gets +2/+2 until end of turn instead.
+keywords: Opus

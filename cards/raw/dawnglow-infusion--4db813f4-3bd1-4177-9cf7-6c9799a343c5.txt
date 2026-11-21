@@ -1,0 +1,7 @@
+name: Dawnglow Infusion
+oracle_id: 4db813f4-3bd1-4177-9cf7-6c9799a343c5
+layout: normal
+mana_cost: {X}{G/W}
+type_line: Sorcery
+oracle_text:
+  You gain X life if {G} was spent to cast this spell and X life if {W} was spent to cast this spell. (Do both if {G}{W} was spent.)

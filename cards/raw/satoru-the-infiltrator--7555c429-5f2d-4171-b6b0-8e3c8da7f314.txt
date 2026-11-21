@@ -1,0 +1,10 @@
+name: Satoru, the Infiltrator
+oracle_id: 7555c429-5f2d-4171-b6b0-8e3c8da7f314
+layout: normal
+mana_cost: {U}{B}
+type_line: Legendary Creature — Human Ninja Rogue
+power/toughness: 2/3
+oracle_text:
+  Menace
+  Whenever Satoru and/or one or more other nontoken creatures you control enter, if none of them were cast or no mana was spent to cast them, draw a card.
+keywords: Menace

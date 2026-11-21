@@ -1,0 +1,8 @@
+name: Ogre Savant
+oracle_id: 2ce12817-a7b5-475a-87d0-718d77349a6d
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Ogre Wizard
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, if {U} was spent to cast it, return target creature to its owner's hand.

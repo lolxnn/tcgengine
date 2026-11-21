@@ -1,0 +1,7 @@
+name: Void Mirror
+oracle_id: 08aaafc7-5fc0-4c28-a361-2a22536ec080
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a player casts a spell, if no colored mana was spent to cast it, counter that spell.

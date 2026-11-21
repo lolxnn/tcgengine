@@ -1,0 +1,7 @@
+name: Raggadragga, Goreguts Boss
+oracle_id: a7641ee0-9c0d-4201-9827-a775ed03797c
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Most mana abilities found on creatures are activated mana abilities. An activated mana ability is an activated ability that could produce mana as it resolves, does not require a target, and isn't a loyalty ability.
+- 2022-06-10 (wotc): Raggadragga's last ability can target any creature, including one that's untapped.
+- 2022-06-10 (wotc): Some creatures may have triggered mana abilities. A triggered mana ability is a triggered ability that could produce mana as it resolves, triggers on the resolution of an activated mana ability or on mana being added, and doesn't require a target.

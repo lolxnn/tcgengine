@@ -1,0 +1,7 @@
+name: Flash Conscription
+oracle_id: a2019c23-09b8-4b0f-8b91-d8137804cb95
+layout: normal
+mana_cost: {5}{R}
+type_line: Instant
+oracle_text:
+  Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn. If {W} was spent to cast this spell, the creature gains "Whenever this creature deals combat damage, you gain that much life" until end of turn.

@@ -1,0 +1,13 @@
+name: Fortune, Loyal Steed
+oracle_id: dc440b62-0bf0-4f23-9210-3550ff0a8d4d
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): "Saddle N" means "Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes saddled until end of turn. Activate only as a sorcery."
+- 2024-04-12 (wotc): "Saddled" isn't an ability that a creature has. It's just something true about that creature. It won't stop being saddled until the turn ends or it leaves the battlefield.
+- 2024-04-12 (wotc): An ability that triggers when a creature "attacks while saddled" will trigger only if that creature was saddled when it was declared as an attacker.
+- 2024-04-12 (wotc): Creatures with saddle can attack or block as normal even if they aren't saddled.
+- 2024-04-12 (wotc): Fortune's middle ability creates a delayed triggered ability that triggers at end of combat. This ability will trigger whether or not Fortune is still on the battlefield. If it's not, you can still exile up to one creature that saddled it that turn.
+- 2024-04-12 (wotc): If a permanent becomes a copy of a saddled Mount, the copy won't be saddled.
+- 2024-04-12 (wotc): The delayed triggered ability doesn't target any creature. You choose which other creature to exile, if any, as that ability is resolving. At that point, it's too late for any player to respond.
+- 2024-04-12 (wotc): Tokens exiled by the delayed triggered ability won't return to the battlefield. It's usually not a good idea to saddle Fortune if Fortune itself is a token.
+- 2024-04-12 (wotc): You may activate a permanent's saddle ability even if that permanent is already saddled.

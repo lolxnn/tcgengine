@@ -1,0 +1,11 @@
+name: The Prima Vista
+oracle_id: a09d9754-a321-4018-a237-e613e915b642
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Artifact — Vehicle
+power/toughness: 5/3
+oracle_text:
+  Flying
+  Whenever you cast a noncreature spell, if at least four mana was spent to cast it, The Prima Vista becomes an artifact creature until end of turn.
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Crew

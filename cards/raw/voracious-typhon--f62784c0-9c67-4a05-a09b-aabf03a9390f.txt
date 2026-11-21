@@ -1,0 +1,10 @@
+name: Voracious Typhon
+oracle_id: f62784c0-9c67-4a05-a09b-aabf03a9390f
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Snake Beast
+power/toughness: 4/4
+oracle_text:
+  Escape—{5}{G}{G}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with three +1/+1 counters on it.
+keywords: Escape

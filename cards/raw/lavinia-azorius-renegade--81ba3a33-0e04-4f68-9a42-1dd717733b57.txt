@@ -1,0 +1,9 @@
+name: Lavinia, Azorius Renegade
+oracle_id: 81ba3a33-0e04-4f68-9a42-1dd717733b57
+layout: normal
+mana_cost: {W}{U}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/2
+oracle_text:
+  Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls.
+  Whenever an opponent casts a spell, if no mana was spent to cast it, counter that spell.

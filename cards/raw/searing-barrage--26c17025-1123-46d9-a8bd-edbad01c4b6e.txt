@@ -1,0 +1,9 @@
+name: Searing Barrage
+oracle_id: 26c17025-1123-46d9-a8bd-edbad01c4b6e
+layout: normal
+mana_cost: {4}{R}
+type_line: Instant
+oracle_text:
+  Searing Barrage deals 5 damage to target creature.
+  Adamant — If at least three red mana was spent to cast this spell, Searing Barrage deals 3 damage to that creature's controller.
+keywords: Adamant

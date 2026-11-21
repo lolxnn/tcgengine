@@ -1205,6 +1205,8 @@ pub enum EventKind {
     BlockedBy,
     /// 509.3c: an attacking creature became blocked (once, however many creatures block it).
     AttackerBlocked,
+    /// 509.1h: an attacking creature had no blockers declared ("attacks and isn't blocked").
+    AttackerUnblocked,
     /// 509.3a: a creature blocks (once each combat, however many creatures it blocks).
     Blocks,
     /// 603.8: a state trigger (no event: its condition is checked).

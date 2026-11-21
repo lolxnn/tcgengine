@@ -1,0 +1,5 @@
+name: Court Hussar
+oracle_id: 74fedfc4-3eb7-4845-9d3e-9d5243a0062a
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): If this enters in a way other than announcing it as a spell, then the appropriate mana can't have been paid, and you'll have to sacrifice it.

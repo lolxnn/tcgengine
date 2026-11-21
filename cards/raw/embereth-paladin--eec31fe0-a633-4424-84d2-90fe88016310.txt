@@ -1,0 +1,10 @@
+name: Embereth Paladin
+oracle_id: eec31fe0-a633-4424-84d2-90fe88016310
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Knight
+power/toughness: 4/1
+oracle_text:
+  Haste
+  Adamant — If at least three red mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+keywords: Adamant, Haste

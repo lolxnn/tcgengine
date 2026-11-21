@@ -1,0 +1,7 @@
+name: Banefire
+oracle_id: 5eff8a06-e0d6-435a-a7c0-db9f9d98636a
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Banefire can be targeted by spells that try to counter it regardless of what the value of X is. If X is 5 or more, those spells will still resolve, but the part of their effect that would counter Banefire won’t do anything. Any other effects those spells have will work as normal.
+- 2018-07-13 (wotc): If its target is illegal by the time Banefire tries to resolve, the spell isn’t countered, but it doesn’t resolve. The target won’t be dealt damage.
+- 2018-07-13 (wotc): To determine whether it can be countered and its damage can be prevented, Banefire checks the number you chose for X, not the amount of mana you actually spent or the amount of damage it will actually deal.

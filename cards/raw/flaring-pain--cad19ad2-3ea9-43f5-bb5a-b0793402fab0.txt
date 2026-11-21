@@ -1,0 +1,9 @@
+name: Flaring Pain
+oracle_id: cad19ad2-3ea9-43f5-bb5a-b0793402fab0
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Damage can't be prevented this turn.
+  Flashback {R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

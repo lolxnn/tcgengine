@@ -1,0 +1,10 @@
+name: Spectacular Skywhale
+oracle_id: 6a6b19db-cdeb-4922-8642-5d872f90e7a1
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Creature — Elemental Whale
+power/toughness: 1/4
+oracle_text:
+  Flying
+  Opus — Whenever you cast an instant or sorcery spell, this creature gets +3/+0 until end of turn. If five or more mana was spent to cast that spell, put three +1/+1 counters on this creature instead.
+keywords: Flying, Opus

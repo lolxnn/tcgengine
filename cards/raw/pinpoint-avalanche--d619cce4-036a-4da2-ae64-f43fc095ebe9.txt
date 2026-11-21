@@ -1,0 +1,7 @@
+name: Pinpoint Avalanche
+oracle_id: d619cce4-036a-4da2-ae64-f43fc095ebe9
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Instant
+oracle_text:
+  Pinpoint Avalanche deals 4 damage to target creature. The damage can't be prevented.

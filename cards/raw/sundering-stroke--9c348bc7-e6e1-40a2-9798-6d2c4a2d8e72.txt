@@ -1,0 +1,7 @@
+name: Sundering Stroke
+oracle_id: 9c348bc7-e6e1-40a2-9798-6d2c4a2d8e72
+layout: normal
+mana_cost: {6}{R}
+type_line: Sorcery
+oracle_text:
+  Sundering Stroke deals 7 damage divided as you choose among one, two, or three targets. If at least seven red mana was spent to cast this spell, instead Sundering Stroke deals 7 damage to each of those permanents and/or players.

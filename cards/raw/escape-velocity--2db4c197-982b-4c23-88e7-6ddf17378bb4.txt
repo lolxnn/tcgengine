@@ -1,0 +1,10 @@
+name: Escape Velocity
+oracle_id: 2db4c197-982b-4c23-88e7-6ddf17378bb4
+layout: normal
+mana_cost: {R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+0 and has haste.
+  Escape—{1}{R}, Exile two other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Enchant, Escape

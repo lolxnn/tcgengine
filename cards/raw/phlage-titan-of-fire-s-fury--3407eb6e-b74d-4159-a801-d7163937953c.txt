@@ -1,0 +1,11 @@
+name: Phlage, Titan of Fire's Fury
+oracle_id: 3407eb6e-b74d-4159-a801-d7163937953c
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Elder Giant
+power/toughness: 6/6
+oracle_text:
+  When Phlage enters, sacrifice it unless it escaped.
+  Whenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life.
+  Escape—{R}{R}{W}{W}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Escape

@@ -1,0 +1,11 @@
+name: Fortune, Loyal Steed
+oracle_id: dc440b62-0bf0-4f23-9210-3550ff0a8d4d
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Beast Mount
+power/toughness: 2/4
+oracle_text:
+  When Fortune enters, scry 2.
+  Whenever Fortune attacks while saddled, at end of combat, exile it and up to one creature that saddled it this turn, then return those cards to the battlefield under their owner's control.
+  Saddle 1
+keywords: Saddle, Scry

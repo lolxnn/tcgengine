@@ -1,0 +1,9 @@
+name: Repel Intruders
+oracle_id: 94a241bf-5709-4890-8f06-017833869d62
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If you choose to target a creature spell, Repel Intruders has a target. If that target becomes illegal by the time Repel Intruders resolves, the entire spell won’t resolve. You won’t get any tokens.
+- 2008-05-01 (wotc): You choose whether or not to target a creature spell before you decide whether or not to spend {U} on Repel Intruders. You may target a creature spell and then not spend {U} to cast Repel Intruders; if you do, Repel Intruders simply won’t affect that creature spell. Similarly, if you don’t target a creature spell but then you spend {U} to cast Repel Intruders, that part of Repel Intruders has no effect.
+- 2016-06-08 (wotc): If this spell is copied, the copy will not have had any colors of mana paid for it, no matter what colors were spent on the original spell.
+- 2016-06-08 (wotc): This spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid mana symbol in its cost.
+- 2016-06-08 (wotc): This spell checks on resolution to see if any mana of the appropriate colors were spent to pay its cost. It doesn’t matter how much mana of that color was spent; the effect isn’t multiplied.

@@ -1,0 +1,11 @@
+name: Seraphic Steed
+oracle_id: 51622e89-aa5e-4dd6-a078-eb45e8ebb434
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Unicorn Mount
+power/toughness: 2/2
+oracle_text:
+  First strike, lifelink
+  Whenever this creature attacks while saddled, create a 3/3 white Angel creature token with flying.
+  Saddle 4 (Tap any number of other creatures you control with total power 4 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Lifelink, Saddle, First strike

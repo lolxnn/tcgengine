@@ -220,11 +220,24 @@ impl Game {
     }
 
     pub(super) fn finish_blockers(&mut self, declared: Vec<(ObjectId, ObjectId)>) -> Next {
+        // 509.1h: each attacking creature with no blockers declared is unblocked ("attacks and
+        // isn't blocked" triggers now).
+        let unblocked: Vec<Event> = self
+            .state
+            .combat()
+            .map(|k| {
+                k.attackers.iter().map(|a| a.0).filter(|a| !declared.iter().any(|d| d.1 == *a)).collect::<Vec<_>>()
+            })
+            .unwrap_or_default()
+            .into_iter()
+            .map(|attacker| Event::AttackerUnblocked { attacker })
+            .collect();
         if declared.is_empty() {
-            return Next::Pop;
+            return if unblocked.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, unblocked)) };
         }
         let mut events: Vec<Event> =
             declared.iter().map(|&(blocker, attacker)| Event::BlockerDeclared { blocker, attacker }).collect();
+        events.extend(unblocked);
         // 509.3c: each blocked attacker "becomes blocked" once, in the same batch.
         let mut blocked: Vec<ObjectId> = declared.iter().map(|d| d.1).collect();
         blocked.sort();

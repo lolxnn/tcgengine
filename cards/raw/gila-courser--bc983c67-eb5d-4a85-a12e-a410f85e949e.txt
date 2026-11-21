@@ -1,0 +1,10 @@
+name: Gila Courser
+oracle_id: bc983c67-eb5d-4a85-a12e-a410f85e949e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Lizard Mount
+power/toughness: 4/2
+oracle_text:
+  Whenever this creature attacks while saddled, exile the top card of your library. Until the end of your next turn, you may play that card.
+  Saddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

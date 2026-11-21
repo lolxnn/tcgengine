@@ -1,0 +1,9 @@
+name: Exhibition Tidecaller
+oracle_id: d32c9439-4c97-412b-83cc-6d9acb48be3c
+layout: normal
+mana_cost: {U}
+type_line: Creature — Djinn Wizard
+power/toughness: 0/2
+oracle_text:
+  Opus — Whenever you cast an instant or sorcery spell, target player mills three cards. If five or more mana was spent to cast that spell, that player mills ten cards instead.
+keywords: Mill, Opus

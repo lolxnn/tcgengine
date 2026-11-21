@@ -1,0 +1,12 @@
+name: Urza's Rage
+oracle_id: 363f8c66-fe0c-44b9-987d-1d160e3f9c54
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): A spell or ability that counters spells can still target Urza's Rage. When that spell or ability resolves, Urza's Rage won't be countered, but any additional effects of that spell or ability will still happen.
+- 2019-06-14 (wotc): If the target for Urza's Rage becomes an illegal target, the spell won't resolve and will be put into its owner's graveyard with no effect. This is true even if its damage can't be prevented and even though it can't be countered.
+- 2024-11-08 (wotc): If a card or token enters as a copy of a permanent, the new permanent isn't kicked, even if the original was.
+- 2024-11-08 (wotc): If a spell's kicker cost was paid, the spell is "kicked."
+- 2024-11-08 (wotc): If you copy a kicked spell on the stack, the copy is also kicked. If the copied spell is a permanent spell, the token the copy of that spell becomes when it enters is also kicked.
+- 2024-11-08 (wotc): If you put a permanent with a kicker ability onto the battlefield without casting it, you can't kick it.
+- 2024-11-08 (wotc): The kicker ability doesn't let you pay a kicker cost more than once.
+- 2024-11-08 (wotc): To determine a spell's total cost, start with the mana cost (or an alternative cost if another card's effect allows you to pay one instead), add any cost increases (such as kicker), then apply any cost reductions. The spell's mana value remains unchanged, no matter what the total cost to cast it was.

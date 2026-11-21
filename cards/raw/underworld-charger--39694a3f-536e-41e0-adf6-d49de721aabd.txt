@@ -1,0 +1,11 @@
+name: Underworld Charger
+oracle_id: 39694a3f-536e-41e0-adf6-d49de721aabd
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Nightmare Horse
+power/toughness: 3/3
+oracle_text:
+  This creature can't block.
+  Escape—{4}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with two +1/+1 counters on it.
+keywords: Escape

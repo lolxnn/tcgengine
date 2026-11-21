@@ -1,0 +1,9 @@
+name: Sundering Stroke
+oracle_id: 9c348bc7-e6e1-40a2-9798-6d2c4a2d8e72
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Each chosen target must receive at least 1 damage.
+- 2019-10-04 (wotc): If an effect allows you to cast Sundering Stroke without paying its mana cost, you can't choose to cast it and pay its cost unless another rule or effect allows you to cast it for a cost.
+- 2019-10-04 (wotc): If some of the targets become illegal for Sundering Stroke, the original division of damage still applies, but the damage that would have been dealt to illegal targets isn't dealt at all.
+- 2019-10-04 (wotc): Sundering Stroke checks what mana was actually spent to cast it. If an effect allows you to spend mana “as though it were mana” of any color or type, that will allow you to spend mana you couldn't otherwise spend, but it won't change what mana you spent to cast the spell.
+- 2019-10-04 (wotc): You must divide the damage as you announce Sundering Stroke, even if you intend to pay seven red mana to cast it. If you copy Sundering Stroke, no mana was spent to cast the copy at all, so the copy will deal the damage as divided.

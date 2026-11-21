@@ -1,0 +1,9 @@
+name: Desecrate Reality
+oracle_id: c9cd57f6-1f69-4ea1-9672-ca944759c7e8
+layout: normal
+mana_cost: {7}
+type_line: Instant
+oracle_text:
+  For each opponent, exile up to one target permanent that player controls with an even mana value. (Zero is even.)
+  Adamant — If at least three colorless mana was spent to cast this spell, return a permanent card with an odd mana value from your graveyard to the battlefield.
+keywords: Adamant

@@ -1,0 +1,10 @@
+name: Blazing Bomb
+oracle_id: 088acd15-029b-4091-960a-d5060a364ca9
+layout: normal
+mana_cost: {R}
+type_line: Creature — Elemental
+power/toughness: 1/1
+oracle_text:
+  Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on this creature.
+  Blow Up — {T}, Sacrifice this creature: It deals damage equal to its power to target creature. Activate only as a sorcery.
+keywords: Blow Up

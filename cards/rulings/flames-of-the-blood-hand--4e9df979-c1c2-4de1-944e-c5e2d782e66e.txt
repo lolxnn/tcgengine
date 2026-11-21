@@ -1,0 +1,6 @@
+name: Flames of the Blood Hand
+oracle_id: 4e9df979-c1c2-4de1-944e-c5e2d782e66e
+source: Scryfall rulings API
+
+- 2005-02-01 (wotc): The damage is unpreventable, and the targeted player’s life gain that turn is replaced with nothing.
+- 2005-02-01 (wotc): The replacement effect applies only to the target player, not to a permanent or player the damage might be redirected to.

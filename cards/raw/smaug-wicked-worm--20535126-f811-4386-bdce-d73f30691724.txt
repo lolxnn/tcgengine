@@ -1,0 +1,11 @@
+name: Smaug, Wicked Worm
+oracle_id: 20535126-f811-4386-bdce-d73f30691724
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When Smaug enters, create X tapped Treasure tokens, where X is the number of artifacts your opponents control.
+  Whenever you cast a spell, if mana from a Treasure was spent to cast it, you draw a card and lose 1 life.
+keywords: Flying, Treasure

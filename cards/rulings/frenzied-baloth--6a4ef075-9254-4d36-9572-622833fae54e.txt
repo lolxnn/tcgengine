@@ -1,0 +1,7 @@
+name: Frenzied Baloth
+oracle_id: 6a4ef075-9254-4d36-9572-622833fae54e
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): A spell or ability that counters spells can still target Frenzied Baloth. When that spell or ability resolves, Frenzied Baloth won’t be countered, but any additional effects of the countering spell or ability will still happen. The same is true for creature spells you control while you control Frenzied Baloth.
+- 2025-07-25 (wotc): Frenzied Baloth’s last ability only stops combat damage from being prevented by effects that specifically use the word “prevent.”
+- 2025-07-25 (wotc): Protection prevents damage, so protection will be unable to prevent combat damage while Frenzied Baloth is on the battlefield.

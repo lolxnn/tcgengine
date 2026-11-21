@@ -1,0 +1,9 @@
+name: Once and Future
+oracle_id: f666c38d-e601-4aa9-b140-4b6607bb12dd
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Return target card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile Once and Future.
+  Adamant — If at least three green mana was spent to cast this spell, instead return those cards to your hand and exile Once and Future.
+keywords: Adamant

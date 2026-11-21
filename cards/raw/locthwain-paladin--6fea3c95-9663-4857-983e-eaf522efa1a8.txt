@@ -1,0 +1,10 @@
+name: Locthwain Paladin
+oracle_id: 6fea3c95-9663-4857-983e-eaf522efa1a8
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Knight
+power/toughness: 3/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Adamant — If at least three black mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+keywords: Adamant, Menace

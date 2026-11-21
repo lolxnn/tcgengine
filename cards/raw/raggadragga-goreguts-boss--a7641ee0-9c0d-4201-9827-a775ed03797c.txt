@@ -1,0 +1,10 @@
+name: Raggadragga, Goreguts Boss
+oracle_id: a7641ee0-9c0d-4201-9827-a775ed03797c
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Human Boar
+power/toughness: 4/4
+oracle_text:
+  Each creature you control with a mana ability gets +2/+2.
+  Whenever a creature you control with a mana ability attacks, untap it.
+  Whenever you cast a spell, if at least seven mana was spent to cast it, untap target creature. It gets +7/+7 and gains trample until end of turn.

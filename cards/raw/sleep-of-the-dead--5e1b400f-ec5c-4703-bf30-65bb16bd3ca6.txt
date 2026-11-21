@@ -1,0 +1,9 @@
+name: Sleep of the Dead
+oracle_id: 5e1b400f-ec5c-4703-bf30-65bb16bd3ca6
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Tap target creature. It doesn't untap during its controller's next untap step.
+  Escape—{2}{U}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Escape

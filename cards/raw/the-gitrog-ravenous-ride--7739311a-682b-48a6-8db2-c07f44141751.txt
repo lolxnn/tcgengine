@@ -1,0 +1,11 @@
+name: The Gitrog, Ravenous Ride
+oracle_id: 7739311a-682b-48a6-8db2-c07f44141751
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Frog Horror Mount
+power/toughness: 6/5
+oracle_text:
+  Trample, haste
+  Whenever The Gitrog deals combat damage to a player, you may sacrifice a creature that saddled it this turn. If you do, draw X cards, then put up to X land cards from your hand onto the battlefield tapped, where X is the sacrificed creature's power.
+  Saddle 1
+keywords: Saddle, Haste, Trample

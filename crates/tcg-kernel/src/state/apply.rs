@@ -269,7 +269,7 @@ impl State {
                 }
             }
             // 509.3c: a trigger point; the blocks themselves are recorded by BlockerDeclared.
-            Event::AttackerBlocked { .. } | Event::Blocks { .. } => {}
+            Event::AttackerBlocked { .. } | Event::AttackerUnblocked { .. } | Event::Blocks { .. } => {}
             Event::BlockerDeclared { blocker, attacker } => {
                 let c = self.core.combat.get_or_insert_with(Combat::default);
                 c.blocks.push((*blocker, *attacker));

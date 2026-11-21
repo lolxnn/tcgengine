@@ -1,0 +1,7 @@
+name: Torrent of Souls
+oracle_id: 3ec1b309-8c26-4dc4-b4c3-f97c2c3f8a68
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): If this spell is copied, the copy will not have had any colors of mana paid for it, no matter what colors were spent on the original spell.
+- 2016-06-08 (wotc): This spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid mana symbol in its cost.
+- 2016-06-08 (wotc): This spell checks on resolution to see if any mana of the appropriate colors were spent to pay its cost. It doesn’t matter how much mana of that color was spent; the effect isn’t multiplied.

@@ -1,0 +1,11 @@
+name: Alacrian Jaguar
+oracle_id: caeb4ec1-a8ba-4ac4-ad32-edbc671e5a39
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Cat Mount
+power/toughness: 4/4
+oracle_text:
+  Vigilance
+  Whenever this creature attacks while saddled, it gets +2/+2 until end of turn.
+  Saddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle, Vigilance

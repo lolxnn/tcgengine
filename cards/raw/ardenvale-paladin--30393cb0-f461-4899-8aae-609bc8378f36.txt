@@ -1,0 +1,9 @@
+name: Ardenvale Paladin
+oracle_id: 30393cb0-f461-4899-8aae-609bc8378f36
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/5
+oracle_text:
+  Adamant — If at least three white mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+keywords: Adamant

@@ -1,0 +1,12 @@
+name: Cankerous Thirst
+oracle_id: 724390aa-240d-4023-9dcb-6bdb2c2090f5
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): As you cast Cankerous Thirst, you must target a creature for the first effect and you must target a creature for the second effect. Both targets may be the same. As Cankerous Thirst resolves, you decide whether to apply either effect.
+- 2008-08-01 (wotc): If the spell is copied, the copy will never have had mana of the stated color paid for it, no matter what colors were spent on the original spell.
+- 2008-08-01 (wotc): If the spell is copied, the copy will never have had mana of the stated color paid for it, no matter what colors were spent on the original spell.
+- 2008-08-01 (wotc): The spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid part of its cost.
+- 2008-08-01 (wotc): The spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid part of its cost.
+- 2008-08-01 (wotc): The spell checks on resolution to see if any mana of the stated colors was spent to pay its cost. If so, it doesn't matter how much mana of that color was spent.
+- 2008-08-01 (wotc): The spell checks on resolution to see if any mana of the stated colors was spent to pay its cost. If so, it doesn't matter how much mana of that color was spent.
+- 2008-08-01 (wotc): When you cast the spell, you choose its targets before you pay for it.

@@ -1,0 +1,9 @@
+name: Clockwork Servant
+oracle_id: 67dae813-907e-456d-9e91-2d7c85f1d574
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Gnome
+power/toughness: 2/3
+oracle_text:
+  Adamant — When this creature enters, if at least three mana of the same color was spent to cast it, draw a card.
+keywords: Adamant

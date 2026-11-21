@@ -1,0 +1,9 @@
+name: Muse Seeker
+oracle_id: 31f3d37f-e613-427f-b34c-cc87611ea078
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Elf Wizard
+power/toughness: 1/2
+oracle_text:
+  Opus — Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless five or more mana was spent to cast that spell.
+keywords: Opus

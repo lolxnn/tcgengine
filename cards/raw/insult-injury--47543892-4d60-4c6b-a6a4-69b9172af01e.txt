@@ -1,0 +1,16 @@
+name: Insult // Injury
+oracle_id: 47543892-4d60-4c6b-a6a4-69b9172af01e
+layout: split
+faces: 2
+face 1: Insult
+  mana_cost: {2}{R}
+  type_line: Sorcery
+  oracle_text:
+    Damage can't be prevented this turn. If a source you control would deal damage this turn, it deals double that damage instead.
+face 2: Injury
+  mana_cost: {2}{R}
+  type_line: Sorcery
+  oracle_text:
+    Aftermath (Cast this spell only from your graveyard. Then exile it.)
+    Injury deals 2 damage to target creature and 2 damage to target player or planeswalker.
+keywords: Double, Aftermath

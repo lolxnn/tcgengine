@@ -1,0 +1,11 @@
+name: Patagia Viper
+oracle_id: b9985370-d908-431c-ad33-ec532fe07d1f
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Snake
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature enters, create two 1/1 green and blue Snake creature tokens.
+  When this creature enters, sacrifice it unless {U} was spent to cast it.
+keywords: Flying

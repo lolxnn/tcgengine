@@ -1,0 +1,20 @@
+name: Bloodbraid Challenger
+oracle_id: 6e111622-c7cc-49cf-83e8-3555e06518c1
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A spell's mana value is determined only by its mana cost. Ignore any alternative costs, additional costs, cost increases, or cost reductions.
+- 2024-06-07 (wotc): After an escaped spell resolves, it returns to its owner's graveyard if it's not a permanent spell. If it is a permanent spell, it enters the battlefield and will return to its owner's graveyard if it dies later. It can escape again.
+- 2024-06-07 (wotc): Cascade triggers when you cast the spell, meaning that it resolves before that spell. If you end up casting the exiled card, it will go on the stack above the spell with cascade.
+- 2024-06-07 (wotc): Due to a 2021 rules change to cascade, not only do you stop exiling cards if you exile a nonland card with lesser mana value than the spell with cascade, but the resulting spell you cast must also have lesser mana value. Previously, in cases where a card's mana value differed from the resulting spell, such as with some modal double-faced cards or cards with an Adventure, you could cast a spell with a higher mana value than the exiled card.
+- 2024-06-07 (wotc): Escape's permission doesn't change when you may cast the spell from your graveyard.
+- 2024-06-07 (wotc): If a card has multiple abilities giving you permission to cast it, such as two escape abilities or an escape ability and a flashback ability, you choose which one to apply. The others have no effect.
+- 2024-06-07 (wotc): If a card with escape is put into your graveyard during your turn, you'll be able to cast it right away if it's legal to do so, before an opponent can take any actions.
+- 2024-06-07 (wotc): If a spell with cascade is countered, the cascade ability will still resolve normally.
+- 2024-06-07 (wotc): If the card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2024-06-07 (wotc): If you cast a card "without paying its mana cost," you can't choose to cast it for any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, you must pay those to cast the card.
+- 2024-06-07 (wotc): If you cast a spell with its escape permission, you can't choose to apply any other alternative costs or to cast it without paying its mana cost. If it has any additional costs, you must pay those.
+- 2024-06-07 (wotc): Once you begin casting a spell with escape, it immediately moves to the stack. Players can't take any other actions until you're done casting the spell.
+- 2024-06-07 (wotc): The mana value of a split card is determined by the combined mana cost of its two halves. If cascade allows you to cast a split card, you may cast either half but not both halves.
+- 2024-06-07 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as an escape cost), add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was and no matter whether an alternative cost was paid.
+- 2024-06-07 (wotc): When the cascade ability resolves, you must exile cards. The only optional part of the ability is whether or not you cast the last card exiled.
+- 2024-06-07 (wotc): You exile the cards face up. All players will be able to see them.

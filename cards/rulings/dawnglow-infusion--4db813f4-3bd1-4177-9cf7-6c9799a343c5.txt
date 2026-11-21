@@ -1,0 +1,9 @@
+name: Dawnglow Infusion
+oracle_id: 4db813f4-3bd1-4177-9cf7-6c9799a343c5
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If you spent both {G} and {W} to cast Dawnglow Infusion, you’ll gain (X + X) life. An ability that triggers whenever you gain life will trigger just once.
+- 2008-05-01 (wotc): Whether you choose to spend both {G} and {W} to cast Dawnglow Infusion has no bearing on the value of X. For example, say you decide that X is 4 and you’ll spend {G} on {G/W}. If you end up spending {W}{W}{R}{R}{G} to pay the cost, X is still 4 and you’ve spent both {G} and {W}. You’ll gain a total of 8 life.
+- 2016-06-08 (wotc): If this spell is copied, the copy will not have had any colors of mana paid for it, no matter what colors were spent on the original spell.
+- 2016-06-08 (wotc): This spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid mana symbol in its cost.
+- 2016-06-08 (wotc): This spell checks on resolution to see if any mana of the appropriate colors were spent to pay its cost. It doesn’t matter how much mana of that color was spent; the effect isn’t multiplied.

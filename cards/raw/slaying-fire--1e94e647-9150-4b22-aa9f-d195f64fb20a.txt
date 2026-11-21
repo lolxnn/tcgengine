@@ -1,0 +1,9 @@
+name: Slaying Fire
+oracle_id: 1e94e647-9150-4b22-aa9f-d195f64fb20a
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Slaying Fire deals 3 damage to any target.
+  Adamant — If at least three red mana was spent to cast this spell, it deals 4 damage instead.
+keywords: Adamant

@@ -1,0 +1,10 @@
+name: Bounding Felidar
+oracle_id: b00f316d-7c82-40e6-80e5-9f36434590a3
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Cat Beast Mount
+power/toughness: 4/7
+oracle_text:
+  Whenever this creature attacks while saddled, put a +1/+1 counter on each other creature you control. You gain 1 life for each of those creatures.
+  Saddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

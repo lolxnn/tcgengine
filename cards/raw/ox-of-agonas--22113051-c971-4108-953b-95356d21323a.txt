@@ -1,0 +1,11 @@
+name: Ox of Agonas
+oracle_id: 22113051-c971-4108-953b-95356d21323a
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Ox
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, discard your hand, then draw three cards.
+  Escape—{R}{R}, Exile eight other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with a +1/+1 counter on it.
+keywords: Escape

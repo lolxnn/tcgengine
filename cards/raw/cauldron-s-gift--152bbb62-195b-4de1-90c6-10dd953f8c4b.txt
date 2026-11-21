@@ -1,0 +1,9 @@
+name: Cauldron's Gift
+oracle_id: 152bbb62-195b-4de1-90c6-10dd953f8c4b
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Adamant — If at least three black mana was spent to cast this spell, mill four cards.
+  You may choose a creature card in your graveyard. If you do, return it to the battlefield with an additional +1/+1 counter on it.
+keywords: Adamant, Mill

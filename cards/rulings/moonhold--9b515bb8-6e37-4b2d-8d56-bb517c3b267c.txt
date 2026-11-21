@@ -1,0 +1,13 @@
+name: Moonhold
+oracle_id: 9b515bb8-6e37-4b2d-8d56-bb517c3b267c
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): If the spell is copied, the copy will never have had mana of the stated color paid for it, no matter what colors were spent on the original spell.
+- 2008-08-01 (wotc): If the spell is copied, the copy will never have had mana of the stated color paid for it, no matter what colors were spent on the original spell.
+- 2008-08-01 (wotc): Moonhold doesn't stop effects that "put a card onto the battlefield."
+- 2008-08-01 (wotc): Moonhold is not a counterspell. It will have no effect on creature spells the targeted player cast before Moonhold resolved.
+- 2008-08-01 (wotc): The spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid part of its cost.
+- 2008-08-01 (wotc): The spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid part of its cost.
+- 2008-08-01 (wotc): The spell checks on resolution to see if any mana of the stated colors was spent to pay its cost. If so, it doesn't matter how much mana of that color was spent.
+- 2008-08-01 (wotc): The spell checks on resolution to see if any mana of the stated colors was spent to pay its cost. If so, it doesn't matter how much mana of that color was spent.
+- 2008-08-01 (wotc): When you cast the spell, you choose its targets before you pay for it.

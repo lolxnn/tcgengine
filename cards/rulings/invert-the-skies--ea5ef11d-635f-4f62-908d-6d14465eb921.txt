@@ -1,0 +1,9 @@
+name: Invert the Skies
+oracle_id: ea5ef11d-635f-4f62-908d-6d14465eb921
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): If a creature changes controllers later in the turn, that won't change how Invert the Skies affected it.
+- 2008-08-01 (wotc): If the spell is copied, the copy will never have had mana of the stated color paid for it, no matter what colors were spent on the original spell.
+- 2008-08-01 (wotc): Invert the Skies affects only creatures on the battlefield at the time it resolves. If a creature enters later that turn, it won't be affected.
+- 2008-08-01 (wotc): The spell cares about what mana was spent to pay its total cost, not just what mana was spent to pay the hybrid part of its cost.
+- 2008-08-01 (wotc): The spell checks on resolution to see if any mana of the stated colors was spent to pay its cost. If so, it doesn't matter how much mana of that color was spent.

@@ -1,0 +1,10 @@
+name: Shrieking Grotesque
+oracle_id: 20c8b03c-303d-4e19-96ec-3fabae843352
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Gargoyle
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature enters, if {B} was spent to cast it, target player discards a card.
+keywords: Flying

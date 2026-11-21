@@ -1,0 +1,6 @@
+name: Molten-Core Maestro
+oracle_id: 485233bf-dc4b-4f31-8dfb-5054aee70c08
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): An opus ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.
+- 2026-03-20 (wotc): Molten-Core Maestro's last ability is not a mana ability. It uses the stack and can be responded to.

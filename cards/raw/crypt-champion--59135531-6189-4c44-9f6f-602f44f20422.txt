@@ -1,0 +1,11 @@
+name: Crypt Champion
+oracle_id: 59135531-6189-4c44-9f6f-602f44f20422
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  Double strike
+  When this creature enters, each player puts a creature card with mana value 3 or less from their graveyard onto the battlefield.
+  When this creature enters, sacrifice it unless {R} was spent to cast it.
+keywords: Double strike

@@ -1,0 +1,5 @@
+name: Boros Fury-Shield
+oracle_id: 20eff2ce-f26d-48a2-8a1f-435a7e2968c8
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If red mana was spent, Boros Fury-Shield, not the target creature, deals the damage to the creature’s controller.

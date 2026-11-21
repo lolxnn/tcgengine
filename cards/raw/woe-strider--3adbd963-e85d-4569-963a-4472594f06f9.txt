@@ -1,0 +1,12 @@
+name: Woe Strider
+oracle_id: 3adbd963-e85d-4569-963a-4472594f06f9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Horror
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, create a 0/1 white Goat creature token.
+  Sacrifice another creature: Scry 1.
+  Escape—{3}{B}{B}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with two +1/+1 counters on it.
+keywords: Escape, Scry

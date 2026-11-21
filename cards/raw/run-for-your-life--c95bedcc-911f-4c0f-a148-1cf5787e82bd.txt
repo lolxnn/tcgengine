@@ -1,0 +1,9 @@
+name: Run for Your Life
+oracle_id: c95bedcc-911f-4c0f-a148-1cf5787e82bd
+layout: normal
+mana_cost: {U}{R}
+type_line: Instant
+oracle_text:
+  One or two target creatures each gain haste until end of turn. They can't be blocked this turn except by creatures with haste.
+  Escape—{2}{U}{R}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Escape

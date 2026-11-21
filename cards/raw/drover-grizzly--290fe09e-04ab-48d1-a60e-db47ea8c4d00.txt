@@ -1,0 +1,10 @@
+name: Drover Grizzly
+oracle_id: 290fe09e-04ab-48d1-a60e-db47ea8c4d00
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Bear Mount
+power/toughness: 4/2
+oracle_text:
+  Whenever this creature attacks while saddled, creatures you control gain trample until end of turn.
+  Saddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

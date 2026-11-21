@@ -1,0 +1,12 @@
+name: Elspeth, Sun's Nemesis
+oracle_id: faf296b0-59e5-4ec9-9912-e5e21c0ce9f5
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Planeswalker — Elspeth
+loyalty: 5
+oracle_text:
+  −1: Up to two target creatures you control each get +2/+1 until end of turn.
+  −2: Create two 1/1 white Human Soldier creature tokens.
+  −3: You gain 5 life.
+  Escape—{4}{W}{W}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Escape

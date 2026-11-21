@@ -1,0 +1,5 @@
+name: Vigor Mortis
+oracle_id: 6de27cba-5500-4448-abef-68e69fe519dc
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): The +1/+1 counter from this ability is in addition to any other counters the creature enters with.

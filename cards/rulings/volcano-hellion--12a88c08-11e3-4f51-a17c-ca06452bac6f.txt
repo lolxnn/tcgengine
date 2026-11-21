@@ -1,0 +1,6 @@
+name: Volcano Hellion
+oracle_id: 12a88c08-11e3-4f51-a17c-ca06452bac6f
+source: Scryfall rulings API
+
+- 2007-02-01 (wotc): As Volcano Hellion's "enters" ability resolves, you choose a number. Volcano Hellion deals that amount of damage to you and to the targeted creature. You may choose 0.
+- 2007-02-01 (wotc): Volcano Hellion's echo cost constantly changes; it's not locked in when it enters. The echo cost you pay is equal to your life total as the echo triggered ability resolves.

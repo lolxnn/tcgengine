@@ -6,7 +6,3 @@ type_line: Instant
 oracle_text:
   This spell can't be countered.
   Combust deals 5 damage to target white or blue creature. The damage can't be prevented.
-
-engine triage (heuristic; `tcg check` is authoritative):
-  needs spell effect: "~ can't be countered."
-  needs spell effect: "~ deals 5 damage to target white or blue creature. The damage can't be prevented."

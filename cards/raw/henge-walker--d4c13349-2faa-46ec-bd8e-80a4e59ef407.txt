@@ -1,0 +1,9 @@
+name: Henge Walker
+oracle_id: d4c13349-2faa-46ec-bd8e-80a4e59ef407
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Golem
+power/toughness: 2/2
+oracle_text:
+  Adamant — If at least three mana of the same color was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+keywords: Adamant

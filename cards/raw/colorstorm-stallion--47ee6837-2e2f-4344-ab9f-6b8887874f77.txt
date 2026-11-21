@@ -1,0 +1,10 @@
+name: Colorstorm Stallion
+oracle_id: 47ee6837-2e2f-4344-ab9f-6b8887874f77
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Creature — Elemental Horse
+power/toughness: 3/3
+oracle_text:
+  Ward {1}, haste
+  Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, create a token that's a copy of this creature.
+keywords: Haste, Ward, Opus

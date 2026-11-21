@@ -1,0 +1,10 @@
+name: Alchemist's Gambit
+oracle_id: 271d8db6-8606-46d7-9812-75aa22fcfd8e
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Cleave {4}{U}{U}{R} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)
+  Take an extra turn after this one. During that turn, damage can't be prevented. [At the beginning of that turn's end step, you lose the game.]
+  Exile Alchemist's Gambit.
+keywords: Cleave

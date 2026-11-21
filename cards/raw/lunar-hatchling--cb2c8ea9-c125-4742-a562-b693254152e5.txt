@@ -1,0 +1,11 @@
+name: Lunar Hatchling
+oracle_id: cb2c8ea9-c125-4742-a562-b693254152e5
+layout: normal
+mana_cost: {4}{G}{U}
+type_line: Creature — Alien Beast
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)
+  Escape—{4}{G}{U}, Exile a land you control, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Flying, Landcycling, Trample, Basic landcycling, Escape, Typecycling, Cycling

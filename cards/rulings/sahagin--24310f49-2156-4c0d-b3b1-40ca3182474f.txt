@@ -1,0 +1,6 @@
+name: Sahagin
+oracle_id: 24310f49-2156-4c0d-b3b1-40ca3182474f
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Once Sahagin has been blocked, casting a noncreature spell in order to cause Sahagin's ability to trigger won't cause Sahagin to become unblocked.
+- 2025-06-06 (wotc): Sahagin's ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

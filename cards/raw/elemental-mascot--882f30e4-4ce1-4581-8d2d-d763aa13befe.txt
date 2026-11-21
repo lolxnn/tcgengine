@@ -1,0 +1,10 @@
+name: Elemental Mascot
+oracle_id: 882f30e4-4ce1-4581-8d2d-d763aa13befe
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Creature — Elemental Bird
+power/toughness: 1/4
+oracle_text:
+  Flying, vigilance
+  Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn. If five or more mana was spent to cast that spell, exile the top card of your library. You may play that card until the end of your next turn.
+keywords: Flying, Vigilance, Opus

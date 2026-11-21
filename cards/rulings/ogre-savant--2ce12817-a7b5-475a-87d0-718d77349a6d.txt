@@ -1,0 +1,6 @@
+name: Ogre Savant
+oracle_id: 2ce12817-a7b5-475a-87d0-718d77349a6d
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): If {U} was spent to cast Ogre Savant and no other creatures are on the battlefield, the Ogre will have to return itself.
+- 2006-02-01 (wotc): The ability is not optional.

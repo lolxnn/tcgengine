@@ -1,0 +1,11 @@
+name: Congregation Gryff
+oracle_id: 376cbc85-2941-4d97-b031-bffff86550e7
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Hippogriff Mount
+power/toughness: 1/4
+oracle_text:
+  Flying, lifelink
+  Whenever this creature attacks while saddled, it gets +X/+X until end of turn, where X is the number of Mounts you control.
+  Saddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Flying, Lifelink, Saddle

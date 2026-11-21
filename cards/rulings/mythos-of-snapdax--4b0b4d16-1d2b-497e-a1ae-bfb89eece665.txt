@@ -1,0 +1,12 @@
+name: Mythos of Snapdax
+oracle_id: 4b0b4d16-1d2b-497e-a1ae-bfb89eece665
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): As Mythos of Snapdax resolves, first you choose which permanents you control won’t be sacrificed, then each other player in turn order does the same, knowing the choices made before them. Then each nonland permanent not chosen is sacrificed at the same time.
+- 2020-04-17 (wotc): If an effect allows you to cast a spell without paying its mana cost, you can’t choose to cast it and pay unless another rule or effect allows you to cast that spell for a cost. Similarly, you can’t waive a cost reduction unless that effect says you may.
+- 2020-04-17 (wotc): If an effect copies the Mythos spell, no mana was spent to cast the copy, so the copy won’t receive the bonus.
+- 2020-04-17 (wotc): If you control a permanent with more than one type, you may choose it for each of those types. For example, you could choose an artifact creature as the artifact you keep and also as the creature you keep.
+- 2020-04-17 (wotc): If you’re choosing the permanents for each player, your choices must still be legal. For example, you can’t decline to choose a creature a player will keep if that player controls a creature.
+- 2020-04-17 (wotc): Lands with another permanent type can’t be chosen and won’t be sacrificed.
+- 2020-04-17 (wotc): The abilities of the Mythos check what colors of mana were spent to cast the spell. It’s not an alternative cost to cast the spell.
+- 2020-04-17 (wotc): The ability checks what mana was actually spent to cast a spell. If an effect allows you to spend mana “as though it were mana” of any color or type, that allows you to spend mana you couldn’t otherwise spend, but it doesn’t change what mana you spent to cast the spell.

@@ -1,0 +1,11 @@
+name: Giant Beaver
+oracle_id: 2a4b42b3-6a95-41e1-9741-b35723d8da73
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Beaver Mount
+power/toughness: 4/4
+oracle_text:
+  Vigilance
+  Whenever this creature attacks while saddled, put a +1/+1 counter on target creature that saddled it this turn.
+  Saddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle, Vigilance

@@ -1,0 +1,10 @@
+name: Rambling Possum
+oracle_id: 4b100e6f-6c19-49d2-b9c4-613d63d42151
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Possum Mount
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks while saddled, it gets +1/+2 until end of turn. Then you may return any number of creatures that saddled it this turn to their owner's hand.
+  Saddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

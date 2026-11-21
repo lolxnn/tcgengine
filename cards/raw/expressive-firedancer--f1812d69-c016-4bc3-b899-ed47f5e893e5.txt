@@ -1,0 +1,9 @@
+name: Expressive Firedancer
+oracle_id: f1812d69-c016-4bc3-b899-ed47f5e893e5
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Sorcerer
+power/toughness: 2/2
+oracle_text:
+  Opus — Whenever you cast an instant or sorcery spell, this creature gets +1/+1 until end of turn. If five or more mana was spent to cast that spell, this creature also gains double strike until end of turn.
+keywords: Opus

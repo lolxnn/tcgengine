@@ -1,0 +1,7 @@
+name: Impractical Joke
+oracle_id: c8da73ed-2834-4094-8723-a4ad75660290
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Impractical Joke only stops damage from being prevented by effects that specifically use the word "prevent."
+- 2026-03-20 (wotc): Protection prevents damage, so protection abilities will be unable to prevent damage during a turn in which Impractical Joke has resolved. However, this won't allow spells or abilities to target permanents they wouldn't ordinarily be able to target because of protection, even if that spell or ability would deal damage to those permanents.
+- 2026-03-20 (wotc): You don't have to choose a target for Impractical Joke. However, if you do and the target is illegal as Impractical Joke tries to resolve, it won't resolve and none of its effects will happen. Damage can still be prevented this turn.

@@ -227,6 +227,7 @@ fn golden_hash_is_pinned() {
     // 2026-11-21: the state records prepared permanents and their copies (723.3); the previous
     // hash returns without them.
     // Re-pinned 2026-11-21 again: the log records excess damage (120.10) and keyword actions
-    // (701.22d); the previous hash returns without those events.
-    assert_eq!(hex, "3e310ec546eecaca28673a1ecf82f42c", "if intentional, re-pin here and nowhere else");
+    // (701.22d); the previous hash returns without those events. Again: unblocked attackers
+    // (509.1h) are logged; the previous hash returns without them.
+    assert_eq!(hex, "4a30abf7c3435c0b4383102d982f911d", "if intentional, re-pin here and nowhere else");
 }

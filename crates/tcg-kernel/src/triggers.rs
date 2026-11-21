@@ -131,6 +131,7 @@ pub(crate) fn triggerable(k: EventKind) -> bool {
         | EventKind::BlockerDeclared
         | EventKind::BlockedBy
         | EventKind::AttackerBlocked
+        | EventKind::AttackerUnblocked
         | EventKind::Blocks
         | EventKind::State
         | EventKind::ControlLost
@@ -717,7 +718,8 @@ impl Game {
                 set(env, p.object, Value::Object(*blocker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *blocker, q))
             }
-            (EventKind::AttackerBlocked, Event::AttackerBlocked { attacker }) => {
+            (EventKind::AttackerUnblocked, Event::AttackerUnblocked { attacker })
+            | (EventKind::AttackerBlocked, Event::AttackerBlocked { attacker }) => {
                 set(env, p.object, Value::Object(*attacker));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *attacker, q))
             }
@@ -1016,6 +1018,7 @@ mod tests {
             EventKind::BlockerDeclared,
             EventKind::BlockedBy,
             EventKind::AttackerBlocked,
+            EventKind::AttackerUnblocked,
             EventKind::Blocks,
             EventKind::State,
             EventKind::ControlLost,
@@ -1059,6 +1062,7 @@ mod tests {
                 EventKind::AttackerDeclared => Event::AttackerDeclared { attacker: o, defender: p, planeswalker: None },
                 EventKind::BlockerDeclared | EventKind::BlockedBy => Event::BlockerDeclared { blocker: o, attacker: q },
                 EventKind::AttackerBlocked => Event::AttackerBlocked { attacker: o },
+                EventKind::AttackerUnblocked => Event::AttackerUnblocked { attacker: o },
                 EventKind::Blocks => Event::Blocks { blocker: o },
                 EventKind::ControlLost | EventKind::ControlChanged => {
                     Event::ControlChanged { object: o, from: p, to: PlayerId(1) }

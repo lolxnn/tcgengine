@@ -1,0 +1,8 @@
+name: Steamcore Weird
+oracle_id: e8f6caf4-4c6c-468a-9388-88c323ffe30b
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Weird
+power/toughness: 1/3
+oracle_text:
+  When this creature enters, if {R} was spent to cast it, it deals 2 damage to any target.

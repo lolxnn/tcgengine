@@ -1,0 +1,5 @@
+name: Patagia Viper
+oracle_id: b9985370-d908-431c-ad33-ec532fe07d1f
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): If this enters in a way other than announcing it as a spell, then the appropriate mana can't have been paid, and you'll have to sacrifice it.

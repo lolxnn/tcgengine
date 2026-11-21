@@ -1,0 +1,5 @@
+name: Spectacular Skywhale
+oracle_id: 6a6b19db-cdeb-4922-8642-5d872f90e7a1
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): An opus ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

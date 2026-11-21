@@ -1,0 +1,12 @@
+name: Frenzied Baloth
+oracle_id: 6a4ef075-9254-4d36-9572-622833fae54e
+layout: normal
+mana_cost: {G}{G}
+type_line: Creature — Beast
+power/toughness: 3/2
+oracle_text:
+  This spell can't be countered.
+  Trample, haste
+  Creature spells you control can't be countered.
+  Combat damage can't be prevented.
+keywords: Haste, Trample

@@ -1,0 +1,9 @@
+name: Fruit of Tizerus
+oracle_id: 8d6ad0a0-3b71-4fab-8874-470285c39299
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target player loses 2 life.
+  Escape—{3}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Escape

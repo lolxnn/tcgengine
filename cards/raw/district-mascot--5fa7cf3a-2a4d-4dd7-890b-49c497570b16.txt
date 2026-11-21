@@ -1,0 +1,12 @@
+name: District Mascot
+oracle_id: 5fa7cf3a-2a4d-4dd7-890b-49c497570b16
+layout: normal
+mana_cost: {G}
+type_line: Creature — Dog Mount
+power/toughness: 0/0
+oracle_text:
+  This creature enters with a +1/+1 counter on it.
+  {1}{G}, Remove two +1/+1 counters from this creature: Destroy target artifact.
+  Whenever this creature attacks while saddled, put a +1/+1 counter on it.
+  Saddle 1
+keywords: Saddle

@@ -1,0 +1,10 @@
+name: Autarch Mammoth
+oracle_id: eb50b5f2-4840-4f90-9c85-40fc581be9c7
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elephant Mount
+power/toughness: 5/5
+oracle_text:
+  When this creature enters and whenever it attacks while saddled, create a 3/3 green Elephant creature token.
+  Saddle 5 (Tap any number of other creatures you control with total power 5 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle

@@ -1,0 +1,11 @@
+name: Gloryheath Lynx
+oracle_id: 28673657-f05f-4b0a-b80c-939773abdefb
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Mount
+power/toughness: 2/3
+oracle_text:
+  Lifelink
+  Whenever this creature attacks while saddled, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
+  Saddle 2 (Tap any number of other creatures you control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Lifelink, Saddle

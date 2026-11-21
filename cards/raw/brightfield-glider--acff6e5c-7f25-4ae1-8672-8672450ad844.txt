@@ -1,0 +1,11 @@
+name: Brightfield Glider
+oracle_id: acff6e5c-7f25-4ae1-8672-8672450ad844
+layout: normal
+mana_cost: {W}
+type_line: Creature — Possum Mount
+power/toughness: 1/1
+oracle_text:
+  Vigilance
+  Whenever this creature attacks while saddled, it gets +1/+2 and gains flying until end of turn.
+  Saddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Saddle, Vigilance

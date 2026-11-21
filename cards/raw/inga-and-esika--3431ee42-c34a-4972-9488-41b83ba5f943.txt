@@ -1,0 +1,9 @@
+name: Inga and Esika
+oracle_id: 3431ee42-c34a-4972-9488-41b83ba5f943
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Human God
+power/toughness: 4/4
+oracle_text:
+  Creatures you control have vigilance and "{T}: Add one mana of any color. Spend this mana only to cast a creature spell."
+  Whenever you cast a creature spell, if three or more mana from creatures was spent to cast it, draw a card.

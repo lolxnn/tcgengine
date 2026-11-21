@@ -1,0 +1,9 @@
+name: Unexplained Vision
+oracle_id: 9f693483-f4df-497a-a6c7-fc269fc60ea8
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Draw three cards.
+  Adamant — If at least three blue mana was spent to cast this spell, scry 3.
+keywords: Adamant, Scry

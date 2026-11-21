@@ -1,0 +1,11 @@
+name: Primeval Spawn
+oracle_id: a11c6601-7e91-4def-bfea-bb34023ef3c6
+layout: normal
+mana_cost: {5}{W}{U}{B}{R}{G}
+type_line: Creature — Avatar
+power/toughness: 10/10
+oracle_text:
+  If this creature would enter and it wasn't cast or no mana was spent to cast it, exile it instead.
+  Vigilance, trample, lifelink
+  When this creature leaves the battlefield, exile the top ten cards of your library. You may cast any number of spells with total mana value 10 or less from among them without paying their mana costs.
+keywords: Lifelink, Vigilance, Trample

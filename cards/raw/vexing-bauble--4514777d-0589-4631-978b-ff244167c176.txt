@@ -1,0 +1,8 @@
+name: Vexing Bauble
+oracle_id: 4514777d-0589-4631-978b-ff244167c176
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Whenever a player casts a spell, if no mana was spent to cast it, counter that spell.
+  {1}, {T}, Sacrifice this artifact: Draw a card.

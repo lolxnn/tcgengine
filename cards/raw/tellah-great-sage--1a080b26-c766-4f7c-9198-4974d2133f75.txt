@@ -1,0 +1,8 @@
+name: Tellah, Great Sage
+oracle_id: 1a080b26-c766-4f7c-9198-4974d2133f75
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  Whenever you cast a noncreature spell, create a 1/1 colorless Hero creature token. If four or more mana was spent to cast that spell, draw two cards. If eight or more mana was spent to cast that spell, sacrifice Tellah and it deals that much damage to each opponent.

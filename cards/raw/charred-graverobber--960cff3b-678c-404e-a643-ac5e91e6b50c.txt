@@ -1,0 +1,11 @@
+name: Charred Graverobber
+oracle_id: 960cff3b-678c-404e-a643-ac5e91e6b50c
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Skeleton Mercenary
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, return target outlaw card from your graveyard to your hand.
+  Escape—{3}{B}{B}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with a +1/+1 counter on it.
+keywords: Escape

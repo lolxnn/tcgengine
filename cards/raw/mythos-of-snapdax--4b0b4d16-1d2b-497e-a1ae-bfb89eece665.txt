@@ -1,0 +1,7 @@
+name: Mythos of Snapdax
+oracle_id: 4b0b4d16-1d2b-497e-a1ae-bfb89eece665
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest. If {B}{R} was spent to cast this spell, you choose the permanents for each player instead.

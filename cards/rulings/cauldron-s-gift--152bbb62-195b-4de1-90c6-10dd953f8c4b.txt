@@ -1,0 +1,11 @@
+name: Cauldron's Gift
+oracle_id: 152bbb62-195b-4de1-90c6-10dd953f8c4b
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Adamant effects check what mana was actually spent to cast a spell. If an effect allows you to spend mana “as though it were mana” of any color or type, that allows you to spend mana you couldn't otherwise spend, but it doesn't change what mana you spent to cast the spell.
+- 2019-10-04 (wotc): If an effect allows you to cast a spell without paying its mana cost, you can't choose to cast it and pay unless another rule or effect allows you to cast that spell for a cost. Similarly, you can't waive a cost reduction unless that effect says you may.
+- 2019-10-04 (wotc): If an instant or sorcery spell has an adamant ability, you perform the spell's instructions in order. You don't perform the adamant instruction before the spell resolves or before any other effects printed above it.
+- 2019-10-04 (wotc): If the creature would enter the battlefield with no +1/+1 counters on it, it enters with one +1/+1 counter on it.
+- 2019-10-04 (wotc): If you copy a spell that has an adamant ability, no mana was spent to cast the copy at all, so that ability won't apply.
+- 2019-10-04 (wotc): No player may take actions between the time you put cards into your graveyard, the time you choose a creature card to return, and the time you return that card to the battlefield.
+- 2019-10-04 (wotc): The creature card you return with Cauldron's Gift may be one that you just put into your graveyard with its adamant ability. This is because Cauldron's Gift doesn't target the card that you'll return.

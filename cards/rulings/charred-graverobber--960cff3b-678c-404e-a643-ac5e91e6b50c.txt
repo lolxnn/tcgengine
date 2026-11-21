@@ -1,0 +1,14 @@
+name: Charred Graverobber
+oracle_id: 960cff3b-678c-404e-a643-ac5e91e6b50c
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): A card, spell, or permanent is an outlaw if it has the Assassin, Mercenary, Pirate, Rogue, or Warlock creature type. It doesn't matter if it has more than one of those creature types; as long as it has at least one, it's an outlaw.
+- 2024-04-12 (wotc): After an escaped spell resolves, it returns to its owner's graveyard if it's not a permanent spell. If it is a permanent spell, it enters the battlefield and will return to its owner's graveyard if it dies later. Perhaps it will escape again—good underworld security is so hard to come by these days.
+- 2024-04-12 (wotc): Escape's permission doesn't change when you may cast the spell from your graveyard.
+- 2024-04-12 (wotc): If a card has multiple abilities giving you permission to cast it, such as two escape abilities or an escape ability and a flashback ability, you choose which one to apply. The others have no effect.
+- 2024-04-12 (wotc): If a card with escape is put into your graveyard during your turn, you'll be able to cast it right away if it's legal to do so, before an opponent can take any actions.
+- 2024-04-12 (wotc): If an ability refers to an outlaw or whether a player controls an outlaw, it's referring only to permanents with one or more of the creature types specified above. Notably, it's not referring to any spell or card not on the battlefield. However, other abilities may refer to an "outlaw spell" or "outlaw card" in a zone other than the battlefield. Those abilities refer to spells and cards with one or more of the specified creature types.
+- 2024-04-12 (wotc): If you cast a spell with its escape permission, you can't choose to apply any other alternative costs or to cast it without paying its mana cost. If it has any additional costs, you must pay those.
+- 2024-04-12 (wotc): Once you begin casting a spell with escape, it immediately moves to the stack. Players can't take any other actions until you're done casting the spell.
+- 2024-04-12 (wotc): Outlaw is not a creature type. If an effect asks you to choose a creature type, you can't choose outlaw.
+- 2024-04-12 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as an escape cost), add any cost increases, then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was and no matter whether an alternative cost was paid.

@@ -1,0 +1,8 @@
+name: Gruul Scrapper
+oracle_id: 878e8980-a2cc-4335-aafe-f5166ef48f79
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Berserker
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, if {R} was spent to cast it, it gains haste until end of turn.

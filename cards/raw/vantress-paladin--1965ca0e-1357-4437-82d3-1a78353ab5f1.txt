@@ -1,0 +1,10 @@
+name: Vantress Paladin
+oracle_id: 1965ca0e-1357-4437-82d3-1a78353ab5f1
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Adamant — If at least three blue mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+keywords: Flying, Adamant

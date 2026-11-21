@@ -1,0 +1,11 @@
+name: Vazi, Keen Negotiator
+oracle_id: 7446c013-63b0-402b-b8b9-dd25ccc553df
+layout: normal
+mana_cost: {2}{B}{R}{G}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 3/3
+oracle_text:
+  Haste
+  {T}: Target opponent creates X Treasure tokens, where X is the number of Treasure tokens you created this turn.
+  Whenever an opponent casts a spell or activates an ability, if mana from a Treasure was spent to cast it or activate it, put a +1/+1 counter on target creature, then draw a card.
+keywords: Treasure, Haste

@@ -1,0 +1,11 @@
+name: Bloodbraid Challenger
+oracle_id: 6e111622-c7cc-49cf-83e8-3555e06518c1
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Creature — Elf Berserker
+power/toughness: 4/3
+oracle_text:
+  Cascade
+  Haste
+  Escape—{3}{R}{G}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+keywords: Haste, Escape, Cascade

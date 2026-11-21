@@ -1,0 +1,5 @@
+name: Satoru, the Infiltrator
+oracle_id: 7555c429-5f2d-4171-b6b0-8e3c8da7f314
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If you cast a creature spell without paying its mana cost but you paid mana for additional costs or cost increases (such as from Aven Interrupter), Satoru's last ability won't trigger.

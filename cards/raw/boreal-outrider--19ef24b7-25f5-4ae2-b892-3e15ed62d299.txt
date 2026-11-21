@@ -1,0 +1,8 @@
+name: Boreal Outrider
+oracle_id: 19ef24b7-25f5-4ae2-b892-3e15ed62d299
+layout: normal
+mana_cost: {2}{G}
+type_line: Snow Creature — Elf Warrior
+power/toughness: 3/2
+oracle_text:
+  Whenever you cast a creature spell, if {S} of any of that spell's colors was spent to cast it, that creature enters with an additional +1/+1 counter on it. ({S} is mana from a snow source.)

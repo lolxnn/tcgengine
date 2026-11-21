@@ -1,0 +1,7 @@
+name: Vigor Mortis
+oracle_id: 6de27cba-5500-4448-abef-68e69fe519dc
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Return target creature card from your graveyard to the battlefield. If {G} was spent to cast this spell, that creature enters with an additional +1/+1 counter on it.

@@ -1,0 +1,5 @@
+name: Ultros, Obnoxious Octopus
+oracle_id: b6f4b524-1081-4263-b7e4-9aee93131b31
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Each of Ultros's abilities resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

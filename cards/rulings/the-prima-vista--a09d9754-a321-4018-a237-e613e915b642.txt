@@ -1,0 +1,5 @@
+name: The Prima Vista
+oracle_id: a09d9754-a321-4018-a237-e613e915b642
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The Prima Vista's second ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.

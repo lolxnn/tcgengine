@@ -1,0 +1,6 @@
+name: Elemental Mascot
+oracle_id: 882f30e4-4ce1-4581-8d2d-d763aa13befe
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): An opus ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.
+- 2026-03-20 (wotc): You pay all costs and follow all timing rules for cards played this way. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty and only if you have an available land play remaining.

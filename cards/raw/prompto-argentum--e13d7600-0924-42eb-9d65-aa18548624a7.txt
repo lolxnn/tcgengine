@@ -1,0 +1,10 @@
+name: Prompto Argentum
+oracle_id: e13d7600-0924-42eb-9d65-aa18548624a7
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token.
+keywords: Selfie Shot, Treasure, Haste

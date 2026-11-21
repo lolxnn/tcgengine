@@ -1,0 +1,11 @@
+name: Dracosaur Auxiliary
+oracle_id: 457e3218-b2ef-4280-931a-5320987b9657
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Dinosaur Dragon Mount
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  Whenever this creature attacks while saddled, it deals 2 damage to any target.
+  Saddle 3 (Tap any number of other creatures you control with total power 3 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Flying, Saddle, Haste

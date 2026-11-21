@@ -1,0 +1,12 @@
+name: Chainweb Aracnir
+oracle_id: c45423ad-1920-46f7-bcc1-ecade5880821
+layout: normal
+mana_cost: {G}
+type_line: Creature — Spider
+power/toughness: 1/2
+oracle_text:
+  Reach
+  When this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.
+  Escape—{3}{G}{G}, Exile four other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+  This creature escapes with three +1/+1 counters on it.
+keywords: Reach, Escape

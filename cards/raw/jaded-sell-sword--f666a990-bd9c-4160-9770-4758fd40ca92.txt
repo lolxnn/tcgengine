@@ -1,0 +1,8 @@
+name: Jaded Sell-Sword
+oracle_id: f666a990-bd9c-4160-9770-4758fd40ca92
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Dragon Warrior
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, if mana from a Treasure was spent to cast it, it gains first strike and haste until end of turn.

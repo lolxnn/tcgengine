@@ -1,0 +1,11 @@
+name: Lagorin, Soul of Alacria
+oracle_id: f7b6f5d4-b122-4ab4-a2c2-449ac781359a
+layout: normal
+mana_cost: {G}{W}
+type_line: Legendary Creature — Beast Mount
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever Lagorin attacks while saddled, put a +1/+1 counter on each of up to two target Mounts and/or Vehicles.
+  Saddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)
+keywords: Flying, Saddle

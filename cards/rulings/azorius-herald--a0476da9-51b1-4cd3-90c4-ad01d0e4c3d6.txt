@@ -1,0 +1,5 @@
+name: Azorius Herald
+oracle_id: a0476da9-51b1-4cd3-90c4-ad01d0e4c3d6
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): If this enters in a way other than announcing it as a spell, then the appropriate mana can't have been paid, and you'll have to sacrifice it.

@@ -1,0 +1,10 @@
+name: Garenbrig Paladin
+oracle_id: 33fdbff6-0e89-4f02-b429-9b17869134cd
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Giant Knight
+power/toughness: 4/4
+oracle_text:
+  Adamant — If at least three green mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
+  This creature can't be blocked by creatures with power 2 or less.
+keywords: Adamant
