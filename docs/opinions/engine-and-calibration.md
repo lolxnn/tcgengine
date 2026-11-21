@@ -1,6 +1,6 @@
 # The engine, what the probing showed, and what "accurate" should mean
 
-*Opinion, 2026-11-22. Written to be read cold. §1 states the purpose as the owner put it. §2
+*Opinion, 2026-11-21. Written to be read cold. §1 states the purpose as the owner put it. §2
 describes the architecture at the level a reviewer needs to judge it: what was designed, what was
 found empirically, and how big each part is. §3 describes the last rounds of random and targeted
 probing and what they found. §4 is the assessment, §5 what I think follows from it, §6 where I
@@ -191,7 +191,9 @@ untried cards using what was built: 31/43, 12/27, 29/45, 38/60, and 26 of 27 car
 had blocked. The blind second runs were identical on about three cards in four and gave an
 equivalent reading on most of the rest; about one card per slice was changed after comparing.
 
-Playable cards went from 1,600 to 1,842; cards blocked by a known gap from 4,401 to 3,893.
+Playable cards went from 1,600 to 1,842 (the 1,801 card files plus 41 vanilla cards, which are
+played from their raw Oracle data and need no file); cards blocked by a known gap from 4,401 to
+3,893.
 
 ### 3.3 What was found
 
@@ -322,3 +324,54 @@ Not a plan; what the analysis points to.
   costs `cards/census/costs.tsv`; gaps `cards/gaps.tsv`.
 - Rulings: `cards/rulings/*.txt`; tests per rule: `cargo cr refs RULE`.
 - Earlier opinions: `docs/opinions/corpus-strategy.md`, `docs/opinions/k9-fable.md`.
+
+---
+
+## Review (2026-11-21)
+
+An outside read (Fable, without the code) agreed with the diagnosis and corrected it in six
+places. What each became, measured the same day:
+
+1. **A conversion-error estimate already exists.** Cards changed after a blind second run: about
+   4 in 100 across the slices (a floor: two runs can misread alike). Double-converting the whole
+   pool costs about 13.5M tokens; the real cost is reviewing the ~25% of cards whose two
+   conversions differ, mostly in equivalent ways. Sampling check 3 was a false economy. *Not yet
+   done.*
+2. **The defects have a shape: a second code path to one rules event that lost a property of the
+   first** (token creation vs entering, the free cast vs the full cast, chosen- vs fixed-color
+   mana, a replacement's substitute move). Unlike "ordinary mechanics meeting", **this boundary
+   can be drawn a priori**, which contradicts §4.3 in part. *Done:* an audit of every
+   rules-visible event's producers (`docs/reports/2026-11-21-path-audit.md`,
+   `scripts/event-producers.py`) found nine suspects; the five tested were all real and are
+   fixed (tokens now enter the battlefield by the same move as everything else; tap/untap
+   respect state; land mana obeys "can't activate"; "can't win" is enforced; life can't be paid
+   while it can't change). Four remain open.
+3. **A 30-ruling pilot can't decide its own thresholds** (27/30 is 74–97% at 95%; ~100 runnable
+   rulings are needed to separate 90% from 75%), rulings must be deduplicated, and **rulings
+   find bugs well but estimate the silent-wrong rate badly** (they exist where behavior
+   surprised someone). The two goals are kept separate.
+4. **XMage's test suite** (formal scenarios written from real games; MIT-licensed per several
+   sources, the LICENSE file to be read before use) may be a cheaper oracle than prose rulings.
+   Approved by the owner; disagreements are triage items, not verdicts.
+5. **Firing coverage**, the missing step between invariants and behavior. *Done:* `tcg fired`
+   records, over random games, which triggered abilities were present and which ever fired.
+   Its first run (3,000 games) found **a whole class of silently dead triggers**: predicates
+   (`owned-by`, `token`, `tapped`) read the live object, which a creature that just died no
+   longer is, so "whenever a nontoken creature you own dies" never triggered (Nim Deathmantle,
+   Mimic Vat, Gutter Grime, Scrapheap and others, at least 12 pooled cards), and `token` was
+   wrongly true for a dying token. Fixed through last known information. It also found a game
+   that never ended (a mana-neutral ability activated inside its own payment by the random
+   player). Zero hits can also mean the random player never sets the situation up (the
+   Shrines): a list to inspect, not verdicts.
+6. **Convergence is measurable today.** *Done:* inside the pool, distinct IR constructs grow as
+   n^0.20 (35 new per 100 cards early, under 3 per 100 at 1,700): the language converges, but
+   partly by construction, since a card is in the pool only if the language could express it.
+   On the unbiased side, each random 60-card slice blocked on 9 to 20 distinct gaps, almost none
+   repeated from earlier slices, 4 to 7 new to the gap list: the frontier is a long tail.
+
+And one structural suggestion, adopted in principle: **calibration per card, not pool-wide**:
+each card gets a verification tier (compiled; double-converted; scenario-tested) and an
+experiment declares the minimum tier it trusts.
+
+Two nits fixed: the pool is 1,801 files plus 41 vanilla cards played from raw data (1,842); the
+date.

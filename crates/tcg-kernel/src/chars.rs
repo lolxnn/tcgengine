@@ -1162,6 +1162,10 @@ impl Game {
         self.with_projection(|x| x.cant_lose.contains(&p))
     }
 
+    pub(crate) fn cant_win(&self, p: PlayerId) -> bool {
+        self.with_projection(|x| x.cant_win.contains(&p))
+    }
+
     /// The abilities of an object as (card, index) of its printed or copied card, for activation.
     /// The arguments of a grant to `subject`: a resolving effect's, as recorded when it
     /// began (611.2c); a static ability's, evaluated now (611.3a).

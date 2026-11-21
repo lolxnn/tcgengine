@@ -131,8 +131,10 @@ impl Game {
                 Capture::Moved,
             ),
             // 104.2b: each other player loses.
+            // 104.2b; a player who can't win the game doesn't (audit S7: "can't win" was computed
+            // but never read).
             Verb::WinGame(p) => {
-                let winner = player(self, p);
+                let winner = player(self, p).filter(|w| !self.cant_win(*w));
                 let e = self
                     .state
                     .turn_order_from(self.state.active())
@@ -388,9 +390,17 @@ impl Game {
                 ev(self, p).players().into_iter().map(|player| Event::Shuffle { player }).collect(),
                 Capture::Moved,
             ),
-            Verb::Tap(x) => {
-                (Cause::Effect, live(self, x).into_iter().map(|object| Event::Tap { object }).collect(), Capture::Moved)
-            }
+            // 701.26a: only an untapped permanent can be tapped (audit S3: tapping a tapped one
+            // made it "become tapped" again).
+            Verb::Tap(x) => (
+                Cause::Effect,
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
+                    .map(|object| Event::Tap { object })
+                    .collect(),
+                Capture::Moved,
+            ),
             // 701.19a
             Verb::RemoveDamage(x) => (
                 Cause::Effect,
@@ -711,9 +721,14 @@ impl Game {
                 live(self, x).into_iter().map(|object| Event::RemovedFromCombat { object }).collect(),
                 Capture::Moved,
             ),
+            // 701.26b: only a tapped permanent can be untapped.
             Verb::Untap(x) => (
                 Cause::Effect,
-                live(self, x).into_iter().map(|object| Event::Untap { object }).collect(),
+                live(self, x)
+                    .into_iter()
+                    .filter(|&o| self.state.object(o).is_some_and(|x| x.tapped))
+                    .map(|object| Event::Untap { object })
+                    .collect(),
                 Capture::Moved,
             ),
             Verb::AddMana { who, mana, times, only } => {

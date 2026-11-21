@@ -105,6 +105,11 @@ pub(crate) fn propose(cause: Cause, events: Vec<Event>) -> Frame {
 }
 
 impl Game {
+    /// 119.10: a player's life total can't change.
+    pub(crate) fn life_cant_change(&self, p: PlayerId) -> bool {
+        self.legal_mods(crate::chars::Subject::Player(p)).iter().any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
+    }
+
     pub(crate) fn step_propose(&mut self, mut f: Box<ProposeFrame>) -> Next {
         loop {
             if self.state.outcome().is_some() {
@@ -445,10 +450,7 @@ impl Game {
         }
         // 119.10: a player whose life total can't change doesn't gain or lose life.
         if let Event::LifeGain { player, .. } | Event::LifeLoss { player, .. } = e
-            && self
-                .legal_mods(crate::chars::Subject::Player(*player))
-                .iter()
-                .any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
+            && self.life_cant_change(*player)
         {
             return true;
         }

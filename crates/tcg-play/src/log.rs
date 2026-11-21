@@ -151,6 +151,8 @@ impl Session {
                     let creature = g.chars(now).is_some_and(|c| c.is(CardType::Creature));
                     use Zone::*;
                     match (from, to) {
+                        // A token entering after its creation (logged as created).
+                        (Staging, _) | (_, Staging) => None,
                         (Hand, Battlefield) if cause == Cause::PlayLand => {
                             tapped.clear();
                             let p = controller.map_or_else(|| who(&now), |p| format!("{} ", player(&p)));

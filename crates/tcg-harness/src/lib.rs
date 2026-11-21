@@ -257,6 +257,17 @@ pub fn random_response(g: &Game, rng: &mut Pcg64, buf: &mut Vec<Response>) -> Op
         }
         buf.retain(|r| *r != Response::Cancel);
     }
+    // Done (stop activating mana abilities, go on paying) half the time when it's legal: picked
+    // uniformly among many mana abilities, a mana-neutral one ("{1}: Add one mana of any color",
+    // Shire Scarecrow) is activated inside its own payment again and again and the game never
+    // ends (firing coverage, seed 2097).
+    if buf.len() > 1
+        && buf.contains(&Response::Done)
+        && matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::ManaAbilities))
+        && rng.below(2) == 0
+    {
+        return Some(Response::Done);
+    }
     Some(buf[rng.below(buf.len() as u64) as usize].clone())
 }
 

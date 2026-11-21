@@ -631,7 +631,7 @@ impl State {
                 }
             }
             // 111.1: tokens enter the battlefield under that player's control.
-            Event::CreateTokens { card, controller, count, tapped, attacking, pt, created, except } => {
+            Event::CreateTokens { card, controller, count, attacking, pt, created, except, .. } => {
                 for i in 0..*count {
                     let attacks = attacking.get(i as usize).copied();
                     if self.core.objects.len() >= self.limits.max_objects {
@@ -648,8 +648,10 @@ impl State {
                                 instance,
                                 owner: *controller,
                                 controller: *controller,
-                                zone: Zone::Battlefield,
-                                tapped: *tapped || attacks.is_some(),
+                                // Created, not yet entered: the move from staging follows as its
+                                // own batch (after_batch), carrying tapped and attacking.
+                                zone: Zone::Staging,
+                                tapped: false,
                                 damage: 0,
                                 timestamp: ts,
                                 control_turn: self.core.turn_number,
@@ -668,14 +670,9 @@ impl State {
                             })
                             .ok_or(Limit::Objects)?,
                     );
-                    self.core.battlefield.push(id);
+                    self.core.staging.push(id);
                     created.push(id);
-                    if let (Some((p, walker)), Some(c)) = (attacks, self.core.combat.as_mut()) {
-                        c.attackers.push((id, p));
-                        if let Some(w) = walker {
-                            c.at_planeswalker.push((id, w));
-                        }
-                    }
+                    let _ = attacks;
                 }
                 // 707.9: the copy's exceptions, an effect on the tokens from the moment they exist
                 // (applied in their layers; a copy of such a token copies the card, a recorded bound).
@@ -754,6 +751,7 @@ impl State {
                         Zone::Exile => &mut self.core.exile,
                         Zone::Stack => &mut self.core.stack,
                         Zone::Command => &mut self.core.command,
+                        Zone::Staging => &mut self.core.staging,
                     };
                     list.retain(|x| x != object);
                 }
@@ -810,6 +808,7 @@ impl State {
                     Zone::Exile => &mut self.core.exile,
                     Zone::Stack => &mut self.core.stack,
                     Zone::Command => &mut self.core.command,
+                    Zone::Staging => &mut self.core.staging,
                 };
                 list.retain(|&x| x != gone);
                 self.core.objects.remove(gone.0);
@@ -878,6 +877,7 @@ impl State {
             Zone::Exile => &mut self.core.exile,
             Zone::Stack => &mut self.core.stack,
             Zone::Command => &mut self.core.command,
+            Zone::Staging => &mut self.core.staging,
         };
         list.retain(|&x| x != id);
         let ts = self.timestamp();
@@ -921,7 +921,8 @@ impl State {
                 && matches!(old.zone, Zone::Hand | Zone::Stack | Zone::Library)
                 && matches!(to, Zone::Stack | Zone::Battlefield),
             transformed_at: 0,
-            base_pt: None,
+            // 111.3: a token entering from staging keeps the P/T the effect that created it gave.
+            base_pt: if old.zone == Zone::Staging { old.base_pt } else { None },
             attached_player: None,
             known_to,
         };
@@ -929,6 +930,19 @@ impl State {
             return Err(Limit::Objects);
         }
         let new_id = ObjectId(self.core.objects.insert(new).ok_or(Limit::Objects)?);
+        // 707.9: a token's copy exceptions were recorded on it as it was created; they follow it
+        // onto the battlefield.
+        if old.zone == Zone::Staging {
+            for e in &mut self.core.effects {
+                for set in &mut e.sets {
+                    for x in set.iter_mut() {
+                        if *x == id {
+                            *x = new_id;
+                        }
+                    }
+                }
+            }
+        }
         let owner = old.owner.0 as usize;
         let list = match to {
             Zone::Library => &mut self.core.players[owner].library,
@@ -938,6 +952,7 @@ impl State {
             Zone::Exile => &mut self.core.exile,
             Zone::Stack => &mut self.core.stack,
             Zone::Command => &mut self.core.command,
+            Zone::Staging => &mut self.core.staging,
         };
         match position {
             Position::Top => list.push(new_id),

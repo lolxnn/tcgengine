@@ -125,6 +125,11 @@ impl Game {
                 && obj.control_turn != 0
                 && !c.has("haste");
             let can_tap = !obj.tapped && !sick;
+            // 305.6, 602.5: a basic land type's mana ability is an activated ability like any
+            // other (audit S4: it was offered before the "can't activate" check).
+            if self.activation_forbidden(p, o, true) {
+                continue;
+            }
             if c.is(CardType::Land) && can_tap {
                 for (i, t) in ["plains", "island", "swamp", "mountain", "forest"].iter().enumerate() {
                     if c.subtypes.iter().any(|s| s == t) {
@@ -314,21 +319,21 @@ impl Game {
                     }
                 }
                 CostPart::PayLife(n) => {
-                    // 119.4
-                    if self.state.player(p).life < i64::from(*n) {
+                    // 119.4; 119.8: not while the player's life total can't change (audit S8).
+                    if self.state.player(p).life < i64::from(*n) || (*n > 0 && self.life_cant_change(p)) {
                         return Afford::Unpayable;
                     }
                 }
                 // 119.4: any amount (0 always; negative is 0, 107.1b).
                 CostPart::PayLifeExpr(e) => {
                     let n = self.eval(ctx, env, e).int().max(0);
-                    if n > 0 && self.state.player(p).life < n {
+                    if n > 0 && (self.state.player(p).life < n || self.life_cant_change(p)) {
                         return Afford::Unpayable;
                     }
                 }
                 // 107.4f: 2 life, or else one mana of its color.
                 CostPart::Phyrexian(c) => {
-                    if self.state.player(p).life < 2 {
+                    if self.state.player(p).life < 2 || self.life_cant_change(p) {
                         extra_mana.colored[*c as usize] += 1;
                     }
                 }

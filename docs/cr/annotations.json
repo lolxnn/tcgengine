@@ -130,9 +130,10 @@
     {
       "rule": "104.2b",
       "status": "implemented",
-      "reasoning": "(win-game P): each other player loses (LossReason::OpponentWon).",
+      "reasoning": "A player who can't win the game doesn't (win-game checks cant_win). Test audit_paths::cant_win_is_obeyed.",
       "code": [
-        "crates/tcg-kernel/src/interp/verbs.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
         "k7"
@@ -305,10 +306,11 @@
     {
       "rule": "111.1",
       "status": "implemented",
-      "reasoning": "Tokens are created on the battlefield: each token created is its own entering event for 'enters' patterns without a :from zone (found in census r2: tokens triggered no enters ability).",
+      "reasoning": "Tokens enter the battlefield by a move from staging (Zone::Staging, proposed after the creating batch), so every enters rule applies once: replacements, loyalty, triggers. Test audit_paths::token_gets_enters_replacements, tokens_enter_like_everything_else.",
       "code": [
         "crates/tcg-kernel/src/db.rs",
-        "crates/tcg-kernel/src/triggers.rs"
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
         "k4"
@@ -672,6 +674,14 @@
         "k6"
       ],
       "text_hash": "f07a3090e15fd25e"
+    },
+    {
+      "rule": "119.8",
+      "reasoning": "Life can't be paid (nor a Phyrexian symbol paid with life) while the player's life total can't change. Test audit_paths::life_cost_unpayable_when_life_cant_change.",
+      "code": [
+        "crates/tcg-kernel/src/frames/events.rs"
+      ],
+      "text_hash": "400fbb2172fd8355"
     },
     {
       "rule": "119.10",
@@ -1080,10 +1090,11 @@
     {
       "rule": "305.6",
       "status": "implemented",
-      "reasoning": "Basic land types give the intrinsic mana ability; no ability in the card definition.",
+      "reasoning": "A basic land type's mana ability obeys 'can't activate' like any activated ability. Test audit_paths::intrinsic_mana_ability_obeys_cant_activate.",
       "code": [
         "crates/tcg-kernel/src/cast/abilities.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/frames/events.rs"
       ],
       "tags": [
         "k2"
@@ -2175,7 +2186,7 @@
     {
       "rule": "608.2h",
       "status": "partial",
-      "reasoning": "Last known information keeps characteristics, attachments and counters (Lki.counters, census c3: Toothy).",
+      "reasoning": "Predicates on an object that left (owned-by, token, tapped, untapped) read its last known information (Lki gained token and tapped); found by firing coverage (Nim Deathmantle). Test audit_paths::nim_deathmantle_dies_trigger_fires.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
         "crates/tcg-kernel/src/chars.rs",
@@ -2991,6 +3002,14 @@
         "k7"
       ],
       "text_hash": "33d4d5509f564ea0"
+    },
+    {
+      "rule": "701.26a",
+      "reasoning": "Tap and untap verbs act only on untapped / tapped permanents. Test audit_paths::tapping_a_tapped_permanent_does_nothing.",
+      "code": [
+        "crates/tcg-kernel/src/frames/events.rs"
+      ],
+      "text_hash": "31382891284b8b73"
     },
     {
       "rule": "701.27",

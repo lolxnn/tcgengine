@@ -309,25 +309,8 @@ impl Game {
             .filter(|(_, e)| e.env.batch == batch)
             .map(|(i, _)| from + i)
             .collect();
-        // 111.1, 603.6a: each token created enters the battlefield, one event per token for
-        // "enters" patterns (found in census r2: tokens triggered no enters ability at all).
-        let (applied, places): (Vec<(Cause, Event)>, Vec<usize>) = applied
-            .into_iter()
-            .zip(places)
-            .flat_map(|((cause, e), at)| match &e {
-                Event::CreateTokens { created, .. } if created.len() > 1 => created
-                    .iter()
-                    .map(|&id| {
-                        let mut one = e.clone();
-                        if let Event::CreateTokens { created, .. } = &mut one {
-                            *created = alloc::vec![id];
-                        }
-                        ((cause, one), at)
-                    })
-                    .collect::<Vec<_>>(),
-                _ => alloc::vec![((cause, e), at)],
-            })
-            .unzip();
+        // 111.1: tokens enter the battlefield by a move from staging (after_batch), matched by
+        // "enters" patterns like any other entering object.
         let after = self.listeners();
         if after.is_empty()
             && before.listeners.is_empty()
@@ -745,16 +728,6 @@ impl Game {
             (EventKind::StepBegan, Event::StepBegan { step }) => {
                 let active = self.state.active();
                 p.step.is_none_or(|s| s == step_name(*step)) && player_ok(env, active)
-            }
-            // A token entering (111.1: from no zone): matched by an "enters" pattern without a
-            // zone it comes from or a cause.
-            (EventKind::Move, Event::CreateTokens { created, .. }) if created.len() == 1 => {
-                if p.from.is_some() || p.to.is_some_and(|z| zone_of(z) != Zone::Battlefield) || p.cause.is_some() {
-                    return false;
-                }
-                let id = created[0];
-                set(env, p.object, Value::Object(id));
-                p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, id, q))
             }
             (EventKind::Move, Event::Move { object, from, to, new: Some(new), .. }) => {
                 if p.from.is_some_and(|z| zone_of(z) != *from) || p.to.is_some_and(|z| zone_of(z) != *to) {

@@ -32,6 +32,11 @@ pub enum Zone {
     Stack,
     Exile,
     Command,
+    /// Not a zone of the rules: a token just created (111.1), before the move that puts it onto
+    /// the battlefield, so that it enters the battlefield the one way everything does (enters
+    /// replacements, 614.1c, 614.12; loyalty, 306.5b; enters triggers). Empty at every decision
+    /// except during that move's replacement step.
+    Staging,
 }
 
 impl Zone {
@@ -282,6 +287,10 @@ pub(crate) struct Lki {
     /// 608.2h: its counters as it last existed ("draw a card for each +1/+1 counter on it";
     /// census c3: Toothy, Slurrk, Nikara).
     pub counters: Vec<(alloc::string::String, u32)>,
+    /// 608.2h: whether it was a token, and tapped, as it last existed ("whenever a nontoken
+    /// creature dies"; found by firing coverage: these read the live object, gone by then).
+    pub token: bool,
+    pub tapped: bool,
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -367,6 +376,8 @@ pub(crate) struct Core {
     left_game: u32,
     /// 726: the monarch, once a player has become it.
     monarch: Option<PlayerId>,
+    /// Tokens just created, waiting for the move that puts them onto the battlefield.
+    staging: Vec<ObjectId>,
     /// 712.14: objects whose move onto the battlefield (proposed with them) is transformed.
     enter_transformed: Vec<ObjectId>,
     /// 500.7: extra turns to be taken, the most recently created last (taken first).

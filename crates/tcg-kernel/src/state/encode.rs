@@ -84,6 +84,14 @@ impl State {
                 id.canon(s);
             }
         }
+        // Tokens waiting to enter (only during that move's replacement step).
+        if !c.staging.is_empty() {
+            s.u8(0x53);
+            s.len(c.staging.len());
+            for id in &c.staging {
+                id.canon(s);
+            }
+        }
         c.phased.canon(s);
         s.bool(c.ending);
         alloc::format!("{:?}", c.delayed).canon(s);

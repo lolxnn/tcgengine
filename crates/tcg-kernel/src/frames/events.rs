@@ -48,6 +48,8 @@ impl Game {
                     mana_value: c.mana_value,
                     attached_to: o.attached,
                     counters: o.counters.clone(),
+                    token: o.token,
+                    tapped: o.tapped,
                     attachments: self
                         .state
                         .battlefield()
@@ -108,6 +110,37 @@ impl Game {
         for (src, obj, auto) in self.state.links().to_vec() {
             if auto && left.contains(&src) && self.state.object(obj).is_some_and(|o| o.zone == Zone::Exile) {
                 self.follow_up.push(move_to(obj, Zone::Battlefield, Position::Top));
+            }
+        }
+        // 111.1: tokens just created enter the battlefield now, by a move like any permanent, so
+        // every "enters" rule applies once, in one place (enters replacements 614.1c and 614.12,
+        // loyalty 306.5b, enters triggers; the duplicated-path audit, S1). Tapped and attacking
+        // (508.4) go with the move.
+        let created: Vec<Event> = self.state.log()[log_from..]
+            .iter()
+            .filter(|e| matches!(e.env.event, Event::CreateTokens { .. }))
+            .map(|e| e.env.event.clone())
+            .collect();
+        for e in created {
+            let Event::CreateTokens { created: ids, controller, tapped, attacking, .. } = e else { continue };
+            for (i, id) in ids.into_iter().enumerate() {
+                if self.state.object(id).is_none_or(|o| o.zone != Zone::Staging) {
+                    continue;
+                }
+                let attack = attacking.get(i).copied();
+                self.follow_up.push(Event::Move {
+                    object: id,
+                    card: None,
+                    from: Zone::Staging,
+                    to: Zone::Battlefield,
+                    position: Position::Top,
+                    tapped: tapped || attack.is_some(),
+                    controller: Some(controller),
+                    new: None,
+                });
+                if let Some((player, walker)) = attack {
+                    self.follow_up.push(Event::JoinCombat { object: id, player, walker });
+                }
             }
         }
         // Step 6, v0.5 §5.3.5: control changes from the projection diff.

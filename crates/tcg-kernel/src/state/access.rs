@@ -42,6 +42,7 @@ impl State {
                 monarch: None,
                 extra_turns: Vec::new(),
                 enter_transformed: Vec::new(),
+                staging: Vec::new(),
                 regular: None,
                 adventures: Vec::new(),
                 commanders: Vec::new(),
@@ -405,6 +406,7 @@ impl State {
             Zone::Graveyard => self.core.players[owner.0 as usize].graveyard.push(id),
             // 903.6: commanders begin the game in the command zone.
             Zone::Command => self.core.command.push(id),
+            Zone::Staging => self.core.staging.push(id),
             _ => {
                 unreachable!("setup places cards in libraries, hands, graveyards, the battlefield and the command zone")
             }

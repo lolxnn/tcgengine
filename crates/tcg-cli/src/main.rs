@@ -5,7 +5,7 @@ use std::time::Instant;
 
 use tcg_base::Pcg64;
 use tcg_harness::{db, play_out, random_setup};
-use tcg_kernel::{Audience, CardId, Event, Game, Limits, Outcome};
+use tcg_kernel::{Audience, CardId, Event, Game, Limits, Outcome, Zone};
 
 const USAGE: &str = "\
 usage:
@@ -18,7 +18,13 @@ usage:
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
   tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
   tcg bench [--games N] [--pool F] random games per second and decisions per second (--pool:
-                                   decks from the card names in F only)";
+                                   decks from the card names in F only)
+  tcg stuck --seed N [--tail K]    replay a random game that doesn't end (tcg fired reports its
+                                   seed) up to the decision cap; print its last K decisions
+  tcg fired [--games N]            firing coverage: random games over the pool; for each card's
+                                   triggered ability, the games its card was in the ability's zone
+                                   and the times it triggered (target/coverage/fired.tsv), and the
+                                   abilities present often that never triggered";
 
 /// Printed fields of a card's front face that differ from its raw file: starting loyalty,
 /// power and toughness (when printed as numbers), mana cost.
@@ -207,6 +213,141 @@ fn main() -> ExitCode {
                 return ExitCode::FAILURE;
             }
             println!("{}", s.state("all").expect("state"));
+        }
+        // Firing coverage (the step between invariants and behavior): an ability whose card was
+        // often where it functions but that never triggered is a suspect ("enters triggers of
+        // tokens: zero hits" would have shown the token defect). Zero can also mean the random
+        // player never set it up: a list to inspect, not a verdict.
+        Some("fired") => {
+            use std::collections::{BTreeMap, BTreeSet};
+            let games = flag(&args, "--games").unwrap_or(200);
+            let db = db();
+            let mut present: BTreeMap<(u32, String), u64> = BTreeMap::new();
+            let mut fired: BTreeMap<(u32, u16), u64> = BTreeMap::new();
+            let mut keyword_fired: BTreeMap<String, u64> = BTreeMap::new();
+            let mut hung = Vec::new();
+            std::panic::set_hook(Box::new(|_| {}));
+            for seed in 1..=games {
+                let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).expect("setup");
+                // A game that doesn't end (the harness's decision cap) is reported, not fatal.
+                let played = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    play_out(&mut g, &mut Pcg64::new(u128::from(seed), 1));
+                }));
+                if played.is_err() {
+                    hung.push(seed);
+                    continue;
+                }
+                let mut seen: BTreeSet<(u32, String)> = BTreeSet::new();
+                for e in g.log() {
+                    match &e.env.event {
+                        Event::Move { card: Some(c), to, .. } => {
+                            seen.insert((c.0, format!("{to:?}")));
+                        }
+                        Event::CreateTokens { card, .. } => {
+                            seen.insert((card.0, format!("{:?}", Zone::Battlefield)));
+                        }
+                        Event::AbilityTriggered { card, ability, origin, .. } => match origin {
+                            Some(tcg_kernel::TriggerOrigin::Keyword(k)) => {
+                                *keyword_fired.entry(k.clone()).or_default() += 1
+                            }
+                            _ => *fired.entry((card.0, *ability)).or_default() += 1,
+                        },
+                        _ => {}
+                    }
+                }
+                for k in seen {
+                    *present.entry(k).or_default() += 1;
+                }
+            }
+            let zone_of = |z: Option<tcg_ir::ZoneName>| match z {
+                None | Some(tcg_ir::ZoneName::Battlefield) => Zone::Battlefield,
+                Some(tcg_ir::ZoneName::Graveyard) => Zone::Graveyard,
+                Some(tcg_ir::ZoneName::Exile) => Zone::Exile,
+                Some(tcg_ir::ZoneName::Stack) => Zone::Stack,
+                Some(tcg_ir::ZoneName::Hand) => Zone::Hand,
+                Some(tcg_ir::ZoneName::Command) => Zone::Command,
+                Some(tcg_ir::ZoneName::Library) => Zone::Library,
+            };
+            let mut rows = Vec::new();
+            for i in 0..db.len() {
+                let Some(c) = db.get(CardId(i)) else { continue };
+                for (ai, a) in c.abilities.iter().enumerate() {
+                    if let tcg_ir::Ability::Triggered { pattern, opts, .. } = a.unhidden() {
+                        let zone = zone_of(opts.zone);
+                        let p = present.get(&(i, format!("{zone:?}"))).copied().unwrap_or(0);
+                        let f = fired.get(&(i, ai as u16)).copied().unwrap_or(0);
+                        rows.push((p, f, c.name.clone(), ai, format!("{:?}", pattern.kind), format!("{zone:?}")));
+                    }
+                }
+            }
+            let root = tcg_harness::repo_root();
+            std::fs::create_dir_all(root.join("target/coverage")).expect("target/coverage");
+            let mut tsv = String::from("# card\tability\tpattern\tzone\tgames present\ttimes triggered\n");
+            for (p, f, name, ai, kind, zone) in &rows {
+                tsv.push_str(&format!("{name}\t{ai}\t{kind}\t{zone}\t{p}\t{f}\n"));
+            }
+            for (k, n) in &keyword_fired {
+                tsv.push_str(&format!("keyword {k}\t-\t-\t-\t-\t{n}\n"));
+            }
+            std::fs::write(root.join("target/coverage/fired.tsv"), tsv).expect("write");
+            let total = rows.len();
+            let exposed = rows.iter().filter(|r| r.0 >= 5).count();
+            let mut never: Vec<_> = rows.iter().filter(|r| r.0 >= 5 && r.1 == 0).collect();
+            never.sort_by_key(|a| std::cmp::Reverse(a.0));
+            println!(
+                "{games} games: {total} triggered abilities; {exposed} present in 5+ games; {} of those never triggered",
+                never.len()
+            );
+            for (p, _, name, ai, kind, zone) in never.iter().take(60) {
+                println!("  {p:>4} games  {name} #{ai}  {kind} ({zone})");
+            }
+            if !hung.is_empty() {
+                println!("games that hit the decision cap (seeds): {hung:?}");
+            }
+            println!("wrote target/coverage/fired.tsv");
+        }
+        Some("stuck") => {
+            let seed = flag(&args, "--seed").unwrap_or(1);
+            let tail = flag(&args, "--tail").unwrap_or(30) as usize;
+            let db = db();
+            let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).expect("setup");
+            let mut rng = Pcg64::new(u128::from(seed), 1);
+            let mut buf = Vec::new();
+            let mut last: std::collections::VecDeque<String> = std::collections::VecDeque::new();
+            let mut n = 0u64;
+            while let Some(r) = tcg_harness::random_response(&g, &mut rng, &mut buf) {
+                let p = g.pending().cloned();
+                let names = |r: &tcg_kernel::Response| format!("{r:?}");
+                let line = match &p {
+                    Some(p) => format!(
+                        "turn {} {:?} P{} {:?} -> {}",
+                        g.turn_number(),
+                        g.step(),
+                        p.decider.0,
+                        p.kind,
+                        names(&r)
+                    ),
+                    None => String::new(),
+                };
+                last.push_back(line);
+                if last.len() > tail {
+                    last.pop_front();
+                }
+                g.respond(p.map(|p| p.id).expect("pending"), r).expect("legal");
+                n += 1;
+                if n >= tcg_harness::MAX_DECISIONS {
+                    break;
+                }
+            }
+            println!("seed {seed}: {n} decisions, turn {}", g.turn_number());
+            for l in last {
+                println!("  {}", l.chars().take(300).collect::<String>());
+            }
+            let v = g.view(Audience::Omniscient);
+            println!("stack {} items; battlefield {} objects", v.stack.len(), v.battlefield.len());
+            for o in v.stack.iter().chain(v.battlefield.iter()).take(40) {
+                println!("  {:?} {}", o.id, o.card.and_then(|c| db.get(c)).map_or("?".into(), |d| d.name.clone()));
+            }
         }
         Some("run") => {
             let seed = flag(&args, "--seed").unwrap_or(1);

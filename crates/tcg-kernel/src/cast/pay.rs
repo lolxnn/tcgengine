@@ -167,7 +167,8 @@ impl Game {
         // 107.4f, 119.4: paying a Phyrexian symbol as a part is paying 2 life (its mana is
         // spent like any other).
         if matches!(part, CostPart::Phyrexian(_)) {
-            return self.state.player(f.player).life >= 2;
+            // 119.8: not while the player's life total can't change.
+            return self.state.player(f.player).life >= 2 && !self.life_cant_change(f.player);
         }
         let cost = Cost { mana: None, parts: vec![part.clone()] };
         self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this)) != Afford::Unpayable

@@ -1,4 +1,4 @@
-# Census slice g3: ninjutsu, goad, madness, explore, amass, unearth, cumulative upkeep, kindred (2026-11-22)
+# Census slice g3: ninjutsu, goad, madness, explore, amass, unearth, cumulative upkeep, kindred (2026-11-21)
 
 A targeted slice after the gap round that built them: a seeded 60 of the 616 untried corpus
 cards using one of them. **38 of 60 accepted (63%)**. 345k tokens for the conversion, 79k for the

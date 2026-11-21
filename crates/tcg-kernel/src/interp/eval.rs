@@ -615,14 +615,32 @@ impl Game {
                     self.state.object(id).is_some_and(|x| x.attached == Some(a))
                 }
             }),
-            Pred::OwnedBy(pl) => self.state.object(id).is_some_and(|o| ev(pl).players().contains(&o.owner)),
-            Pred::Tapped => self.state.object(id).is_some_and(|o| o.tapped),
+            // 608.2h: an object that left is read as it last existed (its LKI): "whenever a
+            // nontoken creature you own dies" (firing coverage found these read only the live
+            // object, so they were false, or for `token` wrongly true, for anything that left).
+            Pred::OwnedBy(pl) => {
+                let owner = match self.state.object(id) {
+                    Some(o) => Some(o.owner),
+                    None => self.state.lki(id).map(|l| l.owner),
+                };
+                owner.is_some_and(|o| ev(pl).players().contains(&o))
+            }
+            Pred::Tapped => match self.state.object(id) {
+                Some(o) => o.tapped,
+                None => self.state.lki(id).is_some_and(|l| l.tapped),
+            },
             Pred::PhyrexianMana => cv(id).and_then(|c| c.mana_cost).is_some_and(|m| m.phyrexian != [0; 5]),
             // 111.1; a token that left the battlefield is still an object (in its new zone) until
             // 704.5d makes it cease to exist, which is when leave triggers have been matched.
-            Pred::Token => self.state.object(id).is_some_and(|o| o.token),
+            Pred::Token => match self.state.object(id) {
+                Some(o) => o.token,
+                None => self.state.lki(id).is_some_and(|l| l.token),
+            },
             Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
-            Pred::Untapped => self.state.object(id).is_some_and(|o| !o.tapped),
+            Pred::Untapped => match self.state.object(id) {
+                Some(o) => !o.tapped,
+                None => self.state.lki(id).is_some_and(|l| !l.tapped),
+            },
             Pred::Other => id != ctx.this,
             Pred::Is(x) => ev(x).objects().contains(&id),
             // 201.2: the names as they are now (a copy has the copied name, 707.2), or as the
