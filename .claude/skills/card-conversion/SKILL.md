@@ -181,5 +181,5 @@ The coordinator then groups the blocked cards by missing construct, applies the 
 ## After a batch
 
 - `./target/release/tcg set <set>` writes `cards/sets/<set>.md` (status of every card).
-- `cargo test --release` (random games over the whole pool exercise every playable card).
+- `cargo nextest run --release --workspace` (random games over the whole pool exercise every playable card; see the test-loop skill for filters and timeouts).
 - `cargo cr check` when rules were annotated.
