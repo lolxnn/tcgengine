@@ -113,6 +113,9 @@ pub enum Pred {
     CouldTarget(Box<Expr>),
     /// An Aura or Equipment is attached to it.
     Enchanted,
+    /// 509.1h: an attacking creature that is unblocked (blockers have been declared and it
+    /// wasn't blocked, or it entered attacking afterwards).
+    Unblocked,
     /// 700.9: it has a counter, is equipped, or is enchanted by an Aura its controller controls.
     Modified,
     /// 506.4: attacking / blocking.
@@ -349,6 +352,8 @@ pub enum Verb {
         cause: MoveCause,
         /// 508.4: onto the battlefield attacking (`:attacking`, with `:tapped`).
         attacking: bool,
+        /// 508.4: attacking this player or planeswalker (`:attacks X`; implies `:attacking`).
+        attacks: Option<Expr>,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {
@@ -641,6 +646,13 @@ pub enum CostPart {
         count: u32,
     },
     ExileFrom {
+        bind: Bind,
+        from: Expr,
+        count: u32,
+    },
+    /// Return permanents to their owner's hand as a cost (ninjutsu: "return an unblocked attacker
+    /// you control to hand", 702.49a).
+    ReturnToHand {
         bind: Bind,
         from: Expr,
         count: u32,

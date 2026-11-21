@@ -24,7 +24,7 @@ impl Game {
         };
         let on = |g: &Self, o: ObjectId, z: Zone| g.state.object(o).is_some_and(|x| x.zone == z);
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
-            Verb::Move { objs, to, place, tapped, under, cause, attacking } => {
+            Verb::Move { objs, to, place, tapped, under, cause, attacking, attacks } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
                 let c = match cause {
@@ -43,9 +43,24 @@ impl Game {
                 let mut joins = Vec::new();
                 if *attacking && to == Zone::Battlefield {
                     let by = under.or_else(|| objs.first().and_then(|&o| self.state.object(o)).map(|o| o.owner));
-                    let attacks = match self.token_attacks(f, by, true, objs.len() as u32) {
-                        Ok(a) => a,
-                        Err(next) => return Some(*next),
+                    let attacks = match attacks.as_ref().map(|a| ev(self, a)) {
+                        // :attacks X: that player, or that planeswalker (and its controller); with
+                        // no combat, or nothing named, it doesn't attack.
+                        Some(v) => {
+                            let target = match v {
+                                Value::Player(p) => Some((p, None)),
+                                Value::Object(w) => Some((self.controller(w), Some(w))),
+                                _ => None,
+                            };
+                            match target.filter(|_| self.state.combat().is_some()) {
+                                Some(t) => alloc::vec![t; objs.len()],
+                                None => Vec::new(),
+                            }
+                        }
+                        None => match self.token_attacks(f, by, true, objs.len() as u32) {
+                            Ok(a) => a,
+                            Err(next) => return Some(*next),
+                        },
                     };
                     joins = objs
                         .iter()

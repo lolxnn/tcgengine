@@ -348,3 +348,46 @@
 
 ; 701.16a Investigate: create a Clue token.
 (defverb investigate () (create-clues 1))
+
+; 701.44a Explore: the permanent's controller reveals the top card of their library; a land card
+; goes to their hand, otherwise the permanent gets a +1/+1 counter and they may put the card into
+; their graveyard. With an empty library nothing is revealed, which isn't a land: the counter.
+(defverb explore (o)
+  (let ep (controller-of o))
+  (let top (top-of-library ep 1))
+  (reveal top)
+  (if (= (count top) 0) (put-counters o +1/+1 1))
+  (for-each card top
+    (if (holds card land)
+      (move card :to hand)
+      :else
+      (put-counters o +1/+1 1)
+      (may :by ep (move card :to graveyard)))))
+
+; 701.47a Amass [subtype] N: if you don't control an Army creature, create a 0/0 black [subtype]
+; Army creature token; choose an Army creature you control, put N +1/+1 counters on it, and it
+; becomes a [subtype] in addition to its other types. (amass you orc 2)
+(defverb amass (p kind n)
+  (if (= (count (permanents (and creature (subtype army) (controlled-by p)))) 0)
+    (create-tokens 1 (token "Army" (types creature) (subtypes kind army) (colors black) (pt 0 0)) :under p))
+  (choose amassed (permanents (and creature (subtype army) (controlled-by p))) :by p)
+  (put-counters amassed +1/+1 n)
+  (effect :forever (affect amassed (add-subtypes kind))))
+
+; 702.84a Unearth [cost]: "[Cost]: Return this card from your graveyard to the battlefield. It
+; gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield,
+; exile it instead of putting it anywhere else. Activate only as a sorcery."
+(defkeyword unearth ((c mana))
+  (activated (cost (mana c)) :zone graveyard :sorcery
+    (as back (move this :to battlefield))
+    (effect :forever (affect back (add-ability (keyword haste))))
+    (effect :forever (replace (moves h (is back) :from battlefield) (instead (move h :to exile))))
+    (delayed (step-begins end) :once (exile back))))
+
+; 702.49a Ninjutsu [cost]: "[Cost], Reveal this card from your hand, Return an unblocked attacking
+; creature you control to its owner's hand: Put this card onto the battlefield from your hand
+; tapped and attacking." It attacks the player or planeswalker the returned creature attacked
+; (702.49c). The reveal isn't modeled (the card is seen as it's put onto the battlefield).
+(defkeyword ninjutsu ((c mana))
+  (activated (cost (mana c) (return-to-hand ret (permanents (and creature unblocked (controlled-by you))))) :zone hand
+    (move this :to battlefield :attacks (attack-target ret))))

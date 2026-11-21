@@ -49,7 +49,16 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 Some("mill") => MoveCause::Mill,
                 _ => MoveCause::Effect,
             };
-            let attacking = named.contains_key("attacking");
+            // (move X :to battlefield :attacks TARGET): attacking that player or planeswalker.
+            let attacks = match named.get("attacks").copied().flatten() {
+                Some(a) => {
+                    let (e, t) = expr(a, cx)?;
+                    expect(a, t, &[Ty::Target, Ty::Player, Ty::Object], "a player or planeswalker")?;
+                    Some(e)
+                }
+                None => None,
+            };
+            let attacking = named.contains_key("attacking") || attacks.is_some();
             if attacking && to != ZoneName::Battlefield {
                 return err(x, ":attacking is for a move onto the battlefield (508.4)");
             }
@@ -61,6 +70,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 under,
                 cause,
                 attacking,
+                attacks,
             }
         }
         "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },

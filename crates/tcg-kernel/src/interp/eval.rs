@@ -678,6 +678,17 @@ impl Game {
                             })
                     })
             }
+            Pred::Unblocked => {
+                let declared = matches!(
+                    self.state.step(),
+                    Some(crate::Step::DeclareBlockers | crate::Step::CombatDamage | crate::Step::EndOfCombat)
+                );
+                declared
+                    && self
+                        .state
+                        .combat()
+                        .is_some_and(|k| k.attackers.iter().any(|a| a.0 == id) && !k.blocked.contains(&id))
+            }
             Pred::Attacking => self.state.combat().is_some_and(|k| k.attackers.iter().any(|a| a.0 == id)),
             Pred::Blocking => self.state.combat().is_some_and(|k| k.blocks.iter().any(|b| b.0 == id)),
             Pred::ColorIs(v) => match ev(v) {

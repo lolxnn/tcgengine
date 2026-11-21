@@ -1461,9 +1461,10 @@
     {
       "rule": "509.1h",
       "status": "implemented",
-      "reasoning": "Blocked attackers stay blocked even if their blockers leave.",
+      "reasoning": "Pred::Unblocked: attacking, past the declaration of blockers, and not blocked.",
       "code": [
-        "crates/tcg-kernel/src/state/mod.rs"
+        "crates/tcg-kernel/src/state/mod.rs",
+        "cards/prelude.card"
       ],
       "tags": [
         "k1"
@@ -3031,6 +3032,22 @@
       "text_hash": "801abb2363ab8d43"
     },
     {
+      "rule": "701.44a",
+      "reasoning": "explore, a prelude verb; test census_c1::explore",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "a03f5923bb6cda88"
+    },
+    {
+      "rule": "701.47a",
+      "reasoning": "amass, a prelude verb (the Army is created first, counters, then the subtype); test census_c1::amass",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "401ca79eb2575f99"
+    },
+    {
       "rule": "701.58a",
       "status": "implemented",
       "reasoning": "(cloak OBJS): as manifest, FaceDown::Cloaked: a 2/2 with ward {2}.",
@@ -3487,6 +3504,14 @@
       "text_hash": "7816be100f5abc68"
     },
     {
+      "rule": "702.49a",
+      "reasoning": "ninjutsu: CostPart::ReturnToHand of an unblocked attacker, move :attacks (attack-target ret); test census_c1::ninjutsu",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "24c673377d35d88d"
+    },
+    {
       "rule": "702.51a",
       "status": "implemented",
       "reasoning": "Payment offers Response::Convoke {creature, color} for a spell with convoke (PayFrame.convoke, set for spells only): tapping an untapped creature you control pays one generic or one mana of one of its colors; summoning sickness doesn't matter. Castability counts each such creature as one more use of its tap (afford_env, sharing the tap with a mana ability it has).",
@@ -3555,6 +3580,14 @@
         "k9"
       ],
       "text_hash": "24ae0b0cca755f04"
+    },
+    {
+      "rule": "702.84a",
+      "reasoning": "unearth, a prelude keyword (haste, exile at the next end step, exile instead of leaving); test census_c1::unearth",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "36f7750917d4c395"
     },
     {
       "rule": "702.85a",

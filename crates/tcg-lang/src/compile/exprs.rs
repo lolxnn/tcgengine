@@ -363,6 +363,7 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             "other" => Pred::Other,
             "enchanted" => Pred::Enchanted,
             "modified" => Pred::Modified,
+            "unblocked" => Pred::Unblocked,
             "spell" => Pred::Spell,
             "commander" => Pred::Commander,
             "attacking" => Pred::Attacking,

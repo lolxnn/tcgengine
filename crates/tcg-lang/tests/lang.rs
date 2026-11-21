@@ -121,3 +121,15 @@ fn attacking_is_a_flag() {
     assert!(*tapped && *attacking);
     assert_eq!(except.len(), 1, "the exception isn't swallowed");
 }
+
+/// A prelude macro whose binding name is also a word in its body (here the subtype `bear`) is
+/// refused: hygiene would rename the word too (found writing amass).
+#[test]
+fn hygiene_leak_is_refused() {
+    let p = load_prelude(
+        "(defverb make-bear (n) (let bear n) (create-tokens bear (token \"B\" (types creature) (subtypes bear) (pt 1 1))))",
+    )
+    .unwrap();
+    let e = compile_source("(card \"T\" (cost {1}) (types sorcery) (spell (make-bear 2)))", &p).unwrap_err();
+    assert!(e[0].message.contains("binding names"), "{}", e[0].message);
+}

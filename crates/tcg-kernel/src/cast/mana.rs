@@ -384,7 +384,8 @@ impl Game {
                 },
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
-                | CostPart::ExileFrom { from, count, .. } => {
+                | CostPart::ExileFrom { from, count, .. }
+                | CostPart::ReturnToHand { from, count, .. } => {
                     let c = self.eval(ctx, env, from).objects();
                     if (c.len() as u32) < *count {
                         return Afford::Unpayable;

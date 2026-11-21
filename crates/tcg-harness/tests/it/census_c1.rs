@@ -2076,3 +2076,146 @@ fn effect_values_fixed_on_resolution() {
     settle(&mut d);
     assert_eq!(d.game.chars(bear).unwrap().power, Some(5), "devotion is 5 now; X stays 3");
 }
+
+/// Answer choices (first legal object, else first legal) and pass with a nonempty stack.
+fn settle_all(d: &mut tcg_harness::Driver) {
+    for _ in 0..40 {
+        match d.game.pending().map(|p| p.kind.clone()) {
+            Some(DecisionKind::Priority) if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            Some(DecisionKind::Priority) | None => break,
+            _ => {
+                let l = legal(d);
+                let r = l.iter().find(|r| matches!(r, Response::Object(_))).cloned().unwrap_or_else(|| l[0].clone());
+                d.answer(r);
+            }
+        }
+    }
+}
+
+/// 701.44a: explore: a land on top goes to hand; otherwise a +1/+1 counter (and the card may go
+/// to the graveyard).
+/// CR: 701.44a
+#[test]
+fn explore() {
+    let src =
+        r#"(card "Explorer" (cost {0}) (types creature) (pt 1 1) (triggered (enters x (is this)) (explore this)))"#;
+    // The hand: the other Explorer and the 7-card opening hand, and the land.
+    for (top, counters, hand) in [("Forest", 0, 9), ("Runeclaw Bear", 1, 8)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec!["Explorer", "Explorer"], library: Some(vec![top; 30]), ..Spec::default() },
+            Spec::default(),
+        );
+        d.cast(P0, "Explorer", &[], vec![]);
+        settle_all(&mut d);
+        let v = d.game.view(Audience::Omniscient);
+        let ex = v.battlefield.iter().find(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Explorer")).unwrap();
+        assert_eq!(ex.counters.iter().map(|c| c.1).sum::<u32>(), counters, "{top}");
+        assert_eq!(v.players[0].hand.len(), hand, "{top}: the other Explorer, and the land");
+    }
+}
+
+/// 701.47a: amass: with no Army, a 0/0 Army token is created first; then N +1/+1 counters on an
+/// Army, which becomes the subtype.
+/// CR: 701.47a
+#[test]
+fn amass() {
+    let src = r#"(card "Amasser" (cost {0}) (types sorcery) (spell (amass you orc 2)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Amasser", "Amasser"], ..Spec::default() },
+        Spec::default(),
+    );
+    for _ in 0..2 {
+        d.cast(P0, "Amasser", &[], vec![]);
+        settle_all(&mut d);
+    }
+    let armies: Vec<_> = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&o| d.game.chars(o).is_some_and(|c| c.subtypes.iter().any(|s| s == "army")))
+        .collect();
+    assert_eq!(armies.len(), 1, "one Army: the second amass grew it");
+    let c = d.game.chars(armies[0]).unwrap();
+    assert_eq!((c.power, c.toughness), (Some(4), Some(4)));
+    assert!(c.subtypes.iter().any(|s| s == "orc"));
+}
+
+/// 702.84a: unearth: back from the graveyard with haste; exiled at the next end step.
+/// CR: 702.84a
+#[test]
+fn unearth() {
+    let src = r#"(card "Unearther" (cost {5}) (types creature) (pt 2 1) (keyword unearth {0}))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { graveyard: vec!["Unearther"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.activate(card);
+    d.pay(vec![]);
+    settle_all(&mut d);
+    let back = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Unearther"))
+        .expect("returned");
+    assert!(d.game.chars(back).unwrap().has("haste"));
+    d.pass_until(|g| g.step() == Some(Step::Cleanup));
+    let v = d.game.view(Audience::Omniscient);
+    assert!(
+        v.exile.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Unearther")),
+        "exiled at the end step"
+    );
+}
+
+/// 702.49a, 702.49c: ninjutsu: after blockers, return an unblocked attacker to hand and put the
+/// ninja onto the battlefield tapped and attacking the player that creature attacked.
+/// CR: 702.49a, 702.49c, 509.1h
+#[test]
+fn ninjutsu() {
+    let src = r#"(card "Test Ninja" (cost {5}) (types creature) (subtypes ninja) (pt 3 3) (keyword ninjutsu {0}))"#;
+    let sides = vec![
+        Spec { battlefield: vec!["Runeclaw Bear"], hand: vec!["Test Ninja"], ..Spec::default() },
+        Spec::default(),
+        Spec::default(),
+    ];
+    let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
+    let bear = d
+        .game
+        .battlefield()
+        .iter()
+        .copied()
+        .find(|&o| d.game.chars(o).is_some_and(|c| c.name == "Runeclaw Bear"))
+        .unwrap();
+    let ninja = d.find(P0, "Test Ninja", false);
+    d.pass_until(|g| matches!(g.pending().map(|p| &p.kind), Some(DecisionKind::Declare(DeclareKind::Attackers))));
+    assert!(
+        !legal(&d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == ninja)),
+        "no unblocked attacker yet"
+    );
+    d.answer(Response::Attack { attacker: bear, defender: tcg_harness::P2 });
+    if legal(&d).contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| {
+        g.step() == Some(Step::DeclareBlockers)
+            && matches!(g.pending().map(|p| (&p.kind, p.decider)), Some((DecisionKind::Priority, P0)))
+    });
+    d.activate(ninja);
+    d.pay(vec![Response::Object(bear)]);
+    settle_all(&mut d);
+    d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
+    let life: Vec<i64> = d.game.view(Audience::Omniscient).players.iter().map(|p| p.life).collect();
+    assert_eq!(life, vec![20, 20, 17], "the ninja hit P2, whom the Bear attacked");
+    assert!(
+        d.game.view(Audience::Omniscient).players[0]
+            .hand
+            .iter()
+            .any(|o| o.id != ninja && d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear"))
+    );
+}

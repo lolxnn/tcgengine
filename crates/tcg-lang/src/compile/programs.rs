@@ -249,7 +249,7 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 expect(q, t, &[Ty::Int], "a number")?;
                 c.parts.push(CostPart::GenericMana(e));
             }
-            k @ ("sacrifice" | "discard" | "exile-from" | "tap-untapped") => {
+            k @ ("sacrifice" | "discard" | "exile-from" | "tap-untapped" | "return-to-hand") => {
                 let [name, set] = pos[..] else { return err(part, format!("({k} NAME SET [:count N])")) };
                 let (from, ty) = expr(set, cx)?;
                 if ty != Ty::Objects {
@@ -268,6 +268,7 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     "sacrifice" => CostPart::Sacrifice { bind, from, count: n },
                     "discard" => CostPart::Discard { bind, from, count: n },
                     "tap-untapped" => CostPart::TapUntapped { bind, from, count: n },
+                    "return-to-hand" => CostPart::ReturnToHand { bind, from, count: n },
                     _ => CostPart::ExileFrom { bind, from, count: n },
                 });
             }

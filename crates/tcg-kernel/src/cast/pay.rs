@@ -117,7 +117,8 @@ impl Game {
     fn part_keeps_payment_possible(&self, f: &PayFrame, part: &CostPart) -> bool {
         let (CostPart::Sacrifice { from, count, .. }
         | CostPart::Discard { from, count, .. }
-        | CostPart::ExileFrom { from, count, .. }) = part
+        | CostPart::ExileFrom { from, count, .. }
+        | CostPart::ReturnToHand { from, count, .. }) = part
         else {
             return true;
         };
@@ -263,7 +264,8 @@ impl Game {
             let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
                 CostPart::Sacrifice { from, count, .. }
                 | CostPart::Discard { from, count, .. }
-                | CostPart::ExileFrom { from, count, .. } => (self.eval(f.ctx, &f.env, from).objects(), *count),
+                | CostPart::ExileFrom { from, count, .. }
+                | CostPart::ReturnToHand { from, count, .. } => (self.eval(f.ctx, &f.env, from).objects(), *count),
                 CostPart::TapUntapped { from, count, .. } => (
                     self.eval(f.ctx, &f.env, from)
                         .objects()
@@ -453,6 +455,7 @@ impl Game {
                     CostPart::Sacrifice { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Sacrifice),
                     CostPart::Discard { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Discard),
                     CostPart::ExileFrom { bind, count, .. } => (bind, count, Zone::Exile, Cause::Exile),
+                    CostPart::ReturnToHand { bind, count, .. } => (bind, count, Zone::Hand, Cause::Effect),
                     _ => unreachable!(),
                 };
                 if (chosen.len() as u32) < count {
@@ -526,7 +529,8 @@ impl Game {
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
                 CostPart::Sacrifice { from, .. }
                 | CostPart::Discard { from, .. }
-                | CostPart::ExileFrom { from, .. } => self.eval(f.ctx, &f.env, from).objects(),
+                | CostPart::ExileFrom { from, .. }
+                | CostPart::ReturnToHand { from, .. } => self.eval(f.ctx, &f.env, from).objects(),
                 CostPart::TapUntapped { from, .. } => self
                     .eval(f.ctx, &f.env, from)
                     .objects()
