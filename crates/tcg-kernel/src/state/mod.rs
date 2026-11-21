@@ -154,6 +154,8 @@ pub(crate) struct StackData {
     pub half: u8,
     /// 903.8: the commander tax it was cast with (generic mana added to its total cost).
     pub tax: u32,
+    /// 118.9: the named alternative cost it was cast with (`:as evoke`).
+    pub via: Option<alloc::string::String>,
 }
 
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it
@@ -417,6 +419,8 @@ pub(crate) struct Core {
     /// activated this turn ("only once each turn").
     loyalty_used: Vec<ObjectId>,
     activated: Vec<(ObjectId, u16)>,
+    /// 118.9: permanents that were spells cast with a named alternative cost.
+    cast_via: Vec<(ObjectId, alloc::string::String)>,
     /// 709.5c: Rooms' unlocked designations (bit 0 left half, bit 1 right half).
     unlocked: Vec<(ObjectId, u8)>,
     /// 702.95: paired creatures (soulbond) and the player who controlled both when paired.

@@ -3735,6 +3735,14 @@
       "text_hash": "7222d244fb14563f"
     },
     {
+      "rule": "702.74a",
+      "reasoning": "Prelude keyword: a named alternative cost (:as evoke, recorded on the spell by CastVia and kept on the permanent it becomes) and an enters trigger with :if (cast-via evoke) that sacrifices it. Test audit_paths::evoke.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "4aaa058177d5b60b"
+    },
+    {
       "rule": "702.83a",
       "status": "implemented",
       "reasoning": "defkeyword exalted: (attacks x (and creature (controlled-by you)) :alone) gives x +1/+1 until end of turn; each instance triggers.",

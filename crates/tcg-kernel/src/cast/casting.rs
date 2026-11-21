@@ -160,6 +160,16 @@ impl Game {
                         return Next::Call(Frame::Cast(c), propose(Cause::Cast, vec![Event::Adventure { object }]));
                     }
                 }
+                // 118.9: a named alternative cost is recorded on the spell.
+                if let Some(label) = c.mode.as_ref().and_then(|m| m.label.clone()) {
+                    let object = c.object.expect("on the stack");
+                    if self.state.stack_data(object).is_none_or(|d| d.via.is_none()) {
+                        return Next::Call(
+                            Frame::Cast(c),
+                            propose(Cause::Cast, vec![Event::CastVia { object, label }]),
+                        );
+                    }
+                }
                 // 702.34a: the exile rider is recorded on the spell.
                 if c.mode.as_ref().is_some_and(|m| m.exile) {
                     let object = c.object.expect("on the stack");

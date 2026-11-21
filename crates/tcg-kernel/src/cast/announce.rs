@@ -150,6 +150,7 @@ impl Game {
             face_down: false,
             down_as: crate::state::FaceDown::Plain,
             face,
+            label: None,
         }
     }
 

@@ -355,6 +355,11 @@ pub enum Event {
     Flashback {
         object: ObjectId,
     },
+    /// 118.9: the spell is being cast with this named alternative cost.
+    CastVia {
+        object: ObjectId,
+        label: alloc::string::String,
+    },
     /// 716.3b: the spell is being cast as an Adventure.
     Adventure {
         object: ObjectId,

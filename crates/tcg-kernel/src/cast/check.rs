@@ -195,6 +195,7 @@ impl Game {
                         face_down: false,
                         down_as: crate::state::FaceDown::Plain,
                         face: CastFace::Front,
+                        label: None,
                     })
                 }
                 Mod::MayPlay if ctx.you == p => Some(CastMode {
@@ -204,6 +205,7 @@ impl Game {
                     face_down: false,
                     down_as: crate::state::FaceDown::Plain,
                     face: CastFace::Front,
+                    label: None,
                 }),
                 _ => None,
             })
@@ -328,12 +330,15 @@ impl Game {
 
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(obj) = self.state.object(o) else { return Vec::new() };
-        let alts: Vec<Cost> = self
+        let alts: Vec<(Cost, Option<alloc::string::String>)> = self
             .legal_mods_env(Subject::Player(p))
             .into_iter()
             .filter_map(|(m, ctx, env)| match m {
                 Mod::AltCost { spells, cost } if self.matches(ctx, &env, o, &spells) => {
-                    Some(self.fix_cost(ctx, &env, cost))
+                    Some((self.fix_cost(ctx, &env, cost), None))
+                }
+                Mod::AltCostNamed { spells, cost, label } if self.matches(ctx, &env, o, &spells) => {
+                    Some((self.fix_cost(ctx, &env, cost), Some(label)))
                 }
                 _ => None,
             })
@@ -351,14 +356,16 @@ impl Game {
                 face_down: false,
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
+                label: None,
             })
-            .chain(alts.iter().map(move |c| CastMode {
+            .chain(alts.iter().map(move |(c, label)| CastMode {
                 alt: Some(c.clone()),
                 exile,
                 coupled: false,
                 face_down: false,
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
+                label: label.clone(),
             }))
             .chain(morph.then(|| CastMode {
                 alt: Some(three.clone()),
@@ -367,6 +374,7 @@ impl Game {
                 face_down: true,
                 down_as,
                 face: CastFace::Front,
+                label: None,
             }))
         };
         // 716.3: an adventurer card may be cast as its Adventure, for the Adventure's mana cost.
@@ -377,6 +385,7 @@ impl Game {
             face_down: false,
             down_as: crate::state::FaceDown::Plain,
             face: CastFace::Adventure,
+            label: None,
         });
         // 712.8b: a modal double-faced card may be cast as its back face (not a land: played).
         let back = self.db.back_of(obj.card).filter(|_| self.db.def(obj.card).modal).and_then(|b| {
@@ -388,6 +397,7 @@ impl Game {
                 face_down: false,
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Back,
+                label: None,
             })
         });
         // 719.3, 702.160a: a prototype card may be cast prototyped, for the prototype's mana cost.
@@ -398,6 +408,7 @@ impl Game {
             face_down: false,
             down_as: crate::state::FaceDown::Plain,
             face: CastFace::Prototype,
+            label: None,
         });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);

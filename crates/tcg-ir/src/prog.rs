@@ -68,6 +68,8 @@ pub enum Pred {
     CastFrom(ZoneName),
     /// 702.95b: a creature paired with another (soulbond).
     Paired,
+    /// 118.9: a spell (or the permanent it became) cast with the alternative cost of this name.
+    CastVia(alloc::string::String),
     Tapped,
     Untapped,
     /// 107.4f: a Phyrexian mana symbol in its mana cost ("a spell with {P} in its mana cost").
@@ -1110,6 +1112,13 @@ pub enum Mod {
     AltCost {
         spells: Pred,
         cost: Cost,
+    },
+    /// 118.9 with a name (`:as evoke`): which alternative cost was paid is recorded on the spell
+    /// and on the permanent it becomes ("if its evoke cost was paid", 702.74a).
+    AltCostNamed {
+        spells: Pred,
+        cost: Cost,
+        label: alloc::string::String,
     },
     /// Players (402.2)
     NoMaxHandSize,

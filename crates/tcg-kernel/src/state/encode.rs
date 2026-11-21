@@ -129,6 +129,10 @@ impl State {
             if d.adventure {
                 s.u8(0x41);
             }
+            if let Some(v) = &d.via {
+                s.u8(0x56);
+                v.canon(s);
+            }
             // 709.3b: written only when set (earlier encodings unchanged).
             if d.half != 0 {
                 s.u8(0x53);
@@ -293,6 +297,15 @@ impl State {
         for (o, a) in &c.activated {
             o.canon(s);
             s.u32(u32::from(*a));
+        }
+        // 118.9: written only when there are some (earlier encodings unchanged).
+        if !c.cast_via.is_empty() {
+            s.u8(0x56);
+            s.len(c.cast_via.len());
+            for (o, l) in &c.cast_via {
+                o.canon(s);
+                l.canon(s);
+            }
         }
         // 709.5c: written only when some Room has an unlocked half (earlier encodings unchanged).
         if !c.unlocked.is_empty() {

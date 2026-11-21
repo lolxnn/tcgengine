@@ -1457,3 +1457,49 @@ fn choose_two_modes() {
     }
     assert_eq!(d.game.life(P0), 25, "modes 1 and 3");
 }
+
+/// 702.74a Evoke, built on a named alternative cost (118.9, `:as evoke`) and `(cast-via evoke)`:
+/// cast for its evoke cost, it enters, its enters trigger happens, and it's sacrificed; cast
+/// normally, it stays.
+/// CR: 702.74a, 118.9
+#[test]
+fn evoke() {
+    let src = r#"(card "Evoker" (cost {3}) (types creature) (pt 2 2)
+  (keyword evoke {0})
+  (triggered (enters x (is this)) (gain-life you 2)))"#;
+    for evoked in [true, false] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Plains"; 3], hand: vec!["Evoker"], ..Spec::default() },
+            Spec::default(),
+        );
+        let o = d.find(P0, "Evoker", false);
+        d.answer(Response::Cast(o));
+        for _ in 0..30 {
+            match d.pending() {
+                DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::CastingCost, .. } => {
+                    let Some(tcg_kernel::DecisionContext::Cast { ways, .. }) = d.game.decision_context() else {
+                        panic!()
+                    };
+                    let i = ways.iter().position(|w| w.0.is_some() == evoked).unwrap();
+                    d.answer(Response::Number(i as u32));
+                }
+                DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+                DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                DecisionKind::Priority => break,
+                _ => {
+                    let l = legal(&d);
+                    d.answer(l[0].clone());
+                }
+            }
+        }
+        assert_eq!(d.game.life(P0), 22, "its enters trigger happened");
+        let on = d
+            .game
+            .view(Audience::Omniscient)
+            .battlefield
+            .iter()
+            .any(|x| d.game.chars(x.id).is_some_and(|c| c.name == "Evoker"));
+        assert_eq!(on, !evoked, "evoked: sacrificed");
+    }
+}

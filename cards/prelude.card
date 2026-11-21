@@ -479,3 +479,10 @@
   (let least (- 0 (max-over k (permanents (and creature (controlled-by you))) (- 0 (toughness k)))))
   (choose b (permanents (and creature (controlled-by you) (toughness = least))) :by you)
   (put-counters b +1/+1 n))
+
+; 702.74a Evoke [cost]: "You may cast this spell by paying [cost] rather than paying its mana
+; cost" and "When this permanent enters, if its evoke cost was paid, its controller sacrifices
+; it." (The alternative cost is named, so the permanent knows it was evoked.)
+(defkeyword evoke ((c mana))
+  (static :zone hand (affect you (alternative-cost (is this) (cost (mana c)) :as evoke)))
+  (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

@@ -311,7 +311,14 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             let c = l
                 .get(2)
                 .ok_or_else(|| Error { message: "(alternative-cost PRED (cost …))".into(), span: x.span() })?;
-            Mod::AltCost { spells: pred(p, cx)?, cost: cost(c, cx)? }
+            // (alternative-cost PRED (cost …) :as NAME): a named alternative cost (118.9).
+            match (l.get(3).and_then(Sx::atom), l.get(4).and_then(Sx::atom)) {
+                (Some(":as"), Some(name)) => {
+                    Mod::AltCostNamed { spells: pred(p, cx)?, cost: cost(c, cx)?, label: name.to_string() }
+                }
+                (None, _) => Mod::AltCost { spells: pred(p, cx)?, cost: cost(c, cx)? },
+                _ => return err(x, "(alternative-cost PRED (cost …) [:as NAME])"),
+            }
         }
         "min-blockers" => Mod::MinBlockers(
             l.get(1)

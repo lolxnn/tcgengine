@@ -605,6 +605,7 @@ impl State {
             }
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
+            Event::CastVia { object, label } => self.stack_data_mut(*object).via = Some(label.clone()),
             Event::Prototyped { object } => self.object_mut(*object).prototyped = true,
             // 723.3a: not twice; 723.3c: the copy in exile, its controller's (a copy of a card:
             // token-like, it ceases to exist once the permanent leaves or is unprepared).
@@ -974,6 +975,7 @@ impl State {
         controller: Option<PlayerId>,
     ) -> Result<ObjectId, Limit> {
         let old = self.core.objects.remove(id.0).expect("relocate a live object");
+        let via = self.stack_data(id).and_then(|d| d.via.clone());
         self.core.stack_data.retain(|(x, _)| *x != id);
         let list = match old.zone {
             Zone::Library => &mut self.core.players[old.owner.0 as usize].library,
@@ -1057,6 +1059,10 @@ impl State {
                     }
                 }
             }
+        }
+        // 118.9: the named alternative cost it was cast with stays known on the permanent.
+        if spell_to_permanent && let Some(l) = via {
+            self.core.cast_via.push((new_id, l));
         }
         let owner = old.owner.0 as usize;
         let list = match to {

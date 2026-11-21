@@ -27,7 +27,7 @@ keyword/exhaust	open	702.177		36	29			the exhaust keyword
 keyword/monstrosity	open	701.37		36	35			the monstrosity keyword
 keyword/daybound and nightbound	open	702.145		35	35	1ed2d8e0-462b-468e-8fd3-1f3c6d99fb8a,58bd02ae-2676-4c9c-b24e-2bd51be8bde7,6e0b3317-394d-42cc-a350-cb5ce051787a		the daybound and nightbound keyword
 keyword/empower jace	open	701.71		35	33			the empower jace keyword
-keyword/evoke	open	702.74		35	33			the evoke keyword
+keyword/evoke	built	702.74		35	33			the evoke keyword
 keyword/max speed	open	702.178		34	0			the max speed keyword
 keyword/rebound	built	702.88		34	34	0a911cb2-caae-4378-bf09-1c5b0751dd35,4c7f3fbf-6b68-492f-893d-853c73cfa463		the rebound keyword
 keyword/incubate	open	701.53		33	33			the incubate keyword

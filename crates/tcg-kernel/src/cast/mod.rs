@@ -137,6 +137,8 @@ pub(crate) struct CastMode {
     /// Which face it is cast as (716.3 an Adventure, 712.8b a modal double-faced card's back);
     /// `alt` is that face's mana cost.
     pub face: CastFace,
+    /// The name of the alternative cost (`:as evoke`), recorded on the spell when it's paid.
+    pub label: Option<alloc::string::String>,
 }
 
 /// The face a card is cast as (716.3, 712.8b).
