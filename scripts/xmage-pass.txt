@@ -270,6 +270,7 @@ cost/modification/MonohybridCostReduceTest.java::test_CostReduction_First
 cost/modification/ThaliaGuardianOfThrabenTest.java::testShouldHaveEnoughMana
 cost/modification/ThaliaGuardianOfThrabenTest.java::testShouldNotHaveEnoughMana
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkChooseArtifact
+cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkDoNotChooseArtifactControlled
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkNoArtifactControlled
 cost/splitcards/RoomCardTest.java::testBottomlessPoolETB
 cost/splitcards/RoomCardTest.java::testBottomlessPoolUnlock
@@ -378,6 +379,7 @@ single/bro/MishraDominationTest.java::test_Boost
 single/bro/MishraDominationTest.java::test_CantBlock
 single/clb/CloakwoodSwarmkeeperTest.java::test_OpponentTokensEnter_NoTrigger
 single/clb/CloakwoodSwarmkeeperTest.java::test_TwoTokensEnter_OneCounter
+single/clu/SludgeTitanTest.java::testBoth_ChooseTwo
 single/clu/SludgeTitanTest.java::testCreatureOnly_ChooseOne
 single/clu/SludgeTitanTest.java::testNoValidChoice
 single/cmr/HansErikssonTest.java::test_RevealCreature_NoPlaneswalkerChoose

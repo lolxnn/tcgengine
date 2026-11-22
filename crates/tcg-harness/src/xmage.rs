@@ -515,7 +515,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     Some(x) => Choice::Name(text(x).unwrap_or_default()),
                     None => return Outcome::Unsupported("choice".into()),
                 };
-                choices[p.0 as usize].push_back(c);
+                // "A^B": XMage's several picks in one choice ("Goblin Piker^Savannah"), queued as
+                // one name each.
+                match c {
+                    Choice::Name(n) if n.contains('^') => {
+                        choices[p.0 as usize].extend(n.split('^').map(|x| Choice::Name(x.to_string())))
+                    }
+                    c => choices[p.0 as usize].push_back(c),
+                }
             }
             "target" => {
                 let Some(p) = l.get(1).and_then(who) else { return Outcome::Unsupported("target".into()) };
@@ -1018,6 +1025,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 if legal.contains(&Response::Done) && matches!(targets[pl.0 as usize].front(), Some(Tgt::Skip)) =>
             {
                 targets[pl.0 as usize].pop_front();
+                Response::Done
+            }
+            // An optional choice answered "no" (Glint Hawk's "sacrifice it unless you return an
+            // artifact": XMage asks whether to return one).
+            DecisionKind::ChooseObject { .. }
+                if legal.contains(&Response::Done) && matches!(choices[pl.0 as usize].front(), Some(Choice::No)) =>
+            {
+                choices[pl.0 as usize].pop_front();
                 Response::Done
             }
             DecisionKind::ChooseObject { .. } => {

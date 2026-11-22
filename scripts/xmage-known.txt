@@ -8,8 +8,6 @@ single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runn
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility	engine: a copy entering doesn't make the copied card's as-enters choice (614.12)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide	to investigate: Esika's back face (The Prismatic Bridge) isn't cast
-cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkDoNotChooseArtifactControlled	runner: a scripted (choice A no) isn't applied to an optional object choice
-single/clu/SludgeTitanTest.java::testBoth_ChooseTwo	runner: the choice "A^B" (two picks in one) isn't split
 single/mh3/GristVoraciousLarvaTest.java::test_CastGravecrawler_Trigger	to investigate (newly runnable with tier 2: cast from the graveyard)
 single/msc/ExtractPowerTest.java::test_CastOwnAndOpponentsCardsWithoutPaying	runner: face-down exiled cards can't be named in the script
 single/msc/ExtractPowerTest.java::test_PlayLand_AndCastOnLaterTurn	runner: face-down exiled cards can't be named in the script

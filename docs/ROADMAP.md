@@ -60,14 +60,13 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**XMage failures of ours** (2026-11-22: 773 of 792 runnable pass; `scripts/xmage-known.txt` has
+**XMage failures of ours** (2026-11-22: 775 of 792 runnable pass; `scripts/xmage-known.txt` has
 each failing test and its reason):
 - Engine:
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
   - `is_mana_ability` checks the effect for 605.1a's "moves a card to or from a library", not the
     cost.
-- Test runner: a scripted "no" for an optional object choice; "A^B" choices; a keyword chosen by
-  name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
+- Test runner: a keyword chosen by name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
 - Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face.
 - Owner decisions: "is dealt damage" by several sources at once (two blockers): we trigger once
