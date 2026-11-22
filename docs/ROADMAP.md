@@ -1,6 +1,6 @@
 # Roadmap: where the project is and what is open
 
-Last reviewed 2026-11-22. This is the one place that says what is being worked on now. When a
+Last reviewed 2026-11-23. This is the one place that says what is being worked on now. When a
 session changes direction or closes an item here, it updates this file. Dated session reports
 (`docs/reports/`) record what happened; they don't replace this.
 
@@ -60,15 +60,18 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**XMage failures of ours** (2026-11-22: 775 of 792 runnable pass; `scripts/xmage-known.txt` has
+**XMage failures of ours** (2026-11-23: 865 of 887 runnable pass, 3 disputed; `scripts/xmage-known.txt` has
 each failing test and its reason):
 - Engine:
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
   - `is_mana_ability` checks the effect for 605.1a's "moves a card to or from a library", not the
-    cost.
+    cost;
+  - Sram's Expertise's "mana value 3 or less" reads a card's normal characteristics, not the
+    Adventure it would be cast as (716.3a, 601.3e; gap prose/cast-permission-spell-filter).
 - Test runner: a keyword chosen by name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
-- Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face.
+- Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face,
+  Extract Power's exiled cards (none of its three tests can cast them).
 - Owner decisions: "is dealt damage" by several sources at once (two blockers): we trigger once
   per source. The rulings disagree: Nested Ghoul (2011) says once per source; Dromad Purebred
   (2005) and Screaming Nemesis (2024) say once, for the total ("that much"); XMage agrees with
@@ -80,6 +83,14 @@ each failing test and its reason):
   `docs/corpus/problematic-cards.md`?
 
 **Defects and doubts found in conversion, not yet handled:**
+- Tier 3's doubts (2026-11-23), unconfirmed by a test: Umezawa's Jitte's +2/+2 mode after the
+  Jitte left (does `(enchanted)` read the last attachment?); Psychic Theft's move of a card
+  already cast; Cryptek's `dies` binding; Felix Five-Boots' `trigger-mod` on batch triggers;
+  Cranial Extraction and Memoricide read 701.23b differently (graveyard cards optional or not).
+- Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only;
+  609.7a's sources include objects referred to elsewhere (gap prose/choose-damage-source).
+- An Aura's choice as it enters (303.4f) reads the printed card: a copy of an Aura entering
+  (Copy Enchantment) isn't recognized as one, so it enters unattached.
 - 14 cards read `(holds X PRED)` on an object that may have left its zone; "if it was a …" needs
   `(was X PRED)`. Death's Caress is the likely case.
 - One card file that doesn't compile stops the whole XMage pool from loading. It should be
@@ -141,7 +152,8 @@ a form that compiles and then does less than its rule says, or an option that is
 - `transformed` (the predicate) doesn't check the zone; `targets` never matches a player
   target (115.9b); `activated-abilities-of` reads `:kind` and ignores it.
 
-**Constructs to build next.** The XMage-ranked cards still blocked (141 of 246) need mostly
+**Constructs to build next.** The XMage-ranked cards still blocked (141 of 246, and 111 of tier
+3's 298: `cards/sets/xmage-tier3.tsv`) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:
 - suspend (70), station (66), energy (54), foretell (51), connive (50), echo (50), bestow (43),
   daybound and nightbound (35);
