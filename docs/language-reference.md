@@ -18,7 +18,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Cost parts | 12 | 0 |
 | Expressions | 75 | 0 |
 | Predicates | 64 | 0 |
-| Modifications: what an `affect` or an effect changes | 66 | 0 |
+| Modifications: what an `affect` or an effect changes | 67 | 0 |
 | Event patterns: what triggers and replacements match | 34 | 0 |
 
 ## Card fields
@@ -2006,6 +2006,12 @@ Players: they can't be the target of spells or abilities, and all damage that wo
 `(remove-supertypes SUPERTYPE…)`
 
 Objects: they lose these supertypes ("except it isn't legendary"). Layer 4 (613.1d).
+
+### `remove-types`
+
+`(remove-types TYPE…)`
+
+Objects: they lose these card types ("isn't a creature"), keeping their others; the subtypes of a type lost go with it unless a remaining type shares them (205.1a). Layer 4 (613.1d).
 
 ### `set-base-pt`
 

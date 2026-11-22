@@ -102,6 +102,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Objects: their card types become these, replacing the others; instant and sorcery are kept (205.1a).
         //: Layer 4 (613.1d).
         "set-types" => Mod::SetTypes(types(&l[1..])?),
+        //: (remove-types TYPE…)
+        //: Objects: they lose these card types ("isn't a creature"), keeping their others; the subtypes of a
+        //: type lost go with it unless a remaining type shares them (205.1a). Layer 4 (613.1d).
+        "remove-types" => Mod::RemoveTypes(types(&l[1..])?),
         //: (add-types TYPE…)
         //: Objects: they are these card types in addition to their other types (205.1b). Layer 4 (613.1d).
         "add-types" => Mod::AddTypes(types(&l[1..])?),

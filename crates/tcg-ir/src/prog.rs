@@ -1058,6 +1058,9 @@ pub enum Mod {
     Control(Expr),
     /// Layer 4 (205.1a): replaces card types (instant/sorcery kept).
     SetTypes(Vec<CardType>),
+    /// 205.1a: these card types are removed ("isn't a creature"), with the subtypes correlated
+    /// with them that no remaining card type shares.
+    RemoveTypes(Vec<CardType>),
     AddTypes(Vec<CardType>),
     /// Layer 4 (205.4): it loses these supertypes ("except it isn't legendary", 707.9b).
     RemoveSupertypes(Vec<Supertype>),

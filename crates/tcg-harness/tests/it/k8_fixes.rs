@@ -4,6 +4,11 @@ use tcg_harness::{Driver, P0, Spec, repo_root, scenario};
 use tcg_ir::CardType;
 use tcg_kernel::*;
 
+fn cards(src: &str) -> Vec<tcg_ir::CardDef> {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    tcg_lang::compile_source(src, &prelude).unwrap()
+}
+
 fn legal(d: &Driver) -> Vec<Response> {
     let mut out = Vec::new();
     d.game.legal(&mut out);
@@ -66,6 +71,26 @@ fn setting_card_types_removes_the_subtypes_of_lost_types() {
     let c = d.game.chars(piker).unwrap();
     assert!(c.is(CardType::Enchantment) && !c.is(CardType::Creature), "{:?}", c.types);
     assert!(c.subtypes.is_empty(), "205.1a: the creature types go with the creature type: {:?}", c.subtypes);
+}
+
+/// "Isn't a creature" removes the creature type only: a God below its devotion is a legendary
+/// enchantment with no creature type (the 2020 Theros rulings), and keeps a card type another
+/// effect with an earlier timestamp gave it, which setting its types would have removed.
+/// CR: 205.1a, 613.1d
+#[test]
+fn isnt_a_creature_removes_only_the_creature_type() {
+    let src = r#"(card "Artifact Maker" (cost {0}) (types artifact)
+  (static (affect (permanents enchantment) (add-types artifact))))"#;
+    let d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Artifact Maker", "Erebos, God of the Dead"], ..Spec::default() },
+        Spec::default(),
+    );
+    let god = d.find(P0, "Erebos, God of the Dead", true);
+    let c = d.game.chars(god).unwrap();
+    assert!(!c.is(CardType::Creature), "devotion 1: not a creature");
+    assert!(c.is(CardType::Enchantment) && c.is(CardType::Artifact), "its other types stay: {:?}", c.types);
+    assert!(c.subtypes.is_empty(), "the creature type God goes: {:?}", c.subtypes);
 }
 
 /// The subtype sets the kernel uses are the CR's own lists.

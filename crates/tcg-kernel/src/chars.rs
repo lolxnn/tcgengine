@@ -190,6 +190,7 @@ fn layer_of(m: &Mod) -> Option<Layer> {
         Mod::CopyOf(..) => Layer::Copy,
         Mod::Control(_) => Layer::Control,
         Mod::SetTypes(_)
+        | Mod::RemoveTypes(_)
         | Mod::AddTypes(_)
         | Mod::RemoveSupertypes(_)
         | Mod::AllCreatureTypes
@@ -1187,6 +1188,17 @@ impl Game {
                         c.types.dedup();
                         // 205.1a: a removed card type takes its correlated subtypes with it,
                         // unless they're also subtypes of a card type the object still has.
+                        let types = &c.types;
+                        c.subtypes.retain(|s| {
+                            let set = crate::subtypes::set_of(s);
+                            let had = before.iter().any(|&t| set.correlated(t));
+                            !had || types.iter().any(|&t| set.correlated(t))
+                        });
+                    }
+                    // 205.1a: "isn't a creature": the type goes, with the subtypes only it had.
+                    Mod::RemoveTypes(ts) => {
+                        let before = c.types.clone();
+                        c.types.retain(|t| !ts.contains(t));
                         let types = &c.types;
                         c.subtypes.retain(|s| {
                             let set = crate::subtypes::set_of(s);

@@ -8,7 +8,7 @@
   ; Indestructible
   (keyword indestructible)
   ; As long as your devotion to white and black is less than seven, Athreos isn't a creature.
-  (static :if (< (devotion you white black) 7) (affect this (set-types enchantment)))
+  (static :if (< (devotion you white black) 7) (affect this (remove-types creature)))
   ; At the beginning of your end step, put a coin counter on another target creature.
   (triggered (step-begins end :of you)
     (target t (permanents (and creature other)))

@@ -8,7 +8,7 @@
   ; Indestructible
   (keyword indestructible)
   ; As long as your devotion to green is less than five, Nylea isn't a creature.
-  (static :if (< (devotion you green) 5) (affect this (set-types enchantment)))
+  (static :if (< (devotion you green) 5) (affect this (remove-types creature)))
   ; Other creatures you control have trample.
   (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword trample))))
   ; {3}{G}: Target creature gets +2/+2 until end of turn.

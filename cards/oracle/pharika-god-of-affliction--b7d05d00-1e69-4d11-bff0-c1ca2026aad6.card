@@ -8,7 +8,7 @@
   ; Indestructible
   (keyword indestructible)
   ; As long as your devotion to black and green is less than seven, Pharika isn't a creature.
-  (static :if (< (devotion you black green) 7) (affect this (set-types enchantment)))
+  (static :if (< (devotion you black green) 7) (affect this (remove-types creature)))
   ; {B}{G}: Exile target creature card from a graveyard. Its owner creates a 1/1 black and green Snake enchantment creature token with deathtouch.
   (activated (cost {B}{G})
     (target t (cards-in (players) graveyard creature))

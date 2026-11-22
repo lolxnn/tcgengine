@@ -8,7 +8,7 @@
   ; Indestructible
   (keyword indestructible)
   ; As long as your devotion to black is less than five, Erebos isn't a creature.
-  (static :if (< (devotion you black) 5) (affect this (set-types enchantment)))
+  (static :if (< (devotion you black) 5) (affect this (remove-types creature)))
   ; Your opponents can't gain life.
   (static (affect (opponents) (cant-gain-life)))
   ; {1}{B}, Pay 2 life: Draw a card.

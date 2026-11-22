@@ -8,7 +8,7 @@
   ; Indestructible
   (keyword indestructible)
   ; As long as your devotion to blue is less than five, Thassa isn't a creature.
-  (static :if (< (devotion you blue) 5) (affect this (set-types enchantment)))
+  (static :if (< (devotion you blue) 5) (affect this (remove-types creature)))
   ; At the beginning of your upkeep, scry 1.
   (triggered (step-begins upkeep :of you) (scry you 1))
   ; {1}{U}: Target creature you control can't be blocked this turn.
