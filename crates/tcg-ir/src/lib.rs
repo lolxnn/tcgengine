@@ -224,9 +224,9 @@ pub struct CardDef {
     pub subtypes: Vec<String>,
     pub power: Option<i32>,
     pub toughness: Option<i32>,
-    /// A color indicator or a token's stated colors (202.2e, 111.4), W U B R G = 0..5.
+    /// A color indicator or a token's stated colors (202.2e, 111.3), W U B R G = 0..5.
     pub colors: Vec<u8>,
-    /// 306.5b: printed loyalty.
+    /// 306.5a: printed loyalty.
     pub loyalty: Option<i32>,
     pub abilities: Vec<Ability>,
     /// 712.1: the back face of a (nonmodal) double-faced card.

@@ -41,7 +41,7 @@ fn phantasmal_image_copies_with_exceptions() {
 }
 
 /// Pithing Needle rulings (C27).
-/// CR: 614.12a, 602.5, 201.3
+/// CR: 614.12a, 602.5, 201.4
 #[test]
 fn pithing_needle_names_a_card() {
     let mut d = scenario(
@@ -56,7 +56,7 @@ fn pithing_needle_names_a_card() {
     d.cast(P0, "Pithing Needle", &[], vec![]);
     d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseNumber { reason: Reason::CardName { .. }, .. })));
     let skeleton = d.game.db().find("Reassembling Skeleton").unwrap();
-    // The answer is an index into the names offered (201.3).
+    // The answer is an index into the names offered (201.4).
     let DecisionKind::ChooseNumber { reason: Reason::CardName { cards }, .. } = d.pending() else { unreachable!() };
     let i = cards.iter().position(|&c| c == skeleton).expect("Reassembling Skeleton is a card name");
     d.answer(Response::Number(i as u32));

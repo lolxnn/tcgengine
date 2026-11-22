@@ -34,19 +34,19 @@ OUT = os.path.join(ROOT, 'docs/language-reference.md')
 CARDS = os.path.join(ROOT, 'cards/oracle')
 
 # A family is the string arms of one compiler function, at the depths (indentation) where its
-# forms are matched: (name, title, file, function, depths, enforced). A family is enforced once
-# every form has a doc line: then a new form without one fails the gate.
+# forms are matched: (name, title, file, function, depths, enforced). Every family is enforced:
+# a new form without a doc line fails the gate. A new family starts unenforced until complete.
 FAMILIES = [
-    ('card', 'Card fields', 'mod.rs', 'compile_card_inner', (12,), False),
-    ('abilities', 'Abilities', 'abilities.rs', 'ability_params', (8,), False),
-    ('rules', 'Rules of a static ability or an effect', 'abilities.rs', 'rule', (8, 16), False),
-    ('statements', 'Statements: targets, choices, control flow', 'programs.rs', 'stmt', (8, 16), False),
+    ('card', 'Card fields', 'mod.rs', 'compile_card_inner', (12,), True),
+    ('abilities', 'Abilities', 'abilities.rs', 'ability_params', (8,), True),
+    ('rules', 'Rules of a static ability or an effect', 'abilities.rs', 'rule', (8, 16), True),
+    ('statements', 'Statements: targets, choices, control flow', 'programs.rs', 'stmt', (8, 16), True),
     ('verbs', 'Verbs: statements that change the game', 'verbs.rs', 'verb', (8,), True),
-    ('costs', 'Cost parts', 'programs.rs', 'cost', (12, 20), False),
-    ('expressions', 'Expressions', 'exprs.rs', 'expr', (8, 12, 20), False),
-    ('predicates', 'Predicates', 'exprs.rs', 'pred', (8, 12, 16), False),
-    ('modifications', 'Modifications: what an `affect` or an effect changes', 'mods.rs', 'modification', (8,), False),
-    ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), False),
+    ('costs', 'Cost parts', 'programs.rs', 'cost', (12, 20), True),
+    ('expressions', 'Expressions', 'exprs.rs', 'expr', (8, 12, 20), True),
+    ('predicates', 'Predicates', 'exprs.rs', 'pred', (8, 12, 16), True),
+    ('modifications', 'Modifications: what an `affect` or an effect changes', 'mods.rs', 'modification', (8,), True),
+    ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), True),
 ]
 # Value lists: names an option or an argument takes, listed in the reference without doc lines.
 VALUES = [
@@ -62,7 +62,10 @@ RULE = re.compile(r'\b(\d{3}(?:\.\d+[a-z]?)?)\b')
 
 def shape_and_text(lines):
     """Split a doc block into its shape (the first balanced parenthesized group) and its text."""
-    s = ' '.join(l.strip() for l in lines)
+    s = ''
+    for l in (l.strip() for l in lines):
+        # A word hyphenated across two doc lines ("remove-" / "supertypes") joins without a space.
+        s += l if not s or re.search(r'[a-z]-$', s) else ' ' + l
     if not s.startswith('('):
         return None, s
     depth = 0

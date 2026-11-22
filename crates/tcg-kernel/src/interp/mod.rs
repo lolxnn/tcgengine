@@ -351,7 +351,7 @@ fn count_kind(counters: &[(alloc::string::String, u32)], kind: &str) -> u32 {
     counters.iter().filter(|(k, _)| kind == "any" || k == kind).map(|(_, n)| *n).sum()
 }
 
-/// A type predicate on a card definition (card names, 201.3): types, supertypes, subtypes and
+/// A type predicate on a card definition (card names, 201.4a): types, supertypes, subtypes and
 /// their combinations; anything else doesn't match.
 fn def_matches(d: &tcg_ir::CardDef, p: &Pred) -> bool {
     match p {

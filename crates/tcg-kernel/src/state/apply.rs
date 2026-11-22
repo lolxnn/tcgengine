@@ -234,6 +234,8 @@ impl State {
                 // 724.1: control of a player starts with their next turn and ends with it.
                 let n = *number;
                 let p = *player;
+                // 302.6: summoning sickness is measured from the controller's most recent turn.
+                self.core.players[p.0 as usize].turn_began = n;
                 self.core.player_control.retain(|(_, _, t)| t.is_none_or(|t| t == n));
                 for c in &mut self.core.player_control {
                     if c.0 == p && c.2.is_none() {

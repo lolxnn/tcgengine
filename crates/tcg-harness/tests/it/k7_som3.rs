@@ -20,7 +20,7 @@ fn named(d: &Driver, name: &str) -> Vec<ObjectId> {
 }
 
 /// "Counter target spell that targets a permanent you control."
-/// CR: 115.10
+/// CR: 115.9b
 #[test]
 fn spell_that_targets_your_permanent() {
     let mut d = scenario(
@@ -109,7 +109,7 @@ fn activated_abilities_of_graveyard_creatures() {
 }
 
 /// "Choose a nonland card name."
-/// CR: 201.3
+/// CR: 201.4a
 #[test]
 fn nonland_card_name() {
     let mut d = scenario(

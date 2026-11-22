@@ -2158,3 +2158,79 @@ fn bargain() {
     let o = d.find(P0, "Cheap Deal", false);
     assert!(legal(&d).contains(&Response::Cast(o)), "castable bargained");
 }
+
+/// 303.4b: "enchanted" is what an Aura is attached to; a creature carrying only an Equipment
+/// isn't enchanted (found documenting the predicate: Thran Golem got its bonus from an Equipment).
+/// CR: 303.4b
+#[test]
+fn enchanted_means_an_aura() {
+    let src = r#"(card "Golem" (cost {0}) (types creature) (pt 3 3)
+  (static :if (holds this enchanted) (affect this (modify-pt 2 2))))
+(card "Blade" (cost {0}) (types artifact) (subtypes equipment)
+  (activated (cost {0}) (target t (permanents creature)) (attach this t)))
+(card "Halo" (cost {0}) (types enchantment) (subtypes aura)
+  (enchant creature))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Golem", "Blade"], hand: vec!["Halo"], ..Spec::default() },
+        Spec::default(),
+    );
+    let golem = d.find(P0, "Golem", true);
+    let blade = d.find(P0, "Blade", true);
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == blade))
+        .expect("equip offered");
+    d.answer(act);
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Object(golem))),
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.chars(golem).unwrap().power, Some(3), "equipped only: not enchanted");
+    cast_as(&mut d, "Halo", tcg_kernel::CastFace::Front, Some(golem));
+    assert_eq!(d.game.chars(golem).unwrap().power, Some(5), "an Aura attached: enchanted");
+}
+
+/// 302.6: a creature can't pay {T} or attack unless its controller has controlled it continuously
+/// since their most recent turn began: one played on your turn is still summoning sick during the
+/// next player's turn (it was judged by the current turn alone; found documenting `(tap)`).
+/// CR: 302.6
+#[test]
+fn summoning_sickness_lasts_until_your_next_turn() {
+    let src = r#"(card "Mana Elf" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost (tap)) (add-mana you {G})))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Mana Elf"], ..Spec::default() }, Spec::default());
+    cast_as(&mut d, "Mana Elf", tcg_kernel::CastFace::Front, None);
+    let elf = d.find(P0, "Mana Elf", true);
+    let can_tap = |d: &tcg_harness::Driver| {
+        legal(d).iter().any(|r| matches!(r, Response::ActivateMana { source, .. } if *source == elf))
+    };
+    assert!(!can_tap(&d), "the turn it was played");
+    // The next player's turn: P0 has priority, and the Elf is still summoning sick.
+    let mut seen = false;
+    for _ in 0..200 {
+        let Some(p) = d.game.pending() else { break };
+        if d.game.turn_number() == 3 {
+            break;
+        }
+        if d.game.turn_number() == 2 && p.decider == P0 && matches!(p.kind, DecisionKind::Priority) {
+            seen = true;
+            assert!(!can_tap(&d), "P1's turn: not controlled since P0's most recent turn began");
+        }
+        let l = legal(&d);
+        let r = if l.contains(&Response::Pass) { Response::Pass } else { l[0].clone() };
+        d.answer(r);
+    }
+    assert!(seen, "P0 had priority during P1's turn");
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
+    assert!(can_tap(&d), "P0's next turn");
+}

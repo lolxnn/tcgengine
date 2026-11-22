@@ -66,7 +66,7 @@ fn think_twice_flashback() {
 }
 
 /// Teferi's Protection rulings (C18).
-/// CR: 702.26b, 702.16j, 702.16e, 119.10, 502.1
+/// CR: 702.26b, 702.16j, 702.16e, 119.7, 119.8, 502.1
 #[test]
 fn teferis_protection_until_your_next_turn() {
     let mut d = scenario(

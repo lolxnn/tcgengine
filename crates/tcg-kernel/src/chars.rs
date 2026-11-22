@@ -386,7 +386,7 @@ impl Game {
             card,
             name: d.name.clone(),
             mana_cost: d.mana_cost,
-            // 202.2e, 111.4: stated colors, else the mana cost's.
+            // 202.2e, 111.3: stated colors, else the mana cost's.
             colors: if d.colors.is_empty() {
                 colors_of(d.mana_cost)
             } else {

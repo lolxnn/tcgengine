@@ -489,11 +489,19 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         let fl = list(f, "a card field or ability")?;
         let rest = &fl[1..];
         match f.head().unwrap_or("") {
+            //: (oracle-id "UUID")
+            //: The card's Oracle identifier, a UUID string: it says which card this file converts and has no
+            //: rules meaning.
             "oracle-id" => match rest.first() {
                 Some(Sx::Str(s, _)) => card.oracle_id = Some(s.clone()),
                 _ => return err(f, "(oracle-id \"uuid\")"),
             },
+            //: (cost MANA)
+            //: The mana cost, written in mana symbols: `{2}{W}{W}`, `{X}{R}`, `{0}` (202.1, 107.4). A card
+            //: without this field has no mana cost, which isn't `{0}` (202.1b).
             "cost" => card.mana_cost = Some(mana(rest.first().unwrap_or(f))?),
+            //: (supertypes SUPERTYPE…)
+            //: Its supertypes: basic, legendary, ongoing, snow, world (205.4a).
             "supertypes" => {
                 for t in rest {
                     card.supertypes.push(
@@ -502,6 +510,9 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     );
                 }
             }
+            //: (types TYPE…)
+            //: Its card types: artifact, battle, creature, enchantment, instant, kindred, land, planeswalker,
+            //: sorcery (205.2a).
             "types" => {
                 for t in rest {
                     card.types.push(
@@ -510,39 +521,57 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     );
                 }
             }
+            //: (subtypes SUBTYPE…)
+            //: Its subtypes, in lowercase (205.3a). Any name is accepted: it isn't checked against the rules'
+            //: lists.
             "subtypes" => {
                 for t in rest {
                     card.subtypes.push(atom(t, "subtype")?.to_string());
                 }
             }
-            // 202.2e, 111.4: stated colors (color indicator, tokens).
+            //: (colors COLOR…)
+            //: Stated colors: a card's color indicator (202.2e, 204.2) or the colors an effect gives its token
+            //: (111.3). COLOR is white, blue, black, red, green (or W U B R G), or `colorless`. Without this
+            //: field the color comes from the mana cost (202.2).
             "colors" => card.colors = colors(rest)?,
-            // 306.5b: printed loyalty.
+            //: (loyalty N)
+            //: A planeswalker's printed loyalty (306.5a): it enters with that many loyalty counters (306.5b).
             "loyalty" => {
                 card.loyalty = rest.first().and_then(Sx::atom).and_then(|a| a.parse().ok());
                 if card.loyalty.is_none() {
                     return err(f, "(loyalty N)");
                 }
             }
-            // 712: (back-face "Name" FIELD… ABILITY…), compiled like a card.
+            //: (back-face "NAME" FIELD… ABILITY…)
+            //: The back face of a double-faced card, written like a card (712.1): what the permanent has while
+            //: transformed (712.2), or, with `(layout modal-dfc)`, a face that can be cast or played itself
+            //: (712.8b).
             "back-face" => {
                 let mut items = fl.to_vec();
                 items[0] = Sx::Atom("card".into(), f.span());
                 card.back = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
             }
-            // 712.3: (layout modal-dfc): the back face is cast or played instead of the front.
+            //: (layout modal-dfc)
+            //: The card is a modal double-faced card (712.3): its player chooses which face to cast or play
+            //: (712.8b). Without it a card with a `back-face` is a nonmodal one, cast front face up.
+            //: `modal-dfc` is the only layout.
             "layout" => match rest.first().and_then(Sx::atom) {
                 Some("modal-dfc") => card.modal = true,
                 _ => return err(f, "(layout modal-dfc)"),
             },
-            // 709.1: (half "Name" FIELD… ABILITY…), one half of a split card.
+            //: (half "NAME" FIELD… ABILITY…)
+            //: One half of a split card, written like a card (709.1); a split card has exactly two. It is cast
+            //: as one half (709.3); everywhere else it has both halves' characteristics combined, its name "A
+            //: // B" (709.4).
             "half" => {
                 let mut items = fl.to_vec();
                 items[0] = Sx::Atom("card".into(), f.span());
                 card.halves.push(compile_card(&Sx::List(items, f.span()), prelude)?);
             }
-            // 719.1, 702.160a: (prototype MANA POWER TOUGHNESS): the alternative mana cost, power
-            // and toughness (the rest is the card's own, 719.5: derived after the card).
+            //: (prototype MANA POWER TOUGHNESS)
+            //: A prototype card's second mana cost, power and toughness (719.1): cast prototyped, the spell and
+            //: the permanent have those instead (702.160a, 719.3b), its color that of this mana cost; the rest
+            //: is the card's own (719.5). The field is the whole ability: no `(keyword prototype)` is written.
             "prototype" => {
                 let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
                 match (rest.first(), n(rest.get(1)), n(rest.get(2))) {
@@ -550,18 +579,25 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     _ => return err(f, "(prototype MANA POWER TOUGHNESS)"),
                 }
             }
-            // 723.2: (prepare-spell "Name" FIELD… ABILITY…), the prepare spell's characteristics.
+            //: (prepare-spell "NAME" FIELD… ABILITY…)
+            //: A preparation card's prepare spell, written like a card: the characteristics of the copies that
+            //: may be cast (723.2, 723.3); the card itself is never cast with them.
             "prepare-spell" => {
                 let mut items = fl.to_vec();
                 items[0] = Sx::Atom("card".into(), f.span());
                 card.prepare = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
             }
-            // 716.2: (adventure "Name" FIELD… ABILITY…), the Adventure's characteristics.
+            //: (adventure "NAME" FIELD… ABILITY…)
+            //: An adventurer card's Adventure, written like a card: the characteristics it has as a spell cast
+            //: as an Adventure (716.2, 716.3).
             "adventure" => {
                 let mut items = fl.to_vec();
                 items[0] = Sx::Atom("card".into(), f.span());
                 card.adventure = Some(Box::new(compile_card(&Sx::List(items, f.span()), prelude)?));
             }
+            //: (pt POWER TOUGHNESS)
+            //: Printed power and toughness, two integers (208.1). A `*` (208.2) is written as a static ability
+            //: with `cda-pt`.
             "pt" => {
                 let n = |x: Option<&Sx>| x.and_then(Sx::atom).and_then(|a| a.parse::<i32>().ok());
                 match (n(rest.first()), n(rest.get(1))) {
@@ -569,13 +605,40 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     _ => return err(f, "(pt POWER TOUGHNESS)"),
                 }
             }
+            //: (spell HEADER… STMT…)
+            //: What an instant or sorcery does as it resolves: its statements, followed in order (113.3a,
+            //: 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c),
+            //: `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and
+            //: `(extra-generic Q)`.
             "spell" => card.abilities.push(Ability::Spell(program(rest, None, prelude)?)),
-            // 103.6b: (opening-hand BODY…)
+            //: (opening-hand STMT…)
+            //: An action the card allows from the opening hand (103.6): once the mulligans are done its owner
+            //: is asked, and on yes the statements run: beginning the game with it on the battlefield (103.6a),
+            //: or what revealing it does (103.6b), usually a `delayed` trigger.
             "opening-hand" => card.abilities.push(Ability::OpeningHand(program(rest, None, prelude)?)),
+            //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
+            //:   HEADER… STMT…)
+            //: An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
+            //: (static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)
+            //: A static ability and the rules it makes (604.1); described under Abilities.
+            //: (keyword NAME ARG…)
+            //: A keyword ability with its arguments (702.1); described under Abilities.
+            //: (triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
+            //: A triggered ability, "when/whenever/at …" (603.1); described under Abilities.
+            //: (enchant PRED)
+            //: What an Aura can enchant (702.5a), or `(enchant player [PLAYERS])` (702.5d); described under
+            //: Abilities.
+            //: (loyalty-ability N HEADER… STMT…)
+            //: A planeswalker's loyalty ability (606.2); described under Abilities.
             "activated" | "static" | "keyword" | "triggered" | "enchant" | "loyalty-ability" => {
                 card.abilities.push(ability_with(f, prelude, &hidden)?.expect("an ability form"));
             }
-            // 702.34a: (flashback (cost …)); 118.8: (additional-cost (cost …)) on a permanent card.
+            //: (flashback (cost MANA))
+            //: Flashback with that mana cost, the same as `(keyword flashback MANA)` (702.34a). A flashback
+            //: cost with parts other than mana isn't supported yet.
+            //: (additional-cost (cost …))
+            //: "As an additional cost to cast this spell, …" on a permanent card (118.8), paid with its other
+            //: costs (601.2f). An instant or sorcery writes it in the header of its `spell`.
             "flashback" | "additional-cost" => {
                 let mut cx = Cx {
                     prelude,
@@ -605,7 +668,10 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     Ability::AdditionalCost(c)
                 });
             }
-            // (hidden NAME ABILITY): only a `grant-own` effect of the card gives it (707.9b).
+            //: (hidden NAME ABILITY)
+            //: An ability the card doesn't have until one of its own effects gives it with `(grant-own NAME)`,
+            //: such as a copy effect's exception (707.9b) or "it gains …". ABILITY is an activated, static,
+            //: triggered, keyword, enchant or loyalty-ability form.
             "hidden" => {
                 let a = rest.get(1).ok_or_else(|| Error { message: "(hidden NAME ABILITY)".into(), span: f.span() })?;
                 let ab = ability_with(a, prelude, &hidden)?

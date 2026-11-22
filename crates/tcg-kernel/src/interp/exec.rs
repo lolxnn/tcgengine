@@ -278,7 +278,7 @@ impl Game {
             }
             Stmt::ChooseValue { bind, domain, by, of } => {
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
-                // 201.3: the names of real cards (not token definitions), of the given types.
+                // 201.4: the names of real cards (not token definitions), of the given types.
                 let cards: Vec<CardId> = if *domain == tcg_ir::ValueDomain::CardName {
                     (0..self.db.len())
                         .map(CardId)

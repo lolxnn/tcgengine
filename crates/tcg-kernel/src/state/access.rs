@@ -13,6 +13,7 @@ impl State {
             lost: None,
             drew_from_empty: false,
             lands_played: 0,
+            turn_began: 0,
             mulligans: 0,
             mana: Vec::new(),
             counters: Vec::new(),
@@ -160,7 +161,7 @@ impl State {
         &self.core.triggers
     }
 
-    /// 400.7f: the object `id` became by its most recent zone change, if that object still exists.
+    /// 400.7: the object `id` became by its most recent zone change, if that object still exists.
     pub fn successor(&self, id: ObjectId) -> Option<ObjectId> {
         self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b).filter(|b| self.object(*b).is_some())
     }
@@ -225,6 +226,14 @@ impl State {
             return None;
         }
         self.core.plotted.iter().find(|(x, _)| *x == o).map(|(_, t)| *t)
+    }
+    /// 302.6: whether a permanent `controller` controls hasn't been under their control
+    /// continuously since their most recent turn began ("summoning sick"). One that was there
+    /// from setup (`control_turn` 0) isn't; one that came under control during or after that
+    /// turn is, also on other players' turns (it used to be judged by the current turn alone, so
+    /// a creature played on your turn could pay {T} on the next player's turn).
+    pub(crate) fn summoning_sick(&self, o: ObjectId, controller: PlayerId) -> bool {
+        self.object(o).is_some_and(|x| x.control_turn != 0 && x.control_turn >= self.player(controller).turn_began)
     }
     /// 712.11a: `o`'s move onto the battlefield (being proposed) puts it there transformed.
     pub(crate) fn enters_transformed(&self, o: ObjectId) -> bool {

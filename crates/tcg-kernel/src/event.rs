@@ -311,7 +311,7 @@ pub enum Event {
         count: u32,
         chosen: Vec<ObjectId>,
     },
-    /// 705: a player chosen at random among these; filled in when applied.
+    /// A player chosen at random among these; filled in when applied.
     RandomPlayer {
         among: Vec<PlayerId>,
         chosen: Option<PlayerId>,

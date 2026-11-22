@@ -119,11 +119,8 @@ impl Game {
             if c.controller != p {
                 continue;
             }
-            // 302.6, 702.10b: a {T} cost needs an untapped permanent that isn't summoning sick.
-            let sick = c.is(CardType::Creature)
-                && obj.control_turn >= st.turn_number()
-                && obj.control_turn != 0
-                && !c.has("haste");
+            // 302.6, 702.10c: a {T} cost needs an untapped permanent that isn't summoning sick.
+            let sick = c.is(CardType::Creature) && st.summoning_sick(o, c.controller) && !c.has("haste");
             let can_tap = !obj.tapped && !sick;
             // 305.6, 602.5: a basic land type's mana ability is an activated ability like any
             // other (audit S4: it was offered before the "can't activate" check).
@@ -156,7 +153,7 @@ impl Game {
                     && (cost.mana.is_some()
                         || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
                         || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.iter().filter(|x| !matches!(x, CostPart::Tap)).cloned().collect() }, Some(o)) != Afford::Unpayable)
-                    // 602.5b (Mox Opal)
+                    // 602.1b (Mox Opal)
                     && opts.cond.as_ref().is_none_or(|c| {
                         self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], c).truthy()
                     })
@@ -300,12 +297,13 @@ impl Game {
                     // A source that left (e.g. sacrificed as another part of this cost) can't tap.
                     let ok = source.is_some_and(|s| {
                         let Some(o) = self.state.object(s) else { return false };
-                        let creature = self.chars(s).is_some_and(|c| c.is(CardType::Creature));
+                        let ch = self.chars(s);
+                        let creature = ch.as_ref().is_some_and(|c| c.is(CardType::Creature));
+                        let controller = ch.as_ref().map_or(o.controller, |c| c.controller);
                         !(o.tapped
                             || creature
-                                && o.control_turn >= self.state.turn_number()
-                                && o.control_turn != 0
-                                && !self.chars(s).is_some_and(|c| c.has("haste")))
+                                && self.state.summoning_sick(s, controller)
+                                && !ch.as_ref().is_some_and(|c| c.has("haste")))
                     });
                     if !ok {
                         return Afford::Unpayable;

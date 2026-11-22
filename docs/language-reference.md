@@ -10,16 +10,422 @@ workflow of converting a card, are in the card-conversion skill.
 
 | Family | Documented | Without a doc line |
 |---|---|---|
-| Card fields | 0 | 25 |
-| Abilities | 0 | 6 |
-| Rules of a static ability or an effect | 0 | 11 |
-| Statements: targets, choices, control flow | 0 | 23 |
+| Card fields | 25 | 0 |
+| Abilities | 6 | 0 |
+| Rules of a static ability or an effect | 11 | 0 |
+| Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 52 | 0 |
-| Cost parts | 0 | 12 |
-| Expressions | 0 | 74 |
-| Predicates | 0 | 64 |
-| Modifications: what an `affect` or an effect changes | 0 | 66 |
-| Event patterns: what triggers and replacements match | 0 | 34 |
+| Cost parts | 12 | 0 |
+| Expressions | 74 | 0 |
+| Predicates | 64 | 0 |
+| Modifications: what an `affect` or an effect changes | 66 | 0 |
+| Event patterns: what triggers and replacements match | 34 | 0 |
+
+## Card fields
+
+Compiled in `crates/tcg-lang/src/compile/mod.rs` (`fn compile_card_inner`).
+
+### `activated`
+
+`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] HEADER… STMT…)`
+
+An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
+
+### `additional-cost`
+
+`(additional-cost (cost …))`
+
+"As an additional cost to cast this spell, …" on a permanent card (118.8), paid with its other costs (601.2f). An instant or sorcery writes it in the header of its `spell`.
+
+### `adventure`
+
+`(adventure "NAME" FIELD… ABILITY…)`
+
+An adventurer card's Adventure, written like a card: the characteristics it has as a spell cast as an Adventure (716.2, 716.3).
+
+### `back-face`
+
+`(back-face "NAME" FIELD… ABILITY…)`
+
+The back face of a double-faced card, written like a card (712.1): what the permanent has while transformed (712.2), or, with `(layout modal-dfc)`, a face that can be cast or played itself (712.8b).
+
+### `colors`
+
+`(colors COLOR…)`
+
+Stated colors: a card's color indicator (202.2e, 204.2) or the colors an effect gives its token (111.3). COLOR is white, blue, black, red, green (or W U B R G), or `colorless`. Without this field the color comes from the mana cost (202.2).
+
+### `cost`
+
+`(cost MANA)`
+
+The mana cost, written in mana symbols: `{2}{W}{W}`, `{X}{R}`, `{0}` (202.1, 107.4). A card without this field has no mana cost, which isn't `{0}` (202.1b).
+
+### `enchant`
+
+`(enchant PRED)`
+
+What an Aura can enchant (702.5a), or `(enchant player [PLAYERS])` (702.5d); described under Abilities.
+
+### `flashback`
+
+`(flashback (cost MANA))`
+
+Flashback with that mana cost, the same as `(keyword flashback MANA)` (702.34a). A flashback cost with parts other than mana isn't supported yet.
+
+### `half`
+
+`(half "NAME" FIELD… ABILITY…)`
+
+One half of a split card, written like a card (709.1); a split card has exactly two. It is cast as one half (709.3); everywhere else it has both halves' characteristics combined, its name "A // B" (709.4).
+
+### `hidden`
+
+`(hidden NAME ABILITY)`
+
+An ability the card doesn't have until one of its own effects gives it with `(grant-own NAME)`, such as a copy effect's exception (707.9b) or "it gains …". ABILITY is an activated, static, triggered, keyword, enchant or loyalty-ability form.
+
+### `keyword`
+
+`(keyword NAME ARG…)`
+
+A keyword ability with its arguments (702.1); described under Abilities.
+
+### `layout`
+
+`(layout modal-dfc)`
+
+The card is a modal double-faced card (712.3): its player chooses which face to cast or play (712.8b). Without it a card with a `back-face` is a nonmodal one, cast front face up. `modal-dfc` is the only layout.
+
+### `loyalty`
+
+`(loyalty N)`
+
+A planeswalker's printed loyalty (306.5a): it enters with that many loyalty counters (306.5b).
+
+### `loyalty-ability`
+
+`(loyalty-ability N HEADER… STMT…)`
+
+A planeswalker's loyalty ability (606.2); described under Abilities.
+
+### `opening-hand`
+
+`(opening-hand STMT…)`
+
+An action the card allows from the opening hand (103.6): once the mulligans are done its owner is asked, and on yes the statements run: beginning the game with it on the battlefield (103.6a), or what revealing it does (103.6b), usually a `delayed` trigger.
+
+### `oracle-id`
+
+`(oracle-id "UUID")`
+
+The card's Oracle identifier, a UUID string: it says which card this file converts and has no rules meaning.
+
+### `prepare-spell`
+
+`(prepare-spell "NAME" FIELD… ABILITY…)`
+
+A preparation card's prepare spell, written like a card: the characteristics of the copies that may be cast (723.2, 723.3); the card itself is never cast with them.
+
+### `prototype`
+
+`(prototype MANA POWER TOUGHNESS)`
+
+A prototype card's second mana cost, power and toughness (719.1): cast prototyped, the spell and the permanent have those instead (702.160a, 719.3b), its color that of this mana cost; the rest is the card's own (719.5). The field is the whole ability: no `(keyword prototype)` is written.
+
+### `pt`
+
+`(pt POWER TOUGHNESS)`
+
+Printed power and toughness, two integers (208.1). A `*` (208.2) is written as a static ability with `cda-pt`.
+
+### `spell`
+
+`(spell HEADER… STMT…)`
+
+What an instant or sorcery does as it resolves: its statements, followed in order (113.3a, 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c), `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and `(extra-generic Q)`.
+
+### `static`
+
+`(static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)`
+
+A static ability and the rules it makes (604.1); described under Abilities.
+
+### `subtypes`
+
+`(subtypes SUBTYPE…)`
+
+Its subtypes, in lowercase (205.3a). Any name is accepted: it isn't checked against the rules' lists.
+
+### `supertypes`
+
+`(supertypes SUPERTYPE…)`
+
+Its supertypes: basic, legendary, ongoing, snow, world (205.4a).
+
+### `triggered`
+
+`(triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
+
+A triggered ability, "when/whenever/at …" (603.1); described under Abilities.
+
+### `types`
+
+`(types TYPE…)`
+
+Its card types: artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, sorcery (205.2a).
+
+## Abilities
+
+Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn ability_params`).
+
+### `activated`
+
+`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] HEADER… STMT…)`
+
+An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b).
+
+### `enchant`
+
+`(enchant PRED)`
+
+What an Aura spell can target and what the Aura can be attached to (702.5a, 303.4a): objects matching PRED. `(enchant player [PLAYERS])` is an Aura that enchants a player (702.5d): any player, or one of PLAYERS ("enchant opponent").
+
+### `keyword`
+
+`(keyword NAME ARG…)`
+
+A keyword ability (702.1): NAME is a `defkeyword` of cards/prelude.card, which gives its abilities, or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`.
+
+### `loyalty-ability`
+
+`(loyalty-ability N HEADER… STMT…)`
+
+A planeswalker's loyalty ability (606.2); N is written +1, 0, -3 or −3. Its cost is putting N loyalty counters on the permanent or removing that many (606.4); it is activated at sorcery timing, and only if no loyalty ability of that permanent was activated this turn (606.3).
+
+### `static`
+
+`(static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)`
+
+A static ability (604.1): its rules hold while the object is in the zone the ability functions in, the battlefield, or the stack for an instant or sorcery (604.2, 113.6). `:zone` names another zone, `any` every zone (113.6b). `:if`: only while COND holds, "as long as …" (611.3a). `:ignore`: a player may pay that cost, a special action, to ignore the effect until end of turn (116.2d).
+
+### `triggered`
+
+`(triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
+
+A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:count NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` once for each player the pattern binds; NAME is bound to how many events matched. `:once-each-turn`: "this ability triggers only once each turn". `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
+
+## Rules of a static ability or an effect
+
+Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn rule`).
+
+### `ability-cost-reduction`
+
+`(ability-cost-reduction PRED N [:min-one])`
+
+Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the generic part is reduced, and not below {0} (118.7a). `:min-one`: "this effect can't reduce the mana in that cost to less than one mana".
+
+### `affect`
+
+`(affect SET MOD…)`
+
+Each modification applies to every object or player in SET, `it` naming the one affected: in a static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to spells on the stack is refused.
+
+### `as-enters`
+
+`(as-enters STMT…)`
+
+A `replace` action on an `enters` pattern, "as this enters, …" (614.1c): the statements run, and their choices are made, before the permanent enters (614.12a); it then enters, and what `this` remembers or is affected by carries to the permanent.
+
+### `cost-increase`
+
+`(cost-increase PRED N)`
+
+Spells matching PRED cost {N} more to cast: generic mana added to the total cost (601.2f). N is a number or an expression.
+
+### `cost-reduction`
+
+`(cost-reduction PRED N)`
+
+Spells matching PRED cost {N} less to cast (601.2f): only the generic part is reduced, and not below {0} (118.7a). A spell's own reduction is `(static :zone stack (cost-reduction (is this) N))`.
+
+### `forbid`
+
+`(forbid PATTERN)`
+
+Events matching PATTERN can't happen: "can't" wins over what would make them happen (101.2, 614.17).
+
+### `instead`
+
+`(instead STMT…)`
+
+A `replace` action: the event doesn't happen and the statements run in its place (614.1a, 614.6). With no statement, nothing happens instead.
+
+### `modify`
+
+`(modify CHANGE…)`
+
+A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent enters tapped (614.1d). `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens. `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't fit the kind of event does nothing.
+
+### `prevent`
+
+`(prevent PATTERN [:amount Q] [:then STMT…])`
+
+A prevention effect (615.1): damage matching PATTERN, which must be a damage pattern, is prevented, all of it or up to Q of it with `:amount`. `:then`: an additional effect right after the prevention, with `prevented` bound to the damage prevented (615.5); damage that can't be prevented isn't, and the additional effect still happens (615.12).
+
+### `replace`
+
+`(replace PATTERN [:if COND] [:may PLAYER] ACTION)`
+
+A replacement effect (614.1): an event matching PATTERN doesn't happen as it would have (614.6); ACTION says what happens: `(modify CHANGE…)`, `(instead STMT…)` or `(as-enters STMT…)`. `:if`: only if COND holds when the event would happen. `:may`: that player chooses whether to apply it ("you may … instead").
+
+### `trigger-mod`
+
+`(trigger-mod PATTERN [:of OBJECTS] (suppress)|(additional N))`
+
+Changes how events matching PATTERN make abilities trigger. `(suppress)`: they don't cause abilities to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`: only abilities of those objects.
+
+## Statements: targets, choices, control flow
+
+Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn stmt`).
+
+### `as`
+
+`(as NAME STATEMENT)`
+
+Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
+
+### `choose`
+
+`(choose NAME SET :by P [:count N | :up-to N] [:hidden] [:in-order])`
+
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. When SET has no more than N, all of them are chosen without asking (609.3). `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet.
+
+### `choose-card-name`
+
+`(choose-card-name NAME :by P [:of PRED])`
+
+The player chooses the name of a card, not of a token (201.4), bound to NAME; `:of` restricts the cards by type ("a nonland card name").
+
+### `choose-color`
+
+`(choose-color NAME :by P)`
+
+The player chooses one of the five colors (105.1), bound to NAME. As a permanent enters, with `remember` (614.12a).
+
+### `choose-creature-type`
+
+`(choose-creature-type NAME :by P)`
+
+The player chooses a creature type (205.3m), bound to NAME.
+
+### `choose-new-targets`
+
+`(choose-new-targets SPELL)`
+
+You may choose new targets for the spell, target by target, leaving any of them unchanged (115.7d, 707.10c).
+
+### `choose-number`
+
+`(choose-number NAME :by P :max Q)`
+
+The player chooses a number from 0 to Q, bound to NAME.
+
+### `choose-one`
+
+`(choose-one [:one-or-more | :one-or-more-if COND | :count N] (mode (target …)… BODY…) …)`
+
+A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d); `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as the modes are chosen, else one. Chosen modes run in the order written. It is the whole body.
+
+### `choose-permanent-type`
+
+`(choose-permanent-type NAME :by P)`
+
+The player chooses one of the six permanent types (110.4), bound to NAME.
+
+### `choose-player`
+
+`(choose-player NAME PLAYERS :by P)`
+
+The player P chooses one of the players, bound to NAME; an only candidate is chosen without asking.
+
+### `choose-random`
+
+`(choose-random NAME OBJECTS [:count N])`
+
+N of the objects (default one) chosen at random, bound to NAME: "discards a card at random" (701.9b).
+
+### `choose-random-player`
+
+`(choose-random-player NAME PLAYERS)`
+
+One of the players chosen at random, bound to NAME.
+
+### `delayed`
+
+`(delayed PATTERN [:once] [:this-turn] [:next-turn] (target …)… BODY…)`
+
+Create a delayed triggered ability, which keeps this program's bindings (603.7). `:once`: it triggers the next time only (603.7b); `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only; with none of them it triggers each time, for the rest of the game. Its targets are chosen as it is put on the stack (603.3d).
+
+### `effect`
+
+`(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
+
+Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `(:next-time)` is used up the first time it applies (615.8, 701.19a); `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b).
+
+### `for-each`
+
+`(for-each NAME SET BODY…)`
+
+Do the body once for each player, object or target of SET, bound to NAME, in the set's order. SET may be a number N: N times, NAME counting from 1. `as` binds the objects the body yields.
+
+### `if`
+
+`(if COND THEN… [:else ELSE…])`
+
+Do THEN if the condition holds now, ELSE otherwise.
+
+### `let`
+
+`(let NAME EXPR)`
+
+Bind NAME to the value the expression has now.
+
+### `may`
+
+`(may :by P BODY…)`
+
+The player chooses whether to do the body, as the effect is applied (608.2d). `as` binds whether they did.
+
+### `pay`
+
+`(pay (cost …) :by P [:optional])`
+
+The player pays the cost during resolution (118.12). `:optional`: they may pay; a player who can't isn't asked (118.3). `as` binds whether it was paid.
+
+### `reflexive`
+
+`(reflexive (target …)… BODY…)`
+
+A reflexive triggered ability, "when you do" (603.12): it triggers as this statement runs, so it is written where the action is known to have been done (inside the `if` that tests it). Its targets are chosen as it is put on the stack.
+
+### `remember`
+
+`(remember VALUE)`
+
+This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it.
+
+### `together`
+
+`(together BODY…)`
+
+The body's choices are made in order, then what it does happens at the same time, as one event (101.4, 608.2e). `as` binds the objects moved.
+
+### `yield`
+
+`(yield OBJECTS)`
+
+In a `for-each` bound by `as`: add these objects to the set that `as` binds.
 
 ## Verbs: statements that change the game
 
@@ -336,6 +742,1526 @@ Untap them (701.26b).
 `(win-game P)`
 
 The player wins the game (104.2b).
+
+## Cost parts
+
+Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn cost`).
+
+### `discard`
+
+`(discard NAME SET [:count N])`
+
+Discard N cards (default 1) the payer chooses from SET, cards in a hand (701.9a). NAME is what was discarded.
+
+### `given`
+
+`(given COST)`
+
+The whole cost given by a keyword's cost parameter ("ward—pay 3 life", 702.21a), written as its payer would write it: `you` is the player paying. It must be the only part of its cost.
+
+### `mana`
+
+`(mana EXPR)`
+
+A mana cost given by an expression (a keyword's mana parameter, `(mana-cost-of c)`), added to the mana to pay; it may read what another part of the cost chose.
+
+### `mana-x`
+
+`(mana-x Q)`
+
+Q generic mana more, Q an expression read when the cost is fixed: "pay {X}" during resolution, or an activation cost of a computed amount.
+
+### `mill`
+
+`(mill N)`
+
+Mill N cards, a literal number (701.17a); payable only with N cards in the library (701.17b).
+
+### `pay-life`
+
+`(pay-life N)`
+
+Pay N life, a number or an expression read as the cost is paid. Payable only with that much life (119.4), and not by a player who can't pay life (119.8).
+
+### `remove-counters`
+
+`(remove-counters KIND N)`
+
+Remove N counters of that kind (a literal number) from this permanent; payable only if they are there (118.3).
+
+### `return-to-hand`
+
+`(return-to-hand NAME SET [:count N])`
+
+Return N permanents (default 1) the payer chooses from SET to their owners' hands: the cost of ninjutsu (702.49a). NAME is what was returned.
+
+### `sacrifice`
+
+`(sacrifice NAME SET [:count N])`
+
+Sacrifice N permanents (default 1, a literal number) the payer chooses from SET (701.21a). NAME is what was sacrificed, read as it last was (608.2h).
+
+### `tap`
+
+`(tap)`
+
+{T}: tap this permanent (107.5). It must be untapped and, if it is a creature without haste, under its controller's control since their turn began (302.6, 702.10c).
+
+### `tap-power`
+
+`(tap-power NAME SET N)`
+
+Tap any number of untapped permanents of SET with total power N or more: the cost of crew (702.122a). NAME is the ones tapped.
+
+### `tap-untapped`
+
+`(tap-untapped NAME SET [:count N])`
+
+Tap N untapped permanents (default 1) the payer chooses from SET. It isn't {T}: a creature that just came under its controller's control can be tapped (302.6). NAME is the ones tapped.
+
+## Expressions
+
+Compiled in `crates/tcg-lang/src/compile/exprs.rs` (`fn expr`).
+
+### `abilities`
+
+`(abilities [activated|triggered])`
+
+The activated and triggered abilities on the stack (113.1c), or those of one kind, topmost first. "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
+
+### `active-player`
+
+`(active-player)`
+
+The player whose turn it is (102.1). Yields a player.
+
+### `and`
+
+`(and COND…)`
+
+Whether every condition is true. Yields yes/no.
+
+### `attack-target`
+
+`(attack-target ATTACKER)`
+
+What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b). Yields a player or an object.
+
+### `bottom-of-library`
+
+`(bottom-of-library PLAYER N)`
+
+The bottom N cards of the player's library, bottom first; fewer if it has fewer. Yields objects.
+
+### `can-search`
+
+`(can-search PLAYERS)`
+
+The players among them who can search libraries (701.23a): those no "can't search" rule applies to. Yields players.
+
+### `card-types-among`
+
+`(card-types-among OBJECTS)`
+
+The number of different card types among the objects (205.2a). Yields a number.
+
+### `cards-in`
+
+`(cards-in PLAYERS ZONE [PRED])`
+
+The cards those players own in the zone that match the predicate: a hand, library (top first) or graveyard is its owner's (400.1). Yields objects.
+
+### `cast-before`
+
+`(cast-before SPELL)`
+
+The number of other spells cast before the spell this turn, by any player: the storm count (702.40a). Yields a number.
+
+### `chosen`
+
+`(chosen)`
+
+The value this object remembers from a choice made as it entered (614.12a): a color, a creature type, a card name. Yields a number that `color-is`, `subtype-value`, `named` and the like read.
+
+### `colors-among`
+
+`(colors-among OBJECTS)`
+
+The number of different colors among the objects (105.1). Yields a number.
+
+### `commander-casts`
+
+`(commander-casts PLAYERS-OR-OBJECTS)`
+
+How many times those players have cast their commanders from the command zone this game (903.8), or, given commanders, how many times those have been cast from it (702.124d). Yields a number.
+
+### `commanders-of`
+
+`(commanders-of PLAYERS)`
+
+Those players' commanders, in whatever zone they are (903.3e). Yields objects.
+
+### `controller-of`
+
+`(controller-of OBJECT)`
+
+The controller of the object (110.2), as it last existed if it has left (608.2h); given a target that is a player, that player. Yields a player.
+
+### `count`
+
+`(count SET)`
+
+The number of objects, players or targets in the set. Yields a number.
+
+### `counter-kinds`
+
+`(counter-kinds OBJECT)`
+
+The number of kinds of counters on the object (122.1). Yields a number.
+
+### `counters`
+
+`(counters OBJECT-OR-PLAYER KIND)`
+
+The number of counters of that kind on the object or the player (122.1), on an object that has left as it last existed (608.2h); the kind `any` counts every kind. Yields a number.
+
+### `dealt-damage-this-turn`
+
+`(dealt-damage-this-turn PLAYERS)`
+
+Whether any of those players was dealt damage this turn (bloodthirst, 702.54a). Yields yes/no.
+
+### `defending-player`
+
+`(defending-player [ATTACKER])`
+
+The player the attacker (default: this creature) attacks or was attacking, or who controls the planeswalker it attacks (506.2, 802.2a). Without an attacker and with this not attacking: the only defending player, none if there are several. Yields a player.
+
+### `defending-players`
+
+`(defending-players)`
+
+Every defending player of this combat, in turn order: one with two players (506.2), each opponent the active player may attack otherwise (802.2). Yields players.
+
+### `devotion`
+
+`(devotion PLAYERS COLOR [COLOR])`
+
+The player's devotion to the color, or to the two colors: the mana symbols of those colors among the mana costs of permanents they control (700.5). Yields a number.
+
+### `during`
+
+`(during STEP)`
+
+Whether the current step or main phase is the named one (500.1). Yields yes/no.
+
+### `enchanted`
+
+`(enchanted)`
+
+The object this Aura or Equipment is attached to: "enchanted creature", "equipped creature" (303.4m, 301.5a); none if it is unattached. Yields an object.
+
+### `enchanted-player`
+
+`(enchanted-player)`
+
+The player this Aura is attached to (303.4b); none if there is none. Yields a player.
+
+### `except`
+
+`(except PLAYERS PLAYERS)`
+
+The first players without the second, "each other opponent". Yields players.
+
+### `excess-damage`
+
+`(excess-damage OBJECT)`
+
+The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10). Yields a number.
+
+### `exists`
+
+`(exists X)`
+
+Whether a set of objects, players or targets is nonempty, or a single player or object is there (a target that is still legal, say). Yields yes/no.
+
+### `false`
+
+`(false)`
+
+Atom: no. Yields yes/no.
+
+### `holds`
+
+`(holds OBJECT PRED)`
+
+Whether the object still exists as that object (400.7) and matches the predicate now. Yields yes/no.
+
+### `is-monarch`
+
+`(is-monarch PLAYER)`
+
+Whether the player is the monarch (726.1). Yields yes/no.
+
+### `it`
+
+`(it)`
+
+Atom: inside the modifications of an `affect`, the object or player being affected, one at a time. Yields an object or a player.
+
+### `kicked`
+
+`(kicked)`
+
+Whether this spell was kicked, or this permanent was a kicked spell (702.33d). Yields yes/no.
+
+### `last-turn`
+
+`(last-turn PATTERN)`
+
+The number of the previous turn's events matching the event pattern (0 on the first turn); the names it binds are local to it. Yields a number.
+
+### `library-until`
+
+`(library-until PLAYER PRED)`
+
+The cards of the player's library from the top down to and including the first one matching the predicate, all of them if none does: "reveal cards until …". Yields objects.
+
+### `life`
+
+`(life PLAYER)`
+
+The player's life total. Yields a number.
+
+### `life-can-change`
+
+`(life-can-change PLAYER)`
+
+Whether the player's life total can change: no "life total can't change" rule applies to them. An exchange involving a life total needs it (119.7, 119.8, 701.12a). Yields yes/no.
+
+### `life-gained-this-turn`
+
+`(life-gained-this-turn PLAYERS)`
+
+The total life those players gained this turn (119.3). Yields a number.
+
+### `life-lost-this-turn`
+
+`(life-lost-this-turn PLAYERS)`
+
+The total life those players lost this turn (119.3), damage dealt to them included (120.3a). Yields a number.
+
+### `linked`
+
+`(linked)`
+
+The objects this object exiled with its linked ability, "the exiled cards" (607.2a). Yields objects.
+
+### `mana-cost-of`
+
+`(mana-cost-of OBJECT)`
+
+The object's mana cost (202.1); no value if it has none. Yields a mana cost.
+
+### `mana-potential`
+
+`(mana-potential PLAYER)`
+
+An upper bound on the mana the player could have now: their mana pool (106.4) plus one activation of each mana ability they can activate. The maximum of a "you may pay {X}" choice. Yields a number.
+
+### `mana-spent`
+
+`(mana-spent OBJECT [COLOR|colorless] [:from PRED])`
+
+The amount of mana spent to cast the spell, or the spell the permanent was (601.2h, 400.7d): all of it, or only mana of that color. `:from` counts only mana whose source matched PRED when it was produced (106.3: "mana from a Treasure"). Yields a number.
+
+### `mana-times`
+
+`(mana-times COST N)`
+
+The mana cost N times over, as one cost: "[cost] for each age counter" (702.24a). Yields a mana cost.
+
+### `mana-value`
+
+`(mana-value OBJECT)`
+
+The object's mana value (202.3), as it last existed if it has left (608.2h). Yields a number.
+
+### `max-over`
+
+`(max-over NAME SET EXPR)`
+
+The greatest value of EXPR over a set of players or objects, each bound to NAME in turn; 0 for an empty set. Yields a number.
+
+### `names-among`
+
+`(names-among OBJECTS)`
+
+The number of different names among the objects, "differently named" (201.2b); an object without a name adds none. Yields a number.
+
+### `new-object`
+
+`(new-object OBJECT)`
+
+The new object the object became by its last zone change (400.7), for the cases an effect can find it (400.7j); none if it has not moved. Yields an object.
+
+### `not`
+
+`(not COND)`
+
+Whether the condition is false. Yields yes/no.
+
+### `objects`
+
+`(objects ZONE|any [PRED])`
+
+The objects in the zone, every player's, that match the predicate; `any` is the battlefield, stack, hand, graveyard, exile and library together (a rule that applies in every zone). Yields objects.
+
+### `opponents`
+
+`(opponents [PLAYER])`
+
+The opponents of the player (default: you): every other player in the game (102.2). Yields players.
+
+### `or`
+
+`(or COND…)`
+
+Whether at least one condition is true. Yields yes/no.
+
+### `owner-of`
+
+`(owner-of OBJECT)`
+
+The owner of the object (108.3), as it last existed if it has left (608.2h). Yields a player.
+
+### `paired-with`
+
+`(paired-with OBJECT)`
+
+The creature the object is paired with by soulbond, none if it is unpaired (702.95b). Yields objects.
+
+### `party-size`
+
+`(party-size PLAYERS)`
+
+The number of creatures in the player's party: up to one each of Cleric, Rogue, Warrior and Wizard (700.8), counted to get the highest result (700.8b); several players are summed. Yields a number.
+
+### `permanents`
+
+`(permanents [PRED])`
+
+The permanents (110.1) matching the predicate (default: all). Yields objects.
+
+### `players`
+
+`(players)`
+
+Every player still in the game, in turn order from the active player (101.4). Yields players.
+
+### `players-or`
+
+`(players-or OBJECTS)`
+
+A set of targets to choose from: any player, or one of the objects ("any target", 115.4; "target player or planeswalker"). Yields targets.
+
+### `power`
+
+`(power OBJECT)`
+
+The object's power (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a number.
+
+### `saddlers`
+
+`(saddlers OBJECT)`
+
+The creatures that saddled the object this turn (702.171c). Yields objects.
+
+### `share`
+
+`(share TARGETS T)`
+
+The part of a divided amount announced for the target T, one of the divided target slot TARGETS (601.2d). Yields a number.
+
+### `some-player`
+
+`(some-player NAME PLAYERS COND)`
+
+Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no.
+
+### `spells`
+
+`(spells [PRED])`
+
+The spells on the stack (112.1) matching the predicate, topmost first; abilities on the stack are `(abilities)`. Yields objects.
+
+### `sum-over`
+
+`(sum-over NAME SET EXPR)`
+
+The sum of EXPR over a set of players or objects, each bound to NAME in turn. Yields a number.
+
+### `this`
+
+`(this)`
+
+Atom: the object the ability is on: this card, spell or permanent. Yields an object.
+
+### `this-turn`
+
+`(this-turn PATTERN)`
+
+The number of this turn's events matching the event pattern, written as a trigger's is ("creatures that died this turn"); the names it binds are local to it. Yields a number.
+
+### `top-of-library`
+
+`(top-of-library PLAYER N)`
+
+The top N cards of the player's library, top first; fewer if it has fewer. Yields objects.
+
+### `toughness`
+
+`(toughness OBJECT)`
+
+The object's toughness (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a number.
+
+### `true`
+
+`(true)`
+
+Atom: yes. Yields yes/no.
+
+### `union`
+
+`(union OBJECTS…)`
+
+The objects of every set, in the order given. Yields objects.
+
+### `unlocked-doors`
+
+`(unlocked-doors OBJECTS)`
+
+The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a number.
+
+### `was`
+
+`(was OBJECT PRED)`
+
+Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h): "if the sacrificed creature was legendary". Yields yes/no.
+
+### `x`
+
+`(x)`
+
+Atom: the value of X announced for this spell or ability, or for the spell this permanent was (107.3); a binding named `x` in scope shadows it. Yields a number.
+
+### `you`
+
+`(you)`
+
+Atom: the ability's controller (109.5). Yields a player.
+
+### `your-turn`
+
+`(your-turn)`
+
+Whether you are the active player, "during your turn" (102.1). Yields yes/no.
+
+## Predicates
+
+Compiled in `crates/tcg-lang/src/compile/exprs.rs` (`fn pred`).
+
+### `and`
+
+`(and PRED…)`
+
+An object matching every predicate.
+
+### `any`
+
+`(any)`
+
+Atom: matches every object.
+
+### `arrived-this-turn`
+
+`(arrived-this-turn [:from ZONE] [:discarded])`
+
+An object put this turn into the zone it is in (a token created this turn included): "a card put into your graveyard from the battlefield this turn". `:from` asks that it came from that zone; `:discarded`, that it was discarded (701.9a).
+
+### `artifact`
+
+`(artifact)`
+
+Atom: an object with the card type artifact (205.2a).
+
+### `attached-to`
+
+`(attached-to OBJECTS-OR-PLAYERS)`
+
+An Aura, Equipment or Fortification attached to the object, to any of the set, or to one of the players (301.5a, 303.4b); to an object that has left, what was attached to it then (608.2h).
+
+### `attacking`
+
+`(attacking)`
+
+Atom: an attacking creature (508.1k).
+
+### `battle`
+
+`(battle)`
+
+Atom: an object with the card type battle (205.2a).
+
+### `blocking`
+
+`(blocking)`
+
+Atom: a blocking creature (509.1g).
+
+### `cast-from`
+
+`(cast-from ZONE)`
+
+A spell that was cast from that zone (601.2a): "if you cast it from your hand". A copy that wasn't cast matches none.
+
+### `cast-via`
+
+`(cast-via NAME)`
+
+A spell cast by paying the alternative cost of that name (118.9) or the optional cost of that name, or the permanent it became: `(cast-via evoke)`.
+
+### `color`
+
+`(color COLOR)`
+
+An object of that color (105.2); it may be of other colors too.
+
+### `color-is`
+
+`(color-is V)`
+
+An object of the color a choice stored in V (105.1): `choose-color`, `(chosen)`.
+
+### `colorless`
+
+`(colorless)`
+
+Atom: an object with no color (105.2c).
+
+### `commander`
+
+`(commander)`
+
+Atom: a commander, in any zone: the designation stays with the card (903.3).
+
+### `controlled-by`
+
+`(controlled-by PLAYERS)`
+
+An object controlled by the player, or by one of the players (110.2).
+
+### `could-target`
+
+`(could-target SPELL)`
+
+An object the spell on the stack could target: a legal choice for one of its targets (115.1).
+
+### `counters`
+
+`(counters KIND OP N)`
+
+An object whose number of counters of that kind compares so to N (122.1); the kind `any` counts every kind.
+
+### `creature`
+
+`(creature)`
+
+Atom: an object with the card type creature (205.2a).
+
+### `damaged-this-turn`
+
+`(damaged-this-turn)`
+
+Atom: an object that was dealt damage this turn, by any source.
+
+### `dealt-damage-by`
+
+`(dealt-damage-by OBJECT)`
+
+An object that was dealt damage this turn by the object.
+
+### `drawn-this-turn`
+
+`(drawn-this-turn)`
+
+Atom: a card that was drawn this turn.
+
+### `enchanted`
+
+`(enchanted)`
+
+Atom: an enchanted permanent: an Aura is attached to it (303.4b). An Equipment doesn't count.
+
+### `enchantment`
+
+`(enchantment)`
+
+Atom: an object with the card type enchantment (205.2a).
+
+### `has`
+
+`(has KEYWORD)`
+
+An object with that keyword ability, a keyword the prelude defines: `(has flying)`.
+
+### `in-zone`
+
+`(in-zone ZONE)`
+
+An object that is in that zone now (400.1).
+
+### `instant`
+
+`(instant)`
+
+Atom: an object with the card type instant (205.2a).
+
+### `is`
+
+`(is OBJECTS)`
+
+That very object, or any object of the set: `(is this)`, `(is t)`.
+
+### `land`
+
+`(land)`
+
+Atom: an object with the card type land (205.2a).
+
+### `mana-value`
+
+`(mana-value OP N)`
+
+An object whose mana value compares so to N (202.3).
+
+### `modified`
+
+`(modified)`
+
+Atom: a modified permanent: it has a counter on it, is equipped, or is enchanted by an Aura its controller controls (700.9).
+
+### `monocolored`
+
+`(monocolored)`
+
+Atom: an object of exactly one color (105.2a).
+
+### `multicolored`
+
+`(multicolored)`
+
+Atom: an object of two or more colors (105.2b).
+
+### `name`
+
+`(name "Card Name")`
+
+An object with that name (201.2a).
+
+### `named`
+
+`(named V)`
+
+An object with the card name a choice stored in V (201.4), one name in common being enough (201.2a): `choose-card-name`, `(chosen)`.
+
+### `not`
+
+`(not PRED)`
+
+An object that doesn't match the predicate: `(not token)`, `(not creature)`.
+
+### `or`
+
+`(or PRED…)`
+
+An object matching at least one predicate.
+
+### `other`
+
+`(other)`
+
+Atom: any object but this one: "another", "other".
+
+### `owned-by`
+
+`(owned-by PLAYERS)`
+
+An object owned by the player, or by one of the players (108.3).
+
+### `paired`
+
+`(paired)`
+
+Atom: a creature paired with another by soulbond (702.95b).
+
+### `phyrexian-mana`
+
+`(phyrexian-mana)`
+
+Atom: an object with a Phyrexian mana symbol in its mana cost (107.4f).
+
+### `planeswalker`
+
+`(planeswalker)`
+
+Atom: an object with the card type planeswalker (205.2a).
+
+### `plotted`
+
+`(plotted)`
+
+Atom: a plotted card in exile (702.170a).
+
+### `power`
+
+`(power OP N)`
+
+An object whose power compares so to N (OP: `<` `<=` `=` `>=` `>`); never one without a power (208.1).
+
+### `prepared`
+
+`(prepared)`
+
+Atom: a permanent with the prepared designation (723.3a).
+
+### `saddled`
+
+`(saddled)`
+
+Atom: a saddled permanent; it stays saddled until end of turn (702.171b).
+
+### `same-name-as`
+
+`(same-name-as OBJECT)`
+
+An object with a name in common with the object (201.2a), read as it last existed if it has left.
+
+### `shares-color-with`
+
+`(shares-color-with OBJECT)`
+
+An object that has a color in common with the object (105.2; intimidate, 702.13b).
+
+### `shares-creature-type-with`
+
+`(shares-creature-type-with OBJECTS)`
+
+An object that has a creature type in common with the object, or with one of the set (205.3m).
+
+### `shares-type-with`
+
+`(shares-type-with OBJECTS)`
+
+An object that has a card type in common with the object, or with one of the set (205.2a).
+
+### `sorcery`
+
+`(sorcery)`
+
+Atom: an object with the card type sorcery (205.2a).
+
+### `spell`
+
+`(spell)`
+
+Atom: a spell: a card or a copy on the stack, not an ability (112.1).
+
+### `subtype`
+
+`(subtype SUBTYPE)`
+
+An object with that subtype (205.3a): a creature type, a land type, Aura, Equipment, …
+
+### `subtype-value`
+
+`(subtype-value V)`
+
+An object with the creature type a choice stored in V (205.3m): `choose-creature-type`, `(chosen)`.
+
+### `supertype`
+
+`(supertype SUPERTYPE)`
+
+An object with that supertype: basic, legendary, ongoing, snow or world (205.4a).
+
+### `tapped`
+
+`(tapped)`
+
+Atom: a tapped permanent (110.5).
+
+### `targets`
+
+`(targets PRED)`
+
+A spell or ability with a target that is an object matching the predicate, as that object is now (115.9b).
+
+### `targets-only`
+
+`(targets-only PRED)`
+
+A spell or ability whose targets are one single object, however many times it targets it, and that object matches the predicate (115.9c).
+
+### `token`
+
+`(token)`
+
+Atom: a token (111.1); `(not token)` is "nontoken".
+
+### `toughness`
+
+`(toughness OP N)`
+
+An object whose toughness compares so to N; never one without a toughness (208.1).
+
+### `transformed`
+
+`(transformed)`
+
+Atom: a transformed permanent: double-faced, with its back face up (701.27h).
+
+### `type`
+
+`(type TYPE)`
+
+An object with that card type (205.2a); the long form of the type atoms, for any card type.
+
+### `type-value`
+
+`(type-value V)`
+
+An object with the permanent type a choice stored in V (110.4): `choose-permanent-type` yields it.
+
+### `unblocked`
+
+`(unblocked)`
+
+Atom: an unblocked creature: attacking, with blockers declared and none declared for it (509.1h).
+
+### `untapped`
+
+`(untapped)`
+
+Atom: an untapped permanent (110.5).
+
+## Modifications: what an `affect` or an effect changes
+
+Compiled in `crates/tcg-lang/src/compile/mods.rs` (`fn modification`).
+
+### `abilities-of`
+
+`(abilities-of OBJECTS [:kind activated|triggered|static|all])`
+
+Objects: they have the abilities OBJECTS have, of that kind (default: all). Layer 6 (613.1f).
+
+### `activated-abilities-of`
+
+`(activated-abilities-of OBJECTS)`
+
+Objects: they have the activated abilities OBJECTS have (613.1f): `(abilities-of OBJECTS :kind activated)`.
+
+### `add-ability`
+
+`(add-ability (keyword NAME ARG…) | ABILITY)`
+
+Objects: they gain the keyword with those arguments, or the ability written inline (activated, triggered, static…), which may use `granter` (this effect's source) and every name in scope. Layer 6 (613.1f).
+
+### `add-colors`
+
+`(add-colors COLOR…)`
+
+Objects: they are these colors in addition to their other colors (105.3). Layer 5 (613.1e).
+
+### `add-subtype-value`
+
+`(add-subtype-value TYPE)`
+
+Objects: they are the creature type TYPE in addition to their other types, TYPE being a value such as `(chosen)` ("the chosen type") and not a written name. Layer 4 (613.1d).
+
+### `add-subtypes`
+
+`(add-subtypes SUBTYPE…)`
+
+Objects: they have these subtypes in addition to their other subtypes (205.1b). Layer 4 (613.1d).
+
+### `add-types`
+
+`(add-types TYPE…)`
+
+Objects: they are these card types in addition to their other types (205.1b). Layer 4 (613.1d).
+
+### `all-creature-types`
+
+`(all-creature-types)`
+
+Objects: they are every creature type (205.3m), in addition to their other subtypes. Layer 4 (613.1d).
+
+### `alternative-cost`
+
+`(alternative-cost PRED (cost …) [:as NAME])`
+
+Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9). `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes.
+
+### `assign-as-though-unblocked`
+
+`(assign-as-though-unblocked)`
+
+Objects: when one of these attackers is blocked, its controller may have it assign its combat damage as though it weren't blocked, to what it attacks (510.1b) instead of to its blockers (510.1c).
+
+### `attack-tax`
+
+`(attack-tax PLAYER (cost …))`
+
+Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement forces paying it (508.1d).
+
+### `attacks-despite-defender`
+
+`(attacks-despite-defender)`
+
+Objects: they can attack as though they didn't have defender: it lifts `(cant-attack :defender)` (702.3b), no other restriction.
+
+### `block-additional`
+
+`(block-additional [N])`
+
+Objects: each can block N more creatures each combat than the one it normally can (509.1a); N is a number, 1 if omitted, and several of these add up.
+
+### `block-restriction`
+
+`(block-restriction PRED)`
+
+Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or (has flying) (has reach))` (702.9b).
+
+### `can-block-only`
+
+`(can-block-only PRED)`
+
+Objects: these creatures can block only attackers matching PRED (509.1b).
+
+### `cant-activate`
+
+`(cant-activate [:non-mana])`
+
+Objects: their activated abilities can't be activated; players: they can't activate abilities (602.5). `:non-mana` leaves mana abilities out of the prohibition.
+
+### `cant-attack`
+
+`(cant-attack [:defender | :unless NAME CONDITION])`
+
+Objects: these creatures can't attack (508.1c). `:defender` is the restriction of defender (702.3b), which `attacks-despite-defender` lifts. `:unless` forbids attacking a player, or a planeswalker they control, for whom CONDITION, with NAME bound to that player, is false.
+
+### `cant-be-countered`
+
+`(cant-be-countered)`
+
+Objects (spells and abilities on the stack): they can't be countered (101.2). A spell's own ability saying so functions on the stack (113.6g): write it in a `(static :zone stack …)`.
+
+### `cant-be-countered-by`
+
+`(cant-be-countered-by PRED)`
+
+Objects (spells and abilities on the stack): they can't be countered by a spell, or by an ability of a source, matching PRED (101.2).
+
+### `cant-be-regenerated`
+
+`(cant-be-regenerated)`
+
+Objects: they can't be regenerated: a regeneration shield isn't applied to their destruction (701.19c).
+
+### `cant-be-targeted-by`
+
+`(cant-be-targeted-by PRED)`
+
+Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2); `(cant-be-targeted-by any)` is shroud (702.18a). It isn't read for players.
+
+### `cant-block`
+
+`(cant-block)`
+
+Objects: these creatures can't block (509.1b).
+
+### `cant-cast`
+
+`(cant-cast [PRED])`
+
+Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED is omitted.
+
+### `cant-gain-life`
+
+`(cant-gain-life)`
+
+Players: they can't gain life (119.7).
+
+### `cant-have-counters`
+
+`(cant-have-counters [KIND])`
+
+Objects or players: counters can't be put on them (122.1); with KIND, only counters of that kind.
+
+### `cant-pay-life-for-costs`
+
+`(cant-pay-life-for-costs)`
+
+Players: they can't pay life as a cost of a spell or an ability (118.3); a Phyrexian mana symbol is then paid with mana.
+
+### `cant-sacrifice-for-costs`
+
+`(cant-sacrifice-for-costs PRED)`
+
+Players: they can't sacrifice permanents matching PRED to pay a cost of a spell or an ability (118.3); sacrificing them for an effect is still allowed.
+
+### `cant-search`
+
+`(cant-search)`
+
+Players: they can't search libraries (701.23); `(can-search)` leaves them out.
+
+### `cda-pt`
+
+`(cda-pt P T)`
+
+Objects: a characteristic-defining ability setting their power and toughness to P and T ("*/*"; 604.3): it functions in every zone. Layer 7a (613.4a).
+
+### `control`
+
+`(control PLAYER)`
+
+Objects: PLAYER controls them, in layer 2 (613.1b).
+
+### `copy-of`
+
+`(copy-of OBJECT [:except MOD…])`
+
+Objects: each becomes a copy of OBJECT, taking its copiable values (707.2), in layer 1 (613.1a). The exceptions become part of the copiable values (707.9b): only add-types, add-subtypes, remove-supertypes, grant-own, set-base-pt with literal numbers, and add-ability of a keyword with literal arguments.
+
+### `damage-cant-be-prevented`
+
+`(damage-cant-be-prevented)`
+
+Players: while it applies to any player, no damage at all can be prevented, whoever would be dealt it (615.12); write it on `(players)`.
+
+### `extra-land-drops`
+
+`(extra-land-drops N)`
+
+Players: they may play N additional lands on each of their turns, N a literal number (305.2); several of these add up.
+
+### `flash-for`
+
+`(flash-for PRED)`
+
+Players: they may cast spells matching PRED as though those spells had flash (601.3b).
+
+### `goaded`
+
+`(goaded PLAYERS)`
+
+Objects: these creatures are goaded by PLAYERS: each attacks each combat if able, and attacks a player other than those if able (701.15b). The prelude's `(goad X)` writes it.
+
+### `grant-own`
+
+`(grant-own NAME)`
+
+Objects: each gains the ability this card declares as `(hidden NAME …)`, in layer 6 (613.1f).
+
+### `hexproof`
+
+`(hexproof)`
+
+Objects or players: they can't be the target of spells or abilities controlled by an opponent of the object's controller (702.11b), or of the player (702.11c).
+
+### `indestructible`
+
+`(indestructible)`
+
+Objects: they can't be destroyed, and lethal damage doesn't destroy them (702.12b).
+
+### `landwalk`
+
+`(landwalk SUBTYPE)`
+
+Objects: these attackers can't be blocked as long as the defending player controls a land with that subtype (702.14c).
+
+### `life-cant-change`
+
+`(life-cant-change)`
+
+Players: their life total can't change: they neither gain life (119.7) nor lose it, nor pay life (119.8).
+
+### `lose-ability`
+
+`(lose-ability KEYWORD)`
+
+Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f).
+
+### `lose-all-abilities`
+
+`(lose-all-abilities)`
+
+Objects: they lose all abilities they have so far in layer 6 (613.1f); one granted by a later effect stays.
+
+### `lure`
+
+`(lure)`
+
+Objects: all creatures able to block one of these attackers do so (a blocking requirement on each, 509.1c).
+
+### `may-cast`
+
+`(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME])`
+
+Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`.
+
+### `may-play`
+
+`(may-play)`
+
+Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs. The permission ends when the card changes zones (400.7).
+
+### `min-blockers`
+
+`(min-blockers N)`
+
+Objects: these attackers can't be blocked except by N or more creatures, N a literal number (509.1b); menace is 2 (702.111b). Of several, the largest counts.
+
+### `modify-pt`
+
+`(modify-pt P T)`
+
+Objects: they get +P/+T; negative numbers for -P/-T. Layer 7c (613.4c).
+
+### `must-attack`
+
+`(must-attack [OBJECT|PLAYER])`
+
+Objects: these creatures attack each combat if able (508.1d); with an argument, they attack that player or that planeswalker if able. A cost to attack is never paid for it.
+
+### `must-be-blocked`
+
+`(must-be-blocked)`
+
+Objects: each of these attackers must be blocked if able, by at least one creature (509.1c).
+
+### `must-block`
+
+`(must-block ATTACKER)`
+
+Objects: these creatures block ATTACKER (an object, or several) if able (509.1c).
+
+### `no-creature-types`
+
+`(no-creature-types)`
+
+Objects: they lose all creature types (205.3m); their other subtypes stay. Layer 4 (613.1d).
+
+### `no-max-hand-size`
+
+`(no-max-hand-size)`
+
+Players: they have no maximum hand size, so they discard nothing in their cleanup step (402.2).
+
+### `optional-cost`
+
+`(optional-cost (cost …) :as NAME)`
+
+Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack …)`.
+
+### `play-from-top`
+
+`(play-from-top [PRED])`
+
+Players: they may cast spells matching PRED (default: any) from the top of their library (601.3), and that top card is revealed to every player. Lands aren't played with it.
+
+### `protection`
+
+`(protection PRED)`
+
+Objects: protection from what matches PRED (702.16a): they can't be targeted (702.16b), enchanted or equipped (702.16c) by it, or blocked by it (702.16f), and its damage to them is prevented (702.16e). On players only `(protection any)` compiles; write `(protection-from-everything)` for them.
+
+### `protection-from-everything`
+
+`(protection-from-everything)`
+
+Players: they can't be the target of spells or abilities, and all damage that would be dealt to them is prevented (702.16j).
+
+### `remove-supertypes`
+
+`(remove-supertypes SUPERTYPE…)`
+
+Objects: they lose these supertypes ("except it isn't legendary"). Layer 4 (613.1d).
+
+### `set-base-pt`
+
+`(set-base-pt P T)`
+
+Objects: their base power and toughness become P and T, numbers that may refer to the object as `it`. Layer 7b (613.4b).
+
+### `set-base-toughness`
+
+`(set-base-toughness T)`
+
+Objects: their base toughness becomes T, the power unchanged: the toughness side of an exchange with another number (701.12g). Layer 7b (613.4b).
+
+### `set-colors`
+
+`(set-colors COLOR…)`
+
+Objects: their colors become these, replacing the others (105.3); `colorless` alone makes them colorless (105.2c). Layer 5 (613.1e).
+
+### `set-subtypes`
+
+`(set-subtypes SUBTYPE…)`
+
+Objects: these subtypes replace the ones they have of the same set (creature types, land types, …; 205.1a). A land given a basic land type also loses the abilities it had (305.7). Layer 4 (613.1d).
+
+### `set-types`
+
+`(set-types TYPE…)`
+
+Objects: their card types become these, replacing the others; instant and sorcery are kept (205.1a). Layer 4 (613.1d).
+
+### `spend-only-from`
+
+`(spend-only-from PRED)`
+
+Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast them.
+
+### `switch-pt`
+
+`(switch-pt)`
+
+Objects: their power and toughness are switched. Layer 7d (613.4d).
+
+### `unblockable`
+
+`(unblockable)`
+
+Objects: these attackers can't be blocked (509.1b).
+
+### `untaps-during-others-untap-steps`
+
+`(untaps-during-others-untap-steps)`
+
+Objects: these permanents untap during each other player's untap step too, with that player's (502.3).
+
+## Event patterns: what triggers and replacements match
+
+Compiled in `crates/tcg-lang/src/compile/patterns.rs` (`fn pattern`).
+
+### `acts`
+
+`(acts [[NAME] PLAYERS] :action ACTION)`
+
+A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only.
+
+### `adds-mana`
+
+`(adds-mana [[NAME] PLAYERS] [:amount N] [:tapped-for-mana])`
+
+Mana is added to the pool of a player among PLAYERS (any player if left out): NAME is that player, N the amount of that one event. `:tapped-for-mana`: only mana a permanent tapped for mana produces, not a triggered mana ability's (106.12, 106.12b).
+
+### `attacks`
+
+`(attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers] [:alone])`
+
+A creature matching PRED is declared as an attacker, bound as NAME: once for each attacker, never for a creature put onto the battlefield attacking (508.1, 508.3a). `:defender`: only one attacking a player among PLAYERS, bound as P; `:or-planeswalkers` (read only with `:defender`) counts an attack on a planeswalker that player controls too. Under `one-or-more` with `:defender` it triggers once for each player attacked (508.3b). `:alone`: it is the only creature declared as an attacker (506.5). Triggers only.
+
+### `becomes-blocked`
+
+`(becomes-blocked NAME [PRED])`
+
+An attacking creature matching PRED becomes blocked, bound as NAME: once each combat, however many creatures block it (509.3c). Triggers only.
+
+### `becomes-plotted`
+
+`(becomes-plotted NAME [PRED])`
+
+A card matching PRED becomes plotted, by the plot action or by an effect (702.170a, 702.170c); NAME is the card in exile. Triggers only.
+
+### `becomes-tapped`
+
+`(becomes-tapped NAME [PRED] [:for-mana])`
+
+A permanent matching PRED on the battlefield becomes tapped, bound as NAME; entering tapped doesn't count (603.2e). `:for-mana`: only when tapped to pay the cost of one of its mana abilities (106.12). Triggers only.
+
+### `becomes-target`
+
+`(becomes-target NAME [PRED] [:by (S PRED)])`
+
+An object matching PRED becomes a target of a spell or ability (115.1), when its targets are chosen or changed: NAME is the object, and `:by` requires that spell or ability to match and binds it as S. A player becoming a target doesn't match. Triggers only.
+
+### `blocked-by`
+
+`(blocked-by NAME [PRED] [:blocker (B PRED)])`
+
+The attacking creature NAME, matching PRED, becomes blocked by a creature: once for each creature declared as a blocker for it, bound as B when `:blocker` is given and its PRED matches (509.3d). Triggers only.
+
+### `blocks`
+
+`(blocks NAME [PRED] [:attacker (A PRED)])`
+
+A creature matching PRED is declared as a blocker, bound as NAME: once each combat, however many creatures it blocks (509.3a). With `:attacker`, once for each attacker matching that PRED it blocks, bound as A (509.3b). Triggers only.
+
+### `casts`
+
+`(casts NAME [PRED] [:by PLAYERS] [:from ZONE])`
+
+A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is among PLAYERS; `:from`: only when it was cast from that zone (601.2a). Triggers only.
+
+### `counters-put`
+
+`(counters-put NAME [PRED] [:kind KIND] [:amount N])`
+
+Counters are put on an object matching PRED, the counters a permanent enters with included (122.6): NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind.
+
+### `cycles`
+
+`(cycles NAME [PRED])`
+
+A card matching PRED is cycled: discarded from a hand to pay a cycling cost (702.29c); NAME is the card where it ended up. "Cycles or discards" is `discarded` alone, which matches a cycled card once (702.29d).
+
+### `dealt-damage`
+
+`(dealt-damage [:source (S PRED)] [:to-player (P PLAYERS)] [:to-object (O PRED)] [:amount N] [:combat] [:noncombat])`
+
+Damage is dealt (120.1): one event for each source and each player or permanent it damages; N is that event's amount. `:source`: the source matches and is bound as S. `:to-player`: damage to a player among PLAYERS, bound as P; `:to-object`: damage to a permanent matching PRED, bound as O; with both, either; with neither, any damage. `:combat`: only combat damage (120.2a); `:noncombat`: only other damage (120.2b). Under `replace` and `prevent` it is damage that would be dealt (615.1).
+
+### `destroyed`
+
+`(destroyed NAME [PRED])`
+
+A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the event regeneration replaces (701.19a): a destruction that can't be regenerated never matches, as a trigger either (701.19c).
+
+### `dies`
+
+`(dies NAME [PRED])`
+
+A creature matching PRED is put into a graveyard from the battlefield (700.4). NAME and PRED are the creature as it last existed on the battlefield (603.10a).
+
+### `discarded`
+
+`(discarded NAME [PRED])`
+
+A card matching PRED is discarded from a hand, by an effect or to pay a cost (cycling included), wherever it goes (701.9a; a madness card goes to exile, 702.35a). NAME is the card in the zone it went to; under `replace`, the card still in hand.
+
+### `door-unlocked`
+
+`(door-unlocked NAME [PRED])`
+
+Written in a half of a Room: that half's door is unlocked, as the Room enters or later (709.5h); NAME is the Room and PRED must match it ("when you unlock this door" is `(door-unlocked x (is this))`). Triggers only.
+
+### `draws`
+
+`(draws [[NAME] PLAYERS])`
+
+A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each draw that would happen (121.6).
+
+### `enters`
+
+`(enters NAME [PRED] [:from ZONE])`
+
+A permanent matching PRED enters the battlefield (from ZONE, when given); NAME and PRED are the permanent it became, tokens included (603.6a). Under `replace` it is the object about to enter, with the characteristics it would have on the battlefield (614.12).
+
+### `gains-control`
+
+`(gains-control NAME [PRED])`
+
+A permanent already on the battlefield comes under another player's control; NAME is the permanent and PRED reads it under its new controller ("you gain control of" is `(controlled-by you)` in PRED). Raised once for each permanent whose controller changed. Triggers only.
+
+### `gains-life`
+
+`(gains-life [[NAME] PLAYERS] [:amount N])`
+
+A player among PLAYERS (any player if left out) gains life: NAME is that player, N the life gained in that one event. Matches as a trigger (119.9) and as a replacement of life that would be gained (119.10).
+
+### `loses-control`
+
+`(loses-control NAME [PRED] [:by PLAYERS])`
+
+A permanent's controller changes away from a player among PLAYERS (any player if left out); NAME is the permanent and PRED reads it after the change. Triggers only.
+
+### `loses-game`
+
+`(loses-game [[NAME] PLAYERS])`
+
+A player among PLAYERS (any player if left out) loses the game (104.3); NAME is that player. Under `forbid`, those players can't lose the game.
+
+### `loses-life`
+
+`(loses-life [[NAME] PLAYERS] [:amount N])`
+
+A player among PLAYERS (any player if left out) loses life: NAME is that player, N the life lost in that one event (119.3). Damage dealt to a player is also a loss of that much life (120.3a).
+
+### `moves`
+
+`(moves NAME [PRED] [:from ZONE] [:to ZONE] [:resolves])`
+
+An object matching PRED changes zones (603.6), from and to the zones named (either left out: any zone); it is bound as NAME. Leaving the battlefield, NAME and PRED are the permanent as it last existed there (603.10a), and with no `:to` a permanent leaving the game with its owner matches too (603.6c); from any other zone they are the object it became in the new zone. `:resolves`: only a spell put there as the last step of its own resolution (608.2n). Under `replace`, NAME is the object that would move.
+
+### `not-blocked`
+
+`(not-blocked NAME [PRED])`
+
+"Attacks and isn't blocked": as blockers are declared, no creature is declared as a blocker for the attacking creature NAME, matching PRED, so it becomes an unblocked creature (509.1h). Triggers only.
+
+### `sacrificed`
+
+`(sacrificed NAME [PRED])`
+
+A permanent matching PRED is sacrificed, as a cost or by an effect (701.21a). NAME and PRED are the permanent as it last existed on the battlefield (603.10a), so "you sacrifice" is `(controlled-by you)` in PRED.
+
+### `state`
+
+`(state COND)`
+
+A state trigger: the ability triggers as soon as the condition COND is true, and not again while it is waiting to go on the stack or is on it (603.8). Triggers only; it binds nothing.
+
+### `step-begins`
+
+`(step-begins STEP [:of PLAYERS])`
+
+The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's turn. Triggers only.
+
+### `tokens-created`
+
+`(tokens-created [[NAME] PLAYERS] [:amount N])`
+
+Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out): NAME is that player, N the number of tokens of that one event.
+
+### `turned-face-up`
+
+`(turned-face-up NAME [PRED])`
+
+A face-down permanent matching PRED is turned face up, bound as NAME (708.8); "when this is turned face up" is `(turned-face-up x (is this))`. Triggers only.
+
+### `unattached`
+
+`(unattached NAME [PRED] [:host (H PRED)])`
+
+An Aura, Equipment or Fortification matching PRED stops being attached to a permanent: it is unattached, attached to something else, or leaves the battlefield while attached (701.3d). NAME is the attachment and H the permanent it was attached to, both read as they were before. Triggers only.
+
+### `untaps`
+
+`(untaps NAME [PRED] [:untap-step])`
+
+A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its controller's untap step"); a trigger doesn't read it.
+
+### `wins-game`
+
+`(wins-game [[NAME] PLAYERS])`
+
+For `forbid` only: the players among PLAYERS (every player if left out) can't win the game (104.2b, 101.2). No trigger matches it: a card with a trigger on it is refused.
 
 ## Names
 

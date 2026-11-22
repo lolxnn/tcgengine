@@ -229,5 +229,7 @@ fn golden_hash_is_pinned() {
     // Re-pinned 2026-11-21 again: the log records excess damage (120.10) and keyword actions
     // (701.22d); the previous hash returns without those events. Again: unblocked attackers
     // (509.1h) are logged; the previous hash returns without them.
-    assert_eq!(hex, "4a30abf7c3435c0b4383102d982f911d", "if intentional, re-pin here and nowhere else");
+    // Re-pinned 2026-11-23: each player's most recent turn is recorded (302.6, summoning
+    // sickness); the previous hash returns without that field.
+    assert_eq!(hex, "784d17c43bf5c98aa3d7ee0848a74547", "if intentional, re-pin here and nowhere else");
 }

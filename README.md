@@ -195,7 +195,7 @@ samples), `images.tsv` and `prelude.card` (shared definitions such as keywords).
   the kernel interprets.
 - [Card language reference](docs/language-reference.md): each form's shape, meaning and rules,
   generated from doc lines in the compiler (`scripts/lang-ref.py NAME` looks one up with a real
-  card using it). It covers the verbs so far.
+  card using it). The commit gate fails when a form has no doc line.
 - [Code map](docs/code-map.md): where each piece of code lives (generated).
 - Design notes: [granting abilities](docs/architectures/granting-abilities.md), the
   [Commander variant](docs/architectures/commander.md), the

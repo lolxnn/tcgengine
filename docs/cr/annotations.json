@@ -486,16 +486,16 @@
       "text_hash": "0ff8cf2d6cf25f29"
     },
     {
-      "rule": "115.10",
+      "rule": "115.9b",
       "status": "implemented",
-      "reasoning": "(targets PRED): a spell or ability whose chosen targets include an object matching PRED (Turn Aside).",
+      "reasoning": "(targets PRED): a spell or ability whose chosen targets include an object matching PRED (Turn Aside). Player targets aren't matched yet.",
       "code": [
         "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k7"
       ],
-      "text_hash": "5b6cdc7a2ff3fff6"
+      "text_hash": "ba4de92f62521127"
     },
     {
       "rule": "116.2a",
@@ -704,31 +704,28 @@
     },
     {
       "rule": "119.7",
-      "reasoning": "Mod::CantGainLife on players: LifeGain events for that player are forbidden (101.2). Exchanges/redistribution of life totals aren't in the language yet. Test audit_paths::cant_gain_life.",
-      "code": [
-        "crates/tcg-kernel/src/replace.rs"
-      ],
-      "text_hash": "a24a82681a6c16ae"
-    },
-    {
-      "rule": "119.8",
-      "reasoning": "Life can't be paid (nor a Phyrexian symbol paid with life) while the player's life total can't change. Test audit_paths::life_cost_unpayable_when_life_cant_change.",
-      "code": [
-        "crates/tcg-kernel/src/frames/events.rs"
-      ],
-      "text_hash": "400fbb2172fd8355"
-    },
-    {
-      "rule": "119.10",
       "status": "implemented",
-      "reasoning": "A player whose life total can't change: life gain and loss events are forbidden.",
+      "reasoning": "A player whose life total can't change: life gain events are forbidden (with 119.8 for loss); (cant-gain-life) on players. Tests k4_rest, audit_paths.",
       "code": [
         "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k4"
       ],
-      "text_hash": "4b31ecd98b66d1d1"
+      "text_hash": "a24a82681a6c16ae"
+    },
+    {
+      "rule": "119.8",
+      "status": "implemented",
+      "reasoning": "A player whose life total can't change: life loss events are forbidden (with 119.7 for gain).",
+      "code": [
+        "crates/tcg-kernel/src/frames/events.rs",
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "k4"
+      ],
+      "text_hash": "400fbb2172fd8355"
     },
     {
       "rule": "120.2b",
@@ -951,9 +948,9 @@
       "text_hash": "9d37a5857783b096"
     },
     {
-      "rule": "201.3",
+      "rule": "201.4",
       "status": "implemented",
-      "reasoning": "Card-name choices offer the names of real cards (not token definitions), optionally filtered by type (:of PRED, \"a nonland card name\"); the answer is an index into the list offered.",
+      "reasoning": "Card-name choices offer the names of real cards (not token definitions), optionally filtered by type (:of PRED, 201.4a 'a nonland card name'); the answer is an index into the list offered.",
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs",
         "crates/tcg-kernel/src/interp/mod.rs"
@@ -962,7 +959,7 @@
         "k4",
         "k7"
       ],
-      "text_hash": "112745ad88866f7f"
+      "text_hash": "90e4f4d64acc06b8"
     },
     {
       "rule": "201.5a",
@@ -1877,6 +1874,19 @@
       "text_hash": "e644c2d20f1cc7e8"
     },
     {
+      "rule": "602.1b",
+      "status": "implemented",
+      "reasoning": "Activated abilities take :if COND ('Activate only if …'); checked when offering activations, mana abilities included (Mox Opal).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/mana.rs"
+      ],
+      "tags": [
+        "k7"
+      ],
+      "text_hash": "7d9512c3c4c30d68"
+    },
+    {
       "rule": "602.2",
       "status": "partial",
       "reasoning": "Activated abilities go on the stack as ability objects with the cast procedure. Abilities functioning from other zones (:zone) and loyalty abilities later.",
@@ -1916,19 +1926,6 @@
         "k4"
       ],
       "text_hash": "0172b7da330c188d"
-    },
-    {
-      "rule": "602.5b",
-      "status": "implemented",
-      "reasoning": "Activated abilities take :if COND (\"Activate only if …\"); checked when offering activations, mana abilities included (Mox Opal).",
-      "code": [
-        "crates/tcg-kernel/src/cast/check.rs",
-        "crates/tcg-kernel/src/cast/mana.rs"
-      ],
-      "tags": [
-        "k7"
-      ],
-      "text_hash": "4728f3419de50311"
     },
     {
       "rule": "603.2",

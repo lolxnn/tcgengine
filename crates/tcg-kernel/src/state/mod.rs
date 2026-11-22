@@ -323,6 +323,8 @@ pub(crate) struct Player {
     /// 704.5b
     pub drew_from_empty: bool,
     pub lands_played: u32,
+    /// 302.6: the number of the turn this player's most recent turn is (0: they have had none).
+    pub turn_began: u32,
     pub mulligans: u32,
     /// 106.4: the mana pool, unit by unit, in the order it was added.
     pub mana: Vec<ManaUnit>,
@@ -450,7 +452,7 @@ pub(crate) struct Core {
     damage_history: Vec<(ObjectId, ObjectId)>,
     /// Turn history: players dealt damage this turn (bloodthirst).
     damaged_players: Vec<PlayerId>,
-    /// 400.7f: (old, new) for zone changes this turn.
+    /// 400.7: (old, new) for zone changes this turn.
     successors: Vec<(ObjectId, ObjectId)>,
     /// 614.12a: what objects remember (as-enters choices).
     memory: Vec<(ObjectId, Value)>,

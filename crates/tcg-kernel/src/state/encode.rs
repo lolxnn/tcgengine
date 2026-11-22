@@ -65,6 +65,7 @@ impl State {
             s.bool(p.left);
             s.bool(p.drew_from_empty);
             s.u32(p.lands_played);
+            s.u32(p.turn_began);
             s.u32(p.mulligans);
             s.len(p.mana.len());
             for u in &p.mana {

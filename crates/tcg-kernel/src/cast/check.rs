@@ -799,7 +799,7 @@ impl Game {
                 if opts.your_turn && p != st.active() {
                     continue;
                 }
-                // 602.5b
+                // 602.1b
                 if let Some(cond) = &opts.cond
                     && !self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &env, cond).truthy()
                 {

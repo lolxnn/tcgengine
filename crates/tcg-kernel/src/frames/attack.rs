@@ -8,7 +8,6 @@ impl Game {
     /// 508.1a: untapped creatures the active player has controlled since the turn began.
     pub(crate) fn attack_candidates(&self, declared: &[(ObjectId, PlayerId)]) -> Vec<ObjectId> {
         let active = self.state.active();
-        let turn = self.state.turn_number();
         let defenders = self.defending_players();
         self.creatures()
             .into_iter()
@@ -16,7 +15,7 @@ impl Game {
                 let o = self.state.object(*id).expect("battlefield object");
                 c.controller == active
                     && !o.tapped
-                    && (o.control_turn < turn || c.has("haste"))
+                    && (!self.state.summoning_sick(*id, active) || c.has("haste"))
                     && !declared.iter().any(|d| d.0 == *id)
                     && !self.cant_attack(*id)
                     && defenders.iter().any(|&d| self.may_attack(*id, d))

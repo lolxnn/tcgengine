@@ -780,9 +780,12 @@ impl Game {
             Pred::SharesColorWith(o) => {
                 ev(o).objects().first().and_then(|&x| cv(x)).is_some_and(|other| other.colors & c.colors != 0)
             }
-            Pred::Enchanted => {
-                self.state.battlefield().iter().any(|&a| self.state.object(a).is_some_and(|x| x.attached == Some(id)))
-            }
+            // 303.4b: what an Aura is attached to is enchanted; an Equipment doesn't enchant
+            // (it used to count: Thran Golem got its bonus from an Equipment).
+            Pred::Enchanted => self.state.battlefield().iter().any(|&a| {
+                self.state.object(a).is_some_and(|x| x.attached == Some(id))
+                    && cv(a).is_some_and(|ac| ac.subtypes.iter().any(|s| s == "aura"))
+            }),
             Pred::Modified => {
                 // Characteristics through `cv`, as the layer pass sees them (a control change
                 // on the Aura counts, 613.1b).

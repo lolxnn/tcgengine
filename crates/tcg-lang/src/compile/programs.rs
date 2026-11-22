@@ -186,9 +186,13 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
             }
         };
         match part.head().unwrap_or("") {
+            //: (tap)
+            //: {T}: tap this permanent (107.5). It must be untapped and, if it is a creature without haste,
+            //: under its controller's control since their turn began (302.6, 702.10c).
             "tap" => c.parts.push(CostPart::Tap),
-            // (tap-power NAME SET N): 702.122a, untapped permanents from SET with total power N or
-            // more (crew).
+            //: (tap-power NAME SET N)
+            //: Tap any number of untapped permanents of SET with total power N or more: the cost of crew
+            //: (702.122a). NAME is the ones tapped.
             "tap-power" => {
                 let [name, set, n] = pos[..] else { return err(part, "(tap-power NAME SET N)") };
                 let (from, ty) = expr(set, cx)?;
@@ -200,7 +204,9 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Live);
                 c.parts.push(CostPart::TapPower { bind, from, power });
             }
-            // (given EXPR): a whole cost given by a keyword's cost parameter, alone in its cost.
+            //: (given COST)
+            //: The whole cost given by a keyword's cost parameter ("ward—pay 3 life", 702.21a), written as its
+            //: payer would write it: `you` is the player paying. It must be the only part of its cost.
             "given" => {
                 let a = pos.first().ok_or_else(|| Error { message: "(given COST)".into(), span: part.span() })?;
                 let (e, t) = expr(a, cx)?;
@@ -210,13 +216,18 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 }
                 c.parts.push(CostPart::Given(e));
             }
-            // (mana EXPR): a mana cost given by an expression (a keyword's cost parameter).
+            //: (mana EXPR)
+            //: A mana cost given by an expression (a keyword's mana parameter, `(mana-cost-of c)`), added to
+            //: the mana to pay; it may read what another part of the cost chose.
             "mana" => {
                 let a = pos.first().ok_or_else(|| Error { message: "(mana EXPR)".into(), span: part.span() })?;
                 let (e, t) = expr(a, cx)?;
                 expect(a, t, &[Ty::Mana], "a mana cost")?;
                 c.parts.push(CostPart::Mana(e));
             }
+            //: (pay-life N)
+            //: Pay N life, a number or an expression read as the cost is paid. Payable only with that much life
+            //: (119.4), and not by a player who can't pay life (119.8).
             "pay-life" => {
                 let a = pos.first().ok_or_else(|| Error { message: "(pay-life N)".into(), span: part.span() })?;
                 match a.atom().and_then(|a| a.parse().ok()) {
@@ -228,13 +239,17 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     }
                 }
             }
-            // (mill N) (701.17a)
+            //: (mill N)
+            //: Mill N cards, a literal number (701.17a); payable only with N cards in the library (701.17b).
             "mill" => c.parts.push(CostPart::Mill(
                 pos.first()
                     .and_then(|a| a.atom())
                     .and_then(|a| a.parse().ok())
                     .ok_or_else(|| Error { message: "(mill N)".into(), span: part.span() })?,
             )),
+            //: (remove-counters KIND N)
+            //: Remove N counters of that kind (a literal number) from this permanent; payable only if they are
+            //: there (118.3).
             "remove-counters" => {
                 let k = pos
                     .first()
@@ -247,6 +262,9 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                     .ok_or_else(|| Error { message: "(remove-counters KIND N)".into(), span: part.span() })?;
                 c.parts.push(CostPart::RemoveCounters { kind: k.to_string(), n });
             }
+            //: (mana-x Q)
+            //: Q generic mana more, Q an expression read when the cost is fixed: "pay {X}" during resolution,
+            //: or an activation cost of a computed amount.
             "mana-x" => {
                 let q = pos.first().ok_or_else(|| Error { message: "(mana-x Q)".into(), span: part.span() })?;
                 let (e, t) = expr(q, cx)?;
@@ -269,10 +287,27 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 // 608.2h: what was paid is read through last known information (Fling).
                 let bind = cx.bind(atom(name, "name")?, if n == 1 { Ty::Object } else { Ty::Objects }, BindKind::Live);
                 c.parts.push(match k {
+                    //: (sacrifice NAME SET [:count N])
+                    //: Sacrifice N permanents (default 1, a literal number) the payer chooses from SET (701.21a).
+                    //: NAME is what was sacrificed, read as it last was (608.2h).
                     "sacrifice" => CostPart::Sacrifice { bind, from, count: n },
+                    //: (discard NAME SET [:count N])
+                    //: Discard N cards (default 1) the payer chooses from SET, cards in a hand (701.9a). NAME is
+                    //: what was discarded.
                     "discard" => CostPart::Discard { bind, from, count: n },
+                    //: (tap-untapped NAME SET [:count N])
+                    //: Tap N untapped permanents (default 1) the payer chooses from SET. It isn't {T}: a creature
+                    //: that just came under its controller's control can be tapped (302.6). NAME is the ones
+                    //: tapped.
                     "tap-untapped" => CostPart::TapUntapped { bind, from, count: n },
+                    //: (return-to-hand NAME SET [:count N])
+                    //: Return N permanents (default 1) the payer chooses from SET to their owners' hands: the
+                    //: cost of ninjutsu (702.49a). NAME is what was returned.
                     "return-to-hand" => CostPart::ReturnToHand { bind, from, count: n },
+                    // (exile-from NAME SET [:count N | :count x]): exile N cards (default 1) the payer
+                    // chooses from SET; `:count x` is "exile X cards", X announced as the spell is cast
+                    // or the ability activated (601.2b, 107.3a). NAME is what was exiled. (No doc
+                    // lines: the reference lists string arms, and this form is the `_` arm.)
                     _ => CostPart::ExileFrom { bind, from, count: n },
                 });
             }
@@ -374,6 +409,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         return Ok(());
     }
     let s = match head {
+        //: (as NAME STATEMENT)
+        //: Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made,
+        //: as they became (400.7); damage, life gained or lost: the amount; a coin flip: whether it was won; a
+        //: die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
             let mut inner_out = Vec::new();
@@ -395,6 +434,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, ty, kind);
             Stmt::As { bind, stmt: Box::new(s) }
         }
+        //: (let NAME EXPR)
+        //: Bind NAME to the value the expression has now.
         "let" => {
             let [name, e] = pos[..] else { return err(x, "(let NAME EXPR)") };
             let (expr, ty) = expr(e, cx)?;
@@ -402,6 +443,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, ty, kind);
             Stmt::Let { bind, expr }
         }
+        //: (choose NAME SET :by P [:count N | :up-to N] [:hidden] [:in-order])
+        //: The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. When SET has
+        //: no more than N, all of them are chosen without asking (609.3). `:in-order` (written last): the order
+        //: chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet.
         "choose" => {
             let [name, set] = pos[..] else { return err(x, "(choose NAME SET :by P [:count N | :up-to N] [:hidden])") };
             let (from, ty) = expr(set, cx)?;
@@ -433,11 +478,16 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 onto: None,
             }
         }
+        //: (may :by P BODY…)
+        //: The player chooses whether to do the body, as the effect is applied (608.2d). `as` binds whether
+        //: they did.
         "may" => {
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
             let body_items: Vec<Sx> = pos.iter().map(|s| (*s).clone()).collect();
             Stmt::May { by, body: nested(&body_items, cx)? }
         }
+        //: (if COND THEN… [:else ELSE…])
+        //: Do THEN if the condition holds now, ELSE otherwise.
         "if" => {
             let cond_sx = pos.first().ok_or_else(|| Error { message: "(if COND …)".into(), span: x.span() })?;
             let (cond, t) = expr(cond_sx, cx)?;
@@ -447,6 +497,9 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let else_items: Vec<Sx> = l.get(else_at + 1..).map(<[Sx]>::to_vec).unwrap_or_default();
             Stmt::If { cond, then: nested(&then_items, cx)?, otherwise: nested(&else_items, cx)? }
         }
+        //: (for-each NAME SET BODY…)
+        //: Do the body once for each player, object or target of SET, bound to NAME, in the set's order. SET may
+        //: be a number N: N times, NAME counting from 1. `as` binds the objects the body yields.
         "for-each" => {
             let (name, set) = match l {
                 [_, n, s, ..] => (atom(n, "name")?, s),
@@ -467,14 +520,28 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 Ok(Stmt::ForEach { bind, over, body: block(&body_items, cx)? })
             })?
         }
+        //: (yield OBJECTS)
+        //: In a `for-each` bound by `as`: add these objects to the set that `as` binds.
         "yield" => {
             let [e] = pos[..] else { return err(x, "(yield EXPR)") };
             let (v, t) = expr(e, cx)?;
             expect(e, t, &[Ty::Object, Ty::Objects], "objects")?;
             Stmt::Yield(v)
         }
+        //: (together BODY…)
+        //: The body's choices are made in order, then what it does happens at the same time, as one event (101.4,
+        //: 608.2e). `as` binds the objects moved.
         "together" => Stmt::Together(nested(&l[1..], cx)?),
-        // 614.12a: (choose-color NAME :by P), (choose-card-name NAME :by P)
+        //: (choose-color NAME :by P)
+        //: The player chooses one of the five colors (105.1), bound to NAME. As a permanent enters, with
+        //: `remember` (614.12a).
+        //: (choose-card-name NAME :by P [:of PRED])
+        //: The player chooses the name of a card, not of a token (201.4), bound to NAME; `:of` restricts the
+        //: cards by type ("a nonland card name").
+        //: (choose-creature-type NAME :by P)
+        //: The player chooses a creature type (205.3m), bound to NAME.
+        //: (choose-permanent-type NAME :by P)
+        //: The player chooses one of the six permanent types (110.4), bound to NAME.
         "choose-color" | "choose-card-name" | "choose-creature-type" | "choose-permanent-type" => {
             let [name] = pos[..] else { return err(x, format!("({head} NAME :by P)")) };
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
@@ -493,7 +560,11 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             Stmt::ChooseValue { bind, domain, by, of }
         }
-        // 700.2: (choose-one (mode BODY…) …): the mode is chosen as it's cast or activated.
+        //: (choose-one [:one-or-more | :one-or-more-if COND | :count N] (mode (target …)… BODY…) …)
+        //: A modal spell or ability (700.2): one mode is chosen as it is cast, activated (700.2a) or put on the
+        //: stack (700.2b), with the targets of that mode only. `:count N`: N different modes (700.2d);
+        //: `:one-or-more`: any number of them, at least one; `:one-or-more-if COND`: the same if COND holds as
+        //: the modes are chosen, else one. Chosen modes run in the order written. It is the whole body.
         "choose-one" => {
             // 700.2: modes are chosen as the spell or ability is put on the stack, so they're the
             // whole body's; a choice made on resolution is a `may` or an `if`, not modes.
@@ -590,8 +661,11 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 otherwise.pop().expect("a mode")
             }
         }
-        // 603.7: (delayed PATTERN [:once] [:this-turn] (target …)… BODY…); targets are chosen
-        // as it is put on the stack, like any triggered ability's (603.3d).
+        //: (delayed PATTERN [:once] [:this-turn] [:next-turn] (target …)… BODY…)
+        //: Create a delayed triggered ability, which keeps this program's bindings (603.7). `:once`: it triggers
+        //: the next time only (603.7b); `:this-turn`: each time until this turn ends; `:next-turn`: during the
+        //: next turn only; with none of them it triggers each time, for the rest of the game. Its targets are
+        //: chosen as it is put on the stack (603.3d).
         "delayed" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(delayed PATTERN …)".into(), span: x.span() })?;
             cx.scoped(|cx| {
@@ -618,8 +692,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 Ok(Stmt::Delayed { pattern, once, this_turn, next_turn, program })
             })?
         }
-        // 603.12: (reflexive (target …)… BODY…), "when you do": written where the action's
-        // result is known (inside the (if …) that tests it).
+        //: (reflexive (target …)… BODY…)
+        //: A reflexive triggered ability, "when you do" (603.12): it triggers as this statement runs, so it is
+        //: written where the action is known to have been done (inside the `if` that tests it). Its targets are
+        //: chosen as it is put on the stack.
         "reflexive" => cx.scoped(|cx| {
             let mut header = Header::default();
             let mut i = 1;
@@ -632,7 +708,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let program = std::sync::Arc::new(Program { header, body, binds: cx.kinds.clone() });
             Ok(Stmt::Reflexive { program })
         })?,
-        // (choose-number NAME :by P :max Q)
+        //: (choose-number NAME :by P :max Q)
+        //: The player chooses a number from 0 to Q, bound to NAME.
         "choose-number" => {
             let [name] = pos[..] else { return err(x, "(choose-number NAME :by P :max Q)") };
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
@@ -640,7 +717,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
             Stmt::ChooseNumber { bind, by, max }
         }
-        // (choose-random NAME OBJECTS [:count N]): objects chosen at random (701.9b).
+        //: (choose-random NAME OBJECTS [:count N])
+        //: N of the objects (default one) chosen at random, bound to NAME: "discards a card at random" (701.9b).
         "choose-random" => {
             let [name, set] = pos[..] else { return err(x, "(choose-random NAME OBJECTS [:count N])") };
             let (from, t) = expr(set, cx)?;
@@ -656,6 +734,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Moved);
             Stmt::ChooseRandom { bind, from, count }
         }
+        //: (choose-random-player NAME PLAYERS)
+        //: One of the players chosen at random, bound to NAME.
         "choose-random-player" => {
             let [name, set] = pos[..] else { return err(x, "(choose-random-player NAME PLAYERS)") };
             let (from, t) = expr(set, cx)?;
@@ -663,6 +743,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
             Stmt::ChooseRandomPlayer { bind, from }
         }
+        //: (choose-player NAME PLAYERS :by P)
+        //: The player P chooses one of the players, bound to NAME; an only candidate is chosen without asking.
         "choose-player" => {
             let [name, set] = pos[..] else { return err(x, "(choose-player NAME PLAYERS :by P)") };
             let (from, t) = expr(set, cx)?;
@@ -671,18 +753,30 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
             Stmt::ChoosePlayer { bind, from, by }
         }
+        //: (choose-new-targets SPELL)
+        //: You may choose new targets for the spell, target by target, leaving any of them unchanged (115.7d,
+        //: 707.10c).
         "choose-new-targets" => {
             let [v] = pos[..] else { return err(x, "(choose-new-targets SPELL)") };
             let (e, t) = expr(v, cx)?;
             expect(v, t, &[Ty::Object], "a spell")?;
             Stmt::ChooseNewTargets(e)
         }
+        //: (remember VALUE)
+        //: This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it.
         "remember" => {
             let [v] = pos[..] else { return err(x, "(remember VALUE)") };
             let (e, t) = expr(v, cx)?;
             expect(v, t, &[Ty::Int], "a value")?;
             Stmt::Remember(e)
         }
+        //: (effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn
+        //:   | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND)
+        //:   RULE…)
+        //: Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it
+        //: affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2);
+        //: `(:next-time)` is used up the first time it applies (615.8, 701.19a); `(:while COND)` is "for as long
+        //: as", and doesn't resume once COND fails (611.2b).
         "effect" => {
             let d = l.get(1).ok_or_else(|| Error { message: "(effect DURATION RULE…)".into(), span: x.span() })?;
             let duration = match (d.atom(), d.head()) {
@@ -722,6 +816,9 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let rules = l[2..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
             Stmt::Effect { duration, rules }
         }
+        //: (pay (cost …) :by P [:optional])
+        //: The player pays the cost during resolution (118.12). `:optional`: they may pay; a player who can't
+        //: isn't asked (118.3). `as` binds whether it was paid.
         "pay" => {
             let [c] = pos[..] else { return err(x, "(pay (cost …) :by P [:optional])") };
             let cost = cost(c, cx)?;

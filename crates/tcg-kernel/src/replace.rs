@@ -117,7 +117,7 @@ pub(crate) fn propose(cause: Cause, events: Vec<Event>) -> Frame {
 }
 
 impl Game {
-    /// 119.10: a player's life total can't change.
+    /// 119.7, 119.8: a player's life total can't change.
     pub(crate) fn life_cant_change(&self, p: PlayerId) -> bool {
         self.legal_mods(crate::chars::Subject::Player(p)).iter().any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
     }
@@ -654,7 +654,7 @@ impl Game {
         if matches!(e, Event::LoseGame { reason: LossReason::Concession, .. }) {
             return false;
         }
-        // 119.10: a player whose life total can't change doesn't gain or lose life.
+        // 119.7, 119.8: a player whose life total can't change doesn't gain or lose life.
         if let Event::LifeGain { player, .. } | Event::LifeLoss { player, .. } = e
             && self.life_cant_change(*player)
         {

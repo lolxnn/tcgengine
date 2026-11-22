@@ -44,6 +44,11 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         items.iter().map(|t| atom(t, "subtype").map(str::to_lowercase)).collect()
     };
     Ok(match head {
+        //: (copy-of OBJECT [:except MOD…])
+        //: Objects: each becomes a copy of OBJECT, taking its copiable values (707.2), in layer 1 (613.1a). The
+        //: exceptions become part of the copiable values (707.9b): only add-types, add-subtypes, remove-
+        //: supertypes, grant-own, set-base-pt with literal numbers, and add-ability of a keyword with literal
+        //: arguments.
         "copy-of" => {
             let a = l
                 .get(1)
@@ -74,6 +79,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             }
             Mod::CopyOf(e, except)
         }
+        //: (grant-own NAME)
+        //: Objects: each gains the ability this card declares as `(hidden NAME …)`, in layer 6 (613.1f).
         "grant-own" => {
             let n =
                 atom(l.get(1).ok_or_else(|| Error { message: "(grant-own NAME)".into(), span: x.span() })?, "name")?;
@@ -83,16 +90,30 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                     .ok_or_else(|| Error { message: format!("no hidden ability `{n}`"), span: x.span() })?,
             )
         }
+        //: (control PLAYER)
+        //: Objects: PLAYER controls them, in layer 2 (613.1b).
         "control" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(control PLAYER)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Player], "a player")?;
             Mod::Control(e)
         }
+        //: (set-types TYPE…)
+        //: Objects: their card types become these, replacing the others; instant and sorcery are kept (205.1a).
+        //: Layer 4 (613.1d).
         "set-types" => Mod::SetTypes(types(&l[1..])?),
+        //: (add-types TYPE…)
+        //: Objects: they are these card types in addition to their other types (205.1b). Layer 4 (613.1d).
         "add-types" => Mod::AddTypes(types(&l[1..])?),
+        //: (all-creature-types)
+        //: Objects: they are every creature type (205.3m), in addition to their other subtypes. Layer 4
+        //: (613.1d).
         "all-creature-types" => Mod::AllCreatureTypes,
+        //: (no-creature-types)
+        //: Objects: they lose all creature types (205.3m); their other subtypes stay. Layer 4 (613.1d).
         "no-creature-types" => Mod::NoCreatureTypes,
+        //: (remove-supertypes SUPERTYPE…)
+        //: Objects: they lose these supertypes ("except it isn't legendary"). Layer 4 (613.1d).
         "remove-supertypes" => Mod::RemoveSupertypes(
             l[1..]
                 .iter()
@@ -102,10 +123,24 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 })
                 .collect::<Result<Vec<_>, _>>()?,
         ),
+        //: (set-subtypes SUBTYPE…)
+        //: Objects: these subtypes replace the ones they have of the same set (creature types, land types, …;
+        //: 205.1a). A land given a basic land type also loses the abilities it had (305.7). Layer 4 (613.1d).
         "set-subtypes" => Mod::SetSubtypes(words(&l[1..])?),
+        //: (add-subtypes SUBTYPE…)
+        //: Objects: they have these subtypes in addition to their other subtypes (205.1b). Layer 4 (613.1d).
         "add-subtypes" => Mod::AddSubtypes(words(&l[1..])?),
+        //: (set-colors COLOR…)
+        //: Objects: their colors become these, replacing the others (105.3); `colorless` alone makes them
+        //: colorless (105.2c). Layer 5 (613.1e).
         "set-colors" => Mod::SetColors(colors(&l[1..])?),
+        //: (add-colors COLOR…)
+        //: Objects: they are these colors in addition to their other colors (105.3). Layer 5 (613.1e).
         "add-colors" => Mod::AddColors(colors(&l[1..])?),
+        //: (add-ability (keyword NAME ARG…) | ABILITY)
+        //: Objects: they gain the keyword with those arguments, or the ability written inline (activated,
+        //: triggered, static…), which may use `granter` (this effect's source) and every name in scope. Layer 6
+        //: (613.1f).
         "add-ability" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(add-ability ABILITY)".into(), span: x.span() })?;
             if a.head() == Some("keyword") {
@@ -152,6 +187,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 Mod::Grant { index, args }
             }
         }
+        //: (lose-ability KEYWORD)
+        //: Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f).
         "lose-ability" => Mod::LoseAbility(
             atom(
                 l.get(1).ok_or_else(|| Error { message: "(lose-ability KEYWORD)".into(), span: x.span() })?,
@@ -159,13 +196,28 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             )?
             .into(),
         ),
+        //: (lose-all-abilities)
+        //: Objects: they lose all abilities they have so far in layer 6 (613.1f); one granted by a later effect
+        //: stays.
         "lose-all-abilities" => Mod::LoseAllAbilities,
+        //: (set-base-pt P T)
+        //: Objects: their base power and toughness become P and T, numbers that may refer to the object as
+        //: `it`. Layer 7b (613.4b).
         "set-base-pt" => Mod::SetBasePt(num(1, cx)?, num(2, cx)?),
+        //: (modify-pt P T)
+        //: Objects: they get +P/+T; negative numbers for -P/-T. Layer 7c (613.4c).
         "modify-pt" => Mod::ModifyPt(num(1, cx)?, num(2, cx)?),
+        //: (switch-pt)
+        //: Objects: their power and toughness are switched. Layer 7d (613.4d).
         "switch-pt" => Mod::SwitchPt,
+        //: (set-base-toughness T)
+        //: Objects: their base toughness becomes T, the power unchanged: the toughness side of an exchange with
+        //: another number (701.12g). Layer 7b (613.4b).
         "set-base-toughness" => Mod::SetBaseToughness(num(1, cx)?),
-        // `(cant-attack :defender)`: the restriction defender imposes (702.3b).
-        // `(cant-attack :unless d COND)`: only a defending player `d` for whom COND holds (508.1c).
+        //: (cant-attack [:defender | :unless NAME CONDITION])
+        //: Objects: these creatures can't attack (508.1c). `:defender` is the restriction of defender (702.3b),
+        //: which `attacks-despite-defender` lifts. `:unless` forbids attacking a player, or a planeswalker they
+        //: control, for whom CONDITION, with NAME bound to that player, is false.
         "cant-attack" => match l.get(1).and_then(Sx::atom) {
             None => Mod::CantAttack,
             Some(":defender") => Mod::CantAttackDefender,
@@ -180,30 +232,57 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             }
             Some(_) => return err(&l[1], "(cant-attack [:defender | :unless NAME CONDITION])"),
         },
+        //: (attacks-despite-defender)
+        //: Objects: they can attack as though they didn't have defender: it lifts `(cant-attack :defender)`
+        //: (702.3b), no other restriction.
         "attacks-despite-defender" => Mod::AttacksDespiteDefender,
+        //: (assign-as-though-unblocked)
+        //: Objects: when one of these attackers is blocked, its controller may have it assign its combat damage
+        //: as though it weren't blocked, to what it attacks (510.1b) instead of to its blockers (510.1c).
         "assign-as-though-unblocked" => Mod::AssignAsThoughUnblocked,
+        //: (untaps-during-others-untap-steps)
+        //: Objects: these permanents untap during each other player's untap step too, with that player's
+        //: (502.3).
         "untaps-during-others-untap-steps" => Mod::UntapsDuringOthersUntapSteps,
+        //: (may-play)
+        //: Objects (cards): the controller of the effect may play them from the zone they are in, casting them
+        //: (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs. The
+        //: permission ends when the card changes zones (400.7).
         "may-play" => Mod::MayPlay,
-        // (attack-tax PLAYER (cost …)): 508.1h, per creature attacking PLAYER.
+        //: (attack-tax PLAYER (cost …))
+        //: Objects: each of these creatures can't attack PLAYER, or a planeswalker they control, unless its
+        //: controller pays the cost; it is added to the total cost to attack (508.1h), and no requirement
+        //: forces paying it (508.1d).
         "attack-tax" => {
             let [_, p, c] = l else { return err(x, "(attack-tax PLAYER (cost …))") };
             let (player, t) = expr(p, cx)?;
             expect(p, t, &[Ty::Player], "a player")?;
             Mod::AttackTax { player, cost: cost(c, cx)? }
         }
-        // (cant-have-counters [KIND])
+        //: (cant-have-counters [KIND])
+        //: Objects or players: counters can't be put on them (122.1); with KIND, only counters of that kind.
         "cant-have-counters" => {
             Mod::CantHaveCounters(l.get(1).map(|k| atom(k, "a counter kind").map(str::to_string)).transpose()?)
         }
+        //: (spend-only-from PRED)
+        //: Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast
+        //: them.
         "spend-only-from" => Mod::SpendOnlyFrom(pred(
             l.get(1).ok_or_else(|| Error { message: "(spend-only-from PRED)".into(), span: x.span() })?,
             cx,
         )?),
+        //: (flash-for PRED)
+        //: Players: they may cast spells matching PRED as though those spells had flash (601.3b).
         "flash-for" => Mod::FlashFor(pred(
             l.get(1).ok_or_else(|| Error { message: "(flash-for PRED)".into(), span: x.span() })?,
             cx,
         )?),
+        //: (cant-block)
+        //: Objects: these creatures can't block (509.1b).
         "cant-block" => Mod::CantBlock,
+        //: (block-additional [N])
+        //: Objects: each can block N more creatures each combat than the one it normally can (509.1a); N is a
+        //: number, 1 if omitted, and several of these add up.
         "block-additional" => Mod::BlockAdditional(match l.get(1) {
             None => Expr::Int(1),
             Some(n) => {
@@ -212,35 +291,78 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 e
             }
         }),
+        //: (block-restriction PRED)
+        //: Objects: these attackers can't be blocked except by creatures matching PRED (509.1b); flying is `(or
+        //: (has flying) (has reach))` (702.9b).
         "block-restriction" => Mod::BlockRestriction(pred(
             l.get(1).ok_or_else(|| Error { message: "(block-restriction PRED)".into(), span: x.span() })?,
             cx,
         )?),
+        //: (cant-cast [PRED])
+        //: Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED is omitted.
         "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
+        //: (cant-activate [:non-mana])
+        //: Objects: their activated abilities can't be activated; players: they can't activate abilities
+        //: (602.5). `:non-mana` leaves mana abilities out of the prohibition.
         "cant-activate" => Mod::CantActivate { non_mana: l.get(1).and_then(Sx::atom) == Some(":non-mana") },
+        //: (no-max-hand-size)
+        //: Players: they have no maximum hand size, so they discard nothing in their cleanup step (402.2).
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        //: (cant-search)
+        //: Players: they can't search libraries (701.23); `(can-search)` leaves them out.
         "cant-search" => Mod::CantSearch,
+        //: (hexproof)
+        //: Objects or players: they can't be the target of spells or abilities controlled by an opponent of the
+        //: object's controller (702.11b), or of the player (702.11c).
         "hexproof" => Mod::Hexproof,
+        //: (indestructible)
+        //: Objects: they can't be destroyed, and lethal damage doesn't destroy them (702.12b).
         "indestructible" => Mod::Indestructible,
+        //: (unblockable)
+        //: Objects: these attackers can't be blocked (509.1b).
         "unblockable" => Mod::Unblockable,
+        //: (cant-be-regenerated)
+        //: Objects: they can't be regenerated: a regeneration shield isn't applied to their destruction
+        //: (701.19c).
         "cant-be-regenerated" => Mod::CantBeRegenerated,
+        //: (cant-be-countered)
+        //: Objects (spells and abilities on the stack): they can't be countered (101.2). A spell's own ability
+        //: saying so functions on the stack (113.6g): write it in a `(static :zone stack …)`.
         "cant-be-countered" => Mod::CantBeCountered,
+        //: (cant-sacrifice-for-costs PRED)
+        //: Players: they can't sacrifice permanents matching PRED to pay a cost of a spell or an ability
+        //: (118.3); sacrificing them for an effect is still allowed.
         "cant-sacrifice-for-costs" => Mod::CantSacrificeForCosts(pred(
             l.get(1).ok_or_else(|| Error { message: "(cant-sacrifice-for-costs PRED)".into(), span: x.span() })?,
             cx,
         )?),
+        //: (cant-be-countered-by PRED)
+        //: Objects (spells and abilities on the stack): they can't be countered by a spell, or by an ability of
+        //: a source, matching PRED (101.2).
+        //: (cant-be-targeted-by PRED)
+        //: Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2);
+        //: `(cant-be-targeted-by any)` is shroud (702.18a). It isn't read for players.
         "cant-be-countered-by" | "cant-be-targeted-by" => {
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED)"), span: x.span() })?, cx)?;
             if head == "cant-be-countered-by" { Mod::CantBeCounteredBy(p) } else { Mod::CantBeTargetedBy(p) }
         }
+        //: (landwalk SUBTYPE)
+        //: Objects: these attackers can't be blocked as long as the defending player controls a land with that
+        //: subtype (702.14c).
         "landwalk" => Mod::Landwalk(
             atom(l.get(1).ok_or_else(|| Error { message: "(landwalk SUBTYPE)".into(), span: x.span() })?, "subtype")?
                 .to_lowercase(),
         ),
+        //: (can-block-only PRED)
+        //: Objects: these creatures can block only attackers matching PRED (509.1b).
         "can-block-only" => Mod::CanBlockOnly(pred(
             l.get(1).ok_or_else(|| Error { message: "(can-block-only PRED)".into(), span: x.span() })?,
             cx,
         )?),
+        //: (protection PRED)
+        //: Objects: protection from what matches PRED (702.16a): they can't be targeted (702.16b), enchanted or
+        //: equipped (702.16c) by it, or blocked by it (702.16f), and its damage to them is prevented (702.16e).
+        //: On players only `(protection any)` compiles; write `(protection-from-everything)` for them.
         "protection" => {
             let q = pred(l.get(1).ok_or_else(|| Error { message: "(protection PRED)".into(), span: x.span() })?, cx)?;
             // 702.16: a player's protection is enforced only from everything (702.16j); from a
@@ -253,18 +375,33 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             }
             Mod::Protection(q)
         }
+        //: (extra-land-drops N)
+        //: Players: they may play N additional lands on each of their turns, N a literal number (305.2);
+        //: several of these add up.
         "extra-land-drops" => Mod::ExtraLandDrops(
             l.get(1)
                 .and_then(Sx::atom)
                 .and_then(|n| n.parse().ok())
                 .ok_or_else(|| Error { message: "(extra-land-drops N)".into(), span: x.span() })?,
         ),
+        //: (lure)
+        //: Objects: all creatures able to block one of these attackers do so (a blocking requirement on each,
+        //: 509.1c).
         "lure" => Mod::MustBeBlockedByAll,
-        // 509.1c: "must be blocked if able".
+        //: (must-be-blocked)
+        //: Objects: each of these attackers must be blocked if able, by at least one creature (509.1c).
         "must-be-blocked" => Mod::MustBeBlocked,
+        //: (cda-pt P T)
+        //: Objects: a characteristic-defining ability setting their power and toughness to P and T ("*/*";
+        //: 604.3): it functions in every zone. Layer 7a (613.4a).
         "cda-pt" => Mod::CdaPt(num(1, cx)?, num(2, cx)?),
+        //: (add-subtype-value TYPE)
+        //: Objects: they are the creature type TYPE in addition to their other types, TYPE being a value such
+        //: as `(chosen)` ("the chosen type") and not a written name. Layer 4 (613.1d).
         "add-subtype-value" => Mod::AddSubtypeValue(num(1, cx)?),
-        // (must-attack [OBJECT|PLAYER]): without an argument, any player or planeswalker.
+        //: (must-attack [OBJECT|PLAYER])
+        //: Objects: these creatures attack each combat if able (508.1d); with an argument, they attack that
+        //: player or that planeswalker if able. A cost to attack is never paid for it.
         "must-attack" => match l.get(1) {
             None => Mod::MustAttack(None),
             Some(a) => {
@@ -273,16 +410,20 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 Mod::MustAttack(Some(e))
             }
         },
-        // (goaded PLAYERS) (701.15b): written by the prelude's (goad X).
+        //: (goaded PLAYERS)
+        //: Objects: these creatures are goaded by PLAYERS: each attacks each combat if able, and attacks a
+        //: player other than those if able (701.15b). The prelude's `(goad X)` writes it.
         "goaded" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(goaded PLAYERS)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Player, Ty::Players], "the goading player")?;
             Mod::Goaded(e)
         }
-        // (activated-abilities-of OBJECTS) (613.1f): Necrotic Ooze.
-        // (abilities-of OBJECTS [:kind activated|triggered|static|all]): a grant by query;
-        // (activated-abilities-of OBJECTS) is :kind activated.
+        //: (abilities-of OBJECTS [:kind activated|triggered|static|all])
+        //: Objects: they have the abilities OBJECTS have, of that kind (default: all). Layer 6 (613.1f).
+        //: (activated-abilities-of OBJECTS)
+        //: Objects: they have the activated abilities OBJECTS have (613.1f): `(abilities-of OBJECTS :kind
+        //: activated)`.
         "abilities-of" | "activated-abilities-of" => {
             let a = l.get(1).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
@@ -297,15 +438,22 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             };
             Mod::AbilitiesOf { from: e, kind }
         }
-        // (must-block ATTACKER) (509.1c)
+        //: (must-block ATTACKER)
+        //: Objects: these creatures block ATTACKER (an object, or several) if able (509.1c).
         "must-block" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(must-block ATTACKER)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Object, Ty::Objects], "an attacker")?;
             Mod::MustBlock(e)
         }
+        //: (play-from-top [PRED])
+        //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
+        //: and that top card is revealed to every player. Lands aren't played with it.
         "play-from-top" => Mod::PlayFromTop(pred_opt(l.get(1), cx)?),
-        // (may-cast :from ZONE [:cost (cost …)] [:exile]): 601.3, a casting permission.
+        //: (may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME])
+        //: Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by
+        //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
+        //: putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`.
         "may-cast" => {
             let (_, named) = args(&l[1..], &["exile"]);
             let label =
@@ -326,7 +474,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 None => Mod::MayCast { from, cost, exile: named.contains_key("exile") },
             }
         }
-        // (optional-cost (cost …) :as NAME): 601.2b, an optional additional cost of this spell.
+        //: (optional-cost (cost …) :as NAME)
+        //: Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b:
+        //: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack
+        //: …)`.
         "optional-cost" => {
             let c = l
                 .get(1)
@@ -339,7 +490,9 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 .ok_or_else(|| Error { message: "(optional-cost (cost …) :as NAME)".into(), span: x.span() })?;
             Mod::OptionalCost { cost: cost(c, cx)?, label: atom(label, "a cost name")?.to_string() }
         }
-        // (alternative-cost SPELLS (cost …)): 118.9.
+        //: (alternative-cost PRED (cost …) [:as NAME])
+        //: Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9).
+        //: `:as` names it: `(cast-via NAME)` then holds for the spell and for the permanent it becomes.
         "alternative-cost" => {
             let p = l
                 .get(1)
@@ -356,16 +509,33 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 _ => return err(x, "(alternative-cost PRED (cost …) [:as NAME])"),
             }
         }
+        //: (min-blockers N)
+        //: Objects: these attackers can't be blocked except by N or more creatures, N a literal number
+        //: (509.1b); menace is 2 (702.111b). Of several, the largest counts.
         "min-blockers" => Mod::MinBlockers(
             l.get(1)
                 .and_then(Sx::atom)
                 .and_then(|n| n.parse().ok())
                 .ok_or_else(|| Error { message: "(min-blockers N)".into(), span: x.span() })?,
         ),
+        //: (life-cant-change)
+        //: Players: their life total can't change: they neither gain life (119.7) nor lose it, nor pay life
+        //: (119.8).
         "life-cant-change" => Mod::LifeCantChange,
+        //: (cant-pay-life-for-costs)
+        //: Players: they can't pay life as a cost of a spell or an ability (118.3); a Phyrexian mana symbol is
+        //: then paid with mana.
         "cant-pay-life-for-costs" => Mod::CantPayLifeForCosts,
+        //: (cant-gain-life)
+        //: Players: they can't gain life (119.7).
         "cant-gain-life" => Mod::CantGainLife,
+        //: (damage-cant-be-prevented)
+        //: Players: while it applies to any player, no damage at all can be prevented, whoever would be dealt
+        //: it (615.12); write it on `(players)`.
         "damage-cant-be-prevented" => Mod::DamageCantBePrevented,
+        //: (protection-from-everything)
+        //: Players: they can't be the target of spells or abilities, and all damage that would be dealt to them
+        //: is prevented (702.16j).
         "protection-from-everything" => Mod::ProtectionFromEverything,
         other => return err(x, format!("unknown modification `{other}`")),
     })

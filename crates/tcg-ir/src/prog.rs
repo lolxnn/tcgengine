@@ -97,9 +97,9 @@ pub enum Pred {
     DrawnThisTurn,
     /// Has the color given by a value (W U B R G = 0..5), e.g. a chosen color.
     ColorIs(Box<Expr>),
-    /// Has the name of the card with this id (a chosen card name, 201.3).
+    /// Has the name of the card with this id (a chosen card name, 201.4).
     Named(Box<Expr>),
-    /// Has this name (201.3).
+    /// Has this name (201.2a).
     NameIs(alloc::string::String),
     /// Has the creature type given as a value (a chosen type).
     SubtypeValue(Box<Expr>),
@@ -120,7 +120,7 @@ pub enum Pred {
     SharesTypeWith(Box<Expr>),
     /// "Shares a creature type with": a creature type both have (205.3m).
     SharesCreatureTypeWith(Box<Expr>),
-    /// 115.10: a spell or ability with a chosen target matching the predicate.
+    /// 115.9b: a spell or ability with a chosen target matching the predicate.
     Targets(Box<Pred>),
     /// A spell or ability with exactly one target, an object matching (Precursor Golem).
     TargetsOnly(Box<Pred>),
@@ -133,7 +133,7 @@ pub enum Pred {
     Unblocked,
     /// 700.9: it has a counter, is equipped, or is enchanted by an Aura its controller controls.
     Modified,
-    /// 506.4: attacking / blocking.
+    /// 508.1k, 509.1g: attacking / blocking.
     Attacking,
     Blocking,
     /// Has a number of counters of a kind (122).
@@ -196,7 +196,7 @@ pub enum Expr {
     TopOfLibrary(Box<Expr>, Box<Expr>),
     /// 119.8: whether a player's life total can change (no "can't change" rule applies).
     LifeCanChange(Box<Expr>),
-    /// 401.2: the bottom N cards of a player's library.
+    /// The bottom N cards of a player's library.
     BottomOfLibrary(Box<Expr>, Box<Expr>),
     Count(Box<Expr>),
     Power(Box<Expr>),
@@ -338,7 +338,7 @@ pub enum Expr {
         over: Box<Expr>,
         value: Box<Expr>,
     },
-    /// 400.7f: the new object an object became by its most recent zone change, if it is still
+    /// 400.7: the new object an object became by its most recent zone change, if it is still
     /// that object.
     NewObject(Box<Expr>),
     /// The object still exists (400.7) and matches the predicate (`holds`).
@@ -660,7 +660,7 @@ pub enum Stmt {
         bind: Bind,
         domain: ValueDomain,
         by: Expr,
-        /// For card names: only cards whose types match (201.3, "a nonland card name").
+        /// For card names: only cards whose types match (201.4a, "a nonland card name").
         of: Option<Pred>,
     },
     /// `this` remembers a value (an as-enters choice, 614.12a).
@@ -692,7 +692,7 @@ pub enum Stmt {
         from: Expr,
         count: Expr,
     },
-    /// 705: choose a player at random.
+    /// Choose a player at random.
     ChooseRandomPlayer {
         bind: Bind,
         from: Expr,
@@ -860,7 +860,7 @@ impl Ability {
 pub enum ValueDomain {
     /// W U B R G = 0..5 (105.1).
     Color,
-    /// A card id of the database: its name (201.3).
+    /// A card id of the database: its name (201.4).
     CardName,
     /// 205.3m: a creature type (an index into the creature types of the database's cards).
     CreatureType,
@@ -944,7 +944,7 @@ pub struct ActivationOpts {
     pub once_each_turn: bool,
     /// The zone the ability functions from (113.6); `None`: the battlefield.
     pub zone: Option<ZoneName>,
-    /// 602.5b: "Activate only if COND" (checked when activating; `this` is the source).
+    /// 602.1b: "Activate only if COND" (checked when activating; `this` is the source).
     pub cond: Option<Expr>,
     /// 116: a special action (plot, 702.170b): taken like an activation (its cost paid), its
     /// effect happens immediately, without the stack.
@@ -1188,7 +1188,7 @@ pub enum Mod {
     CantBeTargetedBy(Pred),
     /// Players (305.2): may play this many additional lands each turn.
     ExtraLandDrops(u32),
-    /// Players: life total can't change (life gain and loss are forbidden, 119.10).
+    /// Players: life total can't change (life gain and loss are forbidden, 119.7, 119.8).
     LifeCantChange,
     /// Players (119.7): can't gain life.
     CantGainLife,
@@ -1231,7 +1231,7 @@ pub enum EventKind {
     Blocks,
     /// 603.8: a state trigger (no event: its condition is checked).
     State,
-    /// A player lost control of a permanent (its control changed away from them; 108.4).
+    /// A player lost control of a permanent (its control changed away from them; 603.10d).
     ControlLost,
     /// 701.3: became unattached from a permanent (unattached, attached elsewhere, or left the
     /// battlefield while attached); the permanent binds as the source.

@@ -31,7 +31,7 @@ pub struct ObjectView {
     pub token: bool,
     /// An ability on the stack (not a card or a copy of one).
     pub ability: bool,
-    /// 506.4: an attacking creature.
+    /// 508.1k: an attacking creature.
     pub attacking: bool,
     /// The attackers this creature blocks (509.1).
     pub blocking: Vec<ObjectId>,

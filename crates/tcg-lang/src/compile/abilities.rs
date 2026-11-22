@@ -37,6 +37,13 @@ pub(super) fn ability_params(
         cx.bind(n, *t, BindKind::Result);
     }
     Ok(Some(match f.head().unwrap_or("") {
+        //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
+        //:   HEADER… STMT…)
+        //: An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack;
+        //: HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d);
+        //: `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND
+        //: holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes
+        //: it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b).
         "activated" => {
             let cost_form =
                 rest.first().ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
@@ -70,6 +77,11 @@ pub(super) fn ability_params(
             let program = program_in(&rest[i..], &mut cx)?;
             Ability::Activated { cost, opts, program }
         }
+        //: (static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)
+        //: A static ability (604.1): its rules hold while the object is in the zone the ability functions in,
+        //: the battlefield, or the stack for an instant or sorcery (604.2, 113.6). `:zone` names another zone,
+        //: `any` every zone (113.6b). `:if`: only while COND holds, "as long as …" (611.3a). `:ignore`: a
+        //: player may pay that cost, a special action, to ignore the effect until end of turn (116.2d).
         "static" => {
             let mut opts = StaticOpts::default();
             let mut i = 0;
@@ -94,7 +106,10 @@ pub(super) fn ability_params(
             let rules = rest[i..].iter().map(|r| rule(r, &mut cx)).collect::<Result<Vec<_>, _>>()?;
             Ability::Static { opts, rules }
         }
-        // 606: (loyalty-ability ±N HEADER… BODY…): sorcery timing, once per turn per permanent.
+        //: (loyalty-ability N HEADER… STMT…)
+        //: A planeswalker's loyalty ability (606.2); N is written +1, 0, -3 or −3. Its cost is putting N
+        //: loyalty counters on the permanent or removing that many (606.4); it is activated at sorcery timing,
+        //: and only if no loyalty ability of that permanent was activated this turn (606.3).
         "loyalty-ability" => {
             let n: i32 = rest
                 .first()
@@ -108,8 +123,10 @@ pub(super) fn ability_params(
                 program,
             }
         }
-        // 702.5: (enchant PRED)
-        // (enchant player [PLAYERS]): 702.5d, an Aura that enchants a player.
+        //: (enchant PRED)
+        //: What an Aura spell can target and what the Aura can be attached to (702.5a, 303.4a): objects
+        //: matching PRED. `(enchant player [PLAYERS])` is an Aura that enchants a player (702.5d): any player,
+        //: or one of PLAYERS ("enchant opponent").
         "enchant" if rest.first().and_then(Sx::atom) == Some("player") => Ability::EnchantPlayer(match rest.get(1) {
             Some(ps) => {
                 let (e, t) = expr(ps, &mut cx)?;
@@ -122,8 +139,16 @@ pub(super) fn ability_params(
             rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
             &mut cx,
         )?),
-        // 603: (triggered PATTERN [:once-each-turn] HEADER… BODY…); (one-or-more PATTERN) triggers
-        // once per batch (v0.5 §5.6).
+        //: (triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
+        //: A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go
+        //: on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN
+        //: [:each-player] [:count NAME])`, "whenever one or more …": it triggers once for a batch of
+        //: simultaneous events (603.2c), with `:each-player` once for each player the pattern binds; NAME is
+        //: bound to how many events matched. `:once-each-turn`: "this ability triggers only once each turn".
+        //: `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an
+        //: intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions:
+        //: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's
+        //: chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
         "triggered" => {
             let pat =
                 rest.first().ok_or_else(|| Error { message: "(triggered PATTERN …)".into(), span: f.span() })?;
@@ -218,6 +243,10 @@ pub(super) fn ability_params(
             let program = program_in(&rest[i..], &mut cx)?;
             Ability::Triggered { pattern: Box::new(pattern), opts, program }
         }
+        //: (keyword NAME ARG…)
+        //: A keyword ability (702.1): NAME is a `defkeyword` of cards/prelude.card, which gives its abilities,
+        //: or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's
+        //: parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`.
         "keyword" => {
             let k = atom(
                 rest.first().ok_or_else(|| Error { message: "(keyword NAME)".into(), span: f.span() })?,
@@ -244,6 +273,11 @@ pub(super) fn ability_params(
 pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
     let l = list(x, "a rule")?;
     match x.head().unwrap_or("") {
+        //: (affect SET MOD…)
+        //: Each modification applies to every object or player in SET, `it` naming the one affected: in a
+        //: static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification
+        //: (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to
+        //: spells on the stack is refused.
         "affect" => {
             let set_sx = l.get(1).ok_or_else(|| Error { message: "(affect SET MOD…)".into(), span: x.span() })?;
             let (set, ty) = expr(set_sx, cx)?;
@@ -282,7 +316,12 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             }
             Ok(Rule::Affect { set, mods })
         }
-        // 601.2f: (cost-increase PRED N), (cost-reduction PRED N): the generic part changes by N.
+        //: (cost-increase PRED N)
+        //: Spells matching PRED cost {N} more to cast: generic mana added to the total cost (601.2f). N is a
+        //: number or an expression.
+        //: (cost-reduction PRED N)
+        //: Spells matching PRED cost {N} less to cast (601.2f): only the generic part is reduced, and not below
+        //: {0} (118.7a). A spell's own reduction is `(static :zone stack (cost-reduction (is this) N))`.
         "cost-increase" | "cost-reduction" => {
             let head = x.head().unwrap_or("");
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?, cx)?;
@@ -293,8 +332,10 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let generic = if head == "cost-reduction" { Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)) } else { n };
             Ok(Rule::CostChange { spells: p, generic })
         }
-        // (ability-cost-reduction PRED N [:min-one]): "activated abilities of [PRED] cost {N} less
-        // to activate" (602.2b); `:min-one`, "this can't reduce the mana to less than one mana".
+        //: (ability-cost-reduction PRED N [:min-one])
+        //: Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 601.2f): only the
+        //: generic part is reduced, and not below {0} (118.7a). `:min-one`: "this effect can't reduce the mana
+        //: in that cost to less than one mana".
         "ability-cost-reduction" => {
             let p = pred(
                 l.get(1).ok_or_else(|| Error { message: "(ability-cost-reduction PRED N)".into(), span: x.span() })?,
@@ -307,11 +348,22 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let min_one = l.iter().skip(3).any(|a| a.atom() == Some(":min-one"));
             Ok(Rule::AbilityCostChange { sources: p, generic: Expr::Sub(Box::new(Expr::Int(0)), Box::new(n)), min_one })
         }
+        //: (forbid PATTERN)
+        //: Events matching PATTERN can't happen: "can't" wins over what would make them happen (101.2, 614.17).
         "forbid" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
             cx.scoped(|cx| Ok(Rule::Forbid(pattern(pat, cx)?)))
         }
-        // 614: (replace PATTERN [:if COND] [:may P] ACTION); 615: (prevent PATTERN [:amount Q]).
+        //: (replace PATTERN [:if COND] [:may PLAYER] ACTION)
+        //: A replacement effect (614.1): an event matching PATTERN doesn't happen as it would have (614.6);
+        //: ACTION says what happens: `(modify CHANGE…)`, `(instead STMT…)` or `(as-enters STMT…)`. `:if`: only
+        //: if COND holds when the event would happen. `:may`: that player chooses whether to apply it ("you may
+        //: … instead").
+        //: (prevent PATTERN [:amount Q] [:then STMT…])
+        //: A prevention effect (615.1): damage matching PATTERN, which must be a damage pattern, is prevented,
+        //: all of it or up to Q of it with `:amount`. `:then`: an additional effect right after the prevention,
+        //: with `prevented` bound to the damage prevented (615.5); damage that can't be prevented isn't, and
+        //: the additional effect still happens (615.12).
         "replace" | "prevent" => cx.scoped(|cx| {
             let pat = l.get(1).ok_or_else(|| Error { message: "(replace PATTERN …)".into(), span: x.span() })?;
             let pattern = pattern(pat, cx)?;
@@ -367,6 +419,14 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let act = l.get(i).ok_or_else(|| Error { message: "a replacement action".into(), span: x.span() })?;
             let al = list(act, "(modify …) or (instead …)")?;
             let action = match act.head().unwrap_or("") {
+                //: (modify CHANGE…)
+                //: A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent
+                //: enters tapped (614.1d). `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`:
+                //: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object
+                //: goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new
+                //: amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens.
+                //: `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't
+                //: fit the kind of event does nothing.
                 "modify" => {
                     let mut changes = Vec::new();
                     for c in &al[1..] {
@@ -423,6 +483,10 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                     }
                     ReplaceAction::Modify(changes)
                 }
+                //: (as-enters STMT…)
+                //: A `replace` action on an `enters` pattern, "as this enters, …" (614.1c): the statements run,
+                //: and their choices are made, before the permanent enters (614.12a); it then enters, and what
+                //: `this` remembers or is affected by carries to the permanent.
                 "as-enters" => {
                     let body = nested(&al[1..], cx)?;
                     ReplaceAction::AsEnters(std::sync::Arc::new(Program {
@@ -431,6 +495,9 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                         binds: cx.kinds.clone(),
                     }))
                 }
+                //: (instead STMT…)
+                //: A `replace` action: the event doesn't happen and the statements run in its place (614.1a,
+                //: 614.6). With no statement, nothing happens instead.
                 "instead" => {
                     let body = nested(&al[1..], cx)?;
                     ReplaceAction::Instead(std::sync::Arc::new(Program {
@@ -444,7 +511,10 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             let binds = cx.kinds.len() as u16;
             Ok(Rule::Replace { pattern, cond, optional, action, binds })
         }),
-        // 603.2d: (trigger-mod PATTERN [:of OBJECTS] (suppress)|(additional N)).
+        //: (trigger-mod PATTERN [:of OBJECTS] (suppress)|(additional N))
+        //: Changes how events matching PATTERN make abilities trigger. `(suppress)`: they don't cause abilities
+        //: to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`:
+        //: only abilities of those objects.
         "trigger-mod" => cx.scoped(|cx| {
             let pat = l.get(1).ok_or_else(|| Error { message: "(trigger-mod PATTERN …)".into(), span: x.span() })?;
             let pattern = pattern(pat, cx)?;

@@ -12,12 +12,26 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             return Ok((Expr::Mana(mana(x)?), Ty::Mana));
         }
         return match a {
+            //: (this)
+            //: Atom: the object the ability is on: this card, spell or permanent. Yields an object.
             "this" => Ok((Expr::This, Ty::Object)),
             // 107.3: X, unless a binding named `x` is in scope.
+            //: (x)
+            //: Atom: the value of X announced for this spell or ability, or for the spell this permanent was
+            //: (107.3); a binding named `x` in scope shadows it. Yields a number.
             "x" if cx.lookup("x").is_none() => Ok((Expr::X, Ty::Int)),
+            //: (it)
+            //: Atom: inside the modifications of an `affect`, the object or player being affected, one at a time.
+            //: Yields an object or a player.
             "it" if cx.it.is_some() => Ok((Expr::It, cx.it.expect("it"))),
+            //: (you)
+            //: Atom: the ability's controller (109.5). Yields a player.
             "you" => Ok((Expr::You, Ty::Player)),
+            //: (true)
+            //: Atom: yes. Yields yes/no.
             "true" => Ok((Expr::Bool(true), Ty::Bool)),
+            //: (false)
+            //: Atom: no. Yields yes/no.
             "false" => Ok((Expr::Bool(false), Ty::Bool)),
             _ => {
                 if let Some((b, t)) = cx.lookup(a) {
@@ -43,17 +57,33 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
     };
     let b = Box::new;
     Ok(match head {
+        //: (players)
+        //: Every player still in the game, in turn order from the active player (101.4). Yields players.
         "players" => (Expr::Players, Ty::Players),
+        //: (defending-players)
+        //: Every defending player of this combat, in turn order: one with two players (506.2), each opponent
+        //: the active player may attack otherwise (802.2). Yields players.
         "defending-players" => (Expr::DefendingPlayers, Ty::Players),
-        // (card-types-among OBJS): the number of different card types among them (205.2a).
+        //: (colors-among OBJECTS)
+        //: The number of different colors among the objects (105.1). Yields a number.
         "colors-among" => (Expr::ColorsAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
+        //: (card-types-among OBJECTS)
+        //: The number of different card types among the objects (205.2a). Yields a number.
         "card-types-among" => (Expr::CardTypesAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
-        // (names-among SET): "differently named", "with different names" (201.2b).
+        //: (names-among OBJECTS)
+        //: The number of different names among the objects, "differently named" (201.2b); an object without a
+        //: name adds none. Yields a number.
         "names-among" => (Expr::NamesAmong(b(one(cx, &[Ty::Object, Ty::Objects])?)), Ty::Int),
+        //: (counter-kinds OBJECT)
+        //: The number of kinds of counters on the object (122.1). Yields a number.
         "counter-kinds" => (Expr::CounterKinds(b(one(cx, &[Ty::Object])?)), Ty::Int),
-        // (party-size P) (700.8).
+        //: (party-size PLAYERS)
+        //: The number of creatures in the player's party: up to one each of Cleric, Rogue, Warrior and Wizard
+        //: (700.8), counted to get the highest result (700.8b); several players are summed. Yields a number.
         "party-size" => (Expr::PartySize(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Int),
-        // (devotion PLAYER COLOR [COLOR]) (700.5).
+        //: (devotion PLAYERS COLOR [COLOR])
+        //: The player's devotion to the color, or to the two colors: the mana symbols of those colors among the
+        //: mana costs of permanents they control (700.5). Yields a number.
         "devotion" => {
             let p =
                 l.get(1).ok_or_else(|| Error { message: "(devotion PLAYER COLOR [COLOR])".into(), span: x.span() })?;
@@ -65,7 +95,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             }
             (Expr::Devotion(b(pe), cs.iter().fold(0u8, |m, &c| m | (1 << c))), Ty::Int)
         }
-        // (except PLAYERS PLAYERS): "each other opponent".
+        //: (except PLAYERS PLAYERS)
+        //: The first players without the second, "each other opponent". Yields players.
         "except" => {
             let mut part = |i: usize| -> Result<Expr, Error> {
                 let a = l.get(i).ok_or_else(|| Error { message: "(except PLAYERS PLAYERS)".into(), span: x.span() })?;
@@ -76,23 +107,35 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             let (a, c) = (part(1)?, part(2)?);
             (Expr::PlayersExcept(b(a), b(c)), Ty::Players)
         }
+        //: (opponents [PLAYER])
+        //: The opponents of the player (default: you): every other player in the game (102.2). Yields players.
         "opponents" => {
             let of = if l.len() > 1 { one(cx, &[Ty::Player])? } else { Expr::You };
             (Expr::Opponents(b(of)), Ty::Players)
         }
         // A target that may be a player ("target player or planeswalker"): a player is their own
         // ("creatures controlled by that player or by that planeswalker's controller").
+        //: (controller-of OBJECT)
+        //: The controller of the object (110.2), as it last existed if it has left (608.2h); given a target that
+        //: is a player, that player. Yields a player.
         "controller-of" => (Expr::ControllerOf(b(one(cx, &[Ty::Object, Ty::Target])?)), Ty::Player),
-        // 702.95b: (paired-with X), the creature X is paired with.
+        //: (paired-with OBJECT)
+        //: The creature the object is paired with by soulbond, none if it is unpaired (702.95b). Yields objects.
         "paired-with" => (Expr::PairedWith(b(one(cx, &[Ty::Object])?)), Ty::Objects),
-        // 702.171c: (saddlers X), the creatures that saddled X this turn.
+        //: (saddlers OBJECT)
+        //: The creatures that saddled the object this turn (702.171c). Yields objects.
         "saddlers" => (Expr::Saddlers(b(one(cx, &[Ty::Object])?)), Ty::Objects),
-        // 709.5c: (unlocked-doors OBJECTS)
+        //: (unlocked-doors OBJECTS)
+        //: The number of unlocked halves (doors, 709.5j) among the Rooms (709.5c). Yields a number.
         "unlocked-doors" => (Expr::UnlockedDoors(b(one(cx, &[Ty::Objects, Ty::Object])?)), Ty::Int),
-        // 702.40a: (cast-before SPELL), the spells cast before it this turn.
+        //: (cast-before SPELL)
+        //: The number of other spells cast before the spell this turn, by any player: the storm count (702.40a).
+        //: Yields a number.
         "cast-before" => (Expr::CastBefore(b(one(cx, &[Ty::Object])?)), Ty::Int),
-        // 601.2h: (mana-spent X [COLOR] [:from PRED]), the mana spent to cast X (of that color;
-        // produced by a source matching PRED as it was then, 106.3: "mana from a Treasure").
+        //: (mana-spent OBJECT [COLOR|colorless] [:from PRED])
+        //: The amount of mana spent to cast the spell, or the spell the permanent was (601.2h, 400.7d): all of
+        //: it, or only mana of that color. `:from` counts only mana whose source matched PRED when it was
+        //: produced (106.3: "mana from a Treasure"). Yields a number.
         "mana-spent" => {
             let o = l.get(1).ok_or_else(|| Error { message: "(mana-spent X [COLOR])".into(), span: x.span() })?;
             let (e, t) = expr(o, cx)?;
@@ -120,16 +163,28 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             };
             (Expr::ManaSpent(b(e), color, from), Ty::Int)
         }
-        // 120.10: (excess-damage X), "the excess damage dealt this way".
+        //: (excess-damage OBJECT)
+        //: The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10).
+        //: Yields a number.
         "excess-damage" => (Expr::ExcessDamage(b(one(cx, &[Ty::Object, Ty::Objects, Ty::Target])?)), Ty::Int),
+        //: (owner-of OBJECT)
+        //: The owner of the object (108.3), as it last existed if it has left (608.2h). Yields a player.
         "owner-of" => (Expr::OwnerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
+        //: (permanents [PRED])
+        //: The permanents (110.1) matching the predicate (default: all). Yields objects.
         "permanents" => (
             Expr::Objects { zones: vec![ZoneName::Battlefield], owner: None, pred: pred_opt(l.get(1), cx)? },
             Ty::Objects,
         ),
+        //: (spells [PRED])
+        //: The spells on the stack (112.1) matching the predicate, topmost first; abilities on the stack are
+        //: `(abilities)`. Yields objects.
         "spells" => {
             (Expr::Objects { zones: vec![ZoneName::Stack], owner: None, pred: pred_opt(l.get(1), cx)? }, Ty::Objects)
         }
+        //: (cards-in PLAYERS ZONE [PRED])
+        //: The cards those players own in the zone that match the predicate: a hand, library (top first) or
+        //: graveyard is its owner's (400.1). Yields objects.
         "cards-in" => {
             let (p, pt) = expr(
                 l.get(1).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?,
@@ -140,7 +195,9 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 zone(l.get(2).ok_or_else(|| Error { message: "(cards-in P ZONE [PRED])".into(), span: x.span() })?)?;
             (Expr::Objects { zones: vec![z], owner: Some(b(p)), pred: pred_opt(l.get(3), cx)? }, Ty::Objects)
         }
-        // Objects in a zone, every player's (ir-v2 §7.3 `objects`).
+        //: (objects ZONE|any [PRED])
+        //: The objects in the zone, every player's, that match the predicate; `any` is the battlefield, stack,
+        //: hand, graveyard, exile and library together (a rule that applies in every zone). Yields objects.
         "objects" => {
             let zs = l.get(1).ok_or_else(|| Error { message: "(objects ZONE|any [PRED])".into(), span: x.span() })?;
             // `any`: every zone (a rule that applies "in every zone", e.g. Pithing Needle).
@@ -158,10 +215,20 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             };
             (Expr::Objects { zones, owner: None, pred: pred_opt(l.get(2), cx)? }, Ty::Objects)
         }
+        //: (chosen)
+        //: The value this object remembers from a choice made as it entered (614.12a): a color, a creature type,
+        //: a card name. Yields a number that `color-is`, `subtype-value`, `named` and the like read.
         "chosen" => (Expr::Chosen, Ty::Int),
+        //: (linked)
+        //: The objects this object exiled with its linked ability, "the exiled cards" (607.2a). Yields objects.
         "linked" => (Expr::Linked, Ty::Objects),
-        // (some-player NAME PLAYERS COND), (max-over NAME PLAYERS EXPR)
-        // (some-player NAME PLAYERS COND), (max-over NAME SET EXPR), (sum-over NAME SET EXPR)
+        //: (some-player NAME PLAYERS COND)
+        //: Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no.
+        //: (max-over NAME SET EXPR)
+        //: The greatest value of EXPR over a set of players or objects, each bound to NAME in turn; 0 for an
+        //: empty set. Yields a number.
+        //: (sum-over NAME SET EXPR)
+        //: The sum of EXPR over a set of players or objects, each bound to NAME in turn. Yields a number.
         "some-player" | "max-over" | "sum-over" => {
             let [_, n, set, body] = l else { return err(x, format!("({head} NAME SET EXPR)")) };
             let (over, t) = expr(set, cx)?;
@@ -190,15 +257,23 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 }
             })?
         }
+        //: (active-player)
+        //: The player whose turn it is (102.1). Yields a player.
         "active-player" => (Expr::ActivePlayer, Ty::Player),
+        //: (your-turn)
+        //: Whether you are the active player, "during your turn" (102.1). Yields yes/no.
         "your-turn" => (Expr::YourTurn, Ty::Bool),
-        // 702.33d: (kicked)
+        //: (kicked)
+        //: Whether this spell was kicked, or this permanent was a kicked spell (702.33d). Yields yes/no.
         "kicked" => (Expr::Kicked, Ty::Bool),
-        // 726: (is-monarch P)
+        //: (is-monarch PLAYER)
+        //: Whether the player is the monarch (726.1). Yields yes/no.
         "is-monarch" => (Expr::IsMonarch(b(one(cx, &[Ty::Player])?)), Ty::Bool),
-        // 202.1: (mana-cost-of OBJECT)
+        //: (mana-cost-of OBJECT)
+        //: The object's mana cost (202.1); no value if it has none. Yields a mana cost.
         "mana-cost-of" => (Expr::ManaCostOf(b(one(cx, &[Ty::Object])?)), Ty::Mana),
-        // (mana-times COST N): COST paid N times over, as one cost (702.24a).
+        //: (mana-times COST N)
+        //: The mana cost N times over, as one cost: "[cost] for each age counter" (702.24a). Yields a mana cost.
         "mana-times" => {
             let (m, n) = (l.get(1), l.get(2));
             let (Some(m), Some(n)) = (m, n) else { return err(x, "(mana-times COST N)") };
@@ -208,56 +283,90 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             expect(n, nt, &[Ty::Int], "a number")?;
             (Expr::ManaTimes(b(me), b(ne)), Ty::Mana)
         }
-        // (can-search P): the players among P who can search libraries (701.23).
+        //: (can-search PLAYERS)
+        //: The players among them who can search libraries (701.23a): those no "can't search" rule applies to.
+        //: Yields players.
         "can-search" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(can-search P)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Player, Ty::Players], "players")?;
             (Expr::CanSearch(b(e)), Ty::Players)
         }
-        // (defending-player [ATTACKER]): of this creature, or of the given attacker.
+        //: (defending-player [ATTACKER])
+        //: The player the attacker (default: this creature) attacks or was attacking, or who controls the
+        //: planeswalker it attacks (506.2, 802.2a). Without an attacker and with this not attacking: the only
+        //: defending player, none if there are several. Yields a player.
         "defending-player" if l.len() > 1 => (Expr::DefendingPlayerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
         "defending-player" => (Expr::DefendingPlayer, Ty::Player),
-        // (library-until P PRED): from the top of P's library down to the first card matching PRED.
+        //: (library-until PLAYER PRED)
+        //: The cards of the player's library from the top down to and including the first one matching the
+        //: predicate, all of them if none does: "reveal cards until …". Yields objects.
         "library-until" => {
             let p = one(cx, &[Ty::Player])?;
             let q =
                 pred(l.get(2).ok_or_else(|| Error { message: "(library-until P PRED)".into(), span: x.span() })?, cx)?;
             (Expr::LibraryUntil(b(p), q), Ty::Objects)
         }
-        // (this-turn PATTERN): the number of this turn's events matching a trigger pattern; its
-        // names are local to it.
+        //: (this-turn PATTERN)
+        //: The number of this turn's events matching the event pattern, written as a trigger's is ("creatures
+        //: that died this turn"); the names it binds are local to it. Yields a number.
         "this-turn" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(this-turn PATTERN)".into(), span: x.span() })?;
             let p = cx.scoped(|cx| pattern(pat, cx))?;
             (Expr::ThisTurn(Box::new(p)), Ty::Int)
         }
+        //: (last-turn PATTERN)
+        //: The number of the previous turn's events matching the event pattern (0 on the first turn); the names
+        //: it binds are local to it. Yields a number.
         "last-turn" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(last-turn PATTERN)".into(), span: x.span() })?;
             let p = cx.scoped(|cx| pattern(pat, cx))?;
             (Expr::LastTurn(Box::new(p)), Ty::Int)
         }
+        //: (attack-target ATTACKER)
+        //: What the attacking creature attacks: a player, or the planeswalker it attacks (508.1b). Yields a
+        //: player or an object.
         "attack-target" => (Expr::AttackTarget(b(one(cx, &[Ty::Object])?)), Ty::Target),
+        //: (mana-potential PLAYER)
+        //: An upper bound on the mana the player could have now: their mana pool (106.4) plus one activation of
+        //: each mana ability they can activate. The maximum of a "you may pay {X}" choice. Yields a number.
         "mana-potential" => (Expr::ManaPotential(b(one(cx, &[Ty::Player])?)), Ty::Int),
-        // (during STEP): the current step is STEP.
+        //: (during STEP)
+        //: Whether the current step or main phase is the named one (500.1). Yields yes/no.
         "during" => {
             let st = l.get(1).ok_or_else(|| Error { message: "(during STEP)".into(), span: x.span() })?;
             (Expr::During(step_named(st)?), Ty::Bool)
         }
+        //: (life-gained-this-turn PLAYERS)
+        //: The total life those players gained this turn (119.3). Yields a number.
         "life-gained-this-turn" => (Expr::LifeThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?), true), Ty::Int),
+        //: (life-lost-this-turn PLAYERS)
+        //: The total life those players lost this turn (119.3), damage dealt to them included (120.3a). Yields a
+        //: number.
         "life-lost-this-turn" => (Expr::LifeThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?), false), Ty::Int),
+        //: (dealt-damage-this-turn PLAYERS)
+        //: Whether any of those players was dealt damage this turn (bloodthirst, 702.54a). Yields yes/no.
         "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
+        //: (players-or OBJECTS)
+        //: A set of targets to choose from: any player, or one of the objects ("any target", 115.4; "target
+        //: player or planeswalker"). Yields targets.
         "players-or" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Objects], "objects")?;
             (Expr::PlayersOrObjects { players: true, objects: b(e) }, Ty::Targets)
         }
-        // (commanders-of P): 903.3e, P's commanders in any zone; (commander-casts P): 903.8.
+        //: (commanders-of PLAYERS)
+        //: Those players' commanders, in whatever zone they are (903.3e). Yields objects.
         "commanders-of" => (Expr::CommandersOf(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Objects),
+        //: (commander-casts PLAYERS-OR-OBJECTS)
+        //: How many times those players have cast their commanders from the command zone this game (903.8), or,
+        //: given commanders, how many times those have been cast from it (702.124d). Yields a number.
         "commander-casts" => {
             (Expr::CommanderCasts(b(one(cx, &[Ty::Player, Ty::Players, Ty::Object, Ty::Objects])?)), Ty::Int)
         }
+        //: (top-of-library PLAYER N)
+        //: The top N cards of the player's library, top first; fewer if it has fewer. Yields objects.
         "top-of-library" => {
             let (p, pt) = expr(&l[1], cx)?;
             expect(&l[1], pt, &[Ty::Player], "a player")?;
@@ -266,9 +375,12 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             expect(&l[2], nt, &[Ty::Int], "a number")?;
             (Expr::TopOfLibrary(b(p), b(n)), Ty::Objects)
         }
-        // (life-can-change P) (119.8; 701.12a: an exchange with a life total needs it)
+        //: (life-can-change PLAYER)
+        //: Whether the player's life total can change: no "life total can't change" rule applies to them. An
+        //: exchange involving a life total needs it (119.7, 119.8, 701.12a). Yields yes/no.
         "life-can-change" => (Expr::LifeCanChange(b(one(cx, &[Ty::Player])?)), Ty::Bool),
-        // (bottom-of-library P N) (401.2)
+        //: (bottom-of-library PLAYER N)
+        //: The bottom N cards of the player's library, bottom first; fewer if it has fewer. Yields objects.
         "bottom-of-library" => {
             let (p, pt) = expr(&l[1], cx)?;
             expect(&l[1], pt, &[Ty::Player], "a player")?;
@@ -277,18 +389,39 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             expect(&l[2], nt, &[Ty::Int], "a number")?;
             (Expr::BottomOfLibrary(b(p), b(n)), Ty::Objects)
         }
+        //: (count SET)
+        //: The number of objects, players or targets in the set. Yields a number.
         "count" => (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Int),
+        //: (power OBJECT)
+        //: The object's power (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a
+        //: number.
         "power" => (Expr::Power(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        //: (toughness OBJECT)
+        //: The object's toughness (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a
+        //: number.
         "toughness" => (Expr::Toughness(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        //: (mana-value OBJECT)
+        //: The object's mana value (202.3), as it last existed if it has left (608.2h). Yields a number.
         "mana-value" => (Expr::ManaValue(b(one(cx, &[Ty::Object])?)), Ty::Int),
+        //: (life PLAYER)
+        //: The player's life total. Yields a number.
         "life" => (Expr::Life(b(one(cx, &[Ty::Player])?)), Ty::Int),
-        // (exists X): a nonempty set, or a player or object that's there (a target still legal).
+        //: (exists X)
+        //: Whether a set of objects, players or targets is nonempty, or a single player or object is there (a
+        //: target that is still legal, say). Yields yes/no.
         "exists" => {
             (Expr::Exists(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets, Ty::Player, Ty::Object])?)), Ty::Bool)
         }
+        //: (enchanted)
+        //: The object this Aura or Equipment is attached to: "enchanted creature", "equipped creature" (303.4m,
+        //: 301.5a); none if it is unattached. Yields an object.
         "enchanted" => (Expr::Enchanted, Ty::Object),
+        //: (enchanted-player)
+        //: The player this Aura is attached to (303.4b); none if there is none. Yields a player.
         "enchanted-player" => (Expr::EnchantedPlayer, Ty::Player),
-        // The counters of KIND on an object or a player; KIND `any` counts every kind.
+        //: (counters OBJECT-OR-PLAYER KIND)
+        //: The number of counters of that kind on the object or the player (122.1), on an object that has left
+        //: as it last existed (608.2h); the kind `any` counts every kind. Yields a number.
         "counters" => {
             let o = one(cx, &[Ty::Object, Ty::Player])?;
             let k = atom(
@@ -297,20 +430,31 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             )?;
             (Expr::Counters(b(o), k.to_string()), Ty::Int)
         }
+        //: (new-object OBJECT)
+        //: The new object the object became by its last zone change (400.7), for the cases an effect can find it
+        //: (400.7j); none if it has not moved. Yields an object.
         "new-object" => (Expr::NewObject(b(one(cx, &[Ty::Object])?)), Ty::Object),
+        //: (holds OBJECT PRED)
+        //: Whether the object still exists as that object (400.7) and matches the predicate now. Yields yes/no.
         "holds" => {
             let o = one(cx, &[Ty::Object])?;
             let p = pred(l.get(2).ok_or_else(|| Error { message: "(holds OBJECT PRED)".into(), span: x.span() })?, cx)?;
             (Expr::Holds(b(o), p), Ty::Bool)
         }
-        // 608.2h: (was OBJECT PRED), as it is or as it last existed.
+        //: (was OBJECT PRED)
+        //: Whether the object matches the predicate as it is now or, if it has left, as it last existed (608.2h):
+        //: "if the sacrificed creature was legendary". Yields yes/no.
         "was" => {
             let o = one(cx, &[Ty::Object])?;
             let p = pred(l.get(2).ok_or_else(|| Error { message: "(was OBJECT PRED)".into(), span: x.span() })?, cx)?;
             (Expr::Was(b(o), p), Ty::Bool)
         }
+        //: (not COND)
+        //: Whether the condition is false. Yields yes/no.
         "not" => (Expr::Not(b(one(cx, &[Ty::Bool])?)), Ty::Bool),
-        // 601.2d: (share TARGETS T)
+        //: (share TARGETS T)
+        //: The part of a divided amount announced for the target T, one of the divided target slot TARGETS
+        //: (601.2d). Yields a number.
         "share" => {
             let [_, ts, t] = l else { return err(x, "(share TARGETS T)") };
             let (te, _) = expr(ts, cx)?;
@@ -338,8 +482,9 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 op => (Expr::Compare(cmp(op), b(ea), b(ec)), Ty::Bool),
             }
         }
-        // (abilities [activated|triggered]): abilities on the stack ("target spell or ability":
-        // (union (spells) (abilities))).
+        //: (abilities [activated|triggered])
+        //: The activated and triggered abilities on the stack (113.1c), or those of one kind, topmost first.
+        //: "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
         "abilities" => {
             let k = match l.get(1).map(|a| atom(a, "activated or triggered")).transpose()? {
                 None => 0,
@@ -349,6 +494,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             };
             (Expr::StackAbilities(k), Ty::Objects)
         }
+        //: (union OBJECTS…)
+        //: The objects of every set, in the order given. Yields objects.
         "union" => {
             let mut parts = Vec::new();
             for a in &l[1..] {
@@ -358,6 +505,10 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             }
             (Expr::Union(parts), Ty::Objects)
         }
+        //: (and COND…)
+        //: Whether every condition is true. Yields yes/no.
+        //: (or COND…)
+        //: Whether at least one condition is true. Yields yes/no.
         "and" | "or" => {
             let mut parts = Vec::new();
             for a in &l[1..] {
@@ -406,29 +557,92 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             return Ok(Pred::Param(Box::new(Expr::Var(b))));
         }
         return Ok(match a {
+            //: (any)
+            //: Atom: matches every object.
             "any" => Pred::Any,
+            //: (tapped)
+            //: Atom: a tapped permanent (110.5).
             "tapped" => Pred::Tapped,
+            //: (prepared)
+            //: Atom: a permanent with the prepared designation (723.3a).
             "prepared" => Pred::Prepared,
+            //: (paired)
+            //: Atom: a creature paired with another by soulbond (702.95b).
             "paired" => Pred::Paired,
+            //: (saddled)
+            //: Atom: a saddled permanent; it stays saddled until end of turn (702.171b).
             "saddled" => Pred::Saddled,
+            //: (plotted)
+            //: Atom: a plotted card in exile (702.170a).
             "plotted" => Pred::Plotted,
+            //: (damaged-this-turn)
+            //: Atom: an object that was dealt damage this turn, by any source.
             "damaged-this-turn" => Pred::DamagedThisTurn,
+            //: (colorless)
+            //: Atom: an object with no color (105.2c).
             "colorless" => Pred::ColorCount(0, 0),
+            //: (monocolored)
+            //: Atom: an object of exactly one color (105.2a).
             "monocolored" => Pred::ColorCount(1, 1),
+            //: (multicolored)
+            //: Atom: an object of two or more colors (105.2b).
             "multicolored" => Pred::ColorCount(2, 5),
+            //: (phyrexian-mana)
+            //: Atom: an object with a Phyrexian mana symbol in its mana cost (107.4f).
             "phyrexian-mana" => Pred::PhyrexianMana,
+            //: (token)
+            //: Atom: a token (111.1); `(not token)` is "nontoken".
             "token" => Pred::Token,
+            //: (transformed)
+            //: Atom: a transformed permanent: double-faced, with its back face up (701.27h).
             "transformed" => Pred::Transformed,
+            //: (untapped)
+            //: Atom: an untapped permanent (110.5).
             "untapped" => Pred::Untapped,
+            //: (drawn-this-turn)
+            //: Atom: a card that was drawn this turn.
             "drawn-this-turn" => Pred::DrawnThisTurn,
+            //: (other)
+            //: Atom: any object but this one: "another", "other".
             "other" => Pred::Other,
+            //: (enchanted)
+            //: Atom: an enchanted permanent: an Aura is attached to it (303.4b). An Equipment doesn't count.
             "enchanted" => Pred::Enchanted,
+            //: (modified)
+            //: Atom: a modified permanent: it has a counter on it, is equipped, or is enchanted by an Aura its
+            //: controller controls (700.9).
             "modified" => Pred::Modified,
+            //: (unblocked)
+            //: Atom: an unblocked creature: attacking, with blockers declared and none declared for it (509.1h).
             "unblocked" => Pred::Unblocked,
+            //: (spell)
+            //: Atom: a spell: a card or a copy on the stack, not an ability (112.1).
             "spell" => Pred::Spell,
+            //: (commander)
+            //: Atom: a commander, in any zone: the designation stays with the card (903.3).
             "commander" => Pred::Commander,
+            //: (attacking)
+            //: Atom: an attacking creature (508.1k).
             "attacking" => Pred::Attacking,
+            //: (blocking)
+            //: Atom: a blocking creature (509.1g).
             "blocking" => Pred::Blocking,
+            //: (creature)
+            //: Atom: an object with the card type creature (205.2a).
+            //: (land)
+            //: Atom: an object with the card type land (205.2a).
+            //: (artifact)
+            //: Atom: an object with the card type artifact (205.2a).
+            //: (enchantment)
+            //: Atom: an object with the card type enchantment (205.2a).
+            //: (instant)
+            //: Atom: an object with the card type instant (205.2a).
+            //: (sorcery)
+            //: Atom: an object with the card type sorcery (205.2a).
+            //: (planeswalker)
+            //: Atom: an object with the card type planeswalker (205.2a).
+            //: (battle)
+            //: Atom: an object with the card type battle (205.2a).
             "creature" | "land" | "artifact" | "enchantment" | "instant" | "sorcery" | "planeswalker" | "battle" => {
                 Pred::Type(CardType::parse(a).expect("known type"))
             }
@@ -440,32 +654,54 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
     let arg = |i: usize| l.get(i).ok_or_else(|| Error { message: format!("({head} …)"), span: x.span() });
     let b = Box::new;
     Ok(match head {
+        //: (type TYPE)
+        //: An object with that card type (205.2a); the long form of the type atoms, for any card type.
         "type" => Pred::Type(
             CardType::parse(atom(arg(1)?, "type")?)
                 .ok_or_else(|| Error { message: "unknown card type".into(), span: x.span() })?,
         ),
+        //: (supertype SUPERTYPE)
+        //: An object with that supertype: basic, legendary, ongoing, snow or world (205.4a).
         "supertype" => Pred::Supertype(
             Supertype::parse(atom(arg(1)?, "supertype")?)
                 .ok_or_else(|| Error { message: "unknown supertype".into(), span: x.span() })?,
         ),
+        //: (subtype SUBTYPE)
+        //: An object with that subtype (205.3a): a creature type, a land type, Aura, Equipment, …
         "subtype" => Pred::Subtype(atom(arg(1)?, "subtype")?.to_lowercase()),
-        // 301.5a: attached to OBJ (any of a set).
+        //: (attached-to OBJECTS-OR-PLAYERS)
+        //: An Aura, Equipment or Fortification attached to the object, to any of the set, or to one of the
+        //: players (301.5a, 303.4b); to an object that has left, what was attached to it then (608.2h).
         "attached-to" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], "objects or players")?;
             Pred::AttachedTo(b(e))
         }
+        //: (controlled-by PLAYERS)
+        //: An object controlled by the player, or by one of the players (110.2).
+        //: (owned-by PLAYERS)
+        //: An object owned by the player, or by one of the players (108.3).
         "controlled-by" | "owned-by" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Player, Ty::Players], "players")?;
             if head == "controlled-by" { Pred::ControlledBy(b(e)) } else { Pred::OwnedBy(b(e)) }
         }
+        //: (is OBJECTS)
+        //: That very object, or any object of the set: `(is this)`, `(is t)`.
+        //: (same-name-as OBJECT)
+        //: An object with a name in common with the object (201.2a), read as it last existed if it has left.
         "is" | "same-name-as" => {
             let (e, t) = expr(arg(1)?, cx)?;
             // `is` tests membership: one object, or any of a set.
             expect(arg(1)?, t, &[Ty::Object, Ty::Target, Ty::Objects, Ty::Targets], "an object or a set")?;
             if head == "is" { Pred::Is(b(e)) } else { Pred::SameNameAs(b(e)) }
         }
+        //: (power OP N)
+        //: An object whose power compares so to N (OP: `<` `<=` `=` `>=` `>`); never one without a power (208.1).
+        //: (toughness OP N)
+        //: An object whose toughness compares so to N; never one without a toughness (208.1).
+        //: (mana-value OP N)
+        //: An object whose mana value compares so to N (202.3).
         "power" | "toughness" | "mana-value" => {
             let op = cmp(atom(arg(1)?, "comparison")?);
             let (e, t) = expr(arg(2)?, cx)?;
@@ -476,12 +712,20 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
                 _ => Pred::ManaValue(op, b(e)),
             }
         }
+        //: (and PRED…)
+        //: An object matching every predicate.
+        //: (or PRED…)
+        //: An object matching at least one predicate.
         "and" | "or" => {
             let parts = l[1..].iter().map(|p| pred(p, cx)).collect::<Result<Vec<_>, _>>()?;
             if head == "and" { Pred::And(parts) } else { Pred::Or(parts) }
         }
+        //: (not PRED)
+        //: An object that doesn't match the predicate: `(not token)`, `(not creature)`.
         "not" => Pred::Not(Box::new(pred(arg(1)?, cx)?)),
-        // (counters KIND OP N)
+        //: (counters KIND OP N)
+        //: An object whose number of counters of that kind compares so to N (122.1); the kind `any` counts every
+        //: kind.
         "counters" => {
             let k = atom(arg(1)?, "counter kind")?.to_string();
             let op = cmp(atom(arg(2)?, "comparison")?);
@@ -489,6 +733,8 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             expect(arg(3)?, t, &[Ty::Int], "a number")?;
             Pred::Counters(k, op, b(e))
         }
+        //: (has KEYWORD)
+        //: An object with that keyword ability, a keyword the prelude defines: `(has flying)`.
         "has" => {
             let k = atom(arg(1)?, "keyword")?;
             if !cx.prelude.is_keyword(k) {
@@ -496,7 +742,10 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             }
             Pred::Has(k.to_string())
         }
-        // (arrived-this-turn [:from ZONE] [:discarded]): 400.7, put into its zone this turn.
+        //: (arrived-this-turn [:from ZONE] [:discarded])
+        //: An object put this turn into the zone it is in (a token created this turn included): "a card put into
+        //: your graveyard from the battlefield this turn". `:from` asks that it came from that zone;
+        //: `:discarded`, that it was discarded (701.9a).
         "arrived-this-turn" => {
             let (pos, named) = args(&l[1..], &["discarded"]);
             if !pos.is_empty() {
@@ -505,51 +754,82 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             let from = named.get("from").copied().flatten().map(zone).transpose()?;
             Pred::ArrivedThisTurn { from, discarded: named.contains_key("discarded") }
         }
+        //: (color COLOR)
+        //: An object of that color (105.2); it may be of other colors too.
         "color" => Pred::Color(colors(&l[1..2])?[0]),
+        //: (name "Card Name")
+        //: An object with that name (201.2a).
         "name" => match l.get(1) {
             Some(Sx::Str(n, _)) => Pred::NameIs(n.clone()),
             _ => return err(x, "(name \"Card Name\")"),
         },
-        // (targets PRED): a spell or ability that targets an object matching PRED (115.10).
+        //: (targets PRED)
+        //: A spell or ability with a target that is an object matching the predicate, as that object is now
+        //: (115.9b).
         "targets" => Pred::Targets(Box::new(pred(arg(1)?, cx)?)),
-        // (targets-only PRED): exactly one target, an object matching PRED.
+        //: (targets-only PRED)
+        //: A spell or ability whose targets are one single object, however many times it targets it, and that
+        //: object matches the predicate (115.9c).
         "targets-only" => Pred::TargetsOnly(Box::new(pred(arg(1)?, cx)?)),
-        // (could-target SPELL): a legal candidate for one of SPELL's targets (115.1).
+        //: (could-target SPELL)
+        //: An object the spell on the stack could target: a legal choice for one of its targets (115.1).
         "could-target" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object], "a spell")?;
             Pred::CouldTarget(b(e))
         }
+        //: (shares-type-with OBJECTS)
+        //: An object that has a card type in common with the object, or with one of the set (205.2a).
         "shares-type-with" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
             Pred::SharesTypeWith(b(e))
         }
+        //: (shares-creature-type-with OBJECTS)
+        //: An object that has a creature type in common with the object, or with one of the set (205.3m).
         "shares-creature-type-with" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects], "objects")?;
             Pred::SharesCreatureTypeWith(b(e))
         }
+        //: (shares-color-with OBJECT)
+        //: An object that has a color in common with the object (105.2; intimidate, 702.13b).
         "shares-color-with" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object], "an object")?;
             Pred::SharesColorWith(b(e))
         }
-        // (type-value V): has the permanent type V names (110.4).
+        //: (type-value V)
+        //: An object with the permanent type a choice stored in V (110.4): `choose-permanent-type` yields it.
         "type-value" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Int], "a chosen type")?;
             Pred::TypeValue(b(e))
         }
+        //: (subtype-value V)
+        //: An object with the creature type a choice stored in V (205.3m): `choose-creature-type`, `(chosen)`.
+        //: (dealt-damage-by OBJECT)
+        //: An object that was dealt damage this turn by the object.
         "subtype-value" | "dealt-damage-by" => {
             let (e, _) = expr(arg(1)?, cx)?;
             if head == "subtype-value" { Pred::SubtypeValue(b(e)) } else { Pred::DealtDamageBy(b(e)) }
         }
+        //: (in-zone ZONE)
+        //: An object that is in that zone now (400.1).
         "in-zone" => Pred::InZone(zone(arg(1)?)?),
-        // 118.9: (cast-via NAME), cast with the named alternative cost.
+        //: (cast-via NAME)
+        //: A spell cast by paying the alternative cost of that name (118.9) or the optional cost of that name, or
+        //: the permanent it became: `(cast-via evoke)`.
         "cast-via" => Pred::CastVia(atom(arg(1)?, "a cost name")?.to_string()),
-        // 601.2a: (cast-from ZONE), a spell cast from that zone.
+        //: (cast-from ZONE)
+        //: A spell that was cast from that zone (601.2a): "if you cast it from your hand". A copy that wasn't
+        //: cast matches none.
         "cast-from" => Pred::CastFrom(zone(arg(1)?)?),
+        //: (color-is V)
+        //: An object of the color a choice stored in V (105.1): `choose-color`, `(chosen)`.
+        //: (named V)
+        //: An object with the card name a choice stored in V (201.4), one name in common being enough (201.2a):
+        //: `choose-card-name`, `(chosen)`.
         "color-is" | "named" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Int], "a value")?;

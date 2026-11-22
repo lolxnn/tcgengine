@@ -81,9 +81,9 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
   `(was X PRED)`. Death's Caress is the likely case.
 - One card file that doesn't compile stops the whole XMage pool from loading. It should be
   skipped and reported.
-- Unknown options on a step trigger (`(step-begins upkeep :player you)`) are accepted silently.
-  The same defect was fixed for targets.
 - `hidden` keeps only one ability per name; a second with the same name is dropped.
+- The UI's log cites rule 705 (coin flips) for a player chosen at random
+  (`crates/tcg-play/src/log.rs`); no rule covers that.
 - Simultaneous damage from several sources is one event per source, so a prevention that should
   apply once applies per source (Phantom Wurm double-blocked).
 - `scripts/gaps.py sync` (also what running it with no argument does) disagrees with the
@@ -96,13 +96,45 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
   ruling has all decide first); several offspring instances on one spell (702.175b).
 
 **Documentation of the language.** The reference is generated from `//:` doc lines in the
-compiler (`scripts/lang-ref.py`, `docs/language-reference.md`), and the gate enforces it for
-complete families. Done: the 52 verbs. To do, about 290 forms: statements (30), expressions and
-predicates (114), modifications (66), event patterns (34), abilities (15), card fields (30), then
-the prelude's definitions. Each doc line's rule numbers are looked up with `cargo cr`, not
-recalled: writing the verbs' lines found three wrong citations and one engine defect (712.11a).
-When a family is complete, set its flag in `FAMILIES` so the gate enforces it, and cut the
-matching catalogue out of the card-conversion skill.
+compiler (`scripts/lang-ref.py`, `docs/language-reference.md`): 367 forms in ten families, all
+enforced by the gate. Still outside it:
+- forms that aren't plain match arms, so the generator can't see them: `exile-from` (a `_ =>`
+  arm of `fn cost`), `move-counters` (an `if head ==` in `fn stmt`), the program header forms
+  (`target`, `x-color`, `extra-generic`, `additional-cost`), `mode`, `chapter`, and the
+  arithmetic and comparison heads (`+ - * / < <= = >= >`);
+- the prelude's definitions (keywords, verbs, selectors), which carry a comment but aren't in
+  the reference yet;
+- a lookup of a bare atom (`creature`, `tapped`) reports 0 cards: the count looks for `(form`.
+
+**Latent defects found writing the doc lines** (2026-11-23). None is hit by a card today; each is
+a form that compiles and then does less than its rule says, or an option that is dropped:
+- Players: `(protection any)` on a player compiles and is never read (the compiler's own error
+  message recommends it; only `protection-from-everything` works for players, 702.16);
+  `(cant-be-targeted-by PRED)` on a player is ignored (shroud for a player, 702.18a);
+  protection from everything doesn't stop Auras being attached to the player (702.16j).
+- `(damage-cant-be-prevented)` is global whichever players it is put on (fine for 615.12 "this
+  turn"; wrong for "damage dealt by sources you control can't be prevented").
+- `(play-from-top PRED)` is cast-only: lands can't be played from the top with it.
+- `(landwalk SUBTYPE)` covers land subtypes only (no nonbasic, snow or legendary landwalk).
+- `(delayed …)` with no lifetime flag fires every time for the rest of the game; 603.7b says
+  once. Every card writes a flag, so the default could be changed to once.
+- `(choose … :hidden)` is compiled and never read. `:in-order` on `choose` isn't in the flag
+  list, so it must be written last.
+- Options silently dropped: unknown options on cost parts; trailing arguments of
+  `cost-increase`, `cost-reduction` (so `:min-one` there), `ability-cost-reduction`, `forbid`,
+  `replace`, `trigger-mod`, `enchant`, of the changes inside `modify`, and of several card
+  fields. Patterns and targets now reject unknown options; these forms should too.
+- Patterns: `:to` on `enters`, `:from`/`:to` on `sacrificed`, `dies`, `destroyed`, `cycles`,
+  `discarded`, and `:amount` on `draws`, `acts`, `loses-game`, `wins-game` are accepted and
+  dropped. `sacrificed` under `replace` matches any move to the graveyard. `untaps :untap-step`
+  in a trigger ignores the cause. `destroyed` as a trigger misses "can't be regenerated"
+  destructions (701.8a). `loses-control` doesn't look back (603.10d). A pattern the replacement
+  step can't match still compiles under `replace` or `forbid` and never matches.
+- A `modify` change that doesn't fit the event (`tapped` on damage) is a silent no-op.
+- `hidden` after an `opening-hand` on the same card would number its ability one off.
+- `subtypes` accepts any atom; types and supertypes are checked (205.3 has closed lists).
+- `transformed` (the predicate) doesn't check the zone; `targets` never matches a player
+  target (115.9b); `activated-abilities-of` reads `:kind` and ignores it.
 
 **Constructs to build next.** The XMage-ranked cards still blocked (141 of 246) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:

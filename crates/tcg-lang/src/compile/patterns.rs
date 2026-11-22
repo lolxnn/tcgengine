@@ -13,7 +13,11 @@ pub(super) fn head_is(x: &Sx, h: &str) -> bool {
 pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let l = list(x, "an event pattern")?;
     let head = x.head().unwrap_or("");
-    let (pos, named) = args(&l[1..], &["untap-step", "for-mana", "tapped-for-mana", "combat", "noncombat", "resolves"]);
+    // Flags take no value: one missing here would swallow the next item as its value.
+    let (pos, named) = args(
+        &l[1..],
+        &["untap-step", "for-mana", "tapped-for-mana", "combat", "noncombat", "resolves", "or-planeswalkers", "alone"],
+    );
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
         let (name, set) = match pos[..] {
@@ -73,9 +77,15 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
         }
     };
-    Ok(match head {
+    let p = match head {
+        //: (draws [[NAME] PLAYERS])
+        //: A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is
+        //: an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each
+        //: draw that would happen (121.6).
         "draws" => players_kind(EventKind::Draw, cx, false)?,
-        // (acts NAME PLAYERS :action scry): a player performed a keyword action (701.22d).
+        //: (acts [[NAME] PLAYERS] :action ACTION)
+        //: A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a
+        //: `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only.
         "acts" => {
             let mut p = players_kind(EventKind::KeywordAction, cx, false)?;
             let a = named
@@ -86,39 +96,70 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.action = Some(atom(a, "an action")?.to_string());
             p
         }
+        //: (gains-life [[NAME] PLAYERS] [:amount N])
+        //: A player among PLAYERS (any player if left out) gains life: NAME is that player, N the life gained in
+        //: that one event. Matches as a trigger (119.9) and as a replacement of life that would be gained
+        //: (119.10).
         "gains-life" => players_kind(EventKind::LifeGain, cx, true)?,
+        //: (loses-life [[NAME] PLAYERS] [:amount N])
+        //: A player among PLAYERS (any player if left out) loses life: NAME is that player, N the life lost in
+        //: that one event (119.3). Damage dealt to a player is also a loss of that much life (120.3a).
         "loses-life" => players_kind(EventKind::LifeLoss, cx, true)?,
+        //: (loses-game [[NAME] PLAYERS])
+        //: A player among PLAYERS (any player if left out) loses the game (104.3); NAME is that player. Under
+        //: `forbid`, those players can't lose the game.
         "loses-game" => players_kind(EventKind::LoseGame, cx, false)?,
+        //: (wins-game [[NAME] PLAYERS])
+        //: For `forbid` only: the players among PLAYERS (every player if left out) can't win the game (104.2b,
+        //: 101.2). No trigger matches it: a card with a trigger on it is refused.
         "wins-game" => players_kind(EventKind::WinGame, cx, false)?,
+        //: (moves NAME [PRED] [:from ZONE] [:to ZONE] [:resolves])
+        //: An object matching PRED changes zones (603.6), from and to the zones named (either left out: any
+        //: zone); it is bound as NAME. Leaving the battlefield, NAME and PRED are the permanent as it last
+        //: existed there (603.10a), and with no `:to` a permanent leaving the game with its owner matches too
+        //: (603.6c); from any other zone they are the object it became in the new zone. `:resolves`: only a
+        //: spell put there as the last step of its own resolution (608.2n). Under `replace`, NAME is the object
+        //: that would move.
         "moves" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             // 608.2n: (moves NAME PRED :from stack :resolves): put somewhere as it resolves.
-            if l.iter().any(|a| a.atom() == Some(":resolves")) {
+            if named.contains_key("resolves") {
                 p.cause = Some(PatCause::Resolve);
             }
             p
         }
+        //: (enters NAME [PRED] [:from ZONE])
+        //: A permanent matching PRED enters the battlefield (from ZONE, when given); NAME and PRED are the
+        //: permanent it became, tokens included (603.6a). Under `replace` it is the object about to enter, with
+        //: the characteristics it would have on the battlefield (614.12).
         "enters" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             p.to = Some(ZoneName::Battlefield);
             p
         }
-        // 701.21a: (sacrificed NAME [PRED]): a permanent was sacrificed; "you sacrifice" is
-        // (controlled-by you) on it as it last existed.
+        //: (sacrificed NAME [PRED])
+        //: A permanent matching PRED is sacrificed, as a cost or by an effect (701.21a). NAME and PRED are the
+        //: permanent as it last existed on the battlefield (603.10a), so "you sacrifice" is `(controlled-by
+        //: you)` in PRED.
         "sacrificed" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             (p.from, p.to, p.cause) =
                 (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Sacrifice));
             p
         }
-        // 701.9a: discarded by an effect (a cost's discard has cause Cost).
-        // (cycles NAME [PRED]): 702.29c, a card cycled (discarded to pay a cycling cost); the
-        // trigger works from the zone it ends up in. "Cycles or discards" is `discarded` (702.29d).
+        //: (cycles NAME [PRED])
+        //: A card matching PRED is cycled: discarded from a hand to pay a cycling cost (702.29c); NAME is the
+        //: card where it ended up. "Cycles or discards" is `discarded` alone, which matches a cycled card once
+        //: (702.29d).
         "cycles" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             (p.from, p.to, p.cause) = (Some(ZoneName::Hand), None, Some(PatCause::Cycle));
             p
         }
+        //: (discarded NAME [PRED])
+        //: A card matching PRED is discarded from a hand, by an effect or to pay a cost (cycling included),
+        //: wherever it goes (701.9a; a madness card goes to exile, 702.35a). NAME is the card in the zone it
+        //: went to; under `replace`, the card still in hand.
         "discarded" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             // 701.9a: a discard wherever the card goes (a madness card is exiled instead, 702.35a,
@@ -126,7 +167,9 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             (p.from, p.to, p.cause) = (Some(ZoneName::Hand), None, Some(PatCause::Discard));
             p
         }
-        // 700.4: "dies" is put into a graveyard from the battlefield, as a creature.
+        //: (dies NAME [PRED])
+        //: A creature matching PRED is put into a graveyard from the battlefield (700.4). NAME and PRED are the
+        //: creature as it last existed on the battlefield (603.10a).
         "dies" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             (p.from, p.to) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard));
@@ -136,8 +179,9 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             });
             p
         }
-        // (step-begins STEP [:of PLAYERS]): the active player is among PLAYERS (503.1a, 504.1).
-        // (state COND): 603.8, triggers when the game state matches COND.
+        //: (state COND)
+        //: A state trigger: the ability triggers as soon as the condition COND is true, and not again while it
+        //: is waiting to go on the stack or is on it (603.8). Triggers only; it binds nothing.
         "state" => {
             let c = pos.first().ok_or_else(|| Error { message: "(state COND)".into(), span: x.span() })?;
             let (e, t) = expr(c, cx)?;
@@ -146,6 +190,10 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.state = Some(e);
             p
         }
+        //: (step-begins STEP [:of PLAYERS])
+        //: The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in
+        //: the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's
+        //: turn. Triggers only.
         "step-begins" => {
             let mut p = EventPattern::new(EventKind::StepBegan);
             let st =
@@ -158,10 +206,13 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        // (becomes-tapped NAME [PRED] [:for-mana])
-        // (attacks NAME [PRED]) (508.1, 508.3a)
-        // (attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers]): 508.3b, the attacked
-        // player, bound as P; with one-or-more, once per player attacked.
+        //: (attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers] [:alone])
+        //: A creature matching PRED is declared as an attacker, bound as NAME: once for each attacker, never for
+        //: a creature put onto the battlefield attacking (508.1, 508.3a). `:defender`: only one attacking a
+        //: player among PLAYERS, bound as P; `:or-planeswalkers` (read only with `:defender`) counts an attack
+        //: on a planeswalker that player controls too. Under `one-or-more` with `:defender` it triggers once for
+        //: each player attacked (508.3b). `:alone`: it is the only creature declared as an attacker (506.5).
+        //: Triggers only.
         "attacks" => {
             let mut p = object_kind(EventPattern::new(EventKind::AttackerDeclared), cx)?;
             if let Some((n, f)) = named_pair("defender", cx)? {
@@ -169,11 +220,11 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 expect(f, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
                 p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
-                if l.iter().any(|a| a.atom() == Some(":or-planeswalkers")) {
+                if named.contains_key("or-planeswalkers") {
                     p.cause = Some(PatCause::OrPlaneswalkers);
                 }
             }
-            if l.iter().any(|a| a.atom() == Some(":alone")) {
+            if named.contains_key("alone") {
                 if p.cause.is_some() {
                     return err(x, ":alone with :or-planeswalkers isn't supported");
                 }
@@ -181,10 +232,14 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        // (gains-control NAME [PRED]): a permanent's controller changed (to the ability's controller
-        // when it's this permanent's own ability).
+        //: (gains-control NAME [PRED])
+        //: A permanent already on the battlefield comes under another player's control; NAME is the permanent
+        //: and PRED reads it under its new controller ("you gain control of" is `(controlled-by you)` in PRED).
+        //: Raised once for each permanent whose controller changed. Triggers only.
         "gains-control" => object_kind(EventPattern::new(EventKind::ControlChanged), cx)?,
-        // (loses-control NAME [PRED] :by PLAYERS): those players stopped controlling it.
+        //: (loses-control NAME [PRED] [:by PLAYERS])
+        //: A permanent's controller changes away from a player among PLAYERS (any player if left out); NAME is
+        //: the permanent and PRED reads it after the change. Triggers only.
         "loses-control" => {
             let mut p = object_kind(EventPattern::new(EventKind::ControlLost), cx)?;
             if let Some(by) = named.get("by").copied().flatten() {
@@ -194,7 +249,9 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        // (counters-put NAME [PRED] [:kind K] [:amount N])
+        //: (counters-put NAME [PRED] [:kind KIND] [:amount N])
+        //: Counters are put on an object matching PRED, the counters a permanent enters with included (122.6):
+        //: NAME is the object, N the number put on it in that one event. `:kind`: only counters of that kind.
         "counters-put" => {
             let mut p = object_kind(EventPattern::new(EventKind::PutCounters), cx)?;
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
@@ -203,39 +260,60 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        // (tokens-created [NAME] PLAYERS [:amount N]): the player the tokens are created under.
+        //: (tokens-created [[NAME] PLAYERS] [:amount N])
+        //: Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out):
+        //: NAME is that player, N the number of tokens of that one event.
         "tokens-created" => players_kind(EventKind::CreateTokens, cx, true)?,
+        //: (becomes-tapped NAME [PRED] [:for-mana])
+        //: A permanent matching PRED on the battlefield becomes tapped, bound as NAME; entering tapped doesn't
+        //: count (603.2e). `:for-mana`: only when tapped to pay the cost of one of its mana abilities (106.12).
+        //: Triggers only.
         "becomes-tapped" => {
             let mut p = object_kind(EventPattern::new(EventKind::Tap), cx)?;
-            if l.iter().any(|a| a.atom() == Some(":for-mana")) {
+            if named.contains_key("for-mana") {
                 p.cause = Some(PatCause::TapForMana);
             }
             p
         }
-        // (adds-mana [NAME] PLAYERS [:amount NAME] [:tapped-for-mana])
+        //: (adds-mana [[NAME] PLAYERS] [:amount N] [:tapped-for-mana])
+        //: Mana is added to the pool of a player among PLAYERS (any player if left out): NAME is that player, N
+        //: the amount of that one event. `:tapped-for-mana`: only mana a permanent tapped for mana produces, not
+        //: a triggered mana ability's (106.12, 106.12b).
         "adds-mana" => {
             let mut p = players_kind(EventKind::AddMana, cx, true)?;
-            if l.iter().any(|a| a.atom() == Some(":tapped-for-mana")) {
+            if named.contains_key("tapped-for-mana") {
                 p.cause = Some(PatCause::TapForMana);
             }
             p
         }
-        // (untaps NAME [PRED] [:untap-step])
-        // (turned-face-up NAME [PRED]): 708.8, a face-down permanent turned face up ("when this
-        // is turned face up": (turned-face-up x (is this))).
+        //: (turned-face-up NAME [PRED])
+        //: A face-down permanent matching PRED is turned face up, bound as NAME (708.8); "when this is turned
+        //: face up" is `(turned-face-up x (is this))`. Triggers only.
         "turned-face-up" => object_kind(EventPattern::new(EventKind::TurnedFaceUp), cx)?,
-        // 709.5h: (door-unlocked NAME [PRED]): "when you unlock this door", written in a half.
+        //: (door-unlocked NAME [PRED])
+        //: Written in a half of a Room: that half's door is unlocked, as the Room enters or later (709.5h); NAME
+        //: is the Room and PRED must match it ("when you unlock this door" is `(door-unlocked x (is this))`).
+        //: Triggers only.
         "door-unlocked" => object_kind(EventPattern::new(EventKind::DoorUnlocked), cx)?,
-        // 702.170a: (becomes-plotted x PRED)
+        //: (becomes-plotted NAME [PRED])
+        //: A card matching PRED becomes plotted, by the plot action or by an effect (702.170a, 702.170c); NAME
+        //: is the card in exile. Triggers only.
         "becomes-plotted" => object_kind(EventPattern::new(EventKind::Plotted), cx)?,
+        //: (untaps NAME [PRED] [:untap-step])
+        //: A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only
+        //: the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its
+        //: controller's untap step"); a trigger doesn't read it.
         "untaps" => {
             let mut p = object_kind(EventPattern::new(EventKind::Untap), cx)?;
-            if l.iter().any(|a| a.atom() == Some(":untap-step")) {
+            if named.contains_key("untap-step") {
                 p.cause = Some(PatCause::UntapStep);
             }
             p
         }
-        // (becomes-target NAME [PRED] [:by (NAME PRED)]): the spell or ability is the source.
+        //: (becomes-target NAME [PRED] [:by (S PRED)])
+        //: An object matching PRED becomes a target of a spell or ability (115.1), when its targets are chosen
+        //: or changed: NAME is the object, and `:by` requires that spell or ability to match and binds it as S.
+        //: A player becoming a target doesn't match. Triggers only.
         "becomes-target" => {
             let mut p = object_kind(EventPattern::new(EventKind::BecomesTarget), cx)?;
             if let Some((n, f)) = named_pair("by", cx)? {
@@ -244,17 +322,24 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        // 701.8, 701.19c: destroyed (and regenerable).
+        //: (destroyed NAME [PRED])
+        //: A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not
+        //: by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the
+        //: event regeneration replaces (701.19a): a destruction that can't be regenerated never matches, as a
+        //: trigger either (701.19c).
         "destroyed" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Destroy));
             p
         }
-        // (blocks NAME [PRED] [:attacker (A PRED)]) (509.1, 509.3d): once per blocked attacker.
-        // (blocked-by NAME [PRED] [:blocker (B PRED)]): the attacker, once per blocker (509.3d).
-        // The other creature binds as the pattern's source.
-        // (blocks B [PRED]): 509.3a, once each combat; (blocks B [PRED] :attacker (A PRED)):
-        // 509.3b, once for each attacker it blocks.
+        //: (blocks NAME [PRED] [:attacker (A PRED)])
+        //: A creature matching PRED is declared as a blocker, bound as NAME: once each combat, however many
+        //: creatures it blocks (509.3a). With `:attacker`, once for each attacker matching that PRED it blocks,
+        //: bound as A (509.3b). Triggers only.
+        //: (blocked-by NAME [PRED] [:blocker (B PRED)])
+        //: The attacking creature NAME, matching PRED, becomes blocked by a creature: once for each creature
+        //: declared as a blocker for it, bound as B when `:blocker` is given and its PRED matches (509.3d).
+        //: Triggers only.
         "blocks" | "blocked-by" => {
             let kind = match (head, named.contains_key("attacker")) {
                 ("blocks", false) => EventKind::Blocks,
@@ -269,7 +354,10 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        // (unattached NAME [PRED] [:host (H PRED)]) (701.3): it became unattached from H.
+        //: (unattached NAME [PRED] [:host (H PRED)])
+        //: An Aura, Equipment or Fortification matching PRED stops being attached to a permanent: it is
+        //: unattached, attached to something else, or leaves the battlefield while attached (701.3d). NAME is
+        //: the attachment and H the permanent it was attached to, both read as they were before. Triggers only.
         "unattached" => {
             let mut p = object_kind(EventPattern::new(EventKind::Unattached), cx)?;
             if let Some((n, f)) = named_pair("host", cx)? {
@@ -278,11 +366,17 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        // (becomes-blocked NAME [PRED]) (509.3c): once per attacker, however many block it.
+        //: (becomes-blocked NAME [PRED])
+        //: An attacking creature matching PRED becomes blocked, bound as NAME: once each combat, however many
+        //: creatures block it (509.3c). Triggers only.
         "becomes-blocked" => object_kind(EventPattern::new(EventKind::AttackerBlocked), cx)?,
-        // 509.1h: (not-blocked x PRED), "attacks and isn't blocked".
+        //: (not-blocked NAME [PRED])
+        //: "Attacks and isn't blocked": as blockers are declared, no creature is declared as a blocker for the
+        //: attacking creature NAME, matching PRED, so it becomes an unblocked creature (509.1h). Triggers only.
         "not-blocked" => object_kind(EventPattern::new(EventKind::AttackerUnblocked), cx)?,
-        // (casts NAME [PRED] [:by PLAYERS]) (601.2i)
+        //: (casts NAME [PRED] [:by PLAYERS] [:from ZONE])
+        //: A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is
+        //: among PLAYERS; `:from`: only when it was cast from that zone (601.2a). Triggers only.
         "casts" => {
             let mut p = object_kind(EventPattern::new(EventKind::Cast), cx)?;
             if let Some(by) = named.get("by").copied().flatten() {
@@ -292,6 +386,13 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
+        //: (dealt-damage [:source (S PRED)] [:to-player (P PLAYERS)] [:to-object (O PRED)]
+        //:   [:amount N] [:combat] [:noncombat])
+        //: Damage is dealt (120.1): one event for each source and each player or permanent it damages; N is that
+        //: event's amount. `:source`: the source matches and is bound as S. `:to-player`: damage to a player
+        //: among PLAYERS, bound as P; `:to-object`: damage to a permanent matching PRED, bound as O; with both,
+        //: either; with neither, any damage. `:combat`: only combat damage (120.2a); `:noncombat`: only other
+        //: damage (120.2b). Under `replace` and `prevent` it is damage that would be dealt (615.1).
         "dealt-damage" => {
             let mut p = EventPattern::new(EventKind::Damage);
             if let Some((n, f)) = named_pair("source", cx)? {
@@ -322,5 +423,9 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p
         }
         other => return err(x, format!("unknown event pattern `{other}`")),
-    })
+    };
+    // An option no pattern form read is an error: `(step-begins upkeep :player you)` compiled and
+    // triggered in every upkeep (the option is `:of`; two cards had it).
+    named.finish(x)?;
+    Ok(p)
 }

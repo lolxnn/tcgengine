@@ -90,8 +90,10 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
 - **The language reference**: `python3 -I scripts/lang-ref.py NAME` prints a form's shape with
   its options, what it means, its rules, how many cards use it and a real card that does;
   `--family verbs` lists a family. It is generated from doc lines in the compiler, so it can't
-  be out of date. Today it covers the verbs; the other families are being added
-  (`--missing` lists what has no doc line yet), and for those use the sources below.
+  be out of date. It covers every form compiled as a match arm, in ten families (card fields,
+  abilities, rules, statements, verbs, costs, expressions, predicates, modifications,
+  patterns); the whole reference is `docs/language-reference.md`. When this skill and the
+  reference disagree about a form's shape, the reference is right.
 - **The construct inventory** (`scripts/constructs.py`): every form, option and prelude
   definition the language has, by family (`target/corpus/constructs.tsv`), and
   `scripts/constructs.py --find NAME` for the cards that use one.
