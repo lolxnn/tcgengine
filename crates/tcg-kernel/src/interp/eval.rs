@@ -218,7 +218,13 @@ impl Game {
                             })
                             .or_else(own_ability)
                             .and_then(|o| self.state.stack_data(o))
-                            .map(|d| d.x)
+                            .map(|d| match d.ability {
+                                // 107.3m: an enters-the-battlefield trigger referring to X uses
+                                // the X of the spell that became the permanent (Verdeloth's
+                                // "Kicker {X}"; found by XMage's RosheenMeandererManaXTest).
+                                Some((src, i)) if self.enters_trigger(src, i) => self.cast_x(src).unwrap_or(d.x),
+                                _ => d.x,
+                            })
                     })
                     // 611.2d: an effect the spell or ability created keeps the X it had then.
                     .or_else(|| self.state.effects().iter().rev().find(|e| e.ctx.this == ctx.this).map(|e| e.x))
@@ -612,6 +618,24 @@ impl Game {
 
     pub(crate) fn player_counters(&self, p: PlayerId, kind: &str) -> u32 {
         count_kind(&self.state.player(p).counters, kind)
+    }
+
+    /// Whether ability `i` of `src`'s card is a triggered ability on its own entering the
+    /// battlefield (107.3m).
+    fn enters_trigger(&self, src: ObjectId, i: u16) -> bool {
+        let Some(card) = self.state.object(src).map(|o| o.card) else { return false };
+        matches!(self.db.def(card).abilities.get(i as usize).map(|a| a.unhidden()),
+            Some(tcg_ir::Ability::Triggered { pattern, .. })
+                if pattern.kind == tcg_ir::EventKind::Move && pattern.to == Some(tcg_ir::ZoneName::Battlefield))
+    }
+
+    /// 107.3m: the X chosen for the spell that became this permanent, if it was one.
+    pub(crate) fn cast_x(&self, permanent: ObjectId) -> Option<u32> {
+        let spell = self.state.log().iter().rev().find_map(|e| match e.env.event {
+            crate::event::Event::Move { object, new: Some(n), from: Zone::Stack, .. } if n == permanent => Some(object),
+            _ => None,
+        })?;
+        self.state.stack_data(spell).map(|d| d.x).or_else(|| self.state.lki(spell)?.spell.as_ref().map(|s| s.1.x))
     }
 
     pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> i32 {

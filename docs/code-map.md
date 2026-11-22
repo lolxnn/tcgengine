@@ -98,10 +98,10 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `step_mana_ability`, `ignorable`, `step_ignore`
 - **`src/cast/announce.rs`** (264 lines): Starting to cast or activate (601.2a, 602.2): the frames, and the target slots of what is being cast, an Aura's from its enchant ability included (303.4a, 702.5d).
   - fns: `begin_cast`, `begin_activate`, `begin_trigger`, `begin_cast_paying`, `begin_cast_free`, `free_mode`, `frame_targets`, `frame_header`, `header`, `enchant_pred`, `card_additional_cost`, `enchant_players`, `targets_of`, `aura_targets`
-- **`src/cast/casting.rs`** (714 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
+- **`src/cast/casting.rs`** (720 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
   - fns: `modes_single`, `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `optional_costs`, `kicker_cost`, `kicked`
-- **`src/cast/check.rs`** (893 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
-  - fns: `spell_program`, `castable`, `cast_check`, `way_check`, `targets_possible`, `mode_targets_possible`, `may_play`, `permissions`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
+- **`src/cast/check.rs`** (914 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
+  - fns: `spell_program`, `castable`, `cast_check`, `way_check`, `targets_possible`, `some_mode_possible`, `mode_targets_possible`, `may_play`, `permissions`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
 - **`src/cast/mana.rs`** (617 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `identity_only`, `produces`, `afford`, `afford_env`, `hall`
 - **`src/cast/mod.rs`** (426 lines): Casting (601), activating (602), mana abilities (605), paying costs (601.2g–h, 118), resolving (608), and what `legal()` offers at priority (117.1a, v0.5 §5.8.3).
@@ -144,8 +144,8 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/eval.rs`** (938 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
-  - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `names_of`
+- **`src/interp/eval.rs`** (962 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
+  - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `names_of`
 - **`src/interp/exec.rs`** (850 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `ask_wait`, `start_pay`, `capture`, `handle_program`, `spell_targets`, `ask_new_target`, `grant_args_now`
 - **`src/interp/mod.rs`** (384 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.

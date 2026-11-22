@@ -274,6 +274,15 @@
       "text_hash": "88e8f426202c2b3b"
     },
     {
+      "rule": "107.3m",
+      "status": "implemented",
+      "reasoning": "An enters-the-battlefield triggered ability of a permanent that was a spell reads that spell's X (Game::cast_x, from its stack data or last known information); replacement effects (enters with X counters) read it while the spell becomes the permanent. Fixed 2026-11-23 with Kicker {X} (Verdeloth).",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "text_hash": "fb621a7fe888bfe7"
+    },
+    {
       "rule": "107.4c",
       "reasoning": "ManaCost.colorless counts {C}; affordability treats it as a demand for colorless units (Hall's condition over six colors); the payment owes it separately (shown to hosts with the generic), and colorless mana pays it first. Test audit_paths::colorless_mana_symbol.",
       "code": [
@@ -2772,10 +2781,11 @@
     {
       "rule": "700.2a",
       "status": "implemented",
-      "reasoning": "Targets at the start of a (mode …) are that mode's (Target.mode); casting asks the mode first, then only its targets; resolution and spell_targets filter by the chosen mode so slot numbers agree.",
+      "reasoning": "Castability (cast/check.rs some_mode_possible): a modal spell is offered only if as many of its modes as it must choose have every target slot possible. Found 2026-11-23 by a tcg-play session that cycled casting Ghoulcaller's Chant into an empty graveyard (each mode undone, 734).",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
-        "crates/tcg-lang/src/compile"
+        "crates/tcg-lang/src/compile",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "tags": [
         "k6",
@@ -3567,7 +3577,7 @@
     {
       "rule": "702.33a",
       "status": "partial",
-      "reasoning": "Prelude defkeyword kicker ((c mana)) carries the cost; the kernel asks (Reason::Kicker) as the spell is cast, after the way it's cast (601.2b), logs Event::Kicked and adds the cost to the total (601.2f). Recorded bounds: only the first kicker cost (702.33b, f) and no multikicker (702.33c); a copy of a kicked spell isn't kicked (707.10).",
+      "reasoning": "Kicker {X}: X is announced with the kicker when kicked (601.2b) and paid with it.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "cards/prelude.card"

@@ -414,6 +414,26 @@ fn state_trigger_transforms() {
     assert_eq!(c.name, "Garruk, the Veil-Cursed", "1 loyalty: the state trigger transformed him");
 }
 
+/// A modal spell none of whose modes could be chosen (each needs a target there isn't) can't
+/// be cast: Ghoulcaller's Chant with an empty graveyard isn't offered; with one Zombie card,
+/// only "return target creature card" is possible, and it is.
+/// CR: 700.2a, 601.2c
+#[test]
+fn a_modal_spell_needs_a_mode_it_could_choose() {
+    let offered = |graveyard: Vec<&str>| {
+        let d = scenario(
+            Spec { battlefield: vec!["Swamp"], hand: vec!["Ghoulcaller's Chant"], graveyard, ..Spec::default() },
+            Spec::default(),
+        );
+        let chant = d.find(P0, "Ghoulcaller's Chant", false);
+        let mut l = Vec::new();
+        d.game.legal(&mut l);
+        l.contains(&Response::Cast(chant))
+    };
+    assert!(!offered(vec![]), "no mode has a target");
+    assert!(offered(vec!["Diregraf Ghoul"]), "the first mode has one");
+}
+
 /// "Choose one — • Return target creature card … • Return two target Zombie cards …": the
 /// targets depend on the mode, chosen first.
 /// CR: 700.2a, 601.2c

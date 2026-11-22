@@ -138,7 +138,10 @@ impl Game {
             self.spell_program(o).map(|(_, p)| p)
         };
         let (header_ok, extra) = match spell {
-            Some(prog) => (self.targets_possible(ctx, &[], &prog.header.targets), prog.header.additional_cost.clone()),
+            Some(prog) => (
+                self.targets_possible(ctx, &[], &prog.header.targets) && self.some_mode_possible(ctx, &prog.header),
+                prog.header.additional_cost.clone(),
+            ),
             // A permanent spell: an Aura targets what it will enchant (303.4a).
             None => (self.targets_possible(ctx, &[], &self.aura_targets(card)), self.card_additional_cost(card)),
         };
@@ -180,6 +183,24 @@ impl Game {
                 || alloc::format!("{:?}", t.from).contains("Var(")
                 || !target_candidates(self, ctx, env, &t.from).is_empty()
         })
+    }
+
+    /// 700.2a: a mode whose targets can't be chosen can't be chosen, so a modal spell needs as
+    /// many modes it could choose as it must ("choose two": two; otherwise one).
+    fn some_mode_possible(&self, ctx: Ctx, h: &tcg_ir::Header) -> bool {
+        if h.modes == 0 {
+            return true;
+        }
+        let possible = (1..=h.modes)
+            .filter(|&m| {
+                h.targets.iter().filter(|t| t.mode == Some(m)).all(|t| {
+                    t.min == 0
+                        || alloc::format!("{:?}", t.from).contains("Var(")
+                        || !target_candidates(self, ctx, &[], &t.from).is_empty()
+                })
+            })
+            .count() as u32;
+        possible >= h.modes_count.map_or(1, u32::from)
     }
 
     /// 601.2c: whether choosing mode `m` (a number, or a bitmask with `modes_any`) leaves every

@@ -1408,3 +1408,34 @@ fn split_card() {
     idle(&mut d);
     assert!(d.game.battlefield().iter().any(|&o| d.game.chars(o).is_some_and(|c| c.name == "Elephant")));
 }
+
+/// Kicker {X}: kicked, X is announced (601.2b) and paid with the kicker; the permanent's
+/// enters trigger reads the X of the spell it was (107.3m): Verdeloth kicked with X=2 makes two
+/// Saprolings and costs {6}{G}{G}.
+/// CR: 702.33a, 601.2b, 107.3m
+#[test]
+fn kicker_with_x() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Forest"; 8], hand: vec!["Verdeloth the Ancient"], ..Spec::default() },
+        Spec::default(),
+    );
+    let card = d.find(P0, "Verdeloth the Ancient", false);
+    d.answer(Response::Cast(card));
+    kick(&mut d, true);
+    assert!(
+        matches!(d.game.pending().map(|p| &p.kind), Some(DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. })),
+        "X is announced with the kicker: {:?}",
+        d.game.pending()
+    );
+    d.answer(Response::Number(2));
+    d.pay(vec![]);
+    idle(&mut d);
+    let v = d.game.view(Audience::Omniscient);
+    let saprolings = v
+        .battlefield
+        .iter()
+        .filter(|o| d.game.chars(o.id).is_some_and(|c| c.subtypes.iter().any(|s| s == "saproling")))
+        .count();
+    assert_eq!(saprolings, 2);
+    assert!(v.battlefield.iter().filter(|o| o.tapped).count() == 8, "{{4}}{{G}}{{G}} plus {{X}}=2");
+}

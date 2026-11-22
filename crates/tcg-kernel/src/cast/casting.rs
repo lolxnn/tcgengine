@@ -255,7 +255,13 @@ impl Game {
                             .as_ref()
                             .and_then(|m| m.alt.as_ref())
                             .is_some_and(|a| a.mana.as_ref().is_none_or(|m| m.x == 0)));
+                // 601.2b, 702.33a: a kicker cost with X (Verdeloth's "Kicker {X}"), announced kicked:
+                // X is chosen with it (and is part of an additional cost, so paid even when the
+                // spell is cast without paying its mana cost).
+                let kicker_x = c.ability.is_none()
+                    && c.object.is_some_and(|o| self.kicked(o) && self.kicker_cost(o).is_some_and(|k| k.x > 0));
                 if ability_x
+                    || kicker_x
                     || (!x_unpaid && c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0))
                 {
                     let pool: u32 = self.state.player(c.player).pool().iter().sum();
