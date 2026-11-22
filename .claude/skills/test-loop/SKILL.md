@@ -66,3 +66,13 @@ let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
 - **Commit only if the script itself exits 0.** Read its `gate exit N`; never grep the output for
   "green".
 - If the code map step fails, run `python3 -I scripts/code-map.py` and rerun the gate.
+
+## XMage ratchet (in the commit gate)
+
+`scripts/check.sh commit` runs `tcg xmage` (about 0.3 s) and `scripts/xmage-ratchet.py`. The step
+fails when a test in `scripts/xmage-pass.txt` stops passing, or when any test fails or errors.
+New passes are added to that list automatically, so commit it with your change. A failure is
+judged against the Comprehensive Rules, not obeyed. XMage is a strong outside check, not the
+spec: fix the engine or the card, or put the test in `scripts/xmage-disputed.txt` with the rule
+that shows XMage is wrong. Never special-case the engine to pass a test. To see one test:
+`tcg xmage --only NAME --show`, with `TCG_XMAGE_TRACE=1` for every decision.

@@ -6,7 +6,7 @@
 #                                     matching FILTER (e.g. k7_nph), 30 random games
 #   scripts/check.sh commit           before every commit: fmt, clippy, all tests with 150
 #                                     random games, `cargo cr check`, the code map (docs/code-map.md),
-#                                     golden native == wasm, bench
+#                                     golden native == wasm, XMage ratchet, bench
 #   scripts/check.sh bench [--save]   decisions/s per core on fixed random games, run side by side
 #                                     on 4 threads (decks from the frozen pool
 #                                     scripts/bench-pool.txt) vs scripts/bench-baseline.txt
@@ -104,6 +104,12 @@ case "${1:-quick}" in
       step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo test --release --workspace
     fi
     step "cr check" 120 cargo cr check
+    # The XMage ratchet: no passing test may stop passing, none may fail (or be disputed with
+    # the rule). Skipped without the translated tests (scripts/xmage-import.py).
+    if [ -f target/xmage/tests.sx ]; then
+      step "xmage ratchet" 120 sh -c \
+        'cargo build -q --release -p tcg-cli && ./target/release/tcg xmage >/dev/null && python3 -I scripts/xmage-ratchet.py'
+    fi
     step "golden native == wasm" 400 sh -c \
       'cargo build -q --release -p tcg-golden --target wasm32-unknown-unknown &&
        test "$(cargo run -q --release -p tcg-golden)" = "$(node scripts/golden-wasm.mjs)"'
