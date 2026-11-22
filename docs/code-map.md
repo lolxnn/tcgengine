@@ -78,9 +78,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (614 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `pool`, `keywords`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
-- **`src/xmage.rs`** (1443 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
+- **`src/xmage.rs`** (1471 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
   - types: `Outcome`, `Tgt`, `Act`, `Action`, `Choice`, `Assert`
-  - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `ability_matches`, `same_cost`, `fold`, `test_name`, `run`, `parse_assert`, `eval_assert`
+  - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `phyrexian_part`, `ability_matches`, `same_cost`, `fold`, `test_name`, `run`, `parse_assert`, `eval_assert`
 
 ### tcg-ir
 
@@ -100,7 +100,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `begin_cast`, `begin_activate`, `begin_trigger`, `begin_cast_paying`, `begin_cast_free`, `free_mode`, `frame_targets`, `frame_header`, `header`, `enchant_pred`, `card_additional_cost`, `enchant_players`, `targets_of`, `aura_targets`
 - **`src/cast/casting.rs`** (714 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
   - fns: `modes_single`, `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `optional_costs`, `kicker_cost`, `kicked`
-- **`src/cast/check.rs`** (873 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
+- **`src/cast/check.rs`** (891 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `castable`, `cast_check`, `way_check`, `targets_possible`, `mode_targets_possible`, `may_play`, `permissions`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
 - **`src/cast/mana.rs`** (617 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `identity_only`, `produces`, `afford`, `afford_env`, `hall`
@@ -111,7 +111,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `finish_pay`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (187 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
-- **`src/chars.rs`** (1388 lines): Characteristics and the projection (P5; v0.5 §5.4).
+- **`src/chars.rs`** (1404 lines): Characteristics and the projection (P5; v0.5 §5.4).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `RuleKey`, `EventRule`, `Layer`, `Pass`, `Inst`, `Partial`, `Hyp`
   - fns: `printed`, `ident`, `is`, `has`, `effect`, `layer_of`, `colors_of`, `face_card`, `base_chars`, `mana_source`, `chars`, `creatures`, `with_projection`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `depends`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `legal_mods_env`, `cost_change`, `ability_cost`, `event_rules`, `cant_lose`, `chars_or_lki`, `recorded_copy`, `copiable_values`, `cant_win`, `grant_values`, `ability_instances`, `card_abilities`, `zones_in`
 - **`src/combat.rs`** (172 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
@@ -138,7 +138,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `hand`, `opponents`, `step_start`, `step_opening_hand`, `step_mulligan`
 - **`src/frames/turn.rs`** (329 lines): Turns and steps (500–514): the turn order, each step's turn-based actions, priority, and the cleanup step (514).
   - fns: `step_turns`, `step_turn`, `step_step`, `step_cleanup`
-- **`src/game.rs`** (722 lines): The public game API (v0.5 §5.10, §6, B.8): sans-I/O, host-driven (P2).
+- **`src/game.rs`** (726 lines): The public game API (v0.5 §5.10, §6, B.8): sans-I/O, host-driven (P2).
   - types: `Command`, `Replay`, `ReplayError`, `DecisionContext`, `Game`
   - fns: `setup`, `new`, `run`, `push`, `pending`, `outcome`, `legal`, `respond`, `concede`, `db`, `players`, `monarch`, `turn_number`, `active_player`, `step`, `life`, `battlefield_len`, `stack_len`, `stack_top`, `pool`, `mana_units`, `paying`, `decision_context`, `battlefield`, `card_count`, `events`, `debug_frames`, `log`, `unplayable`, `viewer`, `state_hash`, `full_hash`, `replay`, `from_replay`, `state_mut`, `commander_deck`, `enters_with_counters`, `rollback_restores_the_rules_state`
 - **`src/ids.rs`** (59 lines): Identifiers.

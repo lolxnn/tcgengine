@@ -470,7 +470,23 @@ impl Game {
 
     pub fn chars(&self, id: ObjectId) -> Option<Chars> {
         crate::stats::CHARS.bump();
-        self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id))
+        let c = self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id));
+        // 719.3b: a card judged as the prototyped spell it would become has the prototype's
+        // mana cost, power and toughness, and its colors ("red spells cost {1} less" for Blitz
+        // Automaton cast prototyped; found by XMage).
+        if self.casting_probe.get() == Some(id)
+            && self.probe_face.get() == Some(crate::cast::CastFace::Prototype)
+            && let Some(p) = self.state.object(id).and_then(|o| self.db.prototype_of(o.card))
+            && let Some(mut c) = c.clone()
+        {
+            let d = self.db.def(p);
+            c.mana_cost = d.mana_cost;
+            c.mana_value = d.mana_cost.map_or(0, |m| m.mana_value());
+            c.colors = colors_of(d.mana_cost);
+            (c.power, c.toughness) = (d.power, d.toughness);
+            return Some(c);
+        }
+        c
     }
 
     /// Creatures on the battlefield, in battlefield order.

@@ -281,6 +281,16 @@ fn cost_text(c: &tcg_ir::Cost) -> String {
 /// Whether activated ability `ability` of `card` is the one XMage names by `text`: the part
 /// before the colon is its cost; without a colon, the start of its cost, or a keyword's name
 /// (the keyword abilities' holder cards are named "keyword NAME"); "Equip" an attaching ability.
+/// The index of a Phyrexian mana part of the cost being paid, if one is owed.
+fn phyrexian_part(g: &Game) -> Option<u32> {
+    match g.decision_context()? {
+        tcg_kernel::DecisionContext::Pay { parts, .. } => {
+            parts.iter().find(|(_, p)| matches!(p, tcg_ir::CostPart::Phyrexian(_))).map(|(i, _)| *i)
+        }
+        _ => None,
+    }
+}
+
 fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &str) -> bool {
     let Some(d) = db.get(card) else { return false };
     let t = text.trim();
@@ -307,7 +317,8 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
     }
     match t.split_once(':') {
         Some((c, _)) => ours == norm(c) || same_cost(&cost_text(cost), c),
-        None => !norm(t).is_empty() && ours.starts_with(&norm(t)),
+        // Only the cost, or its start ("{2}, {T}, Sacrifice a creature" is all of ours).
+        None => !norm(t).is_empty() && (ours.starts_with(&norm(t)) || same_cost(&cost_text(cost), t)),
     }
 }
 
@@ -961,6 +972,23 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 match pick.or_else(|| legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned()) {
                     Some(r) if have < owed => r,
                     _ => Response::Done,
+                }
+            }
+            // 107.4f: XMage asks "pay 2 life?" for each Phyrexian symbol, and tests script the
+            // answer: `yes` pays the life (that part), `no` the mana.
+            DecisionKind::Pay { .. }
+                if matches!(choices[pl.0 as usize].front(), Some(Choice::Yes | Choice::No))
+                    && phyrexian_part(&g).is_some() =>
+            {
+                let i = phyrexian_part(&g).expect("a Phyrexian part");
+                match choices[pl.0 as usize].pop_front() {
+                    Some(Choice::Yes) if legal.contains(&Response::PayPart(i)) => Response::PayPart(i),
+                    _ => legal
+                        .iter()
+                        .find(|r| matches!(r, Response::Spend(_)))
+                        .or_else(|| legal.iter().find(|r| matches!(r, Response::PayPart(_))))
+                        .cloned()
+                        .unwrap_or_else(first),
                 }
             }
             DecisionKind::Pay { .. } => match legal

@@ -60,14 +60,11 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**XMage failures of ours** (2026-11-22: 766 of 792 runnable pass; `scripts/xmage-known.txt` has
+**XMage failures of ours** (2026-11-22: 771 of 792 runnable pass; `scripts/xmage-known.txt` has
 each failing test and its reason):
 - Engine:
-  - a generic cost reduction doesn't reduce a monocolored hybrid {2/W} paid as {2};
-  - castability doesn't apply cost reductions to a prototype cost (601.2f);
   - losing all abilities (later timestamp) doesn't remove an ability granted earlier by another
     permanent (613.7);
-  - `(copy-of t)` after t left the battlefield reads no last known information (608.2h; Mimic Vat);
   - `(new-object s)` misses a card that went to exile instead of the graveyard (It That Betrays);
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
   - simultaneous combat damage from several sources should trigger "is dealt damage" once per
@@ -77,7 +74,7 @@ each failing test and its reason):
 - Test runner: a scripted "no" for an optional object choice; "A^B" choices; a keyword chosen by
   name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
-- Not yet investigated: one Plow Through Reito test, Prepare (already prepared), Grist casting Gravecrawler, Esika's back face.
+- Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face.
 - Owner decisions: "last turn" on turn 1 (we transform Sage of Ancient Lore in the first upkeep;
   XMage doesn't; the CR doesn't say); digital-only mechanics (seek, conjure: Jukai Liberator,
   Wingsteed Trainer) are gap rows with no rule: quarantine them in

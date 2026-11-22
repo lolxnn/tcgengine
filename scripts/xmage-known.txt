@@ -6,15 +6,10 @@ abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: th
 continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0
 single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runner: a name queued for a choice the engine made itself is spent on a later yes/no
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
-abilities/keywords/PrepareTest.java::alreadyPreparedPermanentCanStillPayPrepareAbilityCost	to investigate (newly runnable with tier 2)
-abilities/keywords/PrototypeTest.java::testColorCostReduction	engine: castability doesn't apply cost reductions to the prototype cost (601.2f)
 abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility	engine: losing all abilities (later timestamp) doesn't remove an ability granted earlier by another permanent (613.7)
 control/ItThatBetraysTest.java::testExileItThatBetraysEffect	engine: (new-object s) doesn't find a card that went to exile instead of the graveyard (Rest in Peace)
-copy/MimicVatTest.java::TestClone	engine: (copy-of t) after t left the battlefield reads no last known information (608.2h)
-copy/MimicVatTest.java::TestPhyrexianMetamorph	engine: (copy-of t) after t left the battlefield reads no last known information (608.2h)
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility	engine: a copy entering doesn't make the copied card's as-enters choice (614.12)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide	to investigate: Esika's back face (The Prismatic Bridge) isn't cast
-cost/modification/MonohybridCostReduceTest.java::test_CostReduction_First	engine: generic cost reduction doesn't reduce a monocolored hybrid {2/W} paid as {2}
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkDoNotChooseArtifactControlled	runner: a scripted (choice A no) isn't applied to an optional object choice
 single/clu/SludgeTitanTest.java::testBoth_ChooseTwo	runner: the choice "A^B" (two picks in one) isn't split
 single/mh3/GristVoraciousLarvaTest.java::test_CastGravecrawler_Trigger	to investigate (newly runnable with tier 2: cast from the graveyard)

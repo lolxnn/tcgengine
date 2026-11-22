@@ -591,6 +591,8 @@ impl Game {
             .cast_modes(p, o)
             .into_iter()
             .filter(|mode| {
+                // The probes below judge the card as the spell this way makes it (719.3b).
+                self.probe_face.set(Some(mode.face));
                 let mut cost = extra.cloned().unwrap_or_default();
                 for (_, oc) in optional {
                     cost.parts.extend(oc.parts.iter().cloned());
@@ -632,6 +634,7 @@ impl Game {
                 let ok = self.afford(p, ctx, &cost, None) != Afford::Unpayable;
                 self.casting_probe.set(None);
                 self.convoking.set(None);
+                self.probe_face.set(None);
                 ok
             })
             .collect();
@@ -769,7 +772,22 @@ impl Game {
         // 903.8: the commander tax is an additional cost; 601.2f: increases, then reductions; the
         // generic part can't go below {0}.
         m.generic += self.commander_tax(card);
-        m.generic = m.generic.saturating_add_signed(self.cost_change(card));
+        let change = self.cost_change(card);
+        // A reduction beyond the generic part reduces monocolored hybrid symbols paid with
+        // generic mana (107.4e; Reaper King ruling 2008-05-01: only "if you've chosen a method
+        // of paying for it that includes generic mana"). That method is taken for as many as the
+        // rest of the reduction covers: what remains of each ({1} or {0}) is payable by any mana,
+        // its color included, so it is never worse than the colored way and asks nothing.
+        let mut left = (-change).max(0) as u32;
+        left = left.saturating_sub(m.generic);
+        for c in 0..5 {
+            while left > 0 && m.twobrid[c] > 0 {
+                m.twobrid[c] -= 1;
+                m.generic += 2;
+                left -= left.min(2);
+            }
+        }
+        m.generic = m.generic.saturating_add_signed(change);
         // 107.3: each X is the announced value ("spend only black mana on X": colored pips).
         let x = m.x * self.state.stack_data(card).map_or(0, |d| d.x);
         match self.spell_program(card).and_then(|(_, p)| p.header.x_color) {

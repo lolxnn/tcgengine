@@ -2503,3 +2503,29 @@ fn trigger_granted_by_a_resolved_spell_fires() {
     assert_eq!(d.game.life(P1), 19);
     assert_eq!(d.game.life(P0), 25, "the granted trigger resolved");
 }
+
+/// 107.4e, 601.2f: a generic cost reduction beyond the generic part reduces monocolored hybrid
+/// symbols paid with generic mana (Reaper King ruling 2008-05-01; found by XMage): {2/W}{2/U}
+/// with {3} of reduction costs {1}, payable by any mana.
+/// CR: 107.4e, 601.2f
+#[test]
+fn reduction_reaches_monocolored_hybrid_paid_as_generic() {
+    let src = r#"(card "Twin Twobrid" (cost {2/W}{2/U}) (types artifact))
+(card "Discounter" (cost {0}) (types artifact)
+  (static (cost-reduction (and artifact (not (is this))) 3)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Twin Twobrid"], battlefield: vec!["Discounter", "Mountain"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Twin Twobrid", false);
+    assert!(legal(&d).contains(&Response::Cast(o)), "castable with one Mountain");
+    d.answer(Response::Cast(o));
+    d.pay(vec![]);
+    assert_eq!(d.game.stack_len(), 1, "cast for {{1}}");
+    let mountain = d.find(P0, "Mountain", true);
+    assert!(
+        d.game.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == mountain && x.tapped),
+        "the Mountain paid it"
+    );
+}

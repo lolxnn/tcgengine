@@ -63,6 +63,7 @@ abilities/keywords/ParleyTest.java::testTwoMana
 abilities/keywords/PersistTest.java::testInteractionWithLifelink
 abilities/keywords/PersistTest.java::testMeliraSylvokOutcast
 abilities/keywords/PlotTest.java::TestSharpshooterTrigger
+abilities/keywords/PrepareTest.java::alreadyPreparedPermanentCanStillPayPrepareAbilityCost
 abilities/keywords/PrepareTest.java::canChoosePrepareSpellAsCardName
 abilities/keywords/PrepareTest.java::costIncreaseAppliesToPrepareSpell
 abilities/keywords/PrepareTest.java::currentControllerCanCastPrepareCopy
@@ -81,6 +82,7 @@ abilities/keywords/PrototypeTest.java::testAbilityRemovalPre
 abilities/keywords/PrototypeTest.java::testBlink
 abilities/keywords/PrototypeTest.java::testClonePrototype
 abilities/keywords/PrototypeTest.java::testCloneRegular
+abilities/keywords/PrototypeTest.java::testColorCostReduction
 abilities/keywords/PrototypeTest.java::testHumility
 abilities/keywords/PrototypeTest.java::testMetamorphCopyA
 abilities/keywords/PrototypeTest.java::testMetamorphCopyB
@@ -229,6 +231,8 @@ copy/CloneTest.java::testCard3
 copy/CopyOfDoubleFacedCardTest.java::test_CreaturesBecomeCopiesOfRevealedCard_DeceiverOfForm
 copy/CryptoplasmTest.java::testTransform
 copy/CryptoplasmTest.java::testTransformMultipleTime
+copy/MimicVatTest.java::TestClone
+copy/MimicVatTest.java::TestPhyrexianMetamorph
 copy/MirrorworksTest.java::TestCopyWithoutLand
 copy/MirrorworksTest.java::TestCorrectCopy
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility2
@@ -260,6 +264,7 @@ cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Playable_AsLand
 cost/modification/CostModificationTest.java::AnimarSoulOfElementsTest
 cost/modification/CostModificationTest.java::testCostReductionWithManaSourceRestrictionWorking
 cost/modification/CostReductionConditionPlayableTest.java::test_OpponentsControlCreatures_LashwhipPredator
+cost/modification/MonohybridCostReduceTest.java::test_CostReduction_First
 cost/modification/ThaliaGuardianOfThrabenTest.java::testShouldHaveEnoughMana
 cost/modification/ThaliaGuardianOfThrabenTest.java::testShouldNotHaveEnoughMana
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkChooseArtifact
