@@ -1,0 +1,7 @@
+name: Fully Grown
+oracle_id: c98163f4-4a78-43f8-9855-4a23ebb9ceeb
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+3 until end of turn. Put a trample counter on it.

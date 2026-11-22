@@ -1,0 +1,7 @@
+name: Thousand-Year Storm
+oracle_id: dd4cf149-2fae-40e5-b50b-639f6bcec65e
+layout: normal
+mana_cost: {4}{U}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast an instant or sorcery spell, copy it for each other instant and sorcery spell you've cast before it this turn. You may choose new targets for the copies.

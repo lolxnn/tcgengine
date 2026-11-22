@@ -1,0 +1,19 @@
+(card "Heroic Return"
+  (oracle-id "4b7a8c05-15cd-452e-b9fc-83800e81793d")
+  (cost {5}{W})
+  (types instant)
+  ; This spell costs {2} less to cast if a creature is attacking you.
+  ; (An attacker attacks you when its defending player is you and its attack target isn't a
+  ; permanent, as Mirkwood Trapper counts it.)
+  (static :zone stack
+    :if (> (sum-over a (permanents (and creature attacking))
+             (* (- 1 (count (except you (defending-player a))))
+                (- 1 (count (permanents (is (attack-target a)))))))
+           0)
+    (cost-reduction (is this) 2))
+  ; Return target creature card from your graveyard to the battlefield. If a Hero enters this way, it enters with two additional +1/+1 counters on it.
+  (spell
+    (target t (cards-in you graveyard creature))
+    (if (holds t (subtype hero))
+      (move t :to battlefield :with-counters +1/+1 2)
+      :else (move t :to battlefield))))

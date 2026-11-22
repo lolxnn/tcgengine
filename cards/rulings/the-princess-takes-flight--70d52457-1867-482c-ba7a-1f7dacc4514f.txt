@@ -1,0 +1,5 @@
+name: The Princess Takes Flight
+oracle_id: 70d52457-1867-482c-ba7a-1f7dacc4514f
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If The Princess Takes Flight's first chapter ability exiled more than one creature (usually because the ability was copied), its third chapter ability will return all of the exiled cards to the battlefield under their owners' control.

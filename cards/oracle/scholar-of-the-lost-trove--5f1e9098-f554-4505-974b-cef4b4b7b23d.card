@@ -1,0 +1,19 @@
+(card "Scholar of the Lost Trove"
+  (oracle-id "5f1e9098-f554-4505-974b-cef4b4b7b23d")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may cast target instant, sorcery, or artifact card from your graveyard without paying its mana cost. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (or instant sorcery artifact)))
+    (may :by you
+      ; (The card's types are read before it's cast: the card leaves the graveyard as it's cast.)
+      (if (holds t (or instant sorcery))
+        (together
+          (as s (play-free t))
+          (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h)))))
+        :else
+        (play-free t)))))

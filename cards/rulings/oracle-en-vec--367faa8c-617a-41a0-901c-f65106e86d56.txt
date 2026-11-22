@@ -1,0 +1,5 @@
+name: Oracle en-Vec
+oracle_id: 367faa8c-617a-41a0-901c-f65106e86d56
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The way the card works is that the target player chooses which creatures will attack on their next turn. Creatures which are chosen to attack, but do not attack, are destroyed at the end of that turn. Creatures which are not chosen to be attackers are not affected in any way other than being unable to attack.

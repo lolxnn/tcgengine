@@ -1,0 +1,9 @@
+name: Spellweaver Volute
+oracle_id: 3d92e5ce-9d30-4203-9f84-6c36117440cf
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant instant card in a graveyard
+  Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and attach this Aura to another instant card in a graveyard.
+keywords: Enchant

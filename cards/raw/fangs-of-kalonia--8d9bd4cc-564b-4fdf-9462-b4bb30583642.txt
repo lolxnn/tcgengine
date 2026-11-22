@@ -1,0 +1,9 @@
+name: Fangs of Kalonia
+oracle_id: 8d9bd4cc-564b-4fdf-9462-b4bb30583642
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on each creature that had a +1/+1 counter put on it this way.
+  Overload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload, Double

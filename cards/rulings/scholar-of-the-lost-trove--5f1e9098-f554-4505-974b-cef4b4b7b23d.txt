@@ -1,0 +1,8 @@
+name: Scholar of the Lost Trove
+oracle_id: 5f1e9098-f554-4505-974b-cef4b4b7b23d
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2020-06-23 (wotc): If you cast a spell “without paying its mana cost,” you can’t choose to cast it for any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, those must be paid to cast the spell.
+- 2020-06-23 (wotc): If you cast an artifact spell this way, it won’t be exiled if it would be put into your graveyard this turn.
+- 2020-06-23 (wotc): If you wish to cast the target card, you must cast it while the triggered ability is resolving. You can’t cast it later in the turn.

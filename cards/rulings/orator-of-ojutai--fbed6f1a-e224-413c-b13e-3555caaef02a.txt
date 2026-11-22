@@ -1,0 +1,7 @@
+name: Orator of Ojutai
+oracle_id: fbed6f1a-e224-413c-b13e-3555caaef02a
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): If one of these spells is copied, the controller of the copy will get the “Dragon bonus” only if a Dragon card was revealed as an additional cost. The copy wasn’t cast, so whether you controlled a Dragon won’t matter.
+- 2015-02-25 (wotc): If you don’t reveal a Dragon card from your hand, you must control a Dragon as you are finished casting the spell to get the bonus. For example, if you lose control of your only Dragon while casting the spell (because, for example, you sacrificed it to activate a mana ability), you won’t get the bonus.
+- 2015-02-25 (wotc): You can’t reveal more than one Dragon card to multiply the bonus. There is also no additional benefit for both revealing a Dragon card as an additional cost and controlling a Dragon as you cast the spell.

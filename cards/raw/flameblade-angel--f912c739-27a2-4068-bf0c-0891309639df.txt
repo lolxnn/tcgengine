@@ -1,0 +1,10 @@
+name: Flameblade Angel
+oracle_id: f912c739-27a2-4068-bf0c-0891309639df
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever a source an opponent controls deals damage to you or a permanent you control, you may have this creature deal 1 damage to that source's controller.
+keywords: Flying

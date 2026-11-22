@@ -1,0 +1,7 @@
+name: Activated Sleeper
+oracle_id: e12da2a1-e390-4487-b154-69e439cb7b05
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If the chosen creature card has {X} in its mana cost, X is considered to be zero.
+- 2022-09-09 (wotc): Treat Activated Sleeper as though it were the chosen card entering the battlefield, except it's also a Phyrexian. Any "As [this creature] enters the battlefield," "[This creature] enters the battlefield with," and "When [this creature] enters the battlefield" abilities of the chosen card will work.
+- 2022-09-09 (wotc): You don't have to choose a card to copy. If you don't, Activated Sleeper enters the battlefield as a 0/0 creature and is probably put into your graveyard immediately, unless something is increasing its toughness to keep it alive.

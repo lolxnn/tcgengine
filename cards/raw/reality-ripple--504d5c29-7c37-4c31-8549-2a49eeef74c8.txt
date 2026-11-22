@@ -1,0 +1,7 @@
+name: Reality Ripple
+oracle_id: 504d5c29-7c37-4c31-8549-2a49eeef74c8
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Target artifact, creature, or land phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before its controller untaps during their next untap step.)

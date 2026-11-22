@@ -1,0 +1,15 @@
+(card "Mage Duel"
+  (oracle-id "763882f9-a7ad-4fb1-bdf4-c9a158d4b68e")
+  (cost {2}{G})
+  (types sorcery)
+  ; This spell costs {2} less to cast if you've cast another instant or sorcery spell this turn.
+  (static :zone stack
+    :if (>= (this-turn (casts s (and (or instant sorcery) (not (is this))) :by you)) 1)
+    (cost-reduction (is this) 2))
+  ; Target creature you control gets +1/+2 until end of turn. Then it fights target creature you
+  ; don't control. (Each deals damage equal to its power to the other.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (effect :end-of-turn (affect a (modify-pt 1 2)))
+    (fight a b)))

@@ -1,0 +1,11 @@
+name: Rattleclaw Mystic
+oracle_id: 84c9d8b8-8dd9-41fc-a2b6-af1ffb9090f9
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Shaman
+power/toughness: 2/1
+oracle_text:
+  {T}: Add {G}, {U}, or {R}.
+  Morph {2} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  When this creature is turned face up, add {G}{U}{R}.
+keywords: Morph

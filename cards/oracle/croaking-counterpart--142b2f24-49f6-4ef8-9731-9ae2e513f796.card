@@ -1,0 +1,10 @@
+(card "Croaking Counterpart"
+  (oracle-id "142b2f24-49f6-4ef8-9731-9ae2e513f796")
+  (cost {1}{G}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.
+  (spell
+    (target t (permanents (and creature (not (subtype frog)))))
+    (create-token-copy t :except ((set-base-pt 1 1) (set-colors green) (set-subtypes frog))))
+  ; Flashback {3}{G}{U}
+  (keyword flashback {3}{G}{U}))

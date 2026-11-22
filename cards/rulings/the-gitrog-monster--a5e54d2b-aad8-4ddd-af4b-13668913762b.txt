@@ -1,0 +1,5 @@
+name: The Gitrog Monster
+oracle_id: a5e54d2b-aad8-4ddd-af4b-13668913762b
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): If multiple land cards are put into your graveyard at once, The Gitrog Monster's last ability triggers only once. This could happen because an effect put them there from your library at the same time (such as by a mill effect) or because they were destroyed at the same time (such as two land creatures that were dealt lethal combat damage).

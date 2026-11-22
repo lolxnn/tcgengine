@@ -1,0 +1,10 @@
+name: Conspiracy
+oracle_id: 775d284d-0884-4ae3-a1b5-2b2a50a895b4
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It does not replace any use of creature types in card text.
+- 2004-10-04 (wotc): This can grant a creature type to animated lands and artifacts that would otherwise have no creature type.
+- 2005-08-01 (wotc): "Legend" is no longer a creature type, and may not be chosen.
+- 2005-08-01 (wotc): If you choose Wall, then your creatures can still attack because creature types don't confer abilities such as defender (any more than, say, choosing creature type Bird would confer flying).
+- 2013-09-20 (wotc): Affected spells, cards, and creatures lose all of their other creature types.
+- 2017-09-29 (wotc): Replacement effects that modify creatures of a certain type as they enter the battlefield will apply (or not apply) after you apply this effect. For example, if Warrior is the chosen creature type and you control Bramblewood Paragon, a Runeclaw Bear would enter the battlefield with an additional +1/+1 counter.

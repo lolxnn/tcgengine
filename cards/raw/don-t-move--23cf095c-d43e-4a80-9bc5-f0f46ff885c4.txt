@@ -1,0 +1,7 @@
+name: Don't Move
+oracle_id: 23cf095c-d43e-4a80-9bc5-f0f46ff885c4
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all tapped creatures. Until your next turn, whenever a creature becomes tapped, destroy it.

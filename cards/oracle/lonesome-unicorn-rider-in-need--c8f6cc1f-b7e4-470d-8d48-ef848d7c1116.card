@@ -1,0 +1,17 @@
+(card "Lonesome Unicorn"
+  (oracle-id "c8f6cc1f-b7e4-470d-8d48-ef848d7c1116")
+  (cost {4}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Rider in Need {2}{W} — Sorcery — Adventure
+  (adventure "Rider in Need"
+    (cost {2}{W})
+    (types sorcery)
+    (subtypes adventure)
+    ; Create a 2/2 white Knight creature token with vigilance.
+    (spell
+      (create-tokens 1
+        (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2) (keyword vigilance))))))

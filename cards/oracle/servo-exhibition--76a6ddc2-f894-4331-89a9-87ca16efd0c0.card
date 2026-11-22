@@ -1,0 +1,7 @@
+(card "Servo Exhibition"
+  (oracle-id "76a6ddc2-f894-4331-89a9-87ca16efd0c0")
+  (cost {1}{W})
+  (types sorcery)
+  ; Create two 1/1 colorless Servo artifact creature tokens.
+  (spell
+    (create-tokens 2 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1)))))

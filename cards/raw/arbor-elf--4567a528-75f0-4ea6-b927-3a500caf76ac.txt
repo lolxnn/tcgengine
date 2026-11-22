@@ -1,0 +1,8 @@
+name: Arbor Elf
+oracle_id: 4567a528-75f0-4ea6-b927-3a500caf76ac
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Untap target Forest.

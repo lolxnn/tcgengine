@@ -1,0 +1,13 @@
+(card "Mongrel Pack"
+  (oracle-id "e1208d39-86e7-4eae-8dd6-b5bfb29def84")
+  (cost {3}{G})
+  (types creature)
+  (subtypes dog)
+  (pt 4 1)
+  ; When this creature dies during combat, create four 1/1 green Dog creature tokens.
+  ; (During combat: in any step of the combat phase, 506.1. The trigger resolves in the step it
+  ; triggered in, so checking it again on resolution changes nothing.)
+  (triggered (dies x (is this))
+    :if (or (during beginning-of-combat) (during declare-attackers) (during declare-blockers)
+            (during combat-damage) (during end-of-combat))
+    (create-tokens 4 (token "Dog" (types creature) (subtypes dog) (colors green) (pt 1 1)))))

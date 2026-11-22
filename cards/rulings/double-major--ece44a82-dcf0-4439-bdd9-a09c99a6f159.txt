@@ -1,0 +1,6 @@
+name: Double Major
+oracle_id: ece44a82-dcf0-4439-bdd9-a09c99a6f159
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If a creature spell is copied, it’s put onto the battlefield as a token as the spell resolves rather than putting the copy of the spell onto the battlefield. The rules that apply to a permanent spell becoming a permanent apply to a copy of a spell becoming a token.
+- 2021-04-16 (wotc): The token that a resolving copy of a spell becomes isn’t said to have been “created.”

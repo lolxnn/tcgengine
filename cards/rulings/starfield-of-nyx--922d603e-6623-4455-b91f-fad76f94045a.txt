@@ -1,0 +1,7 @@
+name: Starfield of Nyx
+oracle_id: 922d603e-6623-4455-b91f-fad76f94045a
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): A noncreature permanent that turns into a creature can attack, and its {T} abilities can be activated, only if its controller has continuously controlled that permanent since the beginning of their most recent turn. It doesn’t matter how long the permanent has been a creature.
+- 2015-06-22 (wotc): If the first ability returns an Aura card to the battlefield, you choose what that Aura will enchant as it enters the battlefield. If the Aura can’t legally enchant anything, it stays in the graveyard.
+- 2015-06-22 (wotc): Note that if an Aura is returned to the battlefield this way, whatever the Aura enchants isn’t a target of Starfield of Nyx’s ability, nor is it a target of the Aura card itself. You could put an Aura onto the battlefield this way enchanting a creature with hexproof controlled by an opponent, for example.

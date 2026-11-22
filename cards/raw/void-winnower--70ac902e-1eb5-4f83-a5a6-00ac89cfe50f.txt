@@ -1,0 +1,9 @@
+name: Void Winnower
+oracle_id: 70ac902e-1eb5-4f83-a5a6-00ac89cfe50f
+layout: normal
+mana_cost: {9}
+type_line: Creature — Eldrazi
+power/toughness: 11/9
+oracle_text:
+  Your opponents can't cast spells with even mana values. (Zero is even.)
+  Your opponents can't block with creatures with even mana values.

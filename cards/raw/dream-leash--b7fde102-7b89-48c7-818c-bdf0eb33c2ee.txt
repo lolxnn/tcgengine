@@ -1,0 +1,10 @@
+name: Dream Leash
+oracle_id: b7fde102-7b89-48c7-818c-bdf0eb33c2ee
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant permanent
+  You can't choose an untapped permanent as this spell's target as you cast it.
+  You control enchanted permanent.
+keywords: Enchant

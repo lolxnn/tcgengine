@@ -1,0 +1,7 @@
+name: Feast of the Victorious Dead
+oracle_id: 7e4e1d13-db1a-48e5-9b5f-f3e71d10c23e
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): If no creatures have died by the time your end step begins, the ability of Feast of the Victorious Dead won't trigger at all. Provided the ability does trigger, it will count the number of creatures that have died as the ability resolves. In other words, creatures that die in response to the ability will count as long as at least one died previously to have the ability trigger in the first place.
+- 2023-05-12 (wotc): The ability doesn't target any creatures. You choose how the counters are distributed as the ability resolves.
+- 2023-05-12 (wotc): The ability will count any creature that died, including token creatures. For nontoken creatures that died, it doesn't matter if the cards are still in the graveyard.

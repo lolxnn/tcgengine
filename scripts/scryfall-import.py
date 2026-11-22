@@ -28,6 +28,7 @@ import scryfall_bulk  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEADERS = {'User-Agent': 'tcg-engine-importer/0.1', 'Accept': 'application/json'}
+NOT_CARDS = ('token', 'double_faced_token', 'art_series', 'emblem')  # layouts that aren't cards
 _last = [0.0]
 _count = [0]
 
@@ -105,7 +106,10 @@ def image(card):
 def import_cards(names, list_name):
     """Single cards by exact name, from the oracle_cards bulk file: no API request at all."""
     wanted = set(names)
-    found = {c['name']: c for c in scryfall_bulk.records('oracle_cards') if c['name'] in wanted}
+    # A token or an art-series card can share a real card's name (Heart-Piercer Manticore,
+    # Draugr Necromancer): never pick one.
+    found = {c['name']: c for c in scryfall_bulk.records('oracle_cards')
+             if c['name'] in wanted and c['layout'] not in NOT_CARDS}
     missing = sorted(wanted - set(found))
     if missing:
         sys.exit(f'not found: {missing}')

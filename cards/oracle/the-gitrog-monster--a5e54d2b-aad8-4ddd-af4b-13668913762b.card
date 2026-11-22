@@ -1,0 +1,18 @@
+(card "The Gitrog Monster"
+  (oracle-id "a5e54d2b-aad8-4ddd-af4b-13668913762b")
+  (cost {3}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes frog horror)
+  (pt 6 6)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; At the beginning of your upkeep, sacrifice The Gitrog Monster unless you sacrifice a land.
+  (triggered (step-begins upkeep :of you)
+    (unless-pays you (cost (sacrifice s (permanents (and land (controlled-by you))))) (sacrifice this)))
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; Whenever one or more land cards are put into your graveyard from anywhere, draw a card.
+  ; (Ruling: several land cards put there at once trigger it once.)
+  (triggered (one-or-more (moves x (and land (not token) (owned-by you)) :to graveyard))
+    (draw you 1)))

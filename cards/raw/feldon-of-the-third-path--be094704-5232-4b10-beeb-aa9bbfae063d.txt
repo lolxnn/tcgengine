@@ -1,0 +1,8 @@
+name: Feldon of the Third Path
+oracle_id: be094704-5232-4b10-beeb-aa9bbfae063d
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 2/3
+oracle_text:
+  {2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.

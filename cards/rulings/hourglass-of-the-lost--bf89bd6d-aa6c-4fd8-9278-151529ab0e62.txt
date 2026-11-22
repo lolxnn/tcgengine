@@ -1,0 +1,5 @@
+name: Hourglass of the Lost
+oracle_id: bf89bd6d-aa6c-4fd8-9278-151529ab0e62
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If a card in your graveyard has {X} in its mana cost, X is considered to be 0.

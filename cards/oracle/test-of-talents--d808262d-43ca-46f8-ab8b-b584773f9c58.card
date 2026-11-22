@@ -1,0 +1,17 @@
+(card "Test of Talents"
+  (oracle-id "d808262d-43ca-46f8-ab8b-b584773f9c58")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target instant or sorcery spell. Search its controller's graveyard, hand, and library for any number of cards with the same name as that spell and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.
+  (spell
+    (target t (spells (or instant sorcery)))
+    (let p (controller-of t))
+    (counter t)
+    (let inhand (cards-in p hand (same-name-as t)))
+    (let others (union (cards-in p graveyard (same-name-as t)) (cards-in p library (same-name-as t))))
+    (choose ch inhand :by you :up-to (count inhand) :hidden)
+    (choose co others :by you :up-to (count others) :hidden)
+    (as eh (exile ch))
+    (exile co)
+    (shuffle p)
+    (draw p (count eh))))

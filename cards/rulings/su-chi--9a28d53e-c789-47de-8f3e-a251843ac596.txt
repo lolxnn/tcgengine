@@ -1,0 +1,5 @@
+name: Su-Chi
+oracle_id: 9a28d53e-c789-47de-8f3e-a251843ac596
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): You get the mana whether you want it or not. If you don’t spend it, it will disappear at the end of the current step (or phase).

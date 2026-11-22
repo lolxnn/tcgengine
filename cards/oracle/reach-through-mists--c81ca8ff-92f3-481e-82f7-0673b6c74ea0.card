@@ -1,0 +1,7 @@
+(card "Reach Through Mists"
+  (oracle-id "c81ca8ff-92f3-481e-82f7-0673b6c74ea0")
+  (cost {U})
+  (types instant)
+  (subtypes arcane)
+  ; Draw a card.
+  (spell (draw you 1)))

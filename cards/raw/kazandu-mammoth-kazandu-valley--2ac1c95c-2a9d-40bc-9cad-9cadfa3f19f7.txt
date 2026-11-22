@@ -1,0 +1,17 @@
+name: Kazandu Mammoth // Kazandu Valley
+oracle_id: 2ac1c95c-2a9d-40bc-9cad-9cadfa3f19f7
+layout: modal_dfc
+faces: 2
+face 1: Kazandu Mammoth
+  mana_cost: {1}{G}{G}
+  type_line: Creature — Elephant
+  power/toughness: 3/3
+  oracle_text:
+    Landfall — Whenever a land you control enters, this creature gets +2/+2 until end of turn.
+face 2: Kazandu Valley
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {G}.
+keywords: Landfall

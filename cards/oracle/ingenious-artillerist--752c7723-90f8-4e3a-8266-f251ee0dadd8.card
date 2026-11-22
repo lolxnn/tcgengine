@@ -1,0 +1,9 @@
+(card "Ingenious Artillerist"
+  (oracle-id "752c7723-90f8-4e3a-8266-f251ee0dadd8")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human artificer)
+  (pt 3 1)
+  ; Whenever one or more artifacts you control enter, this creature deals that much damage to each opponent.
+  (triggered (one-or-more (enters x (and artifact (controlled-by you))) :count n)
+    (together (for-each p (opponents) (damage this n p)))))

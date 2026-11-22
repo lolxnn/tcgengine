@@ -1,0 +1,8 @@
+(card "Reality Ripple"
+  (oracle-id "504d5c29-7c37-4c31-8549-2a49eeef74c8")
+  (cost {1}{U})
+  (types instant)
+  ; Target artifact, creature, or land phases out.
+  (spell
+    (target t (permanents (or artifact creature land)))
+    (phase-out t)))

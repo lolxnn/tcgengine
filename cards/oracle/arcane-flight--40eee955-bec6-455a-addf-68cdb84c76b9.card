@@ -1,0 +1,9 @@
+(card "Arcane Flight"
+  (oracle-id "40eee955-bec6-455a-addf-68cdb84c76b9")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  ; Enchanted creature gets +1/+1 and has flying.
+  (enchant creature)
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword flying)))))

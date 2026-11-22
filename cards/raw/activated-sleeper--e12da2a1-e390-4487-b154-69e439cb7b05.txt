@@ -1,0 +1,10 @@
+name: Activated Sleeper
+oracle_id: e12da2a1-e390-4487-b154-69e439cb7b05
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Phyrexian Shapeshifter
+power/toughness: 0/0
+oracle_text:
+  Flash
+  You may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.
+keywords: Flash

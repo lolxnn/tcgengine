@@ -1,0 +1,7 @@
+name: Graceful Takedown
+oracle_id: b580c6d8-f501-4623-843a-5bb2b638a339
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Any number of target enchanted creatures you control and up to one other target creature you control each deal damage equal to their power to target creature you don't control.

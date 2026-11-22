@@ -1,0 +1,9 @@
+name: Armory Mice
+oracle_id: 68f7d1bf-48c7-483e-b17f-a60008854b46
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Mouse
+power/toughness: 3/1
+oracle_text:
+  Celebration — This creature gets +0/+2 as long as two or more nonland permanents entered the battlefield under your control this turn.
+keywords: Celebration

@@ -1,0 +1,7 @@
+name: No Rest for the Wicked
+oracle_id: d03fd358-ff3f-45ab-9601-07dbb535cb51
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment
+oracle_text:
+  Sacrifice this enchantment: Return to your hand all creature cards in your graveyard that were put there from the battlefield this turn.

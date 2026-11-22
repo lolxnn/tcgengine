@@ -1,0 +1,9 @@
+name: Cyclonic Rift
+oracle_id: d75b9c82-1b49-4c3e-a1b5-aeef57d6644b
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Return target nonland permanent you don't control to its owner's hand.
+  Overload {6}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+keywords: Overload

@@ -1,0 +1,9 @@
+name: Blood Cultist
+oracle_id: 031ddf1e-afcf-4b09-8859-4df0f0ab5dcf
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: This creature deals 1 damage to target creature.
+  Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.

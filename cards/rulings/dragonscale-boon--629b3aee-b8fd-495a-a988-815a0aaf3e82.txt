@@ -1,0 +1,5 @@
+name: Dragonscale Boon
+oracle_id: 629b3aee-b8fd-495a-a988-815a0aaf3e82
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Dragonscale Boon can target any creature, including one that’s already untapped.

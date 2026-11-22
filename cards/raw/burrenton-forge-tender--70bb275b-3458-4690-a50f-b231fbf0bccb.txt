@@ -1,0 +1,10 @@
+name: Burrenton Forge-Tender
+oracle_id: 70bb275b-3458-4690-a50f-b231fbf0bccb
+layout: normal
+mana_cost: {W}
+type_line: Creature — Kithkin Wizard
+power/toughness: 1/1
+oracle_text:
+  Protection from red
+  Sacrifice this creature: Prevent all damage a red source of your choice would deal this turn.
+keywords: Protection

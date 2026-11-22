@@ -1,0 +1,9 @@
+(card "Banehound"
+  (oracle-id "63d846e2-4bef-4911-9508-273c75a4a040")
+  (cost {B})
+  (types creature)
+  (subtypes nightmare dog)
+  (pt 1 1)
+  ; Lifelink, haste
+  (keyword lifelink)
+  (keyword haste))

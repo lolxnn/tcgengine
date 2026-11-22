@@ -1,0 +1,11 @@
+(card "Sleep"
+  (oracle-id "9b93ff69-f195-4d72-8e1d-574c3e53bca8")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Tap all creatures target player controls. Those creatures don't untap during that player's
+  ; next untap step.
+  (spell
+    (target p (players))
+    (for-each c (permanents (and creature (controlled-by p)))
+      (tap c)
+      (effect (:through-next-untap-of p) (forbid (untaps u (is c) :untap-step))))))

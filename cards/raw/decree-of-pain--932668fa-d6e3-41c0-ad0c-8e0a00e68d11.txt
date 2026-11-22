@@ -1,0 +1,10 @@
+name: Decree of Pain
+oracle_id: 932668fa-d6e3-41c0-ad0c-8e0a00e68d11
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures. They can't be regenerated. Draw a card for each creature destroyed this way.
+  Cycling {3}{B}{B} ({3}{B}{B}, Discard this card: Draw a card.)
+  When you cycle this card, all creatures get -2/-2 until end of turn.
+keywords: Cycling

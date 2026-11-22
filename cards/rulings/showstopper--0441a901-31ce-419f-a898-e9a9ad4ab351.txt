@@ -1,0 +1,6 @@
+name: Showstopper
+oracle_id: 0441a901-31ce-419f-a898-e9a9ad4ab351
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Creatures that come under your control after Showstopper resolves won’t have the ability.
+- 2013-04-15 (wotc): If another player gains control of a creature you control after Showstopper resolves, and then later that turn that creature dies, the creature’s controller when it died controls the triggered ability. That player chooses a creature that one of their opponents controls as a target.

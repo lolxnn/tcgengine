@@ -1,0 +1,7 @@
+name: Fiery Justice
+oracle_id: 333809cb-e196-45f2-8a67-31374438e56e
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): If some (but not all) of the targets become illegal, the original division of damage still applies, but no damage is dealt to illegal targets. If all targets become illegal, including the target opponent for the life-gaining effect, Fiery Justice doesn't resolve. If each target for the damage-dealing effect becomes illegal while the target for the life-gaining effect remains legal, that player gains 5 life even though no damage is dealt.
+- 2017-03-14 (wotc): The target opponent for the life-gaining effect may also be a target for the damage-dealing effect. If this happens and the damage brings that player's life total to 0 or less, the life-gaining effect will raise their life total above 0 again before the player would lose the game.
+- 2017-03-14 (wotc): You choose how many targets Fiery Justice has and how the damage is divided as you cast it. Each target for its damage-dealing effect must receive at least 1 damage.

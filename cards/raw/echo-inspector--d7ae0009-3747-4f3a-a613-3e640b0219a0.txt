@@ -1,0 +1,10 @@
+name: Echo Inspector
+oracle_id: d7ae0009-3747-4f3a-a613-3e640b0219a0
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird Rogue
+power/toughness: 2/3
+oracle_text:
+  Flying
+  When this creature enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+keywords: Flying, Connive

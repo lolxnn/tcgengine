@@ -1,0 +1,5 @@
+name: Magma Pummeler
+oracle_id: 1a7c5807-afdc-4855-afd5-39839d96fc77
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If an amount of damage would be dealt to Magma Pummeler greater than the number of +1/+1 counters on it, all of that damage is prevented, and all of those counters are removed. In most cases, this will result in Magma Pummeler having 0 toughness, so it will be put into its owner's graveyard. Its reflexive triggered ability still triggers and it will still deal that much damage to any target.

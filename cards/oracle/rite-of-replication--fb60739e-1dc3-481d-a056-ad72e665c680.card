@@ -1,0 +1,10 @@
+(card "Rite of Replication"
+  (oracle-id "fb60739e-1dc3-481d-a056-ad72e665c680")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Kicker {5}
+  (keyword kicker {5})
+  ; Create a token that's a copy of target creature. If this spell was kicked, create five of those tokens instead.
+  (spell
+    (target t creature-permanent)
+    (if (kicked) (create-token-copy t :count 5) :else (create-token-copy t))))

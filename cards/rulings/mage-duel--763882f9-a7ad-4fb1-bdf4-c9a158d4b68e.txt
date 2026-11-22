@@ -1,0 +1,7 @@
+name: Mage Duel
+oracle_id: 763882f9-a7ad-4fb1-bdf4-c9a158d4b68e
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If the creature you control is an illegal target as Mage Duel tries to resolve, that creature won’t get +1/+2. If that creature is a legal target, but the one you don’t control isn’t, your creature will still get +1/+2. In both cases, no fight will happen and no creature will deal or be dealt damage.
+- 2021-04-16 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you’re paying, add any cost increases, then apply any cost reductions (such as that of Mage Duel). Mage Duel’s mana value is always 3, no matter what the total cost to cast it was.
+- 2021-04-16 (wotc): You can’t cast Mage Duel unless you choose both a creature you control and a creature you don’t control as targets.

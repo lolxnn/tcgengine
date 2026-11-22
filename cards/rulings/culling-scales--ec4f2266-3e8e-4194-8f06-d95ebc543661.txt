@@ -1,0 +1,8 @@
+name: Culling Scales
+oracle_id: ec4f2266-3e8e-4194-8f06-d95ebc543661
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If the lowest mana value is 3, Culling Scales can destroy itself.
+- 2004-12-01 (wotc): If the targeted permanent doesn't have the lowest mana value when the ability resolves, the ability doesn't resolve and the permanent isn't destroyed.
+- 2004-12-01 (wotc): Most tokens have a mana value of 0. A token that's a copy of another permanent or card has a mana value equal to that permanent or card's mana value.
+- 2004-12-01 (wotc): You choose the target. If there's more than one nonland permanent tied for lowest mana value, you choose which one to target.

@@ -1,0 +1,7 @@
+name: Barter in Blood
+oracle_id: 9167998d-5cac-47d7-99f2-f38122f7b8e7
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Barter in Blood doesn’t target any creatures and may be cast even if a player controls fewer than two creatures.
+- 2012-05-01 (wotc): If a player controls only one creature, that creature is sacrificed.
+- 2012-05-01 (wotc): The active player chooses which creatures will be sacrificed first, then each other player in turn order does the same. Then all creatures are sacrificed simultaneously.

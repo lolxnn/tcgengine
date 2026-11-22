@@ -1,0 +1,10 @@
+name: Diluvian Primordial
+oracle_id: f21ce158-2925-4658-ab7b-b73718d31965
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Avatar
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature enters, for each opponent, you may cast up to one target instant or sorcery card from that player's graveyard without paying its mana cost. If a spell cast this way would be put into a graveyard, exile it instead.
+keywords: Flying

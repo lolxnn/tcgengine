@@ -1,0 +1,7 @@
+name: Sudden Disappearance
+oracle_id: dbe28518-d795-4bc5-afa6-63c696c86fca
+layout: normal
+mana_cost: {5}{W}
+type_line: Sorcery
+oracle_text:
+  Exile all nonland permanents target player controls. Return the exiled cards to the battlefield under their owner's control at the beginning of the next end step.

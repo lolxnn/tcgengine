@@ -1,0 +1,5 @@
+name: Bite Down
+oracle_id: 623903de-3c04-4745-9af3-d7ec9fb2574d
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If either target is an illegal target as Bite Down tries to resolve, the creature you control won't deal damage.

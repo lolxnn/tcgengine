@@ -1,0 +1,7 @@
+name: Fracturing Gust
+oracle_id: 011d4f47-c6fd-434b-98f2-2f558fbff40b
+layout: normal
+mana_cost: {2}{G/W}{G/W}{G/W}
+type_line: Instant
+oracle_text:
+  Destroy all artifacts and enchantments. You gain 2 life for each permanent destroyed this way.

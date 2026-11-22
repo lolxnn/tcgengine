@@ -1,0 +1,6 @@
+name: Felidar Guardian
+oracle_id: 33869ba6-13e5-4e48-8963-92f7965648fb
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): After the permanent returns to the battlefield, it will be a new object with no connection to the permanent that was exiled. It won’t have any additional abilities it may have had when it was exiled. Any +1/+1 counters on it or Auras attached to it are removed, and any Equipment will no longer be attached.
+- 2017-02-09 (wotc): If a creature token is exiled this way, it will cease to exist and will not return to the battlefield.

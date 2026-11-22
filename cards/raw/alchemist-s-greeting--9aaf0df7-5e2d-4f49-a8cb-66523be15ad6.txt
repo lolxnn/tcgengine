@@ -1,0 +1,9 @@
+name: Alchemist's Greeting
+oracle_id: 9aaf0df7-5e2d-4f49-a8cb-66523be15ad6
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Alchemist's Greeting deals 4 damage to target creature.
+  Madness {1}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

@@ -1,0 +1,12 @@
+(card "Drake Familiar"
+  (oracle-id "5d144825-594a-454b-9276-fe92e87c19c0")
+  (cost {1}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, sacrifice it unless you return an enchantment to its owner's hand.
+  (triggered (enters x (is this))
+    (choose a (permanents enchantment) :by you :up-to 1)
+    (if (exists a) (move a :to hand) :else (sacrifice this))))

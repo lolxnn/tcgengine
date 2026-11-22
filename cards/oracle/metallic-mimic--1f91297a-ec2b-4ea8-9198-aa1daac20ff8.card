@@ -1,0 +1,14 @@
+(card "Metallic Mimic"
+  (oracle-id "1f91297a-ec2b-4ea8-9198-aa1daac20ff8")
+  (cost {2})
+  (types artifact creature)
+  (subtypes shapeshifter)
+  (pt 2 1)
+  ; As this creature enters, choose a creature type.
+  ; This creature is the chosen type in addition to its other types.
+  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (affect this (add-subtype-value (chosen))))
+  ; Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.
+  (static
+    (replace (enters h (and creature other (controlled-by you) (subtype-value (chosen))))
+      (modify (with-counters +1/+1 1)))))

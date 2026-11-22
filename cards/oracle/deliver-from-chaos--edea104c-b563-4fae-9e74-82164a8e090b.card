@@ -1,0 +1,11 @@
+(card "Deliver from Chaos"
+  (oracle-id "edea104c-b563-4fae-9e74-82164a8e090b")
+  (cost {3}{W}{B})
+  (types instant)
+  ; Exile target artifact or creature. Create X 1/1 colorless Borg artifact creature tokens, where X is that permanent's mana value.
+  ; (Its mana value as it last existed on the battlefield, 608.2h.)
+  (spell
+    (target t (permanents (or artifact creature)))
+    (exile t)
+    (create-tokens (mana-value t)
+      (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1)))))

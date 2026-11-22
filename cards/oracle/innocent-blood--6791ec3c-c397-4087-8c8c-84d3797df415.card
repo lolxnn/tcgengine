@@ -1,0 +1,10 @@
+(card "Innocent Blood"
+  (oracle-id "6791ec3c-c397-4087-8c8c-84d3797df415")
+  (cost {B})
+  (types sorcery)
+  ; Each player sacrifices a creature of their choice.
+  (spell
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))))

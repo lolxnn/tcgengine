@@ -1,0 +1,16 @@
+(card "Glasswing Grace"
+  (oracle-id "3a3e8c9b-e458-4661-980d-0a84a4c2452b")
+  (layout modal-dfc)
+  (cost {3}{W/B}{W/B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2 and has flying and lifelink.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword flying)) (add-ability (keyword lifelink))))
+  (back-face "Age-Graced Chapel"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {W} or {B}.
+    (activated (cost (tap)) (add-mana you (one-of W B)))))

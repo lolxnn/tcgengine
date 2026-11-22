@@ -1,0 +1,9 @@
+(card "One with the Stars"
+  (oracle-id "0ab43fc3-53ec-4686-873d-8dbeee2634f4")
+  (cost {3}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature or enchantment
+  (enchant (or creature enchantment))
+  ; Enchanted permanent is an enchantment and loses all other card types.
+  (static (affect (enchanted) (set-types enchantment))))

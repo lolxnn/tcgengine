@@ -1,0 +1,7 @@
+name: Weeping Angel
+oracle_id: 1a89c623-c9c3-443c-bbd3-834767b6bdb8
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): As the first triggered ability of Weeping Angel resolves, it continues to be an artifact but will stop being both an Alien and an Angel until it becomes a creature again. It's just a statue, how dangerous could it be?
+- 2023-10-13 (wotc): Damage that is prevented never occurs, so any triggered abilities that trigger due to combat damage that would have been dealt by Weeping Angel won't trigger.
+- 2023-10-13 (wotc): If an opponent casts a creature spell with flash while Weeping Angel is attacking or blocking, it is removed from combat because it stops being a creature. However, any creatures that it was blocking are still considered blocked.

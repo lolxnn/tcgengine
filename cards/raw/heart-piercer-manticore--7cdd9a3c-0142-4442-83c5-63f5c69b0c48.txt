@@ -1,8 +1,0 @@
-name: Heart-Piercer Manticore
-oracle_id: 7cdd9a3c-0142-4442-83c5-63f5c69b0c48
-layout: token
-mana_cost: 
-type_line: Token Creature — Zombie Manticore
-power/toughness: 4/3
-oracle_text:
-  When Heart-Piercer Manticore enters the battlefield, you may sacrifice another creature. When you do, Heart-Piercer Manticore deals damage equal to that creature's power to any target.

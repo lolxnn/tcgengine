@@ -1,0 +1,6 @@
+(card "Glorious Anthem"
+  (oracle-id "e3886fe8-9b76-4613-8891-4ec74657c087")
+  (cost {1}{W}{W})
+  (types enchantment)
+  ; Creatures you control get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1))))

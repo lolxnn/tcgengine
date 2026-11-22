@@ -1,0 +1,9 @@
+name: Wild Growth
+oracle_id: 706ae742-1807-44b7-a4fa-f2e26f61519a
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Whenever enchanted land is tapped for mana, its controller adds an additional {G}.
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: River of Tears
+oracle_id: 8a83d284-75a0-4901-b7d9-c4b7586ee327
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): River of Tears produces {B} only after you've played a land, not after you've put a land onto the battlefield (such as with Evolving Wilds).
+- 2017-11-17 (wotc): The turn you play River of Tears, it will produce {B} when tapped for mana.

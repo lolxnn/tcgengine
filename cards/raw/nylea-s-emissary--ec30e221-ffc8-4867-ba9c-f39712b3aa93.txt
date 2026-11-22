@@ -1,0 +1,11 @@
+name: Nylea's Emissary
+oracle_id: ec30e221-ffc8-4867-ba9c-f39712b3aa93
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment Creature — Cat
+power/toughness: 3/3
+oracle_text:
+  Bestow {5}{G} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Trample
+  Enchanted creature gets +3/+3 and has trample.
+keywords: Trample, Bestow

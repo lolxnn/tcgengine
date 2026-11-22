@@ -1,0 +1,8 @@
+name: Su-Chi
+oracle_id: 9a28d53e-c789-47de-8f3e-a251843ac596
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 4/4
+oracle_text:
+  When this creature dies, add {C}{C}{C}{C}.

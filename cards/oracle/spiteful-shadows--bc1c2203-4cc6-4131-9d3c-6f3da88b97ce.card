@@ -1,0 +1,10 @@
+(card "Spiteful Shadows"
+  (oracle-id "bc1c2203-4cc6-4131-9d3c-6f3da88b97ce")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Whenever enchanted creature is dealt damage, it deals that much damage to its controller.
+  (triggered (dealt-damage :to-object (o (is (enchanted))) :amount n)
+    (damage o n (controller-of o))))

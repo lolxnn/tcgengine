@@ -1,0 +1,9 @@
+name: Jace's Machinations
+oracle_id: 89bd056d-8f5b-4d0e-b80a-58a984e21100
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Until end of turn, you may activate loyalty abilities of Jace planeswalkers you control on any player's turn any time you could cast an instant.
+  Empower Jace 8. (Put eight loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[−1]: Surveil 1" and "[−3]: Draw a card.")
+keywords: Surveil, Empower Jace

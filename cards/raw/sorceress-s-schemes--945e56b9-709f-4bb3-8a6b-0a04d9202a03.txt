@@ -1,0 +1,9 @@
+name: Sorceress's Schemes
+oracle_id: 945e56b9-709f-4bb3-8a6b-0a04d9202a03
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Return target instant or sorcery card from your graveyard or exiled card with flashback you own to your hand. Add {R}.
+  Flashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

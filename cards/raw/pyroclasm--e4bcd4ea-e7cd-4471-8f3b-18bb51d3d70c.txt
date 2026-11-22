@@ -1,0 +1,7 @@
+name: Pyroclasm
+oracle_id: e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Pyroclasm deals 2 damage to each creature.

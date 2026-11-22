@@ -1,0 +1,7 @@
+name: Krenko's Command
+oracle_id: 9cfe86ae-eebe-44aa-a956-4b3e9e621105
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Create two 1/1 red Goblin creature tokens.

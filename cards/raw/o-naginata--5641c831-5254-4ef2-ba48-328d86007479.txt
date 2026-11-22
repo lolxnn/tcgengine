@@ -1,0 +1,10 @@
+name: O-Naginata
+oracle_id: 5641c831-5254-4ef2-ba48-328d86007479
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  This Equipment can be attached only to a creature with power 3 or greater.
+  Equipped creature gets +3/+0 and has trample.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

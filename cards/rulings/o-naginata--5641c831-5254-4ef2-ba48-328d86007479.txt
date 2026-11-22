@@ -1,0 +1,7 @@
+name: O-Naginata
+oracle_id: 5641c831-5254-4ef2-ba48-328d86007479
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): O-Naginata becomes unattached if the equipped creature's power is reduced so that its power is 2 or less, including the +3/+0 from O-Naginata's effect, as state-based actions are checked.
+- 2020-08-07 (wotc): O-Naginata can become attached to a creature only if that creature's power is 3 or greater before O-Naginata is attached to it.
+- 2020-08-07 (wotc): O-Naginata's equip ability can target any creature you control—but if the creature's power is 2 or less, it won't become attached as it resolves.

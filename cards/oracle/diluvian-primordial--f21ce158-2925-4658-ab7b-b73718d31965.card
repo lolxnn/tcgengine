@@ -1,0 +1,18 @@
+(card "Diluvian Primordial"
+  (oracle-id "f21ce158-2925-4658-ab7b-b73718d31965")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes avatar)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, for each opponent, you may cast up to one target instant or sorcery
+  ; card from that player's graveyard without paying its mana cost. If a spell cast this way would
+  ; be put into a graveyard, exile it instead.
+  (triggered (enters x (is this))
+    (target ts (cards-in (opponents) graveyard (or instant sorcery))
+      :up-to (count (opponents)) :one-each owner)
+    (for-each o ts
+      (may :by you
+        (as s (play-free o))
+        (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h))))))))

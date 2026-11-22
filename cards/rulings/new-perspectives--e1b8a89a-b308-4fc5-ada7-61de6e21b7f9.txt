@@ -1,0 +1,7 @@
+name: New Perspectives
+oracle_id: e1b8a89a-b308-4fc5-ada7-61de6e21b7f9
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Certain older cards have variants of cycling, such as basic landcycling or Wizardcycling. New Perspectives gives these abilities an alternate activation cost as well.
+- 2017-04-18 (wotc): If you choose to pay New Perspectives’s alternate activation cost, you still discard the card with cycling to activate the ability.
+- 2017-04-18 (wotc): The card you wish to cycle counts when determining whether you have seven or more cards in hand.

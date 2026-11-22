@@ -1,0 +1,9 @@
+name: Arcbound Worker
+oracle_id: 6d9af084-cd5d-4242-b0f0-24a36d0a75d4
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Construct
+power/toughness: 0/0
+oracle_text:
+  Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+keywords: Modular

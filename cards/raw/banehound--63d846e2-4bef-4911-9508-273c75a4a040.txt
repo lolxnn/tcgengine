@@ -1,0 +1,9 @@
+name: Banehound
+oracle_id: 63d846e2-4bef-4911-9508-273c75a4a040
+layout: normal
+mana_cost: {B}
+type_line: Creature — Nightmare Dog
+power/toughness: 1/1
+oracle_text:
+  Lifelink, haste
+keywords: Lifelink, Haste

@@ -1,0 +1,10 @@
+name: Animate Dead
+oracle_id: c0d8fef4-65f4-4769-982d-b397d2b7e977
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature card in a graveyard
+  When this Aura enters, if it's on the battlefield, it loses "enchant creature card in a graveyard" and gains "enchant creature put onto the battlefield with this Aura." Return enchanted creature card to the battlefield under your control and attach this Aura to it. When this Aura leaves the battlefield, that creature's controller sacrifices it.
+  Enchanted creature gets -1/-0.
+keywords: Enchant

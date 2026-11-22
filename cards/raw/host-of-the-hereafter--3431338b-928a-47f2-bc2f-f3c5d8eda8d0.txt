@@ -1,0 +1,9 @@
+name: Host of the Hereafter
+oracle_id: 3431338b-928a-47f2-bc2f-f3c5d8eda8d0
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Creature — Zombie Warlock
+power/toughness: 2/2
+oracle_text:
+  This creature enters with two +1/+1 counters on it.
+  Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control.

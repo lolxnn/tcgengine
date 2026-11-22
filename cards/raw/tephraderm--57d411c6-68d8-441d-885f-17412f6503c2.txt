@@ -1,0 +1,9 @@
+name: Tephraderm
+oracle_id: 57d411c6-68d8-441d-885f-17412f6503c2
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Beast
+power/toughness: 4/5
+oracle_text:
+  Whenever a creature deals damage to this creature, this creature deals that much damage to that creature.
+  Whenever a spell deals damage to this creature, this creature deals that much damage to that spell's controller.

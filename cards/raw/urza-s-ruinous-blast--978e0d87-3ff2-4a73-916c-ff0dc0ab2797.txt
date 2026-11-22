@@ -1,0 +1,8 @@
+name: Urza's Ruinous Blast
+oracle_id: 978e0d87-3ff2-4a73-916c-ff0dc0ab2797
+layout: normal
+mana_cost: {4}{W}
+type_line: Legendary Sorcery
+oracle_text:
+  (You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)
+  Exile all nonland permanents that aren't legendary.

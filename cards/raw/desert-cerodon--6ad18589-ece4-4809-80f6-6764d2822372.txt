@@ -1,0 +1,9 @@
+name: Desert Cerodon
+oracle_id: 6ad18589-ece4-4809-80f6-6764d2822372
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Beast
+power/toughness: 6/4
+oracle_text:
+  Cycling {R} ({R}, Discard this card: Draw a card.)
+keywords: Cycling

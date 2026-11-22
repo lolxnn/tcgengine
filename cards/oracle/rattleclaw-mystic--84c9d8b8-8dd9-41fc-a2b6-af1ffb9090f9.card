@@ -1,0 +1,12 @@
+(card "Rattleclaw Mystic"
+  (oracle-id "84c9d8b8-8dd9-41fc-a2b6-af1ffb9090f9")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 1)
+  ; {T}: Add {G}, {U}, or {R}.
+  (activated (cost (tap)) (add-mana you (one-of G U R)))
+  ; Morph {2}
+  (keyword morph {2})
+  ; When this creature is turned face up, add {G}{U}{R}.
+  (triggered (turned-face-up x (is this)) (add-mana you {G}{U}{R})))

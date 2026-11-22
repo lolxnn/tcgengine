@@ -1,0 +1,10 @@
+name: Conspicuous Snoop
+oracle_id: f5d1bd3c-0e65-4999-a810-881b2389b40e
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Activated abilities contain a colon. They're generally written “[Cost]: [Effect].” Some keyword abilities are activated abilities and will have colons in their reminder text.
+- 2020-06-23 (wotc): If Conspicuous Snoop gains a set of linked activated abilities (for example, one ability that exiles a card and another that refers to the card “exiled with” the object), that link only lasts as long as Conspicuous Snoop has those abilities. If it loses the abilities and then regains them, the link is lost.
+- 2020-06-23 (wotc): If an activated ability of Goblin card on top of your library references the card it's printed on by name, treat Conspicuous Snoop's instance of that ability as though it referenced Conspicuous Snoop by name instead. For instance, if Conspicuous Snoop has Brash Taunter's ability, Conspicuous Snoop fights, not Brash Taunter.
+- 2020-06-23 (wotc): If the top card of your library changes while you're casting a spell, playing a land, or activating an ability, you don't reveal the new top card until you finish doing so. This means that if you cast the top card of your library, you can't look at the next one until you're done paying for that spell. While the top card isn't revealed, Conspicuous Snoop doesn't have any abilities of that card.
+- 2020-06-23 (wotc): You must follow the normal timing permissions and restrictions of the Goblin spells you cast from your library.
+- 2020-06-23 (wotc): You still pay all costs for a Goblin spell you cast from your library, including additional costs. You may also pay alternative costs.

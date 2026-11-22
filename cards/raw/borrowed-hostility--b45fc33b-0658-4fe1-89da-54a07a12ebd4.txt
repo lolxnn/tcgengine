@@ -1,0 +1,11 @@
+name: Borrowed Hostility
+oracle_id: b45fc33b-0658-4fe1-89da-54a07a12ebd4
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Escalate {3} (Pay this cost for each mode chosen beyond the first.)
+  Choose one or both —
+  • Target creature gets +3/+0 until end of turn.
+  • Target creature gains first strike until end of turn.
+keywords: Escalate

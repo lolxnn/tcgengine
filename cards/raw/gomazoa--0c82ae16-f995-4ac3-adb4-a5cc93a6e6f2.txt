@@ -1,0 +1,10 @@
+name: Gomazoa
+oracle_id: 0c82ae16-f995-4ac3-adb4-a5cc93a6e6f2
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Jellyfish
+power/toughness: 0/3
+oracle_text:
+  Defender, flying
+  {T}: Put this creature and each creature it's blocking on top of their owners' libraries, then those players shuffle.
+keywords: Flying, Defender

@@ -1,0 +1,6 @@
+name: See the Truth
+oracle_id: b23c1f40-291d-43b3-971d-97ded8b367cb
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If an effect copies See the Truth while it's on the stack, the copy wasn't cast at all, so you only get one of the cards it has you look at.
+- 2020-06-23 (wotc): See the Truth doesn't give you permission to cast it from a zone other than your hand. You'll need to find another way to do so.

@@ -1,0 +1,8 @@
+name: Footlight Fiend
+oracle_id: 77a5305a-2611-4a64-adb4-da131dcea233
+layout: normal
+mana_cost: {B/R}
+type_line: Creature — Devil
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, it deals 1 damage to any target.

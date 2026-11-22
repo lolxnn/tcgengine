@@ -1,0 +1,13 @@
+(card "Starfield of Nyx"
+  (oracle-id "922d603e-6623-4455-b91f-fad76f94045a")
+  (cost {4}{W})
+  (types enchantment)
+  ; At the beginning of your upkeep, you may return target enchantment card from your graveyard to the battlefield.
+  (triggered (step-begins upkeep :of you)
+    (target t (cards-in you graveyard enchantment))
+    (may :by you (move t :to battlefield)))
+  ; As long as you control five or more enchantments, each other non-Aura enchantment you control is a creature in addition to its other types and has base power and base toughness each equal to its mana value.
+  (static :if (>= (count (permanents (and enchantment (controlled-by you)))) 5)
+    (affect (permanents (and other enchantment (not (subtype aura)) (controlled-by you)))
+      (add-types creature)
+      (set-base-pt (mana-value it) (mana-value it)))))

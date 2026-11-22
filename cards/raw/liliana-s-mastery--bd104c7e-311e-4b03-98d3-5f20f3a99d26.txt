@@ -1,0 +1,8 @@
+name: Liliana's Mastery
+oracle_id: bd104c7e-311e-4b03-98d3-5f20f3a99d26
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Zombies you control get +1/+1.
+  When this enchantment enters, create two 2/2 black Zombie creature tokens.

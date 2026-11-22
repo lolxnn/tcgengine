@@ -1,0 +1,8 @@
+name: Mindclaw Shaman
+oracle_id: 018985f5-6a67-4f2f-855c-efa7254ad3f8
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Lizard Shaman
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, target opponent reveals their hand. You may cast an instant or sorcery spell from among those cards without paying its mana cost.

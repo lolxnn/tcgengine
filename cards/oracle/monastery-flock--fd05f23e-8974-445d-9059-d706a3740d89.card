@@ -1,0 +1,11 @@
+(card "Monastery Flock"
+  (oracle-id "fd05f23e-8974-445d-9059-d706a3740d89")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird)
+  (pt 0 5)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying)
+  ; Morph {U}
+  (keyword morph {U}))

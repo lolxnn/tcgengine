@@ -1,0 +1,9 @@
+name: Thieves' Auction
+oracle_id: 230ee0b4-eb75-457f-b171-72d585cfb5aa
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): An Aura put onto the battlefield this way does not target the permanent it is placed upon.
+- 2004-10-04 (wotc): In multi-player games, it affects all players and players make choices in turn order.
+- 2004-10-04 (wotc): Triggers from the permanents leaving the battlefield and then being put back onto the battlefield are not put on the stack until the entire effect is done.
+- 2004-10-04 (wotc): You can’t pick a card that can’t legally be returned to the battlefield. If there are no cards that can be legally returned, then you can’t pick one.
+- 2005-08-01 (wotc): If you choose an Aura, you can put it on any permanent it can legally enchant. If there is nothing it can legally enchant, it remains exiled, and it can still be chosen by you or another player later in the auction. If there comes a point where only Auras and no legal permanents left, they stay exiled permanently.

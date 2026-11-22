@@ -1,0 +1,12 @@
+(card "Scapeshift"
+  (oracle-id "c235015e-a7a9-4f8d-bf4a-cf68b3847f83")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (choose ls (permanents (and land (controlled-by you))) :by you
+      :up-to (count (permanents (and land (controlled-by you)))))
+    (as sac (sacrifice ls))
+    (search c you library land (count sac))
+    (move c :to battlefield :tapped)
+    (shuffle you)))

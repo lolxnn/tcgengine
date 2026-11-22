@@ -1,0 +1,6 @@
+name: Tormenting Voice
+oracle_id: f307b5b4-e949-4f69-8dc7-856e33a45a16
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): You must discard exactly one card to cast Tormenting Voice; you can't cast it without discarding a card, and you can't discard additional cards.
+- 2020-09-25 (wotc): You must discard exactly one card to cast Tormenting Voice; you can't cast it without discarding a card, and you can't discard additional cards.

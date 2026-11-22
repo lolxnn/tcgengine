@@ -1,0 +1,19 @@
+(card "Barrowgoyf"
+  (oracle-id "74c0164c-130f-4572-9066-626c77f6e2ff")
+  (cost {2}{B})
+  (types creature)
+  (subtypes lhurgoyf)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; Barrowgoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.
+  (static
+    (affect this
+      (cda-pt (card-types-among (cards-in (players) graveyard))
+        (+ (card-types-among (cards-in (players) graveyard)) 1))))
+  ; Whenever this creature deals combat damage to a player, you may mill that many cards. If you do, you may put a creature card from among them into your hand.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (may :by you
+      (as m (mill you n))
+      (choose c (objects graveyard (and (is m) creature)) :by you :up-to 1)
+      (move c :to hand))))

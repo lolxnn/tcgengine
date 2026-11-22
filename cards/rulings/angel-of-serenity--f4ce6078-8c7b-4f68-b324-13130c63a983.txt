@@ -1,0 +1,8 @@
+name: Angel of Serenity
+oracle_id: f4ce6078-8c7b-4f68-b324-13130c63a983
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If Angel of Serenity leaves the battlefield before its "enters" ability has resolved, its leaves-the-battlefield ability will trigger and do nothing. Then the "enters" ability will resolve and exile the targeted creatures and/or creature cards indefinitely.
+- 2013-01-24 (wotc): If a creature targeted by the "enters" ability dies before that ability resolves, it will become an illegal target even though it may be a creature card in a graveyard when the ability resolves. It won't be exiled.
+- 2013-01-24 (wotc): You choose the targets as part of putting the "enters" trigger on the stack. Because that ability includes "you may," you choose whether to exile the targets when the ability resolves.
+- 2013-01-24 (wotc): You choose up to three total targets from among other creatures on the battlefield and creature cards in graveyards. You may choose zero targets.

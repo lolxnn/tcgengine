@@ -1,0 +1,8 @@
+name: Bile Urchin
+oracle_id: 7d406aa7-636a-45c1-903f-11c2ce2ef3e3
+layout: normal
+mana_cost: {B}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Target player loses 1 life.

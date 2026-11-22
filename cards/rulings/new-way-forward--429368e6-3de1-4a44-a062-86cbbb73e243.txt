@@ -1,0 +1,6 @@
+name: New Way Forward
+oracle_id: 429368e6-3de1-4a44-a062-86cbbb73e243
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If another effect (or effects) modifies how much damage the chosen source would deal to you this turn, you choose the order in which any such effects, including the effect of New Way Forward, apply.
+- 2025-04-04 (wotc): New Way Forward doesn’t target any permanent or player. You choose a source as New Way Forward resolves.

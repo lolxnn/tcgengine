@@ -1,0 +1,6 @@
+name: Graceful Takedown
+oracle_id: b580c6d8-f501-4623-843a-5bb2b638a339
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If one of the target creatures you control is an illegal target as Graceful Takedown resolves (perhaps because it's no longer enchanted or is no longer on the battlefield), the remaining legal target creatures you control will still deal damage equal to their power.
+- 2023-09-01 (wotc): If the last target creature is an illegal target as Graceful Takedown resolves, or if all of the target creatures you control are illegal targets, no creature deals or is dealt damage.

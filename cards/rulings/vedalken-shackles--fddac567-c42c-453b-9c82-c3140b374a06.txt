@@ -1,0 +1,7 @@
+name: Vedalken Shackles
+oracle_id: fddac567-c42c-453b-9c82-c3140b374a06
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If Vedalken Shackles becomes untapped before its ability resolves, you won’t gain control of the creature.
+- 2004-12-01 (wotc): If Vedalken Shackles leaves the battlefield, it’s no longer tapped, so the control-changing effect ends.
+- 2004-12-01 (wotc): The creature’s power and the number of Islands you control matter only when the ability is activated and when it resolves. After that, only the fact that Vedalken Shackles remains tapped matters. If the creature stops being a creature, you’ll keep control of it.

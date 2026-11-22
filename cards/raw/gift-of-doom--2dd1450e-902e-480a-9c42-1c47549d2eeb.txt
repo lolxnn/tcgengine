@@ -1,0 +1,11 @@
+name: Gift of Doom
+oracle_id: 2dd1450e-902e-480a-9c42-1c47549d2eeb
+layout: normal
+mana_cost: {4}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has deathtouch and indestructible.
+  Morph—Sacrifice another creature. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  As this Aura is turned face up, you may attach it to a creature.
+keywords: Morph, Enchant

@@ -1,0 +1,8 @@
+(card "Soul Warden"
+  (oracle-id "f3fad295-1af2-4ecc-8546-b121ad6be27b")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Whenever another creature enters, you gain 1 life.
+  (triggered (enters x (and creature other)) (gain-life you 1)))

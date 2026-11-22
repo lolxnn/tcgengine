@@ -1,0 +1,10 @@
+name: Osseous Sticktwister
+oracle_id: 33c3a81a-6cea-48c9-b966-67084d96e74f
+layout: normal
+mana_cost: {1}{B}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  Delirium — At the beginning of your end step, if there are four or more card types among cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a permanent or discard a card this way.
+keywords: Delirium, Lifelink

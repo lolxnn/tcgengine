@@ -1,0 +1,5 @@
+name: Spreading Seas
+oracle_id: af32757c-9d3c-4f6c-a6fa-d5729a440382
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): The enchanted land loses its existing land types and any abilities printed on it. It now has the land type Island and has the ability to tap to produce {U}. Spreading Seas doesn't change the enchanted land's name or whether it's legendary, basic, or snow.

@@ -1,0 +1,8 @@
+name: Glimpse the Unthinkable
+oracle_id: 552f0163-a19d-4671-888f-044fc0354875
+layout: normal
+mana_cost: {U}{B}
+type_line: Sorcery
+oracle_text:
+  Target player mills ten cards.
+keywords: Mill

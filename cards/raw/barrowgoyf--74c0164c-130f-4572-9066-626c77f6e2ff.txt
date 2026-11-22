@@ -1,0 +1,11 @@
+name: Barrowgoyf
+oracle_id: 74c0164c-130f-4572-9066-626c77f6e2ff
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Lhurgoyf
+power/toughness: */1+*
+oracle_text:
+  Deathtouch, lifelink
+  Barrowgoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.
+  Whenever this creature deals combat damage to a player, you may mill that many cards. If you do, you may put a creature card from among them into your hand.
+keywords: Lifelink, Mill, Deathtouch

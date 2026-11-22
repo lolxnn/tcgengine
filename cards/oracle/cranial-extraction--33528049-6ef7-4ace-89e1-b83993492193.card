@@ -1,0 +1,15 @@
+(card "Cranial Extraction"
+  (oracle-id "33528049-6ef7-4ace-89e1-b83993492193")
+  (cost {3}{B})
+  (types sorcery)
+  (subtypes arcane)
+  ; Choose a nonland card name. Search target player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles.
+  ; (701.23b: in the hidden hand and library the searcher may fail to find some of them; the
+  ; graveyard is public, so all of its cards with that name are found.)
+  (spell
+    (target p (players))
+    (choose-card-name n :by you :of (not land))
+    (let hidden (union (cards-in p hand (named n)) (cards-in p library (named n))))
+    (choose cs hidden :by you :up-to (count hidden) :hidden)
+    (exile (union (cards-in p graveyard (named n)) cs))
+    (shuffle p)))

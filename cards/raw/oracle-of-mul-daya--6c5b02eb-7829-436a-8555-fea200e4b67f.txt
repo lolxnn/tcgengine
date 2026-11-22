@@ -1,0 +1,10 @@
+name: Oracle of Mul Daya
+oracle_id: 6c5b02eb-7829-436a-8555-fea200e4b67f
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 2/2
+oracle_text:
+  You may play an additional land on each of your turns.
+  Play with the top card of your library revealed.
+  You may play lands from the top of your library.

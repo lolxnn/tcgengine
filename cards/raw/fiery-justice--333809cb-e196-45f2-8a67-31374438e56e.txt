@@ -1,0 +1,7 @@
+name: Fiery Justice
+oracle_id: 333809cb-e196-45f2-8a67-31374438e56e
+layout: normal
+mana_cost: {R}{G}{W}
+type_line: Sorcery
+oracle_text:
+  Fiery Justice deals 5 damage divided as you choose among any number of targets. Target opponent gains 5 life.

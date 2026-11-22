@@ -1,0 +1,13 @@
+(card "Pulmonic Sliver"
+  (oracle-id "f578465d-f3a5-48da-bcab-cffbbdd88be8")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 3 3)
+  ; All Sliver creatures have flying.
+  (static (affect (permanents (and creature (subtype sliver))) (add-ability (keyword flying))))
+  ; All Slivers have "If this permanent would be put into a graveyard, you may put it on top of its owner's library instead."
+  (static
+    (affect (permanents (subtype sliver))
+      (add-ability
+        (static (replace (moves h (is this) :from battlefield :to graveyard) :may you (modify (to library))))))))

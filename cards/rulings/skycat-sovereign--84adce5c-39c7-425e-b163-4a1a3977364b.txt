@@ -1,0 +1,6 @@
+name: Skycat Sovereign
+oracle_id: 84adce5c-39c7-425e-b163-4a1a3977364b
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to Skycat Sovereign may become lethal if other creatures with flying you control leave the battlefield during that turn.
+- 2020-04-17 (wotc): Skycat Sovereign's first ability applies only while it's on the battlefield.

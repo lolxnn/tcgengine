@@ -1,0 +1,11 @@
+(card "Momentary Blink"
+  (oracle-id "a3ec6b5d-08ec-4ae0-b1db-c4b87a1849c7")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target creature you control, then return it to the battlefield under its owner's control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as e (exile t))
+    (move e :to battlefield))
+  ; Flashback {3}{U}
+  (keyword flashback {3}{U}))

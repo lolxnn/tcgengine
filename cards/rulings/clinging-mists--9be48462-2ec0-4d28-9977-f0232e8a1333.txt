@@ -1,0 +1,6 @@
+name: Clinging Mists
+oracle_id: 9be48462-2ec0-4d28-9977-f0232e8a1333
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): Clinging Mists doesn’t track the controller of the attacking creatures. If one of them changes controller before its previous controller’s next untap step, it won’t untap during its new controller’s next untap step.
+- 2011-01-22 (wotc): In most cases, attacking creatures will already be tapped. They still won’t untap during their controller’s next untap step.

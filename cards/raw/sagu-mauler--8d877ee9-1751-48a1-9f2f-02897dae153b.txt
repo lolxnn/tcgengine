@@ -1,0 +1,10 @@
+name: Sagu Mauler
+oracle_id: 8d877ee9-1751-48a1-9f2f-02897dae153b
+layout: normal
+mana_cost: {4}{G}{U}
+type_line: Creature — Beast
+power/toughness: 6/6
+oracle_text:
+  Trample, hexproof
+  Morph {3}{G}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph, Hexproof, Trample

@@ -1,0 +1,10 @@
+name: Thran Portal
+oracle_id: 926ce6a2-7bdd-4380-ac65-bc902ba0c284
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped unless you control two or fewer other lands.
+  As this land enters, choose a basic land type.
+  This land is the chosen type in addition to its other types.
+  Mana abilities of this land cost an additional 1 life to activate.

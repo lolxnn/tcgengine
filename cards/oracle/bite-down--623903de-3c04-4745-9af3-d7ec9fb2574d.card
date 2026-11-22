@@ -1,0 +1,9 @@
+(card "Bite Down"
+  (oracle-id "623903de-3c04-4745-9af3-d7ec9fb2574d")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control deals damage equal to its power to target creature or planeswalker you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and (or creature planeswalker) (not (controlled-by you)))))
+    (damage a (power a) b)))

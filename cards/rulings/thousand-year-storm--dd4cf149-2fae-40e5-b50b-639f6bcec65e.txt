@@ -1,0 +1,14 @@
+name: Thousand-Year Storm
+oracle_id: dd4cf149-2fae-40e5-b50b-639f6bcec65e
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Copies are created even if the spell that caused Thousand-Year Storm's ability to trigger has been countered by the time that ability resolves. The copies resolve before the original spell.
+- 2018-10-05 (wotc): If an effect instructs you to cast multiple spells, they're cast one at a time in any order.
+- 2018-10-05 (wotc): If the spell has damage divided as it was cast, the division can't be changed (although the targets receiving that damage still can). The same is true of spells that distribute counters.
+- 2018-10-05 (wotc): If the spell that's copied has an X whose value was determined as it was cast, the copies will have the same value of X.
+- 2018-10-05 (wotc): If the spell that's copied is modal (that is, it says "Choose one —" or the like), the copies will have the same mode or modes. You can't choose different ones.
+- 2018-10-05 (wotc): Spells you've cast that were countered were still cast, and so will add copies when Thousand-Year Storm's ability resolves for later spells in the turn.
+- 2018-10-05 (wotc): The copies that Thousand-Year Storm's ability creates are created on the stack, so they're not "cast." Abilities that trigger when a player casts a spell (such as that of Thousand-Year Storm itself) won't trigger.
+- 2018-10-05 (wotc): The copies will have the same targets as the spell they're copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. The new targets must be legal.
+- 2018-10-05 (wotc): Thousand-Year Storm's ability will copy any instant or sorcery spell, not just one with targets.
+- 2018-10-05 (wotc): You can't choose to pay any additional costs for the copies. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copy too.

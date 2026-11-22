@@ -1,0 +1,19 @@
+(card "See the Truth"
+  (oracle-id "b23c1f40-291d-43b3-971d-97ded8b367cb")
+  (cost {1}{U})
+  (types sorcery)
+  ; Look at the top three cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order. If this spell was cast from anywhere other than your hand, put each of those cards into your hand instead.
+  ; (A copy wasn't cast, so it gets only one card, ruling 2020-06-23: the zones are listed
+  ; rather than negating `(cast-from hand)`.)
+  (spell
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (if (holds this (or (cast-from library) (cast-from graveyard) (cast-from exile) (cast-from command)))
+      (move top :to hand)
+      :else
+      (together
+        (choose c top :by you :hidden)
+        (move c :to hand)
+        (let rest (objects library (and (is top) (not (is c)))))
+        (choose order rest :by you :count (count rest) :hidden :in-order)
+        (move order :to library :position bottom)))))

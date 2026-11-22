@@ -1,0 +1,17 @@
+(card "Swift Warkite"
+  (oracle-id "0df3444c-ae29-4fcc-bf46-4edf52b90e30")
+  (cost {4}{B}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may put a creature card with mana value 3 or less from your hand or graveyard onto the battlefield. That creature gains haste. Return it to your hand at the beginning of the next end step.
+  (triggered (enters x (is this))
+    (choose c
+      (union (cards-in you hand (and creature (mana-value <= 3)))
+             (cards-in you graveyard (and creature (mana-value <= 3))))
+      :by you :up-to 1)
+    (as m (move c :to battlefield))
+    (effect :forever (affect m (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (move m :to hand))))

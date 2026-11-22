@@ -1,0 +1,10 @@
+name: Serra Paragon
+oracle_id: ecd8d7f4-7b11-4097-afc0-ef3c81edd90c
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Once during each of your turns, you may play a land from your graveyard or cast a permanent spell with mana value 3 or less from your graveyard. If you do, it gains "When this permanent is put into a graveyard from the battlefield, exile it and you gain 2 life."
+keywords: Flying

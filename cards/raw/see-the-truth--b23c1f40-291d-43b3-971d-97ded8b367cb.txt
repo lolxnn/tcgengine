@@ -1,0 +1,7 @@
+name: See the Truth
+oracle_id: b23c1f40-291d-43b3-971d-97ded8b367cb
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Look at the top three cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order. If this spell was cast from anywhere other than your hand, put each of those cards into your hand instead.

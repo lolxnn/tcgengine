@@ -1,0 +1,13 @@
+(card "Molten Disaster"
+  (oracle-id "21390513-1ed0-48f2-a7fa-020da8f803c0")
+  (cost {X}{R}{R})
+  (types sorcery)
+  ; Kicker {R} (You may pay an additional {R} as you cast this spell.)
+  (keyword kicker {R})
+  ; If this spell was kicked, it has split second.
+  (static :zone stack :if (kicked) (affect this (add-ability (keyword split-second))))
+  ; Molten Disaster deals X damage to each creature without flying and each player.
+  (spell
+    (together
+      (for-each c (permanents (and creature (not (has flying)))) (damage this x c))
+      (for-each p (players) (damage this x p)))))

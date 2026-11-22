@@ -1,0 +1,10 @@
+name: Baron Helmut Zemo
+oracle_id: 0fe6c042-1182-4392-8938-fee36149d74f
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Legendary Creature — Human Noble Villain
+power/toughness: 3/3
+oracle_text:
+  Whenever you cast a black spell from your hand, Baron Helmut Zemo connives.
+  Boast — Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast, Connive

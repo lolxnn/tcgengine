@@ -1,0 +1,10 @@
+(card "Culling Scales"
+  (oracle-id "ec4f2266-3e8e-4194-8f06-d95ebc543661")
+  (cost {3})
+  (types artifact)
+  ; At the beginning of your upkeep, destroy target nonland permanent with the lowest mana value.
+  ; (The lowest is minus the greatest of the negated mana values.)
+  (triggered (step-begins upkeep :of you)
+    (target t (permanents (and (not land)
+      (mana-value = (- 0 (max-over c (permanents (not land)) (- 0 (mana-value c))))))))
+    (destroy t)))

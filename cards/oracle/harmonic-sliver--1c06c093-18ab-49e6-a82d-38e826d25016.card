@@ -1,0 +1,13 @@
+(card "Harmonic Sliver"
+  (oracle-id "1c06c093-18ab-49e6-a82d-38e826d25016")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; All Slivers have "When this permanent enters, destroy target artifact or enchantment."
+  (static
+    (affect (permanents (subtype sliver))
+      (add-ability
+        (triggered (enters x (is this))
+          (target t (permanents (or artifact enchantment)))
+          (destroy t))))))

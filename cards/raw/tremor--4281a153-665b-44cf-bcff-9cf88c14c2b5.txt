@@ -1,0 +1,7 @@
+name: Tremor
+oracle_id: 4281a153-665b-44cf-bcff-9cf88c14c2b5
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Tremor deals 1 damage to each creature without flying.

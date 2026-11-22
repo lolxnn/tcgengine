@@ -1,0 +1,10 @@
+(card "Angel of Mercy"
+  (oracle-id "a2daaf32-dbfe-4618-892e-0da24f63a44a")
+  (cost {4}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you gain 3 life.
+  (triggered (enters x (is this)) (gain-life you 3)))

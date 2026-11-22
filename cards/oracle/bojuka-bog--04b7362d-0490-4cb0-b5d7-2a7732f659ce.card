@@ -1,0 +1,11 @@
+(card "Bojuka Bog"
+  (oracle-id "04b7362d-0490-4cb0-b5d7-2a7732f659ce")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; When this land enters, exile target player's graveyard.
+  (triggered (enters x (is this))
+    (target p (players))
+    (exile (cards-in p graveyard)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B})))

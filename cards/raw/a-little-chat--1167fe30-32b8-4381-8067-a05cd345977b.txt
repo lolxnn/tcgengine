@@ -1,0 +1,9 @@
+name: A Little Chat
+oracle_id: 1167fe30-32b8-4381-8067-a05cd345977b
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell.)
+  Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.
+keywords: Casualty

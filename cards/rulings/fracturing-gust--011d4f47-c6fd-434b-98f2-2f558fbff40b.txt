@@ -1,0 +1,5 @@
+name: Fracturing Gust
+oracle_id: 011d4f47-c6fd-434b-98f2-2f558fbff40b
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): If an artifact or enchantment remains on the battlefield because it was regenerated or has indestructible, you won’t gain life for it.

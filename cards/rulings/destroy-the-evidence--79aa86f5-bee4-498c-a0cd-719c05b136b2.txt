@@ -1,0 +1,5 @@
+name: Destroy the Evidence
+oracle_id: 79aa86f5-bee4-498c-a0cd-719c05b136b2
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If the controller of the target land has no land cards in their library, all cards from that library will be revealed and put into their graveyard.

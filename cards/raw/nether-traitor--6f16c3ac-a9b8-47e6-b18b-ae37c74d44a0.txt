@@ -1,0 +1,11 @@
+name: Nether Traitor
+oracle_id: 6f16c3ac-a9b8-47e6-b18b-ae37c74d44a0
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Spirit
+power/toughness: 1/1
+oracle_text:
+  Haste
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+  Whenever another creature is put into your graveyard from the battlefield, you may pay {B}. If you do, return this card from your graveyard to the battlefield.
+keywords: Shadow, Haste

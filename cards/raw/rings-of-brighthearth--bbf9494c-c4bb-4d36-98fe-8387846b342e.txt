@@ -1,0 +1,7 @@
+name: Rings of Brighthearth
+oracle_id: bbf9494c-c4bb-4d36-98fe-8387846b342e
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever you activate an ability, if it isn't a mana ability, you may pay {2}. If you do, copy that ability. You may choose new targets for the copy.

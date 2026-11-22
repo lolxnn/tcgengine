@@ -1,0 +1,9 @@
+name: Zack Fair
+oracle_id: e84d146a-1c67-49df-b062-622794e45c42
+layout: normal
+mana_cost: {W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 0/1
+oracle_text:
+  Zack Fair enters with a +1/+1 counter on it.
+  {1}, Sacrifice Zack Fair: Target creature you control gains indestructible until end of turn. Put Zack Fair's counters on that creature and attach an Equipment that was attached to Zack Fair to that creature.

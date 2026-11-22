@@ -1,0 +1,6 @@
+name: Gomazoa
+oracle_id: 0c82ae16-f995-4ac3-adb4-a5cc93a6e6f2
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Gomazoa’s ability can be activated any time its controller has priority. It doesn’t need to be blocking any creatures.
+- 2009-10-01 (wotc): If Gomazoa isn’t blocking a creature at the time its ability resolves, only Gomazoa is put on top of its owner’s library, and only that player shuffles their library.

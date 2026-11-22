@@ -1,0 +1,11 @@
+name: Bloatfly Swarm
+oracle_id: fc50e254-71bc-46b3-93e6-c6eb820a3473
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Insect Mutant
+power/toughness: 0/0
+oracle_text:
+  Flying
+  This creature enters with five +1/+1 counters on it.
+  If damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage, remove that many +1/+1 counters from it, then give each player a rad counter for each +1/+1 counter removed this way.
+keywords: Flying

@@ -1,0 +1,10 @@
+name: Everflowing Chalice
+oracle_id: 0a79237e-0811-4a8a-bd4d-db3ca91bff22
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)
+  This artifact enters with a charge counter on it for each time it was kicked.
+  {T}: Add {C} for each charge counter on this artifact.
+keywords: Multikicker

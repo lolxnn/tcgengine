@@ -1,0 +1,9 @@
+(card "Tormenting Voice"
+  (oracle-id "f307b5b4-e949-4f69-8dc7-856e33a45a16")
+  (cost {1}{R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, discard a card.
+  ; Draw two cards.
+  (spell
+    (additional-cost (cost (discard d (cards-in you hand))))
+    (draw you 2)))

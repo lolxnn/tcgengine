@@ -1,0 +1,5 @@
+name: Curse of Misfortunes
+oracle_id: b03c7c8d-8206-45cd-8ead-8f7b35c03a7a
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): The Curse card you put onto the battlefield must have a different name than each other Curse enchanting the enchanted player when the triggered ability resolves. If multiple of these abilities trigger, the Curse card you put onto the battlefield when the first resolves may impact your choices for each subsequent one.

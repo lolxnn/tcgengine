@@ -1,0 +1,13 @@
+name: Angel of Deliverance
+oracle_id: f888f3ba-8316-4c10-bf97-873731f7d364
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Because you consider only the characteristics of a double-faced card's front face while it's not on the battlefield, the types of its back face won't be counted for delirium.
+- 2016-04-08 (wotc): If Angel of Deliverance deals damage and is dealt lethal damage at the same time, its ability will trigger.
+- 2016-04-08 (wotc): If Angel of Deliverance deals damage to multiple creatures, players, or planeswalkers at once (for example, if it's blocked by two smaller creatures) its last ability triggers only once.
+- 2016-04-08 (wotc): If Angel of Deliverance deals lethal damage to a creature, that creature can't be targeted by Angel of Deliverance's triggered ability. It's already in its owner's graveyard.
+- 2016-04-08 (wotc): If you have three noncreature card types among cards in your graveyard and Angel of Deliverance deals damage at the same time another creature you control is dealt lethal damage, the ability won't trigger. The creature doesn't die until after Angel of Deliverance's ability checks to see if it triggers.
+- 2016-04-08 (wotc): In some rare cases, you can have a token or a copy of a spell in your graveyard at the moment that an object's delirium ability counts the card types among cards in your graveyard, before that token or copy ceases to exist. Because tokens and copies of spells are not cards, even if they are copies of cards, their types will never be counted.
+- 2016-04-08 (wotc): Most triggered delirium abilities use an intervening "if" clause. There must be four or more card types among cards in your graveyard in order for these abilities to trigger, otherwise they never trigger at all. There's no way to have the ability trigger if there aren't enough card types, even if you intend to raise that number in response to the triggered ability. The number of card types is checked again as the trigger resolves, and if it has become too low somehow, the ability does nothing. If which card types are in your graveyard changes but the quantity of card types stays the same (or increases), then the delirium triggered ability will still resolve.
+- 2016-04-08 (wotc): The card types in Magic are artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery. Supertypes (such as legendary and basic) and subtypes (such as Human and Equipment) are not counted.
+- 2016-04-08 (wotc): The number of card types matters, not the number of cards. For example, Wicker Witch (an artifact creature) along with Catalog (an instant) and Chaplain's Blessing (a sorcery) will enable delirium.

@@ -1,0 +1,9 @@
+name: Seeds of Strength
+oracle_id: dd3d4d96-1e88-49e1-8276-7f62c22ad91a
+layout: normal
+mana_cost: {G}{W}
+type_line: Instant
+oracle_text:
+  Target creature gets +1/+1 until end of turn.
+  Target creature gets +1/+1 until end of turn.
+  Target creature gets +1/+1 until end of turn.

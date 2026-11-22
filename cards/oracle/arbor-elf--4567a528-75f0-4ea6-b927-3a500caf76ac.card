@@ -1,0 +1,10 @@
+(card "Arbor Elf"
+  (oracle-id "4567a528-75f0-4ea6-b927-3a500caf76ac")
+  (cost {G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; {T}: Untap target Forest.
+  (activated (cost (tap))
+    (target t (permanents (subtype forest)))
+    (untap t)))

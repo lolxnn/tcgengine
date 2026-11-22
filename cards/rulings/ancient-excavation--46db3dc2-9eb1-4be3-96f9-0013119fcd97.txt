@@ -1,0 +1,6 @@
+name: Ancient Excavation
+oracle_id: 46db3dc2-9eb1-4be3-96f9-0013119fcd97
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): The number of cards drawn this way might not be equal to the number of cards in your hand (for example, if you apply Necroplasm’s dredge ability instead of drawing one of those cards). The number of cards that you actually drew is what determines how many cards you discard.
+- 2016-11-08 (wotc): The number of cards in your hand is counted only as Ancient Excavation resolves. Ancient Excavation is on the stack at this time, so it’s not counted.

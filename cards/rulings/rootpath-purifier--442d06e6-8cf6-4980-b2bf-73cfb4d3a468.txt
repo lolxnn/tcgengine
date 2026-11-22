@@ -1,0 +1,7 @@
+name: Rootpath Purifier
+oracle_id: 442d06e6-8cf6-4980-b2bf-73cfb4d3a468
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Being basic doesn’t grant any abilities to a land that it didn’t already have, and doesn’t remove any card types, subtypes, or supertypes. For example, a land card that is legendary will be both basic and legendary while on the battlefield or in your library.
+- 2022-10-14 (wotc): Lands that become basic are no longer nonbasic lands. This may change what effects can apply to them. For example, if an opponent controls Blood Moon, an enchantment which says “Nonbasic lands are Mountains,” and you play Rootpath Purifier, Blood Moon can no longer apply to the lands you control because they are all basic.
+- 2022-10-14 (wotc): Notably, becoming basic also doesn’t grant any of the basic land types. If an effect instructs you to search your library for a basic land while you control Rootpath Purifier, you may search for any land card in your library. However, if an effect instructs you to search your library for a card with a basic land type, you must search for a land that is a Plains, Island, Swamp, Mountain, or Forest, regardless of whether or not the land is basic.

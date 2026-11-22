@@ -1,0 +1,17 @@
+(card "Progenitor Mimic"
+  (oracle-id "88929ea9-900f-4dbb-b16c-cf3bad4e410c")
+  (cost {4}{G}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any creature on the battlefield, except it has "At the beginning of your upkeep, if this creature isn't a token, create a token that's a copy of this creature."
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c creature-permanent :by you)
+          (effect :forever
+            (affect this (copy-of c :except (grant-own mimic-upkeep))))))))
+  (hidden mimic-upkeep
+    (triggered (step-begins upkeep :of you) :if (not (holds this token))
+      (create-token-copy this))))

@@ -1,0 +1,14 @@
+(card "Angel of Deliverance"
+  (oracle-id "f888f3ba-8316-4c10-bf97-873731f7d364")
+  (cost {6}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; Delirium — Whenever this creature deals damage, if there are four or more card types among cards in your graveyard, exile target creature an opponent controls.
+  ; (Rulings: it triggers once however many things it damages at once.)
+  (triggered (one-or-more (dealt-damage :source (s (is this))))
+    :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (exile t)))

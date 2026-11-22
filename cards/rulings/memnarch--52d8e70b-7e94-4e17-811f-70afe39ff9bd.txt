@@ -1,0 +1,6 @@
+name: Memnarch
+oracle_id: 52d8e70b-7e94-4e17-811f-70afe39ff9bd
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): The effects of Memnarch’s abilities don’t end at end of turn, and they don’t end when Memnarch leaves the battlefield. Both effects last until the affected permanent leaves the battlefield.
+- 2004-12-01 (wotc): You can use the first ability on a nonartifact permanent, wait for the ability to resolve, and then use the second ability on that permanent.

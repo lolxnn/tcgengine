@@ -1,0 +1,7 @@
+name: Boomerang
+oracle_id: dc4a4996-108a-4aac-850f-2d9f76403446
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  Return target permanent to its owner's hand.

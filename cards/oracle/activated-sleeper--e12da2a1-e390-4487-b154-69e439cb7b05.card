@@ -1,0 +1,17 @@
+(card "Activated Sleeper"
+  (oracle-id "e12da2a1-e390-4487-b154-69e439cb7b05")
+  (cost {2}{B})
+  (types creature)
+  (subtypes phyrexian shapeshifter)
+  (pt 0 0)
+  ; Flash
+  (keyword flash)
+  ; You may have this creature enter as a copy of any creature card in a graveyard that was put
+  ; there from the battlefield this turn, except it's a Phyrexian in addition to its other types.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (cards-in (players) graveyard (and creature (arrived-this-turn :from battlefield)))
+            :by you)
+          (effect :forever (affect this (copy-of c :except (add-subtypes phyrexian)))))))))

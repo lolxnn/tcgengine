@@ -1,0 +1,5 @@
+name: Sudden Disappearance
+oracle_id: dbe28518-d795-4bc5-afa6-63c696c86fca
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): If Sudden Disappearance’s delayed triggered ability is countered or otherwise removed from the stack after triggering, the exiled cards will remain in exile indefinitely. The delayed triggered ability will only trigger once.

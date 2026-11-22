@@ -1,0 +1,9 @@
+name: Dream Devourer
+oracle_id: 0ff7440b-b831-40a9-81c4-99d77bf93b8d
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Demon Cleric
+power/toughness: 0/3
+oracle_text:
+  Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to its mana cost reduced by {2}. (During your turn, you may pay {2} and exile it from your hand face down. Cast it on a later turn for its foretell cost.)
+  Whenever you foretell a card, this creature gets +2/+0 until end of turn.

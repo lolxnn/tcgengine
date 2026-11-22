@@ -1,0 +1,7 @@
+name: Double Major
+oracle_id: ece44a82-dcf0-4439-bdd9-a09c99a6f159
+layout: normal
+mana_cost: {G}{U}
+type_line: Instant
+oracle_text:
+  Copy target creature spell you control, except it isn't legendary if the spell is legendary. (A copy of a creature spell becomes a token.)

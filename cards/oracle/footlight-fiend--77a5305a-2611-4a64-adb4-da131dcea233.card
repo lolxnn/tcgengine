@@ -1,0 +1,8 @@
+(card "Footlight Fiend"
+  (oracle-id "77a5305a-2611-4a64-adb4-da131dcea233")
+  (cost {B/R})
+  (types creature)
+  (subtypes devil)
+  (pt 1 1)
+  ; When this creature dies, it deals 1 damage to any target.
+  (triggered (dies x (is this)) (target t any-target) (damage this 1 t)))

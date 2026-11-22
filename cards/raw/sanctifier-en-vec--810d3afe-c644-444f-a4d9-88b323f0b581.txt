@@ -1,0 +1,11 @@
+name: Sanctifier en-Vec
+oracle_id: 810d3afe-c644-444f-a4d9-88b323f0b581
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Protection from black and from red
+  When this creature enters, exile all cards that are black or red from all graveyards.
+  If a black or red permanent, spell, or card not on the battlefield would be put into a graveyard, exile it instead.
+keywords: Protection

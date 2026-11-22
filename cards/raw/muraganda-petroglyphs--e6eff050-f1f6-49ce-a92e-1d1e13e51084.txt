@@ -1,0 +1,7 @@
+name: Muraganda Petroglyphs
+oracle_id: e6eff050-f1f6-49ce-a92e-1d1e13e51084
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures with no abilities get +2/+2.

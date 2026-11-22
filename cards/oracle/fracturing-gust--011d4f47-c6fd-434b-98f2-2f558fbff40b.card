@@ -1,0 +1,8 @@
+(card "Fracturing Gust"
+  (oracle-id "011d4f47-c6fd-434b-98f2-2f558fbff40b")
+  (cost {2}{G/W}{G/W}{G/W})
+  (types instant)
+  ; Destroy all artifacts and enchantments. You gain 2 life for each permanent destroyed this way.
+  (spell
+    (as d (destroy (permanents (or artifact enchantment))))
+    (gain-life you (* 2 (count d)))))

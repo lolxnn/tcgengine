@@ -1,0 +1,6 @@
+name: Osseous Sticktwister
+oracle_id: 33c3a81a-6cea-48c9-b966-67084d96e74f
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Use Osseous Sticktwister's power as its last ability resolves to determine how much damage it deals to each opponent who didn't sacrifice a permanent or discard a card this way. If Osseous Sticktwister is no longer on the battlefield at that time, use its power as it last existed on the battlefield.
+- 2024-09-20 (wotc): While resolving Osseous Sticktwister's last ability, the next opponent in turn order chooses a card to be discarded without revealing it, chooses a nonland permanent to be sacrificed, or chooses to do neither. Then each other opponent in turn order does the same. Then all of the actions occur simultaneously. Opponents will know what choices opponents earlier in the turn order made, although cards chosen to be discarded this way won't be revealed until they're discarded at the end of the process.

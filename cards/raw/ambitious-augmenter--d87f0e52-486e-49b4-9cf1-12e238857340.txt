@@ -1,0 +1,10 @@
+name: Ambitious Augmenter
+oracle_id: d87f0e52-486e-49b4-9cf1-12e238857340
+layout: normal
+mana_cost: {G}
+type_line: Creature — Turtle Wizard
+power/toughness: 1/1
+oracle_text:
+  Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  When this creature dies, if it had one or more counters on it, create a 0/0 green and blue Fractal creature token, then put this creature's counters on that token.
+keywords: Increment

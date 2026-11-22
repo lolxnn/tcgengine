@@ -1,0 +1,11 @@
+(card "Ancient Excavation"
+  (oracle-id "46db3dc2-9eb1-4be3-96f9-0013119fcd97")
+  (cost {2}{U}{B})
+  (types instant)
+  ; Draw cards equal to the number of cards in your hand, then discard a card for each card drawn this way.
+  (spell
+    (as d (draw you (count (cards-in you hand))))
+    (choose c (cards-in you hand) :by you :count (count d))
+    (discard c))
+  ; Basic landcycling {2}
+  (keyword typecycling (and land (supertype basic)) {2}))

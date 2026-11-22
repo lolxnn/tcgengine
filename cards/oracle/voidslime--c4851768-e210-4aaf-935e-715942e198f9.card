@@ -1,0 +1,6 @@
+(card "Voidslime"
+  (oracle-id "c4851768-e210-4aaf-935e-715942e198f9")
+  (cost {G}{U}{U})
+  (types instant)
+  ; Counter target spell, activated ability, or triggered ability.
+  (spell (target s (union (spells) (abilities))) (counter s)))

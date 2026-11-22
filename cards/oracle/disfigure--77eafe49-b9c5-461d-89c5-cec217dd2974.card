@@ -1,0 +1,8 @@
+(card "Disfigure"
+  (oracle-id "77eafe49-b9c5-461d-89c5-cec217dd2974")
+  (cost {B})
+  (types instant)
+  ; Target creature gets -2/-2 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -2 -2)))))

@@ -1,0 +1,10 @@
+(card "Vedalken Mastermind"
+  (oracle-id "1ba85537-6dc2-459e-8850-619b41c0a881")
+  (cost {U}{U})
+  (types creature)
+  (subtypes vedalken wizard)
+  (pt 1 2)
+  ; {U}, {T}: Return target permanent you control to its owner's hand.
+  (activated (cost {U} (tap))
+    (target t (permanents (controlled-by you)))
+    (move t :to hand)))

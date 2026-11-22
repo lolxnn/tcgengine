@@ -1,0 +1,13 @@
+(card "Feldon of the Third Path"
+  (oracle-id "be094704-5232-4b10-beeb-aa9bbfae063d")
+  (cost {1}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 3)
+  ; {2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.
+  (activated (cost {2}{R} (tap))
+    (target c (cards-in you graveyard creature))
+    (as t (create-token-copy c :except ((add-types artifact))))
+    (effect :forever (affect t (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice t))))

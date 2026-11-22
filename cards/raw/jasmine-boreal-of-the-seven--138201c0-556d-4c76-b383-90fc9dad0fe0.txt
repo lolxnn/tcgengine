@@ -1,0 +1,9 @@
+name: Jasmine Boreal of the Seven
+oracle_id: 138201c0-556d-4c76-b383-90fc9dad0fe0
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Human Druid
+power/toughness: 2/4
+oracle_text:
+  {T}: Add {G}{W}. Spend this mana only to cast creature spells with no abilities.
+  Creatures you control with no abilities can't be blocked by creatures with abilities.

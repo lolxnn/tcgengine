@@ -1,0 +1,12 @@
+(card "Steelbane Hydra"
+  (oracle-id "e38e3723-05f5-4a51-8364-1cda19f9cc49")
+  (cost {X}{G}{G})
+  (types creature)
+  (subtypes turtle hydra)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; {2}{G}, Remove a +1/+1 counter from this creature: Destroy target artifact or enchantment.
+  (activated (cost {2}{G} (remove-counters +1/+1 1))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

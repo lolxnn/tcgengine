@@ -1,0 +1,7 @@
+name: Bone Mask
+oracle_id: ddfc7dac-f921-4529-935c-6c588890c522
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {2}, {T}: The next time a source of your choice would deal damage to you this turn, prevent that damage. Exile cards from the top of your library equal to the damage prevented this way.

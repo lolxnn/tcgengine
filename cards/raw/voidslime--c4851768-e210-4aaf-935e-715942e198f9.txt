@@ -1,0 +1,7 @@
+name: Voidslime
+oracle_id: c4851768-e210-4aaf-935e-715942e198f9
+layout: normal
+mana_cost: {G}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell, activated ability, or triggered ability. (Mana abilities can't be targeted.)

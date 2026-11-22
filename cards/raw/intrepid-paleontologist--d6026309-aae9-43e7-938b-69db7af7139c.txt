@@ -1,0 +1,10 @@
+name: Intrepid Paleontologist
+oracle_id: d6026309-aae9-43e7-938b-69db7af7139c
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  {T}: Add one mana of any color.
+  {2}: Exile target card from a graveyard.
+  You may cast Dinosaur creature spells from among cards you own exiled with this creature. If you cast a spell this way, that creature enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)

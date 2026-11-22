@@ -1,0 +1,7 @@
+name: Culling Scales
+oracle_id: ec4f2266-3e8e-4194-8f06-d95ebc543661
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep, destroy target nonland permanent with the lowest mana value. (If two or more permanents are tied for lowest, target any one of them.)

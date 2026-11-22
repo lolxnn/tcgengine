@@ -1,0 +1,9 @@
+name: Rite of Replication
+oracle_id: fb60739e-1dc3-481d-a056-ad72e665c680
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Kicker {5} (You may pay an additional {5} as you cast this spell.)
+  Create a token that's a copy of target creature. If this spell was kicked, create five of those tokens instead.
+keywords: Kicker

@@ -1,0 +1,5 @@
+name: Seeds of Strength
+oracle_id: dd3d4d96-1e88-49e1-8276-7f62c22ad91a
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): You may choose the same creature as a target multiple times since the card says “target creature” multiple times. You may give three different creatures +1/+1 each, one creature +2/+2 and another creature +1/+1, or a single creature +3/+3.

@@ -1,0 +1,5 @@
+name: Strix Serenade
+oracle_id: 7ca3aa03-e62d-464a-9111-e754abe17f76
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Strix Serenade can target a spell that can't be countered. That spell won't be countered when Strix Serenade resolves, but its controller will get a Bird token. (This won't come up often, but when it does, it'll be a hoot.)

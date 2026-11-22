@@ -1,0 +1,8 @@
+name: Starfield of Nyx
+oracle_id: 922d603e-6623-4455-b91f-fad76f94045a
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, you may return target enchantment card from your graveyard to the battlefield.
+  As long as you control five or more enchantments, each other non-Aura enchantment you control is a creature in addition to its other types and has base power and base toughness each equal to its mana value.

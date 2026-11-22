@@ -1,0 +1,5 @@
+name: Innocent Blood
+oracle_id: 6791ec3c-c397-4087-8c8c-84d3797df415
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): You can cast Innocent Blood even if some (or all) players control no creatures. Those players are simply unaffected.

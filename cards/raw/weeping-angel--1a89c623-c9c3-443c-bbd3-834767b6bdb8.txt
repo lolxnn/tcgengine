@@ -1,0 +1,12 @@
+name: Weeping Angel
+oracle_id: 1a89c623-c9c3-443c-bbd3-834767b6bdb8
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Artifact Creature — Alien Angel
+power/toughness: 2/2
+oracle_text:
+  Flash
+  First strike, vigilance
+  Whenever an opponent casts a creature spell, this creature isn't a creature until end of turn.
+  If this creature would deal combat damage to a creature, prevent that damage and that creature's owner shuffles it into their library.
+keywords: Vigilance, First strike, Flash

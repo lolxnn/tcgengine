@@ -1,0 +1,5 @@
+name: Soul Warden
+oracle_id: f3fad295-1af2-4ecc-8546-b121ad6be27b
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): If this creature enters at the same time as one or more other creatures, its ability will trigger for each of those other creatures. 

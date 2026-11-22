@@ -1,0 +1,11 @@
+(card "Spreading Seas"
+  (oracle-id "af32757c-9d3c-4f6c-a6fa-d5729a440382")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; When this Aura enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; Enchanted land is an Island.
+  (static (affect (enchanted) (set-subtypes island))))

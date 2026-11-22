@@ -1,0 +1,8 @@
+(card "Elvish Mystic"
+  (oracle-id "3f3b2c10-21f8-4e13-be83-4ef3fa36e123")
+  (cost {G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

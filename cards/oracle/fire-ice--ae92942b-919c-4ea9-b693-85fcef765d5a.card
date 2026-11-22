@@ -1,0 +1,18 @@
+(card "Fire // Ice"
+  (oracle-id "ae92942b-919c-4ea9-b693-85fcef765d5a")
+  (half "Fire"
+    (cost {1}{R})
+    (types instant)
+    ; Fire deals 2 damage divided as you choose among one or two targets.
+    (spell
+      (target ts any-target :up-to 2 :min 1 :divide 2)
+      (together (for-each t ts (damage this (share ts t) t)))))
+  (half "Ice"
+    (cost {1}{U})
+    (types instant)
+    ; Tap target permanent.
+    ; Draw a card.
+    (spell
+      (target t (permanents))
+      (tap t)
+      (draw you 1))))

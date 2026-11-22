@@ -1,0 +1,5 @@
+name: Thoughtseize
+oracle_id: edd8d1e8-be43-4c38-bb3a-83081fbaf0b5
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): You lose 2 life even if the target player has no nonland cards in their hand to discard.

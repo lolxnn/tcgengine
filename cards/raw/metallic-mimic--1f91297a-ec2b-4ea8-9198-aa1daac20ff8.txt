@@ -1,0 +1,10 @@
+name: Metallic Mimic
+oracle_id: 1f91297a-ec2b-4ea8-9198-aa1daac20ff8
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: 2/1
+oracle_text:
+  As this creature enters, choose a creature type.
+  This creature is the chosen type in addition to its other types.
+  Each other creature you control of the chosen type enters with an additional +1/+1 counter on it.

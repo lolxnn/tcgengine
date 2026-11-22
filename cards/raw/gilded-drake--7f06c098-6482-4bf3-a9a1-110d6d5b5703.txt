@@ -1,0 +1,10 @@
+name: Gilded Drake
+oracle_id: 7f06c098-6482-4bf3-a9a1-110d6d5b5703
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Drake
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, exchange control of this creature and up to one target creature an opponent controls. If you don't or can't make an exchange, sacrifice this creature. This ability still resolves if its target becomes illegal.
+keywords: Flying

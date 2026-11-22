@@ -1,0 +1,13 @@
+(card "Early Winter"
+  (oracle-id "fbf2653e-9cc4-442f-bc73-6e2ba6e067cb")
+  (cost {4}{B})
+  (types instant)
+  ; Choose one —
+  ; • Exile target creature.
+  ; • Target opponent exiles an enchantment they control.
+  (spell
+    (choose-one
+      (mode (target t (permanents creature)) (exile t))
+      (mode (target p (opponents))
+        (choose e (permanents (and enchantment (controlled-by p))) :by p)
+        (exile e)))))

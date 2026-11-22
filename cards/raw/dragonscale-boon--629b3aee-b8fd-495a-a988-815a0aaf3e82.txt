@@ -1,0 +1,7 @@
+name: Dragonscale Boon
+oracle_id: 629b3aee-b8fd-495a-a988-815a0aaf3e82
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Put two +1/+1 counters on target creature and untap it.

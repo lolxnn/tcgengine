@@ -1,0 +1,6 @@
+name: Pyretic Ritual
+oracle_id: 86ef6474-613f-41fb-931c-d4279b03ed99
+source: Scryfall rulings API
+
+- 2010-08-15 (wotc): In the same vein, you can cast Pyretic Ritual only at a time when you could cast any other instant, not at a time when you could activate a mana ability. For example, you can’t cast Pyretic Ritual in the midst of casting another spell; you’d need to cast Pyretic Ritual first.
+- 2010-08-15 (wotc): Pyretic Ritual is not a mana ability and doesn’t behave like one. You cast it as a spell. It uses the stack. It can be responded to, and it can be countered.

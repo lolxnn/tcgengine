@@ -1,0 +1,11 @@
+name: Skycat Sovereign
+oracle_id: 84adce5c-39c7-425e-b163-4a1a3977364b
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Elemental Cat
+power/toughness: 1/1
+oracle_text:
+  Flying
+  This creature gets +1/+1 for each other creature you control with flying.
+  {2}{W}{U}: Create a 1/1 white Cat Bird creature token with flying.
+keywords: Flying

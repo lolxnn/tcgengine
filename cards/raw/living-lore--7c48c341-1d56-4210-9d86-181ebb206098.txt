@@ -1,0 +1,10 @@
+name: Living Lore
+oracle_id: 7c48c341-1d56-4210-9d86-181ebb206098
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Avatar
+power/toughness: */*
+oracle_text:
+  As this creature enters, exile an instant or sorcery card from your graveyard.
+  Living Lore's power and toughness are each equal to the exiled card's mana value.
+  Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost.

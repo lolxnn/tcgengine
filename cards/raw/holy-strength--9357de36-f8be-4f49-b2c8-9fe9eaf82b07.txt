@@ -1,0 +1,9 @@
+name: Holy Strength
+oracle_id: 9357de36-f8be-4f49-b2c8-9fe9eaf82b07
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+2.
+keywords: Enchant

@@ -1,0 +1,13 @@
+(card "Villainous Wealth"
+  (oracle-id "f2fae95d-074b-4c0c-99cd-f9385a424c05")
+  (cost {X}{B}{G}{U})
+  (types sorcery)
+  ; Target opponent exiles the top X cards of their library. You may cast any number of spells with mana value X or less from among them without paying their mana costs.
+  ; (As Fevered Suspicion: the spells are cast one at a time during the resolution (rulings), one
+  ; chance per eligible card, each among the cards still exiled.)
+  (spell
+    (target o (opponents))
+    (as e (exile (top-of-library o x)))
+    (for-each i (objects exile (and (is e) (not land) (mana-value <= x)))
+      (choose c (objects exile (and (is e) (not land) (mana-value <= x))) :by you :up-to 1)
+      (for-each k c (play-free k)))))

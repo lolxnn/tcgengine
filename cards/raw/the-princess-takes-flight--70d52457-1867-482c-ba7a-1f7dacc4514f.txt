@@ -1,0 +1,10 @@
+name: The Princess Takes Flight
+oracle_id: 70d52457-1867-482c-ba7a-1f7dacc4514f
+layout: saga
+mana_cost: {2}{W}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Exile up to one target creature.
+  II — Target creature you control gets +2/+2 and gains flying until end of turn.
+  III — Return the exiled card to the battlefield under its owner's control.

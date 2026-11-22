@@ -1,0 +1,8 @@
+name: The Tarrasque
+oracle_id: bfd66214-e576-4a7e-8559-4e4e51d56b98
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Fighting is not optional. If there is at least one legal target for The Tarrasque's last ability, it must fight.
+- 2021-07-23 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.
+- 2021-07-23 (wotc): The Tarrasque will have haste and ward {10} even if it was cast from a zone other than your hand. May we suggest the command zone?
+- 2021-07-23 (wotc): The fight happens in the declare attackers step before blockers are declared. Unless the creature it is fighting survives, that creature won't be able to block that combat.

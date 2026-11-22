@@ -1,0 +1,9 @@
+(card "Bonesplitter"
+  (oracle-id "452e3f5f-ce17-4682-966b-5cc100210aee")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

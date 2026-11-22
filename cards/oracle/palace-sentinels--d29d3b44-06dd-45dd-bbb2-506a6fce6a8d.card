@@ -1,0 +1,9 @@
+(card "Palace Sentinels"
+  (oracle-id "d29d3b44-06dd-45dd-bbb2-506a6fce6a8d")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 4)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters x (is this))
+    (become-monarch you)))

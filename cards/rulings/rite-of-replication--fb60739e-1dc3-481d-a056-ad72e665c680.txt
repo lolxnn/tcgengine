@@ -1,0 +1,16 @@
+name: Rite of Replication
+oracle_id: fb60739e-1dc3-481d-a056-ad72e665c680
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If a card or token enters as a copy of a permanent, the new permanent isn't kicked, even if the original was.
+- 2024-11-08 (wotc): If a spell's kicker cost was paid, the spell is "kicked."
+- 2024-11-08 (wotc): If you copy a kicked spell on the stack, the copy is also kicked. If the copied spell is a permanent spell, the token the copy of that spell becomes when it enters is also kicked.
+- 2024-11-08 (wotc): If you put a permanent with a kicker ability onto the battlefield without casting it, you can't kick it.
+- 2024-11-08 (wotc): The kicker ability doesn't let you pay a kicker cost more than once.
+- 2024-11-08 (wotc): To determine a spell's total cost, start with the mana cost (or an alternative cost if another card's effect allows you to pay one instead), add any cost increases (such as kicker), then apply any cost reductions. The spell's mana value remains unchanged, no matter what the total cost to cast it was.
+- 2025-09-19 (wotc): "Kicker [cost]" means "You may pay an additional [cost] as you cast this spell."
+- 2025-09-19 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any "as [this creature] enters" or "[this creature] enters with" abilities of the creature will also work.
+- 2025-09-19 (wotc): If the copied creature has {X} in its mana cost, X is 0.
+- 2025-09-19 (wotc): If the copied creature is a token, the tokens created copy the original characteristics of that token as stated by the effect that created that token.
+- 2025-09-19 (wotc): If the copied creature is copying something else, then the tokens enter the battlefield as whatever that creature copied.
+- 2025-09-19 (wotc): The tokens copy exactly what was printed on the original creature and nothing else (unless that permanent is itself copying something else; see below). It doesn't copy whether that permanent is tapped or untapped, whether it has any counters on it or Auras attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.

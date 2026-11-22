@@ -1,0 +1,7 @@
+name: Juxtapose
+oracle_id: a52ccb40-e950-4cd0-93ab-50daa52b03f3
+source: Scryfall rulings API
+
+- 2007-09-16 (wotc): First creatures are exchanged, then artifacts are exchanged. It's possible that the same artifact creature may be involved in both exchanges.
+- 2007-09-16 (wotc): If one of the players doesn't control a creature at the time the exchange would be made, that part of the effect does nothing, but the exchange of artifacts will still happen. Similarly, if one of the players doesn't control an artifact at the time the exchange would be made, that part of the effect does nothing.
+- 2007-09-16 (wotc): No permanents are targeted by this effect, so permanents with Shroud may be exchanged this way.

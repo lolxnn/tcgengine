@@ -1,0 +1,11 @@
+name: Battle Mammoth
+oracle_id: 7a6db509-7ef4-483c-b8a0-62a4f3e16ef9
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elephant
+power/toughness: 6/5
+oracle_text:
+  Trample
+  Whenever a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.
+  Foretell {2}{G}{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Trample, Foretell

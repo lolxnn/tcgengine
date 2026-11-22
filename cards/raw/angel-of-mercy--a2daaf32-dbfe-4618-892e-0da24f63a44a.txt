@@ -1,0 +1,10 @@
+name: Angel of Mercy
+oracle_id: a2daaf32-dbfe-4618-892e-0da24f63a44a
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, you gain 3 life.
+keywords: Flying

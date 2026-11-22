@@ -1,0 +1,5 @@
+name: Spiteful Shadows
+oracle_id: bc1c2203-4cc6-4131-9d3c-6f3da88b97ce
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): Spiteful Shadows causes the enchanted creature to deal damage to its controller. Abilities like lifelink and infect will apply.

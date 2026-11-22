@@ -1,0 +1,10 @@
+name: Scholar of the Lost Trove
+oracle_id: 5f1e9098-f554-4505-974b-cef4b4b7b23d
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature enters, you may cast target instant, sorcery, or artifact card from your graveyard without paying its mana cost. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.
+keywords: Flying

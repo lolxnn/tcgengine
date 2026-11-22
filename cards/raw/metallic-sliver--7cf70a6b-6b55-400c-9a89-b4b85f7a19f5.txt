@@ -1,7 +1,0 @@
-name: Metallic Sliver
-oracle_id: 7cf70a6b-6b55-400c-9a89-b4b85f7a19f5
-layout: token
-mana_cost: 
-type_line: Token Artifact Creature — Sliver
-power/toughness: 1/1
-oracle_text: (none)

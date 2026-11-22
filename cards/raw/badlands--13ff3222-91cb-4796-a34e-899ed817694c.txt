@@ -1,0 +1,7 @@
+name: Badlands
+oracle_id: 13ff3222-91cb-4796-a34e-899ed817694c
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Mountain
+oracle_text:
+  ({T}: Add {B} or {R}.)

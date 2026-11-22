@@ -1,0 +1,11 @@
+name: Airtight Alibi
+oracle_id: cb666ea8-55e3-4e27-ae6d-806677dfc17a
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  When this Aura enters, untap enchanted creature. It gains hexproof until end of turn. If it's suspected, it's no longer suspected.
+  Enchanted creature gets +2/+2 and can't become suspected.
+keywords: Enchant, Flash

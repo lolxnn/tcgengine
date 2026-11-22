@@ -1,0 +1,9 @@
+name: Air Elemental
+oracle_id: 7744bae4-a8b7-44a5-9b4c-0048ad4cc448
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Elemental
+power/toughness: 4/4
+oracle_text:
+  Flying
+keywords: Flying

@@ -1,0 +1,10 @@
+name: Heart-Piercer Manticore
+oracle_id: 253bec96-108c-4880-9c04-8bc99ceafa64
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Manticore
+power/toughness: 4/3
+oracle_text:
+  When this creature enters, you may sacrifice another creature. When you do, this creature deals damage equal to that creature's power to any target.
+  Embalm {5}{R} ({5}{R}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie Manticore with no mana cost. Embalm only as a sorcery.)
+keywords: Embalm

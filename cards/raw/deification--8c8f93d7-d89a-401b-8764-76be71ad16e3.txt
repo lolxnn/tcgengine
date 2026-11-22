@@ -1,0 +1,9 @@
+name: Deification
+oracle_id: 8c8f93d7-d89a-401b-8764-76be71ad16e3
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a planeswalker type.
+  Planeswalkers you control of the chosen type have hexproof.
+  As long as you control a creature, if damage dealt to a planeswalker you control of the chosen type would result in all loyalty counters on it being removed, instead all but one of those counters are removed.

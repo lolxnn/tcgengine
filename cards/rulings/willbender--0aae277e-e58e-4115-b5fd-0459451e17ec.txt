@@ -1,0 +1,9 @@
+name: Willbender
+oracle_id: 0aae277e-e58e-4115-b5fd-0459451e17ec
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The trigger occurs when you use the Morph ability to turn the card face up, or when an effect turns it face up. It will not trigger on being revealed or on leaving the battlefield.
+- 2013-04-15 (wotc): If a spell with split second is on the stack, you can still respond by turning this creature face up and targeting that spell with the trigger. This is because split second only stops players from casting spells or activating abilities, while turning a creature face up is a special action.
+- 2018-03-16 (wotc): If a spell or ability targets multiple things, you can't target it with Willbender's triggered ability, even if all but one of those targets have become illegal.
+- 2018-03-16 (wotc): If a spell or ability targets the same player or object multiple times, you can't target it with Willbender's ability.
+- 2018-03-16 (wotc): You don't choose the new target for the spell until Willbender's triggered ability resolves. You must change the target if possible. However, you can't change the target to an illegal target. If there are no legal targets to choose from, the target isn't changed. It doesn't matter if the original target of that spell has somehow become illegal itself.

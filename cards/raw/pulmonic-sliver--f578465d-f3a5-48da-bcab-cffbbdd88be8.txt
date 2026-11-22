@@ -1,0 +1,9 @@
+name: Pulmonic Sliver
+oracle_id: f578465d-f3a5-48da-bcab-cffbbdd88be8
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Sliver
+power/toughness: 3/3
+oracle_text:
+  All Sliver creatures have flying.
+  All Slivers have "If this permanent would be put into a graveyard, you may put it on top of its owner's library instead."

@@ -1,0 +1,8 @@
+name: Metallic Mimic
+oracle_id: 1f91297a-ec2b-4ea8-9198-aa1daac20ff8
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): Creatures of the chosen type that enter the battlefield at the same time as Metallic Mimic won't enter with an additional +1/+1 counter.
+- 2017-02-09 (wotc): Even though Metallic Mimic is a Shapeshifter, other Shapeshifter creatures you control won't get a +1/+1 counter unless you chose Shapeshifter as Metallic Mimic entered the battlefield. If you do, that creature must be entering the battlefield as a Shapeshifter to get a +1/+1 counter. It won't get a +1/+1 counter if it enters the battlefield as a copy of a non-Shapeshifter creature.
+- 2017-02-09 (wotc): The choice of creature type is made as Metallic Mimic enters the battlefield. Players can't respond to this choice. Metallic Mimic's second ability starts applying immediately.
+- 2017-02-09 (wotc): You must choose an existing creature type. "Artifact" and "Vehicle" aren't creature types.

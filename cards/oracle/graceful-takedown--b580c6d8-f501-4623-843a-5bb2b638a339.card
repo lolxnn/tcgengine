@@ -1,0 +1,13 @@
+(card "Graceful Takedown"
+  (oracle-id "b580c6d8-f501-4623-843a-5bb2b638a339")
+  (cost {1}{G})
+  (types sorcery)
+  ; Any number of target enchanted creatures you control and up to one other target creature you control each deal damage equal to their power to target creature you don't control.
+  ; (Rulings: illegal ones of your creatures deal no damage; if the last target is illegal, no
+  ; damage is dealt.)
+  (spell
+    (target a (permanents (and creature enchanted (controlled-by you))) :any-number)
+    (target b (permanents (and creature (controlled-by you))) :up-to 1 :other-than a)
+    (target c (permanents (and creature (not (controlled-by you)))))
+    (if (exists c)
+      (for-each x (union a b) (damage x (power x) c)))))

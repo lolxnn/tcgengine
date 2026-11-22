@@ -1,0 +1,9 @@
+name: One with the Multiverse
+oracle_id: 06bb4272-25d1-46db-8585-15f919267e1e
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): If One with the Multiverse leaves the battlefield and later returns to the battlefield (or you play a second one), it's considered a new object and you may cast a spell using its last ability regardless of whether or not you did so earlier this turn using the enchantment that was on the battlefield before.
+- 2022-10-14 (wotc): Similarly, if you control more than one One with the Multiverse (Two with the Multiverse, if you will), each one's last ability applies independently, and you may cast a spell without paying its mana cost once for each of them during each of your turns. In this case, you will need to track which enchantment's permission you are using to cast a spell this way (due to the possibility that one of them might leave the battlefield before you use its permission that turn).
+- 2022-10-14 (wotc): While casting a card with the prototype ability using the last ability of One with the Multiverse, you can either choose to cast it normally or choose to cast it as a prototyped spell. In either case, you won't pay its mana cost.
+- 2022-10-14 (wotc): While casting a spell without paying its mana cost using the last ability, you can't pay alternative costs, but you may choose to pay any optional additional costs the spell may have (such as a kicker cost). You still must pay any mandatory additional costs.
+- 2022-10-14 (wotc): You must follow all normal timing rules for spells cast and lands played using the middle ability and must pay all costs for spells cast this way. To cast a spell this way, you may choose to pay any alternative costs or optional additional costs the spell may have (such as a kicker cost). You must pay any mandatory additional costs.

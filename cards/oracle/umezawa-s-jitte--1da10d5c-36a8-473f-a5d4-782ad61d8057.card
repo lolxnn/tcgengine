@@ -1,0 +1,21 @@
+(card "Umezawa's Jitte"
+  (oracle-id "1da10d5c-36a8-473f-a5d4-782ad61d8057")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.
+  ; (One trigger per combat damage step, however many things it damages.)
+  (triggered (one-or-more (dealt-damage :source (s (is (enchanted))) :combat))
+    (put-counters this charge 2))
+  ; Remove a charge counter from Umezawa's Jitte: Choose one —
+  ; • Equipped creature gets +2/+2 until end of turn.
+  ; • Target creature gets -1/-1 until end of turn.
+  ; • You gain 2 life.
+  (activated (cost (remove-counters charge 1))
+    (choose-one
+      (mode (effect :end-of-turn (affect (enchanted) (modify-pt 2 2))))
+      (mode (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt -1 -1))))
+      (mode (gain-life you 2))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

@@ -1,0 +1,6 @@
+name: Arcanum Wings
+oracle_id: b8cc7a78-a627-4e56-b1fc-0b2bd844ef68
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): If on resolution, half the exchange can’t be completed (such as if the only Aura in your hand can’t enchant the permanent), nothing happens.
+- 2007-05-01 (wotc): The exchange is simultaneous, and happens on resolution.

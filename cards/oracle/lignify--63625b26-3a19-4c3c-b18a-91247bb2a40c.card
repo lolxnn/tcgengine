@@ -1,0 +1,9 @@
+(card "Lignify"
+  (oracle-id "63625b26-3a19-4c3c-b18a-91247bb2a40c")
+  (cost {1}{G})
+  (types kindred enchantment)
+  (subtypes treefolk aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature is a Treefolk with base power and toughness 0/4 and loses all abilities.
+  (static (affect (enchanted) (set-subtypes treefolk) (set-base-pt 0 4) (lose-all-abilities))))

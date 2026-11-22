@@ -1,0 +1,9 @@
+name: Blooming Blast
+oracle_id: 2e5b8973-4f6e-4abe-bbbe-81fdca784997
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Gift a Treasure (You may promise an opponent a gift as you cast this spell. If you do, they create a Treasure token before its other effects. It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Blooming Blast deals 2 damage to target creature. If the gift was promised, Blooming Blast also deals 3 damage to that creature's controller.
+keywords: Gift, Treasure

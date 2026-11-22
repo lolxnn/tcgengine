@@ -1,0 +1,10 @@
+(card "Bile Urchin"
+  (oracle-id "7d406aa7-636a-45c1-903f-11c2ce2ef3e3")
+  (cost {B})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Sacrifice this creature: Target player loses 1 life.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target p (players))
+    (lose-life p 1)))

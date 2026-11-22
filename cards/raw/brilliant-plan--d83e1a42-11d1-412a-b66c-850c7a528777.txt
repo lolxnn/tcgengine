@@ -1,0 +1,7 @@
+name: Brilliant Plan
+oracle_id: d83e1a42-11d1-412a-b66c-850c7a528777
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Draw three cards.

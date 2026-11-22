@@ -1,0 +1,9 @@
+(card "Qarsi High Priest"
+  (oracle-id "3bcb5ad4-818e-4f10-aaff-188d713b160b")
+  (cost {B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 0 2)
+  ; {1}{B}, {T}, Sacrifice another creature: Manifest the top card of your library.
+  (activated (cost {1}{B} (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (manifest (top-of-library you 1))))

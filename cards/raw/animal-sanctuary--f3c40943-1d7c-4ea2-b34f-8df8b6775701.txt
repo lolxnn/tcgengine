@@ -1,0 +1,8 @@
+name: Animal Sanctuary
+oracle_id: f3c40943-1d7c-4ea2-b34f-8df8b6775701
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Put a +1/+1 counter on target Bird, Cat, Dog, Goat, Ox, or Snake.

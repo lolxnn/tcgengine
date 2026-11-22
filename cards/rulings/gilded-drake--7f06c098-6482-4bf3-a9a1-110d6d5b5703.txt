@@ -1,0 +1,6 @@
+name: Gilded Drake
+oracle_id: 7f06c098-6482-4bf3-a9a1-110d6d5b5703
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the chosen creature to exchange is not on the battlefield at resolution, then sacrifice this card.
+- 2004-10-04 (wotc): This ability is targeted, so Protection can prevent targeting if it exists when the ability would be put on the stack. Once the ability is on the stack, adding Protection will not counter the ability but the exchange will not take place since the target is illegal and you sacrifice this card on resolution.

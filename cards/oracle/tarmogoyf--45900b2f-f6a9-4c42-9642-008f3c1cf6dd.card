@@ -1,0 +1,11 @@
+(card "Tarmogoyf"
+  (oracle-id "45900b2f-f6a9-4c42-9642-008f3c1cf6dd")
+  (cost {1}{G})
+  (types creature)
+  (subtypes lhurgoyf)
+  ; Tarmogoyf's power is equal to the number of card types among cards in all graveyards and its
+  ; toughness is equal to that number plus 1.
+  (static
+    (affect this
+      (cda-pt (card-types-among (objects graveyard))
+              (+ (card-types-among (objects graveyard)) 1)))))

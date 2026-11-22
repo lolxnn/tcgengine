@@ -1,0 +1,7 @@
+name: Strix Serenade
+oracle_id: 7ca3aa03-e62d-464a-9111-e754abe17f76
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target artifact, creature, or planeswalker spell. Its controller creates a 2/2 blue Bird creature token with flying.

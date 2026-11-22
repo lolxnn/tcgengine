@@ -1,0 +1,14 @@
+(card "Summoner's Egg"
+  (oracle-id "2209ebd4-1131-4b8e-b0f5-aa9506dc0057")
+  (cost {4})
+  (types artifact creature)
+  (subtypes egg)
+  (pt 0 4)
+  ; Imprint — When this creature enters, you may exile a card from your hand face down.
+  (triggered (enters x (is this))
+    (choose c (cards-in you hand) :by you :up-to 1 :hidden)
+    (exile-linked c :face-down))
+  ; When this creature dies, turn the exiled card face up. If it's a creature card, put it onto the battlefield under your control.
+  (triggered (dies x (is this))
+    (turn-face-up (linked))
+    (move (objects exile (and (is (linked)) creature)) :to battlefield :under you)))

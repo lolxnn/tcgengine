@@ -1,0 +1,5 @@
+name: Upwelling
+oracle_id: 420ff0f4-6056-4b40-9a28-fd4c23d6b81c
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Players can keep unspent mana indefinitely while this is on the battlefield, but once it leaves the battlefield, they have until the end of the current step (or phase) to use the mana before it disappears.

@@ -1,0 +1,10 @@
+name: Foot Ninjas
+oracle_id: 306652a8-9a9c-4b33-96d7-b59234d148e9
+layout: normal
+mana_cost: {4}{W/B}{W/B}
+type_line: Creature — Human Ninja
+power/toughness: 5/5
+oracle_text:
+  Sneak {3}{W/B} (You may cast this spell for {3}{W/B} if you also return an unblocked attacker you control to hand during the declare blockers step. It enters tapped and attacking.)
+  When this creature enters, you gain 3 life.
+keywords: Sneak

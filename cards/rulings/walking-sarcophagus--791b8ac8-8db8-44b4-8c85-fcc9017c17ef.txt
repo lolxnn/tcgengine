@@ -1,0 +1,10 @@
+name: Walking Sarcophagus
+oracle_id: 791b8ac8-8db8-44b4-8c85-fcc9017c17ef
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): A player “has max speed” if their speed is 4.
+- 2025-02-07 (wotc): Each player tracks their speed (or lack thereof) separately. Increasing your speed has no effect on whether another player has speed.
+- 2025-02-07 (wotc): If an effect needs to know what a player’s speed is and that player doesn’t have a speed, their speed is considered 0.
+- 2025-02-07 (wotc): Start your engines! isn’t a triggered ability. Increasing your speed to 1 is something that happens as a state-based action as soon as you control a permanent with the ability. Notably, this includes gaining control of a permanent with the ability that another player controls.
+- 2025-02-07 (wotc): Your speed doesn’t change until a spell or ability says so, such as the inherent triggered ability that cares about opponents losing life during your turn. Notably, losing control of permanents with start your engines! doesn’t affect your speed.
+- 2025-02-07 (wotc): “Max speed — [ability]” means “As long as you have max speed, this object has [ability].” If the granted ability functions in a zone other than the battlefield, the max speed ability does too.

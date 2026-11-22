@@ -1,0 +1,8 @@
+name: Vedalken Mastermind
+oracle_id: 1ba85537-6dc2-459e-8850-619b41c0a881
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Vedalken Wizard
+power/toughness: 1/2
+oracle_text:
+  {U}, {T}: Return target permanent you control to its owner's hand.

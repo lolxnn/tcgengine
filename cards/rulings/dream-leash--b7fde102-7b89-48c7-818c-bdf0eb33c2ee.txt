@@ -1,0 +1,6 @@
+name: Dream Leash
+oracle_id: b7fde102-7b89-48c7-818c-bdf0eb33c2ee
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If an effect puts Dream Leash onto the battlefield or moves it to another permanent, the permanent it becomes attached to need not be tapped. If you cast Copy Enchantment and copy Dream Leash as it enters, the permanent it becomes attached to need not be tapped.
+- 2005-10-01 (wotc): The restriction that the permanent must be tapped is checked only if you cast Dream Leash as a spell. Once Dream Leash is on the battlefield, it doesn't matter if the enchanted permanent becomes untapped.

@@ -1,0 +1,10 @@
+(card "Banisher Priest"
+  (oracle-id "9f560b83-32d4-4bb4-a956-8f5db18599db")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; When this creature enters, exile target creature an opponent controls until this creature leaves the battlefield.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (exile-until t)))

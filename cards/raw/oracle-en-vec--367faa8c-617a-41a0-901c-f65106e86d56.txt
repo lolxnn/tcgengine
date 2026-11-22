@@ -1,0 +1,8 @@
+name: Oracle en-Vec
+oracle_id: 367faa8c-617a-41a0-901c-f65106e86d56
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: Target opponent chooses any number of creatures they control. During that player's next turn, the chosen creatures attack if able, and other creatures can't attack. At the beginning of that turn's end step, destroy each of the chosen creatures that didn't attack this turn. Activate only during your turn.

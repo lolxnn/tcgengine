@@ -1,0 +1,11 @@
+name: Sunscape Battlemage
+oracle_id: c8fd2232-e499-4889-a2ca-e486ea87d02b
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Kicker {1}{G} and/or {2}{U} (You may pay an additional {1}{G} and/or {2}{U} as you cast this spell.)
+  When this creature enters, if it was kicked with its {1}{G} kicker, destroy target creature with flying.
+  When this creature enters, if it was kicked with its {2}{U} kicker, draw two cards.
+keywords: Kicker

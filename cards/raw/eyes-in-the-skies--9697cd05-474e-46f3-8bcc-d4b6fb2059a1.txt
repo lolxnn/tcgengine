@@ -1,0 +1,8 @@
+name: Eyes in the Skies
+oracle_id: 9697cd05-474e-46f3-8bcc-d4b6fb2059a1
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Create a 1/1 white Bird creature token with flying, then populate. (Create a token that's a copy of a creature token you control.)
+keywords: Populate

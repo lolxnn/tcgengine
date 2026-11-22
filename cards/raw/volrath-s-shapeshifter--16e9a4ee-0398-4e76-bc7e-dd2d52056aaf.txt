@@ -1,0 +1,9 @@
+name: Volrath's Shapeshifter
+oracle_id: 16e9a4ee-0398-4e76-bc7e-dd2d52056aaf
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Phyrexian Shapeshifter
+power/toughness: 0/1
+oracle_text:
+  As long as the top card of your graveyard is a creature card, this creature has the full text of that card and has the text "{2}: Discard a card." (This creature has that card's name, mana cost, color, types, abilities, power, and toughness.)
+  {2}: Discard a card.

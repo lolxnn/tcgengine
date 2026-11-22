@@ -1,0 +1,5 @@
+name: Sleep
+oracle_id: 9b93ff69-f195-4d72-8e1d-574c3e53bca8
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): The second part of Sleep’s ability affects all creatures the targeted player controls as Sleep resolves, not only the ones that Sleep actually caused to become tapped.

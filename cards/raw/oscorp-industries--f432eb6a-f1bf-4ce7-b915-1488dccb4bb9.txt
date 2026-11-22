@@ -1,0 +1,11 @@
+name: Oscorp Industries
+oracle_id: f432eb6a-f1bf-4ce7-b915-1488dccb4bb9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters from a graveyard, you lose 2 life.
+  {T}: Add {U}, {B}, or {R}.
+  Mayhem (You may play this card from your graveyard if you discarded it this turn. Timing rules still apply.)
+keywords: Mayhem

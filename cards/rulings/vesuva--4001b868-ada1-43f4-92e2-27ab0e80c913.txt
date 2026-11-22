@@ -1,0 +1,9 @@
+name: Vesuva
+oracle_id: 4001b868-ada1-43f4-92e2-27ab0e80c913
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Any enters-the-battlefield abilities of the copied land will trigger if Vesuva is entering the battlefield. Any "As [this land] enters the battlefield" or "[This land] enters the battlefield with" abilities of the copied land will also work.
+- 2021-03-19 (wotc): If Vesuva somehow enters the battlefield at the same time as another land, Vesuva can't become a copy of that land. You may choose only a land that's already on the battlefield.
+- 2021-03-19 (wotc): If the copied land is copying something else, Vesuva uses the copiable values of that land. In most cases, Vesuva will be a copy of whatever that land is copying.
+- 2021-03-19 (wotc): If you don't choose a land on the battlefield, Vesuva enters the battlefield untapped as itself, and will not be able to tap for mana.
+- 2021-03-19 (wotc): Vesuva copies exactly what is printed on the land it's copying and nothing else (unless it's copying a land that's copying something else; see below). It doesn't copy whether a land is tapped or untapped, whether it has any counters on it or Auras attached to it, or any non-copy effects that changed its types, and so on.

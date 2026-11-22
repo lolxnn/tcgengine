@@ -1,0 +1,6 @@
+name: Test of Talents
+oracle_id: d808262d-43ca-46f8-ab8b-b584773f9c58
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Countering a spell normally puts that card into the graveyard, so that card will be there to find and exile.
+- 2021-04-16 (wotc): If the back face of a modal double-faced card is countered, you will not be able to exile any cards, including the one that you countered, because those cards have only their front-face characteristics (including name) in the graveyard, hand, and library.

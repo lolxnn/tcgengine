@@ -1,0 +1,11 @@
+(card "Thoughtseize"
+  (oracle-id "edd8d1e8-be43-4c38-bb3a-83081fbaf0b5")
+  (cost {B})
+  (types sorcery)
+  ; Target player reveals their hand. You choose a nonland card from it. That player discards that card. You lose 2 life.
+  (spell
+    (target p (players))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (not land)) :by you)
+    (discard c)
+    (lose-life you 2)))

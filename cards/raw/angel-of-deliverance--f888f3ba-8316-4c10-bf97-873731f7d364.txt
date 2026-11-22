@@ -1,0 +1,10 @@
+name: Angel of Deliverance
+oracle_id: f888f3ba-8316-4c10-bf97-873731f7d364
+layout: normal
+mana_cost: {6}{W}{W}
+type_line: Creature — Angel
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Delirium — Whenever this creature deals damage, if there are four or more card types among cards in your graveyard, exile target creature an opponent controls.
+keywords: Flying, Delirium

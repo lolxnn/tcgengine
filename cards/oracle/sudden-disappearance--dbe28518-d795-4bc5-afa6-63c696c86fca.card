@@ -1,0 +1,9 @@
+(card "Sudden Disappearance"
+  (oracle-id "dbe28518-d795-4bc5-afa6-63c696c86fca")
+  (cost {5}{W})
+  (types sorcery)
+  ; Exile all nonland permanents target player controls. Return the exiled cards to the battlefield under their owner's control at the beginning of the next end step.
+  (spell
+    (target p (players))
+    (as e (exile (permanents (and (not land) (controlled-by p)))))
+    (delayed (step-begins end) :once (move e :to battlefield))))

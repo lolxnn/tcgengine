@@ -1,0 +1,7 @@
+name: Feast of the Victorious Dead
+oracle_id: 7e4e1d13-db1a-48e5-9b5f-f3e71d10c23e
+layout: normal
+mana_cost: {W}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your end step, if one or more creatures died this turn, you gain that much life and distribute that many +1/+1 counters among any number of creatures you control.

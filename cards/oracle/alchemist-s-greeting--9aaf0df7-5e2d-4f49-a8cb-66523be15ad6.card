@@ -1,0 +1,8 @@
+(card "Alchemist's Greeting"
+  (oracle-id "9aaf0df7-5e2d-4f49-a8cb-66523be15ad6")
+  (cost {4}{R})
+  (types sorcery)
+  ; Alchemist's Greeting deals 4 damage to target creature.
+  (spell (target t creature-permanent) (damage this 4 t))
+  ; Madness {1}{R}
+  (keyword madness {1}{R}))

@@ -1,0 +1,6 @@
+name: Jasmine Boreal of the Seven
+oracle_id: 138201c0-556d-4c76-b383-90fc9dad0fe0
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Checking whether a creature has abilities for Jasmine Boreal of the Seven’s last ability happens only once each combat, as blockers are declared. This means that, once a creature you control with no abilities has been blocked, giving an ability to a creature blocking it won’t cause the creature you control to become unblocked.
+- 2022-09-09 (wotc): Some effects give spells a player controls an ability. In that case, mana from Jasmine Boreal of the Seven’s mana ability can’t be spent to cast that spell, even if it is a creature spell that normally has no abilities.

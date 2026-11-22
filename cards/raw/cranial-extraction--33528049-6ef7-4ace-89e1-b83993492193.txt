@@ -1,0 +1,7 @@
+name: Cranial Extraction
+oracle_id: 33528049-6ef7-4ace-89e1-b83993492193
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery — Arcane
+oracle_text:
+  Choose a nonland card name. Search target player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles.

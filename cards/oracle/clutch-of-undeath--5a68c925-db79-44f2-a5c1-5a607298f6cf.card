@@ -1,0 +1,10 @@
+(card "Clutch of Undeath"
+  (oracle-id "5a68c925-db79-44f2-a5c1-5a607298f6cf")
+  (cost {3}{B}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3.
+  (static :if (holds (enchanted) (subtype zombie)) (affect (enchanted) (modify-pt 3 3)))
+  (static :if (not (holds (enchanted) (subtype zombie))) (affect (enchanted) (modify-pt -3 -3))))

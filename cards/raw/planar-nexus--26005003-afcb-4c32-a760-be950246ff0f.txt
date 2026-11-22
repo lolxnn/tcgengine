@@ -1,0 +1,9 @@
+name: Planar Nexus
+oracle_id: 26005003-afcb-4c32-a760-be950246ff0f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land is every nonbasic land type. (Nonbasic land types include Cave, Desert, Gate, Lair, Locus, Mine, Power-Plant, Sphere, Tower, and Urza's.)
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.

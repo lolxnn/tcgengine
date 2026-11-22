@@ -1,0 +1,16 @@
+name: Lonesome Unicorn // Rider in Need
+oracle_id: c8f6cc1f-b7e4-470d-8d48-ef848d7c1116
+layout: adventure
+faces: 2
+face 1: Lonesome Unicorn
+  mana_cost: {4}{W}
+  type_line: Creature — Unicorn
+  power/toughness: 3/3
+  oracle_text:
+    Vigilance
+face 2: Rider in Need
+  mana_cost: {2}{W}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Create a 2/2 white Knight creature token with vigilance. (Then exile this card. You may cast the creature later from exile.)
+keywords: Vigilance

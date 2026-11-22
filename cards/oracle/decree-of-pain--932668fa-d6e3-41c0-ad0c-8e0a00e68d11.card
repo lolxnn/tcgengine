@@ -1,0 +1,13 @@
+(card "Decree of Pain"
+  (oracle-id "932668fa-d6e3-41c0-ad0c-8e0a00e68d11")
+  (cost {6}{B}{B})
+  (types sorcery)
+  ; Destroy all creatures. They can't be regenerated. Draw a card for each creature destroyed this way.
+  (spell
+    (as d (destroy (permanents creature) :no-regenerate))
+    (draw you (count d)))
+  ; Cycling {3}{B}{B}
+  (keyword cycling {3}{B}{B})
+  ; When you cycle this card, all creatures get -2/-2 until end of turn.
+  (triggered (cycles x (is this)) :zone graveyard
+    (effect :end-of-turn (affect (permanents creature) (modify-pt -2 -2)))))

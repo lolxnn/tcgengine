@@ -1,0 +1,8 @@
+name: Tormenting Voice
+oracle_id: f307b5b4-e949-4f69-8dc7-856e33a45a16
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, discard a card.
+  Draw two cards.

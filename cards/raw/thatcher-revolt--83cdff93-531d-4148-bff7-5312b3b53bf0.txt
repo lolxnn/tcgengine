@@ -1,0 +1,7 @@
+name: Thatcher Revolt
+oracle_id: 83cdff93-531d-4148-bff7-5312b3b53bf0
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Create three 1/1 red Human creature tokens with haste. Sacrifice those tokens at the beginning of the next end step.

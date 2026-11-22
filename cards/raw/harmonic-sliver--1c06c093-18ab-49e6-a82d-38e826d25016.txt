@@ -1,0 +1,8 @@
+name: Harmonic Sliver
+oracle_id: 1c06c093-18ab-49e6-a82d-38e826d25016
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Slivers have "When this permanent enters, destroy target artifact or enchantment."

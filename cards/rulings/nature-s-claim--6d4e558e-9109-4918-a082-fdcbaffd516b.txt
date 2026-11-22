@@ -1,0 +1,5 @@
+name: Nature's Claim
+oracle_id: 6d4e558e-9109-4918-a082-fdcbaffd516b
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the target artifact or enchantment is an illegal target by the time Nature's Claim tries to resolve, the spell doesn't resolve. No player gains 4 life. If the target is legal but not destroyed (most likely because it has indestructible), its controller does gain 4 life.

@@ -1,0 +1,15 @@
+(card "Seeds of Strength"
+  (oracle-id "dd3d4d96-1e88-49e1-8276-7f62c22ad91a")
+  (cost {G}{W})
+  (types instant)
+  ; Target creature gets +1/+1 until end of turn.
+  ; Target creature gets +1/+1 until end of turn.
+  ; Target creature gets +1/+1 until end of turn.
+  ; (Three target slots; the same creature may be chosen for more than one, 115.3.)
+  (spell
+    (target a creature-permanent)
+    (target b creature-permanent)
+    (target c creature-permanent)
+    (effect :end-of-turn (affect a (modify-pt 1 1)))
+    (effect :end-of-turn (affect b (modify-pt 1 1)))
+    (effect :end-of-turn (affect c (modify-pt 1 1)))))

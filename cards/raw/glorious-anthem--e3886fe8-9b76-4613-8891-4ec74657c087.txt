@@ -1,0 +1,7 @@
+name: Glorious Anthem
+oracle_id: e3886fe8-9b76-4613-8891-4ec74657c087
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control get +1/+1.

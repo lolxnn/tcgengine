@@ -1,0 +1,8 @@
+name: Mongrel Pack
+oracle_id: e1208d39-86e7-4eae-8dd6-b5bfb29def84
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Dog
+power/toughness: 4/1
+oracle_text:
+  When this creature dies during combat, create four 1/1 green Dog creature tokens.

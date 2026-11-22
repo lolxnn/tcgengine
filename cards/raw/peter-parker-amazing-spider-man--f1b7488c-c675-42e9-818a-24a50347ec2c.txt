@@ -1,0 +1,19 @@
+name: Peter Parker // Amazing Spider-Man
+oracle_id: f1b7488c-c675-42e9-818a-24a50347ec2c
+layout: modal_dfc
+faces: 2
+face 1: Peter Parker
+  mana_cost: {1}{W}
+  type_line: Legendary Creature — Human Scientist Hero
+  power/toughness: 0/1
+  oracle_text:
+    When Peter Parker enters, create a 2/1 green Spider creature token with reach.
+    {1}{G}{W}{U}: Transform Peter Parker. Activate only as a sorcery.
+face 2: Amazing Spider-Man
+  mana_cost: {1}{G}{W}{U}
+  type_line: Legendary Creature — Spider Human Hero
+  power/toughness: 4/4
+  oracle_text:
+    Vigilance, reach
+    Each legendary spell you cast that's one or more colors has web-slinging {G}{W}{U}. (You may cast a spell for its web-slinging cost if you also return a tapped creature you control to its owner's hand.)
+keywords: Reach, Vigilance, Transform

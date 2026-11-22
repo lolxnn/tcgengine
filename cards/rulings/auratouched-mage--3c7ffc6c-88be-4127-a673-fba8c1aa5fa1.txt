@@ -1,0 +1,5 @@
+name: Auratouched Mage
+oracle_id: 3c7ffc6c-88be-4127-a673-fba8c1aa5fa1
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): Any Aura card you find must be able to enchant Auratouched Mage as it currently exists, or as it most recently existed on the battlefield if it’s no longer on the battlefield. If an effect has made the Mage an artifact, for example, you could search for an Aura with “enchant artifact.”

@@ -1,0 +1,11 @@
+name: Rapid Augmenter
+oracle_id: 098a43e3-341d-4b27-8c17-ef5990e21b0a
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Creature — Otter Artificer
+power/toughness: 1/3
+oracle_text:
+  Haste
+  Whenever another creature you control with base power 1 enters, it gains haste until end of turn.
+  Whenever another creature you control enters, if it wasn't cast, put a +1/+1 counter on this creature and this creature can't be blocked this turn.
+keywords: Haste

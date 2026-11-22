@@ -1,0 +1,10 @@
+name: Boros Recruit
+oracle_id: 00abb43b-550f-42d2-9049-61ac56ff5d8d
+layout: normal
+mana_cost: {R/W}
+type_line: Creature — Goblin Soldier
+power/toughness: 1/1
+oracle_text:
+  ({R/W} can be paid with either {R} or {W}.)
+  First strike
+keywords: First strike

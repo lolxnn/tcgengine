@@ -1,0 +1,11 @@
+name: Dreamtail Heron
+oracle_id: 1cadb1e1-19b6-4ce5-8eb5-7851cec7dfa3
+layout: mutate
+mana_cost: {4}{U}
+type_line: Creature — Elemental Bird
+power/toughness: 3/4
+oracle_text:
+  Mutate {3}{U} (If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it.)
+  Flying
+  Whenever this creature mutates, draw a card.
+keywords: Flying, Mutate

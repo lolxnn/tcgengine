@@ -1,0 +1,8 @@
+(card "Boomerang"
+  (oracle-id "dc4a4996-108a-4aac-850f-2d9f76403446")
+  (cost {U}{U})
+  (types instant)
+  ; Return target permanent to its owner's hand.
+  (spell
+    (target t (permanents any))
+    (move t :to hand)))

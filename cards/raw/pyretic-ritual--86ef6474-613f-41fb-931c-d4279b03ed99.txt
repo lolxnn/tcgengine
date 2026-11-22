@@ -1,0 +1,7 @@
+name: Pyretic Ritual
+oracle_id: 86ef6474-613f-41fb-931c-d4279b03ed99
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Add {R}{R}{R}.

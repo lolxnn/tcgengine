@@ -1,0 +1,8 @@
+(card "Akroma's Vengeance"
+  (oracle-id "ae19dce5-c9fc-4fbe-99b5-dc6a12124a68")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Destroy all artifacts, creatures, and enchantments.
+  (spell (destroy (permanents (or artifact creature enchantment))))
+  ; Cycling {3}
+  (keyword cycling {3}))

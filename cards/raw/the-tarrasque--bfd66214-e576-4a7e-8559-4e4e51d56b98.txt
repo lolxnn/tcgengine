@@ -1,0 +1,10 @@
+name: The Tarrasque
+oracle_id: bfd66214-e576-4a7e-8559-4e4e51d56b98
+layout: normal
+mana_cost: {6}{G}{G}{G}
+type_line: Legendary Creature — Dinosaur
+power/toughness: 10/10
+oracle_text:
+  The Tarrasque has haste and ward {10} as long as it was cast.
+  Whenever The Tarrasque attacks, it fights target creature defending player controls.
+keywords: Fight

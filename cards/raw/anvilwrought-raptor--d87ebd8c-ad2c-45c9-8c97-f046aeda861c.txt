@@ -1,0 +1,10 @@
+name: Anvilwrought Raptor
+oracle_id: d87ebd8c-ad2c-45c9-8c97-f046aeda861c
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Bird
+power/toughness: 2/1
+oracle_text:
+  Flying
+  First strike (This creature deals combat damage before creatures without first strike.)
+keywords: Flying, First strike

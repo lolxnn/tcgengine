@@ -1,0 +1,5 @@
+name: Devout Chaplain
+oracle_id: 1e575a82-e128-4637-87cd-f075654bc41b
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): You can tap any two untapped Humans you control, including ones you haven’t controlled continuously since the beginning of your most recent turn, to pay the cost of Devout Chaplain’s activated ability. You must have controlled Devout Chaplain continuously since the beginning of your most recent turn, however.

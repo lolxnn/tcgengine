@@ -1,0 +1,8 @@
+name: Future Sight
+oracle_id: 93a0e938-b916-47ec-9803-369e885e253c
+layout: normal
+mana_cost: {2}{U}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Play with the top card of your library revealed.
+  You may play lands and cast spells from the top of your library.

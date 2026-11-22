@@ -1,0 +1,6 @@
+(card "Chaplain's Blessing"
+  (oracle-id "195837b4-e5e4-479d-8dab-6ac77f9fcd83")
+  (cost {W})
+  (types sorcery)
+  ; You gain 5 life.
+  (spell (gain-life you 5)))

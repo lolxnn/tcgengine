@@ -1,0 +1,9 @@
+name: Early Winter
+oracle_id: fbf2653e-9cc4-442f-bc73-6e2ba6e067cb
+layout: normal
+mana_cost: {4}{B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Exile target creature.
+  • Target opponent exiles an enchantment they control.

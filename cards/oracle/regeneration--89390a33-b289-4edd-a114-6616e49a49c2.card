@@ -1,0 +1,9 @@
+(card "Regeneration"
+  (oracle-id "89390a33-b289-4edd-a114-6616e49a49c2")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; {G}: Regenerate enchanted creature.
+  (activated (cost {G}) (regenerate (enchanted))))

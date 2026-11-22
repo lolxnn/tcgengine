@@ -1,0 +1,15 @@
+name: Fire // Ice
+oracle_id: ae92942b-919c-4ea9-b693-85fcef765d5a
+layout: split
+faces: 2
+face 1: Fire
+  mana_cost: {1}{R}
+  type_line: Instant
+  oracle_text:
+    Fire deals 2 damage divided as you choose among one or two targets.
+face 2: Ice
+  mana_cost: {1}{U}
+  type_line: Instant
+  oracle_text:
+    Tap target permanent.
+    Draw a card.

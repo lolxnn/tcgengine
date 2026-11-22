@@ -1,0 +1,8 @@
+name: Boneclad Necromancer
+oracle_id: 6494e3c4-5489-44a5-94b6-4ee2d7830896
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, you may exile target creature card from a graveyard. If you do, create a 2/2 black Zombie creature token.

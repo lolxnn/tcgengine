@@ -1,0 +1,8 @@
+name: Bone Splinters
+oracle_id: 0c936582-d4c0-4da8-bc7e-49da5a433939
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Destroy target creature.

@@ -1,0 +1,5 @@
+name: Tephraderm
+oracle_id: 57d411c6-68d8-441d-885f-17412f6503c2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The second ability triggers even if this card is dealt lethal damage.

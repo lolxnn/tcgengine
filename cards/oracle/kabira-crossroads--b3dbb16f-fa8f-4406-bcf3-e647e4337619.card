@@ -1,0 +1,9 @@
+(card "Kabira Crossroads"
+  (oracle-id "b3dbb16f-fa8f-4406-bcf3-e647e4337619")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters x (is this)) (modify tapped)))
+  ; When this land enters, you gain 2 life.
+  (triggered (enters x (is this)) (gain-life you 2))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W})))

@@ -1,0 +1,6 @@
+name: Rite of Passage
+oracle_id: 4b8d7d30-a97f-4169-a860-02783ca622ea
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If the creature is dealt damage by more than one source at the same time, it gets only one counter.
+- 2004-12-01 (wotc): The creature doesn’t get a counter if all the damage that would be dealt to it is prevented.

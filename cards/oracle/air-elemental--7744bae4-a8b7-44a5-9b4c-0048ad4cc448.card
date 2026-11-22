@@ -1,0 +1,8 @@
+(card "Air Elemental"
+  (oracle-id "7744bae4-a8b7-44a5-9b4c-0048ad4cc448")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; Flying
+  (keyword flying))

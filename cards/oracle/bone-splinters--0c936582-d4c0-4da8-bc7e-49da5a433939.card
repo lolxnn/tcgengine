@@ -1,0 +1,10 @@
+(card "Bone Splinters"
+  (oracle-id "0c936582-d4c0-4da8-bc7e-49da5a433939")
+  (cost {B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Destroy target creature.
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (target t creature-permanent)
+    (destroy t)))

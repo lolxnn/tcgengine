@@ -1,0 +1,8 @@
+name: Felidar Guardian
+oracle_id: 33869ba6-13e5-4e48-8963-92f7965648fb
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Cat Beast
+power/toughness: 1/4
+oracle_text:
+  When this creature enters, you may exile another target permanent you control, then return that card to the battlefield under its owner's control.

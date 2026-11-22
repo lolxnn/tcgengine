@@ -1,0 +1,8 @@
+(card "Su-Chi"
+  (oracle-id "9a28d53e-c789-47de-8f3e-a251843ac596")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 4)
+  ; When this creature dies, add {C}{C}{C}{C}.
+  (triggered (dies x (is this)) (add-mana you {C}{C}{C}{C})))

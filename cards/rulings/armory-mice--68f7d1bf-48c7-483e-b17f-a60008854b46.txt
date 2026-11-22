@@ -1,0 +1,9 @@
+name: Armory Mice
+oracle_id: 68f7d1bf-48c7-483e-b17f-a60008854b46
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Celebration abilities only care if two or more nonland permanents entered the battlefield under your control in a turn. They won't get more powerful if more than two permanents entered the battlefield under your control in a turn.
+- 2023-09-01 (wotc): Each celebration ability has a different effect.
+- 2023-09-01 (wotc): Others are static abilities that give creatures abilities or power and toughness increases as long as two or more nonland permanents entered the battlefield under your control that turn.
+- 2023-09-01 (wotc): Some celebration abilities trigger at specific parts of the turn and check whether two or more nonland permanents entered the battlefield under your control already in that turn.
+- 2023-09-01 (wotc): The permanents that entered the battlefield don't need to remain on the battlefield or under your control. Celebration abilities are checking for past events, not the current game state.

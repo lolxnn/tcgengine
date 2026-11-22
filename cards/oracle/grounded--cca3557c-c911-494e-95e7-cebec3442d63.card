@@ -1,0 +1,9 @@
+(card "Grounded"
+  (oracle-id "cca3557c-c911-494e-95e7-cebec3442d63")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature loses flying.
+  (static (affect (enchanted) (lose-ability flying))))

@@ -1,0 +1,9 @@
+name: Ixidron
+oracle_id: a86587ea-14ec-45db-8bac-10b6b9eaeb25
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Illusion
+power/toughness: */*
+oracle_text:
+  As this creature enters, turn all other nontoken creatures face down. (They're 2/2 creatures.)
+  Ixidron's power and toughness are each equal to the number of face-down creatures on the battlefield.

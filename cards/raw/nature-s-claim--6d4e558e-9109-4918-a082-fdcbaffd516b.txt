@@ -1,0 +1,7 @@
+name: Nature's Claim
+oracle_id: 6d4e558e-9109-4918-a082-fdcbaffd516b
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Destroy target artifact or enchantment. Its controller gains 4 life.

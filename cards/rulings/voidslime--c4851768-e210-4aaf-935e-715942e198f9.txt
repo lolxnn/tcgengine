@@ -1,0 +1,9 @@
+name: Voidslime
+oracle_id: c4851768-e210-4aaf-935e-715942e198f9
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): Abilities that create replacement effects, such as a permanent entering the battlefield tapped or with counters on it, can't be targeted. Abilities that apply "as [this creature] enters the battlefield" are also replacement effects and can't be targeted.
+- 2024-01-12 (wotc): Activated abilities are written in the form "[Cost]: [Effect]." Some keyword abilities, such as equip, are activated abilities and will have colons in their reminder texts. Loyalty abilities of planeswalkers are activated abilities.
+- 2024-01-12 (wotc): An activated mana ability is one that adds mana as it resolves, doesn't have a target, and isn't a loyalty ability. A triggered mana ability is one that adds mana and triggers on an activated mana ability.
+- 2024-01-12 (wotc): If you counter a delayed triggered ability that triggered at the beginning of the "next" occurrence of a specified step or phase, that ability won't trigger again the following time that phase or step occurs.
+- 2024-01-12 (wotc): Triggered abilities use the word "when," "whenever," or "at." They're often written as "[Trigger condition], [effect]." Some keyword abilities, such as afterlife, are triggered abilities and will have "when," "whenever," or "at" in their reminder text.

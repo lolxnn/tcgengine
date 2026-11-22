@@ -1,0 +1,7 @@
+name: Aquitect's Will
+oracle_id: d02befcb-3e2c-4cfe-a913-9bb648e5bb2c
+layout: normal
+mana_cost: {U}
+type_line: Kindred Sorcery — Merfolk
+oracle_text:
+  Put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it. If you control a Merfolk, draw a card.

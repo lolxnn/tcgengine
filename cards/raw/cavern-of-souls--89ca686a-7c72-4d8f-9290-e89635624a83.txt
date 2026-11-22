@@ -1,0 +1,9 @@
+name: Cavern of Souls
+oracle_id: 89ca686a-7c72-4d8f-9290-e89635624a83
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, choose a creature type.
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.

@@ -1,0 +1,15 @@
+(card "Tangled Florahedron"
+  (oracle-id "53542c79-a62a-4d6a-97db-5296e9c68302")
+  (layout modal-dfc)
+  (cost {1}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  (back-face "Tangled Vale"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters x (is this)) (modify tapped)))
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

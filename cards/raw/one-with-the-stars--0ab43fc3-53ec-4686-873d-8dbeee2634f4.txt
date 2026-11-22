@@ -1,0 +1,9 @@
+name: One with the Stars
+oracle_id: 0ab43fc3-53ec-4686-873d-8dbeee2634f4
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature or enchantment
+  Enchanted permanent is an enchantment and loses all other card types. (It still has its abilities, but it's no longer a creature.)
+keywords: Enchant

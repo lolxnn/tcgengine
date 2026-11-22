@@ -1,0 +1,13 @@
+(card "Vesuva"
+  (oracle-id "4001b868-ada1-43f4-92e2-27ab0e80c913")
+  (types land)
+  ; You may have this land enter tapped as a copy of any land on the battlefield.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents land) :by you)
+          (effect :forever (affect this (copy-of c)))
+          (effect :forever (affect this (grant-own enters-tapped)))))))
+  (hidden enters-tapped
+    (static (replace (enters h (is this)) (modify tapped)))))

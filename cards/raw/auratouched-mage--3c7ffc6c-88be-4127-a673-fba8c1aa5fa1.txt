@@ -1,0 +1,8 @@
+name: Auratouched Mage
+oracle_id: 3c7ffc6c-88be-4127-a673-fba8c1aa5fa1
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, search your library for an Aura card that could enchant it. If this creature is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle.

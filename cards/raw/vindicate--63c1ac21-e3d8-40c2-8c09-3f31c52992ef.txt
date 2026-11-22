@@ -1,0 +1,7 @@
+name: Vindicate
+oracle_id: 63c1ac21-e3d8-40c2-8c09-3f31c52992ef
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target permanent.

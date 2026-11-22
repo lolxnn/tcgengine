@@ -1,0 +1,10 @@
+(card "Strix Serenade"
+  (oracle-id "7ca3aa03-e62d-464a-9111-e754abe17f76")
+  (cost {U})
+  (types instant)
+  ; Counter target artifact, creature, or planeswalker spell. Its controller creates a 2/2 blue Bird creature token with flying.
+  (spell
+    (target t (spells (or artifact creature planeswalker)))
+    (let p (controller-of t))
+    (counter t)
+    (create-tokens 1 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying)) :under p)))

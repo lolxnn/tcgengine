@@ -1,0 +1,10 @@
+name: Rings of Brighthearth
+oracle_id: bbf9494c-c4bb-4d36-98fe-8387846b342e
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): An activated mana ability is one that produces mana as it resolves, not one that costs mana to activate.
+- 2020-11-10 (wotc): If paying the activation cost of the ability includes sacrificing Rings of Brighthearth, the ability won't be copied. At the time the ability is considered activated (after all costs are paid), Rings of Brighthearth is no longer on the battlefield.
+- 2020-11-10 (wotc): If the ability has {X} in its cost, the copy uses the same value of X.
+- 2020-11-10 (wotc): The copy will have the same targets as the ability it's copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If, for one of the targets, you can't choose a new legal target, then it remains unchanged (even if the current target is illegal).
+- 2020-11-10 (wotc): The triggered ability of Rings of Brighthearth and the copy it creates both resolve before the ability that caused it to trigger. They resolve even if that ability is countered.
+- 2020-11-10 (wotc): You can't pay {2} more than once for each time the triggered ability of Rings of Brighthearth resolves.

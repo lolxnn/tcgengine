@@ -1,0 +1,13 @@
+(card "Vedalken Shackles"
+  (oracle-id "fddac567-c42c-453b-9c82-c3140b374a06")
+  (cost {3})
+  (types artifact)
+  ; You may choose not to untap this artifact during your untap step.
+  (static (replace (untaps u (is this) :untap-step) :may you (instead)))
+  ; {2}, {T}: Gain control of target creature with power less than or equal to the number of Islands you control for as long as this artifact remains tapped.
+  ; (Ruling: the power and the Islands matter only on activation and resolution; then only that
+  ; this artifact remains tapped.)
+  (activated (cost {2} (tap))
+    (target t (permanents (and creature (power <= (count (permanents (and (subtype island) (controlled-by you))))))))
+    (effect (:while (holds this tapped))
+      (affect t (control you)))))

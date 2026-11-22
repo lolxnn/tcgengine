@@ -1,0 +1,8 @@
+(card "Desert Cerodon"
+  (oracle-id "6ad18589-ece4-4809-80f6-6764d2822372")
+  (cost {5}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 6 4)
+  ; Cycling {R} ({R}, Discard this card: Draw a card.)
+  (keyword cycling {R}))

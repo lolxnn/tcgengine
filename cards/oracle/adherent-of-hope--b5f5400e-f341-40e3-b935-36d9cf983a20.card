@@ -1,0 +1,10 @@
+(card "Adherent of Hope"
+  (oracle-id "b5f5400e-f341-40e3-b935-36d9cf983a20")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 1)
+  ; At the beginning of combat on your turn, if you control a Basri planeswalker, put a +1/+1 counter on this creature.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and planeswalker (subtype basri) (controlled-by you)))) 0)
+    (put-counters this +1/+1 1)))

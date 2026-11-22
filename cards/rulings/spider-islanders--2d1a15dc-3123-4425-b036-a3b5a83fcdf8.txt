@@ -1,0 +1,6 @@
+name: Spider-Islanders
+oracle_id: 2d1a15dc-3123-4425-b036-a3b5a83fcdf8
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): Mayhem represents an alternative cost that can be paid to cast a spell from your graveyard if you discarded the card with mayhem that turn. You must pay any additional costs the spell has.
+- 2025-09-19 (wotc): You must follow all normal timing rules when casting a spell with mayhem. For example, you can't cast a creature card with mayhem you couldn't normally cast during an opponent's turn, even if you discard that card during an opponent's turn.

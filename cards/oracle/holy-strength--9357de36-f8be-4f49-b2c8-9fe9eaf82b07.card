@@ -1,0 +1,9 @@
+(card "Holy Strength"
+  (oracle-id "9357de36-f8be-4f49-b2c8-9fe9eaf82b07")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+2.
+  (static (affect (enchanted) (modify-pt 1 2))))

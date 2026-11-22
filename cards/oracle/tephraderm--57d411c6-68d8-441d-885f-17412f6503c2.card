@@ -1,0 +1,13 @@
+(card "Tephraderm"
+  (oracle-id "57d411c6-68d8-441d-885f-17412f6503c2")
+  (cost {4}{R})
+  (types creature)
+  (subtypes beast)
+  (pt 4 5)
+  ; Whenever a creature deals damage to this creature, this creature deals that much damage to that creature.
+  (triggered (dealt-damage :source (s creature) :to-object (o (is this)) :amount n)
+    (damage this n s))
+  ; Whenever a spell deals damage to this creature, this creature deals that much damage to that spell's controller.
+  ; (Ruling: it triggers even if this creature is dealt lethal damage.)
+  (triggered (dealt-damage :source (s spell) :to-object (o (is this)) :amount n)
+    (damage this n (controller-of s))))

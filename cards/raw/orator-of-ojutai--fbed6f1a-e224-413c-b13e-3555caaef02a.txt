@@ -1,0 +1,11 @@
+name: Orator of Ojutai
+oracle_id: fbed6f1a-e224-413c-b13e-3555caaef02a
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bird Monk
+power/toughness: 0/4
+oracle_text:
+  As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
+  Defender, flying
+  When this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, draw a card.
+keywords: Flying, Defender

@@ -1,0 +1,14 @@
+(card "Cryptic Trilobite"
+  (oracle-id "28c0fd21-a88a-4a40-853f-2c1810517bc3")
+  (cost {X}{X})
+  (types creature)
+  (subtypes trilobite)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; Remove a +1/+1 counter from this creature: Add {C}{C}. Spend this mana only to activate abilities.
+  ; (106.6: restricted mana is tested against the spell being cast or the source of the ability
+  ; being activated; `(not spell)` admits every activated ability and no spell.)
+  (activated (cost (remove-counters +1/+1 1)) (add-mana you {C}{C} :only (not spell)))
+  ; {1}, {T}: Put a +1/+1 counter on this creature.
+  (activated (cost {1} (tap)) (put-counters this +1/+1 1)))

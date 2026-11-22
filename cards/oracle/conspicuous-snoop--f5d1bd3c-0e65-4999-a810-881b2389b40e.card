@@ -1,0 +1,12 @@
+(card "Conspicuous Snoop"
+  (oracle-id "f5d1bd3c-0e65-4999-a810-881b2389b40e")
+  (cost {R}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 2 2)
+  ; Play with the top card of your library revealed.
+  ; You may cast Goblin spells from the top of your library.
+  ; (play-from-top reveals the top card to every player, as Garruk's Horde.)
+  (static (affect you (play-from-top (subtype goblin))))
+  ; As long as the top card of your library is a Goblin card, this creature has all activated abilities of that card.
+  (static (affect this (activated-abilities-of (objects library (and (is (top-of-library you 1)) (subtype goblin)))))))

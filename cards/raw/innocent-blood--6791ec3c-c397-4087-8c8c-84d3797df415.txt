@@ -1,0 +1,7 @@
+name: Innocent Blood
+oracle_id: 6791ec3c-c397-4087-8c8c-84d3797df415
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Each player sacrifices a creature of their choice.

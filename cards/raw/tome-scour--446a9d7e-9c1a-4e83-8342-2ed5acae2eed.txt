@@ -1,0 +1,8 @@
+name: Tome Scour
+oracle_id: 446a9d7e-9c1a-4e83-8342-2ed5acae2eed
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Target player mills five cards.
+keywords: Mill

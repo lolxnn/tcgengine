@@ -1,0 +1,7 @@
+name: Bile Blight
+oracle_id: 0dd95516-893d-477e-a38c-3cc37c6e7ae0
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): Bile Blight has only one target. Other creatures with that name are not targeted. For example, a creature with hexproof will still get -3/-3 if it has the same name as the target creature.
+- 2014-02-01 (wotc): If the target creature is an illegal target as Bile Blight tries to resolve, it won't resolve and none of its effects will happen. No creature will get -3/-3.
+- 2022-06-10 (wotc): Unless a token is a copy of another permanent or was explicitly given a name by the effect that created it, its name is the subtypes it was given when it was created plus the word "Token." For example, if an effect creates a 1/1 Soldier creature token, that token is named "Soldier Token."

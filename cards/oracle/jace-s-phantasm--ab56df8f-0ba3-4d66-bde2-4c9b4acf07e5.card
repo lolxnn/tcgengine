@@ -1,0 +1,11 @@
+(card "Jace's Phantasm"
+  (oracle-id "ab56df8f-0ba3-4d66-bde2-4c9b4acf07e5")
+  (cost {U})
+  (types creature)
+  (subtypes illusion)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; This creature gets +4/+4 as long as an opponent has ten or more cards in their graveyard.
+  (static :if (some-player q (opponents) (>= (count (cards-in q graveyard)) 10))
+    (affect this (modify-pt 4 4))))

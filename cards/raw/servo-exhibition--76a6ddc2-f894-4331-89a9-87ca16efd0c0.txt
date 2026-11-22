@@ -1,0 +1,7 @@
+name: Servo Exhibition
+oracle_id: 76a6ddc2-f894-4331-89a9-87ca16efd0c0
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Create two 1/1 colorless Servo artifact creature tokens.

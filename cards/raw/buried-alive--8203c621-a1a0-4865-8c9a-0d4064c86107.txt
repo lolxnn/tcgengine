@@ -1,0 +1,7 @@
+name: Buried Alive
+oracle_id: 8203c621-a1a0-4865-8c9a-0d4064c86107
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to three creature cards, put them into your graveyard, then shuffle.

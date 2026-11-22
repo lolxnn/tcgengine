@@ -1,0 +1,8 @@
+(card "Precision Bolt"
+  (oracle-id "5f9ea6e4-f5be-4ea2-95b4-fbdc69685ac5")
+  (cost {2}{R})
+  (types sorcery)
+  ; Precision Bolt deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

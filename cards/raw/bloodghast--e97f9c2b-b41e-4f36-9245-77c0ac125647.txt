@@ -1,0 +1,11 @@
+name: Bloodghast
+oracle_id: e97f9c2b-b41e-4f36-9245-77c0ac125647
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Vampire Spirit
+power/toughness: 2/1
+oracle_text:
+  This creature can't block.
+  This creature has haste as long as an opponent has 10 or less life.
+  Landfall — Whenever a land you control enters, you may return this card from your graveyard to the battlefield.
+keywords: Landfall

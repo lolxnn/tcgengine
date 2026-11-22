@@ -1,0 +1,10 @@
+name: Kenrith's Transformation
+oracle_id: a492a323-df8a-40fd-bff0-50091baa7700
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw a card.
+  Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3. (It loses all other card types and creature types.)
+keywords: Enchant

@@ -1,0 +1,7 @@
+name: Thoughtseize
+oracle_id: edd8d1e8-be43-4c38-bb3a-83081fbaf0b5
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Target player reveals their hand. You choose a nonland card from it. That player discards that card. You lose 2 life.

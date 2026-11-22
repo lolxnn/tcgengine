@@ -1,0 +1,7 @@
+name: Cryptic Trilobite
+oracle_id: 28c0fd21-a88a-4a40-853f-2c1810517bc3
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): A mana cost of {X}{X} means that you pay twice X. If you want X to be 3, you pay {6} to cast Cryptic Trilobite.
+- 2020-04-17 (wotc): Activated abilities contain a colon, such as Cryptic Trilobite’s activated mana ability and its last activated ability. They’re generally written “[Cost]: [Effect].” Some keyword abilities are activated abilities (such as cycling) and will have colons in their reminder text.
+- 2020-04-17 (wotc): You can spend the two colorless mana produced by Cryptic Trilobite on two different activated abilities.

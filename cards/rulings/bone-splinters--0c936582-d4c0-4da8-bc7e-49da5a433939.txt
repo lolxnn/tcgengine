@@ -1,0 +1,6 @@
+name: Bone Splinters
+oracle_id: 0c936582-d4c0-4da8-bc7e-49da5a433939
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Once you begin to cast Bone Splinters, no player may take actions until you’re done. Notably, opponents can’t try to remove the creature you wish to sacrifice.
+- 2022-09-09 (wotc): You must sacrifice exactly one creature to cast this spell; you can’t cast it without sacrificing a creature, and you can’t sacrifice additional creatures.

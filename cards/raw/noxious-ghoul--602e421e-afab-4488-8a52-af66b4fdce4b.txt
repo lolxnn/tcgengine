@@ -1,0 +1,8 @@
+name: Noxious Ghoul
+oracle_id: 602e421e-afab-4488-8a52-af66b4fdce4b
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature or another Zombie enters, all non-Zombie creatures get -1/-1 until end of turn.

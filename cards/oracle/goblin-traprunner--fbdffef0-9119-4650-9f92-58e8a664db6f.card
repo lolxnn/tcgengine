@@ -1,0 +1,24 @@
+(card "Goblin Traprunner"
+  (oracle-id "fbdffef0-9119-4650-9f92-58e8a664db6f")
+  (cost {3}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 4 2)
+  ; Whenever this creature attacks, flip three coins. For each flip you win, create a 1/1 red
+  ; Goblin creature token that's tapped and attacking.
+  ; (The tokens are created together, after the three flips.)
+  (triggered (attacks x (is this))
+    (as w1 (flip-coin you))
+    (as w2 (flip-coin you))
+    (as w3 (flip-coin you))
+    (if (and w1 w2 w3)
+      (create-tokens 3 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
+        :tapped :attacking)
+      :else
+      (if (or (and w1 w2) (and w1 w3) (and w2 w3))
+        (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
+          :tapped :attacking)
+        :else
+        (if (or w1 w2 w3)
+          (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
+            :tapped :attacking))))))

@@ -1,0 +1,6 @@
+(card "Krenko's Command"
+  (oracle-id "9cfe86ae-eebe-44aa-a956-4b3e9e621105")
+  (cost {1}{R})
+  (types sorcery)
+  ; Create two 1/1 red Goblin creature tokens.
+  (spell (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

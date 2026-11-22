@@ -1,0 +1,8 @@
+name: Cho-Arrim Alchemist
+oracle_id: 1e1d4d81-4a45-41b5-a781-ae2227b4f4c0
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Spellshaper
+power/toughness: 1/1
+oracle_text:
+  {1}{W}{W}, {T}, Discard a card: The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.

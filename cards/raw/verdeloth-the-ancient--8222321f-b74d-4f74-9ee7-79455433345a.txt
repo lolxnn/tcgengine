@@ -1,0 +1,11 @@
+name: Verdeloth the Ancient
+oracle_id: 8222321f-b74d-4f74-9ee7-79455433345a
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Treefolk
+power/toughness: 4/7
+oracle_text:
+  Kicker {X} (You may pay an additional {X} as you cast this spell.)
+  Saproling creatures and other Treefolk creatures get +1/+1.
+  When Verdeloth enters, if it was kicked, create X 1/1 green Saproling creature tokens.
+keywords: Kicker

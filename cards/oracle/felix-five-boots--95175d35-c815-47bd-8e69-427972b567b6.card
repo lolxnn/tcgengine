@@ -1,0 +1,17 @@
+(card "Felix Five-Boots"
+  (oracle-id "95175d35-c815-47bd-8e69-427972b567b6")
+  (cost {2}{B}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ooze rogue)
+  (pt 5 4)
+  ; Menace, ward {2}
+  (keyword menace)
+  (keyword ward {2})
+  ; If a creature you control dealing combat damage to a player causes a triggered ability of a
+  ; permanent you control to trigger, that ability triggers an additional time.
+  (static
+    (trigger-mod
+      (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat)
+      :of (permanents (controlled-by you))
+      (additional 1))))

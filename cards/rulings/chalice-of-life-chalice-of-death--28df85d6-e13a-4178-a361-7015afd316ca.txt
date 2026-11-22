@@ -1,0 +1,6 @@
+name: Chalice of Life // Chalice of Death
+oracle_id: 28df85d6-e13a-4178-a361-7015afd316ca
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): You check your life total to see if Chalice of Life transforms only when its ability resolves.
+- 2011-01-22 (wotc): Your starting life total is the life total you began the game with. For most two-player formats, this is 20. For Two-Headed Giant, it's the life total your team started with, usually 30. In Commander games, the starting life total is 40.

@@ -1,0 +1,6 @@
+name: Oath of Kaya
+oracle_id: 8b3febb9-0597-46af-b005-982f1a31c83e
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If an opponent attacks more than one planeswalker you control, the last ability of Oath of Kaya triggers once for each of those attacked planeswalkers.
+- 2019-05-03 (wotc): If the target is an illegal target by the time the first ability of Oath of Kaya tries to resolve, the ability doesn’t resolve. You won’t gain 3 life.

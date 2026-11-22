@@ -1,0 +1,10 @@
+name: Moritte of the Frost
+oracle_id: 78699161-fc14-4a44-8a15-0f7c08be0343
+layout: normal
+mana_cost: {2}{G}{U}{U}
+type_line: Legendary Snow Creature — Shapeshifter
+power/toughness: 0/0
+oracle_text:
+  Changeling (This card is every creature type.)
+  You may have Moritte enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling.
+keywords: Changeling

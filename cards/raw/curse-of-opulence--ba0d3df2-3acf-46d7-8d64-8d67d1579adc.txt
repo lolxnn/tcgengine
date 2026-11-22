@@ -1,0 +1,9 @@
+name: Curse of Opulence
+oracle_id: ba0d3df2-3acf-46d7-8d64-8d67d1579adc
+layout: normal
+mana_cost: {R}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. (A Gold token is an artifact with "Sacrifice this token: Add one mana of any color.")
+keywords: Enchant

@@ -1,0 +1,7 @@
+(card "Tremor"
+  (oracle-id "4281a153-665b-44cf-bcff-9cf88c14c2b5")
+  (cost {R})
+  (types sorcery)
+  ; Tremor deals 1 damage to each creature without flying.
+  (spell
+    (together (for-each c (permanents (and creature (not (has flying)))) (damage this 1 c)))))

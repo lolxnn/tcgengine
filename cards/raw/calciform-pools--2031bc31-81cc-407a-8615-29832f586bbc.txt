@@ -1,0 +1,9 @@
+name: Calciform Pools
+oracle_id: 2031bc31-81cc-407a-8615-29832f586bbc
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Put a storage counter on this land.
+  {1}, Remove X storage counters from this land: Add X mana in any combination of {W} and/or {U}.

@@ -1,0 +1,9 @@
+(card "Homicidal Seclusion"
+  (oracle-id "3bc51b45-1f96-4277-8b80-bb0a528c6ac2")
+  (cost {4}{B})
+  (types enchantment)
+  ; As long as you control exactly one creature, that creature gets +3/+1 and has lifelink.
+  (static :if (= (count (permanents (and creature (controlled-by you)))) 1)
+    (affect (permanents (and creature (controlled-by you)))
+      (modify-pt 3 1)
+      (add-ability (keyword lifelink)))))

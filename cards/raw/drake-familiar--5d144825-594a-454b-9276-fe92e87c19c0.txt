@@ -1,0 +1,10 @@
+name: Drake Familiar
+oracle_id: 5d144825-594a-454b-9276-fe92e87c19c0
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Drake
+power/toughness: 2/1
+oracle_text:
+  Flying
+  When this creature enters, sacrifice it unless you return an enchantment to its owner's hand.
+keywords: Flying

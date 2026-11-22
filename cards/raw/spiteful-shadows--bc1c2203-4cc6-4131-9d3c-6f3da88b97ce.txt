@@ -1,0 +1,9 @@
+name: Spiteful Shadows
+oracle_id: bc1c2203-4cc6-4131-9d3c-6f3da88b97ce
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Whenever enchanted creature is dealt damage, it deals that much damage to its controller.
+keywords: Enchant

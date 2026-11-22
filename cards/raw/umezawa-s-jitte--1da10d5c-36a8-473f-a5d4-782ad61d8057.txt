@@ -1,0 +1,13 @@
+name: Umezawa's Jitte
+oracle_id: 1da10d5c-36a8-473f-a5d4-782ad61d8057
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.
+  Remove a charge counter from Umezawa's Jitte: Choose one —
+  • Equipped creature gets +2/+2 until end of turn.
+  • Target creature gets -1/-1 until end of turn.
+  • You gain 2 life.
+  Equip {2}
+keywords: Equip

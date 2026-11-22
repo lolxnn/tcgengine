@@ -1,0 +1,13 @@
+(card "Boneclad Necromancer"
+  (oracle-id "6494e3c4-5489-44a5-94b6-4ee2d7830896")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 3)
+  ; When this creature enters, you may exile target creature card from a graveyard. If you do, create a 2/2 black Zombie creature token.
+  (triggered (enters x (is this))
+    (target c (cards-in (players) graveyard creature))
+    (may :by you
+      (as e (exile c))
+      (if (exists e)
+        (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))))

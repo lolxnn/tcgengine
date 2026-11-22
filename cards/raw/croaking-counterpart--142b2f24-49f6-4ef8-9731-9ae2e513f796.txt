@@ -1,0 +1,9 @@
+name: Croaking Counterpart
+oracle_id: 142b2f24-49f6-4ef8-9731-9ae2e513f796
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.
+  Flashback {3}{G}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

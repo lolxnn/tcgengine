@@ -1,0 +1,9 @@
+name: Tragic Slip
+oracle_id: fa6e2a47-a8cb-4224-ae3e-f61c90477285
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Target creature gets -1/-1 until end of turn.
+  Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.
+keywords: Morbid

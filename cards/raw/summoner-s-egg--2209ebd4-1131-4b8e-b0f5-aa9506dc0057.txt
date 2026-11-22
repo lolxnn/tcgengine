@@ -1,0 +1,10 @@
+name: Summoner's Egg
+oracle_id: 2209ebd4-1131-4b8e-b0f5-aa9506dc0057
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Egg
+power/toughness: 0/4
+oracle_text:
+  Imprint — When this creature enters, you may exile a card from your hand face down.
+  When this creature dies, turn the exiled card face up. If it's a creature card, put it onto the battlefield under your control.
+keywords: Imprint

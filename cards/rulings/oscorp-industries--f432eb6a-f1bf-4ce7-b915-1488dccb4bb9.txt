@@ -1,0 +1,7 @@
+name: Oscorp Industries
+oracle_id: f432eb6a-f1bf-4ce7-b915-1488dccb4bb9
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): Mayhem represents an alternative cost that can be paid to cast a spell from your graveyard if you discarded the card with mayhem that turn. You must pay any additional costs the spell has.
+- 2025-09-19 (wotc): You can play Oscorp Industries using its mayhem ability only if you have available land plays remaining. There's no cost to playing a land; you're simply playing it from your graveyard.
+- 2025-09-19 (wotc): You must follow all normal timing rules when casting a spell with mayhem. For example, you can't cast a creature card with mayhem you couldn't normally cast during an opponent's turn, even if you discard that card during an opponent's turn.

@@ -1,0 +1,9 @@
+name: Bonesplitter
+oracle_id: 452e3f5f-ce17-4682-966b-5cc100210aee
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0.
+  Equip {1}
+keywords: Equip

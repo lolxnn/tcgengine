@@ -1,0 +1,8 @@
+name: Elvish Visionary
+oracle_id: c6a3a882-a127-4590-93d7-679ef4313efe
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, draw a card.

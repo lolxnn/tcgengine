@@ -1,0 +1,10 @@
+(card "Anvilwrought Raptor"
+  (oracle-id "d87ebd8c-ad2c-45c9-8c97-f046aeda861c")
+  (cost {4})
+  (types artifact creature)
+  (subtypes bird)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; First strike
+  (keyword first-strike))

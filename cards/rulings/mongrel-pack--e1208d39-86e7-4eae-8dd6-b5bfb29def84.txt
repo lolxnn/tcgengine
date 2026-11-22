@@ -1,0 +1,5 @@
+name: Mongrel Pack
+oracle_id: e1208d39-86e7-4eae-8dd6-b5bfb29def84
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The Hound tokens are put onto the battlefield if it dies during the combat phase, even if it was not an attacker or blocker.

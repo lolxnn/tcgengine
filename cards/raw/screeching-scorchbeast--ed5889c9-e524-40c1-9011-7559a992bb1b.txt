@@ -1,0 +1,11 @@
+name: Screeching Scorchbeast
+oracle_id: ed5889c9-e524-40c1-9011-7559a992bb1b
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Bat Mutant
+power/toughness: 5/5
+oracle_text:
+  Flying, menace
+  Whenever this creature attacks, each player gets two rad counters.
+  Whenever one or more nonland cards are milled, you may create that many 2/2 black Zombie Mutant creature tokens. Do this only once each turn.
+keywords: Flying, Menace

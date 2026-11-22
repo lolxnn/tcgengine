@@ -1,0 +1,9 @@
+name: Clutch of Undeath
+oracle_id: 5a68c925-db79-44f2-a5c1-5a607298f6cf
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3.
+keywords: Enchant

@@ -1,0 +1,5 @@
+name: Wild Growth
+oracle_id: 706ae742-1807-44b7-a4fa-f2e26f61519a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The additional mana is not an ability of the land and is not something the land can produce.

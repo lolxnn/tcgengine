@@ -1,0 +1,5 @@
+name: Grounded
+oracle_id: cca3557c-c911-494e-95e7-cebec3442d63
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The creature can later gain flying from another effect. That will override Grounded’s effect.

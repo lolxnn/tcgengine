@@ -1,0 +1,7 @@
+name: Sleep
+oracle_id: 9b93ff69-f195-4d72-8e1d-574c3e53bca8
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Tap all creatures target player controls. Those creatures don't untap during that player's next untap step.

@@ -1,0 +1,7 @@
+name: Summoner's Egg
+oracle_id: 2209ebd4-1131-4b8e-b0f5-aa9506dc0057
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Any “When this creature is turned face up” abilities that the exiled card may have don’t trigger because the card isn’t being turned face up while it’s on the battlefield.
+- 2004-12-01 (wotc): If the card is not a creature card when it’s turned face up, it remains exiled face up.
+- 2004-12-01 (wotc): The card is imprinted face down. This means that other players don’t know what the card is and you can’t look at the card once it’s imprinted (until it’s turned face up, of course). Note that effects that exile cards, including all previous imprint cards, exile those cards face up unless the effect says otherwise.

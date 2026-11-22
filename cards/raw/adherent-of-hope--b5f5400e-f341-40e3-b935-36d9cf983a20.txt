@@ -1,0 +1,8 @@
+name: Adherent of Hope
+oracle_id: b5f5400e-f341-40e3-b935-36d9cf983a20
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 2/1
+oracle_text:
+  At the beginning of combat on your turn, if you control a Basri planeswalker, put a +1/+1 counter on this creature.

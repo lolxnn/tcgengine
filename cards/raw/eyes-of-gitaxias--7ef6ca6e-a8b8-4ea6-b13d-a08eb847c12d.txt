@@ -1,0 +1,9 @@
+name: Eyes of Gitaxias
+oracle_id: 7ef6ca6e-a8b8-4ea6-b13d-a08eb847c12d
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Incubate 3. (Create an Incubator token with three +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  Draw a card.
+keywords: Incubate, Transform

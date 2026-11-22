@@ -1,0 +1,11 @@
+(card "Cryptek"
+  (oracle-id "27a4b633-5a62-4d8c-8cc6-44959c311de9")
+  (cost {3}{B})
+  (types artifact creature)
+  (subtypes necron wizard)
+  (pt 3 3)
+  ; {1}{B}, {T}: Choose another target artifact creature you control. When that creature dies this turn, return it to the battlefield tapped under your control.
+  (activated (cost {1}{B} (tap))
+    (target t (permanents (and artifact creature other (controlled-by you))))
+    (delayed (dies d (is t)) :once :this-turn
+      (move d :to battlefield :tapped :under you))))

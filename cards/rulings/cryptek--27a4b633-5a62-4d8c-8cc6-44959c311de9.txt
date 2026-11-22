@@ -1,0 +1,5 @@
+name: Cryptek
+oracle_id: 27a4b633-5a62-4d8c-8cc6-44959c311de9
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): All Cryptek's activated ability does when it resolves is set up a delayed triggered ability. If the target artifact creature isn't put into a graveyard this turn, that ability never triggers. If the targeted artifact creature is put into a graveyard this turn, that ability triggers and resolves like any other triggered ability.

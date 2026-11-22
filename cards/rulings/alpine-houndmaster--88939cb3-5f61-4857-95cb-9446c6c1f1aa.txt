@@ -1,0 +1,5 @@
+name: Alpine Houndmaster
+oracle_id: 88939cb3-5f61-4857-95cb-9446c6c1f1aa
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): The value of X is determined only as Alpine Houndmaster's last ability resolves. Once that happens, the value of X won't change later in the turn even if the number of attacking creatures changes.

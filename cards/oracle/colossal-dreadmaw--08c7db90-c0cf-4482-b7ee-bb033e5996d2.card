@@ -1,0 +1,8 @@
+(card "Colossal Dreadmaw"
+  (oracle-id "08c7db90-c0cf-4482-b7ee-bb033e5996d2")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 6)
+  ; Trample
+  (keyword trample))

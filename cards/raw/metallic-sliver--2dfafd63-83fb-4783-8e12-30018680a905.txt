@@ -1,0 +1,7 @@
+name: Metallic Sliver
+oracle_id: 2dfafd63-83fb-4783-8e12-30018680a905
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Sliver
+power/toughness: 1/1
+oracle_text: (none)

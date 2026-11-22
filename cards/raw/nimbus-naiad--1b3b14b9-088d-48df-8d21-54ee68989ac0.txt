@@ -1,0 +1,11 @@
+name: Nimbus Naiad
+oracle_id: 1b3b14b9-088d-48df-8d21-54ee68989ac0
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment Creature — Nymph
+power/toughness: 2/2
+oracle_text:
+  Bestow {4}{U} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)
+  Flying
+  Enchanted creature gets +2/+2 and has flying.
+keywords: Flying, Bestow

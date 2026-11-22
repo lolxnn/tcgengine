@@ -1,0 +1,14 @@
+(card "Clinging Mists"
+  (oracle-id "9be48462-2ec0-4d28-9977-f0232e8a1333")
+  (cost {2}{G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  ; Fateful hour — If you have 5 or less life, tap all attacking creatures. Those creatures don't untap during their controller's next untap step.
+  ; (Ruling: the controller is the one as this resolves; it isn't tracked afterwards.)
+  (spell
+    (effect :end-of-turn (prevent (dealt-damage :combat)))
+    (if (<= (life you) 5)
+      (let atk (permanents (and creature attacking)))
+      (tap atk)
+      (for-each t atk
+        (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))))))

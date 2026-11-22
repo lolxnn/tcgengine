@@ -1,0 +1,8 @@
+(card "Imperiosaur"
+  (oracle-id "e9ced5d8-8337-403f-86a3-bddb9c77d658")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 5)
+  ; Spend only mana produced by basic lands to cast this spell.
+  (static :zone any (affect this (spend-only-from (and land (supertype basic))))))

@@ -1,0 +1,9 @@
+name: Artifact Possession
+oracle_id: 5c641df8-97d7-484b-8d0e-790279fd6177
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact
+  Whenever enchanted artifact becomes tapped or a player activates an ability of enchanted artifact without {T} in its activation cost, this Aura deals 2 damage to that artifact's controller.
+keywords: Enchant

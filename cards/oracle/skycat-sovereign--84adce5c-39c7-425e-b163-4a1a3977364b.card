@@ -1,0 +1,16 @@
+(card "Skycat Sovereign"
+  (oracle-id "84adce5c-39c7-425e-b163-4a1a3977364b")
+  (cost {W}{U})
+  (types creature)
+  (subtypes elemental cat)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; This creature gets +1/+1 for each other creature you control with flying.
+  (static (affect this
+    (modify-pt (count (permanents (and creature (has flying) other (controlled-by you))))
+               (count (permanents (and creature (has flying) other (controlled-by you)))))))
+  ; {2}{W}{U}: Create a 1/1 white Cat Bird creature token with flying.
+  (activated (cost {2}{W}{U})
+    (create-tokens 1
+      (token "Cat Bird" (types creature) (subtypes cat bird) (colors white) (pt 1 1) (keyword flying)))))

@@ -1,0 +1,9 @@
+(card "Animal Sanctuary"
+  (oracle-id "f3c40943-1d7c-4ea2-b34f-8df8b6775701")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Put a +1/+1 counter on target Bird, Cat, Dog, Goat, Ox, or Snake.
+  (activated (cost {2} (tap))
+    (target t (permanents (or (subtype bird) (subtype cat) (subtype dog) (subtype goat) (subtype ox) (subtype snake))))
+    (put-counters t +1/+1 1)))

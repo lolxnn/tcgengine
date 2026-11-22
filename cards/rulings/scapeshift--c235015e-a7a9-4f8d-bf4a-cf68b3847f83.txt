@@ -1,0 +1,5 @@
+name: Scapeshift
+oracle_id: c235015e-a7a9-4f8d-bf4a-cf68b3847f83
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): You sacrifice the lands as part of the resolution of Scapeshift. It isn’t an additional cost. If Scapeshift is countered, you won’t sacrifice any lands.

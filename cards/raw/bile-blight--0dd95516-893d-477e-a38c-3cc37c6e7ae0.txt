@@ -1,0 +1,7 @@
+name: Bile Blight
+oracle_id: 0dd95516-893d-477e-a38c-3cc37c6e7ae0
+layout: normal
+mana_cost: {B}{B}
+type_line: Instant
+oracle_text:
+  Target creature and all other creatures with the same name as that creature get -3/-3 until end of turn.

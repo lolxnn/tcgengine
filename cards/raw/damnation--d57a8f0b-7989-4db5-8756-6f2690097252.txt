@@ -1,0 +1,7 @@
+name: Damnation
+oracle_id: d57a8f0b-7989-4db5-8756-6f2690097252
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures. They can't be regenerated.

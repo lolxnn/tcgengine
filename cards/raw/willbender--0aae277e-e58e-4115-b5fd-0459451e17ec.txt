@@ -1,0 +1,10 @@
+name: Willbender
+oracle_id: 0aae277e-e58e-4115-b5fd-0459451e17ec
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  Morph {1}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  When this creature is turned face up, change the target of target spell or ability with a single target.
+keywords: Morph

@@ -1,0 +1,19 @@
+(card "Juxtapose"
+  (oracle-id "a52ccb40-e950-4cd0-93ab-50daa52b03f3")
+  (cost {3}{U})
+  (types sorcery)
+  ; You and target player exchange control of the creature you each control with the greatest
+  ; mana value. Then exchange control of artifacts the same way. If two or more permanents a
+  ; player controls are tied for greatest, their controller chooses one of them.
+  (spell
+    (target p (players))
+    (let ma (max-over c (permanents (and creature (controlled-by you))) (mana-value c)))
+    (choose a (permanents (and creature (controlled-by you) (mana-value = ma))) :by you)
+    (let mb (max-over c (permanents (and creature (controlled-by p))) (mana-value c)))
+    (choose b (permanents (and creature (controlled-by p) (mana-value = mb))) :by p)
+    (exchange-control a b)
+    (let mc (max-over c (permanents (and artifact (controlled-by you))) (mana-value c)))
+    (choose d (permanents (and artifact (controlled-by you) (mana-value = mc))) :by you)
+    (let me (max-over c (permanents (and artifact (controlled-by p))) (mana-value c)))
+    (choose e (permanents (and artifact (controlled-by p) (mana-value = me))) :by p)
+    (exchange-control d e)))

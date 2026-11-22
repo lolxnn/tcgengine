@@ -1,0 +1,11 @@
+(card "Devout Chaplain"
+  (oracle-id "1e575a82-e128-4637-87cd-f075654bc41b")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; {T}, Tap two untapped Humans you control: Exile target artifact or enchantment.
+  ; (This creature is tapped by {T}, so the two Humans are two others.)
+  (activated (cost (tap) (tap-untapped s (permanents (and (subtype human) other (controlled-by you))) :count 2))
+    (target t (permanents (or artifact enchantment)))
+    (exile t)))

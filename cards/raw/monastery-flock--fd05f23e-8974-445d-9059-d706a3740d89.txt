@@ -1,0 +1,10 @@
+name: Monastery Flock
+oracle_id: fd05f23e-8974-445d-9059-d706a3740d89
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Bird
+power/toughness: 0/5
+oracle_text:
+  Defender, flying
+  Morph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Flying, Morph, Defender

@@ -1,0 +1,10 @@
+name: Felix Five-Boots
+oracle_id: 95175d35-c815-47bd-8e69-427972b567b6
+layout: normal
+mana_cost: {2}{B}{G}{U}
+type_line: Legendary Creature — Ooze Rogue
+power/toughness: 5/4
+oracle_text:
+  Menace, ward {2}
+  If a creature you control dealing combat damage to a player causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+keywords: Menace, Ward

@@ -1,0 +1,9 @@
+(card "Bile Blight"
+  (oracle-id "0dd95516-893d-477e-a38c-3cc37c6e7ae0")
+  (cost {B}{B})
+  (types instant)
+  ; Target creature and all other creatures with the same name as that creature get -3/-3 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect (permanents (and creature (or (is t) (same-name-as t)))) (modify-pt -3 -3)))))

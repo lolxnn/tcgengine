@@ -1,0 +1,8 @@
+(card "Elvish Visionary"
+  (oracle-id "c6a3a882-a127-4590-93d7-679ef4313efe")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 1 1)
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1)))

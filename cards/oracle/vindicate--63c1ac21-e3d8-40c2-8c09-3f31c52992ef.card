@@ -1,0 +1,6 @@
+(card "Vindicate"
+  (oracle-id "63c1ac21-e3d8-40c2-8c09-3f31c52992ef")
+  (cost {1}{W}{B})
+  (types sorcery)
+  ; Destroy target permanent.
+  (spell (target t (permanents)) (destroy t)))

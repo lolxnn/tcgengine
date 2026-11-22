@@ -1,0 +1,15 @@
+name: Chalice of Life // Chalice of Death
+oracle_id: 28df85d6-e13a-4178-a361-7015afd316ca
+layout: transform
+faces: 2
+face 1: Chalice of Life
+  mana_cost: {3}
+  type_line: Artifact
+  oracle_text:
+    {T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact.
+face 2: Chalice of Death
+  mana_cost: 
+  type_line: Artifact
+  oracle_text:
+    {T}: Target player loses 5 life.
+keywords: Transform

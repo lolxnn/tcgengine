@@ -1,0 +1,7 @@
+name: Burrenton Forge-Tender
+oracle_id: 70bb275b-3458-4690-a50f-b231fbf0bccb
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a permanent spell is chosen as the source of damage, Burrenton Forge-Tender’s prevention effect continues to apply for the rest of the turn to the permanent that spell becomes once it has entered the battlefield.
+- 2017-11-17 (wotc): If the red source you chose changes colors before it deals damage, the damage-prevention effect doesn’t apply.
+- 2017-11-17 (wotc): The last ability of Burrenton Forge-Tender doesn’t target anything. You choose a source of damage as the ability resolves, if able. You can activate it even if there is no source to choose.

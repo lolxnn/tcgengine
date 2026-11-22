@@ -1,0 +1,7 @@
+name: Vesuva
+oracle_id: 4001b868-ada1-43f4-92e2-27ab0e80c913
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  You may have this land enter tapped as a copy of any land on the battlefield.

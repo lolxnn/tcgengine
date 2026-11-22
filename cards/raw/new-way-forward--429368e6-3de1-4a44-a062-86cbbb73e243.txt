@@ -1,0 +1,7 @@
+name: New Way Forward
+oracle_id: 429368e6-3de1-4a44-a062-86cbbb73e243
+layout: normal
+mana_cost: {2}{U}{R}{W}
+type_line: Instant
+oracle_text:
+  The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, New Way Forward deals that much damage to that source's controller and you draw that many cards.

@@ -1,0 +1,7 @@
+name: Precision Bolt
+oracle_id: 5f9ea6e4-f5be-4ea2-95b4-fbdc69685ac5
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Precision Bolt deals 3 damage to any target.

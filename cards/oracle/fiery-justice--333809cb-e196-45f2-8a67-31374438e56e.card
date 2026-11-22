@@ -1,0 +1,10 @@
+(card "Fiery Justice"
+  (oracle-id "333809cb-e196-45f2-8a67-31374438e56e")
+  (cost {R}{G}{W})
+  (types sorcery)
+  ; Fiery Justice deals 5 damage divided as you choose among any number of targets. Target opponent gains 5 life.
+  (spell
+    (target ts any-target :any-number :min 1 :divide 5)
+    (target o (opponents))
+    (for-each t ts (damage this (share ts t) t))
+    (gain-life o 5)))

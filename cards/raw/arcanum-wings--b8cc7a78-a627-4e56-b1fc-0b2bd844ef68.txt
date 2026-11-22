@@ -1,0 +1,10 @@
+name: Arcanum Wings
+oracle_id: b8cc7a78-a627-4e56-b1fc-0b2bd844ef68
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has flying.
+  Aura swap {2}{U} ({2}{U}: Exchange this Aura with an Aura card in your hand.)
+keywords: Aura Swap, Enchant

@@ -1,0 +1,10 @@
+(card "Thran Vigil"
+  (oracle-id "01c179aa-533e-47e1-b6e5-c35587a39680")
+  (cost {1}{B})
+  (types enchantment)
+  ; Whenever one or more artifact and/or creature cards leave your graveyard during your turn, put
+  ; a +1/+1 counter on target creature you control.
+  (triggered (one-or-more (moves x (and (owned-by you) (or artifact creature)) :from graveyard))
+    :if (your-turn)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

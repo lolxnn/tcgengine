@@ -1,0 +1,5 @@
+name: Drake Familiar
+oracle_id: 5d144825-594a-454b-9276-fe92e87c19c0
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): The ability lets you return any enchantment on the battlefield, including an opponent’s enchantment. The ability isn’t targeted, so you can return an untargetable enchantment. If there are no enchantments on the battlefield, or you choose not to return one, you must sacrifice Drake Familiar.

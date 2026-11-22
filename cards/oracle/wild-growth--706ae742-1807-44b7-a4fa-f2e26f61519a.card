@@ -1,0 +1,10 @@
+(card "Wild Growth"
+  (oracle-id "706ae742-1807-44b7-a4fa-f2e26f61519a")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Whenever enchanted land is tapped for mana, its controller adds an additional {G}.
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana)
+    (add-mana (controller-of l) {G})))

@@ -1,0 +1,10 @@
+name: Myrkul's Edict
+oracle_id: 933afaa3-3b23-454c-9465-8f2ba9652b4f
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Roll a d20.
+  1—9 | Choose an opponent. That player sacrifices a creature of their choice.
+  10—19 | Each opponent sacrifices a creature of their choice.
+  20 | Each opponent sacrifices a creature with the greatest power among creatures that player controls.

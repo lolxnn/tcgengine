@@ -1,0 +1,10 @@
+name: Walking Sarcophagus
+oracle_id: 791b8ac8-8db8-44b4-8c85-fcc9017c17ef
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Zombie Cat
+power/toughness: 2/1
+oracle_text:
+  Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)
+  Max speed — This creature gets +1/+2.
+keywords: Max speed, Start your engines!

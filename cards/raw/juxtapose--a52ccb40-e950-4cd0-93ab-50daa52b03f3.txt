@@ -1,0 +1,7 @@
+name: Juxtapose
+oracle_id: a52ccb40-e950-4cd0-93ab-50daa52b03f3
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  You and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them.

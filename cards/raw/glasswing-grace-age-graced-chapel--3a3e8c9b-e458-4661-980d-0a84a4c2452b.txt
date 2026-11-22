@@ -1,0 +1,17 @@
+name: Glasswing Grace // Age-Graced Chapel
+oracle_id: 3a3e8c9b-e458-4661-980d-0a84a4c2452b
+layout: modal_dfc
+faces: 2
+face 1: Glasswing Grace
+  mana_cost: {3}{W/B}{W/B}
+  type_line: Enchantment — Aura
+  oracle_text:
+    Enchant creature
+    Enchanted creature gets +2/+2 and has flying and lifelink.
+face 2: Age-Graced Chapel
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {W} or {B}.
+keywords: Enchant

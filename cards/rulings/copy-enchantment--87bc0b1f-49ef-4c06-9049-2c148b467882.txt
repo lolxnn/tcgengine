@@ -1,0 +1,12 @@
+name: Copy Enchantment
+oracle_id: 87bc0b1f-49ef-4c06-9049-2c148b467882
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Any enters-the-battlefield abilities of the copied permanent will trigger when Copy Enchantment enters the battlefield. Any "as [this enchantment] enters the battlefield" or "[this enchantment] enters the battlefield with" abilities of the chosen permanent will also work.
+- 2023-09-01 (wotc): Copy Enchantment copies exactly what was printed on the original permanent and nothing more (unless that permanent is itself copying something or is a token; see below). It doesn't copy whether that permanent is tapped or untapped, whether it has any counters on it or Auras attached to it, or any noncopy effects that have changed its power, toughness, types, color, and so on.
+- 2023-09-01 (wotc): If Copy Enchantment copies an Aura this way, you choose what the Aura will enchant just before it enters the battlefield. You can't choose any permanents entering the battlefield at the same time as that Aura. This doesn't target the player or permanent it will enchant, so an opponent's permanent with hexproof may be chosen this way. The chosen recipient must be able to legally be enchanted by the Aura, so a player or permanent with protection from one of the Aura's qualities can't be chosen this way. If there's nothing legal for the Aura to enchant, Copy Enchantment stays in its current zone (unless it's a spell, in which case it's put into its owner's graveyard).
+- 2023-09-01 (wotc): If Copy Enchantment somehow enters the battlefield at the same time as another permanent, Copy Enchantment can't become a copy of that permanent. You may choose only a permanent that's already on the battlefield.
+- 2023-09-01 (wotc): If the chosen permanent has {X} in its mana cost, X is 0.
+- 2023-09-01 (wotc): If the chosen permanent is a token, Copy Enchantment copies the original characteristics of that token as stated by the effect that created the token. Copy Enchantment does not become a token.
+- 2023-09-01 (wotc): If the chosen permanent is copying something else (for example, if the chosen permanent is another Copy Enchantment), then your Copy Enchantment enters the battlefield as whatever the chosen permanent copied.
+- 2023-09-01 (wotc): You can choose not to copy anything. In that case, Copy Enchantment simply enters the battlefield as an enchantment with an irrelevant ability. We're sure you had your reasons.

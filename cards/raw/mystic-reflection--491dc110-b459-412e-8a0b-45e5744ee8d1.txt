@@ -1,0 +1,9 @@
+name: Mystic Reflection
+oracle_id: 491dc110-b459-412e-8a0b-45e5744ee8d1
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Choose target nonlegendary creature. The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature.
+  Foretell {U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell

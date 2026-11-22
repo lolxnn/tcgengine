@@ -1,0 +1,6 @@
+name: Deliver from Chaos
+oracle_id: edea104c-b563-4fae-9e74-82164a8e090b
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If the target permanent is an illegal target as Deliver from Chaos tries to resolve, it won't resolve and none of its effects will happen. You won't create any Borg tokens.
+- 2026-10-07 (wotc): Use the mana value of the exiled permanent as it last existed on the battlefield to determine the value of X.

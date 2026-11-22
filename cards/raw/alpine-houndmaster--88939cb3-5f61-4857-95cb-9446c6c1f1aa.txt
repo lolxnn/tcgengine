@@ -1,0 +1,9 @@
+name: Alpine Houndmaster
+oracle_id: 88939cb3-5f61-4857-95cb-9446c6c1f1aa
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you may search your library for a card named Alpine Watchdog and/or a card named Igneous Cur, reveal them, put them into your hand, then shuffle.
+  Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of other attacking creatures.

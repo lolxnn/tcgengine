@@ -1,0 +1,8 @@
+name: Rootpath Purifier
+oracle_id: 442d06e6-8cf6-4980-b2bf-73cfb4d3a468
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Druid
+power/toughness: 3/4
+oracle_text:
+  Lands you control and land cards in your library are basic.

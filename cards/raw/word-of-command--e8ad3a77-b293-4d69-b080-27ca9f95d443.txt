@@ -1,0 +1,7 @@
+name: Word of Command
+oracle_id: e8ad3a77-b293-4d69-b080-27ca9f95d443
+layout: normal
+mana_cost: {B}{B}
+type_line: Instant
+oracle_text:
+  Look at target opponent's hand and choose a card from it. You control that player until Word of Command finishes resolving. The player plays that card if able. While doing so, the player can activate mana abilities only if they're from lands that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card. If the chosen card is cast as a spell, you control the player while that spell is resolving.

@@ -1,0 +1,9 @@
+name: Obsessive Search
+oracle_id: 116ee88e-9e13-4f21-bc6a-efa994b5bf75
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Draw a card.
+  Madness {U} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+keywords: Madness

@@ -1,0 +1,9 @@
+name: Grounded
+oracle_id: cca3557c-c911-494e-95e7-cebec3442d63
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature loses flying.
+keywords: Enchant

@@ -1,0 +1,5 @@
+name: Buried Alive
+oracle_id: 8203c621-a1a0-4865-8c9a-0d4064c86107
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can look in your library and then choose to find any number from zero to three creatures after you look at it.
