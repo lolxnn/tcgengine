@@ -1,0 +1,11 @@
+name: Nimble Obstructionist
+oracle_id: 750d846e-2774-4296-8d9f-5207477d842d
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): Abilities that create replacement effects, such as a permanent entering the battlefield tapped or with counters on it, can't be targeted. Abilities that apply "as [this creature] enters the battlefield" are also replacement effects and can't be targeted.
+- 2017-07-14 (wotc): Activated abilities are written in the form "Cost: Effect." Some keyword abilities, such as equip and eternalize, are activated abilities and will have colons in their reminder texts.
+- 2017-07-14 (wotc): If you counter a delayed triggered ability that triggers at the beginning of the "next" occurrence of a specified step or phase, that ability won't trigger again the following time that phase or step occurs.
+- 2017-07-14 (wotc): Mana abilities can't be targeted. An activated mana ability is one that could add mana as it resolves, doesn't have a target, and isn't a loyalty ability. A triggered mana ability is one that could add mana as it resolves and triggers on an activated mana ability.
+- 2017-07-14 (wotc): Triggered abilities use the word "when," "whenever," or "at." They're often written as "[Trigger condition], [effect]." Some keyword abilities, such as prowess and afflict, are triggered abilities and will have "when," "whenever," or "at" in their reminder text.
+- 2022-12-08 (wotc): The cycling ability and the triggered ability are separate. If the triggered ability doesn't resolve (because, for example, it has been countered, or all of its targets have become illegal), the cycling ability will still resolve, and you'll draw a card.
+- 2022-12-08 (wotc): When you cycle this card, first the cycling ability goes on the stack, then the triggered ability goes on the stack on top of it. The triggered ability will resolve before you draw a card from the cycling ability.

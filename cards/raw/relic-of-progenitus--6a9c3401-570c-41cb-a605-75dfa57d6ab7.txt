@@ -1,0 +1,8 @@
+name: Relic of Progenitus
+oracle_id: 6a9c3401-570c-41cb-a605-75dfa57d6ab7
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}: Target player exiles a card from their graveyard.
+  {1}, Exile this artifact: Exile all graveyards. Draw a card.

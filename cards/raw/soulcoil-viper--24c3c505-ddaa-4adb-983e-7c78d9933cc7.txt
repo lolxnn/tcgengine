@@ -1,0 +1,8 @@
+name: Soulcoil Viper
+oracle_id: 24c3c505-ddaa-4adb-983e-7c78d9933cc7
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Snake
+power/toughness: 2/3
+oracle_text:
+  {B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield with a finality counter on it. Activate only as a sorcery. (If a creature with a finality counter on it would die, exile it instead.)

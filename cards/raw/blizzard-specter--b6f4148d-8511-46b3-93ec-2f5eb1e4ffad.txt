@@ -1,0 +1,12 @@
+name: Blizzard Specter
+oracle_id: b6f4148d-8511-46b3-93ec-2f5eb1e4ffad
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Snow Creature — Specter
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, choose one —
+  • That player returns a permanent they control to its owner's hand.
+  • That player discards a card.
+keywords: Flying

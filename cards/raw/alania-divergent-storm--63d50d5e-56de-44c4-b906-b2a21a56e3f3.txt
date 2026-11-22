@@ -1,0 +1,8 @@
+name: Alania, Divergent Storm
+oracle_id: 63d50d5e-56de-44c4-b906-b2a21a56e3f3
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Otter Wizard
+power/toughness: 3/5
+oracle_text:
+  Whenever you cast a spell, if it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn, you may have target opponent draw a card. If you do, copy that spell. You may choose new targets for the copy.

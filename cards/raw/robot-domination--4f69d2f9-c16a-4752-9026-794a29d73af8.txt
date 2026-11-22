@@ -1,0 +1,8 @@
+name: Robot Domination
+oracle_id: 4f69d2f9-c16a-4752-9026-794a29d73af8
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment — Plan
+oracle_text:
+  Whenever one or more creature cards are put into your graveyard from anywhere, you draw a card, lose 1 life, and put a plan counter on this enchantment.
+  When the third plan counter is put on this enchantment, sacrifice it and create three 2/2 colorless Robot Villain artifact creature tokens.

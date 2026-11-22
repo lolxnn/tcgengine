@@ -1,0 +1,10 @@
+name: Meandering Towershell
+oracle_id: 45154dc6-ff0a-4e99-8528-689757d1778e
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Turtle
+power/toughness: 5/9
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  Whenever this creature attacks, exile it. Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn.
+keywords: Landwalk, Islandwalk

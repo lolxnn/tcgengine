@@ -1,0 +1,9 @@
+name: Skyline Cascade
+oracle_id: 79301ae1-8c9c-4723-be21-dc27e1646f35
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, target creature an opponent controls doesn't untap during its controller's next untap step.
+  {T}: Add {U}.

@@ -1,0 +1,7 @@
+name: Elsewhere Flask
+oracle_id: 610618f9-8186-44b6-8041-0a5b70f11cc1
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): All your lands will have the chosen land type and no other land type.
+- 2008-05-01 (wotc): Changing a land's type doesn't change its name or whether it's legendary or basic.
+- 2008-05-01 (wotc): Lands you control will have the mana ability of the basic land type you choose (for example, Forests can tap to produce green mana) and will lose all other innate abilities they had.

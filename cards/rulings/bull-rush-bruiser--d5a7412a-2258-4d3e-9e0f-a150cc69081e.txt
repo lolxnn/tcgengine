@@ -1,0 +1,5 @@
+name: Bull-Rush Bruiser
+oracle_id: d5a7412a-2258-4d3e-9e0f-a150cc69081e
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): Whether your team controls another Warrior is checked as Bull-Rush Bruiser’s triggered ability triggers and again as it resolves. Once it gains first strike this way, it won’t lose it, even if your team loses its other Warriors.

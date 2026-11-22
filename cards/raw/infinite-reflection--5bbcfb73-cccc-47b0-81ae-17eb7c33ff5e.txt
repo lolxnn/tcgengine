@@ -1,0 +1,10 @@
+name: Infinite Reflection
+oracle_id: 5bbcfb73-cccc-47b0-81ae-17eb7c33ff5e
+layout: normal
+mana_cost: {5}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters attached to a creature, each other nontoken creature you control becomes a copy of that creature.
+  Nontoken creatures you control enter as a copy of enchanted creature.
+keywords: Enchant

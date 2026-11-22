@@ -1,0 +1,8 @@
+name: Shirei, Shizo's Caretaker
+oracle_id: 7b5c3d28-6d8b-488b-b088-567b24faadc7
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If Shirei leaves the battlefield and returns to the battlefield after a creature with power 1 or less is put into your graveyard, Shirei is considered a new object. The delayed triggered ability won't return the creature to the battlefield.
+- 2018-12-07 (wotc): Shirei's ability can't return any creatures that died before Shirei entered the battlefield.
+- 2018-12-07 (wotc): Shirei's ability only triggers if the creature's power immediately before leaving the battlefield is 1 or less, regardless of its power in your graveyard.
+- 2018-12-07 (wotc): Shirei's ability triggers if a creature you own with power 1 or less dies under another player's control.

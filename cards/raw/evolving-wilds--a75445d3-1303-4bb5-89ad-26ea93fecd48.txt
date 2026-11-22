@@ -1,0 +1,7 @@
+name: Evolving Wilds
+oracle_id: a75445d3-1303-4bb5-89ad-26ea93fecd48
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.

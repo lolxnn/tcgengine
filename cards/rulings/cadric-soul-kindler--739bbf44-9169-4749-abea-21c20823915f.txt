@@ -1,0 +1,11 @@
+name: Cadric, Soul Kindler
+oracle_id: 739bbf44-9169-4749-abea-21c20823915f
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Any enters-the-battlefield abilities of the copied permanent will trigger when the token enters the battlefield. Any “As [this permanent] enters the battlefield” or “[This permanent] enters the battlefield with” abilities of the copied permanent will also work.
+- 2022-09-09 (wotc): If the copied permanent has {X} in its mana cost, X is 0.
+- 2022-09-09 (wotc): If the copied permanent is copying something else, the token enters the battlefield as whatever that permanent is copying.
+- 2022-09-09 (wotc): If the legendary permanent that entered the battlefield is no longer on the battlefield, no longer under the same player’s control, or no longer legendary when the triggered ability resolves, the ability’s controller may still pay {1} to copy it. If it’s no longer on the battlefield, use its copiable characteristics as it last existed on the battlefield to determine the characteristics of the token copy.
+- 2022-09-09 (wotc): If, while you control Cadric, Soul Kindler, you also control a token legendary permanent and a single nontoken legendary permanent with the same name, the legend rule will not cause you to put either one into your graveyard.
+- 2022-09-09 (wotc): If, while you control Cadric, Soul Kindler, you also control more than one nontoken legendary permanent with the same name and at least one token legendary permanent with that name, the legend rule applies to only the nontoken permanents. You must choose one of the nontoken permanents to keep and put the rest of the nontoken permanents with that name into your graveyard. You may not choose one of the token permanents and you may not put any of the tokens into your graveyard this way.
+- 2022-09-09 (wotc): The token copies exactly what is printed on the permanent and nothing else (unless that creature is copying something else or is a token; see below). It doesn’t copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and/or Equipment attached to it, or any non-copy effects that changed its power, toughness, types, color, and so on.

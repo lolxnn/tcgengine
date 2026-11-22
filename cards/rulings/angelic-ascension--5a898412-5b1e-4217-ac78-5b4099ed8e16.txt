@@ -1,0 +1,5 @@
+name: Angelic Ascension
+oracle_id: 5a898412-5b1e-4217-ac78-5b4099ed8e16
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If the target permanent is an illegal target by the time Angelic Ascension tries to resolve, the spell won't resolve. No player will create an Angel token.

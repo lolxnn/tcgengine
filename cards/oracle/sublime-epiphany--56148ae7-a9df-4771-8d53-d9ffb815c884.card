@@ -11,7 +11,7 @@
   (spell
     (choose-one :one-or-more
       (mode (target s (spells)) (counter s))
-      (mode (target a (objects stack (not spell))) (counter a))
+      (mode (target a (abilities)) (counter a))
       (mode (target r (permanents (not land))) (move r :to hand))
       (mode (target c (permanents (and creature (controlled-by you)))) (create-token-copy c))
       (mode (target p (players)) (draw p 1)))))

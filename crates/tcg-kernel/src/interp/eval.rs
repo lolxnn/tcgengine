@@ -530,7 +530,7 @@ impl Game {
                 let without = ev(without).players();
                 Value::Players(ev(a).players().into_iter().filter(|p| !without.contains(p)).collect())
             }
-            Expr::StackAbilities(k) => Value::Objects(
+            Expr::StackAbilities(k, pred) => Value::Objects(
                 self.state
                     .stack()
                     .iter()
@@ -546,11 +546,11 @@ impl Game {
                                     Some(tcg_ir::Ability::Triggered { .. })
                                 )
                             });
-                        match k {
+                        (match k {
                             1 => !triggered,
                             2 => triggered,
                             _ => true,
-                        }
+                        }) && self.matches_in(cv, ctx, env, o, pred)
                     })
                     .collect(),
             ),

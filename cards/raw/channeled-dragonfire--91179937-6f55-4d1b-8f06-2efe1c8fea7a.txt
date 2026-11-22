@@ -1,0 +1,9 @@
+name: Channeled Dragonfire
+oracle_id: 91179937-6f55-4d1b-8f06-2efe1c8fea7a
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Channeled Dragonfire deals 2 damage to any target.
+  Harmonize {5}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+keywords: Harmonize

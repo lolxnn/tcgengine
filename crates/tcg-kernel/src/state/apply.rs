@@ -723,8 +723,12 @@ impl State {
             // 508.4: the moved card (by its new id) attacks, if it's on the battlefield and a
             // combat is going on; never declared, so no "attacks" trigger.
             Event::JoinCombat { object, player, walker } => {
-                if let Some(id) = self.successor(*object).filter(|n| self.core.battlefield.contains(n))
-                    && let Some(c) = self.core.combat.as_mut()
+                // 508.4: during combat, also when no creature was declared as an attacker (the
+                // combat record began only with a declaration, so the creature never attacked:
+                // Meandering Towershell; found by XMage). Outside the combat phase it doesn't.
+                if self.in_combat_phase()
+                    && let Some(id) = self.successor(*object).filter(|n| self.core.battlefield.contains(n))
+                    && let Some(c) = Some(self.core.combat.get_or_insert_with(Combat::default))
                 {
                     c.attackers.push((id, *player));
                     if let Some(w) = walker {

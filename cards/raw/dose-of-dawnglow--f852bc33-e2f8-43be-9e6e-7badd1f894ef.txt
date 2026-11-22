@@ -1,0 +1,8 @@
+name: Dose of Dawnglow
+oracle_id: f852bc33-e2f8-43be-9e6e-7badd1f894ef
+layout: normal
+mana_cost: {4}{B}
+type_line: Instant
+oracle_text:
+  Return target creature card from your graveyard to the battlefield. Then if it isn't your main phase, blight 2. (Put two -1/-1 counters on a creature you control.)
+keywords: Blight

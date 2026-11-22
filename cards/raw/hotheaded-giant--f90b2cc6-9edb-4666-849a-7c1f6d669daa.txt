@@ -1,0 +1,10 @@
+name: Hotheaded Giant
+oracle_id: f90b2cc6-9edb-4666-849a-7c1f6d669daa
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Giant Warrior
+power/toughness: 4/4
+oracle_text:
+  Haste
+  This creature enters with two -1/-1 counters on it unless you've cast another red spell this turn.
+keywords: Haste

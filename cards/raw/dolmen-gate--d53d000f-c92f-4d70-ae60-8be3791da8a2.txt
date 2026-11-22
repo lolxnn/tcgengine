@@ -1,0 +1,7 @@
+name: Dolmen Gate
+oracle_id: d53d000f-c92f-4d70-ae60-8be3791da8a2
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Prevent all combat damage that would be dealt to attacking creatures you control.

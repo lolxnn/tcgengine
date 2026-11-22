@@ -1,0 +1,8 @@
+(card "Dryad Militant"
+  (oracle-id "b8ca5877-ac9e-4b15-8c23-c70f61b01895")
+  (cost {G/W})
+  (types creature)
+  (subtypes dryad soldier)
+  (pt 2 1)
+  ; If an instant or sorcery card would be put into a graveyard from anywhere, exile it instead.
+  (static (replace (moves x (or instant sorcery) :to graveyard) (modify (to exile)))))

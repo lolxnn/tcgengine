@@ -425,6 +425,21 @@ impl State {
         self.core.combat.as_ref()
     }
 
+    /// 506.1: the current step is one of the combat phase's. (The combat record exists only once
+    /// a creature attacks; "is there combat" is this, not the record.)
+    pub fn in_combat_phase(&self) -> bool {
+        matches!(
+            self.core.step,
+            Some(
+                Step::BeginningOfCombat
+                    | Step::DeclareAttackers
+                    | Step::DeclareBlockers
+                    | Step::CombatDamage
+                    | Step::EndOfCombat
+            )
+        )
+    }
+
     pub fn outcome(&self) -> Option<Outcome> {
         self.core.outcome
     }

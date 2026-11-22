@@ -1,0 +1,6 @@
+(card "Dolmen Gate"
+  (oracle-id "d53d000f-c92f-4d70-ae60-8be3791da8a2")
+  (cost {2})
+  (types artifact)
+  ; Prevent all combat damage that would be dealt to attacking creatures you control.
+  (static (prevent (dealt-damage :to-object (o (and creature attacking (controlled-by you))) :combat))))

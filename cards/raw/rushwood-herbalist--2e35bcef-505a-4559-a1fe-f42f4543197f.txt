@@ -1,0 +1,9 @@
+name: Rushwood Herbalist
+oracle_id: 2e35bcef-505a-4559-a1fe-f42f4543197f
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Spellshaper
+power/toughness: 2/2
+oracle_text:
+  {G}, {T}, Discard a card: Regenerate target creature.
+keywords: Regenerate

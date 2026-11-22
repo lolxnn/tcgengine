@@ -1,0 +1,7 @@
+name: Planar Void
+oracle_id: 994e27e1-0bff-47c9-a1e6-b9e3ae4ffb1e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If spell is used to destroy Planar Void, it goes to the graveyard, then the spell goes to the graveyard. The spell is not exiled, as Planar Void was not on the battlefield when it was put into the graveyard.
+- 2004-10-04 (wotc): The card does go to the graveyard before it is exiled, so other triggered abilities will trigger on the card going to the graveyard.
+- 2008-05-01 (wotc): It will not trigger on itself going to the graveyard, or on any other cards going to the graveyard at the same time. This means that neither itself nor other cards put into the graveyard at the same time as it will get exiled.

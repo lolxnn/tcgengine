@@ -1,0 +1,15 @@
+(card "The Triumph of Anax"
+  (oracle-id "eea6ba94-8755-45c0-94ea-cde68e4a1e7c")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes saga)
+  ; I, II, III — Until end of turn, target creature gains trample and gets +X/+0, where X is the number of lore counters on this Saga.
+  (chapter 1 2 3
+    (target t creature-permanent)
+    (let n (counters this lore))
+    (effect :end-of-turn (affect t (add-ability (keyword trample)) (modify-pt n 0))))
+  ; IV — Target creature you control fights up to one target creature you don't control.
+  (chapter 4
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u b (fight a u))))

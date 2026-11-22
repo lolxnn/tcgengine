@@ -1,0 +1,7 @@
+name: Underground Sea
+oracle_id: 4b22be3a-8ce1-47d1-b82e-6c3ccfb0548b
+layout: normal
+mana_cost: 
+type_line: Land — Island Swamp
+oracle_text:
+  ({T}: Add {U} or {B}.)

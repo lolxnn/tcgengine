@@ -1,0 +1,17 @@
+(card "Extract Power"
+  (oracle-id "5c30a92b-2e88-4e66-b0a5-fa05304136e7")
+  (cost {5}{U})
+  (types sorcery)
+  ; Look at the top card of each player's library, then exile those cards face down. You may play them without paying their mana costs for as long as they remain exiled.
+  ; (A land is played as usual (305.1); a spell is cast for {0}, X being 0. Whether a card is a
+  ; land is read before it is exiled face down, since a face-down card has no characteristics
+  ; (406.3a). The permission ends when the card leaves exile, 400.7.)
+  (spell
+    (for-each p (players)
+      (for-each c (top-of-library p 1)
+        (if (holds c land)
+          (as e (exile-linked c :face-down))
+          (effect :forever (affect e (may-play)))
+          :else
+          (as e (exile-linked c :face-down))
+          (effect :forever (affect e (may-cast :from exile :cost (cost {0})))))))))

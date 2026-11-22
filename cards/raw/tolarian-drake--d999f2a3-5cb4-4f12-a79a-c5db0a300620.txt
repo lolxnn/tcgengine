@@ -1,0 +1,10 @@
+name: Tolarian Drake
+oracle_id: d999f2a3-5cb4-4f12-a79a-c5db0a300620
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Drake
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Phasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)
+keywords: Flying, Phasing

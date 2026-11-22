@@ -1,0 +1,9 @@
+name: Deadeye Tormentor
+oracle_id: ab735456-f831-4988-84c6-50ca14351990
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Pirate
+power/toughness: 2/2
+oracle_text:
+  Raid — When this creature enters, if you attacked this turn, target opponent discards a card.
+keywords: Raid

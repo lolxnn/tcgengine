@@ -1,0 +1,9 @@
+name: Curse of Exhaustion
+oracle_id: 6659fae5-09d9-4095-8de3-643afd6ad3be
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Enchanted player can't cast more than one spell each turn.
+keywords: Enchant

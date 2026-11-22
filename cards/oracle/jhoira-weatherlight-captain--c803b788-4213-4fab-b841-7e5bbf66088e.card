@@ -1,0 +1,11 @@
+(card "Jhoira, Weatherlight Captain"
+  (oracle-id "c803b788-4213-4fab-b841-7e5bbf66088e")
+  (cost {2}{U}{R})
+  (types creature)
+  (supertypes legendary)
+  (subtypes human artificer)
+  (pt 3 3)
+  ; Whenever you cast a historic spell, draw a card.
+  ; (700.6: historic is artifact, legendary or Saga.)
+  (triggered (casts s (or artifact (supertype legendary) (subtype saga)) :by you)
+    (draw you 1)))

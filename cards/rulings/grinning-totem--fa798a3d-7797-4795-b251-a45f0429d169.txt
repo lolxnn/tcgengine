@@ -1,0 +1,7 @@
+name: Grinning Totem
+oracle_id: fa798a3d-7797-4795-b251-a45f0429d169
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): The exiled card is played using the normal rules for timing and priority for its card type, as well as any other applicable restrictions. You’ll have to pay its mana cost. The only thing that’s different is you’re casting it from the Exile zone.
+- 2006-09-25 (wotc): You may choose to find any kind of card, including a land. You must exile a card (unless the opponent’s library is empty); you can’t fail to find anything.
+- 2006-09-25 (wotc): “Until the beginning of your next upkeep” means the effect wears off as soon as your next upkeep starts. Your last chance to play the card is usually the End step of the player who immediately precedes you.

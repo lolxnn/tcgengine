@@ -1,0 +1,7 @@
+name: March of the Machines
+oracle_id: 51092634-308e-4779-aa51-182715dbc734
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment
+oracle_text:
+  Each noncreature artifact is an artifact creature with power and toughness each equal to its mana value. (Equipment that's a creature can't equip a creature.)

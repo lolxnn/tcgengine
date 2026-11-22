@@ -1,0 +1,10 @@
+name: Parallax Wave
+oracle_id: 0accfb04-bc8b-4cab-997a-2337ac42db8f
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Fading 5 (This enchantment enters with five fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+  Remove a fade counter from this enchantment: Exile target creature.
+  When this enchantment leaves the battlefield, each player returns to the battlefield all cards they own exiled with it.
+keywords: Fading

@@ -1,0 +1,10 @@
+(card "Rotcrown Ghoul"
+  (oracle-id "e9a420d4-a834-4a14-b874-1db96624d8ef")
+  (cost {4}{U})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 3)
+  ; When this creature dies, target player mills five cards.
+  (triggered (dies x (is this))
+    (target p (players))
+    (mill p 5)))

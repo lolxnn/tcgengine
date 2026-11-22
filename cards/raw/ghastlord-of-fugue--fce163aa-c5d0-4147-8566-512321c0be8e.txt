@@ -1,0 +1,9 @@
+name: Ghastlord of Fugue
+oracle_id: fce163aa-c5d0-4147-8566-512321c0be8e
+layout: normal
+mana_cost: {U/B}{U/B}{U/B}{U/B}{U/B}
+type_line: Creature — Spirit Avatar
+power/toughness: 4/4
+oracle_text:
+  This creature can't be blocked.
+  Whenever this creature deals combat damage to a player, that player reveals their hand. You choose a card from it. That player exiles that card.

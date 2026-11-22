@@ -1,0 +1,10 @@
+name: Hope of Ghirapur
+oracle_id: 1a20e805-c80b-4710-917b-706d29ec395e
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact Creature — Thopter
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Sacrifice Hope of Ghirapur: Until your next turn, target player who was dealt combat damage by Hope of Ghirapur this turn can't cast noncreature spells.
+keywords: Flying

@@ -1,0 +1,10 @@
+name: Lightning Crafter
+oracle_id: d0f81e9c-b890-4fa1-9f7e-868dff33b6a7
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Goblin Shaman
+power/toughness: 3/3
+oracle_text:
+  Champion a Goblin or Shaman (When this enters, sacrifice it unless you exile another Goblin or Shaman you control. When this leaves the battlefield, that card returns to the battlefield.)
+  {T}: This creature deals 3 damage to any target.
+keywords: Champion

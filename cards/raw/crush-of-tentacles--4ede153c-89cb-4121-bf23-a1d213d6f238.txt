@@ -1,0 +1,9 @@
+name: Crush of Tentacles
+oracle_id: 4ede153c-89cb-4121-bf23-a1d213d6f238
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Surge {3}{U}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)
+  Return all nonland permanents to their owners' hands. If this spell's surge cost was paid, create an 8/8 blue Octopus creature token.
+keywords: Surge

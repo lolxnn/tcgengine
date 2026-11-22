@@ -2234,3 +2234,237 @@ fn summoning_sickness_lasts_until_your_next_turn() {
     d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
     assert!(can_tap(&d), "P0's next turn");
 }
+
+/// 601.3e: "cast instant and sorcery spells from the top of your library" lets an Adventure
+/// (a sorcery) be cast from the top, and only as that Adventure (Melek; found by XMage).
+/// CR: 601.3e, 716.3
+#[test]
+fn play_from_top_judges_the_face_cast() {
+    let src = r#"(card "Top Caster" (cost {0}) (types creature) (pt 1 1)
+  (static (affect you (play-from-top (or instant sorcery)))))
+(card "Pair" (cost {1}{G}) (types creature) (pt 1 3)
+  (adventure "Treats" (cost {G}) (types sorcery) (subtypes adventure) (spell (gain-life you 2))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Top Caster", "Forest", "Forest"],
+            library: Some(vec!["Pair"; 30]),
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    // The copy on top of the library (the others in hand can be cast either way).
+    let hand: Vec<_> = d.game.view(Audience::Omniscient).players[0].hand.iter().map(|o| o.id).collect();
+    let l = legal(&d);
+    let pair = l
+        .iter()
+        .find_map(|r| match r {
+            Response::Cast(o) if !hand.contains(o) && d.game.chars(*o).is_some_and(|c| c.name == "Pair") => Some(*o),
+            _ => None,
+        })
+        .expect("the top card is castable through its Adventure");
+    d.answer(Response::Cast(pair));
+    let ways = match d.game.decision_context() {
+        Some(tcg_kernel::DecisionContext::Cast { faces, .. }) => faces.to_vec(),
+        _ => Vec::new(),
+    };
+    assert!(
+        ways.is_empty() || ways.iter().all(|f| *f == tcg_kernel::CastFace::Adventure),
+        "only as the Adventure: {ways:?}"
+    );
+}
+
+/// 118.9: an alternative cost given by a static ability ("you may discard a Plains card rather than
+/// pay this spell's mana cost") binds nothing in the spell: its discard was written into the
+/// spell's first binding, its target, and the spell fizzled (Abolish; found by XMage).
+/// CR: 118.9, 601.2h
+#[test]
+fn alternative_cost_binding_stays_out_of_the_spell() {
+    let src = r#"(card "Free Shatter" (cost {5}) (types instant)
+  (static :zone any (affect you (alternative-cost (is this) (cost (discard d (cards-in you hand (subtype plains)))))))
+  (spell (target t (permanents artifact)) (destroy t)))
+(card "Trinket" (cost {0}) (types artifact))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Free Shatter", "Plains"], ..Spec::default() },
+        Spec { battlefield: vec!["Trinket"], ..Spec::default() },
+    );
+    let trinket = d.find(P1, "Trinket", true);
+    let plains = d.find(P0, "Plains", false);
+    let o = d.find(P0, "Free Shatter", false);
+    d.answer(Response::Cast(o));
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ChooseNumber { reason: tcg_kernel::Reason::CastingCost, max, .. } => {
+                d.answer(Response::Number(max))
+            }
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Object(trinket))),
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![Response::Object(plains)]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    let v = d.game.view(Audience::Omniscient);
+    assert!(!v.battlefield.iter().any(|x| x.id == trinket), "the target was destroyed");
+}
+
+/// 702.29c: "When you cycle this card" triggers from the zone the card ends up in (the
+/// graveyard); it never fired from there (Nimble Obstructionist; found by XMage).
+/// CR: 702.29c
+#[test]
+fn cycle_trigger_from_the_graveyard() {
+    let src = r#"(card "Cycler" (cost {5}) (types creature) (pt 1 1)
+  (keyword cycling {0})
+  (triggered (cycles x (is this)) :zone graveyard (gain-life you 3)))"#;
+    let mut d =
+        tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Cycler"], ..Spec::default() }, Spec::default());
+    let o = d.find(P0, "Cycler", false);
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == o))
+        .expect("cycling offered");
+    d.answer(act);
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![Response::Object(o)]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let l = legal(&d);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.life(P0), 23, "the cycle trigger resolved");
+}
+
+/// 701.6a, 115.1: an activated ability on the stack can be targeted and countered ("counter target
+/// activated or triggered ability you don't control"; Nimble Obstructionist, found by XMage).
+/// CR: 701.6a, 115.1
+#[test]
+fn counter_target_ability_on_the_stack() {
+    let src = r#"(card "Pinger" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost (tap)) (target p (players)) (damage this 1 p)))
+(card "Stifler" (cost {0}) (types instant)
+  (spell (target a (abilities (not (controlled-by you)))) (counter a)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { library: Some(vec!["Stifler"; 30]), ..Spec::default() },
+        Spec { battlefield: vec!["Pinger"], ..Spec::default() },
+    );
+    d.pass_until(|g| g.turn_number() == 2 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
+    let pinger = d.find(P1, "Pinger", true);
+    let act = legal(&d)
+        .into_iter()
+        .find(|r| matches!(r, Response::Activate { source, .. } if *source == pinger))
+        .expect("ping offered");
+    d.answer(act);
+    for _ in 0..10 {
+        match d.pending() {
+            DecisionKind::ChooseTarget { .. } => d.answer(Response::Target(tcg_kernel::TargetChoice::Player(P0))),
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            _ => break,
+        }
+    }
+    assert_eq!(d.game.stack_len(), 1, "the ping is on the stack");
+    d.answer(Response::Pass);
+    let stifler = d.find(P0, "Stifler", false);
+    assert!(legal(&d).contains(&Response::Cast(stifler)), "an ability on the stack is a legal target");
+}
+
+/// 508.4, 508.8: a creature put onto the battlefield attacking when no creature was declared as an
+/// attacker is attacking: the declare blockers and combat damage steps happen, and it deals its
+/// damage (it never joined combat: Meandering Towershell, found by XMage).
+/// CR: 508.4, 508.8
+#[test]
+fn put_onto_the_battlefield_attacking_with_no_attackers_declared() {
+    let src = r#"(card "Reinforce" (cost {0}) (types instant)
+  (spell (target c (cards-in you graveyard creature)) (move c :to battlefield :under you :tapped :attacking)))
+(card "Bruiser" (cost {9}) (types creature) (pt 3 3))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { library: Some(vec!["Reinforce"; 30]), graveyard: vec!["Bruiser"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::DeclareAttackers));
+    assert!(matches!(d.pending(), DecisionKind::Priority), "priority in the declare attackers step");
+    let bruiser = d.game.view(Audience::Omniscient).players[0].graveyard[0].id;
+    d.cast(P0, "Reinforce", &[tcg_kernel::TargetChoice::Object(bruiser)], vec![]);
+    d.pass_until(|g| g.turn_number() == 4);
+    assert_eq!(d.game.life(P1), 17, "the creature dealt combat damage");
+}
+
+/// 119.4, 601.2h: a cost paid while resolving reads the program's bindings: `(pay-life n)` pays
+/// the n chosen (it paid 0: Minion of the Wastes, found by XMage).
+/// CR: 119.4
+#[test]
+fn resolution_cost_reads_the_programs_bindings() {
+    let src = r#"(card "Toll" (cost {0}) (types sorcery)
+  (spell (choose-number n :by you :max 5) (pay (cost (pay-life n)) :by you)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { library: Some(vec!["Toll"; 30]), ..Spec::default() },
+        Spec::default(),
+    );
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
+    d.cast(P0, "Toll", &[], vec![]);
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::ChooseNumber { .. } => d.answer(Response::Number(3)),
+            DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+            DecisionKind::Pay { .. } | DecisionKind::ManaAbilities => d.pay(vec![]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            _ => break,
+        }
+    }
+    assert_eq!(d.game.life(P0), 17, "three life paid");
+}
+
+/// 202.3e: on the stack, a spell's mana value counts the X chosen (it counted 0).
+/// CR: 202.3e
+#[test]
+fn x_counts_in_the_mana_value_on_the_stack() {
+    let src = r#"(card "Surge" (cost {X}) (types instant) (spell (gain-life you 1)))
+(card "Gate" (cost {0}) (types instant) (spell (target s (spells (mana-value >= 3))) (counter s)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Surge"], battlefield: vec!["Mountain", "Mountain", "Mountain"], ..Spec::default() },
+        Spec { library: Some(vec!["Gate"; 30]), ..Spec::default() },
+    );
+    let surge = d.find(P0, "Surge", false);
+    d.answer(Response::Cast(surge));
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::ChooseNumber { .. } => d.answer(Response::Number(3)),
+            DecisionKind::Pay { .. } | DecisionKind::ManaAbilities => d.pay(vec![]),
+            _ => break,
+        }
+    }
+    assert_eq!(d.game.stack_len(), 1, "Surge is on the stack");
+    d.answer(Response::Pass);
+    let gate = d.find(P1, "Gate", false);
+    assert!(legal(&d).contains(&Response::Cast(gate)), "Surge (X = 3) has mana value 3");
+}
+
+/// 605.1a: an ability whose effect moves a card to or from a library isn't a mana ability, though
+/// it adds mana: it uses the stack (it was resolved at once).
+/// CR: 605.1a
+#[test]
+fn drawing_makes_an_ability_not_a_mana_ability() {
+    let src = r#"(card "Seer Elf" (cost {G}) (types creature) (pt 1 1)
+  (activated (cost (tap)) (add-mana you {G}) (draw you 1)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Seer Elf"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
+    let elf = d.find(P0, "Seer Elf", true);
+    d.activate(elf);
+    d.pay(vec![]);
+    assert_eq!(d.game.stack_len(), 1, "the ability is on the stack");
+}

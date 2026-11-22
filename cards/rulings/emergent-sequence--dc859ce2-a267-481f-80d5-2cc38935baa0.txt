@@ -1,0 +1,6 @@
+name: Emergent Sequence
+oracle_id: dc859ce2-a267-481f-80d5-2cc38935baa0
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): The land won’t be a creature as it enters the battlefield unless some other effect is making it one. Abilities that trigger whenever a creature enters the battlefield won’t trigger.
+- 2021-04-16 (wotc): The last sentence of Emergent Sequence’s ability counts the land it put onto the battlefield.

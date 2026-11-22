@@ -1,0 +1,8 @@
+name: Arrogant Bloodlord
+oracle_id: a35e1882-b878-49cf-a06c-be12a06d4977
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Vampire Knight
+power/toughness: 4/4
+oracle_text:
+  Whenever this creature blocks or becomes blocked by a creature with power 1 or less, destroy this creature at end of combat.

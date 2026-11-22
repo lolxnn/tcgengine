@@ -1,0 +1,20 @@
+(card "Flaxen Intruder"
+  (oracle-id "bacedc99-46d9-4757-8a27-8df77d7c2f02")
+  (cost {G})
+  (types creature)
+  (subtypes human berserker)
+  (pt 1 2)
+  ; Whenever this creature deals combat damage to a player, you may sacrifice it. When you do, destroy target artifact or enchantment.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (or artifact enchantment)))
+        (destroy t))))
+  ; Welcome Home {5}{G}{G} — Sorcery — Adventure
+  (adventure "Welcome Home"
+    (cost {5}{G}{G})
+    (types sorcery)
+    (subtypes adventure)
+    ; Create three 2/2 green Bear creature tokens. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (create-tokens 3 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2))))))

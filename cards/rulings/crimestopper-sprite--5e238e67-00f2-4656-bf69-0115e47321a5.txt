@@ -1,0 +1,7 @@
+name: Crimestopper Sprite
+oracle_id: 5e238e67-00f2-4656-bf69-0115e47321a5
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If you can't exile enough cards to meet or exceed the required mana value, you can't choose to collect evidence at all.
+- 2024-02-02 (wotc): Once you've announced that you're casting a spell, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to stop you from collecting evidence.
+- 2024-02-02 (wotc): You may target a creature that is already tapped with Crimestopper Sprite's last ability. If the target creature is already tapped as the ability resolves and evidence was collected, you will still put a stun counter on it.

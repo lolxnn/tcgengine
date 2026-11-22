@@ -1,0 +1,16 @@
+(card "Cryoshatter"
+  (oracle-id "865715e9-6759-4e01-803d-702c959e386e")
+  (cost {U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets -5/-0.
+  (static (affect (enchanted) (modify-pt -5 0)))
+  ; When enchanted creature becomes tapped or is dealt damage, destroy it.
+  ; (Two triggers, one per event, as Grave Titan's "enters or attacks". The creature is
+  ; destroyed even if this Aura has left by then: ruling 2025-07-25.)
+  (triggered (becomes-tapped x (is (enchanted)))
+    (destroy x))
+  (triggered (dealt-damage :to-object (o (is (enchanted))))
+    (destroy o)))

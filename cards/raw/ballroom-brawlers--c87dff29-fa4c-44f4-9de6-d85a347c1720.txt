@@ -1,0 +1,8 @@
+name: Ballroom Brawlers
+oracle_id: c87dff29-fa4c-44f4-9de6-d85a347c1720
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Human Warrior
+power/toughness: 3/5
+oracle_text:
+  Whenever this creature attacks, this creature and up to one other target creature you control both gain your choice of first strike or lifelink until end of turn.

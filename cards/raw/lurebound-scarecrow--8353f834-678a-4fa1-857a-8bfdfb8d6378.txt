@@ -1,0 +1,9 @@
+name: Lurebound Scarecrow
+oracle_id: 8353f834-678a-4fa1-857a-8bfdfb8d6378
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 4/4
+oracle_text:
+  As this creature enters, choose a color.
+  When you control no permanents of the chosen color, sacrifice this creature.

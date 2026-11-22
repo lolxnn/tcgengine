@@ -1,0 +1,9 @@
+name: Stone Haven Outfitter
+oracle_id: 8e646a6b-77ba-4f7d-8ee9-b0b084453f77
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Kor Artificer Ally
+power/toughness: 2/2
+oracle_text:
+  Equipped creatures you control get +1/+1.
+  Whenever an equipped creature you control dies, draw a card.

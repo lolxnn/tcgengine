@@ -1,0 +1,7 @@
+name: Swords to Plowshares
+oracle_id: b1544f21-7e98-461b-aed5-e748b0168c52
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Exile target creature. Its controller gains life equal to its power.

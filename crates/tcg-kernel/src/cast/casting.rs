@@ -400,7 +400,7 @@ impl Game {
                             (_, true) => self.total_from(object, ManaCost::default()),
                             // 118.9: an alternative cost instead of the mana cost.
                             (Some(a), false) => {
-                                cost.parts.extend(a.parts.iter().cloned());
+                                cost.parts.extend(tcg_ir::unbound(&a.parts));
                                 self.total_from(object, a.mana.unwrap_or_default())
                             }
                             (None, false) => self.total_mana_cost(object),
@@ -418,7 +418,7 @@ impl Game {
                                 if let Some(om) = &oc.mana {
                                     m.add(om);
                                 }
-                                cost.parts.extend(oc.parts.iter().cloned());
+                                cost.parts.extend(tcg_ir::unbound(&oc.parts));
                             }
                         }
                         // 601.2f: extra generic from the choices made (Fireball).

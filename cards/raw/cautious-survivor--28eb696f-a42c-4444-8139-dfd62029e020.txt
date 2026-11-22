@@ -1,0 +1,9 @@
+name: Cautious Survivor
+oracle_id: 28eb696f-a42c-4444-8139-dfd62029e020
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Survivor
+power/toughness: 4/4
+oracle_text:
+  Survival — At the beginning of your second main phase, if this creature is tapped, you gain 2 life.
+keywords: Survival

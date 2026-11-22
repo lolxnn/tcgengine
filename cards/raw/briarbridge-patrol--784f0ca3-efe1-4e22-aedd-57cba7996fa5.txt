@@ -1,0 +1,10 @@
+name: Briarbridge Patrol
+oracle_id: 784f0ca3-efe1-4e22-aedd-57cba7996fa5
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature deals damage to one or more creatures, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  At the beginning of each end step, if you sacrificed three or more Clues this turn, you may put a creature card from your hand onto the battlefield.
+keywords: Investigate

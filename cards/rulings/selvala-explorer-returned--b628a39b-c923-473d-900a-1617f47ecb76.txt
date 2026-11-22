@@ -1,0 +1,6 @@
+name: Selvala, Explorer Returned
+oracle_id: b628a39b-c923-473d-900a-1617f47ecb76
+source: Scryfall rulings API
+
+- 2014-05-29 (wotc): Except in some very rare cases, the card each player draws will be the card revealed from the top of their library.
+- 2026-08-05 (scryfall): Selvala’s ability is not a mana ability. Players can respond to it, and it can’t be activated in the middle of paying for a cost. A recent update to rule 605.1a has made any abilities that move cards to or from libraries no longer mana abilities.

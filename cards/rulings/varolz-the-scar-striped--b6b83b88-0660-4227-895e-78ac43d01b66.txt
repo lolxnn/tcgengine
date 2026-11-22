@@ -1,0 +1,10 @@
+name: Varolz, the Scar-Striped
+oracle_id: b6b83b88-0660-4227-895e-78ac43d01b66
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Abilities that reduce the cost to cast a creature spell or alternative costs you can pay rather than a card's mana cost don't apply to activating a card's scavenge ability.
+- 2013-04-15 (wotc): Exiling the creature card with scavenge is part of the cost of activating the scavenge ability. Once the ability is activated and the cost is paid, it's too late to stop the ability from being activated by trying to remove the creature card from the graveyard.
+- 2013-04-15 (wotc): If a creature card has multiple instances of scavenge, you can activate either ability (but not both, as the card will be exiled when you activate one of them). Varolz's ability doesn't affect the scavenge cost of a creature's other scavenge ability.
+- 2013-04-15 (wotc): If the creature card you scavenge has {X} in its mana cost, X is 0.
+- 2013-04-15 (wotc): The number of counters that a card's scavenge ability puts on a creature is based on the card's power as it last existed in the graveyard.
+- 2013-04-15 (wotc): While Varolz, the Scar-Striped is on the battlefield, the scavenge cost of a creature card in your graveyard is equal to its mana cost, including any colored mana requirements.

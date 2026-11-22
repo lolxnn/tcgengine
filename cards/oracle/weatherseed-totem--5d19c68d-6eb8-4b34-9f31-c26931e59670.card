@@ -1,0 +1,14 @@
+(card "Weatherseed Totem"
+  (oracle-id "5d19c68d-6eb8-4b34-9f31-c26931e59670")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {2}{G}{G}{G}: This artifact becomes a 5/3 green Treefolk artifact creature with trample until end of turn.
+  (activated (cost {2}{G}{G}{G})
+    (effect :end-of-turn
+      (affect this (set-types artifact creature) (set-subtypes treefolk) (set-colors green) (set-base-pt 5 3)
+        (add-ability (keyword trample)))))
+  ; When this artifact is put into a graveyard from the battlefield, if it was a creature, return this card to its owner's hand.
+  (triggered (moves x (is this) :from battlefield :to graveyard) :if (was x creature)
+    (move (new-object x) :to hand)))

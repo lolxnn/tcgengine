@@ -1,0 +1,9 @@
+(card "Twincast"
+  (oracle-id "8f878efc-850f-43d2-a6fe-5ea8d1dd5afb")
+  (cost {U}{U})
+  (types instant)
+  ; Copy target instant or sorcery spell. You may choose new targets for the copy.
+  (spell
+    (target t (spells (or instant sorcery)))
+    (as c (copy-spell t))
+    (choose-new-targets c)))

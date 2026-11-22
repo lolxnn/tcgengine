@@ -1,0 +1,11 @@
+(card "Narcomoeba"
+  (oracle-id "dc65bb62-4ba2-4ec1-b3b9-9c51e64cbfc8")
+  (cost {1}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this card is put into your graveyard from your library, you may put it onto the battlefield.
+  (triggered (moves x (is this) :from library :to graveyard) :zone graveyard
+    (may :by you (move x :to battlefield))))

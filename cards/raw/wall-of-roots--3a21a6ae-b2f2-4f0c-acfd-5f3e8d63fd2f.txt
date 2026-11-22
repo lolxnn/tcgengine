@@ -1,0 +1,10 @@
+name: Wall of Roots
+oracle_id: 3a21a6ae-b2f2-4f0c-acfd-5f3e8d63fd2f
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant Wall
+power/toughness: 0/5
+oracle_text:
+  Defender
+  Put a -0/-1 counter on this creature: Add {G}. Activate only once each turn.
+keywords: Defender

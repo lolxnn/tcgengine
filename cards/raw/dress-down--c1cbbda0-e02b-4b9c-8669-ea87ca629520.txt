@@ -1,0 +1,11 @@
+name: Dress Down
+oracle_id: c1cbbda0-e02b-4b9c-8669-ea87ca629520
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Flash
+  When this enchantment enters, draw a card.
+  Creatures lose all abilities.
+  At the beginning of the end step, sacrifice this enchantment.
+keywords: Flash

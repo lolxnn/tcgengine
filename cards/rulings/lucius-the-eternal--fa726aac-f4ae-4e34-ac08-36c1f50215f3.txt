@@ -1,0 +1,5 @@
+name: Lucius the Eternal
+oracle_id: fa726aac-f4ae-4e34-ac08-36c1f50215f3
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If the target creature leaves the battlefield before Lucius the Eternal's ability resolves, Lucius will stay in your graveyard and will not be exiled or return to the battlefield.

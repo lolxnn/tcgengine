@@ -1,0 +1,11 @@
+(card "Swans of Bryn Argoll"
+  (oracle-id "b187aeeb-5cf5-4b73-a3ef-f39188d2ba33")
+  (cost {2}{W/U}{W/U})
+  (types creature)
+  (subtypes bird spirit)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; If a source would deal damage to this creature, prevent that damage. The source's controller draws cards equal to the damage prevented this way.
+  (static (prevent (dealt-damage :source (s any) :to-object (o (is this)))
+    :then (draw (controller-of s) prevented))))

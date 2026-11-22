@@ -1,0 +1,7 @@
+name: Balancing Act
+oracle_id: 4c68282b-776f-463a-9652-f611538c53ee
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest. Each player discards cards the same way.

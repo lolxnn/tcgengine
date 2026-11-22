@@ -1,0 +1,6 @@
+name: Vault 13: Dweller's Journey
+oracle_id: 586fb987-cd77-420f-978c-2ce140bcdcfb
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If Vault 13 leaves the battlefield before its first chapter ability resolves, the target permanents won't be exiled at all.
+- 2024-03-08 (wotc): In the unusual case where one player owns multiple cards exiled with Vault 13 that are being put on the bottom of their library with its third chapter ability, the owner of those cards chooses the order in which they are put on the bottom of their library.

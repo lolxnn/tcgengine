@@ -1,0 +1,7 @@
+name: Phantom Nomad
+oracle_id: bf65a7a7-a590-41eb-9844-184e5d63e32a
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If damage that would be dealt to this creature can't be prevented, the damage is dealt and a +1/+1 counter is removed from this creature.
+- 2022-12-08 (wotc): If this creature has no +1/+1 counters on it (but is still on the battlefield because something else is raising its toughness), damage that would be dealt to it is still prevented.
+- 2022-12-08 (wotc): If this creature would be dealt damage from multiple sources at the same time (say, because it's blocked by multiple creatures), all of the damage is prevented and only one +1/+1 counter is removed.

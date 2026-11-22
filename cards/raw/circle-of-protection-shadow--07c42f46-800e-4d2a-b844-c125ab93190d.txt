@@ -1,0 +1,7 @@
+name: Circle of Protection: Shadow
+oracle_id: 07c42f46-800e-4d2a-b844-c125ab93190d
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  {1}: The next time a creature of your choice with shadow would deal damage to you this turn, prevent that damage.

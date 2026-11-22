@@ -1,0 +1,8 @@
+name: Urborg Stalker
+oracle_id: e5ef45e4-8c19-40bf-8756-c1b408dcb2fb
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Horror
+power/toughness: 2/4
+oracle_text:
+  At the beginning of each player's upkeep, if that player controls a nonblack, nonland permanent, this creature deals 1 damage to that player.

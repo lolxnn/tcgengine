@@ -1,0 +1,5 @@
+name: Whipgrass Entangler
+oracle_id: 098bbee7-df65-4167-9c65-ffa14fc0c6cc
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you use this ability on the same creature more than once, the cost is cumulative.

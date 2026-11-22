@@ -1,0 +1,9 @@
+name: Irma, Part-Time Mutant
+oracle_id: deda54da-4fcc-4da3-9337-7768a2db3283
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Because Irma isn't entering the battlefield when she becomes a copy of another creature, any "When [this creature] enters" or "[This creature] enters with" abilities of the copied creature won't apply.
+- 2026-01-27 (wotc): If the copied creature has {X} in its mana cost, X is 0.
+- 2026-01-27 (wotc): If the copied creature is copying something else, then Irma becomes a copy of whatever that creature copied (with the listed exceptions).
+- 2026-01-27 (wotc): Irma copies exactly what was printed on the original creature and nothing else, with the listed exceptions (unless that creature is copying something else; see below). She doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, and so on.
+- 2026-01-27 (wotc): You don't have to choose a target for Irma's ability. However, if you do and the target creature is an illegal target as Irma's ability tries to resolve, it won't resolve and none of its effects will happen. Irma won't become a copy of anything else, and you won't put a +1/+1 counter on her.

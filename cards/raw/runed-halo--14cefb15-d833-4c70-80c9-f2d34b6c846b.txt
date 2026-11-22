@@ -1,0 +1,8 @@
+name: Runed Halo
+oracle_id: 14cefb15-d833-4c70-80c9-f2d34b6c846b
+layout: normal
+mana_cost: {W}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a card name.
+  You have protection from the chosen card name. (You can't be targeted, dealt damage, or enchanted by anything with that name.)

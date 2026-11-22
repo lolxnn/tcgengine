@@ -1,0 +1,13 @@
+(card "Animar, Soul of Elements"
+  (oracle-id "725880b2-1675-414f-b61b-cf6533797dbf")
+  (cost {G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 1 1)
+  ; Protection from white and from black
+  (static (affect this (protection (color white)) (protection (color black))))
+  ; Whenever you cast a creature spell, put a +1/+1 counter on Animar.
+  (triggered (casts s creature :by you) (put-counters this +1/+1 1))
+  ; Creature spells you cast cost {1} less to cast for each +1/+1 counter on Animar.
+  (static (cost-reduction (and spell creature (controlled-by you)) (counters this +1/+1))))

@@ -1,0 +1,6 @@
+name: Ajani's Aid
+oracle_id: b3779fbe-7701-433b-afad-bebd6096a3c8
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): The last ability of Ajani’s Aid doesn’t target anything. You choose a source of damage as the ability resolves.
+- 2017-02-09 (wotc): You can activate the last ability even if there is no creature about to deal combat damage, or even no creature at all. No damage will be prevented, but it will enable your revolt abilities.

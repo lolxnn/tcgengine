@@ -1,0 +1,8 @@
+(card "Blaze"
+  (oracle-id "0596920f-9946-42f4-a03b-24aab67f9f1b")
+  (cost {X}{R})
+  (types sorcery)
+  ; Blaze deals X damage to any target.
+  (spell
+    (target t any-target)
+    (damage this x t)))

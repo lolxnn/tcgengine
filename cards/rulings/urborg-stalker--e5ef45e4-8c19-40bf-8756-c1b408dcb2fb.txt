@@ -1,0 +1,6 @@
+name: Urborg Stalker
+oracle_id: e5ef45e4-8c19-40bf-8756-c1b408dcb2fb
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): This ability checks whether the player controls any nonblack, nonland permanents twice: once when it would trigger, and once when it resolves. If all the player’s nonland permanents are black at the time the ability would trigger, it doesn’t trigger at all. If all the player’s nonland permanents are black at the time the ability would resolve, it’s countered.
+- 2008-04-01 (wotc): Urborg Stalker’s ability will trigger at the beginning of your upkeep as well.

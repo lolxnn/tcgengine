@@ -1,0 +1,20 @@
+(card "Altered Ego"
+  (oracle-id "7c35f3fd-c64e-4944-a4d5-37ce916d23c3")
+  (cost {X}{2}{G}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 0 0)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; You may have this creature enter as a copy of any creature on the battlefield, except it enters with X additional +1/+1 counters on it.
+  ; The counters come only with the copy (ruling: entering as itself, it gets none); X is the
+  ; value chosen as it was cast (ruling). With no creature to copy, nothing is chosen: no counters.
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c creature-permanent :by you)
+          (if (exists c)
+            (effect :forever
+              (affect this (copy-of c)))
+            (effect (:next-time) (replace (enters e (is this)) (modify (with-counters +1/+1 x))))))))))

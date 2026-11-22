@@ -1,0 +1,9 @@
+name: Chainer, Nightmare Adept
+oracle_id: 14f6fcb0-bed4-4a38-b7df-1e438d81bedb
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Legendary Creature — Human Minion
+power/toughness: 3/2
+oracle_text:
+  Discard a card: You may cast a creature spell from your graveyard this turn. Activate only once each turn.
+  Whenever a nontoken creature you control enters, if you didn't cast it from your hand, it gains haste until your next turn.

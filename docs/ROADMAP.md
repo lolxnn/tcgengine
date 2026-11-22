@@ -86,12 +86,13 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
   (`crates/tcg-play/src/log.rs`); no rule covers that.
 - Simultaneous damage from several sources is one event per source, so a prevention that should
   apply once applies per source (Phantom Wurm double-blocked).
-- `scripts/gaps.py sync` (also what running it with no argument does) disagrees with the
+- `scripts/gaps.py sync` disagrees with the
   statuses in `cards/gaps.tsv`: on 2026-11-22 it wanted to mark backup and fading built (they
   aren't) and the Room and prepare layouts open (they are built). Since 2026-11-21 statuses
   have been set by hand when a construct was built. Until the script's idea of what is supported
   is fixed (`scripts/certain-gaps.py`, the corpus store in `target/corpus`), don't run sync;
-  `list` and `show` only read.
+  `list` and `show` only read, and `register` edits rows in place. (`gaps.py` with no argument
+  now prints its usage instead of syncing.)
 - Approximations noted on the cards: Step Between Worlds (players decide and act in turn; the
   ruling has all decide first); several offspring instances on one spell (702.175b).
 

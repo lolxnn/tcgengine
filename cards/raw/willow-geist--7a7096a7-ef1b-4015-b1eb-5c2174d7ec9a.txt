@@ -1,0 +1,11 @@
+name: Willow Geist
+oracle_id: 7a7096a7-ef1b-4015-b1eb-5c2174d7ec9a
+layout: normal
+mana_cost: {G}
+type_line: Creature — Treefolk Spirit
+power/toughness: 1/1
+oracle_text:
+  Trample
+  Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature.
+  When this creature dies, you gain life equal to its power.
+keywords: Trample

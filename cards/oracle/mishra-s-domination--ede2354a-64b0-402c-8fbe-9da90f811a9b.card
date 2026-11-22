@@ -1,0 +1,10 @@
+(card "Mishra's Domination"
+  (oracle-id "ede2354a-64b0-402c-8fbe-9da90f811a9b")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; As long as you control enchanted creature, it gets +2/+2. Otherwise, it can't block.
+  (static (affect (permanents (and (is (enchanted)) (controlled-by you))) (modify-pt 2 2)))
+  (static (affect (permanents (and (is (enchanted)) (not (controlled-by you)))) (cant-block))))

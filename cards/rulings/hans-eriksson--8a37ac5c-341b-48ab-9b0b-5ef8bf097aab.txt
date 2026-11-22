@@ -1,0 +1,7 @@
+name: Hans Eriksson
+oracle_id: 8a37ac5c-341b-48ab-9b0b-5ef8bf097aab
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If the creature card you put onto the battlefield isn't on the battlefield or isn't a creature as the reflexive triggered ability resolves, neither that creature nor Hans will deal or be dealt damage. The same is true if Hans isn't on the battlefield or isn't a creature at that time.
+- 2020-11-10 (wotc): Putting a creature card onto the battlefield this way causes a second reflexive triggered ability to trigger. Players may respond to this ability before it resolves.
+- 2020-11-10 (wotc): The defending player is the player Hans Eriksson is attacking or the controller of the planeswalker Hans Eriksson is attacking.

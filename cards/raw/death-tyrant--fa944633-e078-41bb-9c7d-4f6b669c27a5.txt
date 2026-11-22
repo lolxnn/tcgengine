@@ -1,0 +1,11 @@
+name: Death Tyrant
+oracle_id: fa944633-e078-41bb-9c7d-4f6b669c27a5
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Beholder Skeleton
+power/toughness: 4/6
+oracle_text:
+  Menace
+  Negative Energy Cone — Whenever an attacking creature you control or a blocking creature an opponent controls dies, create a 2/2 black Zombie creature token.
+  {5}{B}: Return this card from your graveyard to the battlefield tapped.
+keywords: Menace

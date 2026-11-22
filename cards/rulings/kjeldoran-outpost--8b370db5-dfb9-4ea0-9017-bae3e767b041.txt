@@ -1,0 +1,5 @@
+name: Kjeldoran Outpost
+oracle_id: 8b370db5-dfb9-4ea0-9017-bae3e767b041
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You have to sacrifice a plains before this card is put onto the battlefield. You have to do this no matter how it is put onto the battlefield.

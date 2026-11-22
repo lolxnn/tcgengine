@@ -90,6 +90,10 @@ pub struct Chars {
     pub mana_value: u32,
     pub controller: PlayerId,
     pub abilities: Vec<AbilityInst>,
+    /// 305.6: the basic land types' mana abilities ("{T}: Add {G}") lent by an effect that grants
+    /// the activated abilities of lands (`abilities-of`): bits W U B R G. A land's own come from
+    /// its subtypes. (Lent ones were missing: Steward of the Harvest; found by XMage.)
+    pub lent_mana: u8,
 }
 
 impl Chars {
@@ -313,6 +317,7 @@ impl Game {
                 } else {
                     Vec::new()
                 },
+                lent_mana: 0,
             });
         }
         let card = self.face_card(id);
@@ -360,6 +365,7 @@ impl Game {
                 mana_value: mana_cost.map_or(0, |c| c.mana_value()),
                 controller: o.controller,
                 abilities,
+                lent_mana: 0,
             });
         }
         let d = self.db.def(card);
@@ -413,11 +419,21 @@ impl Game {
             // 712.6d: a back face's mana value is the front face's.
             // 712.6d: a nonmodal card back face up has its front face's mana value; a modal
             // back face, an Adventure (716.3b) and a split half (709.3b) have their own.
-            mana_value: if o.transformed && !self.db.def(o.card).modal { self.db.def(o.card) } else { d }
-                .mana_cost
-                .map_or(0, |c| c.mana_value()),
+            mana_value: {
+                let face = if o.transformed && !self.db.def(o.card).modal { self.db.def(o.card) } else { d };
+                // 202.3e: on the stack, each {X} counts as the number chosen for it (it was left
+                // out: Blaze with X=3 had mana value 1; found by XMage).
+                let x = match (o.zone, face.mana_cost) {
+                    (crate::state::Zone::Stack, Some(c)) if c.x > 0 => {
+                        c.x * self.state.stack_data(id).map_or(0, |sd| sd.x)
+                    }
+                    _ => 0,
+                };
+                face.mana_cost.map_or(0, |c| c.mana_value()) + x
+            },
             controller: o.controller,
             abilities,
+            lent_mana: 0,
         })
     }
 
@@ -978,6 +994,27 @@ impl Game {
                     }
                     _ => Vec::new(),
                 };
+                // 305.6: the basic land types' mana abilities of the lands lent from (activated
+                // abilities, or all).
+                let lend_mana: u8 = match m {
+                    Mod::AbilitiesOf { from, kind: tcg_ir::AbilityKind::Activated | tcg_ir::AbilityKind::All } => {
+                        let view = |o: ObjectId| partial.get(&o).cloned().or_else(|| self.base_chars(o));
+                        self.eval_in(&view, ctx, &inst.env, from)
+                            .objects()
+                            .into_iter()
+                            .filter(|&o| o != id)
+                            .filter_map(view)
+                            .filter(|c| c.is(CardType::Land))
+                            .fold(0u8, |m, c| {
+                                ["plains", "island", "swamp", "mountain", "forest"]
+                                    .iter()
+                                    .enumerate()
+                                    .filter(|(_, t)| c.subtypes.iter().any(|s| s == *t))
+                                    .fold(m, |m, (i, _)| m | 1 << i)
+                            })
+                    }
+                    _ => 0,
+                };
                 // The card of the effect's source, for `GrantOwn`.
                 let own_card = self.state.object(inst.ctx.this).map(|o| o.card);
                 // A grant's arguments: evaluated for this object (`it`), from the effect's
@@ -1064,6 +1101,7 @@ impl Game {
                         }
                     }
                     Mod::AbilitiesOf { .. } => {
+                        c.lent_mana |= lend_mana;
                         for a in &lend {
                             // The same definition with the same arguments only once.
                             if !c.abilities.iter().any(|x| x.def == a.def && x.args == a.args) {

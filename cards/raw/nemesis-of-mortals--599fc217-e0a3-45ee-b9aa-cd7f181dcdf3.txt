@@ -1,0 +1,10 @@
+name: Nemesis of Mortals
+oracle_id: 599fc217-e0a3-45ee-b9aa-cd7f181dcdf3
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Snake
+power/toughness: 5/5
+oracle_text:
+  This spell costs {1} less to cast for each creature card in your graveyard.
+  {7}{G}{G}: Monstrosity 5. This ability costs {1} less to activate for each creature card in your graveyard. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)
+keywords: Monstrosity

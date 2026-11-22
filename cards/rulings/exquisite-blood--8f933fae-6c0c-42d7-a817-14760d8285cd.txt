@@ -1,0 +1,6 @@
+name: Exquisite Blood
+oracle_id: 8f933fae-6c0c-42d7-a817-14760d8285cd
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): Damage dealt to an opponent usually causes that opponent to lose life. An opponent paying life also causes loss of life.
+- 2012-05-01 (wotc): If you and an opponent both lose life simultaneously, and this causes your life total to become 0 or less, you'll lose the game before Exquisite Blood's triggered ability can resolve.

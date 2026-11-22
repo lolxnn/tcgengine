@@ -1,0 +1,10 @@
+name: Scythe of the Wretched
+oracle_id: 9dc26b9f-3b02-46f2-88f8-eb6dffa04ee5
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2.
+  Whenever a creature dealt damage by equipped creature this turn dies, return that card to the battlefield under your control. Attach this Equipment to that creature.
+  Equip {4}
+keywords: Equip

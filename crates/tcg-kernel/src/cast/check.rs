@@ -40,9 +40,15 @@ impl Game {
             .last()
             .copied()
             .filter(|&o| {
-                self.legal_mods(Subject::Player(p))
-                    .iter()
-                    .any(|(m, ctx)| matches!(m, Mod::PlayFromTop(pr) if self.matches(*ctx, &[], o, pr)))
+                // 601.3e: the card, or a face it can be cast as (an Adventure, a back face).
+                let faces = [
+                    self.db.adventure_of(self.state.object(o).expect("top card").card),
+                    self.db.back_of(self.state.object(o).expect("top card").card),
+                ];
+                self.legal_mods(Subject::Player(p)).iter().any(|(m, ctx)| {
+                    matches!(m, Mod::PlayFromTop(pr) if self.matches(*ctx, &[], o, pr)
+                        || faces.iter().flatten().any(|&f| crate::interp::def_matches(self.db.def(f), pr)))
+                })
             })
             .into_iter()
             .collect();
@@ -472,11 +478,42 @@ impl Game {
         });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
-        if obj.zone == Zone::Hand || top {
+        if obj.zone == Zone::Hand {
             out.extend(normal(false));
             out.extend(adventure.clone());
             out.extend(back.clone());
             out.extend(proto.clone());
+        } else if top {
+            // 601.3e: a permission to cast spells matching PRED from the top of the library is
+            // judged by the face each way casts: Melek casts Treats to Share (an instant), not
+            // Curious Pair (a creature). Both were offered or refused together; found by XMage.
+            let preds: Vec<(tcg_ir::Pred, crate::interp::Ctx)> = self
+                .legal_mods(Subject::Player(p))
+                .into_iter()
+                .filter_map(|(m, ctx)| match m {
+                    Mod::PlayFromTop(pr) => Some((pr, ctx)),
+                    _ => None,
+                })
+                .collect();
+            // The front by its own characteristics: a card with other faces is judged per face
+            // (`matches` reads an adventurer card as either).
+            let multi = self.db.adventure_of(obj.card).is_some() || self.db.back_of(obj.card).is_some();
+            let card_ok = preds.iter().any(|(pr, ctx)| {
+                self.matches(*ctx, &[], o, pr) && (!multi || crate::interp::def_matches(self.db.def(obj.card), pr))
+            });
+            let face_ok = |face: Option<crate::db::CardId>| {
+                face.is_some_and(|f| preds.iter().any(|(pr, _)| crate::interp::def_matches(self.db.def(f), pr)))
+            };
+            if card_ok {
+                out.extend(normal(false));
+                out.extend(proto.clone());
+            }
+            if face_ok(self.db.adventure_of(obj.card)) {
+                out.extend(adventure.clone());
+            }
+            if face_ok(self.db.back_of(obj.card)) {
+                out.extend(back.clone());
+            }
         }
         // 903.8: a commander may be cast from the command zone by its owner.
         if obj.zone == Zone::Command && self.state.commander_of(o) == Some(p) {
@@ -562,7 +599,13 @@ impl Game {
                     // 601.2f: the alternative cost plus increases.
                     Some(alt) => {
                         let mut m = alt.mana.unwrap_or_default();
-                        m.generic = m.generic.saturating_add_signed(self.cost_change(o));
+                        // 601.2f: cost changes apply to an alternative cost too, judged on the card
+                        // as the spell it would become ("red spells cost {1} less" for a dash cost;
+                        // it read the card in hand, not a spell; found by XMage).
+                        self.casting_probe.set(Some(o));
+                        let change = self.cost_change(o);
+                        self.casting_probe.set(None);
+                        m.generic = m.generic.saturating_add_signed(change);
                         cost.parts.extend(alt.parts.iter().cloned());
                         m
                     }

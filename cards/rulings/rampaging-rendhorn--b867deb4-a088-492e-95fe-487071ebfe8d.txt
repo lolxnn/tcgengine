@@ -1,0 +1,7 @@
+name: Rampaging Rendhorn
+oracle_id: b867deb4-a088-492e-95fe-487071ebfe8d
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): If a creature entering the battlefield has riot but can’t have a +1/+1 counter put onto it, it gains haste.
+- 2019-01-25 (wotc): If you choose for the creature to gain haste, it gains haste indefinitely. It won’t lose it as the turn ends or as another player gains control of it.
+- 2019-01-25 (wotc): Riot is a replacement effect. Players can’t respond to your choice of +1/+1 counter or haste, and they can’t take actions while the creature is on the battlefield without one or the other.

@@ -1,0 +1,9 @@
+name: Hope of Ghirapur
+oracle_id: 1a20e805-c80b-4710-917b-706d29ec395e
+source: Scryfall rulings API
+
+- 2017-02-09 (wotc): If you skip your turn, the affected player will be unable to cast noncreature spells until you actually start a turn.
+- 2017-02-09 (wotc): The affected player may still activate abilities, play lands, and cast creature spells.
+- 2017-02-09 (wotc): The affected player won’t be able to cast any noncreature spells until after the time that your “beginning of upkeep” triggered abilities are put onto the stack on your next turn.
+- 2017-02-09 (wotc): The target player (and any other player) may cast spells in response to the activated ability of Hope of Ghirapur. The ability won’t affect those spells and it won’t affect spells that the target player cast before you activated it. (In other words, the ability can’t be used to counter a spell.)
+- 2017-02-09 (wotc): When a player leaves a multiplayer game, any continuous effects with durations that last until that player’s next turn will last until that turn would have begun. They neither expire immediately nor last indefinitely.

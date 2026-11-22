@@ -1,0 +1,17 @@
+(card "Mox Diamond"
+  (oracle-id "f3c5978a-70fa-431f-933b-b954bd0db0ea")
+  (cost {0})
+  (types artifact)
+  ; If this artifact would enter, you may discard a land card instead. If you do, put this artifact onto the battlefield. If you don't, put it into its owner's graveyard.
+  ; (The discard is an effect, not a cost.)
+  (static
+    (replace (enters h (is this))
+      (instead
+        (choose d (cards-in you hand land) :by you :up-to 1)
+        (as dd (discard d))
+        (if (exists dd)
+          (move h :to battlefield)
+          :else
+          (move h :to graveyard)))))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

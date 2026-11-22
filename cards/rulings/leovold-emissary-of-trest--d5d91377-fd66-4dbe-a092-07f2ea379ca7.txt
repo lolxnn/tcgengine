@@ -1,0 +1,9 @@
+name: Leovold, Emissary of Trest
+oracle_id: d5d91377-fd66-4dbe-a092-07f2ea379ca7
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If an opponent hasn’t drawn any cards in a turn and a spell or ability instructs that player to draw multiple cards, that player will just draw one card. However, if the draws are optional, the player can’t choose to draw, even if they could draw one card this way.
+- 2018-12-07 (wotc): If you and a permanent you control each become the target of the same spell or ability an opponent controls, Leovold’s ability will trigger twice. The same is true if two permanents you control become the target of the same spell or ability an opponent controls.
+- 2018-12-07 (wotc): Leovold will “see” cards drawn by opponents earlier in the turn before it entered the battlefield, although Leovold can’t affect cards drawn before it entered the battlefield. For example, if an opponent draws two cards, then Leovold enters the battlefield, that opponent can’t draw more cards that turn, but the two drawn cards are unaffected.
+- 2018-12-07 (wotc): Replacement effects (such as that of dredge or Laboratory Maniac’s ability) can’t be used to replace draws that Leovold disallows. However, if an opponent’s first draw is replaced (by a dredge ability, for example), that draw didn’t happen and Leovold won’t stop the next draw.
+- 2018-12-07 (wotc): Your opponents can draw a maximum of one card each on each player’s turn. Subsequent card draws during that turn are ignored.

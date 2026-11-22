@@ -1,0 +1,5 @@
+name: Mox Diamond
+oracle_id: f3c5978a-70fa-431f-933b-b954bd0db0ea
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If you don't discard a land card, Mox Diamond never enters. It won't trigger abilities that look for something entering, and you won't get the opportunity to tap it for mana.

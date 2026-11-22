@@ -1,0 +1,10 @@
+(card "Carrion Grub"
+  (oracle-id "c54b375d-a456-4886-96f2-8dc7a0024a5b")
+  (cost {3}{B})
+  (types creature)
+  (subtypes insect)
+  (pt 0 5)
+  ; This creature gets +X/+0, where X is the greatest power among creature cards in your graveyard.
+  (static (affect this (modify-pt (max-over c (cards-in you graveyard creature) (power c)) 0)))
+  ; When this creature enters, mill four cards. (Put the top four cards of your library into your graveyard.)
+  (triggered (enters x (is this)) (mill you 4)))

@@ -1,0 +1,6 @@
+name: Skyline Cascade
+oracle_id: 79301ae1-8c9c-4723-be21-dc27e1646f35
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): Skyline Cascade's triggered ability doesn't tap the creature. It can target any creature, tapped or untapped. If that creature is already untapped at the beginning of its controller's next untap step, the effect won't do anything.
+- 2015-08-25 (wotc): The triggered ability tracks the creature, but not its controller. If the creature changes controllers before its first controller's next untap step has come around, then it won't untap during its new controller's next untap step.

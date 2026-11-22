@@ -434,7 +434,7 @@ impl Game {
         let mut attacks = Vec::new();
         // `:attacks X`: each attacks that player or planeswalker (none when X is neither).
         if let Some(v) = fixed {
-            if attacking && n > 0 && under.is_some() && self.state.combat().is_some() {
+            if attacking && n > 0 && under.is_some() && self.state.in_combat_phase() {
                 let t = match v {
                     Value::Player(p) => Some((*p, None)),
                     Value::Object(w) => Some((self.controller(*w), Some(*w))),
@@ -448,7 +448,7 @@ impl Game {
         }
         if let Some(by) = under
             && attacking
-            && self.state.combat().is_some()
+            && self.state.in_combat_phase()
             && n > 0
         {
             let among = self.attackable();
@@ -559,7 +559,10 @@ impl Game {
         let bind = capture.unwrap_or(u16::MAX);
         f.wait = Some(Wait::Child { bind, kind: Capture::Paid, log_from: self.state.log().len() });
         self.state.open_scope();
-        let pay = crate::cast::PayFrame::new(by, None, ctx, &cost, true, true);
+        let mut pay = crate::cast::PayFrame::new(by, None, ctx, &cost, true, true);
+        // The parts computed from this program's bindings (`(pay-life n)`) read them: the payment
+        // had none, and paid 0 (Minion of the Wastes; found by XMage).
+        pay.env = env;
         Next::Call(Frame::Program(f.clone()), Frame::Pay(Box::new(pay)))
     }
 

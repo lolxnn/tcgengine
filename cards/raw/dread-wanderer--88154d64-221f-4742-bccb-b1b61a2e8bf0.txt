@@ -1,0 +1,9 @@
+name: Dread Wanderer
+oracle_id: 88154d64-221f-4742-bccb-b1b61a2e8bf0
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie Jackal
+power/toughness: 2/1
+oracle_text:
+  This creature enters tapped.
+  {2}{B}: Return this card from your graveyard to the battlefield. Activate only as a sorcery and only if you have one or fewer cards in hand.

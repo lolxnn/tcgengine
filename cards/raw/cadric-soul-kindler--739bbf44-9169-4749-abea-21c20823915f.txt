@@ -1,0 +1,9 @@
+name: Cadric, Soul Kindler
+oracle_id: 739bbf44-9169-4749-abea-21c20823915f
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Dwarf Wizard
+power/toughness: 4/3
+oracle_text:
+  The "legend rule" doesn't apply to tokens you control.
+  Whenever another nontoken legendary permanent you control enters, you may pay {1}. If you do, create a token that's a copy of it. That token gains haste. Sacrifice it at the beginning of the next end step.

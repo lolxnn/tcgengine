@@ -1,0 +1,10 @@
+name: Jukai Liberator
+oracle_id: 59168b9e-0e33-48ce-bb97-f89242e19b67
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Snake Ninja
+power/toughness: 3/3
+oracle_text:
+  Ninjutsu {1}{G} ({1}{G}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever Jukai Liberator deals combat damage to a player, choose land or nonland. Seek a permanent card of the chosen kind.
+keywords: Seek, Ninjutsu

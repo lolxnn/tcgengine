@@ -1,0 +1,5 @@
+name: Curse of Exhaustion
+oracle_id: 6659fae5-09d9-4095-8de3-643afd6ad3be
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): Curse of Exhaustion will look at the entire turn to see if the enchanted player has cast a spell yet that turn, even if Curse of Exhaustion wasn’t on the battlefield when that spell was cast.

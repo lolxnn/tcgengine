@@ -1,0 +1,10 @@
+(card "Repeal"
+  (oracle-id "b1f2b26c-91b2-4f3c-9f48-6429ec3fde48")
+  (cost {X}{U})
+  (types instant)
+  ; Return target nonland permanent with mana value X to its owner's hand.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and (not land) (mana-value = x))))
+    (move t :to hand)
+    (draw you 1)))

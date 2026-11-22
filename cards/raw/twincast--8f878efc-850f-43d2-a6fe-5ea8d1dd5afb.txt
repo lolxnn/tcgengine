@@ -1,0 +1,7 @@
+name: Twincast
+oracle_id: 8f878efc-850f-43d2-a6fe-5ea8d1dd5afb
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  Copy target instant or sorcery spell. You may choose new targets for the copy.

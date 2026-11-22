@@ -1,0 +1,15 @@
+(card "Identity Thief"
+  (oracle-id "a200daec-983c-4ea6-ae98-1c963b50fbb1")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 0 3)
+  ; Whenever this creature attacks, you may exile another target nontoken creature. If you do, this creature becomes a copy of that creature until end of turn. Return the exiled card to the battlefield under its owner's control at the beginning of the next end step.
+  ; (It copies the creature as it last existed, copy effects included, rulings 2016-07-13.)
+  (triggered (attacks x (is this))
+    (target t (permanents (and creature (not token) other)))
+    (may :by you
+      (as e (exile t))
+      (if (exists e)
+        (effect :end-of-turn (affect this (copy-of t)))
+        (delayed (step-begins end) :once (move e :to battlefield))))))

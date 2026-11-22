@@ -1,0 +1,7 @@
+name: Memory Plunder
+oracle_id: 36b67014-0507-4976-ad52-a2a36676197d
+layout: normal
+mana_cost: {U/B}{U/B}{U/B}{U/B}
+type_line: Instant
+oracle_text:
+  You may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.

@@ -1,0 +1,10 @@
+(card "Rushwood Herbalist"
+  (oracle-id "2e35bcef-505a-4559-a1fe-f42f4543197f")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human spellshaper)
+  (pt 2 2)
+  ; {G}, {T}, Discard a card: Regenerate target creature.
+  (activated (cost {G} (tap) (discard d (cards-in you hand)))
+    (target t creature-permanent)
+    (regenerate t)))

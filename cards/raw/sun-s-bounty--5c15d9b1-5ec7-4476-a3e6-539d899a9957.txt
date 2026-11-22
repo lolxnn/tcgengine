@@ -1,0 +1,9 @@
+name: Sun's Bounty
+oracle_id: 5c15d9b1-5ec7-4476-a3e6-539d899a9957
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  You gain 4 life.
+  Recover {1}{W} (When a creature is put into your graveyard from the battlefield, you may pay {1}{W}. If you do, return this card from your graveyard to your hand. Otherwise, exile this card.)
+keywords: Recover

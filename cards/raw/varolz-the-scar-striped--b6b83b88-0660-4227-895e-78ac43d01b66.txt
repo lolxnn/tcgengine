@@ -1,0 +1,10 @@
+name: Varolz, the Scar-Striped
+oracle_id: b6b83b88-0660-4227-895e-78ac43d01b66
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Legendary Creature — Troll Warrior
+power/toughness: 2/2
+oracle_text:
+  Each creature card in your graveyard has scavenge. The scavenge cost is equal to its mana cost. (Exile a creature card from your graveyard and pay its mana cost: Put a number of +1/+1 counters equal to that card's power on target creature. Scavenge only as a sorcery.)
+  Sacrifice another creature: Regenerate Varolz.
+keywords: Regenerate

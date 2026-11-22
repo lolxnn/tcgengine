@@ -1,0 +1,11 @@
+name: Animar, Soul of Elements
+oracle_id: 725880b2-1675-414f-b61b-cf6533797dbf
+layout: normal
+mana_cost: {G}{U}{R}
+type_line: Legendary Creature — Elemental
+power/toughness: 1/1
+oracle_text:
+  Protection from white and from black
+  Whenever you cast a creature spell, put a +1/+1 counter on Animar.
+  Creature spells you cast cost {1} less to cast for each +1/+1 counter on Animar.
+keywords: Protection

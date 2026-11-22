@@ -1,0 +1,7 @@
+name: Final Punishment
+oracle_id: 74344ca9-b057-4864-a374-3b399389765f
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target player loses life equal to the damage already dealt to that player this turn.

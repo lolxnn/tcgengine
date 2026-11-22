@@ -1,0 +1,20 @@
+(card "Hulking Metamorph"
+  (oracle-id "b2b09dc3-8239-4f3b-91d2-e7cbbdc062f7")
+  (cost {9})
+  (types artifact creature)
+  (subtypes shapeshifter)
+  (pt 7 7)
+  ; Prototype {2}{U}{U} — 3/3
+  (prototype {2}{U}{U} 3 3)
+  ; You may have this creature enter as a copy of an artifact or creature you control, except it's an artifact creature in addition to its other types, and its power and toughness are equal to this creature's power and toughness.
+  ; (Its printed 7/7, or 3/3 if it was cast prototyped, rulings 2022-10-14: only a prototyped
+  ; Hulking Metamorph has mana value 4 as it enters, 719.3b.)
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and (or artifact creature) (controlled-by you))) :by you)
+          (if (= (mana-value this) 4)
+            (effect :forever (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 3 3))))
+            :else
+            (effect :forever (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 7 7))))))))))

@@ -1,0 +1,9 @@
+name: Spikewheel Acrobat
+oracle_id: e9b403db-8981-440f-a451-aa77ae3cf006
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Rogue
+power/toughness: 5/2
+oracle_text:
+  Spectacle {2}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+keywords: Spectacle

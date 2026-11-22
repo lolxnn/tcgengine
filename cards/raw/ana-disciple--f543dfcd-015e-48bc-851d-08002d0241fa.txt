@@ -1,0 +1,9 @@
+name: Ana Disciple
+oracle_id: f543dfcd-015e-48bc-851d-08002d0241fa
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {U}, {T}: Target creature gains flying until end of turn.
+  {B}, {T}: Target creature gets -2/-0 until end of turn.

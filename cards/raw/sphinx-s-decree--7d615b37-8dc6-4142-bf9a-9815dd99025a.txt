@@ -1,0 +1,7 @@
+name: Sphinx's Decree
+oracle_id: 7d615b37-8dc6-4142-bf9a-9815dd99025a
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Each opponent can't cast instant or sorcery spells during that player's next turn.

@@ -1,0 +1,9 @@
+name: Dryad Militant
+oracle_id: b8ca5877-ac9e-4b15-8c23-c70f61b01895
+layout: normal
+mana_cost: {G/W}
+type_line: Creature — Dryad Soldier
+power/toughness: 2/1
+oracle_text:
+  ({G/W} can be paid with either {G} or {W}.)
+  If an instant or sorcery card would be put into a graveyard from anywhere, exile it instead.

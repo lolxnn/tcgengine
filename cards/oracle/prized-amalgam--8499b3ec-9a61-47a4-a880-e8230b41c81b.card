@@ -1,0 +1,20 @@
+(card "Prized Amalgam"
+  (oracle-id "8499b3ec-9a61-47a4-a880-e8230b41c81b")
+  (cost {1}{U}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 3)
+  ; Whenever a creature enters, if it entered from your graveyard or you cast it from your graveyard, return this card from your graveyard to the battlefield tapped at the beginning of the next end step.
+  ; (A card in your graveyard is one you own; the spell you cast is controlled by you. Entering
+  ; from the graveyard and having been cast from it exclude each other: one trigger at most per
+  ; creature. It returns only if this card is still in your graveyard then, 400.7.)
+  (triggered (moves x (and creature (owned-by you)) :from graveyard :to battlefield) :zone graveyard
+    (let card this)
+    (delayed (step-begins end) :once
+      (if (holds card (in-zone graveyard))
+        (move card :to battlefield :tapped))))
+  (triggered (enters x (and creature (owned-by you) (controlled-by you) (cast-from graveyard))) :zone graveyard
+    (let card this)
+    (delayed (step-begins end) :once
+      (if (holds card (in-zone graveyard))
+        (move card :to battlefield :tapped)))))

@@ -1,0 +1,9 @@
+name: Rampaging Rendhorn
+oracle_id: b867deb4-a088-492e-95fe-487071ebfe8d
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Riot (This creature enters with your choice of a +1/+1 counter or haste.)
+keywords: Riot

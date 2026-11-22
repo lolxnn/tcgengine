@@ -1,0 +1,6 @@
+name: Relic of Progenitus
+oracle_id: 6a9c3401-570c-41cb-a605-75dfa57d6ab7
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): If you activate Relic of Progenitus's first ability, the targeted player chooses which card to exile. The choice is made as the ability resolves.
+- 2016-06-08 (wotc): You can activate Relic of Progenitus's second ability even if no players have any cards in their graveyards. You'll still draw a card.

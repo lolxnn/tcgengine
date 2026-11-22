@@ -1,0 +1,6 @@
+name: Weatherseed Totem
+oracle_id: 5d19c68d-6eb8-4b34-9f31-c26931e59670
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): Weatherseed Totem will be returned to its owner's hand if it was a creature at the time it was put into a graveyard from the battlefield.
+- 2008-08-01 (wotc): A noncreature permanent that turns into a creature can attack, and its {T} abilities can be activated, only if its controller has continuously controlled that permanent since the beginning of their most recent turn. It doesn't matter how long the permanent has been a creature.

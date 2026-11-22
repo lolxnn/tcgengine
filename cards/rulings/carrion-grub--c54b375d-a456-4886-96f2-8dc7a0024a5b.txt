@@ -1,0 +1,6 @@
+name: Carrion Grub
+oracle_id: c54b375d-a456-4886-96f2-8dc7a0024a5b
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Any counters on creatures that die or effects that affect them until end of turn won't apply to those cards in their owner's graveyard.
+- 2020-06-23 (wotc): Carrion Grub's first ability applies only while it is on the battlefield. In all other zones, its power is 0.

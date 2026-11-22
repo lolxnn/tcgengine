@@ -1,0 +1,13 @@
+(card "Mistcutter Hydra"
+  (oracle-id "30b5b764-478a-46fa-8f95-a1f515925a2d")
+  (cost {X}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 0 0)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Haste, protection from blue
+  (keyword haste)
+  (static (affect this (protection (color blue))))
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))

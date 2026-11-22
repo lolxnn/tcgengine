@@ -1,0 +1,9 @@
+name: Soulstinger
+oracle_id: 31505942-52c4-4485-9241-c9592e6839e4
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Scorpion Demon
+power/toughness: 4/5
+oracle_text:
+  When this creature enters, put two -1/-1 counters on target creature you control.
+  When this creature dies, you may put a -1/-1 counter on target creature for each -1/-1 counter on this creature.

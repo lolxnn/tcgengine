@@ -1,0 +1,8 @@
+name: Elsewhere Flask
+oracle_id: 610618f9-8186-44b6-8041-0a5b70f11cc1
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, draw a card.
+  Sacrifice this artifact: Choose a basic land type. Each land you control becomes that type until end of turn.

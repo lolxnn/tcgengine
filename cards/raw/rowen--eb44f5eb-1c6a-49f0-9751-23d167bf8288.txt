@@ -1,0 +1,7 @@
+name: Rowen
+oracle_id: eb44f5eb-1c6a-49f0-9751-23d167bf8288
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Reveal the first card you draw each turn. Whenever you reveal a basic land card this way, draw a card.

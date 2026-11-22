@@ -1,0 +1,23 @@
+(card "Loyal Cathar"
+  (oracle-id "bf28a2ed-cad7-48a7-9dec-06e43af73e9c")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature dies, return it to the battlefield transformed under your control at the beginning of the next end step.
+  ; (It returns only if it's still in the graveyard then: a card that left and came back is a new
+  ; object, 400.7. It enters back face up, it doesn't transform after entering, ruling.)
+  (triggered (dies x (is this))
+    (let card (new-object x))
+    (delayed (step-begins end) :once
+      (if (holds card (in-zone graveyard))
+        (move card :to battlefield :transformed :under you))))
+  (back-face "Unhallowed Cathar"
+    (types creature)
+    (subtypes zombie soldier)
+    (colors black)
+    (pt 2 1)
+    ; This creature can't block.
+    (static (affect this (cant-block)))))

@@ -1,0 +1,8 @@
+name: Anafenza, the Foremost
+oracle_id: ebfafabc-5255-4024-be59-7403bdb16ee4
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Anafenza's first ability can target any tapped creature you control. That creature doesn't necessarily have to be attacking.
+- 2014-09-20 (wotc): Anafenza's last ability cares only what the card would be in the zone it's moving from, not what it would be in the graveyard. For example, if a land card you control becomes a creature due to an effect and then dies, the land card will be exiled. But if a creature card with bestow is an Aura when it would be put into the graveyard, it ends up in the graveyard.
+- 2014-09-20 (wotc): If your opponent discards a creature card while Anafenza is on the battlefield, abilities that function when a card is discarded (such as madness) still work, even though that card never reaches a graveyard. In addition, spells or abilities that check the characteristics of a discarded card (such as Chandra Ablaze's first ability) can find that card in exile.
+- 2014-09-20 (wotc): While Anafenza is on the battlefield, abilities that trigger whenever a nontoken creature your opponent owns dies won't trigger, as that card will never reach that player's graveyard. (Token creatures will still go to the graveyard briefly before ceasing to exist.)

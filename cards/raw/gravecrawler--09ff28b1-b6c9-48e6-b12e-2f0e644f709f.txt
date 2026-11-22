@@ -1,0 +1,9 @@
+name: Gravecrawler
+oracle_id: 09ff28b1-b6c9-48e6-b12e-2f0e644f709f
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 2/1
+oracle_text:
+  This creature can't block.
+  You may cast this card from your graveyard as long as you control a Zombie.

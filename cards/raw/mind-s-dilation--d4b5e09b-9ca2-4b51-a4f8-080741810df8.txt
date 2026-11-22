@@ -1,0 +1,7 @@
+name: Mind's Dilation
+oracle_id: d4b5e09b-9ca2-4b51-a4f8-080741810df8
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent casts their first spell each turn, that player exiles the top card of their library. If it's a nonland card, you may cast it without paying its mana cost.

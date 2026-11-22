@@ -1,0 +1,8 @@
+name: Rhino's Rampage
+oracle_id: 0a744206-04c4-46cb-b64d-cf192c9324df
+layout: normal
+mana_cost: {R/G}
+type_line: Sorcery
+oracle_text:
+  Target creature you control gets +1/+0 until end of turn. It fights target creature an opponent controls. When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less.
+keywords: Fight

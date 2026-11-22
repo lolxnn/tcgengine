@@ -1,0 +1,9 @@
+name: Wingsteed Trainer
+oracle_id: adc18cdb-fe35-4ca3-82c1-a723b17f8c6f
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human
+power/toughness: 2/3
+oracle_text:
+  When Wingsteed Trainer enters the battlefield or attacks, conjure a card named Stormfront Pegasus into your hand.
+keywords: Conjure

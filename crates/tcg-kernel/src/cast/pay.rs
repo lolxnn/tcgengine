@@ -169,7 +169,7 @@ impl Game {
     fn finish_tap_power(&mut self, mut f: Box<PayFrame>, i: u32, bind: tcg_ir::Bind, chosen: Vec<ObjectId>) -> Next {
         f.parts.retain(|(j, _)| *j != i);
         let mut events: Vec<Event> = Vec::new();
-        if let Some(object) = f.object {
+        if let Some(object) = f.object.filter(|_| bind != tcg_ir::Bind::NONE) {
             events.push(Event::Bound { object, slot: bind.0, value: Value::Objects(chosen.clone()) });
         }
         events.extend(chosen.iter().map(|&object| Event::Tap { object }));
@@ -507,7 +507,7 @@ impl Game {
                     }
                     f.parts.retain(|(j, _)| *j != i);
                     let mut events: Vec<Event> = Vec::new();
-                    if let Some(object) = f.object {
+                    if let Some(object) = f.object.filter(|_| bind != tcg_ir::Bind::NONE) {
                         let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
                         events.push(Event::Bound { object, slot: bind.0, value });
                     }
@@ -528,7 +528,7 @@ impl Game {
                 f.parts.retain(|(j, _)| *j != i);
                 let mut events: Vec<Event> = Vec::new();
                 // The binding is Live: the objects as they were (608.2h reads their LKI).
-                if let Some(object) = f.object {
+                if let Some(object) = f.object.filter(|_| bind != tcg_ir::Bind::NONE) {
                     let value = if count == 1 { Value::Object(chosen[0]) } else { Value::Objects(chosen.clone()) };
                     events.push(Event::Bound { object, slot: bind.0, value });
                     if cause != Cause::Sacrifice {

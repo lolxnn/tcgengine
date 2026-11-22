@@ -1,0 +1,7 @@
+name: Phyrexian Vault
+oracle_id: b628150b-08a1-4ea3-978d-60255dfb0b7e
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {2}, {T}, Sacrifice a creature: Draw a card.

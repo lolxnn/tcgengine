@@ -1,0 +1,5 @@
+name: Hideous End
+oracle_id: f1eafb69-e7c0-4a22-9e73-6bc32168a7c5
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If the targeted creature is an illegal target by the time Hideous End resolves, the entire spell doesn’t resolve. No one loses life.

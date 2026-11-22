@@ -226,9 +226,8 @@ fn land_named(g: &Game, r: &Response, n: &str) -> bool {
 
 /// Whether the object is an adventurer card whose Adventure is named `n` (716).
 fn adventure_named(g: &Game, o: ObjectId, n: &str) -> bool {
-    let v = g.view(Audience::Omniscient);
-    let card =
-        v.players.iter().flat_map(|p| p.hand.iter()).chain(v.exile.iter()).find(|x| x.id == o).and_then(|x| x.card);
+    // Any zone the card may be cast from: hand, exile, the top of a library (Melek).
+    let card = g.chars(o).map(|c| c.card);
     card.and_then(|c| g.db().get(c)).and_then(|d| d.adventure.as_ref()).is_some_and(|a| a.name == n)
 }
 
@@ -331,11 +330,32 @@ fn same_cost(ours: &str, theirs: &str) -> bool {
     if a == b {
         return true;
     }
-    // A computed mana part against a printed one.
-    let mana = |p: &String| p.starts_with('{') && !p.contains("{t}") && !p.contains("{q}");
-    let a_rest: Vec<&String> = a.iter().filter(|p| p.as_str() != "mana").collect();
-    let b_rest: Vec<&String> = b.iter().filter(|p| !mana(p)).collect();
-    a.iter().any(|p| p == "mana") && b.iter().any(mana) && a_rest == b_rest
+    // Part by part: a computed mana part ("mana") matches any printed mana; our other parts are
+    // one word ("sacrifice", "remove") and match XMage's longer text by prefix ("Sacrifice
+    // {this}", "Sacrifice a creature", "Remove three spore counters from {this}").
+    if a.len() != b.len() {
+        return false;
+    }
+    let mana = |p: &str| p.starts_with('{') && !p.contains("{t}") && !p.contains("{q}");
+    let mut left: Vec<&String> = b.iter().collect();
+    for p in &a {
+        let hit = left.iter().position(|q| {
+            if p == "mana" {
+                mana(q)
+            } else if p.starts_with('{') {
+                *q == p
+            } else {
+                q.starts_with(p.as_str())
+            }
+        });
+        match hit {
+            Some(i) => {
+                left.remove(i);
+            }
+            None => return false,
+        }
+    }
+    true
 }
 
 /// A name with its accents folded (XMage's "Oath of Lim-Dul" is Oracle's "Lim-Dûl").
@@ -445,6 +465,15 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         Act::Cast { card: arg(5), targets: ts, on_stack }
                     }
                     "land" => Act::Land(arg(5)),
+                    // XMage casts some spells through an "activate" step ("Cast Abolish"): a cast.
+                    "activate" if arg(5).starts_with("Cast ") => {
+                        let card = arg(5)["Cast ".len()..].to_string();
+                        if let Err(o) = id(&card) {
+                            return o;
+                        }
+                        let ts = l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default();
+                        Act::Cast { card, targets: ts, on_stack: None }
+                    }
                     "activate" => Act::Activate {
                         text: arg(5),
                         targets: l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default(),
@@ -671,11 +700,41 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 _ if text.starts_with("Play ") => {
                                     legal.iter().any(|r| land_named(&g, r, &text["Play ".len()..]))
                                 }
-                                Some(card) => {
-                                    legal.iter().any(|r| {
-                                        matches!(r, Response::Cast(o) if named(&g, *o, card) || adventure_named(&g, *o, card))
-                                    })
-                                }
+                                // The face named must be one the cast offers (601.3e: from the top of
+                                // a library under Melek, an adventurer card is castable only as its
+                                // Adventure): begin the cast on a copy of the game and read its ways.
+                                Some(card) => legal.iter().any(|r| {
+                                    let Response::Cast(o) = r else { return false };
+                                    let want = if named(&g, *o, card) {
+                                        tcg_kernel::CastFace::Front
+                                    } else if adventure_named(&g, *o, card) {
+                                        tcg_kernel::CastFace::Adventure
+                                    } else {
+                                        return false;
+                                    };
+                                    let mut probe = g.clone();
+                                    let Some(id) = probe.pending().map(|p| p.id) else { return true };
+                                    if probe.respond(id, r.clone()).is_err() {
+                                        return false;
+                                    }
+                                    // With several ways, the face chosen; with one, the spell already
+                                    // on the stack is named for the face it is cast as.
+                                    match probe.decision_context() {
+                                        Some(tcg_kernel::DecisionContext::Cast { faces, .. }) if faces.len() > 1 => {
+                                            faces.iter().any(|f| {
+                                                *f == want
+                                                    || (want == tcg_kernel::CastFace::Front
+                                                        && *f == tcg_kernel::CastFace::Prototype)
+                                            })
+                                        }
+                                        _ => probe
+                                            .view(Audience::Omniscient)
+                                            .stack
+                                            .last()
+                                            .and_then(|x| probe.chars(x.id))
+                                            .is_none_or(|c| c.name == card),
+                                    }
+                                }),
                                 None => legal.iter().any(|r| match r {
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
                                     Response::Activate { card, ability, .. } => {
@@ -779,6 +838,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                             a.done = true;
                             r = Some(x.clone());
                             break;
+                        }
+                        // XMage ignores a scripted block the rules forbid (tests script some on
+                        // purpose: landwalk, "can't block"): it is not a failed action. Only when
+                        // both creatures are there; a missing one is still reported.
+                        let v = g.view(Audience::Omniscient);
+                        let there = |n: &str| v.battlefield.iter().any(|o| named(&g, o.id, n));
+                        if there(blocker) && there(attacker) {
+                            a.done = true;
                         }
                     }
                 }
@@ -986,6 +1053,17 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 {
                     q.pop_front();
                 }
+                // "Cast with alternative cost: Discard a Plains card (source: Abolish": the card's
+                // own alternative cost, the first way with one.
+                if let Some(Choice::Name(t)) = choices[pl.0 as usize].front()
+                    && t.starts_with("Cast with alternative cost")
+                    && let Some(tcg_kernel::DecisionContext::Cast { ways, faces, .. }) = g.decision_context()
+                    && let Some(i) =
+                        ways.iter().zip(&faces).position(|(w, f)| w.0.is_some() && *f == tcg_kernel::CastFace::Front)
+                {
+                    choices[pl.0 as usize].pop_front();
+                    return_number = Some(i as u32);
+                }
                 // "Cast without paying its mana cost (source: Omniscience)": the alternative cost.
                 if let Some(Choice::Name(t)) = choices[pl.0 as usize].front()
                     && t.starts_with("Cast without paying")
@@ -1116,7 +1194,11 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         }
     }
     for a in &actions {
-        if !a.done && !matches!(a.act, Act::Wait | Act::WaitOne(_)) && (a.turn, order(a.step)) < (stop.0, order(stop.1))
+        // A scripted block that never happened was illegal (no blockers asked, or the pair not
+        // offered): XMage ignores it too (tests script illegal blocks on purpose).
+        if !a.done
+            && !matches!(a.act, Act::Wait | Act::WaitOne(_) | Act::Block { .. })
+            && (a.turn, order(a.step)) < (stop.0, order(stop.1))
         {
             fails.push(format!("action not performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
         }
@@ -1257,7 +1339,23 @@ fn eval_assert(g: &Game, a: &Assert) -> Result<(), String> {
                 .battlefield
                 .iter()
                 .filter(|o| o.controller == *p && name_is(o.id, c))
-                .filter_map(|o| g.chars(o.id).map(|x| x.has(k)))
+                .filter_map(|o| {
+                    g.chars(o.id).map(|x| {
+                        // XMage's "green-mana": a basic land type's mana ability (305.6), the
+                        // land's own or lent (`lent_mana`).
+                        let color = ["white", "blue", "black", "red", "green"]
+                            .iter()
+                            .position(|c| k.strip_suffix("-mana") == Some(*c));
+                        match color {
+                            Some(i) => {
+                                let basic = ["plains", "island", "swamp", "mountain", "forest"][i];
+                                x.lent_mana & (1 << i) != 0
+                                    || (x.is(tcg_ir::CardType::Land) && x.subtypes.iter().any(|s| s == basic))
+                            }
+                            None => x.has(k),
+                        }
+                    })
+                })
                 .collect();
             found.contains(want).then_some(()).ok_or(format!("{c} has {k}: {found:?}, expected {want}"))
         }

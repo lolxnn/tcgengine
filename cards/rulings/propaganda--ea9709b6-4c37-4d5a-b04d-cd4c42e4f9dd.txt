@@ -1,0 +1,10 @@
+name: Propaganda
+oracle_id: ea9709b6-4c37-4d5a-b04d-cd4c42e4f9dd
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If there are multiple attacks in a turn, then you have to pay for each attack.
+- 2004-10-04 (wotc): If there is more than one Propaganda on the battlefield, the cost is cumulative.
+- 2004-10-04 (wotc): Paying this cost is not an instant or any other kind of ability, it is an additional cost on the declaration of the attacker.
+- 2004-10-04 (wotc): The payment is made during the declare attackers step at the same time you are declaring the attacker.
+- 2007-02-01 (wotc): In the Two-Headed Giant format, you still only have to pay once per creature.
+- 2014-02-01 (wotc): Unless some effect explicitly says otherwise, a creature that can't attack you can still attack a planeswalker you control.

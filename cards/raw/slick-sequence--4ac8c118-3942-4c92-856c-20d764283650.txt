@@ -1,0 +1,7 @@
+name: Slick Sequence
+oracle_id: 4ac8c118-3942-4c92-856c-20d764283650
+layout: normal
+mana_cost: {U}{R}
+type_line: Instant
+oracle_text:
+  Slick Sequence deals 2 damage to any target. If you've cast another spell this turn, draw a card.

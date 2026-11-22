@@ -1,0 +1,8 @@
+name: Midnight Reaper
+oracle_id: e8c7566d-7cc0-48af-a986-83223ec7e06c
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Knight
+power/toughness: 3/2
+oracle_text:
+  Whenever a nontoken creature you control dies, this creature deals 1 damage to you and you draw a card.

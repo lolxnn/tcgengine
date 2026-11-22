@@ -1,0 +1,19 @@
+name: Startled Awake // Persistent Nightmare
+oracle_id: 99d42ae8-8cee-449b-812b-98a81a593077
+layout: transform
+faces: 2
+face 1: Startled Awake
+  mana_cost: {2}{U}{U}
+  type_line: Sorcery
+  oracle_text:
+    Target opponent mills thirteen cards.
+    {3}{U}{U}: Put this card from your graveyard onto the battlefield transformed. Activate only as a sorcery.
+face 2: Persistent Nightmare
+  mana_cost: 
+  type_line: Creature — Nightmare
+  power/toughness: 1/1
+  color_indicator: U
+  oracle_text:
+    Skulk (This creature can't be blocked by creatures with greater power.)
+    When this creature deals combat damage to a player, return it to its owner's hand.
+keywords: Skulk, Transform, Mill

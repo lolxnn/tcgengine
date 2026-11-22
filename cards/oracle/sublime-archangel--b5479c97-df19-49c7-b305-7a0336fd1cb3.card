@@ -1,0 +1,14 @@
+(card "Sublime Archangel"
+  (oracle-id "b5479c97-df19-49c7-b305-7a0336fd1cb3")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; Exalted
+  (keyword exalted)
+  ; Other creatures you control have exalted.
+  (static
+    (affect (permanents (and creature (controlled-by you) (not (is this))))
+      (add-ability (keyword exalted)))))

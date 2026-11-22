@@ -1,0 +1,9 @@
+name: Castle Ardenvale
+oracle_id: f8f4fc60-725d-46d8-8e8f-e68e00d20589
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Plains.
+  {T}: Add {W}.
+  {2}{W}{W}, {T}: Create a 1/1 white Human creature token.

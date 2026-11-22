@@ -1,0 +1,13 @@
+(card "Castle Ardenvale"
+  (oracle-id "f8f4fc60-725d-46d8-8e8f-e68e00d20589")
+  (types land)
+  ; This land enters tapped unless you control a Plains.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (subtype plains)))))
+      (modify tapped)))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {2}{W}{W}, {T}: Create a 1/1 white Human creature token.
+  (activated (cost {2}{W}{W} (tap))
+    (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))))

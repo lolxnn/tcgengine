@@ -1,0 +1,9 @@
+name: Leovold, Emissary of Trest
+oracle_id: d5d91377-fd66-4dbe-a092-07f2ea379ca7
+layout: normal
+mana_cost: {B}{G}{U}
+type_line: Legendary Creature — Elf Advisor
+power/toughness: 3/3
+oracle_text:
+  Each opponent can't draw more than one card each turn.
+  Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.

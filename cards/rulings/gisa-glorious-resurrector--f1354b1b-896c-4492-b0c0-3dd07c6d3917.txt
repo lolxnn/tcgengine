@@ -1,0 +1,11 @@
+name: Gisa, Glorious Resurrector
+oracle_id: f1354b1b-896c-4492-b0c0-3dd07c6d3917
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Because creatures controlled by opponents aren't dying due to Gisa's replacement effect, any "when [this creature] dies" triggered abilities those creatures have won't trigger.
+- 2021-09-24 (wotc): Decayed does not create any attacking requirements. You may choose not to attack with a creature that has decayed.
+- 2021-09-24 (wotc): Decayed does not grant haste. Creatures with decayed that enter the battlefield during your turn may not attack until your next turn.
+- 2021-09-24 (wotc): Decayed represents a static ability and a triggered ability. "Decayed" means "This creature can't block" and "When this creature attacks, sacrifice it at end of combat."
+- 2021-09-24 (wotc): Gisa does not grant haste to the creatures that are returned to the battlefield, so you normally won't be able to attack with them the turn they are returned.
+- 2021-09-24 (wotc): If a creature your opponent controls would die and more than one effect would cause it to be exiled, that opponent chooses which one to apply. If the creature is exiled due to some other replacement effect, it will not be returned to the battlefield with Gisa.
+- 2021-09-24 (wotc): Once a creature with decayed attacks, it will be sacrificed at end of combat, even if it no longer has decayed at that time.

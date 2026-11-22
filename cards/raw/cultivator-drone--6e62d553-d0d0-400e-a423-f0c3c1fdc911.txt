@@ -1,0 +1,10 @@
+name: Cultivator Drone
+oracle_id: 6e62d553-d0d0-400e-a423-f0c3c1fdc911
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/3
+oracle_text:
+  Devoid (This card has no color.)
+  {T}: Add {C}. Spend this mana only to cast a colorless spell, activate an ability of a colorless permanent, or pay a cost that contains {C}. ({C} represents colorless mana.)
+keywords: Devoid

@@ -1,0 +1,11 @@
+(card "Swords to Plowshares"
+  (oracle-id "b1544f21-7e98-461b-aed5-e748b0168c52")
+  (cost {W})
+  (types instant)
+  ; Exile target creature. Its controller gains life equal to its power.
+  (spell
+    (target t creature-permanent)
+    (let o (controller-of t))
+    (let n (power t))
+    (exile t)
+    (gain-life o n)))

@@ -1,0 +1,7 @@
+name: Soul Reap
+oracle_id: d65f701d-31a1-4275-a580-3e1799ebf8b9
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): A hybrid creature that’s green and another color is *not* a nongreen creature. Since it’s green, it can’t be nongreen!
+- 2008-08-01 (wotc): Although Soul Reap says it looks for “another black spell,” there’s no requirement that Soul Reap actually be cast (or be black) for this part of its ability to work. For example, if a spell such as Commandeer causes you to gain control of Soul Reap, it’ll still check whether you cast a black spell this turn, even though you didn’t cast Soul Reap itself.
+- 2008-08-01 (wotc): Soul Reap doesn’t check whether you’ve cast another black spell until Soul Reap resolves. If you cast Soul Reap, then cast a black instant in response, the creature’s controller will lose the life when Soul Reap resolves.

@@ -1,0 +1,5 @@
+name: Phyrexian Negator
+oracle_id: f22fcd17-bc24-41df-81ce-6d11208861b9
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Sacrificing this card does not prevent you from having to make the other sacrifices.

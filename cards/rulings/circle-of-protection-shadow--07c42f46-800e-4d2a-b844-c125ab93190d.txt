@@ -1,0 +1,5 @@
+name: Circle of Protection: Shadow
+oracle_id: 07c42f46-800e-4d2a-b844-c125ab93190d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It can be used on non-combat damage which happens to come from creatures with the Shadow ability.

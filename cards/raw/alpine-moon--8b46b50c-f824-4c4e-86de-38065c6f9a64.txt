@@ -1,0 +1,8 @@
+name: Alpine Moon
+oracle_id: 8b46b50c-f824-4c4e-86de-38065c6f9a64
+layout: normal
+mana_cost: {R}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a nonbasic land card name.
+  Lands your opponents control with the chosen name lose all land types and abilities, and they gain "{T}: Add one mana of any color."

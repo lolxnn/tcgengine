@@ -1,0 +1,6 @@
+name: Hotheaded Giant
+oracle_id: f90b2cc6-9edb-4666-849a-7c1f6d669daa
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): Although Hotheaded Giant says it looks for "another red spell," there's no requirement that Hotheaded Giant actually be cast as a spell (or be red) for this part of its ability to work. For example, if a spell such as Zombify puts Hotheaded Giant directly onto the battlefield, its ability will still check whether you've cast a red spell this turn even though you didn't cast Hotheaded Giant itself as a spell.
+- 2008-08-01 (wotc): Hotheaded Giant doesn't check whether you've cast another red spell until Hotheaded Giant enters.

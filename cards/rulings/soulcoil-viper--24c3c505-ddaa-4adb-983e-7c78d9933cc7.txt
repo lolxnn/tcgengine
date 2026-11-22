@@ -1,0 +1,9 @@
+name: Soulcoil Viper
+oracle_id: 24c3c505-ddaa-4adb-983e-7c78d9933cc7
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Because you choose the target of Soulcoil Viper's ability before you pay the cost of sacrificing it, Soulcoil Viper can't be the target of its own ability.
+- 2023-11-10 (wotc): Finality counters aren't keyword counters, and a finality counter doesn't give any abilities to the permanent it's on. If that permanent loses its abilities and then would go to a graveyard, it will still be exiled instead.
+- 2023-11-10 (wotc): Finality counters don't stop permanents from going to zones other than the graveyard from the battlefield. For example, if a permanent with a finality counter on it would be put into its owner's hand from the battlefield, it does so normally.
+- 2023-11-10 (wotc): Finality counters work on any permanent, not only creatures. If a permanent with a finality counter on it would be put into a graveyard from the battlefield, exile it instead.
+- 2023-11-10 (wotc): Multiple finality counters on a single permanent are redundant.

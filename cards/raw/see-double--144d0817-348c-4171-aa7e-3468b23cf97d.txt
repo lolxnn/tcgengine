@@ -1,0 +1,10 @@
+name: See Double
+oracle_id: 144d0817-348c-4171-aa7e-3468b23cf97d
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  This spell can't be copied.
+  Choose one. If an opponent has eight or more cards in their graveyard, you may choose both instead.
+  • Copy target spell. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)
+  • Create a token that's a copy of target creature.

@@ -1,0 +1,11 @@
+name: Watcher for Tomorrow
+oracle_id: 277aafa6-4270-4d24-a888-cf9e8e635d4b
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  Hideaway 4 (When this creature enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  This creature enters tapped.
+  When this creature leaves the battlefield, put the exiled card into its owner's hand.
+keywords: Hideaway

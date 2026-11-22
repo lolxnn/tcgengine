@@ -1,0 +1,7 @@
+name: Sphere of Resistance
+oracle_id: 09c96077-3804-4f12-a613-5bebc5e0413f
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Spells cost {1} more to cast.

@@ -1,0 +1,11 @@
+name: Sublime Archangel
+oracle_id: b5479c97-df19-49c7-b305-7a0336fd1cb3
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 4/3
+oracle_text:
+  Flying
+  Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
+  Other creatures you control have exalted. (If a creature has multiple instances of exalted, each triggers separately.)
+keywords: Flying, Exalted

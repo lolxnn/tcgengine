@@ -1,0 +1,6 @@
+name: Etherium Sculptor
+oracle_id: 96b87445-6362-4a17-91b2-cbf203fd03fd
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): This effect can reduce only the generic portion of the artifact spell's total cost.
+- 2008-10-01 (wotc): This effect doesn't change the mana cost or mana value of an artifact spell. Rather, it reduces the total cost of the spell, which is the amount you actually pay while casting it. The total cost takes into account additional or alternative costs.

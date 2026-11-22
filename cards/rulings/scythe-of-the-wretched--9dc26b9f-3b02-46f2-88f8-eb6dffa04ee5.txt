@@ -1,0 +1,7 @@
+name: Scythe of the Wretched
+oracle_id: 9dc26b9f-3b02-46f2-88f8-eb6dffa04ee5
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): If the card isn't a creature when it comes back onto the battlefield, then Scythe of the Wretched won't move onto it.
+- 2004-12-01 (wotc): Scythe of the Wretched needs to equip your creature when the other creature goes to the graveyard for the ability to trigger, but it doesn't matter whether the Scythe equipped your creature when the damage was actually dealt.
+- 2004-12-01 (wotc): The Scythe's ability triggers even if something other than the damage dealt by the equipped creature causes the creature to be put into a graveyard that turn.

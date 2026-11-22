@@ -1,0 +1,5 @@
+name: Once Upon a Time
+oracle_id: d00ade82-caab-43c6-9756-6e9e6edfc519
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): The earliest opportunity you have to cast Once Upon a Time is during the first player's upkeep, before that player can play a land.

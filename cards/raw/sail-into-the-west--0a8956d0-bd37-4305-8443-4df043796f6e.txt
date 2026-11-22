@@ -1,0 +1,8 @@
+name: Sail into the West
+oracle_id: 0a8956d0-bd37-4305-8443-4df043796f6e
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Instant
+oracle_text:
+  Will of the council — Starting with you, each player votes for return or embark. If return gets more votes, each player returns up to two cards from their graveyard to their hand, then you exile Sail into the West. If embark gets more votes or the vote is tied, each player may discard their hand and draw seven cards.
+keywords: Will of the council

@@ -1,0 +1,8 @@
+name: Knight of Dusk
+oracle_id: cd1ca3c8-1f03-4c03-a93a-0419ac205c18
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  {B}{B}: Destroy target creature blocking this creature.

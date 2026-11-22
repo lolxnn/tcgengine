@@ -1,0 +1,19 @@
+(card "Ajani's Aid"
+  (oracle-id "b3779fbe-7701-433b-afad-bebd6096a3c8")
+  (cost {2}{G}{W})
+  (types enchantment)
+  ; When this enchantment enters, you may search your library and/or graveyard for a card named Ajani, Valiant Protector, reveal it, and put it into your hand. If you search your library this way, shuffle.
+  ; (As Arachnus Spinner: the card is chosen from both zones; the library is shuffled when the
+  ; card came from it.)
+  (triggered (enters x (is this))
+    (may :by you
+      (choose a (union (cards-in you graveyard (name "Ajani, Valiant Protector"))
+                       (cards-in you library (name "Ajani, Valiant Protector"))) :by you :hidden)
+      (let from-library (holds a (in-zone library)))
+      (move a :to hand)
+      (if from-library (shuffle you))))
+  ; Sacrifice this enchantment: Prevent all combat damage a creature of your choice would deal this turn.
+  ; The creature is chosen on resolution; it isn't targeted.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (choose c creature-permanent :by you)
+    (effect :end-of-turn (prevent (dealt-damage :source (src (is c)) :combat)))))

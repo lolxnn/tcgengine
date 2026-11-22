@@ -1,0 +1,7 @@
+name: Stone Haven Outfitter
+oracle_id: 8e646a6b-77ba-4f7d-8ee9-b0b084453f77
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Equipped creatures will get just +1/+1 from Stone Haven Outfitter, no matter how many Equipment are attached to them. Similarly, the last ability will trigger just once per equipped creature.
+- 2016-01-22 (wotc): In this context, "equipped creatures you control" and "equipped creature you control" refer to any creatures you control with Equipment attached to them. In the highly unusual case that Stone Haven Outfitter becomes an Equipment, the meaning of its abilities doesn't change. The bonuses continue to refer to any equipped creature you control. They aren't bonuses applied solely to the creature Stone Haven Outfitter is attached to.
+- 2016-01-22 (wotc): The bonuses gained from Stone Haven Outfitter's abilities are in addition to any bonuses given by the Equipment.

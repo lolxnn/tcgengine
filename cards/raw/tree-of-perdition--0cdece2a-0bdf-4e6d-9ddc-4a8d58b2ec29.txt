@@ -1,0 +1,10 @@
+name: Tree of Perdition
+oracle_id: 0cdece2a-0bdf-4e6d-9ddc-4a8d58b2ec29
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Plant
+power/toughness: 0/13
+oracle_text:
+  Defender
+  {T}: Exchange target opponent's life total with this creature's toughness.
+keywords: Defender

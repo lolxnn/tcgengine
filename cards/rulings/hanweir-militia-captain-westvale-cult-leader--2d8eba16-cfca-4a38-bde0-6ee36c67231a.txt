@@ -1,0 +1,8 @@
+name: Hanweir Militia Captain // Westvale Cult Leader
+oracle_id: 2d8eba16-cfca-4a38-bde0-6ee36c67231a
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If you don't control four or more creatures (including Hanweir Militia Captain itself) at the moment your upkeep begins, its ability doesn't trigger. You can't wait for other effects in your upkeep to provide creatures.
+- 2016-04-08 (wotc): If you don't control four or more creatures as Hanweir Militia Captain's ability resolves, it won't transform.
+- 2016-04-08 (wotc): Once Hanweir Militia Captain has transformed into Westvale Cult Leader, controlling fewer than four creatures won't cause it to transform back.
+- 2016-04-08 (wotc): Westvale Cult Leader's first ability counts itself, so it will normally be at least 1/1.

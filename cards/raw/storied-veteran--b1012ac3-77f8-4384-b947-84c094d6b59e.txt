@@ -1,0 +1,9 @@
+name: Storied Veteran
+oracle_id: b1012ac3-77f8-4384-b947-84c094d6b59e
+layout: normal
+mana_cost: {B}
+type_line: Creature — Klingon Advisor
+power/toughness: 2/1
+oracle_text:
+  This creature can't block.
+  You may cast this card from your graveyard. If you do, it enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)

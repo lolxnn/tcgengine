@@ -1,0 +1,10 @@
+name: Firestorm Phoenix
+oracle_id: 5653b40f-c566-4a14-b188-a9268ea36218
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Phoenix
+power/toughness: 3/2
+oracle_text:
+  Flying
+  If this creature would die, return it to its owner's hand instead. Until that player's next turn, that player plays with that card revealed in their hand and can't play it.
+keywords: Flying

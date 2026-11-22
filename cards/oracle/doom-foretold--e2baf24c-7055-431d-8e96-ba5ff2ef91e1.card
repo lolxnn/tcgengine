@@ -1,0 +1,22 @@
+(card "Doom Foretold"
+  (oracle-id "e2baf24c-7055-431d-8e96-ba5ff2ef91e1")
+  (cost {2}{W}{B})
+  (types enchantment)
+  ; At the beginning of each player's upkeep, that player sacrifices a nonland, nontoken
+  ; permanent of their choice. If that player can't, they discard a card, they lose 2 life, you
+  ; draw a card, you gain 2 life, you create a 2/2 white Knight creature token with vigilance,
+  ; then you sacrifice this enchantment.
+  (triggered (step-begins upkeep)
+    (let p (active-player))
+    (if (exists (permanents (and (not land) (not token) (controlled-by p))))
+      (choose c (permanents (and (not land) (not token) (controlled-by p))) :by p)
+      (sacrifice c)
+      :else
+      (choose d (cards-in p hand) :by p)
+      (discard d)
+      (lose-life p 2)
+      (draw you 1)
+      (gain-life you 2)
+      (create-tokens 1 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2)
+        (keyword vigilance)))
+      (sacrifice (permanents (and (is this) (controlled-by you)))))))

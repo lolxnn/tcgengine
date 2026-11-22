@@ -1,0 +1,6 @@
+name: Ajani Goldmane
+oracle_id: dfb5f660-fd8b-4b7b-934c-6a71cd182f15
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): The power and toughness of the Avatar created by the third ability will change as your life total changes.
+- 2007-10-01 (wotc): The vigilance granted to a creature by the second ability remains until the end of the turn even if the +1/+1 counter is removed.

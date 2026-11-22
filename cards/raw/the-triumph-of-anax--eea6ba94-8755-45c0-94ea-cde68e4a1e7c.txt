@@ -1,0 +1,10 @@
+name: The Triumph of Anax
+oracle_id: eea6ba94-8755-45c0-94ea-cde68e4a1e7c
+layout: saga
+mana_cost: {2}{R}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I, II, III — Until end of turn, target creature gains trample and gets +X/+0, where X is the number of lore counters on this Saga.
+  IV — Target creature you control fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+keywords: Fight

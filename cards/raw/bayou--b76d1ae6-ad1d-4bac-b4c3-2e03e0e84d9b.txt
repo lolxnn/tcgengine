@@ -1,0 +1,7 @@
+name: Bayou
+oracle_id: b76d1ae6-ad1d-4bac-b4c3-2e03e0e84d9b
+layout: normal
+mana_cost: 
+type_line: Land — Swamp Forest
+oracle_text:
+  ({T}: Add {B} or {G}.)

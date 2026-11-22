@@ -1,0 +1,6 @@
+name: Kav Landseeker
+oracle_id: 528fe479-dab9-4cf8-bda0-1d226a644366
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If a replacement effect (such as that of Exalted Sunborn’s second ability) causes additional tokens to be created during the resolution of Kav Landseeker’s last ability, you’ll sacrifice those tokens at the beginning of the end step on your next turn as well.
+- 2025-07-25 (wotc): Kav Landseeker’s last ability creates a delayed triggered ability that triggers at the beginning of the end step on your next turn. When that ability resolves, if you still control the Lander token created by Kav Landseeker’s last ability, you’ll sacrifice that token. Sacrificing the Lander token this way won’t allow you to search your library for a basic land.

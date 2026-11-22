@@ -1,0 +1,10 @@
+name: Carrion Grub
+oracle_id: c54b375d-a456-4886-96f2-8dc7a0024a5b
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Insect
+power/toughness: 0/5
+oracle_text:
+  This creature gets +X/+0, where X is the greatest power among creature cards in your graveyard.
+  When this creature enters, mill four cards. (Put the top four cards of your library into your graveyard.)
+keywords: Mill

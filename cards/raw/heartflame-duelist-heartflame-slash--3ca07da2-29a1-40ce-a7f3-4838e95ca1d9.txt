@@ -1,0 +1,15 @@
+name: Heartflame Duelist // Heartflame Slash
+oracle_id: 3ca07da2-29a1-40ce-a7f3-4838e95ca1d9
+layout: adventure
+faces: 2
+face 1: Heartflame Duelist
+  mana_cost: {1}{W}
+  type_line: Creature — Human Knight
+  power/toughness: 3/1
+  oracle_text:
+    Instant and sorcery spells you control have lifelink.
+face 2: Heartflame Slash
+  mana_cost: {2}{R}
+  type_line: Instant — Adventure
+  oracle_text:
+    Heartflame Slash deals 3 damage to any target. (Then exile this card. You may cast the creature later from exile.)

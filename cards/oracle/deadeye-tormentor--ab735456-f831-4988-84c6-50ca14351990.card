@@ -1,0 +1,12 @@
+(card "Deadeye Tormentor"
+  (oracle-id "ab735456-f831-4988-84c6-50ca14351990")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 2)
+  ; Raid — When this creature enters, if you attacked this turn, target opponent discards a card.
+  (triggered (enters x (is this))
+    :if (> (this-turn (attacks a (controlled-by you))) 0)
+    (target p (opponents))
+    (choose d (cards-in p hand) :by p)
+    (discard d)))

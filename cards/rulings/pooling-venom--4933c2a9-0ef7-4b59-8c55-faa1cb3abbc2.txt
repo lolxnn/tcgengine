@@ -1,0 +1,6 @@
+name: Pooling Venom
+oracle_id: 4933c2a9-0ef7-4b59-8c55-faa1cb3abbc2
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Only Pooling Venom’s controller can activate the activated ability.
+- 2007-05-01 (wotc): The triggered ability triggers whenever the enchanted land becomes tapped, not just when it’s tapped for mana.

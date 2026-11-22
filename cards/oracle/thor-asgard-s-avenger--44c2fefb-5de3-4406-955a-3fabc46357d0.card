@@ -1,0 +1,14 @@
+(card "Thor, Asgard's Avenger"
+  (oracle-id "44c2fefb-5de3-4406-955a-3fabc46357d0")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god warrior hero)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; If another source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
+  (static (replace (dealt-damage :source (s (and (controlled-by you) other)) :to-player (p (opponents)) :amount n)
+    (modify (amount (+ n 1)))))
+  (static (replace (dealt-damage :source (s (and (controlled-by you) other)) :to-object (o (controlled-by (opponents))) :amount n)
+    (modify (amount (+ n 1))))))

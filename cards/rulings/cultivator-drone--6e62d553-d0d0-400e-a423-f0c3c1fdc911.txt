@@ -1,0 +1,6 @@
+name: Cultivator Drone
+oracle_id: 6e62d553-d0d0-400e-a423-f0c3c1fdc911
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Mana produced by Cultivator Drone may be used to cast any colorless spell, including most artifact spells, face-down spells, and spells with devoid.
+- 2016-01-22 (wotc): Some triggered abilities include a cost as part of their resolution. For example, Bearer of Silence’s ability says, in part, “When you cast Bearer of Silence, you may pay {1}{C}.” You may use mana produced by Cultivator Drone to help pay that cost. In fact, you could tap two Cultivator Drones to pay the entire cost.

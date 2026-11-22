@@ -1,0 +1,8 @@
+name: Wolf of Devil's Breach
+oracle_id: 453e72bf-a682-4ec8-9cdd-799f2acb3862
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Elemental Wolf
+power/toughness: 5/5
+oracle_text:
+  Whenever this creature attacks, you may pay {1}{R} and discard a card. If you do, this creature deals damage to target creature or planeswalker equal to the discarded card's mana value.

@@ -1,0 +1,42 @@
+(card "Conclave Sledge-Captain"
+  (oracle-id "e09e7bb8-2665-4081-b75a-628a8bc0a3cd")
+  (cost {5}{G})
+  (types creature)
+  (subtypes elephant soldier)
+  (pt 4 4)
+  ; Backup 1, backup 1, backup 1 (When this creature enters, put a +1/+1 counter on target
+  ; creature. If that's another creature, it gains the following abilities until end of turn.
+  ; Each backup ability triggers separately.)
+  ; (702.165a: the non-backup abilities printed below it: trample and the combat damage trigger.)
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn
+        (affect t
+          (add-ability (keyword trample))
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+            (put-counters this +1/+1 n)))))))
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn
+        (affect t
+          (add-ability (keyword trample))
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+            (put-counters this +1/+1 n)))))))
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (if (holds t (not (is this)))
+      (effect :end-of-turn
+        (affect t
+          (add-ability (keyword trample))
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+            (put-counters this +1/+1 n)))))))
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (put-counters this +1/+1 n)))

@@ -6,6 +6,11 @@
                                       corpus counts for every pattern; hand columns are kept
     scripts/gaps.py list [KIND]       the registry, open gaps first, by corpus count
     scripts/gaps.py show ID           one gap: its row and up to 20 matching cards
+    scripts/gaps.py register FILE     record blocked cards from a conversion report: FILE has
+                                      lines `CARD NAME<TAB>GAP_ID<TAB>CR RULES<TAB>SENTENCE`
+                                      (GAP_ID an existing id, or NEW:kind/name for a new row);
+                                      each card's oracle id joins the row's `blocked` column.
+                                      Edits rows in place; other rows and columns are untouched
     scripts/gaps.py merge             add the new gaps of the probe and census reports
                                       (cards/probe/reports, cards/census/reports)
                                       under their canonical ids (cards/gap-aliases.tsv), then sync
@@ -250,10 +255,75 @@ def rule_of(name, kind):
     return m.group(1) if m else ''
 
 
+def oracle_ids_by_name():
+    """Card name (each face's too, and "A // B") -> oracle id, from cards/raw."""
+    out = {}
+    for f in os.listdir(os.path.join(ROOT, 'cards/raw')):
+        if not f.endswith('.txt'):
+            continue
+        oid = f[:-4].rsplit('--', 1)[-1]
+        for line in open(os.path.join(ROOT, 'cards/raw', f), encoding='utf-8'):
+            m = re.match(r'(?:name|face \d+):\s*(.+)$', line.strip())
+            if m:
+                n = m.group(1).strip()
+                out.setdefault(n.lower(), oid)
+                for part in n.split(' // '):
+                    out.setdefault(part.lower(), oid)
+    return out
+
+
+def register(path):
+    """Record blocked cards on their gap rows, editing cards/gaps.tsv in place."""
+    ids = oracle_ids_by_name()
+    lines = open(REGISTRY, encoding='utf-8').read().rstrip('\n').split('\n')
+    index = {l.split('\t', 1)[0]: i for i, l in enumerate(lines) if not l.startswith('#')}
+    added, new_rows, unknown = 0, [], []
+    for raw in open(path, encoding='utf-8'):
+        f = raw.rstrip('\n').split('\t')
+        if len(f) < 2 or raw.startswith('#') or not f[0].strip():
+            continue
+        card, gid = f[0].strip(), f[1].strip()
+        rule = f[2].strip() if len(f) > 2 else ''
+        sentence = f[3].strip() if len(f) > 3 else ''
+        oid = ids.get(card.lower())
+        if oid is None:
+            unknown.append(card)
+            continue
+        if gid.startswith('NEW:'):
+            gid = gid[4:]
+        if gid not in index:
+            row = dict.fromkeys(COLUMNS, '')
+            row.update(id=gid, status='open', rule=rule, description=sentence[:200])
+            lines.append('\t'.join(row[c] for c in COLUMNS))
+            index[gid] = len(lines) - 1
+            new_rows.append(gid)
+        cols = lines[index[gid]].split('\t')
+        cols += [''] * (len(COLUMNS) - len(cols))
+        blocked = [b for b in cols[COLUMNS.index('blocked')].split(',') if b]
+        if oid not in blocked:
+            blocked.append(oid)
+            added += 1
+        cols[COLUMNS.index('blocked')] = ','.join(blocked)
+        # A row without a pattern counts the cards known to be blocked by it.
+        if not cols[COLUMNS.index('pattern')] and not cols[COLUMNS.index('cards')].strip('0') or gid in new_rows:
+            cols[COLUMNS.index('cards')] = str(len(blocked))
+        lines[index[gid]] = '\t'.join(cols)
+    open(REGISTRY, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    print(f'{added} blocked cards recorded; {len(new_rows)} new rows: {", ".join(new_rows)}')
+    if unknown:
+        print('not found in cards/raw: ' + ', '.join(unknown))
+
+
 def main():
     args = sys.argv[1:]
-    if not args or args[0] == 'sync':
+    # Bare `gaps.py` used to run sync; sync's idea of what is built has fallen behind the
+    # registry (docs/ROADMAP.md), so it must be asked for by name.
+    if not args:
+        sys.exit(__doc__)
+    if args[0] == 'sync':
         sync()
+    elif args[0] == 'register':
+        register(args[1])
     elif args[0] == 'merge':
         merge()
     elif args[0] == 'list':

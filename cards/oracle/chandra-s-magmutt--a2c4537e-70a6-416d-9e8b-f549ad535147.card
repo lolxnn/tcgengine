@@ -1,0 +1,10 @@
+(card "Chandra's Magmutt"
+  (oracle-id "a2c4537e-70a6-416d-9e8b-f549ad535147")
+  (cost {1}{R})
+  (types creature)
+  (subtypes elemental dog)
+  (pt 2 2)
+  ; {T}: This creature deals 1 damage to target player or planeswalker.
+  (activated (cost (tap))
+    (target t (players-or (permanents planeswalker)))
+    (damage this 1 t)))

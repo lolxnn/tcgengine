@@ -1,0 +1,5 @@
+name: Ballroom Brawlers
+oracle_id: c87dff29-fa4c-44f4-9de6-d85a347c1720
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): You make the choice of first strike or lifelink only once, as Ballroom Brawlers's triggered ability resolves. Both creatures gain the chosen ability.

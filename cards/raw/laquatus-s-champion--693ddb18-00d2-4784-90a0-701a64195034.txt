@@ -1,0 +1,11 @@
+name: Laquatus's Champion
+oracle_id: 693ddb18-00d2-4784-90a0-701a64195034
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Nightmare Horror
+power/toughness: 6/3
+oracle_text:
+  When this creature enters, target player loses 6 life.
+  When this creature leaves the battlefield, that player gains 6 life.
+  {B}: Regenerate this creature.
+keywords: Regenerate

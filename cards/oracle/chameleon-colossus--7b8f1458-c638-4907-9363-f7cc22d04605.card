@@ -1,0 +1,15 @@
+(card "Chameleon Colossus"
+  (oracle-id "7b8f1458-c638-4907-9363-f7cc22d04605")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 4 4)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Protection from black
+  (static (affect this (protection (color black))))
+  ; {2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power.
+  ; X is its power as the ability resolves (608.2h).
+  (activated (cost {2}{G}{G})
+    (let n (power this))
+    (effect :end-of-turn (affect this (modify-pt n n)))))

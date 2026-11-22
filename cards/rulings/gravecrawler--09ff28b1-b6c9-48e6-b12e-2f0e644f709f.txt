@@ -1,0 +1,6 @@
+name: Gravecrawler
+oracle_id: 09ff28b1-b6c9-48e6-b12e-2f0e644f709f
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): Gravecrawler's ability doesn't change when you could cast it.
+- 2011-01-22 (wotc): Once you've cast Gravecrawler and it's on the stack, it doesn't matter if you lose control of the other Zombie.

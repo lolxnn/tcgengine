@@ -1,0 +1,17 @@
+(card "Lucius the Eternal"
+  (oracle-id "fa726aac-f4ae-4e34-ac08-36c1f50215f3")
+  (cost {3}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes astartes warrior)
+  (pt 5 3)
+  ; Haste
+  (keyword haste)
+  ; Armour of Shrieking Souls — When Lucius the Eternal dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return this card from exile to the battlefield under its owner's control.
+  ; (If the target is gone as the ability resolves, it does nothing: Lucius stays in the
+  ; graveyard, ruling.)
+  (triggered (dies x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (as e (exile (new-object x)))
+    (delayed (moves y (is t) :from battlefield) :once
+      (move e :to battlefield))))

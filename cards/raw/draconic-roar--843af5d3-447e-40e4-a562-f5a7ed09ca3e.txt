@@ -1,0 +1,8 @@
+name: Draconic Roar
+oracle_id: 843af5d3-447e-40e4-a562-f5a7ed09ca3e
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
+  Draconic Roar deals 3 damage to target creature. If you revealed a Dragon card or controlled a Dragon as you cast this spell, Draconic Roar deals 3 damage to that creature's controller.

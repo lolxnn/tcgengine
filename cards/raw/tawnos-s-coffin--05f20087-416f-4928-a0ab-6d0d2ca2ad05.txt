@@ -1,0 +1,8 @@
+name: Tawnos's Coffin
+oracle_id: 05f20087-416f-4928-a0ab-6d0d2ca2ad05
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  You may choose not to untap this artifact during your untap step.
+  {3}, {T}: Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent.

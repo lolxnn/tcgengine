@@ -1,0 +1,8 @@
+name: Ajani's Aid
+oracle_id: b3779fbe-7701-433b-afad-bebd6096a3c8
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you may search your library and/or graveyard for a card named Ajani, Valiant Protector, reveal it, and put it into your hand. If you search your library this way, shuffle.
+  Sacrifice this enchantment: Prevent all combat damage a creature of your choice would deal this turn.

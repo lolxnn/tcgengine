@@ -482,20 +482,25 @@ no file and reports the card. It doesn't rebuild the `tcg` binary. Its final rep
 ```
 CONVERTED (n): name, name, …
 XMAGE: tests run per card, pass or fail; for each failure, the verdict with the rule
-BLOCKED (n):
-- Card Name — "the Oracle sentence" — needs: <registry id from cards/gaps.tsv, or NEW: a
-  general construct, named after the rules concept> (CR <rule>) — also needed by: <other cards
-  in the batch>
-  List **every** missing construct of the card, one per line, not only the first found.
-- …
+BLOCKED: one TSV line per (card, missing construct), in a fenced block:
+  CARD NAME<TAB>GAP_ID<TAB>CR RULES<TAB>THE ORACLE SENTENCE
+  GAP_ID is a row id of cards/gaps.tsv when one fits, else NEW:kind/short-name (kind: prose,
+  keyword, layout, cost), named after the rules concept. List **every** missing construct of
+  the card, one line each, not only the first found. Rule numbers come from `cargo cr`.
 PRELUDE PROPOSALS: (defverb/defselector/defkeyword …) written from existing constructs, with
   the cards that would use them
 DOUBTS: converted cards whose reading of the rules the reviewer should check
 ```
 
-The coordinator then groups the blocked cards by missing construct, applies the ladder of
-section 1 (prelude first, then general IR), implements, and converts the rest; the person
-reviews. The coordinator reads the doubts: several real engine bugs were first reported as one.
+The coordinator then:
+- **registers every blocked line**: save the BLOCKED lines to a file and run
+  `python3 -I scripts/gaps.py register FILE`. Each card's oracle id joins its row's `blocked`
+  column, and a `NEW:` id becomes a new row. Check the rule numbers of new rows with
+  `cargo cr`. Without this step the blocked cards exist only in a report, and the ranking of
+  what to build next undercounts them;
+- reads the doubts: several real engine bugs were first reported as one;
+- groups the blocked cards by missing construct, applies the ladder of section 1 (prelude first,
+  then general IR), implements, and converts the rest; the person reviews.
 
 ## 15. After a batch
 

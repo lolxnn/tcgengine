@@ -1,0 +1,7 @@
+name: Depressurize
+oracle_id: abcb5321-c295-4abf-8622-7de79679d27a
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Target creature gets -3/-0 until end of turn. Then if that creature's power is 0 or less, destroy it.

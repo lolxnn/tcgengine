@@ -1,0 +1,6 @@
+name: Path to Exile
+oracle_id: d683d985-9888-4d21-8b5f-69e69ce4a03b
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): If the target creature is an illegal target by the time Path to Exile tries to resolve, it won't resolve and none of its effects will happen. The creature's controller won't search for a basic land card.
+- 2026-01-27 (wotc): The controller of the exiled creature isn't required to search their library for a basic land. If that player doesn't, the player won't shuffle their library.

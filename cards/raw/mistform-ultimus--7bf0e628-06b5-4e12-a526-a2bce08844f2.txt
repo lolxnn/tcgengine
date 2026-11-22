@@ -1,0 +1,8 @@
+name: Mistform Ultimus
+oracle_id: 7bf0e628-06b5-4e12-a526-a2bce08844f2
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Illusion
+power/toughness: 3/3
+oracle_text:
+  Mistform Ultimus is every creature type (even if this card isn't on the battlefield).

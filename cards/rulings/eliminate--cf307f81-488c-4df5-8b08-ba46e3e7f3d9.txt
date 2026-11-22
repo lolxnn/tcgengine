@@ -1,0 +1,6 @@
+name: Eliminate
+oracle_id: cf307f81-488c-4df5-8b08-ba46e3e7f3d9
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a creature or planeswalker on the battlefield has {X} in its mana cost, X is considered to be 0.
+- 2020-06-23 (wotc): The mana value of a token that isn't a copy of another object is 0. A token that is a copy of another object has the same mana cost as that object.

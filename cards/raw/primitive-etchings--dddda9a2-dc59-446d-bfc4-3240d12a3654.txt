@@ -1,0 +1,7 @@
+name: Primitive Etchings
+oracle_id: dddda9a2-dc59-446d-bfc4-3240d12a3654
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Reveal the first card you draw each turn. Whenever you reveal a creature card this way, draw a card.

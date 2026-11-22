@@ -1,0 +1,21 @@
+(card "Blizzard Specter"
+  (oracle-id "b6f4148d-8511-46b3-93ec-2f5eb1e4ffad")
+  (cost {2}{U}{B})
+  (supertypes snow)
+  (types creature)
+  (subtypes specter)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, choose one —
+  ; • That player returns a permanent they control to its owner's hand.
+  ; • That player discards a card.
+  ; (The player chooses the permanent on resolution; it isn't targeted, ruling.)
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (choose-one
+      (mode
+        (choose c (permanents (controlled-by p)) :by p)
+        (move c :to hand))
+      (mode
+        (choose d (cards-in p hand) :by p :hidden)
+        (discard d)))))

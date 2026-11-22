@@ -1,0 +1,5 @@
+name: Ertai's Familiar
+oracle_id: 711cd80d-c58d-4c2a-87db-d2e4c75f60d3
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): Activating the activated ability will prevent Ertai’s Familiar from phasing out for any reason, not just due to its own phasing ability.

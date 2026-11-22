@@ -1,0 +1,10 @@
+name: Kav Landseeker
+oracle_id: 528fe479-dab9-4cf8-bda0-1d226a644366
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Kavu Soldier
+power/toughness: 4/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  When this creature enters, create a Lander token. At the beginning of the end step on your next turn, sacrifice that token. (It's an artifact with "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")
+keywords: Menace

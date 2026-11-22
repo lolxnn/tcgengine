@@ -1,0 +1,10 @@
+name: Tawnos's Coffin
+oracle_id: 05f20087-416f-4928-a0ab-6d0d2ca2ad05
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The creature returns to the battlefield tapped. It does not return to the battlefield and then tap afterwards.
+- 2007-09-16 (wotc): If Tawnos’s Coffin leaves the battlefield before its ability has resolved, it will exile the targeted creature forever, since its delayed triggered ability will never trigger.
+- 2007-09-16 (wotc): If the exiled card is returned to the battlefield and, for some reason, it now can’t be enchanted by an Aura that was also exiled by Tawnos’s Coffin, that Aura will remain exiled.
+- 2007-09-16 (wotc): If the targeted creature is a token, it will cease to exist after being exiled. Any Auras that were attached to it will remain exiled forever.
+- 2008-04-01 (wotc): Because the new wording doesn’t use phasing, the exiled card will suffer from summoning sickness upon its return to the battlefield.
+- 2008-04-01 (wotc): The effect doesn’t care what types the card has after it is exiled, only that it have been a creature while on the battlefield.

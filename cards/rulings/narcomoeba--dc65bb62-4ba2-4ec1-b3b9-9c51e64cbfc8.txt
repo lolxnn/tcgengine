@@ -1,0 +1,6 @@
+name: Narcomoeba
+oracle_id: dc65bb62-4ba2-4ec1-b3b9-9c51e64cbfc8
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): If Narcomoeba is removed from your graveyard before its ability resolves, you can't put it onto the battlefield.
+- 2024-01-12 (wotc): If Narcomoeba is revealed or looked at while moving from your library to your graveyard (such as with Mind Funeral), its ability will trigger when it's put into your graveyard. It was still in your library while it was revealed or being looked at.

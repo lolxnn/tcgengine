@@ -1,0 +1,10 @@
+(card "Urborg Stalker"
+  (oracle-id "e5ef45e4-8c19-40bf-8756-c1b408dcb2fb")
+  (cost {3}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 2 4)
+  ; At the beginning of each player's upkeep, if that player controls a nonblack, nonland permanent, this creature deals 1 damage to that player.
+  (triggered (step-begins upkeep)
+    :if (exists (permanents (and (not (color black)) (not land) (controlled-by (active-player)))))
+    (damage this 1 (active-player))))

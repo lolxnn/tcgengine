@@ -1,0 +1,8 @@
+name: Conjurer's Ban
+oracle_id: 5e6cbe03-6d6a-413e-9f3c-2770d408cc79
+layout: normal
+mana_cost: {W}{B}
+type_line: Sorcery
+oracle_text:
+  Choose a card name. Until your next turn, spells with the chosen name can't be cast and lands with the chosen name can't be played.
+  Draw a card.

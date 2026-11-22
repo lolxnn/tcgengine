@@ -1,0 +1,10 @@
+name: Thor, Asgard's Avenger
+oracle_id: 44c2fefb-5de3-4406-955a-3fabc46357d0
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — God Warrior Hero
+power/toughness: 4/4
+oracle_text:
+  Flying
+  If another source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
+keywords: Flying

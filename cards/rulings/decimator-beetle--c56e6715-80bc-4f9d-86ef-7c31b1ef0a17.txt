@@ -1,0 +1,6 @@
+name: Decimator Beetle
+oracle_id: c56e6715-80bc-4f9d-86ef-7c31b1ef0a17
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Decimator Beetle’s second ability can target any creature you control, not just one with a -1/-1 counter on it. It’ll put a -1/-1 counter on the opponent’s creature even if there isn’t one to remove from your creature.
+- 2017-04-18 (wotc): If one target of Decimator Beetle’s second ability becomes illegal, the other will still be affected.

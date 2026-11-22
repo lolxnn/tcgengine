@@ -1,0 +1,10 @@
+name: Wonder
+oracle_id: 232284f7-c623-4895-9ab9-8b1a39926830
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Incarnation
+power/toughness: 2/2
+oracle_text:
+  Flying
+  As long as this card is in your graveyard and you control an Island, creatures you control have flying.
+keywords: Flying

@@ -1,0 +1,7 @@
+name: Alpine Moon
+oracle_id: 8b46b50c-f824-4c4e-86de-38065c6f9a64
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Alpine Moon’s effect doesn’t affect supertypes or other card types. It won’t remove the artifact card type from an artifact land or remove the legendary supertype from a legendary land.
+- 2018-07-13 (wotc): If an affected land has an ability that causes it to enter the battlefield tapped, it will lose that ability before it applies. The same is also true of any other abilities that modify how a land enters the battlefield or apply “as” a land enters the battlefield.
+- 2018-07-13 (wotc): If an affected land has an ability that triggers “when” it enters the battlefield, it will lose that ability before it triggers.

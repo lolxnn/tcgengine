@@ -1,0 +1,13 @@
+(card "White Glove Gourmand"
+  (oracle-id "3771c0d7-cea3-4c03-933d-f236f32ef2db")
+  (cost {2}{W}{B})
+  (types creature)
+  (subtypes human noble)
+  (pt 2 2)
+  ; When this creature enters, create two 1/1 white Human Soldier creature tokens.
+  (triggered (enters x (is this))
+    (create-tokens 2 (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
+  ; At the beginning of your end step, if another Human died under your control this turn, create a Food token.
+  (triggered (step-begins end :of you)
+    :if (> (this-turn (dies x (and creature (subtype human) (controlled-by you) other))) 0)
+    (create-food 1)))

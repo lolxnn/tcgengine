@@ -1,0 +1,8 @@
+name: Identity Thief
+oracle_id: a200daec-983c-4ea6-ae98-1c963b50fbb1
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Shapeshifter
+power/toughness: 0/3
+oracle_text:
+  Whenever this creature attacks, you may exile another target nontoken creature. If you do, this creature becomes a copy of that creature until end of turn. Return the exiled card to the battlefield under its owner's control at the beginning of the next end step.

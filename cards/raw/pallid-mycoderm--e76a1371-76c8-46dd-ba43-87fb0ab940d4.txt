@@ -1,0 +1,10 @@
+name: Pallid Mycoderm
+oracle_id: e76a1371-76c8-46dd-ba43-87fb0ab940d4
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Fungus
+power/toughness: 2/4
+oracle_text:
+  At the beginning of your upkeep, put a spore counter on this creature.
+  Remove three spore counters from this creature: Create a 1/1 green Saproling creature token.
+  Sacrifice a Saproling: Each creature you control that's a Fungus or a Saproling gets +1/+1 until end of turn.

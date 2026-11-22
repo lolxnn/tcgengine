@@ -825,9 +825,9 @@ Compiled in `crates/tcg-lang/src/compile/exprs.rs` (`fn expr`).
 
 ### `abilities`
 
-`(abilities [activated|triggered])`
+`(abilities [activated|triggered] [PRED])`
 
-The activated and triggered abilities on the stack (113.1c), or those of one kind, topmost first. "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
+The activated and triggered abilities on the stack (113.1c), or those of one kind, that match the predicate, topmost first. An ability's controller is the player who put it on the stack (113.8): "target activated or triggered ability you don't control" is `(abilities (not (controlled-by you)))`. "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
 
 ### `active-player`
 

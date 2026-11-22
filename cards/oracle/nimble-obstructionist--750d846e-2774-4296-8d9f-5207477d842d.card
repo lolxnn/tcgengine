@@ -1,0 +1,16 @@
+(card "Nimble Obstructionist"
+  (oracle-id "750d846e-2774-4296-8d9f-5207477d842d")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird wizard)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Cycling {2}{U}
+  (keyword cycling {2}{U})
+  ; When you cycle this card, counter target activated or triggered ability you don't control.
+  (triggered (cycles x (is this)) :zone graveyard
+    (target a (abilities (not (controlled-by you))))
+    (counter a)))

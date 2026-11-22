@@ -1,0 +1,10 @@
+name: Swans of Bryn Argoll
+oracle_id: b187aeeb-5cf5-4b73-a3ef-f39188d2ba33
+layout: normal
+mana_cost: {2}{W/U}{W/U}
+type_line: Creature — Bird Spirit
+power/toughness: 4/3
+oracle_text:
+  Flying
+  If a source would deal damage to this creature, prevent that damage. The source's controller draws cards equal to the damage prevented this way.
+keywords: Flying

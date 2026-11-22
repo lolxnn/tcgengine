@@ -1,0 +1,8 @@
+name: Overmaster
+oracle_id: acc842a4-26e8-435a-b717-c1043b581ff8
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  The next instant or sorcery spell you cast this turn can't be countered.
+  Draw a card.

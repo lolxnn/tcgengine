@@ -1,0 +1,9 @@
+name: Wort, the Raidmother
+oracle_id: d6b67c7e-3b24-4f60-8e3a-c6ca45229d7f
+layout: normal
+mana_cost: {4}{R/G}{R/G}
+type_line: Legendary Creature — Goblin Shaman
+power/toughness: 3/3
+oracle_text:
+  When Wort enters, create two 1/1 red and green Goblin Warrior creature tokens.
+  Each red or green instant or sorcery spell you cast has conspire. (As you cast the spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose new targets for the copy.)

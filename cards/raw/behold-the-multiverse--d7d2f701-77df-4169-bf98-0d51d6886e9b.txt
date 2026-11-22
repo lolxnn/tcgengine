@@ -1,0 +1,9 @@
+name: Behold the Multiverse
+oracle_id: d7d2f701-77df-4169-bf98-0d51d6886e9b
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Scry 2, then draw two cards.
+  Foretell {1}{U} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+keywords: Foretell, Scry

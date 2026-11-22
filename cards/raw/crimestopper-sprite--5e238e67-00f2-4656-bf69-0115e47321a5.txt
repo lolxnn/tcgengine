@@ -1,0 +1,11 @@
+name: Crimestopper Sprite
+oracle_id: 5e238e67-00f2-4656-bf69-0115e47321a5
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Faerie Detective
+power/toughness: 2/2
+oracle_text:
+  As an additional cost to cast this spell, you may collect evidence 6. (Exile cards with total mana value 6 or greater from your graveyard.)
+  Flying
+  When this creature enters, tap target creature. If evidence was collected, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+keywords: Flying, Collect evidence

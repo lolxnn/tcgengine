@@ -1,0 +1,6 @@
+name: Gluttonous Hellkite
+oracle_id: 3093796d-c429-4c79-a33a-31226e00b12c
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Gluttonous Hellkite's triggered ability will resolve before Gluttonous Hellkite does. If Gluttonous Hellkite is countered or otherwise leaves the stack in response to that triggered ability, the triggered ability will still resolve as normal.
+- 2024-06-07 (wotc): Use the number of creatures that were actually sacrificed this way, not the value of X, to determine the number of +1/+1 counters with which Gluttonous Hellkite should enter the battlefield.

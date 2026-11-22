@@ -1,0 +1,6 @@
+(card "Sphere of Resistance"
+  (oracle-id "09c96077-3804-4f12-a613-5bebc5e0413f")
+  (cost {2})
+  (types artifact)
+  ; Spells cost {1} more to cast.
+  (static (cost-increase any 1)))

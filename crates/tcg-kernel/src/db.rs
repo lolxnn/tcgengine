@@ -171,13 +171,15 @@ impl CardDb {
         // (hidden ones included) and the keywords' (living weapon's Germ).
         let mut tokens: Vec<CardDef> = Vec::new();
         let in_keywords = keywords.iter().flat_map(|(_, abilities)| abilities.iter());
+        // Every program, also those inside static rules (a prevention's `:then`, a replacement's
+        // `instead`), effects and granted abilities: a token made only there had no card and
+        // nothing was created (Hostility; found by XMage).
         for a in cards.iter().flat_map(|c| c.abilities.iter()).chain(in_keywords) {
-            let p = match a.unhidden() {
-                tcg_ir::Ability::Spell(p) | tcg_ir::Ability::OpeningHand(p) => p,
-                tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => program,
-                _ => continue,
-            };
-            token_defs(&p.body, &mut tokens);
+            let mut progs = Vec::new();
+            nested_programs(a, &mut progs);
+            for p in progs {
+                token_defs(&p.body, &mut tokens);
+            }
         }
         let generated = printed;
         for mut t in tokens {
@@ -594,6 +596,66 @@ fn programs(c: &CardDef) -> impl Iterator<Item = &tcg_ir::Program> {
         tcg_ir::Ability::Activated { program, .. } | tcg_ir::Ability::Triggered { program, .. } => Some(program),
         _ => None,
     })
+}
+
+/// Every program of an ability, recursively: its own, those of the rules it creates (static
+/// rules; effects its program creates), and those of abilities it grants.
+fn nested_programs<'a>(a: &'a tcg_ir::Ability, out: &mut Vec<&'a tcg_ir::Program>) {
+    use tcg_ir::{Ability, Rule};
+    fn rules<'a>(rs: &'a [tcg_ir::Rule], out: &mut Vec<&'a tcg_ir::Program>) {
+        use tcg_ir::Rule;
+        for r in rs {
+            match r {
+                Rule::Replace {
+                    action:
+                        tcg_ir::ReplaceAction::Instead(p)
+                        | tcg_ir::ReplaceAction::PreventThen(_, p, _)
+                        | tcg_ir::ReplaceAction::AsEnters(p),
+                    ..
+                } => program(p, out),
+                Rule::Affect { mods, .. } => {
+                    for m in mods {
+                        if let tcg_ir::Mod::AddAbility(a) = m {
+                            nested_programs(a, out);
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    fn program<'a>(p: &'a tcg_ir::Program, out: &mut Vec<&'a tcg_ir::Program>) {
+        out.push(p);
+        let mut effects: Vec<&'a [tcg_ir::Rule]> = Vec::new();
+        walk_ref(&p.body, &mut effects);
+        for rs in effects {
+            rules(rs, out);
+        }
+    }
+    // The rules of the effects a program's statements create.
+    fn walk_ref<'a>(stmts: &'a [tcg_ir::Stmt], out: &mut Vec<&'a [tcg_ir::Rule]>) {
+        use tcg_ir::Stmt;
+        for s in stmts {
+            match s {
+                Stmt::Effect { rules, .. } => out.push(rules),
+                Stmt::As { stmt, .. } => walk_ref(core::slice::from_ref(stmt), out),
+                Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => walk_ref(body, out),
+                Stmt::If { then, otherwise, .. } => {
+                    walk_ref(then, out);
+                    walk_ref(otherwise, out);
+                }
+                Stmt::Delayed { program, .. } | Stmt::Reflexive { program } => walk_ref(&program.body, out),
+                _ => {}
+            }
+        }
+    }
+    match a.unhidden() {
+        Ability::Spell(p) | Ability::OpeningHand(p) => program(p, out),
+        Ability::Activated { program: p, .. } | Ability::Triggered { program: p, .. } => program(p, out),
+        Ability::Static { rules: rs, .. } => rules(rs, out),
+        _ => {}
+    }
+    let _: Option<&Rule> = None;
 }
 
 /// Token definitions in program statements (111.1).

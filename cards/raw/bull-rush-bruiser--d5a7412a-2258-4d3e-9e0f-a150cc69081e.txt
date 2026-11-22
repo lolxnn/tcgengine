@@ -1,0 +1,8 @@
+name: Bull-Rush Bruiser
+oracle_id: d5a7412a-2258-4d3e-9e0f-a150cc69081e
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Minotaur Warrior
+power/toughness: 4/3
+oracle_text:
+  Whenever this creature attacks, if your team controls another Warrior, this creature gains first strike until end of turn.

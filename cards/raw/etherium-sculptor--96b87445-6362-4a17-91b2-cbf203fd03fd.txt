@@ -1,0 +1,8 @@
+name: Etherium Sculptor
+oracle_id: 96b87445-6362-4a17-91b2-cbf203fd03fd
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact Creature — Vedalken Artificer
+power/toughness: 1/2
+oracle_text:
+  Artifact spells you cast cost {1} less to cast.

@@ -1,0 +1,9 @@
+name: Selvala, Explorer Returned
+oracle_id: b628a39b-c923-473d-900a-1617f47ecb76
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Elf Scout
+power/toughness: 2/4
+oracle_text:
+  Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card. (Activate only as an instant.)
+keywords: Parley

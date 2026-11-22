@@ -1,0 +1,8 @@
+name: Spirit of Resilience
+oracle_id: ddc85b23-113a-46e9-ab09-fae9312c72fa
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If multiple cards leave your graveyard at the same time, Spirit of Resilience's ability will trigger only once.
+- 2026-03-20 (wotc): If the copied card has {X} in its mana cost, X is 0.
+- 2026-03-20 (wotc): Spirit of Resilience copies exactly what was printed on the original card and nothing else. It doesn't copy any information about the object the card was before it was put into your graveyard.
+- 2026-03-20 (wotc): When Spirit of Resilience becomes a copy of the chosen card, it's neither entering nor leaving the battlefield. Any enters abilities or leaves-the-battlefield abilities won't trigger.

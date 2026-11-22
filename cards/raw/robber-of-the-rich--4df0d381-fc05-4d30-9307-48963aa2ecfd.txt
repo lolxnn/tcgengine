@@ -1,0 +1,10 @@
+name: Robber of the Rich
+oracle_id: 4df0d381-fc05-4d30-9307-48963aa2ecfd
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Archer Rogue
+power/toughness: 2/2
+oracle_text:
+  Reach, haste
+  Whenever this creature attacks, if defending player has more cards in hand than you, exile the top card of their library. During any turn you attacked with a Rogue, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
+keywords: Reach, Haste

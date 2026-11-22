@@ -1,0 +1,7 @@
+name: Repeal
+oracle_id: b1f2b26c-91b2-4f3c-9f48-6429ec3fde48
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If a permanent on the battlefield has {X} in its mana cost, X is considered to be 0.
+- 2021-03-19 (wotc): If the target permanent is an illegal target by the time Repeal tries to resolve, the spell doesn't resolve. You don't draw a card.
+- 2021-03-19 (wotc): The mana value of a token that isn't a copy of another object is 0. A token that is a copy of another object has the same mana cost as that object.

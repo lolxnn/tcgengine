@@ -1,0 +1,10 @@
+name: White Glove Gourmand
+oracle_id: 3771c0d7-cea3-4c03-933d-f236f32ef2db
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Creature — Human Noble
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, create two 1/1 white Human Soldier creature tokens.
+  At the beginning of your end step, if another Human died under your control this turn, create a Food token.
+keywords: Food

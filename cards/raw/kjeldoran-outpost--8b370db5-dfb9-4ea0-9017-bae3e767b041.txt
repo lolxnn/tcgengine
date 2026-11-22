@@ -1,0 +1,9 @@
+name: Kjeldoran Outpost
+oracle_id: 8b370db5-dfb9-4ea0-9017-bae3e767b041
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  If this land would enter, sacrifice a Plains instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.
+  {T}: Add {W}.
+  {1}{W}, {T}: Create a 1/1 white Soldier creature token.

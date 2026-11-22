@@ -1,0 +1,9 @@
+name: Chatterfang, Squirrel General
+oracle_id: f15b3b76-d38a-48db-bb44-3296183c8641
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Chatterfang's second ability applies to all kinds of tokens, including Clue, Food, and Treasure tokens.
+- 2021-06-18 (wotc): If an effect changes under whose control a token would be created, that effect applies before Chatterfang's effect applies. If an effect changes under whose control a token would enter the battlefield, that effect applies after Chatterfang's effect is able to be applied.
+- 2021-06-18 (wotc): In a Commander game, the defending player is the player Chatterfang is attacking or the controller of the planeswalker Chatterfang is attacking.
+- 2021-06-18 (wotc): The additional Squirrel tokens won't have any abilities the other tokens were created with. Anything else specified in the effect creating the token (such as tapped, attacking, "That token gains haste," or "Exile that token at end of combat") applies to both the original tokens and the Squirrels.
+- 2025-01-24 (wotc): You don't need to control the spell or ability that creates the tokens, nor do you have to be the one creating the tokens for Chatterfang's ability to apply. As long as the tokens are being created under your control, Chatterang's replacement effect will apply.

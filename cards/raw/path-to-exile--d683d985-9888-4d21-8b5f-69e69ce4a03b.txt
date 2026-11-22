@@ -1,0 +1,7 @@
+name: Path to Exile
+oracle_id: d683d985-9888-4d21-8b5f-69e69ce4a03b
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.

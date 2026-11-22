@@ -1,0 +1,8 @@
+name: Valakut, the Molten Pinnacle
+oracle_id: 1bc44216-4e06-4f66-89b7-5c327004604e
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If a Mountain you control leaves the battlefield between the time Valakut's second ability triggers and the time it resolves, be aware if that was the Mountain that caused Valakut's ability to trigger or not. If it was, Valakut's count isn't affected; if it wasn't, Valakut's count goes down by one.
+- 2009-10-01 (wotc): If multiple Mountains enter under your control at the same time, Valakut's second ability could trigger that many times. Each ability takes into consideration the other Mountains that entered at the same time as the one that caused it to trigger.
+- 2009-10-01 (wotc): Valakut, the Molten Pinnacle's triggered ability has an "intervening 'if' clause." That means (1) the ability won't trigger at all unless, at the time a Mountain enters under your control, you control five or more Mountains other than that new one, and (2) the ability will do nothing if you control fewer than five Mountains other than that new one by the time it resolves.
+- 2009-10-01 (wotc): You target a permanent or player when the ability triggers. You decide whether to have Valakut deal damage to that permanent or player as the ability resolves.

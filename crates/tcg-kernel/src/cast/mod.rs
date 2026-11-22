@@ -199,7 +199,7 @@ pub(crate) struct PayFrame {
     /// restricted mana is tested against (None: a payment during resolution).
     subject: Option<ObjectId>,
     /// The bindings the cost reads (the spell's or ability's, its arguments included).
-    env: Vec<Value>,
+    pub(crate) env: Vec<Value>,
     /// 400.7j: cards a cost just moved to a public zone (discarded, exiled): rebound to the
     /// objects they became, which the effects can find. (A sacrifice keeps the permanent as it
     /// was: its last known information, 608.2h.)
@@ -363,8 +363,24 @@ pub(crate) fn unit_from(u: &crate::state::ManaUnit, p: &tcg_ir::Pred) -> bool {
     u.source.as_ref().is_some_and(|s| source_from(s, p))
 }
 
-/// 605.1a: no targets, could add mana.
+/// 605.1a: no targets, could add mana, and its effect doesn't move a card to or from a library
+/// (drawing, milling, searching: Selvala's ability isn't a mana ability; it used to be).
 pub(crate) fn is_mana_ability(p: &Program) -> bool {
+    fn library(stmts: &[Stmt]) -> bool {
+        stmts.iter().any(|s| match s {
+            Stmt::Verb(Verb::Draw { .. }) => true,
+            Stmt::Verb(Verb::Move { objs, to, .. }) => {
+                *to == tcg_ir::ZoneName::Library || alloc::format!("{objs:?}").contains("Library")
+            }
+            Stmt::As { stmt, .. } => library(core::slice::from_ref(stmt)),
+            Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => library(body),
+            Stmt::If { then, otherwise, .. } => library(then) || library(otherwise),
+            _ => false,
+        })
+    }
+    if library(&p.body) {
+        return false;
+    }
     fn adds(stmts: &[Stmt]) -> bool {
         stmts.iter().any(|s| match s {
             Stmt::Verb(Verb::AddMana { .. }) => true,

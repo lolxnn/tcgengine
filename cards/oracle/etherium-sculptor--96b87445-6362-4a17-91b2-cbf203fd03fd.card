@@ -1,0 +1,8 @@
+(card "Etherium Sculptor"
+  (oracle-id "96b87445-6362-4a17-91b2-cbf203fd03fd")
+  (cost {1}{U})
+  (types artifact creature)
+  (subtypes vedalken artificer)
+  (pt 1 2)
+  ; Artifact spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell artifact (controlled-by you)) 1)))

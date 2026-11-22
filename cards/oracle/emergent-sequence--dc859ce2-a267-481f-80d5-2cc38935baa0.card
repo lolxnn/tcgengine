@@ -1,0 +1,15 @@
+(card "Emergent Sequence"
+  (oracle-id "dc859ce2-a267-481f-80d5-2cc38935baa0")
+  (cost {1}{G})
+  (types sorcery)
+  ; Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  ; That land becomes a 0/0 green and blue Fractal creature that's still a land. Put a +1/+1
+  ; counter on it for each land you had enter the battlefield under your control this turn.
+  ; (The count includes that land: ruling.)
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (as l (move c :to battlefield :tapped))
+    (shuffle you)
+    (effect :forever
+      (affect l (add-types creature) (add-subtypes fractal) (set-colors green blue) (set-base-pt 0 0)))
+    (put-counters l +1/+1 (this-turn (enters e (and land (controlled-by you)))))))

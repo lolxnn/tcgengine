@@ -1,0 +1,10 @@
+name: Cryoshatter
+oracle_id: 865715e9-6759-4e01-803d-702c959e386e
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets -5/-0.
+  When enchanted creature becomes tapped or is dealt damage, destroy it.
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: The Elder Dragon War
+oracle_id: 4945f03b-ff99-4923-b62d-3cdb60275ef1
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): As a Saga with read ahead enters the battlefield, its controller chooses a number from one to that Saga's greatest chapter number. The Saga enters the battlefield with the chosen number of lore counters. Neither choosing the number nor putting the counters on the Saga use the stack, and neither can be responded to.
+- 2022-09-09 (wotc): In a Two-Headed Giant game, the first chapter ability deals to damage to each player on the opposing team, reducing that team's life total by 4.

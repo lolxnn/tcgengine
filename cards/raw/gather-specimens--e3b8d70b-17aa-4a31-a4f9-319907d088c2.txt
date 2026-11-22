@@ -1,0 +1,7 @@
+name: Gather Specimens
+oracle_id: e3b8d70b-17aa-4a31-a4f9-319907d088c2
+layout: normal
+mana_cost: {3}{U}{U}{U}
+type_line: Instant
+oracle_text:
+  If a creature would enter the battlefield under an opponent's control this turn, it enters under your control instead.

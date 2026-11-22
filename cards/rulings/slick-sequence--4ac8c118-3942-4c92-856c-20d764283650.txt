@@ -1,0 +1,5 @@
+name: Slick Sequence
+oracle_id: 4ac8c118-3942-4c92-856c-20d764283650
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Slick Sequence checks only as it resolves whether you’ve cast another spell that turn. The other spell may be one that was countered or didn’t resolve for some reason, or it may be one you cast in response and is still on the stack.

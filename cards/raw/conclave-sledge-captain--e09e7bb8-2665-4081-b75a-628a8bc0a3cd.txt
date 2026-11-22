@@ -1,0 +1,11 @@
+name: Conclave Sledge-Captain
+oracle_id: e09e7bb8-2665-4081-b75a-628a8bc0a3cd
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Elephant Soldier
+power/toughness: 4/4
+oracle_text:
+  Backup 1, backup 1, backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn. Each backup ability triggers separately.)
+  Trample
+  Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+keywords: Backup, Trample

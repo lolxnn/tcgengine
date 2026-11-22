@@ -1,0 +1,12 @@
+(card "Bartered Cow"
+  (oracle-id "33d42811-686d-4aca-bb3b-086de453ddaf")
+  (cost {3}{W})
+  (types creature)
+  (subtypes ox)
+  (pt 3 3)
+  ; When this creature dies and when you discard this card, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  ; Dying looks back (603.10a); a discard triggers from the zone the card went to (graveyard,
+  ; or exile when a replacement sends it there).
+  (triggered (dies x (is this)) (create-food 1))
+  (triggered (discarded x (is this)) :zone graveyard (create-food 1))
+  (triggered (discarded x (is this)) :zone exile (create-food 1)))

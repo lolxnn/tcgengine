@@ -1,0 +1,9 @@
+name: Briarbridge Patrol
+oracle_id: 784f0ca3-efe1-4e22-aedd-57cba7996fa5
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Briarbridge Patrol's first ability will only trigger once per combat damage step, regardless of how many creatures it deals damage to.
+- 2016-04-08 (wotc): Briarbridge Patrol's second ability looks at the entire turn, even if Briarbridge Patrol wasn't on the battlefield for some of the turn. It will see Clues sacrificed for any reason, not just Clues sacrificed to their own ability.
+- 2016-04-08 (wotc): Clue is an artifact type. Even though it appears on some cards with other permanent types, it's never a creature type, a land type, or anything but an artifact type.
+- 2016-04-08 (wotc): If an effect refers to a Clue, it means any Clue artifact, not just a Clue artifact token. For example, you can sacrifice Wrench to pay for Alquist Proft, Master Sleuth's activated ability.
+- 2016-04-08 (wotc): You can't sacrifice a Clue to pay multiple costs. For example, you can't sacrifice a Clue token to activate its own ability and also to activate Alquist Proft, Master Sleuth's ability.

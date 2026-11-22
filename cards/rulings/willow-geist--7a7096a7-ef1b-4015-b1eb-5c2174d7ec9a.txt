@@ -1,0 +1,5 @@
+name: Willow Geist
+oracle_id: 7a7096a7-ef1b-4015-b1eb-5c2174d7ec9a
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Use Willow Geist's power as it last existed on the battlefield to determine how much life you will gain as its last ability resolves.

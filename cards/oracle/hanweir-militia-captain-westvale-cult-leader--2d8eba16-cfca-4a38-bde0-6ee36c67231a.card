@@ -1,0 +1,22 @@
+(card "Hanweir Militia Captain"
+  (oracle-id "2d8eba16-cfca-4a38-bde0-6ee36c67231a")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; At the beginning of your upkeep, if you control four or more creatures, transform this creature.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (count (permanents (and creature (controlled-by you)))) 4)
+    (transform this))
+  (back-face "Westvale Cult Leader"
+    (types creature)
+    (subtypes human cleric)
+    (colors white)
+    ; Westvale Cult Leader's power and toughness are each equal to the number of creatures you control.
+    (static
+      (affect this
+        (cda-pt (count (permanents (and creature (controlled-by you))))
+                (count (permanents (and creature (controlled-by you)))))))
+    ; At the beginning of your end step, create a 1/1 white and black Human Cleric creature token.
+    (triggered (step-begins end :of you)
+      (create-tokens 1 (token "Human Cleric" (types creature) (subtypes human cleric) (colors white black) (pt 1 1))))))

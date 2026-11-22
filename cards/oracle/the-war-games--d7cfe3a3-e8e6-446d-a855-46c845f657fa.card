@@ -1,0 +1,24 @@
+(card "The War Games"
+  (oracle-id "d7cfe3a3-e8e6-446d-a855-46c845f657fa")
+  (cost {2}{W}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Each player creates three tapped 1/1 white Warrior creature tokens. The tokens are goaded for as long as this Saga remains on the battlefield.
+  ; (Goaded by this Saga's controller, 701.15a, for a duration of "for as long as", 611.2b.)
+  (chapter 1
+    (as made
+      (together
+        (for-each p (players)
+          (create-tokens 3 (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1))
+            :under p :tapped))))
+    (effect (:while (holds this any)) (affect made (goaded you))))
+  ; II, III — Put a +1/+1 counter on each Warrior creature.
+  (chapter 2 3
+    (put-counters (permanents (and creature (subtype warrior))) +1/+1 1))
+  ; IV — You may exile a nontoken creature you control. When you do, exile all Warriors.
+  (chapter 4
+    (may :by you
+      (choose c (permanents (and creature (not token) (controlled-by you))) :by you)
+      (as e (exile c))
+      (if (exists e)
+        (reflexive (exile (permanents (subtype warrior))))))))

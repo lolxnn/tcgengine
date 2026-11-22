@@ -1,0 +1,9 @@
+name: Terminus
+oracle_id: 3dd196b6-a85a-4e3e-bb57-ec34241f8117
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Put all creatures on the bottom of their owners' libraries.
+  Miracle {W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)
+keywords: Miracle

@@ -1,0 +1,7 @@
+name: Polluted Bonds
+oracle_id: 13b33a41-c22b-4e7a-8323-abadf7f80961
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a land an opponent controls enters, that player loses 2 life and you gain 2 life.

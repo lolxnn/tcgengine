@@ -1,0 +1,6 @@
+(card "Exquisite Blood"
+  (oracle-id "8f933fae-6c0c-42d7-a817-14760d8285cd")
+  (cost {4}{B})
+  (types enchantment)
+  ; Whenever an opponent loses life, you gain that much life.
+  (triggered (loses-life q (opponents) :amount n) (gain-life you n)))

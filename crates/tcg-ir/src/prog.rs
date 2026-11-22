@@ -13,6 +13,35 @@ use crate::{CardDef, CardType, ManaCost, Supertype};
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct Bind(pub u16);
 
+impl Bind {
+    /// A cost part's binding that belongs to no program: a part of an alternative or optional
+    /// cost given by another rule, paid as part of a spell's cost. Paying it binds nothing (its
+    /// slot number is another program's; it used to overwrite the spell's own: Abolish's
+    /// discarded Plains became its target, found by XMage).
+    pub const NONE: Bind = Bind(u16::MAX);
+}
+
+/// A cost's parts with their bindings set to `Bind::NONE` (see there).
+pub fn unbound(parts: &[CostPart]) -> Vec<CostPart> {
+    parts
+        .iter()
+        .cloned()
+        .map(|mut p| {
+            match &mut p {
+                CostPart::Sacrifice { bind, .. }
+                | CostPart::Discard { bind, .. }
+                | CostPart::ExileFrom { bind, .. }
+                | CostPart::ReturnToHand { bind, .. }
+                | CostPart::ExileX { bind, .. }
+                | CostPart::TapUntapped { bind, .. }
+                | CostPart::TapPower { bind, .. } => *bind = Bind::NONE,
+                _ => {}
+            }
+            p
+        })
+        .collect()
+}
+
 /// ir-v2 §6.2
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum BindKind {
@@ -269,9 +298,10 @@ pub enum Expr {
     /// Turn history: the total life these players gained (`true`) or lost (`false`) this turn,
     /// the sum of the events' amounts (119.3; damage to a player is life loss, 120.3a).
     LifeThisTurn(Box<Expr>, bool),
-    /// 113.1b-c: the abilities on the stack, topmost first: any (0), activated (1) or triggered (2).
+    /// 113.1b-c: the abilities on the stack, topmost first: any (0), activated (1) or triggered (2),
+    /// those matching the predicate.
     /// `(objects stack …)` holds spells only (they are cards or copies; 112.1).
-    StackAbilities(u8),
+    StackAbilities(u8, Box<Pred>),
     /// The first players without the second ("each other opponent", "each opponent other than
     /// that player"), in the first set's order.
     PlayersExcept(Box<Expr>, Box<Expr>),

@@ -1,0 +1,6 @@
+name: Jhoira, Weatherlight Captain
+oracle_id: c803b788-4213-4fab-b841-7e5bbf66088e
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A spell is historic if it has the legendary supertype, the artifact card type, or the Saga enchantment subtype. Having two of those qualities doesn't make a spell more historic than another or provide an additional bonus—a spell either is historic or it isn't.
+- 2020-08-07 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

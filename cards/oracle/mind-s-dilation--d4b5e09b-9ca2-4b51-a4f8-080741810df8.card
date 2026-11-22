@@ -1,0 +1,11 @@
+(card "Mind's Dilation"
+  (oracle-id "d4b5e09b-9ca2-4b51-a4f8-080741810df8")
+  (cost {5}{U}{U})
+  (types enchantment)
+  ; Whenever an opponent casts their first spell each turn, that player exiles the top card of their library. If it's a nonland card, you may cast it without paying its mana cost.
+  (triggered (casts s any :by (opponents)) :nth 1
+    (let q (controller-of s))
+    (as e (exile (top-of-library q 1)))
+    (for-each c e
+      (if (holds c (not land))
+        (may :by you (play-free c))))))

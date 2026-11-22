@@ -1,0 +1,9 @@
+name: Decimator Beetle
+oracle_id: c56e6715-80bc-4f9d-86ef-7c31b1ef0a17
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Creature — Insect
+power/toughness: 4/5
+oracle_text:
+  When this creature enters, put a -1/-1 counter on target creature you control.
+  Whenever this creature attacks, remove a -1/-1 counter from target creature you control and put a -1/-1 counter on up to one target creature defending player controls.

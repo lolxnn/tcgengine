@@ -1,0 +1,7 @@
+name: Flooded Strand
+oracle_id: f3c7af78-a77d-4134-82a2-a5ce84285a84
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Pay 1 life, Sacrifice this land: Search your library for a Plains or Island card, put it onto the battlefield, then shuffle.

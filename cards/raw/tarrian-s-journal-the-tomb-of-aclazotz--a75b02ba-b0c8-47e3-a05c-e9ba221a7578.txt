@@ -1,0 +1,18 @@
+name: Tarrian's Journal // The Tomb of Aclazotz
+oracle_id: a75b02ba-b0c8-47e3-a05c-e9ba221a7578
+layout: transform
+faces: 2
+face 1: Tarrian's Journal
+  mana_cost: {1}{B}
+  type_line: Legendary Artifact — Book
+  oracle_text:
+    {T}, Sacrifice another artifact or creature: Draw a card. Activate only as a sorcery.
+    {2}, {T}, Discard your hand: Transform Tarrian's Journal.
+face 2: The Tomb of Aclazotz
+  mana_cost: 
+  type_line: Legendary Land — Cave
+  oracle_text:
+    (Transforms from Tarrian's Journal.)
+    {T}: Add {B}.
+    {T}: You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)
+keywords: Transform

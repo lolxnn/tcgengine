@@ -1,0 +1,10 @@
+name: Gluttonous Hellkite
+oracle_id: 3093796d-c429-4c79-a33a-31226e00b12c
+layout: normal
+mana_cost: {X}{X}{B}{R}{G}
+type_line: Creature — Dragon
+power/toughness: 3/3
+oracle_text:
+  When you cast this spell, each player sacrifices X creatures. This creature enters with two +1/+1 counters on it for each creature sacrificed this way.
+  Flying, trample
+keywords: Flying, Trample

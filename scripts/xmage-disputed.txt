@@ -1,4 +1,3 @@
 # XMage tests whose expectation contradicts our reading of the Comprehensive Rules.
 # TEST<TAB>REASON. A failure of a listed test is reported as disputed, not failed.
 single/fut/YixlidJailerTest.java::emrakulWrathWithJailer	603.6c, 603.10a: put into a graveyard from the battlefield, 'when put into a graveyard from anywhere' is a leaves-the-battlefield trigger and looks back to Emrakul on the battlefield (with its ability), so it triggers despite Yixlid Jailer; XMage expects no trigger.
-continuous/MasterOfThePearlTridentTest.java::testLordAbility	702.14c: the script blocks the islandwalking Merfolk while the defending player controls an Island; the block is illegal and the engine refuses it. XMage ignores the illegal block silently; the assertions after it differ only because of that.

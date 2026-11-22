@@ -1,0 +1,21 @@
+(card "Balancing Act"
+  (oracle-id "4c68282b-776f-463a-9652-f611538c53ee")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest. Each player discards cards the same way.
+  ; The fewest is the least count over the players, written -(max of -count). All players
+  ; choose, then the rest are sacrificed at once; then the same with the cards in hand, the
+  ; fewest counted after the sacrifice.
+  (spell
+    (let n (- 0 (max-over q (players) (- 0 (count (permanents (controlled-by q)))))))
+    (as kept
+      (for-each q (players)
+        (choose k (permanents (controlled-by q)) :by q :count n)
+        (yield k)))
+    (sacrifice (permanents (not (is kept))))
+    (let m (- 0 (max-over q (players) (- 0 (count (cards-in q hand))))))
+    (as held
+      (for-each q (players)
+        (choose h (cards-in q hand) :by q :count m)
+        (yield h)))
+    (discard (objects hand (not (is held))))))

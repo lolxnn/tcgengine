@@ -1,0 +1,7 @@
+name: Planar Void
+oracle_id: 994e27e1-0bff-47c9-a1e6-b9e3ae4ffb1e
+layout: normal
+mana_cost: {B}
+type_line: Enchantment
+oracle_text:
+  Whenever another card is put into a graveyard from anywhere, exile that card.

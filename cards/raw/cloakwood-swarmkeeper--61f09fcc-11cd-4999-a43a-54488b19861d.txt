@@ -1,0 +1,9 @@
+name: Cloakwood Swarmkeeper
+oracle_id: 61f09fcc-11cd-4999-a43a-54488b19861d
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Ranger
+power/toughness: 1/1
+oracle_text:
+  Gathered Swarm — Whenever one or more tokens you control enter, put a +1/+1 counter on this creature.
+keywords: Gathered Swarm

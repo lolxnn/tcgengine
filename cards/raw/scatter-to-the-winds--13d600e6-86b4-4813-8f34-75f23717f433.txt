@@ -1,0 +1,9 @@
+name: Scatter to the Winds
+oracle_id: 13d600e6-86b4-4813-8f34-75f23717f433
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell.
+  Awaken 3—{4}{U}{U} (If you cast this spell for {4}{U}{U}, also put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land.)
+keywords: Awaken

@@ -1,0 +1,26 @@
+(card "Sage of Ancient Lore"
+  (oracle-id "a46454ad-d912-42f7-b228-492796161d82")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human shaman werewolf)
+  ; Sage of Ancient Lore's power and toughness are each equal to the number of cards in your hand.
+  (static (affect this (cda-pt (count (cards-in you hand)) (count (cards-in you hand)))))
+  ; When this creature enters, draw a card.
+  (triggered (enters x (is this)) (draw you 1))
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts s any)) 0) (transform this))
+  (back-face "Werewolf of Ancient Hunger"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    ; Vigilance, trample
+    (keyword vigilance)
+    (keyword trample)
+    ; Werewolf of Ancient Hunger's power and toughness are each equal to the total number of cards
+    ; in all players' hands.
+    (static (affect this (cda-pt (count (cards-in (players) hand)) (count (cards-in (players) hand)))))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
+    ; this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts s any :by q)) 2))
+      (transform this))))

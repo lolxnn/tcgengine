@@ -1,0 +1,5 @@
+name: Rowen
+oracle_id: eb44f5eb-1c6a-49f0-9751-23d167bf8288
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The first sentence is a continuous ability. You reveal the card when you draw it, during the resolution of any draw effect. The second sentence is a triggered ability, and thus will wait until the entire draw effect finishes resolving before you do it.

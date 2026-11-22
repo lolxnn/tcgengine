@@ -1,0 +1,5 @@
+name: Mistcutter Hydra
+oracle_id: 30b5b764-478a-46fa-8f95-a1f515925a2d
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Spells that can't be countered can still be chosen as the target of spells or abilities that try to counter them. Although the spell won't be countered, the spell or ability that tries to counter it will resolve, and any other effects of that spell or ability will happen.

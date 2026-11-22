@@ -1,0 +1,5 @@
+name: Tinybones, the Pickpocket
+oracle_id: 7bc4c7e2-6758-4a85-84e7-03ab93981106
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): You choose whether to cast the target nonland permanent card as Tinybones's triggered ability resolves. If you do, you do so as part of the resolution of that ability. You can't wait to cast it later in the turn. Timing restrictions based on the card's types are ignored.

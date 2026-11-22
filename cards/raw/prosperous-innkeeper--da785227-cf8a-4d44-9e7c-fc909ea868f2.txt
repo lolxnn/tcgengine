@@ -1,0 +1,10 @@
+name: Prosperous Innkeeper
+oracle_id: da785227-cf8a-4d44-9e7c-fc909ea868f2
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Halfling Citizen
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Whenever another creature you control enters, you gain 1 life.
+keywords: Treasure

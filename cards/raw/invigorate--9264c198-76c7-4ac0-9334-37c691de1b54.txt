@@ -1,0 +1,8 @@
+name: Invigorate
+oracle_id: 9264c198-76c7-4ac0-9334-37c691de1b54
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  If you control a Forest, rather than pay this spell's mana cost, you may have an opponent gain 3 life.
+  Target creature gets +4/+4 until end of turn.

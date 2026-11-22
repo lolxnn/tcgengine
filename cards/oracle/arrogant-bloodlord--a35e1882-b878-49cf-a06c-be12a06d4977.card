@@ -1,0 +1,12 @@
+(card "Arrogant Bloodlord"
+  (oracle-id "a35e1882-b878-49cf-a06c-be12a06d4977")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 4 4)
+  ; Whenever this creature blocks or becomes blocked by a creature with power 1 or less, destroy this creature at end of combat.
+  ; The other creature's power is checked only as it blocks or becomes blocked (ruling): in the pattern.
+  (triggered (blocks b (is this) :attacker (a (and creature (power <= 1))))
+    (delayed (step-begins end-of-combat) :once (destroy this)))
+  (triggered (blocked-by a (is this) :blocker (b (and creature (power <= 1))))
+    (delayed (step-begins end-of-combat) :once (destroy this))))

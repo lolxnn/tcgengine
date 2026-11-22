@@ -1,0 +1,8 @@
+name: Repeal
+oracle_id: b1f2b26c-91b2-4f3c-9f48-6429ec3fde48
+layout: normal
+mana_cost: {X}{U}
+type_line: Instant
+oracle_text:
+  Return target nonland permanent with mana value X to its owner's hand.
+  Draw a card.

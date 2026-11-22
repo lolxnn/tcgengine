@@ -1,0 +1,11 @@
+name: Fiend of the Shadows
+oracle_id: 3891a3b6-d8ac-4cd3-b2f6-d6d786e89a67
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Wizard
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, that player exiles a card from their hand. You may play that card for as long as it remains exiled.
+  Sacrifice a Human: Regenerate this creature.
+keywords: Flying, Regenerate

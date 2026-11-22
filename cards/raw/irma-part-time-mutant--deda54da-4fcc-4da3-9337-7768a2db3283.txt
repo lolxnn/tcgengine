@@ -1,0 +1,8 @@
+name: Irma, Part-Time Mutant
+oracle_id: deda54da-4fcc-4da3-9337-7768a2db3283
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Mutant Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  At the beginning of combat on your turn, Irma becomes a copy of up to one other target creature you control, except her name is Irma, Part-Time Mutant and she has this ability. Then put a +1/+1 counter on her.

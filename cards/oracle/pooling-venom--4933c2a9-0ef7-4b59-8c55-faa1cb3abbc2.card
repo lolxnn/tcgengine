@@ -1,0 +1,11 @@
+(card "Pooling Venom"
+  (oracle-id "4933c2a9-0ef7-4b59-8c55-faa1cb3abbc2")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Whenever enchanted land becomes tapped, its controller loses 2 life.
+  (triggered (becomes-tapped x (is (enchanted))) (lose-life (controller-of x) 2))
+  ; {3}{B}: Destroy enchanted land.
+  (activated (cost {3}{B}) (destroy (enchanted))))

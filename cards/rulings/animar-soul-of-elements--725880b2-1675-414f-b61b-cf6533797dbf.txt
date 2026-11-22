@@ -1,0 +1,7 @@
+name: Animar, Soul of Elements
+oracle_id: 725880b2-1675-414f-b61b-cf6533797dbf
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): Animar's triggered ability resolves before the creature spell that causes it to trigger. The ability will resolve even if that spell is countered.
+- 2018-03-16 (wotc): Animar's triggered ability triggers only when a creature spell is cast, after costs are paid. The counter put on Animar for a creature spell won't affect the cost of that creature spell, only future ones.
+- 2018-03-16 (wotc): To determine the total cost of a creature spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions. The mana value of the creature remains unchanged, no matter what the total cost to cast it was.

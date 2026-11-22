@@ -482,17 +482,22 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 op => (Expr::Compare(cmp(op), b(ea), b(ec)), Ty::Bool),
             }
         }
-        //: (abilities [activated|triggered])
-        //: The activated and triggered abilities on the stack (113.1c), or those of one kind, topmost first.
-        //: "Target spell or ability" is `(union (spells) (abilities))`. Yields objects.
+        //: (abilities [activated|triggered] [PRED])
+        //: The activated and triggered abilities on the stack (113.1c), or those of one kind, that match
+        //: the predicate, topmost first. An ability's controller is the player who put it on the stack
+        //: (113.8): "target activated or triggered ability you don't control" is
+        //: `(abilities (not (controlled-by you)))`. "Target spell or ability" is
+        //: `(union (spells) (abilities))`. Yields objects.
         "abilities" => {
-            let k = match l.get(1).map(|a| atom(a, "activated or triggered")).transpose()? {
-                None => 0,
-                Some("activated") => 1,
-                Some("triggered") => 2,
-                Some(_) => return err(x, "(abilities [activated|triggered])"),
+            let (k, rest) = match l.get(1).and_then(|a| a.atom()) {
+                Some("activated") => (1, 2),
+                Some("triggered") => (2, 2),
+                _ => (0, 1),
             };
-            (Expr::StackAbilities(k), Ty::Objects)
+            if l.len() > rest + 1 {
+                return err(x, "(abilities [activated|triggered] [PRED])");
+            }
+            (Expr::StackAbilities(k, Box::new(pred_opt(l.get(rest), cx)?)), Ty::Objects)
         }
         //: (union OBJECTS…)
         //: The objects of every set, in the order given. Yields objects.

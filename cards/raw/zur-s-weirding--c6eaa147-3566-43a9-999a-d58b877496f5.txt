@@ -1,0 +1,8 @@
+name: Zur's Weirding
+oracle_id: c6eaa147-3566-43a9-999a-d58b877496f5
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment
+oracle_text:
+  Players play with their hands revealed.
+  If a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card.

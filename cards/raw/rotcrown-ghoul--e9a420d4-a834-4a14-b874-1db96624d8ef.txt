@@ -1,0 +1,9 @@
+name: Rotcrown Ghoul
+oracle_id: e9a420d4-a834-4a14-b874-1db96624d8ef
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Zombie
+power/toughness: 3/3
+oracle_text:
+  When this creature dies, target player mills five cards.
+keywords: Mill

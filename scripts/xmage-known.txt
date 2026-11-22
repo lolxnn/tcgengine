@@ -1,15 +1,34 @@
 # XMage tests failing for a known reason we haven't fixed yet: our bug (engine or runner),
 # with the reason. TEST<TAB>REASON. scripts/xmage-ratchet.py allows these failures and lists
 # them; fix them and delete the line. (A test XMage gets wrong goes in xmage-disputed.txt.)
-cost/adventure/AdventureCardsTest.java::testCastTreatsToShareWithMelek	engine: play-from-top judges the card, not its Adventure face (601.3e)
-cost/adventure/AdventureCardsTest.java::testCantCastCuriousPairWithMelek	engine: play-from-top judges the card, not its Adventure face (601.3e)
-single/lrw/HostilityTest.java::testSpellDamage	engine: create-tokens inside a prevention's :then makes nothing (615.5)
-single/tdc/StewardOfTheHarvestTest.java::test_GainActivatedAbilities	engine: Mod::AbilitiesOf misses a basic land type's intrinsic mana ability (305.6)
-cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithMana	runner: "Cast Abolish" in an activate step isn't a cast
-cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithoutMana	runner: "Cast Abolish" in an activate step isn't a cast
 copy/PhantasmalImageTest.java::testCopiedSteelHellkite	runner: the scripted "X=0" isn't applied to the activation's X
 abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: the trigger-order choice "Soulbond" is ignored
 continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0
 single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runner: a name queued for a choice the engine made itself is spent on a later yes/no
 asthough/AlchemistsRefugeTest.java::testCastAsThoughHasFlash	to investigate (the activation now matches; the cast as though it had flash doesn't happen)
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
+abilities/keywords/ParleyTest.java::testTwoMana	runner: the activation text "<i>Parley" keeps its HTML tag and matches nothing
+abilities/keywords/PrepareTest.java::alreadyPreparedPermanentCanStillPayPrepareAbilityCost	to investigate (newly runnable with tier 2)
+abilities/keywords/PrototypeTest.java::testColorCostReduction	engine: castability doesn't apply cost reductions to the prototype cost (601.2f)
+abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility	engine: losing all abilities (later timestamp) doesn't remove an ability granted earlier by another permanent (613.7)
+control/ItThatBetraysTest.java::testExileItThatBetraysEffect	engine: (new-object s) doesn't find a card that went to exile instead of the graveyard (Rest in Peace)
+copy/MimicVatTest.java::TestClone	engine: (copy-of t) after t left the battlefield reads no last known information (608.2h)
+copy/MimicVatTest.java::TestPhyrexianMetamorph	engine: (copy-of t) after t left the battlefield reads no last known information (608.2h)
+copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility	engine: a copy entering doesn't make the copied card's as-enters choice (614.12)
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide	to investigate: Esika's back face (The Prismatic Bridge) isn't cast
+cost/modification/MonohybridCostReduceTest.java::test_CostReduction_First	engine: generic cost reduction doesn't reduce a monocolored hybrid {2/W} paid as {2}
+cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkDoNotChooseArtifactControlled	runner: a scripted (choice A no) isn't applied to an optional object choice
+single/clu/SludgeTitanTest.java::testBoth_ChooseTwo	runner: the choice "A^B" (two picks in one) isn't split
+single/mh3/GristVoraciousLarvaTest.java::test_CastGravecrawler_Trigger	to investigate (newly runnable with tier 2: cast from the graveyard)
+single/msc/ExtractPowerTest.java::test_CastOwnAndOpponentsCardsWithoutPaying	runner: face-down exiled cards can't be named in the script
+single/msc/ExtractPowerTest.java::test_PlayLand_AndCastOnLaterTurn	runner: face-down exiled cards can't be named in the script
+single/nph/ArmWithAetherTest.java::testNoncombatDamage	runner: actions scripted in the stop step never run
+single/snc/BallroomBrawlersTest.java::testBothLifelink	runner: a keyword chosen by name ("lifelink") isn't applied
+single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness	owner decision: "last turn" on turn 1 (we transform in the first upkeep; XMage doesn't)
+single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat	engine: simultaneous combat damage from several sources should trigger once per source (510.2)
+single/uds/PhyrexianNegatorTest.java::test_Trigger_NonCombat	runner: one scripted name for a two-object choice; the rest is the first legal object
+single/usg/PlanarVoidTest.java::doesntTriggerForItself	runner: actions scripted in the stop step never run
+single/usg/PlanarVoidTest.java::triggersForOthers	runner: actions scripted in the stop step never run
+single/who/TheWarGamesTest.java::test_SimplePlay_Exile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
+single/who/TheWarGamesTest.java::test_SimplePlay_NoExile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
+single/znr/YasharnImplacableEarthTest.java::canSacrificeLandToActivate	runner: actions scripted in the stop step never run

@@ -1,0 +1,8 @@
+name: Fiend of the Shadows
+oracle_id: 3891a3b6-d8ac-4cd3-b2f6-d6d786e89a67
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): As long as the card remains exiled, you may still play it, even if Fiend of the Shadows leaves the battlefield or changes controllers.
+- 2011-01-22 (wotc): If this creature deals combat damage to multiple players simultaneously, perhaps because some combat damage was redirected, its ability will trigger for each of those players.
+- 2011-01-22 (wotc): Playing a card exiled with Fiend of the Shadows follows all the normal rules for playing that card. You must pay its costs, and you must follow all timing restrictions, for example.
+- 2011-01-22 (wotc): You may only play the card, meaning play it as a land or cast it as a spell. It's not in your hand. You can't discard it, activate its cycling abilities, and so on.

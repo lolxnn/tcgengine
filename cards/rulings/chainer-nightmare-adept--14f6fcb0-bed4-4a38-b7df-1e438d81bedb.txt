@@ -1,0 +1,9 @@
+name: Chainer, Nightmare Adept
+oracle_id: 14f6fcb0-bed4-4a38-b7df-1e438d81bedb
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): Chainer's first ability doesn't change when you can cast the creature card. You can normally only cast it during your turn while the stack is empty, but if the creature card has flash, you can cast it at other times.
+- 2019-08-23 (wotc): Chainer's last ability triggers if Chainer enters the battlefield without being cast from your hand.
+- 2019-08-23 (wotc): Chainer's last ability triggers if the entering creature was cast from a zone other than your hand, or if it wasn't cast at all and is entering the battlefield from anywhere (including from your hand).
+- 2019-08-23 (wotc): If you somehow activate Chainer's first ability more than once during a turn (perhaps because Chainer left the battlefield and returned), you can cast a creature card for each ability's permission. Similarly, if another effect allows you to cast a creature card from your graveyard, you may use that permission and later use Chainer's permission to cast another creature card.
+- 2019-08-23 (wotc): You don't choose a creature card to cast while activating or resolving Chainer's first ability. The ability creates a permission for you to cast a creature card from your graveyard later in the turn.

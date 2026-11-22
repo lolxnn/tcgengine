@@ -1,0 +1,9 @@
+name: Crush of Tentacles
+oracle_id: 4ede153c-89cb-4121-bf23-a1d213d6f238
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): All other nonland permanents will already be in their owners' hands by the time the Octopus token is created. Any triggered abilities or abilities that would have otherwise affected that Octopus won't be around to matter.
+- 2016-01-22 (wotc): Casting a spell for its surge cost doesn't change its mana cost or its mana value.
+- 2016-01-22 (wotc): For some cards, surge represents only an alternative cost, a discount that applies if you or a teammate has cast another spell this turn. Other cards, like Reckless Bushwhacker, have additional abilities or effects if you paid the surge cost to cast the spell.
+- 2016-01-22 (wotc): If an instant or sorcery spell cast for its surge cost is copied, the copy is also considered to have had its surge cost paid.
+- 2016-01-22 (wotc): The other spell that you or a teammate cast can be one that's resolved, one that was countered, or (for instants with surge) one that's still on the stack.

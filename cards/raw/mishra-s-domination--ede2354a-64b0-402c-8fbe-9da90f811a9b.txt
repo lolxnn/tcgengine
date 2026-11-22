@@ -1,0 +1,9 @@
+name: Mishra's Domination
+oracle_id: ede2354a-64b0-402c-8fbe-9da90f811a9b
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  As long as you control enchanted creature, it gets +2/+2. Otherwise, it can't block.
+keywords: Enchant

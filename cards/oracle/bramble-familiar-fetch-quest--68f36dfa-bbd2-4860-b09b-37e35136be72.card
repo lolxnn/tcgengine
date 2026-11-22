@@ -1,0 +1,21 @@
+(card "Bramble Familiar"
+  (oracle-id "68f36dfa-bbd2-4860-b09b-37e35136be72")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elemental raccoon)
+  (pt 2 2)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {1}{G}, {T}, Discard a card: Return this creature to its owner's hand.
+  (activated (cost {1}{G} (tap) (discard d (cards-in you hand)))
+    (move this :to hand))
+  ; Fetch Quest {5}{G}{G} — Sorcery — Adventure
+  (adventure "Fetch Quest"
+    (cost {5}{G}{G})
+    (types sorcery)
+    (subtypes adventure)
+    ; Mill seven cards. Then put a creature, enchantment, or land card from among the milled cards onto the battlefield.
+    (spell
+      (as milled (mill you 7))
+      (choose c (objects graveyard (and (is milled) (or creature enchantment land))) :by you)
+      (move c :to battlefield))))

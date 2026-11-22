@@ -1,0 +1,9 @@
+name: Hans Eriksson
+oracle_id: 8a37ac5c-341b-48ab-9b0b-5ef8bf097aab
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Human Scout
+power/toughness: 1/4
+oracle_text:
+  Whenever Hans Eriksson attacks, reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your hand. When you put a creature card onto the battlefield this way, it fights Hans Eriksson.
+keywords: Fight

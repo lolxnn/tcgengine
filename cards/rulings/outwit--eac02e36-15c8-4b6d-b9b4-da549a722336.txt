@@ -1,0 +1,5 @@
+name: Outwit
+oracle_id: eac02e36-15c8-4b6d-b9b4-da549a722336
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The spell you target could also target other things, as long as it also targets a player.

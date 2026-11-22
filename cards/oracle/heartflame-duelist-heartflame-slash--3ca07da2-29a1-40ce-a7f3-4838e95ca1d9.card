@@ -1,0 +1,17 @@
+(card "Heartflame Duelist"
+  (oracle-id "3ca07da2-29a1-40ce-a7f3-4838e95ca1d9")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 1)
+  ; Instant and sorcery spells you control have lifelink.
+  (static (affect (spells (and (or instant sorcery) (controlled-by you))) (add-ability (keyword lifelink))))
+  ; Heartflame Slash {2}{R} — Instant — Adventure
+  (adventure "Heartflame Slash"
+    (cost {2}{R})
+    (types instant)
+    (subtypes adventure)
+    ; Heartflame Slash deals 3 damage to any target. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (target t any-target)
+      (damage this 3 t))))

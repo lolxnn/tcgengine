@@ -1,0 +1,11 @@
+name: The War Games
+oracle_id: d7cfe3a3-e8e6-446d-a855-46c845f657fa
+layout: saga
+mana_cost: {2}{W}{W}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I — Each player creates three tapped 1/1 white Warrior creature tokens. The tokens are goaded for as long as this Saga remains on the battlefield.
+  II, III — Put a +1/+1 counter on each Warrior creature.
+  IV — You may exile a nontoken creature you control. When you do, exile all Warriors.
+keywords: Goad

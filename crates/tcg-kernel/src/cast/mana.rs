@@ -127,9 +127,10 @@ impl Game {
             if self.activation_forbidden(p, o, true) {
                 continue;
             }
-            if c.is(CardType::Land) && can_tap {
+            if can_tap {
                 for (i, t) in ["plains", "island", "swamp", "mountain", "forest"].iter().enumerate() {
-                    if c.subtypes.iter().any(|s| s == t) {
+                    // A land's own basic land types, or one lent by `abilities-of` (305.6).
+                    if (c.is(CardType::Land) && c.subtypes.iter().any(|s| s == t)) || c.lent_mana & (1 << i) != 0 {
                         out.push((o, ManaAbility::Intrinsic(i as u8)));
                     }
                 }

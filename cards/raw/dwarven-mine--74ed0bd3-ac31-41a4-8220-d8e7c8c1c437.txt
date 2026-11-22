@@ -1,0 +1,9 @@
+name: Dwarven Mine
+oracle_id: 74ed0bd3-ac31-41a4-8220-d8e7c8c1c437
+layout: normal
+mana_cost: 
+type_line: Land — Mountain
+oracle_text:
+  ({T}: Add {R}.)
+  This land enters tapped unless you control three or more other Mountains.
+  When this land enters untapped, create a 1/1 red Dwarf creature token.

@@ -1,0 +1,5 @@
+name: Primitive Etchings
+oracle_id: dddda9a2-dc59-446d-bfc4-3240d12a3654
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you have more than one of these cards on the battlefield, only one card is revealed (both of them reveal the same card). Both of them will trigger if this card is a creature and thereby allow you to draw 2 cards.

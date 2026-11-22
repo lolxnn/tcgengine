@@ -1,0 +1,25 @@
+(card "Hans Eriksson"
+  (oracle-id "8a37ac5c-341b-48ab-9b0b-5ef8bf097aab")
+  (cost {2}{R}{G})
+  (types creature)
+  (supertypes legendary)
+  (subtypes human scout)
+  (pt 1 4)
+  ; Whenever Hans Eriksson attacks, reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your hand. When you put a creature card onto the battlefield this way, it fights Hans Eriksson.
+  ; (You choose a planeswalker that player controls, or none for the player. The fight is a
+  ; reflexive ability, 603.12, rulings 2020-11-10.)
+  (triggered (attacks x (is this))
+    (let dp (defending-player this))
+    (for-each c (top-of-library you 1)
+      (reveal c)
+      (if (holds c creature)
+        (choose w (permanents (and planeswalker (controlled-by dp))) :by you :up-to 1)
+        (if (exists w)
+          (for-each v w
+            (as m (move c :to battlefield :tapped :attacks v))
+            (if (exists m) (reflexive (for-each u m (fight u this)))))
+          :else
+          (as m (move c :to battlefield :tapped :attacks dp))
+          (if (exists m) (reflexive (for-each u m (fight u this)))))
+        :else
+        (move c :to hand)))))

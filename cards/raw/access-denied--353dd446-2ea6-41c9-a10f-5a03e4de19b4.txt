@@ -1,0 +1,7 @@
+name: Access Denied
+oracle_id: 353dd446-2ea6-41c9-a10f-5a03e4de19b4
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. Create X 1/1 colorless Thopter artifact creature tokens with flying, where X is that spell's mana value.

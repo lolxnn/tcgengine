@@ -1,0 +1,5 @@
+name: Minion of the Wastes
+oracle_id: 2593944c-1bde-4307-b3ca-f7ecbeb027c1
+source: Scryfall rulings API
+
+- 2011-01-25 (wotc): The life is paid as Minion of the Wastes enters. If Minion of the Wastes is countered, you don't get the opportunity to pay any life.

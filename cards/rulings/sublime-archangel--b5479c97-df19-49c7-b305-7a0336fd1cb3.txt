@@ -1,0 +1,5 @@
+name: Sublime Archangel
+oracle_id: b5479c97-df19-49c7-b305-7a0336fd1cb3
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): Whenever a creature you control attacks alone, count the number of instances of exalted among permanents you control. After those abilities resolve, that’s how many times the creature will get +1/+1.
