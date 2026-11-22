@@ -293,6 +293,13 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
     else {
         return false;
     };
+    // An ability word in italics ("<i>Parley"): we keep no ability words (207.2c, they have no
+    // rules meaning), so it names the card's activated ability when it has only one.
+    if t.starts_with("<i>") && !t.contains(':') {
+        let activated =
+            d.abilities.iter().filter(|a| matches!(a.unhidden(), tcg_ir::Ability::Activated { .. })).count();
+        return activated == 1;
+    }
     let ours = norm(&cost_text(cost));
     if norm(t).starts_with("equip") {
         return format!("{program:?}").contains("Attach")
@@ -556,6 +563,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     // An "any number" object choice being answered from the scripted targets: when they run out,
     // XMage's test player stops (Plow Through Reito's "up to" lands; surveil's graveyard).
     let mut picking_targets = false;
+    // The name last scripted in a run of object choices: one name for a choice of several
+    // ("sacrifice two permanents", choice "Mountain") keeps choosing that name while it can.
+    let mut last_pick: Option<String> = None;
     // A target was chosen with no scripted answer (XMage's test player decides those itself).
     let mut guessed = false;
     // The face a scripted cast asked for ("Treats to Share" is Curious Pair's Adventure).
@@ -570,10 +580,18 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         let Some(p) = g.pending().cloned() else { break };
         let (turn, st) = (g.turn_number(), g.step().unwrap_or(Step::Untap));
         // XMage stops at a step once what triggered at its beginning has resolved (an end-step
-        // draw has happened at END_TURN): at the stop step itself, only with an empty stack.
+        // draw has happened at END_TURN): at the stop step itself, only with an empty stack, and
+        // once the actions scripted for that step are done (tests script some there: Planar
+        // Void casts its Bolt in the precombat main phase it stops at).
         let at = (turn, order(st));
         let goal = (stop.0, order(stop.1));
-        if at > goal || (at == goal && g.stack_len() == 0) {
+        let pending_here = actions
+            .iter()
+            .any(|a| !a.done && a.turn == turn && a.step == st && !matches!(a.act, Act::Wait | Act::WaitOne(_)));
+        // (At a priority decision: one taken before it, such as ordering triggers, puts them on
+        // the stack.)
+        let quiet = g.stack_len() == 0 && matches!(p.kind, DecisionKind::Priority);
+        if at > goal || (at == goal && quiet && !pending_here) {
             break;
         }
         g.legal(&mut buf);
@@ -983,10 +1001,16 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     Some(Tgt::Card(c)) => Some(c.clone()),
                     _ => None,
                 });
-                let hit = want
-                    .as_ref()
-                    .and_then(|w| legal.iter().find(|r| matches!(r, Response::Object(o) if named(&g, *o, w))).cloned());
-                if hit.is_some() {
+                let by_name =
+                    |w: &String| legal.iter().find(|r| matches!(r, Response::Object(o) if named(&g, *o, w))).cloned();
+                let mut hit = want.as_ref().and_then(by_name);
+                if hit.is_some() && matches!(choices[pl.0 as usize].front(), Some(Choice::Name(_))) {
+                    last_pick = want.clone();
+                } else if hit.is_none() && want.is_none() {
+                    // (Taken from no queue: nothing to pop.)
+                    hit = last_pick.as_ref().and_then(by_name);
+                }
+                if hit.is_some() && want.is_some() {
                     if matches!(choices[pl.0 as usize].front(), Some(Choice::Name(_))) {
                         choices[pl.0 as usize].pop_front();
                     } else {
@@ -1188,6 +1212,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         after_x = matches!(p.kind, DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. });
         if !matches!(p.kind, DecisionKind::ChooseObject { .. }) || r == Response::Done {
             picking_targets = false;
+            last_pick = None;
         }
         if g.respond(p.id, r.clone()).is_err() {
             return Outcome::Error(format!("illegal response {r:?}"));

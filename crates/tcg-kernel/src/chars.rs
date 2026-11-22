@@ -1015,8 +1015,15 @@ impl Game {
                     }
                     _ => 0,
                 };
-                // The card of the effect's source, for `GrantOwn`.
-                let own_card = self.state.object(inst.ctx.this).map(|o| o.card);
+                // The card of the effect's source, for `GrantOwn` and inline grants: as it last
+                // existed when it has left its zone (608.2h: a resolved spell's effect grants
+                // after the spell is in the graveyard; the grant was dropped: Arm with Aether,
+                // found by XMage).
+                let own_card = self
+                    .state
+                    .object(inst.ctx.this)
+                    .map(|o| o.card)
+                    .or_else(|| self.state.lki(inst.ctx.this).map(|l| l.card));
                 // A grant's arguments: evaluated for this object (`it`), from the effect's
                 // bindings; a resolving effect's were fixed when it began (611.2c).
                 let grant_args: Vec<crate::value::Value> = match m {

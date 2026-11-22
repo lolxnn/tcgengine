@@ -5,9 +5,7 @@ copy/PhantasmalImageTest.java::testCopiedSteelHellkite	runner: the scripted "X=0
 abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: the trigger-order choice "Soulbond" is ignored
 continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0
 single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runner: a name queued for a choice the engine made itself is spent on a later yes/no
-asthough/AlchemistsRefugeTest.java::testCastAsThoughHasFlash	to investigate (the activation now matches; the cast as though it had flash doesn't happen)
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
-abilities/keywords/ParleyTest.java::testTwoMana	runner: the activation text "<i>Parley" keeps its HTML tag and matches nothing
 abilities/keywords/PrepareTest.java::alreadyPreparedPermanentCanStillPayPrepareAbilityCost	to investigate (newly runnable with tier 2)
 abilities/keywords/PrototypeTest.java::testColorCostReduction	engine: castability doesn't apply cost reductions to the prototype cost (601.2f)
 abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility	engine: losing all abilities (later timestamp) doesn't remove an ability granted earlier by another permanent (613.7)
@@ -22,13 +20,8 @@ single/clu/SludgeTitanTest.java::testBoth_ChooseTwo	runner: the choice "A^B" (tw
 single/mh3/GristVoraciousLarvaTest.java::test_CastGravecrawler_Trigger	to investigate (newly runnable with tier 2: cast from the graveyard)
 single/msc/ExtractPowerTest.java::test_CastOwnAndOpponentsCardsWithoutPaying	runner: face-down exiled cards can't be named in the script
 single/msc/ExtractPowerTest.java::test_PlayLand_AndCastOnLaterTurn	runner: face-down exiled cards can't be named in the script
-single/nph/ArmWithAetherTest.java::testNoncombatDamage	runner: actions scripted in the stop step never run
 single/snc/BallroomBrawlersTest.java::testBothLifelink	runner: a keyword chosen by name ("lifelink") isn't applied
 single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness	owner decision: "last turn" on turn 1 (we transform in the first upkeep; XMage doesn't)
 single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat	engine: simultaneous combat damage from several sources should trigger once per source (510.2)
-single/uds/PhyrexianNegatorTest.java::test_Trigger_NonCombat	runner: one scripted name for a two-object choice; the rest is the first legal object
-single/usg/PlanarVoidTest.java::doesntTriggerForItself	runner: actions scripted in the stop step never run
-single/usg/PlanarVoidTest.java::triggersForOthers	runner: actions scripted in the stop step never run
 single/who/TheWarGamesTest.java::test_SimplePlay_Exile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
 single/who/TheWarGamesTest.java::test_SimplePlay_NoExile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
-single/znr/YasharnImplacableEarthTest.java::canSacrificeLandToActivate	runner: actions scripted in the stop step never run

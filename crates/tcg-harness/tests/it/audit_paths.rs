@@ -2468,3 +2468,38 @@ fn drawing_makes_an_ability_not_a_mana_ability() {
     d.pay(vec![]);
     assert_eq!(d.game.stack_len(), 1, "the ability is on the stack");
 }
+
+/// 613.1f, 603.2: a triggered ability granted until end of turn by a resolved spell triggers for
+/// the creature that has it (Arm with Aether; found by XMage).
+/// CR: 603.2, 611.2a
+#[test]
+fn trigger_granted_by_a_resolved_spell_fires() {
+    let src = r#"(card "Arm" (cost {0}) (types sorcery)
+  (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you)))
+    (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents))) (gain-life you 5)))))))
+(card "Pinger" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost (tap)) (target t (players)) (damage this 1 t)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { library: Some(vec!["Arm"; 30]), battlefield: vec!["Pinger"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
+    d.cast(P0, "Arm", &[], vec![]);
+    d.answer(Response::Pass);
+    d.answer(Response::Pass);
+    assert_eq!(d.game.stack_len(), 0, "Arm resolved");
+    let pinger = d.find(P0, "Pinger", true);
+    d.activate(pinger);
+    d.answer(Response::Target(tcg_kernel::TargetChoice::Player(P1)));
+    d.pay(vec![]);
+    for _ in 0..10 {
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::YesNo { .. } => d.answer(Response::Bool(true)),
+            _ => break,
+        }
+    }
+    assert_eq!(d.game.life(P1), 19);
+    assert_eq!(d.game.life(P0), 25, "the granted trigger resolved");
+}

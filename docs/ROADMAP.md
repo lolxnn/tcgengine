@@ -60,21 +60,28 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**XMage failures of ours** (`scripts/xmage-known.txt` has the tests and reasons):
+**XMage failures of ours** (2026-11-22: 766 of 792 runnable pass; `scripts/xmage-known.txt` has
+each failing test and its reason):
 - Engine:
-  - an Adventure cast from the top of the library is judged by the card, not the Adventure face
-    (601.3e; Melek);
-  - tokens created inside a prevention's `:then` don't appear (Hostility);
-  - `abilities-of` misses a basic land type's built-in mana ability (305.6; Steward of the
-    Harvest).
-- Test runner:
-  - "Cast X" inside an activate step;
-  - the scripted X of an activation;
-  - the trigger-order choice;
-  - a noncreature's P/T (we report none, XMage asserts 0/0);
-  - a name queued for a choice the engine made itself.
-- Not yet investigated: Alchemist's Refuge (cast as though it had flash), one Plow Through Reito
-  test.
+  - a generic cost reduction doesn't reduce a monocolored hybrid {2/W} paid as {2};
+  - castability doesn't apply cost reductions to a prototype cost (601.2f);
+  - losing all abilities (later timestamp) doesn't remove an ability granted earlier by another
+    permanent (613.7);
+  - `(copy-of t)` after t left the battlefield reads no last known information (608.2h; Mimic Vat);
+  - `(new-object s)` misses a card that went to exile instead of the graveyard (It That Betrays);
+  - a copy entering doesn't make the copied card's as-enters choice (614.12);
+  - simultaneous combat damage from several sources should trigger "is dealt damage" once per
+    source (510.2; Phyrexian Negator);
+  - `is_mana_ability` checks the effect for 605.1a's "moves a card to or from a library", not the
+    cost.
+- Test runner: a scripted "no" for an optional object choice; "A^B" choices; a keyword chosen by
+  name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
+  P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
+- Not yet investigated: one Plow Through Reito test, Prepare (already prepared), Grist casting Gravecrawler, Esika's back face.
+- Owner decisions: "last turn" on turn 1 (we transform Sage of Ancient Lore in the first upkeep;
+  XMage doesn't; the CR doesn't say); digital-only mechanics (seek, conjure: Jukai Liberator,
+  Wingsteed Trainer) are gap rows with no rule: quarantine them in
+  `docs/corpus/problematic-cards.md`?
 
 **Defects and doubts found in conversion, not yet handled:**
 - 14 cards read `(holds X PRED)` on an object that may have left its zone; "if it was a …" needs

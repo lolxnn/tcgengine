@@ -591,7 +591,10 @@ impl Game {
     pub(crate) fn counters_on(&self, id: ObjectId, kind: &str) -> u32 {
         match self.state.object(id) {
             Some(o) => count_kind(&o.counters, kind),
-            // 608.2h: a departed object's counters as it last existed.
+            // 608.2h: a departed object's counters as it last existed, for a resolving spell or
+            // ability. A continuous effect computed now reads the object as it is: gone, with no
+            // counters (Gutter Grime's Oozes become 0/0 when it leaves, ruling 2011-09-22).
+            None if self.projecting.get() => 0,
             None => self.state.lki(id).map_or(0, |l| count_kind(&l.counters, kind)),
         }
     }

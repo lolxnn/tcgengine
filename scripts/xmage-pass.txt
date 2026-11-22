@@ -59,6 +59,7 @@ abilities/keywords/KickerWithFlashbackTest.java::test_SimpleKicker
 abilities/keywords/MorphTest.java::testCastMorphCreatureWithoutMorph
 abilities/keywords/MorphTest.java::test_LandWithMorph_PlayLand
 abilities/keywords/ParleyTest.java::testNothingHappens
+abilities/keywords/ParleyTest.java::testTwoMana
 abilities/keywords/PersistTest.java::testInteractionWithLifelink
 abilities/keywords/PersistTest.java::testMeliraSylvokOutcast
 abilities/keywords/PlotTest.java::TestSharpshooterTrigger
@@ -158,6 +159,7 @@ abilities/other/PaupersCageTest.java::test_OpponentHaveFewCards
 abilities/other/PaupersCageTest.java::test_OpponentHaveFewCardsMultipleTurns
 abilities/other/PaupersCageTest.java::test_TooManyCards
 abilities/other/PaupersCageTest.java::test_YouHaveFewCards
+asthough/AlchemistsRefugeTest.java::testCastAsThoughHasFlash
 asthough/AlchemistsRefugeTest.java::testEffectOnlyForOneTurn
 asthough/AlchemistsRefugeTest.java::testNoCastPossibleOnOpponentsTurn
 asthough/YevaNaturesHeraldTest.java::testEffectGetRemovedOnExile
@@ -588,6 +590,7 @@ single/msc/ThorAsgardsAvengerTest.java::test_OpponentPermanentGetsOneMore_OwnDoe
 single/msc/ThorAsgardsAvengerTest.java::test_OtherSourceDealsOneMore_ThorItselfDoesNot
 single/nem/ParallaxWaveTest.java::testFirstAndSecondExileHandlingOfItself
 single/nem/ParallaxWaveTest.java::testFirstExileHandlingOfItself
+single/nph/ArmWithAetherTest.java::testNoncombatDamage
 single/nph/NornsAnnexTest.java::testNornsAnnex
 single/nph/PhyrexianIngesterTest.java::test_BlinkInResponse
 single/nph/PhyrexianIngesterTest.java::test_DestroyInResponse
@@ -698,6 +701,9 @@ single/tsp/PhantomWurmTest.java::test_Blocked_ThenBolt
 single/tsp/PhantomWurmTest.java::test_Bolt_ThenBolt
 single/tsp/WeatherseedTotemTest.java::testCreature
 single/tsp/WeatherseedTotemTest.java::testNonCreature
+single/uds/PhyrexianNegatorTest.java::test_Trigger_NonCombat
+single/usg/PlanarVoidTest.java::doesntTriggerForItself
+single/usg/PlanarVoidTest.java::triggersForOthers
 single/woe/AshPartyCrasherTest.java::celebrationBearThenItself
 single/woe/AshPartyCrasherTest.java::celebrationDoubleBear
 single/woe/AshPartyCrasherTest.java::celebrationItselfAndBear
@@ -712,6 +718,7 @@ single/wth/UrborgStalkerTest.java::test_YourUpkeep
 single/xln/DeadeyeTormentorTest.java::testConditionFalse
 single/xln/DeadeyeTormentorTest.java::testConditionTrue
 single/zen/BlazingTorchTest.java::testCard
+single/znr/YasharnImplacableEarthTest.java::canSacrificeLandToActivate
 split/CastSplitCardsWithFlashbackTest.java::test_Flashback_Simple
 targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbilityNotSpell_NimbleObstructionist
 targets/TargetActivatedOrTriggeredAbilityTest.java::test_CounterAbility_NimbleObstructionist
