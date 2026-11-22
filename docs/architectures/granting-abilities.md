@@ -1,8 +1,9 @@
 # Granting and removing abilities: self-modifying programs
 
-*Opinion, 2026-11-18. Option B accepted in review; four corrections applied (see the end).
-Status: implemented 2026-11-18 (commits b5c2f69, 44de37c, 5141233, 9c6e0d6); see
-"Implementation notes" at the end.*
+*The design of granted abilities, as built. Written as an opinion on 2026-11-18 (it was
+`docs/opinions/granting-abilities.md`); option B was accepted in review with four corrections
+(see the end) and implemented the same day (commits b5c2f69, 44de37c, 5141233, 9c6e0d6); see
+"Implementation notes" at the end. Code and the card-conversion skill cite it.*
 
 ## The problem, named
 
@@ -242,12 +243,15 @@ Deviations and limits, to revisit:
 - **Redundancy** is decided by equality, not by a per-keyword flag: an identical keyword
   instance (same name, same arguments) is redundant; one with other arguments is another.
   That is right for evasion and static keywords (702.9c) and for protection from different
-  qualities (702.16g), but **two grants of a triggered keyword** (exalted, prowess) should
-  each trigger; today the second is dropped. Needs the flag when such a keyword is defined.
-- **Keyword parameter types**: mana, int, object, objects, player. Predicate-valued
-  parameters (protection from X, landwalk of a type) are not yet values; protection stays a
+  qualities (702.16g). **Two grants of a triggered keyword** (exalted, cascade, annihilator)
+  each trigger: a keyword whose definition has a triggered ability is never redundant (since
+  2026-11-21, commit b9e946a).
+- **Keyword parameter types**: mana, int, object, objects, player, and since then `pred`
+  (`affinity for artifacts`) and `cost` (ward, escape, buyback, plot). Protection stays a
   modification with a literal predicate.
 - **Printed keyword arguments** must be constants (a compile-time literal).
 - **Closure capture** takes every binding in scope, not only those the ability uses (simple
   and correct; slightly larger arguments).
 - **Flashback costs** other than mana (sacrifice, tap creatures) are rejected for now.
+
+(This list was last checked against the code on 2026-11-22.)

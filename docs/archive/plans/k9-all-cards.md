@@ -2,13 +2,13 @@
 
 Status: **draft for decision** (2026-11-20). The strategy for the rest of the project: how about
 31,500 more Oracle cards become playable or are rejected with a named gap, and when the work is
-done. Revision 3 takes in the second outside review (`docs/opinions/k9-fable.md`, of
-`docs/k9-briefing.md`) and the coordinator's assessment of it, and corrects the numbers of
+done. Revision 3 takes in the second outside review (`docs/archive/opinions/k9-fable.md`, of
+`docs/archive/k9-briefing.md`) and the coordinator's assessment of it, and corrects the numbers of
 revision 2, which mixed two versions of the certain-gap detector.
 
-Sources: K8's measurements (`docs/plans/k8-corpus-analysis.md`, `cards/probe/`,
-`scripts/corpus-estimate.py`); the reviews (`docs/opinions/corpus-strategy-fable.md`,
-`docs/opinions/k9-fable.md`).
+Sources: K8's measurements (`docs/archive/plans/k8-corpus-analysis.md`, `cards/probe/`,
+`scripts/corpus-estimate.py`); the reviews (`docs/archive/opinions/corpus-strategy-fable.md`,
+`docs/archive/opinions/k9-fable.md`).
 
 **How to read it.** §1 is the decision. §2 is what we know. §3 is what changed since revision 2
 and why. §4 compares the options. §5–§11 are the plan, in the order it runs. §12–§15 are

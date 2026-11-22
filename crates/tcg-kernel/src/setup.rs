@@ -93,7 +93,7 @@ pub struct Options {
     pub scenario: bool,
 }
 
-/// 903: the Commander variant's settings (docs/plans/commander.md).
+/// 903: the Commander variant's settings (docs/architectures/commander.md).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct CommanderOptions {
     /// 903.7: each player's starting life total.

@@ -33,7 +33,7 @@ pub enum AbilityRef {
     Keyword(String),
 }
 
-/// One ability an object has (docs/opinions/granting-abilities.md): a definition, the values
+/// One ability an object has (docs/architectures/granting-abilities.md): a definition, the values
 /// of its parameters (captured referents included), and where it came from. Its identity
 /// is (object, definition, provenance), never the arguments.
 #[derive(Clone, PartialEq, Eq, Debug)]

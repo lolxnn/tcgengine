@@ -1,4 +1,4 @@
-# K8 probe sample, seed 20261119 (scripts/probe.py draw; docs/plans/k8-corpus-analysis.md §3)
+# K8 probe sample, seed 20261119 (scripts/probe.py draw; docs/archive/plans/k8-corpus-analysis.md §3)
 # oracle_id	name	probe	era	half	batch
 1650d85f-4c65-429d-8952-f68b62935a55	Belbe's Armor	A	1993-2002	1	h1-01
 588a5bac-dcad-410e-8878-0230500c2e3a	Blurred Mongoose	A	1993-2002	1	h1-01

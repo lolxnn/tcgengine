@@ -137,7 +137,7 @@ Draft (903.13, a host concern). Their rules hooks are the same options.
 3. **C4: Commander random games in the gate.** They would be the strongest check of the variant,
    but they add to the gate's time. Recommended: a few (for example 10) four-player games.
 
-## 8. Status (2026-11-20)
+## 8. Status (2026-11-20, updated 2026-11-22)
 
 Built, each with tests, CR notes and the gate (commits e275feb to 0136aa0):
 - **C0:** the command zone lets only emblems' abilities, and those marked `:zone command`, function.
@@ -151,9 +151,13 @@ Built, each with tests, CR notes and the gate (commits e275feb to 0136aa0):
   - seven cards: Command Tower, Arcane Signet, Commander's Insignia, Angelic Field Marshal,
     Bastion Protector, Arahbo, Roar of the World. Also two test-only partner cards.
 
-Left for the census: converting the corpus's commander cards with this vocabulary.
-- **Commander ninjutsu (1 card)** waits for ninjutsu.
-- **Brawl and Commander Draft** are later options.
+**C3, the census:** done after this was written (census slices c1–c6, commits c85dcd9 to 7142851;
+reviews in `cards/census/review-c*.md`). Commander ninjutsu is covered by ninjutsu, which is built.
+
+Still open (2026-11-22; tracked in `cards/gaps.tsv` and `docs/ROADMAP.md`):
+- `prose/commander-designation`, `prose/commander-color-identity`,
+  `prose/commander-tax-alternative-payment`;
+- **Brawl and Commander Draft** as options.
 
 Recorded bounds:
 - **Random decks:** Commander random games use random 99-card decks without deck checks (the pool

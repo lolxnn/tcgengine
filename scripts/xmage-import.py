@@ -3,7 +3,7 @@
 
 XMage's tests are written from real games by its community: set up a board, script casts,
 attacks and choices by turn and step, stop, assert. They are an outside oracle for this engine
-(docs/opinions/engine-and-calibration.md, review §4). This script reads the Java test methods of
+(docs/archive/opinions/engine-and-calibration.md, review §4). This script reads the Java test methods of
 two-player test classes (CardTestPlayerBase) and writes one form per test method:
 
   (test "File.java::method"

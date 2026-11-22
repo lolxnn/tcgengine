@@ -1,8 +1,8 @@
 # K8: conclusions
 
 *2026-11-20. What two days of analysis (K8, 2026-11-19 and 20) established, what it changed, and
-what comes next. The detail is in `docs/plans/k8-corpus-analysis.md` (the analysis),
-`docs/plans/k9-all-cards.md` (the plan it produced), `docs/k9-briefing.md` (a self-contained
+what comes next. The detail is in `docs/archive/plans/k8-corpus-analysis.md` (the analysis),
+`docs/archive/plans/k9-all-cards.md` (the plan it produced), `docs/archive/k9-briefing.md` (a self-contained
 summary for outside readers) and the two outside reviews in `docs/opinions/`.*
 
 ## 1. The question

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """K8 T5, the probe runner: a stratified random sample of the corpus, converted by agents that
 can't change the language, as the measurement of what the engine supports.
-(standard library only; docs/plans/k8-corpus-analysis.md §2, §3)
+(standard library only; docs/archive/plans/k8-corpus-analysis.md §2, §3)
 
     scripts/probe.py draw [--seed N]        draw the sample (once): cards/probe/sample.tsv
     scripts/probe.py import                 write cards/raw and cards/rulings for the sample
@@ -111,7 +111,7 @@ def draw(seed):
             r['batch'] = f'h{half}-{1 + i * n_batches // len(mine):02d}'
     os.makedirs(REPORTS, exist_ok=True)
     with open(SAMPLE, 'w', encoding='utf-8') as f:
-        f.write(f'# K8 probe sample, seed {seed} (scripts/probe.py draw; docs/plans/k8-corpus-analysis.md §3)\n')
+        f.write(f'# K8 probe sample, seed {seed} (scripts/probe.py draw; docs/archive/plans/k8-corpus-analysis.md §3)\n')
         f.write('# oracle_id\tname\tprobe\tera\thalf\tbatch\n')
         for r in sorted(rows, key=lambda r: (r['batch'], r['card']['name'])):
             c = r['card']
@@ -145,7 +145,7 @@ def import_sample():
     print(f'{written} raw files written, {kept} already there (0 API requests)', file=sys.stderr)
 
 
-PROMPT = """You are a batch conversion agent for the K8 probe (docs/plans/k8-corpus-analysis.md). Your
+PROMPT = """You are a batch conversion agent for the K8 probe (docs/archive/plans/k8-corpus-analysis.md). Your
 conversions measure what the card language supports today, so the rules below matter more than
 converting every card.
 

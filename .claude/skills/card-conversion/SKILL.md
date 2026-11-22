@@ -82,7 +82,7 @@ set's gaps from the highest count down. When a card is blocked, add its pattern.
   of forms: `rg -n '"form-name" =>' crates/tcg-lang/src/compile/`.
   `docs/architectures/ir-v2.md` describes the IR and its semantics; `docs/code-map.md` says
   where everything else is (the kernel procedure behind a verb, castability, the mana math).
-  (`docs/card-authoring.md` describes the old v0.3 language: don't use it.)
+  (`docs/archive/card-authoring.md` describes the old v0.3 language: don't use it.)
 
 ## Format examples
 
@@ -179,7 +179,7 @@ dealt this way" is `(excess-damage X)` after the damage.
 `(unlocked-doors (permanents (and (subtype room) (controlled-by you))))`. See Bottomless Pool //
 Locker Room.
 
-**Granting abilities** (docs/opinions/granting-abilities.md):
+**Granting abilities** (docs/architectures/granting-abilities.md):
 - a keyword: `(add-ability (keyword flying))`; with arguments: `(keyword flashback {2}{U})`,
   `(add-ability (keyword flashback (mana-cost-of it)))`;
 - a quoted ability, inline: `(add-ability (activated (cost (tap) (sacrifice b (permanents
@@ -211,7 +211,7 @@ BLOCKED (n):
   general construct, named after the rules concept> (CR <rule>) — also needed by: <other cards
   in the batch>
   List **every** missing construct of the card, one per line, not only the first found: an
-  unlock estimate needs the full set (docs/plans/k8-corpus-analysis.md).
+  unlock estimate needs the full set (docs/archive/plans/k8-corpus-analysis.md).
 - …
 PRELUDE PROPOSALS: (defverb/defselector/defkeyword …) written from existing constructs, with
   the cards that would use them

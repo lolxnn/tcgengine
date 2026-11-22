@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K8 T6, the estimators: what the probe says about the whole corpus, and in what order to build.
-(standard library only; docs/plans/k8-corpus-analysis.md §2, §4)
+(standard library only; docs/archive/plans/k8-corpus-analysis.md §2, §4)
 
     scripts/corpus-estimate.py [--top N]
 

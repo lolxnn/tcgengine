@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K8, certain gaps: what blocks a card for sure, read from Scryfall's structured fields, ranked.
-(standard library only; docs/plans/k8-corpus-analysis.md §1, §2)
+(standard library only; docs/archive/plans/k8-corpus-analysis.md §1, §2)
 
     scripts/certain-gaps.py [--top N]
 

@@ -36,7 +36,7 @@ are deliverables.
 ### 2.1 Lineage
 
 The design (`docs/architectures/v0.5.md`, from the research in `docs/adr/`) is not new in its
-parts. It takes what independent engines converged on (`docs/adr/prior-art.md`,
+parts. It takes what independent engines converged on (`docs/archive/adr/prior-art.md`,
 `representation-and-execution-model.md`):
 
 - **a thin rules kernel and cards as data** (Arena's Game Rules Engine "knows only the basic rules";
@@ -318,12 +318,12 @@ Not a plan; what the analysis points to.
 ## 7. Where to look
 
 - Architecture: `docs/architectures/v0.5.md` (§5 kernel, §7 authoring pipeline, §9.4 evidence),
-  `docs/architectures/ir-v2.md` (the language), `docs/adr/prior-art.md`.
+  `docs/architectures/ir-v2.md` (the language), `docs/archive/adr/prior-art.md`.
 - Code: `docs/code-map.md`, then the files it points to.
-- The rounds: `docs/reports/2026-11-21-overnight.md`; census reviews `cards/census/review-*.md`;
+- The rounds: `docs/archive/reports/2026-11-21-overnight.md`; census reviews `cards/census/review-*.md`;
   costs `cards/census/costs.tsv`; gaps `cards/gaps.tsv`.
 - Rulings: `cards/rulings/*.txt`; tests per rule: `cargo cr refs RULE`.
-- Earlier opinions: `docs/opinions/corpus-strategy.md`, `docs/opinions/k9-fable.md`.
+- Earlier opinions: `docs/archive/opinions/corpus-strategy.md`, `docs/archive/opinions/k9-fable.md`.
 
 ---
 
@@ -341,7 +341,7 @@ places. What each became, measured the same day:
    first** (token creation vs entering, the free cast vs the full cast, chosen- vs fixed-color
    mana, a replacement's substitute move). Unlike "ordinary mechanics meeting", **this boundary
    can be drawn a priori**, which contradicts §4.3 in part. *Done:* an audit of every
-   rules-visible event's producers (`docs/reports/2026-11-21-path-audit.md`,
+   rules-visible event's producers (`docs/archive/reports/2026-11-21-path-audit.md`,
    `scripts/event-producers.py`) found nine suspects; the five tested were all real and are
    fixed (tokens now enter the battlefield by the same move as everything else; tap/untap
    respect state; land mana obeys "can't activate"; "can't win" is enforced; life can't be paid

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K8 M1: score predictors of "this card needs a construct we don't have" against history.
-(standard library only; docs/plans/k8-corpus-analysis.md §1, §4)
+(standard library only; docs/archive/plans/k8-corpus-analysis.md §1, §4)
 
     scripts/backtest-predictors.py
 

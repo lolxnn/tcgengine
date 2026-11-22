@@ -3,14 +3,14 @@
 Status: **draft, revision 4** (2026-11-19). Revision 2 found that text analysis can't predict
 what the engine supports; revision 3 added the measurements that shape the method (era, certain
 gaps, calibration, the tail, throughput). Revision 4 takes in the outside review
-(`docs/opinions/corpus-strategy-fable.md`, of `docs/opinions/corpus-strategy.md`) and the
+(`docs/archive/opinions/corpus-strategy-fable.md`, of `docs/archive/opinions/corpus-strategy.md`) and the
 multiplayer work done meanwhile: see §8, which overrides the sections above where they differ.
 
 K7 closed as the MVP: Magic 2012, Scars of Mirrodin, Mirrodin Besieged, New Phyrexia and
 Innistrad, about 1,000 Oracle cards, all playable or rejected with a named gap. K8 builds the
 tools and the statistics that decide how to do the rest of Magic; its product is a strategy, not
 cards. K9 carries it out over the corpus: `legal:commander OR restricted:vintage`, 32,659 Oracle
-cards, of which we play 1,046 and 31,613 remain. This plan supersedes `docs/plans/next-sets.md`
+cards, of which we play 1,046 and 31,613 remain. This plan supersedes `docs/archive/plans/next-sets.md`
 for everything after K7.
 
 The numbers below come from Scryfall's `oracle_cards` and `default_cards` bulk files
@@ -225,7 +225,7 @@ probe's cards are each playable or blocked with every gap named by registry id; 
 check (§8, M1) meets its thresholds; the first half's estimates have been scored against the
 second, with the errors stated; every corpus card has a known or estimated status; the renderer
 has been run over every converted card, with the false-playables found fixed; each spike of §8 has
-ended in a failing test and a diff estimate; and `docs/plans/k9-all-cards.md` gives the construct
+ended in a failing test and a diff estimate; and `docs/archive/plans/k9-all-cards.md` gives the construct
 order with its coverage curve, the discovery curve per stratum, the forecast with its range, the
 review plan, the quarantine list, and the census-or-constructs choice.
 

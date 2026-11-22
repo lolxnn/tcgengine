@@ -1,6 +1,6 @@
 # Duplicated-path audit (2026-11-21)
 
-A review of the opinion `docs/opinions/engine-and-calibration.md` (an outside read, without the
+A review of the opinion `docs/archive/opinions/engine-and-calibration.md` (an outside read, without the
 code) noticed that several of the session's defects had one shape: **a rules event produced by
 two code paths, where the second lost a property of the first** (token creation vs entering;
 the free cast vs the full cast; chosen-color vs fixed-color mana; a replacement's substitute

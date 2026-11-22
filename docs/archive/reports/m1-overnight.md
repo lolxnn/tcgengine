@@ -1,6 +1,6 @@
 # M1 overnight: ten constructs, measured
 
-*2026-11-20, 02:14–03:20 CET, unattended. Phase M1 of `docs/plans/k9-all-cards.md`: build about
+*2026-11-20, 02:14–03:20 CET, unattended. Phase M1 of `docs/archive/plans/k9-all-cards.md`: build about
 ten constructs the K9 way, retry the probe cards they unblock, and record what each cost. The
 per-construct data is in `cards/ledger.tsv`; the tests are in
 `crates/tcg-harness/tests/it/m1_constructs.rs`. Fifteen local commits (with this report), none pushed.*
@@ -116,7 +116,7 @@ The second, blind conversion of six cards I had written matched my compiled IR e
 For Sandbender Scavengers the agent wrote "you may exile it" as an optional cost, while I wrote it
 as an effect whose result is checked. The two behave the same in play, so I count this as a
 question of idiom, not a defect: "when you do" follows an action, which favours mine. The agent's
-report and doubts are in `docs/reports/m1-retry.json`.
+report and doubts are in `docs/archive/reports/m1-retry.json`.
 
 **For the build order:** the unlock counts rest on gap lists that are about 92% complete per card,
 so a per-card unlock estimate should be discounted by about that much.

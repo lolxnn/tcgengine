@@ -1,5 +1,10 @@
 # Stress catalog (K0)
 
+> A frozen record from 2026-11-17, still in use: the tests in `crates/tcg-harness/tests/it/k3.rs`
+> and `k4*.rs` take their expected results from these traces, and CR notes cite its findings
+> (S1–S15). The IR snippets are as written then and aren't kept in step with the language; the
+> cards themselves are in `cards/oracle/` (`cards/sets/stress.tsv`).
+
 Status: **K0 deliverable 2** of `docs/architectures/v0.5.md` (§9.3). Each entry is written in IR v2
 (`docs/architectures/ir-v2.md`) and traced on paper through the v0.5 kernel. The verdict says
 whether the card needs only **vocabulary** (prelude or IR forms) or a **mechanism** (something

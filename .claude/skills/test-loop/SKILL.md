@@ -21,7 +21,7 @@ description: CORE development skill. How to build and run tests in tcgengine: ca
 
 - **By name:** `cargo nextest run --release -p tcg-harness --test it -- audit_paths` takes a
   substring of the test path. You can give several filters
-  (`-- audit_paths::modal xmage properties::random`). nextest's `-E 'test(/regex/)'` filtersets
+  (`-- audit_paths::modal commander properties::random`). nextest's `-E 'test(/regex/)'` filtersets
   also work.
 - **The quick tier:** `scripts/check.sh quick FILTER` builds the CLI, runs `tcg check` on changed
   cards, and runs the harness tests matching FILTER under nextest. It takes seconds; use it while
@@ -34,6 +34,7 @@ description: CORE development skill. How to build and run tests in tcgengine: ca
 A test that plays many independent random games should spread them across cores:
 
 ```rust
+// `seeds(30)` is the test file's own helper: 30 seeds, or TCG_SEEDS when it is set.
 let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
     // one deterministic game per seed; assert with the seed in the message
 });
@@ -60,22 +61,44 @@ let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
 
 ## The gate (before every commit)
 
-`scripts/check.sh commit` runs the code map, fmt, clippy, the tests (nextest, 150 random games),
-`cargo cr check`, golden native == wasm, and the bench. It takes about 40 s warm.
+`scripts/check.sh commit` runs, in this order: the code map check, fmt (it formats the code),
+clippy, the tests (nextest, 150 random games), `cargo cr check`, the XMage ratchet, golden
+native == wasm, and the bench. It takes about 40 s warm.
 
-- **Commit only if the script itself exits 0.** Read its `gate exit N`; never grep the output for
-  "green".
+- **Commit only if the script itself exits 0.** Read its exit code (`echo $?` right after it);
+  never grep the output for "green".
 - If the code map step fails, run `python3 -I scripts/code-map.py` and rerun the gate.
+- Never commit `web/package-lock.json`.
 
-## XMage ratchet (in the commit gate)
+## XMage: an outside check, and a ratchet in the gate
 
-`scripts/check.sh commit` runs `tcg xmage` (about 0.3 s) and `scripts/xmage-ratchet.py`. The step
-fails when a test in `scripts/xmage-pass.txt` stops passing, or when any test fails or errors.
-New passes are added to that list automatically, so commit it with your change. A failure is
-judged against the Comprehensive Rules, not obeyed. XMage is a strong outside check, not the
-spec: fix the engine or the card, or put the test in `scripts/xmage-disputed.txt` with the rule
-that shows XMage is wrong. Never special-case the engine to pass a test. To see one test:
-`tcg xmage --only NAME --show`, with `TCG_XMAGE_TRACE=1` for every decision.
-A failure of ours that isn't fixed yet (an engine or runner bug) can go in `scripts/xmage-known.txt`
-with the reason. The ratchet then allows it but lists it on every run; when the test passes, delete
-the line.
+XMage's unit tests are small scripted two-player games with exact expected results, written
+independently of us. They are a strong outside check, **not the specification**.
+
+- **Setup (once).** `scripts/xmage-import.py` translates the Java tests of a sparse clone of
+  `magefree/mage` in `target/xmage/repo` (only
+  `Mage.Tests/src/test/java/org/mage/test/cards`) into `target/xmage/tests.sx`. Without that
+  file the gate skips the ratchet step.
+- **Run.** `./target/release/tcg xmage` takes about 0.3 s and writes `target/xmage/report.tsv`.
+  Each test is one of: pass, fail, error (a panic, with its message), ambiguous (the runner
+  guessed a target), disputed, missing (a card isn't playable yet), unsupported (the translator
+  can't express the test).
+- **One test.** `./target/release/tcg xmage --only NAME --show` prints why it failed.
+  `TCG_XMAGE_TRACE=1` adds every decision and the answer given; `TCG_XMAGE_LOG=1` adds the
+  game's event log.
+- **The ratchet.** `scripts/xmage-ratchet.py` fails the gate when a test in
+  `scripts/xmage-pass.txt` no longer passes, or when a test fails or errors without being
+  listed. Ambiguous and disputed tests don't fail it. New passes are added to the list
+  automatically, so commit `scripts/xmage-pass.txt` with your change.
+- **A failure is judged against the Comprehensive Rules, not obeyed.** Then:
+  - our bug, in the engine, a card or the runner (`crates/tcg-harness/src/xmage.rs`): fix it;
+  - our bug, not fixed now: add `TEST<TAB>REASON` to `scripts/xmage-known.txt`. The ratchet
+    allows it and prints it on every run; delete the line when the test passes;
+  - XMage is wrong, or tolerates something illegal: add it to `scripts/xmage-disputed.txt` with
+    the rule.
+
+  Never special-case the engine to pass a test.
+- **Conversion order.** Cards are converted in the order of the tests they unlock: a card that
+  is the only one a test is missing comes first (`tcg xmage` prints the most-wanted missing
+  cards). After converting a card, run the tests that name it:
+  `rg -n '"Card Name"' target/xmage/tests.sx`, then `tcg xmage --only TEST --show`.

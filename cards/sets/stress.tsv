@@ -1,4 +1,4 @@
-# catalog_entry	oracle_id	name  (docs/adr/stress-catalog.md; C4, C40 reuse cards listed under C3, C13; C41 is invented)
+# catalog_entry	oracle_id	name  (docs/architectures/stress-catalog.md; C4, C40 reuse cards listed under C3, C13; C41 is invented)
 C1	ed7bdb3e-5c51-4547-9266-76a791e0b2b0	Humility
 C1	59489b46-9d02-4f3c-bcd0-884e7605e9a5	Opalescence
 C2	94fac5fe-97d5-4c12-a80c-8efff9d853ae	Blood Moon

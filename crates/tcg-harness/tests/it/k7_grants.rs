@@ -1,4 +1,4 @@
-//! Granting abilities (docs/opinions/granting-abilities.md): instances with arguments and
+//! Granting abilities (docs/architectures/granting-abilities.md): instances with arguments and
 //! provenance, inline quoted abilities closed over what they capture, keywords with
 //! arguments, casting permissions and alternative costs.
 

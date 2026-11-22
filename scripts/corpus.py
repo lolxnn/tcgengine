@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K8 T1, the corpus store: every in-scope Oracle card, with what the analysis needs, in one file.
-(standard library only; docs/plans/k8-corpus-analysis.md)
+(standard library only; docs/archive/plans/k8-corpus-analysis.md)
 
     scripts/corpus.py            build target/corpus/cards.jsonl and target/corpus/sets/*.tsv
 

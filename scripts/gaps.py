@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K8 T3, the gap registry: every construct a card is waiting for, under one stable id.
-(standard library only; docs/plans/k8-corpus-analysis.md §5)
+(standard library only; docs/archive/plans/k8-corpus-analysis.md §5)
 
     scripts/gaps.py sync              update cards/gaps.tsv: certain gaps from the corpus store,
                                       corpus counts for every pattern; hand columns are kept
@@ -37,7 +37,7 @@ import corpus  # noqa: E402
 ROOT = corpus.ROOT
 REGISTRY = os.path.join(ROOT, 'cards/gaps.tsv')
 COLUMNS = ['id', 'status', 'rule', 'cost', 'cards', 'sole', 'blocked', 'pattern', 'description']
-HEADER = '# ' + '\t'.join(COLUMNS) + '  (scripts/gaps.py; docs/plans/k8-corpus-analysis.md)'
+HEADER = '# ' + '\t'.join(COLUMNS) + '  (scripts/gaps.py; docs/archive/plans/k8-corpus-analysis.md)'
 
 _spec = importlib.util.spec_from_file_location('certain_gaps', os.path.join(ROOT, 'scripts/certain-gaps.py'))
 certain_gaps = importlib.util.module_from_spec(_spec)

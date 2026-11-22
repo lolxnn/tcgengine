@@ -202,7 +202,7 @@ identity, the capability gate and the coverage gates.
 
 ## 6. How we validate before coding
 
-1. **Stress catalog** (`docs/adr/stress-catalog.md`): about 40 hard cards, each written on paper
+1. **Stress catalog** (`docs/architectures/stress-catalog.md`): about 40 hard cards, each written on paper
    in the IR and traced through the kernel. A card that needs a *new mechanism* rather than new
    *vocabulary* means the model is wrong; fix the model, not the card. Candidates:
    - Humility + Opalescence (layer dependencies)

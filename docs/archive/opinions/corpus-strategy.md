@@ -4,7 +4,7 @@
 the project, §2 the goal as the owner states it, §3 what has been done, §4 what was measured,
 §5 the assessment (§5.4: a case found while writing it), §6 the questions for the reviewer, §7
 where to look. Nothing here is decided;
-the live plan is `docs/plans/k8-corpus-analysis.md`.*
+the live plan is `docs/archive/plans/k8-corpus-analysis.md`.*
 
 ## 1. The project in one page
 
@@ -299,7 +299,7 @@ cheaply, and re-measuring after each wave, instead of finding it at card 20,000.
 
 - Architecture: `docs/architectures/v0.5.md` (milestones §9.5, authoring pipeline §7),
   `docs/architectures/ir-v2.md`.
-- The live plan and its numbers: `docs/plans/k8-corpus-analysis.md`.
+- The live plan and its numbers: `docs/archive/plans/k8-corpus-analysis.md`.
 - How cards are converted: `.claude/skills/card-conversion/SKILL.md`; a typical card:
   `cards/oracle/xira-the-golden-sting--18d0e6e1-3824-465d-9245-21e0174f551f.card`.
 - The vocabulary: `cards/prelude.card`, `crates/tcg-lang/src/compile/`, `scripts/constructs.py`.

@@ -127,7 +127,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             } else {
                 // An inline quoted ability: hoisted into a definition of this card, closed
                 // over `granter` (this effect's source) and every binding in scope, which
-                // become its parameters (docs/opinions/granting-abilities.md).
+                // become its parameters (docs/architectures/granting-abilities.md).
                 let mut params: Vec<(String, Ty)> = vec![("granter".to_string(), Ty::Object)];
                 let mut args: Vec<Expr> = vec![Expr::This];
                 let mut seen: Vec<&str> = Vec::new();

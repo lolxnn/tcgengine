@@ -1,9 +1,15 @@
-# IR v2: the card language (draft)
+# IR v2: the card language
 
-Status: **draft, K0 deliverable 1** of `docs/architectures/v0.5.md` (§9.5). It makes v0.5 §5.5–§5.7,
-§5.9 and §7 concrete. The stress catalog (`docs/adr/stress-catalog.md`) is written in it; the
-vocabulary its findings added (S1–S15) is included here. The differences with v0.5 (§15) are
-resolved.
+The design of the card language: its levels, syntax, types, programs, rules, triggers, costs and
+static checks. It makes `docs/architectures/v0.5.md` §5.5–§5.7, §5.9 and §7 concrete, and code
+comments cite it by section number, so sections are never renumbered. The stress catalog
+(`docs/architectures/stress-catalog.md`) is written in it.
+
+**What is authoritative.** The concepts and rules of §0–§13 hold. The vocabulary doesn't stop
+here: forms have been added since 2026-11-17 and a few were renamed (`record` is `remember`,
+`change-targets` is `choose-new-targets`). For the forms that exist today, the compiler
+(`crates/tcg-lang/src/compile/`), the prelude (`cards/prelude.card`) and the card-conversion
+skill are authoritative; the examples here show the shape of the language, not its full word list.
 
 Rule numbers were checked with `cargo cr` against the CR effective Nov 6, 2026. Oracle text in the
 examples is quoted from `cards/raw/`.
@@ -549,51 +555,19 @@ other keywords no catalog card needs are gated.
 
 ## 14. Rust sketch
 
-```rust
-pub struct CardDef { oracle_id: Option<OracleId>, layout: Layout, faces: Vec<FaceDef> }
-pub struct FaceDef {
-    name: Name, mana_cost: Option<ManaCost>, color_indicator: Option<ColorSet>,
-    supertypes: TypeSet, types: TypeSet, subtypes: SubtypeSet,
-    pt: Option<(PtValue, PtValue)>, loyalty: Option<u32>, defense: Option<u32>,
-    abilities: Vec<Ability>,
-}
-pub enum Ability {
-    Spell { header: Header, body: Block },
-    Activated { cost: CostProg, opts: Opts, header: Header, body: Block },
-    Triggered { pattern: Pattern, opts: Opts, header: Header, body: Block },
-    Static { opts: Opts, rules: Vec<RuleTemplate> },
-    Keyword { name: KeywordId, args: Vec<Expr> },
-}
-pub struct Header { targets: Vec<TargetSpec>, modes: Option<ModeSpec>, extra_cost: Option<CostProg>, x: Option<XSpec> }
-pub type Block = Vec<Stmt>;
-pub enum Stmt {
-    Bind { name: BindId, stmt: Box<Stmt> }, Let { name: BindId, expr: Expr },
-    Choose { name: BindId, from: Expr, by: Expr, count: Count, hidden: bool },
-    ChoosePlayer { .. }, ChooseNumber { .. }, ChooseValue { .. },
-    May { by: Expr, body: Block }, If { cond: Expr, then: Block, otherwise: Block },
-    ForEach { name: BindId, over: Expr, collect: Option<(BindId, Expr)>, body: Block },
-    Repeat { n: Expr, body: Block }, Together { body: Block },
-    Pay { name: BindId, cost: CostProg, by: Expr, optional: bool },
-    Effect { duration: Duration, rules: Vec<RuleTemplate> },
-    Delayed { pattern: Pattern, once: bool, until: Option<Pattern>, body: Block },
-    Record { key: KeyId, value: Expr, on: Expr },
-    Verb(Verb),
-}
-pub enum Expr { /* typed: Bool, Int, Player(s), Object(s), Mana, domain values, bindings, … */ }
-pub enum RuleTemplate {
-    Affect { set: Expr, mods: Vec<Mod> },               // characteristic and action mods
-    Replace { pattern: Pattern, with: ReplaceBody },     // Instead(Block) | Modify(Vec<FieldEdit>)
-    Prevent { pattern: Pattern, amount: Option<Expr> },
-    Forbid { pattern: Pattern },
-    CostMod(CostMod), TurnMod(TurnMod), GameRule(GameRule),
-}
-pub struct Pattern { kind: EventKindPat, binds: Vec<(BindId, Role)>, filter: Vec<Expr>, batch: bool }
-```
+The sketch written here at K0 was replaced by the code: the types are in
+`crates/tcg-ir/src/prog.rs` and `crates/tcg-ir/src/lib.rs`. Names that changed from the sketch:
 
-`BindId` and `KeyId` are positional after alpha-normalization (R6). The compiled form adds the
-derived data of §13 item 7 and each form's capability flag.
+| K0 sketch | Code |
+|---|---|
+| `RuleTemplate` | `Rule` (Affect, CostChange, AbilityCostChange, Forbid, Replace, TriggerMod; prevention is a `ReplaceAction`) |
+| `Pattern` | `EventPattern` |
+| `CostProg` | `Cost` with `CostPart`s |
+| `Block` | `Program { header, body, binds }` |
+| `BindId` | `Bind` |
+| `CardDef { faces }` | `CardDef` with `back`, `adventure`, `prototype`, `prepare`, `halves` |
 
----
+`Ability`, `Header`, `Stmt`, `Expr` and `Verb` kept their names.
 
 ## 15. Differences from v0.5 (resolved 2026-11-17: all accepted and folded into v0.5)
 

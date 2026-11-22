@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """List the kernel sites that construct each event kind (test modules excluded): the first step
-of the duplicated-path audit (docs/reports/2026-11-21-path-audit.md). An event with several
+of the duplicated-path audit (docs/archive/reports/2026-11-21-path-audit.md). An event with several
 producers is a suspect until each path is shown to carry the same properties. Heuristic: some
 match arms are counted as producers; read the sites."""
 import re, os, collections

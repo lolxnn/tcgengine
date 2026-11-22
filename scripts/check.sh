@@ -4,12 +4,14 @@
 #
 #   scripts/check.sh quick [FILTER]   seconds: `tcg check` on changed cards, the harness tests
 #                                     matching FILTER (e.g. k7_nph), 30 random games
-#   scripts/check.sh commit           before every commit: fmt, clippy, all tests with 150
-#                                     random games, `cargo cr check`, the code map (docs/code-map.md),
-#                                     golden native == wasm, XMage ratchet, bench
+#   scripts/check.sh commit           before every commit, in this order: the code map is up to
+#                                     date (docs/code-map.md), fmt (it formats), clippy, all tests
+#                                     with 150 random games, `cargo cr check`, the XMage ratchet
+#                                     (skipped without target/xmage/tests.sx), golden native ==
+#                                     wasm, bench
 #   scripts/check.sh bench [--save]   decisions/s per core on fixed random games, run side by side
-#                                     on 4 threads (decks from the frozen pool
-#                                     scripts/bench-pool.txt) vs scripts/bench-baseline.txt
+#                                     on a quarter of the hardware threads (decks from the frozen
+#                                     pool scripts/bench-pool.txt) vs scripts/bench-baseline.txt
 #                                     (fails below 85% of it; --save records a new baseline)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -120,7 +122,7 @@ case "${1:-quick}" in
     bench "${2:-}" || exit 1
     ;;
   *)
-    sed -n 2,12p "$0"
+    sed -n 2,15p "$0"
     exit 2
     ;;
 esac

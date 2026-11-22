@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K8 T4, the construct inventory: what the card language offers, and what each card uses.
-(standard library only; docs/plans/k8-corpus-analysis.md §5)
+(standard library only; docs/archive/plans/k8-corpus-analysis.md §5)
 
     scripts/constructs.py                 write the inventory and the usage tables
     scripts/constructs.py FILE.card ...   the constructs those card files use

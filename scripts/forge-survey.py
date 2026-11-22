@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """K8 M3, surveying Forge: another engine's structured description of each card, read as analysis
-input only (docs/plans/k9-all-cards.md §5). Standard library only.
+input only (docs/archive/plans/k9-all-cards.md §5). Standard library only.
 
     scripts/forge-survey.py [--params]   (--params: parameter names of Forge's abilities as features too)
 

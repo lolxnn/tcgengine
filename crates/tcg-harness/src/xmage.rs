@@ -1,5 +1,5 @@
 //! Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside
-//! oracle written from real games (docs/opinions/engine-and-calibration.md, review §4).
+//! oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review §4).
 //!
 //! A test sets up both players' zones exactly (no shuffle, no opening hands: `Options::scenario`),
 //! performs its scripted actions when their player has priority (or declares) at the scripted
