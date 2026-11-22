@@ -65,6 +65,31 @@ fn think_twice_flashback() {
     assert!(d.game.view(Audience::Omniscient).battlefield.iter().filter(|o| o.controller == P0).all(|o| o.tapped));
 }
 
+/// A source that phased out before its ability resolves is read as it last existed: Spikeshot
+/// Elder, 2/2 under Glorious Anthem, phases out in response and still deals 2 (XMage's
+/// PhasingLastKnownInformationTest).
+/// CR: 702.26b, 608.2h
+#[test]
+fn a_phased_out_source_is_read_as_it_last_existed() {
+    let mut d = scenario(
+        Spec {
+            // Mountains first: the driver taps lands in order.
+            battlefield: [vec!["Mountain"; 3], vec!["Island"; 2], vec!["Spikeshot Elder", "Glorious Anthem"]].concat(),
+            hand: vec!["Reality Ripple"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let elder = d.find(P0, "Spikeshot Elder", true);
+    d.activate(elder);
+    d.answer(Response::Target(TargetChoice::Player(P1)));
+    d.pay(vec![]);
+    d.cast(P0, "Reality Ripple", &[TargetChoice::Object(elder)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(d.game.view(Audience::Omniscient).battlefield.iter().all(|o| o.id != elder), "phased out");
+    assert_eq!(d.game.life(P1), 18);
+}
+
 /// Teferi's Protection rulings (C18).
 /// CR: 702.26b, 702.16j, 702.16e, 119.7, 119.8, 502.1
 #[test]

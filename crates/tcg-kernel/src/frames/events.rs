@@ -54,9 +54,12 @@ impl Game {
         // 608.2h: last known information from the projection as it was before the batch (M1).
         for (_, e, _) in &expanded {
             let id = match e {
-                Event::Move { object, .. } | Event::AbilityRemoved { object } | Event::LeftGame { object, .. } => {
-                    *object
-                }
+                // 702.26b: a permanent phasing out is treated as though it doesn't exist; what
+                // still refers to it (a damage source) uses its last known information.
+                Event::Move { object, .. }
+                | Event::AbilityRemoved { object }
+                | Event::LeftGame { object, .. }
+                | Event::PhaseOut { object } => *object,
                 _ => continue,
             };
             if let (Some(o), Some(c)) = (self.state.object(id), self.chars(id))

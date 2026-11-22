@@ -470,6 +470,14 @@ impl Game {
 
     pub fn chars(&self, id: ObjectId) -> Option<Chars> {
         crate::stats::CHARS.bump();
+        // 702.26b, 608.2h: a phased-out permanent is treated as though it doesn't exist: it is
+        // read as it last existed, before it phased out (a phased-out source's power and the
+        // infect its Equipment gave it; XMage's PhasingLastKnownInformationTest).
+        if self.state.phased().contains(&id)
+            && let Some(l) = self.state.lki(id)
+        {
+            return Some(l.chars.clone());
+        }
         let c = self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id));
         // 719.3b: a card judged as the prototyped spell it would become has the prototype's
         // mana cost, power and toughness, and its colors ("red spells cost {1} less" for Blitz

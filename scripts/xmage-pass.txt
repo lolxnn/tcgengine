@@ -67,6 +67,8 @@ abilities/keywords/ParleyTest.java::testNothingHappens
 abilities/keywords/ParleyTest.java::testTwoMana
 abilities/keywords/PersistTest.java::testInteractionWithLifelink
 abilities/keywords/PersistTest.java::testMeliraSylvokOutcast
+abilities/keywords/PhasingLastKnownInformationTest.java::test_Damage_PhasedOutSource_InfectFromEquipmentToCreature
+abilities/keywords/PhasingLastKnownInformationTest.java::test_Power_PhasedOutSource_CardOwnLookup
 abilities/keywords/PlotTest.java::TestSharpshooterTrigger
 abilities/keywords/PrepareTest.java::alreadyPreparedPermanentCanStillPayPrepareAbilityCost
 abilities/keywords/PrepareTest.java::canChoosePrepareSpellAsCardName

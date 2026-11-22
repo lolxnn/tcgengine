@@ -3475,9 +3475,10 @@
     {
       "rule": "702.26b",
       "status": "partial",
-      "reasoning": "Phased-out permanents leave the battlefield list (treated as nonexistent) without a zone change; indirect phasing of attachments later.",
+      "reasoning": "Fixed 2026-11-23: last known information is recorded as a permanent phases out, and chars() reads a phased-out permanent as it last existed (608.2h): a phased-out source keeps the power and infect its Equipment gave it.",
       "code": [
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/chars.rs"
       ],
       "tags": [
         "k4"
