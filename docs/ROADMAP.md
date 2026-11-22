@@ -95,6 +95,15 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 - Approximations noted on the cards: Step Between Worlds (players decide and act in turn; the
   ruling has all decide first); several offspring instances on one spell (702.175b).
 
+**Documentation of the language.** The reference is generated from `//:` doc lines in the
+compiler (`scripts/lang-ref.py`, `docs/language-reference.md`), and the gate enforces it for
+complete families. Done: the 52 verbs. To do, about 290 forms: statements (30), expressions and
+predicates (114), modifications (66), event patterns (34), abilities (15), card fields (30), then
+the prelude's definitions. Each doc line's rule numbers are looked up with `cargo cr`, not
+recalled: writing the verbs' lines found three wrong citations and one engine defect (712.11a).
+When a family is complete, set its flag in `FAMILIES` so the gate enforces it, and cut the
+matching catalogue out of the card-conversion skill.
+
 **Constructs to build next.** The XMage-ranked cards still blocked (141 of 246) need mostly
 these; counts are corpus cards from `cards/gaps.tsv`:
 - suspend (70), station (66), energy (54), foretell (51), connive (50), echo (50), bestow (43),

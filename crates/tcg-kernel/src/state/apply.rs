@@ -91,7 +91,7 @@ impl State {
                 self.core.commander_stays.retain(|x| x != object);
                 *new = Some(moved);
                 self.core.successors.push((*object, moved));
-                // 712.14: put onto the battlefield transformed (a card with a back face only).
+                // 712.11a: put onto the battlefield transformed (a card with a back face only).
                 if self.core.enter_transformed.contains(object) {
                     self.core.enter_transformed.retain(|x| x != object);
                     if *to == Zone::Battlefield

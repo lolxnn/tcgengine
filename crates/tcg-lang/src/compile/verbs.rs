@@ -30,6 +30,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         Ok(e)
     };
     Ok(match head {
+        //: (move OBJECTS :to ZONE [:position top|bottom] [:under P] [:tapped] [:attacking] [:attacks TARGET]
+        //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:cause exile|mill])
+        //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4), back face up
+        //: (712.11a), an Aura attached to X (303.4f), with counters (122.6). `as` binds the objects they became.
         "move" => {
             let to = zone(
                 named
@@ -110,20 +114,43 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 with_counters,
             }
         }
+        //: (destroy OBJECTS [:no-regenerate])
+        //: Destroy them (701.8a); `:no-regenerate` is "can't be regenerated" (701.19c).
         "destroy" => Verb::Destroy { objs: objs(0, cx)?, regenerate: !named.contains_key("no-regenerate") },
+        //: (remove-damage OBJECTS)
+        //: Remove all damage marked on them (a part of regeneration, 701.19a).
         "remove-damage" => Verb::RemoveDamage(objs(0, cx)?),
+        //: (remove-from-combat OBJECTS)
+        //: Remove them from combat (506.4).
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
+        //: (exile-until OBJECTS)
+        //: Exile them until this object leaves the battlefield; they return then (610.3).
         "exile-until" => Verb::ExileUntil(objs(0, cx)?),
+        //: (phase-out OBJECTS)
+        //: They phase out (702.26a).
         "phase-out" => Verb::PhaseOut(objs(0, cx)?),
+        //: (skip-next-combat P)
+        //: The player skips their next combat phase (500.11).
         "skip-next-combat" => Verb::SkipNextCombat(typed(0, &[Ty::Player], cx)?),
+        //: (reveal OBJECTS)
+        //: Reveal them to every player (701.20a).
         "reveal" => Verb::Reveal(objs(0, cx)?),
+        //: (look-at P OBJECTS)
+        //: The player looks at them (701.20e).
         "look-at" => Verb::LookAt { who: typed(0, &[Ty::Player], cx)?, objs: objs(1, cx)? },
+        //: (play-free CARD)
+        //: Play it now without paying its mana cost: cast it (601.2b), or play it if it is a land (305.1).
+        //: `as` binds the spell.
         "play-free" => Verb::PlayFree(typed(0, &[Ty::Object], cx)?),
-        // (cast-paying X (cost …)): cast X now for that cost instead of its mana cost.
+        //: (cast-paying CARD (cost …))
+        //: Cast it now, paying that cost rather than its mana cost (608.2g; madness). `as` binds the spell.
         "cast-paying" => {
             let c = pos.get(1).ok_or_else(|| Error { message: "(cast-paying X (cost …))".into(), span: x.span() })?;
             Verb::CastPaying(typed(0, &[Ty::Object], cx)?, super::programs::cost(c, cx)?)
         }
+        //: (copy-spell SPELL [:by P])
+        //: Put a copy of the spell on the stack, controlled by P (default: you); it isn't cast (707.10).
+        //: `as` binds the copy.
         "copy-spell" => Verb::CopySpell {
             spell: typed(0, &[Ty::Object], cx)?,
             by: match named.get("by").copied().flatten() {
@@ -135,13 +162,25 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 None => None,
             },
         },
+        //: (retarget SPELL OBJECT)
+        //: Change every target of the spell to that object (115.7).
         "retarget" => Verb::Retarget { spell: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object], cx)? },
+        //: (end-turn)
+        //: End the turn (725.1).
         "end-turn" => Verb::EndTurn,
+        //: (control-next-turn P)
+        //: You control that player during their next turn (724.1).
         "control-next-turn" => Verb::ControlNextTurn(typed(0, &[Ty::Player], cx)?),
+        //: (flip-coin P)
+        //: The player flips a coin (705.1); `as` binds whether they won the flip.
         "flip-coin" => Verb::FlipCoin(typed(0, &[Ty::Player], cx)?),
-        // (roll-die P N): 706.1, a roll of an N-sided die ("roll a d20"); `as` binds the result.
+        //: (roll-die P N)
+        //: The player rolls an N-sided die (706.2); `as` binds the number rolled.
         "roll-die" => Verb::RollDie(typed(0, &[Ty::Player], cx)?, typed(1, &[Ty::Int], cx)?),
-        // (create-tokens N (token "Name" FIELD…) [:under P])
+        //: (create-tokens N (token "Name" FIELD…) [:under P] [:tapped] [:attacking] [:attacks TARGET]
+        //:   [:pt (POWER TOUGHNESS)])
+        //: Create N tokens of that definition (111.1), under P's control (default: you). `:pt` gives a power and
+        //: toughness computed by the effect (111.3). `as` binds the tokens.
         "create-tokens" => {
             let def =
                 pos.get(1).ok_or_else(|| Error { message: "(create-tokens N (token …))".into(), span: x.span() })?;
@@ -185,7 +224,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 pt,
             }
         }
-        // (create-emblem (emblem "Name" ABILITY…) [:under P]) (114.1)
+        //: (create-emblem (emblem "Name" ABILITY…) [:under P])
+        //: The player gets an emblem with those abilities (114.1).
         "create-emblem" => {
             let def =
                 pos.first().ok_or_else(|| Error { message: "(create-emblem (emblem …))".into(), span: x.span() })?;
@@ -205,7 +245,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             };
             Verb::CreateEmblem { def: Box::new(card), under }
         }
-        // (create-token-copy OBJ [:count N] [:under P]) (707.2, 111.10)
+        //: (create-token-copy OBJECT [:count N] [:under P] [:except (MOD…)] [:tapped] [:attacking] [:attacks TARGET])
+        //: Create tokens that are copies of the object (707.2), with the exceptions given (707.9). `as` binds them.
         "create-token-copy" => {
             let under = match named.get("under").copied().flatten() {
                 Some(p) => {
@@ -241,7 +282,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 attacks: attacks_opt(named, cx)?,
             }
         }
-        // 122.1: on permanents and/or players (poison counters, 122.1f).
+        //: (put-counters OBJECTS-OR-PLAYERS KIND N)
+        //: Put N counters of that kind on each (122.1; players: poison, 122.1f).
         "put-counters" => Verb::PutCounters {
             objs: {
                 if let Some(k) = pos.get(1) {
@@ -256,6 +298,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             .to_string(),
             n: typed(2, &[Ty::Int], cx)?,
         },
+        //: (double-counters OBJECTS KIND)
+        //: Double the number of counters of that kind on each (701.10e).
         "double-counters" => Verb::DoubleCounters {
             objs: {
                 if let Some(k) = pos.get(1) {
@@ -269,12 +313,19 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             )?
             .to_string(),
         },
+        //: (sacrifice OBJECTS)
+        //: Their controller sacrifices them (701.21a).
         "sacrifice" => Verb::Sacrifice(objs(0, cx)?),
+        //: (add-counter-of-each-kind OBJECTS-OR-PLAYERS)
+        //: One more counter of each kind each already has: what proliferate does to what was chosen (701.34a).
         "add-counter-of-each-kind" => {
             Verb::AddCounterOfEachKind(typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?)
         }
+        //: (discard CARDS)
+        //: Their owner discards them (701.9a).
         "discard" => Verb::Discard(objs(0, cx)?),
-        // (counter SPELL [:to exile]) (701.6a)
+        //: (counter SPELL [:to ZONE])
+        //: Counter the spell or ability (701.6a); `:to exile` puts it there instead of the graveyard.
         "counter" => Verb::Counter(
             typed(0, &[Ty::Object], cx)?,
             match named.get("to").copied().flatten() {
@@ -282,13 +333,17 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 None => None,
             },
         ),
-        // (win-game P) (104.2b)
+        //: (win-game P)
+        //: The player wins the game (104.2b).
         "win-game" => Verb::WinGame(typed(0, &[Ty::Player], cx)?),
-        // 726.1: (become-monarch P)
+        //: (become-monarch P)
+        //: The player becomes the monarch (726.1).
         "become-monarch" => Verb::BecomeMonarch(typed(0, &[Ty::Player], cx)?),
-        // (extra-turn PLAYER): "take an extra turn after this one" (500.7).
+        //: (extra-turn P)
+        //: The player takes an extra turn after this one (500.7).
         "extra-turn" => Verb::ExtraTurn(typed(0, &[Ty::Player], cx)?),
-        // (remove-counters OBJECTS KIND N) (122.8)
+        //: (remove-counters OBJECTS KIND N)
+        //: Remove N counters of that kind from each (122.1).
         "remove-counters" => Verb::RemoveCounters {
             objs: objs(0, cx)?,
             kind: atom(
@@ -298,31 +353,63 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             .to_string(),
             n: typed(2, &[Ty::Int], cx)?,
         },
+        //: (draw P N)
+        //: The player draws N cards (121.1).
         "draw" => Verb::Draw { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        //: (damage SOURCE N TARGET [:unpreventable])
+        //: The source deals N damage to the object, player or target (120.1); `:unpreventable` is "can't be
+        //: prevented" (615.12).
         "damage" => Verb::Damage {
             source: typed(0, &[Ty::Object], cx)?,
             amount: typed(1, &[Ty::Int], cx)?,
             to: typed(2, &[Ty::Object, Ty::Player, Ty::Target], cx)?,
             unpreventable: named.contains_key("unpreventable"),
         },
+        //: (unattach OBJECTS)
+        //: They become unattached and stay on the battlefield (701.3d).
         "unattach" => Verb::Unattach(objs(0, cx)?),
+        //: (transform OBJECTS)
+        //: Turn each double-faced permanent's other face up (701.27a).
         "transform" => Verb::Transform(objs(0, cx)?),
+        //: (turn-face-down OBJECTS)
+        //: Turn them face down (708.2); those who knew the cards still do.
         "turn-face-down" => Verb::TurnFace { objs: objs(0, cx)?, down: true },
-        // (manifest OBJS), (cloak OBJS): 701.40a, 701.58a.
+        //: (manifest CARDS)
+        //: Put each onto the battlefield face down as a 2/2 creature (701.40a).
         "manifest" => Verb::PutFaceDown { objs: objs(0, cx)?, cloak: false },
+        //: (cloak CARDS)
+        //: As manifest, with ward {2} (701.58a).
         "cloak" => Verb::PutFaceDown { objs: objs(0, cx)?, cloak: true },
+        //: (turn-face-up OBJECTS)
+        //: Turn them face up (708.8).
         "turn-face-up" => Verb::TurnFace { objs: objs(0, cx)?, down: false },
-        // (attach AURA OBJECT-OR-PLAYER)
+        //: (attach WHAT OBJECT-OR-PLAYER)
+        //: Attach an Aura or Equipment to it (701.3a).
         "attach" => Verb::Attach { what: typed(0, &[Ty::Object], cx)?, to: typed(1, &[Ty::Object, Ty::Player], cx)? },
+        //: (exile-linked OBJECTS [:face-down])
+        //: Exile them, linked to this object's other abilities, which read them with `(linked)` (607.1);
+        //: `:face-down` exiles them face down (406.3).
         "exile-linked" => Verb::ExileLinked { objs: objs(0, cx)?, face_down: named.contains_key("face-down") },
+        //: (gain-life P N)
+        //: The player gains N life (119.3).
         "gain-life" => Verb::GainLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        //: (lose-life P N)
+        //: The player loses N life (119.3).
         "lose-life" => Verb::LoseLife { who: typed(0, &[Ty::Player], cx)?, n: typed(1, &[Ty::Int], cx)? },
+        //: (shuffle P)
+        //: The player shuffles their library (701.24a).
         "shuffle" => Verb::Shuffle(typed(0, &[Ty::Player], cx)?),
+        //: (tap OBJECTS)
+        //: Tap them (701.26a).
         "tap" => Verb::Tap(objs(0, cx)?),
-        // 723.3a, 723.3b
+        //: (prepare OBJECTS)
+        //: They become prepared (723.3a).
         "prepare" => Verb::Prepare(objs(0, cx)?),
+        //: (plot CARDS)
+        //: The exiled cards become plotted (702.170a).
         "plot" => Verb::Plot(objs(0, cx)?),
-        // (become-saddled X [:by C]): C, the creatures tapped to pay the saddle cost (702.171c).
+        //: (become-saddled OBJECTS [:by CREATURES])
+        //: They become saddled until end of turn (702.171a); `:by` records the creatures that saddled them.
         "become-saddled" => Verb::BecomeSaddled(
             objs(0, cx)?,
             match named.get("by").copied().flatten() {
@@ -334,15 +421,25 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 None => None,
             },
         ),
-        // (keyword-action P NAME): P performed this keyword action (for its triggers).
+        //: (keyword-action P NAME)
+        //: Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d).
         "keyword-action" => {
             let n = pos.get(1).ok_or_else(|| Error { message: "(keyword-action P NAME)".into(), span: x.span() })?;
             Verb::KeywordAction(typed(0, &[Ty::Player], cx)?, atom(n, "an action")?.to_string())
         }
-        // 702.95a: (pair A B)
+        //: (pair A B)
+        //: Pair two creatures (soulbond, 702.95a).
         "pair" => Verb::Pair(typed(0, &[Ty::Object], cx)?, objs(1, cx)?),
+        //: (unprepare OBJECTS)
+        //: They become unprepared (723.3b).
         "unprepare" => Verb::Unprepare(objs(0, cx)?),
+        //: (untap OBJECTS)
+        //: Untap them (701.26b).
         "untap" => Verb::Untap(objs(0, cx)?),
+        //: (add-mana P MANA [:times N] [:only PRED])
+        //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
+        //: mana of a chosen color, or `(one-of-identity PLAYERS)`. `:times` adds it N times; `:only` restricts
+        //: what it may be spent on (106.6).
         "add-mana" => {
             let who = typed(0, &[Ty::Player], cx)?;
             let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;

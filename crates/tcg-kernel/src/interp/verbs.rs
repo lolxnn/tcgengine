@@ -45,11 +45,16 @@ impl Game {
                 };
                 // 800.4b: an object that would be put onto the battlefield under the control of a
                 // player who left stays where it is.
-                let objs = if under.is_some_and(|p| self.state.player(p).lost.is_some()) {
+                let mut objs = if under.is_some_and(|p| self.state.player(p).lost.is_some()) {
                     Vec::new()
                 } else {
                     live(self, objs)
                 };
+                // 712.11a: a card that isn't double-faced, told to enter transformed, stays in its
+                // current zone (it used to enter front face up; found checking the citation).
+                if *transformed && to == Zone::Battlefield {
+                    objs.retain(|&o| self.state.object(o).is_some_and(|x| self.db.def(x.card).back.is_some()));
+                }
                 // 508.4: "onto the battlefield attacking": each attacks what its controller
                 // chooses, joining combat after it moves (JoinCombat finds it by its old id).
                 let mut joins = Vec::new();

@@ -12,7 +12,8 @@ the rules but no card.
 | How the engine is designed (cited from code by section: "v0.5 §5.3.2") | `docs/architectures/v0.5.md` |
 | How the card language is designed (cited as "ir-v2 §6") | `docs/architectures/ir-v2.md` |
 | Where a piece of code lives | `docs/code-map.md` (generated: `python3 -I scripts/code-map.py`) |
-| How to convert a card, and every form of the card language in use | skill `card-conversion` |
+| How to convert a card, and how to choose between forms | skill `card-conversion` |
+| What one form of the card language means, its options, a card using it | `python3 -I scripts/lang-ref.py NAME`; all documented forms: `docs/language-reference.md` (generated) |
 | How to look up, cite and annotate a rule | skill `cr-lookup` (`cargo cr`) |
 | How to build, test, bench and pass the commit gate; the XMage ratchet | skill `test-loop` |
 | What blocks which cards | `cards/gaps.tsv` (`scripts/gaps.py`) |
@@ -55,5 +56,8 @@ renumber or delete a section; add to it or mark it.
 - A plan, an opinion or a report is dated and becomes a record once acted on: move it to
   `docs/archive/` then, and carry what still holds into `docs/ROADMAP.md` or the design docs.
 - Don't add a second place that says what the plan is. `docs/ROADMAP.md` is the only one.
-- A form of the card language is documented in the card-conversion skill, under its topic, when
-  it is added.
+- A form of the card language is documented where it is compiled: `//:` lines above its arm in
+  `crates/tcg-lang/src/compile/` (shape, then meaning with its rules; `scripts/lang-ref.py`
+  explains the convention). The gate requires it for the families already complete, and
+  checks that `docs/language-reference.md` is up to date (regenerate it with
+  `python3 -I scripts/lang-ref.py`). The card-conversion skill keeps only what needs judgement.

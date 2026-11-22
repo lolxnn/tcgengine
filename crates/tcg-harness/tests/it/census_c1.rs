@@ -2468,9 +2468,9 @@ fn madness() {
     }
 }
 
-/// 712.14: a double-faced card put onto the battlefield transformed enters back face up (its
-/// back face's enters trigger fires); a card without a back face enters as it is.
-/// CR: 712.14
+/// 712.11a: a double-faced card put onto the battlefield transformed enters back face up (its
+/// back face's enters trigger fires); a card that isn't double-faced stays in its zone.
+/// CR: 712.11a
 #[test]
 fn enters_transformed() {
     let src = r#"(card "Two Faced" (cost {5}) (types creature) (pt 1 1)
@@ -2488,7 +2488,9 @@ fn enters_transformed() {
     settle_all(&mut d);
     let names: Vec<String> = d.game.battlefield().iter().filter_map(|&o| d.game.chars(o).map(|c| c.name)).collect();
     assert!(names.contains(&"Back Side".to_string()), "{names:?}");
-    assert!(names.contains(&"One Faced".to_string()), "{names:?}");
+    assert!(!names.contains(&"One Faced".to_string()), "712.11a: not double-faced, it stays: {names:?}");
+    let gy = d.game.view(Audience::Omniscient).players[0].graveyard.clone();
+    assert!(gy.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "One Faced")), "still in the graveyard");
     assert_eq!(d.game.life(P0), 27, "the back face's enters trigger");
 }
 

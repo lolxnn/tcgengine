@@ -193,6 +193,9 @@ samples), `images.tsv` and `prelude.card` (shared definitions such as keywords).
   Start here for how it works.
 - [IR v2](docs/architectures/ir-v2.md): the design of the card language and the representation
   the kernel interprets.
+- [Card language reference](docs/language-reference.md): each form's shape, meaning and rules,
+  generated from doc lines in the compiler (`scripts/lang-ref.py NAME` looks one up with a real
+  card using it). It covers the verbs so far.
 - [Code map](docs/code-map.md): where each piece of code lives (generated).
 - Design notes: [granting abilities](docs/architectures/granting-abilities.md), the
   [Commander variant](docs/architectures/commander.md), the

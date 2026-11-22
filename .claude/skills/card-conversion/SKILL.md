@@ -87,6 +87,11 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
   so search by phrasing (ripgrep, `rg`, is installed and faster than grep):
   `rg -l "deals .* damage to any target" cards/oracle/`,
   `rg -B1 -A3 "When this creature dies" cards/oracle/`.
+- **The language reference**: `python3 -I scripts/lang-ref.py NAME` prints a form's shape with
+  its options, what it means, its rules, how many cards use it and a real card that does;
+  `--family verbs` lists a family. It is generated from doc lines in the compiler, so it can't
+  be out of date. Today it covers the verbs; the other families are being added
+  (`--missing` lists what has no doc line yet), and for those use the sources below.
 - **The construct inventory** (`scripts/constructs.py`): every form, option and prelude
   definition the language has, by family (`target/corpus/constructs.tsv`), and
   `scripts/constructs.py --find NAME` for the cards that use one.
@@ -498,7 +503,9 @@ reviews. The coordinator reads the doubts: several real engine bugs were first r
   `cards/sets/<set>.md`.
 - `cargo cr check` when rules were annotated.
 - `python3 -I scripts/coverage-map.py` regenerates the README's numbers and the coverage map.
-- When a new form was added to the language, document it in this skill under its topic.
+- When a new form was added to the language, give it its `//:` doc line above its arm in the
+  compiler (shape, then meaning with its rules) and run `python3 -I scripts/lang-ref.py`; add
+  to this skill only what needs judgement (when to use it, a pitfall).
 
 ## 16. Pitfalls
 

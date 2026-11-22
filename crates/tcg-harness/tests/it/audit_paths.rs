@@ -306,7 +306,7 @@ fn land_played_during_resolution_counts_extra_plays() {
 /// S2. 614.12, 708.2: replacements of how a permanent enters see what will enter: a manifested
 /// land is a face-down 2/2 creature ("creatures enter tapped" applies); a card put onto the
 /// battlefield transformed enters as its back face (the back face's "enters tapped" applies).
-/// CR: 614.12, 708.2, 701.40, 712.14
+/// CR: 614.12, 708.2, 701.40, 712.11a
 #[test]
 fn enters_replacements_see_the_face_that_enters() {
     let src = r#"(card "Slow Creatures" (cost {0}) (types enchantment)

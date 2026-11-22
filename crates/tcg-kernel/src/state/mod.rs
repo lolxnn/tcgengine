@@ -396,7 +396,7 @@ pub(crate) struct Core {
     monarch: Option<PlayerId>,
     /// Tokens just created, waiting for the move that puts them onto the battlefield.
     staging: Vec<ObjectId>,
-    /// 712.14: objects whose move onto the battlefield (proposed with them) is transformed.
+    /// 712.11a: objects whose move onto the battlefield (proposed with them) is transformed.
     enter_transformed: Vec<ObjectId>,
     /// 500.7: extra turns to be taken, the most recently created last (taken first).
     extra_turns: Vec<PlayerId>,

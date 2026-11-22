@@ -391,7 +391,7 @@ pub enum Verb {
         attacking: bool,
         /// 508.4: attacking this player or planeswalker (`:attacks X`; implies `:attacking`).
         attacks: Option<Expr>,
-        /// 712.14: onto the battlefield transformed, back face up (`:transformed`; a card without
+        /// 712.11a: onto the battlefield transformed, back face up (`:transformed`; a card without
         /// a back face enters front face up).
         transformed: bool,
         /// 303.4f: an Aura put onto the battlefield attached to this object or player
@@ -478,7 +478,7 @@ pub enum Verb {
     SkipNextCombat(Expr),
     /// 701.20a: reveal objects to every player.
     Reveal(Expr),
-    /// 701.20b ("look at"): the player sees the objects.
+    /// 701.20e ("look at"): the player sees the objects.
     LookAt {
         who: Expr,
         objs: Expr,
@@ -513,7 +513,7 @@ pub enum Verb {
     BecomeMonarch(Expr),
     /// 500.7: a player takes an extra turn after this one.
     ExtraTurn(Expr),
-    /// 122.8: remove N counters of a kind from objects (as an effect).
+    /// 122.1: remove N counters of a kind from objects (as an effect).
     RemoveCounters {
         objs: Expr,
         kind: alloc::string::String,

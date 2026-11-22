@@ -226,7 +226,7 @@ impl State {
         }
         self.core.plotted.iter().find(|(x, _)| *x == o).map(|(_, t)| *t)
     }
-    /// 712.14: `o`'s move onto the battlefield (being proposed) puts it there transformed.
+    /// 712.11a: `o`'s move onto the battlefield (being proposed) puts it there transformed.
     pub(crate) fn enters_transformed(&self, o: ObjectId) -> bool {
         self.core.enter_transformed.contains(&o)
     }

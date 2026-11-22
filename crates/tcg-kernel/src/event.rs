@@ -389,7 +389,7 @@ pub enum Event {
         object: ObjectId,
         half: u8,
     },
-    /// 712.14: the next move of `object` onto the battlefield puts it there transformed
+    /// 712.11a: the next move of `object` onto the battlefield puts it there transformed
     /// (kernel-only, proposed just before the move).
     WillEnterTransformed {
         object: ObjectId,

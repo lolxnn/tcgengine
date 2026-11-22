@@ -4617,12 +4617,13 @@
       "text_hash": "ad05eacb72741e39"
     },
     {
-      "rule": "712.14",
-      "reasoning": "(move … :transformed): a kernel-only mark proposed with the move makes the new object enter back face up (a card without a back face enters front up). Test census_c1::enters_transformed.",
+      "rule": "712.11a",
+      "status": "implemented",
+      "reasoning": "(move … :transformed): a kernel-only mark proposed with the move makes the new object enter back face up; a card that isn't double-faced stays in its current zone (Verb::Move drops it). Tests census_c1::enters_transformed, audit_paths::enters_replacements_see_the_face_that_enters.",
       "code": [
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
-      "text_hash": "84576e16cb83352e"
+      "text_hash": "c43d77defc547606"
     },
     {
       "rule": "715.2",
