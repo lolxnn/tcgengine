@@ -269,7 +269,7 @@ fn cost_text(c: &tcg_ir::Cost) -> String {
             Discard { .. } => "Discard".into(),
             ExileFrom { .. } | ExileX { .. } => "Exile".into(),
             PayLife(k) => format!("Pay {k} life"),
-            Loyalty(k) if *k >= 0 => format!("+{k}"),
+            Loyalty(k) if *k > 0 => format!("+{k}"),
             Loyalty(k) => format!("{k}"),
             RemoveCounters { .. } => "Remove".into(),
             ReturnToHand { .. } => "Return".into(),
@@ -930,18 +930,21 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     first()
                 }
             }
-            // XMage answers the kicker with a yes/no choice.
-            DecisionKind::ChooseNumber { reason: Reason::Kicker, .. } => match choices[pl.0 as usize].front() {
-                Some(Choice::Yes) => {
-                    choices[pl.0 as usize].pop_front();
-                    legal.iter().rfind(|r| matches!(r, Response::Number(_))).cloned().unwrap_or_else(first)
+            // XMage answers the kicker, and an optional additional cost (buyback, bargain,
+            // offspring), with a yes/no choice.
+            DecisionKind::ChooseNumber { reason: Reason::Kicker | Reason::OptionalCost(_), .. } => {
+                match choices[pl.0 as usize].front() {
+                    Some(Choice::Yes) => {
+                        choices[pl.0 as usize].pop_front();
+                        legal.iter().rfind(|r| matches!(r, Response::Number(_))).cloned().unwrap_or_else(first)
+                    }
+                    Some(Choice::No) => {
+                        choices[pl.0 as usize].pop_front();
+                        Response::Number(0)
+                    }
+                    _ => first(),
                 }
-                Some(Choice::No) => {
-                    choices[pl.0 as usize].pop_front();
-                    Response::Number(0)
-                }
-                _ => first(),
-            },
+            }
             // A creature type by name ("Elf"): its index among the database's creature types.
             DecisionKind::ChooseNumber { reason: Reason::CreatureType, .. } => {
                 let want = match choices[pl.0 as usize].front() {

@@ -523,11 +523,40 @@ impl Game {
 
     /// The cast modes `p` can pay for (with the spell's additional cost).
     pub(super) fn payable_modes(&self, p: PlayerId, o: ObjectId, extra: Option<&Cost>) -> Vec<CastMode> {
+        let plain = self.payable_modes_with(p, o, extra, &[]);
+        // 601.2b: or with its optional additional costs paid, when they make it cheaper
+        // (bargain: "this spell costs {2} less to cast if it's bargained").
+        let optional = self.card_optional_costs(o, p);
+        if optional.is_empty() || plain.len() == self.cast_modes(p, o).len() {
+            return plain;
+        }
+        let mut out = plain;
+        for m in self.payable_modes_with(p, o, extra, &optional) {
+            if !out.contains(&m) {
+                out.push(m);
+            }
+        }
+        out
+    }
+
+    fn payable_modes_with(
+        &self,
+        p: PlayerId,
+        o: ObjectId,
+        extra: Option<&Cost>,
+        optional: &[(alloc::string::String, Cost)],
+    ) -> Vec<CastMode> {
         let ctx = Ctx { this: o, you: p, it: None };
-        self.cast_modes(p, o)
+        *self.optional_probe.borrow_mut() =
+            (!optional.is_empty()).then(|| (o, optional.iter().map(|(l, _)| l.clone()).collect()));
+        let out = self
+            .cast_modes(p, o)
             .into_iter()
             .filter(|mode| {
                 let mut cost = extra.cloned().unwrap_or_default();
+                for (_, oc) in optional {
+                    cost.parts.extend(oc.parts.iter().cloned());
+                }
                 let mut m = match &mode.alt {
                     // 601.2f: the alternative cost plus increases.
                     Some(alt) => {
@@ -539,6 +568,11 @@ impl Game {
                     None => self.prospective_mana_cost(o, p),
                 };
                 m.x = 0;
+                for (_, oc) in optional {
+                    if let Some(om) = &oc.mana {
+                        m.add(om);
+                    }
+                }
                 // 702.66a: a spell with delve may exile graveyard cards for its generic mana.
                 if self.chars(o).is_some_and(|c| c.has("delve")) {
                     let gy = self.state.player(p).graveyard.iter().filter(|&&x| x != o).count() as u32;
@@ -556,7 +590,9 @@ impl Game {
                 self.convoking.set(None);
                 ok
             })
-            .collect()
+            .collect();
+        *self.optional_probe.borrow_mut() = None;
+        out
     }
 
     /// A cost with its mana-valued parts fixed (a keyword's cost parameter, 601.2f).
@@ -640,6 +676,43 @@ impl Game {
         }
         m.generic = m.generic.saturating_add_signed(own);
         m
+    }
+
+    /// 601.2b: a card's optional additional costs (`optional-cost` in its stack-zone statics,
+    /// its keywords' with their arguments), by name, as the spell it would become.
+    pub(crate) fn card_optional_costs(&self, card: ObjectId, p: PlayerId) -> Vec<(alloc::string::String, Cost)> {
+        let Some(def) = self.state.object(card).map(|o| self.db.def(o.card)) else { return Vec::new() };
+        let ctx = Ctx { this: card, you: p, it: None };
+        let mut out: Vec<(alloc::string::String, Cost)> = Vec::new();
+        let mut scan = |a: &Ability, env: &[Value]| {
+            let Ability::Static { opts, rules } = a else { return };
+            if opts.zone != Some(tcg_ir::ZoneName::Stack) {
+                return;
+            }
+            for r in rules {
+                if let tcg_ir::Rule::Affect { mods, .. } = r {
+                    for m in mods {
+                        if let Mod::OptionalCost { cost, label } = m
+                            && !out.iter().any(|(l, _)| l == label)
+                        {
+                            out.push((label.clone(), self.fix_cost(ctx, env, cost.clone())));
+                        }
+                    }
+                }
+            }
+        };
+        for a in &def.abilities {
+            match a {
+                Ability::Keyword(k, args) => {
+                    let env: Vec<Value> = args.iter().map(crate::interp::constant).collect();
+                    for x in self.db.keyword(k) {
+                        scan(x, &env);
+                    }
+                }
+                _ => scan(a, &[]),
+            }
+        }
+        out
     }
 
     pub(crate) fn total_mana_cost(&self, card: ObjectId) -> ManaCost {

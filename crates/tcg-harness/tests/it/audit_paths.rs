@@ -2124,7 +2124,7 @@ fn offspring() {
 
 /// 702.166a Bargain: sacrificing an artifact, enchantment, or token as the spell is cast; then it
 /// was bargained (702.166b).
-/// CR: 702.166a, 702.166b
+/// CR: 702.166a, 702.166b, 601.2b
 #[test]
 fn bargain() {
     let src = r#"(card "Deal" (cost {0}) (types sorcery) (keyword bargain)
@@ -2144,4 +2144,17 @@ fn bargain() {
         let trinket = v.battlefield.iter().any(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Trinket"));
         assert_eq!(trinket, pay == 0, "sacrificed only when bargained");
     }
+    // "This spell costs {2} less to cast if it's bargained": castable with one land because it
+    // can be bargained (601.2b; found by XMage's BargainTest: it was never castable).
+    let src = r#"(card "Cheap Deal" (cost {2}{R}) (types sorcery) (keyword bargain)
+  (static :zone stack :if (holds this (cast-via bargain)) (cost-reduction (is this) 2))
+  (spell (draw you 1)))
+(card "Trinket" (cost {0}) (types artifact))"#;
+    let d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Trinket", "Mountain"], hand: vec!["Cheap Deal"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(P0, "Cheap Deal", false);
+    assert!(legal(&d).contains(&Response::Cast(o)), "castable bargained");
 }

@@ -93,6 +93,10 @@ pub struct Game {
     /// While deciding whether a card could be cast (its total cost, 601.2f): the card treated as
     /// the spell it would become, so "spells cost less" rules see it.
     pub(crate) casting_probe: core::cell::Cell<Option<ObjectId>>,
+    /// While deciding whether a card could be cast with its optional additional costs paid
+    /// (601.2b: bargain's "costs {2} less if it's bargained"): those costs' names, read by
+    /// `(cast-via NAME)` on that card. Not part of the state.
+    pub(crate) optional_probe: RefCell<Option<(ObjectId, Vec<alloc::string::String>)>>,
     /// 601.2b: a hypothetical X for an object being checked for castability (its targets may
     /// depend on X).
     pub(crate) x_probe: core::cell::Cell<Option<(ObjectId, u32)>>,
@@ -196,6 +200,7 @@ impl Game {
             convoking: core::cell::Cell::new(None),
             hypothetical: core::cell::Cell::new(None),
             casting_probe: core::cell::Cell::new(None),
+            optional_probe: RefCell::new(None),
             x_probe: core::cell::Cell::new(None),
             legal_cache: RefCell::new(None),
             follow_up: Vec::new(),

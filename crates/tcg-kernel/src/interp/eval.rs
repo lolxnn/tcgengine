@@ -704,7 +704,11 @@ impl Game {
             Pred::Paired => self.paired_with_by(id, &cv).is_some(),
             Pred::Saddled => self.state.saddled(id),
             Pred::Plotted => self.state.plotted(id).is_some(),
-            Pred::CastVia(l) => self.state.cast_via(id) == Some(l.as_str()) || self.state.paid_optional(id, l),
+            Pred::CastVia(l) => {
+                self.state.cast_via(id) == Some(l.as_str())
+                    || self.state.paid_optional(id, l)
+                    || self.optional_probe.borrow().as_ref().is_some_and(|(o, ls)| *o == id && ls.contains(l))
+            }
             Pred::CastFrom(z) => self.cast_zone(id) == Some(crate::interp::zone_of(*z)),
             Pred::Untapped => match self.state.object(id) {
                 Some(o) => !o.tapped,
