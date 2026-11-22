@@ -312,7 +312,9 @@ impl Game {
         let mut out = Vec::new();
         for &o in st.battlefield() {
             let Some(x) = st.object(o) else { continue };
-            let Some((l, r)) = self.db.halves_of(x.card) else { continue };
+            // 709.5b: a permanent copying a Room has its halves too.
+            let card = self.chars(o).map_or(x.card, |c| c.card);
+            let Some((l, r)) = self.db.halves_of(card) else { continue };
             if self.controller(o) != p || x.face_down {
                 continue;
             }

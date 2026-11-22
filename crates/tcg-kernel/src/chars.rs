@@ -284,6 +284,55 @@ impl Game {
         o.card
     }
 
+    /// 709.5: a Room permanent's characteristics: the name, mana cost and rules text of its
+    /// unlocked halves only (709.5a: the shared types always); `bits` are its unlocked
+    /// designations (709.5c). `None` for a card that isn't a Room.
+    pub(crate) fn room_chars(&self, room: CardId, bits: u8, controller: PlayerId) -> Option<Chars> {
+        let (l, r) = self.db.halves_of(room)?;
+        if !self.db.def(l).subtypes.iter().any(|t| t == "room") {
+            return None;
+        }
+        let open: Vec<CardId> =
+            [(0, l), (1, r)].into_iter().filter(|(h, _)| bits & (1 << h) != 0).map(|(_, c)| c).collect();
+        let d = self.db.def(room);
+        let mana_cost =
+            open.iter().filter_map(|&c| self.db.def(c).mana_cost).fold(None, |acc: Option<tcg_ir::ManaCost>, m| {
+                let mut a = acc.unwrap_or_default();
+                a.add(&m);
+                Some(a)
+            });
+        let name = open.iter().map(|&c| self.db.def(c).name.clone()).collect::<Vec<_>>().join(" // ");
+        let abilities = open
+            .iter()
+            .flat_map(|&c| {
+                self.db.def(c).abilities.iter().enumerate().filter_map(move |(i, a)| match a {
+                    Ability::Keyword(k, args) => Some(AbilityInst {
+                        def: AbilityRef::Keyword(k.clone()),
+                        args: args.iter().map(crate::interp::constant).collect(),
+                        provenance: Provenance::Printed,
+                    }),
+                    Ability::Hidden(_) => None,
+                    _ => Some(AbilityInst::printed(AbilityRef::Card { card: c, index: i as u16 })),
+                })
+            })
+            .collect();
+        Some(Chars {
+            card: room,
+            name,
+            mana_cost,
+            colors: colors_of(mana_cost),
+            supertypes: d.supertypes.clone(),
+            types: d.types.clone(),
+            subtypes: d.subtypes.clone(),
+            power: None,
+            toughness: None,
+            mana_value: mana_cost.map_or(0, |c| c.mana_value()),
+            controller,
+            abilities,
+            lent_mana: 0,
+        })
+    }
+
     /// The copiable values of an object (613.1): its card's printed characteristics.
     pub(crate) fn base_chars(&self, id: ObjectId) -> Option<Chars> {
         let o = self.state.object(id)?;
@@ -324,49 +373,9 @@ impl Game {
         // 709.5: a Room on the battlefield has the name, mana cost and rules text of its unlocked
         // halves only (709.5a: the shared types always).
         if o.zone == Zone::Battlefield
-            && let Some((l, r)) = self.db.halves_of(o.card)
-            && self.db.def(l).subtypes.iter().any(|t| t == "room")
+            && let Some(c) = self.room_chars(o.card, self.state.unlocked(id), o.controller)
         {
-            let bits = self.state.unlocked(id);
-            let open: Vec<CardId> =
-                [(0, l), (1, r)].into_iter().filter(|(h, _)| bits & (1 << h) != 0).map(|(_, c)| c).collect();
-            let d = self.db.def(o.card);
-            let mana_cost =
-                open.iter().filter_map(|&c| self.db.def(c).mana_cost).fold(None, |acc: Option<tcg_ir::ManaCost>, m| {
-                    let mut a = acc.unwrap_or_default();
-                    a.add(&m);
-                    Some(a)
-                });
-            let name = open.iter().map(|&c| self.db.def(c).name.clone()).collect::<Vec<_>>().join(" // ");
-            let abilities = open
-                .iter()
-                .flat_map(|&c| {
-                    self.db.def(c).abilities.iter().enumerate().filter_map(move |(i, a)| match a {
-                        Ability::Keyword(k, args) => Some(AbilityInst {
-                            def: AbilityRef::Keyword(k.clone()),
-                            args: args.iter().map(crate::interp::constant).collect(),
-                            provenance: Provenance::Printed,
-                        }),
-                        Ability::Hidden(_) => None,
-                        _ => Some(AbilityInst::printed(AbilityRef::Card { card: c, index: i as u16 })),
-                    })
-                })
-                .collect();
-            return Some(Chars {
-                card: o.card,
-                name,
-                mana_cost,
-                colors: colors_of(mana_cost),
-                supertypes: d.supertypes.clone(),
-                types: d.types.clone(),
-                subtypes: d.subtypes.clone(),
-                power: None,
-                toughness: None,
-                mana_value: mana_cost.map_or(0, |c| c.mana_value()),
-                controller: o.controller,
-                abilities,
-                lent_mana: 0,
-            });
+            return Some(c);
         }
         let d = self.db.def(card);
         let abilities = if o.instance == NO_INSTANCE {
@@ -1073,6 +1082,14 @@ impl Game {
                         if let Some(src) = copy {
                             let controller = c.controller;
                             *c = Chars { controller, ..src };
+                            // 709.5b: both halves of a Room are copiable values; which half's
+                            // text the copy has is its own unlocked designations' (709.5d: none,
+                            // unless a half was cast).
+                            if self.state.object(id).is_some_and(|o| o.zone == Zone::Battlefield)
+                                && let Some(r) = self.room_chars(c.card, self.state.unlocked(id), controller)
+                            {
+                                *c = r;
+                            }
                             // 707.9b: exceptions are part of the copiable values.
                             for x in except {
                                 match x {

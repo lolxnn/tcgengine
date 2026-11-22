@@ -495,7 +495,9 @@ impl Game {
                     .into_iter()
                     .filter(|&o| on(self, o, Zone::Battlefield) && self.state.unlocked(o) & (1 << half) == 0)
                     .filter_map(|object| {
-                        let (l, r) = self.db.halves_of(self.state.object(object)?.card)?;
+                        // 709.5b: a permanent copying a Room has its halves too.
+                        let card = self.chars(object).map_or(self.state.object(object)?.card, |c| c.card);
+                        let (l, r) = self.db.halves_of(card)?;
                         Some(Event::Unlock { object, half: *half, door: if *half == 0 { l } else { r } })
                     })
                     .collect(),

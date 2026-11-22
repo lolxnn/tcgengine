@@ -105,3 +105,37 @@ fn harsh_judgment_and_circle_in_either_order() {
     assert_eq!(harsh_judgment("Circle of Protection: Red"), (20, 20), "prevented");
     assert_eq!(harsh_judgment("Harsh Judgment"), (20, 18), "redirected; the shield stays unused");
 }
+
+/// A permanent copying a Room has both halves (709.5b) and its own unlocked designations: it
+/// enters with neither unlocked (709.5d), and its controller may unlock either (709.5e).
+/// XMage's RoomCardTest::testCopyOnBattlefield.
+/// CR: 709.5b, 709.5d, 709.5e, 707.2
+#[test]
+fn a_copy_of_a_room_can_unlock_its_doors() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Island"; 5], hand: vec!["Clever Impersonator"], ..Spec::default() },
+        Spec { battlefield: vec!["Bottomless Pool // Locker Room"], ..Spec::default() },
+    );
+    d.cast(P0, "Clever Impersonator", &[], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(true)); // enter as a copy; the Room is the only nonland permanent (609.3)
+    d.pass_until(|g| g.stack_len() == 0);
+    let copy = d.find(P0, "Clever Impersonator", true);
+    let mut l = Vec::new();
+    d.game.legal(&mut l);
+    assert!(l.contains(&Response::UnlockDoor { object: copy, half: 0 }), "{l:?}");
+    d.answer(Response::UnlockDoor { object: copy, half: 0 });
+    for _ in 0..30 {
+        match d.pending() {
+            DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![]),
+            DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+            DecisionKind::Priority => break,
+            _ => {
+                let mut l = Vec::new();
+                d.game.legal(&mut l);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    assert_eq!(d.game.chars(copy).unwrap().name, "Bottomless Pool", "its own left door unlocked");
+}

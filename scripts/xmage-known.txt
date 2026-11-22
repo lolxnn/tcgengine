@@ -16,6 +16,5 @@ single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness	owner decisio
 single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat	owner decision: simultaneous damage from two blockers triggers once per source here; rulings disagree (docs/ROADMAP.md)
 single/who/TheWarGamesTest.java::test_SimplePlay_Exile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
 single/who/TheWarGamesTest.java::test_SimplePlay_NoExile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
-cost/splitcards/RoomCardTest.java::testCopyOnBattlefield	engine: a permanent copying a Room isn't offered the unlock special action (709.5d, 709.5e, 707.2)
 cost/adventure/AdventureCardsTest.java::test_SramsExpertise_LonesomeUnicorn	card: Sram's Expertise's mana-value filter reads the card's normal characteristics, not the Adventure cast (716.3a, 601.3e; gap prose/cast-permission-spell-filter)
 single/msc/ExtractPowerTest.java::test_ModalDoubleFacedAndAdventureCards	to investigate: Extract Power's exiled cards can't be cast (its other two tests fail the same way with plain cards)

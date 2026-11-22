@@ -298,6 +298,7 @@ cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkDoNotChooseArtifactCont
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkNoArtifactControlled
 cost/splitcards/RoomCardTest.java::testBottomlessPoolETB
 cost/splitcards/RoomCardTest.java::testBottomlessPoolUnlock
+cost/splitcards/RoomCardTest.java::testCopyOnBattlefield
 cost/variable/MikaeusTheLunarchTest.java::testCard
 dynamicvalue/SweepTest.java::testSweep1x
 dynamicvalue/SweepTest.java::testSweep2x

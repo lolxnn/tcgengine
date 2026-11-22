@@ -4550,6 +4550,15 @@
       "text_hash": "dacd457849cdb562"
     },
     {
+      "rule": "709.5b",
+      "status": "implemented",
+      "reasoning": "A copy of a Room permanent takes both halves and renders them with its own unlocked designations (Game::room_chars, applied in layer 1); the unlock special action and verb read the effective card. Fixed 2026-11-23 (XMage RoomCardTest::testCopyOnBattlefield).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "text_hash": "614b03ca051aca69"
+    },
+    {
       "rule": "712.3",
       "status": "implemented",
       "reasoning": "(layout modal-dfc) marks CardDef.modal; its (back-face …) is cast or played instead of the front (back face up: transformed, kept onto the stack and battlefield by relocate).",

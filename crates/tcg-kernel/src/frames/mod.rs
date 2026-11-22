@@ -373,7 +373,8 @@ impl Game {
             }
             // 709.5e, 116.2m: pay the half's mana cost, then it's unlocked; no stack (117.3c).
             (Frame::Priority { player, .. }, Response::UnlockDoor { object, half }) => {
-                let card = self.state.object(object).expect("a Room").card;
+                // 709.5b: a permanent copying a Room has its halves too.
+                let card = self.chars(object).map_or(self.state.object(object).expect("a Room").card, |c| c.card);
                 let (l, r) = self.db.halves_of(card).expect("a Room");
                 let d = self.db.def(if half == 0 { l } else { r });
                 let cost = tcg_ir::Cost { mana: Some(d.mana_cost.unwrap_or_default()), parts: Vec::new() };
