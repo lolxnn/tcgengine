@@ -2924,6 +2924,15 @@
       "text_hash": "e38988b75b0aeb9d"
     },
     {
+      "rule": "701.12c",
+      "status": "implemented",
+      "reasoning": "defverb exchange-life: both totals change together only if both can (life-can-become checks the gain or loss against forbid rules: can't gain life, life total can't change). Soul Conduit, Profane Transfusion; the toughness exchanges (701.12g) use the same guard.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "ec7db66310fa2476"
+    },
+    {
       "rule": "701.12g",
       "status": "implemented",
       "reasoning": "Composed: an exchange of a life total and a toughness is set-life plus a toughness-setting effect (set-base-toughness, layer 7b), guarded so nothing happens unless the whole exchange can (701.12a: life-can-change, the object still there).",

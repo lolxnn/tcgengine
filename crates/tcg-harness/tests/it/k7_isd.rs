@@ -273,6 +273,38 @@ fn exchange_life_and_toughness() {
     assert_eq!((c.power, c.toughness), (Some(0), Some(20)));
 }
 
+/// "Two target players exchange life totals" is all or nothing: a player who can't gain life
+/// can't be given a higher total, so neither total changes (Profane Transfusion's ruling).
+/// Without that, each takes the other's previous total.
+/// CR: 701.12a, 701.12c, 119.7
+#[test]
+fn exchange_life_totals_all_or_nothing() {
+    let run = |burn: &str| {
+        let mut d = scenario(
+            Spec {
+                battlefield: [vec!["Mountain"; 8], vec!["Soul Conduit"]].concat(),
+                hand: vec![burn],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        d.cast(P0, burn, &[TargetChoice::Player(P1)], vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        let conduit = d.find(P0, "Soul Conduit", true);
+        d.activate(conduit);
+        d.answer(Response::Target(TargetChoice::Player(P0)));
+        d.answer(Response::Target(TargetChoice::Player(P1)));
+        d.pay(vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        let v = d.game.view(Audience::Omniscient);
+        (v.players[0].life, v.players[1].life)
+    };
+    // Shock: 20 and 18 become 18 and 20.
+    assert_eq!(run("Shock"), (18, 20));
+    // Skullcrack: P1 (17) can't gain life this turn, so no exchange.
+    assert_eq!(run("Skullcrack"), (20, 17));
+}
+
 /// "Costs {1} less for each creature on the battlefield": a cost reduction by an expression.
 /// CR: 601.2f
 #[test]

@@ -2,3 +2,4 @@
 # TEST<TAB>REASON. A failure of a listed test is reported as disputed, not failed.
 single/fut/YixlidJailerTest.java::emrakulWrathWithJailer	603.6c, 603.10a: put into a graveyard from the battlefield, 'when put into a graveyard from anywhere' is a leaves-the-battlefield trigger and looks back to Emrakul on the battlefield (with its ability), so it triggers despite Yixlid Jailer; XMage expects no trigger.
 copy/AlteredEgoTest.java::copyXCreature	107.3m: the copied Endless One's "enters with X counters" replacement uses the X of the spell that became it (Altered Ego, X=3), so the copy gets 3 + 3 counters (6/6); XMage expects 3/3
+single/cmr/ProfaneTransfusionTest.java::testCantGainLife	111.4: the current Oracle text creates a "Horror" token (named Horror Token); XMage asserts the older "Phyrexian Horror Token". The life totals (no exchange, 701.12a, 119.7) match; tcg-harness exchange_life_totals_all_or_nothing covers them

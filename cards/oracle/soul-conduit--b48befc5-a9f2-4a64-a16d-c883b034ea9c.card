@@ -6,7 +6,4 @@
   (activated (cost {6} (tap))
     (target p (players))
     (target q (players) :other-than p)
-    (let a (life p))
-    (let b (life q))
-    (set-life p b)
-    (set-life q a)))
+    (exchange-life p q)))

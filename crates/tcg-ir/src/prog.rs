@@ -225,6 +225,9 @@ pub enum Expr {
     TopOfLibrary(Box<Expr>, Box<Expr>),
     /// 119.8: whether a player's life total can change (no "can't change" rule applies).
     LifeCanChange(Box<Expr>),
+    /// 119.7, 119.8, 701.12c: whether a player's life total can become N: the gain or loss it
+    /// takes isn't forbidden ("can't gain life", "your life total can't change").
+    LifeCanBecome(Box<Expr>, Box<Expr>),
     /// The bottom N cards of a player's library.
     BottomOfLibrary(Box<Expr>, Box<Expr>),
     Count(Box<Expr>),

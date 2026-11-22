@@ -1,0 +1,18 @@
+(card "Profane Transfusion"
+  (oracle-id "2eaee808-b72a-4950-ab4f-ab8e8d12f838")
+  (cost {6}{B}{B}{B})
+  (types sorcery)
+  ; Two target players exchange life totals. You create an X/X colorless Horror artifact creature
+  ; token, where X is the difference between those players' life totals.
+  (spell
+    (target p (players))
+    (target q (players) :other-than p)
+    (exchange-life p q)
+    ; Rulings: the token's size is the difference after the exchange (replacement effects
+    ; may have changed it), or between the unchanged totals if no exchange happened.
+    (if (>= (life p) (life q))
+      (create-tokens 1 (token "Horror" (types artifact creature) (subtypes horror) (pt 0 0))
+        :pt ((- (life p) (life q)) (- (life p) (life q))))
+      :else
+      (create-tokens 1 (token "Horror" (types artifact creature) (subtypes horror) (pt 0 0))
+        :pt ((- (life q) (life p)) (- (life q) (life p)))))))

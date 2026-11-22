@@ -650,7 +650,7 @@ impl Game {
     }
 
     /// 101.2: a `Forbid` rule matches the event. A concession can't be forbidden (104.3a).
-    fn forbidden(&self, e: &Event, cause: Cause) -> bool {
+    pub(crate) fn forbidden(&self, e: &Event, cause: Cause) -> bool {
         if matches!(e, Event::LoseGame { reason: LossReason::Concession, .. }) {
             return false;
         }

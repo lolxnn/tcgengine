@@ -381,6 +381,17 @@ impl Game {
                     .iter()
                     .any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
             })),
+            // 119.7, 119.8, 701.12c: the gain or loss it takes isn't forbidden.
+            Expr::LifeCanBecome(p, n) => Value::Bool(ev(p).players().first().is_some_and(|&p| {
+                let d = ev(n).int() - self.state.player(p).life;
+                let amount = d.unsigned_abs().min(u64::from(u32::MAX)) as u32;
+                let e = match d.cmp(&0) {
+                    core::cmp::Ordering::Equal => return true,
+                    core::cmp::Ordering::Greater => crate::event::Event::LifeGain { player: p, amount },
+                    core::cmp::Ordering::Less => crate::event::Event::LifeLoss { player: p, amount },
+                };
+                !self.forbidden(&e, crate::event::Cause::Effect)
+            })),
             // The library's first element is its bottom.
             Expr::BottomOfLibrary(p, n) => {
                 let lib = ev(p).players().first().map(|&p| self.state.player(p).library.clone()).unwrap_or_default();

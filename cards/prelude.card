@@ -358,6 +358,17 @@
         (effect :forever (affect a (control pb)))
         (effect :forever (affect b (control pa)))))))
 
+; 701.12a, 701.12c Exchange life totals: each player gains or loses the life it takes to equal
+; the other's previous total, at once; nothing at all unless both changes can happen (119.7-8:
+; a player who can't gain life can't be given a higher total, one who can't lose life a lower one).
+(defverb exchange-life (p q)
+  (let lp (life p))
+  (let lq (life q))
+  (if (and (life-can-become p lq) (life-can-become q lp))
+    (together
+      (set-life p lq)
+      (set-life q lp))))
+
 ; 111.10f Clue: a colorless Clue artifact token with "{2}, Sacrifice this token: Draw a card."
 (defverb create-clues (n)
   (create-tokens n

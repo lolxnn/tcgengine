@@ -379,6 +379,27 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: Whether the player's life total can change: no "life total can't change" rule applies to them. An
         //: exchange involving a life total needs it (119.7, 119.8, 701.12a). Yields yes/no.
         "life-can-change" => (Expr::LifeCanChange(b(one(cx, &[Ty::Player])?)), Ty::Bool),
+        //: (life-can-become PLAYER N)
+        //: Whether the player's life total can become N: equal to it now, or the life it takes to get
+        //: there can be gained (no "can't gain life", 119.7) or lost (no "can't lose life", 119.8),
+        //: and their life total can change. An exchange of life totals needs it for both players
+        //: (701.12a, 701.12c, 701.12g). Yields yes/no.
+        "life-can-become" => {
+            let (p, pt) = expr(
+                l.get(1).ok_or_else(|| Error { message: "(life-can-become PLAYER N)".into(), span: x.span() })?,
+                cx,
+            )?;
+            expect(&l[1], pt, &[Ty::Player], "a player")?;
+            let (n, nt) = expr(
+                l.get(2).ok_or_else(|| Error { message: "(life-can-become PLAYER N)".into(), span: x.span() })?,
+                cx,
+            )?;
+            expect(&l[2], nt, &[Ty::Int], "a number")?;
+            if l.len() > 3 {
+                return Err(Error { message: "(life-can-become PLAYER N) takes two arguments".into(), span: x.span() });
+            }
+            (Expr::LifeCanBecome(b(p), b(n)), Ty::Bool)
+        }
         //: (bottom-of-library PLAYER N)
         //: The bottom N cards of the player's library, bottom first; fewer if it has fewer. Yields objects.
         "bottom-of-library" => {

@@ -7,10 +7,10 @@
   ; Defender
   (keyword defender)
   ; {T}: Exchange target opponent's life total with this creature's toughness.
-  ; (701.12a: all or nothing: not if this left the battlefield or that player's life can't change.)
+  ; (701.12a, 701.12g: all or nothing: not if this left the battlefield or that player's life can't become its toughness.)
   (activated (cost (tap))
     (target p (opponents))
-    (if (and (exists (permanents (is this))) (life-can-change p))
+    (if (and (exists (permanents (is this))) (life-can-become p (toughness this)))
       (let l (life p))
       (let t (toughness this))
       (set-life p t)

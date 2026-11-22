@@ -16,7 +16,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Statements: targets, choices, control flow | 23 | 0 |
 | Verbs: statements that change the game | 52 | 0 |
 | Cost parts | 12 | 0 |
-| Expressions | 74 | 0 |
+| Expressions | 75 | 0 |
 | Predicates | 64 | 0 |
 | Modifications: what an `affect` or an effect changes | 66 | 0 |
 | Event patterns: what triggers and replacements match | 34 | 0 |
@@ -1032,6 +1032,12 @@ The cards of the player's library from the top down to and including the first o
 `(life PLAYER)`
 
 The player's life total. Yields a number.
+
+### `life-can-become`
+
+`(life-can-become PLAYER N)`
+
+Whether the player's life total can become N: equal to it now, or the life it takes to get there can be gained (no "can't gain life", 119.7) or lost (no "can't lose life", 119.8), and their life total can change. An exchange of life totals needs it for both players (701.12a, 701.12c, 701.12g). Yields yes/no.
 
 ### `life-can-change`
 
