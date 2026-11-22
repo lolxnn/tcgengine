@@ -123,6 +123,7 @@ abilities/keywords/SurvivalTest.java::testRegularNoAttack
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndying
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyingWrath
 abilities/keywords/UndyingTest.java::testUndyingCreatureReturnsUnderOwnersControl
+abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility
 abilities/mana/SpendOnlyManaProducedByTest.java::castMyrSuperion
 abilities/oneshot/AllPermanentsOfKindTest.java::test_DamageByNonbasicLandsOfEachPlayer_SunspineLynx
 abilities/oneshot/ConditionalOneShotEffectTest.java::testDisintegrationWithArtifact

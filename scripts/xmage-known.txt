@@ -6,7 +6,6 @@ abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: th
 continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0
 single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runner: a name queued for a choice the engine made itself is spent on a later yes/no
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
-abilities/lose/LoseAbilityTest.java::testMultiGainTriggeredVsLoseAbility	engine: losing all abilities (later timestamp) doesn't remove an ability granted earlier by another permanent (613.7)
 control/ItThatBetraysTest.java::testExileItThatBetraysEffect	engine: (new-object s) doesn't find a card that went to exile instead of the graveyard (Rest in Peace)
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility	engine: a copy entering doesn't make the copied card's as-enters choice (614.12)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide	to investigate: Esika's back face (The Prismatic Bridge) isn't cast
@@ -17,6 +16,6 @@ single/msc/ExtractPowerTest.java::test_CastOwnAndOpponentsCardsWithoutPaying	run
 single/msc/ExtractPowerTest.java::test_PlayLand_AndCastOnLaterTurn	runner: face-down exiled cards can't be named in the script
 single/snc/BallroomBrawlersTest.java::testBothLifelink	runner: a keyword chosen by name ("lifelink") isn't applied
 single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness	owner decision: "last turn" on turn 1 (we transform in the first upkeep; XMage doesn't)
-single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat	engine: simultaneous combat damage from several sources should trigger once per source (510.2)
+single/uds/PhyrexianNegatorTest.java::test_Trigger_Combat	owner decision: simultaneous damage from two blockers triggers once per source here; rulings disagree (docs/ROADMAP.md)
 single/who/TheWarGamesTest.java::test_SimplePlay_Exile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones
 single/who/TheWarGamesTest.java::test_SimplePlay_NoExile	runner: when a goaded creature makes an empty attack illegal, the runner adds the first attacker, not only the required ones

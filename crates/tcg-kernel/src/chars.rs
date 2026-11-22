@@ -877,9 +877,17 @@ impl Game {
                     for s in &a.set {
                         let Subject::Object(id) = s else { continue };
                         let (Some(x), Some(y)) = (base.get(id), with.get(id)) else { continue };
+                        // Counted, not by presence: an ability the object already has is still
+                        // added again when instances add up (702.83b exalted: Turn to Frog on a
+                        // Sublime Archangel looked like it changed what the other Archangel's
+                        // grant does, so the grant waited for it and survived; found by XMage).
+                        let mut have: Vec<&AbilityInst> = x.abilities.iter().collect();
                         for inst in &y.abilities {
-                            if !x.abilities.iter().any(|z| z.def == inst.def && z.args == inst.args) {
-                                out.push((inst.def.clone(), inst.args.clone()));
+                            match have.iter().position(|z| z.def == inst.def && z.args == inst.args) {
+                                Some(i) => {
+                                    have.remove(i);
+                                }
+                                None => out.push((inst.def.clone(), inst.args.clone())),
                             }
                         }
                     }

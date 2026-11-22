@@ -60,22 +60,23 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**XMage failures of ours** (2026-11-22: 771 of 792 runnable pass; `scripts/xmage-known.txt` has
+**XMage failures of ours** (2026-11-22: 772 of 792 runnable pass; `scripts/xmage-known.txt` has
 each failing test and its reason):
 - Engine:
-  - losing all abilities (later timestamp) doesn't remove an ability granted earlier by another
-    permanent (613.7);
   - `(new-object s)` misses a card that went to exile instead of the graveyard (It That Betrays);
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
-  - simultaneous combat damage from several sources should trigger "is dealt damage" once per
-    source (510.2; Phyrexian Negator);
   - `is_mana_ability` checks the effect for 605.1a's "moves a card to or from a library", not the
     cost.
 - Test runner: a scripted "no" for an optional object choice; "A^B" choices; a keyword chosen by
   name; face-down exiled cards by name; goad's required attackers; the scripted X of an activation; the trigger-order choice; a noncreature's
   P/T (we report none, XMage asserts 0/0); a name queued for a choice the engine made itself.
 - Not yet investigated: one Plow Through Reito test, Grist casting Gravecrawler, Esika's back face.
-- Owner decisions: "last turn" on turn 1 (we transform Sage of Ancient Lore in the first upkeep;
+- Owner decisions: "is dealt damage" by several sources at once (two blockers): we trigger once
+  per source. The rulings disagree: Nested Ghoul (2011) says once per source; Dromad Purebred
+  (2005) and Screaming Nemesis (2024) say once, for the total ("that much"); XMage agrees with
+  the latter (Phyrexian Negator test). Choosing "once, the total" changes the 33 cards with
+  `(dealt-damage :to-object …)` triggers; Dromad is written `one-or-more` today, and
+  `one-or-more` has no summed amount. Also "last turn" on turn 1 (we transform Sage of Ancient Lore in the first upkeep;
   XMage doesn't; the CR doesn't say); digital-only mechanics (seek, conjure: Jukai Liberator,
   Wingsteed Trainer) are gap rows with no rule: quarantine them in
   `docs/corpus/problematic-cards.md`?
