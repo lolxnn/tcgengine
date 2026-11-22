@@ -223,6 +223,7 @@ control/ExchangeControlTest.java::testOneTargetBecomesIllegal
 control/ExchangeControlTest.java::testOneTargetBecomesIllegal2
 control/ExchangeControlTest.java::testSimpleExchange
 control/ExileAndReturnUnderYourControlTest.java::testPermanentControlEffect
+control/ItThatBetraysTest.java::testExileItThatBetraysEffect
 control/ItThatBetraysTest.java::testPermanentControlEffect
 control/TargetOpponentGainsControlTest.java::testPermanentControlEffect
 copy/AlteredEgoTest.java::testAddingTheCounters

@@ -2219,7 +2219,7 @@ An object matching PRED changes zones (603.6), from and to the zones named (eith
 
 `(sacrificed NAME [PRED])`
 
-A permanent matching PRED is sacrificed, as a cost or by an effect (701.21a). NAME and PRED are the permanent as it last existed on the battlefield (603.10a), so "you sacrifice" is `(controlled-by you)` in PRED.
+A permanent matching PRED is sacrificed, as a cost or by an effect (701.21a). NAME and PRED are the permanent as it last existed on the battlefield (603.10a), so "you sacrifice" is `(controlled-by you)` in PRED. Wherever the permanent goes: a sacrifice a replacement effect exiles instead is still a sacrifice. Not usable under `replace` or `forbid` (the cause isn't checked there).
 
 ### `state`
 

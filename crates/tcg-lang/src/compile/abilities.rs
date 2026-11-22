@@ -352,7 +352,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         //: Events matching PATTERN can't happen: "can't" wins over what would make them happen (101.2, 614.17).
         "forbid" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
-            cx.scoped(|cx| Ok(Rule::Forbid(pattern(pat, cx)?)))
+            cx.scoped(|cx| Ok(Rule::Forbid(cause_checked(pat, pattern(pat, cx)?)?)))
         }
         //: (replace PATTERN [:if COND] [:may PLAYER] ACTION)
         //: A replacement effect (614.1): an event matching PATTERN doesn't happen as it would have (614.6);
@@ -366,7 +366,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         //: the additional effect still happens (615.12).
         "replace" | "prevent" => cx.scoped(|cx| {
             let pat = l.get(1).ok_or_else(|| Error { message: "(replace PATTERN …)".into(), span: x.span() })?;
-            let pattern = pattern(pat, cx)?;
+            let pattern = cause_checked(pat, pattern(pat, cx)?)?;
             if head_is(x, "prevent") {
                 if pattern.kind != EventKind::Damage {
                     return err(pat, "prevention applies to damage (615)");
@@ -543,4 +543,17 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         }),
         other => err(x, format!("unknown rule `{other}`")),
     }
+}
+
+/// A replacement or prohibition is matched without the event's cause (the kernel's replacement
+/// step doesn't read it): a pattern that is only its cause, `(sacrificed …)`, would match every
+/// permanent leaving the battlefield. Refused until the cause is checked there.
+fn cause_checked(pat: &Sx, p: EventPattern) -> Result<EventPattern, Error> {
+    if p.cause == Some(tcg_ir::PatCause::Sacrifice) {
+        return err(
+            pat,
+            "`sacrificed` can't be a replacement's or prohibition's event yet: the cause isn't checked there",
+        );
+    }
+    Ok(p)
 }

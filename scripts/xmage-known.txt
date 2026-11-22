@@ -6,7 +6,6 @@ abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: th
 continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0
 single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runner: a name queued for a choice the engine made itself is spent on a later yes/no
 dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)
-control/ItThatBetraysTest.java::testExileItThatBetraysEffect	engine: (new-object s) doesn't find a card that went to exile instead of the graveyard (Rest in Peace)
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility	engine: a copy entering doesn't make the copied card's as-enters choice (614.12)
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ManaValue_MDFC_TargetingWithManaValueFilter_BackSide	to investigate: Esika's back face (The Prismatic Bridge) isn't cast
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkDoNotChooseArtifactControlled	runner: a scripted (choice A no) isn't applied to an optional object choice

@@ -60,10 +60,9 @@ These came from the reviews and opinions now in `docs/archive/`, and still guide
 
 ## Open now
 
-**XMage failures of ours** (2026-11-22: 772 of 792 runnable pass; `scripts/xmage-known.txt` has
+**XMage failures of ours** (2026-11-22: 773 of 792 runnable pass; `scripts/xmage-known.txt` has
 each failing test and its reason):
 - Engine:
-  - `(new-object s)` misses a card that went to exile instead of the graveyard (It That Betrays);
   - a copy entering doesn't make the copied card's as-enters choice (614.12);
   - `is_mana_ability` checks the effect for 605.1a's "moves a card to or from a library", not the
     cost.
@@ -132,7 +131,8 @@ a form that compiles and then does less than its rule says, or an option that is
   fields. Patterns and targets now reject unknown options; these forms should too.
 - Patterns: `:to` on `enters`, `:from`/`:to` on `sacrificed`, `dies`, `destroyed`, `cycles`,
   `discarded`, and `:amount` on `draws`, `acts`, `loses-game`, `wins-game` are accepted and
-  dropped. `sacrificed` under `replace` matches any move to the graveyard. `untaps :untap-step`
+  dropped. `sacrificed` is refused under `replace` and `forbid` (the replacement step doesn't check the
+  cause). `untaps :untap-step`
   in a trigger ignores the cause. `destroyed` as a trigger misses "can't be regenerated"
   destructions (701.8a). `loses-control` doesn't look back (603.10d). A pattern the replacement
   step can't match still compiles under `replace` or `forbid` and never matches.

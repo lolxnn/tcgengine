@@ -140,11 +140,13 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: (sacrificed NAME [PRED])
         //: A permanent matching PRED is sacrificed, as a cost or by an effect (701.21a). NAME and PRED are the
         //: permanent as it last existed on the battlefield (603.10a), so "you sacrifice" is `(controlled-by
-        //: you)` in PRED.
+        //: you)` in PRED. Wherever the permanent goes: a sacrifice a replacement effect exiles instead is
+        //: still a sacrifice. Not usable under `replace` or `forbid` (the cause isn't checked there).
         "sacrificed" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
-            (p.from, p.to, p.cause) =
-                (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Sacrifice));
+            // Wherever it goes: a sacrifice a replacement sends to exile is still one (Rest in
+            // Peace and It That Betrays; found by XMage).
+            (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), None, Some(PatCause::Sacrifice));
             p
         }
         //: (cycles NAME [PRED])
