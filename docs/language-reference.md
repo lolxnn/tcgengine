@@ -10,17 +10,20 @@ workflow of converting a card, are in the card-conversion skill.
 
 | Family | Documented | Without a doc line |
 |---|---|---|
+| Card fields | 0 | 25 |
+| Abilities | 0 | 6 |
+| Rules of a static ability or an effect | 0 | 11 |
+| Statements: targets, choices, control flow | 0 | 23 |
 | Verbs: statements that change the game | 52 | 0 |
-| Statements: targets, choices, control flow | 0 | 30 |
-| Expressions and predicates | 0 | 114 |
+| Cost parts | 0 | 12 |
+| Expressions | 0 | 74 |
+| Predicates | 0 | 64 |
 | Modifications: what an `affect` or an effect changes | 0 | 66 |
 | Event patterns: what triggers and replacements match | 0 | 34 |
-| Abilities | 0 | 15 |
-| Card fields | 0 | 30 |
 
 ## Verbs: statements that change the game
 
-Compiled in `crates/tcg-lang/src/compile/verbs.rs`.
+Compiled in `crates/tcg-lang/src/compile/verbs.rs` (`fn verb`).
 
 ### `add-counter-of-each-kind`
 
@@ -333,3 +336,13 @@ Untap them (701.26b).
 `(win-game P)`
 
 The player wins the game (104.2b).
+
+## Names
+
+**Zone names:** `library`, `hand`, `battlefield`, `graveyard`, `stack`, `exile`, `command`.
+
+**Step names:** `untap`, `upkeep`, `draw`, `precombat-main`, `beginning-of-combat`, `declare-attackers`, `declare-blockers`, `combat-damage`, `end-of-combat`, `postcombat-main`, `end`, `cleanup`.
+
+**Color names:** `white`, `blue`, `black`, `red`, `green`, `colorless`.
+
+**Counter kinds with rules of their own:** `shield`, `defense`, `finality`, `rad`, `hone`.

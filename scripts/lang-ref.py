@@ -33,18 +33,30 @@ COMPILE = os.path.join(ROOT, 'crates/tcg-lang/src/compile')
 OUT = os.path.join(ROOT, 'docs/language-reference.md')
 CARDS = os.path.join(ROOT, 'cards/oracle')
 
-# family name, file, what its forms are. A family is enforced once every form has a doc line:
-# then a new form without one fails the gate.
+# A family is the string arms of one compiler function, at the depths (indentation) where its
+# forms are matched: (name, title, file, function, depths, enforced). A family is enforced once
+# every form has a doc line: then a new form without one fails the gate.
 FAMILIES = [
-    ('verbs', 'verbs.rs', 'Verbs: statements that change the game', True),
-    ('statements', 'programs.rs', 'Statements: targets, choices, control flow', False),
-    ('expressions', 'exprs.rs', 'Expressions and predicates', False),
-    ('modifications', 'mods.rs', 'Modifications: what an `affect` or an effect changes', False),
-    ('patterns', 'patterns.rs', 'Event patterns: what triggers and replacements match', False),
-    ('abilities', 'abilities.rs', 'Abilities', False),
-    ('card', 'mod.rs', 'Card fields', False),
+    ('card', 'Card fields', 'mod.rs', 'compile_card_inner', (12,), False),
+    ('abilities', 'Abilities', 'abilities.rs', 'ability_params', (8,), False),
+    ('rules', 'Rules of a static ability or an effect', 'abilities.rs', 'rule', (8, 16), False),
+    ('statements', 'Statements: targets, choices, control flow', 'programs.rs', 'stmt', (8, 16), False),
+    ('verbs', 'Verbs: statements that change the game', 'verbs.rs', 'verb', (8,), True),
+    ('costs', 'Cost parts', 'programs.rs', 'cost', (12, 20), False),
+    ('expressions', 'Expressions', 'exprs.rs', 'expr', (8, 12, 20), False),
+    ('predicates', 'Predicates', 'exprs.rs', 'pred', (8, 12, 16), False),
+    ('modifications', 'Modifications: what an `affect` or an effect changes', 'mods.rs', 'modification', (8,), False),
+    ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), False),
 ]
-ARM = re.compile(r'^(\s*)((?:"[a-z][a-z0-9/+-]*"\s*\|\s*)*"[a-z][a-z0-9/+-]*")\s*(?:if\b.*)?=>')
+# Value lists: names an option or an argument takes, listed in the reference without doc lines.
+VALUES = [
+    ('Zone names', 'programs.rs', 'zone'),
+    ('Step names', 'exprs.rs', 'step_named'),
+    ('Color names', 'mods.rs', 'colors'),
+    ('Counter kinds with rules of their own', 'mod.rs', 'counter_kind_supported'),
+]
+FN = re.compile(r'^\s*(?:pub(?:\([a-z]+\))? )?fn ([a-z_0-9]+)')
+ARM = re.compile(r'^(\s*)((?:"[a-zA-Z][a-zA-Z0-9/+-]*"\s*\|\s*)*"[a-zA-Z][a-zA-Z0-9/+-]*")\s*(?:if\b.*)?=>')
 RULE = re.compile(r'\b(\d{3}(?:\.\d+[a-z]?)?)\b')
 
 
@@ -63,10 +75,14 @@ def shape_and_text(lines):
 
 
 def parse(path):
-    """The arms of a compiler file: (heads, doc entries keyed by head, line number)."""
+    """The arms of a compiler file: (function, depth, heads, doc blocks by head, line number)."""
     lines = open(path, encoding='utf-8').read().split('\n')
     arms = []
+    fn = None
     for i, line in enumerate(lines):
+        f = FN.match(line)
+        if f:
+            fn = f.group(1)
         m = ARM.match(line)
         if not m:
             continue
@@ -86,36 +102,45 @@ def parse(path):
                 blocks[cur] = []
             if cur:
                 blocks[cur].append(d)
-        arms.append((len(m.group(1)), heads, blocks, i + 1))
+        arms.append((fn, len(m.group(1)), heads, blocks, i + 1))
     return arms
 
 
 def inventory():
     """family -> [(head, shape, text, file, line)], and family -> [undocumented heads]."""
     forms, missing = {}, {}
-    for fam, fname, _, _ in FAMILIES:
-        arms = parse(os.path.join(COMPILE, fname))
-        # The forms of a family are the arms of its main `match`: the shallowest documented
-        # indentation, or the commonest indentation when nothing is documented yet.
-        documented = [a for a in arms if a[2]]
-        if documented:
-            depth = min(a[0] for a in documented)
-        elif arms:
-            depths = [a[0] for a in arms]
-            depth = max(set(depths), key=depths.count)
-        else:
-            depth = 0
+    parsed = {}
+    for fam, _, fname, fn, depths, _ in FAMILIES:
+        if fname not in parsed:
+            parsed[fname] = parse(os.path.join(COMPILE, fname))
         forms[fam], missing[fam] = [], []
-        for ind, heads, blocks, line in arms:
-            if ind != depth:
+        seen = set()
+        for afn, depth, heads, blocks, line in parsed[fname]:
+            if afn != fn or depth not in depths:
                 continue
             for h in heads:
-                if h in blocks:
+                if h in blocks and h not in seen:
+                    seen.add(h)
                     shape, text = shape_and_text(blocks[h])
                     forms[fam].append((h, shape or f'({h} …)', text, fname, line))
-                else:
-                    missing[fam].append(h)
+        # A form matched by several arms of the family needs one doc block.
+        for afn, depth, heads, blocks, line in parsed[fname]:
+            if afn == fn and depth in depths:
+                for h in heads:
+                    if h not in seen and h not in missing[fam]:
+                        missing[fam].append(h)
     return forms, missing
+
+
+def values():
+    out = []
+    for title, fname, fn in VALUES:
+        names = []
+        for afn, _, heads, _, _ in parse(os.path.join(COMPILE, fname)):
+            if afn == fn:
+                names += [h for h in heads if h not in names and h.islower()]
+        out.append((title, names))
+    return out
 
 
 def render(forms, missing):
@@ -128,16 +153,18 @@ def render(forms, missing):
            'run `python3 -I scripts/lang-ref.py NAME`. How to choose between forms, and the',
            'workflow of converting a card, are in the card-conversion skill.', '',
            '| Family | Documented | Without a doc line |', '|---|---|---|']
-    for fam, _, title, enforced in FAMILIES:
-        note = '' if missing[fam] == [] else (' (enforced)' if enforced else '')
-        out.append(f'| {title} | {len(forms[fam])} | {len(missing[fam])}{note} |')
+    for fam, title, _, _, _, enforced in FAMILIES:
+        out.append(f'| {title} | {len(forms[fam])} | {len(missing[fam])} |')
     out.append('')
-    for fam, fname, title, _ in FAMILIES:
+    for fam, title, fname, fn, _, _ in FAMILIES:
         if not forms[fam]:
             continue
-        out += [f'## {title}', '', f'Compiled in `crates/tcg-lang/src/compile/{fname}`.', '']
+        out += [f'## {title}', '', f'Compiled in `crates/tcg-lang/src/compile/{fname}` (`fn {fn}`).', '']
         for h, shape, text, _, _ in sorted(forms[fam]):
             out += [f'### `{h}`', '', f'`{shape}`', '', text, '']
+    out += ['## Names', '']
+    for title, names in values():
+        out += [f'**{title}:** ' + ', '.join(f'`{n}`' for n in names) + '.', '']
     return '\n'.join(out).rstrip('\n') + '\n'
 
 
@@ -200,7 +227,7 @@ def main():
     forms, missing = inventory()
     if args[:1] == ['--check']:
         bad = False
-        for fam, _, _, enforced in FAMILIES:
+        for fam, _, _, _, _, enforced in FAMILIES:
             if enforced and missing[fam]:
                 bad = True
                 print(f'  no doc line (`//:` above the arm) for {fam}: {", ".join(missing[fam])}')
@@ -210,8 +237,8 @@ def main():
             print('  docs/language-reference.md is out of date: run scripts/lang-ref.py')
         sys.exit(1 if bad else 0)
     if args[:1] == ['--missing']:
-        for fam, _, title, _ in FAMILIES:
-            print(f'{fam}: {len(forms[fam])} documented, {len(missing[fam])} without')
+        for fam, title, fname, fn, _, _ in FAMILIES:
+            print(f'{fam} ({fname}, fn {fn}): {len(forms[fam])} documented, {len(missing[fam])} without')
             if missing[fam]:
                 print('  ' + ' '.join(missing[fam]))
         return
