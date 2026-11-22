@@ -192,13 +192,14 @@ impl Game {
             }
             // 611.2c: the affected sets are fixed now.
             Stmt::Effect { duration, rules } => {
-                // 611.2b, S4: a one-way duration that failed (now, or while the spell or ability was
-                // on the stack) means the effect does nothing.
-                if let tcg_ir::Duration::While(c) = duration {
-                    let failed = f.stack.and_then(|o| self.state.stack_data(o)).is_some_and(|d| d.watch_failed);
-                    if failed || !self.eval(ctx, &env, c).truthy() {
-                        return None;
-                    }
+                // 611.2b, S4: a one-way duration that doesn't hold now means the effect does
+                // nothing; so does one that failed while the spell or ability was on the stack and
+                // held again before it began to resolve. One that began again during the
+                // resolution (Aquitect's Will's flood counter) applies.
+                if let tcg_ir::Duration::While(c) = duration
+                    && (f.while_regained || !self.eval(ctx, &env, c).truthy())
+                {
+                    return None;
                 }
                 let sets: Vec<Vec<ObjectId>> = rules
                     .iter()

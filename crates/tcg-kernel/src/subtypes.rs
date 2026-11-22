@@ -182,6 +182,23 @@ pub fn normalized(s: &str) -> alloc::string::String {
     s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
 }
 
+impl SubtypeSet {
+    /// The card types this set's subtypes are correlated with (205.3g-k, 205.3m, 205.3q):
+    /// creature types go with creature and kindred, spell types with instant and sorcery.
+    pub fn correlated(self, t: tcg_ir::CardType) -> bool {
+        use tcg_ir::CardType as T;
+        match self {
+            SubtypeSet::Artifact => t == T::Artifact,
+            SubtypeSet::Enchantment => t == T::Enchantment,
+            SubtypeSet::Land => t == T::Land,
+            SubtypeSet::Planeswalker => t == T::Planeswalker,
+            SubtypeSet::Spell => matches!(t, T::Instant | T::Sorcery),
+            SubtypeSet::Battle => t == T::Battle,
+            SubtypeSet::Creature => matches!(t, T::Creature | T::Kindred),
+        }
+    }
+}
+
 /// The set a subtype belongs to (205.3).
 pub fn set_of(s: &str) -> SubtypeSet {
     let n = normalized(s);

@@ -519,6 +519,8 @@ single/lci/StarvingRevenantTest.java::surveil_one_on_top
 single/lea/CircleOfProtectionTest.java::test_DamageOnYou_Prevent
 single/lea/CircleOfProtectionTest.java::test_NoSourceOfCircleColor_NoPrevent
 single/leg/JuxtaposeTest.java::test_AI_ExchangeTiedCreatures
+single/lrw/AquitectsWillTest.java::testProduceBlueDuringCast
+single/lrw/AquitectsWillTest.java::testProduceBlueOutsideCast
 single/lrw/HostilityTest.java::testCombatDamage
 single/lrw/HostilityTest.java::testOpponentSpellDamage
 single/lrw/HostilityTest.java::testSpellDamage

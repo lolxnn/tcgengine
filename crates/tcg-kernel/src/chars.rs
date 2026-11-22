@@ -1156,10 +1156,18 @@ impl Game {
                             .copied()
                             .filter(|t| matches!(t, CardType::Instant | CardType::Sorcery))
                             .collect();
-                        c.types = keep;
+                        let before = core::mem::replace(&mut c.types, keep);
                         c.types.extend(ts.iter().copied());
                         c.types.sort();
                         c.types.dedup();
+                        // 205.1a: a removed card type takes its correlated subtypes with it,
+                        // unless they're also subtypes of a card type the object still has.
+                        let types = &c.types;
+                        c.subtypes.retain(|s| {
+                            let set = crate::subtypes::set_of(s);
+                            let had = before.iter().any(|&t| set.correlated(t));
+                            !had || types.iter().any(|&t| set.correlated(t))
+                        });
                     }
                     Mod::AddTypes(ts) => {
                         c.types.extend(ts.iter().copied());

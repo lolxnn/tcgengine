@@ -167,6 +167,10 @@ pub(crate) struct ProgFrame {
     inherit: Option<Inherit>,
     /// The resolving spell or ability (S4 watches).
     pub stack: Option<ObjectId>,
+    /// 611.2b: a one-way condition of the resolving spell or ability failed while it was on the
+    /// stack and held again before it began to resolve: that duration didn't begin again during
+    /// the resolution, so the effect does nothing.
+    pub while_regained: bool,
     /// A mana ability's program: the cause its mana has (106.12, 605.1b).
     pub mana_cause: Option<Cause>,
     /// 614.12a: an "as it enters" program: the entering object, which the effects it creates
@@ -188,6 +192,7 @@ impl ProgFrame {
             wait: None,
             inherit: None,
             stack: None,
+            while_regained: false,
             mana_cause: None,
             entering: None,
             attacked: Vec::new(),

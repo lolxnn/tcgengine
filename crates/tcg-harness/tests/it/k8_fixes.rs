@@ -46,6 +46,28 @@ fn setting_a_creature_type_keeps_other_subtypes() {
     assert!(c.subtypes.iter().any(|s| s == "equipment"), "205.1a: the artifact type stays: {:?}", c.subtypes);
 }
 
+/// Setting card types removes the subtypes of the types lost: a Goblin Warrior enchanted by One
+/// with the Stars is an enchantment with no creature types (One with the Stars' ruling).
+/// CR: 205.1a, 613.1d
+#[test]
+fn setting_card_types_removes_the_subtypes_of_lost_types() {
+    let mut d = scenario(
+        Spec {
+            battlefield: [vec!["Island"; 4], vec!["Goblin Piker"]].concat(),
+            hand: vec!["One with the Stars"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let piker = d.find(P0, "Goblin Piker", true);
+    assert!(d.game.chars(piker).unwrap().subtypes.iter().any(|s| s == "goblin"));
+    d.cast(P0, "One with the Stars", &[TargetChoice::Object(piker)], vec![]);
+    idle(&mut d);
+    let c = d.game.chars(piker).unwrap();
+    assert!(c.is(CardType::Enchantment) && !c.is(CardType::Creature), "{:?}", c.types);
+    assert!(c.subtypes.is_empty(), "205.1a: the creature types go with the creature type: {:?}", c.subtypes);
+}
+
 /// The subtype sets the kernel uses are the CR's own lists.
 /// CR: 205.3g, 205.3h, 205.3i, 205.3j, 205.3k
 #[test]

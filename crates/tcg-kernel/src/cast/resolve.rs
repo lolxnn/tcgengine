@@ -181,6 +181,17 @@ impl Game {
             None => ProgFrame::new(key, ctx, env),
         };
         pf.stack = Some(object);
+        // 611.2b: a one-way condition that failed on the stack and already holds again began
+        // again before the resolution, not during it.
+        if data.watch_failed {
+            let body = match &data.program {
+                Some(p) => p.body.clone(),
+                None => prog.body.clone(),
+            };
+            let mut conds = Vec::new();
+            crate::frames::whiles(&body, &mut conds);
+            pf.while_regained = conds.iter().all(|c| self.eval(ctx, &pf.env, c).truthy());
+        }
         Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(pf)))
     }
 }

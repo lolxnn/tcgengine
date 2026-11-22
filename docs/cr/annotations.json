@@ -1011,7 +1011,7 @@
     {
       "rule": "205.1a",
       "status": "implemented",
-      "reasoning": "Setting subtypes replaces the existing ones of the same set only (creature, land, artifact, enchantment, planeswalker, spell, battle types; subtypes::set_of, generated from 205.3g-k and checked against the CR by subtype_sets_match_the_cr). Fixed 2026-11-19: setting a creature type used to remove every non-land subtype (an Equipment creature made a Frog lost Equipment).",
+      "reasoning": "Setting card types (Mod::SetTypes) removes the subtypes correlated with a lost card type unless a remaining type is correlated with them (SubtypeSet::correlated). Fixed 2026-11-23: One with the Stars left a Goblin its creature types.",
       "code": [
         "crates/tcg-kernel/src/chars.rs",
         "crates/tcg-kernel/src/subtypes.rs"
@@ -2364,9 +2364,10 @@
     {
       "rule": "611.2b",
       "status": "implemented",
-      "reasoning": "A (:while COND) duration does nothing if COND is false when it would begin, ends the first time COND fails after a batch, and is watched from when its spell or ability finished being put on the stack (S4).",
+      "reasoning": "Fixed 2026-11-23: a duration that failed while on the stack but begins again during the resolution (Aquitect's Will's flood counter) applies; one that held again before the resolution began does nothing (ProgFrame::while_regained, set in cast/resolve.rs).",
       "code": [
-        "crates/tcg-kernel/src/frames/events.rs"
+        "crates/tcg-kernel/src/frames/events.rs",
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.5.4",

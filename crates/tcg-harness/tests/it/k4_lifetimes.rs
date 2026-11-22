@@ -143,3 +143,19 @@ fn roil_elemental_landfall() {
     d.answer(Response::Bool(true));
     assert_eq!(controller_of(&d, "Runeclaw Bear"), Some(P0));
 }
+
+/// A "for as long as" duration that is false while the spell is on the stack and begins during
+/// its resolution applies: Aquitect's Will puts the flood counter on, then the land is an Island.
+/// CR: 611.2b
+#[test]
+fn a_while_duration_begun_during_resolution_applies() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Island", "Mountain"], hand: vec!["Aquitect's Will"], ..Spec::default() },
+        Spec::default(),
+    );
+    let mountain = d.find(P0, "Mountain", true);
+    d.cast(P0, "Aquitect's Will", &[TargetChoice::Object(mountain)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let c = d.game.chars(mountain).unwrap();
+    assert!(c.subtypes.iter().any(|s| s == "island"), "{:?}", c.subtypes);
+}

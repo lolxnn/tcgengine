@@ -741,7 +741,7 @@ pub(crate) fn move_to(object: ObjectId, to: Zone, position: Position) -> Event {
 // After a batch (v0.5 §5.3.2 steps 4 and 6)
 
 /// The one-way conditions in a program's `effect` statements (S4).
-fn whiles(stmts: &[tcg_ir::Stmt], out: &mut Vec<tcg_ir::Expr>) {
+pub(crate) fn whiles(stmts: &[tcg_ir::Stmt], out: &mut Vec<tcg_ir::Expr>) {
     use tcg_ir::Stmt;
     for s in stmts {
         match s {
