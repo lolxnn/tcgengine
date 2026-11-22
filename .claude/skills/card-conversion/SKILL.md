@@ -9,18 +9,25 @@ A card's behaviour is **data**: a `.card` file in the card language (S-expressio
 with `cards/prelude.card` into IR that the kernel interprets. There is **no per-card code**:
 never a card name, Oracle id or special case in Rust (see v0.5 §7, the authoring decision).
 
-## The central rule: composition over IR vocabulary
+This skill is organized by topic. Sections 1–3 are the rules and the procedure; sections 4–12 are
+the forms of the language, by what they express; sections 13–15 are for blocked cards and batches.
+
+## 1. Principles
+
+### Composition over IR vocabulary
 
 Express a card by **composing what exists**. New vocabulary is the last resort, and when it is
 needed it is **general**, never shaped after one card. Work down this ladder and stop at the
 first rung that works:
 
 1. **Existing constructs.** Almost every sentence of Oracle text is a template already used by
-   a converted card. Find it (see "Finding how to say it") and compose.
+   a converted card. Find it (section 3) and compose.
 2. **A prelude definition** (`defverb`, `defselector`, `defkeyword` in `cards/prelude.card`),
    built only from existing constructs, when a phrase is a named game concept or recurs
    across cards ("any target", "exile", "regenerate", "unless P pays", a keyword). Cite its CR
    rule in a comment. Prelude definitions cost nothing at runtime and keep the IR small.
+   Keyword actions (scry, surveil, mill, fight, investigate, proliferate, …) are prelude
+   definitions unless they need a missing primitive.
 3. **A new IR construct** (verb, selector, predicate, expression, modifier, event pattern) only
    when the meaning can't be composed: it needs a kernel procedure, a new kind of state or a
    rule the kernel must enforce. Then:
@@ -29,62 +36,71 @@ first rung that works:
    - one implementation in the kernel, cited with its CR rule and annotated with `cargo cr`;
    - a one-off verb only for an effect that is truly one of a kind (coin flip, ending the
      turn): judgement, but the default answer is "compose".
-   Keyword actions (scry, surveil, mill, fight, investigate, proliferate, …) are prelude
-   definitions unless they need a missing primitive: `docs/corpus/effects.md` lists the kernel
-   primitives, what is composed, what is composable but unwritten, and which primitives are
-   missing. Check it before proposing any verb. Dungeon cards are quarantined (venture into the dungeon, the initiative,
-   completing a dungeon): block such a card with the gap id `quarantine/dungeons`, and don't
-   write the rest of it. Predefined tokens (111.10) are prelude verbs too:
-   `(create-treasures N)`, `(create-food N)`, `(create-mutagens N)`, `(create-blood N)`, `(create-junk N)`, `(create-clues N)` (not investigating); `(exchange-control A B)` (701.12); write one inline only if
-   the prelude lacks it. Color counts are predicates: `colorless`, `monocolored`, `multicolored`. A party (700.8) is `(party-size P)`. "Whenever you cast your second spell each turn" is a trigger option, `:nth 2`. Roll a die: `(as r (roll-die you 20))`. "When you cast this spell": `(triggered (casts s (is this)) :zone stack …)`; `(keyword cascade)`. "When this is turned face up": `(turned-face-up x (is this))`. "Modified" (700.9: a counter, an Equipment, or its controller's Aura) is the predicate `modified`; "unmodified" is `(not modified)`. "Whenever you attack with three or more creatures" and "… attack, draw that many" bind the batch's count: `(triggered (one-or-more PATTERN :count n) :if (>= n 3) …)`, with `:each-player` counting the bound player's events. A token copy with exceptions: `(create-token-copy X :except ((set-base-pt 4 4) (set-colors black) (add-subtypes zombie)))`. It also takes `:tapped` and `:attacking` ("create a token that's a copy of it, tapped and attacking"). "Except it isn't legendary" is the exception `(remove-supertypes legendary)`. Put an existing card onto the battlefield "tapped and attacking": `(move c :to battlefield :tapped :attacking)`. Devotion: `(devotion you red)`, `(devotion you black green)`; a God's "isn't a creature" is `(static :if (< (devotion you red) 5) (affect this (set-types enchantment)))`. "Differently named" / "with different names": `(names-among SET)`. Changeling: `(keyword changeling)` (the kernel gives it every creature type of 205.3m). Keyword actions in the prelude: `(explore this)`, `(amass you orc 2)`; keywords `(keyword unearth {B})`, `(keyword ninjutsu {1}{U})`. "Unblocked" is the predicate `unblocked`. A cost "return a creature you control to its owner's hand" is `(return-to-hand r SET)`. Onto the battlefield attacking a given player or planeswalker: `(move c :to battlefield :attacks P)` (`(attack-target x)` is what x attacked). In a prelude macro, never use a binding name that is also a word in the body (a subtype, a counter kind): the compiler refuses it. `(goad t)`; `(extra-turn you)`; a delayed trigger "at the beginning of the next turn's upkeep" is `(delayed (step-begins upkeep) :next-turn …)`; `(keyword cumulative-upkeep {1}{G})` (mana costs); a mana cost N times over is `(mana-times COST N)`. `:attacks P` also works on `create-tokens` and `create-token-copy`. `(keyword madness {R})`. Cast a card now for a stated cost: `(cast-paying X (cost {R}))`. Triggered abilities may say `:zone exile`. Kindred cards: `(types kindred instant)` with creature subtypes. "Return it to the battlefield transformed": `(move c :to battlefield :transformed)`. Move counters (122.5): `(move-counters FROM TO)` moves all, `(move-counters FROM TO 1)` one of a kind the controller picks, `(move-counters FROM TO 1 :kind +1/+1)` a named kind; `(counter-kinds X)` counts kinds. "Is every creature type" / "gains all creature types": `(all-creature-types)`; "loses all creature types": `(no-creature-types)` (mods in an affect). A subtype of two words is one hyphenated atom: `time-lord`. A raw file's `color_indicator: RW` line (204) gives that face its colors: write `(colors red white)` (on a back face, or on a card with no colored mana cost such as Rograkh); never guess a back face's colors. Card types among a set: `(card-types-among (cards-in you graveyard))`; colors: `(colors-among SET)`. "Whenever you cycle a card" is `(cycles x PRED)`; "cycle or discard" is `(discarded x PRED)` (a cycle is a discard). Durations: `:end-of-turn`, `:until-your-next-turn`, `:until-end-of-your-next-turn`, `:forever`. "This ability costs {N} less to activate …" is a computed generic part, `(cost {G} (mana-x (- N REDUCTION)))`; "activated abilities of PRED cost {N} less" is `(static (ability-cost-reduction PRED N [:min-one]))`.
-   Pitfall: a binding in a prelude definition is renamed by hygiene everywhere it appears, also
-   as the value of an option (`:position bottom` with a binding named `bottom`); the compiler
-   now rejects unknown option values, but name bindings unlike option values.
+
+   `docs/corpus/effects.md` states this rule and the kernel's primitive families. Read it before
+   proposing any verb.
 4. **Never approximate (P1).** If a card can't be expressed exactly, don't write it: report it
-   as blocked with the missing construct.
+   as blocked with the missing construct (section 13).
 
-Warning sign: a construct used by exactly one card. Each set's coverage report should keep
-that share low; if it grows, the language is turning into escape hatches.
+Warning sign: a construct used by exactly one card. If that share grows, the language is turning
+into escape hatches.
 
-**Is a gap really one-off? Count it, don't guess.** Every line of `cards/sets/<set>-gaps.tsv`
-carries a regex over Oracle text for the gap's template; `scripts/gap-frequency.py` counts the
-matching cards across all of Magic in scope (`game:paper (legal:vintage OR restricted:vintage)`) and
-writes the count and a class: **general** (10+ cards: build the construct), **recurring** (2-9:
-build it when another set needs it), **one-off** (1: compose it or leave it blocked). Work a
-set's gaps from the highest count down. When a card is blocked, add its pattern.
+### Quarantined cards
 
-## Workflow for one card
+Dungeon cards are quarantined (venture into the dungeon, the initiative, completing a dungeon):
+block such a card with the gap id `quarantine/dungeons`, and don't write the rest of it. The
+other quarantined cards are in `docs/corpus/problematic-cards.md`.
 
-1. Input `cards/raw/<slug>--<oracle_id>.txt`: Oracle text, cost, type line, P/T, loyalty.
-   Rulings are in `cards/rulings/` (same file name) when there are any: read them, they settle
-   interactions the text leaves implicit.
-2. Output `cards/oracle/<same stem>.card`, one card per file, header first, then the Oracle text
-   as comments, each followed by its code (as in the examples below). Reminder text (in
-   parentheses) is ignored; rules come from the Oracle text. Vanilla cards and basic lands need
-   no `.card` file (they are read from `cards/raw`).
-3. Check: `./target/release/tcg check cards/oracle/<file>.card` (build first with
-   `cargo build --release -p tcg-cli`). It compiles the file, checks the oracle id against the
-   raw file, and reports `playable` or the capability gap (`gated: …`).
-4. Rules questions: the `cr-lookup` skill (`cargo cr`). Never cite a rule number from memory.
+## 2. Workflow for one card
 
-## Finding how to say it
+1. **Input** `cards/raw/<slug>--<oracle_id>.txt`: Oracle text, cost, type line, P/T, loyalty.
+   If the raw file doesn't exist yet, import it from the local Scryfall bulk file:
+   `python3 -I scripts/scryfall-import.py --cards "Card Name" … --list LISTNAME`. A double-faced
+   card is filed as "Front // Back". Token and art-series printings (`layout: token`,
+   `layout: art_series`) aren't cards: don't import or convert them.
+2. **Rulings** are in `cards/rulings/` (same file name) when there are any: read them, they
+   settle interactions the text leaves implicit.
+3. **Output** `cards/oracle/<same stem>.card`, one card per file, header first, then the Oracle
+   text as comments, each followed by its code (as in the examples of section 4). Reminder text
+   (in parentheses) is ignored; rules come from the Oracle text. Vanilla cards and basic lands
+   need no `.card` file (they are read from `cards/raw`).
+4. **Check**: `./target/release/tcg check cards/oracle/<file>.card` (build first with
+   `cargo build --release -p tcg-cli`). It compiles the file, checks the oracle id and the
+   printed fields against the raw file, and reports `playable` or the capability gap
+   (`gated: …`).
+5. **Check against XMage's tests** when the card appears in them:
+   `rg -n '"Card Name"' target/xmage/tests.sx` gives the test names (on the `(test "…"` line
+   above), then `./target/release/tcg xmage --only 'TEST NAME' --show`. XMage is a strong
+   outside check, not the specification. If a test fails, decide with the Comprehensive Rules
+   and the rulings which of these it is, and say so:
+   - the card is wrong: fix it;
+   - the engine is wrong: report a kernel bug;
+   - the test runner mistranslated: report it;
+   - XMage is wrong: report it with the rule.
 
-- **The construct inventory** (`scripts/constructs.py`): every form, option and prelude
-  definition the language has, by family (`target/corpus/constructs.tsv`), and
-  `scripts/constructs.py --find NAME` for the cards that use one.
+   Never bend a card to pass a test against the rules. The test-loop skill has the details.
+6. **Rules questions**: the `cr-lookup` skill (`cargo cr`). Never cite a rule number from memory.
+
+## 3. Finding how to say it
+
 - **Converted cards are the reference.** Every `.card` file carries its Oracle text as comments,
   so search by phrasing (ripgrep, `rg`, is installed and faster than grep):
   `rg -l "deals .* damage to any target" cards/oracle/`,
   `rg -B1 -A3 "When this creature dies" cards/oracle/`.
-- **The prelude** (`cards/prelude.card`) holds the definitions (selectors, verbs, keywords).
-- **The compiler** (`crates/tcg-lang/src/compile/`, one file per form family: `verbs.rs`,
-  `exprs.rs`, `mods.rs`, `patterns.rs`, `programs.rs`, `abilities.rs`) is the authoritative list
-  of forms: `rg -n '"form-name" =>' crates/tcg-lang/src/compile/`.
-  `docs/architectures/ir-v2.md` describes the IR and its semantics; `docs/code-map.md` says
-  where everything else is (the kernel procedure behind a verb, castability, the mana math).
-  (`docs/archive/card-authoring.md` describes the old v0.3 language: don't use it.)
+- **The construct inventory** (`scripts/constructs.py`): every form, option and prelude
+  definition the language has, by family (`target/corpus/constructs.tsv`), and
+  `scripts/constructs.py --find NAME` for the cards that use one.
+- **The prelude** (`cards/prelude.card`) holds the definitions (selectors, verbs, keywords), each
+  with its rule quoted in a comment.
+- **The compiler** (`crates/tcg-lang/src/compile/`) is the authoritative list of forms, one file
+  per family: `mod.rs` (card fields), `abilities.rs`, `programs.rs` (statements), `verbs.rs`,
+  `exprs.rs` (expressions and predicates), `mods.rs`, `patterns.rs` (event patterns). Search
+  with `rg -n '"form-name"' crates/tcg-lang/src/compile/` (not every form is a `=>` arm).
+- `docs/architectures/ir-v2.md` describes the design of the language and its semantics;
+  `docs/code-map.md` says where everything else is (the kernel procedure behind a verb,
+  castability, the mana math).
 
-## Format examples
+## 4. The card file
 
 ```
 (card "Goblin Arsonist"
@@ -108,10 +124,29 @@ set's gaps from the highest count down. When a card is blocked, add its pattern.
   (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))
 ```
 
+Fields, in this order, then the abilities:
+
+| Field | Notes |
+|---|---|
+| `(oracle-id "…")` | The card's identity. A reprint is the same file. |
+| `(layout modal-dfc)` | Only for a modal double-faced card (section 5). |
+| `(cost {2}{W})` | The mana cost. Hybrid `{G/U}`, Phyrexian, `{X}` and colorless `{C}` symbols are written as printed. |
+| `(supertypes legendary)` | Supertypes are their own field: never inside `types`. |
+| `(types creature)` | Kindred cards: `(types kindred instant)` with creature subtypes. |
+| `(subtypes goblin shaman)` | Lowercase. A subtype of two words is one hyphenated atom: `time-lord`. |
+| `(colors red white)` | Only from a raw file's `color_indicator: RW` line (204): on a back face, or on a card with no colored mana cost such as Rograkh. Never guess a back face's colors. |
+| `(pt 1 1)` | Printed power and toughness. |
+| `(loyalty 6)` | A planeswalker's starting loyalty. |
+
+A `;` starts a comment. Symbols are lowercase and hyphenated.
+
+## 5. Layouts
+
 **Double-faced cards** (712): one file per card (the raw file's `layout: transform`, both faces
 listed). The front face is the card; the back face is `(back-face "Name" …)` with its own
 fields and abilities. The back face has no mana cost, so give it its color indicator with
 `(colors …)`. `(transform this)` turns it over; `transformed` is a predicate (back face up).
+"Return it to the battlefield transformed": `(move c :to battlefield :transformed)`.
 
 ```
 (card "Gatstaf Shepherd"
@@ -136,6 +171,22 @@ fields and abilities. The back face has no mana cost, so give it its color indic
       (transform this))))
 ```
 
+**Modal double-faced cards** (712.8): `(layout modal-dfc)` after the oracle id, and a
+`(back-face "Name" …)` that may have its own cost. See Khalni Ambush.
+
+**Split cards** (709): two `(half "Name" (cost …) (types …) …)` forms and no fields of the card's
+own. See Assault // Battery.
+
+**Rooms** (709.5): a split card with two
+`(half "Name" (cost …) (types enchantment) (subtypes room) …)`; "When you unlock this door" is
+`(triggered (door-unlocked x (is this)) …)` inside that half; "the number of unlocked doors among
+Rooms you control" is `(unlocked-doors (permanents (and (subtype room) (controlled-by you))))`.
+See Bottomless Pool // Locker Room.
+
+**Adventure cards** (716): the card's fields, then
+`(adventure "Name" (cost …) (types sorcery) (subtypes adventure) (spell …))`. See Order of
+Midnight.
+
 **Prototype cards** (719): `(prototype {2}{R} 3 2)` gives the prototype's mana cost, power and
 toughness; everything else is the card's (see Blitz Automaton).
 
@@ -145,84 +196,321 @@ prepare spell. "This creature enters prepared" is
 `(prepare X)`, "becomes unprepared" `(unprepare X)`; "if it's prepared" is the predicate
 `prepared`. See Goblin Glasswright.
 
-**Soulbond and rebound** are keywords: `(keyword soulbond)`, `(keyword rebound)`. "As long as
-this creature is paired with another creature, each of those creatures gets +1/+1" is
-`(static (affect (union (permanents (and (is this) paired)) (paired-with this)) (modify-pt 1 1)))`;
-"paired" is a predicate, `(paired-with X)` the partner. "If you cast it from your hand" on a spell
-is `(cast-from hand)`; "as it resolves" on a move pattern is `:resolves`. An Aura put onto the
-battlefield attached to something an effect names: `(move X :to battlefield :attached-to Y)`.
+**Sagas** (714): each chapter ability is `(chapter 1 2 BODY…)` (chapters I and II) or
+`(chapter 3 BODY…)`. See The Sea Devils.
 
-**Keywords and forms added 2026-11-21**: `(keyword storm)`, `(keyword bushido 2)`,
-`(keyword annihilator 2)`, `(bolster N)`; noncombat damage is `(dealt-damage … :noncombat)`;
-`(for-each i N BODY…)` repeats N times; `(cast-before SPELL)` counts spells cast before it this
-turn. "Choose two —" is `(choose-one :count 2 (mode …) …)`. `(keyword persist)`, `(keyword undying)`,
-`(keyword fear)`; "returns with a +1/+1 counter on it" is `(move X :to battlefield :with-counters
-+1/+1 1)`; "can't gain life" is `(cant-gain-life)` on players; "damage can't be prevented" is
-`(damage-cant-be-prevented)` on players. "If {R}{R} was spent to cast it" is
-`(>= (mana-spent this red) 2)` (`(mana-spent X)` alone: all mana; "mana from a Treasure" is `(mana-spent X :from (subtype treasure))` ; a prevention's "for each 1 damage prevented this way" is `prevented` inside `:then` ("that much" is the pattern's `:amount n`: they differ when damage can't be prevented, 615.12), snow mana `(mana-spent X :from (supertype snow))`, "of the spell's colors" adds the color: the source is judged as it was when it made the mana). "If the sacrificed creature was
-legendary" (an object that has left) is `(was s (supertype legendary))`; `holds` needs the object
-to still exist. `:nth` counts each player's own casts or draws ("their second spell"). "Whenever this creature attacks and isn't blocked" is `(triggered (not-blocked x (is this)) …)`.
-`(keyword saddle 2)`; `(keyword escape (cost {R}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 2)))`,
-"escapes with a +1/+1 counter" is an enters replacement `:if (holds this (cast-via escape))`; a
-graveyard permission may be named: `(may-cast :from graveyard :cost (cost …) :as NAME)`;
-`(keyword delve)`; `(keyword dash {R})`, `(keyword bargain)` ("if this spell was bargained": `(holds this (cast-via bargain))`), `(keyword offspring {2})`; `(keyword plot (cost {1}{R}))` (an effect that plots a card: `(plot X)` on the exiled card; `plotted` tests it; "when this card becomes plotted" is `(triggered (becomes-plotted x (is this)) :zone exile …)`; a special action in general is an `(activated … :special)`, resolved without the stack); `(keyword buyback (cost {3}))` (any cost: `(cost (sacrifice s (permanents (and land (controlled-by you)))))`); an optional additional cost of a spell in general is `(static :zone stack (affect this (optional-cost (cost …) :as NAME)))`, read by `(cast-via NAME)`. "that was dealt damage this turn" is the predicate `damaged-this-turn` (by one source: `(dealt-damage-by S)`). "creatures that saddled it this turn" is `(saddlers this)` (as a set: `(is (saddlers this))`). "attacks while saddled" is `(attacks x (and (is this) saddled))`: judged as the attacker is declared, not again on resolution (Sunspine Lynx ruling). Likewise "when it enters this way" goes in the pattern, `(enters x (and (is this) (cast-via escape)))`. `(keyword evoke {1}{R})`; a named alternative
-cost is `(alternative-cost PRED (cost …) :as NAME)` and "if its NAME cost was paid" is
-`(cast-via NAME)` (on the spell or the permanent it became). "Whenever you scry/surveil" is `(triggered (acts p you :action scry) …)`; "the excess damage
-dealt this way" is `(excess-damage X)` after the damage.
+## 6. Abilities
 
-**`if` and "otherwise"**: `(if COND A B)` runs A *and* B when COND holds; "Otherwise, …" is
-`(if COND A :else B)` (Check for Traps had this wrong: both players lost life).
+**Spell** (an instant or sorcery): `(spell BODY…)`.
 
-**Rooms** (709.5): a split card with two `(half "Name" (cost …) (types enchantment) (subtypes room)
-…)`; "When you unlock this door" is `(triggered (door-unlocked x (is this)) …)` inside that half;
-"the number of unlocked doors among Rooms you control" is
-`(unlocked-doors (permanents (and (subtype room) (controlled-by you))))`. See Bottomless Pool //
-Locker Room.
+**Triggered**: `(triggered PATTERN [:zone Z] [:if COND] BODY…)`. `:if` is an intervening "if"
+(603.4): checked when the event happens and again on resolution. A condition that is judged only
+when the event happens goes **in the pattern**:
+- "attacks while saddled" is `(attacks x (and (is this) saddled))`: judged as the attacker is
+  declared, not again on resolution (Sunspine Lynx ruling);
+- "when it enters this way" is `(enters x (and (is this) (cast-via escape)))`.
 
-**Granting abilities** (docs/architectures/granting-abilities.md):
+Patterns and their options:
+- **Zone changes:** `(enters x PRED)`, `(dies x PRED)`, `(moves x PRED :from Z :to Z)`. "As it
+  resolves" on a move pattern is `:resolves`.
+- **Combat:** `(attacks x PRED)`; "Whenever this creature attacks and isn't blocked" is
+  `(triggered (not-blocked x (is this)) …)`.
+- **Damage:** `(dealt-damage :source (s PRED) :to-player (p PLAYERS) :combat :amount n)`;
+  noncombat damage is `(dealt-damage … :noncombat)`.
+- **Casting:** `(casts s PRED :by P)`. "When you cast this spell":
+  `(triggered (casts s (is this)) :zone stack …)`. "Whenever you cast your second spell each
+  turn" is a trigger option, `:nth 2`; `:nth` counts each player's own casts or draws ("their
+  second spell").
+- **Steps:** `(step-begins upkeep)`, `(step-begins end :of you)`.
+- **Batches:** "Whenever you attack with three or more creatures" and "… attack, draw that many"
+  bind the batch's count: `(triggered (one-or-more PATTERN :count n) :if (>= n 3) …)`, with
+  `:each-player` counting the bound player's events.
+- **Other events:**
+  - "When this is turned face up": `(turned-face-up x (is this))`.
+  - "Whenever you cycle a card" is `(cycles x PRED)`; "cycle or discard" is
+    `(discarded x PRED)` (a cycle is a discard).
+  - "Whenever you scry/surveil" is `(triggered (acts p you :action scry) …)`.
+  - "When this card becomes plotted" is
+    `(triggered (becomes-plotted x (is this)) :zone exile …)`.
+  - "When you unlock this door": section 5.
+- **Zones:** triggered abilities may say `:zone exile`, `:zone stack`, `:zone graveyard`,
+  `:zone command`.
+
+**Delayed triggers**: `(delayed PATTERN [:once] [:this-turn | :next-turn] BODY…)`. "At the
+beginning of the next turn's upkeep" is `(delayed (step-begins upkeep) :next-turn …)`.
+
+**Activated**: `(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone Z] BODY…)`.
+A special action (116), resolved without the stack, is an `(activated … :special)`.
+
+**Loyalty abilities**: `(loyalty-ability +1 BODY…)`, `(loyalty-ability -2 BODY…)`,
+`(loyalty-ability 0 BODY…)`.
+
+**Static**: `(static [:zone Z] [:if COND] RULE…)`, where a rule is
+`(affect SET MOD…)`, `(replace PATTERN [:if COND] ACTION)`, `(prevent PATTERN …)`,
+`(cost-reduction …)` and the like.
+- A God's "isn't a creature" is
+  `(static :if (< (devotion you red) 5) (affect this (set-types enchantment)))`.
+- `(static :ignore (cost …) RULE…)` (116.2d): a rule a player may pay to ignore.
+- `cant-search`, `(cant-gain-life)` on players ("can't gain life"),
+  `(damage-cant-be-prevented)` on players ("damage can't be prevented"), `(block-additional N)`.
+- "Is every creature type" / "gains all creature types": `(all-creature-types)`; "loses all
+  creature types": `(no-creature-types)` (mods in an affect).
+
+**Replacement and prevention**:
+- "This creature enters with …" / "enters tapped":
+  `(static (replace (enters h (is this)) (modify tapped)))`,
+  `(modify (with-counters +1/+1 3))`. "Escapes with a +1/+1 counter" is an enters replacement
+  `:if (holds this (cast-via escape))`.
+- `(prevent PATTERN :amount N)` inside a `:next-time` effect is a shield (615.7).
+- A prevention's additional effect is `(prevent PATTERN :then BODY…)`. Inside `:then`, "for
+  each 1 damage prevented this way" is `prevented`, and "that much" is the pattern's
+  `:amount n`: they differ when damage can't be prevented (615.12).
+
+**Auras**: `(enchant creature)`, `(enchant (or creature land))`, `(enchant player)`; the
+enchanted object is `(enchanted)`. An Aura put onto the battlefield attached to something an
+effect names: `(move X :to battlefield :attached-to Y)`.
+
+**Additional costs** of a permanent spell: `(additional-cost (cost …))`. Optional and
+alternative costs: section 10.
+
+**Opening hand** ("you may reveal this card from your opening hand"): `(opening-hand BODY…)`.
+
+**Hidden abilities**: `(hidden NAME ABILITY)` defines an ability the card doesn't have until an
+effect grants it with `(grant-own NAME)` (Bloodlord of Vaasgoth). Use a different NAME for each:
+a second ability under the same name is dropped.
+
+## 7. Programs: targets, choices, control flow
+
+- **Targets:** `(target t SET [:up-to N | :count N | :any-number] [:min N] [:divide Q |
+  :divide-evenly Q] [:other-than EARLIER] [:one-each controller|owner])`. An unknown option is a
+  compile error.
+- **`if` and "otherwise"**: `(if COND A B)` runs A *and* B when COND holds; "Otherwise, …" is
+  `(if COND A :else B)` (Check for Traps had this wrong: both players lost life).
+- **Repetition:** `(for-each x SET BODY…)`; `(for-each i N BODY…)` repeats N times.
+- **Modes:** `(choose-one (mode …) (mode …))`; "Choose two —" is
+  `(choose-one :count 2 (mode …) …)`. Targets at the start of a `(mode …)` are that mode's.
+- **Optional actions:** `(may :by P BODY…)`.
+- **Choices:** `(choose c SET :by P [:up-to N] [:count N] [:hidden] [:in-order])`.
+- **Results:** `(as r STATEMENT)` binds what a statement did (the cards moved, the token
+  created, the spell cast): `(as e (exile t))`, then `(move e :to battlefield)`. `(let n EXPR)`
+  fixes a value now.
+- **Durations** of an `(effect DURATION RULE…)`: `:end-of-turn`, `:until-your-next-turn`,
+  `:until-end-of-your-next-turn`, `:forever`, `:next-time` (a one-shot replacement).
+- **Dice:** roll a die with `(as r (roll-die you 20))`.
+
+## 8. Expressions and predicates
+
+**Counting events**: `(this-turn PATTERN)` and `(last-turn PATTERN)` count events;
+`(cast-before SPELL)` counts spells cast before it this turn.
+
+**About a spell or how it was cast**:
+- "If you cast it from your hand" on a spell is `(cast-from hand)`.
+- "If its NAME cost was paid" is `(cast-via NAME)`, on the spell or the permanent it became.
+  NAME is a named alternative cost (evoke, escape, dash, plot), a named graveyard permission, or
+  an optional additional cost (buyback, bargain, offspring).
+- "If {R}{R} was spent to cast it" is `(>= (mana-spent this red) 2)`. `(mana-spent X)` alone is
+  all mana. "Mana from a Treasure" is `(mana-spent X :from (subtype treasure))`; snow mana is
+  `(mana-spent X :from (supertype snow))`; "of the spell's colors" adds the color. The source is
+  judged as it was when it made the mana.
+
+**About an object that has left**: "if the sacrificed creature was legendary" is
+`(was s (supertype legendary))`. `holds` needs the object to still exist: `(holds X PRED)` reads
+false once X has left its zone.
+
+**Predicates on objects**:
+- Color counts: `colorless`, `monocolored`, `multicolored`.
+- "Modified" (700.9: a counter, an Equipment, or its controller's Aura) is `modified`;
+  "unmodified" is `(not modified)`.
+- "Unblocked" is `unblocked`. `transformed`, `prepared`, `paired`, `saddled`, `plotted`.
+- "That was dealt damage this turn" is `damaged-this-turn` (by one source:
+  `(dealt-damage-by S)`).
+- Membership in a set: `(is SET)`, for example `(is (saddlers this))`.
+
+**Counts and sets**:
+- Devotion: `(devotion you red)`, `(devotion you black green)`.
+- A party (700.8) is `(party-size P)`.
+- "Differently named" / "with different names": `(names-among SET)`. Card types among a set:
+  `(card-types-among (cards-in you graveyard))`; colors: `(colors-among SET)`.
+- `(counter-kinds X)` counts the kinds of counters on X.
+- "The number of unlocked doors": `(unlocked-doors SET)`.
+- "Creatures that saddled it this turn" is `(saddlers this)`.
+- What X attacked: `(attack-target x)`.
+- "The excess damage dealt this way" is `(excess-damage X)` after the damage.
+- A creature paired with another: `(paired-with X)` is the partner. "As long as this creature is
+  paired with another creature, each of those creatures gets +1/+1" is
+  `(static (affect (union (permanents (and (is this) paired)) (paired-with this)) (modify-pt 1 1)))`.
+- Targeting questions: `(targets-only PRED)`, `(could-target SPELL)`.
+
+## 9. Verbs, by family
+
+**Moving objects**: `(move X :to ZONE …)` is every zone change. Its options:
+- `:tapped`, `:attacking`: put an existing card onto the battlefield "tapped and attacking" is
+  `(move c :to battlefield :tapped :attacking)`;
+- `:attacks P`: onto the battlefield attacking a given player or planeswalker;
+- `:transformed`; `:attached-to Y` (an Aura); `:under P` (under a player's control);
+- `:with-counters +1/+1 1`: "returns with a +1/+1 counter on it";
+- `:position top|bottom` for a library.
+
+Also `(exile X)`, `(exile-linked X)` and `(exile-linked X :face-down)` with `(linked)` for "the
+exiled card", `turn-face-up`, `(transform X)`, `(goad t)`, `(exchange-control A B)` (701.12).
+A cost "return a creature you control to its owner's hand" is `(return-to-hand r SET)`.
+
+**Tokens and copies**:
+- Predefined tokens (111.10) are prelude verbs: `(create-treasures N)`, `(create-food N)`,
+  `(create-mutagens N)`, `(create-blood N)`, `(create-junk N)`, `(create-clues N)` (not
+  investigating). Write a token inline only if the prelude lacks it:
+  `(create-tokens N (token "Name" (types …) (subtypes …) (colors …) (pt P T) ABILITY…))`.
+- A token copy with exceptions:
+  `(create-token-copy X :except ((set-base-pt 4 4) (set-colors black) (add-subtypes zombie)))`.
+  It also takes `:tapped` and `:attacking` ("create a token that's a copy of it, tapped and
+  attacking"). "Except it isn't legendary" is the exception `(remove-supertypes legendary)`.
+- `:attacks P` also works on `create-tokens` and `create-token-copy`.
+- `(create-emblem (emblem NAME ABILITY…))`.
+- "Becomes a copy": `(copy-of X :except (…))` in an affect. Only these exceptions are applied,
+  and any other is a compile error: `add-subtypes`, `add-types`, `remove-supertypes`,
+  `grant-own`, `set-base-pt` with literal numbers, `add-ability` of a keyword.
+
+**Counters**: `(put-counters X KIND N)`, `(remove-counters X KIND N)`. Moving counters (122.5):
+`(move-counters FROM TO)` moves all, `(move-counters FROM TO 1)` one of a kind the controller
+picks, `(move-counters FROM TO 1 :kind +1/+1)` a named kind.
+
+**Damage and life**: `(damage SOURCE N TARGET)`, `(gain-life P N)`, `(lose-life P N)`.
+
+**Spells on the stack**: `(counter S)`, `(copy-spell S :by P)`, `(choose-new-targets C)`,
+`(retarget C OBJ)`. Cast a card now for a stated cost: `(cast-paying X (cost {R}))`; without
+paying: `(play-free X)`.
+
+**Mana**: `(add-mana P MANA)`; `(add-mana P MANA :only PRED)` is a spending restriction.
+
+**Turn structure**: `(extra-turn you)`.
+
+**Keyword actions in the prelude**: `(explore this)`, `(amass you orc 2)`, `(bolster N)`, and
+scry, surveil, mill, fight, investigate, proliferate, regenerate.
+
+**Designations**: `(prepare X)`, `(unprepare X)`; an effect that plots a card is `(plot X)` on
+the exiled card.
+
+## 10. Costs
+
+- **A cost** is `(cost {1}{R} PART…)`: mana, then parts such as `(tap)`,
+  `(sacrifice s SET)`, `(discard d SET :count 2)`, `(pay-life 4)`,
+  `(exile-from e SET :count 2)`, `(return-to-hand r SET)`.
+- **Computed mana:** a mana cost N times over is `(mana-times COST N)`. "This ability costs
+  {N} less to activate …" is a computed generic part, `(cost {G} (mana-x (- N REDUCTION)))`.
+- **Cost changes:** "this spell costs {N} less" is `(cost-reduction (is this) N)` in a static
+  (a spell's own is `:zone stack`); "activated abilities of PRED cost {N} less" is
+  `(static (ability-cost-reduction PRED N [:min-one]))`.
+- **A named alternative cost** is `(alternative-cost PRED (cost …) :as NAME)`; unnamed:
+  `(alternative-cost SPELLS (cost {0}))` (Rooftop Storm).
+- **An optional additional cost** of a spell is
+  `(static :zone stack (affect this (optional-cost (cost …) :as NAME)))`, read by
+  `(cast-via NAME)`.
+- **Casting from another zone:** `(may-cast :from graveyard)` (Skaab Ruinator); a graveyard
+  permission may be named and priced: `(may-cast :from graveyard :cost (cost …) :as NAME)`.
+
+## 11. Keywords
+
+`(keyword NAME ARG…)`. Keywords with arguments:
+
+| Keyword | Written |
+|---|---|
+| annihilator | `(keyword annihilator 2)` |
+| bargain | `(keyword bargain)`; "if this spell was bargained": `(holds this (cast-via bargain))` |
+| bushido | `(keyword bushido 2)` |
+| buyback | `(keyword buyback (cost {3}))`; any cost: `(cost (sacrifice s (permanents (and land (controlled-by you)))))` |
+| cascade | `(keyword cascade)` |
+| changeling | `(keyword changeling)` (the kernel gives it every creature type of 205.3m) |
+| cumulative upkeep | `(keyword cumulative-upkeep {1}{G})` (mana costs) |
+| dash | `(keyword dash {R})` |
+| delve | `(keyword delve)` |
+| escape | `(keyword escape (cost {R}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 2)))` |
+| evoke | `(keyword evoke {1}{R})` |
+| fear, persist, undying, storm | `(keyword fear)`, `(keyword persist)`, `(keyword undying)`, `(keyword storm)` |
+| flashback | `(keyword flashback {2}{U})` (a mana cost only) |
+| madness | `(keyword madness {R})` |
+| ninjutsu | `(keyword ninjutsu {1}{U})` |
+| offspring | `(keyword offspring {2})` |
+| plot | `(keyword plot (cost {1}{R}))`; `plotted` tests a plotted card |
+| saddle | `(keyword saddle 2)` |
+| soulbond, rebound | `(keyword soulbond)`, `(keyword rebound)` |
+| unearth | `(keyword unearth {B})` |
+
+For every other keyword, look in the prelude: `rg -n '^\(defkeyword' cards/prelude.card`.
+
+## 12. Granting abilities
+
+See `docs/architectures/granting-abilities.md`.
+
 - a keyword: `(add-ability (keyword flying))`; with arguments: `(keyword flashback {2}{U})`,
   `(add-ability (keyword flashback (mana-cost-of it)))`;
 - a quoted ability, inline: `(add-ability (activated (cost (tap) (sacrifice b (permanents
   (is granter)))) …))`. Inside it `this` is the object that has it; `granter` is the object
   whose effect granted it; bindings in scope are captured by value;
 - by query: `(abilities-of OBJECTS :kind activated)` (Necrotic Ooze, Experiment Kraj);
-- casting from other zones: `(may-cast :from graveyard)` (Skaab Ruinator); alternative costs:
-  `(alternative-cost SPELLS (cost {0}))` (Rooftop Storm); flashback is a keyword.
+- casting from other zones and alternative costs: section 10; flashback is a keyword.
 
-**Recently added forms** (grep the converted cards for examples): `(this-turn PATTERN)` and
-`(last-turn PATTERN)` count events; `(exile-linked X :face-down)`, `turn-face-up`;
-`(create-emblem (emblem NAME ABILITY…))`; `(add-mana P MANA :only PRED)` (spending
-restrictions); `(block-additional N)`; `(static :ignore (cost …) RULE…)` (116.2d) and
-`cant-search`; `(copy-spell S :by P)`, `(retarget C OBJ)`, `(targets-only PRED)`,
-`(could-target SPELL)`; `(prevent PATTERN :amount N)` inside a `:next-time` effect is a shield
-(615.7).
+## 13. When a card is blocked
 
-## Batch conversion with agents
+A card that can't be written exactly is not written. Name what is missing:
+
+- **Find the gap's id** in the registry `cards/gaps.tsv`, one row per missing piece with the
+  number of corpus cards waiting for it: `python3 -I scripts/gaps.py list` (open gaps, largest
+  first) and `python3 -I scripts/gaps.py show ID` (its row and matching cards). Ids look like
+  `keyword/suspend`, `layout/class`, `cost/energy`, `prose/copy-ability`, `quarantine/dungeons`.
+  Don't run `gaps.py sync`, or `gaps.py` with no argument: see `docs/ROADMAP.md`.
+- **If no row fits**, describe a new one: `NEW:` and a general construct, named after the rules
+  concept, with its CR rule.
+- **List every missing construct of the card**, not only the first found.
+- **Is a gap really one-off? Count it, don't guess.** The registry's count is the number of
+  cards in scope whose Oracle text matches the gap's pattern: 10 or more is general (build the
+  construct), 2 to 9 recurring, 1 a one-off (compose it or leave it blocked).
+
+## 14. Batch conversion with agents
 
 A batch agent converts its list and **does not change the language**: it doesn't edit
 `cards/prelude.card`, Rust code, or files outside its list (other agents work in parallel).
 For each card it either writes a `.card` file that `tcg check` reports `playable`, or leaves
-no file and reports the card. Its final report:
+no file and reports the card. It doesn't rebuild the `tcg` binary. Its final report:
 
 ```
 CONVERTED (n): name, name, …
+XMAGE: tests run per card, pass or fail; for each failure, the verdict with the rule
 BLOCKED (n):
 - Card Name — "the Oracle sentence" — needs: <registry id from cards/gaps.tsv, or NEW: a
   general construct, named after the rules concept> (CR <rule>) — also needed by: <other cards
   in the batch>
-  List **every** missing construct of the card, one per line, not only the first found: an
-  unlock estimate needs the full set (docs/archive/plans/k8-corpus-analysis.md).
+  List **every** missing construct of the card, one per line, not only the first found.
 - …
 PRELUDE PROPOSALS: (defverb/defselector/defkeyword …) written from existing constructs, with
   the cards that would use them
 DOUBTS: converted cards whose reading of the rules the reviewer should check
 ```
 
-The coordinator then groups the blocked cards by missing construct, applies the ladder above
-(prelude first, then general IR), implements, and converts the rest; the person reviews.
+The coordinator then groups the blocked cards by missing construct, applies the ladder of
+section 1 (prelude first, then general IR), implements, and converts the rest; the person
+reviews. The coordinator reads the doubts: several real engine bugs were first reported as one.
 
-## After a batch
+## 15. After a batch
 
-- `./target/release/tcg set <set>` writes `cards/sets/<set>.md` (status of every card).
-- `cargo nextest run --release --workspace` (random games over the whole pool exercise every playable card; see the test-loop skill for filters and timeouts).
+- `scripts/check.sh commit` (the test-loop skill): random games over the whole pool exercise
+  every playable card, and the XMage ratchet checks that no passing test was lost.
+- For a card of one of the five converted sets, `./target/release/tcg set <set>` rewrites
+  `cards/sets/<set>.md`.
 - `cargo cr check` when rules were annotated.
+- `python3 -I scripts/coverage-map.py` regenerates the README's numbers and the coverage map.
+- When a new form was added to the language, document it in this skill under its topic.
+
+## 16. Pitfalls
+
+- **Prelude hygiene.** A binding in a prelude definition is renamed everywhere it appears, also
+  as the value of an option (`:position bottom` with a binding named `bottom`). In a prelude
+  macro, never use a binding name that is also a word in the body (a subtype, a counter kind, an
+  option value): the compiler refuses it.
+- **`:if` is rechecked on resolution.** Put a condition that is judged once, as the event
+  happens, in the pattern (section 6).
+- **`holds` after the object left** reads false. Use `was` (section 8).
+- **`(if COND A B)` is not if/else.** Use `:else` (section 7).
+- **Unknown options** on a target, and unsupported exceptions of `copy-of`, are compile errors.
+  Elsewhere an unknown option may still be accepted silently: check the form in the compiler
+  when in doubt.
+- **Back-face colors** come from the raw file's color indicator, never from a guess.
