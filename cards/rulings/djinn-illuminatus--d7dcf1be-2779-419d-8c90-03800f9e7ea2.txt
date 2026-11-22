@@ -1,0 +1,6 @@
+name: Djinn Illuminatus
+oracle_id: d7dcf1be-2779-419d-8c90-03800f9e7ea2
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): If you cast a spell that already has replicate while you have this creature on the battlefield, the spell will have two replicate abilities: one with a replicate cost as printed on it, and one with a replicate cost equal to its mana cost. (In this set, both costs are always the same.) You may use either ability, or both abilities, to replicate the spell.
+- 2006-02-01 (wotc): If you cast an instant or sorcery spell that has {X} in its mana cost, the value of X in the spell's replicate cost will be the same as the value of X you chose for its mana cost.

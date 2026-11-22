@@ -1,0 +1,7 @@
+name: Accursed Witch // Infectious Curse
+oracle_id: 80b07882-e144-4815-8b6f-04b3ab343d97
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Accursed Witch's first ability affects all spells cast by your opponents that target it, including Aura spells and spells that have additional targets. It doesn't affect abilities.
+- 2016-04-08 (wotc): If an effect causes Accursed Witch to transform on the battlefield, rather than leaving it and returning transformed, then Infectious Curse doesn't become attached to any player and is put into your graveyard. This won't cause abilities that trigger when a creature leaves the battlefield to trigger.
+- 2016-04-08 (wotc): Infectious Curse's middle ability affects all spells you cast that target the enchanted player, including Aura spells and spells that have additional targets. It doesn't affect abilities.

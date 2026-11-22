@@ -1,0 +1,7 @@
+name: Stroke of Midnight
+oracle_id: 9a107e48-3d50-4941-95b1-10f2b29a4245
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Destroy target nonland permanent. Its controller creates a 1/1 white Human creature token.

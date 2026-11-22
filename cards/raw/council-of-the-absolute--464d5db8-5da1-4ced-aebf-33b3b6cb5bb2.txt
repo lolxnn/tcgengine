@@ -1,0 +1,10 @@
+name: Council of the Absolute
+oracle_id: 464d5db8-5da1-4ced-aebf-33b3b6cb5bb2
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Creature — Human Advisor
+power/toughness: 2/4
+oracle_text:
+  As this creature enters, choose a noncreature, nonland card name.
+  Your opponents can't cast spells with the chosen name.
+  Spells with the chosen name you cast cost {2} less to cast.

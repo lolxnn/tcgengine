@@ -1,0 +1,9 @@
+name: Open Communications
+oracle_id: b08c5b86-4f84-46a3-877f-bbf71ec17adb
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Draw a card.
+  Beam me up {2}{U} (You may cast this card from your graveyard for {2}{U} if you also return a creature you control to its owner's hand. Then exile this spell.)
+keywords: Beam me up

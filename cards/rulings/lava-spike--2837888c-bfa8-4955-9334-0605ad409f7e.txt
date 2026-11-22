@@ -1,0 +1,5 @@
+name: Lava Spike
+oracle_id: 2837888c-bfa8-4955-9334-0605ad409f7e
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Arcane is a spell subtype that has no inherent rules meaning. It may be referenced by effects from other cards.

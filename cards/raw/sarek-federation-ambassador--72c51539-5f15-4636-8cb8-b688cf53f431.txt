@@ -1,0 +1,9 @@
+name: Sarek, Federation Ambassador
+oracle_id: 72c51539-5f15-4636-8cb8-b688cf53f431
+layout: normal
+mana_cost: {1}{G}{W}{U}
+type_line: Legendary Creature — Vulcan Advisor
+power/toughness: 0/5
+oracle_text:
+  Federation — At the beginning of combat on your turn, draw a card for every five creature types among non-Borg creatures you control. If you draw three or more cards this way, put two +1/+1 counters on each creature you control.
+keywords: Federation

@@ -1,0 +1,5 @@
+name: Spirit Mirror
+oracle_id: 42e041c0-ffbc-4bf8-a5aa-f0d14aad7112
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It checks if there are any Reflection tokens on the battlefield at the beginning of upkeep, and if there are it will not trigger at all. It will check again on resolution and will do nothing if a Reflection is on the battlefield at that time.

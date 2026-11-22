@@ -1,0 +1,10 @@
+name: Kang Dynasty
+oracle_id: 4e420f43-a4a3-44bb-9a4e-a943f93a3534
+layout: saga
+mana_cost: {3}{U}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I, II — For each opponent, tap up to one target creature that player controls. Goad those creatures. Until your next turn, whenever any of those creatures deals combat damage to a player, draw a card.
+  III — Target creature you control gets +1/+1 until end of turn for each card in your hand and can't be blocked this turn.
+keywords: Goad

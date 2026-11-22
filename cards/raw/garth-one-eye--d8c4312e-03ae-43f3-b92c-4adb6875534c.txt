@@ -1,0 +1,8 @@
+name: Garth One-Eye
+oracle_id: d8c4312e-03ae-43f3-b92c-4adb6875534c
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 5/5
+oracle_text:
+  {T}: Choose a card name that hasn't been chosen from among Disenchant, Braingeyser, Terror, Shivan Dragon, Regrowth, and Black Lotus. Create a copy of the card with the chosen name. You may cast the copy. (You still pay its costs.)

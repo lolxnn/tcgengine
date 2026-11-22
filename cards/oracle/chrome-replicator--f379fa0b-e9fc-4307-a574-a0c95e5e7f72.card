@@ -1,0 +1,12 @@
+(card "Chrome Replicator"
+  (oracle-id "f379fa0b-e9fc-4307-a574-a0c95e5e7f72")
+  (cost {5})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 4)
+  ; When this creature enters, if you control two or more nonland, nontoken permanents with the same name as one another, create a 4/4 colorless Construct artifact creature token.
+  (triggered (enters x (is this))
+    :if (>= (max-over a (permanents (and (not land) (not token) (controlled-by you)))
+              (count (permanents (and (not land) (not token) (controlled-by you) (same-name-as a)))))
+            2)
+    (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 4 4)))))

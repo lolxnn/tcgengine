@@ -1,0 +1,10 @@
+name: Scarlet Witch, Chaotic Avenger
+oracle_id: 8c72d54e-97a6-408e-ae77-18d3c96b3bd8
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Creature — Mutant Warlock Hero
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever Scarlet Witch deals combat damage to a player, look at the top two cards of your library, then exile them face down. Then you may cast a Hero or noncreature spell from among cards exiled with Scarlet Witch without paying its mana cost.
+keywords: Flying

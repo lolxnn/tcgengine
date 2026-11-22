@@ -1,0 +1,11 @@
+name: Gisela, Blade of Goldnight
+oracle_id: 66f9f325-5e8e-4ebf-b5b3-c6410d80f2c5
+layout: normal
+mana_cost: {4}{R}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying, first strike
+  If a source would deal damage to an opponent or a permanent an opponent controls, that source deals double that damage to that player or permanent instead.
+  If a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.
+keywords: Flying, First strike, Double

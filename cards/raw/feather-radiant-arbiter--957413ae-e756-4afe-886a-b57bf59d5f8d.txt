@@ -1,0 +1,10 @@
+name: Feather, Radiant Arbiter
+oracle_id: 957413ae-e756-4afe-886a-b57bf59d5f8d
+layout: normal
+mana_cost: {R}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 4/3
+oracle_text:
+  Flying, lifelink
+  Whenever you cast a noncreature spell that targets only Feather, you may choose any number of other creatures that spell could target and pay {2} for each of those creatures. If you do, for each of those creatures, copy that spell. The copy targets that creature. (Copies of permanent spells become tokens.)
+keywords: Flying, Lifelink

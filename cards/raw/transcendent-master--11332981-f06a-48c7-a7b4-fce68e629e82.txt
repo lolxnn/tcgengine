@@ -1,0 +1,15 @@
+name: Transcendent Master
+oracle_id: 11332981-f06a-48c7-a7b4-fce68e629e82
+layout: leveler
+mana_cost: {1}{W}{W}
+type_line: Creature — Human Cleric Avatar
+power/toughness: 3/3
+oracle_text:
+  Level up {1} ({1}: Put a level counter on this. Level up only as a sorcery.)
+  LEVEL 6-11
+  6/6
+  Lifelink
+  LEVEL 12+
+  9/9
+  Lifelink, indestructible
+keywords: Lifelink, Indestructible, Level Up

@@ -1,0 +1,8 @@
+name: Temple of Khonshu
+oracle_id: 34916c4b-fc1b-4864-bb3f-968977fd533d
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Dimension.
+  {T}: Add {W} or {B}.

@@ -1,0 +1,6 @@
+name: Basri, Devoted Paladin
+oracle_id: 1601e553-31c2-4e04-9f0c-bc17e49eeff7
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): After activating Basri's second ability, a creature that attacks gets a +1/+1 counter before blockers are chosen.
+- 2020-06-23 (wotc): Basri's last ability affects only creatures you control at the time it resolves. Creatures you begin to control later in the turn won't get +2/+2 or gain flying.

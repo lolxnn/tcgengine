@@ -1,0 +1,7 @@
+name: Flame Spill
+oracle_id: de6ebf55-f1df-4c3c-bba5-8655b7daf488
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Flame Spill deals 4 damage to target creature. Excess damage is dealt to that creature's controller instead.

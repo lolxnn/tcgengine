@@ -1,0 +1,7 @@
+name: Ivory Guardians
+oracle_id: 78171447-1bc8-4588-b427-5b82701324c5
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Each ability applies a maximum of once, even if an opponent controls multiple nontoken red permanents or multiple opponents each control a nontoken red permanent.
+- 2009-10-01 (wotc): The abilities from multiple Ivory Guardians are cumulative. For example, if you control two different Ivory Guardians and an opponent controls a nontoken red permanent, each of your Ivory Guardians will be 5/5.
+- 2009-10-01 (wotc): The ability of an Ivory Guardians will affect itself as well as all other creatures named Ivory Guardians (not just the ones you control).

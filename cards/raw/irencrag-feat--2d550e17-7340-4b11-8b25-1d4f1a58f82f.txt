@@ -1,0 +1,7 @@
+name: Irencrag Feat
+oracle_id: 2d550e17-7340-4b11-8b25-1d4f1a58f82f
+layout: normal
+mana_cost: {1}{R}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Add seven {R}. You can cast only one more spell this turn.

@@ -76,3 +76,6 @@ judged against the Comprehensive Rules, not obeyed. XMage is a strong outside ch
 spec: fix the engine or the card, or put the test in `scripts/xmage-disputed.txt` with the rule
 that shows XMage is wrong. Never special-case the engine to pass a test. To see one test:
 `tcg xmage --only NAME --show`, with `TCG_XMAGE_TRACE=1` for every decision.
+A failure of ours that isn't fixed yet (an engine or runner bug) can go in `scripts/xmage-known.txt`
+with the reason. The ratchet then allows it but lists it on every run; when the test passes, delete
+the line.

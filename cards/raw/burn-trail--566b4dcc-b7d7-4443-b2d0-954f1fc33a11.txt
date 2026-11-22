@@ -1,0 +1,9 @@
+name: Burn Trail
+oracle_id: 566b4dcc-b7d7-4443-b2d0-954f1fc33a11
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Burn Trail deals 3 damage to any target.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

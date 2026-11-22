@@ -1,0 +1,12 @@
+name: U.S.S. Defiant, Mirror Migrant
+oracle_id: c7c529c4-08eb-480b-a699-0d783215419b
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Spacecraft
+power/toughness: 5/5
+oracle_text:
+  Flash
+  When U.S.S. Defiant enters, it and up to one target creature you control phase out. (Treat them and anything attached to them as though they don't exist until your next turn.)
+  Station
+  8+ | Flying
+keywords: Station, Flash

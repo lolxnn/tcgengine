@@ -1,0 +1,18 @@
+name: Brazen Borrower // Petty Theft
+oracle_id: c7b044c3-3cfa-407e-bf20-2875e8e04b7b
+layout: adventure
+faces: 2
+face 1: Brazen Borrower
+  mana_cost: {1}{U}{U}
+  type_line: Creature — Faerie Rogue
+  power/toughness: 3/1
+  oracle_text:
+    Flash
+    Flying
+    This creature can block only creatures with flying.
+face 2: Petty Theft
+  mana_cost: {1}{U}
+  type_line: Instant — Adventure
+  oracle_text:
+    Return target nonland permanent an opponent controls to its owner's hand.
+keywords: Flying, Flash

@@ -1,0 +1,10 @@
+name: Feather, the Redeemed
+oracle_id: aa219936-661b-4ccb-8741-78b70cff2b1a
+layout: normal
+mana_cost: {R}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever you cast an instant or sorcery spell that targets a creature you control, exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step.
+keywords: Flying

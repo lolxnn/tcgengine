@@ -1,0 +1,8 @@
+name: Rootwater Matriarch
+oracle_id: 1d260526-db57-486d-b0bc-d523139a0148
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Merfolk
+power/toughness: 2/3
+oracle_text:
+  {T}: Gain control of target creature for as long as that creature is enchanted.

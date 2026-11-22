@@ -54,6 +54,24 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 Some(":except") => l[3..].iter().map(|m| modification(m, cx)).collect::<Result<Vec<_>, _>>()?,
                 _ => Vec::new(),
             };
+            // 707.9b: the exceptions the copy effect applies; any other was once compiled and
+            // silently dropped (Voq's menace, found by XMage).
+            for (m, src) in except.iter().zip(l.get(3..).unwrap_or(&[])) {
+                let ok = match m {
+                    Mod::AddSubtypes(_) | Mod::AddTypes(_) | Mod::RemoveSupertypes(_) | Mod::GrantOwn(_) => true,
+                    Mod::SetBasePt(Expr::Int(_), Expr::Int(_)) => true,
+                    Mod::AddAbility(a) => match a.as_ref() {
+                        Ability::Keyword(_, es) => es
+                            .iter()
+                            .all(|e| matches!(e, Expr::Int(_) | Expr::Mana(_) | Expr::PredLit(_) | Expr::CostLit(_))),
+                        _ => false,
+                    },
+                    _ => false,
+                };
+                if !ok {
+                    return err(src, "this exception isn't supported by copy-of (707.9b)");
+                }
+            }
             Mod::CopyOf(e, except)
         }
         "grant-own" => {

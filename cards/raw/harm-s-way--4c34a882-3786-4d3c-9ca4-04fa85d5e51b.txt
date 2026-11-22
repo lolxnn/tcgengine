@@ -1,0 +1,7 @@
+name: Harm's Way
+oracle_id: 4c34a882-3786-4d3c-9ca4-04fa85d5e51b
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  The next 2 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead.

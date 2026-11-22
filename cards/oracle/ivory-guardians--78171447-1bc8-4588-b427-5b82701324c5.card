@@ -1,0 +1,12 @@
+(card "Ivory Guardians"
+  (oracle-id "78171447-1bc8-4588-b427-5b82701324c5")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes giant cleric)
+  (pt 3 3)
+  ; Protection from red
+  (static (affect this (protection (color red))))
+  ; Creatures named Ivory Guardians get +1/+1 as long as an opponent controls a nontoken red permanent.
+  (static
+    :if (exists (permanents (and (not token) (color red) (controlled-by (opponents)))))
+    (affect (permanents (and creature (name "Ivory Guardians"))) (modify-pt 1 1))))

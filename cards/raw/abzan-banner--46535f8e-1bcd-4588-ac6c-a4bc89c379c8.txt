@@ -1,0 +1,8 @@
+name: Abzan Banner
+oracle_id: 46535f8e-1bcd-4588-ac6c-a4bc89c379c8
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {W}, {B}, or {G}.
+  {W}{B}{G}, {T}, Sacrifice this artifact: Draw a card.

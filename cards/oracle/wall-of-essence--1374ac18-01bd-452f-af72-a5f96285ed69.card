@@ -1,0 +1,10 @@
+(card "Wall of Essence"
+  (oracle-id "1374ac18-01bd-452f-af72-a5f96285ed69")
+  (cost {1}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Whenever this creature is dealt combat damage, you gain that much life.
+  (triggered (dealt-damage :to-object (o (is this)) :combat :amount n) (gain-life you n)))

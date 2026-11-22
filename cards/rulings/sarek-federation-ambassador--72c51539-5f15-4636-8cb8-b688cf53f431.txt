@@ -1,0 +1,6 @@
+name: Sarek, Federation Ambassador
+oracle_id: 72c51539-5f15-4636-8cb8-b688cf53f431
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): Don't consider Borg creatures at all when counting creature types for federation abilities, even if they have additional creature types. However, a Borg having another creature type doesn't mean that type can't be counted, as long as a non-Borg also has it. For example, if you control a Borg Noble and a Human Noble, the number of creature types among non-Borg creatures you control is two (Human and Noble).
+- 2026-10-07 (wotc): If there are between five and nine creature types among non-Borg creatures you control, you'll draw one card. If there are between ten and fourteen creature types among non-Borg creatures you control, you'll draw two cards, and so on.

@@ -1,0 +1,9 @@
+name: Yasharn, Implacable Earth
+oracle_id: 6dc23410-4d8f-4c8a-92b4-a8b3fae1af4e
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Elemental Boar
+power/toughness: 4/4
+oracle_text:
+  When Yasharn enters, search your library for a basic Forest card and a basic Plains card, reveal those cards, put them into your hand, then shuffle.
+  Players can't pay life or sacrifice nonland permanents to cast spells or activate abilities.

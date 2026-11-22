@@ -1,0 +1,9 @@
+name: Lethal Scheme
+oracle_id: c4660b3c-a234-4a3e-83e7-e2fa9d556685
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Destroy target creature or planeswalker. Each creature that convoked this spell connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+keywords: Connive, Convoke

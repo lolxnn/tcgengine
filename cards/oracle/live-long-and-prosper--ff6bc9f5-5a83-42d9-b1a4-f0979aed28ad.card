@@ -1,0 +1,12 @@
+(card "Live Long and Prosper"
+  (oracle-id "ff6bc9f5-5a83-42d9-b1a4-f0979aed28ad")
+  (cost {5}{W}{U})
+  (types sorcery)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Double your life total. Draw cards equal to the number of cards in your hand. You have no maximum hand size until your next turn.
+  ; (701.10d: you gain or lose life so that your life total becomes twice its value.)
+  (spell
+    (set-life you (* 2 (life you)))
+    (draw you (count (cards-in you hand)))
+    (effect :until-your-next-turn (affect you (no-max-hand-size)))))

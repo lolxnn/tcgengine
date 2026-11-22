@@ -1,0 +1,8 @@
+name: Rootwater Matriarch
+oracle_id: 1d260526-db57-486d-b0bc-d523139a0148
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Can target an unenchanted creature but has no effect on that creature.
+- 2005-08-01 (wotc): A creature is “enchanted” if it has any Auras attached to it.
+- 2007-07-15 (wotc): Unlike many similar creatures, Rootwater Matriarch untaps as normal during your untap step. Whether it’s tapped or untapped has no bearing on the control-change effect.
+- 2009-02-01 (wotc): The control effect applies so long as at least one Aura is attached to the creature, and will continue to apply even if Rootwater Matriarch has left the battlefield. The effect ends if at any time the creature has no Auras on it.

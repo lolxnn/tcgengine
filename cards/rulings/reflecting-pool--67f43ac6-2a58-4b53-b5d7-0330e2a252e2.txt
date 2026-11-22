@@ -1,0 +1,9 @@
+name: Reflecting Pool
+oracle_id: 67f43ac6-2a58-4b53-b5d7-0330e2a252e2
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): Any change to a land’s type or abilities gained by a land can affect the types of mana a land can produce.
+- 2025-07-25 (wotc): Multiple Reflecting Pools won’t help each other produce mana. If you control a Reflecting Pool, and all other lands you control either lack mana abilities or are other Reflecting Pools, you may still activate Reflecting Pool’s ability—it just won’t produce any mana.
+- 2025-07-25 (wotc): Reflecting Pool’s ability checks the effects of all mana-producing abilities of lands you control, but it doesn’t check their costs or legality. For example, Spire of Industry says “{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.” If you control Spire of Industry and Reflecting Pool, you can tap Reflecting Pool for any color of mana. It doesn’t matter whether you control an artifact, whether you can pay 1 life, or whether Spire of Industry is untapped.
+- 2025-07-25 (wotc): Reflecting Pool’s ability doesn’t care about any restrictions or riders your lands put on the mana they produce, such as those of Plaza of Heroes or Power Depot. It just produces one mana of the appropriate type, with no restrictions or riders.
+- 2025-07-25 (wotc): The types of mana are white, blue, black, red, green, and colorless.

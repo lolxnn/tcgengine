@@ -1,0 +1,10 @@
+name: Jace, Architect of Thought
+oracle_id: 2274c7ae-5a40-4fd4-a4ac-6f56b23034e4
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Planeswalker — Jace
+loyalty: 4
+oracle_text:
+  +1: Until your next turn, whenever a creature an opponent controls attacks, it gets -1/-0 until end of turn.
+  −2: Reveal the top three cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other on the bottom of your library in any order.
+  −8: For each player, search that player's library for a nonland card and exile it, then that player shuffles. You may cast those cards without paying their mana costs.

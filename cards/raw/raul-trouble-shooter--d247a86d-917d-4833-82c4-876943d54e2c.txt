@@ -1,0 +1,10 @@
+name: Raul, Trouble Shooter
+oracle_id: d247a86d-917d-4833-82c4-876943d54e2c
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Legendary Creature — Zombie Mutant Rogue
+power/toughness: 1/4
+oracle_text:
+  Once during each of your turns, you may cast a spell from among cards in your graveyard that were milled this turn.
+  {T}: Each player mills a card. (They each put the top card of their library into their graveyard.)
+keywords: Mill

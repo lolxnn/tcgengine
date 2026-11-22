@@ -1,0 +1,8 @@
+name: Greenbelt Rampager
+oracle_id: c63a17b8-d183-48c7-bb04-edbfffba1e03
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elephant
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, pay {E}{E} (two energy counters). If you can't, return this creature to its owner's hand and you get {E}.

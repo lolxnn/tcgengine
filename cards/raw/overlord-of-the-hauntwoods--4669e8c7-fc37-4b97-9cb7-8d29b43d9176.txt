@@ -1,0 +1,10 @@
+name: Overlord of the Hauntwoods
+oracle_id: 4669e8c7-fc37-4b97-9cb7-8d29b43d9176
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Enchantment Creature — Avatar Horror
+power/toughness: 6/5
+oracle_text:
+  Impending 4—{1}{G}{G} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)
+  Whenever this permanent enters or attacks, create a tapped colorless land token named Everywhere that is every basic land type.
+keywords: Impending

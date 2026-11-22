@@ -1,0 +1,7 @@
+name: Trinisphere
+oracle_id: 69d994f2-b8f6-425f-9655-977c2144d40c
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  As long as this artifact is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)

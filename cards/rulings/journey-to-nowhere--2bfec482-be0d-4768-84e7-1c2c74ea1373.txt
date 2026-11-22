@@ -1,0 +1,5 @@
+name: Journey to Nowhere
+oracle_id: 2bfec482-be0d-4768-84e7-1c2c74ea1373
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If Journey to Nowhere leaves the battlefield before its first ability has resolved, its second ability will trigger and do nothing. Then its first ability will resolve and exile the targeted creature forever.

@@ -1,0 +1,10 @@
+name: Uldaros Theorix
+oracle_id: 020d561b-2e5d-439e-9e6a-318d23e73542
+layout: normal
+mana_cost: {3}{U}{B}{B}
+type_line: Legendary Creature — Elder Sphinx
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When Uldaros Theorix enters, if you cast him, exile up to one target nonland card of each card type from your graveyard. Copy those cards. You may cast any number of spells with total mana value 6 or less from among the copies without paying their mana costs. (Permanent spells cast this way become tokens.)
+keywords: Flying

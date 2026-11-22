@@ -1,0 +1,10 @@
+(card "Stroke of Midnight"
+  (oracle-id "9a107e48-3d50-4941-95b1-10f2b29a4245")
+  (cost {2}{W})
+  (types instant)
+  ; Destroy target nonland permanent. Its controller creates a 1/1 white Human creature token.
+  (spell
+    (target t (permanents (not land)))
+    (let p (controller-of t))
+    (destroy t)
+    (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)) :under p)))

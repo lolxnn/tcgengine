@@ -1,0 +1,7 @@
+name: Brash Taunter
+oracle_id: 3e41648f-c5a9-4b26-b97e-8176fe5e9c85
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): A creature can be dealt an amount of damage greater than its toughness. For example, if Brash Taunter is dealt 3 damage, its middle ability deals 3 damage, not 1, to the target opponent.
+- 2020-06-23 (wotc): If the target creature is an illegal target when Brash Taunter's last ability tries to resolve, the ability doesn't resolve. If Brash Taunter is no longer on the battlefield, the target creature won't deal or be dealt damage.
+- 2020-06-23 (wotc): If your life total is brought to 0 or less at the same time that Brash Taunter is dealt damage, you lose the game before its middle ability goes on the stack.

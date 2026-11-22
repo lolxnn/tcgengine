@@ -1,0 +1,9 @@
+(card "Castle Sengir"
+  (oracle-id "c7f0251a-9341-4ff2-8b15-31c06eb4f2e7")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add {B}.
+  (activated (cost {1} (tap)) (add-mana you {B}))
+  ; {2}, {T}: Add {U} or {R}.
+  (activated (cost {2} (tap)) (add-mana you (one-of U R))))

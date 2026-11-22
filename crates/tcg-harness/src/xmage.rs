@@ -300,9 +300,56 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
             && t.split_whitespace().nth(1).is_none_or(|m| ours == norm(m));
     }
     match t.split_once(':') {
-        Some((c, _)) => ours == norm(c),
+        Some((c, _)) => ours == norm(c) || same_cost(&cost_text(cost), c),
         None => !norm(t).is_empty() && ours.starts_with(&norm(t)),
     }
+}
+
+/// Two costs as Oracle text, compared part by part: mana symbols in any order (XMage prints
+/// Oracle's order, `cost_text` W U B R G: Alchemist's Refuge's "{G}{U}, {T}"), and a computed
+/// mana part ("Mana": Flying Drone's reduced cost) matching any mana.
+fn same_cost(ours: &str, theirs: &str) -> bool {
+    let parts = |s: &str| -> Vec<String> {
+        let mut v: Vec<String> = s
+            .split(',')
+            .map(|p| {
+                let p = norm(p);
+                if p.starts_with('{') && !p.contains("{t}") && !p.contains("{q}") {
+                    let mut sym: Vec<&str> = p.split_inclusive('}').collect();
+                    sym.sort();
+                    sym.concat()
+                } else {
+                    p
+                }
+            })
+            .filter(|p| !p.is_empty())
+            .collect();
+        v.sort();
+        v
+    };
+    let (a, b) = (parts(ours), parts(theirs));
+    if a == b {
+        return true;
+    }
+    // A computed mana part against a printed one.
+    let mana = |p: &String| p.starts_with('{') && !p.contains("{t}") && !p.contains("{q}");
+    let a_rest: Vec<&String> = a.iter().filter(|p| p.as_str() != "mana").collect();
+    let b_rest: Vec<&String> = b.iter().filter(|p| !mana(p)).collect();
+    a.iter().any(|p| p == "mana") && b.iter().any(mana) && a_rest == b_rest
+}
+
+/// A name with its accents folded (XMage's "Oath of Lim-Dul" is Oracle's "Lim-Dûl").
+fn fold(s: &str) -> String {
+    s.chars()
+        .map(|c| match c {
+            'á' | 'à' | 'â' | 'ä' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' => 'i',
+            'ó' | 'ò' | 'ô' | 'ö' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' => 'u',
+            c => c,
+        })
+        .collect()
 }
 
 /// The test's name (its first argument).
@@ -320,7 +367,10 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     let mut asserts: Vec<Assert> = Vec::new();
     let mut stop = (2u32, Step::Untap);
     let id = |n: &str| -> Result<tcg_kernel::CardId, Outcome> {
-        match db.find(n) {
+        let found = db.find(n).or_else(|| {
+            (0..db.len()).map(tcg_kernel::CardId).find(|&c| db.get(c).is_some_and(|d| fold(&d.name) == fold(n)))
+        });
+        match found {
             Some(c) if db.support(c).is_some_and(|s| s.is_ok()) => Ok(c),
             _ => Err(Outcome::MissingCard(n.to_string())),
         }
@@ -474,6 +524,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     // The last answer was an X: a priority decision right after it means the cast was rolled
     // back (no legal target for that X, 601.2c), so it is retried with a smaller X.
     let mut after_x = false;
+    // An "any number" object choice being answered from the scripted targets: when they run out,
+    // XMage's test player stops (Plow Through Reito's "up to" lands; surveil's graveyard).
+    let mut picking_targets = false;
     // A target was chosen with no scripted answer (XMage's test player decides those itself).
     let mut guessed = false;
     // The face a scripted cast asked for ("Treats to Share" is Curious Pair's Adventure).
@@ -846,6 +899,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 Some(Choice::No) => Response::Bool(false),
                 _ => Response::Bool(true),
             },
+            // "Choose any number" with a scripted skip first (TARGET_SKIP: Starving Revenant puts
+            // nothing into the graveyard; Feather copies nothing): stop.
+            DecisionKind::ChooseObject { .. }
+                if legal.contains(&Response::Done) && matches!(targets[pl.0 as usize].front(), Some(Tgt::Skip)) =>
+            {
+                targets[pl.0 as usize].pop_front();
+                Response::Done
+            }
             DecisionKind::ChooseObject { .. } => {
                 let want = match choices[pl.0 as usize].front() {
                     Some(Choice::Name(n)) => Some(n.clone()),
@@ -863,9 +924,56 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         choices[pl.0 as usize].pop_front();
                     } else {
                         targets[pl.0 as usize].pop_front();
+                        picking_targets = true;
                     }
                 }
-                hit.unwrap_or_else(first)
+                match hit {
+                    Some(r) => r,
+                    None if picking_targets && legal.contains(&Response::Done) => Response::Done,
+                    // Unscripted, XMage's test player takes one (cascade's "you may cast it": yes).
+                    None => first(),
+                }
+            }
+            // A color by name ("Red"): 105.1, W U B R G = 0..4; a mana color among those offered.
+            DecisionKind::ChooseNumber { reason: Reason::ChooseColor | Reason::ManaColor { .. }, .. } => {
+                let want = match choices[pl.0 as usize].front() {
+                    Some(Choice::Name(t)) => ["white", "blue", "black", "red", "green"]
+                        .iter()
+                        .position(|c| c.eq_ignore_ascii_case(t.trim()))
+                        .map(|c| c as u8),
+                    _ => None,
+                };
+                let n = match (&p.kind, want) {
+                    (DecisionKind::ChooseNumber { reason: Reason::ManaColor { colors }, .. }, Some(c)) => {
+                        colors.iter().position(|x| *x == c).map(|i| i as u32)
+                    }
+                    (_, Some(c)) => Some(u32::from(c)),
+                    _ => None,
+                };
+                match n.map(Response::Number).filter(|r| legal.contains(r)) {
+                    Some(r) => {
+                        choices[pl.0 as usize].pop_front();
+                        r
+                    }
+                    None => first(),
+                }
+            }
+            // A card name ("Savannah Lions"): its index among the names offered.
+            DecisionKind::ChooseNumber { reason: Reason::CardName { cards }, .. } => {
+                let want = match choices[pl.0 as usize].front() {
+                    Some(Choice::Name(t)) => cards
+                        .iter()
+                        .position(|c| db.get(*c).is_some_and(|d| norm(&d.name) == norm(t)))
+                        .map(|i| i as u32),
+                    _ => None,
+                };
+                match want.map(Response::Number).filter(|r| legal.contains(r)) {
+                    Some(r) => {
+                        choices[pl.0 as usize].pop_front();
+                        r
+                    }
+                    None => first(),
+                }
             }
             // How to cast it: the face the script named.
             DecisionKind::ChooseNumber { reason: Reason::CastingCost, .. } => {
@@ -1000,6 +1108,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             eprintln!("turn {turn} {st:?} P{} {:?} -> {r:?}", pl.0, p.kind);
         }
         after_x = matches!(p.kind, DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. });
+        if !matches!(p.kind, DecisionKind::ChooseObject { .. }) || r == Response::Done {
+            picking_targets = false;
+        }
         if g.respond(p.id, r.clone()).is_err() {
             return Outcome::Error(format!("illegal response {r:?}"));
         }

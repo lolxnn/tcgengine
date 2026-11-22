@@ -1,0 +1,13 @@
+name: Druid Class
+oracle_id: dcbcbf42-4654-487a-acad-21f2606d229b
+layout: class
+mana_cost: {1}{G}
+type_line: Enchantment — Class
+oracle_text:
+  (Gain the next level as a sorcery to add its ability.)
+  Landfall — Whenever a land you control enters, you gain 1 life.
+  {2}{G}: Level 2
+  You may play an additional land on each of your turns.
+  {4}{G}: Level 3
+  When this Class becomes level 3, target land you control becomes a creature with haste and "This creature's power and toughness are each equal to the number of lands you control." It's still a land.
+keywords: Landfall

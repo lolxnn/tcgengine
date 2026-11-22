@@ -1,0 +1,10 @@
+name: Photon, Mighty Marvel
+oracle_id: c46d6f42-5e50-4c0d-8908-360337285f83
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Human Hero
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Whenever Photon deals combat damage to a player, add that much mana of any one color. Until end of turn, you don't lose this mana as steps and phases end.
+keywords: Flying

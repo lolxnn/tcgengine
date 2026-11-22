@@ -1,0 +1,6 @@
+name: Meddling Mage
+oracle_id: a5d02339-9f6d-486e-87d8-5ec2274cf680
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): No one can cast spells or activate abilities between the time a card is named and the time that Meddling Mage's ability begins to apply.
+- 2020-08-07 (wotc): Spells with the chosen name that somehow happen to already be on the stack when Meddling Mage enters the battlefield aren't affected by Meddling Mage's ability.

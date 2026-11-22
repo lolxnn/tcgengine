@@ -1,0 +1,10 @@
+name: Tenacious Underdog
+oracle_id: 598e3ed2-659f-4400-b41d-3aee8068fba6
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  Blitz—{2}{B}{B}, Pay 2 life. (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+  You may cast this card from your graveyard using its blitz ability.
+keywords: Blitz

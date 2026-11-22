@@ -1,0 +1,7 @@
+name: Georgiou, Terran Emperor
+oracle_id: 31932df4-0be8-45c4-8b22-84119d9c20ba
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If you're at 0 or less life and Georgiou leaves the battlefield, you'll lose the game (unless some other effect keeps you from losing).
+- 2026-10-07 (wotc): If you're at 0 or less life, you can't pay any amount of life except 0. You can still lose life as a result of damage or an effect (such as the effect of Georgiou's last ability).
+- 2026-10-07 (wotc): You can still lose the game for other reasons, including drawing a card from a library with no cards in it or having ten or more poison counters.

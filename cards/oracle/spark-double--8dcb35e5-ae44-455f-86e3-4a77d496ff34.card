@@ -1,0 +1,22 @@
+(card "Spark Double"
+  (oracle-id "8dcb35e5-ae44-455f-86e3-4a77d496ff34")
+  (cost {3}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of a creature or planeswalker you control, except
+  ; it enters with an additional +1/+1 counter on it if it's a creature, it enters with an
+  ; additional loyalty counter on it if it's a planeswalker, and it isn't legendary.
+  ; (Rulings: only "isn't legendary" is copiable, so the extra counters come from a separate,
+  ; non-copy effect; creature and planeswalker are judged as it enters, as the copy.)
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and (or creature planeswalker) (controlled-by you))) :by you)
+          (effect :forever (affect this (copy-of c :except (remove-supertypes legendary))))
+          (effect :forever (affect this (grant-own extra-p1p1) (grant-own extra-loyalty)))))))
+  (hidden extra-p1p1
+    (static (replace (enters h (and (is this) creature)) (modify (with-counters +1/+1 1)))))
+  (hidden extra-loyalty
+    (static (replace (enters h (and (is this) planeswalker)) (modify (with-counters loyalty 1))))))

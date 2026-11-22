@@ -1,0 +1,12 @@
+name: Coveted Falcon
+oracle_id: 4c495e94-3194-47c7-8129-dd0a0f915daa
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Artifact Creature — Bird
+power/toughness: 1/4
+oracle_text:
+  Flying
+  Whenever this creature attacks, gain control of target permanent you own but don't control.
+  Disguise {1}{U}
+  When this creature is turned face up, target opponent gains control of any number of target permanents you control. Draw a card for each one they gained control of this way.
+keywords: Flying, Disguise

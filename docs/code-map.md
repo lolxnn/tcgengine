@@ -54,7 +54,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-cli
 
-- **`src/main.rs`** (544 lines): `tcg pool | run | bench`
+- **`src/main.rs`** (556 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `flag`, `main`
 
 ### tcg-cr
@@ -78,9 +78,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (614 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `pool`, `keywords`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
-- **`src/xmage.rs`** (1209 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/opinions/engine-and-calibration.md, review §4).
+- **`src/xmage.rs`** (1320 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/opinions/engine-and-calibration.md, review §4).
   - types: `Outcome`, `Tgt`, `Act`, `Action`, `Choice`, `Assert`
-  - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `ability_matches`, `test_name`, `run`, `parse_assert`, `eval_assert`
+  - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `ability_matches`, `same_cost`, `fold`, `test_name`, `run`, `parse_assert`, `eval_assert`
 
 ### tcg-ir
 
@@ -100,7 +100,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `begin_cast`, `begin_activate`, `begin_trigger`, `begin_cast_paying`, `begin_cast_free`, `free_mode`, `frame_targets`, `frame_header`, `header`, `enchant_pred`, `card_additional_cost`, `enchant_players`, `targets_of`, `aura_targets`
 - **`src/cast/casting.rs`** (714 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
   - fns: `modes_single`, `step_cast`, `finish_slot`, `abandon_cast`, `handle_cast`, `optional_costs`, `kicker_cost`, `kicked`
-- **`src/cast/check.rs`** (821 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
+- **`src/cast/check.rs`** (830 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
   - fns: `spell_program`, `castable`, `cast_check`, `way_check`, `targets_possible`, `mode_targets_possible`, `may_play`, `permissions`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_mana_cost`, `total_from`, `activation_forbidden`, `activatable`
 - **`src/cast/mana.rs`** (618 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `identity_only`, `produces`, `afford`, `afford_env`, `hall`
@@ -111,7 +111,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `finish_pay`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (187 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
-- **`src/chars.rs`** (1334 lines): Characteristics and the projection (P5; v0.5 §5.4).
+- **`src/chars.rs`** (1343 lines): Characteristics and the projection (P5; v0.5 §5.4).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `RuleKey`, `EventRule`, `Layer`, `Pass`, `Inst`, `Partial`, `Hyp`
   - fns: `printed`, `ident`, `is`, `has`, `effect`, `layer_of`, `colors_of`, `face_card`, `base_chars`, `mana_source`, `chars`, `creatures`, `with_projection`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `depends`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `legal_mods_env`, `cost_change`, `ability_cost`, `event_rules`, `cant_lose`, `chars_or_lki`, `recorded_copy`, `copiable_values`, `cant_win`, `grant_values`, `ability_instances`, `card_abilities`, `zones_in`
 - **`src/combat.rs`** (172 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
@@ -156,14 +156,14 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (51 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (266 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/replace.rs`** (919 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
+- **`src/replace.rs`** (928 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
   - types: `Inherit`, `Pend`, `Wait`, `ProposeFrame`
   - fns: `new`, `mixed`, `propose`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `protected`, `forbidden`, `replacements`, `pattern_env`, `pattern_env_in`, `affected`, `damage_results`
 - **`src/setup.rs`** (166 lines): Game setup and limits (v0.5 §5.12).
   - types: `Limit`, `Limits`, `PlayerSetup`, `AttackOption`, `Options`, `CommanderOptions`, `Setup`, `SetupError`
   - fns: `default`, `deck`, `canon`
-- **`src/state/access.rs`** (573 lines): Reading the state: zones, objects, players, the stack, last known information (608.2h), and scopes (a batch's changes, committed or rolled back as one).
-  - fns: `new`, `all_objects`, `object`, `players`, `player`, `battlefield`, `exile`, `command`, `stack`, `controlled_by`, `delayed`, `skipping_combat`, `ending_turn`, `phased`, `links`, `stack_data`, `effects`, `triggers`, `successor`, `memory`, `pairs`, `mana_spent`, `mana_spent_from`, `paid_optional`, `cast_via`, `saddled`, `plotted`, `saddlers`, `unlocked`, `prepared`, `prepare_copy_of`, `loyalty_used`, `activated_this_turn`, `damaged_object_this_turn`, `dealt_damage`, `damaged_this_turn`, `drawn_this_turn`, `triggered_this_turn`, `remember_lki`, `lki`, `ignores`, `turn_number`, `commander_of`, `commanders_of`, `commander_casts_by`, `commander_casts`, `commander_damage`, `commander_returns`, `setup_commander`, `setup_life`, `on_adventure`, `take_extra_turn`, `regular_turn`, `set_regular_turn`, `monarch`, `active`, `step`, `starting_player`, `chooser`, `combat`, `outcome`, `log`, `limits`, `object_count`, `card_count`, `turn_order_from`, `new_batch`, `new_lineage`, `envelope`, `setup_counters`, `setup_card`, `timestamp`, `in_scope`, `open_scope`, `commit_scope`, `rollback_scope`
+- **`src/state/access.rs`** (580 lines): Reading the state: zones, objects, players, the stack, last known information (608.2h), and scopes (a batch's changes, committed or rolled back as one).
+  - fns: `new`, `all_objects`, `object`, `players`, `player`, `battlefield`, `exile`, `command`, `stack`, `controlled_by`, `delayed`, `skipping_combat`, `ending_turn`, `phased`, `links`, `stack_data`, `effects`, `triggers`, `successor`, `memory`, `pairs`, `mana_spent`, `mana_spent_from`, `paid_optional`, `cast_via`, `saddled`, `plotted`, `enters_transformed`, `saddlers`, `unlocked`, `prepared`, `prepare_copy_of`, `loyalty_used`, `activated_this_turn`, `damaged_object_this_turn`, `dealt_damage`, `damaged_this_turn`, `drawn_this_turn`, `triggered_this_turn`, `remember_lki`, `lki`, `ignores`, `turn_number`, `commander_of`, `commanders_of`, `commander_casts_by`, `commander_casts`, `commander_damage`, `commander_returns`, `setup_commander`, `setup_life`, `on_adventure`, `take_extra_turn`, `regular_turn`, `set_regular_turn`, `monarch`, `active`, `step`, `starting_player`, `chooser`, `combat`, `outcome`, `log`, `limits`, `object_count`, `card_count`, `turn_order_from`, `new_batch`, `new_lineage`, `envelope`, `setup_counters`, `setup_card`, `timestamp`, `in_scope`, `open_scope`, `commit_scope`, `rollback_scope`
 - **`src/state/apply.rs`** (1129 lines): Applying one event to the state (v0.5 §5.3.4: every write is an event): every event kind's effect on objects, zones, players and the stack, within the limits (a limit reached …
   - fns: `count_batch`, `apply`, `end_on_limit`, `object_mut`, `stack_data_mut`, `relocate`
 - **`src/state/encode.rs`** (460 lines): The canonical encoding of the state (P3, P4): what the state hash and snapshots are computed from; every field that matters is in it, in a fixed order.
@@ -196,7 +196,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/mod.rs`** (641 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
   - fns: `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `compile_card`, `compile_card_inner`
-- **`src/compile/mods.rs`** (355 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/mods.rs`** (373 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (327 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`

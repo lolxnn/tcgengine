@@ -1,0 +1,5 @@
+name: Six
+oracle_id: dbcbdf37-c40f-4068-b4a7-a849cab1056c
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If a spell you cast with retrace is countered, it's put back into your graveyard. You may use the retrace ability to cast it again.

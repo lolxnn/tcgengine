@@ -1,0 +1,6 @@
+name: Valgavoth, Terror Eater
+oracle_id: cae3ec72-436d-4086-9dcb-17b3d92ad5c4
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): The spells you cast using the permission granted by Valgavoth's last ability have an alternative cost that's paying life equal to their mana value. You can't choose to pay their mana cost and may not pay any other alternative costs. You may still pay for additional costs, such as kicker costs, and you may pay mana for those as normal. If the spell has mandatory additional costs, you must pay those.
+- 2024-09-20 (wotc): You follow all timing rules for spells cast and lands played using the permission granted by Valgavoth's last ability.

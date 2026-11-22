@@ -1,0 +1,22 @@
+(card "Feather, Radiant Arbiter"
+  (oracle-id "957413ae-e756-4afe-886a-b57bf59d5f8d")
+  (cost {R}{W}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes angel)
+  (pt 4 3)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Whenever you cast a noncreature spell that targets only Feather, you may choose any number of
+  ; other creatures that spell could target and pay {2} for each of those creatures. If you do,
+  ; for each of those creatures, copy that spell. The copy targets that creature.
+  (triggered (casts s (and (not creature) (targets-only (is this))) :by you)
+    (let cands (permanents (and creature other (could-target s))))
+    (choose cs cands :by you :up-to (count cands))
+    (if (> (count cs) 0)
+      (as paid (pay (cost (mana-x (* 2 (count cs)))) :by you :optional))
+      (if paid
+        (for-each g cs
+          (as c (copy-spell s))
+          (retarget c g))))))

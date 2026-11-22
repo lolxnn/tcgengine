@@ -1,0 +1,5 @@
+name: Goblin Clearcutter
+oracle_id: 08a01139-1b1e-4a32-bb00-3a9660cce1ef
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability can grant {G}{G}{G}, {R}{G}{G}, {R}{R}{G}, or {R}{R}{R}.

@@ -1,0 +1,6 @@
+name: Alchemist's Refuge
+oracle_id: 357ed28b-899f-404b-94ff-6fb2ef81d87b
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The last ability applies to nonland cards in any zone, provided something is allowing you to cast them. For example, you could cast a sorcery with flashback as though it had flash.
+- 2012-05-01 (wotc): You can cast a nonland card with flash any time you could cast an instant.

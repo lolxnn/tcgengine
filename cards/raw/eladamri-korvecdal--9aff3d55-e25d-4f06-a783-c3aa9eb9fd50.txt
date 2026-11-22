@@ -1,0 +1,10 @@
+name: Eladamri, Korvecdal
+oracle_id: 9aff3d55-e25d-4f06-a783-c3aa9eb9fd50
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  You may look at the top card of your library any time.
+  You may cast creature spells from the top of your library.
+  {G}, {T}, Tap two untapped creatures you control: Reveal a card from your hand or the top card of your library. If you reveal a creature card this way, put it onto the battlefield. Activate only during your turn.

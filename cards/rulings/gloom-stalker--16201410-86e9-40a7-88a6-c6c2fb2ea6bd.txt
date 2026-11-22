@@ -1,0 +1,5 @@
+name: Gloom Stalker
+oracle_id: 16201410-86e9-40a7-88a6-c6c2fb2ea6bd
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Gloom Stalker will have double strike even if it wasn't on the battlefield as you completed a dungeon.

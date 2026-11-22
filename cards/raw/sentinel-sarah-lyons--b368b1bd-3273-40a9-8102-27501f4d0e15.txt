@@ -1,0 +1,11 @@
+name: Sentinel Sarah Lyons
+oracle_id: b368b1bd-3273-40a9-8102-27501f4d0e15
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 4/4
+oracle_text:
+  Haste
+  As long as an artifact entered the battlefield under your control this turn, creatures you control get +2/+2.
+  Battalion — Whenever Sentinel Sarah Lyons and at least two other creatures attack, Sentinel Sarah Lyons deals damage equal to the number of artifacts you control to target player.
+keywords: Battalion, Haste

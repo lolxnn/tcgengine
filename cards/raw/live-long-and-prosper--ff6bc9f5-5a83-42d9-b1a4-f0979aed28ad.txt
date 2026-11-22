@@ -1,0 +1,9 @@
+name: Live Long and Prosper
+oracle_id: ff6bc9f5-5a83-42d9-b1a4-f0979aed28ad
+layout: normal
+mana_cost: {5}{W}{U}
+type_line: Sorcery
+oracle_text:
+  This spell can't be countered.
+  Double your life total. Draw cards equal to the number of cards in your hand. You have no maximum hand size until your next turn.
+keywords: Double

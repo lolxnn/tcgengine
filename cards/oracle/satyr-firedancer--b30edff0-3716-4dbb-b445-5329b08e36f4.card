@@ -1,0 +1,12 @@
+(card "Satyr Firedancer"
+  (oracle-id "b30edff0-3716-4dbb-b445-5329b08e36f4")
+  (cost {1}{R})
+  (types enchantment creature)
+  (subtypes satyr)
+  (pt 1 1)
+  ; Whenever an instant or sorcery spell you control deals damage to an opponent, this creature
+  ; deals that much damage to target creature that player controls.
+  (triggered (dealt-damage :source (s (and spell (or instant sorcery) (controlled-by you)))
+                           :to-player (p (opponents)) :amount n)
+    (target t (permanents (and creature (controlled-by p))))
+    (damage this n t)))

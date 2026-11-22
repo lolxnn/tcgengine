@@ -1,0 +1,8 @@
+name: Master of the Pearl Trident
+oracle_id: 9f6ea9fe-eee5-4dca-a34e-c66d3e218716
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Merfolk
+power/toughness: 2/2
+oracle_text:
+  Other Merfolk creatures you control get +1/+1 and have islandwalk. (They can't be blocked as long as defending player controls an Island.)

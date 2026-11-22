@@ -1,0 +1,9 @@
+name: Meddling Mage
+oracle_id: a5d02339-9f6d-486e-87d8-5ec2274cf680
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  As this creature enters, choose a nonland card name.
+  Spells with the chosen name can't be cast.

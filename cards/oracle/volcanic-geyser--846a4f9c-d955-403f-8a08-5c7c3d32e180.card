@@ -1,0 +1,8 @@
+(card "Volcanic Geyser"
+  (oracle-id "846a4f9c-d955-403f-8a08-5c7c3d32e180")
+  (cost {X}{R}{R})
+  (types instant)
+  ; Volcanic Geyser deals X damage to any target.
+  (spell
+    (target t any-target)
+    (damage this x t)))

@@ -1,0 +1,19 @@
+name: Sublime Epiphany
+oracle_id: 56148ae7-a9df-4771-8d53-d9ffb815c884
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Abilities that create replacement effects, such as a permanent entering the battlefield tapped or with counters on it, can't be countered. Abilities that apply "as [this creature] enters the battlefield" are also replacement effects and can't be countered.
+- 2020-06-23 (wotc): Activated abilities are written in the form "[Cost]: [Effect]." Some keyword abilities (such as equip) are activated abilities and will have colons in their reminder texts.
+- 2020-06-23 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any "As [this creature] enters the battlefield" or "[This creature] enters the battlefield with" abilities of the copied creature will also work.
+- 2020-06-23 (wotc): If any of the targets become illegal, the remaining targets are affected as appropriate.
+- 2020-06-23 (wotc): If the copied creature has {X} in its mana cost, X is 0.
+- 2020-06-23 (wotc): If the copied creature is copying something else, the token enters the battlefield as whatever that creature is copying.
+- 2020-06-23 (wotc): If the copied creature is itself a token, the token created by Sublime Epiphany copies the original characteristics of that token as stated by the effect that created it.
+- 2020-06-23 (wotc): If you choose more than one mode, you perform the modes in the order specified. For example, if you choose to counter target spell, return target nonland permanent to its owner's hand, and have target player draw a card, that permanent will be on the battlefield while that spell is countered (and may modify, affect, or trigger on that event) but will not be on the battlefield while that player draws a card.
+- 2020-06-23 (wotc): If you choose the third and fourth modes and target the same creature you control both times, you'll return it and then create a token that's a copy of it, using its copiable values as it last appeared on the battlefield. This is because the legality of targets is checked only as the spell begins to resolve, before any actions are performed.
+- 2020-06-23 (wotc): If you counter a delayed triggered ability that triggered at the beginning of the "next" occurrence of a specified step or phase, that ability won't trigger again the following time that phase or step occurs.
+- 2020-06-23 (wotc): Sublime Epiphany's second mode can't counter an activated or triggered mana ability. An activated mana ability is one that could add mana as it resolves, doesn't have a target, and isn't a loyalty ability. A triggered mana ability is one that could add mana as it resolves and triggers on an activated mana ability.
+- 2020-06-23 (wotc): Sublime Epiphany's second mode counters only activated and triggered abilities already on the stack. It doesn't prevent abilities from being activated or from triggering later in the turn, and it has no effect on static abilities.
+- 2020-06-23 (wotc): The token copies exactly what is printed on the creature and nothing else (unless that creature is a token or is copying something else; see below). It doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and/or Equipment attached to it, or any non-copy effects that changed its power, toughness, types, color, and so on.
+- 2020-06-23 (wotc): Triggered abilities use the word "when," "whenever," or "at." They're often written as "[Trigger condition], [effect]." Some keyword abilities (such as prowess) are triggered abilities and will have "when," "whenever," or "at" in their reminder text.
+- 2020-06-23 (wotc): You can't choose any one mode more than once.

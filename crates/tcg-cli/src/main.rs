@@ -33,7 +33,10 @@ usage:
 /// Printed fields of a card's front face that differ from its raw file: starting loyalty,
 /// power and toughness (when printed as numbers), mana cost.
 fn raw_mismatches(d: &tcg_ir::CardDef, raw: &str) -> Vec<String> {
-    let field = |key: &str| raw.lines().map(str::trim).find_map(|l| l.strip_prefix(key)).map(str::trim);
+    // The front face only: a back face's lines (a planeswalker back's loyalty) aren't the card's
+    // (Grist, Voracious Larva).
+    let front = raw.split("\nface 2:").next().unwrap_or(raw);
+    let field = |key: &str| front.lines().map(str::trim).find_map(|l| l.strip_prefix(key)).map(str::trim);
     let mut out = Vec::new();
     let loyalty = field("loyalty:").and_then(|v| v.parse::<i32>().ok());
     if loyalty != d.loyalty && (loyalty.is_some() || d.loyalty.is_some()) {
@@ -333,14 +336,23 @@ fn main() -> ExitCode {
             let mut disputes = 0;
             let mut missing_cards: std::collections::BTreeMap<String, u32> = std::collections::BTreeMap::new();
             let mut tsv = String::from("# test\tstatus\tdetail\n");
-            std::panic::set_hook(Box::new(|_| {}));
+            // A panic's message and place, kept for the report (it was "panic" alone).
+            static LAST_PANIC: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+            std::panic::set_hook(Box::new(|info| {
+                if let Ok(mut l) = LAST_PANIC.lock() {
+                    *l = info.to_string().replace('\n', " ");
+                }
+            }));
             for f in &forms {
                 let name = tcg_harness::xmage::test_name(f);
                 if only.as_ref().is_some_and(|o| !name.contains(o.as_str())) {
                     continue;
                 }
                 let out = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| tcg_harness::xmage::run(&db, f)))
-                    .unwrap_or_else(|_| tcg_harness::xmage::Outcome::Error("panic".into()));
+                    .unwrap_or_else(|_| {
+                        let why = LAST_PANIC.lock().map(|l| l.clone()).unwrap_or_default();
+                        tcg_harness::xmage::Outcome::Error(format!("panic: {why}"))
+                    });
                 let (status, detail) = match &out {
                     tcg_harness::xmage::Outcome::Pass => {
                         pass += 1;

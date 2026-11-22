@@ -1,0 +1,12 @@
+name: Detective's Phoenix
+oracle_id: 52c3fe55-74ee-44cb-b62b-dc6c5dfdc33e
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment Creature — Phoenix
+power/toughness: 2/2
+oracle_text:
+  Bestow—{R}, Collect evidence 6. (To pay this bestow cost, pay {R} and exile cards with total mana value 6 or greater from your graveyard.)
+  Flying, haste
+  Enchanted creature gets +2/+2 and has flying and haste.
+  You may cast this card from your graveyard using its bestow ability.
+keywords: Flying, Collect evidence, Haste, Bestow

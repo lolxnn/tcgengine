@@ -1,0 +1,9 @@
+name: Dagger of the Worthy
+oracle_id: 459d7385-11b9-4f81-a6c1-0a77d163a0e5
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0 and has afflict 1. (Whenever it becomes blocked, defending player loses 1 life.)
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

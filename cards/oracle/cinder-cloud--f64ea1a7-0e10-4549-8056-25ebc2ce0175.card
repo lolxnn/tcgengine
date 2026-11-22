@@ -1,0 +1,12 @@
+(card "Cinder Cloud"
+  (oracle-id "f64ea1a7-0e10-4549-8056-25ebc2ce0175")
+  (cost {3}{R}{R})
+  (types instant)
+  ; Destroy target creature. If a white creature dies this way, Cinder Cloud deals damage to that creature's controller equal to the creature's power.
+  ; ("Dies this way": the destroyed creature was put into a graveyard; its color, power and
+  ; controller are its last known information, 608.2h.)
+  (spell
+    (target t creature-permanent)
+    (as d (destroy t))
+    (if (and (exists (objects graveyard (is d))) (was t (color white)))
+      (damage this (power t) (controller-of t)))))

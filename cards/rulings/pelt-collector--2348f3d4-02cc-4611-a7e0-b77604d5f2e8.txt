@@ -1,0 +1,11 @@
+name: Pelt Collector
+oracle_id: 2348f3d4-02cc-4611-a7e0-b77604d5f2e8
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): As Pelt Collector’s first ability resolves, if the entering creature’s power is no longer greater than Pelt Collector’s power, or if Pelt Collector’s power has been raised to greater than or equal to the power of the creature that died, Pelt Collector doesn’t get a +1/+1 counter. Notably, this means that if Pelt Collector is still a 1/1 creature and two 2/2 creatures die, it only gets one +1/+1 counter as the first triggered ability resolves, and it will be too big to get a counter as the second triggered ability resolves.
+- 2018-10-05 (wotc): If Pelt Collector is dealt lethal damage at the same time as a larger creature you control, they’re destroyed at the same time. Pelt Collector won’t get an additional +1/+1 from its ability in time to save it.
+- 2018-10-05 (wotc): If Pelt Collector’s power becomes less than 0, a creature with 0 power (or with power less than 0 but still greater than Pelt Collector’s power) entering the battlefield or dying will cause its first ability to trigger.
+- 2018-10-05 (wotc): If a creature with power less than or equal to Pelt Collector’s power enters the battlefield or dies, Pelt Collector’s first ability doesn’t trigger at all. You can’t try to raise that creature’s power or lower Pelt Collector’s to get a counter.
+- 2018-10-05 (wotc): If the entering creature leaves the battlefield while Pelt Collector’s triggered ability is on the stack, use its power as it last existed on the battlefield to determine whether Pelt Collector gets a +1/+1 counter.
+- 2018-10-05 (wotc): To determine if Pelt Collector’s first ability triggers when a creature dies, use its power as it last existed on the battlefield.
+- 2018-10-05 (wotc): To determine if Pelt Collector’s first ability triggers when a creature enters the battlefield, use the creature’s power after applying any static abilities (such as that of Trostani Discordant) that modify its power.

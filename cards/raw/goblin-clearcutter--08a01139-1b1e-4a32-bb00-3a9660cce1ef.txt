@@ -1,0 +1,8 @@
+name: Goblin Clearcutter
+oracle_id: 08a01139-1b1e-4a32-bb00-3a9660cce1ef
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Goblin
+power/toughness: 3/3
+oracle_text:
+  {T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.

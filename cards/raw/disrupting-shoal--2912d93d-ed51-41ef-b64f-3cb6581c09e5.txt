@@ -1,0 +1,8 @@
+name: Disrupting Shoal
+oracle_id: 2912d93d-ed51-41ef-b64f-3cb6581c09e5
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Instant — Arcane
+oracle_text:
+  You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost.
+  Counter target spell if its mana value is X.

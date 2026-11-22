@@ -1,0 +1,8 @@
+name: Flamespeaker Adept
+oracle_id: ab0707fb-b404-433d-b845-0d50d01cd72e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/3
+oracle_text:
+  Whenever you scry, this creature gets +2/+0 and gains first strike until end of turn.

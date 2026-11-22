@@ -1,0 +1,9 @@
+name: Zoetic Cavern
+oracle_id: 3763de30-28e1-4689-a71c-07d2fea3a466
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  Morph {2} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

@@ -1,0 +1,8 @@
+name: Oath of Lim-Dûl
+oracle_id: 64e163c2-2378-4e4c-aefe-5e0d2fd19988
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever you lose life, for each 1 life you lost, sacrifice a permanent other than this enchantment unless you discard a card. (Damage dealt to you causes you to lose life.)
+  {B}{B}: Draw a card.

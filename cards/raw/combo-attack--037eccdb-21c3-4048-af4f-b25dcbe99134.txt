@@ -1,0 +1,7 @@
+name: Combo Attack
+oracle_id: 037eccdb-21c3-4048-af4f-b25dcbe99134
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Two target creatures your team controls each deal damage equal to their power to target creature.

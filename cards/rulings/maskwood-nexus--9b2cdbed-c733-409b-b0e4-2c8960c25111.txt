@@ -1,0 +1,10 @@
+name: Maskwood Nexus
+oracle_id: 9b2cdbed-c733-409b-b0e4-2c8960c25111
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Changeling is a characteristic-defining ability. It functions in all zones, not only while a card that has it is on the battlefield.
+- 2021-02-05 (wotc): If an effect causes a creature with changeling to become a new creature type, it will be only that new creature type. It will still have changeling; the effect making it all creature types will simply be overwritten.
+- 2021-02-05 (wotc): If an effect causes a creature with changeling to lose all abilities, it will remain all creature types, even though it will no longer have changeling. This is because changeling applies before the effect that removes it.
+- 2021-02-05 (wotc): Replacement effects that modify how creatures of a certain creature type enter the battlefield will apply after you apply the effect of Maskwood Nexus. For example, if you control Maskwood Nexus and an effect says that each Warrior you control enters the battlefield with an additional +1/+1 counter on it, any creature that enters the battlefield under your control will get that counter.
+- 2021-02-05 (wotc): The subtype Shapeshifter that appears on the type line is mostly there to reinforce the flavor. A creature card with changeling is just as much an Elf, a Dwarf, a Sliver, a Goat, a Coward, and a Zombie as it is a Shapeshifter.
+- 2021-02-05 (wotc): The tokens created by the activated ability will continue to have all creature types if Maskwood Nexus leaves the battlefield because those tokens have changeling. Other creatures you control will revert to their usual creature types unless another relevant effect is affecting them.

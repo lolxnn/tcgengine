@@ -1,0 +1,9 @@
+name: Gauntlet of Power
+oracle_id: 1182591d-8660-4a2e-8d77-2fc544b02b66
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a color.
+  Creatures of the chosen color get +1/+1.
+  Whenever a basic land is tapped for mana of the chosen color, its controller adds an additional one mana of that color.

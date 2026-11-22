@@ -1,0 +1,10 @@
+name: Funeral Charm
+oracle_id: 8866272d-89cb-478c-82ae-20e1d510eab7
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target player discards a card.
+  • Target creature gets +2/-1 until end of turn.
+  • Target creature gains swampwalk until end of turn. (It can't be blocked as long as defending player controls a Swamp.)

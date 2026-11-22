@@ -1,0 +1,11 @@
+(card "Pine Walker"
+  (oracle-id "4c92b862-34c7-4195-bee3-bcc0cafad140")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 5)
+  ; Morph {4}{G}
+  (keyword morph {4}{G})
+  ; Whenever this creature or another creature you control is turned face up, untap that creature.
+  (triggered (turned-face-up x (and creature (controlled-by you)))
+    (untap x)))

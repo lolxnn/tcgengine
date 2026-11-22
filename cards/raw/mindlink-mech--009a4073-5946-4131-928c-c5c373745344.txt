@@ -1,0 +1,11 @@
+name: Mindlink Mech
+oracle_id: 009a4073-5946-4131-928c-c5c373745344
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Vehicle
+power/toughness: 4/3
+oracle_text:
+  Flying
+  Whenever this Vehicle becomes crewed for the first time each turn, until end of turn, this Vehicle becomes a copy of target nonlegendary creature that crewed it this turn, except it's 4/3, it's a Vehicle artifact in addition to its other types, and it has flying.
+  Crew 1
+keywords: Flying, Crew

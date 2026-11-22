@@ -1,0 +1,8 @@
+name: Irencrag Feat
+oracle_id: 2d550e17-7340-4b11-8b25-1d4f1a58f82f
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If an effect allows or instructs you to cast another spell after you cast one more, you can't do so. The restriction of Irencrag Feat takes precedence over that permission.
+- 2019-10-04 (wotc): Irencrag Feat's effect doesn't allow you to cast any spell you couldn't otherwise cast. For example, if an effect says you can't cast more than one spell each turn, Irencrag Feat won't let you cast a second.
+- 2019-10-04 (wotc): Irencrag Feat's effect doesn't care how many spells you've cast so far in the turn. You can cast only one more.
+- 2019-10-04 (wotc): Irencrag Feat's effect doesn't stop you from activating any abilities or from playing lands.

@@ -1,0 +1,7 @@
+name: Volcanic Island
+oracle_id: c718911c-c955-4eb9-9e16-be4bd49a4e4e
+layout: normal
+mana_cost: 
+type_line: Land — Island Mountain
+oracle_text:
+  ({T}: Add {U} or {R}.)

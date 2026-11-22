@@ -1,0 +1,20 @@
+(card "Coveted Falcon"
+  (oracle-id "4c495e94-3194-47c7-8129-dd0a0f915daa")
+  (cost {1}{U}{U})
+  (types artifact creature)
+  (subtypes bird)
+  (pt 1 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, gain control of target permanent you own but don't control.
+  (triggered (attacks x (is this))
+    (target t (permanents (and (owned-by you) (not (controlled-by you)))))
+    (effect :forever (affect t (control you))))
+  ; Disguise {1}{U}
+  (keyword disguise {1}{U})
+  ; When this creature is turned face up, target opponent gains control of any number of target permanents you control. Draw a card for each one they gained control of this way.
+  (triggered (turned-face-up x (is this))
+    (target o (opponents))
+    (target ts (permanents (controlled-by you)) :any-number)
+    (effect :forever (affect ts (control o)))
+    (draw you (count (permanents (and (is ts) (controlled-by o)))))))

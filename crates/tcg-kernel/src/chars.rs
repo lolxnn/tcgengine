@@ -1011,6 +1011,15 @@ impl Game {
                                         c.types.dedup();
                                     }
                                     Mod::RemoveSupertypes(v) => c.supertypes.retain(|s| !v.contains(s)),
+                                    // "except it has menace" (Voq; found by XMage: it was dropped).
+                                    Mod::AddAbility(a) if matches!(a.as_ref(), Ability::Keyword(..)) => {
+                                        let Ability::Keyword(k, es) = a.as_ref() else { unreachable!() };
+                                        c.abilities.push(AbilityInst {
+                                            def: AbilityRef::Keyword(k.clone()),
+                                            args: es.iter().map(crate::interp::constant).collect(),
+                                            provenance: Provenance::Granted { source: inst.ctx.this, key: inst.key },
+                                        });
+                                    }
                                     Mod::GrantOwn(i) => {
                                         if let Some(card) = own_card {
                                             c.abilities.push(AbilityInst {

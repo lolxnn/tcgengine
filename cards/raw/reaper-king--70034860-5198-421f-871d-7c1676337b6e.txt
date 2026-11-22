@@ -1,0 +1,10 @@
+name: Reaper King
+oracle_id: 70034860-5198-421f-871d-7c1676337b6e
+layout: normal
+mana_cost: {2/W}{2/U}{2/B}{2/R}{2/G}
+type_line: Legendary Artifact Creature — Scarecrow
+power/toughness: 6/6
+oracle_text:
+  ({2/W} can be paid with any two mana or with {W}. This card's mana value is 10.)
+  Other Scarecrow creatures you control get +1/+1.
+  Whenever another Scarecrow you control enters, destroy target permanent.

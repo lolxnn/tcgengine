@@ -1,0 +1,29 @@
+(card "Sauron, Dino Devotee"
+  (oracle-id "f5295bfe-7e73-44ad-9cfd-200e31c5d52b")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dinosaur vampire villain)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever Sauron enters or attacks, choose one —
+  ; • Cure Cancer — You gain 3 life.
+  ; • Turn People into Dinosaurs — Put a saurian counter on another target creature. It's a green Dinosaur with base power and toughness 5/5 for as long as it has a saurian counter on it.
+  ; (205.1a: "a Dinosaur" replaces its creature types; it keeps its other types.)
+  (triggered (enters x (is this))
+    (choose-one
+      (mode (gain-life you 3))
+      (mode
+        (target t (permanents (and creature other)))
+        (put-counters t saurian 1)
+        (effect (:while (holds t (counters saurian >= 1)))
+          (affect t (set-subtypes dinosaur) (set-colors green) (set-base-pt 5 5))))))
+  (triggered (attacks x (is this))
+    (choose-one
+      (mode (gain-life you 3))
+      (mode
+        (target t (permanents (and creature other)))
+        (put-counters t saurian 1)
+        (effect (:while (holds t (counters saurian >= 1)))
+          (affect t (set-subtypes dinosaur) (set-colors green) (set-base-pt 5 5)))))))

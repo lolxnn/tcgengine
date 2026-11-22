@@ -1,0 +1,9 @@
+name: Drinker of Sorrow
+oracle_id: 6208534d-e7c7-43ef-b8b2-fea1d82459e8
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Horror
+power/toughness: 5/3
+oracle_text:
+  This creature can't block.
+  Whenever this creature deals combat damage, sacrifice a permanent.

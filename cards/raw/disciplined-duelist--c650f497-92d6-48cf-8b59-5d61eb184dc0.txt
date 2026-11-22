@@ -1,0 +1,10 @@
+name: Disciplined Duelist
+oracle_id: c650f497-92d6-48cf-8b59-5d61eb184dc0
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Creature — Human Citizen
+power/toughness: 2/1
+oracle_text:
+  Double strike
+  This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+keywords: Double strike

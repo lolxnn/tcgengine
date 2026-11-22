@@ -1,0 +1,5 @@
+name: Live Long and Prosper
+oracle_id: ff6bc9f5-5a83-42d9-b1a4-f0979aed28ad
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): To double your life total, gain as much life as needed so that your life total is twice the number it was before. If your life total is negative, lose that much life as needed instead so that your life total is twice as far below 0 as it was before. Other effects interact with this life gain or loss accordingly.

@@ -1,0 +1,8 @@
+name: Birthing Ritual
+oracle_id: 37a5ab64-12e4-4aad-9a09-46a26fe9953b
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Birthing Ritual's ability checks if you control a creature at the beginning of your end step. If you don't, the ability won't trigger.
+- 2024-06-07 (wotc): If Birthing Ritual's ability does trigger but you control no creatures when it tries to resolve, the ability will do nothing.
+- 2024-06-07 (wotc): If one of the revealed creature cards has {X} in its mana cost, X is 0 when determining that card's mana value.
+- 2024-06-07 (wotc): Use the mana value of the sacrificed creature as it last existed on the battlefield to determine the value of X.

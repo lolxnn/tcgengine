@@ -1,0 +1,5 @@
+name: Empowered Autogenerator
+oracle_id: 6832f9e2-294a-44a2-8af9-eb16ccfdfc36
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): Empowered Autogenerator's activated ability is a mana ability. It doesn't use the stack and can't be responded to.

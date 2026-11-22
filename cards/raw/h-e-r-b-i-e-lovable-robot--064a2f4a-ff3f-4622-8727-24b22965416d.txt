@@ -1,0 +1,12 @@
+name: H.E.R.B.I.E., Lovable Robot
+oracle_id: 064a2f4a-ff3f-4622-8727-24b22965416d
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact Creature — Robot Scout
+power/toughness: 1/1
+oracle_text:
+  Flying
+  At the beginning of combat on your turn, if you've cast a noncreature spell this turn, surveil 1.
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.
+keywords: Flying, Surveil

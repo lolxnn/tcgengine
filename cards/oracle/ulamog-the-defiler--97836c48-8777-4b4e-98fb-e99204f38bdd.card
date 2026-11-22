@@ -1,0 +1,19 @@
+(card "Ulamog, the Defiler"
+  (oracle-id "97836c48-8777-4b4e-98fb-e99204f38bdd")
+  (cost {10})
+  (types creature)
+  (supertypes legendary)
+  (subtypes eldrazi)
+  (pt 7 7)
+  ; When you cast this spell, target opponent exiles the top half of their library, rounded up.
+  (triggered (casts s (is this)) :zone stack
+    (target p (opponents))
+    (exile (top-of-library p (/ (+ (count (cards-in p library)) 1) 2))))
+  ; Ward—Sacrifice two permanents.
+  (keyword ward (cost (sacrifice c (permanents (controlled-by you)) :count 2)))
+  ; Ulamog enters with a number of +1/+1 counters on it equal to the greatest mana value among
+  ; cards in exile.
+  (static (replace (enters h (is this))
+    (modify (with-counters +1/+1 (max-over c (objects exile any) (mana-value c))))))
+  ; Ulamog has annihilator X, where X is the number of +1/+1 counters on it.
+  (static (affect this (add-ability (keyword annihilator (counters this +1/+1))))))

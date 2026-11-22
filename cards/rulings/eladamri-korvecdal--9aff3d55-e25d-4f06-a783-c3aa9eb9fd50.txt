@@ -1,0 +1,8 @@
+name: Eladamri, Korvecdal
+oracle_id: 9aff3d55-e25d-4f06-a783-c3aa9eb9fd50
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Because you never "cast" a land card, Eladamri, Korvecdal doesn't allow you to play a land creature (such as Dryad Arbor) from the top of your library.
+- 2024-06-07 (wotc): If the top card of your library changes while you're casting a spell, playing a land, or activating an ability, you can't look at the new top card until you finish doing so. This means that if you cast a spell from the top of your library, you can't look at the next one until you're done paying for that spell.
+- 2024-06-07 (wotc): You can look at the top card of your library whenever you want (with one restriction; see below), even if you don't have priority. This action doesn't use the stack. Knowing what that card is becomes part of the information you have access to, just like you can look at the cards in your hand.
+- 2024-06-07 (wotc): You must pay all costs and follow all timing rules for spells cast from the top of your library this way.

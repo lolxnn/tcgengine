@@ -1,0 +1,10 @@
+name: Feather, the Redeemed
+oracle_id: aa219936-661b-4ccb-8741-78b70cff2b1a
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If Feather is still on the battlefield as you finish casting an instant or sorcery spell that targets one or more creatures you control, its ability triggers. The replacement effect that exiles that spell and the delayed triggered ability that returns it to your hand both take effect even if Feather leaves the battlefield after this point.
+- 2021-03-19 (wotc): If an instant or sorcery spell you cast that targets your creature doesn't resolve for any reason (either because another spell or ability counters it or because all its targets are illegal as it tries to resolve), it won't be exiled. You won't return it to your hand.
+- 2021-03-19 (wotc): If an instant or sorcery spell's own instructions tell you to exile it or put it anywhere else, it won't try to be put into your graveyard or exiled with Feather's effect, so you won't return it to your hand.
+- 2021-03-19 (wotc): If another replacement effect instructs you to exile an instant or sorcery spell, such as that of Dreadhorde Arcanist or the flashback keyword, you may choose to apply Feather's replacement effect first. If you do, Feather's delayed triggered ability will return that card to your hand.
+- 2021-03-19 (wotc): If you cast an instant or sorcery spell that you don't own, it won't try to be put into your graveyard, so you won't exile it with Feather's effect or return it to your hand.
+- 2021-03-19 (wotc): The spell may have any other targets in addition to a creature you control.

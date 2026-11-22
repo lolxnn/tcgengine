@@ -1,0 +1,9 @@
+name: Baleful Mastery
+oracle_id: adfcdadd-ddda-477b-8e72-0cae2430fb63
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  You may pay {1}{B} rather than pay this spell's mana cost.
+  If the {1}{B} cost was paid, an opponent draws a card.
+  Exile target creature or planeswalker.

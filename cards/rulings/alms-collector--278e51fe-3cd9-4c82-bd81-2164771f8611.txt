@@ -1,0 +1,10 @@
+name: Alms Collector
+oracle_id: 278e51fe-3cd9-4c82-bd81-2164771f8611
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): Alms Collector’s replacement effect applies to an instruction to draw more than one card before any replacement effects apply to individual cards drawn. For example, if you have a card with dredge in your graveyard, you can’t dredge it before the effect of Divination is modified by Alms Collector’s replacement effect.
+- 2017-08-25 (wotc): If an effect puts cards into a player’s hand without using the word “draw” at all, Alms Collector’s replacement effect doesn’t apply.
+- 2017-08-25 (wotc): If two players each control an Alms Collector and a third player would draw two or more cards, the third player chooses which Alms Collector’s replacement effect will apply, and therefore which of the first two players draws a card.
+- 2017-08-25 (wotc): If two players each control an Alms Collector and an effect instructs them to each draw two or more cards, the replacement effect of each Alms Collector is applied and both players end up drawing two cards.
+- 2017-08-25 (wotc): Once a replacement effect has been applied to an event, it can’t be applied again to the resulting events. For example, once Alms Collector’s replacement effect has modified the effect of a player’s Divination, Thought Reflection can double that player’s resulting card draw without Alms Collector’s replacement effect applying again.
+- 2017-08-25 (wotc): To determine whether a player is instructed to draw multiple once or instructed multiple times to draw one card, count how many times the word “draw” is used. Alms Collector’s replacement effect watches for one “draw” that instructs a player to draw multiple cards (including instructions to “draw a card for each. . .”).

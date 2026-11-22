@@ -1,0 +1,9 @@
+name: Draugr Necromancer
+oracle_id: ccdf3399-b836-47ab-802d-af5a9c24d759
+layout: normal
+mana_cost: {3}{B}
+type_line: Snow Creature — Zombie Cleric
+power/toughness: 4/4
+oracle_text:
+  If a nontoken creature an opponent controls would die, exile that card with an ice counter on it instead.
+  You may cast spells from among cards in exile your opponents own with ice counters on them, and you may spend mana from snow sources as though it were mana of any color to cast those spells.

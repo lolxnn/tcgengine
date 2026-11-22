@@ -1,0 +1,8 @@
+name: Sun Droplet
+oracle_id: 1820af5c-9cc2-4b77-b4ca-86084442f087
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever you're dealt damage, put that many charge counters on this artifact.
+  At the beginning of each upkeep, you may remove a charge counter from this artifact. If you do, you gain 1 life.

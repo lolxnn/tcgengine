@@ -1,0 +1,8 @@
+name: Living Destiny
+oracle_id: ba7be3e9-d240-4fed-943d-a405409b13b5
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, reveal a creature card from your hand.
+  You gain life equal to the revealed card's mana value.

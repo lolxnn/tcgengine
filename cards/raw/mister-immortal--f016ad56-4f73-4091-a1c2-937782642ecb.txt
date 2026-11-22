@@ -1,0 +1,8 @@
+name: Mister Immortal
+oracle_id: f016ad56-4f73-4091-a1c2-937782642ecb
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Mutant Hero
+power/toughness: 2/1
+oracle_text:
+  {2}{G}: Return this card from your graveyard or from exile to the battlefield tapped.

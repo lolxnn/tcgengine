@@ -1,0 +1,10 @@
+name: Clergy of the Holy Nimbus
+oracle_id: 66566999-f70a-4f14-9bf0-23325295a977
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  If this creature would be destroyed, regenerate it.
+  {1}: This creature can't be regenerated this turn. Only your opponents may activate this ability.
+keywords: Regenerate

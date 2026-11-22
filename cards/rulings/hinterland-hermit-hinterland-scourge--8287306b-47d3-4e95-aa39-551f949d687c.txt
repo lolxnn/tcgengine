@@ -1,0 +1,5 @@
+name: Hinterland Hermit // Hinterland Scourge
+oracle_id: 8287306b-47d3-4e95-aa39-551f949d687c
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): If Hinterland Scourge is attacking, the defending player must assign at least one blocker to it during the declare blockers step if that player controls any creatures that could block it.

@@ -1,0 +1,8 @@
+name: Chalice of the Void
+oracle_id: 74027ba4-a6ba-4696-baf1-60ef0b27ee0a
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): A mana cost of {X}{X} means that you pay twice X. For example, if you want X to be 3, you pay {6} to cast Chalice of the Void.
+- 2021-03-19 (wotc): Chalice of the Void has to be on the battlefield at the end of casting a spell for the ability to trigger. If you sacrifice Chalice of the Void as a cost to cast a spell, its ability can't trigger. However, if it leaves the battlefield once its ability has triggered, that ability will still counter the spell.
+- 2021-03-19 (wotc): If there are zero charge counters on Chalice of the Void, it counters each spell with a mana value of 0. This includes face-down creature spells cast with morph's alternative cost.
+- 2021-03-19 (wotc): The number of charge counters on Chalice of the Void matters only at the time the spell is cast. Changing the number of charge counters on Chalice of the Void after a spell has been cast won't change whether the ability triggers or counters the spell.

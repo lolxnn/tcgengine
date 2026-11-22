@@ -1,0 +1,9 @@
+name: Subtle Strike
+oracle_id: 08122109-6287-4d78-9242-2da8a25022b0
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Choose one or both —
+  • Target creature gets -1/-1 until end of turn.
+  • Put a +1/+1 counter on target creature.

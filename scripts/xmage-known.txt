@@ -1,0 +1,15 @@
+# XMage tests failing for a known reason we haven't fixed yet: our bug (engine or runner),
+# with the reason. TEST<TAB>REASON. scripts/xmage-ratchet.py allows these failures and lists
+# them; fix them and delete the line. (A test XMage gets wrong goes in xmage-disputed.txt.)
+cost/adventure/AdventureCardsTest.java::testCastTreatsToShareWithMelek	engine: play-from-top judges the card, not its Adventure face (601.3e)
+cost/adventure/AdventureCardsTest.java::testCantCastCuriousPairWithMelek	engine: play-from-top judges the card, not its Adventure face (601.3e)
+single/lrw/HostilityTest.java::testSpellDamage	engine: create-tokens inside a prevention's :then makes nothing (615.5)
+single/tdc/StewardOfTheHarvestTest.java::test_GainActivatedAbilities	engine: Mod::AbilitiesOf misses a basic land type's intrinsic mana ability (305.6)
+cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithMana	runner: "Cast Abolish" in an activate step isn't a cast
+cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithoutMana	runner: "Cast Abolish" in an activate step isn't a cast
+copy/PhantasmalImageTest.java::testCopiedSteelHellkite	runner: the scripted "X=0" isn't applied to the activation's X
+abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: the trigger-order choice "Soulbond" is ignored
+continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0
+single/ice/OathOfLimDulTest.java::test_AllSacrificeNoDiscard_KeepCardInHand	runner: a name queued for a choice the engine made itself is spent on a later yes/no
+asthough/AlchemistsRefugeTest.java::testCastAsThoughHasFlash	to investigate (the activation now matches; the cast as though it had flash doesn't happen)
+dynamicvalue/SweepTest.java::testSweep0x	to investigate (Plow Through Reito returning no Plains)

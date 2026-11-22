@@ -1,0 +1,13 @@
+(card "Drinker of Sorrow"
+  (oracle-id "6208534d-e7c7-43ef-b8b2-fea1d82459e8")
+  (cost {2}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 5 3)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Whenever this creature deals combat damage, sacrifice a permanent.
+  ; (Ruling: you sacrifice only one permanent, however many things it deals damage to.)
+  (triggered (one-or-more (dealt-damage :source (s (is this)) :combat))
+    (choose c (permanents (controlled-by you)) :by you)
+    (sacrifice c)))

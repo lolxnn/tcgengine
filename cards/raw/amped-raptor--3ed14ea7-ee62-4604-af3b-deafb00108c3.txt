@@ -1,0 +1,10 @@
+name: Amped Raptor
+oracle_id: 3ed14ea7-ee62-4604-af3b-deafb00108c3
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dinosaur
+power/toughness: 2/1
+oracle_text:
+  First strike
+  When this creature enters, you get {E}{E} (two energy counters). Then if you cast it from your hand, exile cards from the top of your library until you exile a nonland card. You may cast that card by paying an amount of {E} equal to its mana value rather than paying its mana cost.
+keywords: First strike

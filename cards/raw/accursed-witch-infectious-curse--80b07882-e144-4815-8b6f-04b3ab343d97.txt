@@ -1,0 +1,20 @@
+name: Accursed Witch // Infectious Curse
+oracle_id: 80b07882-e144-4815-8b6f-04b3ab343d97
+layout: transform
+faces: 2
+face 1: Accursed Witch
+  mana_cost: {3}{B}
+  type_line: Creature — Human Shaman
+  power/toughness: 4/2
+  oracle_text:
+    Spells your opponents cast that target this creature cost {1} less to cast.
+    When this creature dies, return it to the battlefield transformed under your control attached to target opponent.
+face 2: Infectious Curse
+  mana_cost: 
+  type_line: Enchantment — Aura Curse
+  color_indicator: B
+  oracle_text:
+    Enchant player
+    Spells you cast that target enchanted player cost {1} less to cast.
+    At the beginning of enchanted player's upkeep, that player loses 1 life and you gain 1 life.
+keywords: Transform, Enchant

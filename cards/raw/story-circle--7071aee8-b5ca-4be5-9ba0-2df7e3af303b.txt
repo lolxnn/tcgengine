@@ -1,0 +1,8 @@
+name: Story Circle
+oracle_id: 7071aee8-b5ca-4be5-9ba0-2df7e3af303b
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a color.
+  {W}: The next time a source of your choice of the chosen color would deal damage to you this turn, prevent that damage.

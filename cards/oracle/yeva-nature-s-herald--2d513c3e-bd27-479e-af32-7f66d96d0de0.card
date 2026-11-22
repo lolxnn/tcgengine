@@ -1,0 +1,11 @@
+(card "Yeva, Nature's Herald"
+  (oracle-id "2d513c3e-bd27-479e-af32-7f66d96d0de0")
+  (cost {2}{G}{G})
+  (types creature)
+  (supertypes legendary)
+  (subtypes elf shaman)
+  (pt 4 4)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; You may cast green creature spells as though they had flash.
+  (static (affect you (flash-for (and (color green) creature)))))

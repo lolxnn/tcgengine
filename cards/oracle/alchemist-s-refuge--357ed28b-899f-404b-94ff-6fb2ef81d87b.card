@@ -1,0 +1,8 @@
+(card "Alchemist's Refuge"
+  (oracle-id "357ed28b-899f-404b-94ff-6fb2ef81d87b")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {G}{U}, {T}: You may cast spells this turn as though they had flash.
+  (activated (cost {G}{U} (tap))
+    (effect :end-of-turn (affect you (flash-for any)))))

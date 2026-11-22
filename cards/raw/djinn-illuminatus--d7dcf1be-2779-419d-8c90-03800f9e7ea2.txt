@@ -1,0 +1,11 @@
+name: Djinn Illuminatus
+oracle_id: d7dcf1be-2779-419d-8c90-03800f9e7ea2
+layout: normal
+mana_cost: {5}{U/R}{U/R}
+type_line: Creature — Djinn
+power/toughness: 3/5
+oracle_text:
+  ({U/R} can be paid with either {U} or {R}.)
+  Flying
+  Each instant and sorcery spell you cast has replicate. The replicate cost is equal to its mana cost. (When you cast it, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+keywords: Flying

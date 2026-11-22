@@ -1,0 +1,5 @@
+name: Drinker of Sorrow
+oracle_id: 6208534d-e7c7-43ef-b8b2-fea1d82459e8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You only sacrifice one permanent, no matter how many things it deals damage to.

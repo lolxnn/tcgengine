@@ -1,0 +1,10 @@
+name: Vivien, Arkbow Ranger
+oracle_id: 3e83dec6-e1a0-4137-aaab-308dfd3122e1
+layout: normal
+mana_cost: {1}{G}{G}{G}
+type_line: Legendary Planeswalker — Vivien
+loyalty: 4
+oracle_text:
+  +1: Distribute two +1/+1 counters among up to two target creatures. They gain trample until end of turn.
+  −3: Target creature you control deals damage equal to its power to target creature or planeswalker.
+  −5: You may reveal a creature card you own from outside the game and put it into your hand.

@@ -1,0 +1,10 @@
+(card "Empowered Autogenerator"
+  (oracle-id "6832f9e2-294a-44a2-8af9-eb16ccfdfc36")
+  (cost {4})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {T}: Put a charge counter on this artifact. Add X mana of any one color, where X is the number of charge counters on this artifact.
+  (activated (cost (tap))
+    (put-counters this charge 1)
+    (add-mana you (one-of W U B R G) :times (counters this charge))))

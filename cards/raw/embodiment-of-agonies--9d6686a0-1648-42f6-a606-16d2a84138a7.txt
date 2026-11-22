@@ -1,0 +1,10 @@
+name: Embodiment of Agonies
+oracle_id: 9d6686a0-1648-42f6-a606-16d2a84138a7
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Demon
+power/toughness: 0/0
+oracle_text:
+  Flying, deathtouch
+  This creature enters with a +1/+1 counter on it for each different mana cost among nonland cards in your graveyard. (For example, {2}{B} and {1}{B}{B} are different mana costs.)
+keywords: Deathtouch, Flying

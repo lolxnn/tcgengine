@@ -1,0 +1,24 @@
+(card "Elder Gargaroth"
+  (oracle-id "397b9dcf-690a-4a58-8637-bb9baab7cc2f")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 6 6)
+  ; Reach, vigilance, trample
+  (keyword reach)
+  (keyword vigilance)
+  (keyword trample)
+  ; Whenever this creature attacks or blocks, choose one —
+  ; • Create a 3/3 green Beast creature token.
+  ; • You gain 3 life.
+  ; • Draw a card.
+  (triggered (attacks x (is this))
+    (choose-one
+      (mode (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
+      (mode (gain-life you 3))
+      (mode (draw you 1))))
+  (triggered (blocks x (is this))
+    (choose-one
+      (mode (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
+      (mode (gain-life you 3))
+      (mode (draw you 1)))))

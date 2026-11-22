@@ -1,0 +1,10 @@
+name: Wall of Essence
+oracle_id: 1374ac18-01bd-452f-af72-a5f96285ed69
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Wall
+power/toughness: 0/4
+oracle_text:
+  Defender (This creature can't attack.)
+  Whenever this creature is dealt combat damage, you gain that much life.
+keywords: Defender

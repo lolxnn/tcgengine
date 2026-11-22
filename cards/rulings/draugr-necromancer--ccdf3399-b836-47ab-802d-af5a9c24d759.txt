@@ -1,0 +1,13 @@
+name: Draugr Necromancer
+oracle_id: ccdf3399-b836-47ab-802d-af5a9c24d759
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Casting a spell from exile this way follows the normal rules for casting that spell. You must pay its costs, and you must follow all applicable timing rules.
+- 2021-02-05 (wotc): Draugr Necromancer allows you to cast spells from among any cards in exile your opponents own with ice counters on them, including cards that were exiled by previous Draugr Necromancers.
+- 2021-02-05 (wotc): If an opponent controls a nontoken creature that you own and that creature would die, it will be exiled with an ice counter on it. However, you won’t be able to cast that card from exile.
+- 2021-02-05 (wotc): Similarly, if a nontoken land an opponent controls that’s become a creature dies, that card will be exiled with an ice counter, but Draugr Necromancer doesn’t allow you to play lands from exile.
+- 2021-02-05 (wotc): Snow is a supertype, not a card type. It has no rules meaning or function by itself, but spells and abilities may refer to it.
+- 2021-02-05 (wotc): Snow isn’t a type of mana. If an effect says you may spend mana as though it were any type, you can’t pay for {S} using mana that wasn’t produced by a snow source.
+- 2021-02-05 (wotc): Some cards have additional effects for each {S} spent to cast them. You can cast these spells even if you don’t spend any snow mana to cast them; their additional effects simply won’t do anything.
+- 2021-02-05 (wotc): The Kaldheim set doesn’t have any cards with mana costs that include {S}, but some previous sets do. If an effect says such a spell costs {1} less to cast, that reduction doesn’t apply to any {S} costs. This is also true for activated abilities that include {S} in their activation costs and effects that reduce those costs.
+- 2021-02-05 (wotc): The {S} symbol is a generic mana symbol. It represents a cost that can be paid by one mana that was produced by a snow source. That mana can be any color or colorless.

@@ -1,0 +1,9 @@
+name: Illusionist's Bracers
+oracle_id: 1d1d78af-7982-419d-b9be-2bf4c149d97d
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever an ability of equipped creature is activated, if it isn't a mana ability, copy that ability. You may choose new targets for the copy.
+  Equip {3}
+keywords: Equip

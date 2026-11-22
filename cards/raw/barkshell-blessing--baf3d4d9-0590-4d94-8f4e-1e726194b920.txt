@@ -1,0 +1,9 @@
+name: Barkshell Blessing
+oracle_id: baf3d4d9-0590-4d94-8f4e-1e726194b920
+layout: normal
+mana_cost: {G/W}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 until end of turn.
+  Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+keywords: Conspire

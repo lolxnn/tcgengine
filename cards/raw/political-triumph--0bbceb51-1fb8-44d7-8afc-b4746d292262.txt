@@ -1,0 +1,9 @@
+name: Political Triumph
+oracle_id: 0bbceb51-1fb8-44d7-8afc-b4746d292262
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Plan
+oracle_text:
+  Whenever a creature you control enters, scry 1 and put a plan counter on this enchantment.
+  When the fourth plan counter is put on this enchantment, sacrifice it, draw a card, and put a +1/+1 counter on each creature you control.
+keywords: Scry

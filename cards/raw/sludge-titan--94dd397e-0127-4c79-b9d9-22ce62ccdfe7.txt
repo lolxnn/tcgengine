@@ -1,0 +1,10 @@
+name: Sludge Titan
+oracle_id: 94dd397e-0127-4c79-b9d9-22ce62ccdfe7
+layout: normal
+mana_cost: {4}{B/G}{B/G}
+type_line: Creature — Zombie Giant
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Whenever this creature enters or attacks, mill five cards. You may put a creature card and/or a land card from among them into your hand.
+keywords: Trample, Mill

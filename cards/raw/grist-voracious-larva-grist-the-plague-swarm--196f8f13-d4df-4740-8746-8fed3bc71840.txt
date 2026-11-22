@@ -1,0 +1,21 @@
+name: Grist, Voracious Larva // Grist, the Plague Swarm
+oracle_id: 196f8f13-d4df-4740-8746-8fed3bc71840
+layout: transform
+faces: 2
+face 1: Grist, Voracious Larva
+  mana_cost: {G}
+  type_line: Legendary Creature — Insect
+  power/toughness: 1/2
+  oracle_text:
+    Deathtouch
+    Whenever Grist or another creature you control enters, if it entered from your graveyard or you cast it from your graveyard, you may pay {G}. If you do, exile Grist, then return it to the battlefield transformed under its owner's control.
+face 2: Grist, the Plague Swarm
+  mana_cost: 
+  type_line: Legendary Planeswalker — Grist
+  loyalty: 3
+  color_indicator: BG
+  oracle_text:
+    +1: Create a 1/1 black and green Insect creature token, then mill two cards. Put a deathtouch counter on the token if a black card was milled this way.
+    −2: Destroy target artifact or enchantment.
+    −6: For each creature card in your graveyard, create a token that's a copy of it, except it's a 1/1 black and green Insect.
+keywords: Transform, Mill, Deathtouch

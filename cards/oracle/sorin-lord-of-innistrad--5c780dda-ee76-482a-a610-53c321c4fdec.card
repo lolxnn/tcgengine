@@ -1,0 +1,20 @@
+(card "Sorin, Lord of Innistrad"
+  (oracle-id "5c780dda-ee76-482a-a610-53c321c4fdec")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes sorin)
+  (loyalty 3)
+  ; +1: Create a 1/1 black Vampire creature token with lifelink.
+  (loyalty-ability +1
+    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 1 1) (keyword lifelink))))
+  ; −2: You get an emblem with "Creatures you control get +1/+0."
+  (loyalty-ability -2
+    (create-emblem
+      (emblem "Sorin, Lord of Innistrad Emblem"
+        (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0))))))
+  ; −6: Destroy up to three target creatures and/or other planeswalkers. Return each card put into a graveyard this way to the battlefield under your control.
+  (loyalty-ability -6
+    (target t (permanents (or creature (and planeswalker other))) :up-to 3)
+    (as d (destroy t))
+    (move (objects graveyard (and (is d) (not token))) :to battlefield :under you)))

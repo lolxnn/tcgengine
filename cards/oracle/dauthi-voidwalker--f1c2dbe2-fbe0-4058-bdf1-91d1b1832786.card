@@ -1,0 +1,22 @@
+(card "Dauthi Voidwalker"
+  (oracle-id "f1c2dbe2-fbe0-4058-bdf1-91d1b1832786")
+  (cost {B}{B})
+  (types creature)
+  (subtypes dauthi rogue)
+  (pt 3 2)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow)
+  ; If a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.
+  ; (A token isn't a card; a card goes to its owner's graveyard, 404.2.)
+  (static
+    (replace (moves h (and (not token) (owned-by (opponents))) :to graveyard)
+      (instead
+        (as exiled (move h :to exile))
+        (put-counters exiled void 1))))
+  ; {T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play it this turn without paying its mana cost.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (choose c (objects exile (and (owned-by (opponents)) (counters void >= 1))) :by you)
+    (if (holds c land)
+      (effect :end-of-turn (affect c (may-play)))
+      :else
+      (effect :end-of-turn (affect c (may-cast :from exile :cost (cost {0})))))))

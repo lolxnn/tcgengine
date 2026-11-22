@@ -1,0 +1,10 @@
+(card "Temple of Khonshu"
+  (oracle-id "34916c4b-fc1b-4864-bb3f-968977fd533d")
+  (types land)
+  ; This land enters tapped unless you control a Dimension.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and (controlled-by you) (subtype dimension)))))
+      (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B))))

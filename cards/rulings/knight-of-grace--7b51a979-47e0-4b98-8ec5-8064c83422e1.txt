@@ -1,0 +1,7 @@
+name: Knight of Grace
+oracle_id: 7b51a979-47e0-4b98-8ec5-8064c83422e1
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): "Hexproof from [quality]" is a variant of the hexproof ability. "Hexproof from black" means "This permanent can't be the target of black spells your opponents control or abilities of black sources your opponents control."
+- 2018-04-27 (wotc): If an effect says that a creature loses hexproof or can be targeted as though it didn't have hexproof, this applies to hexproof from black as well.
+- 2018-04-27 (wotc): Knight of Grace only gets +1/+0 if any player controls a black permanent, no matter how many black permanents players control.

@@ -1,0 +1,19 @@
+(card "Senu, Keen-Eyed Protector"
+  (oracle-id "bf2dc318-7b51-451e-ac4d-0f1b756dc860")
+  (cost {1}{W})
+  (types creature)
+  (supertypes legendary)
+  (subtypes bird scout)
+  (pt 2 1)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; {T}, Exile Senu: You gain 2 life and scry 2.
+  (activated (cost (tap) (exile-from e (permanents (is this))))
+    (gain-life you 2)
+    (scry you 2))
+  ; When a legendary creature you control attacks and isn't blocked, if this card is exiled, put
+  ; it onto the battlefield attacking.
+  ; (The ability functions only in exile, 113.6; leaving exile in response, it stays where it is.)
+  (triggered (not-blocked x (and creature (supertype legendary) (controlled-by you))) :zone exile
+    (move this :to battlefield :attacking)))

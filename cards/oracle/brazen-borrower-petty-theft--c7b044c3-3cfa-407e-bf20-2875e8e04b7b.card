@@ -1,0 +1,21 @@
+(card "Brazen Borrower"
+  (oracle-id "c7b044c3-3cfa-407e-bf20-2875e8e04b7b")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; This creature can block only creatures with flying.
+  (static (affect this (can-block-only (has flying))))
+  ; Petty Theft {1}{U} — Instant — Adventure
+  (adventure "Petty Theft"
+    (cost {1}{U})
+    (types instant)
+    (subtypes adventure)
+    ; Return target nonland permanent an opponent controls to its owner's hand.
+    (spell
+      (target t (permanents (and (not land) (controlled-by (opponents)))))
+      (move t :to hand))))

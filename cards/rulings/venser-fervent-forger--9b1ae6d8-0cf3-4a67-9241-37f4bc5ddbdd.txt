@@ -1,0 +1,17 @@
+name: Venser, Fervent Forger
+oracle_id: 9b1ae6d8-0cf3-4a67-9241-37f4bc5ddbdd
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): Any choices made when the spell resolves won't have been made yet when it's copied. Any such choices will be made separately when the copies resolve.
+- 2026-08-21 (wotc): Any enters-the-battlefield abilities of the copied permanent will trigger when the tokens enter the battlefield. Any "as [this permanent] enters" or "[this permanent] enters with" abilities of the copied permanent will also work.
+- 2026-08-21 (wotc): If the copied permanent has {X} in its mana cost, X is considered to be 0.
+- 2026-08-21 (wotc): If the copied permanent is a token, the tokens created by Venser's ability copy the original characteristics of that token as stated by the effect that put that token onto the battlefield.
+- 2026-08-21 (wotc): If the copied permanent is copying something else (for example, if the copied permanent is a Clone), then the tokens enter the battlefield as whatever that permanent copied.
+- 2026-08-21 (wotc): If the copied spell divides damage or distributes counters among a number of targets, the division and number of targets can't be changed. If you choose new targets, you must choose the same number of targets.
+- 2026-08-21 (wotc): If the spell that's copied has an X whose value was determined as it was cast, the copies have the same value of X.
+- 2026-08-21 (wotc): If the spell that's copied is modal (that is, it says "Choose one —" or the like), the copies will have the same mode or modes. You can't choose different ones.
+- 2026-08-21 (wotc): The copies of the target spell are created on the stack, so they're not "cast." Abilities that trigger when a player casts a spell won't trigger.
+- 2026-08-21 (wotc): The copies will have the same targets as the spell they're copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If, for one of the targets, you can't choose a new legal target, then it remains unchanged (even if the current target is illegal).
+- 2026-08-21 (wotc): The tokens copy exactly what was printed on the original permanent and nothing else (unless that permanent is copying something else or is a token; see below). They don't copy whether that permanent is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2026-08-21 (wotc): The tokens see each other enter the battlefield. If any of them have a triggered ability that triggers whenever a creature enters, they'll trigger for one another.
+- 2026-08-21 (wotc): You can't choose to pay any additional costs for a copied spell. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copy too.

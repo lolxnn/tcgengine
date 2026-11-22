@@ -1,0 +1,5 @@
+name: Subtle Strike
+oracle_id: 08122109-6287-4d78-9242-2da8a25022b0
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): If you choose both modes and one target becomes illegal before Subtle Strike resolves, the other target is affected as appropriate.

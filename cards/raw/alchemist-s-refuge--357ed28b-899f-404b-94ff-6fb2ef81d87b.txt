@@ -1,0 +1,8 @@
+name: Alchemist's Refuge
+oracle_id: 357ed28b-899f-404b-94ff-6fb2ef81d87b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {G}{U}, {T}: You may cast spells this turn as though they had flash.

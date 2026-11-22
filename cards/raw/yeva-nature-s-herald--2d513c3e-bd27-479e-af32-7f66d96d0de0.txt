@@ -1,0 +1,10 @@
+name: Yeva, Nature's Herald
+oracle_id: 2d513c3e-bd27-479e-af32-7f66d96d0de0
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Elf Shaman
+power/toughness: 4/4
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  You may cast green creature spells as though they had flash.
+keywords: Flash

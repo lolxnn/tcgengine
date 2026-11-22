@@ -1,0 +1,10 @@
+name: Seer of Stolen Sight
+oracle_id: b2bdccf1-857b-48f8-a9aa-8ef999ef0632
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Phyrexian Warlock
+power/toughness: 2/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Whenever one or more artifacts and/or creatures you control are put into a graveyard from the battlefield, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)
+keywords: Surveil, Menace

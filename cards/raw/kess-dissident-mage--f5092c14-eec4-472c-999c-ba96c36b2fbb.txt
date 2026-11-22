@@ -1,0 +1,10 @@
+name: Kess, Dissident Mage
+oracle_id: f5092c14-eec4-472c-999c-ba96c36b2fbb
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Once during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.
+keywords: Flying

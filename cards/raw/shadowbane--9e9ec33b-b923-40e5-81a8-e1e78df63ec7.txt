@@ -1,0 +1,7 @@
+name: Shadowbane
+oracle_id: 9e9ec33b-b923-40e5-81a8-e1e78df63ec7
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from a black source is prevented this way, you gain that much life.

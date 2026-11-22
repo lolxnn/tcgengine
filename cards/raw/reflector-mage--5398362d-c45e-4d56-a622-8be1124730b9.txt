@@ -1,0 +1,8 @@
+name: Reflector Mage
+oracle_id: 5398362d-c45e-4d56-a622-8be1124730b9
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, return target creature an opponent controls to its owner's hand. That creature's owner can't cast spells with the same name as that creature until your next turn.

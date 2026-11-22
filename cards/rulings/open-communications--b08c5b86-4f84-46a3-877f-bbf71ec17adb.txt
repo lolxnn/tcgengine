@@ -1,0 +1,10 @@
+name: Open Communications
+oracle_id: b08c5b86-4f84-46a3-877f-bbf71ec17adb
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): "Beam me up [cost]" means "You may cast this card from your graveyard by paying [cost] and returning a creature you control to its owner's hand rather than paying its mana cost" and "If the beam me up cost was paid, exile this card instead of putting it anywhere else any time it would leave the stack."
+- 2026-10-07 (wotc): A spell cast using beam me up will always be exiled afterward, whether it resolves, is countered, or leaves the stack in some other way.
+- 2026-10-07 (wotc): If a card with beam me up is put into your graveyard during your turn, you can cast it if it's legal to do so before any other player can take any actions.
+- 2026-10-07 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a beam me up cost) you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.
+- 2026-10-07 (wotc): You can cast a spell using beam me up even if it was somehow put into your graveyard without having been cast.
+- 2026-10-07 (wotc): You must still follow any timing restrictions and permissions, including those based on the card's type. For instance, you can cast a sorcery using beam me up only when you could normally cast a sorcery.

@@ -1,0 +1,9 @@
+name: Ward Sliver
+oracle_id: 7c259e83-1d85-4267-a2e6-1a0fbacae3fe
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  As this creature enters, choose a color.
+  All Slivers have protection from the chosen color.

@@ -1,0 +1,6 @@
+name: Nest of Scarabs
+oracle_id: 1f21cf59-6390-44b4-ab2e-ef290dfd8c85
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If a creature with wither or infect deals damage to a creature, the controller of the creature with wither or infect puts that many -1/-1 counters on the second creature.
+- 2017-04-18 (wotc): If an effect has you put more -1/-1 counters on a creature than it has toughness, you’ll put all of those counters on it and create that many Insects, even if that makes its toughness a negative number.

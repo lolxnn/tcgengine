@@ -1,0 +1,12 @@
+(card "Reflector Mage"
+  (oracle-id "5398362d-c45e-4d56-a622-8be1124730b9")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; When this creature enters, return target creature an opponent controls to its owner's hand. That creature's owner can't cast spells with the same name as that creature until your next turn.
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (let o (owner-of t))
+    (move t :to hand)
+    (effect :until-your-next-turn (affect o (cant-cast (same-name-as t))))))

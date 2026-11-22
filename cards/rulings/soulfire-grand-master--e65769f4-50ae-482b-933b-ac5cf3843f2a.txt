@@ -1,0 +1,7 @@
+name: Soulfire Grand Master
+oracle_id: e65769f4-50ae-482b-933b-ac5cf3843f2a
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): A spell that instructs you to exile it (for example, Temporal Trespass) won’t be put into your hand because it’s not put into your graveyard as it resolves.
+- 2014-11-24 (wotc): After you activate Soulfire Grand Master’s last ability, if the next instant or sorcery spell you cast from your hand doesn’t resolve, it won’t be put into your hand and the effect won’t be applied to the next spell you cast.
+- 2014-11-24 (wotc): An instant or sorcery spell with lifelink causes its controller to gain life only if it’s the source of any damage that’s dealt. An instant or sorcery spell with lifelink that causes another source to deal damage won’t cause its controller to gain life.

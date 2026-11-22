@@ -1,0 +1,9 @@
+name: Karador, Ghost Chieftain
+oracle_id: 304c194f-fa0b-42e5-93ca-8c587181d33c
+layout: normal
+mana_cost: {5}{W}{B}{G}
+type_line: Legendary Creature — Centaur Spirit
+power/toughness: 3/4
+oracle_text:
+  This spell costs {1} less to cast for each creature card in your graveyard.
+  Once during each of your turns, you may cast a creature spell from your graveyard.

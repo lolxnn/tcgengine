@@ -1,0 +1,11 @@
+name: Springheart Nantuko
+oracle_id: 8a3ad2ef-8bcb-40c0-85de-f03328c2b644
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment Creature — Insect Monk
+power/toughness: 1/1
+oracle_text:
+  Bestow {1}{G}
+  Enchanted creature gets +1/+1.
+  Landfall — Whenever a land you control enters, you may pay {1}{G} if this permanent is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token.
+keywords: Bestow, Landfall

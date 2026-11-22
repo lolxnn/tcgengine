@@ -1,0 +1,10 @@
+(card "Rootwater Matriarch"
+  (oracle-id "1d260526-db57-486d-b0bc-d523139a0148")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 2 3)
+  ; {T}: Gain control of target creature for as long as that creature is enchanted.
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (effect (:while (holds t enchanted)) (affect t (control you)))))

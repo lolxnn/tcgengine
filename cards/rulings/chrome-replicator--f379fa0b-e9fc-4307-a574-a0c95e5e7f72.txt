@@ -1,0 +1,6 @@
+name: Chrome Replicator
+oracle_id: f379fa0b-e9fc-4307-a574-a0c95e5e7f72
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Chrome Replicator's ability creates just one Construct, no matter how many namesake pairs of permanents you control.
+- 2020-06-23 (wotc): If you don't control two nonland, nontoken permanents with the same name immediately after Chrome Replicator enters the battlefield, its ability doesn't trigger. If you don't control two as the ability resolves, you don't create a token. They don't have to be the same pair, however.

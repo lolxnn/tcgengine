@@ -1,0 +1,7 @@
+name: Circle of Protection: Green
+oracle_id: 41b0f347-1398-4778-bf3f-4007d8a77162
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  {1}: The next time a green source of your choice would deal damage to you this turn, prevent that damage.

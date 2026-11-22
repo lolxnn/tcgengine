@@ -1,0 +1,18 @@
+(card "Birthing Ritual"
+  (oracle-id "37a5ab64-12e4-4aad-9a09-46a26fe9953b")
+  (cost {1}{G})
+  (types enchantment)
+  ; At the beginning of your end step, if you control a creature, look at the top seven cards of your library. Then you may sacrifice a creature. If you do, you may put a creature card with mana value X or less from among those cards onto the battlefield, where X is 1 plus the sacrificed creature's mana value. Put the rest on the bottom of your library in a random order.
+  (triggered (step-begins end :of you)
+    :if (exists (permanents (and creature (controlled-by you))))
+    (let top (top-of-library you 7))
+    (look-at you top)
+    (choose s (permanents (and creature (controlled-by you))) :by you :up-to 1)
+    (as d (sacrifice s))
+    (if (exists d)
+      (let n (+ 1 (max-over q s (mana-value q))))
+      (choose c (objects library (and (is top) creature (mana-value <= n))) :by you :up-to 1)
+      (move c :to battlefield))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

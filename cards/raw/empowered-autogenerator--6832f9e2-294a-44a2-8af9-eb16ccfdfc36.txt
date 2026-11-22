@@ -1,0 +1,8 @@
+name: Empowered Autogenerator
+oracle_id: 6832f9e2-294a-44a2-8af9-eb16ccfdfc36
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Put a charge counter on this artifact. Add X mana of any one color, where X is the number of charge counters on this artifact.

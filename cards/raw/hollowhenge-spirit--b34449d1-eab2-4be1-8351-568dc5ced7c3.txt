@@ -1,0 +1,11 @@
+name: Hollowhenge Spirit
+oracle_id: b34449d1-eab2-4be1-8351-568dc5ced7c3
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+  When this creature enters, remove target attacking or blocking creature from combat.
+keywords: Flying, Flash

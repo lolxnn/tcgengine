@@ -1,0 +1,16 @@
+(card "Salt Vampire"
+  (oracle-id "31c7453e-33b8-4eb6-abac-28cdb35fb993")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire shapeshifter)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, look at target opponent's hand. You may choose a nonland card from it. If you do, that player exiles that card, then draws a card.
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (look-at you (cards-in p hand))
+    (choose c (cards-in p hand (not land)) :by you :up-to 1)
+    (if (exists c)
+      (exile c)
+      (draw p 1))))

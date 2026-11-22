@@ -1,0 +1,8 @@
+(card "Abzan Banner"
+  (oracle-id "46535f8e-1bcd-4588-ac6c-a4bc89c379c8")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {W}, {B}, or {G}.
+  (activated (cost (tap)) (add-mana you (one-of W B G)))
+  ; {W}{B}{G}, {T}, Sacrifice this artifact: Draw a card.
+  (activated (cost {W}{B}{G} (tap) (sacrifice s (permanents (is this)))) (draw you 1)))

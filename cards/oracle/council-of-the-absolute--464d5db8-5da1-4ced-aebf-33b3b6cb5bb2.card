@@ -1,0 +1,13 @@
+(card "Council of the Absolute"
+  (oracle-id "464d5db8-5da1-4ced-aebf-33b3b6cb5bb2")
+  (cost {2}{W}{U})
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 4)
+  ; As this creature enters, choose a noncreature, nonland card name.
+  (static (replace (enters h (is this))
+    (as-enters (choose-card-name n :by you :of (and (not creature) (not land))) (remember n))))
+  ; Your opponents can't cast spells with the chosen name.
+  (static (affect (opponents) (cant-cast (named (chosen)))))
+  ; Spells with the chosen name you cast cost {2} less to cast.
+  (static (cost-reduction (and spell (controlled-by you) (named (chosen))) 2)))

@@ -1,0 +1,10 @@
+(card "Aesthir Glider"
+  (oracle-id "99dcde0b-4f4d-4d7a-89aa-8a89c256e38f")
+  (cost {3})
+  (types artifact creature)
+  (subtypes bird construct)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block))))

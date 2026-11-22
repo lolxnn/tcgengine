@@ -1,0 +1,10 @@
+name: Ivory Guardians
+oracle_id: 78171447-1bc8-4588-b427-5b82701324c5
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Giant Cleric
+power/toughness: 3/3
+oracle_text:
+  Protection from red
+  Creatures named Ivory Guardians get +1/+1 as long as an opponent controls a nontoken red permanent.
+keywords: Protection

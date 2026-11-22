@@ -1,0 +1,8 @@
+name: Keeper of the Mind
+oracle_id: 45393fba-b1cc-4db7-b7e0-3851bf421a65
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  {U}, {T}: Choose target opponent who has at least two more cards in hand than you do as you activate this ability. Draw a card.

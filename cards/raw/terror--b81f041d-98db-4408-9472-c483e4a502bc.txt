@@ -1,0 +1,7 @@
+name: Terror
+oracle_id: b81f041d-98db-4408-9472-c483e4a502bc
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Destroy target nonartifact, nonblack creature. It can't be regenerated.

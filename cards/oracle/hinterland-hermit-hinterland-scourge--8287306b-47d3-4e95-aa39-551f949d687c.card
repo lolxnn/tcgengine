@@ -1,0 +1,20 @@
+(card "Hinterland Hermit"
+  (oracle-id "8287306b-47d3-4e95-aa39-551f949d687c")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 2 1)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts s any)) 0) (transform this))
+  (back-face "Hinterland Scourge"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 3 2)
+    ; This creature must be blocked if able.
+    (static (affect this (must-be-blocked)))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
+    ; this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts s any :by q)) 2))
+      (transform this))))

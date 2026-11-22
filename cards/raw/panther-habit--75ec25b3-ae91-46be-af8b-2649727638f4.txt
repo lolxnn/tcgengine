@@ -1,0 +1,9 @@
+name: Panther Habit
+oracle_id: 75ec25b3-ae91-46be-af8b-2649727638f4
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  If equipped creature would be dealt damage, prevent that damage and put that many +1/+1 counters on it.
+  Equip {2}
+keywords: Equip

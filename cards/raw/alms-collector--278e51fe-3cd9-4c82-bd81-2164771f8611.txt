@@ -1,0 +1,10 @@
+name: Alms Collector
+oracle_id: 278e51fe-3cd9-4c82-bd81-2164771f8611
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Cat Cleric
+power/toughness: 3/4
+oracle_text:
+  Flash
+  If an opponent would draw two or more cards, instead you and that player each draw a card.
+keywords: Flash

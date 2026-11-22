@@ -1,0 +1,13 @@
+(card "Cruel Reality"
+  (oracle-id "2e3cc9b6-7849-4385-a487-c8f5364174e7")
+  (cost {5}{B}{B})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; At the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life.
+  (triggered (step-begins upkeep :of (enchanted-player))
+    (let p (enchanted-player))
+    (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)
+    (as s (sacrifice c))
+    (if (not (exists s)) (lose-life p 5))))

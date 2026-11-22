@@ -1,0 +1,5 @@
+name: Shadowbane
+oracle_id: 9e9ec33b-b923-40e5-81a8-e1e78df63ec7
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): This only prevents damage the chosen source would deal to you or a creature you control. If the creature would deal damage to another player, a planeswalker, or a creature you don’t control, it does not get prevented.

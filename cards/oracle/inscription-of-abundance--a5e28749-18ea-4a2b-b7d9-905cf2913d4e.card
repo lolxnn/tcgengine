@@ -1,0 +1,21 @@
+(card "Inscription of Abundance"
+  (oracle-id "a5e28749-18ea-4a2b-b7d9-905cf2913d4e")
+  (cost {1}{G})
+  (types instant)
+  ; Kicker {2}{G}
+  (keyword kicker {2}{G})
+  ; Choose one. If this spell was kicked, choose any number instead.
+  (spell
+    (choose-one :one-or-more-if (kicked)
+      ; • Put two +1/+1 counters on target creature.
+      (mode (target t creature-permanent)
+        (put-counters t +1/+1 2))
+      ; • Target player gains X life, where X is the greatest power among creatures they control.
+      (mode (target p (players))
+        (let n (max-over c (permanents (and creature (controlled-by p))) (power c)))
+        (if (> n 0) (gain-life p n)))
+      ; • Target creature you control fights target creature you don't control.
+      (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (not (controlled-by you)))))
+        (fight a b)))))

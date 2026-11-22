@@ -1,0 +1,9 @@
+name: Repeat Offender
+oracle_id: 4d1885d1-212e-47ae-865f-e6dc4148ddf2
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Assassin
+power/toughness: 2/1
+oracle_text:
+  {2}{B}: If this creature is suspected, put a +1/+1 counter on it. Otherwise, suspect it. (A suspected creature has menace and can't block.)
+keywords: Suspect

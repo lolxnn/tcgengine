@@ -1,0 +1,14 @@
+(card "Goblin Bushwhacker"
+  (oracle-id "878b6808-48af-4047-ac35-bfc58bf92e7d")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Kicker {R}
+  (keyword kicker {R})
+  ; When this creature enters, if it was kicked, creatures you control get +1/+0 and gain haste
+  ; until end of turn.
+  (triggered (enters x (is this)) :if (kicked)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 0) (add-ability (keyword haste))))))

@@ -1,0 +1,12 @@
+name: Ulamog, the Defiler
+oracle_id: 97836c48-8777-4b4e-98fb-e99204f38bdd
+layout: normal
+mana_cost: {10}
+type_line: Legendary Creature — Eldrazi
+power/toughness: 7/7
+oracle_text:
+  When you cast this spell, target opponent exiles the top half of their library, rounded up.
+  Ward—Sacrifice two permanents.
+  Ulamog enters with a number of +1/+1 counters on it equal to the greatest mana value among cards in exile.
+  Ulamog has annihilator X, where X is the number of +1/+1 counters on it.
+keywords: Ward

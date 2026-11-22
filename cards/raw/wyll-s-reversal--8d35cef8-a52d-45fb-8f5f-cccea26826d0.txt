@@ -1,0 +1,9 @@
+name: Wyll's Reversal
+oracle_id: 8d35cef8-a52d-45fb-8f5f-cccea26826d0
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Choose target spell or ability with one or more targets. Roll a d20 and add the greatest power among creatures you control.
+  1—14 | You may choose new targets for that spell or ability.
+  15+ | You may choose new targets for that spell or ability. Then copy it. You may choose new targets for the copy.

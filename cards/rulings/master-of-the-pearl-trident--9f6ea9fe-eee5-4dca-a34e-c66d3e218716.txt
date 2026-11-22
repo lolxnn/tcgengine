@@ -1,0 +1,5 @@
+name: Master of the Pearl Trident
+oracle_id: 9f6ea9fe-eee5-4dca-a34e-c66d3e218716
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a Merfolk you control may become lethal if Master of the Pearl Trident leaves the battlefield during that turn.

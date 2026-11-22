@@ -1,0 +1,10 @@
+name: Council of the Absolute
+oracle_id: 464d5db8-5da1-4ced-aebf-33b3b6cb5bb2
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If a spell with the chosen name includes one generic mana in its cost to cast, that cost will be reduced by {1}.
+- 2013-04-15 (wotc): If there are additional costs to cast the spell, such as kicker costs, apply those increases before applying cost reductions.
+- 2013-04-15 (wotc): If you name half of a split card with fuse, and then you cast both halves, the cost reduction will apply to the total cost of the spell. This is true even if the half with the chosen name requires only colored mana to cast.
+- 2013-04-15 (wotc): The last ability can reduce alternative costs such as overload costs.
+- 2013-04-15 (wotc): The last ability can’t reduce the colored mana requirement of a spell.
+- 2013-04-15 (wotc): You can name either half of a split card, but not both. If you name half of a split card, your opponents can cast the other half. If that split card has fuse, your opponents can’t cast that card as a fused split card.

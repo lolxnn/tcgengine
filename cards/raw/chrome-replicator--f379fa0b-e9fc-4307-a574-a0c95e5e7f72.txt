@@ -1,0 +1,8 @@
+name: Chrome Replicator
+oracle_id: f379fa0b-e9fc-4307-a574-a0c95e5e7f72
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Construct
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, if you control two or more nonland, nontoken permanents with the same name as one another, create a 4/4 colorless Construct artifact creature token.

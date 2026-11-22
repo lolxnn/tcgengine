@@ -1,0 +1,8 @@
+(card "Chromatic Star"
+  (oracle-id "fedbd40b-e3a5-449c-a8a3-b42e9da191a9")
+  (cost {1})
+  (types artifact)
+  ; {1}, {T}, Sacrifice this artifact: Add one mana of any color.
+  (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))
+  ; When this artifact is put into a graveyard from the battlefield, draw a card.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (draw you 1)))

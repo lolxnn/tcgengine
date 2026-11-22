@@ -1,0 +1,11 @@
+name: Brash Taunter
+oracle_id: 3e41648f-c5a9-4b26-b97e-8176fe5e9c85
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  Indestructible
+  Whenever this creature is dealt damage, it deals that much damage to target opponent.
+  {2}{R}, {T}: This creature fights another target creature.
+keywords: Indestructible, Fight

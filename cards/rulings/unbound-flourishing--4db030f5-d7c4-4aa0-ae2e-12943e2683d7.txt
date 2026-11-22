@@ -1,0 +1,18 @@
+name: Unbound Flourishing
+oracle_id: 4db030f5-d7c4-4aa0-ae2e-12943e2683d7
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): A copy is created even if the spell or ability that caused Unbound Flourishing's ability to trigger has been countered by the time that ability resolves. The copy resolves before the original spell.
+- 2019-06-14 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities are activated abilities and will have a colon in their reminder text. Triggered abilities (starting with "when," "whenever," or "at") that ask a player to pay {X} aren't copied.
+- 2019-06-14 (wotc): An ability with a cost that includes X, but not the mana symbol {X}, won't be copied.
+- 2019-06-14 (wotc): If a permanent has an ability that triggers when it's cast and that references the value of X, you choose whether to double the value of X before or after that ability resolves.
+- 2019-06-14 (wotc): If the spell or ability that's copied is modal (that is, it says "Choose one —" or the like), the copy will have the same mode or modes. You can't choose different ones.
+- 2019-06-14 (wotc): If the value chosen for X is 0, Unbound Flourishing will double the value to 0 for permanent spells, and copy other spells and abilities.
+- 2019-06-14 (wotc): If you control two Unbound Flourishings, the value of X for permanent spells will be multiplied by four. If you control three, it will be multiplied by eight, and so on. On the other hand, spells and abilities that include {X} will only be copied twice if you control two Unbound Flourishings, three times if you control three, and so on.
+- 2019-06-14 (wotc): Spells with additional costs that include {X} won't be affected by Unbound Flourishing. {X} must be in the spell's mana cost.
+- 2019-06-14 (wotc): The copy has the same value of X.
+- 2019-06-14 (wotc): The copy that Unbound Flourishing's ability creates is created on the stack, so it's not "cast" or "activated." Abilities that trigger when a player casts a spell or activates an ability won't trigger.
+- 2019-06-14 (wotc): The copy will have the same targets as the spell or ability it's copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. The new targets must be legal.
+- 2019-06-14 (wotc): Unbound Flourishing raises the value of X for permanent spells, but you don't pay any more mana.
+- 2019-06-14 (wotc): Unbound Flourishing's ability will copy any instant spell, sorcery spell, or activated ability whose mana cost or activation cost contains {X}, not just one with targets.
+- 2019-06-14 (wotc): You can't choose to pay any additional costs for a copied spell. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copy too.

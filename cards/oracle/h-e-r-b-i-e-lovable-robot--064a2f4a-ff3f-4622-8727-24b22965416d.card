@@ -1,0 +1,17 @@
+(card "H.E.R.B.I.E., Lovable Robot"
+  (oracle-id "064a2f4a-ff3f-4622-8727-24b22965416d")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes robot scout)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of combat on your turn, if you've cast a noncreature spell this turn, surveil 1.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (>= (this-turn (casts s (not creature) :by you)) 1)
+    (surveil you 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

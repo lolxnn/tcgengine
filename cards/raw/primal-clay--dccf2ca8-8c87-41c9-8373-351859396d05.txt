@@ -1,0 +1,8 @@
+name: Primal Clay
+oracle_id: dccf2ca8-8c87-41c9-8373-351859396d05
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: */*
+oracle_text:
+  As this creature enters, it becomes your choice of a 3/3 artifact creature, a 2/2 artifact creature with flying, or a 1/6 Wall artifact creature with defender in addition to its other types. (A creature with defender can't attack.)

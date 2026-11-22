@@ -1,0 +1,10 @@
+name: Ethereal Valkyrie
+oracle_id: f0f7c3df-52f8-4835-a18f-69e56ffa3432
+layout: normal
+mana_cost: {4}{W}{U}
+type_line: Creature — Spirit Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever this creature enters or attacks, draw a card, then exile a card from your hand face down. It becomes foretold. Its foretell cost is its mana cost reduced by {2}. (On a later turn, you may cast it for its foretell cost, even if this creature has left the battlefield.)
+keywords: Flying

@@ -226,6 +226,10 @@ impl State {
         }
         self.core.plotted.iter().find(|(x, _)| *x == o).map(|(_, t)| *t)
     }
+    /// 712.14: `o`'s move onto the battlefield (being proposed) puts it there transformed.
+    pub(crate) fn enters_transformed(&self, o: ObjectId) -> bool {
+        self.core.enter_transformed.contains(&o)
+    }
     /// 702.171c: the creatures that saddled `o` this turn.
     pub(crate) fn saddlers(&self, o: ObjectId) -> Vec<ObjectId> {
         self.core.saddlers.iter().filter(|(m, _)| *m == o).map(|(_, c)| *c).collect()
@@ -508,9 +512,12 @@ impl State {
             // 903.6: commanders begin the game in the command zone.
             Zone::Command => self.core.command.push(id),
             Zone::Staging => self.core.staging.push(id),
-            _ => {
-                unreachable!("setup places cards in libraries, hands, graveyards, the battlefield and the command zone")
-            }
+            // Scenario setup: a card already in exile (PlayerSetup::exile; found by XMage tests
+            // starting with one: they panicked).
+            Zone::Exile => self.core.exile.push(id),
+            _ => unreachable!(
+                "setup places cards in libraries, hands, graveyards, exile, the battlefield and the command zone"
+            ),
         }
         Some(id)
     }

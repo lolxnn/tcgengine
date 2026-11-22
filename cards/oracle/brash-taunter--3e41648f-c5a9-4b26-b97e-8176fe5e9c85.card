@@ -1,0 +1,16 @@
+(card "Brash Taunter"
+  (oracle-id "3e41648f-c5a9-4b26-b97e-8176fe5e9c85")
+  (cost {4}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; Indestructible
+  (keyword indestructible)
+  ; Whenever this creature is dealt damage, it deals that much damage to target opponent.
+  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+    (target t (opponents))
+    (damage this n t))
+  ; {2}{R}, {T}: This creature fights another target creature.
+  (activated (cost {2}{R} (tap))
+    (target t (permanents (and creature other)))
+    (fight this t)))

@@ -1,0 +1,11 @@
+name: Defiler of Vigor
+oracle_id: 0a1dc797-7531-4494-afe6-add6ac3f74c0
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Phyrexian Wurm
+power/toughness: 6/6
+oracle_text:
+  Trample
+  As an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G} less to cast if you paid life this way. This effect reduces only the amount of green mana you pay.
+  Whenever you cast a green permanent spell, put a +1/+1 counter on each creature you control.
+keywords: Trample

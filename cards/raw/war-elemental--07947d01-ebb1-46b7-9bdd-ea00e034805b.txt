@@ -1,0 +1,9 @@
+name: War Elemental
+oracle_id: 07947d01-ebb1-46b7-9bdd-ea00e034805b
+layout: normal
+mana_cost: {R}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, sacrifice it unless an opponent was dealt damage this turn.
+  Whenever an opponent is dealt damage, put that many +1/+1 counters on this creature.

@@ -1,0 +1,7 @@
+name: Angel's Tomb
+oracle_id: de3ed52e-7cc2-49ea-96d9-4254aac46168
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever a creature you control enters, you may have this artifact become a 3/3 white Angel artifact creature with flying until end of turn.

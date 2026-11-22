@@ -1,0 +1,7 @@
+name: Doom's Time Platform
+oracle_id: 78019626-1154-483f-b862-73982f9ddc7f
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Whenever you attack, exile target nonland card from your graveyard with two time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. If it's a creature, it has haste.)

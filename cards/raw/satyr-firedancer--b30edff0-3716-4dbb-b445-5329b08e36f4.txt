@@ -1,0 +1,8 @@
+name: Satyr Firedancer
+oracle_id: b30edff0-3716-4dbb-b445-5329b08e36f4
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment Creature — Satyr
+power/toughness: 1/1
+oracle_text:
+  Whenever an instant or sorcery spell you control deals damage to an opponent, this creature deals that much damage to target creature that player controls.

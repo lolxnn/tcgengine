@@ -1,0 +1,18 @@
+name: Tavern Ruffian // Tavern Smasher
+oracle_id: 73a3b9a1-37a0-469a-9557-8c118a1ee78f
+layout: transform
+faces: 2
+face 1: Tavern Ruffian
+  mana_cost: {3}{R}
+  type_line: Creature — Human Warrior Werewolf
+  power/toughness: 2/5
+  oracle_text:
+    Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
+face 2: Tavern Smasher
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 6/5
+  color_indicator: R
+  oracle_text:
+    Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
+keywords: Transform, Daybound, Nightbound

@@ -1,0 +1,7 @@
+name: Might of Old Krosa
+oracle_id: b50a6db0-16ce-4e98-afbd-ec37e1653e7c
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+2 until end of turn. If you cast this spell during your main phase, that creature gets +4/+4 until end of turn instead.

@@ -1,0 +1,10 @@
+name: Idol of Endurance
+oracle_id: 6b946317-8a66-41b7-b902-308784d69b90
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a card in a player's graveyard has {X} in its mana cost, X is considered to be 0.
+- 2020-06-23 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2020-06-23 (wotc): If you cast a spell with Idol of Endurance's last ability, it becomes a new object. If it returns to exile, it's no longer exiled with Idol of Endurance, and won't be returned to your graveyard once Idol of Endurance leaves the battlefield.
+- 2020-06-23 (wotc): If you cast a spell “without paying its mana cost,” you can't choose to cast it for any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, those must be paid to cast the spell.
+- 2020-06-23 (wotc): The exiled cards return to your graveyard immediately after Idol of Endurance leaves the battlefield. Any cards that had left exile before then (most likely because they were cast with Idol of Endurance's second ability) remain in their current zone.
+- 2020-06-23 (wotc): The last ability of Idol of Endurance doesn't change when you may cast those creature spells. Normally this means during your main phase while the stack is empty, but you can cast a creature spell with flash at other times.

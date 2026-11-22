@@ -1,0 +1,13 @@
+name: Elder Gargaroth
+oracle_id: 397b9dcf-690a-4a58-8637-bb9baab7cc2f
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Beast
+power/toughness: 6/6
+oracle_text:
+  Reach, vigilance, trample
+  Whenever this creature attacks or blocks, choose one —
+  • Create a 3/3 green Beast creature token.
+  • You gain 3 life.
+  • Draw a card.
+keywords: Reach, Vigilance, Trample

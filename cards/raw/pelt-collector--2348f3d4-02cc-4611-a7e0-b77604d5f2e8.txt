@@ -1,0 +1,9 @@
+name: Pelt Collector
+oracle_id: 2348f3d4-02cc-4611-a7e0-b77604d5f2e8
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Warrior
+power/toughness: 1/1
+oracle_text:
+  Whenever another creature you control enters or dies, if that creature's power is greater than this creature's, put a +1/+1 counter on this creature.
+  As long as this creature has three or more +1/+1 counters on it, it has trample.

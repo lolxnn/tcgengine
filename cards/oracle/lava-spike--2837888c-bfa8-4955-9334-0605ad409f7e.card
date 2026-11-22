@@ -1,0 +1,9 @@
+(card "Lava Spike"
+  (oracle-id "2837888c-bfa8-4955-9334-0605ad409f7e")
+  (cost {R})
+  (types sorcery)
+  (subtypes arcane)
+  ; Lava Spike deals 3 damage to target player or planeswalker.
+  (spell
+    (target t (players-or (permanents planeswalker)))
+    (damage this 3 t)))

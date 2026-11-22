@@ -1,0 +1,20 @@
+(card "Sludge Titan"
+  (oracle-id "94dd397e-0127-4c79-b9d9-22ce62ccdfe7")
+  (cost {4}{B/G}{B/G})
+  (types creature)
+  (subtypes zombie giant)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature enters or attacks, mill five cards. You may put a creature card and/or
+  ; a land card from among them into your hand.
+  (triggered (enters x (is this))
+    (as milled (mill you 5))
+    (choose c (objects graveyard (and (is milled) creature)) :by you :up-to 1)
+    (choose l (objects graveyard (and (is milled) land (not (is c)))) :by you :up-to 1)
+    (move (union c l) :to hand))
+  (triggered (attacks x (is this))
+    (as milled (mill you 5))
+    (choose c (objects graveyard (and (is milled) creature)) :by you :up-to 1)
+    (choose l (objects graveyard (and (is milled) land (not (is c)))) :by you :up-to 1)
+    (move (union c l) :to hand)))

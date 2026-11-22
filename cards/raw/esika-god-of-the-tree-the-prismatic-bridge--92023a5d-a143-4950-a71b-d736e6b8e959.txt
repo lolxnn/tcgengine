@@ -1,0 +1,18 @@
+name: Esika, God of the Tree // The Prismatic Bridge
+oracle_id: 92023a5d-a143-4950-a71b-d736e6b8e959
+layout: modal_dfc
+faces: 2
+face 1: Esika, God of the Tree
+  mana_cost: {1}{G}{G}
+  type_line: Legendary Creature — God
+  power/toughness: 1/4
+  oracle_text:
+    Vigilance
+    {T}: Add one mana of any color.
+    Other legendary creatures you control have vigilance and "{T}: Add one mana of any color."
+face 2: The Prismatic Bridge
+  mana_cost: {W}{U}{B}{R}{G}
+  type_line: Legendary Enchantment
+  oracle_text:
+    At the beginning of your upkeep, reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+keywords: Vigilance

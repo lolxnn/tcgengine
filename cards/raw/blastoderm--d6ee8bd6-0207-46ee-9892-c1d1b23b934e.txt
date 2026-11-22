@@ -1,0 +1,10 @@
+name: Blastoderm
+oracle_id: d6ee8bd6-0207-46ee-9892-c1d1b23b934e
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Beast
+power/toughness: 5/5
+oracle_text:
+  Shroud (This creature can't be the target of spells or abilities.)
+  Fading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
+keywords: Shroud, Fading

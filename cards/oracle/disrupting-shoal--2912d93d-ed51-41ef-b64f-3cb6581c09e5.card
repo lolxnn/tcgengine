@@ -1,0 +1,15 @@
+(card "Disrupting Shoal"
+  (oracle-id "2912d93d-ed51-41ef-b64f-3cb6581c09e5")
+  (cost {X}{U}{U})
+  (types instant)
+  (subtypes arcane)
+  ; You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from c (cards-in you hand (and (color blue) (mana-value = x) (not (is this)))))))))
+  ; Counter target spell if its mana value is X.
+  (spell
+    (target t (spells any))
+    (if (= (mana-value t) x) (counter t))))

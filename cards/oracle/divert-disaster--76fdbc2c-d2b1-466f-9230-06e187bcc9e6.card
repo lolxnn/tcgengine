@@ -1,0 +1,19 @@
+(card "Divert Disaster"
+  (oracle-id "76fdbc2c-d2b1-466f-9230-06e187bcc9e6")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {2}. If they do, you create a Lander token.
+  ; (111.10u: a Lander is a colorless Lander artifact token with "{2}, {T}, Sacrifice this token:
+  ; Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")
+  (spell
+    (target t (spells))
+    (as paid (pay (cost {2}) :by (controller-of t) :optional))
+    (if (not paid)
+      (counter t)
+      :else
+      (create-tokens 1
+        (token "Lander" (types artifact) (subtypes lander)
+          (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+            (search c you library (and land (supertype basic)) 1)
+            (move c :to battlefield :tapped)
+            (shuffle you)))))))

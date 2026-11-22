@@ -1,0 +1,12 @@
+(card "Seer of Stolen Sight"
+  (oracle-id "b2bdccf1-857b-48f8-a9aa-8ef999ef0632")
+  (cost {2}{B})
+  (types creature)
+  (subtypes phyrexian warlock)
+  (pt 2 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever one or more artifacts and/or creatures you control are put into a graveyard from the
+  ; battlefield, surveil 1.
+  (triggered (one-or-more (moves x (and (or artifact creature) (controlled-by you)) :from battlefield :to graveyard))
+    (surveil you 1)))

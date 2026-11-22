@@ -1,0 +1,8 @@
+name: Idol of Endurance
+oracle_id: 6b946317-8a66-41b7-b902-308784d69b90
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact
+oracle_text:
+  When this artifact enters, exile all creature cards with mana value 3 or less from your graveyard until this artifact leaves the battlefield.
+  {1}{W}, {T}: Until end of turn, you may cast a creature spell from among cards exiled with this artifact without paying its mana cost.

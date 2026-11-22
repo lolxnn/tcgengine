@@ -1,0 +1,8 @@
+name: Sorin, Lord of Innistrad
+oracle_id: 5c780dda-ee76-482a-a610-53c321c4fdec
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): If Sorin, Lord of Innistrad somehow becomes a creature, it can be chosen as a target of its own third ability. If Sorin, Lord of Innistrad is still on the battlefield when that ability resolves, it will then destroy Sorin and return him to the battlefield under your control.
+- 2011-01-22 (wotc): If a creature with undying is destroyed by Sorin, Lord of Innistrad's third ability, the undying ability will trigger, but the creature will already have been returned to the battlefield by Sorin. The undying ability won't do anything when it resolves.
+- 2011-01-22 (wotc): The emblems are cumulative. If you get two of them, creatures you control will get +2/+0.
+- 2011-01-22 (wotc): You can target a token creature with Sorin, Lord of Innistrad's third ability, but it won't return to the battlefield.

@@ -1,0 +1,19 @@
+name: Baithook Angler // Hook-Haunt Drifter
+oracle_id: c6bb4b41-8dae-429a-b928-ae9d39c74711
+layout: transform
+faces: 2
+face 1: Baithook Angler
+  mana_cost: {1}{U}
+  type_line: Creature — Human Peasant
+  power/toughness: 2/1
+  oracle_text:
+    Disturb {1}{U} (You may cast this card from your graveyard transformed for its disturb cost.)
+face 2: Hook-Haunt Drifter
+  mana_cost: 
+  type_line: Creature — Spirit
+  power/toughness: 1/2
+  color_indicator: U
+  oracle_text:
+    Flying
+    If Hook-Haunt Drifter would be put into a graveyard from anywhere, exile it instead.
+keywords: Flying, Transform, Disturb

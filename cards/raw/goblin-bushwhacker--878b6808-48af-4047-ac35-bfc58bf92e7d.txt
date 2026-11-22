@@ -1,0 +1,10 @@
+name: Goblin Bushwhacker
+oracle_id: 878b6808-48af-4047-ac35-bfc58bf92e7d
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  Kicker {R} (You may pay an additional {R} as you cast this spell.)
+  When this creature enters, if it was kicked, creatures you control get +1/+0 and gain haste until end of turn.
+keywords: Kicker

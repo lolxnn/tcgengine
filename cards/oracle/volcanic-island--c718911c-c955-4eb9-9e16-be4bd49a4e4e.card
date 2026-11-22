@@ -1,0 +1,4 @@
+(card "Volcanic Island"
+  (oracle-id "c718911c-c955-4eb9-9e16-be4bd49a4e4e")
+  (types land)
+  (subtypes island mountain))

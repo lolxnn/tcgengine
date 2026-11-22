@@ -1,0 +1,7 @@
+name: Savior of Ollenbock
+oracle_id: 1857dc32-8ff1-4519-b1ca-480a5c2d3b3c
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): A creature “trains” when a +1/+1 counter is put onto it at as a result of its training ability resolving.
+- 2021-11-19 (wotc): A creature's training ability triggers only when both that creature and a creature with greater power are declared as attackers. Increasing a creature's power after attackers are declared won't cause a training ability to trigger.
+- 2021-11-19 (wotc): Once a creature's training ability has triggered, destroying the other attacking creature or reducing its power won't stop the creature with training from getting a +1/+1 counter.

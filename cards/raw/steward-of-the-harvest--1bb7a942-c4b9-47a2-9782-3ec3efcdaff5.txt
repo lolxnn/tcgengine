@@ -1,0 +1,9 @@
+name: Steward of the Harvest
+oracle_id: 1bb7a942-c4b9-47a2-9782-3ec3efcdaff5
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Druid
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, exile up to three target land cards from your graveyard.
+  Creatures you control have all activated abilities of all land cards exiled with this creature.

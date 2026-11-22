@@ -1,0 +1,12 @@
+(card "Oath of Lim-Dûl"
+  (oracle-id "64e163c2-2378-4e4c-aefe-5e0d2fd19988")
+  (cost {3}{B})
+  (types enchantment)
+  ; Whenever you lose life, for each 1 life you lost, sacrifice a permanent other than this enchantment unless you discard a card.
+  (triggered (loses-life q you :amount n)
+    (for-each i n
+      (unless-pays you (cost (discard d (cards-in you hand)))
+        (choose c (permanents (and (controlled-by you) (not (is this)))) :by you)
+        (sacrifice c))))
+  ; {B}{B}: Draw a card.
+  (activated (cost {B}{B}) (draw you 1)))

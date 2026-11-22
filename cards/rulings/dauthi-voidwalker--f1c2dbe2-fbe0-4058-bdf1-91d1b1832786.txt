@@ -1,0 +1,11 @@
+name: Dauthi Voidwalker
+oracle_id: f1c2dbe2-fbe0-4058-bdf1-91d1b1832786
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): If a card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2021-06-18 (wotc): If an attacking creature has multiple evasion abilities, such as shadow and flying, a creature can block it only if that creature satisfies all of the appropriate evasion abilities.
+- 2021-06-18 (wotc): If you cast a card this way, you may not cast it for any other alternative costs it has, but you may pay for additional costs, such as kicker costs. If the spell requires an additional cost, you must pay that cost.
+- 2021-06-18 (wotc): If your opponent discards a card while you control Dauthi Voidwalker, abilities that function when that card is discarded still work, even though that card never reaches that player's graveyard. In addition, spells or abilities that check the characteristics of the discarded card can find that card in exile.
+- 2021-06-18 (wotc): Playing a card with Dauthi Voidwalker's last ability is still subject to normal timing restrictions.
+- 2021-06-18 (wotc): Tokens still die while Dauthi Voidwalker is on the battlefield.
+- 2021-06-18 (wotc): While Dauthi Voidwalker is on the battlefield, nontoken creatures your opponents control won't die. They'll be exiled instead. Abilities that would trigger when those creatures die won't trigger.

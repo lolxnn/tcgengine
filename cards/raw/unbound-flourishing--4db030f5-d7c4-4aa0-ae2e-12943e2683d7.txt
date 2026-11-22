@@ -1,0 +1,9 @@
+name: Unbound Flourishing
+oracle_id: 4db030f5-d7c4-4aa0-ae2e-12943e2683d7
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast a permanent spell with a mana cost that contains {X}, double the value of X.
+  Whenever you cast an instant or sorcery spell or activate an ability, if that spell's mana cost or that ability's activation cost contains {X}, copy that spell or ability. You may choose new targets for the copy.
+keywords: Double

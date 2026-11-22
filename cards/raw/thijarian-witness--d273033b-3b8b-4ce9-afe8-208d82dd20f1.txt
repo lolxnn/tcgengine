@@ -1,0 +1,10 @@
+name: Thijarian Witness
+oracle_id: d273033b-3b8b-4ce9-afe8-208d82dd20f1
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Alien Cleric
+power/toughness: 0/4
+oracle_text:
+  Flash
+  Bear Witness — Whenever another creature dies, if it was attacking or blocking alone, exile it and investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate, Bear Witness, Flash

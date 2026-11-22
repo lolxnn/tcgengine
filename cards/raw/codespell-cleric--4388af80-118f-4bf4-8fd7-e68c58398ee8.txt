@@ -1,0 +1,10 @@
+name: Codespell Cleric
+oracle_id: 4388af80-118f-4bf4-8fd7-e68c58398ee8
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  Vigilance
+  When this creature enters, if it was the second spell you cast this turn, put a +1/+1 counter on target creature.
+keywords: Vigilance

@@ -1,0 +1,7 @@
+name: Disrupting Shoal
+oracle_id: 2912d93d-ed51-41ef-b64f-3cb6581c09e5
+source: Scryfall rulings API
+
+- 2005-02-01 (wotc): Disrupting Shoal can target any spell, but does nothing unless that spell's mana value is X.
+- 2018-12-07 (wotc): If a card in your hand has {X} in its mana cost, X is considered to be 0.
+- 2018-12-07 (wotc): If a spell has {X} in its mana cost, include the value chosen for that X when determining the mana value of that spell, even if it was cast for an alternative cost and no mana was spent on X.

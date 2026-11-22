@@ -1,0 +1,8 @@
+name: Havengul Lich
+oracle_id: 1fb02bad-0d1f-437f-a269-f51cc19b280f
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Creature — Zombie Wizard
+power/toughness: 4/4
+oracle_text:
+  {1}: You may cast target creature card in a graveyard this turn. When you cast it this turn, this creature gains all activated abilities of that card until end of turn.

@@ -1,0 +1,22 @@
+(card "Maskwood Nexus"
+  (oracle-id "9b2cdbed-c733-409b-b0e4-2c8960c25111")
+  (cost {4})
+  (types artifact)
+  ; Creatures you control are every creature type. The same is true for creature spells you
+  ; control and creature cards you own that aren't on the battlefield.
+  (static
+    (affect
+      (union
+        (permanents (and creature (controlled-by you)))
+        (spells (and creature (controlled-by you)))
+        (cards-in you hand creature)
+        (cards-in you graveyard creature)
+        (cards-in you library creature)
+        (cards-in you exile creature)
+        (cards-in you command creature))
+      (all-creature-types)))
+  ; {3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling.
+  (activated (cost {3} (tap))
+    (create-tokens 1
+      (token "Shapeshifter" (types creature) (subtypes shapeshifter) (colors blue) (pt 2 2)
+        (keyword changeling)))))

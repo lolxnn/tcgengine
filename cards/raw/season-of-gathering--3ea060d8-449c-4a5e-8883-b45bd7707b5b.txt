@@ -1,0 +1,10 @@
+name: Season of Gathering
+oracle_id: 3ea060d8-449c-4a5e-8883-b45bd7707b5b
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Choose up to five {P} worth of modes. You may choose the same mode more than once.
+  {P} — Put a +1/+1 counter on a creature you control. It gains vigilance and trample until end of turn.
+  {P}{P} — Choose artifact or enchantment. Destroy all permanents of the chosen type.
+  {P}{P}{P} — Draw cards equal to the greatest power among creatures you control.

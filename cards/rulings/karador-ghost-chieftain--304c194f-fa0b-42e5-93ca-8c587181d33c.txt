@@ -1,0 +1,11 @@
+name: Karador, Ghost Chieftain
+oracle_id: 304c194f-fa0b-42e5-93ca-8c587181d33c
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If a creature card is put into your graveyard during your main phase and the stack is empty, you have a chance to cast it before any player may attempt to remove that card from your graveyard.
+- 2020-11-10 (wotc): If multiple effects allow you to play a card from your graveyard, you must announce which permission you're using as you begin to play the card.
+- 2020-11-10 (wotc): If you cast one creature spell from your graveyard and then have a new Karador come under your control in the same turn, you may cast another creature spell from your graveyard that turn.
+- 2020-11-10 (wotc): Once you begin to cast the spell, losing control of Karador won't affect the spell. You can finish casting it as normal.
+- 2020-11-10 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases (such as the commander tax), then apply any cost reductions (such as that of Karador). The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.
+- 2020-11-10 (wotc): You must follow the normal timing permissions and restrictions of the spell you cast from your graveyard.
+- 2020-11-10 (wotc): You must pay the costs to cast that spell. If it has an alternative cost, you may cast it for that cost instead.

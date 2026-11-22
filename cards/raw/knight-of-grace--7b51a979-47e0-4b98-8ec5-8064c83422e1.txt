@@ -1,0 +1,11 @@
+name: Knight of Grace
+oracle_id: 7b51a979-47e0-4b98-8ec5-8064c83422e1
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+  Hexproof from black (This creature can't be the target of black spells or abilities your opponents control.)
+  This creature gets +1/+0 as long as any player controls a black permanent.
+keywords: Hexproof from, Hexproof, First strike

@@ -1,0 +1,10 @@
+name: Lashwhip Predator
+oracle_id: 56035e66-e730-436d-8de2-4ded7fd1b51e
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Plant Beast
+power/toughness: 5/7
+oracle_text:
+  This spell costs {2} less to cast if your opponents control three or more creatures.
+  Reach
+keywords: Reach

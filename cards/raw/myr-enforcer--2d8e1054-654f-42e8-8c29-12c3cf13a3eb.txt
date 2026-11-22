@@ -1,0 +1,9 @@
+name: Myr Enforcer
+oracle_id: 2d8e1054-654f-42e8-8c29-12c3cf13a3eb
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Myr
+power/toughness: 4/4
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+keywords: Affinity

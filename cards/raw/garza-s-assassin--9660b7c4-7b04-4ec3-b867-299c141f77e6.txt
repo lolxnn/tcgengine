@@ -1,0 +1,10 @@
+name: Garza's Assassin
+oracle_id: 9660b7c4-7b04-4ec3-b867-299c141f77e6
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Creature — Human Assassin
+power/toughness: 2/2
+oracle_text:
+  Sacrifice this creature: Destroy target nonblack creature.
+  Recover—Pay half your life, rounded up. (When another creature is put into your graveyard from the battlefield, you may pay half your life, rounded up. If you do, return this card from your graveyard to your hand. Otherwise, exile this card.)
+keywords: Recover

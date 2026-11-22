@@ -1,0 +1,11 @@
+name: Blind Hunter
+oracle_id: a731f5bc-892c-4857-9590-4fa31c1caf00
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Creature — Bat
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Haunt (When this creature dies, exile it haunting target creature.)
+  When this creature enters or the creature it haunts dies, target player loses 2 life and you gain 2 life.
+keywords: Flying, Haunt

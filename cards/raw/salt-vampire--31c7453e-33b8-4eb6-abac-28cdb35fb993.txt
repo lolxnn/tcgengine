@@ -1,0 +1,10 @@
+name: Salt Vampire
+oracle_id: 31c7453e-33b8-4eb6-abac-28cdb35fb993
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire Shapeshifter
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  When this creature enters, look at target opponent's hand. You may choose a nonland card from it. If you do, that player exiles that card, then draws a card.
+keywords: Lifelink

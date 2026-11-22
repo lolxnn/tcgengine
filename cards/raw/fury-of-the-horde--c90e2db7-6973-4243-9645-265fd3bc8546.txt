@@ -1,0 +1,8 @@
+name: Fury of the Horde
+oracle_id: c90e2db7-6973-4243-9645-265fd3bc8546
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Sorcery
+oracle_text:
+  You may exile two red cards from your hand rather than pay this spell's mana cost.
+  Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.

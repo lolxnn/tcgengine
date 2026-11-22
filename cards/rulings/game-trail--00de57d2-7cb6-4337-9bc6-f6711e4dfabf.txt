@@ -1,0 +1,8 @@
+name: Game Trail
+oracle_id: 00de57d2-7cb6-4337-9bc6-f6711e4dfabf
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If a Mountain or Forest is entering the battlefield from your hand at the same time as Game Trail, you may reveal the other land to have Game Trail enter untapped.
+- 2016-04-08 (wotc): If an effect instructs you to put Game Trail onto the battlefield tapped, it will still enter the battlefield tapped even if you reveal a land card from your hand.
+- 2016-04-08 (wotc): Lands don't have a subtype just because they can produce mana of the corresponding color. Game Trail itself is neither a Mountain nor a Forest, even though it produces red and green mana, so you can't reveal one to satisfy the ability of another.
+- 2016-04-08 (wotc): You may reveal any land card with either or both of the appropriate subtypes. It doesn't have to be a basic land. For example, you could reveal Canopy Vista from the Battle for Zendikar set to satisfy the ability of Game Trail.

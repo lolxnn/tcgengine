@@ -1,0 +1,11 @@
+(card "Master of the Pearl Trident"
+  (oracle-id "9f6ea9fe-eee5-4dca-a34e-c66d3e218716")
+  (cost {U}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 2 2)
+  ; Other Merfolk creatures you control get +1/+1 and have islandwalk.
+  (static
+    (affect (permanents (and creature (subtype merfolk) (controlled-by you) other))
+      (modify-pt 1 1)
+      (add-ability (keyword islandwalk)))))

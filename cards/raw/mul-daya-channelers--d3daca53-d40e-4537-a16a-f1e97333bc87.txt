@@ -1,0 +1,10 @@
+name: Mul Daya Channelers
+oracle_id: d3daca53-d40e-4537-a16a-f1e97333bc87
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Elf Druid Shaman
+power/toughness: 2/2
+oracle_text:
+  Play with the top card of your library revealed.
+  As long as the top card of your library is a creature card, this creature gets +3/+3.
+  As long as the top card of your library is a land card, this creature has "{T}: Add two mana of any one color."

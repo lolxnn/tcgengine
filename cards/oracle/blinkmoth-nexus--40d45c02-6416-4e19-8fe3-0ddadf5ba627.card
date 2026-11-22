@@ -1,0 +1,17 @@
+(card "Blinkmoth Nexus"
+  (oracle-id "40d45c02-6416-4e19-8fe3-0ddadf5ba627")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
+  (activated (cost {1})
+    (effect :end-of-turn
+      (affect this
+        (add-types artifact creature)
+        (add-subtypes blinkmoth)
+        (set-base-pt 1 1)
+        (add-ability (keyword flying)))))
+  ; {1}, {T}: Target Blinkmoth creature gets +1/+1 until end of turn.
+  (activated (cost {1} (tap))
+    (target t (permanents (and creature (subtype blinkmoth))))
+    (effect :end-of-turn (affect t (modify-pt 1 1)))))

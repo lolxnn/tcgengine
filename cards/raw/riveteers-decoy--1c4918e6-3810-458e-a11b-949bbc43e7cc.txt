@@ -1,0 +1,10 @@
+name: Riveteers Decoy
+oracle_id: 1c4918e6-3810-458e-a11b-949bbc43e7cc
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Warrior
+power/toughness: 3/1
+oracle_text:
+  This creature must be blocked if able.
+  Blitz {3}{G} (If you cast this spell for its blitz cost, it gains haste and "When this creature dies, draw a card." Sacrifice it at the beginning of the next end step.)
+keywords: Blitz

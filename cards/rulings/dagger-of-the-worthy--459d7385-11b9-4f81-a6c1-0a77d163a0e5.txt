@@ -1,0 +1,9 @@
+name: Dagger of the Worthy
+oracle_id: 459d7385-11b9-4f81-a6c1-0a77d163a0e5
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): Afflict causes the defending player to lose life; it's not damage or combat damage.
+- 2017-07-14 (wotc): Afflict resolves before combat damage is dealt. If this loss of life brings a player to 0 life or less, that player loses the game immediately. A blocking creature with lifelink won't deal combat damage in time to save that player.
+- 2017-07-14 (wotc): If a creature has multiple instances of afflict, each triggers separately.
+- 2017-07-14 (wotc): If multiple creatures block a creature with afflict, afflict triggers only once.
+- 2023-07-28 (wotc): If a creature is attacking a planeswalker, that planeswalker's controller is the defending player. If a creature is attacking a battle, that battle's protector is the defending player.

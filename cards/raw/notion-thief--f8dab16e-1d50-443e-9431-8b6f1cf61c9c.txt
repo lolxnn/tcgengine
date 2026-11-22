@@ -1,0 +1,10 @@
+name: Notion Thief
+oracle_id: f8dab16e-1d50-443e-9431-8b6f1cf61c9c
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Creature — Human Rogue
+power/toughness: 3/1
+oracle_text:
+  Flash
+  If an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.
+keywords: Flash

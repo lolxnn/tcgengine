@@ -1,0 +1,5 @@
+name: Wall of Essence
+oracle_id: 1374ac18-01bd-452f-af72-a5f96285ed69
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Wall of Essence’s triggered ability will trigger even if it’s dealt lethal damage. For example, if it’s dealt 7 combat damage, its ability will trigger and you’ll gain 7 life.

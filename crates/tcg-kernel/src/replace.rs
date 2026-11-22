@@ -346,8 +346,17 @@ impl Game {
                     // 120.3: damage's results join the batch and go through this step too.
                     let mut results = self.damage_results(&p.event);
                     // 306.5b: a planeswalker enters with loyalty counters (a replaceable companion).
+                    // 712.14: entering transformed, the back face's (Grist; found by XMage: it read
+                    // the front's, none, and the planeswalker died).
                     if let Event::Move { object, to: Zone::Battlefield, .. } = p.event
-                        && let Some(loyalty) = self.state.object(object).and_then(|o| self.db.def(o.card).loyalty)
+                        && let Some(loyalty) = self.state.object(object).and_then(|o| {
+                            let face = if self.state.enters_transformed(object) {
+                                self.db.back_of(o.card).unwrap_or(o.card)
+                            } else {
+                                o.card
+                            };
+                            self.db.def(face).loyalty
+                        })
                         && loyalty > 0
                     {
                         results.push(Event::PutCounters {

@@ -1,0 +1,12 @@
+(card "Steward of the Harvest"
+  (oracle-id "1bb7a942-c4b9-47a2-9782-3ec3efcdaff5")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 3 3)
+  ; When this creature enters, exile up to three target land cards from your graveyard.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard land) :up-to 3)
+    (exile-linked t))
+  ; Creatures you control have all activated abilities of all land cards exiled with this creature.
+  (static (affect (permanents (and creature (controlled-by you))) (activated-abilities-of (linked)))))

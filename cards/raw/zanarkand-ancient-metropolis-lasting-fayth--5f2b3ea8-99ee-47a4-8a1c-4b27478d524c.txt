@@ -1,0 +1,15 @@
+name: Zanarkand, Ancient Metropolis // Lasting Fayth
+oracle_id: 5f2b3ea8-99ee-47a4-8a1c-4b27478d524c
+layout: adventure
+faces: 2
+face 1: Zanarkand, Ancient Metropolis
+  mana_cost: 
+  type_line: Land — Town
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {G}.
+face 2: Lasting Fayth
+  mana_cost: {4}{G}{G}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control. (Then exile this card. You may play the land later from exile.)

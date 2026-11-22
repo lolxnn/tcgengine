@@ -1,0 +1,10 @@
+(card "Sun Droplet"
+  (oracle-id "1820af5c-9cc2-4b77-b4ca-86084442f087")
+  (cost {2})
+  (types artifact)
+  ; Whenever you're dealt damage, put that many charge counters on this artifact.
+  (triggered (dealt-damage :to-player (p you) :amount n) (put-counters this charge n))
+  ; At the beginning of each upkeep, you may remove a charge counter from this artifact. If you do, you gain 1 life.
+  (triggered (step-begins upkeep)
+    (as paid (pay (cost (remove-counters charge 1)) :by you :optional))
+    (if paid (gain-life you 1))))

@@ -1,0 +1,10 @@
+name: Unfortunate Accident
+oracle_id: 011558f3-3c23-430e-a08b-8f91238e7971
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Spree (Choose one or more additional costs.)
+  + {2}{B} — Destroy target creature.
+  + {1} — Create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."
+keywords: Spree

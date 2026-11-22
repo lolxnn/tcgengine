@@ -1,0 +1,12 @@
+(card "Mister Immortal"
+  (oracle-id "f016ad56-4f73-4091-a1c2-937782642ecb")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant hero)
+  (pt 2 1)
+  ; {2}{G}: Return this card from your graveyard or from exile to the battlefield tapped.
+  ; (One ability that functions in two zones, 113.6: written once per zone; the card is only
+  ; ever in one of them.)
+  (activated (cost {2}{G}) :zone graveyard (move this :to battlefield :tapped))
+  (activated (cost {2}{G}) :zone exile (move this :to battlefield :tapped)))

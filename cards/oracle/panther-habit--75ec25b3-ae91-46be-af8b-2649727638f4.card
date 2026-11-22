@@ -1,0 +1,13 @@
+(card "Panther Habit"
+  (oracle-id "75ec25b3-ae91-46be-af8b-2649727638f4")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; If equipped creature would be dealt damage, prevent that damage and put that many +1/+1
+  ; counters on it.
+  ; ("That many" is the damage that would have been dealt, the pattern's amount: 615.12.)
+  (static
+    (prevent (dealt-damage :to-object (o (is (enchanted))) :amount n)
+      :then (put-counters o +1/+1 n)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))

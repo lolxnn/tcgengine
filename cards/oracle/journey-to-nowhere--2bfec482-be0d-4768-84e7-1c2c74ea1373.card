@@ -1,0 +1,8 @@
+(card "Journey to Nowhere"
+  (oracle-id "2bfec482-be0d-4768-84e7-1c2c74ea1373")
+  (cost {1}{W})
+  (types enchantment)
+  ; When this enchantment enters, exile target creature.
+  ; When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.
+  (triggered (enters x (is this)) (target t creature-permanent) (exile-linked t))
+  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))

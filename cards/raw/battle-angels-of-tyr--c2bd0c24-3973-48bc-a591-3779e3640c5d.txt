@@ -1,0 +1,10 @@
+name: Battle Angels of Tyr
+oracle_id: c2bd0c24-3973-48bc-a591-3779e3640c5d
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel Knight
+power/toughness: 4/4
+oracle_text:
+  Flying, myriad
+  Whenever this creature deals combat damage to a player, draw a card if that player has more cards in hand than each other player. Then you create a Treasure token if that player controls more lands than each other player. Then you gain 3 life if that player has more life than each other player.
+keywords: Myriad, Flying, Treasure

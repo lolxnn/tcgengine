@@ -1,0 +1,9 @@
+name: Georgiou, Terran Emperor
+oracle_id: 31932df4-0be8-45c4-8b22-84119d9c20ba
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Creature — Human Rogue Noble
+power/toughness: 4/6
+oracle_text:
+  You don't lose the game for having 0 or less life.
+  At the beginning of your end step, you lose 3 life and draw a card. Then if your life total is 0 or less, create ten 1/1 red Officer creature tokens.

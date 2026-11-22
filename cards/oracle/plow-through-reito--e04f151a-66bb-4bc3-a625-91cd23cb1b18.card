@@ -1,0 +1,13 @@
+(card "Plow Through Reito"
+  (oracle-id "e04f151a-66bb-4bc3-a625-91cd23cb1b18")
+  (cost {1}{W})
+  (types instant)
+  (subtypes arcane)
+  ; Sweep — Return any number of Plains you control to their owner's hand. Target creature gets +1/+1 until end of turn for each Plains returned this way.
+  (spell
+    (target t creature-permanent)
+    (let found (permanents (and (subtype plains) (controlled-by you))))
+    (choose r found :by you :up-to (count found))
+    (as m (move r :to hand))
+    (let n (count m))
+    (effect :end-of-turn (affect t (modify-pt n n)))))

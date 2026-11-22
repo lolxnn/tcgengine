@@ -1,0 +1,11 @@
+name: Aminatou's Augury
+oracle_id: c9160997-0305-47f5-9a2f-77588d167da0
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Casting an exiled card causes it to leave exile. You can't cast it multiple times.
+- 2018-07-13 (wotc): If a nonland card has multiple types, such as an artifact creature, you may cast it as either of those types. For example, you could cast one artifact creature as your artifact card and another artifact creature as your creature card.
+- 2018-07-13 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2018-07-13 (wotc): If you cast a card "without paying its mana cost," you can't choose to cast it for any alternative costs, such as evoke costs. You can, however, pay additional costs. If the card has any mandatory additional costs, such as that of Tormenting Voice, those must be paid to cast the card.
+- 2018-07-13 (wotc): If you exile a land with another card type, you can't play it later in the turn. You can only put it onto the battlefield at the time Aminatou's Augury instructs you to.
+- 2018-07-13 (wotc): If you wish to put a land card onto the battlefield, you do so while Aminatou's Augury is resolving, before you're allowed to cast any of the other cards. You may do this even if you've already played a land this turn.
+- 2018-07-13 (wotc): You must follow the normal timing permissions and restrictions of each spell you cast.

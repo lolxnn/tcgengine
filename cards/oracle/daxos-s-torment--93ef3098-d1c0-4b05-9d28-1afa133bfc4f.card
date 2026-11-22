@@ -1,0 +1,12 @@
+(card "Daxos's Torment"
+  (oracle-id "93ef3098-d1c0-4b05-9d28-1afa133bfc4f")
+  (cost {3}{B})
+  (types enchantment)
+  ; Constellation — Whenever this enchantment or another enchantment you control enters, this
+  ; enchantment becomes a 5/5 Demon creature with flying and haste in addition to its other types
+  ; until end of turn.
+  (triggered (enters x (or (is this) (and enchantment (controlled-by you))))
+    (effect :end-of-turn
+      (affect this
+        (add-types creature) (add-subtypes demon) (set-base-pt 5 5)
+        (add-ability (keyword flying)) (add-ability (keyword haste))))))

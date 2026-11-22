@@ -1,0 +1,9 @@
+name: Cruel Reality
+oracle_id: 2e3cc9b6-7849-4385-a487-c8f5364174e7
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  At the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life.
+keywords: Enchant

@@ -1,0 +1,7 @@
+name: Oath of Lieges
+oracle_id: 87038354-6762-4069-be34-7d40ae308a8d
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may search their library for a basic land card, put that card onto the battlefield, then shuffle.

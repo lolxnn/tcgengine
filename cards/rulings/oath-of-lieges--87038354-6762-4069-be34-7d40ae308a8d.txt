@@ -1,0 +1,9 @@
+name: Oath of Lieges
+oracle_id: 87038354-6762-4069-be34-7d40ae308a8d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the "search" requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.
+- 2004-10-04 (wotc): The land card enters under the current player's control.
+- 2008-08-01 (wotc): Shuffling the library is part of the optional effect. The player only shuffles if they chose to search.
+- 2009-10-01 (wotc): The ability can only target an opponent of the current player.
+- 2009-10-01 (wotc): The targeted player controlling more lands than the current player is a part of the targeting requirement. A player can't be targeted by this ability unless it's true, and the ability doesn't resolve if it's no longer true at that time.

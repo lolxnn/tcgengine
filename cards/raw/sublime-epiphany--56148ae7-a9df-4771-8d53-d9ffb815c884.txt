@@ -1,0 +1,12 @@
+name: Sublime Epiphany
+oracle_id: 56148ae7-a9df-4771-8d53-d9ffb815c884
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose one or more —
+  • Counter target spell.
+  • Counter target activated or triggered ability.
+  • Return target nonland permanent to its owner's hand.
+  • Create a token that's a copy of target creature you control.
+  • Target player draws a card.

@@ -1,0 +1,17 @@
+name: Dirgur Island Dragon // Skimming Strike
+oracle_id: 23cda76b-6e47-4922-a38d-93f7aae1eb00
+layout: adventure
+faces: 2
+face 1: Dirgur Island Dragon
+  mana_cost: {5}{U}
+  type_line: Creature — Dragon
+  power/toughness: 4/4
+  oracle_text:
+    Flying
+    Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+face 2: Skimming Strike
+  mana_cost: {1}{U}
+  type_line: Instant — Omen
+  oracle_text:
+    Tap up to one target creature. Draw a card. (Then shuffle this card into its owner's library.)
+keywords: Flying, Ward

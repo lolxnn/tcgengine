@@ -1,0 +1,10 @@
+name: Pine Walker
+oracle_id: 4c92b862-34c7-4195-bee3-bcc0cafad140
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 5/5
+oracle_text:
+  Morph {4}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  Whenever this creature or another creature you control is turned face up, untap that creature.
+keywords: Morph

@@ -1,0 +1,8 @@
+name: Avenge
+oracle_id: 65a64759-3a93-4542-84fc-3af5ccb741f4
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Sorcery
+oracle_text:
+  This spell costs {2} less to cast if a player attacked you during their last turn.
+  Destroy all creatures. You gain 1 life for each creature destroyed this way.

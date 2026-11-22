@@ -1,0 +1,10 @@
+name: Aesthir Glider
+oracle_id: 99dcde0b-4f4d-4d7a-89aa-8a89c256e38f
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Bird Construct
+power/toughness: 2/1
+oracle_text:
+  Flying
+  This creature can't block.
+keywords: Flying

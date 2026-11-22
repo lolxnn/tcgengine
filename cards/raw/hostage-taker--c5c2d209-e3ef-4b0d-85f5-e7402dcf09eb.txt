@@ -1,0 +1,8 @@
+name: Hostage Taker
+oracle_id: c5c2d209-e3ef-4b0d-85f5-e7402dcf09eb
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Creature — Human Pirate
+power/toughness: 2/3
+oracle_text:
+  When this creature enters, exile another target creature or artifact until this creature leaves the battlefield. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.

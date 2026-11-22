@@ -1,0 +1,8 @@
+name: Maskwood Nexus
+oracle_id: 9b2cdbed-c733-409b-b0e4-2c8960c25111
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Creatures you control are every creature type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  {3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling. (It is every creature type.)

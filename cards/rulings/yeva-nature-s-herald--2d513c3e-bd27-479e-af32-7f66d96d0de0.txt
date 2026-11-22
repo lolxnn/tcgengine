@@ -1,0 +1,6 @@
+name: Yeva, Nature's Herald
+oracle_id: 2d513c3e-bd27-479e-af32-7f66d96d0de0
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): Yeva's ability applies to green creature cards in any zone, provided something is allowing you to cast them. For example, if the top card of your library is a green creature card and you control Garruk's Horde, you can cast that card as though it had flash.
+- 2012-07-01 (wotc): You still pay the costs for green creature spells you cast.

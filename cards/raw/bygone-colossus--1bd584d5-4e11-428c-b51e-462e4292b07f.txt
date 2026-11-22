@@ -1,0 +1,9 @@
+name: Bygone Colossus
+oracle_id: 1bd584d5-4e11-428c-b51e-462e4292b07f
+layout: normal
+mana_cost: {9}
+type_line: Artifact Creature — Robot Giant
+power/toughness: 9/9
+oracle_text:
+  Warp {3} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

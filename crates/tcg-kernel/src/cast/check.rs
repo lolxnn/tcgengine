@@ -26,9 +26,10 @@ impl Game {
         // cast this card from your graveyard"); cards a rule lets them cast from the top of
         // their library (Garruk's Horde).
         let from_graveyard = st.player(p).graveyard.iter().chain(st.exile()).copied().filter(|&o| {
-            (st.object(o).is_some_and(|x| x.owner == p || self.may_play(p, o))
-                && (!self.permissions(p, o).is_empty() || st.on_adventure(o, p)))
-                || self.prepare_caster(o) == Some(p)
+            // 601.3: a permission applies to the player it was given to (`permissions` reads
+            // that), whoever owns the card (Dauthi Voidwalker; found by XMage: an opponent's
+            // exiled card needed a play permission too).
+            (!self.permissions(p, o).is_empty() || st.on_adventure(o, p)) || self.prepare_caster(o) == Some(p)
         });
         // 903.8: a commander its owner may cast from the command zone.
         let from_graveyard =
@@ -754,6 +755,14 @@ impl Game {
         // 602.1, 702.29a: abilities that function in a hand (cycling) are activated by the
         // hand's owner.
         objects.extend(st.player(p).hand.iter().map(|&o| (o, Zone::Hand)));
+        // 113.6, 602.1: abilities that function in exile (Mister Immortal), activated by the
+        // card's owner (face-down cards have none; found by XMage: they were never offered).
+        objects.extend(
+            st.exile()
+                .iter()
+                .filter(|&&o| st.object(o).is_some_and(|x| x.owner == p && !x.face_down))
+                .map(|&o| (o, Zone::Exile)),
+        );
         // 114.4, 113.6: an emblem's abilities and those that say they function in the command
         // zone, activated by its controller (found in census c4: an emblem's activated ability
         // was never offered).

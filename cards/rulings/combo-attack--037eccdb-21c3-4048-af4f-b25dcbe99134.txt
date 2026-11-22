@@ -1,0 +1,5 @@
+name: Combo Attack
+oracle_id: 037eccdb-21c3-4048-af4f-b25dcbe99134
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): You can’t cast Combo Attack without targeting two creatures your team controls. If one of those creatures is an illegal target as Combo Attack resolves, the other will still deal damage equal to its power.

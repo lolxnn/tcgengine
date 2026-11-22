@@ -1,0 +1,6 @@
+name: Elder Gargaroth
+oracle_id: 397b9dcf-690a-4a58-8637-bb9baab7cc2f
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If you create a Beast token, that token can't attack or block during the same combat, even if it gains haste.
+- 2020-06-23 (wotc): Players can cast spells after Elder Gargaroth's triggered ability has resolved but before blockers are declared (if it's attacking) or before combat damage is dealt (if it's blocking).

@@ -1,0 +1,6 @@
+name: Keeper of the Mind
+oracle_id: 45393fba-b1cc-4db7-b7e0-3851bf421a65
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): A different opposing player may be targeted each time the ability is activated.
+- 2009-10-01 (wotc): It is only necessary that the condition be true as you activate the ability. The ability will still resolve normally even if the condition is no longer true at that time.

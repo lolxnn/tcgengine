@@ -1,0 +1,8 @@
+name: Virulent Sliver
+oracle_id: 767c896d-4ff6-4cd4-b3a4-80179e84e1cd
+layout: normal
+mana_cost: {G}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Sliver creatures have poisonous 1. (Whenever a Sliver deals combat damage to a player, that player gets a poison counter. A player with ten or more poison counters loses the game.)

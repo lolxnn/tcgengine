@@ -1,0 +1,8 @@
+name: Primal Prayers
+oracle_id: 8d087fe0-d554-4d7c-ba22-32db2cf71887
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you get {E}{E} (two energy counters).
+  You may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If you cast a spell this way, you may cast it as though it had flash.

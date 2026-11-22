@@ -1,0 +1,5 @@
+name: Stroke of Midnight
+oracle_id: 9a107e48-3d50-4941-95b1-10f2b29a4245
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If the target permanent is an illegal target by the time Stroke of Midnight tries to resolve, the spell doesn't resolve. No player creates a Human token. If the target is legal but not destroyed (most likely because it has indestructible), its controller does create a Human token.

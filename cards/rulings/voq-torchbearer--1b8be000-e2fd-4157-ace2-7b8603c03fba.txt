@@ -1,0 +1,6 @@
+name: Voq, Torchbearer
+oracle_id: 1b8be000-e2fd-4157-ace2-7b8603c03fba
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If the copied card has {X} in its mana cost, X is 0.
+- 2026-10-07 (wotc): Treat Voq as though he were the chosen card entering the battlefield, except he's also a Klingon Spy and has menace. Any "As [this creature] enters," "[This creature] enters with," and "When [this creature] enters" abilities of the chosen card will work.

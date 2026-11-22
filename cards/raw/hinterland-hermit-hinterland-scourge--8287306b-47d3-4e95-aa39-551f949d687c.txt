@@ -1,0 +1,19 @@
+name: Hinterland Hermit // Hinterland Scourge
+oracle_id: 8287306b-47d3-4e95-aa39-551f949d687c
+layout: transform
+faces: 2
+face 1: Hinterland Hermit
+  mana_cost: {1}{R}
+  type_line: Creature — Human Werewolf
+  power/toughness: 2/1
+  oracle_text:
+    At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+face 2: Hinterland Scourge
+  mana_cost: 
+  type_line: Creature — Werewolf
+  power/toughness: 3/2
+  color_indicator: R
+  oracle_text:
+    This creature must be blocked if able.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+keywords: Transform

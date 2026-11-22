@@ -1,0 +1,6 @@
+name: Hapatra, Vizier of Poisons
+oracle_id: a8ddea1c-8d80-49c1-a5b4-630d5e51d66e
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If you put any number of -1/-1 counters on more than one creature at once, Hapatra's last ability triggers once for each of those creatures.
+- 2017-04-18 (wotc): If you put enough -1/-1 counters on Hapatra so that its toughness is 0 or less, its last ability triggers.

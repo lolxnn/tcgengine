@@ -1,0 +1,8 @@
+name: Game Trail
+oracle_id: 00de57d2-7cb6-4337-9bc6-f6711e4dfabf
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, you may reveal a Mountain or Forest card from your hand. If you don't, this land enters tapped.
+  {T}: Add {R} or {G}.

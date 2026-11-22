@@ -1,0 +1,10 @@
+(card "Flamespeaker Adept"
+  (oracle-id "ab0707fb-b404-433d-b845-0d50d01cd72e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 3)
+  ; Whenever you scry, this creature gets +2/+0 and gains first strike until end of turn.
+  (triggered (acts p you :action scry)
+    (effect :end-of-turn
+      (affect this (modify-pt 2 0) (add-ability (keyword first-strike))))))

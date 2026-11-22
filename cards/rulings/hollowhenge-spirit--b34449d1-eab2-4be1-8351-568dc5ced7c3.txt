@@ -1,0 +1,7 @@
+name: Hollowhenge Spirit
+oracle_id: b34449d1-eab2-4be1-8351-568dc5ced7c3
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): If there are multiple combat phases in a turn, a creature that’s been removed from combat can still attack or block in future combat phases that turn.
+- 2011-01-22 (wotc): Removing a blocking creature from combat doesn’t cause the creature it was blocking to become unblocked. If no other creatures are blocking that attacking creature, it won’t assign combat damage (unless it has trample).
+- 2011-01-22 (wotc): Removing an attacking creature from combat doesn’t untap that creature.

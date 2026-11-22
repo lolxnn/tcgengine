@@ -1,0 +1,14 @@
+(card "Melek, Izzet Paragon"
+  (oracle-id "095d9719-0db6-43de-8e4f-a0035a4c65ed")
+  (cost {4}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes weird wizard)
+  (pt 2 4)
+  ; Play with the top card of your library revealed.
+  ; You may cast instant and sorcery spells from the top of your library.
+  (static (affect you (play-from-top (or instant sorcery))))
+  ; Whenever you cast an instant or sorcery spell from your library, copy it. You may choose new targets for the copy.
+  (triggered (casts s (or instant sorcery) :by you :from library)
+    (as c (copy-spell s))
+    (choose-new-targets c)))

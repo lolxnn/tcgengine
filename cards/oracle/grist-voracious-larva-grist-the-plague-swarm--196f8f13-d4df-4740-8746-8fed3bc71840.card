@@ -1,0 +1,42 @@
+(card "Grist, Voracious Larva"
+  (oracle-id "196f8f13-d4df-4740-8746-8fed3bc71840")
+  (cost {G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes insect)
+  (pt 1 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever Grist or another creature you control enters, if it entered from your graveyard or you cast it from your graveyard, you may pay {G}. If you do, exile Grist, then return it to the battlefield transformed under its owner's control.
+  ; (Entering from the graveyard and having been cast from it exclude each other: one trigger
+  ; at most per creature. A card in your graveyard is one you own.)
+  (triggered (moves x (and creature (controlled-by you) (owned-by you)) :from graveyard :to battlefield)
+    (as paid (pay (cost {G}) :by you :optional))
+    (if paid
+      (as e (exile this))
+      (move e :to battlefield :transformed :under (owner-of this))))
+  (triggered (enters x (and creature (controlled-by you) (owned-by you) (cast-from graveyard)))
+    (as paid (pay (cost {G}) :by you :optional))
+    (if paid
+      (as e (exile this))
+      (move e :to battlefield :transformed :under (owner-of this))))
+  (back-face "Grist, the Plague Swarm"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes grist)
+    (colors black green)
+    (loyalty 3)
+    ; +1: Create a 1/1 black and green Insect creature token, then mill two cards. Put a deathtouch counter on the token if a black card was milled this way.
+    (loyalty-ability +1
+      (as tk (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors black green) (pt 1 1))))
+      (as m (mill you 2))
+      (if (exists (objects graveyard (and (is m) (color black))))
+        (put-counters tk deathtouch 1)))
+    ; −2: Destroy target artifact or enchantment.
+    (loyalty-ability -2
+      (target t (permanents (or artifact enchantment)))
+      (destroy t))
+    ; −6: For each creature card in your graveyard, create a token that's a copy of it, except it's a 1/1 black and green Insect.
+    (loyalty-ability -6
+      (for-each c (cards-in you graveyard creature)
+        (create-token-copy c :except ((set-base-pt 1 1) (set-colors black green) (set-subtypes insect)))))))

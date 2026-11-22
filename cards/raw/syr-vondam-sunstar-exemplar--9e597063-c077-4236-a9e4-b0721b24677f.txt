@@ -1,0 +1,11 @@
+name: Syr Vondam, Sunstar Exemplar
+oracle_id: 9e597063-c077-4236-a9e4-b0721b24677f
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Vigilance, menace
+  Whenever another creature you control dies or is put into exile, put a +1/+1 counter on Syr Vondam and you gain 1 life.
+  When Syr Vondam dies or is put into exile while its power is 4 or greater, destroy up to one target nonland permanent.
+keywords: Vigilance, Menace

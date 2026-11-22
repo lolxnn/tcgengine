@@ -1,0 +1,8 @@
+name: Journey to Nowhere
+oracle_id: 2bfec482-be0d-4768-84e7-1c2c74ea1373
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile target creature.
+  When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.

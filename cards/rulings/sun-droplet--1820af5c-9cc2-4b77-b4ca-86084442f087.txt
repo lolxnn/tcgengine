@@ -1,0 +1,5 @@
+name: Sun Droplet
+oracle_id: 1820af5c-9cc2-4b77-b4ca-86084442f087
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): In Two-Headed Giant, triggers only once per upkeep, not once for each player.

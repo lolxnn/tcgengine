@@ -1,0 +1,9 @@
+name: HELIOS One
+oracle_id: cfb1a656-0bf1-484d-b099-33087914250b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: You get {E} (an energy counter).
+  {3}, {T}, Pay X {E}, Sacrifice this land: Destroy target nonland permanent with mana value X. Activate only as a sorcery.

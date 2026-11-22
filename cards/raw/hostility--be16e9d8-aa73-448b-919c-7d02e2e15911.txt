@@ -1,0 +1,11 @@
+name: Hostility
+oracle_id: be16e9d8-aa73-448b-919c-7d02e2e15911
+layout: normal
+mana_cost: {3}{R}{R}{R}
+type_line: Creature — Elemental Incarnation
+power/toughness: 6/6
+oracle_text:
+  Haste
+  If a spell you control would deal damage to an opponent, prevent that damage. Create a 3/1 red Elemental Shaman creature token with haste for each 1 damage prevented this way.
+  When Hostility is put into a graveyard from anywhere, shuffle it into its owner's library.
+keywords: Haste

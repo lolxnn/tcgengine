@@ -1,0 +1,17 @@
+(card "Sublime Epiphany"
+  (oracle-id "56148ae7-a9df-4771-8d53-d9ffb815c884")
+  (cost {4}{U}{U})
+  (types instant)
+  ; Choose one or more —
+  ; • Counter target spell.
+  ; • Counter target activated or triggered ability.
+  ; • Return target nonland permanent to its owner's hand.
+  ; • Create a token that's a copy of target creature you control.
+  ; • Target player draws a card.
+  (spell
+    (choose-one :one-or-more
+      (mode (target s (spells)) (counter s))
+      (mode (target a (objects stack (not spell))) (counter a))
+      (mode (target r (permanents (not land))) (move r :to hand))
+      (mode (target c (permanents (and creature (controlled-by you)))) (create-token-copy c))
+      (mode (target p (players)) (draw p 1)))))

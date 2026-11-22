@@ -1,0 +1,8 @@
+name: Spirit Mirror
+oracle_id: 42e041c0-ffbc-4bf8-a5aa-f0d14aad7112
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, if there are no Reflection tokens on the battlefield, create a 2/2 white Reflection creature token.
+  {0}: Destroy target Reflection.

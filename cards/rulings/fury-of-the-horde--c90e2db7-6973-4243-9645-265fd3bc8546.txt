@@ -1,0 +1,9 @@
+name: Fury of the Horde
+oracle_id: c90e2db7-6973-4243-9645-265fd3bc8546
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): If it’s somehow not a main phase when Fury of the Horde resolves, all it does is untap all creatures that attacked that turn. No new phases are created.
+- 2006-07-15 (wotc): If you don’t have two cards of the right color in your hand, you can’t choose to cast the spell using the alternative cost.
+- 2006-07-15 (wotc): Paying the alternative cost doesn’t change when you can cast the spell. A creature spell you cast this way, for example, can still only be cast during your main phase while the stack is empty.
+- 2006-07-15 (wotc): You can’t exile a card from your hand to pay for itself. At the time you would pay costs, that card is on the stack, not in your hand.
+- 2006-07-15 (wotc): You may pay the alternative cost rather than the card’s mana cost. Any additional costs are paid as normal.

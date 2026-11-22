@@ -1,0 +1,10 @@
+name: Voq, Torchbearer
+oracle_id: 1b8be000-e2fd-4157-ace2-7b8603c03fba
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Klingon Spy
+power/toughness: 4/3
+oracle_text:
+  Menace
+  ChoH'a' — You may have Voq enter as a copy of a creature card in a graveyard, except he's a Klingon Spy in addition to his other types and has menace.
+keywords: Menace

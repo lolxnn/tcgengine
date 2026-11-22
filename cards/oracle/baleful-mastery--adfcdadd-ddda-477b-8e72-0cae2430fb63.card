@@ -1,0 +1,16 @@
+(card "Baleful Mastery"
+  (oracle-id "adfcdadd-ddda-477b-8e72-0cae2430fb63")
+  (cost {3}{B})
+  (types instant)
+  ; You may pay {1}{B} rather than pay this spell's mana cost.
+  (static :zone any
+    (affect you (alternative-cost (is this) (cost {1}{B}) :as mastery)))
+  ; If the {1}{B} cost was paid, an opponent draws a card.
+  ; Exile target creature or planeswalker.
+  ; (In multiplayer, you choose the opponent as it resolves: ruling.)
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (if (holds this (cast-via mastery))
+      (choose-player o (opponents) :by you)
+      (draw o 1))
+    (exile t)))

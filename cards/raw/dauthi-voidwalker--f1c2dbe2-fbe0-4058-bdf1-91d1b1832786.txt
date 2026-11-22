@@ -1,0 +1,11 @@
+name: Dauthi Voidwalker
+oracle_id: f1c2dbe2-fbe0-4058-bdf1-91d1b1832786
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Dauthi Rogue
+power/toughness: 3/2
+oracle_text:
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+  If a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.
+  {T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play it this turn without paying its mana cost.
+keywords: Shadow

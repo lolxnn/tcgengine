@@ -1,0 +1,5 @@
+name: Uldaros Theorix
+oracle_id: 020d561b-2e5d-439e-9e6a-318d23e73542
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): If you cast a spell with {X} in its mana cost without paying its mana cost, you must choose 0 as the value for X. This means that X will also be 0 when calculating the mana value of that spell.

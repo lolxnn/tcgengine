@@ -1,0 +1,8 @@
+name: Reality Shift
+oracle_id: 70dc830e-d05b-4fc7-88dd-879e140b3fbf
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Exile target creature. Its controller manifests the top card of their library. (That player puts the top card of their library onto the battlefield face down as a 2/2 creature. If it's a creature card, it can be turned face up any time for its mana cost.)
+keywords: Manifest
