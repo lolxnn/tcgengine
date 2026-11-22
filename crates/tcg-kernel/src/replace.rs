@@ -174,7 +174,7 @@ impl Game {
                 let preset = f.queue.iter().chain(f.done.iter()).any(|p| {
                     matches!(p.event, Event::Attach { object: a, .. } | Event::AttachPlayer { object: a, .. } if a == object)
                 });
-                if let (false, Some(t)) = (preset, self.aura_targets(o.card).first()) {
+                if let Some(t) = self.aura_targets(o.card).first() {
                     let you = controller.unwrap_or(o.owner);
                     let ctx = crate::interp::Ctx { this: object, you, it: None };
                     let cands: Vec<crate::protocol::TargetChoice> = {
@@ -221,7 +221,40 @@ impl Game {
                             _ => None,
                         })
                         .collect();
-                    if objs.is_empty() && players.is_empty() {
+                    // 303.4i: put onto the battlefield attached to something it can't legally
+                    // enchant, it doesn't enter: as with nothing to enchant (303.4g). (A target
+                    // entering in the same event can't be judged yet: left to 704.5m.)
+                    let preset_illegal = preset && {
+                        let attached = f.queue.iter().chain(f.done.iter()).find_map(|p| match p.event {
+                            Event::Attach { object: a, to, .. } if a == object => {
+                                Some(crate::protocol::TargetChoice::Object(to))
+                            }
+                            Event::AttachPlayer { object: a, to } if a == object => {
+                                Some(crate::protocol::TargetChoice::Player(to))
+                            }
+                            _ => None,
+                        });
+                        let entering = |x: ObjectId| {
+                            f.queue.iter().chain(f.done.iter()).any(
+                                |p| matches!(p.event, Event::Move { object: m, to: Zone::Battlefield, .. } if m == x),
+                            )
+                        };
+                        attached.is_some_and(|a| {
+                            !cands.contains(&a) && !matches!(a, crate::protocol::TargetChoice::Object(x) if entering(x))
+                        })
+                    };
+                    if preset && !preset_illegal {
+                        continue;
+                    }
+                    if preset_illegal {
+                        f.queue.retain(|p| {
+                            !matches!(p.event, Event::Attach { object: a, .. } | Event::AttachPlayer { object: a, .. } if a == object)
+                        });
+                        f.done.retain(|p| {
+                            !matches!(p.event, Event::Attach { object: a, .. } | Event::AttachPlayer { object: a, .. } if a == object)
+                        });
+                    }
+                    if preset_illegal || (objs.is_empty() && players.is_empty()) {
                         // 303.4g: it stays in its zone; from the stack it goes to its owner's
                         // graveyard instead; a token isn't created.
                         match o.zone {

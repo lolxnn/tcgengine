@@ -2529,3 +2529,56 @@ fn reduction_reaches_monocolored_hybrid_paid_as_generic() {
         "the Mountain paid it"
     );
 }
+
+/// An Aura put onto the battlefield attached to something it can't legally enchant doesn't
+/// enter: it stays where it was (303.4i), as Unfinished Business and Flickerform's rulings say.
+/// One that can enchant it is attached.
+/// CR: 303.4i, 303.4f
+#[test]
+fn an_aura_put_onto_an_illegal_object_stays_where_it_is() {
+    let src = r#"(card "Return Aura" (cost {0}) (types sorcery)
+  (spell
+    (target a (cards-in you graveyard (subtype aura)))
+    (target c (permanents creature))
+    (move a :to battlefield :attached-to c)))"#;
+    let run = |aura: &'static str| {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec {
+                battlefield: vec!["Runeclaw Bear"],
+                hand: vec!["Return Aura"],
+                graveyard: vec![aura],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        let bear = d.find(P0, "Runeclaw Bear", true);
+        let card = d.find(P0, "Return Aura", false);
+        d.answer(Response::Cast(card));
+        let DecisionKind::ChooseTarget { among, .. } = d.pending() else { panic!("{:?}", d.pending()) };
+        let a = among[0];
+        d.answer(Response::Target(a));
+        d.answer(Response::Target(tcg_kernel::TargetChoice::Object(bear)));
+        d.pay(vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        let v = d.game.view(Audience::Omniscient);
+        let in_graveyard = v.players[0]
+            .graveyard
+            .iter()
+            .any(|o| o.card.and_then(|c| d.game.db().get(c)).is_some_and(|x| x.name == aura));
+        let attached = v.battlefield.iter().any(|o| {
+            o.card.and_then(|c| d.game.db().get(c)).is_some_and(|x| x.name == aura) && o.attached == Some(bear)
+        });
+        // Whether it entered the battlefield at all (not entered, then put into the graveyard by
+        // 704.5m).
+        let entered = d.game.log().iter().any(|e| {
+            matches!(
+                e.env.event,
+                tcg_kernel::Event::Move { from: tcg_kernel::Zone::Graveyard, to: tcg_kernel::Zone::Battlefield, .. }
+            )
+        });
+        (in_graveyard, attached, entered)
+    };
+    assert_eq!(run("Wild Growth"), (true, false, false), "enchant land: it stays in the graveyard");
+    assert_eq!(run("Holy Strength"), (false, true, true), "enchant creature: attached");
+}

@@ -1129,6 +1129,15 @@
       "text_hash": "b05ff420dfd0815a"
     },
     {
+      "rule": "303.4i",
+      "status": "implemented",
+      "reasoning": "An Aura moved onto the battlefield :attached-to something not among its legal candidates (its enchant ability, protection) stays in its zone, or goes to the graveyard from the stack, or isn't created as a token; the attach is dropped. A target entering in the same event isn't judged (704.5m then applies). Fixed 2026-11-23: the Aura used to enter and die to 704.5m (Flickerform ruling).",
+      "code": [
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "text_hash": "b286d4b1e961d40d"
+    },
+    {
       "rule": "305.1",
       "status": "implemented",
       "reasoning": "A modal double-faced card with a land back face: Response::PlayLandBack, turned back face up as it is played, before its move is proposed (614.12 sees the back face).",
