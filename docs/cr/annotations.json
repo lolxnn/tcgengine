@@ -4328,7 +4328,7 @@
     {
       "rule": "707.2",
       "status": "partial",
-      "reasoning": "create-token-copy makes tokens from the copied object's card (its copiable values); copy effects on the original aren't followed yet (a copy of a copy copies the original card). Created tokens are recorded on the event, so (as t (create-…)) binds them.",
+      "reasoning": "A copied static's grants of its card's own abilities index the copied card (Inst::card), not the copy's printed card. Fixed 2026-11-23: Clever Impersonator or Phyrexian Metamorph copying Harmonic Sliver panicked.",
       "code": [
         "crates/tcg-kernel/src/chars.rs",
         "crates/tcg-kernel/src/interp/verbs.rs"

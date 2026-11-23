@@ -78,7 +78,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (614 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `pool`, `keywords`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
-- **`src/xmage.rs`** (1499 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
+- **`src/xmage.rs`** (1525 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
   - types: `Outcome`, `Tgt`, `Act`, `Action`, `Choice`, `Assert`
   - fns: `items`, `text`, `who`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `phyrexian_part`, `ability_matches`, `same_cost`, `fold`, `test_name`, `run`, `parse_assert`, `eval_assert`
 
@@ -111,7 +111,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `finish_pay`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (198 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`
-- **`src/chars.rs`** (1465 lines): Characteristics and the projection (P5; v0.5 §5.4).
+- **`src/chars.rs`** (1474 lines): Characteristics and the projection (P5; v0.5 §5.4).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `RuleKey`, `EventRule`, `Layer`, `Pass`, `Inst`, `Partial`, `Hyp`
   - fns: `printed`, `ident`, `is`, `has`, `effect`, `layer_of`, `colors_of`, `face_card`, `room_chars`, `base_chars`, `mana_source`, `chars`, `creatures`, `with_projection`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `depends`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `legal_mods_env`, `cost_change`, `ability_cost`, `event_rules`, `cant_lose`, `chars_or_lki`, `recorded_copy`, `copiable_values`, `cant_win`, `grant_values`, `ability_instances`, `card_abilities`, `zones_in`
 - **`src/combat.rs`** (172 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).

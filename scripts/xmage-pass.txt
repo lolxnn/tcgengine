@@ -161,6 +161,7 @@ abilities/oneshot/counterspell/AutumnsVeilTest.java::testCantBeCounteredNormal
 abilities/oneshot/counterspell/CardMovementTest.java::testCounterWithRestInPeace
 abilities/oneshot/counterspell/CounterspellTest.java::testCopyCounterToCounterExile
 abilities/oneshot/counterspell/CounterspellTest.java::testCopyCounterToCounterGraveyard
+abilities/oneshot/counterspell/CrypticCommandTest.java::testCommand
 abilities/oneshot/counterspell/DisruptingShoalTest.java::testWithManaPaymentDifferent
 abilities/oneshot/counterspell/DisruptingShoalTest.java::testWithManaPaymentEqual
 abilities/oneshot/counterspell/ForceOfWillTest.java::testWithBlueCardsInHand
@@ -301,6 +302,7 @@ copy/PhantasmalImageTest.java::testCopiedFlyingWorks
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility2
 copy/PhantasmalImageTest.java::testCopyCreature
 copy/PhantasmalImageTest.java::testDiesTriggered2
+copy/PhyrexianMetamorphTest.java::testHarmonicSliver
 copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative1
 copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative2
 copy/PhyrexianMetamorphTest.java::testShowAndTell
@@ -612,6 +614,7 @@ single/isd/HomicidalBruteTest.java::testCardTransform
 single/jmp/ScholarOfTheLostTroveTest.java::test_Target_Artifact
 single/jmp/ScholarOfTheLostTroveTest.java::test_Target_Artifact_ChooseNotToCast
 single/jmp/ScholarOfTheLostTroveTest.java::test_Target_Sorcery
+single/khc/LathrilBladeOfTheElvesTest.java::canActivateWithTenOtherElves
 single/khc/LathrilBladeOfTheElvesTest.java::cannotActivateWithNineOtherElves
 single/khm/CosimaGodOfTheVoyageTest.java::test_ExileAndReturnWithCounters
 single/khm/CripplingFearTest.java::testChooseCat
@@ -863,6 +866,8 @@ single/pip/WhiteGloveGourmandTest.java::test_Trigger_Changeling
 single/pip/WhiteGloveGourmandTest.java::test_Trigger_Simple
 single/rix/SphinxsDecreeTest.java::test_CantCastDuringNextTurn
 single/rix/SphinxsDecreeTest.java::test_NothingCastDuringNextTurn_LaterTurnFree
+single/rna/PteramanderTest.java::testNoReduction
+single/rna/PteramanderTest.java::testReduction
 single/roe/ArrogantBloodlordTest.java::testCardBlockedNonTrigger
 single/roe/ArrogantBloodlordTest.java::testCardBlocksNonTrigger
 single/roe/CastThroughTimeTest.java::testCastWithDoubleRebound

@@ -235,6 +235,10 @@ struct Inst {
     env: Vec<crate::value::Value>,
     set: Vec<Subject>,
     mods: Vec<Mod>,
+    /// The card whose static ability this is (a copy's statics are the copied card's, 707.2):
+    /// what its grants of "its own" abilities index into. None for a keyword's or a recorded
+    /// effect.
+    card: Option<CardId>,
 }
 
 /// 205.3i: land types (setting one replaces the land types, 205.1a).
@@ -614,6 +618,7 @@ impl Game {
                                     env: Vec::new(),
                                     set: Vec::new(),
                                     mods: Vec::new(),
+                                    card: None,
                                 },
                                 r.clone(),
                             ));
@@ -632,7 +637,14 @@ impl Game {
                             _ => Vec::new(),
                         };
                         let key = (0u8, (u64::from(id.0.slot) << 32) | u64::from(id.0.generation), ai, ri as u32);
-                        out.push((Inst { key, timestamp: o.timestamp, ctx, env: args.clone(), set, mods }, r.clone()));
+                        let card = match &inst.def {
+                            AbilityRef::Card { card, .. } => Some(*card),
+                            AbilityRef::Keyword(_) => None,
+                        };
+                        out.push((
+                            Inst { key, timestamp: o.timestamp, ctx, env: args.clone(), set, mods, card },
+                            r.clone(),
+                        ));
                     }
                 }
             }
@@ -683,6 +695,7 @@ impl Game {
                         env: e.env.clone(),
                         set,
                         mods,
+                        card: None,
                     },
                     r.clone(),
                 ));
@@ -1061,10 +1074,9 @@ impl Game {
                 // existed when it has left its zone (608.2h: a resolved spell's effect grants
                 // after the spell is in the graveyard; the grant was dropped: Arm with Aether,
                 // found by XMage).
-                let own_card = self
-                    .state
-                    .object(inst.ctx.this)
-                    .map(|o| o.card)
+                let own_card = inst
+                    .card
+                    .or_else(|| self.state.object(inst.ctx.this).map(|o| o.card))
                     .or_else(|| self.state.lki(inst.ctx.this).map(|l| l.card))
                     // A recorded effect keeps its source's card past the turn (Cosima's "it
                     // gains …" on the exiled card; found by XMage).

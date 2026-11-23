@@ -273,6 +273,10 @@ fn cost_text(c: &tcg_ir::Cost) -> String {
             Loyalty(k) => format!("{k}"),
             RemoveCounters { .. } => "Remove".into(),
             ReturnToHand { .. } => "Return".into(),
+            // "Tap ten untapped Elves you control" (Lathril): one word, matched by prefix.
+            TapUntapped { .. } | TapPower { .. } => "Tap".into(),
+            // A computed mana part (Pteramander's reduced {7}): any printed mana.
+            GenericMana(_) | Mana(_) => "Mana".into(),
             other => format!("{other:?}").split([' ', '{', '(']).next().unwrap_or("").to_string(),
         });
     }
@@ -319,7 +323,19 @@ fn ability_matches(db: &CardDb, card: tcg_kernel::CardId, ability: u16, text: &s
     match t.split_once(':') {
         Some((c, _)) => ours == norm(c) || same_cost(&cost_text(cost), c),
         // Only the cost, or its start ("{2}, {T}, Sacrifice a creature" is all of ours).
-        None => !norm(t).is_empty() && (ours.starts_with(&norm(t)) || same_cost(&cost_text(cost), t)),
+        // A start made only of mana symbols ("{7}" for Pteramander's "{7}{U}") names an ability
+        // whose cost has a computed mana part.
+        None => {
+            !norm(t).is_empty()
+                && (ours.starts_with(&norm(t))
+                    || same_cost(&cost_text(cost), t)
+                    || (t.starts_with('{')
+                        && t.split_inclusive('}').all(|s| s.starts_with('{') && s != "{T}" && s != "{Q}")
+                        && cost
+                            .parts
+                            .iter()
+                            .any(|p| matches!(p, tcg_ir::CostPart::GenericMana(_) | tcg_ir::CostPart::Mana(_)))))
+        }
     }
 }
 
@@ -522,6 +538,9 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 let c = match l.get(2) {
                     Some(Sx::Atom(a, _)) if a == "yes" => Choice::Yes,
                     Some(Sx::Atom(a, _)) if a == "no" => Choice::No,
+                    // XMage's setChoice(player, "Yes") written as a string.
+                    Some(x) if text(x).is_some_and(|t| t.eq_ignore_ascii_case("yes")) => Choice::Yes,
+                    Some(x) if text(x).is_some_and(|t| t.eq_ignore_ascii_case("no")) => Choice::No,
                     Some(x) => Choice::Name(text(x).unwrap_or_default()),
                     None => return Outcome::Unsupported("choice".into()),
                 };
@@ -683,12 +702,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 continue;
                             }
                         }
+                        // XMage names a spell on the stack by its "Cast X" ability text.
                         Act::Cast { on_stack: Some(s), .. }
-                            if !g.view(Audience::Omniscient).stack.iter().any(|o| {
-                                named(&g, o.id, s)
+                            if let s = s.strip_prefix("Cast ").unwrap_or(s)
+                                && !g.view(Audience::Omniscient).stack.iter().any(|o| {
+                                    named(&g, o.id, s)
                                     // A triggered ability named by its text ("When {this} enters").
                                     || (["When", "Whenever", "At "].iter().any(|w| s.starts_with(w)) && o.ability)
-                            }) =>
+                                }) =>
                         {
                             Response::Pass
                         }
@@ -1028,9 +1049,15 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 }
                 None => first(),
             },
-            DecisionKind::YesNo { .. } => match choices[pl.0 as usize].pop_front() {
-                Some(Choice::No) => Response::Bool(false),
-                _ => Response::Bool(true),
+            // A scripted name answers the choice after the "may" (Phyrexian Metamorph's "you may
+            // have it enter as a copy" then the creature: XMage asks only the second): yes, and
+            // the name is kept for it.
+            DecisionKind::YesNo { .. } => match choices[pl.0 as usize].front() {
+                Some(Choice::Name(_)) => Response::Bool(true),
+                _ => match choices[pl.0 as usize].pop_front() {
+                    Some(Choice::No) => Response::Bool(false),
+                    _ => Response::Bool(true),
+                },
             },
             // "Choose any number" with a scripted skip first (TARGET_SKIP: Starving Revenant puts
             // nothing into the graveyard; Feather copies nothing): stop.

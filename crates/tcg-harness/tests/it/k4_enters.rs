@@ -139,3 +139,34 @@ fn a_copy_of_a_room_can_unlock_its_doors() {
     }
     assert_eq!(d.game.chars(copy).unwrap().name, "Bottomless Pool", "its own left door unlocked");
 }
+
+/// A copy's static abilities are the copied card's (707.2), and so are the abilities they
+/// grant: Clever Impersonator copying Harmonic Sliver grants Harmonic Sliver's inline ability,
+/// read from Harmonic Sliver's card, not its own (the kernel indexed Clever Impersonator's
+/// abilities and panicked; found by XMage's PhyrexianMetamorphTest).
+/// CR: 707.2, 613.1f
+#[test]
+fn a_copied_static_grants_the_copied_cards_ability() {
+    let mut d = scenario(
+        Spec { battlefield: vec!["Island"; 4], hand: vec!["Clever Impersonator"], ..Spec::default() },
+        Spec { battlefield: vec!["Harmonic Sliver"], ..Spec::default() },
+    );
+    d.cast(P0, "Clever Impersonator", &[], vec![]);
+    d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::YesNo { .. })));
+    d.answer(Response::Bool(true)); // the Sliver is the only nonland permanent (609.3)
+    for _ in 0..20 {
+        match d.pending() {
+            DecisionKind::Priority if d.game.stack_len() == 0 => break,
+            DecisionKind::Priority => d.answer(Response::Pass),
+            _ => {
+                let mut l = Vec::new();
+                d.game.legal(&mut l);
+                d.answer(l[0].clone());
+            }
+        }
+    }
+    let copy = d.find(P0, "Clever Impersonator", true);
+    let c = d.game.chars(copy).unwrap();
+    assert_eq!(c.name, "Harmonic Sliver");
+    assert!(c.abilities.len() >= 2, "its static and the ability it grants Slivers: {:?}", c.abilities);
+}
