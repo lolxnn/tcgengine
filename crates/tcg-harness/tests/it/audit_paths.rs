@@ -2582,3 +2582,69 @@ fn an_aura_put_onto_an_illegal_object_stays_where_it_is() {
     assert_eq!(run("Wild Growth"), (true, false, false), "enchant land: it stays in the graveyard");
     assert_eq!(run("Holy Strength"), (false, true, true), "enchant creature: attached");
 }
+
+/// Turn history reads a permanent that entered and has since left as it last existed: Memnite
+/// enters, then dies, and Saddled Rimestag still sees "another creature entered under your
+/// control this turn" (Armory Mice's ruling: they don't need to remain on the battlefield).
+/// CR: 608.2h, 603.10a
+#[test]
+fn turn_history_counts_an_entered_permanent_that_left() {
+    let mut d = tcg_harness::scenario(
+        Spec { battlefield: vec!["Mountain", "Saddled Rimestag"], hand: vec!["Memnite", "Shock"], ..Spec::default() },
+        Spec::default(),
+    );
+    let rimestag = d.find(P0, "Saddled Rimestag", true);
+    d.cast(P0, "Memnite", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let memnite = d.find(P0, "Memnite", true);
+    d.cast(P0, "Shock", &[tcg_kernel::TargetChoice::Object(memnite)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(d.game.view(Audience::Omniscient).battlefield.iter().all(|o| o.id != memnite), "Memnite died");
+    let c = d.game.chars(rimestag).unwrap();
+    assert_eq!((c.power, c.toughness), (Some(4), Some(4)));
+}
+
+/// An ability granted inline by a resolved spell lasts as long as its effect, past the turn in
+/// which the spell's last known information was kept (Cosima's "it gains …", found by XMage).
+/// CR: 611.2c, 608.2h
+#[test]
+fn an_inline_grant_outlives_its_sources_turn() {
+    let src = r#"(card "Upkeep Gift" (cost {0}) (types sorcery)
+  (spell
+    (target t (permanents creature))
+    (effect :forever
+      (affect t (add-ability (triggered (step-begins upkeep :of you) (gain-life you 1)))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Runeclaw Bear"], hand: vec!["Upkeep Gift"], ..Spec::default() },
+        Spec::default(),
+    );
+    let bear = d.find(P0, "Runeclaw Bear", true);
+    d.cast(P0, "Upkeep Gift", &[tcg_kernel::TargetChoice::Object(bear)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(tcg_kernel::Step::PrecombatMain));
+    assert_eq!(d.game.view(Audience::Omniscient).players[0].life, 21, "the granted trigger on turn 3");
+}
+
+/// Turn history judges a permanent as it entered: under Ashaya, Soul of the Wild, Memnite and
+/// Armory Mice enter as lands, so the Mice's celebration (two nonland permanents entered this
+/// turn) doesn't apply (XMage's CelebrationTest::testContinuousModifier1).
+/// CR: 608.2h, 613.1d
+#[test]
+fn turn_history_judges_a_permanent_as_it_entered() {
+    let mut d = tcg_harness::scenario(
+        Spec {
+            battlefield: vec!["Plains", "Plains", "Ashaya, Soul of the Wild"],
+            hand: vec!["Memnite", "Armory Mice"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    d.cast(P0, "Memnite", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    d.cast(P0, "Armory Mice", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let mice = d.find(P0, "Armory Mice", true);
+    let c = d.game.chars(mice).unwrap();
+    assert_eq!((c.power, c.toughness), (Some(3), Some(1)), "both entered as lands");
+}

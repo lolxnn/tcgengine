@@ -2288,7 +2288,7 @@
     {
       "rule": "608.2h",
       "status": "partial",
-      "reasoning": "(was X PRED): X as it is, or its LKI characteristics if it has left (holds requires it to exist). Test audit_paths::was_reads_last_known_information.",
+      "reasoning": "Turn history (count_turn_matches) reads a permanent that entered and has since left as it last existed; a recorded effect keeps its source's card (RecordedEffect::source_card) so an inline grant outlives the turn's last known information. Both fixed 2026-11-23 (Saddled Rimestag, Cosima; XMage).",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs",
         "crates/tcg-kernel/src/chars.rs",

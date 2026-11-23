@@ -103,6 +103,20 @@ impl Game {
             }
         }
         self.check_game_over();
+        // 608.2h: what entered in this batch, as it is now that the batch is applied (turn
+        // history judges it so, even after it leaves).
+        let entered: Vec<ObjectId> = self.state.log()[log_from..]
+            .iter()
+            .filter_map(|e| match e.env.event {
+                Event::Move { new: Some(n), to: Zone::Battlefield, .. } => Some(n),
+                _ => None,
+            })
+            .collect();
+        for n in entered {
+            if let Some(c) = self.chars(n) {
+                self.state.remember_entered(n, c);
+            }
+        }
         if self.state.outcome().is_none() {
             self.after_batch(log_from, controllers);
         }

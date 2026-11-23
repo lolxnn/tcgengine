@@ -434,6 +434,15 @@ impl State {
             }
         }
         s.u32(c.batches_this_turn);
+        // Written only when there are some (earlier encodings unchanged otherwise).
+        if !c.entered_as.is_empty() {
+            s.u8(0x45);
+            s.len(c.entered_as.len());
+            for (o, ch) in &c.entered_as {
+                o.canon(s);
+                alloc::format!("{ch:?}").canon(s);
+            }
+        }
         c.rng.canon(s);
         s.u64(c.next_timestamp);
         s.u64(c.next_event);

@@ -937,6 +937,20 @@ impl Game {
                     }
                     _ => {}
                 }
+                // A permanent that entered and has since left (a Black Lotus sacrificed for
+                // mana, a creature that died): read as it last existed (608.2h; Armory Mice's
+                // ruling: they "don't need to remain on the battlefield").
+                // As it entered, recorded after its batch (608.2h: the event as it happened, a
+                // creature Ashaya made a land is a land); else, if it has left, its stand-in.
+                if let Event::Move { new: Some(n), to: Zone::Battlefield, .. } = e.env.event {
+                    if let Some(c) = self.state.entered_as(n) {
+                        before.insert(n, c.clone());
+                    } else if !self.state.object(n).is_some_and(|o| o.zone == Zone::Battlefield)
+                        && let Some(c) = stand_in(n)
+                    {
+                        before.insert(n, c);
+                    }
+                }
                 if let Event::Cast { spell } = e.env.event
                     && self.state.object(spell).is_none()
                     && let Some(c) = stand_in(spell)

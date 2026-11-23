@@ -1065,7 +1065,15 @@ impl Game {
                     .state
                     .object(inst.ctx.this)
                     .map(|o| o.card)
-                    .or_else(|| self.state.lki(inst.ctx.this).map(|l| l.card));
+                    .or_else(|| self.state.lki(inst.ctx.this).map(|l| l.card))
+                    // A recorded effect keeps its source's card past the turn (Cosima's "it
+                    // gains …" on the exiled card; found by XMage).
+                    .or_else(|| {
+                        (inst.key.0 == 1)
+                            .then(|| self.state.effects().iter().find(|e| u64::from(e.id) == inst.key.1))
+                            .flatten()
+                            .and_then(|e| e.source_card)
+                    });
                 // A grant's arguments: evaluated for this object (`it`), from the effect's
                 // bindings; a resolving effect's were fixed when it began (611.2c).
                 let grant_args: Vec<crate::value::Value> = match m {

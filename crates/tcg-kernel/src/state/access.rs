@@ -29,6 +29,7 @@ impl State {
                 stack: Vec::new(),
                 stack_data: Vec::new(),
                 links: Vec::new(),
+                entered_as: Vec::new(),
                 phased: Vec::new(),
                 ending: false,
                 delayed: Vec::new(),
@@ -292,6 +293,15 @@ impl State {
     /// projection as it was before the batch).
     pub fn remember_lki(&mut self, id: ObjectId, lki: Lki) {
         self.core.lki.push((id, lki));
+    }
+
+    /// 608.2h: a permanent that entered this turn, as it was when it entered.
+    pub fn remember_entered(&mut self, id: ObjectId, c: crate::chars::Chars) {
+        self.core.entered_as.push((id, c));
+    }
+
+    pub fn entered_as(&self, id: ObjectId) -> Option<&crate::chars::Chars> {
+        self.core.entered_as.iter().rev().find(|(o, _)| *o == id).map(|(_, c)| c)
     }
 
     pub fn lki(&self, id: ObjectId) -> Option<&Lki> {

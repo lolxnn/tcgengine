@@ -230,6 +230,7 @@ fn golden_hash_is_pinned() {
     // (701.22d); the previous hash returns without those events. Again: unblocked attackers
     // (509.1h) are logged; the previous hash returns without them.
     // Re-pinned 2026-11-23: each player's most recent turn is recorded (302.6, summoning
-    // sickness); the previous hash returns without that field.
-    assert_eq!(hex, "784d17c43bf5c98aa3d7ee0848a74547", "if intentional, re-pin here and nowhere else");
+    // sickness); the previous hash returns without that field. Again: the permanents that
+    // entered this turn, as they entered (608.2h); the previous hash returns without them.
+    assert_eq!(hex, "e2172e3c289268cab3a53a9a692a06ca", "if intentional, re-pin here and nowhere else");
 }

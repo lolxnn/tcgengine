@@ -250,6 +250,10 @@ pub(crate) struct RecordedEffect {
     /// 707.2b, 707.2c: a copy effect's copiable values, fixed when it began (later changes to
     /// the original don't follow).
     pub copied: Option<alloc::boxed::Box<crate::chars::Chars>>,
+    /// The card of its source when it began: what an inline grant of the source's own
+    /// abilities reads after the source has left its zone (608.2h; last known information is
+    /// kept only for the turn). Not encoded: it follows from the source (`ctx.this`).
+    pub source_card: Option<crate::CardId>,
 }
 
 /// 106.6: what restricted mana may be spent on: spells matching `only`, or abilities whose
@@ -390,6 +394,10 @@ pub(crate) struct Core {
     links: Vec<(ObjectId, ObjectId, bool)>,
     /// Kept for the current turn (bindings never outlive a turn in K2).
     lki: Vec<(ObjectId, Lki)>,
+    /// 608.2h, turn history: each permanent that entered this turn, as it was once that event's
+    /// batch was applied ("two nonland permanents entered this turn" judges them as they
+    /// entered: a creature Ashaya made a land is a land). Kept for the current turn.
+    entered_as: Vec<(ObjectId, crate::chars::Chars)>,
     effects: Vec<RecordedEffect>,
     next_effect: u32,
     /// 800.4a: physical cards that left the game with their owner (card conservation counts them).

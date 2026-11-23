@@ -244,6 +244,7 @@ impl State {
                 }
                 self.core.batches_this_turn = 0;
                 self.core.lki.clear();
+                self.core.entered_as.clear();
                 self.core.drawn_this_turn.clear();
                 self.core.triggered_this_turn.clear();
                 self.core.ignoring.clear();
@@ -456,6 +457,12 @@ impl State {
                     grant_args: grant_args.clone(),
                     follows: *follows,
                     copied: copied.clone(),
+                    source_card: self
+                        .core
+                        .objects
+                        .get(source.0)
+                        .map(|o| o.card)
+                        .or_else(|| self.lki(*source).map(|l| l.card)),
                 });
             }
             Event::EndEffect { id } => self.core.effects.retain(|e| e.id != *id),
@@ -835,6 +842,7 @@ impl State {
                         grant_args: Vec::new(),
                         follows: None,
                         copied: None,
+                        source_card: self.core.objects.get(this.0).map(|o| o.card),
                     });
                 }
             }

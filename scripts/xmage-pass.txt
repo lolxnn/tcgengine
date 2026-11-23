@@ -44,6 +44,7 @@ abilities/keywords/BuybackTest.java::testBuybackSpellFizzles
 abilities/keywords/BuybackTest.java::testBuybackSpellWasCountered
 abilities/keywords/BuybackTest.java::testNormal_User
 abilities/keywords/CelebrationTest.java::testBasic1
+abilities/keywords/CelebrationTest.java::testBasic2
 abilities/keywords/CelebrationTest.java::testContinuousModifier1
 abilities/keywords/ConstellationTest.java::test_DaxosGotBoostWithLoseFly
 abilities/keywords/CrewTest.java::crewBasicTest
@@ -612,6 +613,7 @@ single/jmp/ScholarOfTheLostTroveTest.java::test_Target_Artifact
 single/jmp/ScholarOfTheLostTroveTest.java::test_Target_Artifact_ChooseNotToCast
 single/jmp/ScholarOfTheLostTroveTest.java::test_Target_Sorcery
 single/khc/LathrilBladeOfTheElvesTest.java::cannotActivateWithNineOtherElves
+single/khm/CosimaGodOfTheVoyageTest.java::test_ExileAndReturnWithCounters
 single/khm/CripplingFearTest.java::testChooseCat
 single/khm/CripplingFearTest.java::testChooseElf
 single/khm/CripplingFearTest.java::testChooseGoblin
@@ -688,6 +690,7 @@ single/mbs/GalvanothTest.java::test_Creature_NotCastable
 single/mbs/GalvanothTest.java::test_Divination_Cast
 single/mbs/GalvanothTest.java::test_Divination_No_Cast
 single/mdd/TempleOfKhonshuTest.java::test_EntersTapped_NoDimension
+single/mh1/SaddledRimestagTest.java::test_DetectDead
 single/mh1/SaddledRimestagTest.java::test_DetectToken
 single/mh2/DauthiVoidwalkerTest.java::test_FromBattlefield
 single/mh2/DauthiVoidwalkerTest.java::test_MakeSureNoTriggerInWrongZones

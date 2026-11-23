@@ -798,9 +798,10 @@ impl Game {
                     _ => {}
                 }
                 // Leaving the battlefield: the object as it last existed there (603.10a); otherwise
-                // the object it became.
-                let (id, cv): (ObjectId, &dyn Fn(ObjectId) -> Option<Chars>) =
-                    if *from == Zone::Battlefield { (*object, &pre) } else { (*new, &now) };
+                // the object it became, or, in turn history, its stand-in if it has since left
+                // (608.2h: `before` holds it; a live match has none for a new object).
+                let id = if *from == Zone::Battlefield { *object } else { *new };
+                let cv: &dyn Fn(ObjectId) -> Option<Chars> = &pre;
                 set(env, p.object, Value::Object(id));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(cv, ctx, env, id, q))
             }
